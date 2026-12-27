@@ -6,6 +6,7 @@ Part of tools/build_seo_pages.py, which imports every name here.
 import json
 import re
 from datetime import date
+from typing import NamedTuple
 from urllib.parse import urlparse
 
 import build_abbreviations  # one glossary, rendered into every page that shows it
@@ -32,6 +33,122 @@ from page_ratings import setter_link
 
 # ---------------------------------------------------------------- puzzle page
 
+#: Said beside what tools/letter_facts.py read off the letters: it is not the blogger's.
+FROM_LETTERS = " <i>worked out from the letters</i>"
+
+
+def clue_heading(e, pid, anchor):
+    """The opening of a clue's article: its words, its number and the way into the solver on it."""
+    # Bare elements, one line per clue: web/site.css styles them by position
+    # under .s-list, because this runs once per clue on the site and a class on
+    # each piece was the bulk of what the pages weighed.
+    # The clue's own words are its heading. Most of these pages' search
+    # impressions are somebody typing one clue, and a heading is what a search
+    # engine matches a result's title and its jump-to link against; the
+    # article's id is that link's anchor, which landing.js marks on arrival.
+    # Under it, the number, the answer and the way into the solver on this
+    # clue, its hint ladder ready: most search visitors cannot be told which
+    # clue they came for, so every row carries it.
+    num = f"{e['number']} {e['direction']}"
+    return [f'<article id="{esc(anchor or entry_id(e))}">',
+            # A clue the paper printed blank still heads its row with something.
+            f'<h3>{clue_html_text(e["clue"]) or "No clue printed"}</h3>',
+            f'<p><span>{esc(num)}</span>'
+            + (f' <a rel="nofollow" href="{solve_url(pid, entry_id(e))}">Try with hints</a>' if pid else "")
+            + '</p>']
+
+
+def definition_line(ann, inferred):
+    """The definition and the clue type, one line; none without a definition."""
+    if not ann.get("definitions"):
+        return []
+    kind = clue_types.labels(ann.get("type"))
+    # The type is a word from the lesson ("charade", "container"), so its
+    # label is the way to the lesson that defines it.
+    dfns = " and ".join(f'<dfn>{cesc(d["text"])}</dfn>' for d in ann["definitions"])
+    return [f'<p>Definition: {dfns}'
+            + (FROM_LETTERS if "definitions" in inferred else "")
+            + (f' · <small><a href="{BASE}/learn/">Clue type</a>: '
+               f'{esc(kind)}</small>' if kind else "")
+            + "</p>"]
+
+
+def pieces_lines(ann):
+    """How the answer is built: each block of wordplay, then the pieces put together."""
+    out = []
+    blocks = ann.get("blocks") or []
+    if blocks:
+        rows = "".join(
+            f"<li><mark>{cesc(b.get('clueFragment'))}</mark> "
+            + (f"→ {esc(b['soundsLike'])} said aloud " if b.get("soundsLike") else "")
+            + f"→ <b>{esc(b.get('gives'))}</b>"
+            + (f" <i>{esc(b.get('note'))}</i>" if b.get("note") else "")
+            # a piece tools/letter_facts.py split the answer into is not the blogger's
+            + (FROM_LETTERS if b.get("inferred") else "")
+            + "</li>" for b in blocks)
+        out.append(f'<p><em>Wordplay, piece by piece:</em></p><ul>{rows}</ul>')
+    # The pieces in answer order, so a container's split shows too (LE + ICE + ST
+    # + ER): tests/test_formula_math.js checks every such line spells the answer.
+    pieces = (ann.get("assembly") or {}).get("pieces")
+    if pieces and not ann.get("fromBlog"):
+        out.append("<p><em>Put together:</em> " + " + ".join(esc(p) for p in pieces)
+                   + f" = <b>{esc(''.join(pieces))}</b></p>")
+    return out
+
+
+def indicator_lines(ann, inferred):
+    """The indicators: ours each with its note, a blog's as a bare list."""
+    out = []
+    # Skip any indicator without a written note rather than print an empty one.
+    noted = [i for i in ann.get("indicators") or () if i.get("note")]
+    if noted:
+        rows = "".join(f'<li><mark>{cesc(i["text"])}</mark> — {esc(i["note"])}</li>' for i in noted)
+        out.append(f'<p><em>Indicators:</em></p><ul>{rows}</ul>')
+    # A blog's marked indicators carry no note of their own; the app lists them
+    # bare too.
+    if ann.get("fromBlog") and ann.get("indicators"):
+        out.append('<p><em>Indicators:</em> '
+                   + build_abbreviations.LIST_SEP.join(f'<mark>{cesc(i["text"])}</mark>' for i in ann["indicators"])
+                   + (FROM_LETTERS if "indicators" in inferred else "")
+                   + "</p>")
+    return out
+
+
+def blog_credit(inferred, blog_note):
+    """Whose words a blog's clue shows, and which of them were read off the letters. With no `blog_note` the page
+    has said the first."""
+    read = listed([name for key, name in (("definitions", "definition"), ("type", "clue type"),
+                                          ("indicators", "indicators")) if key in inferred]).capitalize()
+    if blog_note:
+        return ['<p class="muted">'
+                + (f"{read} worked out from the letters, the rest marked up from the blogger\'s write-up; "
+                   if read else "Marked up from the blogger\'s write-up; ")
+                + 'our own explanation is not written yet.</p>']
+    if read:
+        return [f'<p class="muted">{read} worked out from the letters, '
+                'not the blogger\'s.</p>']
+    return []
+
+
+def no_explanation(clue):
+    """The line under a clue that nothing explains."""
+    # Two different silences, and telling them apart is the whole point —
+    # the same split app.js makes off clue.missing. "No explanation yet"
+    # promises a ladder that is coming; a clue the paper printed blank has
+    # no ladder ever, because there is no clue. Say which, or the reader
+    # hunts the grid for wordplay that was never printed.
+    # A blank clue printed on purpose still yields its answer. Without the
+    # reason the page shows an answer and no way to get to it, so the
+    # hand-written clue.missingNote carries it; the annotation queue never
+    # writes one, having no words to read.
+    if clue.get("redacted"):
+        return '<p class="muted">This clue is redacted by the puzzle\'s own device, so there is no wordplay to explain.</p>'
+    if clue.get("missing"):
+        why = esc(clue["missingNote"]) if "missingNote" in clue else "With no clue, there is no wordplay to explain."
+        return f'<p class="muted">The paper printed no clue here. {why}</p>'
+    return '<p class="muted">No explanation yet.</p>'
+
+
 def clue_html(e, blog_note=True, pid=None, puz=None, anchor=None):
     """One clue: text, answer, and whatever explanation exists for it.
 
@@ -49,116 +166,37 @@ def clue_html(e, blog_note=True, pid=None, puz=None, anchor=None):
     """
     ann = e.get("annotation") or blog_annotation(e, puz) or {}
     answer = (None if ann.get("fromBlog") else ann.get("answer")) or annotation.whole_answer(e, puz) or ""  # a linked lead shows its whole answer
-    num = f"{e['number']} {e['direction']}"
-    # Bare elements, one line per clue: web/site.css styles them by position
-    # under .s-list, because this runs once per clue on the site and a class on
-    # each piece was the bulk of what the pages weighed.
-    # The clue's own words are its heading. Most of these pages' search
-    # impressions are somebody typing one clue, and a heading is what a search
-    # engine matches a result's title and its jump-to link against; the
-    # article's id is that link's anchor, which landing.js marks on arrival.
-    # Under it, the number, the answer and the way into the solver on this
-    # clue, its hint ladder ready: most search visitors cannot be told which
-    # clue they came for, so every row carries it.
-    bits = [f'<article id="{esc(anchor or entry_id(e))}">',
-            # A clue the paper printed blank still heads its row with something.
-            f'<h3>{clue_html_text(e["clue"]) or "No clue printed"}</h3>',
-            f'<p><span>{esc(num)}</span>'
-            + (f' <a rel="nofollow" href="{solve_url(pid, entry_id(e))}">Try with hints</a>' if pid else "")
-            + '</p>']
-
     # A definition, type or indicators tools/letter_facts.py read off the letters are not the blogger's.
     inferred = (e.get("blog") or {}).get("inferred", ()) if ann.get("fromBlog") else ()
+    prose = ann.get("explanation") or {}
+    bits = [*clue_heading(e, pid, anchor), *definition_line(ann, inferred)]
+    if ann.get("seeClueText"):
+        # A bare "See N" light (tools/see_clue.py): the clue at N, which names it, is its only clue.
+        bits.append(f'<p>This light prints only a pointer. The clue at '
+                    f'{esc(ann["seeClue"].replace("-", " "))} names it: {cesc(ann["seeClueText"])}</p>')
+    bits += indicator_lines(ann, inferred)
+    if ann.get("fromBlog"):
+        bits += blog_credit(inferred, blog_note)
+    # The surface first, the same order and for the same reason as the app's
+    # walkthrough rung: what the clue pretends to be about, then what it is doing.
+    if prose.get("surface"):
+        bits.append(f'<p class="s-walk"><em>What it seems to say:</em> {esc(prose["surface"])}</p>')
+    if not ann:
+        bits.append(no_explanation(e["clue"]))
+
     # Everything that spells the answer goes in `spoiler`, closed inside one
     # <details> at the end of the clue: the text stays in the HTML for search
     # engines, a tap (no script) shows it, and a solver is not spoiled by
     # scrolling. tests/test_static_answers_hidden.py fails on any answer outside.
     spoiler = [f'<p><b>{esc(answer)}</b></p>'] if answer else []
-    if ann.get("definitions"):
-        kind = clue_types.labels(ann.get("type"))
-        # The type is a word from the lesson ("charade", "container"), so its
-        # label is the way to the lesson that defines it.
-        dfns = " and ".join(f'<dfn>{cesc(d["text"])}</dfn>' for d in ann["definitions"])
-        bits.append(f'<p>Definition: {dfns}'
-                    + (' <i>worked out from the letters</i>' if "definitions" in inferred else "")
-                    + (f' · <small><a href="{BASE}/learn/">Clue type</a>: '
-                       f'{esc(kind)}</small>' if kind else "")
-                    + "</p>")
-    if ann.get("seeClueText"):
-        # A bare "See N" light (tools/see_clue.py): the clue at N, which names it, is its only clue.
-        bits.append(f'<p>This light prints only a pointer. The clue at '
-                    f'{esc(ann["seeClue"].replace("-", " "))} names it: {cesc(ann["seeClueText"])}</p>')
     # One sentence on why the ANSWER means the DEFINITION — app.js's "Why
     # that's the answer" rung, minus the answer/definition repeated back at
     # the reader (both are already on the page a line up).
-    prose = ann.get("explanation") or {}
     if prose.get("definitionFit"):
         spoiler.append(f'<p><em>Why it fits:</em> {esc(prose["definitionFit"])}</p>')
-    blocks = ann.get("blocks") or []
-    if blocks:
-        rows = "".join(
-            f"<li><mark>{cesc(b.get('clueFragment'))}</mark> "
-            + (f"→ {esc(b['soundsLike'])} said aloud " if b.get("soundsLike") else "")
-            + f"→ <b>{esc(b.get('gives'))}</b>"
-            + (f" <i>{esc(b.get('note'))}</i>" if b.get("note") else "")
-            # a piece tools/letter_facts.py split the answer into is not the blogger's
-            + (' <i>worked out from the letters</i>' if b.get("inferred") else "")
-            + "</li>" for b in blocks)
-        spoiler.append(f'<p><em>Wordplay, piece by piece:</em></p><ul>{rows}</ul>')
-    # The pieces in answer order, so a container's split shows too (LE + ICE + ST
-    # + ER): tests/test_formula_math.js checks every such line spells the answer.
-    pieces = (ann.get("assembly") or {}).get("pieces")
-    if pieces and not ann.get("fromBlog"):
-        spoiler.append("<p><em>Put together:</em> " + " + ".join(esc(p) for p in pieces)
-                    + f" = <b>{esc(''.join(pieces))}</b></p>")
-    # Skip any indicator without a written note rather than print an empty one.
-    noted = [i for i in ann.get("indicators") or () if i.get("note")]
-    if noted:
-        rows = "".join(f'<li><mark>{cesc(i["text"])}</mark> — {esc(i["note"])}</li>' for i in noted)
-        bits.append(f'<p><em>Indicators:</em></p><ul>{rows}</ul>')
-    # A blog's marked indicators carry no note of their own; the app lists them
-    # bare too.
-    if ann.get("fromBlog") and ann.get("indicators"):
-        bits.append('<p><em>Indicators:</em> '
-                    + build_abbreviations.LIST_SEP.join(f'<mark>{cesc(i["text"])}</mark>' for i in ann["indicators"])
-                    + (' <i>worked out from the letters</i>' if "indicators" in inferred else "")
-                    + "</p>")
-    if ann.get("fromBlog"):
-        read = listed([name for key, name in (("definitions", "definition"), ("type", "clue type"),
-                                              ("indicators", "indicators")) if key in inferred]).capitalize()
-        if blog_note:
-            bits.append('<p class="muted">'
-                        + (f"{read} worked out from the letters, the rest marked up from the blogger\'s write-up; "
-                           if read else "Marked up from the blogger\'s write-up; ")
-                        + 'our own explanation is not written yet.</p>')
-        elif read:
-            bits.append(f'<p class="muted">{read} worked out from the letters, '
-                        'not the blogger\'s.</p>')
-    # The surface first, the same order and for the same reason as the app's
-    # walkthrough rung: what the clue pretends to be about, then what it is doing.
-    if prose.get("surface"):
-        bits.append(f'<p class="s-walk"><em>What it seems to say:</em> {esc(prose["surface"])}</p>')
+    spoiler += pieces_lines(ann)
     if prose.get("walkthrough"):
         spoiler.append(f'<p><em>How it works:</em> {esc(prose["walkthrough"])}</p>')
-    if not ann:
-        # Two different silences, and telling them apart is the whole point —
-        # the same split app.js makes off clue.missing. "No explanation yet"
-        # promises a ladder that is coming; a clue the paper printed blank has
-        # no ladder ever, because there is no clue. Say which, or the reader
-        # hunts the grid for wordplay that was never printed.
-        # A blank clue printed on purpose still yields its answer. Without the
-        # reason the page shows an answer and no way to get to it, so the
-        # hand-written clue.missingNote carries it; the annotation queue never
-        # writes one, having no words to read.
-        bits.append(
-            '<p class="muted">This clue is redacted by the puzzle\'s own device, so there is no wordplay to explain.</p>'
-            if e["clue"].get("redacted") else
-            '<p class="muted">The paper printed no clue here. '
-            + (esc(e["clue"]["missingNote"]) if "missingNote" in e["clue"]
-               else "With no clue, there is no wordplay to explain.")
-            + '</p>'
-            if e["clue"].get("missing") else
-            '<p class="muted">No explanation yet.</p>')
     if spoiler:
         bits.append('<details><summary>Reveal answer</summary>' + "".join(spoiler) + "</details>")
     bits.append("</article>")
@@ -243,31 +281,31 @@ def unverified_note(paper, ours):
             "confirmed by the paper. Treat them as very likely right, not certain.")
 
 
-def puzzle_page(puz, meta, prev_p, next_p):
-    row = page_row(meta)
-    del meta  # every read of the index row goes through page_row()
+class Names(NamedTuple):
+    """What a puzzle's page calls it."""
+    paper: str    # "Guardian", "Observer"
+    pk: str       # the paper and its kind, "Guardian Cryptic"
+    num: str      # its number as typed, "30111"
+    pretty: str   # its number as read, "30,111"
+    dw: str       # its day in full where the number is a date, else ""
+    by: str       # " by <setter>", or ""
+
+
+def page_names(puz):
     setter = puz.get("setter") or ""
-    what = kind(puz)                  # "Cryptic", "Quiptic", "Everyman"
-    paper = publisher(puz)            # "Guardian", "Observer"
-    pretty = f"{position(puz):,}"
-    pk = series_meta.paper_kind(puz.get("series"), puz["number"])
-    when = datestr(puz)
     # A date-keyed number (the Canberra Times) is named by its day:
     # "No 920,106" is a date with thousands separators.
     day = number_day(puz)
-    dw = f"{day:%A %-d %B %Y}" if day else ""
-    annotated = row and row["annotated"]
-    # The page lives at its ID, not its number: two papers can reach the same
-    # number and would then want the same directory. The bare-number URL still
-    # works — legacy_redirects() keeps one at every number that was ever a page.
-    canonical = f"{BASE}/puzzles/{puz['id']}/"
-
     # "Everyman Crossword No 4,096 by Everyman" is the setter's pseudonym said
     # twice. Where the series name IS the byline — the Observer has kept Everyman
     # anonymous since 1945 — the attribution is already in the title, so drop it.
     # Also empty when the source shipped no byline at all — a null setter.
-    by = "" if not setter or setter == what else f" by {setter}"
+    by = "" if not setter or setter == kind(puz) else f" by {setter}"
+    return Names(publisher(puz), series_meta.paper_kind(puz.get("series"), puz["number"]), str(position(puz)),
+                 f"{position(puz):,}", f"{day:%A %-d %B %Y}" if day else "", by)
 
+
+def page_title(n, annotated):
     # Paper and number first, then "answers": searches are "guardian 30111",
     # "times crossword 29653", "everyman 4170 answers", so the identifier is the
     # paper and its number as typed (no thousands comma), and the intent word
@@ -279,14 +317,16 @@ def puzzle_page(puz, meta, prev_p, next_p):
     # promises a walkthrough the page has not got earns the click once and the
     # bounce every time after.
     lead = "answers explained" if annotated else "answers"
-    num = str(position(puz))
     # Most of a puzzle page's search impressions are one clue's own words, not
     # its number (Search Console, Oct 2026), and the title cannot match those;
     # "every clue" is what tells that searcher their clue is on the page.
-    title = (f"{pk}, {dw} – {lead}" + (f" – crossword{by}" if by else "") if day
-             else f"{pk} {num} {lead} – crossword{by}" if by
-             else f"{pk} {num} {lead} – every clue, with hints" if annotated
-             else f"{pk} {num} {lead} – full crossword solution")
+    return (f"{n.pk}, {n.dw} – {lead}" + (f" – crossword{n.by}" if n.by else "") if n.dw
+            else f"{n.pk} {n.num} {lead} – crossword{n.by}" if n.by
+            else f"{n.pk} {n.num} {lead} – every clue, with hints" if annotated
+            else f"{n.pk} {n.num} {lead} – full crossword solution")
+
+
+def page_description(n, puz, annotated):
     # The snippet leads with the same promise for the same reason, and still says
     # which of the three pages this is: explained clue by clue, marked up from a
     # blog's write-up, or answers only.
@@ -294,33 +334,25 @@ def puzzle_page(puz, meta, prev_p, next_p):
     # The short day ("Mon 19 Oct 2026") keeps the hint sentence inside the
     # ~155 characters a result shows.
     short = datestr(puz, series_meta.ROW_DATE_FMT)
-    full = (f"{pk}, {dw}{by}" if day else
-            f"{pk} {num}{by}" + (f" ({short})" if short else ""))
-    blog = puz.get("blog") if has_blog_hints(puz) else None
+    full = (f"{n.pk}, {n.dw}{n.by}" if n.dw else
+            f"{n.pk} {n.num}{n.by}" + (f" ({short})" if short else ""))
     # The hint sentence is what an answers-only site cannot offer, said to the
     # searcher who typed one clue: every clue row links to the app's ladder,
     # which stops short of the answer until asked.
-    desc = (f"Every answer to {full}, with each clue's definition and wordplay explained, "
-            "or a hint that stops short of the answer."
-            if annotated else
-            f"Every answer to {full}, with the definitions and wordplay marked up "
-            f"from the {blog['name']} write-up." if blog else
-            f"Every answer to {full}. Answers only for now: the clue-by-clue "
+    if annotated:
+        return (f"Every answer to {full}, with each clue's definition and wordplay explained, "
+                "or a hint that stops short of the answer.")
+    blog = puz.get("blog") if has_blog_hints(puz) else None
+    if blog:
+        return (f"Every answer to {full}, with the definitions and wordplay marked up "
+                f"from the {blog['name']} write-up.")
+    return (f"Every answer to {full}. Answers only for now: the clue-by-clue "
             "explanations are not written yet.")
 
-    if row:
-        ls, ly = row["listing"]        # the listing page this puzzle is on
-    crumbs = [("Cryptic Teacher", "/"), ("Puzzles", "/puzzles/"),
-              *([(series_name(ls), series_path(ls)), (ly, listing_path(ls, ly))]
-                if row else []),
-              (dw or f"No {pretty}", "")]
 
-    across = [e for e in puz["entries"] if e["direction"] == "across"]
-    down = [e for e in puz["entries"] if e["direction"] == "down"]
-    across.sort(key=lambda e: e["number"])
-    down.sort(key=lambda e: e["number"])
-    first_eid = entry_id((across + down)[0]) if across + down else None
-
+def page_facts(puz, row):
+    """The line of facts under the heading: setter, date, ratings and grid."""
+    setter, when = puz.get("setter"), datestr(puz)
     facts = [f"Set by: <strong>{setter_link(setter)}</strong>"] if setter else []
     if when:
         facts.append(f"Published: <strong>{esc(when)}</strong>")
@@ -341,7 +373,11 @@ def puzzle_page(puz, meta, prev_p, next_p):
                      f' {esc(setter_fans_said(row["setterFans"]))}')
     facts.append(f'Grid: <strong>{puz["dimensions"]["cols"]}&times;'
                  f'{puz["dimensions"]["rows"]}</strong> squares')
+    return facts
 
+
+def pager(row, prev_p, next_p):
+    """The links to the puzzles either side of this one in its series, and to the series."""
     # The neighbours are this puzzle's own series (see series_neighbours); the
     # link names the paper all the same, since a book shelf spans volumes.
     nav = []
@@ -352,24 +388,31 @@ def puzzle_page(puz, meta, prev_p, next_p):
         nav.append(f'<a rel="next" href="{BASE}/puzzles/{next_p["id"]}/">'
                    f'Older: {esc(named(next_p))} &rarr;</a>')
     if row and nav:
-        nav.append(f'<a href="{site_url(series_path(ls))}">All {esc(series_name(ls))} puzzles</a>')
+        series, _ = row["listing"]
+        nav.append(f'<a href="{site_url(series_path(series))}">All {esc(series_name(series))} puzzles</a>')
+    return nav
 
+
+def article_data(n, puz, title, canonical):
+    """The page as a schema.org Article."""
     article_ld = {
         "@context": "https://schema.org", "@type": "Article",
         # No "description": it would be the meta description a second time.
         "headline": title, "url": canonical,
         "author": {"@type": "Person", "name": "Paul Tarjan", "url": "https://paultarjan.com/"},
         "isAccessibleForFree": True,
-        "about": {"@type": "Game", "name": f"{pk} Crossword" + (f", {dw}" if day else f" No {pretty}")},
+        "about": {"@type": "Game", "name": f"{n.pk} Crossword" + (f", {n.dw}" if n.dw else f" No {n.pretty}")},
     }
     if datestr(puz):
         article_ld["datePublished"] = datestr(puz, "%Y-%m-%d")
+    return article_ld
 
-    body = [
-        masthead(crumbs),
-        "<main class=\"static-main\">",
-        f"<h1>{pk} Crossword" + (f", {dw}" if day else f" No {pretty}") + "</h1>",
-        f'<p class="s-facts">{build_abbreviations.LIST_SEP.join(facts)}</p>',
+
+def page_opening(n, puz, row, first_eid):
+    """The heading, the facts, where else the puzzle was printed, and the way into the solver."""
+    return [
+        f"<h1>{n.pk} Crossword" + (f", {n.dw}" if n.dw else f" No {n.pretty}") + "</h1>",
+        f'<p class="s-facts">{build_abbreviations.LIST_SEP.join(page_facts(puz, row))}</p>',
         *(f'<p class="s-reprint">Reprinted in the {esc(series_meta.publisher(r["series"], r["number"]))}'
           f' as No {r["number"]:,}' + (f', {date.fromisoformat(r["date"]):%A %-d %B %Y}' if r.get("date") else "")
           + '.</p>' for r in puz.get("source", {}).get("reprintedIn", ())),
@@ -379,6 +422,9 @@ def puzzle_page(puz, meta, prev_p, next_p):
         f'<p class="s-cta"><a class="cta" rel="nofollow" href="{solve_url(puz["id"], first_eid)}">Try with hints '
         f'&rarr;</a> <span class="muted">a nudge at a time, the answer only if you ask</span></p>',
     ]
+
+
+def answers_note(puz, paper):
     # A page that prints answers has to say where the answers came from. For a
     # prize puzzle solved here before the paper published its key, the answers
     # below are a machine's — right or wrong, and searchable either way, so the
@@ -389,76 +435,93 @@ def puzzle_page(puz, meta, prev_p, next_p):
         # soon as those appear" would be a promise nothing keeps: the book prints
         # its solutions only as answer-grid images, and it names no puzzle
         # number or date to look a key up by. Say that instead.
-        body.append(
+        return [
             '<p class="unofficial-note">These answers are our own solve. Every one fits the '
             "letters it shares with the answers crossing it, but none has been checked against "
             f"an official list of answers. The book that reprinted this {paper} crossword prints "
             "its solutions only as pictures of filled-in grids, with no puzzle number or date to "
-            "match them by. Treat these answers as very likely right, not certain.</p>")
-    elif ours:
+            "match them by. Treat these answers as very likely right, not certain.</p>"]
+    if ours:
         # Worded as the app's unverifiedNote() is (badges.js).
-        body.append(f'<p class="unofficial-note">{unverified_note(paper, ours)}</p>')
-    if annotated:
-        body.append(
-            "<p>Every clue is below with its answer and how it works, each behind a <em>Reveal answer</em> tap. A cryptic clue has two "
-            "parts: a <strong>definition</strong>, an ordinary meaning of the answer at the "
-            "start or end of the clue, and <strong>wordplay</strong>, a second route to the "
-            "same letters. <em>Indicators</em> are the words that say what to do with the "
-            "letters, such as rearrange them or turn them backwards. Each clue also says "
-            "<em>what it seems to say</em>, the innocent sentence it pretends to be.</p>")
-        types = type_key(puz)
-        if types:
-            body.append("<p>The clue types in this puzzle:</p><ul class=\"s-types\">"
-                        + "".join(f"<li>{esc(t)}</li>" for t in types) + "</ul>")
-        body.append(
-            f'<p>Want to solve it first? <a rel="nofollow" href="{solve_url(puz["id"])}">Open it in the '
-            "solver</a>: it gives the same explanation one hint at a time, so you see only "
-            "as much as you need.</p>")
-    else:
-        body.append(
+        return [f'<p class="unofficial-note">{unverified_note(paper, ours)}</p>']
+    return []
+
+
+def how_to_read(puz, annotated):
+    """What the page holds for each clue, and how to use it."""
+    if not annotated:
+        return [
             "<p>Here is the answer to every clue, each behind a <em>Reveal answer</em> tap. The explanations for this puzzle are not "
             f'written yet; we add them a few puzzles at a time. <a href="{BASE}/puzzles/">All '
             "puzzles</a> are listed by paper and year, and the ones marked <strong>full "
-            "hints</strong> are explained clue by clue.</p>")
+            "hints</strong> are explained clue by clue.</p>"]
+    out = [
+        "<p>Every clue is below with its answer and how it works, each behind a <em>Reveal answer</em> tap. A cryptic clue has two "
+        "parts: a <strong>definition</strong>, an ordinary meaning of the answer at the "
+        "start or end of the clue, and <strong>wordplay</strong>, a second route to the "
+        "same letters. <em>Indicators</em> are the words that say what to do with the "
+        "letters, such as rearrange them or turn them backwards. Each clue also says "
+        "<em>what it seems to say</em>, the innocent sentence it pretends to be.</p>"]
+    types = type_key(puz)
+    if types:
+        out.append("<p>The clue types in this puzzle:</p><ul class=\"s-types\">"
+                   + "".join(f"<li>{esc(t)}</li>" for t in types) + "</ul>")
+    out.append(
+        f'<p>Want to solve it first? <a rel="nofollow" href="{solve_url(puz["id"])}">Open it in the '
+        "solver</a>: it gives the same explanation one hint at a time, so you see only "
+        "as much as you need.</p>")
+    return out
+
+
+def source_line(puz):
+    """The link to the page the puzzle was fetched from."""
     source_url = provenance.source_url(puz)
-    if source_url:
-        # Link text is the host we actually fetched from, not a hardcoded
-        # "theguardian.com" — the Independent's puzzles come from somewhere else
-        # entirely, and crediting the wrong site is worse than not crediting one.
-        host = re.sub(r"^www\.", "", urlparse(source_url).netloc)
-        body.append(f'<p class="muted small-note">Original puzzle: '
-                    f'<a href="{esc(source_url)}" rel="nofollow">{esc(host)}</a></p>')
+    if not source_url:
+        return []
+    # Link text is the host we actually fetched from, not a hardcoded
+    # "theguardian.com" — the Independent's puzzles come from somewhere else
+    # entirely, and crediting the wrong site is worse than not crediting one.
+    host = re.sub(r"^www\.", "", urlparse(source_url).netloc)
+    return [f'<p class="muted small-note">Original puzzle: '
+            f'<a href="{esc(source_url)}" rel="nofollow">{esc(host)}</a></p>']
 
-    # A page with none of our own explanations says once that what it shows
-    # is the blog's, rather than on each of its thirty clues.
-    blog_only = (not any(e.get("annotation") for e in across + down)
-                 and any(e.get("blog") for e in across + down))
-    if blog_only:
-        facts = [e.get("blog") or {} for e in across + down]
-        read = listed([name for name, hit in (
-            ("definitions", any("definitions" in f.get("inferred", ()) for f in facts)),
-            ("pieces", any(b.get("inferred") for f in facts for b in f.get("blocks", ()))),
-            ("indicators", any("indicators" in f.get("inferred", ()) for f in facts))) if hit])
-        body.append('<p class="muted small-note">The definitions, pieces and indicators '
-                    "below are marked up from the "
-                    + (f"{esc(blog['name'])} write-up" if blog and blog.get("name")
-                       else "blogger\'s write-up")
-                    + (f", but for the {read} worked out from the letters" if read else "")
-                    + "; our own explanations are not written yet.</p>")
-    for label, entries in (("Across", across), ("Down", down)):
-        body.append(f'<section class="s-list"><h2>{label}</h2>')
-        for e in entries:
-            body.append(clue_html(e, blog_note=not blog_only, pid=puz["id"], puz=puz))
-            # a light that heads more than one printed clue lists the others straight after it
-            body.extend(clue_html(groups.item_entry(e, k), blog_note=not blog_only, pid=puz["id"], puz=puz,
-                                  anchor=f"{entry_id(e)}~{k + 2}")
-                        for k in range(len(e.get("alsoLeads") or [])))
-        body.append("</section>")
 
-    if nav:
-        body.append(f'<nav class="s-pager">{" ".join(nav)}</nav>')
-    body.append("</main>")
+def is_blog_only(entries):
+    """Whether the page has none of our own explanations and some of a blog's: it then says once that what it shows
+    is the blog's, rather than on each of its thirty clues."""
+    return not any(e.get("annotation") for e in entries) and any(e.get("blog") for e in entries)
 
+
+def blog_only_note(puz, entries):
+    blog = puz.get("blog") if has_blog_hints(puz) else None
+    facts = [e.get("blog") or {} for e in entries]
+    read = listed([name for name, hit in (
+        ("definitions", any("definitions" in f.get("inferred", ()) for f in facts)),
+        ("pieces", any(b.get("inferred") for f in facts for b in f.get("blocks", ()))),
+        ("indicators", any("indicators" in f.get("inferred", ()) for f in facts))) if hit])
+    return ('<p class="muted small-note">The definitions, pieces and indicators '
+            "below are marked up from the "
+            + (f"{esc(blog['name'])} write-up" if blog and blog.get("name")
+               else "blogger\'s write-up")
+            + (f", but for the {read} worked out from the letters" if read else "")
+            + "; our own explanations are not written yet.</p>")
+
+
+def clue_list(label, entries, puz, blog_note):
+    """The section of one direction's clues."""
+    out = [f'<section class="s-list"><h2>{label}</h2>']
+    for e in entries:
+        out.append(clue_html(e, blog_note=blog_note, pid=puz["id"], puz=puz))
+        # a light that heads more than one printed clue lists the others straight after it
+        out.extend(clue_html(groups.item_entry(e, k), blog_note=blog_note, pid=puz["id"], puz=puz,
+                             anchor=f"{entry_id(e)}~{k + 2}")
+                   for k in range(len(e.get("alsoLeads") or [])))
+    out.append("</section>")
+    return out
+
+
+def social_card(puz):
+    """(the page's card, its alt text)."""
     # This puzzle's own social card, if one has been rendered. Existence on disk
     # is the condition rather than "is it annotated", because the page must not
     # advertise an image that isn't there — and asset() would fail on it anyway,
@@ -467,12 +530,46 @@ def puzzle_page(puz, meta, prev_p, next_p):
     # puzzle none of whose clues can carry a card now (card_alt is None), is
     # stale, so the page takes the site card rather than an image without alt.
     alt = card_alt(puz["id"], puz=puz) if (ROOT / f"og/{puz['id']}.png").exists() else None
-    if alt:
-        card = f"og/{puz['id']}.png"
-    else:
-        card, alt = "og.png", site_card_alt()
+    return (f"og/{puz['id']}.png", alt) if alt else ("og.png", site_card_alt())
 
-    return (head(title, desc, canonical,
-                 app_return(puz["id"]) + landing_script(puz["id"]) + ld(article_ld) + ld(breadcrumb_ld(crumbs)),
-                 card, alt)
+
+def puzzle_page(puz, meta, prev_p, next_p):
+    row = page_row(meta)
+    del meta  # every read of the index row goes through page_row()
+    n = page_names(puz)
+    annotated = row and row["annotated"]
+    # The page lives at its ID, not its number: two papers can reach the same
+    # number and would then want the same directory. The bare-number URL still
+    # works — legacy_redirects() keeps one at every number that was ever a page.
+    canonical = f"{BASE}/puzzles/{puz['id']}/"
+    title = page_title(n, annotated)
+
+    if row:
+        ls, ly = row["listing"]        # the listing page this puzzle is on
+    crumbs = [("Cryptic Teacher", "/"), ("Puzzles", "/puzzles/"),
+              *([(series_name(ls), series_path(ls)), (ly, listing_path(ls, ly))]
+                if row else []),
+              (n.dw or f"No {n.pretty}", "")]
+
+    across, down = (sorted((e for e in puz["entries"] if e["direction"] == way), key=lambda e: e["number"])
+                    for way in ("across", "down"))
+    entries = across + down
+    blog_only = is_blog_only(entries)
+    nav = pager(row, prev_p, next_p)
+    body = [
+        masthead(crumbs),
+        '<main class="static-main">',
+        *page_opening(n, puz, row, entry_id(entries[0]) if entries else None),
+        *answers_note(puz, n.paper),
+        *how_to_read(puz, annotated),
+        *source_line(puz),
+        *([blog_only_note(puz, entries)] if blog_only else []),
+        *clue_list("Across", across, puz, not blog_only),
+        *clue_list("Down", down, puz, not blog_only),
+        *([f'<nav class="s-pager">{" ".join(nav)}</nav>'] if nav else []),
+        "</main>",
+    ]
+    scripts = app_return(puz["id"]) + landing_script(puz["id"])
+    data = ld(article_data(n, puz, title, canonical)) + ld(breadcrumb_ld(crumbs))
+    return (head(title, page_description(n, puz, annotated), canonical, scripts + data, *social_card(puz))
             + "\n".join(body) + "\n" + FOOTER)
