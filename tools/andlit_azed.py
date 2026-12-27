@@ -984,31 +984,38 @@ def clue_list(lines, wanted):
 LEFT_OUT = "The copy prints no clue here"
 
 
+#: How a special's light the paper leaves unclued by design is filed (a CLUE_NUMBER_WRONG row "5 See preamble").
+POINTER = "See preamble"
+
+
 def renumbered(pid, lines, lights):
     """(`lines` with the clues of `pid`'s CLUE_NUMBER_WRONG rows numbered as their lights are, and the clues the copy
-    leaves out put in their place; the lights filed with no words). None, () when a row is not of this copy: its
+    leaves out put in their place; {light: the clue filed} of those with no words of their own: a missing clue,
+    or a special's pointer to its preamble, "See preamble"). None, {} when a row is not of this copy: its
     light is not in the grid, or its line is not printed exactly once."""
     rows = {eid: row for (row_pid, eid), row in CLUE_NUMBER_WRONG.items() if row_pid == pid}
     if not rows:
-        return lines, ()
-    out, wordless = {way: list(ls) for way, ls in lines.items()}, []
+        return lines, {}
+    out, wordless = {way: list(ls) for way, ls in lines.items()}, {}
     for eid, (was, belongs, _why) in rows.items():
         n, way = eid.split("-")
         light = (int(n), way)
         if light not in lights or was is not None and lines.get(way, []).count(was) != 1:
-            return None, ()
+            return None, {}
         if was is not None:
             out[way][lines[way].index(was)] = belongs
-        elif belongs is None:
-            wordless.append(light)
+        elif belongs in (None, f"{n} {POINTER}"):
+            if any((m := opened(t)) and m[0] == int(n) for t in lines.get(way, [])):
+                return None, {}     # the copy prints a clue for it
+            wordless[light] = {"missing": True} if belongs is None else {"text": POINTER}
     for eid, (was, belongs, _why) in rows.items():
         n, way = eid.split("-")
         if was is None:
             after = [i for i, t in enumerate(out[way]) if (m := opened(t)) and m[0] > int(n)
                      and (m[0], way) in lights and (not i or ENUM_END.search(out[way][i - 1]))]
-            line = belongs or f"{n} {LEFT_OUT} ({len(lights[(int(n), way)])})"
+            line = belongs if (int(n), way) not in wordless else f"{n} {LEFT_OUT} ({len(lights[(int(n), way)])})"
             out[way].insert(after[0] if after else len(out[way]), line)
-    return out, tuple(wordless)
+    return out, wordless
 
 
 def renumbered_scan(pid, clues, lights):
@@ -1513,7 +1520,7 @@ def assemble(number, copy, url, date, post, kind=""):
         return None, form or "numbers-differ", f"{off} cells"
     if "clues" in copy and not copy["clues"]:
         return None, "scan-no-clues", ""
-    wordless = ()
+    wordless = {}
     if "clues" not in copy:
         lines, wordless = renumbered(series_meta.puzzle_id(SERIES, number), copy["lines"], lights)
         if lines is None:
@@ -1545,7 +1552,7 @@ def assemble(number, copy, url, date, post, kind=""):
     for k in lights:
         if is_special and not re.search(r"[A-Za-z]", re.sub(r"\([^()]*\)\s*$", "", clues[k])):
             count = ENUM_END.search(clues[k])
-            clues = {**clues, k: "See preamble" + (f" ({count.group(1)})" if count else "")}
+            clues = {**clues, k: POINTER + (f" ({count.group(1)})" if count else "")}
     entries = [entry_of(k, clues[k], {}) for k in lights]
     if post:
         answers = post_answers(post, entries, lights)
@@ -1581,7 +1588,7 @@ def assemble(number, copy, url, date, post, kind=""):
         return None, ("answers-disagree" if "disagree" in why else "clues-differ"), why
     for e in puzzle["entries"]:
         if (e["number"], e["direction"]) in wordless:
-            e["clue"] = {"missing": True}
+            e["clue"] = dict(wordless[(e["number"], e["direction"])])
     if is_special and not CHAMBERS.sub("", copy["preamble"] or "").strip():
         puzzle["awaitsPreamble"] = True     # a footer's note alone does not explain a special
     elif pre := instructions(copy):

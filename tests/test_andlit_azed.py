@@ -161,6 +161,14 @@ assert footer((284, 56, "The Chambers Dictionary (2008) is recommended (see prea
 plain = {"preamble": "", "title": "No 1 Plain", "note": "It does not give 6."}
 assert A.instructions(plain) == "It does not give 6." and not A.special("Plain", plain)
 
+# A light a special leaves unclued by design files as a pointer to the preamble, with no count; not where a clue is printed.
+A.CLUE_NUMBER_WRONG = {("azed-1800", "4-across"): (None, "4 See preamble", ""), ("azed-1800", "1-across"): (None, "1 See preamble", "")}
+got = A.renumbered("azed-1800", {"across": ["5 Cc (3)"], "down": []}, rg.light_cells(grid9))
+assert got[1] == {(4, "across"): {"text": "See preamble"}, (1, "across"): {"text": "See preamble"}}, got
+assert [A.opened(t)[0] for t in got[0]["across"]] == [1, 4, 5], got
+assert A.renumbered("azed-1800", {"across": ["1 Aa (3)", "5 Cc (3)"], "down": []}, rg.light_cells(grid9)) == (None, {})
+A.CLUE_NUMBER_WRONG = {}
+
 # The HTML print page: a 2px right or bottom border is a bar; the frame is not.
 cell = '<td valign="top" id=square{}><font>{}</font></td>'
 rows = []
