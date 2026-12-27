@@ -1058,8 +1058,13 @@ MEPHISTO_COLUMNS = tuple(re.compile(p, re.IGNORECASE) for p in (
     r"^\W*spot the move\b"))
 
 
-def mephisto_pages(arts, last):
-    """The pages of an issue of `last` pages, its contents `arts`, to preview for an unlisted Mephisto: those with the most
+#: To this year the Mephisto was often printed on the ordinary crossword's own page (every one of 1977-79 and 1982).
+MEPHISTO_SHARES_TO = 1985
+
+
+def mephisto_pages(arts, last, day=None, docs=None):
+    """The pages of an issue of `last` pages, its contents `arts`, to preview for an unlisted Mephisto: to
+    MEPHISTO_SHARES_TO the page `docs` has the ordinary crossword of `day` on, then those with the most
     of MEPHISTO_COLUMNS first, the later first of two alike, then the pages either side of one with two or more."""
     on = {}
     for a in arts:
@@ -1067,7 +1072,9 @@ def mephisto_pages(arts, last):
             if column.search(a["docTitle"] or ""):
                 on.setdefault(int(a["startingPage"]), set()).add(k)
     pages = sorted(on, key=lambda p: (-len(on[p]), -p))
-    pages += [p + side for p in pages if len(on[p]) > 1 for side in (1, -1)]
+    if day and day.year <= MEPHISTO_SHARES_TO:
+        pages.insert(0, ((docs or {}).get(f"STHA/{day}") or {}).get("page", 0))
+    pages += [p + side for p in pages if len(on.get(p, ())) > 1 for side in (1, -1)]
     return [p for p in dict.fromkeys(pages) if 0 < p <= last][:PREVIEWS]
 
 
@@ -1082,13 +1089,15 @@ def preview_entry(prod, day, dvis, gale, docs=None, kind=None, grid=None, skip=(
         arts = [a for a in articles(dvi["originalDocument"].get("articleTableOfContents"))
                 if str(a["docId"]).upper() not in REJECTED_DOCS]
         last = max(by_page, default=0)
-        for page in (mephisto_pages(arts, last) if kind == MEPHISTO_KIND else
+        for page in (mephisto_pages(arts, last, day, docs) if kind == MEPHISTO_KIND else
                      preview_pages(prod, day, last, docs, kind) if arts else ()):
             if page not in by_page or page in skip:
                 continue
             seen.append(page)
             if grid(gale.preview(prod, by_page[page])):
-                a = min(arts, key=lambda a: abs(int(a["startingPage"]) - page))
+                # Not the document the ordinary crossword's row has: a page is downloaded once a document.
+                main = str((docs.get(f"{prod}/{day}") or {}).get("doc")).upper() if kind else None
+                a = min(arts, key=lambda a: (abs(int(a["startingPage"]) - page), str(a["docId"]).upper() == main))
                 return {"doc": a["docId"], "title": "Mephisto" if kind == MEPHISTO_KIND else "Crossword",
                         "page": page, "records": [by_page[page]], "how": "page preview", **({"kind": kind} if kind else {})}, seen
     return None, seen

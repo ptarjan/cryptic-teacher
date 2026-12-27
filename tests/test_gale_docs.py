@@ -436,6 +436,11 @@ saved_barred, gd.preview_barred = gd.preview_barred, lambda jpeg: jpeg == "rec8%
 e = gd.lookup("STHA", sunday, pv, kind=gd.MEPHISTO_KIND, docs={})
 check("an unlisted Mephisto: the page whose preview shows a barred grid", (8, "Mephisto", "mephisto", ["rec20%2F", "rec9%2F", "rec8%2F"]),
       (e["page"], e["title"], e["kind"], pv.looked))
+shared = issue([("Crossword", 12, 1), ("Weather", 12, 1), ("Chess", 8, 1)])
+gd.preview_barred = lambda jpeg: jpeg == "rec12%2F"
+e = gd.lookup("STHA", D(1981, 7, 12), Previews({D(1981, 7, 12): shared}), kind=gd.MEPHISTO_KIND,
+              docs={"STHA/1981-07-12": {"doc": "IF0000001000", "page": 12}})
+check("in 1981 the ordinary crossword's own page, under another of its documents", (12, "IF0000001001"), (e["page"], e["doc"]))
 gd.preview_barred = saved_barred
 check("a scan's run-on Mephisto title, not an article on Mephistopheles", [0, 0, None],
       [gd.mephisto_article([t]) for t in ("Mephistor Crossword", "Mephistocrossword", "Mephistopheles")])
