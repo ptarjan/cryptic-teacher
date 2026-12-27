@@ -422,7 +422,7 @@ def judge(readers, entries, lid, planned, cols, pitch, replies, parse, more=None
             enum = ",".join("-".join(re.findall(r"\d+", part)) for part in re.split(r"[,.:;]", count)) if count else str(cells)
             a = _squeeze(text)
             if not re.match(r"[^A-Za-z0-9]*[A-Z0-9]", text) or re.search(r"[&*]", text) or len(ocr_clues.tokens(text)) < 1 \
-                    or ocr_clues.merged(text) or ocr_clues.fault(text, enum, cells) or ocr_clues.suspect(text) or no_such_light(text, entries) or blankless(text) \
+                    or ocr_clues.merged(text) or ocr_clues.fault(text, enum, cells) or ocr_clues.suspect(text) or no_such_light(text, entries) or blankless(text) or re.search(r"\(\s*\d[\d\s,.\-]*\)", text) \
                     or ocr_clues.unfit(text, enum, cells) or _relay_doubt(text, "") or SPACED.search(text) or broken(text):
                 why = "unfit: " + text
                 continue
