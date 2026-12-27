@@ -259,7 +259,7 @@ import { panelView, settleAsk } from "./panelview.js";
       ring.order.forEach((idx, pos) => {
         if (!ring.struck[idx] && (ring.pins || {})[pos] === undefined) free.push(pos);
       });
-      ring.order = dealRing(ring.letters, ring.forbidden, ring.order, free);
+      ring.order = dealRing(ring.order, free);
       renderHintPanel();
       playRingFlip(prevRects);
     };

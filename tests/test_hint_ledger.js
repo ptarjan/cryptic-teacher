@@ -496,7 +496,7 @@ const hintWord = (n) => n + (n === 1 ? " hint" : " hints");
       check(bare(b.gives) === bare(g.fodder) && bare(b.gives) !== bare(g.gives),
         "wheelFodder: the piece is the fodder (" + b.gives + "), not the shuffle (" + g.gives + ")");
       check(!L.pieceProved(part, k) && L.rungCosts(part, "blocks", false, k), "wheelFodder: with nothing on the wheel the piece is a hint");
-      L.rings[L.entryKey(part)] = { key: L.entryKey(part), letters: bare(g.fodder).split("").reverse(), forbidden: [], order: [], struck: {} };
+      L.rings[L.entryKey(part)] = { key: L.entryKey(part), letters: bare(g.fodder).split("").reverse(), order: [], struck: {} };
       check(L.ringProves(part, k) && !L.rungCosts(part, "blocks", false, k),
         "wheelFodder: the right fodder on the wheel proves the piece: it opens free");
       L.payPiece(part, k);
@@ -517,7 +517,7 @@ const hintWord = (n) => n + (n === 1 ? " hint" : " hints");
       check(feeds.length === 1 && bare(pieces[feeds[0]].gives) === "PURE" && L.pieceFree(sd, feeds[0]),
         "wheelFodder: SUPER-DUPER's anagram is made from the printed PURE, free already");
       const like = pieces.findIndex((b) => /likewise/i.test(b.clueFragment || ""));
-      L.rings[L.entryKey(sd)] = { key: L.entryKey(sd), letters: "PURE".split(""), forbidden: [], order: [], struck: {} };
+      L.rings[L.entryKey(sd)] = { key: L.entryKey(sd), letters: "PURE".split(""), order: [], struck: {} };
       check(like >= 0 && L.fodderRight(sd) && !L.ringProves(sd, like) && L.pieceSold(sd, like)
         && L.rungCosts(sd, "blocks", false, like),
         "wheelFodder: the 'likewise' UPER is no fodder: PURE on the wheel leaves it a hint");
