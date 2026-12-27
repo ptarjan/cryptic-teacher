@@ -950,9 +950,6 @@ SUNDAYS = {
 PRIZE = Other("indysunday", *SUNDAYS["INDA"][1:3], "Independent on Sunday Prize", "GaleIndependentSundayPrize{}UKEnglish")
 
 
-SUNDAY_SERIES = {o.series for o in (*SUNDAYS.values(), PRIZE)}
-
-
 def other_of(prod, day):
     """The Other `day` of Gale product `prod` belongs to: its Sunday paper
     (SUNDAYS) on a Sunday, else OTHERS[prod]."""
@@ -960,15 +957,16 @@ def other_of(prod, day):
 
 
 def printed(other, until):
-    """The dates `other` printed through `until`: archive_coverage's, or
-    its own printed days (Christmas Day never)."""
+    """The dates `other` printed through `until`: archive_coverage's, or its own printed days. No daily printed on Christmas
+    Day; a Sunday paper did (Sunday Times No 417 is 1932-12-25's: 416 and 418 are the Sundays either side), and where one
+    did not, its lookup says so."""
     if other.printed is None:
         yield from (datetime.date.fromisoformat(d) for d in archive_coverage.printed_dates(other.series, until))
         return
     weekdays, first = other.printed
     d = datetime.date.fromisoformat(first)
     while d <= until:
-        if d.weekday() in weekdays and ((d.month, d.day) != (12, 25) or other.series in SUNDAY_SERIES):
+        if d.weekday() in weekdays and ((d.month, d.day) != (12, 25) or weekdays == (6,)):
             yield d
         d += datetime.timedelta(days=1)
 
