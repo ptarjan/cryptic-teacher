@@ -54,6 +54,7 @@ import zlib
 import gitio
 import lean_tables
 import token_prices
+import transcripts
 import wake_room
 from turn_cost import (
     is_annotate_session,
@@ -545,107 +546,92 @@ def _advance(st, path, offset, kind):
     returns the new offset (a half-written last line is left for the next run)."""
     if st["rejected"]:
         return offset
+    tail = transcripts.Tail(off=offset)
     try:
-        fh = open(path, "rb")  # closed by `with fh` below
+        recs = tail.records(path)
     except OSError:
         return offset
-    pos = offset
-    with fh:
-        fh.seek(offset)
-        for raw in fh:
-            line = raw.decode("utf-8", errors="replace")
-            try:
-                rec = json.loads(line)
-            except ValueError:
-                if raw.endswith(b"\n"):
-                    pos += len(raw)
-                    continue
-                break           # a partial last line: wait for the rest
-            pos += len(raw)
-            if rec.get("timestamp"):
-                st["t1"] = rec["timestamp"]
-                st["t0"] = st["t0"] or st["t1"]
-                resumed = _is_resume(rec) or (st.get("done") and _is_new_order(rec))
-                st["done"] = False      # any dated record after the CLI's idle marker: work went on
-                # active time: gaps between consecutive records, minus the idle gap that ends
-                # at a resume (a stopped or finished run may sit hours before --resume)
-                now = parse_ts(rec["timestamp"])
-                prev = st.get("t_prev")
-                if prev is not None and not resumed and now > prev:
-                    gap = (now - prev).total_seconds()
-                    st["active_s"] += gap
-                    if st.get("t_check"):
-                        st["active_after_check_s"] += gap
-                if prev is None or now > prev or resumed:
-                    st["t_prev"] = now
-            if rec.get("type") == "cost-state":
-                # The CLI writes this undated record each time the run goes idle, and the run's
-                # last record when its process exits (759 of 759 transcripts older than 10 min).
-                st["done"] = True
-                continue
-            msg = rec.get("message") or {}
-            hooked = hook_report(rec)
-            if hooked:
-                # A check the run did not type: the first report counts as the run's first check,
-                # whichever of the report and the stop (both come back, or only one) is read first.
-                pid, tid, report = hooked
-                if tid not in st["check_ids"]:
-                    named = re.search(r"/_ann_(.+)\.json$", st["calls"].get(tid, ("", ""))[1])
-                    pid = pid or (named.group(1) if named else "")
-                    st["check_ids"].add(tid)
-                    st["check_outs"].append((f"annotate_check.py {pid}", _pack(report)))
+    for rec in recs:
+        if rec.get("timestamp"):
+            st["t1"] = rec["timestamp"]
+            st["t0"] = st["t0"] or st["t1"]
+            resumed = _is_resume(rec) or (st.get("done") and _is_new_order(rec))
+            st["done"] = False      # any dated record after the CLI's idle marker: work went on
+            # active time: gaps between consecutive records, minus the idle gap that ends
+            # at a resume (a stopped or finished run may sit hours before --resume)
+            now = parse_ts(rec["timestamp"])
+            prev = st.get("t_prev")
+            if prev is not None and not resumed and now > prev:
+                gap = (now - prev).total_seconds()
+                st["active_s"] += gap
+                if st.get("t_check"):
+                    st["active_after_check_s"] += gap
+            if prev is None or now > prev or resumed:
+                st["t_prev"] = now
+        if rec.get("type") == "cost-state":
+            # The CLI writes this undated record each time the run goes idle, and the run's
+            # last record when its process exits (759 of 759 transcripts older than 10 min).
+            st["done"] = True
+            continue
+        msg = rec.get("message") or {}
+        hooked = hook_report(rec)
+        if hooked:
+            # A check the run did not type: the first report counts as the run's first check,
+            # whichever of the report and the stop (both come back, or only one) is read first.
+            pid, tid, report = hooked
+            if tid not in st["check_ids"]:
+                named = re.search(r"/_ann_(.+)\.json$", st["calls"].get(tid, ("", ""))[1])
+                pid = pid or (named.group(1) if named else "")
+                st["check_ids"].add(tid)
+                st["check_outs"].append((f"annotate_check.py {pid}", _pack(report)))
+                if st.get("t_check") is None and rec.get("timestamp"):
+                    st["t_check"] = rec["timestamp"]
+            continue
+        if rec.get("type") == "user":
+            content = msg.get("content")
+            if st["first_user"] is None:
+                st["first_user"] = fu_text = text_of(content) if isinstance(content, (str, list)) else ""
+                if session_kind(st["first_user"]) != kind:
+                    _reject(st)
+                    break
+                _derive(st)
+                _note_job(st, fu_text)
+            for b in transcripts.blocks(rec, "tool_result"):
+                text = text_of(b.get("content"))
+                _note_job(st, text)
+                if b.get("tool_use_id") in st["check_ids"]:
+                    st["check_outs"].append((st["calls"][b["tool_use_id"]][1], _pack(text)))
+                    # 11-21: when the first check report came back: wall time after it is the
+                    # cost of whatever it found (states cached before this lack the key)
                     if st.get("t_check") is None and rec.get("timestamp"):
                         st["t_check"] = rec["timestamp"]
-                continue
-            if rec.get("type") == "user":
-                content = msg.get("content")
-                if st["first_user"] is None:
-                    st["first_user"] = fu_text = text_of(content) if isinstance(content, (str, list)) else ""
-                    if session_kind(st["first_user"]) != kind:
-                        _reject(st)
-                        break
-                    _derive(st)
-                    _note_job(st, fu_text)
-                for b in content if isinstance(content, list) else []:
-                    if not isinstance(b, dict) or b.get("type") != "tool_result":
-                        continue
-                    text = text_of(b.get("content"))
-                    _note_job(st, text)
-                    if b.get("tool_use_id") in st["check_ids"]:
-                        st["check_outs"].append((st["calls"][b["tool_use_id"]][1], _pack(text)))
-                        # 11-21: when the first check report came back: wall time after it is the
-                        # cost of whatever it found (states cached before this lack the key)
-                        if st.get("t_check") is None and rec.get("timestamp"):
-                            st["t_check"] = rec["timestamp"]
-                    if b.get("is_error"):
-                        tool, cmd = st["calls"].get(b.get("tool_use_id"), ("?", ""))
-                        ek = tool_error_kind(tool, cmd, text)
-                        if ek:
-                            st["tool_errors"][ek] += 1
-            elif rec.get("type") == "assistant":
-                if not str(msg.get("model") or "<").startswith("<"):   # "<synthetic>": the CLI's own error line
-                    st["model"] = msg["model"]
-                mid = msg.get("id") or rec.get("uuid")
-                if mid not in st["turns"]:
-                    st["turns"][mid] = (_slim_usage(msg.get("usage") or {}), bool(st["check_ids"]))
-                    st["max_tokens"] += msg.get("stop_reason") == "max_tokens"
-                for b in msg.get("content") or []:
-                    if not isinstance(b, dict) or b.get("type") != "tool_use":
-                        continue
-                    inp = b.get("input") or {}
-                    cmd = inp.get("command") or inp.get("file_path") or ""
-                    st["calls"][b.get("id")] = (b.get("name"), cmd)
-                    if b.get("name") == "Write" and WRITE_ANN.search(cmd):
-                        st["writes"][cmd] = len(ENTRY_KEY.findall(str(inp.get("content") or "")))
-                    blob = json.dumps(inp)
-                    if "/memory/" in blob or "MEMORY.md" in blob:
-                        st["memory"] = True
-                    if "validate_annotations.py" in cmd and "--explain" not in cmd and (
-                            b.get("name") == "Read" or re.search(r"\b(grep|sed|cat|head|tail|awk)\b", cmd)):
-                        st["validator_reads"] += 1
-                    if b.get("name") == "Bash" and is_check(cmd):
-                        st["check_ids"].add(b.get("id"))
-    return pos
+                if b.get("is_error"):
+                    tool, cmd = st["calls"].get(b.get("tool_use_id"), ("?", ""))
+                    ek = tool_error_kind(tool, cmd, text)
+                    if ek:
+                        st["tool_errors"][ek] += 1
+        elif rec.get("type") == "assistant":
+            if not str(msg.get("model") or "<").startswith("<"):   # "<synthetic>": the CLI's own error line
+                st["model"] = msg["model"]
+            mid = transcripts.turn_id(rec)
+            if mid not in st["turns"]:
+                st["turns"][mid] = (_slim_usage(msg.get("usage") or {}), bool(st["check_ids"]))
+                st["max_tokens"] += msg.get("stop_reason") == "max_tokens"
+            for b in transcripts.blocks(rec, "tool_use"):
+                inp = b.get("input") or {}
+                cmd = inp.get("command") or inp.get("file_path") or ""
+                st["calls"][b.get("id")] = (b.get("name"), cmd)
+                if b.get("name") == "Write" and WRITE_ANN.search(cmd):
+                    st["writes"][cmd] = len(ENTRY_KEY.findall(str(inp.get("content") or "")))
+                blob = json.dumps(inp)
+                if "/memory/" in blob or "MEMORY.md" in blob:
+                    st["memory"] = True
+                if "validate_annotations.py" in cmd and "--explain" not in cmd and (
+                        b.get("name") == "Read" or re.search(r"\b(grep|sed|cat|head|tail|awk)\b", cmd)):
+                    st["validator_reads"] += 1
+                if b.get("name") == "Bash" and is_check(cmd):
+                    st["check_ids"].add(b.get("id"))
+    return tail.off
 
 
 def _finish(st, templates, retired=()):
@@ -935,7 +921,7 @@ def _cached_session(path, templates, retired, kind):
         return None
     key = (str(path), kind)
     ent = _entry(key)
-    if ent and (ent["ino"] != st.st_ino or st.st_size < ent["size"]):
+    if ent and transcripts.Tail(ent["ino"], ent["size"]).moved(st):
         ent = None
     if ent is None:
         ent = {"ino": st.st_ino, "size": 0, "offset": 0, "mtime": st.st_mtime_ns, "state": _new_state()}
@@ -971,12 +957,7 @@ def sessions(since, templates, retired=(), kind="annotate", by="start"):
     # mtime is the LAST write: a run that started before `since` may still be writing; one that
     # ended at or after it was written at or after it
     floor = since.timestamp() - (86400 if by == "start" else 60)
-    for path in CLAUDE_DIR.glob("projects/*cryptic*/*.jsonl"):
-        try:
-            if path.stat().st_mtime < floor:
-                continue
-        except OSError:
-            continue
+    for path in transcripts.files(CLAUDE_DIR / "projects", floor, "*cryptic*"):
         s = _cached_session(path, templates, retired, kind)
         if s and s[by] >= since:
             yield s
@@ -1522,25 +1503,16 @@ def read_jsonl_incremental(path):
             head = fh.read(256)
     except OSError:
         return []
-    if (not ent or ent["ino"] != st.st_ino or st.st_size < ent["offset"]
+    if (not ent or transcripts.Tail(ent["ino"], ent["offset"]).moved(st)
             or not head.startswith(ent["head"][:min(256, ent["offset"])])):
         ent = {"ino": st.st_ino, "offset": 0, "rows": [], "head": b""}
-    extra = []                      # an unterminated last line: shown, but not remembered
     if st.st_size > ent["offset"]:
-        with open(path, "rb") as fh:
-            fh.seek(ent["offset"])
-            for raw in fh:
-                try:
-                    row = json.loads(raw.decode("utf-8", errors="replace"))
-                except ValueError:
-                    row = None
-                if not raw.endswith(b"\n"):
-                    if row is not None:
-                        extra.append(row)
-                    break
-                ent["offset"] += len(raw)
-                if row is not None:
-                    ent["rows"].append(row)
+        tail = transcripts.Tail(off=ent["offset"])
+        try:
+            ent["rows"] += tail.records(path)
+        except OSError:
+            return []
+        ent["offset"] = tail.off
         ent["head"] = head
         books[key] = ent
         try:
@@ -1550,7 +1522,7 @@ def read_jsonl_incremental(path):
             tmp.replace(cache_file)
         except OSError:
             pass
-    return copy.deepcopy(ent["rows"]) + extra
+    return copy.deepcopy(ent["rows"])
 
 
 if __name__ == "__main__":

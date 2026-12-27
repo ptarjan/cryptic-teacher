@@ -110,6 +110,7 @@ import mem_pressure
 import provenance
 import series
 import token_prices
+import transcripts
 import wake_room
 import weekly_usage
 
@@ -856,30 +857,18 @@ def same_tree(cwd, burn_cwd):
     return cwd == burn_cwd or (len(a) == 2 and a == b)
 
 
-# Directories under a project that hold no transcripts: a session's tool outputs, thousands of
-# files each. `glob("**/*.jsonl")` walked them all every call (~110 MB of directory reads a
-# minute, the page cache dropped under it); skipping them finds the same .jsonl files.
-NO_TRANSCRIPTS = frozenset({"tool-results", "memory", "node_modules", ".git"})
+def _spends(raw):
+    """Whether a transcript line (bytes) is one to count. One that str.splitlines cuts (a U+2028 in it) never was
+    (_tail), and is not here either: the planner's output does not move."""
+    return b'"usage"' in raw and len(raw.decode(errors="replace").splitlines()) == 1
 
 
-def transcript_files(projects):
-    """Every .jsonl under projects, the tree walked without the NO_TRANSCRIPTS directories."""
-    stack = [str(projects)]
-    while stack:
-        try:
-            with os.scandir(stack.pop()) as it:
-                entries = list(it)
-        except OSError:
-            continue
-        for e in entries:
-            try:
-                if e.is_dir(follow_symlinks=False):
-                    if e.name not in NO_TRANSCRIPTS:
-                        stack.append(e.path)
-                elif e.name.endswith(".jsonl"):
-                    yield Path(e.path)
-            except OSError:
-                continue
+def _since(path, start):
+    """The records with a usage of a transcript from about `start` on (_tail)."""
+    for line in _tail(path, start):
+        if '"usage"' in line:
+            with contextlib.suppress(ValueError):
+                yield json.loads(line)
 
 
 def transcript_spend(projects, burn_cwd, start, end):
@@ -913,55 +902,39 @@ def transcript_marks(projects, burn_cwd, start, end):
     cache["prices"] = token_prices.STAMP
     files = cache.setdefault("files", {})
     seen, dirty = set(), False
-    for path in transcript_files(projects):
+    for path in transcripts.files(projects):
         try:
             st = path.stat()
             if st.st_mtime < start:
                 continue
             key = str(path)
             ent = files.get(key)
-            # A replaced file (tools/transcript_prune.py cuts images out) is another inode:
-            # the offset read so far means nothing in it.
-            if ent and ent.get("ino") == st.st_ino and ent["off"] <= st.st_size:
-                if ent["off"] == st.st_size:
-                    lines, off = [], ent["off"]
-                else:
-                    with open(path, "rb") as fh:
-                        fh.seek(ent["off"])
-                        data = fh.read(st.st_size - ent["off"])
-                    cut = data.rfind(b"\n") + 1
-                    lines, off = data[:cut].decode(errors="replace").splitlines(), ent["off"] + cut
-                recs = ent["recs"]
+            tail = transcripts.Tail(ent.get("ino"), ent["off"]) if ent else transcripts.Tail()
+            if ent and not tail.moved(st):
+                fresh, recs = tail.records(path, _spends), ent["recs"]
             else:
-                lines = _tail(path, start)
-                off = st.st_size
-                recs = []
+                fresh, recs = _since(path, start), []
+                tail.off = st.st_size
         except OSError:
             continue
         seen.add(key)
         new = []
         try:
-            for line in lines:
-                if '"usage"' not in line:
-                    continue
-                try:
-                    rec = json.loads(line)
-                except ValueError:
-                    continue
+            for rec in fresh:
                 msg = rec.get("message")
                 when = _epoch(rec.get("timestamp") or "")
                 if (not isinstance(msg, dict) or not isinstance(msg.get("usage"), dict)
                         or when is None):
                     continue
-                new.append([when, same_tree(rec.get("cwd"), burn_cwd), msg.get("id") or rec.get("uuid"),
+                new.append([when, same_tree(rec.get("cwd"), burn_cwd), transcripts.turn_id(rec),
                             token_prices.weight(msg.get("model"), msg["usage"]), rec.get("sessionId"),
                             bool(rec.get("isSidechain"))])
         except OSError:  # the transcript went away mid-read
             continue
-        if new or not ent or off != ent.get("off") or ent.get("ino") != st.st_ino:
+        if new or not ent or tail.off != ent.get("off") or ent.get("ino") != st.st_ino:
             dirty = True
         recs = [r for r in recs + new if r[0] >= start - 3600]
-        files[key] = {"off": off, "ino": st.st_ino, "recs": recs}
+        files[key] = {"off": tail.off, "ino": st.st_ino, "recs": recs}
         for when, burn, mid, weight, sid, side in recs:
             if not start <= when <= end:
                 continue
