@@ -78,6 +78,7 @@ gale_listener.read_unit runs this after reading each new page, so a
 grid that turns exact files on the next read.
 """
 import argparse
+import collections
 import copy
 import hashlib
 import itertools
