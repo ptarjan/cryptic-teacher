@@ -383,12 +383,13 @@ def reprinted_ids(series):
 
 
 def _renamed(root):
-    """(renamed_ids.json's rows, the ids live to them). A clue list held at a renamed id is not live: it is a copy of
+    """(renamed_ids.json's rows, the ids live to them). A clue list or book held at a renamed id is not live: it is a copy of
     the puzzle its row names (clues_only.fold_copies)."""
     import renamed_ids
     path = root / "tools" / "data" / "renamed_ids.json"
     rows = renamed_ids.read(path) if path.exists() else {}
-    return rows, ({p.stem for p in (root / "puzzles").glob("*/*/*.json")}
+    grids = renamed_ids.without_copies(list((root / "puzzles").glob("*/*/*.json")), rows)
+    return rows, ({p.stem for p in grids}
                   | {p.stem for p in (root / "clues_only").glob("*/*.json")} - rows.keys())
 
 
