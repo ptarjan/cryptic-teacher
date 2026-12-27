@@ -353,7 +353,7 @@ from fa_titles import (  # moved there; every name stays this module's too
     mend_misreads, named_day_headings, nation_hyphen_numbers, nation_list_text, nation_list_windows, number_word,
     other_headed, other_series_titles, paired_titles, prize_headings, quick_captions, quick_rows, row_joined_lines,
     run_on_solutions, small_titles, solution_heading_words, solution_like, solution_over_number, solution_to_puzzle,
-    solution_word, spelt_agrees, spelt_ordinal, split_words, sunday_across_labels, sunday_heading_blocks, sunday_label_next,
+    solution_word, spelt_agrees, spelt_ordinal, split_words, sunday_across_labels, sunday_heading_blocks, sunday_heading_box, sunday_label_next,
     sunday_headings_loose, sunday_loose_rows, sunday_near_titled, sunday_no_labels, sunday_winners_mended,
     tele_loose_heading, tele_numbered_found, tele_numbered_heads, tele_pair_heads, tele_prize_line_date,
     tele_prize_line_numbers, tele_prize_whole_headings, tele_run_on_solutions, telegraph_loose_heading, title_bands,
@@ -6266,9 +6266,8 @@ def sunday_far_title_of(rel, scan):
     return got[0] if got else None
 
 
-def sunday_label(d, leaf, day, title, held):
-    """fa_titles.sunday_label_next over the cached whole-page reads (never made here) of leaf `leaf` of Sunday Times
-    edition directory `d`: (the number its ACROSS label gives, one over `title`, the label's box), or None."""
+def sunday_page_reads(d, leaf):
+    """{reader[.tail]: words} of the cached whole-page reads (never made here) of leaf `leaf` of edition directory `d`."""
     reads = {}
     for which, tail in itertools.product(PAGE_READERS, ("", ".gf")):
         try:
@@ -6276,13 +6275,20 @@ def sunday_label(d, leaf, day, title, held):
             reads[which + tail] = [tuple(w) for w in words if len(w) == 5]
         except (OSError, ValueError, KeyError, TypeError):
             continue
-    return sunday_label_next(reads, title, sunday_implied(day, held), filed=held.get(title) == day)
+    return reads
+
+
+def sunday_label(d, leaf, day, title, held):
+    """fa_titles.sunday_label_next over the cached whole-page reads of leaf `leaf` of Sunday Times edition directory
+    `d`: (the number its ACROSS label gives, one over `title`, the label's box), or None."""
+    return sunday_label_next(sunday_page_reads(d, leaf), title, sunday_implied(day, held), filed=held.get(title) == day)
 
 
 def sunday_label_titled(d, found):
     """Scan `found` of Gale Sunday Times edition directory `d` with its one title taken from the page's ACROSS label
-    (sunday_label), and its box there, where the label is one over it: 1978-01-15 titled 2756 (the solution heading)
-    over "ACROSS No. 2757" would have filed as 2756. Outside scan(), whose key a change here would move."""
+    (sunday_label) where the label is one over it: 1978-01-15 titled 2756 (the solution heading) over "ACROSS No. 2757"
+    would have filed as 2756. The box stays the solution heading's, which these pages read from (the grid stands over
+    it), cut to that heading's own words (sunday_heading_box). Outside scan(), whose key a change here would move."""
     titles = [p for p in found.get("puzzles") or () if "fromSolutions" not in p]
     if found.get("failed") or len(titles) != 1 or paper_of(d) is not GALE_SUNDAY_TIMES:
         return found
@@ -6294,6 +6300,8 @@ def sunday_label_titled(d, found):
     if got is None:
         return found
     n, box = got
+    if titles[0].get("box"):
+        box = sunday_heading_box(sunday_page_reads(d, titles[0]["leaf"]), titles[0]["number"], titles[0]["box"])
     title = {"number": n, "leaf": titles[0]["leaf"], "box": box, "titleReadBy": [SUNDAY_LABEL_TITLE]}
     return {**found, "puzzles": [title if p is titles[0] else p for p in found["puzzles"]],
             "solutions": [s for s in found.get("solutions") or () if s["number"] != n]}

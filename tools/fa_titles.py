@@ -478,6 +478,30 @@ def sunday_label_next(reads, title, run, filed=False):
     return got if got and got[0] == title + 1 else None
 
 
+def sunday_heading_box(reads, number, box):
+    """`box`, a Gale Sunday Times page's title box, cut to the words of its own "CROSSWORD No. `number`" line where it
+    ran on into the next column ("CROSSWORD No. 2755 Crossword No. 2754: A.E...", 1978-01-08: 870 px for 285): the
+    grid over that solution heading is then sought across the heading's width, not the grid and the clue column at once,
+    which is no grid (every reading "no ACROSS and DOWN lists under the grid"). Only a box of one line over 1.5 times
+    the words' width; else `box`. `reads` as sunday_label_number's."""
+    x0, y0, x1, y1 = box
+    best = None
+    for words in reads.values():
+        row = sorted((w for w in words if w[0] >= x0 - 30 and y0 - (y1 - y0) / 2 <= (w[1] + w[3]) / 2 <= y1 + (y1 - y0) / 2),
+                     key=lambda w: w[0])
+        for i, w in enumerate(row):
+            if str(number) in re.sub(r"(?<=\d)[,. ](?=\d)", "", str(w[4])):
+                head = [v for v in row[:i + 1] if w[1] <= (v[1] + v[3]) / 2 <= w[3]]  # its own line: not "Across:" under it
+                if head[0][0] - x0 <= 60 and re.search(r"w[o0]rd", " ".join(str(v[4]) for v in head), re.IGNORECASE):
+                    cut = (min(v[0] for v in head), min(v[1] for v in head),
+                           max(v[2] for v in head), max(v[3] for v in head))
+                    best = cut if best is None or cut[2] < best[2] else best
+                break
+    if best is None or x1 - x0 <= 1.5 * (best[2] - best[0]) or y1 - y0 > 1.8 * (best[3] - best[1]):
+        return box
+    return best
+
+
 def sunday_no_labels(words, want, slack):
     """[(number, box)] of the places in `words` (a Gale Sunday Times page's cached reads) where a number within `slack` of
     `want` follows a word "No"/"No."/"ACROSS"/"Crossword"/"WORD" in a block of near lines (sunday_heading_blocks, so a number a

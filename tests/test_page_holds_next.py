@@ -17,6 +17,7 @@ fa.held_dates = lambda series: DATES
 fa.held_scans = lambda series: PAGES
 fa.held_gale_docs = lambda series: {}
 fa.page_url = lambda d, found, leaf: f"page/{found['date']}"
+fa.sunday_label = lambda *a: None  # SUNDAY_LABEL_NEXT reads the real page cache (test_sunday_label covers it)
 
 
 def number(day, title, solutions=()):

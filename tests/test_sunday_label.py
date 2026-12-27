@@ -72,6 +72,18 @@ def written(*args):
 check("file_puzzle refuses such a copy before any write", not scan_queue.file_puzzle(
     written, "test", None, {"id": "sundaytimes-2784", **copy_0813}, verdict) and "solution column" in verdict.get("refusedWrite", ""))
 
+HEADINGS = {"ch": [(2142, 5308, 2427, 5362, "CROSSWORD No.2755"), (2459, 5311, 2825, 5365, "Crossword No. 2754:A.E."),
+                   (2842, 5320, 3012, 5362, "DOWN"),
+                   (2114, 5359, 2224, 5398, "Across:")]}
+got = fa_titles.sunday_heading_box(HEADINGS, 2755, (2142, 5308, 3012, 5365))
+check(f"a heading box run on into the next column is cut to its own words: {got}", got == (2142, 5308, 2427, 5362))
+got = fa_titles.sunday_heading_box(HEADINGS, 2755, (2142, 5308, 2427, 5362))
+check(f"a tight heading box stands: {got}", got == (2142, 5308, 2427, 5362))
+got = fa_titles.sunday_heading_box(HEADINGS, 2790, (2142, 5308, 3012, 5365))
+check(f"a box whose number no read holds stands: {got}", got == (2142, 5308, 3012, 5365))
+got = fa_titles.sunday_heading_box(HEADINGS, 2755, (2142, 5200, 3012, 5365))
+check(f"a title of two lines stands: {got}", got == (2142, 5200, 3012, 5365))
+
 if fails:
     print("test_sunday_label: failed")
     sys.exit(1)
