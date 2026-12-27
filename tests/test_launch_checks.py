@@ -14,10 +14,13 @@ from pathlib import Path
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import _path  # puts tools/ on sys.path
+import annotate_check
 import clue_answer_fit
 import clues_only
+import clue_bag
 import grid_halfturn
 import launch_checks
+import prereset_plan
 import puzzle_paths
 import quick_set_held
 import unit_queue
@@ -66,5 +69,28 @@ with tempfile.TemporaryDirectory() as tmp:
           sorted((pid, kind) for pid, kind, _ in rows if kind != "path"),
           [("nation-1", "gridcut"), ("nation-1", "misfiled"), ("nation-1", "quickset")])
     check("those checks were never run on the clues-only record", asked.count("gridcut"), 1)
+
+    # The burn's window: every question off one read of the rows, and one that cannot be answered fails the window
+    # (the shell then asks the single-id tools, the cold hold failing closed), never leaves an answer out.
+    reads = []
+    prereset_plan.fresh_rows_of = lambda ids: reads.append(ids) or {"nation-1": {"id": "nation-1"}}
+    prereset_plan.cold_rows = lambda ids, rows=None: list(rows.values())
+    prereset_plan.cold_held_many = lambda ids, rows: ["nation-2"]
+    clue_bag.tail_ids = lambda ids, rows: [i for i in ids if i in rows]
+    annotate_check.nothing_due_id = lambda pid: int(pid == "nation-3")
+    said = [(pid, kind) for pid, kind, _ in launch_checks.burn_lines(["nation-1", "nation-2", "nation-3"])]
+    check("the hold, the tails and what is done, before the checks", said[:3],
+          [("nation-1", "tail"), ("nation-2", "cold"), ("nation-3", "done")])
+    check("the checks follow", sorted(said[3:]), sorted((pid, kind) for pid, kind, _ in rows))
+    check("the rows are read once", len(reads), 1)
+
+    def broken(ids, rows):
+        raise OSError("no index")
+    prereset_plan.cold_held_many = broken
+    try:
+        failed = list(launch_checks.burn_lines(["nation-1"]))
+    except OSError:
+        failed = "raised"
+    check("a hold that cannot be asked fails the whole window", failed, "raised")
 
 sys.exit(1 if fails else 0)

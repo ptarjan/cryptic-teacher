@@ -24,6 +24,7 @@ from pathlib import Path
 
 import _path  # puts tools/ on sys.path
 import clue_index
+import integrity_audit
 import puzzle_paths
 from clue_index import ClueIndex, StoredClueIndex
 
@@ -81,6 +82,17 @@ copy_path.write_text(json.dumps(copy))
 old, _ = same("untracked copy", ["times-1"])
 if not any("times-1" in pair for pair in old.pairs()):
     fails.append("the fixture copy is no near-duplicate: the test proves nothing")
+
+# Without the look for edited files (edits=False) git is not asked to stat the corpus, and the new file is found.
+asked, real_records = [], integrity_audit._git_records
+integrity_audit._git_records = lambda *a: asked.append(a) or real_records(*a)
+few = StoredClueIndex.open(store, edits=False)
+integrity_audit._git_records = real_records
+if [a for a in asked if "-m" in a] or not asked:
+    fails.append(f"edits=False asked git {asked}")
+keys = clue_index.clue_keys(copy)
+if few.matches("times-0", keys) != old.matches("times-0", keys) or "times-1" not in [m[0] for m in few.matches("times-0", keys)]:
+    fails.append(f"edits=False: {few.matches('times-0', keys)} != {old.matches('times-0', keys)}")
 
 edited = json.loads(real[0].read_text())
 for e in edited["entries"][:12]:

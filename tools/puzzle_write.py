@@ -637,17 +637,18 @@ _CLUE_INDEX = None
 _CLUE_INDEX_DIR = None
 
 
-def clue_index():
+def clue_index(edits=True):
     """The clue index of puzzle_paths.PUZZLE_DIR, made once per process and
     again whenever PUZZLE_DIR names another tree. The checkout's own corpus is
     read off the shared store (StoredClueIndex: a lookup per write, no parse
     of the corpus); a scratch corpus a test points it at is built in memory,
-    so the test is checked against that corpus alone."""
+    so the test is checked against that corpus alone. Not `edits`: a tracked file
+    edited and not staged may be read as git's index has it (puzzle_integrity.listing)."""
     global _CLUE_INDEX, _CLUE_INDEX_DIR
-    if _CLUE_INDEX is None or _CLUE_INDEX_DIR != puzzle_paths.PUZZLE_DIR:
+    if _CLUE_INDEX is None or _CLUE_INDEX_DIR not in ((puzzle_paths.PUZZLE_DIR, True), (puzzle_paths.PUZZLE_DIR, edits)):
         stored = puzzle_paths.PUZZLE_DIR == puzzle_paths.ROOT / "puzzles"
-        _CLUE_INDEX = StoredClueIndex.open() if stored else ClueIndex.build()
-        _CLUE_INDEX_DIR = puzzle_paths.PUZZLE_DIR
+        _CLUE_INDEX = StoredClueIndex.open(edits=edits) if stored else ClueIndex.build()
+        _CLUE_INDEX_DIR = (puzzle_paths.PUZZLE_DIR, edits)
     return _CLUE_INDEX
 
 

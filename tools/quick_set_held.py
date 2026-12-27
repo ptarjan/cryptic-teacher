@@ -40,17 +40,20 @@ def held(puzzle):
         import book_queue
         quick = book.get("numberInBook") in book_queue.quick_positions(book.get("identifier"))
         return HELD_BOOK if quick else None
-    import file_archive_org_puzzles as fa
-    if (puzzle.get("source") or {}).get("acquiredBy") != fa.TOOL:
+    # The reader's own parts, not file_archive_org_puzzles: that loads the whole of it, half a launch window's time.
+    import edition_commit
+    import fa_papers as fa
+    if (puzzle.get("source") or {}).get("acquiredBy") != edition_commit.TOOL:
         return None
-    # Every paper the write-time guard covers (fa.CONCISE_GUARDED): independent-1362, filed before the guard,
+    # Every paper the write-time guard covers (fa_page.CONCISE_GUARDED): independent-1362, filed before the guard,
     # was solved as a cryptic because only the two Telegraphs were asked here.
     papers = {p.series: p for p in (fa.GALE_TELEGRAPH, fa.GALE_SUNDAY_TELEGRAPH, fa.GALE_INDEPENDENT,
                                     fa.GALE_INDY_SUNDAY)}
     paper =papers.get(str(puzzle.get("id", "")).rsplit("-", 1)[0])
-    if paper is None or not fa.concise_gale(paper, parsed_of(puzzle)):
+    if paper is None:
         return None
-    return HELD
+    import fa_page
+    return HELD if fa_page.concise_gale(paper, parsed_of(puzzle)) else None
 
 
 def main(argv):

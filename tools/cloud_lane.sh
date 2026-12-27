@@ -281,7 +281,7 @@ cloud_published() {
   fi
   mapfile -t ids <"$CLOUD_DIR/.published"
   worker_settle_clean "${ids[@]}"
-  for id in "${ids[@]}"; do pool_cold_forget "$id"; done
+  for id in "${ids[@]}"; do pool_forget "$id"; done
   rm -f "$CLOUD_DIR/.published"
   echo "  [${ids[*]}] checked and published in the cloud"
 }

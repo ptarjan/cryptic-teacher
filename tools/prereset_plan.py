@@ -659,7 +659,8 @@ def held_copies(records, index, path=None):
 
 def clues_only_rows_of(ids):
     """clues_only_rows() of `ids`, none of which puzzles/ holds: each one's own record is read, and the clue index is
-    opened only when one of them is a clues-only puzzle."""
+    opened only when one of them is a clues-only puzzle, and without git's look for edited files (clue_index): a filed
+    puzzle's clues are edited and committed in one go."""
     import clues_only
     out = []
     for pid in ids:
@@ -667,7 +668,7 @@ def clues_only_rows_of(ids):
         row = record and _held_row(record)
         if row:
             from puzzle_write import clue_index
-            if not clues_only.copy_of(record, clue_index()):
+            if not clues_only.copy_of(record, clue_index(edits=False)):
                 out.append(row)
     return out
 
@@ -1350,11 +1351,11 @@ def cold_held_id(pid):
         return True
 
 
-def cold_rows(given):
+def cold_rows(given, rows=None):
     """The rows the hold judges `given` by: the index's and those of files written since (fresh_rows_of), and a
     promotable clues-only record's (clues_only_rows). For those ids alone: a pass over all 110,000 for a few hundred
-    queued ones took minutes and 550 MB, in the cloud's pick, the re-plan and the launch gate at once (12-24)."""
-    rows = fresh_rows_of(given)
+    queued ones took minutes and 550 MB, in the cloud's pick, the re-plan and the launch gate at once (12-24). `rows`: fresh_rows_of(given), when read."""
+    rows = fresh_rows_of(given) if rows is None else rows
     held = clues_only_rows_of([i for i in dict.fromkeys(given) if i not in rows])
     return list(rows.values()) + held
 

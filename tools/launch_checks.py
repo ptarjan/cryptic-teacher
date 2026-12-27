@@ -17,10 +17,14 @@ and one line "ID<TAB>KIND<TAB>WHY" for every check that refuses it, KIND one of:
   misfiled     its clues belong to another puzzle than its answers (clue_answer_fit.misfiled)
   gridcut      a scan-read grid that is not half-turn symmetric (grid_halfturn.held)
   quickset     a Gale Telegraph page's Quick clue list filed as the cryptic's (quick_set_held.held)
+and, WHY empty, for what else the launch asks of it off the same rows:
+  cold         no cold solve of it is started now (prereset_plan.cold_held_many)
+  tail         a few clues of it are due, so it may share a session (clue_bag.tail_ids)
+  done         it is hinted and nothing is due on it (annotate_check.nothing_due_id)
 WHY is what the single-id tools print (tools/clues_only.py implausible, clue_answer_fit.py check,
 grid_halfturn.py check, quick_set_held.py check), so the burn's log and the ledgers' reasons stay as they were.
-A check that fails to run refuses nothing, as the single-id call that exits non-zero with no output did.
-Exit status 0; the caller falls back to the single-id tools when this does not run at all.
+A check of the first list that fails to run refuses nothing, as the single-id call that exits non-zero with no output
+did. Exit status 0; the caller falls back to the single-id tools when this does not run to its end.
 """
 import json
 import sys
@@ -35,11 +39,32 @@ def lines_for(pids):
         yield from _lines_for(pids)
 
 
+def burn_lines(pids):
+    """All that main() prints. In one process: each question in one of its own loaded the same rows and modules again,
+    minutes each on a busy machine, and a launch needs every answer."""
+    import annotate_check
+    import clue_bag
+    import prereset_plan
+    import puzzle_paths
+    import shape_queue
+    with shape_queue.steady(), puzzle_paths.listed_once():
+        rows = prereset_plan.fresh_rows_of(pids)
+        for pid in clue_bag.tail_ids(pids, rows):
+            yield pid, "tail", ""
+        for pid in prereset_plan.cold_held_many(pids, prereset_plan.cold_rows(pids, rows)):
+            yield pid, "cold", ""
+        for pid in pids:
+            if annotate_check.nothing_due_id(pid):
+                yield pid, "done", ""
+        yield from _lines_for(pids)
+
+
 def _lines_for(pids):
     import clue_answer_fit
     import clues_only
     import grid_halfturn
     import puzzle_paths
+    import puzzle_write
     import solutions_wanted
     import quick_set_held
     import unit_queue
@@ -61,7 +86,7 @@ def _lines_for(pids):
             pass
         try:
             record = clues_only.read(pid)
-            why = clues_only.not_solvable_why(record) if record else None
+            why = clues_only.not_solvable_why(record, puzzle_write.clue_index(edits=False)) if record else None
             if why:
                 yield pid, "implausible", f"{pid}: {why}"
         except Exception:
@@ -87,7 +112,7 @@ def _lines_for(pids):
 
 def main():
     pids = list(dict.fromkeys(sys.stdin.read().split()))
-    for pid, kind, why in lines_for(pids):
+    for pid, kind, why in list(burn_lines(pids)):
         print(f"{pid}\t{kind}\t{' '.join(str(why).split())}")
     return 0
 

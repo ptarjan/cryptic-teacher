@@ -362,12 +362,12 @@ def field_spread_target(leader, queue, slots, target=BAG_TARGET, least=MIN_TARGE
     return max(least, min(target, -(-total // slots)))
 
 
-def tail_ids(ids):
+def tail_ids(ids, rows=None):
     """The ids among `ids` that are tails by the index alone (row_is_tail): one corpus load for
     the lot. The burn's launcher asks this per window of its queue, so a leader that is no tail
     (bag_of would return just [leader]) costs no clue_bag start of its own."""
     import prereset_plan
-    rows = prereset_plan.fresh_rows_of(ids)
+    rows = prereset_plan.fresh_rows_of(ids) if rows is None else rows
     return [pid for pid in ids if row_is_tail(rows.get(pid))
             or (row_outdated(rows.get(pid)) and file_due(pid) is not None)]
 

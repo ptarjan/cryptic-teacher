@@ -86,7 +86,7 @@ queue=(done "$P-1" "$P-2" "$P-3" "$P-4")
 burn_model() { echo opus; }
 pool_mark() { :; }
 discard_puzzle() { echo "discard $1" >>"$d/calls"; }
-pool_cold_forget() { :; }
+pool_forget() { :; }
 pool_apply_fill() { echo "applied $1 by $(cat "$RUNS/$1.by") $(cat "$RUNS/$1.fill") $(cat "tools/_ann_$1.json")" >>"$d/calls"; return "$(cat "$d/apply-rc")"; }
 pool_ask_looks() { echo "$1" >>"$d/looked"; }   # the second look's calls, made before the run ends
 echo 0 >"$d/apply-rc"

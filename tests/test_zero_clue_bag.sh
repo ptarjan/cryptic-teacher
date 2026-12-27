@@ -14,11 +14,11 @@ POOL_WAITING=()
 queue=(lead)
 pool_live() { echo 0; }
 declare -A SHAPE_RULE_OF=()
-eval "$(sed -n '/^pool_what() {/,/^}/p;/^bag_rule() {/,/^}/p;/^bag_field() {/,/^}/p;/^pool_bags() {/,/^}/p;/^pool_bag() {/,/^}/p;/^pool_unqueue() {/,/^}/p;/^pool_hold_tails() {/,/^}/p;/^pool_release_tails() {/,/^}/p;/^pool_is_tail() {/,/^}/p' "$SCRIPT")"
+eval "$(sed -n '/^pool_what() {/,/^}/p;/^bag_rule() {/,/^}/p;/^bag_field() {/,/^}/p;/^pool_bags() {/,/^}/p;/^pool_bag() {/,/^}/p;/^pool_unqueue() {/,/^}/p;/^pool_hold_tails() {/,/^}/p;/^pool_release_tails() {/,/^}/p;/^pool_refused() {/,/^}/p' "$SCRIPT")"
 CT_CLOUD_DIR="$tree/no-cloud" . "$REPO/tools/cloud_lane.sh"   # nothing is lent out: the queue passes through
-# pool_is_tail asks tools/clue_bag.py --tails through tools/low_cpu.sh, which no stub here reaches:
-# the window's answer is given, so the real function runs its cached branch and the index is not read.
-declare -A TAIL_OF=([lead]=1)
+# The launch's window (tools/launch_checks.py) is given, so the index is not read.
+TAIL=$'tail\t\n'
+declare -A LAUNCH_CHECK=([lead]=$TAIL)
 BAG_FIELDS=" blocks.note "
 ANSWER=""
 # The stub reads its stdin like the real clue_bag.py: left unread, the printf feeding it dies of SIGPIPE
@@ -38,10 +38,10 @@ WAVE_WHAT=Annotate ANSWER=$'lead 0\nnext 0'; pool_bag lead >/dev/null; rc=$?
 check "Annotate's pool is not gated on a count (a whole puzzle is its own session)" 0 "$rc"
 check "and a tail with no clue due still gets its bag" $'lead\nnext' "$(cat "$RUNS/lead.bag" 2>/dev/null)"
 rm -f "$RUNS"/*
-TAIL_OF[lead]=0; pool_bag lead >/dev/null; rc=$?
+LAUNCH_CHECK[lead]=""; pool_bag lead >/dev/null; rc=$?
 check "an Annotate leader that is no tail bags nothing" "" "$(ls "$RUNS")"
 
-TAIL_OF=([lead]=1 [next]=1)
+LAUNCH_CHECK=([lead]=$TAIL [next]=$TAIL)
 queue=(lead whole1 next whole2) STATUS=3 ANSWER=$'lead 1\nnext 1'
 pool_bag lead >"$tree/out"; rc=$?
 check "a held bag says so" 3 "$rc"
@@ -53,12 +53,12 @@ check "and the log says what waits" "  [lead] skipped: 2 clues on 2 tails wait f
 at=1; pool_release_tails >/dev/null; rc=$?
 check "none is queued again while whole puzzles are" "1 lead whole1 whole2" "$rc ${queue[*]}"
 
-eval "$(sed -n '/^pool_cold_forget() {/,/^}/p' "$SCRIPT")"
-TAIL_OF[solved-1]=0; pool_cold_forget solved-1
-check "a run that ends forgets that its puzzle was no tail: an answer sent back makes it one" "" "${TAIL_OF[solved-1]-}"
+eval "$(sed -n '/^pool_forget() /p' "$SCRIPT")"
+LAUNCH_CHECK[solved-1]=""; pool_forget solved-1
+check "a run that ends forgets that its puzzle was no tail: an answer sent back makes it one" none "${LAUNCH_CHECK[solved-1]-none}"
 
 # The next tail leader is asked with the waiting ones first; a full bag takes them.
-TAIL_OF[late]=1 queue=(lead late whole2) at=1 STATUS=0 ANSWER=$'late 9\nlead 5\nnext 5'
+LAUNCH_CHECK[late]=$TAIL queue=(lead late whole2) at=1 STATUS=0 ANSWER=$'late 9\nlead 5\nnext 5'
 pool_bag late >/dev/null; rc=$?
 check "enough tails gathered: the bag goes" 0 "$rc"
 check "the waiting tails were its first candidates" "lead next whole2" "$(tr '\n' ' ' <"$tree/given" | sed 's/ $//')"

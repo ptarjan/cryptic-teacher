@@ -231,17 +231,21 @@ def _blob_sha(path):
     return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
 
 
-def listing():
+def listing(edits=True):
     """{name: git blob sha}, name being the path under the repo root as a
     string (pathlib is the cost at 80k paths), of every .json under puzzles/ that is tracked or
     untracked-and-not-ignored — what puzzle_files() and check_strays() walk,
     read off git's index in a fraction of a second instead of a 40k-entry
     directory walk. A file edited since the index was written is hashed from
-    its bytes. Outside a git checkout, every file is hashed."""
-    return puzzle_paths.snapshot(("listing", str(puzzle_paths.PUZZLE_DIR)), _read_listing)
+    its bytes. Outside a git checkout, every file is hashed.
+
+    Not `edits`: a tracked file edited since is named as the index has it, a new one still by its bytes. To find the
+    edited ones git stats every file, 185 MB of inodes off the disk when the machine's cache has let go of them: 22 s to
+    over 4 minutes at the burn's disk priority (12-27), for the launch's question about a few puzzles."""
+    return puzzle_paths.snapshot(("listing", str(puzzle_paths.PUZZLE_DIR), edits), lambda: _read_listing(edits))
 
 
-def _read_listing():
+def _read_listing(edits=True):
     """listing(), read now (three git ls-files and the hash of each edited file)."""
     root = puzzle_paths.PUZZLE_DIR.parent
     try:
@@ -256,7 +260,7 @@ def _read_listing():
         specs = puzzle_paths.corpus_pathspecs()
         # -m names a tracked file that is gone from the disk too: it does not hash below, and is dropped there. (Asked
         # for with -d as well, git stat'd the ~110k files a second time in every command that lists the corpus.)
-        dirty = {n for n in _git_records("ls-files", "-m", "-z", "--", "puzzles") if n.endswith(".json")}
+        dirty = {n for n in _git_records("ls-files", "-m", "-z", "--", "puzzles") if n.endswith(".json")} if edits else set()
         if specs:
             dirty.update(n for n in _git_records("ls-files", "-o", "--exclude-standard", "-z", "--", *specs)
                          if n.endswith(".json"))

@@ -402,11 +402,11 @@ class StoredClueIndex:
         return hits
 
     @classmethod
-    def open(cls, store_dir=None):
+    def open(cls, store_dir=None, edits=True):
         store_dir = STORE_DIR if store_dir is None else store_dir
         for attempt in (1, 2):
             try:
-                return cls._open(store_dir)
+                return cls._open(store_dir, edits)
             except sqlite3.Error as err:
                 print(f"clue index store {_store_path(store_dir)}: {err!r}; "
                       + ("rebuilding it" if attempt == 1 else "building in memory"),
@@ -416,9 +416,9 @@ class StoredClueIndex:
         return _Memory(ClueIndex.build())
 
     @classmethod
-    def _open(cls, store_dir):
+    def _open(cls, store_dir, edits):
         import puzzle_integrity  # lazy: it imports this module
-        files = puzzle_integrity.listing()
+        files = puzzle_integrity.listing(edits)
         names = puzzle_integrity.published(files)
         store_dir.mkdir(parents=True, exist_ok=True)
         path = _store_path(store_dir)

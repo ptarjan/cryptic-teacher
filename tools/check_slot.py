@@ -28,7 +28,7 @@ CHECK_KB = 280 * 1024  # a check and its apply_annotations child, 12-04
 SHARE = 5              # checks get 1/SHARE of the limit; the sessions get the rest
 HELD = "CT_CHECK_SLOT"
 POLL_S = 0.5
-SERIAL = {"--unhinted", "--nothing-due", "--nothing-due-many", "--reread", "--help", "-h", "help"}
+SERIAL = {"--unhinted", "--nothing-due", "--reread", "--help", "-h", "help"}
 PARENT = os.getppid()
 _locks = []  # open files; closing one would free its lock
 

@@ -7,7 +7,6 @@
     python3 tools/annotate_check.py --show ID 6-down ...   # clues as filed: answer and annotation
     python3 tools/annotate_check.py --try ID 6-down "<wp>"  # does this wp give the answer?
     python3 tools/annotate_check.py --unhinted ID              # how many clues lack a hint a run could write
-    python3 tools/annotate_check.py --nothing-due-many ID ...  # "ID 1|0" per line (1: nothing due); ids on stdin if none
     python3 tools/annotate_check.py cryptic-30098 --patch FILE
     python3 tools/annotate_check.py --reread times-18749   # misread? ask the OCR again
     python3 tools/annotate_check.py cryptic-30098 --by claude-opus-5-5  # hints another session wrote
@@ -356,7 +355,7 @@ def nothing_due(puzzle):
 
 def nothing_due_id(pid):
     """nothing_due for a puzzle id as 1 or 0, 0 when it cannot be read (the
-    single-id --nothing-due answers exit 1 there): the batch form's value."""
+    single-id --nothing-due answers exit 1 there), for a window of the burn's queue (launch_checks.py)."""
     try:
         return int(bool(nothing_due(read_puzzle_file(resolve_puzzle(pid)))))
     except (SystemExit, OSError, ValueError, KeyError):
@@ -2375,10 +2374,6 @@ def main(argv):
             return 1
     if argv[0] == "--unhinted":  # prints how many clues have no hint a run could write
         print(unhinted_id(argv[1]))
-        return 0
-    if argv[0] == "--nothing-due-many":  # ids as args, or one per line on stdin if none
-        for pid in (argv[1:] or sys.stdin.read().split()):
-            print(pid, nothing_due_id(pid))
         return 0
     if argv[0] in ("--show", "--try") and len(argv) > 3 - (argv[0] == "--show"):
         import clue_peek
