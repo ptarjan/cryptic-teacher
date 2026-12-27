@@ -15,8 +15,52 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-27",
+  "check": "30 entries, 57 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
+  "printed": {
+   "1-across": "VIVACIOUS",
+   "2-down": "IDEALS",
+   "3-down": "APPEAR",
+   "4-down": "INRUSH",
+   "5-down": "UNDERTHEWEATHER",
+   "6-down": "TEMPLEBAR",
+   "7-down": "MOTHERWIT",
+   "8-down": "HAMSTRING",
+   "9-across": "PELOTA",
+   "10-across": "DESPERADO",
+   "11-across": "SPAHIS",
+   "12-across": "CLEANSERS",
+   "13-across": "TERROR",
+   "14-down": "SPORTSMAN",
+   "15-down": "FRIGHTENS",
+   "16-down": "DISOWNING",
+   "17-across": "RHA",
+   "18-down": "ANN",
+   "19-across": "PARLIAMENTARIAN",
+   "20-across": "AWN",
+   "21-across": "REGION",
+   "22-down": "ENLIST",
+   "23-down": "TALKER",
+   "24-down": "PEANUT",
+   "25-across": "RAINWATER",
+   "26-across": "SATINS",
+   "27-across": "SHRINKING",
+   "28-across": "AWNING",
+   "29-across": "PRETERITE"
+  },
+  "looked": {
+   "17-down": {
+    "answer": "RMA",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +74,44 @@
     "text": "To be vicious about Va makes it lively",
     "enumeration": "9"
    },
-   "solution": "VIVACIOUS"
+   "solution": "VIVACIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lively",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 14,
+       "note": "about can mean surrounding, so one piece is wrapped round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "vicious",
+       "at": 6
+      },
+      {
+       "words": "Va",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Being nasty about someone called Va livens things up.",
+     "walkthrough": "'About' reads like 'concerning', as if Va were the victim of gossip; both pieces of wordplay are printed in the clue as they stand.",
+     "definitionFit": "Someone animated and full of high spirits has a sparkling, energetic manner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 2,
@@ -41,10 +122,49 @@
    },
    "length": 6,
    "clue": {
-    "text": "They were ladies till so failed to reach them",
+    "text": "They were ladies till some failed to reach them",
     "enumeration": "6"
    },
-   "solution": "IDEALS"
+   "solution": "IDEALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "some failed to reach them",
+      "at": 22,
+      "note": "the noun wanted is what 'them' stands for: the high standards that people fall short of"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "They were",
+       "at": 0,
+       "note": "saying what they were implies they have since changed, so the letters no longer stand in this form"
+      },
+      {
+       "text": "till",
+       "at": 17,
+       "note": "till marks the moment when the old state ended and a new arrangement took over"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ladies",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain women lost their genteel status by falling short of the standard.",
+     "walkthrough": "The signal for the shuffle is the idea of a former state: the letters 'were' one word 'till' they became another.",
+     "definitionFit": "They are standards of perfection, which people aim at and often fall short of."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "were"
+    }
+   }
   },
   {
    "number": 3,
@@ -57,7 +177,42 @@
    "clue": {
     "text": "Welsh fruit, it would seem"
    },
-   "solution": "APPEAR"
+   "solution": "APPEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it would seem",
+      "at": 13,
+      "note": "only the verb 'seem' matches the answer exactly; the words before it are part of the phrase"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Welsh",
+       "at": 0,
+       "gives": "AP",
+       "note": "ap means 'son of' in Welsh names, as in Dafydd ap Gwilym"
+      },
+      {
+       "words": "fruit",
+       "at": 6,
+       "gives": "PEAR",
+       "note": "a pear is a common orchard fruit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody guesses that the fruit on offer comes from Wales.",
+     "walkthrough": "'Welsh' looks like an adjective describing the fruit, but it stands for a word found in Welsh surnames.",
+     "definitionFit": "To give the impression of being something is to look that way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Welsh"
+    }
+   }
   },
   {
    "number": 4,
@@ -70,7 +225,12 @@
    "clue": {
     "text": "Act of fools rather than an"
    },
-   "solution": "INRUSH"
+   "solution": "INRUSH",
+   "annotationWithheld": {
+    "why": "The clue as held, 'Act of fools rather than an', is cut short at the line end after 'an' (perhaps 'angels', from the proverb about fools rushing in), and no scan shows the rest",
+    "clue": "Act of fools rather than an",
+    "answer": "INRUSH"
+   }
   },
   {
    "number": 5,
@@ -94,7 +254,33 @@
      }
     ]
    },
-   "solution": "UNDERTHEWEATHER"
+   "solution": "UNDERTHEWEATHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not too well, really",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not too well, really",
+       "at": 0,
+       "note": "a mild way of admitting to feeling poorly, which an everyday idiom about the climate also expresses"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gives a frank and rather gloomy reply to a polite enquiry.",
+     "walkthrough": "The clue is a plain description of an idiom, phrased as a reply to 'How are you?'.",
+     "definitionFit": "The idiom describes somebody who is slightly ill or out of sorts."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 6,
@@ -114,7 +300,12 @@
      }
     ]
    },
-   "solution": "TEMPLEBAR"
+   "solution": "TEMPLEBAR",
+   "annotationWithheld": {
+    "why": "The clue as held, 'Still a London landmark th longer there', has words missing at the line end after 'th' (perhaps 'though no'), and no scan shows them",
+    "clue": "Still a London landmark th longer there",
+    "answer": "TEMPLEBAR"
+   }
   },
   {
    "number": 7,
@@ -137,7 +328,12 @@
      "fathe"
     ]
    },
-   "solution": "MOTHERWIT"
+   "solution": "MOTHERWIT",
+   "annotationWithheld": {
+    "why": "The clue as held, 'Commonsense which fathe too', has words missing at the line end after 'fathe' (perhaps 'father may have'), and no scan shows them",
+    "clue": "Commonsense which fathe too",
+    "answer": "MOTHERWIT"
+   }
   },
   {
    "number": 8,
@@ -151,7 +347,12 @@
     "text": "A thing rams have at the the knee",
     "enumeration": "9"
    },
-   "solution": "HAMSTRING"
+   "solution": "HAMSTRING",
+   "annotationWithheld": {
+    "why": "The clue as held, 'A thing rams have at the the knee', has words missing at the line end between 'the' and 'the knee' (perhaps 'back of'), and no scan shows them",
+    "clue": "A thing rams have at the the knee",
+    "answer": "HAMSTRING"
+   }
   },
   {
    "number": 9,
@@ -165,7 +366,49 @@
     "text": "You have to put a lot in a vegetable to make it a game",
     "enumeration": "6"
    },
-   "solution": "PELOTA"
+   "solution": "PELOTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a game",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in tells you that one piece is set inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a vegetable",
+       "at": 25,
+       "gives": "PEA",
+       "note": "a pea is a small green vegetable"
+      },
+      {
+       "words": "a lot",
+       "at": 16,
+       "gives": "LOT",
+       "note": "the word lot is taken straight from the clue"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A great deal of effort must go into a vegetable to turn it into sport.",
+     "walkthrough": "The game is a fast Basque court sport, played against a wall with a hard ball.",
+     "definitionFit": "It is a Basque ball sport, played in a walled court by hand, bat or basket."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "lot"
+    }
+   }
   },
   {
    "number": 10,
@@ -179,7 +422,40 @@
     "text": "This ruffian lurks in deep roads",
     "enumeration": "9"
    },
-   "solution": "DESPERADO"
+   "solution": "DESPERADO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This ruffian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "lurks in",
+       "at": 13,
+       "note": "lurking in means lying concealed there, so these letters must be disturbed to bring something out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "deep roads",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A villain is lying in wait along sunken lanes.",
+     "walkthrough": "The surface sets the scene for a highwayman, but the place where the villain lies concealed is a set of letters.",
+     "definitionFit": "A reckless, violent outlaw is a villain of just this kind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "roads"
+    }
+   }
   },
   {
    "number": 11,
@@ -193,7 +469,48 @@
     "text": "Hail in watering-places may produce foreign soldiers",
     "enumeration": "6"
    },
-   "solution": "SPAHIS"
+   "solution": "SPAHIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "foreign soldiers",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "in tells you that one piece is set inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "watering-places",
+       "at": 8,
+       "gives": "SPAS",
+       "note": "spas are resorts where people drink or bathe in mineral water"
+      },
+      {
+       "words": "Hail",
+       "at": 0,
+       "gives": "HI",
+       "note": "hi is a greeting, as hail is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bad weather at the resorts could bring out troops from abroad.",
+     "walkthrough": "'Hail' looks like falling ice; it is the greeting. The soldiers were Algerian cavalrymen who served in the French army.",
+     "definitionFit": "They were native North African horsemen serving in the French army."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hail"
+    }
+   }
   },
   {
    "number": 12,
@@ -207,7 +524,34 @@
     "text": "A good title for the Mrs. Mops?",
     "enumeration": "9"
    },
-   "solution": "CLEANSERS"
+   "solution": "CLEANSERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A good title for the Mrs. Mops?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A good title for the Mrs. Mops",
+       "at": 0,
+       "note": "Mrs. Mop is a nickname for a charwoman, so the title wanted is a dignified name for women who scrub floors"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders what grand form of address would suit the charladies.",
+     "walkthrough": "Mrs. Mop is British slang for an office or household charwoman, from a character in the wartime radio comedy ITMA.",
+     "definitionFit": "Charwomen scrub and mop for a living, so a word for people who remove dirt describes their work."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "title"
+    }
+   }
   },
   {
    "number": 13,
@@ -221,7 +565,47 @@
     "text": "Make a mistake in a hill? An unpleasant experience",
     "enumeration": "6"
    },
-   "solution": "TERROR"
+   "solution": "TERROR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An unpleasant experience",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in tells you that one piece is set inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a hill",
+       "at": 18,
+       "gives": "TOR",
+       "note": "a tor is a rocky hill, especially on Dartmoor in south-west England"
+      },
+      {
+       "words": "Make a mistake",
+       "at": 0,
+       "gives": "ERR",
+       "note": "to err is to go wrong"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Going wrong while up on a hillside is a nasty business.",
+     "definitionFit": "Extreme fear is a thoroughly nasty thing to go through."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 14,
@@ -235,7 +619,33 @@
     "text": "He may often lose but with grace",
     "enumeration": "9"
    },
-   "solution": "SPORTSMAN"
+   "solution": "SPORTSMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He may often lose but with grace",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He may often lose but with grace",
+       "at": 0,
+       "note": "think of the player who takes defeat well and shakes the winner's hand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man is regularly beaten, yet always behaves charmingly about it.",
+     "walkthrough": "The clue describes character rather than skill: the word wanted is also used of anyone who plays fair.",
+     "definitionFit": "A person who plays fairly and accepts defeat with good humour is praised by this name."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -249,7 +659,49 @@
     "text": "It's correct in marshes but produce 13 ac.",
     "enumeration": "9"
    },
-   "solution": "FRIGHTENS"
+   "solution": "FRIGHTENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "produce 13 ac.",
+      "at": 28,
+      "note": "13 across is a state of extreme fear; the clue uses the plural verb form where the answer is singular, as if 'it' were the subject"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in tells you that one piece is set inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "marshes",
+       "at": 16,
+       "gives": "FENS",
+       "note": "fens are low, wet, marshy lands, as in eastern England"
+      },
+      {
+       "words": "correct",
+       "at": 5,
+       "gives": "RIGHT",
+       "note": "right means correct or free from error"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is proper in boggy country, yet it causes great alarm.",
+     "walkthrough": "The opening 'It's' supplies the singular subject that the definition needs: 'it' does this to people.",
+     "definitionFit": "To cause extreme fear in people is to scare them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "correct"
+    }
+   }
   },
   {
    "number": 16,
@@ -263,7 +715,12 @@
     "text": "A sow dining and having I to do with it",
     "enumeration": "9"
    },
-   "solution": "DISOWNING"
+   "solution": "DISOWNING",
+   "annotationWithheld": {
+    "why": "The clue as held, 'A sow dining and having I to do with it', is garbled at 'having I' (a cut word, perhaps 'little'), and the anagram of 'sow dining' has no indicator in the words that survive",
+    "clue": "A sow dining and having I to do with it",
+    "answer": "DISOWNING"
+   }
   },
   {
    "number": 17,
@@ -277,7 +734,34 @@
     "text": "A famous regiment in short",
     "enumeration": "3"
    },
-   "solution": "RHA"
+   "solution": "RHA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A famous regiment in short",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A famous regiment in short",
+       "at": 0,
+       "note": "'in short' asks for initials, and the regiment is the mounted artillery that fires royal salutes in London"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gives a brief account of a well-known army unit.",
+     "walkthrough": "The full name is Royal Horse Artillery, a British Army unit; 'in short' means its initials, not a brief account.",
+     "definitionFit": "These are the initials of the Royal Horse Artillery, a celebrated British Army unit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "short"
+    }
+   }
   },
   {
    "number": 17,
@@ -288,7 +772,35 @@
    },
    "length": 3,
    "clue": {
-    "text": "Colloquially called the \"sh"
+    "text": "Colloquially called the \"shop\""
+   },
+   "solution": "RMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Colloquially called the \"shop",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Colloquially called the \"shop",
+       "at": 0,
+       "note": "'The Shop' was the army's nickname for the college at Woolwich that trained artillery and engineer officers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People have an informal name for the local store.",
+     "walkthrough": "The Royal Military Academy at Woolwich, in south-east London, was known in the army as 'The Shop'. The clue wants its initials.",
+     "definitionFit": "These are the initials of the Royal Military Academy, Woolwich, whose army nickname was 'The Shop'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shop"
+    }
    }
   },
   {
@@ -300,9 +812,35 @@
    },
    "length": 3,
    "clue": {
-    "text": "Fatima's sister in \"Bluebea"
+    "text": "Fatima's sister in \"Bluebeard\""
    },
-   "solution": "ANN"
+   "solution": "ANN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fatima's sister in \"Bluebeard",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fatima's sister in \"Bluebeard",
+       "at": 0,
+       "note": "Fatima is the last wife in the folk tale, and her sister keeps watch from the tower for their brothers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is recalling the family in an old fairy tale.",
+     "walkthrough": "This is a general knowledge clue. In the tale Fatima calls up to her sister again and again to ask whether anyone is coming.",
+     "definitionFit": "In the fairy tale this girl watches from the tower for the brothers who come to save Bluebeard's wife."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 19,
@@ -316,7 +854,35 @@
     "text": "A great talker, perhaps, who stands to sit",
     "enumeration": "15"
    },
-   "solution": "PARLIAMENTARIAN"
+   "solution": "PARLIAMENTARIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A great talker, perhaps, who stands to sit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A great talker, perhaps, who stands to sit",
+       "at": 0,
+       "note": "to stand can mean to be a candidate at an election, and to sit can mean to hold a seat in the House of Commons"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chatterbox absurdly gets to their feet in order to take a seat.",
+     "walkthrough": "In Britain a candidate 'stands' for election, where an American one 'runs', and a successful one then 'sits' in the Commons.",
+     "definitionFit": "An MP makes speeches, and must stand as a candidate in order to sit in the Commons."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stands"
+    }
+   }
   },
   {
    "number": 20,
@@ -330,7 +896,12 @@
     "text": "Lawn cut by fifty",
     "enumeration": "3"
    },
-   "solution": "AWN"
+   "solution": "AWN",
+   "annotationWithheld": {
+    "why": "'Lawn cut by fifty' is LAWN with L (fifty) removed, which uses every word, and no word of the clue defines AWN (a bristle on barley)",
+    "clue": "Lawn cut by fifty",
+    "answer": "AWN"
+   }
   },
   {
    "number": 21,
@@ -344,7 +915,12 @@
     "text": "An engineer and an American soldier get on together",
     "enumeration": "6"
    },
-   "solution": "REGION"
+   "solution": "REGION",
+   "annotationWithheld": {
+    "why": "'An engineer and an American soldier get on together' is RE + GI + ON, which uses every word, and no word of the clue defines REGION",
+    "clue": "An engineer and an American soldier get on together",
+    "answer": "REGION"
+   }
   },
   {
    "number": 22,
@@ -358,7 +934,34 @@
     "text": "Join 17 ac, perhaps",
     "enumeration": "6"
    },
-   "solution": "ENLIST"
+   "solution": "ENLIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Join 17 ac, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Join 17 ac, perhaps",
+       "at": 0,
+       "note": "17 across is a unit of the British Army, so joining it means signing on as a soldier"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is invited to link up with another entry in the grid.",
+     "walkthrough": "'Join' looks like an instruction to connect two answers, but it means entering the unit named at 17 across.",
+     "definitionFit": "To sign up for the army is to become a member of a regiment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Join"
+    }
+   }
   },
   {
    "number": 23,
@@ -372,7 +975,12 @@
     "text": "Dr. Johnson, for example, great one",
     "enumeration": "6"
    },
-   "solution": "TALKER"
+   "solution": "TALKER",
+   "annotationWithheld": {
+    "why": "The clue as held, 'Dr. Johnson, for example, great one', has words missing at the line end before 'great one' (perhaps 'was a'), and no scan shows them",
+    "clue": "Dr. Johnson, for example, great one",
+    "answer": "TALKER"
+   }
   },
   {
    "number": 24,
@@ -386,7 +994,12 @@
     "text": "From which one can scrape ment",
     "enumeration": "6"
    },
-   "solution": "PEANUT"
+   "solution": "PEANUT",
+   "annotationWithheld": {
+    "why": "The clue as held, 'From which one can scrape ment', is garbled at the line end: a word ending or beginning in 'ment' is cut, and no scan shows the rest",
+    "clue": "From which one can scrape ment",
+    "answer": "PEANUT"
+   }
   },
   {
    "number": 25,
@@ -406,7 +1019,34 @@
      }
     ]
    },
-   "solution": "RAINWATER"
+   "solution": "RAINWATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Very useful in some radiators but not electric ones",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Very useful in some radiators but not electric ones",
+       "at": 0,
+       "note": "some radiators, such as a car's, are filled with liquid to cool an engine, while an electric heater must be kept dry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is comparing the equipment needed for different kinds of room heater.",
+     "walkthrough": "'Radiators' suggests heaters in a room, but the useful sort here includes the one that cools a car's engine. Soft liquid from the sky leaves no limescale in it.",
+     "definitionFit": "Being soft, it does not fur up a car's cooling system, but it would be dangerous in an electric heater."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "radiators"
+    }
+   }
   },
   {
    "number": 26,
@@ -420,7 +1060,35 @@
     "text": "Associated often with silks but not at the bar",
     "enumeration": "6"
    },
-   "solution": "SATINS"
+   "solution": "SATINS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Associated often with silks but not at the bar",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Associated often with silks but not at the bar",
+       "at": 0,
+       "note": "silks are fine fabrics, but at the bar the word means senior barristers, so only the fabric sense has these companions"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain people mix with senior barristers, though never in court.",
+     "walkthrough": "In Britain a 'silk' is a King's or Queen's Counsel, a senior barrister who wears a silk gown. The clue rules that sense out and leaves the draper's shop.",
+     "definitionFit": "They are glossy fabrics, commonly mentioned alongside silks in dressmaking but not in a court of law."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "silks"
+    }
+   }
   },
   {
    "number": 27,
@@ -434,7 +1102,33 @@
     "text": "Natural reaction to impending punishment",
     "enumeration": "9"
    },
-   "solution": "SHRINKING"
+   "solution": "SHRINKING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Natural reaction to impending punishment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Natural reaction to impending punishment",
+       "at": 0,
+       "note": "think of what the body does when a blow is about to land: it cowers and tries to make itself small"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is about to be punished and responds as anyone would.",
+     "walkthrough": "The clue is close to a plain description: it wants the physical flinch, not an emotion such as fear.",
+     "definitionFit": "Someone about to be hit instinctively recoils and draws back."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 28,
@@ -448,7 +1142,30 @@
     "text": "Shelter from 20 ac.?",
     "enumeration": "6"
    },
-   "solution": "AWNING"
+   "solution": "AWNING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shelter",
+      "at": 0,
+      "meaning": "a canvas cover stretched over a shop front or window to keep off sun and rain"
+     },
+     {
+      "text": "from 20 ac.",
+      "at": 8,
+      "meaning": "the word at 20 across is treated as if it were a verb, and this is what you would get from it by adding a verb's ending"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'From' does not mean protection against something here; it means 'derived from'. The bristle at 20 across has no such verb form in normal use, hence the question mark.",
+     "definitionFit": "A canvas cover gives protection from the weather, and the word looks like a verb form made from 20 across."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "from"
+    }
+   }
   },
   {
    "number": 29,
@@ -462,7 +1179,35 @@
     "text": "Tense it's true but past",
     "enumeration": "9"
    },
-   "solution": "PRETERITE"
+   "solution": "PRETERITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tense it's true but past",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tense it's true but past",
+       "at": 0,
+       "note": "tense is a noun from grammar here, and past says which kind of tense it is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone admits to having been nervous, though it is all over now.",
+     "walkthrough": "'Tense' looks like an adjective meaning strained, with the anxiety now over; it is the grammatical noun, and 'past' is the kind.",
+     "definitionFit": "It is the grammarian's name for the verb form that describes completed actions."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Tense"
+    }
+   }
   }
  ]
 }
