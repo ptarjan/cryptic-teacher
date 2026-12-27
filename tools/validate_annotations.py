@@ -135,7 +135,7 @@ from validate_anagram import (
     check_anagram_letters, check_cryptic_definition_cap, blind_misses,
 )
 from validate_definition import (
-    check_answer_matches_separators, DEFINITION_FIT_MAX, DEFINITION_FIT_HOW, check_definition_fit,
+    check_answer_matches_separators, DEFINITION_FIT_MAX, DEFINITION_FIT_HOW, check_definition_fit, filler_fit,
     DEFINITION_STOPWORDS, MAX_DEFINITION_REUSE, DEFINITION_REUSE_EXEMPT, LINKING_WORDS,
     _fragment_clear_of_definitions, check_definition_not_fodder,
 )
@@ -652,6 +652,21 @@ def check_bare_signal_where_unsignalled(style, pid, tag, ann, errors, warnings):
     _file_queued(found, errors, warnings, pid, tag, BARE_SIGNAL_RULE)
 
 
+#: The redo list's reason class for a definitionFit that only says no word defines the answer (filler_fit).
+FILLER_FIT_RULE = "fillerFit"
+
+
+def check_filler_fit(pid, tag, ann, entry, errors, warnings):
+    """A definedByPreamble clue's definitionFit has to say something of the answer; a published one waiting for
+    its redo is a warning."""
+    if filler_fit(ann, entry.get("solution") or ""):
+        said = ann.get("answer") or entry.get("solution") or "the answer"
+        _file_queued([f"{tag}: definitionFit {explanation(ann)['definitionFit']!r} only says that no word defines the "
+                      f"answer. Write what {said} is and how that fits the preamble or theme (\"Teal is a small "
+                      f"dabbling duck, one of the birds the unclued lights name\"); where you cannot tell the theme, "
+                      f"say what {said} is"], errors, warnings, pid, tag, FILLER_FIT_RULE)
+
+
 def preamble_flag_refused(puzzle, entry):
     """Whether `entry`'s hint leaves its definition to a preamble or theme clue that does not supply it
     (preamble_grants). An authored puzzle and one with neither are left to the checks of their own."""
@@ -927,6 +942,8 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
 
         errors.extend(f"{tag}: {p}" for p in letter_problems(ann, e))
         emit(style, "explanation.definitionFit", errors, warnings, check_definition_fit, tag, ann, errors, warnings)
+        emit(style, "explanation.definitionFit", errors, warnings, check_filler_fit, puzzle.get("id"), tag, ann, e,
+             errors, warnings)
         check_answer_matches_separators(tag, ann, e, errors)
         emit(style, "indicator.documented", errors, warnings, check_sound_names_its_source, tag, ann, errors, warnings)
         emit(style, "indicator.documented", errors, warnings, check_sound_is_not_a_letter_swap, tag, ann, errors, warnings)

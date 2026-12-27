@@ -437,6 +437,8 @@ def redo_refusal(entry, new, relisted, pid):
         if not detected and found:   # only what the redo lost: not the old fault
             return ("this redo gives up what the annotation on file had: "
                     f"{'; '.join(found)}. Or give null to keep the old hint.")
+        if all(f.startswith("fillerFit:") for f in found) and found:
+            return f"{'; '.join(found)}. Or give null to keep the old hint."
         if found:
             same = new.get("wordplay") == (entry.get("annotation") or {}).get("wordplay")
             return (f"is on the shape re-annotation list ({relisted[eid]}) "
@@ -691,7 +693,7 @@ PROSE_KEYS = frozenset({"note", "meaning", "walkthrough", "surface", "definition
 # misread key was mended): a cryptic definition of the new answer has the old one's tree, and only its
 # words differ (12-05: OLD MOTHER, now OLD MOTHER HUBBARD, redone and thrown away as "unchanged").
 PROSE_REASONS = ("walkthrough", "ddMisses", "model-fixable", "metaDraft", shape_queue.LINK_JOINED, "answer_key_mend",
-                 shape_queue.TEXT_MENDED)
+                 shape_queue.TEXT_MENDED, "fillerFit")
 
 
 def bones(ann):

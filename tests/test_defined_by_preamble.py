@@ -125,6 +125,81 @@ check("a run writing a granted clue is told", True, preamble_grants.fit_owed(GRA
 check("a run writing none is not", False, preamble_grants.fit_owed(GRANTED, ["1-down"]))
 check("nor is a puzzle without the grant", False, preamble_grants.fit_owed({}, list(ROWS)))
 
+# A definitionFit that only says no word defines the answer is refused; one that says anything of the answer or its
+# theme stands. Published rows, both kinds (12-27: 4013 flagged clues sorted, 42 of them this filler).
+SAYS_NOTHING = [
+    ("TURNER", "Nothing in the clue defines it: the puzzle's note says some clues are wordplay alone, and what those "
+               "entries share is for the solver to find."),
+    ("STUBBS", "Cigarette remains and tobacco both feed the wordplay, so nothing defines it; the puzzle's note says "
+               "such entries share a link."),
+    ("BALTHAZAR", "No words here define the answer: the preamble says the thematic entries are clued by wordplay only, "
+                  "so the link to the theme takes the place of a definition."),
+    ("JESUSCHRISTSUPERSTAR", "The clue prints no definition; the preamble's themed group supplies it."),
+    ("DIVISION", "The puzzle's preamble names this light as a member of its series, and that takes the place of a "
+                 "meaning in the clue."),
+    ("AIRFORCE", "The clue offers wordplay only, with nothing that defines the phrase; the preamble says the clues to "
+                 "its linked sets may be incomplete."),
+    ("ALIMA", "Nothing in the passage describes the lost word, so only the restored sentence and the crossing letters "
+              "confirm it."),
+]
+SAYS_SOMETHING = [
+    ("HELSINKI", "Nothing in the clue defines it, as the preamble warns; it is the capital of Finland."),
+    ("ENTER", "Nothing in the clue defines it: the word taken out means to go in."),
+    ("STARLIGHT", "The preamble withholds a definition; this Lloyd Webber show about roller-skating trains is built "
+                  "wholly from the wordplay pieces."),
+    ("BEECHING", "The clue gives no definition; the word the wordplay builds means begging earnestly."),
+    ("MONUMENT", "As an asterisked clue it has no definition; the preamble links it with the other London Underground "
+                 "stations in the puzzle."),
+    ("IGUANA", "The preamble's theme of twelve reptiles supplies this tropical American lizard; the clue gives only "
+               "wordplay."),
+    ("PICKWICK", "No word of the clue describes this surname; the preamble warns that it is one of eight by the same "
+                 "author."),
+    ("STEPHEN", "Nine or so popes had this name, so it is one of the group the preamble describes."),
+]
+FILLER_WHY = "fillerFit: " + shape_queue.WHY["fillerFit"]
+
+
+def fitted(answer, fit, flag=True):
+    ann = {"explanation": {"definitionFit": fit}, "wordplay": {"clue": "x", "gives": answer}}
+    return {"number": 1, "direction": "across", "clue": {"text": "x"}, "solution": answer,
+            "annotation": {**ann, "definedByPreamble": True} if flag else ann}
+
+
+def filed(entry, queued):
+    """(errors, warnings) of the validator's check, the redo list holding the clue or not."""
+    real, errs, warns = shape_queue.rows, [], []
+    shape_queue.rows = lambda: [{"id": "ftcryptic-1#1a", "reason": FILLER_WHY}] if queued else []
+    try:
+        v.check_filler_fit("ftcryptic-1", "1A", entry["annotation"], entry, errs, warns)
+    finally:
+        shape_queue.rows = real
+    return errs, warns
+
+
+for answer, fit in SAYS_NOTHING:
+    entry = fitted(answer, fit)
+    errs, warns = filed(entry, False)
+    check(f"{answer}: filler is refused on a fresh hint, saying what to write", True,
+          errs and f"Write what {answer} is" in errs[0])
+    errs, warns = filed(entry, True)
+    check(f"{answer}: a queued one only warns", True, warns and not errs)
+    check(f"{answer}: and its row is not settled", False, shape_queue.settled(entry, FILLER_WHY))
+    check(f"{answer}: the redo gate refuses it again", True,
+          "fillerFit" in (A.redo_refusal(entry, entry["annotation"], {"1-across": FILLER_WHY}, None) or ""))
+for answer, fit in SAYS_SOMETHING:
+    entry = fitted(answer, fit)
+    check(f"{answer}: a sentence on the answer or its theme passes", False, filed(entry, False)[0])
+    check(f"{answer}: and settles the row", True, shape_queue.settled(entry, FILLER_WHY))
+check("a clue with a definition is not this check's", False, filed(fitted("ALIMA", SAYS_NOTHING[-1][1], False), False)[0])
+old, new = (fitted("HELSINKI", f)["annotation"] for f in (SAYS_NOTHING[0][1], SAYS_SOMETHING[0][1]))
+check("a redo of the sentence alone lands", False, A.redo_adds_nothing(old, new, FILLER_WHY))
+check("a queued one keeps its walkthrough on the site", True, "fillerFit" in shape_queue.SHOWING_DETECTORS)
+whole = {"id": "azed-1", "preamble": SAYS, "preambleGrants": YES, "entries": [{
+    "number": 1, "direction": "across", "clue": {"text": "Changes colour", "enumeration": "9"}, "solution": "TURNSTONE",
+    "annotation": {"definedByPreamble": True, "explanation": {"definitionFit": SAYS_NOTHING[0][1]}}}]}
+check("validate_puzzle files it", True,
+      [m for m in v.validate_puzzle(puzzle_schema.order(whole))[1] if "only says that no word" in m])
+
 if fails:
     raise SystemExit(1 if fails else 0)
 print("all definedByPreamble checks passed")

@@ -163,6 +163,39 @@ def check_definition_fit(tag, ann, errors, warnings):
                       f"answer in it. {DEFINITION_FIT_HOW}")
 
 
+# A definedByPreamble clue's definitionFit that only says no word defines the answer ("Nothing in the clue defines
+# it; the puzzle's note says such entries share a link") tells the solver nothing. It is a closed vocabulary: the
+# clue's own machinery, the set the answer is in, counted but never named, and the words that join them. One word
+# outside it ("reptiles", "Finland", "nickname") says something about the answer or its theme, and the sentence stands.
+_ABSENCE_WORDS = FILLER_WORDS | frozenset(
+    "clue clues clued unclued puzzle puzzle's preamble preamble's note note's opening closing heading instructions "
+    "defines define defined defining definition definitions undefined describes describe described description "
+    "synonym meaning word words phrase part both everything nothing none "
+    "wordplay letters signal shuffled crossing cryptic passage sentence restored lost whole full only alone wholly "
+    "answer answers solution solutions entry entries light name names "
+    "theme themes theme's themed thematic asterisked starred set sets series group category kind member members trios quartet "
+    "link links linked shared share something common connected connection related belong belongs "
+    "two three four five six seven eight nine ten eleven twelve thirty several certain such each other others "
+    "says say warns warn allows allow supplies supply prints print printed offers offered states leaves leaving left "
+    "omit omits lack lacks covers use uses used takes take taking place stands stand instead account accounts "
+    "every leads match confirm confirms confirmed find solver so here there these those which what where even just "
+    "incomplete missing absent happen end".split())
+# A clause that only puts the clue's words to work says nothing of the answer, whatever it calls them ("Cigarette
+# remains and tobacco both feed the wordplay"). "The word the wordplay builds means ..." is a gloss, and stays.
+_WORDPLAY_CLAUSE = re.compile(r"\b(?:feeds?|belongs? to|(?:is|are) only) (?:the )?wordplay\b")
+
+
+def filler_fit(ann, answer=""):
+    """True when a definedByPreamble clue's definitionFit says no more than that a definition is absent."""
+    fit = explanation(ann).get("definitionFit")
+    if ann.get("definedByPreamble") is not True or not isinstance(fit, str):
+        return False
+    known = set(re.findall(r"[a-z']+", (answer or ann.get("answer") or "").lower()))
+    clauses = re.split(r"[;:,.]\s", fit.lower().replace("\u2019", "'") + " ")
+    rest = [c for c in clauses if not _WORDPLAY_CLAUSE.search(c)]
+    return all(w in _ABSENCE_WORDS or w in known for c in rest for w in re.findall(r"[^\W\d_][\w']*", c))
+
+
 # Function words are shared by every English phrase; an overlap on "of" or "in"
 # between a definition and a block is a coincidence, not a reused definition.
 DEFINITION_STOPWORDS = frozenset(

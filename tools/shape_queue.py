@@ -541,8 +541,8 @@ def verdict(puzzle, got):
 
 
 #: Detectors whose rows ask for a redo but leave the hint showing: the tree is sound and only a
-#: colouring choice is in doubt (indicator_copy: which copy of a repeated indicator is lit).
-SHOWING_DETECTORS = frozenset({"indicator_copy"})
+#: colouring choice (indicator_copy: which copy of a repeated indicator is lit) or one sentence (fillerFit) is in doubt.
+SHOWING_DETECTORS = frozenset({"indicator_copy", "fillerFit"})
 
 
 def leaves_hint_showing(entry, reason, pid=None):
@@ -595,6 +595,8 @@ def findings(entry, ann=None, pid=None):
                     _partner(entry, pid))
     if pid and _bare_anagram_signal(entry, entry.get("annotation") if ann is None else ann, pid):
         got = got + ["bareAnagramSignal: " + WHY["bareAnagramSignal"]]
+    if _filler_fit(entry, entry.get("annotation") if ann is None else ann):
+        got = got + ["fillerFit: " + WHY["fillerFit"]]
     return [f for f in got if not exempt(pid, f.split(":")[0])] if pid else got
 
 
@@ -618,6 +620,13 @@ def _bare_anagram_signal(entry, ann, pid):
     """validate_annotations.check_bare_word_anagram_signal's finding, for a source that may file the anagram
     unsignalled: a redo that names the link word again is refused."""
     return bool(ann) and _style_of_id(pid).level("anagram.unsignalled") != "error" and _names_bare_signal(ann)
+
+
+def _filler_fit(entry, ann):
+    """validate_annotations.check_filler_fit's finding: a redo that says again only that nothing defines the answer is
+    refused."""
+    import validate_annotations as V
+    return bool(ann) and V.filler_fit(ann, entry.get("solution") or "")
 
 
 def _names_bare_signal(ann):
@@ -990,6 +999,9 @@ WHY = {"noIndicator": "noIndicator debt: an op has no indicator word (docs/STYLE
        "bareAnagramSignal": "a link word is filed as the anagram indicator: name the clue's real indicator "
                             "word; if it prints none, file the bare ana() with the note \"no word signals the "
                             "shuffle; setters of the day left that out\"",
+       "fillerFit": "the definitionFit only says that no word defines the answer: keep the wordplay tree and write "
+                    "one sentence on what the answer is and how that fits the preamble or theme, or, where you cannot "
+                    "tell the theme, what the answer is",
        "anaSynonym": "a synonym is scrambled inside an anagram: only the clue's own words are "
                      "the fodder, the synonym joins the result in a charade",
        "nestedContainer": "a container holds another container as its holder: join the pieces "
@@ -1264,6 +1276,7 @@ _ENTRY_RULES = {"model-fixable": lambda e, a: _bad_tree(e, a),
                 "walkthrough": _walkthrough_gap,
                 # rows are filed only where the profile allows the unsignalled form, so no profile is read here
                 "bareAnagramSignal": lambda e, a: _names_bare_signal(a),
+                "fillerFit": _filler_fit,
                 # "the repaired tree gives the answer but the validator holds it back": stale once the
                 # tree gives the answer, no walkthrough step is unnamed and no detector fires (round 12:
                 # times-15476 7d ICARIAN was a correct tree still queued)
