@@ -221,7 +221,7 @@ check_rows() {
   local out rc run=()
   PUSH_SHA="$1" ROW_REPORT=""
   [ -f "$here/push_checks.py" ] || return 0
-  git diff-tree -r --quiet "$2" "$1" -- puzzles tools/data/source_clue_wrong tools/data/source_answer_wrong && return 0
+  git diff-tree -r --quiet "$2" "$1" -- puzzles tools/data && return 0
   command -v timeout >/dev/null 2>&1 && run=(timeout "${CT_ROWS_TIMEOUT:-120}")
   out=$(GIT_AUTHOR_NAME="${GIT_AUTHOR_NAME:-$GIT_COMMITTER_NAME}" \
         GIT_AUTHOR_EMAIL="${GIT_AUTHOR_EMAIL:-$GIT_COMMITTER_EMAIL}" \

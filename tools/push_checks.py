@@ -487,11 +487,84 @@ def hold_puzzles(base, tip, changed):
     return push, lines
 
 
+def rekey_problems(table, key, row, puzzle):
+    """Why the row `key` of `table` cannot move onto `puzzle`, its renamed puzzle's file: the entry is not there, or
+    does not show what the row says is printed."""
+    import _source_rows
+
+    pid, _, eid = key.partition("/")
+    if puzzle is None:
+        return [f"{pid}: no such puzzle file"]
+    if table in TABLES:
+        rule = _source_rows.clue_problems if table == "source_clue_wrong" else _source_rows.answer_problems
+        return rule(pid, [(eid, tuple(row))], puzzle)
+    if not re.fullmatch(r"\d+-(across|down)", eid):   # a puzzle's row, or a diagram cell's
+        return []
+    entry = {f"{e['number']}-{e['direction']}": e for e in puzzle.get("entries") or ()}.get(eid)
+    if entry is None:
+        return [f"{pid} {eid}: no such entry"]
+    if table == "setter_error" and row[0] not in (entry.get("clue") or {}).get("text", ""):
+        return [f"{pid} {eid}: the clue does not print {row[0]!r}"]
+    return []
+
+
+def rekeyed(base, tip, changed):
+    """(the commit, the table files it writes): each row `tip` adds or edits under an id tools/data/renamed_ids.json
+    has moved (a job still holding the old id committed it) put under the id the puzzle has now, where that puzzle
+    shows it (rekey_problems); any other row is left for the checks. A row the new id already has is kept."""
+    import puzzle_rows
+    import renamed_ids
+    import sharded_table
+    from json_merge import dump_lines
+
+    files = [p for p in changed if sharded_table.table_of(p) in puzzle_rows.TABLES]
+    now, was = blobs(tip, files), blobs(base, files)
+    rows = {p: json.loads(b) for p, b in now.items()}
+    added = [(p, key, row) for p in rows for before in [json.loads(was[p]) if p in was else {}]
+             for key, row in rows[p].items() if before.get(key) != row]
+    table_map = renamed_ids.MAP.relative_to(renamed_ids.ROOT).as_posix()
+    renamed = json.loads(blobs(tip, [table_map]).get(table_map, b"{}")) if added else {}
+    chain = set()
+    for pid in {puzzle_rows.key_id(key) for _, key, _ in added}:
+        while pid in renamed and pid not in chain:
+            chain.add(pid)
+            pid = renamed[pid]
+        chain.add(pid)
+    paths = puzzle_paths(tip, chain) if chain & renamed.keys() else {}
+    moved_to = renamed_ids.current({i: renamed[i] for i in chain & renamed.keys()}, paths)
+    if not moved_to:
+        return tip, []
+    puzzles = {pid: json.loads(b) for p, b in blobs(tip, paths.values()).items() for pid in [Path(p).stem]}
+    written, count = set(), 0
+    for path, key, row in added:
+        old = puzzle_rows.key_id(key)
+        if old not in moved_to:
+            continue
+        table, moved = sharded_table.table_of(path), moved_to[old] + key[len(old):]
+        dest = (f"tools/data/{table}/{sharded_table.shard_of(moved)}.json" if sharded_table.sharded(table) else path)
+        if dest not in rows:
+            rows[dest] = json.loads(blobs(tip, [dest]).get(dest, b"{}"))
+        if moved not in rows[dest]:
+            if rekey_problems(table, moved, row, puzzles.get(moved_to[old])):
+                continue
+            rows[dest][moved] = row
+        del rows[path][key]
+        written |= {path, dest}
+        count += 1
+        print(f"push_checks: {table} {key}: renamed, filed as {moved}", file=sys.stderr)
+    if not written:
+        return tip, []
+    files = {p: dump_lines(rows[p]).encode("utf-8") if rows[p] else None for p in sorted(written)}
+    return commit_files(tip, files, f"Re-key {count} correction row(s) to their puzzles' new ids"), sorted(written)
+
+
 def hold(base, tip):
     """(the commit to push for `tip`, what was held out of it, what goes out wrong), the last two one line each."""
     changed = git("diff-tree", "-r", "--no-renames", "--name-only", base, tip, text=True).split("\n")
     changed = [p for p in changed if p]
     push, puzzle_lines = hold_puzzles(base, tip, changed)
+    push, rekeys = rekeyed(base, push, changed)
+    changed = sorted({*changed, *rekeys})
     misfiled, faults = ledger_faults(base, base, changed, push)
     held = {k: f for k, f in faults.items() if f.row != f.was}
     lines = [f"{table} {p}" for (table, _), f in sorted(held.items()) for p in f.problems]

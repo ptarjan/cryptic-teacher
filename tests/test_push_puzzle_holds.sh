@@ -55,4 +55,29 @@ git add -A; git commit -qm "Update times-1 again"
 : >"$tmp/log"
 push "a puzzle that breaks no row it did not already"
 grep -q "times-1 1-across" "$tmp/log" && fail "a row origin/master already had wrong was named again"
+# A puzzle renamed on origin under a job that still holds its old id: the job's hints reach the new file and its rows
+# are filed under the new id; a row the renamed file does not show is held as any other.
+git reset -q --hard origin/master
+puzzle "Bird seen in a tree" "Fish caught by a line"
+git add -A; git commit -qm "Before the rename"; push "the puzzle before its rename"
+stale=$(git rev-parse HEAD)
+N=puzzles/cryptic/1971/cryptic-5000.json
+T=tools/data/source_clue_wrong/cryptic-01.json
+mkdir -p "$(dirname "$N")"
+git mv "$P" "$N"
+printf '{\n "times-1": "cryptic-5000"\n}\n' >tools/data/renamed_ids.json
+git rm -q "$S"
+git add -A; git commit -qm "Renumber times-1 as cryptic-5000"
+git push -q origin HEAD:master; git fetch -q origin master
+git checkout -q --detach "$stale"
+puzzle "Bird seen in a tree top" "Fish caught by a line"
+mkdir -p "$(dirname "$S")"
+{ echo "{"; row 1-across "Bird seen in a tree" "Bird seen in a tree top"; echo ","; row 2-across "Fish caught by a" "Fish caught by a net"; echo; echo "}"; } >"$S"
+git add -A; git commit -qm "Annotate times-1"
+push "a commit under a renamed id"
+git show "origin/master:$N" | grep -q "a tree top" || fail "the stale commit's puzzle change did not reach the new file"
+git show "origin/master:$T" | grep -q '"cryptic-5000/1-across"' || fail "the row was not filed under the new id"
+git show "origin/master:$T" | grep -q '"cryptic-5000/2-across"' && fail "a row the renamed file does not show went out"
+git show "origin/master:$S" 2>/dev/null | grep -q 'times-1/' && fail "a row under the old id went out"
+grep -q "held: source_clue_wrong times-1 2-across" "$tmp/log" || fail "the unshown row is not named as held"
 echo "PASS"

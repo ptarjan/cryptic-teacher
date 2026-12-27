@@ -4,12 +4,16 @@
     python3 tools/puzzle_rows.py retire OLD [NEW]   # carry OLD's rows to NEW, or discard them
     python3 tools/puzzle_rows.py --check-staged     # refuse a staged deletion that leaves rows
     python3 tools/puzzle_rows.py --check            # every row's puzzle file is on disk
+    python3 tools/puzzle_rows.py --tables           # the tables' names, for a commit's paths
 
 A table here describes one puzzle file's content, keyed by its id ("<id>" or
 "<id>/<entry id>"): a clue, answer or light the source got wrong, a setter's
 error, a nina, a light the solver missed, the newspaper id a book file is. A
 row whose file is gone names nothing, and tests/test_source_answer_wrong.py
 fails on it.
+
+A job still holding the old id can commit rows under it after the rename;
+tools/push_checks.py (rekeyed) moves those to the new id as they are pushed.
 
 So whatever deletes or renames a puzzle file takes its rows in the same commit:
 on a rename (the same file under a new id) they move to the new id, on any
@@ -30,9 +34,10 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "tools" / "data"
 #: Keyed "<id>/<entry id>". Every table here is one line per key
 #: (json_merge.dump_lines) and merged per key (.gitattributes json-keys).
-ENTRY_TABLES = ("source_clue_wrong", "source_answer_wrong", "setter_error", "blog_disagree")
+ENTRY_TABLES = ("source_clue_wrong", "source_answer_wrong", "setter_error", "blog_disagree",
+                "clue_number_wrong", "printed_count_wrong", "diagram_bar_wrong", "diagram_number_wrong")
 #: Keyed "<id>".
-PUZZLE_TABLES = ("ninas", "blind_misses", "diagnosed_misses", "book_twins", "wrong_grids")
+PUZZLE_TABLES = ("ninas", "blind_misses", "diagnosed_misses", "book_twins", "wrong_grids", "reread_unfixable")
 TABLES = ENTRY_TABLES + PUZZLE_TABLES
 LIGHT_TABLE = "tools/source_rows.py"
 PUZZLE_FILE = re.compile(r"^puzzles/(?:.*/)?([a-z][a-z0-9]*-\d+)\.json$")
@@ -172,6 +177,9 @@ def main(argv):
         return check_staged()
     if argv == ["--check"]:
         return check()
+    if argv == ["--tables"]:
+        print(*TABLES)
+        return 0
     print(__doc__, file=sys.stderr)
     return 2
 
