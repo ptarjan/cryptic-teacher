@@ -799,6 +799,9 @@ existing annotation:
     (`app_return` in `tools/page_puzzle.py`) redirects a flagged load to
     `?p=<id>&c=<ref>`. Crawlers and fresh visitors have no flag and get the
     static page.
+  - A `?p=` link by number or old id navigates to `/puzzles/<id>/`, so a crawler
+    lands on the write-up. A second flag, good for one load, sends the reader
+    on into the app.
   - **Only when the reader chose.** Booting on the remembered puzzle is not a
     choice, and a site root that rewrote itself would declare a puzzle as the
     homepage's canonical. That is why `openPuzzle(id, chosen)` takes the flag
