@@ -4,6 +4,7 @@
 const T = require("./harness");
 const watchdog = require("./watchdog");
 const { hintsBadge, seriesName, tagBadges } = require("../../web/app/badges.js");
+const { squareOf } = require("../../web/app/entry.js");
 const { ROOT, assert, fs, htmlEsc, numberOf, onPages, path, readBuilt, registry, rowHasNumber,
   saveFromAnotherTab, storage, stripTags } = T;
 // --- picker: taught puzzles by default, everything by search ---
@@ -289,9 +290,14 @@ onPages("archive", () => {
       [...archiveAxes].sort().join(",") + ", expected " + [...want].sort().join(","));
     // Progress is the picker's alone and depends on what this solver has typed, so a puzzle is given a letter.
     const begun = allPuzzles.find((p) => p.annotated && !storage["ct:" + p.id]).id;
-    saveFromAnotherTab("ct:" + begun, JSON.stringify({ letters: { "0,0": "A" }, updated: 1 }));
-    assert(axesOf(pickerRowFor(begun).children[0].innerHTML).includes("progress"),
-      "the picker row still carries progress, which is why 'progress' is in AXES");
+    // Its square is one of that grid's lights: the picker drops a save that does not fit a loaded puzzle, and not
+    // every grid's top-left square takes a letter. An unloaded puzzle has no grid to fit, so any square counts.
+    const loaded = global.window.CRYPTIC_PUZZLES[begun];
+    const square = loaded ? squareOf(loaded.entries[0], 0) : "0,0";
+    saveFromAnotherTab("ct:" + begun, JSON.stringify({ letters: { [square]: "A" }, updated: 1 }));
+    const begunRow = pickerRowFor(begun).children[0].innerHTML;
+    assert(axesOf(begunRow).includes("progress"),
+      "the picker row still carries progress, which is why 'progress' is in AXES: " + begun + " row " + begunRow);
     saveFromAnotherTab("ct:" + begun, undefined);
     typeInPicker("");
     // So are the features (pangram, barred grid…): the archive row has no room for them.
