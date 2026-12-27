@@ -83,6 +83,10 @@ MIN_LIGHTS = 24               # a 15x15 prints at least this many
 GOOD_LIGHTS = (26, 32)        # what the ten vol-5 controls print
 CELL_TOTAL_RANGE = (170, 256)  # across+down; corpus runs 176..250
 MAX_TOTAL_SKEW = 24           # |across-down|; corpus max is exactly 24
+#: screen_spec's limits by grid side: (fewest lights, across+down totals, most |across-down|). The 13x13 row is
+#: measured over the 224 blocked 13x13 grids on file (tools/data/known_grids/13x13.txt): 20-42 lights, totals
+#: 152-248, skew up to 20.
+SPEC_LIMITS = {15: (MIN_LIGHTS, CELL_TOTAL_RANGE, MAX_TOTAL_SKEW), 13: (20, (150, 250), 20)}
 FLAG_SKEW = 12                # soft flag; corpus median is 2
 FLAG_BLACKS = 88              # soft flag; 99th percentile
 FLAG_DOUBLY = 3               # soft flag; 99.9th percentile is 0
@@ -123,7 +127,7 @@ def cell_totals(across, down):
     return sum(x for x in a if x), sum(x for x in d if x), complete
 
 
-def skew_suspects(across, down, delta):
+def skew_suspects(across, down, delta, size=15):
     """Which enumerations could account for an out-of-range total.
 
     The delta is exact, so the suspects are exact: a light whose length is
@@ -139,51 +143,50 @@ def skew_suspects(across, down, delta):
             if length is None:
                 continue
             for fixed in (length - delta, length + delta):
-                if 2 <= fixed <= 15 and fixed != length:
+                if 2 <= fixed <= size and fixed != length:
                     out.append({"direction": direction, "number": number,
                                 "reads": length, "lands_in_range_at": fixed})
     return out
 
 
-def screen_spec(across, down):
-    """Reasons this light list cannot be a published 15x15. Empty means run
-    the search."""
+def screen_spec(across, down, size=15):
+    """Reasons this light list cannot be a published `size`-square grid. Empty
+    means run the search."""
+    min_lights, (lo, hi), max_skew = SPEC_LIMITS[size]
     lights = across + down
     reasons = []
 
-    if len(lights) < MIN_LIGHTS:
+    if len(lights) < min_lights:
         reasons.append(
-            f"only {len(lights)} lights recovered; a 15x15 prints at least "
-            f"{MIN_LIGHTS} and the known-good set prints {GOOD_LIGHTS[0]}-"
-            f"{GOOD_LIGHTS[1]}, so whole clues were lost to OCR and no amount "
+            f"only {len(lights)} lights recovered; a {size}x{size} prints at least "
+            f"{min_lights}, so whole clues were lost to OCR and no amount "
             f"of clean numbering makes the rest reconstructable")
 
     bad = [(lg[0], lg[1]) for lg in lights
-           if lg[1] is not None and not 2 <= lg[1] <= 15]
+           if lg[1] is not None and not 2 <= lg[1] <= size]
     if bad:
-        reasons.append("impossible light length(s) for a 15x15: "
+        reasons.append(f"impossible light length(s) for a {size}x{size}: "
                        + ", ".join(f"{n}->{l}" for n, l in bad))
 
     a_total, d_total, complete = cell_totals(across, down)
     if complete:
         total = a_total + d_total
-        lo, hi = CELL_TOTAL_RANGE
         if not lo <= total <= hi:
             delta = lo - total if total < lo else total - hi
             named = ", ".join(
                 f"{s['direction']} {s['number']} reads {s['reads']}, lands in "
                 f"range at {s['lands_in_range_at']}"
-                for s in skew_suspects(across, down, delta)[:6])
+                for s in skew_suspects(across, down, delta, size)[:6])
             reasons.append(
                 f"across lengths total {a_total} cells and down {d_total}, "
-                f"summing to {total}; every 15x15 in the corpus sums to "
-                f"176-250, so at least one enumeration is mis-read"
+                f"summing to {total}; a {size}x{size} on file sums to "
+                f"{lo}-{hi}, so at least one enumeration is mis-read"
                 + (f" — candidates: {named}" if named else ""))
-        if abs(a_total - d_total) > MAX_TOTAL_SKEW:
+        if abs(a_total - d_total) > max_skew:
             reasons.append(
                 f"across lengths total {a_total} cells and down {d_total}, a "
                 f"gap of {abs(a_total - d_total)}; no grid in the corpus "
-                f"exceeds {MAX_TOTAL_SKEW}, so one direction's list is "
+                f"exceeds {max_skew}, so one direction's list is "
                 f"missing a light or has a mis-read enumeration")
     return reasons
 
@@ -293,7 +296,7 @@ def verdict(grids, truncated=False):
             "this says nothing about the puzzle either way"]}
     if not grids:
         return "no-solution", {"reasons": [
-            "no 15x15 prints this light list; at least one enumeration, or the "
+            "no grid of this size prints this light list; at least one enumeration, or the "
             "printed order of the clues, is wrong"]}
 
     scored = [grid_flags(g) for g in grids]

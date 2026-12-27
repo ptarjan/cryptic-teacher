@@ -308,18 +308,26 @@ def write(record, root=None):
     return path
 
 
-def from_book(meta, across, down, generator, preamble=None):
+def book_size(identifier, position):
+    """The side of the grid book `identifier` prints at `position`: 15, or its section's `size`
+    (tools/data/books.json `sections`: the Herald books' Wee Stinkers are 13x13)."""
+    import series
+    row = series.BOOK_BY_IDENTIFIER.get(identifier) or {}
+    return next((s["size"] for s in row.get("sections", ()) if s["first"] <= position <= s["last"]), 15)
+
+
+def from_book(meta, across, down, generator, preamble=None, size=15):
     """(record, problems) for a book puzzle whose grid was not found. `meta` is
     file_penguin_puzzle.build's puzzle for it (id, number, name, setter, year,
     source.url), so the id and title are the ones the grid puzzle will carry.
     `preamble` is the setter's instructions the book prints above the clues."""
     clues, problems = lights_from_spec(across, down)
-    if stray := stray_light({"dimensions": {"cols": 15, "rows": 15}, "clues": clues}):
+    if stray := stray_light({"dimensions": {"cols": size, "rows": size}, "clues": clues}):
         del clues[stray[0]][stray[1]]
     record = {key: meta[key] for key in ("id", "number", "series", "name", "setter",
                                          "date", "year") if meta.get(key)}
     record.update({**({"preamble": preamble} if preamble else {}),
-                   "dimensions": {"cols": 15, "rows": 15},
+                   "dimensions": {"cols": size, "rows": size},
                    "source": {"url": meta["source"]["url"], "acquiredBy": generator,
                               "acquiredOn": datetime.date.today().isoformat()},
                    "clues": clues})

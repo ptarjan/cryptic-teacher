@@ -219,7 +219,8 @@ def _reconstruct_one(job):
         signal.signal(alarm, _alarm)
         signal.alarm(WALL_SECONDS)
     try:
-        found, info = reconstruct(triples, cols=15, rows=15, limit=SOLUTION_LIMIT,
+        side = job.get("size", 15)
+        found, info = reconstruct(triples, cols=side, rows=side, limit=SOLUTION_LIMIT,
                                   max_nodes=NODE_BUDGET)
     except _Timeout:
         timed_out = True
@@ -347,16 +348,17 @@ def file_clues_only(puzzle_meta, across, down, identifier, clues_dir, held=None)
     from tools/file_penguin_puzzle.py, as for a grid puzzle."""
     import puzzle_integrity
     from file_penguin_puzzle import build as build_penguin
+    size = clues_only.book_size(identifier, puzzle_meta["book_number"])
     try:
         meta = build_penguin({"book_number": puzzle_meta["book_number"],
                               "setter": puzzle_meta.get("setter"),
-                              "puzzle": {"dimensions": {"cols": 15, "rows": 15},
+                              "puzzle": {"dimensions": {"cols": size, "rows": size},
                                          "entries": []}},
                              identifier, "unsolved", unsolved=True)
     except SystemExit as err:
         return None, [f"tools/file_penguin_puzzle.py refused it: {err}"]
     record, problems = clues_only.from_book(meta, across, down, "tools/acquire_book.py",
-                                            preamble=puzzle_meta.get("preamble"))
+                                            preamble=puzzle_meta.get("preamble"), size=size)
     if problems:
         return None, problems
     if held:   # a correction: each clue the text reads as held keeps its held form
@@ -735,6 +737,13 @@ def clues_only_dir(puzzle_dir, work):
             else work / "clues_only")
 
 
+def held_at(pid, clues_dir, size):
+    """Whether `pid` is held clues-only for a grid of side `size`: a list held for another size was never
+    searched at its own."""
+    path = clues_only.find(pid, clues_dir)
+    return bool(path) and clues_only.read_path(path)["dimensions"]["cols"] == size
+
+
 def screen_puzzles(args, puzzles, quality, rows, clues_dir):
     """Stage 3a: screen each leaf before any search is paid for; return (search jobs, clues-only filed)."""
     clues_filed = 0
@@ -770,7 +779,8 @@ def screen_puzzles(args, puzzles, quality, rows, clues_dir):
             print(f"  #{bn} is {twin} read again: not filed", file=sys.stderr)
             rows[bn] = {"book_number": bn, "status": "duplicate-in-read", "same_as": twin}
             continue
-        reasons = list(damage) + grid_verdict.screen_spec(across, down)
+        size = clues_only.book_size(args.identifier, bn)
+        reasons = list(damage) + grid_verdict.screen_spec(across, down, size)
         q = quality.get(bn, {})
         if q.get("confidence") == "low":
             reasons.append("the quality pass rated this leaf's OCR confidence low")
@@ -800,8 +810,7 @@ def screen_puzzles(args, puzzles, quality, rows, clues_dir):
                         "down": [[lg[0], lg[1], lg[2]] for lg in down]}}
         if reasons:
             rows[bn]["status"] = "rejected-before-search"
-        elif args.file and clues_only.find(
-                puzzle_id(BOOK_SERIES, book_number(args.identifier, bn)), clues_dir):
+        elif args.file and held_at(puzzle_id(BOOK_SERIES, book_number(args.identifier, bn)), clues_dir, size):
             # Held clues-only already: its answers will place it, so the
             # search (most of a re-read's wall clock) is not paid again; the
             # clues are re-filed from this reading, so a parser fix reaches them.
@@ -818,7 +827,7 @@ def screen_puzzles(args, puzzles, quality, rows, clues_dir):
         else:
             this_read.add_keys(pid, leaf_keys(across, down))
             jobs.append({"book_number": bn, "across": across, "down": down,
-                         "preamble": p.get("preamble")})
+                         "preamble": p.get("preamble"), "size": size})
     print(f"screen: {len(jobs)} to search, {len(puzzles) - len(jobs)} rejected "
           f"or held clues-only")
     return jobs, clues_filed
