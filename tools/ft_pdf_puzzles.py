@@ -98,7 +98,7 @@ PARSER_FILES = ("ft_pdf_puzzles.py", "filing.py", "file_blog_puzzles.py", "recon
                 "enumeration.py", "clue_text.py", "pdf_matrix.py", "ft_pdf_jigsaw.py", "jigsaw_fit.py",
                 "data/lexicon.tsv")
 #: And the write gate's, for a refusal it made (a "write-*" cause).
-GATE_FILES = ("puzzle_integrity.py", "puzzle_schema.py")
+GATE_FILES = ("puzzle_integrity.py", "integrity_dates.py", "puzzle_schema.py")
 #: The files that can change what solution_rows reads off a PDF.
 PRINTER_FILES = ("ft_pdf_puzzles.py", "pdf_matrix.py")
 CDX = "https://web.archive.org/cdx/search/cdx"

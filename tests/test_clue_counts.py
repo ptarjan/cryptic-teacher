@@ -13,6 +13,7 @@ import sys
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import copy, json, sys
+from datetime import datetime, timezone
 
 import _path  # puts tools/ on sys.path
 import enumeration
@@ -41,7 +42,7 @@ puzzle = json.load(open("tests/fixtures/live-telegraph-27152.json"))
 
 def shape(p):
     flags = []
-    pi.check_shape(p, pi.datetime.now(pi.timezone.utc).date(), flags)
+    pi.check_shape(p, datetime.now(timezone.utc).date(), flags)
     return [w for _, _, w in flags if "enumeration" in w or "stray" in w or "prints (" in w or "its words" in w]
 
 
