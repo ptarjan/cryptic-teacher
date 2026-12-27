@@ -542,7 +542,7 @@ fi
 rm -f "$SPENT_SAID"
 # A burn whose round launched nothing (the queue held nothing to buy: cold solves are held, so the
 # queue can be a handful of puzzles) ended "done" and left this stamp; the plugin's fires then rest
-# for IDLE_REST_SECS instead of redoing the whole start (index, archive extend, backlog, republish)
+# for IDLE_REST_SECS instead of redoing the whole start (index, backlog, republish)
 # every five minutes for nothing, unless puzzles or answers have landed since (new_work): then it
 # starts at once. Said once an hour in the human log, like a spent week.
 IDLE_UNTIL="$RUNS/.idle_until" IDLE_SAID="$RUNS/.idle_said" IDLE_REST_SECS="${IDLE_REST_SECS:-1800}"
@@ -2893,6 +2893,38 @@ shape_widen() {
   echo "  $lead: the whole shape list drains in this pool — $n more puzzles from the other rules, $(( ${#queue[@]} - at )) queued"
 }
 
+# The annotate queue is dry: top it up from the archives (tools/extend_archive.py walks each
+# paper backwards until the queue is as deep as what the burn annotated in the last seven days).
+# Only here, with nothing left to write and no run in flight: a fetch takes many minutes, and
+# publish_fetched.sh is this tree's one writer while it runs (it commits and pushes what was
+# fetched: an untracked fetched file blocks the sync the moment origin commits the same path).
+# Puzzles or answers landing meanwhile stop it after the source in hand. Either those or a
+# fetched puzzle set POOL_YIELD, which skips the tail pools: the next round reads the backlog.
+# Never fatal. A paper being down is a smaller problem than not annotating.
+extend_when_dry() {
+  local pid before stop="$RUNS/.extend_stop"
+  if [ "$DRY_RUN" = 1 ]; then python3 tools/extend_archive.py --dry-run || true; return 0; fi
+  past_deadline && return 0
+  rm -f "$stop"
+  before=$(git rev-parse HEAD)
+  echo "annotate queue dry: extending the archives ($(date '+%H:%M'))"
+  CT_EXTEND_STOP="$stop" tools/publish_fetched.sh python3 tools/extend_archive.py &
+  pid=$!
+  while kill -0 "$pid" 2>/dev/null; do
+    if [ ! -e "$stop" ] && pool_new_work_due; then
+      echo "new puzzles or answers landed — the archive walk stops after the source in hand"
+      : >"$stop"
+      POOL_YIELD=1
+    fi
+    sleep "${EXTEND_POLL_SECS:-2}"
+  done
+  wait "$pid" ||
+    echo "archive extend failed or its puzzles could not be published — running on what is already on disk"
+  rm -f "$stop"
+  [ "$(git rev-parse HEAD)" = "$before" ] || POOL_YIELD=1
+  echo "archive extend ended ($(date '+%H:%M'))"
+}
+
 # The Annotate queue, as at the start: tools/prereset_plan.py's backlog().
 read_annotate_backlog() {
   local annotate_blocked solve_blocked
@@ -2935,28 +2967,6 @@ if [ ! -f puzzles/index.json ] || ! python3 tools/fetch_puzzle.py --reindex-chan
   python3 tools/fetch_puzzle.py --reindex-from-deploy >/dev/null || echo "pre-wave: --reindex-from-deploy failed" >&2
 fi
 
-# Top the queue up from the archives before reading it. A window spent with
-# nothing left to annotate wastes exactly as much as a window that stops early,
-# and the papers publish four or five a day against a burn that clears far more,
-# so the queue empties on its own. tools/extend_archive.py walks each paper
-# backwards until the queue is as deep as what the burn annotated in the last
-# seven days (and never empty).
-#
-# Here rather than when the queue runs dry: fetching mid-pool would race the
-# reindex the running annotators read through.
-#
-# Never fatal. A paper being down is a smaller problem than not annotating.
-# Through publish_fetched.sh, which commits and pushes what was fetched before
-# any annotator starts: an untracked fetched file blocks the sync (sync_tree) the
-# moment origin commits the same path.
-echo "pre-wave: extending the archives ($(date '+%H:%M'))"
-if [ "$DRY_RUN" = 1 ]; then
-  python3 tools/extend_archive.py --dry-run || true
-else
-  tools/publish_fetched.sh python3 tools/extend_archive.py ||
-    echo "archive extend failed or its puzzles could not be published — running on what is already on disk"
-fi
-
 # --- 1. un-annotated puzzles, and the answerless solved first ---------------
 # The queue, its order and what it leaves out are tools/prereset_plan.py's
 # backlog(). A puzzle without all its answers is solved cold by the run that
@@ -2991,6 +3001,7 @@ while :; do
 if [ "$POOL_PHASE" = "" ] || [ "$POOL_PHASE" = annotate ]; then
   POOL_PHASE=annotate
   if [ ${#queue[@]} -gt 0 ]; then run_pool "Annotate" "$ANNOTATE_PROMPT" 1 || annotate_stopped=1; fi
+  [ "$annotate_stopped" = 1 ] || extend_when_dry
   # Read here, so a re-exec in the field backfills keeps the list it was
   # draining.
   fields=($(python3 tools/backfill_fields.py fields))
@@ -3006,7 +3017,7 @@ fi
 # next month is drained by this job without anyone editing it. Fields drain in
 # the file's key order, which is BACKLOG_MARKERS order in
 # tools/validate_annotations.py (write_backlog writes them so).
-for ((; field_i < ${#fields[@]}; field_i++)); do
+for ((; field_i < ${#fields[@]} && POOL_YIELD == 0; field_i++)); do
   field=${fields[$field_i]}
   shape=0
   [[ $field == wordplay.* && $field != wordplay.unchecked ]] && shape=1

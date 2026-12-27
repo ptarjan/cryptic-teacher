@@ -121,7 +121,8 @@ def walk(keys, held, fetch, what="backfill", finish=None, stop_statuses=(), paus
     sequential but not gapless, so a 404 is normal. An HTTP status in
     `stop_statuses` is not: the fetch has already backed off through its own
     retries, so recording a gap would bake a lie into the archive, and the walk
-    stops instead. `finish` runs once at the end, stopped or not. `pause`
+    stops instead. `finish` runs once at the end, stopped or not, if anything
+    arrived (it rebuilds the index, and nothing new leaves that as it was). `pause`
     seconds after each key asked for, 0 where tools/http_fetch.py paces the
     host. `explain(key, err)` may give its own line for a failure it knows, and
     `summary` the closing line.
@@ -140,7 +141,7 @@ def walk(keys, held, fetch, what="backfill", finish=None, stop_statuses=(), paus
             if err.code in stop_statuses:
                 print(f"STOPPING at {key}: HTTP {err.code} after every retry — "
                       f"{fetched} fetched before it started refusing")
-                if finish:
+                if finish and fetched:
                     finish()
                 raise
             print(f"skip {key}: HTTP {err.code}")
@@ -151,7 +152,7 @@ def walk(keys, held, fetch, what="backfill", finish=None, stop_statuses=(), paus
             missing += 1
         if pause:
             time.sleep(pause)
-    if finish:
+    if finish and fetched:
         finish()
     if summary is None:
         summary = (what + " " if what else "") + (
