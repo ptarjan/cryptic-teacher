@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
-"""What happens to a finished hint run, as one table: the first row of TABLE whose test holds is the verdict.
+"""What the worker does next with what a run left, as tables: the first row whose test holds is the verdict.
 
     printf 'first\\0ok\\0' | python3 tools/worker_verdict.py    # the verdict, its message, and "loud" or nothing
+    ... | python3 tools/worker_verdict.py apply                 # by another table than TABLE (TABLES)
 
-tools/puzzle_worker.sh _worker_finish finds the facts out and acts on the verdict; it decides nothing itself. Three
-lines come back: the verdict, what to say of it, and "loud" when that is also an alert.
+The function of tools/puzzle_worker.sh a table is for finds the facts out and acts on the verdict; it decides nothing
+itself. _worker_finish has TABLE, what becomes of a finished hint run; worker_apply has APPLY, of a finished solve's
+fill and hints; worker_commit has COMMIT, of a `git commit` that failed. Three lines come back: the verdict, what to
+say of it, and "loud" when that is also an alert.
 
 A fact can cost a paid call or change the tree, so the shell does not find them all out first. It names in `unseen`
 those it has not looked at, and a verdict `ask:FACT` sends it to look at that one and come back. A fact neither given
 nor named there is not so. `unknown` is no verdict: the shell then ships nothing.
 
-The facts come on stdin, name NUL value NUL, as the shell came to know them:
+The facts come on stdin, name NUL value NUL, as the shell came to know them. TABLE's:
 
     unseen         the facts not looked at yet
     what           the job ("Annotate", "Backfill features for"...)
@@ -39,6 +42,20 @@ The facts come on stdin, name NUL value NUL, as the shell came to know them:
     unchanged      the finished file is as committed
     blog_kept      how many clues a blog re-check kept ours on
     rows           the puzzle has queue rows to commit
+
+APPLY's, whose verdicts are worker_apply's ways out (it says what each returns):
+
+    withdrawn      why the run took its work back
+    unread         its fill was filed and the preamble it withdrew over read (worker_file_unread)
+    no_fill        it wrote no fill
+    applied        the exit status of the applier's check of the fill (tools/apply_solution.py)
+    said           what the checks printed so far
+    filed          the preamble the fill left definitions to was read, and both filed (worker_read_filed)
+    hints          the exit status of putting the hints back (annotate_check.py; 2: they did not land)
+    hints_mended   the conversation is to be resumed to mend those hints (worker_mend_hints)
+    mended         so too to mend the fill, or to write it (worker_mendable)
+
+COMMIT's: `exit` and `said`, git's; `try`, which of the shell's five this was; `killed`, how many before it were.
 
 Imports the standard library only, and little of it: it starts once for a run with nothing wrong.
 """
@@ -185,6 +202,69 @@ TABLE = [
 ]
 
 
+MEDIA_AWAY = "75"   # downloads.py: the media disk is away, or refused a file; the fill was not judged
+
+
+def took(f):
+    """The applier took the fill."""
+    return f["applied"] == "0"
+
+
+def left(f):
+    """A clues-only fill that leaves definitions blank for a preamble no one has read: without its grants the hints
+    cannot be judged (apply_solution.UNREAD_NOTE)."""
+    return took(f) and bool(re.search(r"^left to the preamble's reading:", f["said"], re.MULTILINE))
+
+
+APPLY = [
+    # A puzzle held as its clues alone that the run could not hint for want of its preamble's reading: its fill is
+    # filed and the preamble read, and the hints wait for the next run. Any other withdrawn run ships neither.
+    ask("unread", lambda f: f["withdrawn"]),
+    Row("filed", lambda f: f["withdrawn"] and f["unread"], "its fill is filed and its preamble read"),
+    Row("withdraw", lambda f: f["withdrawn"], "withdrawn by the run: {withdrawn}"),
+
+    # No verdict on the puzzle: nothing is recorded, and the next launch applies the fill before any model call.
+    Row("keep", lambda f: f["applied"] == MEDIA_AWAY,
+        "the media disk did not serve the check, so the fill is kept and applied at the next launch"),
+    ask("filed", left),
+    Row("filed", lambda f: left(f) and f["filed"], "its fill is filed and its preamble read"),
+    Row("withdraw-unread", left, "its fill left definitions blank for a preamble that could not be read"),
+    # The hints' validation is _worker_finish's to act on. Hints that did not land at all leave the fill without them.
+    ask("hints", took),
+    Row("land", lambda f: took(f) and f["hints"] not in ("", "2"), "the fill and its hints are in"),
+    ask("hints_mended", took),
+    Row("resume", lambda f: f["hints_mended"], "its hints did not land: its conversation mends them"),
+    # A validator error is a verdict on what the run wrote, so the puzzle is not solved again until its inputs change.
+    # Without one (no session to land them as, a stop that is ours to fix) the fill was good, and it is solved again.
+    Row("refuse-hints", lambda f: took(f) and errors(f["said"]), "its hints were refused"),
+    Row("lose-hints", took, "its hints did not land"),
+
+    ask("mended", lambda f: f["no_fill"] or f["applied"]),
+    Row("resume", lambda f: f["mended"], "its conversation mends its fill"),
+    # No fill at all means the CLI stopped, and its last words say whether that was transient.
+    Row("no-fill", lambda f: f["no_fill"], "it wrote no fill"),
+    # The run read an older file: no verdict on the puzzle.
+    Row("answered", lambda f: f["applied"] and "already has published solutions" in f["said"], "answered meanwhile"),
+    # Such answers are mended, not solved again, if the puzzle comes due (failed_inputs.GRID_REFUSED).
+    Row("refuse-grid", lambda f: f["applied"] and re.search("no single grid holds these answers|"
+                                                            "the answers fit no single grid", f["said"]),
+        "no grid holds its answers"),
+    Row("refuse", lambda f: f["applied"], "the applier refused its fill"),
+]
+
+COMMIT = [
+    # A git killed by a signal (SIGBUS leaves finished puzzles staged and says nothing) most likely had a pack or the
+    # index replaced under its mmap by a gc elsewhere; the same commit a few minutes later landed. Three tries in all.
+    Row("again", lambda f: int(f["exit"]) > 128 and int(f["killed"]) < 2, "killed: tried again"),
+    Row("refuse", lambda f: int(f["exit"]) > 128, "killed three times"),
+    # A status or a sync elsewhere in the tree holds index.lock for a moment.
+    Row("wait", lambda f: "index.lock" in f["said"] and int(f["try"]) < 5, "index.lock is held"),
+    Row("refuse", lambda f: f["exit"], "git refused it"),
+]
+
+TABLES = {"finish": TABLE, "apply": APPLY, "commit": COMMIT}
+
+
 def find(facts, table=TABLE):
     """The first row that holds, or None."""
     return next((row for row in table if row.holds(facts)), None)
@@ -214,5 +294,5 @@ def read(data):
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")   # whatever the locale: a message quotes the log
-    given = read(sys.stdin.buffer.read())
-    print(*decide(given), "loud" if loud(given) else "", sep="\n")
+    given, chosen = read(sys.stdin.buffer.read()), TABLES[sys.argv[1] if sys.argv[1:] else "finish"]
+    print(*decide(given, chosen), "loud" if loud(given, chosen) else "", sep="\n")

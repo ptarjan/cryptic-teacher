@@ -19,6 +19,9 @@ SCRIPT="$REPO/tools/puzzle_worker.sh"
 block="$(sed -n '/^worker_commit() {/,/^}/p' "$SCRIPT")"
 if [ -z "$block" ]; then echo "FAIL tools/puzzle_worker.sh no longer defines worker_commit()"; exit 1; fi
 eval "$block"
+# What it asks when git refuses (tools/worker_verdict.py).
+for f in worker_seen worker_ask; do eval "$(sed -n "/^$f() {/,/}\$/p" "$SCRIPT" | awk '{print} /^}/ || (NR == 1 && /}/) {exit}')"; done
+WORKER_TOOLS="$REPO/tools"
 fails=0
 ok() { echo "ok   $1"; }
 bad() { echo "FAIL $1"; fails=$((fails + 1)); }
@@ -105,6 +108,42 @@ case "$ALERTS" in
   *) bad "alert: '$ALERTS'" ;;
 esac
 [ "$(cat "$kills")" = 0 ] && ok "exactly three tries were made" || bad "kills left: $(cat "$kills")"
+
+# 5b. held locks and kills mixed, and what is tried no more: each `git commit` takes the next of $turns
+turns="$tree/turns"
+git() {
+  local turn
+  [ "$1" = commit ] || { command git "$@"; return; }
+  turn=$(head -n 1 "$turns"); sed -i 1d "$turns"
+  case "$turn" in
+    lock) echo "fatal: Unable to create '.git/index.lock': File exists."; return 128 ;;
+    kill) return 135 ;;
+    no) echo "a hook said no"; return 1 ;;
+    *) command git "$@" ;;
+  esac
+}
+mixed() {   # left-over-turns outcome turns...
+  local left="$1" want="$2" got
+  shift 2
+  n=$((${n:-0} + 1))
+  echo "$n" >"m$n.json"; command git add "m$n.json"
+  printf '%s\n' "$@" >"$turns"
+  ALERTS=""
+  worker_commit "Mixed $n" "m$n.json" 2>/dev/null
+  [ "$(command git log -1 --format=%s)" = "Mixed $n" ] && got=landed || got=refused
+  got="$(wc -l <"$turns" | tr -d ' ') $got$([ -z "$ALERTS" ] || echo " alerted")"
+  [ "$got" = "$left $want" ] && ok "$*: $want" || bad "$*: $got, not $left $want"
+}
+mixed 0 landed kill lock kill lock ok
+mixed 1 "refused alerted" lock no ok
+mixed 1 "refused alerted" kill lock kill lock kill ok
+mixed 1 "refused alerted" lock lock lock lock lock ok
+mixed 0 landed lock lock lock lock ok
+WORKER_TOOLS="$tree/none"
+mixed 1 "refused alerted" lock ok
+case "$ALERTS" in *"not tried again: tools/worker_verdict.py ended with exit"*) ok "no verdict: not tried again, and the alert says why" ;; *) bad "alert: '$ALERTS'" ;; esac
+[ -z "$(command git diff --cached --name-only)" ] && ok "nothing of it is left staged" || bad "staged: $(command git diff --cached --name-only)"
+WORKER_TOOLS="$REPO/tools"
 unset -f git
 
 # 6. a puzzle file origin deleted, staged again by a stale tree, stays out
