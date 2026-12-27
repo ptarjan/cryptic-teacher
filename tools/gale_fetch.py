@@ -145,6 +145,9 @@ REPLAN = 45
 PLAN_ROWS, BATCH = 400, 5
 #: Pages downloaded and not yet kept at which the next download waits for the oldest.
 AHEAD = 3
+#: The same until the first page is kept: a run on new code first copies it to the desktop, sixteen minutes on a busy
+#: host (2026-12-27), and the pages wait here meanwhile, ~2 MB each.
+AHEAD_FIRST = 30
 #: Pages whose grid is being looked for on the scans round them, beside the other downloads.
 SEARCHES = 4
 #: The rows a reloaded run had left, for the next to start on while its own first plan is made; not after NEXT_KEEP s.
@@ -1170,7 +1173,7 @@ class Page:
 def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None, got_of=None, log=print,
         fetched=FETCHED, text_of=None, skip=SKIP, lookup_of=None, keep=None, limits=LIMITS, tell=None, reload=None, broken=BROKEN,
         check_page=None, lookups_only=False, push=None, planner=None, control_of=None,
-        beside=None):
+        beside=None, ahead_first=None):
     """Fetch until `limit` downloads, no row left, or a stop. `lookups_only`
     (with a plan of rows not looked up, miss_rows): each is looked up and kept,
     nothing downloaded; `limit` counts the lookups and it ends with the last
@@ -1188,6 +1191,8 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
     push = push or (push_staged if store is None else lambda log: None)
     check_page = (store is None and fetch is None) if check_page is None else check_page  # real runs only
     beside = store is None if beside is None else beside
+    ahead_first = (AHEAD_FIRST if store is None else AHEAD) if ahead_first is None else ahead_first
+    settled = False  # whether a page was kept, or found to hold no grid, yet
     kept_push = push_soon if beside and push is push_staged else push
     sessions = {}  # one per product: a session on one archive 500s on another's
 
@@ -1393,8 +1398,10 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
 
     def settle(job):
         """Note `job`'s page once it is kept, or search for its grid when its page holds none."""
+        nonlocal settled
         jobs.remove(job)
         ex = job.done.exception()
+        settled = True
         if ex is None:
             landed(job) if job.done.result() else search(job)
         elif isinstance(ex, failures):
@@ -1411,7 +1418,8 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
     def settle_ready():
         """Settle the pages done, and the oldest while AHEAD wait; then one search goes on, a download each time, so
         that the rows and the searches take turns, and the oldest while SEARCHES are open."""
-        while jobs and not again and (jobs[0].done.done() or len(jobs) >= AHEAD):
+        while jobs and not again and (
+                jobs[0].done.done() or len(jobs) >= (AHEAD if settled else ahead_first)):
             settle(jobs[0])
         turn = True
         while searches and not again and not errors:

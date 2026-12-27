@@ -254,14 +254,18 @@ def code_files():
     checkout's newer files instead made a v-<new> the session never opens,
     so each reconnect shipped again and failed on v-<old> (2026-10-14)."""
     want = code_dir().rpartition("v-")[2]
-    trees = [_TREES[want]] if want in _TREES else []
-    for path in KEPT.glob("code-*.json"):
-        try:
-            if json.loads(path.read_text()) == want:
-                trees.append(path.stem.removeprefix("code-"))
-        except (OSError, ValueError):
-            continue
-    for tree in trees:
+
+    def trees():
+        if want in _TREES:
+            yield _TREES[want]
+        # Only then the kept hashes, thousands of small files: five minutes to read on the busy host (2026-12-27).
+        for path in KEPT.glob("code-*.json"):
+            try:
+                if json.loads(path.read_text()) == want:
+                    yield path.stem.removeprefix("code-")
+            except (OSError, ValueError):
+                continue
+    for tree in trees():
         try:
             old = tree_files(tree)
         except (OSError, ValueError, subprocess.CalledProcessError):

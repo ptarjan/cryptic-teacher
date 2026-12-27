@@ -26,6 +26,7 @@ a missing cursor, a rebuilt manifest or a changed parser (`version`) makes it
 read them all once.
 """
 import argparse
+import contextlib
 import hashlib
 import importlib
 import json
@@ -463,6 +464,23 @@ def since(name, at, block=1 << 18):
 def latest(name, key):
     """{row[key]: its last row} of manifest `name`."""
     return {r[key]: r for r in rows(name)}
+
+
+def last(name, key, value):
+    """The last row of manifest `name` whose `key` is the text `value`, or None: only the lines naming it are parsed, not
+    all 20 MB (latest)."""
+    try:
+        f = path(name).open("rb")
+    except FileNotFoundError:
+        return None
+    named, found = json.dumps(value).encode(), None
+    with f:
+        for line in f:
+            if named in line:
+                with contextlib.suppress(ValueError):
+                    row = json.loads(line.strip(b"\0 \t\r\n"))
+                    found = row if row.get(key) == value else found
+    return found
 
 
 def cursor_path(name, reader):

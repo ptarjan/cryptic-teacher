@@ -101,6 +101,11 @@ def counted(i):
 out, _, asked, noted, _, _ = go(counted, slow, limit=6)
 assert out[0] == 6 and noted == asked and down[0] <= gf.AHEAD, (out, down)
 
+# Until the first page is kept more may wait: the desktop is being given the new code meanwhile.
+down, gate = [0], threading.Event()
+out, _, asked, noted, _, _ = go(lambda i: (gate.set() if i == 7 else None, PDF)[1], lambda doc: gate.wait(20), limit=9, ahead_first=8)
+assert out[0] == 9 and gate.is_set() and noted == asked, (out, noted)
+
 # 2. Errors are counted in order: a document that always fails is parked after MAX_ERRORS tries running, the pages
 #    before and after it kept; a page that cannot be kept is downloaded again, and three running stop the run.
 bad = ROWS[4][2]["doc"]

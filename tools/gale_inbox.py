@@ -659,7 +659,8 @@ def merge_edition(d, tmp, m, files):
     now[name], now["pages.json"] = files[src.name], json.dumps(merged, indent=1).encode()
     (d / ".pages.json.part").write_bytes(now["pages.json"])
     os.replace(d / ".pages.json.part", d / "pages.json")
-    note_edition(d, [*(editions().get(f"{d.parent.name}/{d.name}", {}).get("sources") or []), m])
+    noted = media_manifest.last(EDITIONS, "edition", f"{d.parent.name}/{d.name}") or {}
+    note_edition(d, [*(noted.get("sources") or []), m])
     return now
 
 
