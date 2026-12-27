@@ -710,6 +710,34 @@ assert gf.requested_rows(kinds) == gf.urgent_rows(kinds) == [("INDA", D(1997, 3,
                                                              ("TTDA", D(1994, 11, 26), "listener")], gf.requested_rows(kinds)
 assert gf.requested_rows(req) == [("TTDA", D(1981, 6, 20)), ("INDA", D(1995, 1, 1)), ("TTDA", D(1930, 4, 18))], gf.requested_rows(req)
 assert gf.requested_days(req) == [D(1981, 6, 20), D(1930, 4, 18)]
+# The rows come from a planning process, asked with this run's own --skip and --only; one that fails is planned here.
+import pickle
+asked = []
+
+
+def planning(cmd, check, timeout):
+    asked.append(cmd[2:3] + cmd[4:])
+    Path(cmd[3]).write_bytes(pickle.dumps(({"A1"}, [("INDA", datetime.date(1995, 1, 1), None)])))
+
+
+assert gf.planned(2, {"TGRH", "INDA"}, run=planning) == ({"A1"}, [("INDA", datetime.date(1995, 1, 1), None)])
+assert asked == [["--plan-to", "--skip", "2", "--only", "INDA,TGRH"]], asked
+
+
+def killed(cmd, check, timeout):
+    raise gf.subprocess.CalledProcessError(-9, cmd)
+
+
+saved_now, said = gf.plan_now, []
+gf.plan_now = lambda skip, only: ("here", skip, only)
+assert gf.planned(0, None, log=said.append, run=killed) == ("here", 0, None) and "CalledProcessError" in said[0], said
+gf.plan_now = saved_now
+# run() takes its documents and rows from a planner when it has one, and passes over a row already got.
+c = Clock()
+got_rows = [({"A1"}, [("TTDA", datetime.date(1995, 1, 2), {"doc": "a1"})])]
+n, why = gf.run(None, False, pacer=pacer(c), fetch=None, store=lambda *a: None, planner=lambda: got_rows.pop() if got_rows else (set(), []),
+                log=lambda *a: None, fetched=tmp / "none.json", limits=limits_file(), tell=lambda t: None, broken=tmp / "nb.json")
+assert n == 0 and "no row to fetch" in why and not got_rows, (n, why)
 hold = req.parent / "holds.txt"
 assert gf.held_products(hold) == set()
 hold.write_text("INDA  # reader not ready\n# FTHA\n")

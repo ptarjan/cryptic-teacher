@@ -198,7 +198,8 @@ def image_day(name):
 
 
 MONTHS_SHORT = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
-DVI_KEPT = 48
+#: Issues' viewer data kept (issue): a row asks for its own day's and a few weeks' either side.
+DVI_KEPT = 12
 
 
 def true_day(dvi):
