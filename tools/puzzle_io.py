@@ -254,7 +254,8 @@ def enumeration_separators(entries):
         for t, seps in zip(targets, separators(fmt, [t["length"] for t in targets])):
             if seps:
                 clue = {**t["clue"], "separators": seps}
-                t["clue"] = {k: clue[k] for k in CLUE_KEYS if k in clue}
+                # the print's own odd words stay vouched for (asPrinted)
+                t["clue"] = {k: clue[k] for k in (*CLUE_KEYS, "asPrinted") if k in clue}
     return entries
 
 
