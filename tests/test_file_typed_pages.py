@@ -42,6 +42,28 @@ def test_our_page_lines_settle_two_readings_letter_for_letter():
     assert settled(b, {"2-down": ("Holding a minor up to nature", "4")}, prints=lambda t: typed.printed_in(page, t))[3]
 
 
+def test_a_closer_look_settles_a_clue_on_the_reading_it_shares():
+    second = {**LIST, "2-down": ("An ice day", "4")}
+    clues, by, alike, lines = settled(LIST, second, looks={"look": {"2-down": ("An ice day", "4")}})
+    assert not lines and clues["2-down"] == ("An ice day", "4") and by["2-down"] == ["m1", "look"] and "2-down" in alike
+    for look in (("A nine day", "4"), ("A nice day", "5"), ("A n{?}ce day", "4")):
+        clues, _, _, lines = settled(LIST, second, looks={"look": {"2-down": look}})
+        assert "2-down" not in clues and len(lines) == 1, look
+    # one look alone is no second reading; two alike are, and two that back different readers settle nothing
+    bare = {"1-across": LIST["1-across"]}
+    assert settled(bare, bare, looks={"look": {"2-down": LIST["2-down"]}})[3]
+    assert not settled(bare, bare, looks={"look": {"2-down": LIST["2-down"]}, "eye": {"2-down": LIST["2-down"]}})[3]
+    assert settled(LIST, second, looks={"look": {"2-down": LIST["2-down"]}, "eye": {"2-down": ("An ice day", "4")}})[3]
+
+
+def test_a_look_sets_a_linked_clues_label_under_its_head_or_its_tail():
+    said = {"26-across": ("The serpent has joined the plants", None)}
+    for at in ("26-across", "29-across"):
+        clues, _, _, lines = settled(said, said, looks={"look": {at: ("(26, 29) The serpent has joined the plants", None)}})
+        assert not lines and clues == {"26-across": ("(26, 29) The serpent has joined the plants", None)}, at
+    assert settled(said, said, looks={"look": {"29-across": ("(26, 29) Another clue", None)}})[3]
+
+
 def test_one_reader_is_held_unless_ours_bears_him_out_or_asked():
     assert len(settled(LIST)[3]) == 2
     assert not settled(LIST, own=LIST)[3] and not settled(LIST, one_reader=True)[3]

@@ -13,7 +13,8 @@ the page must pass the reader's own number-date check as that number on that day
 (a TSV with "page", an edition folder, and "id" or "paper" and "date") names the page where the day's is not to be guessed.
 
 The readers' clues are settled first (settled): a clue two readers type in other words, or with another count, stands only
-where our own reading of the page is one of the two; else the page is held and the lines printed (and kept in
+where our own reading of the page is one of the two, or where a closer look at that clue (--looks) reads it as one of them
+does; else the page is held and the lines printed (and kept in
 <out>.differ/<id>.txt). Then each paper's own checks, none of them eased:
   - Every other series: the held copy's grid, or where the page has no held copy a copy made here (new_copy): the
     number and day are the ledger's, the grid our reader's picture read, which a typed grid must equal, or where it read
@@ -154,22 +155,57 @@ def split_word(split, whole):
                                         and a[i + 2:] == b[i + 1:] for i in range(len(b)))
 
 
-def settled(readings, own=None, prints=None, one_reader=False):
+def on_heads(looks, readings):
+    """`looks` ({name: {light: (text, count)}}) with a line read under the tail of a linked clue ("(26, 29) Words" under 29
+    across) moved to its head: the one light of the label's first number whose words a reader typed as these."""
+    out = {name: {} for name in looks}
+    for name, lines in looks.items():
+        for light, (text, count) in lines.items():
+            if (m := LABEL.match(text or "")) and not labelled(light, text):
+                numbers = [int(n) for n in re.findall(r"\d+", m.group(1))]
+                heads = [k for way in ("across", "down") if (k := f"{numbers[0]}-{way}") != light
+                         and any(same_words(unlabelled(k, r[k][0])[0], text[m.end():]) for r in readings.values() if k in r)]
+                if int(light.split("-")[0]) in numbers[1:] and len(heads) == 1:
+                    out[name][heads[0]] = text, count
+                    continue
+            out[name].setdefault(light, (text, count))
+    return out
+
+
+def backed(read, seen):
+    """The one reading that a look of `seen` ({name: (text, count)}) shares with a reader of `read` or another look, as
+    {name: (text, count)} of all who read it so; {} where no look shares one, or two looks back different readings."""
+    every = [*read.items(), *seen.items()]
+    groups = [g for v in seen.values()
+              if len(g := {m: o for m, o in every if o[1] == v[1] and same_words(o[0], v[0])}) > 1]
+    return groups[0] if groups and all(set(g) == set(groups[0]) for g in groups) else {}
+
+
+def settled(readings, own=None, prints=None, one_reader=False, looks=None):
     """({light: (text, count)}, {light: [readers]}, lights typed alike, lines that differ) of `readings` ({reader: {light:
     (text, count)}}). `own`: our reading's {light: (text, count or None)}; `prints(text)`: whether our reader's lines of
     the page spell that text, for a page with no clue list of ours. A light the readers do not all give, in the same
-    words and count, takes the reading ours agrees with; where that is not one reading, it is a line that differs."""
+    words and count, takes the reading ours agrees with; where that is not one reading, it is a line that differs.
+
+    `looks` ({name: {light: (text, count)}}): closer looks at single clues, no reading of the page. Where the rest settles
+    nothing, a look that reads the words and count a reader or another look does settles the light on them (backed), and
+    a link's label the readers left off stands where a look sets it before the same words."""
     import ocr_clues
     import quotes
     own, names = own or {}, sorted(readings)
     clues, by, alike, lines = {}, {}, set(), []
+    looks = on_heads(looks or {}, readings)
 
     def ours(light, said):
         text, count = own.get(light) or ("", None)
         return bool(text.strip()) and same_words(text, said[0]) and (not count or not said[1] or count == said[1])
-    for light in dict.fromkeys(k for n in names for k in readings[n]):
+    def whole(v):
+        return v and v[0].strip() and not UNREAD.search(f"{v[0]}{v[1]}")
+    for light in dict.fromkeys(k for said in (*(readings[n] for n in names), *looks.values()) for k in said):
         said = {n: readings[n].get(light) for n in names}
-        read = {n: v for n, v in said.items() if v and v[0].strip() and not UNREAD.search(f"{v[0]}{v[1]}")}
+        read = {n: v for n, v in said.items() if whole(v)}
+        looked = {n: ls[light] for n, ls in looks.items() if whole(ls.get(light))}
+        seen = {n: (unlabelled(light, v[0])[0], v[1]) for n, v in looked.items()}
         # A label one reader set before the words and another left off is no difference in them
         if any(not unlabelled(light, v[0])[1] for v in read.values()):
             read = {n: (unlabelled(light, v[0])[0], v[1]) for n, v in read.items()}
@@ -184,22 +220,30 @@ def settled(readings, own=None, prints=None, one_reader=False):
         if not picked and len(read) == len(names) > 1 and len({v[1] for v in read.values()}) == 1:
             picked = {n: v for n, v in read.items()
                       if all(same_words(o[0], v[0]) or split_word(o[0], v[0]) for o in read.values())}
+        if not picked and seen:
+            picked = backed(read, seen)
         texts = list(picked.values())
         if not picked or any(v[1] != texts[0][1] or not same_words(v[0], texts[0][0]) for v in texts):
             number, direction = light.split("-")
             lines.append("\n  ".join([f"{direction[0].upper()} {number}", *(
                 f"{n}: " + (f"{v[0]} ({v[1]})" if v else "(no such clue)") for n, v in said.items()),
-                f"ours: {(own.get(light) or ('', None))[0] or '(nothing)'}"]))
+                *(f"{n}: {v[0]} ({v[1]})" for n, v in looked.items()), f"ours: {(own.get(light) or ('', None))[0] or '(nothing)'}"]))
             continue
         # readings alike but for their stops: the one ours prints too, else the first reader's
         mine = held_copies.exact((own.get(light) or ("",))[0])
         text, count = next((v for v in texts if held_copies.exact(v[0]) == mine), texts[0])
         clues[light] = quotes.straight(text), count
-        by[light] = list(picked)
-        same = [v for v in texts if held_copies.exact(v[0]) == held_copies.exact(clues[light][0])]
+        aside = {n: v for n, v in seen.items() if n not in picked and v[1] == count
+                 and held_copies.exact(v[0]) == held_copies.exact(clues[light][0])}
+        by[light] = [*picked, *aside]
+        same = [v for v in (*texts, *aside.values()) if held_copies.exact(v[0]) == held_copies.exact(clues[light][0])]
         # a letter standing alone is the print's only on two readers' word, ours no second
         if len(same) + (mine == held_copies.exact(clues[light][0])) >= 2 and (len(same) >= 2 or not ocr_clues.lone_printed(text)):
             alike.add(light)
+        labels = [v[0][:LABEL.match(v[0]).end()] for v in looked.values()
+                  if v[1] == count and unlabelled(light, v[0])[1] and same_words(unlabelled(light, v[0])[0], clues[light][0])]
+        if labels and not unlabelled(light, clues[light][0])[1]:
+            clues[light] = quotes.straight(labels[0]) + clues[light][0], count
     return clues, by, alike, lines
 
 
@@ -1259,6 +1303,7 @@ SERIES = ("ftcryptic", "times", "telegraph", "sundaytimes", "timesjumbo", "indep
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--readings", type=Path, required=True, help="a folder of one folder a reader")
+    ap.add_argument("--looks", type=Path, help="a folder of one folder a closer look: <id>.txt, only the clues looked at (settled)")
     ap.add_argument("--out", type=Path, required=True, help="the verdicts, one JSON row a page")
     ap.add_argument("--series", action="append", choices=SERIES, help="only these")
     ap.add_argument("--numbers", type=Path, help='TSV "page, date, number_printed" of the pages named by their day')
@@ -1281,6 +1326,7 @@ def main(argv=None):
     typed = {stem: r for stem, r in readers_of(args.readings).items() if stem.split("-")[0] in (args.series or SERIES)}
     printed = {r["page"]: r.get("number_printed", "") for r in tsv(args.numbers)} if args.numbers else {}
     told_of = json.loads(args.told.read_text()) if args.told else {}
+    looks_of = readers_of(args.looks) if args.looks else {}
     seen = set(args.seen.read_text(encoding="utf-8").split()) if args.seen else set()
     told, told_edition = {}, {}
     for r in tsv(args.editions) if args.editions else ():
@@ -1322,17 +1368,19 @@ def main(argv=None):
         """settled() of the page's readers, its row noted and its differing lines printed; None when the page is held."""
         import clue_text
         import ocr_clues
-        row, readings = rows[pid], {}
-        for name, folder in pages[pid].items():
+        row, readings, looks = rows[pid], {}, {}
+        sources = [(name, folder, readings) for name, folder in pages[pid].items()]
+        sources += [(name, folder, looks) for name, folder in looks_of.get(stem_of[pid], {}).items()]
+        for name, folder, into in sources:
             clues, why = held_copies.typed_clues([folder / f"{stem_of[pid]}.txt"])
             clues = clues and {k: (clue_text.line_end_hyphens(t, ocr_clues.is_word, ocr_clues.compound), n)
                                for k, (t, n) in clues.items()}
             if why:
                 row.setdefault("readers", {})[name] = why
             else:
-                readings[name] = {**clues, **(figure_clues(folder / f"{stem_of[pid]}.txt") if row["series"] == "listener" else {})}
+                into[name] = {**clues, **(figure_clues(folder / f"{stem_of[pid]}.txt") if row["series"] == "listener" else {})}
         for light in told_of.get(pid, {}).get("nocount") or ():
-            for said in readings.values():
+            for said in (*readings.values(), *looks.values()):
                 if light in said:
                     said[light] = countless(said[light][0]), None
             if own and light in own:
@@ -1340,7 +1388,7 @@ def main(argv=None):
         if not readings:
             row["result"] = f"held: no whole reading: {row.get('readers')}"
             return None
-        clues, by, alike, lines = settled(readings, own, prints, args.one_reader)
+        clues, by, alike, lines = settled(readings, own, prints, args.one_reader, looks)
         if lines:
             row["result"], row["differ"] = f"held: the readers differ on {len(lines)} clues", len(lines)
             json_merge.write_atomic(differ / f"{pid}.txt", "\n".join(lines) + "\n")
