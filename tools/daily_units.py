@@ -162,6 +162,9 @@ PHASES = [
     # ratings (progress_record, blog_comment_difficulty) runs in CI (.github/workflows/ratings.yml);
     # this unit hands it the counts only the home server holds.
     ("progress-counts", DAY, 10 * 60, ()),
+    # Canberra Times articles printing a puzzle held by now, credited to it (credit_canberra_reprints.py):
+    # here, not in CI, because the article texts are on the media disk.
+    ("canberra-reprints", DAY, 45 * 60, ()),
     ("checks", DAY, 45 * 60, ()),
     ("minute", 6 * HOUR, 30 * 60, ()),
     ("reports", 2 * HOUR, 90 * 60, ()),
@@ -186,6 +189,7 @@ GENERATED = {
     "genius": False,
     "blog-facts": False,
     "progress-counts": False,
+    "canberra-reprints": False,
     "minute": False,
     # Only its Claude fix pass does, which builds them first (daily_update.sh).
     "reports": False,

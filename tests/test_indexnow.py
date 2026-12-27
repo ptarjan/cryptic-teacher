@@ -23,7 +23,7 @@ with tempfile.TemporaryDirectory() as tmp:
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(text)
 
-    page(".", '<link href="style.css?v=aaa">home')
+    page(".", '<link href="site.css?v=aaa">home')
     page("puzzles/x-1", "one")
     page("puzzles/1", '<meta http-equiv="refresh" content="0; url=/puzzles/x-1/">')
     (site / "sitemap-recent.xml").write_text(f"<loc>{I.BASE}/</loc><loc>{I.BASE}/nope/</loc>")
@@ -31,7 +31,7 @@ with tempfile.TemporaryDirectory() as tmp:
     results["COLD"] = cold == [f"{I.BASE}/"]
     results["NOREDIRECT"] = f"{I.BASE}/puzzles/1/" not in now and f"{I.BASE}/puzzles/x-1/" in now
     man.write_text(I.json.dumps(now))
-    page(".", '<link href="style.css?v=bbb"><p>home')
+    page(".", '<link href="site.css?v=bbb"><p>home')
     page("puzzles/x-1", "two")
     results["CHANGED"] = I.changed(site, man)[0] == [f"{I.BASE}/puzzles/x-1/"]
 key = pathlib.Path(I.ROOT, f"{I.KEY}.txt")

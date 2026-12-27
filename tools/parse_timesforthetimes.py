@@ -78,7 +78,7 @@ NUMBERED = re.compile(r"^(\d{1,2})(?!\d|[.:]\d)\s*[.):]?\s*(.*)$")
 #: an abbreviation the answer goes on past, "ST. HELENA – S for Society".
 ANSWER = re.compile(
     r"^([A-Z][A-Z0-9'\u2019()\[\]+,. \-]{1,70}?)"
-    r"(?:\s*(?:[\u2013\u2014=;:]|-\s|-\s*$|$)|\s+-"
+    r"(?:\s*(?:[\u2013\u2014=;:]|-\s|-\s*$|$)|\s+-|\s*[?!]\s*[\u2013\u2014]"
     r"|\.\s+(?=[A-Z][a-z])|(?<=[A-Z]{2})\.\s+(?=[A-Z']+\s*=|[A-Z]\s*[\u2013\u2014-]))")
 #: Wordplay written into the answer itself: S(L)OUGH, YOR[I+C]K, RICE,PAPER.
 #: The letters in order are the answer — the brackets are the blogger showing
@@ -878,6 +878,18 @@ def answer_words(printed):
                         for part in WORD_BREAK.split(printed)) if w]
 
 
+#: An answer run straight on into its wordplay, with no mark to stop at: "IDYLLS reversal of DI, YLLS",
+#: "CUSTARD (A CRUST)*". Read only on the line under a clue that prints no count, so nothing else says
+#: where the answer ends (countless_answer).
+RUN_ON = re.compile(r"^([A-Z][A-Z'\u2019]+(?:[ \-][A-Z][A-Z'\u2019]+)*)\s+(?=\([A-Z]|(?:reversal|anagram|hidden)\b)")
+
+
+def countless_answer(line):
+    """The capitals a run-on answer line opens with, three letters or more, else None."""
+    m = RUN_ON.match(line)
+    return m.group(1) if m and len(re.sub(r"[^A-Z]", "", m.group(1))) >= 3 else None
+
+
 def typed_count(clue):
     """The count of a clue whose enumeration ends in a stray mark ENUM does not
     read, "(4,5).", as the enumeration it means; None if it has none."""
@@ -1431,8 +1443,8 @@ def read_entries(rendered, orphans=None):
             count = typed_count(clue)
             if count:
                 printed = answer_by_enum(ln, count)
-            elif plain_style and just_clued == CLUED_REACH - 1 and not WORDED_ENUM.search(clue):
-                printed = plain_answer(ln)
+            elif just_clued == CLUED_REACH - 1 and not WORDED_ENUM.search(clue):
+                printed = countless_answer(ln) or (plain_answer(ln) if plain_style else None)
         if printed and lights is not None:
             flush(printed)
             lights, clue, enum = None, None, None

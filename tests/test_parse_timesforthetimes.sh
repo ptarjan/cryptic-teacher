@@ -1027,5 +1027,14 @@ small='<p>Across</p><p>11. Old-fashioned lift (5)<br />hoise HOUSE (college) wit
 check "a small-letter answer ahead of capital wordplay is the answer" \
   "11|across|HOISE|5|Old-fashioned lift (5)" "$(run "$small")"
 
+# Sunday Times 4992/4652/4658 print no counts: the answer can run straight on
+# into its wordplay, or end in a question mark before its dash.
+bare='<p>Down</p><p>4<br />Upset girl cries, missing English poems<br />IDYLLS reversal of DI, YLLS</p>
+<p>5<br />On top of dessert, a crust plastered in sauce<br />CUSTARD (A CRUST)*, D.-</p>
+<p>6<br />Moving cry from an impatient child?<br />ARE WE THERE YET? &#8211; CD.</p>'
+got="$(run "$bare")"
+check "an answer run on into its wordplay under an uncounted clue" \
+  "IDYLLS CUSTARD AREWETHEREYET" "$(echo "$got" | cut -d'|' -f3 | xargs)"
+
 if [ "$fails" -gt 0 ]; then echo "$fails FAILURE(S)"; exit 1; fi
 echo "all checks passed"

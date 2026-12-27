@@ -250,7 +250,7 @@ import { offlineAuto } from "./offline.js";
   }
 
   // Bursts that go off once, staggered across the box. Each spark carries the
-  // vector it flies along as custom properties and one keyframe in style.css
+  // vector it flies along as custom properties and one keyframe in web/app.css
   // flies all of them: the angles are computed here so the spread is even,
   // which is the difference between a firework and a handful of dots.
   // prefers-reduced-motion turns the whole thing off and leaves the sentence.

@@ -20,7 +20,7 @@ def label_url(kind, word):
 def rating_badge(kind, word, link=True):
     """A difficulty band (kind "diff") or an enjoyment word ("joy"), the ONE way
     any page draws one: the outlined pill the app's ratingBadge() draws, its
-    colour fixed per label by style.css, linking to the page for that label.
+    colour fixed per label by web/shared.css, linking to the page for that label.
     `link=False` where the badge already sits inside a link or a button. Nothing
     for no label. Every use goes through here (tests/test_rating_badges.py)."""
     if not word:
@@ -52,7 +52,7 @@ def setter_fans_said(fans):
 
 def setter_fans_badge(fans):
     """The dashed pill for an unrated puzzle whose setter's puzzles solvers mostly loved or liked
-    (tools/enjoyment.py setter_fans); its colour and dashes are style.css's."""
+    (tools/enjoyment.py setter_fans); its colour and dashes are web/shared.css's."""
     return f'<span class="badge setter-fans" title="{esc(setter_fans_said(fans))}">setter usually liked</span>'
 
 

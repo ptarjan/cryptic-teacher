@@ -12,7 +12,7 @@ const path = require("path");
 const { execFileSync } = require("child_process");
 
 const ROOT = path.resolve(__dirname, "..");
-const SRC = fs.readFileSync(path.join(ROOT, "landing.js"), "utf8");
+const SRC = fs.readFileSync(path.join(ROOT, "web/landing.js"), "utf8");
 const EVENTS = require("../sync/events.js");
 const { plain: assert, fails } = require("./_check.js");
 

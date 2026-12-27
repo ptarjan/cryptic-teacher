@@ -764,6 +764,7 @@ import plan_saved
 import plan_stages
 import plan_verdicts
 import refetch_purge
+import reprints
 import scan_queue
 import solution_serving
 import vlm_reader
@@ -1023,7 +1024,7 @@ FETCHERS = {
     "archive.org": {"plan": lambda: fetch_ao.plan(fetch_ao.downloads.ARCHIVE_ORG), "workers": 12, "seconds": 1200},
     # Trove is asked at most once a second across every unit (fetch_trove
     # pace()); three at once overlap one's request with the others' waits.
-    "trove": {"plan": lambda: fetch_trove.plan(), "workers": 3, "seconds": 900},
+    "trove": {"plan": lambda: uncredited(fetch_trove.plan()), "workers": 3, "seconds": 900},
     # The Nation's page scans (archive.org pub_nation) and the reading of their crosswords: one at a time, one
     # request every few seconds, the reading in a niced child. Fetch units come after every scan and read in the queue.
     "nation": {"plan": lambda: fetch_nation_scans.plan(), "workers": 1, "seconds": 1800},
@@ -4929,12 +4930,24 @@ TROVE_REPLAN = 300
 _TROVE = {}
 
 
+def uncredited(units, credited=None):
+    """The Trove `units` (article reads, clue-zone fetches) less those of a print date credited to the held
+    puzzle it reprints (tools/credit_canberra_reprints.py): the series holds one puzzle a date, so there is
+    nothing left to file. A read annotation asked for stays, and an article not fetched yet: its date is
+    not known here."""
+    if credited is None:
+        credited = reprints.printed_ids(reprints.original_files("canberra"), "trove-credited")
+    days = {i.split("-")[1] for i in credited if i.startswith("canberra-")}
+    day = lambda u: u.get("date") or (ftp.article_date(ftp.CACHE / u["zones"]) if u.get("zones") else "")
+    return [u for u in units if u.get("force") or not (d := day(u)) or str(int(d[2:].replace("-", ""))) not in days]
+
+
 def trove_plan(reread, asked):
-    """file_trove_puzzles.plan()'s units, made again every TROVE_REPLAN
+    """file_trove_puzzles.plan()'s units still to file (uncredited), made again every TROVE_REPLAN
     seconds or when the annotation asks change."""
     asked = frozenset(asked)
     if _TROVE.get("asked") != asked or time.monotonic() - _TROVE.get("at", -TROVE_REPLAN) >= TROVE_REPLAN:
-        units = [{**u, "kind": "read", "paper": "trove"} for u in ftp.plan(reread=reread, asked=asked)]
+        units = [{**u, "kind": "read", "paper": "trove"} for u in uncredited(ftp.plan(reread=reread, asked=asked))]
         _TROVE.update(asked=asked, at=time.monotonic(), units=units)
     return _TROVE["units"]
 

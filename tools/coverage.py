@@ -57,7 +57,7 @@ import downloads
 import file_trove_puzzles
 import ft_pdf_failed
 import media_manifest
-import mtime_cache
+import reprints
 import scan_queue
 import series as series_meta
 import wake_room
@@ -156,6 +156,9 @@ def _causes():
     out[("none", "no-issue")] = Cause(
         "tools/gale_docs.py", "no issue printed or held: Gale's list of the paper's issues has none that day (a strike, "
         "as in March-April 1955, or an issue lost to the archive)", False, False)
+    out[("none", "not-in-gale")] = Cause(
+        "tools/gale_docs.py", "not in Gale: its issue's contents name no such crossword (gale_docs.absent), and no other "
+        "free source prints it", False, False)
     import file_blog_puzzles
     for blog, filer in (("timesforthetimes", "tools/file_times_puzzles.py"),
                         ("bigdave44", "tools/file_telegraph_puzzles.py")):
@@ -375,34 +378,31 @@ def reprinted_ids(series):
     return {i for i in _reprinted_ids(ROOT) if series_meta.parse_id(i)[0] == series}
 
 
-def _other_books():
-    """The book numbers nothing holds, renamed to a puzzle another book holds. A rename inside one book only corrects
-    a position, and says nothing about the puzzle printed at the old one."""
+def _renamed(root):
+    """(renamed_ids.json's rows, the ids live to them). A clue list held at a renamed id is not live: it is a copy of
+    the puzzle its row names (clues_only.fold_copies)."""
     import renamed_ids
-    path = ROOT / "tools" / "data" / "renamed_ids.json"
-    held = {p.stem for p in [*(ROOT / "puzzles" / "book").glob("*/*.json"), *(ROOT / "clues_only" / "book").glob("*.json")]}
-    now = renamed_ids.current(renamed_ids.read(path), held) if path.exists() else {}
-    ids = [(series_meta.parse_id(a), series_meta.parse_id(b)) for a, b in now.items()]
-    per = series_meta.POSITIONS_PER_BOOK
-    return {n for (s, n), (_, m) in ids if s == "book" and n // per != m // per}
+    path = root / "tools" / "data" / "renamed_ids.json"
+    rows = renamed_ids.read(path) if path.exists() else {}
+    return rows, ({p.stem for p in (root / "puzzles").glob("*/*/*.json")}
+                  | {p.stem for p in (root / "clues_only").glob("*/*.json")} - rows.keys())
+
+
+def _other_books():
+    """The book numbers whose puzzle another book holds: each is renamed to it, its own clue list held or not."""
+    import renamed_ids
+    now = renamed_ids.current(*_renamed(ROOT))
+    return {series_meta.parse_id(a)[1] for a, b in now.items()
+            if series_meta.is_book(series_meta.parse_id(a)[0]) and series_meta.is_book(series_meta.parse_id(b)[0])
+            and not renamed_ids.same_book(a, b)}
 
 
 @functools.cache
 def _reprinted_ids(root):
     import renamed_ids
     files = [*(root / "puzzles").glob("*/*/*.json"), *(root / "clues_only").glob("*/*.json")]
-    path = root / "tools" / "data" / "renamed_ids.json"
-    renamed = renamed_ids.read(path) if path.exists() else {}
-    out = set(renamed_ids.reprinted_in(renamed, {p.stem for p in files}))
-    def refs(p):
-        text = p.read_text(encoding="utf-8")
-        if '"reprintedIn"' not in text:
-            return []
-        return [series_meta.puzzle_id(r["series"], r["number"])
-                for r in (json.loads(text).get("source") or {}).get("reprintedIn") or ()]
-
-    for ids in mtime_cache.scan("coverage-reprinted", files, refs).values():
-        out |= set(ids)
+    out = set(renamed_ids.reprinted_in(*_renamed(root)))
+    out |= reprints.printed_ids(files, "coverage-reprinted")
     return frozenset(out)
 
 
@@ -575,8 +575,9 @@ def gale_pages(filer):
         yield (filer.filing_series(paper), day[:10],
                archive_coverage.verdict_class(row, archive_coverage.corpus(filer.filing_series(paper))[1]),
                page_number(row))
-    for doc in gale_fetch.load(gale_fetch.FETCHED).values():
-        series = gale_series(doc.get("prod", "TTDA"), doc["date"])
+    prize = prize_docs()
+    for key, doc in gale_fetch.load(gale_fetch.FETCHED).items():
+        series = "indysunday" if key.upper() in prize else gale_series(doc.get("prod", "TTDA"), doc["date"])
         if series and (series, doc["date"]) not in seen:
             seen.add((series, doc["date"]))
             yield series, doc["date"], "downloaded", None
@@ -597,11 +598,12 @@ def page_number(row):
 @functools.cache
 def gale_keys():
     """{series: gale_docs.CACHE key prefixes its issue of a date is looked up under}. The Independent on
-    Sunday's own prize puzzle (indysunday) has none: its Sundays' entries are the Beelzebub's."""
+    Sunday's own prize puzzle (indysunday) has its own; its Sundays' plain entries are the Beelzebub's."""
     import gale_docs
     import gale_inbox
     out = {"times": ("TTDA/",), "listener": ("LSNR/", f"TTDA/{gale_docs.LISTENER_KIND}/"),
-           "mephisto": (f"STHA/{gale_docs.MEPHISTO_KIND}/",), "timesjumbo": (f"TTDA/{gale_docs.JUMBO_KIND}/",)}
+           "mephisto": (f"STHA/{gale_docs.MEPHISTO_KIND}/",),
+           "indysunday": (f"INDA/{gale_docs.INDA_PRIZE_KIND}/",), "timesjumbo": (f"TTDA/{gale_docs.JUMBO_KIND}/",)}
     for table in (gale_inbox.OTHERS, gale_inbox.SUNDAYS):
         out |= {other.series: (f"{prod}/",) for prod, other in table.items()}
     return out
@@ -628,6 +630,29 @@ def gale_cause(series, date, slack=0):
                 seen.add("not-listed" if "doc" not in e else
                          "page-held" if e["doc"].upper() in got else "by-hand-only")
     return next((c for c in ("page-held", "by-hand-only", "not-listed") if c in seen), "by-hand-only")
+
+
+def prize_docs():
+    """The documents looked up as the Independent on Sunday's own prize puzzle and not also as its Beelzebub:
+    fetched.json names a document's product and date, which the two share."""
+    docs, head = _gale_docs()[0], gale_keys()["indysunday"][0]
+    return {e["doc"].upper() for k, e in docs.items() if k.startswith(head) and "doc" in e
+            and (docs.get("INDA/" + k[len(head):]) or {}).get("doc") != e["doc"]}
+
+
+@functools.cache
+def _prize_absent():
+    import gale_docs
+    return gale_docs.absent("INDA", gale_docs.INDA_PRIZE_KIND, _gale_docs()[0])
+
+
+def not_in_gale(series, date):
+    """Whether the Sunday nearest `date` (ISO, estimated) is one whose issue Gale holds no Prize Crossword of
+    (gale_docs.absent). Only indysunday: another paper's unlisted dates may still have their page guessed."""
+    if series != "indysunday":
+        return False
+    day = datetime.date.fromisoformat(date) + datetime.timedelta(days=3)
+    return (day - datetime.timedelta(days=(day.weekday() + 1) % 7)).isoformat() in _prize_absent()
 
 
 #: Where a reader that runs on another machine publishes its ledger's rows ({"number"}), beside TROVE_LIVE.
@@ -830,6 +855,8 @@ def claim_numbered_sources(led, series, by_number):
             led.claim(n, "archive.org", "page-held" if held[issue] else "not-read")
         elif gale != "page-held" and near(ordinals, day) is not None:
             led.claim(n, "archive.org", "not-fetched")
+        elif gale == "not-listed" and not_in_gale(series, iso):
+            led.claim(n, "none", "not-in-gale")
         elif gale:
             led.claim(n, "gale", gale)
 
@@ -1220,10 +1247,10 @@ def books():
     filed = collections.defaultdict(set)
     led.reprinted = {f"{n // 1000}:{n % 1000}" for n in
                      (series_meta.parse_id(i)[1] for i in reprinted_ids("book"))}
-    for n in held_numbers("book"):
-        filed[n // 1000].add(n % 1000)
     # A position whose puzzle another book holds with its grid (clues_only.fold_copies): that book counts it.
     twice = _other_books()
+    for n in held_numbers("book") - twice:
+        filed[n // 1000].add(n % 1000)
     unmeasured, no_id = [], []
     for b in registry:
         i, ident = b["book_index"], b["identifier"]
@@ -1248,6 +1275,13 @@ def books():
         stop = report.get("status")
         if not due:
             no_id += [f"{i}:{n}" for n, r in rows.items() if r.get("status") == "id-taken"]
+        # A leaf whose own number another of the book's puzzles holds is reported past the printed count
+        # (acquire_book.number_puzzles), or held there: it is a leaf of the positions with no row, the ones still
+        # missing first.
+        past = iter([*sorted((book_status(r) for n, r in rows.items()
+                              if isinstance(n, int) and n > count and n not in got),
+                             key=lambda cause: cause in BOOK_ELSEWHERE),
+                     *("split-moved" for n in got if n > count)])
         for p in range(1, count + 1):
             if p in got or i * series_meta.POSITIONS_PER_BOOK + p in twice:
                 continue
@@ -1266,7 +1300,7 @@ def books():
             elif report_deferred:
                 cause = "media-down"
             else:
-                cause = "read-no-report"
+                cause = next(past, "read-no-report")
             if cause in BOOK_ELSEWHERE:
                 continue
             led.exists.add(f"{i}:{p}")

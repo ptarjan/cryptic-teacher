@@ -39,6 +39,7 @@ import grid_halfturn
 import downloads
 import ocr_remote
 import parse_timesforthetimes as parser
+import pile_notes
 import reconstruct_grid as rg
 
 CACHE = downloads.TIMESFORTHETIMES
@@ -1738,6 +1739,7 @@ def run(limit_puzzles=None, series=None, write=True, seed=None,
                                   "max_nodes": max_nodes, "lights": lit,
                                   "gaps_filled": MAX_GAPS}) + "\n")
             log.flush()
+            pile_notes.add(rec["series"], "blog")
         by_series[rec["series"]][key] += 1
         if not grids:
             holes.append((rec["series"], rec["slug"], len(rec["entries"])))

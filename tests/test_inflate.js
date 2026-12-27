@@ -6,7 +6,7 @@ const assert = require("assert");
 const fs = require("fs");
 const path = require("path");
 const zlib = require("zlib");
-const gunzip = require("../inflate.js");
+const gunzip = require("../web/inflate.js");
 
 const ROOT = path.join(__dirname, "..");
 const cases = ["", "a", "hello hello hello hello", "x".repeat(70000)];

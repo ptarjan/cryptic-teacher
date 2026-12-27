@@ -51,7 +51,7 @@ const m = pushed.length;
 reg["btn-picker"].onclick();
 assert(pushed.length === m, "outside the app the panel pushes no history");
 
-const css = fs.readFileSync(path.join(__dirname, "..", "style.css"), "utf8");
+const css = require("../tools/css_src").read(path.join(__dirname, ".."));
 assert(/html\.standalone #picker-panel, html\.standalone #stats-panel \{[^}]*position: fixed[^}]*bottom: calc\(56px/.test(css),
   "in the app the panels fill the screen above the tab bar");
 assert(/html\.standalone #btn-picker-close, html\.standalone #btn-stats-close \{ display: none; \}/.test(css),

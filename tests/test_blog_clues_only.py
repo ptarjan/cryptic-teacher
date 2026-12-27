@@ -145,6 +145,13 @@ if problems or firsts[0] != "Linked clue" or len(firsts[1]) != 1 \
         or "length" in held_whole["clues"][a["direction"]][0]:
     fails.append(f"a linked answer printed whole was not held as its lights: {problems} {firsts}")
 
+# A continuation the post also gives its own "See N" row (independent-8853) is one light, not two.
+own_row = {**whole, "entries": whole["entries"] + [{**b, "clue": f"See {a['number']}", "enumeration": None}]}
+held_once, problems = fbp.hold_clues(own_row, "sundaytel", date, None, TOOL, 15)
+count, want = sum(map(len, held_once["clues"].values())), sum(map(len, held_whole["clues"].values()))
+if problems or count != want:
+    fails.append(f"a continuation with its own row was held twice: {count} lights, want {want} {problems}")
+
 if fails:
     print("FAIL test_blog_clues_only:\n  " + "\n  ".join(fails))
     sys.exit(1)

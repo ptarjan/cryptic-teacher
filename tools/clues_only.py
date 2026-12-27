@@ -6,7 +6,7 @@
     python3 tools/clues_only.py check           # every file against the schema
     python3 tools/clues_only.py implausible ID  # 1, saying why, when no grid can hold ID
     python3 tools/clues_only.py unread ID       # 0 when ID prints a preamble no one can read yet
-    python3 tools/clues_only.py fold-copies [--dry-run]   # drop each reprint of a puzzle held with its grid
+    python3 tools/clues_only.py fold-copies [--dry-run]   # point each reprint at the puzzle held with its grid
 
 Only the clues are mandatory; the grid is derived. A filer that has a clue list
 but cannot place it (the search found no grid, several, or ran out of budget;
@@ -865,27 +865,35 @@ def copy_of(record, index=None, original=None):
 
 def fold_copies(write=True, index=None):
     """[(id, original id)] of the held records of a series that carries reprints (a book) whose clues are those of a
-    puzzle held with its grid (copy_of): each is that puzzle printed again, so it is retired for it as a yielding book
-    file is (fetch_puzzle.retire_yielded_book). Its file goes and renamed_ids.json names the original, a newspaper's
-    before another book's: the book still lists a newspaper's puzzle at its own number, and tools/coverage.py no longer
-    counts the copy as a puzzle without a grid. The original can arrive after the book was read, so the retire-books
-    unit (.github/workflows/daily-units.yml) runs this every day."""
-    import fetch_puzzle
+    puzzle held with its grid (copy_of): each is that puzzle printed again, so renamed_ids.json names the original at its
+    id, a newspaper's before another book's. The record itself is never deleted: it is what the book printed. The site
+    then lists a newspaper's puzzle at the book's number too, and tools/coverage.py counts the copy as held. The
+    original can arrive after the book was read, so the retire-books unit (.github/workflows/daily-units.yml) runs this
+    every day. A row whose record is no copy, and that leads out of its own book, came from an older read of the book
+    that had another puzzle at the number: it goes."""
     import puzzle_paths
+    import renamed_ids
     import series
-    index = index or fetch_puzzle.clue_index()
-    out = []
+    from puzzle_write import clue_index
+    index = index or clue_index()
+    table = puzzle_paths.PUZZLE_DIR.parent / "tools" / "data" / "renamed_ids.json"
+    rows = renamed_ids.read(table) if table.exists() else {}
+    out, now = [], dict(rows)
     for path in files():
         record = read_path(path)
         if not record or not series.carries_reprints(record["series"]):
             continue
+        pid = record["id"]
         copy = (copy_of(record, index, lambda other, own=record["series"]: series.parse_id(other)[0] != own)
                 or copy_of(record, index))
-        if not copy or puzzle_paths.find(copy[0]) is None:
-            continue
-        out.append((record["id"], copy[0]))
-        if write:
-            fetch_puzzle.retire_yielded_book(record["id"], path, copy[0])
+        if copy and puzzle_paths.find(copy[0]) is not None:
+            out.append((pid, copy[0]))
+            now[pid] = copy[0]
+        elif pid in now and not renamed_ids.same_book(pid, now[pid]):
+            del now[pid]
+    if write and now != rows:
+        table.parent.mkdir(parents=True, exist_ok=True)
+        renamed_ids.write(now, table)
     return out
 
 
@@ -947,7 +955,7 @@ def main(argv):
         done = fold_copies(write=argv[1:] == [])
         for pid, original in done:
             print(f"{pid} reprints {original}")
-        print(f"fold-copies: {len(done)} copies of puzzles held with their grid{' (dry run)' if argv[1:] else ' dropped'}")
+        print(f"fold-copies: {len(done)} copies of puzzles held with their grid{' (dry run)' if argv[1:] else ''}, their clue files kept")
         return 0
     if argv[:1] == ["check"]:
         import puzzle_integrity

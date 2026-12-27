@@ -146,7 +146,7 @@ check("yesterday's ledger is not today's", plans_counts(time.mktime((2026, 10, 1
 
 # The choice, read off what each unit runs before its own build step.
 for k in [f"fetch:{f}" for f in du.FETCHERS + du.SLOW_FETCHERS] + ["wayback:privateeye", "solutions", "cache-sync",
-          "ft", "progress-counts", "minute", "reports", "checks"]:
+          "ft", "progress-counts", "canberra-reprints", "minute", "reports", "checks"]:
     check(f"{k} skips the start rebuild", du.reads_generated(k), False)
 for k in ["annotate:p1", "miss:p1:3a"]:
     check(f"{k} keeps the start rebuild", du.reads_generated(k), True)

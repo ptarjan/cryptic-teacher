@@ -10,7 +10,7 @@ const fs = require("fs");
 const path = require("path");
 
 const ROOT = path.resolve(__dirname, "..");
-const SRC = fs.readFileSync(path.join(ROOT, "reader.js"), "utf8");
+const SRC = fs.readFileSync(path.join(ROOT, "web/reader.js"), "utf8");
 const { plain: assert, fails } = require("./_check.js");
 
 // A page with a controllable clock, focus and visibility.
@@ -131,8 +131,8 @@ for (const [why, opts] of [
 
 // --- every path that counts goes through it ---
 const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
-const analytics = read("analytics.js");
-const landing = read("landing.js");
+const analytics = read("web/analytics.js");
+const landing = read("web/landing.js");
 // GA's automatic page_view and session start come from "config"; it and the
 // script fetch must sit inside the gate's callback, not at load.
 {
@@ -149,15 +149,15 @@ assert(!/skipGate|isTrusted|webdriver|hasFocus/.test(landing), "landing.js keeps
   assert(/CTReader\.when\(function \(\) \{ send\(name\); \}\)/.test(beacon), "landing.js's beacon() sends only through CTReader.when");
   assert((landing.match(/\bsend\(/g) || []).length === 1 + 1, "and send() has no other caller");
 }
-// Every page that loads analytics.js loads reader.js first.
+// Every page gets the two as site.js, the gate first.
 {
-  const html = read("index.html");
-  const r = html.indexOf('<script src="reader.js"></script>'), a = html.indexOf('<script src="analytics.js"></script>');
-  assert(r >= 0 && a > r, "index.html loads reader.js before analytics.js");
+  const { SITE_JS } = require("../tools/web_build");
+  const r = SITE_JS.indexOf("reader.js"), a = SITE_JS.indexOf("analytics.js");
+  assert(r === 0 && a > r, "site.js starts with reader.js, ahead of analytics.js: " + SITE_JS);
+  assert(/<script src="site\.js" data-app><\/script>/.test(read("index.html")), "index.html loads site.js");
   const seo = require("../tools/builder_src").read(ROOT);
-  const loads = seo.split('asset("analytics.js")').length - 1;
-  const pairs = (seo.match(/asset\("reader\.js"\)\}"><\/script>(\\n'\n\s*\+ f'|\n)<script src="\{asset\("analytics\.js"\)/g) || []).length;
-  assert(loads > 0 && pairs === loads, `every page the builder writes loads reader.js just before analytics.js (${pairs} of ${loads})`);
+  assert(seo.includes('asset("site.js")') && !/asset\("(reader|analytics|appnav)\.js"\)/.test(seo),
+    "every page the builder writes loads site.js, never a part of it");
 }
 
 // The app's counters, votes and vote tally: nothing leaves before the gate passes, and then each goes once.

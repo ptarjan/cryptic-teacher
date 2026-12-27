@@ -1021,6 +1021,69 @@ PRINTED_COUNT_WRONG = {
         "the Guardian's copy prints \"Crazy about former garçon, one follower of religion (9)\", "
         "but the grid gives 11-down 10 cells and the Observer's solution grid (on No 2458's "
         "copy) spells MAHOMMEDAN there"),
+    ("azed-1987", "9-down"): (
+        "7", "11",
+        "the Guardian's copy prints \"Cash rattles merrily, providing capital cover for Vatican "
+        "dignitaries? (7)\", but the grid gives 9-down 11 cells and the Observer's solution grid "
+        "(on No 1990's copy) spells SCARLETHATS there"),
+    ("azed-2067", "1-across"): (
+        "8", "7",
+        "the Guardian's copy prints \"Some foreign money e.g. Christ Church fellow advanced I "
+        "pocketed (8)\", but the grid gives 1-across 7 cells and the Observer's solution grid (on "
+        "No 2070's copy) spells OUGUIYA there"),
+    ("azed-2085", "18-across"): (
+        "8", "5",
+        "the Guardian's copy prints \"Box following end of cortege? This may have been said over "
+        "it (8)\", but the grid gives 18-across 5 cells and the Observer's solution grid (on No "
+        "2088's copy) spells ELOGE there"),
+    ("azed-2091", "5-down"): (
+        None, "11",
+        "the Guardian's copy prints \"‘Exquisite’, as Sachin T. may be labelled in Paris? (12, "
+        "two words)\", but the grid gives 5-down 11 cells and the Observer's solution grid (on No "
+        "2094's copy) spells PETITMAITRE there"),
+    ("azed-2127", "26-across"): (
+        "5", "4",
+        "the Guardian's copy prints \"Scotsman’s down and out, taking pound at head? (5)\", but "
+        "the grid gives 26-across 4 cells and the Observer's solution grid (on No 2130's copy) "
+        "spells OOSE there"),
+    ("azed-2128", "18-across"): (
+        "7", "8",
+        "the Guardian's copy prints \"E.g. emulsions, colour solid when mixed (7)\", but the grid "
+        "gives 18-across 8 cells and the Observer's solution grid (on No 2131's copy) spells "
+        "COLLOIDS there"),
+    ("azed-2173", "25-down"): (
+        "5", "6",
+        "the Guardian's copy prints \"Canary, one singing, about to fly off (5)\", but the grid "
+        "gives 25-down 6 cells and the Observer's solution grid (on No 2176's copy) spells "
+        "ROLLER there"),
+    ("azed-2229", "8-down"): (
+        "9", "11",
+        "the Guardian's copy prints \"Having drunk Spanish beer, does he nod off at the MCG? "
+        "(9)\", but the grid gives 8-down 11 cells and the Observer's solution grid (on No 2232's "
+        "copy) spells SPINEBASHER there"),
+    ("azed-2246", "5-down"): (
+        "6", "5",
+        "the Guardian's copy prints \"Scottish fiddler’s standby cheers when piano’s removed "
+        "(6)\", but the grid gives 5-down 5 cells and the Observer's solution grid (on No 2249's "
+        "copy) spells ROSIT there"),
+    ("azed-2256", "16-down"): (
+        "7", "8",
+        "the Guardian's copy prints \"Oblique, or prone (7)\", but the grid gives 16-down 8 cells "
+        "and the Observer's solution grid (on No 2259's copy) spells INCLINED there"),
+    ("azed-2275", "29-across"): (
+        "7", "6",
+        "the Guardian's copy prints \"Pressing Monsieur Gentilhomme’s clothes (7)\", but the grid "
+        "gives 29-across 6 cells and the Observer's solution grid (on No 2278's copy) spells "
+        "URGENT there"),
+    ("azed-2295", "19-down"): (
+        "8", "7",
+        "the Guardian's copy prints \"Mount again messed up race losing a leg? (8)\", but the grid "
+        "gives 19-down 7 cells and the Observer's solution grid (on No 2298's copy) spells "
+        "RECLIMB there"),
+    ("azed-2340", "26-down"): (
+        "5", "4",
+        "the Guardian's copy prints \"Monkey God, God finally deposed (5)\", but the grid gives "
+        "26-down 4 cells and the Observer's solution grid (on No 2343's copy) spells MONA there"),
 }
 
 

@@ -56,6 +56,9 @@ LAST_REPRINT = "1982-01-31"
 FIRST_NUMBER, LAST_NUMBER = 9000, 16500
 #: A Canberra cryptic prints at least this many enumerations in its OCR.
 MIN_COUNTS = 18
+#: An article is remembered (ARTICLE_CACHE) from this many up: one whose brackets the OCR broke still
+#: holds its clues' words, which tools/credit_canberra_reprints.py proves one by one.
+KEPT_COUNTS = 4
 #: Share of the reading's clue word triples the article must hold, and how
 #: far the best reading must lead the runner-up.
 MATCH_SHARE = 0.25
@@ -93,40 +96,47 @@ def _pool_map(fn, items):
 
 #: Parsed articles kept between runs (id -> [date, ocr text], or null when the article is no
 #: cryptic of ours), so a run reads only the ids it has not seen.
-ARTICLE_CACHE = Path.home() / ".cache" / "canberra_london_articles.json"
+ARTICLE_CACHE = Path.home() / ".cache" / "canberra_articles.json"
 
 
 def _article(root, aid):
     """[date, ocr text] of cached article `aid` when it is a cryptic of ours (any date), null when
     not, None when it cannot be read (not cached: asked again next run)."""
     try:
-        m = json.loads((root / aid / "meta.json").read_text())
-        text = (root / aid / "ocr.txt").read_text(errors="replace")
+        m = json.loads(downloads.read_bytes(root / aid / "meta.json"))
+        text = downloads.read_bytes(root / aid / "ocr.txt").decode("utf-8", "replace")
     except (OSError, ValueError):
         return None
     date, title = article_date(m.get("title"))
-    if not date or "QUICK" in title.upper() or len(COUNT.findall(text)) < MIN_COUNTS:
+    if not date or "QUICK" in title.upper() or len(COUNT.findall(text)) < KEPT_COUNTS:
         return False
     return [date, text]
 
 
+#: The search index, on the media drive, is read only when at least this many articles are
+#: new: it saves opening the Quicks and the later years. A night's few are opened instead.
+INDEX_FROM = 500
+
+
 def _ruled_out(cache, last):
-    """{article id} the search index dates after `last` or titles a Quick: no need to open them."""
-    out = set()
+    """({article id} the search index titles a Quick, {article id} it dates after `last`): no need to open them."""
+    quick, later = set(), set()
     for path in Path(cache, "index").glob("*.jsonl"):
         try:
             for line in downloads.read_text(path).splitlines():
                 h = json.loads(line)
                 day = datetime.datetime.strptime(h["date"], "%A %d %B %Y").date().isoformat()
-                if day > last or "quick" in (h.get("title") or "").lower():
-                    out.add(str(h["id"]))
+                if "quick" in (h.get("title") or "").lower():
+                    quick.add(str(h["id"]))
+                elif day > last:
+                    later.add(str(h["id"]))
         except (OSError, ValueError, KeyError):
             continue
-    return out
+    return quick, later
 
 
-def articles(cache=CACHE, last=LAST_REPRINT, memo=None):
-    """[(id, date, ocr text)] of every cached cryptic article up to `last`."""
+def articles(cache=CACHE, last=LAST_REPRINT, memo=None, counts=MIN_COUNTS):
+    """[(id, date, ocr text)] of every cached cryptic article up to `last` printing `counts` enumerations."""
     root = Path(cache)
     memo = memo or (ARTICLE_CACHE if root == CACHE else root / ".articles.json")
     try:
@@ -134,19 +144,22 @@ def articles(cache=CACHE, last=LAST_REPRINT, memo=None):
     except (OSError, ValueError):
         seen = {}
     ids = sorted(e.name for e in os.scandir(root) if e.name.isdigit())
-    skip = _ruled_out(root, last)
-    todo = [a for a in ids if a not in seen and a not in skip]
-    print(f"articles: {len(ids)} cached, {len(seen)} remembered, {len(skip)} ruled out by the index, "
+    new = [a for a in ids if a not in seen]
+    quick, later = _ruled_out(root, last) if len(new) >= INDEX_FROM else (set(), set())
+    seen |= {a: None for a in new if a in quick}
+    todo = [a for a in new if a not in quick and a not in later]
+    print(f"articles: {len(ids)} cached, {len(ids) - len(new)} remembered, {len(new) - len(todo)} ruled out by the index, "
           f"reading {len(todo)}", file=sys.stderr, flush=True)
     for aid, got in zip(todo, _pool_map(lambda a: _article(root, a), todo)):
         if got is not None:
             seen[aid] = got or None
-    if todo:
+    if new:
         Path(memo).parent.mkdir(parents=True, exist_ok=True)
         tmp = Path(memo).with_suffix(".tmp")
         tmp.write_text(json.dumps(seen))
         tmp.replace(memo)
-    out = [(a, v[0], v[1]) for a, v in sorted(seen.items()) if v and v[0] <= last]
+    out = [(a, v[0], v[1]) for a, v in sorted(seen.items())
+           if v and v[0] <= last and len(COUNT.findall(v[1])) >= counts]
     print(f"articles: {len(out)} cryptics to {last}", file=sys.stderr, flush=True)
     return out
 

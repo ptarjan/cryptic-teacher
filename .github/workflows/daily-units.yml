@@ -27,7 +27,7 @@
 #                  table rows in one commit. Clue corrections raise a held pair past the NEARDUP line after
 #                  the filing that would have retired it, and puzzle_integrity.py ignores such a pair.
 #                  Then clues_only.py fold-copies: a book's clue list held without its grid that is a puzzle held
-#                  with one goes the same way.
+#                  with one is pointed at it in renamed_ids.json and counts as done; its clue file stays.
 #   series-health  daily: series_health.py --stale-only, red when a series stopped
 #                  arriving (was the checks unit's alert; hintless_overdue and turn_cost
 #                  read local state and stay).
@@ -315,7 +315,7 @@ jobs:
           PYTHONUNBUFFERED=1 python3 tools/clues_only.py fold-copies 2>&1 | tee /tmp/fold-copies.out || rc=${PIPESTATUS[0]}
           bash tools/ci_unit_rc.sh "clues_only.py fold-copies" "$rc" || echo "failed=$failed fold-copies" >> "$GITHUB_ENV"
           git add -A
-          tools/ci_commit.sh --staged "Fold the book copies of puzzles held with a grid"
+          tools/ci_commit.sh --staged "Point the book copies at the puzzles held with a grid"
       - name: Push, rebasing when master moved
         if: always()
         shell: bash

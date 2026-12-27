@@ -218,7 +218,7 @@ const listing = () => listed || (listed = T.FULL
   // so the strip publishes its own shape and the stylesheet does the arithmetic.
   // Both halves are pinned here because either alone is silently useless: markup
   // with nothing reading it, or a rule sizing off a variable nobody sets.
-  const css = fs.readFileSync(path.join(ROOT, "style.css"), "utf8");
+  const css = require("../css_src.js").read(ROOT);
   const strip = registry["hint-pattern"].innerHTML;
   const n = /--n:\s*(\d+)/.exec(strip), w = /--w:\s*(\d+)/.exec(strip);
   assert(n && w, "the letter strip publishes --n and --w for the stylesheet: " + strip.slice(0, 120));

@@ -136,7 +136,7 @@ broot = tmp / "books"
 (broot / "tools" / "data").mkdir(parents=True)
 (broot / "puzzles" / "book" / "2000").mkdir(parents=True)
 (broot / "clues_only" / "book").mkdir(parents=True)
-# book-2002 was found to be another book's puzzle, which that book counts; book-1006 -> book-1001 only corrected a position.
+# book-2002, whose clue list is still held, is another book's puzzle, which that book counts; book-1006 -> book-1001 only corrected a position.
 (broot / "tools" / "data" / "renamed_ids.json").write_text(json.dumps({"book-2002": "book-3001", "book-1006": "book-1001"}))
 (broot / "tools" / "data" / "books.json").write_text(json.dumps({"books": [
     {"book_index": 1, "identifier": "fresh"}, {"book_index": 2, "identifier": "old-text"},
@@ -146,6 +146,7 @@ broot = tmp / "books"
     {"identifier": i, "estimated_puzzle_count": 6} for i in ("fresh", "old-text", "lost", "unlendable")]}))
 (broot / "puzzles" / "book" / "2000" / "book-1001.json").write_text("{}")
 (broot / "clues_only" / "book" / "book-1002.json").write_text("{}")
+(broot / "clues_only" / "book" / "book-2002.json").write_text("{}")
 (broot / "puzzles" / "book" / "2000" / "book-3001.json").write_text("{}")
 reads = broot / "reads.json"
 reads.write_text(json.dumps({"fresh": {"on": "9999-01-01", "found": 5},
@@ -166,6 +167,38 @@ cov.ROOT, acquire_book.DEFAULT_OUT, book_queue.READS, book_queue.TEXT_DIR = broo
 got = {(b["cause"], b["puzzles"]) for b in cov.books().result()["buckets"]}
 assert got == {("clues-only-refused", 1), ("budget-exhausted", 1), ("read-no-report", 1), ("not-split", 1),
                ("reread-due", 5), ("loan-only", 5), ("not-lendable", 6)}, got
+# A leaf numbered past the printed count is one of the positions with no row, a missing puzzle before a copy.
+report = out / "fresh" / "report.json"
+kept_report = report.read_text()
+listed = json.loads((broot / "tools" / "data" / "books.json").read_text())
+listed["books"][0]["printed_count"] = 6
+(broot / "tools" / "data" / "books.json").write_text(json.dumps(listed))
+reads.write_text(reads.read_text().replace('"found": 5', '"found": 6'))
+report.write_text(json.dumps({"puzzles": [*json.loads(kept_report)["puzzles"],
+                                          {"book_number": 7, "status": "reprint"}, {"book_number": 8, "status": "cut-short"}]}))
+got = {b["cause"]: b["puzzles"] for b in cov.books().result()["buckets"]}
+assert got.get("cut-short") == 1 and "read-no-report" not in got and "not-split" not in got, got
+# So is a clue list held past it: with the copy's row gone, the held one is the last position's.
+(broot / "clues_only" / "book" / "book-1009.json").write_text("{}")
+report.write_text(json.dumps({"puzzles": [*json.loads(kept_report)["puzzles"], {"book_number": 8, "status": "cut-short"}]}))
+got = {b["cause"]: b["puzzles"] for b in cov.books().result()["buckets"]}
+assert got.get("cut-short") == 1 and "read-no-report" not in got, got
+(broot / "clues_only" / "book" / "book-1009.json").unlink()
+report.write_text(kept_report)
+del listed["books"][0]["printed_count"]
+(broot / "tools" / "data" / "books.json").write_text(json.dumps(listed))
+reads.write_text(reads.read_text().replace('"found": 6', '"found": 5'))
+# A clue list held for a newspaper's puzzle (clues_only.fold_copies) is that puzzle's: held, and not one without a grid.
+(broot / "puzzles" / "times" / "2000").mkdir(parents=True)
+(broot / "puzzles" / "times" / "2000" / "times-9.json").write_text("{}")
+rows = json.loads((broot / "tools" / "data" / "renamed_ids.json").read_text())
+(broot / "tools" / "data" / "renamed_ids.json").write_text(json.dumps({**rows, "book-1002": "times-9"}))
+was = cov.books().result()
+cov._reprinted_ids.cache_clear()
+now = cov.books().result()
+assert (was["reprinted"], now["reprinted"]) == (0, 1) and was["filed"] == now["filed"], (was, now)
+(broot / "tools" / "data" / "renamed_ids.json").write_text(json.dumps(rows))
+cov._reprinted_ids.cache_clear()
 # A report that lives on an unmounted media disk is deferred, not a missing row: every unfiled position of the
 # reported books (3: the two with report rows and the one with none) is media-down.
 import downloads
@@ -404,6 +437,23 @@ cov.claim_numbered_sources(led, "nation", by_number)
 assert led.claims[1052] == ("archive.org", "not-read"), led.claims
 assert led.claims[1050] == ("archive.org", "page-held") and 3000 not in led.claims, led.claims
 cov.periodical_dates, cov.laid_out_dates = saved_p, saved_l
+# A Sunday whose issue Gale lists no Prize Crossword in leaves the target; one looked up by an older finder waits; one
+# found is to download, or held once downloaded, and its document is not counted as the Beelzebub's.
+import gale_docs
+_docs, kind = cov._gale_docs, gale_docs.INDA_PRIZE_KIND
+miss = {"why": "no crossword", "kind": kind, "matcher": gale_docs.MATCHER[kind]}
+cov._gale_docs = lambda: ({f"INDA/{kind}/2001-01-07": miss, f"INDA/{kind}/2001-02-04": {**miss, "matcher": 0},
+                           f"INDA/{kind}/2001-03-04": {"doc": "a1", "kind": kind}, f"INDA/{kind}/2001-04-01": {"doc": "b2", "kind": kind},
+                           "INDA/2001-04-01": {"doc": "b2"}}, {"A1"})
+cov._prize_absent.cache_clear()
+led = cov.Ledger("indysunday", "numbers")
+led.exists, led.filed = {1, 5, 9, 13}, set()
+cov.claim_numbered_sources(led, "indysunday", {1: "2001-01-07", 101: "2002-12-08"})
+assert led.claims == {1: ("none", "not-in-gale"), 5: ("gale", "not-listed"), 9: ("gale", "page-held"),
+                      13: ("gale", "by-hand-only")}, led.claims
+assert cov.prize_docs() == {"A1"}, cov.prize_docs()
+cov._gale_docs = _docs
+cov._prize_absent.cache_clear()
 cov.listener_dates = saved_d
 assert cov.CAUSES[("archive.org", "not-fetched")].actionable
 # no_source.json lists the runs of the keys with no source, in key order.

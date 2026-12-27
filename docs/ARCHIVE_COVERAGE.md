@@ -162,7 +162,9 @@ spot a gap by hand. It reads caches and puzzle files only and takes seconds.
   knows (`times`, `cryptic`, `ftcryptic`, `telegraph`) are counted by print
   date back to their first crossword. Every other numbered series is counted
   by number from `first_number()` to the highest one held or listed. `canberra`
-  counts the Trove articles its filer read as a cryptic. `book` counts each
+  counts the Trove articles its filer read as a cryptic, one a print date; a date
+  whose article prints a held Times, Guardian or book puzzle is filed as that puzzle
+  (`tools/credit_canberra_reprints.py`, nightly) and is not read again. `book` counts each
   registered book's positions: the largest of its printed count, its estimated
   count and what its last read split.
 - **Buckets**: each missing puzzle is in exactly one `(source, cause)` bucket

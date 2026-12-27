@@ -103,7 +103,7 @@ tools/_*
 
 # The crawlable half of the site, written by tools/build_seo_pages.py: one page
 # per puzzle, the archive hub, the lesson, the glossary and the sitemap. Every
-# one of them carries a content-hashed ?v= stamp, so an app.js or style.css
+# one of them carries a content-hashed ?v= stamp, so an app.js or site.css
 # change rewrites all 1,059 — which made a one-line fix a four-figure commit
 # with a full rebuild in front of it. Built on a clean checkout and deployed
 # straight to Pages by .github/workflows/pages.yml instead.
@@ -166,8 +166,8 @@ tools/_*
 # its table(). Generated output is only correct while it is current, so every
 # workflow that builds the site builds it, as it does the pages and the shims.
 /abbreviations.js
-# The app, built from web/app/ by tools/web_build.js; the app-*.js names are what
-# a page cached from before app.js still asks for.
+# Built from web/ by tools/web_build.js; the app-*.js, style.css, reader.js,
+# analytics.js and appnav.js names are what a cached page still asks for.
 /app.js
 /app-core.js
 /app-view.js
@@ -176,7 +176,18 @@ tools/_*
 /app-paint.js
 /app-picker.js
 /app-boot.js
-/.app*.part
+/app.css
+/site.css
+/style.css
+/site.js
+/reader.js
+/analytics.js
+/appnav.js
+/landing.js
+/piles.js
+/qr.js
+/inflate.js
+/.*.part
 
 # The per-puzzle social cards, screenshotted by tools/make_og.sh. ~110MB of PNGs
 # that no page reads from the repo: .github/workflows/pages.yml draws them on the

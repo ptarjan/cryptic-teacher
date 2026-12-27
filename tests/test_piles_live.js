@@ -9,7 +9,7 @@ const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
 const { gotWant, main } = require("./_check.js");
-const SRC = fs.readFileSync(path.join(__dirname, "..", "piles.js"), "utf8");
+const SRC = fs.readFileSync(path.join(__dirname, "..", "web/piles.js"), "utf8");
 const NOW = 1800000000;
 
 async function page(names, answer) {

@@ -242,9 +242,14 @@ def lights_fit(rows, clues):
 
 
 BLOCK_NOTE = "no clue read: the grid's numbering is exact"
+COUNT_NOTE = "read with another clue's count: to be read again"
+#: Clues whose printed count is their light's length, for each whose is not, before the grid is taken as proven and
+#: the odd ones as misread (unread). A page of altered entries, its counts its answers' and not its lights' (No 1442:
+#: 61 of 67 off), is none: a bar misread could not be told from it.
+COUNTS_AGREE = 3
 
 
-def unread(rows, fit, clues):
+def unread(rows, fit, clues, recount=True):
     """(clues, notes): `clues` with a blank clue ({"text": ""}, which listener_gaps
     reads again from the page's columns) laid on each light of `rows` the
     list names no clue for, where the page itself prints its number: both
@@ -252,7 +257,13 @@ def unread(rows, fit, clues):
     number it carries (fit "printed"). The grid is then the page's, its
     numbering confirmed on that very light, and the clue is a line the
     reading lost. A light the numbers do not confirm stays unclued, and
-    refuses the grid (lights_fit)."""
+    refuses the grid (lights_fit).
+
+    On an exact fit where COUNTS_AGREE clues' counts are their lights' for each that is not, those few are misread:
+    a clue whose own words end in the light's count (No 4233's 28 across, "... (9)" beside a neighbour's 6) takes it;
+    any other is blank, to be read again (COUNT_NOTE: a neighbour's count, or two clues run together), and is
+    filed only with a count that is its light's (run). Not with `recount` false, on a Times page (on_times_page): a
+    clue of the quick crossword beside the Listener's would be read again as well as its own."""
     printed = {(y, x): n for y, x, n in fit.get("printed") or ()}
     clues, notes = dict(clues), {}
     for (n, d), cells in rg.light_cells(rows).items():
@@ -268,7 +279,38 @@ def unread(rows, fit, clues):
             # and the light's length agree. A light the fill leaves blank refuses the number (run: BLOCK_NOTE).
             clues[lid] = {"text": ""}
             notes[lid] = BLOCK_NOTE
+    # The list lost lines, so a light mended() calls clueless only because another clue cites it may have lost its own.
+    for lid in [lid for lid, c in clues.items() if notes and c.get("cited")]:
+        clues[lid] = {"text": ""}
+        notes[lid] = "no clue read: cited by another, on a list with lines lost"
+    long = misfits(rows, clues)[2] if recount and fit.get("exact") else []
+    lengths = {f"{n}-{d}": len(cells) for (n, d), cells in rg.light_cells(rows).items()}
+    agree = sum(1 for lid, c in clues.items() if lid in lengths and lid not in long and c.get("enumeration")
+                and (c.get("text") or "").strip())
+    if long and agree >= COUNTS_AGREE * len(long) and not any(clues[lid].get("group") for lid in long):
+        for lid in long:
+            words, own = enumeration.split(clues[lid]["text"])
+            if own and words and gl.al.ftp.count(own) == lengths[lid] and not re.search(r"\(\s*\d", words):
+                clues[lid] = {**clues[lid], "text": words.strip(), "enumeration": own}
+                notes[lid] = f"its own words print ({own})"
+            else:
+                clues[lid] = {"text": ""}
+                notes[lid] = COUNT_NOTE
     return clues, notes
+
+
+def unproven(puzzle, mended):
+    """The light ids `mended` (a verdict's notes) laid blank as a hypothesis that nothing has borne out: a BLOCK_NOTE
+    light still with no words, a COUNT_NOTE light still with no words or with words whose count is not its length."""
+    out = []
+    for e in puzzle["entries"]:
+        lid, clue = f"{e['number']}-{e['direction']}", e["clue"]
+        why, words = (mended or {}).get(lid), (clue.get("text") or "").strip()
+        if why in (BLOCK_NOTE, COUNT_NOTE) and not words:
+            out.append(lid)
+        elif why == COUNT_NOTE and gl.al.ftp.count(clue.get("enumeration") or "") != e["length"]:
+            out.append(lid)
+    return sorted(out, key=order)
 
 
 def number_of(lid):
@@ -362,7 +404,7 @@ def mended(rows, clues, theme=None, lenient=False):
         n, d = number_of(lid)
         other = "down" if d == "across" else "across"
         if re.search(rf"(?<![\d,.]){n}(?!\d|\s*{other})", cited):
-            clues[lid] = {"text": "", "noCluePrinted": True}
+            clues[lid] = {"text": "", "noCluePrinted": True, "cited": True}
             notes[lid] = "printed with no clue: other clues cite it"
         elif themed(lid, theme):
             clues[lid] = {"text": "", "noCluePrinted": True}
@@ -393,7 +435,12 @@ def linked_across(have, clues):
     {light id: cells}; notes {light id: what was done}.
     The other light may be one more clue's tail already, its answer the
     end of both: No 471 (1939) prints "(29-8)" among the across clues and
-    "(3-8)" among the down, UNI and ORA each run on into 8 down's TED."""
+    "(3-8)" among the down, UNI and ORA each run on into 8 down's TED.
+    So is one whose "See" has the head's figure misread: no number read (No
+    300's "See ()"), a letter in it (No 291's "See 2oD."), or one no clue
+    has; not another clue's number, which may be that clue's own tail. And a
+    "See 26" set on both lights of a number is the one light's the grid has
+    (No 451's 8)."""
     clues, notes = dict(clues), {}
     tails = {t: h for h, c in clues.items() for t in (c.get("group") or ())[1:]}
 
@@ -407,6 +454,12 @@ def linked_across(have, clues):
         other = tails.get(lid)
         return bool(other and other != head and number_of(other)[1] == number_of(lid)[1] and cites(lid, other))
 
+    def points(lid):
+        # The number a clue that is a pointer and no more cites ("" when not read), else None.
+        m = re.fullmatch(r"\W*(?:rev\W*)?see\W*(\d\w??|\d*)\W*(?:a|ac|across|d|dn|down)?\W*",
+                         ((clues.get(lid) or {}).get("text") or "").strip(), re.IGNORECASE)
+        return m and m.group(1)
+
     for head, c in list(clues.items()):
         group = list(c.get("group") or ())
         for k, tail in enumerate(group[1:], 1):
@@ -414,16 +467,25 @@ def linked_across(have, clues):
                 continue
             n, d = number_of(tail)
             flip = f"{n}-{'down' if d == 'across' else 'across'}"
-            if flip not in have or not (cites(flip, head) or shared(flip, head)):
+            to = points(flip)
+            misread = tail not in have and cites(tail, head) and flip not in tails and to is not None and (
+                not to.isdigit() or int(to) == number_of(head)[0] or not {f"{to}-across", f"{to}-down"} & set(clues))
+            if flip not in have or not (cites(flip, head) or shared(flip, head) or misread):
                 continue
             group[k] = flip
             if cites(tail, head) and tail not in have:
                 clues.pop(tail, None)
-            if not (clues.get(flip) or {}).get("text"):
+            if misread or not (clues.get(flip) or {}).get("text"):
                 clues[flip] = {"text": f"See {number_of(head)[0]} {number_of(head)[1].capitalize()}"}
             notes[flip] = f"linked to {head} from the other list"
         if group != list(c.get("group") or ()):
             clues[head] = {**c, "group": group}
+    for lid in sorted(set(clues) - set(have), key=order):
+        n, d = number_of(lid)
+        twin = f"{n}-{'down' if d == 'across' else 'across'}"
+        if twin in have and lid not in tails and points(lid) and points(lid) == points(twin):
+            del clues[lid]
+            notes[lid] = f"read twice: {twin}'s pointer"
     return clues, notes
 
 
@@ -1209,6 +1271,36 @@ def reads_whole(puzzle):
                                 if e["clue"] == {"missing": True}})
 
 
+#: A grid with this share of its cells blocks, or in no light, is a blocked one. Of 265 grids read for 99 Listeners on
+#: Times pages, 102 have under 0.2 (bars) and 163 have 0.25 or over (the page's quick crossword); none is between.
+BLOCKED = 0.2
+#: The share of the clues read, before any mend, that stand on the lights of the grid they are joined with.
+OWN_LIST = 0.9
+
+
+def on_times_page(reading):
+    """Whether the reading is off a Saturday Times page (after the magazine's last issue), which prints a quick
+    crossword beside the Listener. The magazine's page holds the one puzzle, and its 1930s to 1950s ones may be blocked."""
+    return (reading.get("date") or "") > gl.LAST_ISSUE.isoformat()
+
+
+def blocked(rows):
+    return (sum(row.count("#") for row in rows) + len(unlit(rows))) >= BLOCKED * len(rows) * len(rows[0])
+
+
+def another_list(clues, rows, others):
+    """Why the clue list read (`clues`, unmended) is not that of the barred grid `rows` but of the page's other puzzle,
+    whose blocked grids' rows are `others`, or None: too few of its clues on the grid's lights, or a clue on a light
+    of the other puzzle's that this grid has not. Nos 3249 and 3806 (all 30 and 23 clues the quick crossword's)."""
+    read, own = {lid for lid, c in clues.items() if (c.get("text") or "").strip()}, light_ids(rows)
+    if len(read & own) < OWN_LIST * len(read):
+        return f"clues: the list read is not the Listener's: {len(read & own)} of its {len(read)} are on the barred grid"
+    if theirs := (read - own) & set().union(*map(light_ids, others)):
+        return ("clues: the list read holds the page's other puzzle's: "
+                f"{', '.join(sorted(theirs, key=order))} on the blocked grid alone")
+    return None
+
+
 def join_one(reading, grids, reports, read_letters, read_probs=None, read_strips=None, ask=None,
              stages=(False, True), lenients=(False, True)):
     """(puzzle or None, verdict, the report's copy or None) for one reading: `grids` the unfilled
@@ -1219,12 +1311,22 @@ def join_one(reading, grids, reports, read_letters, read_probs=None, read_strips
     with them the puzzle has the report's published_answers() in, and with
     read_strips and ask the VLM's (report_join)."""
     verdict = {"number": reading["number"]}
-    clues = reading["clues"]
+    clues = listed = reading["clues"]
     theme = reading.get("verdict", {}).get("theme")
     if not grids:
         verdict["lacks"] = "grid: no unfilled grid read on its pages" + gl.see_pages(
             reading.get("verdict", {}).get("seePages"))
         return None, verdict, None
+    others = []
+    if on_times_page(reading):
+        # The Listener's grid there is barred; a blocked one is the quick crossword's, whose list the reader may have
+        # taken for the Listener's (No 3671): the two agree, and would file under the Listener's number.
+        others = [g["fit"].get("rows") or g["grid"]["rows"] for g in grids]
+        others = [rows for rows in others if rows and blocked(rows)]
+        grids = [g for g in grids if not blocked(g["fit"].get("rows") or g["grid"]["rows"] or ["#"])]
+        if not grids:
+            verdict["lacks"] = "grid: no barred grid read on its Times page, only the other puzzle's"
+            return None, verdict, None
     exact = [g for g in grids if g["fit"]["exact"]]
     # A grid whose fitted numbering the printed numbers do not all agree with
     # is tried after the exact ones, the clue list the judge:
@@ -1254,7 +1356,7 @@ def join_one(reading, grids, reports, read_letters, read_probs=None, read_strips
                         return None
                     on = rows if fit.get("numbering") == "printed" else fit["rows"]
                     laid, notes = mended(on, got[0], theme, lenient)
-                    laid, lost = unread(on, fit, laid) if lenient else (laid, {})
+                    laid, lost = unread(on, fit, laid, not on_times_page(reading)) if lenient else (laid, {})
                     return laid, {**shifted, **got[1], **notes, **lost}
 
                 rows, sides, laid, notes, why, mends = fit_to_clues(g["grid"], g["fit"], lay, wide)
@@ -1275,6 +1377,9 @@ def join_one(reading, grids, reports, read_letters, read_probs=None, read_strips
         break
     else:
         verdict["lacks"] = "grid: " + ("no exact fit to the printed numbers" if not exact else "; ".join(whys[:len(exact)]))
+        return None, verdict, None
+    if on_times_page(reading) and (why := another_list(listed, rows, others)):
+        verdict["lacks"] = why
         return None, verdict, None
     if lenient:
         verdict["lenient"] = True
@@ -1788,12 +1893,9 @@ def run(store=gl.STORE, inbox=gl.SAVED, puzzles=None, write=True, out=sys.stdout
                 # Asks spooled, not answered: not tried to the end, so no joinKey below (it stays due).
                 verdict["gapsPending"] = gaps.keys
         if puzzle is not None and "lacks" not in verdict:
-            # BLOCK_FIX's blanks (unread: the grid's numbering is exact) are a hypothesis that the page prints a clue
-            # there: one the fill left blank is a clue unread, and the number is not filed.
-            hyp = {lid for lid, why in (verdict.get("mended") or {}).items() if why == BLOCK_NOTE}
-            blank = sorted((f"{e['number']}-{e['direction']}" for e in puzzle["entries"]
-                            if f"{e['number']}-{e['direction']}" in hyp and not (e["clue"].get("text") or "").strip()),
-                           key=order)
+            # unread()'s blanks are a hypothesis that the page prints a clue there: one the fill has not borne out
+            # is a clue unread, and the number is not filed.
+            blank = unproven(puzzle, verdict.get("mended"))
             if blank:
                 verdict["lacks"] = f"clues unread: {len(blank)} lights the grid numbers have no clue read: " + ", ".join(blank)
         if printed and write:

@@ -206,8 +206,14 @@ def times_dates(readings=downloads.ARCHIVE_ORG_SOURCE):
     return out
 
 
+def held_dates(series):
+    """{number: print date} of the held puzzles of `series`."""
+    rows = (json.loads(p.read_text(encoding="utf-8")) for p in puzzle_paths.puzzle_files(series))
+    return {p["number"]: p["date"] for p in rows if p.get("date") and isinstance(p.get("number"), int)}
+
+
 def counted_date(n, dates):
-    """Times No `n`'s print date: its own where `dates` holds it, else
+    """Puzzle No `n`'s print date in a paper of six a week (`dates`, {number: date}): its own where `dates` holds it, else
     counted in printing days from the nearest dated numbers either side, or
     None where the two counts disagree (a holiday between them leaves it
     open)."""
@@ -309,9 +315,11 @@ def fold_canberra(cid, canberra, ctx):
                 return f"the key it prints is not carried into {oid} (named above): left pending"
             held = key if ctx.get("dry") else puzzle_io.read_puzzle_file(path)
         return oid, reprints.merged(held, canberra), None
-    if "dates" not in ctx:
-        ctx["dates"] = times_dates()
-    date = counted_date(series_meta.parse_id(oid)[1], ctx["dates"])
+    series, number = series_meta.parse_id(oid)
+    dates = ctx.setdefault("dates", {})
+    if series not in dates:
+        dates[series] = times_dates() if series == "times" else held_dates(series)
+    date = counted_date(number, dates[series])
     return oid, reprints.as_original(canberra, date), "tools/file_trove_puzzles.py"
 
 

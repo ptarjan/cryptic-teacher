@@ -480,7 +480,7 @@ device is never handed back by another.
   - The strip re-renders on every `refreshAll()`, so it never goes stale while
     typing.
   - The boxes are buttons: clicking one moves the cursor to that square.
-  - See `patternHTML()` in `app.js` and `.pattern`/`.pat-box` in `style.css`.
+  - See `patternHTML()` in `app.js` and `.pattern`/`.pat-box` in `web/app.css`.
     The strip is outside `#grid`, so it uses page-theme variables only, and
     must stay dim in dark mode.
 - **Typing skips filled squares.** The cursor advances to the next square that
@@ -519,7 +519,7 @@ device is never handed back by another.
   inline-block's margin box sets the minimum line height. A line-height smaller
   than the chip is silently ignored. So a bigger chip adds white space to the
   most clues, which wrap on a 390px phone, in every state, including
-  plain reading. `--gw-box` and `--gw-line` in `style.css` are declared as one
+  plain reading. `--gw-box` and `--gw-line` in `web/shared.css` are declared as one
   sum, and the smoke test checks that arithmetic against `.gw`'s own box. To
   grow the target, grow the sum, knowing you are paying in line spacing. Never
   give `.gw` its own box on some devices.
@@ -853,16 +853,25 @@ existing annotation:
   `clock`, and all they import, touch neither `window` nor the index when loaded.
 - **Shared state:** a variable that more than one file assigns is a property of
   `S` (`state.js`); one that a single file assigns is that file's own `let`.
-- **What ships:** `app.js`, the joined source without its comments and
-  indentation, written by `tools/web_build.js` (git-ignored; the stamper builds
-  it). Only the space between tokens changes, and line breaks stay, so it
-  reads to a browser as the source does (`tests/test_web_build.js`). The
-  parser is acorn, one file in `tools/vendor/`, never published.
+- **What ships:** `tools/web_build.js` writes it all at the root from `web/`,
+  git-ignored, without comments (the stamper runs it):
+  - `app.js`, the modules joined. Only the space between tokens changes, and
+    line breaks stay. The parser is acorn, one file in `tools/vendor/`, never
+    published.
+  - `app.css` and `site.css`, the app's and the content pages'. Each is
+    `web/shared.css` followed by `web/app.css` or `web/site.css`
+    (`tools/css_src.js`). A rule only one of them can match goes in its own
+    file.
+  - `site.js`, which every page loads: `web/reader.js`, `web/analytics.js` and
+    `web/appnav.js` in that order.
+  - `landing.js`, `piles.js`, `qr.js`, `inflate.js`.
 - **The deploy** also removes the comments from `index.html`
   (`tools/stamp_assets.py --publish`).
-- **Retired names:** the builder also writes `app-core.js` and the six other
-  `app-*.js` files, which a page cached from before `app.js` loads in order:
-  `app-boot.js` holds the whole app and the rest are empty.
+- **Retired names:** the builder also writes what a cached page still asks for:
+  `style.css` (both sheets' rules), `reader.js`, `analytics.js`, `appnav.js`, and
+  `app-core.js` and the six other `app-*.js` files, which a page from before
+  `app.js` loads in order: `app-boot.js` holds the whole app and the rest are
+  empty.
 
 ## Deploying
 
@@ -939,7 +948,7 @@ times as long. So:
   fingerprint). That code is computed, like the annotation check's scope
   below: the definitions `code_reach` says build_seo_pages' puzzle-page
   path reaches, plus the tracked files whose names are string constants
-  in that code (style.css, indicators.json). So an edit to a fetcher, a
+  in that code (web/*.css, indicators.json). So an edit to a fetcher, a
   test, the hub page's code or a doc keeps every page; an edit to the
   page's code or a table it reads re-renders them all. A cold cache is
   correct, just slow.
