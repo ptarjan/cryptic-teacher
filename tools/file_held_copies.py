@@ -134,8 +134,8 @@ def right_edge(fa, edition, verdict, hit):
 
 #: A typed clue line: "A 1 the clue (4, 3)".
 TYPED = re.compile(r"^([AD]) (\d{1,2}) (.*\S)\s*$")
-#: The count a typed clue ends with.
-COUNT = re.compile(r"\s*\(\s*(\d{1,2}(?:\s*[,-]\s*\d{1,2})*)\s*\)$")
+#: The count a typed clue ends with; a stop the print sets inside the bracket, "(7.)", is no part of it.
+COUNT = re.compile(r"\s*\(\s*(\d{1,2}(?:\s*[,-]\s*\d{1,2})*)\s*\.?\s*\)$")
 
 
 def typed_clues(paths):
