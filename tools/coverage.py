@@ -1371,6 +1371,8 @@ def books():
                 cause = "reread-due" if book_queue.text_of(ident) else "loan-only"
             elif p in rows:
                 cause = book_status(rows[p])
+            elif split and p > split:
+                cause = "not-split"  # book_reads.json's count says so with no report to read
             elif report_deferred:
                 cause = "media-down"
             else:
