@@ -148,9 +148,8 @@ def guardian_number(date, known):
 
     The number is counted from the nearest proven day either side, no more than MAX_GAP apart, when
     their numbers differ by exactly the days printed between them; from IRREGULAR on, only between two
-    proven days in a row. Leaving out each proven
-    day: all 143 that get a number get the right one. A Sunday gets none: a Sunday puzzle of another
-    paper beside a number skipped looks the same."""
+    proven days in a row. Leaving out each proven day, all 143 that still get a number get the right
+    one. A Sunday gets none: a Sunday puzzle of another paper beside a number skipped looks the same."""
     before, after = max((d for d in known if d < date), default=None), min((d for d in known if d > date), default=None)
     if before is None or after is None or datetime.date.fromisoformat(date).weekday() == 6:
         return None
@@ -279,8 +278,10 @@ def main(argv=None):
     if not a.dry_run:
         write_atomic(london.GUARDIANS, json.dumps(unheld, indent=0) + "\n")
     copies = filed_copies([p for p in prints if canberra_id(p[2]) in filed], filed, unheld)
-    print(f"{len(copies)} filed Canberra copies have a held original; folding up to {FOLDS} a run")
-    copies = dict(sorted(copies.items())[:FOLDS])
+    print(f"{len(copies)} filed Canberra copies are of a known original; folding up to {FOLDS} a run")
+    # A Guardian puzzle nothing else holds is missing until its copy is folded: those go first.
+    held = {p.stem for p in files}
+    copies = dict(sorted(copies.items(), key=lambda kv: (kv[1] in held, kv[0]))[:FOLDS])
     for cid, oid in copies.items():
         print(f"{cid} is {oid}")
     if copies and not a.dry_run:

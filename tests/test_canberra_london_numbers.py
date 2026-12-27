@@ -44,7 +44,7 @@ try:
         d.mkdir(parents=True)
         dd = datetime.date.fromisoformat(date)
         (d / "meta.json").write_text(json.dumps({"id": aid, "title": f"{dd.day:02d} {dd.strftime('%b')} {dd.year} - {title} - Trove"}))
-        (d / "ocr.txt").write_text("CRYPTIC CROSSWORD ACROSS " + " ".join(f"{k} {w} (5)." for k, w in enumerate(clues)))
+        (d / "ocr.txt").write_text("CRYPTIC CROSSWORD ACROSS " + " ".join(f"{k} {w} (5)." for k, w in enumerate(clues)) + " DOWN")
 
     article("1", "1975-02-10", "CRYPTIC CROSSWORD", words(13001))
     article("2", "1975-02-11", "CRYPTIC CROSSWORD", words(99002))   # unmatched
@@ -73,12 +73,19 @@ try:
     nums = c.number(arts, found, c.readings([src]))
     assert nums["2"]["number"] == 13002 and nums["2"]["londonDate"] is None, nums["2"]
 
+    # An article that prints no clue list (race results, its counts their prices) gets no number from its neighbours.
+    results = [(a, d, t.replace("ACROSS", "RACE").replace("DOWN", "") if a == "3" else t) for a, d, t in arts]
+    assert "3" not in c.number(results, found, reads) and "2" in c.number(results, found, reads)
+
     # A bracket longer than max_span is refused.
     assert "2" not in c.number(arts, found, reads, max_span=2)
 
-    # The CLI: the map, and the ids whose number has no reading.
+    # The CLI: the map, and the ids whose number has no reading. A kept row stands without its reading, but one
+    # numbered by its neighbours only while its article prints clues.
+    row = {"date": "1975-02-18", "number": 13007, "londonDate": None}
+    (cache / "london_numbers.json").write_text(json.dumps({"10": {**row, "how": "bracketed"}, "11": {**row, "number": 13001, "how": "matched"}}))
     assert c.main(["--cache", str(cache), "--source", str(src)]) == 0
-    assert set(c.load(cache / "london_numbers.json")) == {"1", "2", "3", "4", "5", "7"}
+    assert set(c.load(cache / "london_numbers.json")) == {"1", "2", "3", "4", "5", "7", "11"}
 
     # The Guardian puzzles not held that Canberra printed, by their own dates: one on a day with no page is told apart.
     kept = c.GUARDIANS

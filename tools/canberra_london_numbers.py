@@ -251,6 +251,12 @@ def contradicted(text, reading):
     return reading is not None and len(triples(text) & reading[1]) < MATCH_SHARE * len(reading[1])
 
 
+def clue_list(text):
+    """Whether article `text` prints a crossword's clues: a page of race results, or of the solution alone, has no
+    ACROSS and DOWN. The Trove filer's own "not a cryptic" is no such sign: most it says that of are."""
+    return all(re.search(head, text, re.I) for head in ("across", "down"))
+
+
 def number(arts, found, reads, max_span=MAX_SPAN):
     """{article id: {date, number, how, londonDate}} for matched and bracketed articles."""
     # One article a Canberra day: the matched one, else the one with most counts.
@@ -279,6 +285,8 @@ def number(arts, found, reads, max_span=MAX_SPAN):
         dated = len(between) == n2 - n1 - 1
         for k in range(1, i2 - i1):
             aid = day[days[i1 + k]][1]
+            if not clue_list(text[aid]):
+                continue
             out[aid] = {"date": days[i1 + k], "number": n1 + k, "how": "bracketed",
                         "londonDate": between[k - 1] if dated else None}
     return out
@@ -314,8 +322,11 @@ def main(argv=None):
     found = match(arts, reads)
     nums = number(arts, found, reads)
     # A row stands until a reading contradicts it: an article the readings no longer reach (its Times
-    # puzzle was read from archive.org before and is not filed yet) keeps the number it had.
-    kept = {a: r for a, r in load(args.out or args.cache / "london_numbers.json").items() if a not in nums}
+    # puzzle was read from archive.org before and is not filed yet) keeps the number it had. One numbered by
+    # its neighbours alone keeps it only while its article prints clues.
+    clued = {aid for aid, _, text in arts if clue_list(text)}
+    kept = {a: r for a, r in load(args.out or args.cache / "london_numbers.json").items()
+            if a not in nums and (r["how"] == "matched" or a in clued)}
     nums.update(kept)
     if args.ids:
         for aid, r in sorted(nums.items(), key=lambda kv: kv[1]["date"]):
