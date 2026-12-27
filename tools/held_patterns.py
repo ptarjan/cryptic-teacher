@@ -90,15 +90,19 @@ def _pattern(puzzle):
 
 
 def refresh(series):
-    """Parse the series' puzzle files whose (mtime_ns, size) moved, then replace its patterns."""
+    """Parse the series' puzzle files whose (mtime_ns, size) moved, then replace its patterns. A checkout with no file of
+    the series (a sparse worktree) leaves the shared table as it is."""
     import puzzle_paths
     lock = _path() + f".{series}.lock"
     try:
+        paths = list(puzzle_paths.puzzle_files(series))
+        if not paths:
+            return
         conn = _open(create=True)
         old = {p: (m, s, pat) for p, m, s, pat in conn.execute("SELECT path, mtime_ns, size, pat FROM files WHERE series=?", (series,))}
         pats = {}
         seen = []
-        for path in puzzle_paths.puzzle_files(series):
+        for path in paths:
             key = os.fspath(path)
             try:
                 st = os.stat(path)
