@@ -593,10 +593,10 @@ SKIP = int(os.environ.get("GALE_FETCH_SKIP", "0"))
 #: Product: the share of repeat lookups (dates whose contents an older lookup found no crossword in) that find one,
 #: on sample dates spread over the years (2026-12-26): the Telegraph 41 of 41 (its Sundays 4 of 6), the FT 6 of 6, the
 #: Sunday Times 6 of 6, the Independent 1 of 6 (its Sundays, "INDA Sunday", 5 of 6), the Listener 1 of 5; a kind's
-#: rows by PROD/kind, the Listener in the Times 5 of 5 and the Mephisto 0 of 6. With page previews (2026-12-27) the Jumbo
+#: rows by PROD/kind, the Listener in the Times 5 of 5. With page previews (2026-12-27) the Mephisto 10 of 11, the Jumbo
 #: 7 of 11. The Prize Crossword's older finder knew fewer titles, so its misses keep their place. One not here: none known.
 RELOOK_FINDS = {"TGRH": 1, "FTHA": 1, "STHA": 1, "INDA": 0.2, "INDA Sunday": 1, "LSNR": 0.2, "TTDA/listener": 1,
-                "TTDA/jumbo": 0.6, "INDA/inda-prize": 1}
+                "TTDA/jumbo": 0.6, "INDA/inda-prize": 1, "STHA/mephisto": 0.9}
 
 
 def plan(got, skip=SKIP, only=None):
