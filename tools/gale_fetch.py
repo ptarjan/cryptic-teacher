@@ -739,6 +739,7 @@ class Planner:
         self.got, self.rows = left or (set(), [])
         self.pool = concurrent.futures.ThreadPoolExecutor(1, thread_name_prefix="plan")
         self.next, self.asked = None, None
+        self.late = 0  # plans in a row that ran out of time
         self.handed = REPLAN if self.rows else 0  # rows since the last plan; one an earlier run left is due at once
         self.last, self.since = set(), set()
 
@@ -756,7 +757,15 @@ class Planner:
         """Go over to the plan being made, once it is there."""
         if self.next and self.next.done():
             done, self.next = self.next, None
+            if isinstance(done.exception(), subprocess.TimeoutExpired):
+                self.late += 1
+                self.log(f"a plan took over {PLAN_TIMEOUT} s and was dropped ({self.late}/{MAX_ERRORS})")
+                if self.late >= MAX_ERRORS:
+                    raise done.exception()
+                self.handed = REPLAN  # another at the next batch
+                return
             self.got, rows = done.result()
+            self.late = 0
             self.rows = [r for r in rows if row_key(r) not in self.since]
             self.handed = 0
 
@@ -764,10 +773,14 @@ class Planner:
         self.adopt()
         if not self.next and (not self.rows or self.handed >= REPLAN or self.moved() != self.asked):
             self.begin()
-        if not self.rows:
+        while not self.rows:
+            if not self.next:
+                self.begin()
             while not self.next.done():
                 self.nap(1.0)
             self.adopt()
+            if not self.late:  # a plan came, rows or none
+                break
         batch, self.rows = self.rows[:BATCH], self.rows[BATCH:]
         self.last = {row_key(r) for r in batch}
         self.since |= self.last
@@ -806,7 +819,7 @@ def restore(key, path=None, now=None):
 def planned(skip=SKIP, only=None, log=print, run=plan_process):
     """(the documents already got, the next PLAN_ROWS rows of plan()) worked out in a process of its own: the lookup
     cache, the editions' manifest and the filed list it reads take ~250 MB, which goes with it (2026-12-26: this
-    process stood at 490 MB between plans). One that fails is planned in this process, so no download waits on it."""
+    process stood at 490 MB between plans). One that fails is planned in this process; one that runs out of PLAN_TIMEOUT raises."""
     with tempfile.TemporaryDirectory(prefix="gale-plan-") as d:
         out = Path(d) / "rows.pickle"
         cmd = [sys.executable, __file__, "--plan-to", str(out), "--skip", str(skip),
@@ -814,6 +827,8 @@ def planned(skip=SKIP, only=None, log=print, run=plan_process):
         try:
             run(cmd, check=True, timeout=PLAN_TIMEOUT)
             return pickle.loads(out.read_bytes())
+        except subprocess.TimeoutExpired:  # no quicker in this process, and there it could not be stopped
+            raise
         except (OSError, subprocess.SubprocessError, pickle.UnpicklingError, EOFError) as ex:
             log(f"the planning process gave no rows ({type(ex).__name__}: {ex}); planned in this one")
     return plan_now(skip, only)

@@ -222,6 +222,28 @@ except gf.Reload:
     sleeper.leave(None)
 assert time.time() - began < 30
 
+# A plan that runs out of time is dropped and made again, MAX_ERRORS times at most.
+late = []
+
+
+def slow_plan():
+    late.append(1)
+    if len(late) % 3:
+        raise gf.subprocess.TimeoutExpired("plan", 1)
+    return {"OK"}, P[:7]
+
+
+again = gf.Planner(slow_plan, nap=lambda s: time.sleep(0.01), asks=asks, log=lambda text: None)
+assert again() == ({"OK"}, P[:5]) and len(late) == 3
+again.leave(None)
+hopeless = gf.Planner(lambda: gf.plan_process(["sleep", "30"], timeout=0.1), nap=lambda s: time.sleep(0.01), asks=asks,
+                      log=lambda text: None)
+try:
+    hopeless()
+    raise AssertionError("planned for ever")
+except gf.subprocess.TimeoutExpired:
+    hopeless.leave(None)
+
 # 6. The window's count reads only what was added to the log, and all of it when the log was rewritten.
 log = tmp / "log.json"
 log.write_text(json.dumps({"A1": {"at": gf.iso(1000)}, "A2": {"at": gf.iso(3000)}}))
