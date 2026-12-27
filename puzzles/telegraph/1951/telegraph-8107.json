@@ -15,8 +15,106 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-27",
+  "check": "35 entries, 64 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "DUNDERHEAD",
+    "sure": 93,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "FOGY",
+    "sure": 93,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "LOYALTY",
+    "sure": 97,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "CORRIDOR",
+    "sure": 96,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "ATAXIA",
+    "sure": 98,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "DOLMEN",
+    "sure": 93,
+    "flag": false
+   },
+   "8-across": {
+    "answer": "CONTROL",
+    "sure": 80,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "NOSEGAY",
+    "sure": 97,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "PROXIMO",
+    "sure": 95,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "DRAINS",
+    "sure": 98,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "SHEEPSEYES",
+    "sure": 97,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "YAHOO",
+    "sure": 99,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "OPENS",
+    "sure": 88,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "SCANDAL",
+    "sure": 99,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "DAPHNE",
+    "sure": 99,
+    "flag": false
+   },
+   "27-down": {
+    "answer": "HANGAR",
+    "sure": 96,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "CHEERUP",
+    "sure": 92,
+    "flag": false
+   },
+   "31-down": {
+    "answer": "SLOE",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +127,42 @@
    "clue": {
     "text": "Filled with unearned money, yet melancholy",
     "enumeration": "7"
+   },
+   "solution": "DOLEFUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "melancholy",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "unearned money",
+       "at": 12,
+       "gives": "DOLE",
+       "note": "the dole is the British name for state unemployment pay, money received without working"
+      },
+      {
+       "words": "Filled with",
+       "at": 0,
+       "gives": "FUL",
+       "note": "-ful is the suffix meaning full of, as in cupful"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is flush with cash they never worked for and is still miserable.",
+     "walkthrough": "The dole is British unemployment benefit, so 'unearned money' is the weekly payment to someone out of work, not a windfall.",
+     "definitionFit": "Both words describe a gloomy, sorrowful face or mood."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "unearned"
+    }
    }
   },
   {
@@ -42,6 +176,35 @@
    "clue": {
     "text": "Beheaded may be found on the shoulders but all very silly",
     "enumeration": "10"
+   },
+   "solution": "DUNDERHEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beheaded may be found on the shoulders but all very silly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Beheaded may be found on the shoulders but all very silly",
+       "at": 0,
+       "note": "take off the first letter and what remains says where the shoulders are, just below the skull; the whole word is a name for a fool"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grisly find sits on somebody's shoulders, and everyone involved is being daft.",
+     "walkthrough": "'Beheaded' refers to the word itself losing its first letter, not to an execution. 'All' means the complete word, before the cut.",
+     "definitionFit": "This is a name for a stupid person, and removing its initial leaves two words that describe the position of the shoulders."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Beheaded"
+    }
    }
   },
   {
@@ -55,6 +218,42 @@
    "clue": {
     "text": "Anagram of.31 down",
     "enumeration": "4"
+   },
+   "solution": "LOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Anagram of.31 down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Anagram of",
+       "at": 0,
+       "note": "the clue says outright that letters are to be put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "31 down",
+       "at": 11,
+       "gives": "SLOE",
+       "note": "this points to the entry at 31 down, whose four letters are needed here"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "The clue looks like a bare cross-reference to another entry in the grid.",
+     "walkthrough": "No separate word defines this one: the clue is simply a true statement about it, so solve 31 down first and use the crossings to choose the order.",
+     "definitionFit": "The statement is literally true: these are the same four letters as the other entry in a different order."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -66,8 +265,37 @@
    },
    "length": 4,
    "clue": {
-    "text": "Maybe old but not too easy to through at first",
+    "text": "Maybe old but not too easy to see through at first",
     "enumeration": "4"
+   },
+   "solution": "FOGY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Maybe old but not too easy to see through at first",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Maybe old but not too easy to see through at first",
+       "at": 0,
+       "note": "'old' is the word that usually comes before this name for a stick-in-the-mud, and its opening three letters are a thick mist"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something aged is a little hard to see through to begin with.",
+     "walkthrough": "'At first' points to the start of the word, a weather condition that blocks the view; 'maybe old' recalls the stock phrase for a person of outdated ideas.",
+     "definitionFit": "The word is nearly always met with 'old' in front, for a person with outdated views, and it starts with murky weather."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "through"
+    }
    }
   },
   {
@@ -79,8 +307,36 @@
    },
    "length": 7,
    "clue": {
-    "text": "It is what makes people adhere lost causes",
+    "text": "It is what makes people adhere to lost causes",
     "enumeration": "7"
+   },
+   "solution": "LOYALTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is what makes people adhere to lost causes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is what makes people adhere to lost causes",
+       "at": 0,
+       "note": "think of the quality that keeps supporters faithful even when there is no hope of winning"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something keeps people stuck to causes that have no chance.",
+     "walkthrough": "The clue is a wry description with no separate wordplay: 'adhere' is about staying faithful, not about glue.",
+     "definitionFit": "Faithful supporters stand by a side or belief even after it has plainly failed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "adhere"
+    }
    }
   },
   {
@@ -92,8 +348,36 @@
    },
    "length": 8,
    "clue": {
-    "text": "This makes a moving train sees more friendly",
+    "text": "This makes a moving train seem more friendly",
     "enumeration": "8"
+   },
+   "solution": "CORRIDOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This makes a moving train seem more friendly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This makes a moving train seem more friendly",
+       "at": 0,
+       "note": "think of the passage along a railway carriage that lets passengers walk about and meet, unlike sealed compartments"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something gives a train on the move a warmer personality.",
+     "walkthrough": "Many older British carriages had separate compartments with no way between them, so a connecting passage let travellers leave their seats and mix.",
+     "definitionFit": "A passage running the length of a carriage lets passengers mix instead of being shut in separate compartments."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "friendly"
+    }
    }
   },
   {
@@ -105,8 +389,37 @@
    },
    "length": 6,
    "clue": {
-    "text": "Has a motor vehicle in it, so dr serves the name locomotor",
+    "text": "Has a motor vehicle in it, so deserves the name locomotor",
     "enumeration": "6"
+   },
+   "solution": "ATAXIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Has a motor vehicle in it, so deserves the name locomotor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Has a motor vehicle in it, so deserves the name locomotor",
+       "at": 0,
+       "note": "the vehicle is a cab for hire, found in the middle of a medical word that traditionally follows 'locomotor' in the name of a disease"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has a car inside it, so it has earned a name suggesting movement.",
+     "walkthrough": "'Locomotor' is the first half of an old medical name for a loss of muscular co-ordination caused by syphilis; the clue pretends it was earned by the vehicle inside.",
+     "definitionFit": "This is loss of control over bodily movement, and doctors called one form of it by the adjective 'locomotor'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "locomotor"
+    }
    }
   },
   {
@@ -120,6 +433,35 @@
    "clue": {
     "text": "Not pigmies but a table of stone",
     "enumeration": "6"
+   },
+   "solution": "DOLMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not pigmies but a table of stone",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not pigmies but a table of stone",
+       "at": 0,
+       "note": "the word sounds as if it meant toy-sized people, which 'not pigmies' warns against; it is really a prehistoric tomb with a flat slab on uprights"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The clue corrects someone who has mistaken a stone table for very small people.",
+     "walkthrough": "'Not pigmies' rules out what the word sounds like, people the size of toys. The 'table' is a flat capstone resting on standing stones.",
+     "definitionFit": "This prehistoric tomb is a large flat slab laid across upright stones, and its Breton name is usually explained as 'stone table'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "table"
+    }
    }
   },
   {
@@ -133,6 +475,33 @@
    "clue": {
     "text": "Something in our daily life that some say is being overdone",
     "enumeration": "7"
+   },
+   "solution": "CONTROL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something in our daily life that some say is being overdone",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Something in our daily life that some say is being overdone",
+       "at": 0,
+       "note": "think of the complaint in post-war Britain that the state regulated too much, from food to prices"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People grumble that some ordinary part of everyday life is being taken too far.",
+     "walkthrough": "The clue is topical: in Britain in 1951 rationing and government regulation of goods and prices were still in force, and many thought there was too much of it.",
+     "definitionFit": "State regulation of food, prices and materials touched everyone in 1951, and critics called it excessive."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -146,6 +515,34 @@
    "clue": {
     "text": "Give her this and would she say, No, for example?",
     "enumeration": "7"
+   },
+   "solution": "NOSEGAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Give her this and would she say, No, for example?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Give her this and would she say, No, for example?",
+       "at": 0,
+       "note": "think of a small gift of flowers; the letters of 'No', 'say' and the usual abbreviation of 'for example' are all in it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hopeful suitor wonders whether a present will stop a woman turning him down.",
+     "walkthrough": "The last words also supply the letters: 'No' comes first, then 'say' with the abbreviation of 'for example' in it, though no word signals the insertion.",
+     "definitionFit": "A small sweet-smelling bunch of flowers is a traditional present from an admirer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    }
    }
   },
   {
@@ -159,6 +556,34 @@
    "clue": {
     "text": "An anonymous month",
     "enumeration": "7"
+   },
+   "solution": "PROXIMO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An anonymous month",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An anonymous month",
+       "at": 0,
+       "note": "think of the old commercial Latin for a date in the coming month, which avoids saying which month it is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One month of the year has kept its identity secret.",
+     "walkthrough": "Old business letters used Latin words such as 'ultimo' and 'instant' for last month and this month, so the month was never named; this is the third of the set.",
+     "definitionFit": "In old business letters it stood for next month without giving that month's name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "anonymous"
+    }
    }
   },
   {
@@ -172,6 +597,48 @@
    "clue": {
     "text": "To declaim about a priest seems to give confidence",
     "enumeration": "7"
+   },
+   "solution": "RELIANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "seems to give confidence",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 11,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "To declaim",
+       "at": 0,
+       "gives": "RANT",
+       "note": "to rant is to speak loudly and at length"
+      },
+      {
+       "words": "a priest",
+       "at": 17,
+       "gives": "ELI",
+       "note": "Eli is the priest in the Bible who brought up Samuel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Making loud speeches on the subject of a clergyman appears to boost morale.",
+     "walkthrough": "'About' looks like 'on the subject of', but it is a matter of position. The definition is loose: the confidence is placed in someone else.",
+     "definitionFit": "To depend on someone is to give them your trust."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -191,6 +658,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LIEUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Refrain from work",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "can you sleep",
+       "at": 22,
+       "gives": "LIE",
+       "note": "to lie is to be stretched out in bed, as a sleeper is"
+      },
+      {
+       "words": "standing",
+       "at": 36,
+       "gives": "UP",
+       "note": "someone standing is up, on their feet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person taking time off is asked whether they can doze on their feet.",
+     "walkthrough": "The two halves contradict each other, which is why the clue asks a question: nobody can be stretched out and on their feet at once.",
+     "definitionFit": "To take to one's bed or stay out of action is to stop working for a while."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "standing"
+    }
    }
   },
   {
@@ -204,6 +707,12 @@
    "clue": {
     "text": "The rectory has a page about it",
     "enumeration": "5"
+   },
+   "solution": "ARSON",
+   "annotationWithheld": {
+    "why": "'The rectory has a page about it': the parse is PARSON (whom the rectory has) less P (page), but no word of the clue defines ARSON, and no scan exists to show whether the feed lost one",
+    "clue": "The rectory has a page about it",
+    "answer": "ARSON"
    }
   },
   {
@@ -217,6 +726,35 @@
    "clue": {
     "text": "These beheaded run into them in bad weather",
     "enumeration": "6"
+   },
+   "solution": "DRAINS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "These beheaded run into them in bad weather",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "These beheaded run into them in bad weather",
+       "at": 0,
+       "note": "take the first letter off the word and you have wet weather, which flows away through the channels the whole word names"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Headless figures collide with others during a storm.",
+     "walkthrough": "'Beheaded' means the word loses its first letter. The shortened word is the water that falls, and 'them' is the full word again.",
+     "definitionFit": "These street channels carry off the water when it pours, and the falling water is spelt by all their letters but the first."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "beheaded"
+    }
    }
   },
   {
@@ -230,6 +768,49 @@
    "clue": {
     "text": "This powder would suit the composer of the Marseillaise to a T",
     "enumeration": "5"
+   },
+   "solution": "ROUGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This powder",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "would suit",
+       "at": 12,
+       "note": "the word wanted would fit the longer name if something were added, so here that extra is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the composer of the Marseillaise",
+       "at": 23,
+       "gives": "ROUGET",
+       "note": "Claude Joseph Rouget de Lisle wrote the French national anthem in 1792"
+      },
+      {
+       "words": "to a T",
+       "at": 56,
+       "gives": "T",
+       "note": "the phrase names the letter T itself"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cosmetic would be the perfect match for the man who wrote the French anthem.",
+     "walkthrough": "'To a T' looks like the idiom for 'perfectly', but it is a literal letter: with a T added, the powder becomes the composer's surname.",
+     "definitionFit": "It is a red cosmetic, traditionally a powder, used to colour the cheeks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "T"
+    }
    }
   },
   {
@@ -243,6 +824,48 @@
    "clue": {
     "text": "We conclude that a tile would make it barren",
     "enumeration": "5"
+   },
+   "solution": "INFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "We conclude that",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "would make it",
+       "at": 24,
+       "note": "the word wanted becomes a longer one when something is added, so here that addition is taken off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "barren",
+       "at": 38,
+       "gives": "INFERTILE",
+       "note": "barren land or a barren animal is infertile"
+      },
+      {
+       "words": "a tile",
+       "at": 17,
+       "gives": "TILE",
+       "note": "the word tile is used as it stands, with 'a' only introducing it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People decide that a piece of roofing would stop something being fruitful.",
+     "walkthrough": "The clue runs forwards from the short word to the long one: add 'tile' and you get a word for 'barren'.",
+     "definitionFit": "To draw a conclusion from evidence is to reason that something is so."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tile"
+    }
    }
   },
   {
@@ -254,7 +877,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Maybe available in a butcher's but most peep can make them",
+    "text": "Maybe available in a butcher's but most people can make them",
     "enumeration": "6,4",
     "separators": [
      {
@@ -262,6 +885,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SHEEPSEYES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Maybe available in a butcher's",
+      "at": 0,
+      "meaning": "parts of the head of a farm animal, sold as offal"
+     },
+     {
+      "text": "most people can make them",
+      "at": 35,
+      "meaning": "to make these at someone is to gaze at them in a foolish, lovesick way"
+     }
+    ],
+    "explanation": {
+     "surface": "The butcher may stock something that most of us could produce ourselves.",
+     "walkthrough": "The second half depends on an idiom: to 'make' these at someone is to give them soft, amorous looks.",
+     "definitionFit": "They are literally part of a farm animal's head, and in an idiom they are the lovesick glances one person gives another."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "make"
+    }
    }
   },
   {
@@ -275,6 +923,34 @@
    "clue": {
     "text": "Despicable Swift character",
     "enumeration": "5"
+   },
+   "solution": "YAHOO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Despicable Swift character",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Despicable Swift character",
+       "at": 0,
+       "note": "Swift is the author Jonathan Swift, and the character is one of the brutish humans in Gulliver's Travels"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quick-moving person is thoroughly nasty.",
+     "walkthrough": "The capital in 'Swift' is genuine: it is the author's surname, not a word for 'fast'.",
+     "definitionFit": "In Gulliver's Travels these are filthy, brutish creatures in human shape, ruled by civilised horses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Swift"
+    }
    }
   },
   {
@@ -288,6 +964,42 @@
    "clue": {
     "text": "Scotsman's own upsets a Scotsman",
     "enumeration": "3"
+   },
+   "solution": "AIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scotsman's own",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "upsets",
+       "at": 15,
+       "note": "to upset things is to disturb them, so these letters end up in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a Scotsman",
+       "at": 22,
+       "gives": "IAN",
+       "note": "Ian is a typically Scottish man's name, common in crosswords"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One Scot's belongings annoy another Scot.",
+     "walkthrough": "The first Scotsman supplies the dialect and the second supplies a name.",
+     "definitionFit": "This is the Scots dialect form of the word for belonging to oneself, as in 'my own folk'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upsets"
+    }
    }
   },
   {
@@ -307,6 +1019,39 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "EVERSO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To a great extent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "perpetually",
+       "at": 18,
+       "gives": "EVER",
+       "note": "ever can mean always, as in 'ever hopeful'"
+      },
+      {
+       "words": "thus",
+       "at": 30,
+       "gives": "SO",
+       "note": "so means thus, or in this way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Things are largely this way for all time.",
+     "definitionFit": "Both are ways of saying 'very much', the shorter one being informal British English, as in 'thanks awfully'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -318,8 +1063,42 @@
    },
    "length": 8,
    "clue": {
-    "text": "A show where the chorus may she a pert toe",
+    "text": "A show where the chorus may shake a pert toe",
     "enumeration": "8"
+   },
+   "solution": "OPERETTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A show where the chorus may",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "shake",
+       "at": 28,
+       "note": "to shake things is to jumble them about, so these letters change their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a pert toe",
+       "at": 34
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Chorus girls kick up saucy feet on stage.",
+     "walkthrough": "The definition runs into the wordplay, so the whole clue is also a fair picture of the dancers.",
+     "definitionFit": "It is a light musical stage work with songs, dancing and a chorus."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shake"
+    }
    }
   },
   {
@@ -333,6 +1112,48 @@
    "clue": {
     "text": "Agitate the French with a bit of card technique",
     "enumeration": "6"
+   },
+   "solution": "RUFFLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Agitate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 19,
+       "note": "with puts one piece next to another, here in the opposite order to the clue"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a bit of card technique",
+       "at": 24,
+       "gives": "RUFF",
+       "note": "to ruff in bridge or whist is to play a trump on another suit"
+      },
+      {
+       "words": "the French",
+       "at": 8,
+       "gives": "LE",
+       "note": "le is a French word for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone stirs up the people of France with a clever play at cards.",
+     "walkthrough": "'The French' looks like a nation, but it is only the French for 'the'.",
+     "definitionFit": "To disturb someone's calm is to upset or fluster them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
    }
   },
   {
@@ -346,6 +1167,34 @@
    "clue": {
     "text": "Begins like 21 down, in fact it begins",
     "enumeration": "5"
+   },
+   "solution": "OPENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Begins like 21 down, in fact it begins",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Begins like 21 down, in fact it begins",
+       "at": 0,
+       "note": "the word shares its first three letters with 21 down, and it also means the same as the final word here"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something starts in the same way as another entry, and then it simply starts.",
+     "walkthrough": "The first 'begins' is about spelling, the opening letters shared with 21 down; the second is the meaning of the word.",
+     "definitionFit": "A play or show that has its first night starts its run."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Begins"
+    }
    }
   },
   {
@@ -359,6 +1208,35 @@
    "clue": {
     "text": "A school for this was started on the stage years ago",
     "enumeration": "7"
+   },
+   "solution": "SCANDAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A school for this was started on the stage years ago",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A school for this was started on the stage years ago",
+       "at": 0,
+       "note": "think of Sheridan's comedy of 1777, whose title is 'The School for ...' followed by malicious gossip"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Long ago a training college for some subject opened in a theatre.",
+     "walkthrough": "The school is the title of Richard Brinsley Sheridan's comedy about gossiping London society, first performed in 1777.",
+     "definitionFit": "Sheridan's play title gives malicious gossip a school of its own."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "school"
+    }
    }
   },
   {
@@ -372,6 +1250,30 @@
    "clue": {
     "text": "A shrub many a girl might answer to",
     "enumeration": "6"
+   },
+   "solution": "DAPHNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A shrub",
+      "at": 0,
+      "meaning": "an evergreen garden plant with sweet-smelling flowers"
+     },
+     {
+      "text": "many a girl might answer to",
+      "at": 8,
+      "meaning": "a woman's name, borne in Greek myth by a nymph who was turned into a laurel"
+     }
+    ],
+    "explanation": {
+     "surface": "Plenty of girls would come if you called out the name of a bush.",
+     "walkthrough": "'Answer to' means to respond when called by a name.",
+     "definitionFit": "It is a fragrant garden plant and also a girl's name, taken from a nymph of Greek myth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "answer"
+    }
    }
   },
   {
@@ -385,6 +1287,41 @@
    "clue": {
     "text": "The mat has to be well shaken for it",
     "enumeration": "6"
+   },
+   "solution": "ASTHMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The mat has to be well shaken for it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to be well shaken for it",
+       "at": 12,
+       "note": "things well shaken are thoroughly jumbled, so these letters change their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mat has",
+       "at": 4
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Somebody must give a dusty rug a good beating.",
+     "walkthrough": "The whole clue doubles as a loose definition: dust in a mat can bring on an attack, so the mat needs shaking for the sufferer's sake.",
+     "definitionFit": "Household dust is a common trigger of this breathing complaint, so a sufferer's rugs need shaking out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shaken"
+    }
    }
   },
   {
@@ -398,6 +1335,35 @@
    "clue": {
     "text": "The place in a drome for an artist's exhibition?",
     "enumeration": "6"
+   },
+   "solution": "HANGAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The place in a drome for an artist's exhibition?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The place in a drome for an artist's exhibition?",
+       "at": 0,
+       "note": "a drome is an airfield, and the building where planes are kept sounds like a good spot for putting pictures on a wall"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter looks for somewhere at an airfield to show pictures.",
+     "walkthrough": "'Drome' is short for aerodrome, an airfield. The question mark admits the pun: the building's name starts with what a gallery does to a painting.",
+     "definitionFit": "It is the big shed for aircraft at an airfield, and its opening letters are what one does with a picture."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "exhibition"
+    }
    }
   },
   {
@@ -417,6 +1383,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CHEERUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put life in the 1 across",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Put life in the 1 across",
+       "at": 0,
+       "note": "1 across is a word for gloomy, so think of what you do to gloomy people when you raise their spirits"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something at 1 across needs to be brought to life.",
+     "walkthrough": "Replace '1 across' with its solution: 'the' plus an adjective means people of that kind, as in 'the poor'.",
+     "definitionFit": "To make gloomy people happier is to put some life into them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "life"
+    }
    }
   },
   {
@@ -430,6 +1424,41 @@
    "clue": {
     "text": "A run sent to amaze you",
     "enumeration": "7"
+   },
+   "solution": "STUNNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A run sent to amaze you",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to amaze you",
+       "at": 11,
+       "note": "to amaze once meant to bewilder or throw into confusion, so these letters are thrown out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "run sent",
+       "at": 2
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A batsman's run is laid on to astonish the crowd.",
+     "walkthrough": "The whole clue serves as the definition: something sent to amaze you. The same closing words tell you what to do with the letters.",
+     "definitionFit": "Something astonishingly good or beautiful leaves people amazed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "amaze"
+    }
    }
   },
   {
@@ -449,6 +1478,45 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ASTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Concerning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "an anagram of",
+       "at": 11,
+       "note": "the clue says outright that letters are to be put in a new order"
+      },
+      {
+       "text": "maybe",
+       "at": 31,
+       "note": "maybe allows for other possibilities, so this is only one of the orders the letters could take"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stoa",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The clue seems to be about rearranging a word for a Greek portico.",
+     "walkthrough": "'Concerning' looks as if it introduces the subject of the clue, but it is the definition by itself.",
+     "definitionFit": "Both introduce the subject being discussed, like 'regarding' or 'about'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Concerning"
+    }
    }
   },
   {
@@ -462,6 +1530,35 @@
    "clue": {
     "text": "Not the gin to make the party go evidently",
     "enumeration": "4"
+   },
+   "solution": "SLOE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the gin to make the party go evidently",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not the gin to make the party go evidently",
+       "at": 0,
+       "note": "this fruit flavours a kind of gin, and its name said aloud is the opposite of fast"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One brand of gin will not get the party going.",
+     "walkthrough": "The gin is flavoured with the small dark fruit of the blackthorn. Its name sounds like a word for 'lacking speed', so it would hardly make a party 'go'.",
+     "definitionFit": "The blackthorn fruit used to flavour gin sounds like a word for sluggish, which is no way to liven up a party."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "go"
+    }
    }
   },
   {
@@ -475,6 +1572,48 @@
    "clue": {
     "text": "Diana's fun on show",
     "enumeration": "7"
+   },
+   "solution": "DISPLAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "show",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 12,
+       "note": "on puts one piece next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Diana's",
+       "at": 0,
+       "gives": "DIS",
+       "note": "Di is short for Diana, and the possessive adds an S"
+      },
+      {
+       "words": "fun",
+       "at": 8,
+       "gives": "PLAY",
+       "note": "play is fun or amusement"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Diana's amusement is there for everyone to see.",
+     "walkthrough": "'On show' reads as one phrase, but only the second word is the definition.",
+     "definitionFit": "To show something is to exhibit it, or set it out for people to look at."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "show"
+    }
    }
   },
   {
@@ -488,6 +1627,41 @@
    "clue": {
     "text": "A boy's wiles when he gives something away?",
     "enumeration": "7"
+   },
+   "solution": "IMPARTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gives something away",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A boy's",
+       "at": 0,
+       "gives": "IMP",
+       "note": "an imp is a mischievous child, here a boy"
+      },
+      {
+       "words": "wiles",
+       "at": 8,
+       "gives": "ARTS",
+       "note": "arts can mean cunning tricks or wiles"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crafty lad has his tricks for parting with his belongings.",
+     "walkthrough": "What is given away here is usually information, not a present.",
+     "definitionFit": "Someone who passes on news or knowledge gives it to others."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "boy's"
+    }
    }
   },
   {
@@ -501,6 +1675,64 @@
    "clue": {
     "text": "Animal that has nothing in the inside and less on the outside",
     "enumeration": "7"
+   },
+   "solution": "LIONESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Animal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "on the outside",
+       "at": 47,
+       "note": "a piece on the outside is wrapped round the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "less",
+       "at": 42
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 24,
+         "note": "in tells you that one piece goes within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the inside",
+         "at": 27,
+         "gives": "IN",
+         "note": "in is used here for the inside"
+        },
+        {
+         "words": "nothing",
+         "at": 16,
+         "gives": "O",
+         "note": "O looks like a zero, so it stands for nothing"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strange creature is empty within and has even less on its surface.",
+     "walkthrough": "'Less' looks like a comment on how little there is outside, but it is a word to be used letter for letter.",
+     "definitionFit": "She is a big cat, the female who does most of the hunting for the pride."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "less"
+    }
    }
   }
  ]
