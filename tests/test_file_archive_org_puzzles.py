@@ -6122,6 +6122,20 @@ check("a Prize item's page titles only the Prize's heading: a page headed Beelze
       [[1084], [], []],
       [[p[0] for p in f.indy_prize_headings(ls)[0]]
        for ls in (_ipz, _ipz + [line("Beelzebub Crossword No 1086", 196, 3000)], [line("The Concise Crossword No 1073", 196, 2047)])])
+_ipm = [line("THE INDEPENDENT ON SUNDAY CROSSWORDS", 1899, 2451), line('No. 2 "New World"', 1696, 2512),
+        line("Prize Puzzle No. 2", 2080, 2514)]
+check("a Prize item's cryptic is titled without the word Prize: 1990-91's Prize Puzzle line and never the Mass puzzle's, "
+      "a number beside or under the crosswords heading, a dated number line; no entry instruction, stray number or "
+      "Concise",
+      [[2], [124], [313], [270], [], [], []],
+      [[p[0] for p in f.indy_prize_headings(ls)[0]]
+       for ls in (_ipm,
+                  [line("SUNDAY CROSSWORDS", 311, 4224), line("No 124", 1008, 4243), line("by Quixote", 1600, 4245)],
+                  [line("Crosswords", 210, 4135), line("NO. 313. Sunday 4 February", 214, 4207)],
+                  [line("No 270. Sunday 9 April 1995", 255, 4044)],
+                  [line("SUNDAY CROSSWORDS", 311, 4224), line("Sunday Prize Crossword No 124' and send it to", 2148, 4453)],
+                  [line("No 7", 2021, 3761)],
+                  [line("Concise Crossword No 1073", 196, 2047)])])
 check("the Independent on Sunday Prize's own items file as indysunday with the Concise guard; the Beelzebub paper's regex "
       "is none of them",
       [("galeindyprize", "indysunday"), True, None],

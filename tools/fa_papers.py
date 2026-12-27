@@ -1566,6 +1566,19 @@ IOS_HEAD_BEELZEBUB = re.compile(r"b[eil1]{2,3}[zl]\w{0,3}b\w{0,3}\W{0,2}(?:prize
                                 r"(?:n[o0]\W{0,3})?\s*([\dIlOT|]{1,4})(?![\dIlOT|,])", re.IGNORECASE)
 #: The Prize Crossword's own title line, "The Prize Crossword No 1084".
 INDY_PRIZE_TITLE = re.compile(r"^\W*(?:t?he\s*)?(?:independent\s+on\s+sunday\s+)?prize\s*cr[o0]ss", re.IGNORECASE)
+#: What may end a numbered heading line of the cryptic: nothing, its setter (never the second puzzle's "Mass") or its
+#: date ("No 270. Sunday 9 April 1995"). The Mass puzzle's number has its own name after it ('No. 2 "New World"') and
+#: an entry instruction runs on ('No 124\' and send it to').
+_INDY_PRIZE_TAIL = r"(?:\W*by\s*(?!mass)[a-z]+)?(?:\W*sunday\s*\d.*)?[\s.,:;|]*$"
+#: 1990-91's "Prize Puzzle No. 2", under a heading that spans both of the page's puzzles.
+INDY_PRIZE_PUZZLE = re.compile(r"^\W*prize\s*puzzle\W{0,3}n[o0]\W{0,3}(\d{1,4})" + _INDY_PRIZE_TAIL, re.IGNORECASE)
+#: The number's own line under or beside the crossword heading: "No 124", "NO. 313. Sunday 4 February".
+INDY_PRIZE_NUMBER = re.compile(r"^\W*n[o0]\W{0,3}(\d{1,4})" + _INDY_PRIZE_TAIL, re.IGNORECASE)
+#: A number's line that goes on to its Sunday's date needs no heading read over it.
+INDY_PRIZE_DATED = re.compile(r"\d\W*sunday\s*\d", re.IGNORECASE)
+#: The heading with no number: "The Independent on Sunday Crosswords", "Sunday Crosswords", "Crosswords", "Cryptic
+#: Crossword", "THE PRIZE Crossword". Never the Concise's or the Jumbo's.
+INDY_PRIZE_HEADER = re.compile(r"(?:(?:sunday|cryptic|prize)\s*|^\W*)cr[o0]ss\s?w[o0]rds?\W*$", re.IGNORECASE)
 
 
 def beelzebub_page(lines):
@@ -1575,14 +1588,34 @@ def beelzebub_page(lines):
 
 
 def indy_prize_headings(lines, titles=()):
-    """indy_sunday_headings() of a page fetched as the Prize Crossword's: only titles printed as the Prize's, and nothing
-    at all off a page with a Beelzebub heading (the fetcher's matched page can be the Beelzebub's): it is left untitled."""
+    """The cryptic's title on a page of a Prize item (the folder says which paper it is, so the heading need not say
+    "Prize"): the "Prize Crossword No N" or "Prize Puzzle No N" heading, else the number's own line under or beside the
+    page's crossword heading. The second, smaller puzzle (the Concise, or Mass's) is neither. Nothing at all off a page
+    with a Beelzebub heading (the fetcher's matched page can be the Beelzebub's): it is left untitled."""
     if beelzebub_page(lines):
         return [], []
     puzzles, solutions = indy_sunday_headings(lines, titles)
     joined = lines + joined_titles(lines, INDY_SUNDAY_TITLE.match, under=True, number_line=SHORT_NUMBER_LINE)
     own = {box_of(ws) for ws in joined if INDY_PRIZE_TITLE.match(" ".join(str(w[4]) for w in ws))}
-    return [p for p in puzzles if p[1] in own], solutions
+    found = [p for p in puzzles if p[1] in own]
+    # A row runs both puzzles' headings together ('No.2 "New World" | By Mass | Prize Puzzle No.2'): each piece too.
+    pieces = [list(ws) for ws in lines] + [[w] for ws in lines if len(ws) > 1 for w in ws]
+    texts = [(" ".join(str(w[4]) for w in ws), box_of(ws)) for ws in pieces]
+    have = {p[0] for p in found}
+
+    def numbered(pattern, fits=lambda box: True):
+        for text, box in texts:
+            m = pattern.match(text)
+            if m and fits(box) and int(m.group(1)) not in have:
+                have.add(int(m.group(1)))
+                found.append((int(m.group(1)), box, None))
+
+    numbered(INDY_PRIZE_PUZZLE)
+    if not found:
+        heads = [box for text, box in texts if INDY_PRIZE_HEADER.search(text)]
+        dated = {box for text, box in texts if INDY_PRIZE_DATED.search(text)}  # its date says it is a heading
+        numbered(INDY_PRIZE_NUMBER, lambda box: box in dated or any(box[3] >= head[1] for head in heads))
+    return found, solutions
 
 
 #: The TLS's title: "TLS CROSSWORD 835" over its clues (an unbylined weekly
