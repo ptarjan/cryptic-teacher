@@ -4,6 +4,7 @@ through andlit.org.uk's Azed index.
 
     python3 tools/andlit_azed.py fetch [--limit N] [--budget-seconds S]   # download the next not yet cached
     python3 tools/andlit_azed.py file [--dry-run] [--numbers A-B] [--scan-seconds S]
+    python3 tools/andlit_azed.py file --typed DIR --numbers A-B [--dry-run]   # clues typed off the page picture
     python3 tools/andlit_azed.py nightly [--budget-seconds S] [--scan-seconds S]   # fetch for S seconds, then file what is cached
 
 andlit.org.uk's index (puzzles.php) lists Nos 1734-2757 and 2798-2799, each
@@ -51,6 +52,7 @@ import re
 import sys
 import time
 import urllib.error
+from pathlib import Path
 import azed_puzzles
 import downloads
 import media_manifest
@@ -112,6 +114,7 @@ CAUSES = {
     "scan-unread": "a scanned copy the OCR budget or an absent reader left unread this run",
     "ocr-blank": "a scanned copy whose OCR readings leave a clue unagreed",
     "scan-no-clues": "a scanned copy no reader reads a clue list off (the scan may stop short of it)",
+    "typed-unread": "a typed copy with a clue no second source confirms",
 }
 #: The Chambers line, only where it ends its sentence: "... is recommended
 #: but does not give the phrase at 30" is an instruction, kept whole.
@@ -1383,6 +1386,95 @@ def read(path, number=None, scans=True):
     return read_scan(path, number, ocr=scans)
 
 
+#: Typed clues checked by eye against a crop of the page, for those our saved text of it does not spell out:
+#: "number clue text letter_count how", tab-separated, clue as "26a", how "eye", "eye italic" for a clue the page
+#: sets in italics, or "eye italic=WORD" for one italic word of it. A row stands over the typing; a row whose clue is
+#: "preamble" gives the printed instructions, footer note and all.
+TYPED_EYE = Path(__file__).resolve().parent / "data" / "azed_typed_eye.tsv"
+
+
+def typed_eye(number):
+    """{light or "preamble": (text, count, how)} TYPED_EYE gives No `number`."""
+    if not TYPED_EYE.exists():
+        return {}
+    rows = (line.split("\t") for line in TYPED_EYE.read_text(encoding="utf-8").splitlines()[1:])
+    return {r[1] if r[1] == "preamble" else (int(r[1][:-1]), {"a": "across", "d": "down"}[r[1][-1]]): (r[2], r[3], r[4])
+            for r in rows if r[0] == str(number)}
+
+
+def page_text(path):
+    """(our reading's {light: (text, count)} or {}, [lines of each saved reading of the page as (x0, y0, x1, y1,
+    words)]): the copy's own text layer where it has one, else what our readers saved of the scan."""
+    import file_typed_pages
+    import gale_listener
+    data = downloads.read_bytes(path)
+    sha = hashlib.sha256(data).hexdigest()
+    saved = file_typed_pages.saved_lines(gale_listener, f"azed-{sha[:16]}")
+    said, store = {}, SCAN_STORE / path.with_suffix(".json").name
+    copy = read_pdf(data) if data[:4] == b"%PDF" else None
+    if copy is not None:
+        import fitz
+        with fitz.open(stream=data, filetype="pdf") as doc:
+            saved.append([(*line["bbox"], "".join(span["text"] for span in line["spans"]))
+                          for page in doc for block in page.get_text("dict")["blocks"] for line in block.get("lines", ())])
+        for way, lines in copy["lines"].items():
+            for line in lines:
+                if (m := opened(line)) and (count := ENUM_END.search(m[1])):
+                    said[(m[0], way)] = m[1][:count.start()].strip(), re.sub(r"\s", "", count.group(1))
+    elif store.exists() and (got := json.loads(downloads.read_text(store)))["sha"] == sha:
+        for key, (text, count) in got["clues"].items():
+            n, way = key.split("-")
+            said[(int(n), way)] = text or "", count
+    return said, saved
+
+
+def typed_copy(folder, number, path):
+    """(the copy dict assemble() takes, "") of No `number` typed off its page picture, or (None, why). `folder` holds
+    <reader>/azed-N.txt ("A 1 clue (5)" lines) with its .note.txt (title, preamble), and bars/azed-N.bars.json (the
+    diagram's bars, measured off the picture). No cell number is read, so "printed" is empty and assemble() checks the
+    grid by the clue list. No clue stands on the typing alone: our own text of the page spells it out
+    (file_typed_pages.settled), or a TYPED_EYE row records it as read by eye."""
+    import file_held_copies
+    import file_typed_pages
+    name = f"azed-{number}"
+    readers = file_typed_pages.readers_of(folder).get(name)
+    if not readers:
+        return None, "nobody typed it"
+    bars = folder / "bars" / f"{name}.bars.json"
+    if not bars.exists():
+        return None, "no bars"
+    readings, note = {}, {}
+    for reader, where in sorted(readers.items()):
+        got, why = file_held_copies.typed_clues([where / f"{name}.txt"])
+        if why:
+            return None, why
+        readings[reader] = got
+        note = note or file_typed_pages.note_of(where / f"{name}.note.txt")
+    ours, saved = page_text(path)
+    own = {f"{n}-{way}": said for (n, way), said in ours.items()}
+    clues, _by, _alike, differ = file_typed_pages.settled(
+        readings, own, lambda text: any(file_typed_pages.printed_in(lines, text) for lines in saved))
+    out, italics = {}, {}
+    for key, (text, count) in clues.items():
+        n, way = key.split("-")
+        out[(int(n), way)] = text, count
+    preamble = note.get("preamble", "")
+    for light, (text, count, how) in typed_eye(number).items():
+        if light == "preamble":
+            preamble = text
+            continue
+        out[light] = text, count
+        if "italic" in how:
+            italics[light] = how.partition("=")[2]
+    typed_lights = {(int(k.split("-")[0]), k.split("-")[1]) for got in readings.values() for k in got}
+    if left := sorted(typed_lights - set(out)):
+        return None, f"{len(left)} unconfirmed: " + " ".join(f"{n}{way[0]}" for n, way in left)
+    return {"number": None, "preamble": preamble, "title": note.get("title", ""),
+            "grid": json.loads(bars.read_text(encoding="utf-8"))["rows"], "printed": {}, "typed": True,
+            "italics": italics,
+            "clues": {light: f"{text} ({count})" if count else text for light, (text, count) in out.items()}}, ""
+
+
 def special(kind, copy):
     """Whether No n is a special: andlit's index names it ("‘Playfair’"),
     its PDF's title quotes a name, or its preamble says more than which
@@ -1516,7 +1608,8 @@ def assemble(number, copy, url, date, post, kind=""):
     # A text copy that prints no cell numbers at all (1808-15) is checked by its
     # clue list instead: each light's number in order and its count against the
     # light's length (the enumeration check below).
-    if printed != starts and (copy["printed"] or "lines" not in copy):
+    # So is a typed copy (typed_copy), whose diagram was measured and whose numbers were not read.
+    if printed != starts and (copy["printed"] or not ("lines" in copy or copy.get("typed"))):
         off = len(set(printed.items()) ^ set(starts.items()))
         read = len(set(clue_list(copy["lines"], set(lights))) & set(lights)) if "lines" in copy else 0
         form = unbuildable(kind, copy, read) if off >= ANOTHER_DIAGRAM else None
@@ -1599,7 +1692,15 @@ def assemble(number, copy, url, date, post, kind=""):
     elif pre := instructions(copy):
         puzzle["preamble"] = pre
     puzzle["source"] = {"url": url, "gridOrigin": "published"}
-    if post:
+    for e in puzzle["entries"]:
+        if (word := copy.get("italics", {}).get((e["number"], e["direction"]))) is not None:
+            text = e["clue"]["text"]
+            e["clue"]["italics"] = [{"at": text.index(word), "length": len(word or text)}]
+    if post and copy.get("typed"):
+        puzzle["solutions"]["check"] = (
+            "bars measured off the printed diagram and clues typed off the page, each confirmed by a second reading; "
+            "every fifteensquared answer written into it with each crossing agreeing")
+    elif post:
         puzzle["solutions"]["check"] = (
             "grid and clues read from the Guardian's printable copy, its numbering matching the "
             f"numbers printed in it{'' if printed == read_numbers else ' (but for a misprinted one)'} "
@@ -1608,11 +1709,12 @@ def assemble(number, copy, url, date, post, kind=""):
     return puzzle, None, ""
 
 
-def file(write=True, numbers=None, log=print, scan_seconds=None, clock=time.monotonic):
+def file(write=True, numbers=None, log=print, scan_seconds=None, clock=time.monotonic, typed=None):
     """File every cached copy not yet in puzzles/; (filed, Counter of causes).
     A scan not yet read is read (read_scan) only while `scan_seconds` have
     not passed and a reader answers; one left unread calls backlog_left(),
-    so the next tick reads on."""
+    so the next tick reads on. `typed`, a folder: file only the numbers typed
+    there, from their typed copies (typed_copy), not our reading of the page."""
     idx, where, posts = index(), urls(), blog_records()
     filed, held, why = [], collections.Counter(), {}
     start, ocr = clock(), can_ocr()
@@ -1622,7 +1724,15 @@ def file(write=True, numbers=None, log=print, scan_seconds=None, clock=time.mono
         path = cached(n)
         if path is None or puzzle_path(SERIES, n).exists():
             continue
-        copy = read(path, n, scans=ocr and (scan_seconds is None or clock() - start < scan_seconds))
+        if typed:
+            copy, why_not = typed_copy(typed, n, path)
+            if copy is None:
+                if why_not != "nobody typed it":
+                    held["typed-unread"] += 1
+                    log(f"  No {n}: {CAUSES['typed-unread']}: {why_not}")
+                continue
+        else:
+            copy = read(path, n, scans=ocr and (scan_seconds is None or clock() - start < scan_seconds))
         if copy == "scan":
             held["scan-unread"] += 1
             why[n] = "scan-unread"
@@ -1648,7 +1758,7 @@ def file(write=True, numbers=None, log=print, scan_seconds=None, clock=time.mono
         backlog_left()
     if write and (filed or held):
         pile_notes.add(SERIES, "copy")
-    if write and not numbers:
+    if write and not numbers and not typed:
         HELD.write_text(json.dumps({str(k): v for k, v in sorted(why.items())}, indent=0))
     return filed, held
 
@@ -1711,6 +1821,7 @@ def main(argv=None):
     g = sub.add_parser("file")
     g.add_argument("--dry-run", action="store_true")
     g.add_argument("--numbers", type=number_range)
+    g.add_argument("--typed", type=Path, help="file from the typed copies in this folder (typed_copy)")
     q = sub.add_parser("preambles", help="give filed Azed with no preamble the printed copy's instructions")
     q.add_argument("--numbers", type=number_range, required=True)
     q.add_argument("--dry-run", action="store_true")
@@ -1730,7 +1841,7 @@ def main(argv=None):
         backlog_left()
     if a.cmd in ("file", "nightly"):
         filed, held = file(write=not getattr(a, "dry_run", False), numbers=getattr(a, "numbers", None),
-                           scan_seconds=a.scan_seconds)
+                           scan_seconds=a.scan_seconds, typed=getattr(a, "typed", None))
         print(f"{'would file' if getattr(a, 'dry_run', False) else 'filed'} {len(filed)} Azed: "
               + " ".join(filed[:20]) + (" ..." if len(filed) > 20 else ""))
         for cause, k in held.most_common():
