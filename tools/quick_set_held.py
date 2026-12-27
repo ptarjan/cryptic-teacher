@@ -19,6 +19,10 @@ HELD = ("quick_set_held.py: the stored clue list is the Quick's, not the cryptic
         "the page's cryptic columns; it is released by itself once the clues are corrected")
 
 
+HELD_BOOK = ("quick_set_held.py: the book prints this puzzle in its quick set (books.json \"quick\"), plain definitions "
+             "with no wordplay to hint")
+
+
 def parsed_of(puzzle):
     """{"across": [{"text"}], "down": [...]}: the stored clues as the reader's parse() gives them."""
     out = {"across": [], "down": []}
@@ -30,7 +34,12 @@ def parsed_of(puzzle):
 
 
 def held(puzzle):
-    """HELD for a puzzle the Gale reader filed with a Quick's list, else None."""
+    """Why a puzzle filed with a quick's list is held (HELD for the Gale reader's, HELD_BOOK for a book's), else None."""
+    book = (puzzle.get("source") or {}).get("book")
+    if book:
+        import book_queue
+        quick = book.get("numberInBook") in book_queue.quick_positions(book.get("identifier"))
+        return HELD_BOOK if quick else None
     import file_archive_org_puzzles as fa
     if (puzzle.get("source") or {}).get("acquiredBy") != fa.TOOL:
         return None

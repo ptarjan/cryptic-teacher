@@ -1331,7 +1331,8 @@ def books():
         i, ident = b["book_index"], b["identifier"]
         if b.get("out_of_scope"):
             continue  # not a cryptic book we collect: nothing in it is missing
-        got = filed.get(i, set())
+        quick = book_queue.quick_positions(ident)
+        got = filed.get(i, set()) - quick
         led.filed |= {f"{i}:{p}" for p in got}
         report_path = acquire_book.DEFAULT_OUT / ident / "report.json"
         try:
@@ -1354,11 +1355,11 @@ def books():
         # (acquire_book.number_puzzles), or held there: it is a leaf of the positions with no row, the ones still
         # missing first.
         past = iter([*sorted((book_status(r) for n, r in rows.items()
-                              if isinstance(n, int) and n > count and n not in got),
+                              if isinstance(n, int) and n > count and n not in got and n not in quick),
                              key=lambda cause: cause in BOOK_ELSEWHERE),
                      *("split-moved" for n in got if n > count)])
         for p in range(1, count + 1):
-            if p in got or i * series_meta.POSITIONS_PER_BOOK + p in twice:
+            if p in got or p in quick or i * series_meta.POSITIONS_PER_BOOK + p in twice:
                 continue
             if book_queue.not_lendable(ident):
                 cause = "not-lendable"

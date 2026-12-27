@@ -1040,7 +1040,7 @@ def held_on_purpose(reason):
     except ImportError:
         return False
     text = (reason or "").strip()
-    return text == quick_set_held.HELD or text.startswith(grid_halfturn.HELD.split("{", 1)[0])
+    return text in (quick_set_held.HELD, quick_set_held.HELD_BOOK) or text.startswith(grid_halfturn.HELD.split("{", 1)[0])
 
 
 def class_on_record(cls, pid):

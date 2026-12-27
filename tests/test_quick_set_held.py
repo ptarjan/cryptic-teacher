@@ -35,5 +35,14 @@ check("one short Independent list is not held (no Quick shares its page)", None,
 check("parsed_of splits by direction", [2, 1], [len(q.parsed_of(puzzle("telegraph-1", ["a", "b"], ["c"]))[k])
                                                 for k in ("across", "down")])
 
+
+def book(position):
+    return {"id": f"book-{6000 + position}", "source": {"book": {"identifier": "heraldcrosswordb0000calu",
+                                                                "numberInBook": position}}}
+
+
+check("a Herald quirky quick is held", q.HELD_BOOK, q.held(book(70)))
+check("the Wee Stinker after it is not", None, q.held(book(71)))
+
 print("FAILED" if fails else "ok")
 sys.exit(1 if fails else 0)

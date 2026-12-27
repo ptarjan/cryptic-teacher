@@ -141,6 +141,15 @@ def no_puzzles(identifier):
     return (reads().get(identifier) or {}).get("no_puzzles")
 
 
+def quick_positions(identifier):
+    """The positions of identifier that books.json's "quick" [first, last] rules a quick set, not cryptics: the
+    book heads them so (the Herald books' "Quirky quicks"). Not filed, not counted as missing, held from hints."""
+    books = json.loads((ROOT / "tools" / "data" / "books.json")
+                       .read_text(encoding="utf-8"))["books"]
+    span = next((b.get("quick") for b in books if b["identifier"] == identifier), None)
+    return set(range(span[0], span[1] + 1)) if span else set()
+
+
 def not_lendable(identifier):
     """archive.org's reason identifier can never be borrowed, or None."""
     return (reads().get(identifier) or {}).get("not_lendable")
