@@ -34,6 +34,7 @@ import urllib.error
 from pathlib import Path
 
 import http_fetch
+import puzzle_rows
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "tools" / "data" / "snitch.json"
