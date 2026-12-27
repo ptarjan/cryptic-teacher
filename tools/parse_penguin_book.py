@@ -148,7 +148,8 @@ SPECK_COUNT_RE = re.compile(r"\((\d{1,2}(?:\s*" + COUNT_MARK + r"\s*\d{1,2})*)[A
 # ag", "(8); te", "(6) 3"). Cut off, the count closes the clue; kept, the clue
 # runs on into the next one and a light is lost.
 STRAY_AFTER_COUNT_RE = re.compile(
-    r"^(.*?\(\d{1,2}(?:\s*" + COUNT_MARK + r"\s*\d{1,2})*\))(?=[\s.,;:%|*_'\"-]*\w{0,2}$)[\s.,;:%|*_'\"-]*\w{0,2}$")
+    r"^(.*?\(\d{1,2}(?:\s*" + COUNT_MARK + r"\s*\d{1,2})*\))(?=[\s.,;:%|*_'\"-]*\w{0,2}(?:\s*\|)?$)"
+    r"[\s.,;:%|*_'\"-]*\w{0,2}(?:\s*\|)?$")
 # Two clues OCR'd onto one line: an enumeration, then the next clue's number.
 # The line is cut after the enumeration so each clue closes its own chunk.
 RUN_ON_RE = re.compile(r"(?<=\))[.]?\s+(?=\d{1,2}\s+[A-Z‘“\"'])")
@@ -272,6 +273,23 @@ SEE_AS_L_RE = re.compile(r"^((?:\d{1,2}\s+)?[Ss]ee)\s*([\dl]{1,2})[ ]*$", re.MUL
 # read as a lone small i ("i Master copy of a client's order"): no word, since
 # a clue's own I is a capital.
 SMALL_I_OPENS_RE = re.compile(r"^i[ ]+(?=[A-Z“‘])", re.MULTILINE)
+# A bar closed up to a figure inside a clue's words is the figure 1 ("about |00 parts", "poet, |809-92"),
+# and one before a comma the word I ("Patricia and |, after"): a rule of the page stands apart.
+BAR_ONE_RE = re.compile(r"(?<=[a-z] |, )\|(?=\d)")
+BAR_I_RE = re.compile(r"(?:(?<=[a-z] )|(?<=[\"'“‘]))\|(?=, [a-z])")
+# A number of a linked label set with a space in it, or its 1 read as a letter ("5, 20dn, 1 7ac", "2dn, I 2ac",
+# "2lac"): a label parts its numbers by commas, so the figures before a direction are one number.
+LABEL_SPACED_RE = re.compile(r"(?<=, )[1Il|] ?(?=\d(?:ac|dn)\b)")
+LABEL_ONE_RE = re.compile(r"(?<=, )(\d)[Il|](?=(?:ac|dn)\b)")
+# Cyrillic letters the OCR set for the Latin ones they are drawn like, a whole word at a time ("Туре", "гесогд").
+CYRILLIC_WORD_RE = re.compile(r"[\u0400-\u04ff]{3,}")
+LATIN_FOR_CYRILLIC = str.maketrans("АВЕКМНОРСТХУаеорсухгдкптиі", "ABEKMHOPCTXYaeopcyxrdknmui")
+
+
+def latin_word(m: re.Match) -> str:
+    """The word a run of Cyrillic letters was printed as, when it is one; else the run as it was."""
+    word = m.group().translate(LATIN_FOR_CYRILLIC)
+    return word if word.isascii() and ocr_clues.is_word(word.lower()) else m.group()
 
 
 def mend_marks(leaf: str) -> str:
@@ -281,6 +299,9 @@ def mend_marks(leaf: str) -> str:
     leaf = ODD_MARK_COUNT_RE.sub(clue_text.count_marks_as_commas, leaf)
     leaf = RULE_AFTER_NUMBER_RE.sub(r"\1 ", leaf)
     leaf = SMALL_I_OPENS_RE.sub("", leaf)
+    leaf = BAR_I_RE.sub("I", BAR_ONE_RE.sub("1", leaf))
+    leaf = LABEL_ONE_RE.sub(r"\g<1>1", LABEL_SPACED_RE.sub("1", leaf))
+    leaf = CYRILLIC_WORD_RE.sub(latin_word, leaf)
     leaf = ONE_AS_L_RE.sub(r"\g<1>1", leaf)
     return SEE_AS_L_RE.sub(lambda m: f"{m[1]} {clue_text.ones_from_l(m[2])}", leaf)
 
@@ -1198,6 +1219,10 @@ def build_puzzle(seq_number: int, clue_leaf_idx: int, trailing_idxs: list[int],
             method = head[0]
         if method:
             record["preamble"] = method
+        else:
+            # Its two columns could not be parted: the page is kept whole, to be known by if it is a held
+            # puzzle printed again (acquire_book.reprint_of_page).
+            record["page"] = leaves[clue_leaf_idx]
         record["across"] = []
         record["down"] = []
     else:
@@ -1373,7 +1398,9 @@ def parse_book(text_path: Path) -> list[dict]:
 def _clue_stats(clues: list[dict]) -> dict:
     total = len(clues)
     numbered = sum(1 for c in clues if c["number"])
-    enumerated = sum(1 for c in clues if c["enumeration"])
+    # A cross-reference ("See 14") prints no count, so it has lost none.
+    enumerated = sum(1 for c in clues if c["enumeration"]
+                     or SEE_REFERENCE_RE.match(clue_text.see_one(c["clue"] or "").strip()))
     empty_text = sum(1 for c in clues if not c["clue"])
     return {
         "count": total,

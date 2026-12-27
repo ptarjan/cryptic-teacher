@@ -27,11 +27,23 @@ check("quote", ppb.mend_marks("dispersing files (4’ 1-4)"), "dispersing files 
 check("a quote that is a figure's damage", ppb.mend_marks("necessity (2,45'5)"), "necessity (2,45'5)")
 check("letter after a count", ppb.restore_count("brute to disprove (5) é"), "brute to disprove (5)")
 
+check("letters and a rule after a count", ppb.restore_count("24 Weed found in bed (5) Al |"), "24 Weed found in bed (5)")
+check("words after a count", ppb.restore_count("Weed (5) in bed |"), "Weed (5) in bed |")
+check("a bar at a figure is 1", ppb.mend_marks("about |00 parts (9)"), "about 100 parts (9)")
+check("a bar at a comma is I", ppb.mend_marks("Patricia and |, after (6)"), "Patricia and I, after (6)")
+check("a rule before a number", ppb.mend_marks("| 12 Retired sailor (5)"), "| 12 Retired sailor (5)")
+check("Cyrillic lookalikes", ppb.mend_marks("7 Туре of pastry, гесогд (7)"), "7 Type of pastry, record (7)")
+check("Cyrillic that is no word", ppb.mend_marks("Щука (4)"), "Щука (4)")
+stats = ppb._clue_stats([clue("5", "1"), clue(None, "8", "See 21"), clue(None, "9", "Lost its count")])
+check("a cross-reference has lost no count", stats["enumerated"], 2)
+
 # Numbers and cross-references.
 check("rule after a number", ppb.mend_marks("25 ~=—see 17dn"), "25 see 17dn")
 check("a blank is the clue's", ppb.mend_marks("21 ----- Khan (5)"), "21 ----- Khan (5)")
 check("a rule on the next line is not the number's", ppb.mend_marks("66\n=\now"), "66\n=\now")
 check("l before a direction", ppb.mend_marks("17, lac, 25ac Persons (3,4)"), "17, 1ac, 25ac Persons (3,4)")
+check("a label's number spaced", ppb.mend_marks("5, 20dn, 1 7ac, 23ac King (7,2)"), "5, 20dn, 17ac, 23ac King (7,2)")
+check("a label's l", ppb.mend_marks("5, 2dn, I 2ac, 2lac Disclose (3,3)"), "5, 2dn, 12ac, 21ac Disclose (3,3)")
 check("see l", ppb.mend_marks("9 Seel2\n8 See2l"), "9 See 12\n8 See 21")
 
 # Counts whose marks are gone: put back when the opposite light says so, else left.

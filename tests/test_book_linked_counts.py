@@ -22,7 +22,25 @@ check("break from the grid", [(lg[0], lg[1]) for lg in across], [(1, 6), (8, 7),
 
 puzzle["across"][1]["enumeration"] = "4,3,2,5,6"
 across, _, _, _ = light_spec.build_spec(puzzle)
-check("no break fits: first reading", [lg[1] for lg in across][1], 4)
+check("no break fits and the first makes a light of 16: unknown", [lg[1] for lg in across], [6, None, None, 6])
+puzzle["across"][1]["enumeration"] = "4,30"
+check("a count no two lights hold is left to the screen", [lg[1] for lg in light_spec.build_spec(puzzle)[0]], [6, 4, 30, 6])
+puzzle["across"][1]["enumeration"] = "1"
+check("a count too short for its lights is damage", len(light_spec.build_spec(puzzle)[3]), 1)
+puzzle["across"][1].update(enumeration="3,7,2,3,3,5,2,4", countMended=True)
+check("a count put back together is not trusted", [lg[1] for lg in light_spec.build_spec(puzzle)[0]], [6, 3, 26, 6])
+
+# A tail's own "See N" with the number misread, and two heads that name each other.
+across, _, _, damage = light_spec.build_spec({
+    "across": [{"number": "9,24", "clue": "Ice with orange, OK?", "enumeration": "5,3,3,3,6,8"},
+               {"number": "24", "clue": "see Yac", "enumeration": None}], "down": []})
+check("garbled See", ([(lg[0], lg[3]["clue"]) for lg in across], damage),
+      ([(9, "Ice with orange, OK?"), (24, "See 9")], []))
+across, down, _, damage = light_spec.build_spec({
+    "across": [{"number": "1", "clue": "Short coat going up", "enumeration": "4,3"},
+               {"number": "18,1", "clue": "Kick boy in stockinged feet", "enumeration": "4-4"}],
+    "down": [{"number": "1,18", "clue": "Tyranny goes above the knee", "enumeration": "8"}]})
+check("heads naming each other", ([lg[0] for lg in across], [lg[0] for lg in down], damage), ([1, 18], [1], []))
 if failed:
     print("\n".join(failed))
     raise SystemExit(1)

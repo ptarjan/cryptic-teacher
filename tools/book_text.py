@@ -111,6 +111,7 @@ def joined_counts(across, down):
             if ways and "," in (c["number"] or ""):
                 if len(ways) == 1:
                     c["enumeration"] = ways[0]
+                    c["countMended"] = True   # light_spec: its figures are ours, so no break of it is argued from
                     done += 1
             elif any(int(f) > MAX_LIGHT for f in re.findall(r"\d+", c["enumeration"] or "")):
                 hit.append((clues, i, c, ways))

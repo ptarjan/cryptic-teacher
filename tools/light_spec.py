@@ -271,6 +271,8 @@ def build_spec(puzzle):
     for d in ("across", "down"):
         parsed[d], pending[d] = _parse_direction(puzzle.get(d, []), notes, d, damage)
 
+    _garbled_redirects(parsed, pending, notes)
+
     # Rule 1b/1a: place each linked extra at its own printed slot.
     slots = _redirect_slots(parsed)
     # A label naming no direction ("6, 25, 26 and 27") whose extras the other
@@ -323,6 +325,8 @@ def build_spec(puzzle):
             # "10/21" and "21/12", 250's 17 across in "12/17/21" and "17/14"), not a second one.
             headed = [x for x, y in ((d, od), (od, d))
                       if number in heads[x] and not any(lg[0] == number for lg in parsed[y])]
+            # Two heads naming each other ("18, 1 dn" across, "1,18" down) are two lights, each printed at its head.
+            headed = headed or [x for x in (d, od) if (leader, number) in {(n, h) for n, _, h in pending[x]}]
             if hit is None and headed:
                 notes.append(f"{headed[0]} {number}: heads its own linked answer and is in {leader}'s; one light")
                 continue
@@ -403,7 +407,69 @@ def build_spec(puzzle):
                 printed["clue"] = ocr_clues.alone(printed["clue"], f"{lg[0] or ''}-{d}",
                                                   printed.get("enumeration"))
     _split_linked_counts(puzzle, parsed, notes)
+    _unplaced_breaks(puzzle, parsed, notes, damage)
     return parsed["across"], parsed["down"], notes, damage
+
+
+#: A cross-reference whose number the OCR misread ("see Yac", "see 2Idn").
+GARBLED_SEE_RE = re.compile(r"\W*see\s+\w{1,5}\.?$", re.IGNORECASE)
+
+
+def _garbled_redirects(parsed, pending, notes):
+    """Read a linked light's own "See N" whose N the OCR lost off the label that names it: 24's "see Yac", where
+    "9,24ac" heads the clue, is "See 9". Only where one light holds that number and one head names it."""
+    heads = {}
+    for d in pending:
+        for number, _, leader in pending[d]:
+            heads.setdefault(number, set()).add(leader)
+    for number, leaders in heads.items():
+        held = [(d, lg) for d in parsed for lg in parsed[d] if lg[0] == number]
+        if len(held) != 1 or len(leaders) != 1:
+            continue
+        d, lg = held[0]
+        text = (lg[3] or {}).get("clue") or ""
+        if lg[2] == "plain" and lg[1] is None and GARBLED_SEE_RE.match(text):
+            leader = next(iter(leaders))
+            lg[2], lg[3] = "redirect", {"clue": f"See {leader}", "enumeration": None}
+            notes.append(f"{d} {number}: {text!r} is the 'See {leader}' of the clue that names it")
+
+
+#: The longest light a book's grid has room for.
+LONGEST_LIGHT = 15
+
+
+def _unplaced_breaks(puzzle, parsed, notes, damage):
+    """Leave unknown the lengths of a linked group whose one count was broken where no light can be.
+
+    "9,24ac Ice with orange, OK? (5,3,3,3,6,8)" prints 28 cells for two lights and not which are whose. Broken
+    after the first figure it makes a light of 23: the break is this reader's, not the print's, so it is taken
+    back, and the count stays the clue's. A count its lights could not hold however broken ("(1)", or 40 cells
+    for two), or whose own marks were put back (`countMended`), is misread: it is reported, or its impossible
+    length is left for the screen to refuse. The first figure is only the usual break, so a list no grid can hold
+    takes back every break its count leaves in doubt."""
+    import clues_only
+    no_grid = clues_only.implausible_lengths([lg[1] for lg in parsed["across"]], [lg[1] for lg in parsed["down"]])
+    linked = {d: [e for e in puzzle.get(d, []) if isinstance(e.get("number"), str) and "," in e["number"]]
+              for d in ("across", "down")}
+    heads = {int(n) for d in linked for e in linked[d] if (n := e["number"].split(",")[0].strip()).isdigit()}
+    for d in linked:
+        for e in linked[d]:
+            nums = [int(x) for x in e["number"].split(",") if x.strip().isdigit()]
+            tok = _tokens(e.get("enumeration"))
+            if len(nums) < 2 or not tok:
+                continue
+            if sum(tok) < 2 * len(nums):
+                damage.append(f"{d} {nums}: the count '{e.get('enumeration')}' is too short for {len(nums)} lights")
+                continue
+            group = [lg for od in ("across", "down") for lg in parsed[od] if lg[2].startswith("linked")
+                     and ((lg[0] == nums[0] and od == d) or (lg[0] in nums[1:] and lg[0] not in heads))]
+            if (not e.get("countMended") and sum(tok) <= LONGEST_LIGHT * len(nums)
+                    and (no_grid and len(tok) > len(nums)
+                         or any(lg[1] is not None and not 2 <= lg[1] <= LONGEST_LIGHT for lg in group))):
+                for lg in group:
+                    lg[1] = None
+                notes.append(f"{d} {nums}: no grid has the lights the count's first break makes; "
+                             f"which figures are whose is left unknown")
 
 
 def _split_linked_counts(puzzle, parsed, notes):

@@ -464,6 +464,43 @@ def reprint_of(pid, across, down, index=None):
     return hits[0][0] if hits else None
 
 
+#: A page whose two columns could not be parted is a held puzzle's when this many of its one-line clues are that
+#: puzzle's, and this share of the page's words and of the puzzle's are each other's. Measured over the
+#: 105 refused leaves of the books held: the 12 reprints share 12 to 22 clues and 0.76 or more of the words both
+#: ways, any other puzzle at most 5 clues and 0.33.
+PAGE_MIN_CLUES = 8
+PAGE_WORDS = 0.7
+PAGE_CLUE_RE = re.compile(r"\d{1,2}[\W_]*([A-Z“\"'‘][^()]{8,}?)\s*\(\d[\d,\- ]*\)")
+
+
+def _word_counts(text):
+    from collections import Counter
+    return Counter(re.findall(r"[a-z]{3,}", text.lower()))
+
+
+def reprint_of_page(pid, page, index=None):
+    """The held puzzle that `page` prints again, or None, for a page whose columns the reader could not part
+    (its record's `page`): no clue list is read off it, so it is known by the clues that stand whole on one
+    line and by its words (PAGE_MIN_CLUES, PAGE_WORDS)."""
+    import puzzle_paths
+    from clue_index import clue_keys
+    if index is None:
+        from puzzle_write import clue_index
+        index = clue_index()
+    keys = clue_keys({"entries": [{"clue": t} for t in PAGE_CLUE_RE.findall(page)]})
+    printed = _word_counts(page)
+    for other, shared, _, _ in index.garbled_matches(pid, keys, threshold=0):
+        path = puzzle_paths.find(other) if shared >= PAGE_MIN_CLUES else None
+        if not path:
+            continue
+        held = _word_counts(" ".join((e.get("clue") or {}).get("text") or ""
+                                     for e in json.loads(Path(path).read_text(encoding="utf-8"))["entries"]))
+        both = sum((printed & held).values())
+        if both >= PAGE_WORDS * max(sum(printed.values()), sum(held.values()), 1):
+            return other
+    return None
+
+
 def leaf_keys(across, down):
     """The clue_index keys of a leaf's printed clues."""
     from clue_index import clue_keys
@@ -761,6 +798,11 @@ def screen_puzzles(args, puzzles, quality, rows, clues_dir):
             # screen or the search to read, so it is held as its clues.
             rows[bn] = file_jigsaw(p, args.identifier, clues_dir, write=args.file)
             clues_filed += 1 if rows[bn].get("filed") else 0
+            continue
+        if args.file and p.get("page") and (copy := reprint_of_page(pid, p["page"])):
+            print(f"  #{bn} reprints {copy}: its columns cannot be parted, so no reading of it is kept",
+                  file=sys.stderr)
+            rows[bn] = {"book_number": bn, "status": "reprint", "reprint_of": copy}
             continue
         across, down, notes, damage = build_spec(p)
         for light in across + down:
