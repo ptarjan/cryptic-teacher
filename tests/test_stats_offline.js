@@ -9,7 +9,7 @@ const { plain: check, fails } = require("./_check.js");
 const { page } = require("./_page.js");
 
 const row = (id) => ({ id, series: "cryptic", number: id.replace(/\D/g, ""), file: id + ".js", v: "v" + id });
-const p = page({ puzzles: ["done1", "open1", "held2", "lost3", "lost4"].map(row) });
+const p = page({ puzzles: ["done1", "open1", "held2", "lost3", "lost4", "bare5"].map(row) });
 // One across, CAT: a save with all three letters has finished it.
 const puzzle = (id) => ({ id, dimensions: { cols: 3, rows: 1 }, entries: [
   { number: 1, direction: "across", position: { x: 0, y: 0 }, length: 3, solution: "CAT", clue: { text: "Pet (3)" } }] });
@@ -49,6 +49,21 @@ const tick = () => new Promise((ok) => setTimeout(ok, 5));
   const lost = await saving(["open1.js"], 2);
   check(lost && lost.urls.filter((u) => /done1\.js\.gz\?v=vdone1/.test(u)).length === 1,
     "a finished puzzle's file the device lost is fetched again: " + JSON.stringify(lost && lost.urls));
+
+  // The open puzzle, with no letters on it, was in the last batch and is not in this one.
+  const { S } = await import("../web/app/state.js");
+  S.P = puzzle("bare5");
+  held = ["bare5.js", "gone.js"]; sent = [];
+  await p.clear({ "ct:offline-batch": ["bare5.js", "gone.js"] });
+  const auto = await import("../web/app/offline.js?3");
+  auto.offlineRefresh();
+  await tick();
+  auto.offlineAuto(true);
+  await tick();
+  S.P = null;
+  check(sent[0] && sent[0].drop.some((u) => /gone\.js/.test(u)) && !sent[0].drop.some((u) => /bare5/.test(u)),
+    "the open puzzle is not dropped, though the last batch held it: " + JSON.stringify(sent[0] && sent[0].drop));
+  check(sent[0] && sent[0].keep.some((u) => /bare5/.test(u)), "and the worker's cap may not retire it");
 
   // ---- 2. the stats panel offline asks only for what is held, and says what it left out
   held = ["held2.js"];
