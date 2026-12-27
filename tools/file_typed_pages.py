@@ -1171,6 +1171,8 @@ def main(argv=None):
     ap.add_argument("--numbers", type=Path, help='TSV "page, date, number_printed" of the pages named by their day')
     ap.add_argument("--editions", type=Path, help='TSV "page" (edition folder) and "id" or "paper", "date": the pages told')
     ap.add_argument("--replace", action="store_true", help="put the typed clues into pages already filed")
+    ap.add_argument("--seen", type=Path, help="pages (a stem a line) whose printed number was looked at on the page picture: "
+                    "the ledger reading it off another day's page does not hold them")
     ap.add_argument("--file", action="store_true", help="write the puzzles (default: list only, nothing written)")
     ap.add_argument("--show", type=Path, help="keep each puzzle that files in this folder")
     ap.add_argument("--one-reader", action="store_true", help="take a page one reader alone typed")
@@ -1186,6 +1188,7 @@ def main(argv=None):
     typed = {stem: r for stem, r in readers_of(args.readings).items() if stem.split("-")[0] in (args.series or SERIES)}
     printed = {r["page"]: r.get("number_printed", "") for r in tsv(args.numbers)} if args.numbers else {}
     told_of = json.loads(args.told.read_text()) if args.told else {}
+    seen = set(args.seen.read_text(encoding="utf-8").split()) if args.seen else set()
     told, told_edition = {}, {}
     for r in tsv(args.editions) if args.editions else ():
         key = r.get("id") or (r["paper"], r["date"])
@@ -1278,7 +1281,8 @@ def main(argv=None):
                     row["result"] = why
                     return
             if day:
-                if other := sorted(e for e, p in known.items() if clues_refused(p[1]) and str(fa.edition_date(fa.CACHE / e)) != day):
+                other = sorted(e for e, p in known.items() if clues_refused(p[1]) and str(fa.edition_date(fa.CACHE / e)) != day)
+                if other and stem_of[pid] not in seen:
                     row["result"] = f"gate: number and date disagree: the ledger reads the number off {other}"[:300]
                     return
                 stem = stem_of[pid]
