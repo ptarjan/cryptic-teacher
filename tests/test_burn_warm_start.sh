@@ -46,7 +46,7 @@ pool_mark() { :; }
 pool_live() { echo 0; }
 cloud_share() { :; }
 turn() {
-  said="" wide="" queue=(s-1 s-2) at=0 POOL_REORDER=1 POOL_REPLANNED_US=0 POOL_SYNC_SECS=600 POOL_REPLAN_DUE=0
+  POOL_MARK_US=0 said="" wide="" queue=(s-1 s-2) at=0 POOL_REORDER=1 POOL_REPLANNED_US=0 POOL_SYNC_SECS=600 POOL_REPLAN_DUE=0
   POOL_REPLAN_MIN_SECS=1 POOL_PLANNED=0 POOL_FOOT_SHORT=0 POOL_WARM=$1
   pool_interval_start >/dev/null
 }
