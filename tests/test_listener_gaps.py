@@ -178,4 +178,22 @@ _b = fgl.build({"number": 1, "name": "x", "date": "2020-01-01", "source": {"url"
                 "clues": {"1-across": {"text": "Its leaves yield a drink! (4)", "enumeration": "4"}}}, ["....", "...."])
 _c = {f"{e['number']}-{e['direction']}": e["clue"] for e in _b["entries"]}
 check("enum copy dropped", ("Its leaves yield a drink!", "4"), (_c["1-across"]["text"], _c["1-across"].get("enumeration")))
+# A word the print sets oddly on purpose (No 2532's "18fer (3)", No 854's second "Scottish") is the print's own where an
+# OCR reading of the clue's own lines has it letter for letter; a word of another line, or a stray letter, is not.
+_odd = {"page": [1]}
+_was, lgaps.gl.page_columns = lgaps.gl.page_columns, lambda ws: [[], [line(100, "8. 18fer (3)"), line(140, "9. Its 7th day x (6)")]]
+check("an odd word an OCR reading of the clue has too is the print's", ["18fer"], lgaps.print_own("18fer", _odd, "8", "down"))
+check("not one no reading of that clue has", [], lgaps.print_own("19fer", _odd, "8", "down"))
+check("nor one only another clue's line has", [], lgaps.print_own("18fer", _odd, "9", "down"))
+check("nor a stray letter, whoever reads it", [], lgaps.print_own("Its 7th day x", _odd, "9", "down"))
+lgaps.gl.page_columns = _was
+check("two words a reader closed up are both the page's", True,
+      lgaps.in_page("Dawdle... like J. Spode, for example?", {"page": [(0, 0, 1, 1, w) for w in "Dawdle...like J. Spode, for example?".split()]}))
+# A list numbered in brackets runs on: most of its clues open inside a line (No 419), some with a note (No 282's 39).
+_list = ["(1) Extinct militiaman. (3) Sister of a swan.", "(4) Decidedly feminine. (5) Tail-twisting", "(16) Part of a coat. (39 rev.) 'In the", "seventies'."]
+check("every bracketed number opens its clue, a note heading its words",
+      {"1": "Extinct militiaman.", "3": "Sister of a swan.", "4": "Decidedly feminine.", "5": "Tail-twisting",
+       "16": "Part of a coat.", "39": "rev. 'In the seventies'."}, {n: c[0] for n, c in lgaps.clues_in(_list).items()})
+_dotted = ["1. A head (4) The rest", "2. German (5) Tommy", "3. Scots (6) Busy", "5. Garden (6)"]
+check("counts in a list of plain numbers open none (mirror)", ["1", "2", "3", "5"], list(lgaps.clues_in(_dotted)))
 sys.exit(1 if fails else 0)

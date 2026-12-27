@@ -401,7 +401,7 @@ def _search(spec, dims, words, max_nodes, max_black_run=None):
         return hit
     import ocr_remote  # the search runs on the desktop when one answers, here when not
     got = unique_grid(spec, cols=dims["cols"], rows=dims["rows"], words=words,
-                      max_nodes=max_nodes, search=ocr_remote.reconstruct,
+                      max_nodes=max_nodes, search=ocr_remote.twin_reconstruct,
                       max_black_run=max_black_run)
     _write_grid_cache(key, got)
     return got
@@ -409,14 +409,15 @@ def _search(spec, dims, words, max_nodes, max_black_run=None):
 
 #: Where derive_grid keeps each search's answer: apply_solution checks a fill
 #: (--check-only), then writes it, then the annotation run checks again, and
-#: one search costs minutes of CPU. Keyed by the search's inputs and
-#: reconstruct_grid.py's own source, so new search code searches again.
+#: one search costs minutes of CPU. Keyed by the search's inputs and its
+#: own source (SEARCH_CODE), so new search code searches again.
 GRID_CACHE = Path.home() / ".cache" / "clues_only_grids"
+SEARCH_CODE = ("reconstruct_grid.py", "twin_search.py")
 
 
 def grid_key(spec, dims, words, max_nodes=NODE_BUDGET, max_black_run=None):
     import hashlib
-    code = (Path(__file__).resolve().parent / "reconstruct_grid.py").read_bytes()
+    code = b"\0".join((TOOLS / name).read_bytes() for name in SEARCH_CODE)
     blob = json.dumps([spec, dims["cols"], dims["rows"], words, max_nodes, max_black_run], default=str)
     return hashlib.sha256(code + b"\0" + blob.encode()).hexdigest()[:32]
 

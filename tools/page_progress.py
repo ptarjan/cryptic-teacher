@@ -9,19 +9,9 @@ from datetime import datetime, timedelta
 import coverage_plans
 import progress  # the phase history /progress/ draws
 from coverage_plans import PLANS
-from page_html import (
-    BASE,
-    FOOTER,
-    asset,
-    breadcrumb_ld,
-    esc,
-    head,
-    ld,
-    masthead,
-    site_url,
-)
+from page_html import BASE, asset, esc, site_url, static_page
 from page_lists import listings, series_name, series_path
-from page_ratings import svg
+from page_charts import hint_chart, kind_bar, short_day
 
 # -------------------------------------------------------------- progress page
 
@@ -29,7 +19,6 @@ from page_ratings import svg
 # ledger's buckets). The page counts and colours the piles by their plan's kind, and dates them by its stage. The
 # target is every known puzzle but those no free copy is known of; those have a section of their own.
 STAGES = ("hinted", "solved", "filed", "queued", "reread", "known")
-CHART_DAYS = 45   # days of history /progress/ charts
 PACE_DAYS = 7     # the days a pace, and so every date, is measured over
 # Scans to read is dated only while scans were read in the last READING_DAYS:
 # reading runs in bursts (the reader is shared with other work), and a past
@@ -46,17 +35,6 @@ NO_DATE = "no date yet"
 #: When each pile was last worked on, pushed every five minutes by tools/pile_track.py; GitHub keeps an answer five
 #: minutes and lets any site read it. piles.js reads it, so the times move with no deploy.
 LIVE_PILES = "https://raw.githubusercontent.com/ptarjan/cryptic-teacher/live-status/piles.json"
-
-
-def short_day(iso):
-    return datetime.fromisoformat(iso).strftime("%-d %b")
-
-
-def nice_step(top, ticks=4):
-    """A 1, 2 or 5 times a power of ten that cuts 0..top into about `ticks`."""
-    raw = max(top, 1) / ticks
-    mag = 10 ** (len(str(int(raw))) - 1)
-    return next(m * mag for m in (1, 2, 5, 10) if m * mag >= raw)
 
 
 def at_stages(chain):
@@ -141,15 +119,6 @@ def split_kinds(series, sp):
     return out
 
 
-def kind_bar(hinted, kinds):
-    """One bar, the hinted then a piece a kind, each as wide as its share."""
-    parts = [("hinted", "Hinted", hinted)] + [(k, coverage_plans.KINDS[k].name, n) for k, n in kinds.items()]
-    total = sum(n for *_, n in parts) or 1
-    return '<span class="hbar">' + "".join(
-        f'<span class="seg ph-{cls}" style="width:{100 * n / total:.2f}%" title="{label}: {n:,}"></span>'
-        for cls, label, n in parts if n > 0) + "</span>"
-
-
 def left_table(kinds, wait, today):
     """What's left: a row a kind that has puzzles, the most first, and their total."""
     # A kind's piles are all dated by one stage (tests/test_coverage_plans.py).
@@ -163,49 +132,6 @@ def left_table(kinds, wait, today):
             '<th class="what">What is being done</th><th class="by">Done by</th></tr>'
             f'{rows}<tr class="total"><td class="kind">Total left</td><td class="n">{sum(kinds.values()):,}</td>'
             '<td class="what"></td><td class="by"></td></tr></table>')
-
-
-def hint_chart(days, today, wait):
-    """Puzzles on the site and those with hints, by day, and with `wait` (days)
-    a dashed line from today's hinted to the day it meets the site's."""
-    lines = {cls: progress.funnel_series(days, st)[-CHART_DAYS:] for cls, st in (("filed", 2), ("hinted", 4))}
-    if len(lines["hinted"]) < 2:
-        return ""
-    first, last = (datetime.fromisoformat(lines["hinted"][i][0]) for i in (0, -1))
-    ahead = max(1, round(wait)) if wait and wait <= 60 else 0
-    span = (last - first).days + ahead
-    top = max(n for pts in lines.values() for _, n in pts)
-    step = nice_step(top)
-    ymax = step * -(-top // step)
-    W, H, L, R, T, B = 640, 260, 60, 30, 12, 26
-
-    def px(day):
-        return L + (day - first).days / span * (W - L - R)
-
-    def py(n):
-        return T + (1 - n / ymax) * (H - T - B)
-    body = [f'<line class="grid" x1="{L}" y1="{py(v):.1f}" x2="{W - R}" y2="{py(v):.1f}"/>'
-            f'<text x="{L - 6}" y="{py(v) + 4:.1f}" text-anchor="end">{v:,}</text>'
-            for v in range(0, ymax + 1, step)]
-    for cls, pts in lines.items():
-        xy = " ".join(f"{px(datetime.fromisoformat(d)):.1f},{py(n):.1f}" for d, n in pts)
-        body.append(f'<polyline class="line ph-{cls}" points="{xy}"/>')
-    mid = len(lines["hinted"]) // 2
-    for cls, text, dy in (("filed", "on the site", -8), ("hinted", "with hints", 20)):
-        d, n = lines[cls][mid]
-        body.append(f'<text class="key ph-{cls}" x="{px(datetime.fromisoformat(d)):.1f}" '
-                    f'y="{py(n) + dy:.1f}" text-anchor="middle">{text}</text>')
-    body.append(f'<text x="{px(first):.1f}" y="{H - 6}" text-anchor="start">{short_day(first.date().isoformat())}</text>')
-    label = "Puzzles on the site, and those with hints"
-    if ahead:
-        end = last + timedelta(days=ahead)
-        body.append(f'<line class="pace" x1="{px(last):.1f}" y1="{py(lines["hinted"][-1][1]):.1f}" '
-                    f'x2="{px(end):.1f}" y2="{py(lines["filed"][-1][1]):.1f}"/>'
-                    f'<text x="{px(end):.1f}" y="{H - 6}" text-anchor="middle">{short_day(end.date().isoformat())}</text>')
-        label += "; dashed, where the usual day of the last week leads"
-    else:
-        body.append(f'<text x="{px(last):.1f}" y="{H - 6}" text-anchor="end">{short_day(last.date().isoformat())}</text>')
-    return svg(W, H, "".join(body), label)
 
 
 def pile_line(plan, n, when, moved=None, pile=""):
@@ -315,7 +241,7 @@ def progress_page(idx, today=None, now=None, counts=None):
     crumbs = [("Cryptic Teacher", "/"), ("Progress", "")]
     page_ld = {"@context": "https://schema.org", "@type": "Article", "headline": title,
                "url": canonical, "description": desc, "isAccessibleForFree": True}
-    body = [masthead(crumbs), '<main class="static-main tutorial-static">', f"<h1>{title}</h1>",
+    body = [f"<h1>{title}</h1>",
             f'<p class="takeaway">{lead}</p>',
             f'<div class="hbars">{kind_bar(stages[0], kinds)}</div>',
             "<h2>What\u2019s left</h2>", left_table(kinds, wait, today),
@@ -325,7 +251,6 @@ def progress_page(idx, today=None, now=None, counts=None):
             outside_section(splits),
             (f'<p class="muted small-note">As of {as_of}. Dates assume the usual day of the last week. '
              'A pile waiting for a fix or a download has no date until its pace can be measured.</p>'),
-            f'<p class="s-cta"><a class="cta" href="{BASE}/">Pick a puzzle &rarr;</a></p>',
-            "</main>", f'<script src="{asset("piles.js")}" defer></script>']
-    return head(title, desc, canonical, ld(page_ld) + ld(breadcrumb_ld(crumbs))) \
-        + "\n".join(body) + "\n" + FOOTER
+            f'<p class="s-cta"><a class="cta" href="{BASE}/">Pick a puzzle &rarr;</a></p>']
+    return static_page(title, desc, canonical, crumbs, page_ld, body, lesson=True,
+                       after=[f'<script src="{asset("piles.js")}" defer></script>'])

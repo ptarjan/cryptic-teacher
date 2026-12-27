@@ -108,12 +108,24 @@ def http_json(url):
 def served(series, number):
     """Whether the bucket is this puzzle's primary source: from its series'
     first calendared number on, except a number the calendar gives twice in
-    sequence, which in_order() drops and the blog files."""
+    sequence, which in_order() drops and the blog files. A special
+    (series.is_special) only when the calendar lists it."""
+    if series_meta.is_special(series, number):
+        return (series, number) in listed_specials()
     return (series in FIRST_NUMBER and number >= FIRST_NUMBER[series]
             and (series, number) not in repeated())
 
 
 _repeated = []
+_specials = []
+
+
+def listed_specials():
+    """{(series, number)} of the specials the cached calendars list once."""
+    if not _specials:
+        _specials.append({(r[0], r[1]) for r in in_order(held_calendar_rows())
+                          if series_meta.is_special(r[0], r[1])})
+    return _specials[0]
 #: The cached calendars' rows, kept on the SSD so repeated() (blog:telegraph,
 #: every 3 h) does not glob CACHE/calendar on the media disk (Paul 2026-10-14):
 #: {"year", "rows": [[series, number, "YYYY-MM-DD", variant, slug]]}, appended
@@ -215,10 +227,10 @@ def calendar_rows(cal):
 
 
 def in_order(rows):
-    """Each series' longest run of numbers rising with the date, and nothing
-    else: a special numbered from 100,000 or a reprint under an old number is
-    never the puzzle the sequence says is due, and dropping the fewest rows
-    that break the order is what leaves only those out.
+    """Each series' longest run of numbers rising with the date, and its
+    specials (series.is_special), and nothing else: a reprint under an old
+    number is never the puzzle the sequence says is due, and dropping the
+    fewest rows that break the order is what leaves only those out.
 
     Nor is a number the calendar gives twice in sequence (runs()): the app
     titles the second copy with the repeated number too (cryptic-crossword-37490,
@@ -235,10 +247,17 @@ IN_SEQUENCE = 7
 
 def runs(rows):
     """(each series' longest rising run, {(series, number)} doubled in it)."""
-    by_series = {}
+    by_series, specials = {}, {}
     for row in sorted(rows, key=lambda r: (r[0], r[2])):
-        by_series.setdefault(row[0], []).append(row)
+        if series_meta.is_special(row[0], row[1]):
+            specials.setdefault((row[0], row[1]), []).append(row)
+        else:
+            by_series.setdefault(row[0], []).append(row)
     out, doubles = [], set()
+    for key, listed in specials.items():
+        out += listed
+        if len(listed) > 1:
+            doubles.add(key)
     for seq in by_series.values():
         tails, back = [], [None] * len(seq)  # tails[k]: index ending the best run of k+1
         for i, row in enumerate(seq):

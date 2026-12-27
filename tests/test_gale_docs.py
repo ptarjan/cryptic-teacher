@@ -461,10 +461,13 @@ class TextGale(FakeGale):
         doc = dict(urllib.parse.parse_qsl(urllib.parse.urlsplit(url).query))["id"].split("|")[1]
         self.viewed.append(doc)
         return self.texts.get(doc, '"fullTexts":["Football"]')
+    def preview(self, prod, record):  # no page of these issues shows a grid
+        return b""
 
 day = D(2000, 2, 5)
 docs = {"TTDA/2000-02-12": {"doc": "X", "page": 32}}
 found = next(a["docId"] for a in arts if a["startingPage"] == 32 and a["docTitle"] == "The Saturday Times")
+saved_grid, gd.preview_grid = gd.preview_grid, lambda jpeg: False
 g = TextGale({day: sat}, {found: fixture})
 e = gd.lookup("TTDA", day, g, docs=docs)
 check("text search finds the page", (found, 32, "text search", ["rec32%2F"]), (e.get("doc"), e.get("page"), e.get("how"), e.get("records")))
@@ -480,6 +483,7 @@ gd.lookup("TTDA", day, g, docs=docs)
 check("titled crossword needs no lookups", [], g.viewed)
 check("Times matcher moved so earlier misses are asked again", True,
       gd.stale("TTDA", {"why": "no crossword in the issue's contents", "matcher": 7}))
+gd.preview_grid = saved_grid
 
 # Gale's calendar lists an issue under another's date (TTDA 1935-05): the page
 # images name the true day, and a day gets its true issue, never another's.

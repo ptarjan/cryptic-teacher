@@ -15,8 +15,70 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-27",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 17 answers the paper printed",
+  "printed": {
+   "1-across": "SACK",
+   "3-across": "ABUSE",
+   "4-down": "BAYONET",
+   "5-down": "SATCHEL",
+   "7-down": "KATANGA",
+   "8-down": "TODO",
+   "11-across": "SOUTHEY",
+   "12-across": "TWISTED",
+   "15-down": "VERGE",
+   "17-across": "LINEAGE",
+   "18-across": "REPLACE",
+   "19-down": "PURLOIN",
+   "24-down": "SPRY",
+   "25-down": "ADIT",
+   "26-across": "PROCESS",
+   "28-across": "YANK",
+   "30-across": "KNOT"
+  },
+  "looked": {
+   "2-down": {
+    "answer": "COURIER",
+    "sure": 88,
+    "flag": false
+   },
+   "6-across": {
+    "answer": "SKIT",
+    "sure": 77,
+    "flag": false
+   },
+   "9-down": {
+    "answer": "SHADOWCABINET",
+    "sure": 98,
+    "flag": false
+   },
+   "10-down": {
+    "answer": "FISHINGRIGHTS",
+    "sure": 98,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "BIRDINTHEHAND",
+    "sure": 98,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "OVARY",
+    "sure": 92,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "BURNING",
+    "sure": 93,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +92,30 @@
     "text": "Drink can lead to dismissal",
     "enumeration": "4"
    },
-   "solution": "SACK"
+   "solution": "SACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drink",
+      "at": 0,
+      "meaning": "an old name for strong dry white wine from Spain and the Canaries, a favourite of Falstaff"
+     },
+     {
+      "text": "dismissal",
+      "at": 18,
+      "meaning": "the loss of a job, informally: to be given this is to be fired"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone loses their job through too much alcohol.",
+     "walkthrough": "The clue reads as a warning about boozing at work, but 'can lead to' only takes you from one meaning to the other.",
+     "definitionFit": "One sense is the fortified wine Falstaff loved; the other is the push an employer gives an unwanted worker."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Drink"
+    }
+   }
   },
   {
    "number": 1,
@@ -43,6 +128,58 @@
    "clue": {
     "text": "Has put up about a shilling for this bit of apparel",
     "enumeration": "4"
+   },
+   "solution": "SASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this bit of apparel",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 11,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "put up",
+         "at": 4,
+         "note": "in a down entry, putting something up means writing it from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Has",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "a shilling",
+       "at": 17,
+       "gives": "S",
+       "note": "s was the abbreviation for a shilling, an old British coin worth twelve pence"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has paid roughly a shilling for a piece of clothing.",
+     "walkthrough": "'Put up about a shilling' sounds like paying about that much; split 'put up' from 'about' and they are two separate instructions.",
+     "definitionFit": "It is a band of cloth worn round the waist or over the shoulder."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -56,6 +193,35 @@
    "clue": {
     "text": "A runner of noted missions, sometimes",
     "enumeration": "7"
+   },
+   "solution": "COURIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A runner of noted missions, sometimes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A runner of noted missions, sometimes",
+       "at": 0,
+       "note": "to run a mission can be to carry out an errand, and noted can hint at a written note being carried"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is in charge of several famous expeditions or church missions.",
+     "walkthrough": "'Runner' suggests a manager and 'noted' means famous on the surface; think of someone hurrying along with a note.",
+     "definitionFit": "This messenger runs errands, sometimes carrying notes and dispatches on important diplomatic business."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "noted"
+    }
    }
   },
   {
@@ -70,7 +236,45 @@
     "text": "A vehicle to note but not to employ correctly",
     "enumeration": "5"
    },
-   "solution": "ABUSE"
+   "solution": "ABUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not to employ correctly",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "vehicle",
+       "at": 2,
+       "gives": "BUS",
+       "note": "a bus is a large passenger vehicle"
+      },
+      {
+       "words": "note",
+       "at": 13,
+       "gives": "E",
+       "note": "E is one of the notes of the musical scale, A to G"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A car or van is worth noticing but should not be used properly.",
+     "walkthrough": "'Employ' suggests hiring staff; here it simply means use, and 'note' is a musical one.",
+     "definitionFit": "Putting something to improper or harmful purposes is the opposite of using it as intended."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
+   }
   },
   {
    "number": 4,
@@ -84,7 +288,35 @@
     "text": "If employed for a charge, it's usually fixed",
     "enumeration": "7"
    },
-   "solution": "BAYONET"
+   "solution": "BAYONET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If employed for a charge, it's usually fixed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "If employed for a charge, it's usually fixed",
+       "at": 0,
+       "note": "a charge can be a rush at the enemy instead of a fee, and fixed can mean attached to a rifle instead of settled in advance"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hired for a fee usually has the price set beforehand.",
+     "walkthrough": "'Employed', 'charge' and 'fixed' all suggest prices; the scene is a battlefield.",
+     "definitionFit": "Infantry attach this blade to their rifles before rushing at the enemy, on the order to fix it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "charge"
+    }
+   }
   },
   {
    "number": 5,
@@ -98,7 +330,34 @@
     "text": "It contains the wherewithal to teach, and to learn",
     "enumeration": "7"
    },
-   "solution": "SATCHEL"
+   "solution": "SATCHEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It contains the wherewithal to teach, and to learn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It contains the wherewithal to teach, and to learn",
+       "at": 0,
+       "note": "the wherewithal is the necessary equipment, here the books that teachers and pupils carry about"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something holds all that is needed for education.",
+     "walkthrough": "'Contains' is literal: look for an object you could put schoolbooks in.",
+     "definitionFit": "This shoulder bag carries the books and pens used in lessons."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "contains"
+    }
+   }
   },
   {
    "number": 6,
@@ -111,6 +370,31 @@
    "clue": {
     "text": "Mostly perform a cool glide and take off altogether",
     "enumeration": "4"
+   },
+   "solution": "SKIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mostly perform a cool glide",
+      "at": 0,
+      "meaning": "take most of the word, all but its last letter, and it is a verb for travelling over snow"
+     },
+     {
+      "text": "take off altogether",
+      "at": 32,
+      "meaning": "a take-off is a comic imitation, and 'altogether' says that this time the whole word is wanted"
+     }
+    ],
+    "explanation": {
+     "surface": "A skater glides across the ice and then leaves the ground.",
+     "walkthrough": "'Mostly' and 'altogether' are a pair: the first description fits only the first three letters, the second fits all four.",
+     "definitionFit": "The complete word is a short comic parody, a take-off; its first three letters name a way of gliding on snow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "take"
+    }
    }
   },
   {
@@ -125,7 +409,12 @@
     "text": "It troubles UN, mostly by sending up an irritating flier",
     "enumeration": "7"
    },
-   "solution": "KATANGA"
+   "solution": "KATANGA",
+   "annotationWithheld": {
+    "why": "It troubles UN, mostly by sending up an irritating flier: 'sending up' reverses A GNAT to give TANGA, but no clue word gives the opening KA; 'mostly' only admits that the wordplay is incomplete.",
+    "clue": "It troubles UN, mostly by sending up an irritating flier",
+    "answer": "KATANGA"
+   }
   },
   {
    "number": 8,
@@ -145,7 +434,30 @@
      }
     ]
    },
-   "solution": "TODD"
+   "solution": "TODO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Active verb",
+      "at": 0,
+      "meaning": "an infinitive of action, the commonest verb for performing or carrying something out"
+     },
+     {
+      "text": "some trouble",
+      "at": 21,
+      "meaning": "a fuss or commotion, as in making a great fuss about nothing"
+     }
+    ],
+    "explanation": {
+     "surface": "A forceful word stirs up a quarrel.",
+     "walkthrough": "Grammar supplies the first half: an infinitive, written as two words. Hyphenate it and it becomes a noun.",
+     "definitionFit": "As two words it is the infinitive for performing an action; hyphenated it is a fuss or commotion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Active"
+    }
+   }
   },
   {
    "number": 9,
@@ -164,6 +476,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SHADOWCABINET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Would-be Ministers waiting for a place in the sun?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Would-be Ministers waiting for a place in the sun?",
+       "at": 0,
+       "note": "a place in the sun is a favourable position, and those still waiting for one must be out of the sunlight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Aspiring politicians, or clergymen, long for a spot on a beach.",
+     "walkthrough": "In Britain the main opposition party names a team to match the government's ministers; the clue plays on where people stand when they are not in the sun.",
+     "definitionFit": "These are the opposition's senior spokespeople, who would become ministers if their party won power."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sun"
+    }
    }
   },
   {
@@ -183,6 +524,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FISHINGRIGHTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A boat infringing them may catch more than it bargained for!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A boat infringing them may catch more than it bargained for!",
+       "at": 0,
+       "note": "to catch can be to land something in a net, or to be on the receiving end of trouble for breaking the rules"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vessel that breaks the rules may find itself in unexpected trouble.",
+     "walkthrough": "'Catch' is the pun: a trawler is out for one sort of catch and may cop another from a patrol vessel.",
+     "definitionFit": "They are a nation's legal claims to the catch in its waters, and a trawler that ignores them risks arrest."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "catch"
+    }
    }
   },
   {
@@ -197,7 +567,39 @@
     "text": "A French coin they celebrated in poetic circles",
     "enumeration": "7"
    },
-   "solution": "SOUTHEY"
+   "solution": "SOUTHEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "celebrated in poetic circles",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "French coin",
+       "at": 2,
+       "gives": "SOU",
+       "note": "a sou was a French coin of very small value"
+      },
+      {
+       "words": "they",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Poets once held a party in honour of a piece of French money.",
+     "walkthrough": "'They celebrated' looks like a subject and its verb, but the two words belong to different halves of the clue.",
+     "definitionFit": "Robert, one of the Lake Poets, was Poet Laureate from 1813 to 1843, so he was famous among writers of verse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "they"
+    }
+   }
   },
   {
    "number": 12,
@@ -211,7 +613,35 @@
     "text": "Took a turn, in the modern manner?",
     "enumeration": "7"
    },
-   "solution": "TWISTED"
+   "solution": "TWISTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Took a turn, in the modern manner?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Took a turn, in the modern manner?",
+       "at": 0,
+       "note": "a turn can be a spell on the dance floor, and the modern manner is the dance craze of the early 1960s"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has a go at something in an up-to-date way.",
+     "walkthrough": "The puzzle dates from 1963, when Chubby Checker's hit had made a hip-swivelling dance the latest fashion.",
+     "definitionFit": "To turn is to rotate or wind, and in the early 1960s the word also meant dancing to Chubby Checker's hit."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 13,
@@ -238,6 +668,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BIRDINTHEHAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Don't endanger this holding by indulging in a speculative flutter!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Don't endanger this holding by indulging in a speculative flutter!",
+       "at": 0,
+       "note": "a flutter is a small bet but also a movement of wings, and the holding is something literally held, which a proverb rates above two others at large"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An investor is warned against gambling away a secure shareholding.",
+     "walkthrough": "'Holding' and 'flutter' suggest shares and bets; think of a proverb about being content with what you have already caught.",
+     "definitionFit": "The proverb says it is worth two in the bush, so you should not risk what you already possess."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flutter"
+    }
    }
   },
   {
@@ -251,6 +710,33 @@
    "clue": {
     "text": "It may be found in an animal, or in a plant",
     "enumeration": "5"
+   },
+   "solution": "OVARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may be found in an animal, or in a plant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It may be found in an animal, or in a plant",
+       "at": 0,
+       "note": "both living kingdoms have a female reproductive part that goes by the same name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something could turn up inside a beast or in some greenery.",
+     "walkthrough": "It is a plain description, with no trick beyond the two kingdoms sharing one term.",
+     "definitionFit": "In female animals this organ produces eggs, and in a flower it holds the ovules that become seeds."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -265,7 +751,40 @@
     "text": "As an edge, it's a bit over generous",
     "enumeration": "5"
    },
-   "solution": "VERGE"
+   "solution": "VERGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As an edge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "a bit",
+       "at": 17,
+       "note": "a bit of something is only a part of it, so a run of letters is taken from within a longer stretch"
+      }
+     ],
+     "parts": [
+      {
+       "words": "over generous",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A border has been made slightly too wide.",
+     "walkthrough": "'A bit over generous' reads as 'slightly too lavish', but 'a bit' is meant as 'a piece of'.",
+     "definitionFit": "Each names the border or brink of something, such as the grass strip at a roadside."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bit"
+    }
+   }
   },
   {
    "number": 16,
@@ -284,6 +803,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "VERYWET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "despite the weather",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "converted",
+       "at": 14,
+       "note": "something converted is changed into another form, so letters are rearranged into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "try we've",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rugby side scores a try and kicks the extra points in awful conditions.",
+     "walkthrough": "In rugby a try is 'converted' by kicking a goal after it. The definition is loose: it points to the soaking conditions the players had to overcome.",
+     "definitionFit": "The weather the team played in spite of was pouring rain, which leaves a pitch and its players soaked."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "converted"
+    }
    }
   },
   {
@@ -298,7 +851,35 @@
     "text": "To discover it one may well have to look up a tree",
     "enumeration": "7"
    },
-   "solution": "LINEAGE"
+   "solution": "LINEAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To discover it one may well have to look up a tree",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "To discover it one may well have to look up a tree",
+       "at": 0,
+       "note": "to look up is to consult, as in a reference book, and the tree is the kind that shows a family's generations"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody searches for a lost thing among the branches overhead.",
+     "walkthrough": "The tree has no leaves: it is a family tree, and you look it up in the records.",
+     "definitionFit": "It is a person's descent from their ancestors, which is found by consulting a family tree."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tree"
+    }
+   }
   },
   {
    "number": 18,
@@ -312,7 +893,48 @@
     "text": "Substitute one material with a more ornamental one",
     "enumeration": "7"
    },
-   "solution": "REPLACE"
+   "solution": "REPLACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Substitute",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 24,
+       "note": "with means accompanied by, so one piece stands next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one material",
+       "at": 11,
+       "gives": "REP",
+       "note": "rep is a plain corded fabric used for curtains and upholstery"
+      },
+      {
+       "words": "a more ornamental one",
+       "at": 29,
+       "gives": "LACE",
+       "note": "lace is a delicate, decorative openwork fabric"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dressmaker swaps a plain cloth for a fancier one.",
+     "walkthrough": "'Substitute ... with' reads as an instruction to swap fabrics, but both fabrics are kept.",
+     "definitionFit": "Both verbs mean to put one thing in the position of another, as a manager does with a tired player."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Substitute"
+    }
+   }
   },
   {
    "number": 19,
@@ -326,7 +948,45 @@
     "text": "Knit nothing in, but take in stead",
     "enumeration": "7"
    },
-   "solution": "PURLOIN"
+   "solution": "PURLOIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "take in stead",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Knit",
+       "at": 0,
+       "gives": "PURL",
+       "note": "to purl is to knit with a particular inverted stitch"
+      },
+      {
+       "words": "nothing",
+       "at": 5,
+       "gives": "O",
+       "note": "O looks like a zero, which is nothing"
+      },
+      {
+       "words": "in",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody gives up knitting and takes in something else as a replacement.",
+     "walkthrough": "The clue looks like a choice between knitting and taking in, as of a garment. The definition is loose: it is really 'take', with 'in stead' meaning 'instead'.",
+     "definitionFit": "To steal something is to take it, and this is a formal or humorous word for doing so."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "take"
+    }
+   }
   },
   {
    "number": 20,
@@ -339,6 +999,41 @@
    "clue": {
     "text": "It boasted a temple, and gave us sheep",
     "enumeration": "7"
+   },
+   "solution": "EPHESUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It boasted a temple",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "gave",
+       "at": 25,
+       "note": "what a thing gave came out of it, so the same letters come out in a different arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "us sheep",
+       "at": 30
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ancient place had a shrine and supplied people with flocks.",
+     "walkthrough": "'Gave' is a light signal: the city's own letters can be made to give 'us sheep'.",
+     "definitionFit": "This ancient Greek city, now in Turkey, had the Temple of Artemis, one of the Seven Wonders."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "gave"
+    }
    }
   },
   {
@@ -352,6 +1047,35 @@
    "clue": {
     "text": "In a state that's calling for hose with ladders, maybe",
     "enumeration": "7"
+   },
+   "solution": "BURNING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In a state that's calling for hose with ladders, maybe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In a state that's calling for hose with ladders, maybe",
+       "at": 0,
+       "note": "hose can be stockings, and ladders the runs in them, but both are also carried by a fire engine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is so dishevelled that torn stockings would suit them.",
+     "walkthrough": "In Britain a ladder is a run in a stocking, so 'hose with ladders' suggests ruined tights. The fire brigade carries hoses and ladders of another sort.",
+     "definitionFit": "A building on fire needs the fire brigade, who arrive with a water pipe and something to climb."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ladders"
+    }
    }
   },
   {
@@ -365,6 +1089,58 @@
    "clue": {
     "text": "Poise can, if adjusted, in a bundle",
     "enumeration": "7"
+   },
+   "solution": "BALANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 24,
+       "note": "in means inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a bundle",
+       "at": 27,
+       "gives": "BALE",
+       "note": "a bale is a large bundle, as of hay or cotton"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "if adjusted",
+         "at": 11,
+         "note": "adjusting something alters its arrangement, so letters are put into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "can",
+         "at": 6
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Good deportment can come as part of a package, with a little alteration.",
+     "walkthrough": "'Can' looks like a helping verb after 'Poise', but it is needed for its letters.",
+     "definitionFit": "Someone with poise holds themselves steady, in equilibrium."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "can"
+    }
    }
   },
   {
@@ -378,6 +1154,12 @@
    "clue": {
     "text": "A medical corrective of excess sugar in the start and finish",
     "enumeration": "7"
+   },
+   "solution": "INSULIN",
+   "annotationWithheld": {
+    "why": "A medical corrective of excess sugar in the start and finish: 'in the start and finish' says only that IN stands at both ends, and no clue word gives the middle letters SUL.",
+    "clue": "A medical corrective of excess sugar in the start and finish",
+    "answer": "INSULIN"
    }
   },
   {
@@ -391,6 +1173,41 @@
    "clue": {
     "text": "A nest-egg might tempt him, or loot in sight unbalance him",
     "enumeration": "13"
+   },
+   "solution": "ORNITHOLOGIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A nest-egg might tempt him",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "unbalance him",
+       "at": 45,
+       "note": "to unbalance someone is to upset their steadiness, so letters are upset from their settled order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "or loot in sight",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thief is drawn by someone's savings and loses his head at the sight of plunder.",
+     "walkthrough": "'Nest-egg' suggests savings and 'loot' a burglar; take the nest and the egg literally.",
+     "definitionFit": "Someone who studies birds would be drawn to an egg lying in a nest."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "nest-egg"
+    }
    }
   },
   {
@@ -405,7 +1222,54 @@
     "text": "Your abbreviated afterthought turns up in nimble fashion",
     "enumeration": "4"
    },
-   "solution": "SPRY"
+   "solution": "SPRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in nimble fashion",
+      "at": 39,
+      "note": "the phrase describes a manner, where the grid wants the adjective for someone with that manner"
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turns up",
+       "at": 30,
+       "note": "in a down entry, turning something up makes it read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Your abbreviated",
+         "at": 0,
+         "gives": "YR",
+         "note": "yr is a short form of your"
+        },
+        {
+         "words": "afterthought",
+         "at": 17,
+         "gives": "PS",
+         "note": "a PS, or postscript, is a thought added after the end of a letter"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brief second thought arrives with a light step.",
+     "walkthrough": "'Turns up' looks like 'arrives'. The definition is slightly loose, since 'in nimble fashion' describes how something is done.",
+     "definitionFit": "Someone active and light on their feet, especially in old age, moves nimbly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
+   }
   },
   {
    "number": 25,
@@ -419,7 +1283,12 @@
     "text": "The approach to a rather crowded little island",
     "enumeration": "4"
    },
-   "solution": "ADIT"
+   "solution": "ADIT",
+   "annotationWithheld": {
+    "why": "The approach to a rather crowded little island: 'little island' is AIT and 'crowded' could put a letter inside it, but no clue word gives the D.",
+    "clue": "The approach to a rather crowded little island",
+    "answer": "ADIT"
+   }
   },
   {
    "number": 26,
@@ -433,7 +1302,41 @@
     "text": "Course in favour of a tax",
     "enumeration": "7"
    },
-   "solution": "PROCESS"
+   "solution": "PROCESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in favour of",
+       "at": 7,
+       "gives": "PRO",
+       "note": "pro means for, as in pros and cons"
+      },
+      {
+       "words": "a tax",
+       "at": 20,
+       "gives": "CESS",
+       "note": "cess is an old word for a tax or local rate, still used in Ireland and India"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A policy supports raising a new duty.",
+     "walkthrough": "'Course in favour of' runs together as one phrase about policy; the definition is only its first word.",
+     "definitionFit": "Each can mean a series of steps or the way something proceeds, as in 'in the course of construction'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Course"
+    }
+   }
   },
   {
    "number": 27,
@@ -446,6 +1349,47 @@
    "clue": {
     "text": "Irritated by the necessity to include total consonants",
     "enumeration": "7"
+   },
+   "solution": "NETTLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Irritated",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to include",
+       "at": 27,
+       "note": "including something means having it within, so one piece holds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "necessity",
+       "at": 17,
+       "gives": "NEED",
+       "note": "a need is something necessary"
+      },
+      {
+       "words": "total",
+       "at": 38,
+       "gives": "TTL",
+       "note": "drop the vowels of 'total' and its consonants are T, T and L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is annoyed at having to put in every last consonant.",
+     "definitionFit": "Someone who has been annoyed or stung by a remark feels just this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "total"
+    }
    }
   },
   {
@@ -460,7 +1404,31 @@
     "text": "His nationality gives him an instant pull",
     "enumeration": "4"
    },
-   "solution": "YANK"
+   "solution": "YANK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His nationality",
+      "at": 0,
+      "meaning": "an informal British word for an American"
+     },
+     {
+      "text": "an instant pull",
+      "at": 26,
+      "meaning": "a sudden sharp tug"
+     }
+    ],
+    "explanation": {
+     "surface": "A man's passport gives him immediate influence or appeal.",
+     "walkthrough": "'Pull' looks like influence or attraction, but it is a physical jerk; 'gives him' joins the two meanings.",
+     "definitionFit": "It is a slang name for someone from the United States, and also a quick, hard tug."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pull"
+    }
+   }
   },
   {
    "number": 29,
@@ -473,6 +1441,48 @@
    "clue": {
     "text": "Perhaps he will lead me and you to the lady",
     "enumeration": "5"
+   },
+   "solution": "USHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Perhaps he will lead",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 32,
+       "note": "to can mean up against, so one piece is set next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "me and you",
+       "at": 21,
+       "gives": "US",
+       "note": "me and you together are us"
+      },
+      {
+       "words": "the lady",
+       "at": 35,
+       "gives": "HER",
+       "note": "her is the pronoun for a lady"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A guide may take the two of us to meet a woman.",
+     "walkthrough": "The whole sentence describes the job, since this person does conduct people to where they want to be.",
+     "definitionFit": "In a theatre or at a wedding, this is the person who shows people to their seats."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lead"
+    }
    }
   },
   {
@@ -487,7 +1497,46 @@
     "text": "Its no title, in short, without some obstruction in the line",
     "enumeration": "4"
    },
-   "solution": "KNOT"
+   "solution": "KNOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "some obstruction in the line",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 24,
+       "note": "without can mean outside, the opposite of within, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "title, in short",
+       "at": 7,
+       "gives": "KT",
+       "note": "Kt is the short form of Knight, a British title"
+      },
+      {
+       "words": "no",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A railway line is blocked, and the matter has not even a brief name.",
+     "walkthrough": "'Without' wants to mean lacking; here it has its old sense of outside, as in 'without the city walls'.",
+     "definitionFit": "A tangle in a rope or a fishing line stops it from running freely."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
+   }
   }
  ]
 }

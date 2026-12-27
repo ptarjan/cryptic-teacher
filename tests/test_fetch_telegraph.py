@@ -165,8 +165,12 @@ rows = [("telegraph", 26895, d(2015, 8, 18), "v", "z"),
         ("telegraph", 100007, d(2015, 12, 25), "v", "d"),
         ("telegraph", 27000, d(2015, 12, 28), "v", "e"),
         ("sundaytel", 2800, d(2015, 8, 23), "v", "f")]
-same("reprints and specials leave the running order",
-     sorted(r[1] for r in ft.in_order(rows)), [2800, 26895, 26896, 26898, 27000])
+same("reprints leave the running order, a listed special stays beside it",
+     sorted(r[1] for r in ft.in_order(rows)), [2800, 26895, 26896, 26898, 27000, 100007])
+ft._specials[:] = [{("telegraph", 100007)}]
+same("a special is the bucket's only when the calendar lists it",
+     [ft.served("telegraph", 100007), ft.served("telegraph", 100006)], [True, False])
+ft._specials.clear()
 # The app's calendar for April 2016 gives 28085-28089 to two weeks running, the
 # second week's documents titled with them too: neither copy is that puzzle.
 rows = ([("telegraph", 28084, d(2016, 4, 9), "v", "a")]

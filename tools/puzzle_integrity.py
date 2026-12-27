@@ -1460,7 +1460,7 @@ def awaits_preamble(puzzle):
     it: its clues cannot be explained without the preamble. The index row
     carries it as `awaitsPreamble`, which both annotation pickers
     (tools/daily_update.sh, tools/prereset_plan.backlog) read."""
-    return not puzzle.get("preamble") and (
+    return not preamble_grants.stated(puzzle) and (
         puzzle.get("awaitsPreamble") is True or special_without_preamble(puzzle)
         or starred_without_preamble(puzzle) or any(
         SEE_PREAMBLE.search((e.get("clue") or {}).get("text") or "")
@@ -1472,7 +1472,14 @@ def check_preamble(puzzle, flags):
     errata.apply and boilerplate.apply take them out on every write, so one
     still there was written past that. `awaitsPreamble` never sits beside
     one: write_puzzle_file drops it when a preamble is filed."""
-    if puzzle.get("preamble") and "awaitsPreamble" in puzzle:
+    report = puzzle.get("preambleReport")
+    if report and puzzle.get("preamble"):
+        flags.append(("SHAPE", puzzle.get("id"), "preambleReport beside a preamble: the printed wording "
+                      "replaces its description"))
+    if report and (report.get("from") == "blog") != bool(report.get("url")):
+        flags.append(("SHAPE", puzzle.get("id"), "preambleReport: `url` is the credited post of a `blog` report, "
+                      "and no other has one"))
+    if preamble_grants.stated(puzzle) and "awaitsPreamble" in puzzle:
         flags.append(("SHAPE", puzzle.get("id"), "awaitsPreamble beside a preamble: the "
                       "preamble it awaited is here (write_puzzle_file drops the flag)"))
     elif puzzle.get("awaitsPreamble") is True and style_profile.of(puzzle).allows_flag("wordplayOnly"):
@@ -2408,7 +2415,7 @@ def check_dates(held, flags):
     per puzzle, the day a datetime.date or None."""
     by_series = defaultdict(list)
     for series, number, date, pid in held:
-        if not series_meta.is_book(series):
+        if not series_meta.is_book(series) and not series_meta.is_special(series, number):
             restart = series_meta.meta(series).get("renumberedBelow")
             run = (series, bool(restart and number < restart))
             by_series[run].append((number, date, pid))
@@ -2435,7 +2442,8 @@ def _filed_numbers(puzzle):
     except (AssertionError, ValueError):
         return None
     folder = puzzle_paths.PUZZLE_DIR / str(series)
-    if not series or series_meta.is_book(series) or not folder.is_dir():
+    if (not series or series_meta.is_book(series) or series_meta.is_special(series, number)
+            or not folder.is_dir()):
         return None
     run, prefix = _numbering(series, number), f"{series}-"
     paths = {}
@@ -2444,7 +2452,8 @@ def _filed_numbers(puzzle):
             continue
         for name in os.listdir(year):
             tail = name[len(prefix):-5] if name.startswith(prefix) and name.endswith(".json") else ""
-            if tail.isdigit() and (n := int(tail)) != number and _numbering(series, n) == run:
+            if (tail.isdigit() and (n := int(tail)) != number and _numbering(series, n) == run
+                    and not series_meta.is_special(series, n)):
                 paths[n] = year / name
     return series, number, paths
 

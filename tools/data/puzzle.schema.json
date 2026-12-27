@@ -75,6 +75,26 @@
    "minLength": 1,
    "description": "The paper's note above the clues: a themed puzzle's instructions, or an erratum."
   },
+  "preambleReport": {
+   "type": "object",
+   "required": ["from", "text"],
+   "additionalProperties": false,
+   "description": "The special instructions of a puzzle whose printed wording we do not hold, in our own words; never shown or quoted as printed. Filed by hand (tools/data/preambles.json), never by an annotator; a `preamble` filed later replaces it.",
+   "properties": {
+    "from": {
+     "description": "`blog`: as a solver's blog describes them; `url` is the post, credited and linked on the page. `answers`: worked out from the clues, answers and grid; no url.",
+     "enum": ["blog", "answers"]
+    },
+    "text": {
+     "type": "string",
+     "minLength": 1
+    },
+    "url": {
+     "type": "string",
+     "pattern": "^https?://"
+    }
+   }
+  },
   "preambleGrants": {
    "description": "What the preamble lets clues leave out, one item per statement (tools/preamble_grants.py). [] is a preamble read and found to grant nothing; absent, it is not read yet. Read before the hints, by a run of its own (tools/read_preamble.py), never by an annotator.",
    "type": "array",

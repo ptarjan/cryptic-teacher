@@ -308,24 +308,42 @@ def puzzle_number(post):
 
     A slug WordPress made up itself is the post id -- "50707-2" -- and says
     nothing about the puzzle, so the title answers instead, where a number may
-    be printed with its thousands comma: "Times 27,365". So does a title whose
-    number is as long as the slug's or longer: WordPress fixes the slug from
-    the first title typed, so where the two differ the title is the one the
-    blogger corrected ("Times 29412" under times-cryptic-29406-..., "Times
-    29536" under times-1038-..., "Times 28,373" under times-28-373-..., whose
-    first number is 373). A shorter one is a title mistyped since ("Times
-    26;971"). With no number of three digits or more in either, a Quick
-    Cryptic's short number (QUICK_NUMBER).
+    be printed with its thousands comma: "Times 27,365". WordPress fixes the
+    slug from the first title typed, so a title that differs from it for a
+    reason we know (corrects_slug) is the one the blogger corrected. With no
+    number of three digits or more in either, a Quick Cryptic's short number
+    (QUICK_NUMBER).
     """
     m = NUMBER_IN.search(MONTH_YEAR.sub("", post.get("slug", "")))
     title = html.unescape(post.get("title", {}).get("rendered", ""))
     t = NUMBER_IN.search(MONTH_YEAR.sub("", re.sub(r"(?<=\d),\s?(?=\d{3}\b)", "", title)))
     if (not m or int(m.group(1)) == post.get("id")
-            or (t and len(t.group(1)) >= len(m.group(1)))):
+            or (t and corrects_slug(m.group(1), t.group(1)))):
         m = t
     if not m:
         m = QUICK_NUMBER.search(title) or QUICK_NUMBER.search(post.get("slug", ""))
     return int(m.group(1)) if m else None
+
+
+#: A week of daily numbers: how far a post begun as a copy of last week's is from its slug.
+WEEK_OF_NUMBERS = 6
+
+
+def corrects_slug(slug, title):
+    """Is the digit string `title` the blogger's correction of `slug`? It is
+    where it is longer ("Times 28,373" under times-28-373-..., "Times 29536"
+    under times-1038-...), at most a week of numbers off ("Times 29412" under
+    last Saturday's times-cryptic-29406-...), or one typing slip off: a digit
+    changed, or two adjacent digits swapped. Any other number is not the
+    puzzle's: a shorter one is mistyped ("Times 26;971"), and one further off
+    is something the title mentions."""
+    if len(title) != len(slug):
+        return len(title) > len(slug)
+    if abs(int(title) - int(slug)) <= WEEK_OF_NUMBERS:
+        return True
+    diff = [i for i in range(len(slug)) if slug[i] != title[i]]
+    return len(diff) == 1 or (len(diff) == 2 and diff[1] == diff[0] + 1
+                              and slug[diff[0]] == title[diff[1]] and slug[diff[1]] == title[diff[0]])
 
 
 WEEKDAY = r"(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day\b"
@@ -1116,9 +1134,11 @@ def trim_continuations(entries):
 def read_by_eye(rec, table):
     """rec with the lights `table` (a BY_EYE file) holds for its post laid over the parser's; a
     linked answer any of whose lights is named there is the table's whole, as is an unnumbered
-    clue whose answer the table numbers."""
-    fix = {(int(k.split()[0]), k.split()[1]): v
-           for k, v in table.get(str(rec["post_id"]), {}).items() if k != "_"}
+    clue whose answer the table numbers. A "number" there is the puzzle's, for a title that misprints it,
+    and a "series" the post's, for one filed under another paper's."""
+    row = table.get(str(rec["post_id"]), {})
+    rec = {**rec, **{k: row[k] for k in ("number", "series") if row.get(k)}}
+    fix = {(int(k.split()[0]), k.split()[1]): v for k, v in row.items() if k not in ("_", "number", "series")}
     if not fix:
         return rec
     entries = [e for e in rec["entries"] if (e["number"], e["direction"]) not in fix]

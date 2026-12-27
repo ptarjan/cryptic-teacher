@@ -276,6 +276,8 @@ def puzzle_inputs(pid, held=None):
     # is what it always was.
     if puzzle.get("preamble"):
         inputs["preamble"] = puzzle["preamble"]
+    if puzzle.get("preambleReport"):
+        inputs["preambleReport"] = puzzle["preambleReport"]
     # Likewise a themeClue filed since (nation-3337's 30-across states the
     # fish its Across wordplay omits): it lets clue-word-less blocks stand.
     if puzzle.get("themeClue"):

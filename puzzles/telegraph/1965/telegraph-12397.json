@@ -15,8 +15,81 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-27",
+  "check": "32 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "ALLRIGHT",
+    "sure": 97,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "SIMPLON",
+    "sure": 96,
+    "flag": false
+   },
+   "4-across": {
+    "answer": "SKIPPERS",
+    "sure": 96,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "KEEPINGCOUNSEL",
+    "sure": 97,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "POLE",
+    "sure": 96,
+    "flag": false
+   },
+   "9-down": {
+    "answer": "SHATTERINGBLOW",
+    "sure": 96,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "IDLE",
+    "sure": 97,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "HONOUREDGUESTS",
+    "sure": 96,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "PRAIRIEOYSTERS",
+    "sure": 95,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "WIPE",
+    "sure": 88,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "WRONG",
+    "sure": 98,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "OILWELL",
+    "sure": 97,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "EROSION",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +102,51 @@
    "clue": {
     "text": "A retrograde attitude for an old story-teller",
     "enumeration": "5"
+   },
+   "solution": "AESOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an old story-teller",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "retrograde",
+         "at": 2,
+         "note": "retrograde means moving backwards, so what it describes is read from its end to its start"
+        }
+       ],
+       "parts": [
+        {
+         "words": "attitude",
+         "at": 13,
+         "gives": "POSE",
+         "note": "an attitude can be a pose, a way of holding the body"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A teller of tales from long ago has backward-looking opinions.",
+     "walkthrough": "'Attitude' reads as an outlook on life; here it is a way of standing.",
+     "definitionFit": "The ancient Greek credited with fables such as The Tortoise and the Hare."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "attitude"
+    }
    }
   },
   {
@@ -48,6 +166,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ALLRIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nothing left",
+      "at": 0,
+      "meaning": "if no part is on the left, every part must be on the other side"
+     },
+     {
+      "text": "as desired?",
+      "at": 13,
+      "meaning": "satisfactory, just as one would wish"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Left' looks like 'remaining', but it is the direction. With nothing on that side, everything is on the opposite one.",
+     "definitionFit": "If nothing is on the left then everything is on the other side, and things that are as desired are satisfactory."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "left"
+    }
    }
   },
   {
@@ -61,6 +203,35 @@
    "clue": {
     "text": "A high pass, though the Continental traveller may see little in it!",
     "enumeration": "7"
+   },
+   "solution": "SIMPLON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A high pass, though the Continental traveller may see little in it!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A high pass, though the Continental traveller may see little in it!",
+       "at": 0,
+       "note": "the pass is a mountain route in the Alps, and rail travellers go through a long dark tunnel beneath it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tourist in Europe is unimpressed by a mountain route.",
+     "walkthrough": "'See little in it' sounds like a poor opinion. It is literal: trains between Switzerland and Italy go through a tunnel, where there is no view.",
+     "definitionFit": "This Alpine pass links Switzerland and Italy, and its railway tunnel shows passengers only darkness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "see"
+    }
    }
   },
   {
@@ -74,6 +245,42 @@
    "clue": {
     "text": "Look furtively up and down",
     "enumeration": "4"
+   },
+   "solution": "PEEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Look furtively",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "palindrome",
+     "indicators": [
+      {
+       "text": "up and down",
+       "at": 15,
+       "note": "up and down says the word reads the same in both directions in its column"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Look furtively",
+       "at": 0,
+       "gives": "PEEP",
+       "note": "these definition words give the whole answer, and the answer is itself the palindrome: it reads the same from either end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone casts sly glances from top to bottom.",
+     "walkthrough": "'Look up and down' seems to be one action. This is a down entry, so up and down are the two ways of reading it.",
+     "definitionFit": "To take a quick, sly glance is to do this, as through a keyhole."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -87,6 +294,35 @@
    "clue": {
     "text": "Masters expected to do logs of course!",
     "enumeration": "8"
+   },
+   "solution": "SKIPPERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Masters expected to do logs of course!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Masters expected to do logs of course!",
+       "at": 0,
+       "note": "a ship's master writes up the log, a record of the ship's course"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Schoolteachers are naturally expected to work through their logarithms.",
+     "walkthrough": "Logarithms, once a staple of school maths, make these masters look like teachers. The masters are at sea, and 'of course' is also the course a ship steers.",
+     "definitionFit": "Captains of ships are called masters, and keeping the log is among their duties."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "logs"
+    }
    }
   },
   {
@@ -106,6 +342,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "KEEPINGCOUNSEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Retaining a barrister",
+      "at": 0,
+      "meaning": "holding on to the services of a courtroom lawyer"
+     },
+     {
+      "text": "saying nothing about it",
+      "at": 27,
+      "meaning": "staying silent, not letting others know one's thoughts"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone has hired a lawyer and is being secretive about it.",
+     "walkthrough": "A barrister is a British courtroom lawyer. The idiom for staying silent usually has 'one's own' in the middle.",
+     "definitionFit": "A client who holds on to a lawyer does this literally, and a person who stays silent does it idiomatically."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Retaining"
+    }
    }
   },
   {
@@ -119,6 +380,30 @@
    "clue": {
     "text": "An upright citizen of Europe",
     "enumeration": "4"
+   },
+   "solution": "POLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An upright",
+      "at": 0,
+      "meaning": "a vertical post or rod"
+     },
+     {
+      "text": "citizen of Europe",
+      "at": 11,
+      "meaning": "a person from Warsaw, for example"
+     }
+    ],
+    "explanation": {
+     "surface": "A decent, law-abiding European is described.",
+     "walkthrough": "'Upright' looks like an adjective meaning honest, but here it is a noun, a thing that stands vertically.",
+     "definitionFit": "A tall post stands upright, and a native of Warsaw is a European."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upright"
+    }
    }
   },
   {
@@ -132,6 +417,12 @@
    "clue": {
     "text": "At seventy-seven it is time to \"(Johnson)",
     "enumeration": "7"
+   },
+   "solution": "EARNEST",
+   "annotationWithheld": {
+    "why": "The clue as held reads 'At seventy-seven it is time to \"(Johnson)': it is a fill-the-gap quotation, and the words and the blank between 'to' and the closing quotation mark are missing; no page image exists to restore them.",
+    "clue": "At seventy-seven it is time to \"(Johnson)",
+    "answer": "EARNEST"
    }
   },
   {
@@ -145,6 +436,40 @@
    "clue": {
     "text": "We set out without salt!",
     "enumeration": "5"
+   },
+   "solution": "SWEET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "without salt!",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 7,
+       "note": "out can mean dislocated or wrong, so the letters are not in their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "We set",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Travellers begin a journey having forgotten a seasoning.",
+     "walkthrough": "'Set out' looks like starting a journey, but 'out' is an instruction about the letters.",
+     "definitionFit": "Fresh water and unsalted butter are both described this way, as the opposite of salty."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
    }
   },
   {
@@ -164,6 +489,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SHATTERINGBLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A hurricane, maybe",
+      "at": 0,
+      "meaning": "a violent wind that smashes things to pieces"
+     },
+     {
+      "text": "what it would be to lose one's house in one!",
+      "at": 24,
+      "meaning": "a devastating shock or misfortune"
+     }
+    ],
+    "explanation": {
+     "surface": "A violent storm could cost a person their home.",
+     "walkthrough": "The last word turns on two senses: a strong wind, and a stroke of bad luck.",
+     "definitionFit": "A hurricane is a wind that smashes things, and losing a home is a crushing personal shock."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -177,6 +526,48 @@
    "clue": {
     "text": "A palace decoration in thin wood",
     "enumeration": "7"
+   },
+   "solution": "LAMBETH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A palace",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "thin wood",
+       "at": 23,
+       "gives": "LATH",
+       "note": "a lath is a thin strip of wood, used under plaster"
+      },
+      {
+       "words": "decoration",
+       "at": 9,
+       "gives": "MBE",
+       "note": "an MBE is a British honour, Member of the Order of the British Empire"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A royal residence is ornamented with fine wooden panels.",
+     "walkthrough": "'A palace decoration' runs together as one phrase; split it after 'palace'. The decoration is the kind pinned on a chest.",
+     "definitionFit": "The Archbishop of Canterbury's official London residence bears this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "decoration"
+    }
    }
   },
   {
@@ -190,6 +581,40 @@
    "clue": {
     "text": "Another form of general increase",
     "enumeration": "7"
+   },
+   "solution": "ENLARGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "increase",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Another form of",
+       "at": 0,
+       "note": "another form of something is the same material in a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "general",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Here is one more kind of widespread growth.",
+     "walkthrough": "'General increase' looks like one phrase, a rise all round; the two words have separate jobs.",
+     "definitionFit": "To make something bigger is to add to its size."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "general"
+    }
    }
   },
   {
@@ -203,6 +628,30 @@
    "clue": {
     "text": "Not employed in the Aire valley",
     "enumeration": "4"
+   },
+   "solution": "IDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not employed",
+      "at": 0,
+      "meaning": "having no work to do"
+     },
+     {
+      "text": "in the Aire valley",
+      "at": 13,
+      "meaning": "a village of this name stands above the River Aire, near Bradford in Yorkshire"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone in a Yorkshire dale is out of work.",
+     "walkthrough": "The Aire is a river in Yorkshire, in the north of England; the second half asks for a place there.",
+     "definitionFit": "Someone without work is unoccupied, and a village on the edge of Bradford has the same name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -216,6 +665,48 @@
    "clue": {
     "text": "A good man given help of steady and sober character",
     "enumeration": "5"
+   },
+   "solution": "STAID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of steady and sober character",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "given",
+       "at": 11,
+       "note": "given means one piece is handed the next, so they stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A good man",
+       "at": 0,
+       "gives": "ST",
+       "note": "ST is the abbreviation for saint, a good man"
+      },
+      {
+       "words": "help",
+       "at": 17,
+       "gives": "AID",
+       "note": "aid is help or assistance"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A decent, reliable fellow has received some assistance.",
+     "walkthrough": "The surface makes the steady character belong to the good man; in fact that phrase stands apart as the definition.",
+     "definitionFit": "Such a person is serious, settled and unadventurous."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "good"
+    }
    }
   },
   {
@@ -229,6 +720,40 @@
    "clue": {
     "text": "Felt upset and went",
     "enumeration": "4"
+   },
+   "solution": "LEFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "went",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "upset",
+       "at": 5,
+       "note": "upset means disturbed or knocked over, so the letters fall into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Felt",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody was hurt and walked out.",
+     "walkthrough": "'Upset' reads as an emotion, but it is an instruction about letters.",
+     "definitionFit": "Both are past tenses for having departed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
    }
   },
   {
@@ -242,6 +767,48 @@
    "clue": {
     "text": "Ghastly cover put outside an ancient city",
     "enumeration": "5"
+   },
+   "solution": "LURID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ghastly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put outside",
+       "at": 14,
+       "note": "put outside means one piece is placed around another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cover",
+       "at": 8,
+       "gives": "LID",
+       "note": "a lid is a cover for a pot or box"
+      },
+      {
+       "words": "an ancient city",
+       "at": 26,
+       "gives": "UR",
+       "note": "Ur was a city of ancient Mesopotamia, in what is now Iraq"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hideous canopy has been erected beyond the walls of an old town.",
+     "walkthrough": "'Ghastly cover' looks like one phrase, but the definition stops after its first word.",
+     "definitionFit": "Both can describe gruesome, sensational details, or an unnaturally pale look."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cover"
+    }
    }
   },
   {
@@ -255,6 +822,48 @@
    "clue": {
     "text": "Most insignificant little way at the bottom of the meadow",
     "enumeration": "5"
+   },
+   "solution": "LEAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Most insignificant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at the bottom of",
+       "at": 30,
+       "note": "in a down entry, a piece at the bottom of another comes below it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the meadow",
+       "at": 47,
+       "gives": "LEA",
+       "note": "a lea is a poetic word for a meadow"
+      },
+      {
+       "words": "little way",
+       "at": 19,
+       "gives": "ST",
+       "note": "ST is the abbreviation for street, a way made little by shortening"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tiny path runs along the lower edge of a field.",
+     "walkthrough": "'Little' looks like the size of the path, but it tells you to shorten the word for it.",
+     "definitionFit": "Something smallest in size or importance is the most trivial of all."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "little"
+    }
    }
   },
   {
@@ -274,6 +883,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "HONOUREDGUESTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drank toasts to distinguished visitors?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Drank toasts to distinguished visitors?",
+       "at": 0,
+       "note": "to drink a toast to people is to pay them respect, and distinguished visitors are people already shown it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Glasses were raised to some important callers.",
+     "walkthrough": "The first word can be a verb, for what the toast-drinkers did, or an adjective, for the distinguished callers themselves.",
+     "definitionFit": "Important visitors are given this title, and toasting them is a way of paying tribute."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Drank"
+    }
    }
   },
   {
@@ -287,6 +924,40 @@
    "clue": {
     "text": "Sounds at variance and is shocking",
     "enumeration": "8"
+   },
+   "solution": "ASTOUNDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "is shocking",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "variance",
+       "at": 10,
+       "note": "variance is a change or difference, so the letters are given a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sounds at",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something clashes to the ear and is dreadful.",
+     "walkthrough": "'Sounds' suggests a homophone and 'at variance' a set phrase; neither holds, and 'at' belongs with the letters to be changed.",
+     "definitionFit": "To amaze people greatly is to give them a shock."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sounds"
+    }
    }
   },
   {
@@ -306,6 +977,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PRAIRIEOYSTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Natives of the West? Raw too when taken in!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Natives of the West? Raw too when taken in!",
+       "at": 0,
+       "note": "natives are also a kind of shellfish, and the West suggests the American plains; 'taken in' means swallowed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Inexperienced people from the American West are easily fooled.",
+     "walkthrough": "A native is a British-grown shellfish, usually eaten raw. The drink meant here is a hangover cure made with a raw egg, swallowed whole.",
+     "definitionFit": "They are raw-egg pick-me-ups whose name suggests shellfish from the American grasslands."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Natives"
+    }
    }
   },
   {
@@ -319,6 +1019,53 @@
    "clue": {
     "text": "Sharp blow all over nothing on the Italian Riviera",
     "enumeration": "7"
+   },
+   "solution": "RAPALLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the Italian Riviera",
+      "at": 28,
+      "note": "the phrase gives a location, and the solver must supply the town found there"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 15,
+       "note": "in a down entry, a piece over another is written above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sharp blow",
+       "at": 0,
+       "gives": "RAP",
+       "note": "a rap is a quick, sharp knock"
+      },
+      {
+       "words": "all",
+       "at": 11
+      },
+      {
+       "words": "nothing",
+       "at": 20,
+       "gives": "O",
+       "note": "O looks like zero, nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There was a needless fight at a seaside resort in Italy.",
+     "walkthrough": "'All over nothing' reads as 'for no good reason', but its words are to be taken one at a time.",
+     "definitionFit": "It is a resort on the coast near Genoa, where a treaty was signed in 1922."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
    }
   },
   {
@@ -332,6 +1079,40 @@
    "clue": {
     "text": "Removing some of the opera singers from the cast",
     "enumeration": "7"
+   },
+   "solution": "ERASING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Removing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "some of",
+       "at": 9,
+       "note": "some of means only part of the text that comes next is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the opera singers from the cast",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A few vocalists are being dropped from a production.",
+     "walkthrough": "The sentence reads so naturally that 'some of' seems to count singers; it counts letters instead.",
+     "definitionFit": "Rubbing something out, as with a rubber, takes it away."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "some"
+    }
    }
   },
   {
@@ -345,6 +1126,34 @@
    "clue": {
     "text": "Dry plates, for instance",
     "enumeration": "4"
+   },
+   "solution": "WIPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dry plates, for instance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dry plates, for instance",
+       "at": 0,
+       "note": "here 'dry' is a verb, a household chore, and plates are an example of what gets the treatment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Old photographic plates are offered as an example.",
+     "walkthrough": "Dry plates were an early kind of photographic plate, which makes 'dry' look like an adjective. It is a job done with a tea towel.",
+     "definitionFit": "Rubbing crockery with a cloth after washing up removes the water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dry"
+    }
    }
   },
   {
@@ -358,6 +1167,33 @@
    "clue": {
     "text": "Right opposite",
     "enumeration": "5"
+   },
+   "solution": "WRONG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Right opposite",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Right opposite",
+       "at": 0,
+       "note": "take 'right' as a word meaning correct, and ask for its opposite"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The phrase looks like 'directly facing'. 'Left' is the tempting answer, but the 'right' here is the one meaning 'correct'.",
+     "definitionFit": "The opposite of correct is mistaken."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Right"
+    }
    }
   },
   {
@@ -371,6 +1207,51 @@
    "clue": {
     "text": "To depart in any circumstances produces fearful pain",
     "enumeration": "5"
+   },
+   "solution": "AGONY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fearful pain",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in places one piece inside another"
+      },
+      {
+       "text": "circumstances",
+       "at": 17,
+       "note": "circumstances are literally the things standing around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "any",
+       "at": 13
+      },
+      {
+       "words": "To depart",
+       "at": 0,
+       "gives": "GO",
+       "note": "to go is to leave or depart"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Leaving, whatever the situation, hurts terribly.",
+     "walkthrough": "'In any circumstances' looks like a set phrase meaning 'whatever happens'; take its words one at a time.",
+     "definitionFit": "Extreme suffering, of body or mind, is what both describe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "circumstances"
+    }
    }
   },
   {
@@ -384,6 +1265,52 @@
    "clue": {
     "text": "Kind of pudding made with inverted gas-ring",
     "enumeration": "4"
+   },
+   "solution": "SAGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kind of pudding",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "inverted",
+         "at": 26,
+         "note": "inverted means turned upside down or back to front, so the piece is read the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gas",
+         "at": 35
+        }
+       ]
+      },
+      {
+       "words": "ring",
+       "at": 39,
+       "gives": "O",
+       "note": "the letter O is shaped like a ring"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dessert is cooked on an upside-down hob.",
+     "walkthrough": "A gas-ring is a burner on a cooker; the hyphen hides two separate pieces, and only the first is inverted.",
+     "definitionFit": "It is a starch from palm stems, boiled with milk as a traditional British school dessert."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "ring"
+    }
    }
   },
   {
@@ -397,6 +1324,46 @@
    "clue": {
     "text": "Restraining factor in joining the Engineers",
     "enumeration": "4"
+   },
+   "solution": "REIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Restraining factor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "joining",
+       "at": 22,
+       "note": "joining means one piece is attached to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Engineers",
+       "at": 30,
+       "gives": "RE",
+       "note": "RE is the abbreviation for the Royal Engineers, a corps of the British Army"
+      },
+      {
+       "words": "in",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something holds a person back from enlisting in an army corps.",
+     "walkthrough": "'In joining' reads as 'when enlisting', but 'in' is itself one of the pieces.",
+     "definitionFit": "A strap for controlling a horse gives its name to anything that holds someone back."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -410,6 +1377,45 @@
    "clue": {
     "text": "The third letter or the fourth line",
     "enumeration": "4"
+   },
+   "solution": "CORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "line",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The third letter",
+       "at": 0,
+       "gives": "C",
+       "note": "C is third in the alphabet"
+      },
+      {
+       "words": "or",
+       "at": 17
+      },
+      {
+       "words": "the fourth",
+       "at": 20,
+       "gives": "D",
+       "note": "D is fourth in the alphabet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A choice is offered between a character and a row of text.",
+     "walkthrough": "'The fourth line' looks like a place on a page. Stop after 'fourth', which still refers to letters.",
+     "definitionFit": "A length of string or thin rope can be called by either word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "line"
+    }
    }
   },
   {
@@ -429,6 +1435,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "OILWELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A boring way to ensure smooth running!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A boring way to ensure smooth running!",
+       "at": 0,
+       "note": "boring can mean drilling a hole, and smooth running is what a lubricant gives a machine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dull method keeps everything working without a hitch.",
+     "walkthrough": "'Boring' looks like 'tedious', but it is the work of a drill.",
+     "definitionFit": "Drilling one into the ground brings up the source of lubricants that keep machinery moving."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "boring"
+    }
    }
   },
   {
@@ -442,6 +1477,35 @@
    "clue": {
     "text": "It's a wearing process, naturally",
     "enumeration": "7"
+   },
+   "solution": "EROSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's a wearing process, naturally",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's a wearing process, naturally",
+       "at": 0,
+       "note": "wearing can mean rubbing away, and naturally can mean by the action of nature"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is, of course, very tiring.",
+     "walkthrough": "'Wearing' suggests exhausting and 'naturally' suggests 'of course'; take both literally, with wind and water doing the work.",
+     "definitionFit": "Wind, rain and sea gradually grind down rock and soil."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "naturally"
+    }
    }
   },
   {
@@ -461,6 +1525,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GOODNEWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "We're glad to hear it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "strangely",
+       "at": 32,
+       "note": "strangely means in an odd way, so the letters appear in an unfamiliar order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "goes down",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People are pleased that something is sinking in an odd manner.",
+     "walkthrough": "The surface runs 'hear it goes down' together; the break comes after 'it'.",
+     "definitionFit": "Welcome information is something people are happy to be told."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "down"
+    }
    }
   },
   {
@@ -474,6 +1572,60 @@
    "clue": {
     "text": "French painter, for example, in unhappy retirement",
     "enumeration": "5"
+   },
+   "solution": "DEGAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "French painter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 29,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "retirement",
+         "at": 40,
+         "note": "retirement is a withdrawal or going back, so the piece is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "unhappy",
+         "at": 32,
+         "gives": "SAD",
+         "note": "sad means unhappy"
+        }
+       ]
+      },
+      {
+       "words": "for example",
+       "at": 16,
+       "gives": "EG",
+       "note": "e.g. is the abbreviation for the Latin exempli gratia, for example"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist from France is among those miserable after giving up work.",
+     "walkthrough": "'In unhappy retirement' looks like one description of the painter, but each of its three words has its own job.",
+     "definitionFit": "Edgar, the Paris Impressionist, is famous for his pictures of ballet dancers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "retirement"
+    }
    }
   }
  ]

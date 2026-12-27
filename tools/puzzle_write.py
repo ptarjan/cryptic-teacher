@@ -14,6 +14,7 @@ import deleted_paths  # the commit that last deleted a path; see tools/deleted_p
 import errata  # a paper's corrections in the preamble; see tools/errata.py
 import label_words  # the label words kept out of a leader's clue; see tools/label_words.py
 import leading_quote  # and no stray quote or leaked number at an OCR clue's start; see tools/leading_quote.py
+import preamble_grants  # the special instructions held, printed or described; see tools/preamble_grants.py
 import provenance  # where each puzzle came from; see tools/provenance.py
 import punctuation  # the marks no print breaks; see tools/punctuation.py
 import puzzle_paths  # where each file lives; see tools/puzzle_paths.py
@@ -105,10 +106,11 @@ def committed_copy(puzzle):
 
 
 def keep_reading(old, puzzle):
-    """Give `puzzle` the held file's `preambleGrants` while its preamble and theme clue are the ones they were read from."""
+    """Give `puzzle` the held file's `preambleGrants` while its preamble (or the report of it) and theme clue are
+    the ones they were read from."""
     if old is None or "preambleGrants" not in old:
         return
-    if all(puzzle.get(k) == old.get(k) for k in ("preamble", "themeClue")):
+    if all(puzzle.get(k) == old.get(k) for k in ("preamble", "preambleReport", "themeClue")):
         puzzle.setdefault("preambleGrants", old["preambleGrants"])
     elif puzzle.get("preambleGrants") == old["preambleGrants"]:
         puzzle.pop("preambleGrants")
@@ -118,7 +120,7 @@ def recheck_for_preamble(old, puzzle):
     """A preamble filed or changed by this write marks the standing withheld clues of `puzzle` `recheck`
     (tools/recheck_withheld.py): the note may explain what stopped them. Once per change, since the run that
     withholds one again writes a record without the mark. A change of spacing or punctuation alone is none."""
-    words = lambda p: "".join(c for c in str(p.get("preamble") or "").lower() if c.isalnum())
+    words = lambda p: "".join(c for c in preamble_grants.stated(p).lower() if c.isalnum())
     if old is None or not words(puzzle) or words(puzzle) == words(old):
         return
     import recheck_withheld  # here, not at the top: it is a tool that imports this module
@@ -180,8 +182,11 @@ def prepared(path, puzzle, generator=None, dry_run=False, awaits=True, yielded=N
     # whatever rewrites it: a page reader brings clues and no preamble.
     if corpus and not puzzle.get("preamble"):
         row = PREAMBLE_ROWS.get(puzzle["id"], {})
-        puzzle = {**puzzle, **{k: row[k] for k in ("preamble", "themeClue", "preambleGrants")
+        puzzle = {**puzzle, **{k: row[k] for k in ("preamble", "preambleReport", "themeClue", "preambleGrants")
                                if row.get(k) and not puzzle.get(k)}}
+    # A printed wording replaces a description of it.
+    if puzzle.get("preamble"):
+        puzzle.pop("preambleReport", None)
     # A paper's publishing notes in the preamble go, and its erratum fixes
     # its clue, whoever wrote the file: tools/boilerplate.py, tools/errata.py.
     boilerplate.apply(puzzle)
@@ -193,7 +198,8 @@ def prepared(path, puzzle, generator=None, dry_run=False, awaits=True, yielded=N
     # writer rewrites it; then it is annotated again.
     # A themeClue stands in for the preamble (tools/file_preambles.py).
     # Nor does one of a paper and year that printed clues with no definition (wordplayOnly) await any.
-    if puzzle.get("preamble") or puzzle.get("themeClue") or style_profile.of(puzzle).allows_flag("wordplayOnly"):
+    if (preamble_grants.stated(puzzle) or puzzle.get("themeClue")
+            or style_profile.of(puzzle).allows_flag("wordplayOnly")):
         puzzle.pop("awaitsPreamble", None)
     elif awaits and old is not None and old.get("awaitsPreamble") is True:
         puzzle["awaitsPreamble"] = True

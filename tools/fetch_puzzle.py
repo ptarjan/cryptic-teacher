@@ -820,8 +820,9 @@ LATEST_GAP_FILL = 8
 
 
 def newest_held(series):
-    """The highest number of `series` on disk, or None."""
-    return max(fetch_common.numbers_in(puzzle_paths.puzzle_files(series), series), default=None)
+    """The highest number of `series` on disk, its specials aside, or None."""
+    return max((n for n in fetch_common.numbers_in(puzzle_paths.puzzle_files(series), series)
+                if not series_meta.is_special(series, n)), default=None)
 
 
 def find_latest_number(series="cryptic"):
@@ -833,7 +834,8 @@ def find_latest_number(series="cryptic"):
         except Exception as err:
             print(f"series {url} unavailable: {err}")
             continue
-        nums += [int(n) for n in re.findall(spec["link_re"], page)]
+        nums += [n for n in map(int, re.findall(spec["link_re"], page))
+                 if not series_meta.is_special(series, n)]
     if not nums:
         raise SystemExit(f"No {series} puzzle links found on series pages")
     return max(nums)

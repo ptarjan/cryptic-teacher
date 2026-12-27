@@ -3,6 +3,12 @@ import { S } from "./state.js";
 
   export const esc = (s) => String(s).replace(/[&<>"']/g, (c) =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  // `preambleReport` as the page shows it: our words for special instructions whose printed wording we do not
+  // hold, never presented as that wording. A blog's description is credited and linked.
+  export const preambleReportHTML = (r) => (r.from === "blog"
+    ? `<b>Special instructions as <a href="${esc(r.url)}" target="_blank" rel="noopener">a solver's blog</a> describes them</b>`
+    : "<b>Special instructions as we worked them out from the answers</b>") +
+    ` (not the printed wording): ${esc(r.text)}`;
   // Words of a clue, as shown: stored straight, curled for the page (quotes.js).
   // A redacted word is a run of "$", one a letter (tools/genius_puzzles.py REDACTION): drawn as the black block.
   export const escClue = (s) => esc(CTQuotes.curl(s)).replace(/\$+/g,

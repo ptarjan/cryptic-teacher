@@ -361,7 +361,8 @@ def held_numbers(series):
     """The numbers of `series` filed in puzzles/ or held clues-only, read off
     the file names, and, for a series that carries reprints, those filed as
     the original they reprint (reprinted_ids): one puzzle, filed in both, so a
-    rename out of the series is no loss."""
+    rename out of the series is no loss. Specials (series.is_special) are
+    outside the sequence and left out."""
     out = set()
     for p in [*(ROOT / "puzzles" / series).glob(f"*/{series}-*.json"),
               *(ROOT / "clues_only" / series).glob(f"{series}-*.json")]:
@@ -371,7 +372,12 @@ def held_numbers(series):
             pass
     if series_meta.carries_reprints(series):
         out |= {series_meta.parse_id(i)[1] for i in reprinted_ids(series)}
-    return out
+    return sequence_numbers(series, out)
+
+
+def sequence_numbers(series, numbers):
+    """`numbers` of `series` without its specials."""
+    return {n for n in numbers if not series_meta.is_special(series, n)}
 
 
 def reprinted_ids(series):
@@ -963,6 +969,8 @@ def claim_posts(ledgers, numbered, rows, held):
     Tuesday's post would otherwise claim a missing Wednesday."""
     have = {}
     for blog, s, n, dates, cause in rows:
+        if series_meta.is_special(s, n):
+            continue
         if s in ledgers:
             if s not in have:
                 have[s] = held(s)
@@ -1097,7 +1105,7 @@ def due_number(series, held, today, dated=number_date):
     counts every issue printed since our newest, not just the ones filed; one
     whose run we hold no two dates of stops at its highest held. A series
     with issuesPerWeek counts forward weekly from its newest known number."""
-    nums = sorted(held)
+    nums = sorted(sequence_numbers(series, held))
     m = series_meta.meta(series)
     if "issuesPerWeek" in m:
         anchor = max([(n, datetime.date.fromisoformat(d)) for n, d in [m.get("knownIssue") or (0, "1900-01-01")]]
@@ -1120,6 +1128,7 @@ def number_runs(series, held, today, dated=number_date):
     (renumberedBelow) ended its old run at its highest held number there, and
     its newer run, from renumberedFrom, is the running one."""
     m = series_meta.meta(series)
+    held = sequence_numbers(series, held)
     if m.get("noArchive"):
         return [(n, n) for n in sorted(held)]
     if m.get("numberIsDayCount"):

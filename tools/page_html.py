@@ -251,3 +251,12 @@ def solve_url(pid, eid=None):
         number, direction = eid.split("-")
         url += f"&amp;c={number}{direction[0].upper()}"
     return url
+
+
+def static_page(title, description, canonical, crumbs, data, body, lesson=False, after=()):
+    """A whole page that is not a puzzle's: the head with `data` and the crumbs as structured data, the masthead,
+    `body` (a list of lines) in its <main>, then the lines `after` it and the footer. `lesson` is the wider prose
+    layout of /learn/."""
+    main = '<main class="static-main tutorial-static">' if lesson else '<main class="static-main">'
+    return (head(title, description, canonical, ld(data) + ld(breadcrumb_ld(crumbs)))
+            + "\n".join([masthead(crumbs), main, *body, "</main>", *after]) + "\n" + FOOTER)

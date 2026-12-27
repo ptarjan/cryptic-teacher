@@ -38,6 +38,7 @@ import fetch_archive_org_editions as fetcher
 import media_manifest
 import mtime_cache
 import puzzle_paths
+import series as series_meta
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -131,11 +132,12 @@ def _date_and_number(path):
 def corpus(series):
     """{date: puzzle number} and {number: date} of the series' filed puzzles.
     Each file's (date, number) is kept by its git blob (mtime_cache), so a run
-    in any checkout re-reads only the files that changed since the last in any."""
+    in any checkout re-reads only the files that changed since the last in any.
+    Specials (series.is_special) are outside the sequence and left out."""
     by_date, by_number = {}, {}
     for date, number in mtime_cache.scan(f"corpus-{series}", puzzle_paths.puzzle_files(series),
                                          _date_and_number).values():
-        if date:
+        if date and not series_meta.is_special(series, number):
             by_date.setdefault(date, number)
             by_number[number] = date
     return by_date, by_number

@@ -174,6 +174,11 @@ PRINT_DATES = {
     # lucianpoll.com/2022/06/02/times-jumbo-cryptic-crossword-1559/: "A medium
     # strength puzzle for Bank Holiday Thursday", posted that day.
     ("timesjumbo", 1559): datetime.date(2022, 6, 2),
+    # The 2016 Championship qualifiers, blogged once their entries closed: the days the Times's feed ran an old
+    # puzzle in the place of each, its note naming the number.
+    ("times", 26391): datetime.date(2016, 4, 20),
+    ("times", 26415): datetime.date(2016, 5, 18),
+    ("times", 26445): datetime.date(2016, 6, 22),
 }
 
 #: The day each prize series is printed on. The Jumbo also runs on bank

@@ -15,8 +15,78 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-27",
+  "check": "30 entries, 61 crossings, 0 conflicts, agrees with the 10 answers the paper printed",
+  "printed": {
+   "1-down": "EACH",
+   "3-down": "COYOTE",
+   "5-down": "NASSER",
+   "6-across": "TREE",
+   "7-down": "RETROGRESS",
+   "10-across": "STOP",
+   "15-across": "RIDDLE",
+   "16-across": "REVOKE",
+   "23-down": "KEPI",
+   "26-across": "SUDS"
+  },
+  "looked": {
+   "4-down": {
+    "answer": "MILITARYFUNERAL",
+    "sure": 96,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "EXPRESSING",
+    "sure": 98,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "CANDYFLOSS",
+    "sure": 98,
+    "flag": false
+   },
+   "11-down": {
+    "answer": "PROMPTNESS",
+    "sure": 96,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "STUTTER",
+    "sure": 95,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "MINISTRYOFWORKS",
+    "sure": 98,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "TOILER",
+    "sure": 94,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "UNSEEN",
+    "sure": 97,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "HOARSENESS",
+    "sure": 96,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "STOLENKISS",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +99,60 @@
    "clue": {
     "text": "No doubt it was the making of wealthy men in varied number",
     "enumeration": "10"
+   },
+   "solution": "ENRICHMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No doubt it was the making of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 42,
+       "note": "in places one piece of the wordplay inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "varied",
+         "at": 45,
+         "note": "varied means altered, so the letters take a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "number",
+         "at": 52,
+         "gives": "TEN",
+         "note": "ten is a number"
+        }
+       ]
+      },
+      {
+       "words": "wealthy men",
+       "at": 30,
+       "gives": "RICHMEN",
+       "note": "people with plenty of money are rich men"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some event or other must have made a varied group of men their fortunes.",
+     "walkthrough": "The definition leans on the idiom 'the making of someone', here taken as the thing that makes a person's fortune. 'Number' has to be turned into a particular figure before it is varied.",
+     "definitionFit": "What was 'the making of' somebody improved their lot or added to their fortune."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
    }
   },
   {
@@ -43,7 +167,40 @@
     "text": "Every variety of ache",
     "enumeration": "4"
    },
-   "solution": "SAND"
+   "solution": "EACH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Every",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "variety of",
+       "at": 6,
+       "note": "a variety is a different form of something, so the letters appear in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ache",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone suffers from all the different kinds of pain.",
+     "walkthrough": "'Every variety of' reads as one phrase, but the first word stands alone as the definition.",
+     "definitionFit": "Both words refer to all the members of a group, taken one by one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "variety"
+    }
+   }
   },
   {
    "number": 2,
@@ -56,6 +213,40 @@
    "clue": {
     "text": "An undersized one born out of turn",
     "enumeration": "4"
+   },
+   "solution": "RUNT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An undersized one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "born out of",
+       "at": 18,
+       "note": "to be born out of something is to be produced from it, so new letters come from the old ones"
+      }
+     ],
+     "parts": [
+      {
+       "words": "turn",
+       "at": 30
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small baby has arrived before it was expected.",
+     "walkthrough": "'Out of turn' looks like a phrase meaning in the wrong order, but the wordplay needs it split.",
+     "definitionFit": "It is the smallest and weakest animal of a litter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
@@ -70,7 +261,12 @@
     "text": "The animal that makes a bashful beginning.",
     "enumeration": "6"
    },
-   "solution": "COYOTE"
+   "solution": "COYOTE",
+   "annotationWithheld": {
+    "why": "'The animal that makes a bashful beginning.' COY is clued by 'bashful beginning', but no clue word gives the remaining letters OTE",
+    "clue": "The animal that makes a bashful beginning.",
+    "answer": "COYOTE"
+   }
   },
   {
    "number": 4,
@@ -89,6 +285,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "MILITARYFUNERAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If old soldiers never die this must dispose of a young one!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "If old soldiers never die this must dispose of a young one!",
+       "at": 0,
+       "note": "if the old ones live for ever, any soldier who is ceremonially laid to rest has to be young"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Since veterans are immortal, something must be getting rid of a youthful recruit.",
+     "walkthrough": "'Old soldiers never die, they simply fade away' is a line from a British army song, famously quoted by General MacArthur. The clue takes it literally.",
+     "definitionFit": "It is the ceremony at which a dead soldier is buried with honours."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dispose"
+    }
    }
   },
   {
@@ -103,7 +328,40 @@
     "text": "Though in China's service he is still ruler of his own country",
     "enumeration": "6"
    },
-   "solution": "NASSER"
+   "solution": "NASSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he is still ruler of his own country",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in shows that the letters are to be found within the words of the clue"
+      }
+     ],
+     "parts": [
+      {
+       "words": "China's service",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ruler works for the Chinese yet keeps control of his homeland.",
+     "walkthrough": "Gamal Abdel was President of Egypt from 1956 to 1970, so 'still ruler' was true when this puzzle appeared in 1963.",
+     "definitionFit": "He was the Egyptian president in power when the clue was written."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "service"
+    }
+   }
   },
   {
    "number": 6,
@@ -117,7 +375,31 @@
     "text": "At Christmas it is sometimes brought home in the car, in the boot maybe",
     "enumeration": "4"
    },
-   "solution": "TREE"
+   "solution": "TREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "At Christmas it is sometimes brought home in the car",
+      "at": 0,
+      "meaning": "a festive fir or spruce, bought and driven home to be decorated"
+     },
+     {
+      "text": "in the boot maybe",
+      "at": 54,
+      "meaning": "a shaped block pushed into footwear to help it keep its form"
+     }
+    ],
+    "explanation": {
+     "surface": "A family drives home at Christmas with something stowed in the luggage space.",
+     "walkthrough": "In Britain the boot of a car is its luggage space (the American trunk), so 'boot' seems to carry on the car journey; here it is the kind you wear.",
+     "definitionFit": "One is the fir decorated in December, the other the shaper that keeps footwear from creasing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "boot"
+    }
+   }
   },
   {
    "number": 7,
@@ -131,7 +413,46 @@
     "text": "Go back to the confusion of S.S. terror, for example",
     "enumeration": "10"
    },
-   "solution": "RETROGRESS"
+   "solution": "RETROGRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go back",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "the confusion of",
+       "at": 11,
+       "note": "confusion is a state of disorder, so the letters are jumbled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "S.S. terror",
+       "at": 28
+      },
+      {
+       "words": "for example",
+       "at": 41,
+       "gives": "EG",
+       "note": "e.g. is the abbreviation for 'for example', from the Latin exempli gratia"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to return to the chaos of Nazi brutality.",
+     "walkthrough": "'For example' looks like a tag on the end of the sentence, but its letters are needed too.",
+     "definitionFit": "It is a verb meaning to move backwards or slip into a worse state."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "confusion"
+    }
+   }
   },
   {
    "number": 8,
@@ -144,6 +465,30 @@
    "clue": {
     "text": "Putting into words and getting them there quickly?",
     "enumeration": "10"
+   },
+   "solution": "EXPRESSING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Putting into words",
+      "at": 0,
+      "meaning": "stating a thought or feeling in speech or writing"
+     },
+     {
+      "text": "getting them there quickly?",
+      "at": 23,
+      "meaning": "sending letters or parcels by a fast delivery service"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone writes a message and has it delivered at speed.",
+     "walkthrough": "The two halves read as one job, composing a message and rushing it off; each is a separate sense of the same verb.",
+     "definitionFit": "One sense is stating a thought, the other sending mail by a rapid service."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -163,6 +508,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "CANDYFLOSS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sweet bit of fluff to many a youngster's taste",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A sweet bit of fluff to many a youngster's taste",
+       "at": 0,
+       "note": "take 'sweet' and 'taste' literally: this fluff is spun from sugar and eaten, often at a fairground"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Many a young person takes a fancy to a pretty girl.",
+     "walkthrough": "'Bit of fluff' is dated British slang for an attractive young woman, which is the picture the clue paints. Americans call this fairground treat cotton candy.",
+     "definitionFit": "It is spun sugar, a fluffy fairground treat that children love to eat."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fluff"
+    }
    }
   },
   {
@@ -177,7 +551,30 @@
     "text": "Stay to fill the gap?",
     "enumeration": "4"
    },
-   "solution": "STOP"
+   "solution": "STOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stay",
+      "at": 0,
+      "meaning": "to remain somewhere, as at a hotel or with friends"
+     },
+     {
+      "text": "to fill the gap?",
+      "at": 5,
+      "meaning": "to plug or block up a hole, as a dentist does with a tooth"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is asked to remain and cover for a person who is absent.",
+     "walkthrough": "It reads as one request to stay on as a stand-in; cut it after the first word and each part means the same verb.",
+     "definitionFit": "To remain at a place for a while, and to plug a hole, are both senses of the verb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gap"
+    }
+   }
   },
   {
    "number": 11,
@@ -190,6 +587,35 @@
    "clue": {
     "text": "When this is shown the performance is not delayed",
     "enumeration": "10"
+   },
+   "solution": "PROMPTNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When this is shown the performance is not delayed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "When this is shown the performance is not delayed",
+       "at": 0,
+       "note": "take 'shown' as displaying a quality, and 'performance' as the doing of any task"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A theatre show begins on time once something is displayed to the audience.",
+     "walkthrough": "'Shown' and 'performance' suggest a theatre or cinema, but a person can show a quality and perform a duty.",
+     "definitionFit": "Anyone who shows this quality acts on time and without delay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "performance"
+    }
    }
   },
   {
@@ -203,6 +629,40 @@
    "clue": {
     "text": "Treated as if the same, if indeed it could be different",
     "enumeration": "10"
+   },
+   "solution": "IDENTIFIED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Treated as if the same",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could be different",
+       "at": 37,
+       "note": "if something could be different, its letters may be put in another arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "if indeed it",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two things are handled alike although they may not really be alike.",
+     "walkthrough": "The clue contrasts 'the same' with 'different', but only the first belongs to the definition. To identify one thing with another is to regard the two as one.",
+     "definitionFit": "When one thing is equated with another, the two are regarded as the same."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "different"
+    }
    }
   },
   {
@@ -216,6 +676,35 @@
    "clue": {
     "text": "It impedes complete understanding, so to speak",
     "enumeration": "7"
+   },
+   "solution": "STUTTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It impedes complete understanding, so to speak",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It impedes complete understanding, so to speak",
+       "at": 0,
+       "note": "take 'so to speak' literally: the obstacle to being understood lies in how the words are uttered"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something, as it were, prevents people from fully understanding each other.",
+     "walkthrough": "'So to speak' looks like a throwaway phrase meaning 'as it were', but it says that the difficulty is one of speech.",
+     "definitionFit": "This speech impediment, with its repeated sounds, can make a speaker harder to follow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "speak"
+    }
    }
   },
   {
@@ -229,6 +718,48 @@
    "clue": {
     "text": "Cut at random a tree suitably placed for carrying over the snow",
     "enumeration": "7"
+   },
+   "solution": "SLASHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cut at random",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "suitably placed",
+       "at": 21,
+       "note": "placed tells you to set one piece in position within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "for carrying over the snow",
+       "at": 37,
+       "gives": "SLED",
+       "note": "a sled is a vehicle for carrying people or goods over snow"
+      },
+      {
+       "words": "a tree",
+       "at": 14,
+       "gives": "ASH",
+       "note": "an ash is a tree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone fells any handy tree so that it can be hauled across the snow.",
+     "walkthrough": "'Cut at random a tree' looks like a woodcutter's order, but the definition stops before the tree. The clue only hints that the tree is being carried.",
+     "definitionFit": "To have cut with wild, sweeping strokes, aiming at nothing in particular."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cut"
+    }
    }
   },
   {
@@ -240,8 +771,43 @@
    },
    "length": 7,
    "clue": {
-    "text": "Bird that is colourful ane forward",
+    "text": "Bird that is colourful and forward",
     "enumeration": "7"
+   },
+   "solution": "REDWING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "colourful",
+       "at": 13,
+       "gives": "RED",
+       "note": "red is a colour, so something of that shade is colourful"
+      },
+      {
+       "words": "forward",
+       "at": 27,
+       "gives": "WING",
+       "note": "a wing is an attacking player on the side of the field in football or hockey"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brightly feathered bird behaves boldly.",
+     "walkthrough": "'Forward' sounds like cheeky behaviour, but it is a position in a sports team.",
+     "definitionFit": "It is a small thrush that visits Britain in winter, named after the rusty patch on its flanks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "forward"
+    }
    }
   },
   {
@@ -256,7 +822,53 @@
     "text": "The teasing question is does one get a theologian in to annoy?",
     "enumeration": "6"
    },
-   "solution": "CUDDLE"
+   "solution": "RIDDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The teasing question",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "does one get",
+       "at": 24,
+       "note": "to get something in is to insert it, so this begins the instruction to put one piece within another"
+      },
+      {
+       "text": "in to",
+       "at": 50,
+       "note": "in to shows that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "annoy",
+       "at": 56,
+       "gives": "RILE",
+       "note": "to rile someone is to annoy them"
+      },
+      {
+       "words": "a theologian",
+       "at": 37,
+       "gives": "DD",
+       "note": "DD is the abbreviation for Doctor of Divinity"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tricky question is whether to invite a religious scholar simply to irritate people.",
+     "walkthrough": "'Teasing' suggests provoking someone, which fits 'annoy', but here it describes a puzzle that teases the brain.",
+     "definitionFit": "It is a puzzle put as a question, worded to tease the person who must answer it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "teasing"
+    }
+   }
   },
   {
    "number": 16,
@@ -270,7 +882,31 @@
     "text": "Choose a suit that is not right for the occasion, and withdraw",
     "enumeration": "6"
    },
-   "solution": "REVOKE"
+   "solution": "REVOKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Choose a suit that is not right for the occasion",
+      "at": 0,
+      "meaning": "at whist or bridge, to play a card of another suit when able to follow the one led"
+     },
+     {
+      "text": "withdraw",
+      "at": 54,
+      "meaning": "to cancel or take back, as with a licence or an offer"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone turns up in the wrong clothes and leaves in embarrassment.",
+     "walkthrough": "The suit belongs to a pack of cards, not a wardrobe: failing to follow suit when you could is an offence at whist and bridge.",
+     "definitionFit": "It is the card player's offence of wrongly failing to follow suit, and also to cancel a permission."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "suit"
+    }
+   }
   },
   {
    "number": 17,
@@ -293,6 +929,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "MINISTRYOFWORKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Through which a government should get things done?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Through which a government should get things done?",
+       "at": 0,
+       "note": "a government acts through its departments, and one of them had a name that suggests getting jobs done"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The question is what means a government should use to be effective.",
+     "walkthrough": "This was a real British government department, from the 1940s to 1962, which looked after public buildings. The clue plays on its name.",
+     "definitionFit": "This former British department was responsible for government building, so its very title promises labour and results."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "things"
+    }
    }
   },
   {
@@ -306,6 +971,33 @@
    "clue": {
     "text": "… while this one really labours to get things done",
     "enumeration": "6"
+   },
+   "solution": "TOILER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "while this one really labours to get things done",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "while this one really labours to get things done",
+       "at": 2,
+       "note": "a plain description of a person who works very hard, set against the government of the clue before"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Unlike the government, this person truly works hard to get results.",
+     "walkthrough": "The opening dots carry on from the previous clue, about a government getting things done; the contrast is with somebody who does the hard work in person.",
+     "definitionFit": "A person who labours hard is one who toils."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -319,6 +1011,36 @@
    "clue": {
     "text": "Dish that gave cause for some artistic complaint?",
     "enumeration": "6"
+   },
+   "solution": "RAGOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "RA GOUT",
+     "parts": [
+      {
+       "words": "gave cause for some artistic complaint",
+       "at": 10,
+       "note": "an RA is a Royal Academician, a member of London's academy of artists, and a complaint can be an illness such as the one that swells the big toe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plate of food made people of good taste grumble.",
+     "walkthrough": "The complaint is an illness, not a grumble, and rich food was traditionally blamed for it. The artist who suffers is a member of the Royal Academy.",
+     "definitionFit": "It is a rich, seasoned stew of meat and vegetables."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "complaint"
+    }
    }
   },
   {
@@ -332,6 +1054,55 @@
    "clue": {
     "text": "The United Nations is no backslider if working in this",
     "enumeration": "6"
+   },
+   "solution": "UNISON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "if working in this",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The United Nations",
+       "at": 0,
+       "gives": "UN",
+       "note": "UN is the abbreviation for United Nations"
+      },
+      {
+       "words": "is",
+       "at": 19
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backslider",
+         "at": 25,
+         "note": "a backslider slips backwards, so the letters run in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "no",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The world body will not lapse so long as its members work together.",
+     "walkthrough": "A backslider is someone who lapses into bad ways, so the clue seems to praise the world body; the word is really an instruction about direction.",
+     "definitionFit": "People working together in agreement, all acting at once, are said to work in this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "backslider"
+    }
    }
   },
   {
@@ -345,6 +1116,31 @@
    "clue": {
     "text": "Not noticed, though marked by the examiner in any language",
     "enumeration": "6"
+   },
+   "solution": "UNSEEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not noticed",
+      "at": 0,
+      "meaning": "overlooked, or out of sight"
+     },
+     {
+      "text": "marked by the examiner in any language",
+      "at": 20,
+      "meaning": "in British schools, a passage for translation that the pupil has not met before"
+     }
+    ],
+    "explanation": {
+     "surface": "An examiner gives marks for something nobody spotted, whatever the language.",
+     "walkthrough": "To mark can mean to notice, so the clue seems to contradict itself; here the examiner is grading a translation paper.",
+     "definitionFit": "One sense is overlooked; the other is a passage set for translation without preparation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "marked"
+    }
    }
   },
   {
@@ -358,6 +1154,42 @@
    "clue": {
     "text": "Many a shady cover for making a beginning",
     "enumeration": "7"
+   },
+   "solution": "DAWNING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "making a beginning",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Many",
+       "at": 0,
+       "gives": "D",
+       "note": "D is the Roman numeral for 500, a large number"
+      },
+      {
+       "words": "a shady cover",
+       "at": 5,
+       "gives": "AWNING",
+       "note": "an awning is a canvas cover that gives shade over a window or shopfront"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Plenty of dubious disguises are used when starting out.",
+     "walkthrough": "'Shady' suggests something dishonest, but this cover is shady because it keeps the sun off.",
+     "definitionFit": "A day that is just breaking is starting, so the word can mean making a beginning."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "shady"
+    }
    }
   },
   {
@@ -371,6 +1203,60 @@
    "clue": {
     "text": "One way out, being cross in having to draw back",
     "enumeration": "4"
+   },
+   "solution": "EXIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One way out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "note": "in shows that one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 43,
+         "note": "back tells you to read the letters from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "having to draw",
+         "at": 28,
+         "gives": "TIE",
+         "note": "to draw a match is to tie, finishing level"
+        }
+       ]
+      },
+      {
+       "words": "cross",
+       "at": 19,
+       "gives": "X",
+       "note": "X is a letter shaped like a cross"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone angry at being forced to retreat has a single means of escape.",
+     "walkthrough": "'Cross' looks like a bad temper and 'draw back' like a retreat; the cross is a shape and the draw is a level score.",
+     "definitionFit": "It is a door or passage by which you leave a place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cross"
+    }
    }
   },
   {
@@ -382,10 +1268,43 @@
    },
    "length": 4,
    "clue": {
-    "text": "Form of pike designed to pro-teet the head",
+    "text": "Form of pike designed to protect the head",
     "enumeration": "4"
    },
-   "solution": "GOER"
+   "solution": "KEPI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "designed to protect the head",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Form of",
+       "at": 0,
+       "note": "a form of something is a version of it, so the letters take a new shape"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pike",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A type of spear has been made to guard the head.",
+     "walkthrough": "The pike looks like a weapon, but only its letters matter. The headgear is the flat-topped, peaked cap of the French army and police.",
+     "definitionFit": "It is a French military cap, worn on the head."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pike"
+    }
+   }
   },
   {
    "number": 24,
@@ -398,6 +1317,41 @@
    "clue": {
     "text": "Serpentine convolutions of the pass",
     "enumeration": "4"
+   },
+   "solution": "ASPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Serpentine",
+      "at": 0,
+      "note": "an adjective for things that are snakes, used loosely here for the creatures themselves"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "convolutions of the",
+       "at": 11,
+       "note": "convolutions are twists and coils, so the letters are twisted into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pass",
+       "at": 31
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mountain road winds in snaky bends.",
+     "walkthrough": "'Serpentine' seems to describe a twisting mountain road, but it points to real serpents. Strictly it is an adjective while the answer is a plural noun, so the definition is loose.",
+     "definitionFit": "They are small venomous snakes, so they are serpents by nature."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pass"
+    }
    }
   },
   {
@@ -411,6 +1365,35 @@
    "clue": {
     "text": "A filibuster may find it a bit rough on the throat!",
     "enumeration": "10"
+   },
+   "solution": "HOARSENESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A filibuster may find it a bit rough on the throat!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A filibuster may find it a bit rough on the throat!",
+       "at": 0,
+       "note": "a politician who talks for hours to delay a vote will suffer for it in the voice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician who blocks a law by endless talking gets a sore throat.",
+     "walkthrough": "A filibuster is a person who makes very long speeches to obstruct a law, as in the US Senate. 'Rough' describes both the hardship and the sound of the voice.",
+     "definitionFit": "Speaking for hours leaves the voice husky and croaking."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rough"
+    }
    }
   },
   {
@@ -425,7 +1408,35 @@
     "text": "They can help one to finish with a clean sheet",
     "enumeration": "4"
    },
-   "solution": "SUDS"
+   "solution": "SUDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They can help one to finish with a clean sheet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They can help one to finish with a clean sheet",
+       "at": 0,
+       "note": "take the sheet as bed linen on washing day, and ask what in the tub gets it clean"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people help a person to end with an unblemished record.",
+     "walkthrough": "A 'clean sheet' is a spotless record, and in British football a match without conceding a goal; here it is laundry.",
+     "definitionFit": "Soapy bubbles in the wash help to get bed linen clean."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sheet"
+    }
+   }
   },
   {
    "number": 27,
@@ -444,6 +1455,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "STOLENKISS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trophy of a bandit armed with cupid's bow?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Trophy of a bandit armed with cupid's bow?",
+       "at": 0,
+       "note": "a cupid's bow is the curved shape of the upper lip, so this thief's weapon is the mouth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A robber carrying the love god's weapon takes a prize.",
+     "walkthrough": "The bow is no weapon: 'cupid's bow' is the name for the double curve of the upper lip, so the robbery is a romantic one.",
+     "definitionFit": "It is something taken with the lips, without permission, by a romantic thief."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bow"
+    }
    }
   }
  ]

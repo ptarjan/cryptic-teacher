@@ -48,9 +48,24 @@ GROUPS = ("across", "down")
 RUN_TOGETHER = re.compile(r"\brun[- ]together\b|\bruns? together\b", re.I)
 
 
+def stated(puzzle):
+    """The special instructions held for the puzzle, spaces collapsed: the printed `preamble`, else the text of
+    its `preambleReport`, else ""."""
+    return " ".join(str(puzzle.get("preamble") or (puzzle.get("preambleReport") or {}).get("text") or "").split())
+
+
+#: What a run is told a `preambleReport` is, per its `from`.
+REPORT_NOTE = {
+    "blog": "a solver's blog description of the special instructions, in our words, NOT the printed wording: "
+            "never call or quote it as the paper's words",
+    "answers": "the special instructions as worked out from the answers, in our words, NOT the printed wording: "
+               "never present it as printed",
+}
+
+
 def wants_partner(puzzle):
     """Whether the puzzle's preamble says clues are run together and its reading does not yet grant partnerClue."""
-    return bool(RUN_TOGETHER.search(str(puzzle.get("preamble") or ""))) and "preambleGrants" in puzzle \
+    return bool(RUN_TOGETHER.search(stated(puzzle))) and "preambleGrants" in puzzle \
         and not any(PARTNER_CLUE in g["grants"] for g in puzzle["preambleGrants"])
 
 
@@ -61,7 +76,7 @@ DEVILRY = re.compile(r"\bprinter[’']s devilry\b|\bprinter\b[^.]{0,40}\b(?:remo
 def devilry_problems(puzzle):
     """Problems of a fresh reading only (read_preamble.ask), never of a committed one: words saying the printer
     deleted the answer sign `noDefinition` for a clue and not `deletion`."""
-    preamble = " ".join(str(puzzle.get("preamble") or "").split())
+    preamble = stated(puzzle)
     said = [s for s in re.split(r"(?<=\.)\s+", preamble) if DEVILRY.search(s)]
     out = []
     for g in puzzle.get("preambleGrants") or []:
@@ -77,8 +92,8 @@ def devilry_problems(puzzle):
 
 
 def unread(puzzle):
-    """Whether the puzzle prints a preamble nobody has read for grants."""
-    return bool(puzzle.get("preamble")) and "preambleGrants" not in puzzle
+    """Whether the puzzle holds special instructions nobody has read for grants."""
+    return bool(stated(puzzle)) and "preambleGrants" not in puzzle
 
 
 def covers(grant, eid):
@@ -273,7 +288,7 @@ def problems(puzzle):
     grants = puzzle.get("preambleGrants")
     if grants is None:
         return []
-    preamble = " ".join(str(puzzle.get("preamble") or "").split())
+    preamble = stated(puzzle)
     if not preamble and puzzle.get("themeClue"):
         return theme_problems(puzzle)
     if not preamble:

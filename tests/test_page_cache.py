@@ -244,12 +244,15 @@ finally:
     page_lexicon.indicator_lexicon, R._PAGES = real, None
 # /indicators/ lists only words with an example clue to click.
 real_roles = page_lexicon.role_lexicon
-page_lexicon.indicator_lexicon = lambda: {"anagram": {"WILDLY": 3, "NOVEL": 2}}
-page_lexicon.role_lexicon = lambda: {}
+import page_learn  # it reads both by name, and page_lexicon.ranked_indicators() reads page_lexicon's
+for m in (page_lexicon, page_learn):
+    m.indicator_lexicon = lambda: {"anagram": {"WILDLY": 3, "NOVEL": 2}}
+    m.role_lexicon = lambda: {}
 try:
     ipg = B.indicators_page({("anagram", "WILDLY"): ((), "cryptic-30000", "1-across")})
 finally:
-    page_lexicon.indicator_lexicon, page_lexicon.role_lexicon = real, real_roles
+    for m in (page_lexicon, page_learn):
+        m.indicator_lexicon, m.role_lexicon = real, real_roles
 if "wildly" not in ipg or "novel" in ipg:
     sys.exit("test_page_cache: /indicators/ lists a word with no example clue")
 

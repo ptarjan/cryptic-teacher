@@ -71,7 +71,7 @@ from groups import entry_id
 from normalise_linked_enumerations import resolve_groups
 from puzzle_io import read_puzzle_file
 from puzzle_write import write_puzzle_file
-from source_rows import CLUE_NUMBER_WRONG, mended_numbers, printed_count_wrong
+from source_rows import CLUE_NUMBER_WRONG, mended_bars, mended_numbers, printed_count_wrong
 from unit_more import backlog_left
 
 
@@ -99,6 +99,7 @@ CAUSES = {
     "form": "a special whose diagram or clue list is of a form this reader does not build",
     "no-clue-list": "a special whose copy prints no Across and Down clue list",
     "grid-unread": "no lattice of ruled lines read off the page",
+    "bars-differ": "a listed misprinted bar is not what the page prints",
     "numbers-differ": "the grid's numbering differs from the numbers printed in it",
     "clues-differ": "the clue list does not clue the grid's lights",
     "enumeration": "an enumeration does not count its light",
@@ -432,6 +433,63 @@ def read_bars(segs):
     return grid, xs, ys_down
 
 
+#: Pixels a side a diagram set as a picture has at least (2323's is 477 x 481), and how much larger it is read:
+#: listener_grid's rules are measured on scans of twice that.
+PICTURE_GRID = 300
+PICTURE_SCALE = 3
+
+
+def picture_bars(data):
+    """read_bars' answer for a text page whose diagram is its one picture (2323), read by the scans' barred-grid
+    finder; None when the page holds another picture, or no one grid is read. The picture's cell numbers are not
+    text, so the clue list checks the lights (assemble)."""
+    import listener_grid
+    import numpy as np
+    import pypdf
+    from PIL import Image
+    page = pypdf.PdfReader(io.BytesIO(data)).pages[0]
+    try:
+        images = list(page.images)
+    except Exception:       # a picture pypdf has no decoder for is no diagram read
+        return None
+    if len(images) != 1 or min(images[0].image.size) < PICTURE_GRID \
+            or abs(images[0].image.width - images[0].image.height) > 40:
+        return None
+    boxes = picture_boxes(page)
+    if len(boxes) != 1:
+        return None
+    img = images[0].image.convert("RGBA")
+    sheet = Image.new("RGBA", (img.width + 40, img.height + 40), "white")
+    sheet.alpha_composite(img, (20, 20))
+    gray = sheet.convert("L").resize((sheet.width * PICTURE_SCALE, sheet.height * PICTURE_SCALE), Image.LANCZOS)
+    grids = [g["rows"] for g in listener_grid.find_grids(np.asarray(gray, dtype=np.uint8)) if g["rows"]]
+    if len(grids) != 1:
+        return None
+    grid, (x0, y0, x1, y1) = grids[0], boxes[0]
+    cols, rows = len(grid[0]), len(grid)
+    return grid, [x0 + (x1 - x0) * i / cols for i in range(cols + 1)], [y1 - (y1 - y0) * i / rows for i in range(rows + 1)]
+
+
+def picture_boxes(page):
+    """[(x0, y0, x1, y1)] each picture of the page is placed at: the unit square under the matrix set when it is shown."""
+    from pypdf.generic import ContentStream
+    shown = {k for k, v in (page.get("/Resources", {}).get("/XObject") or {}).items()
+             if v.get_object().get("/Subtype") == "/Image"}
+    out, ctm, stack = [], [1, 0, 0, 1, 0, 0], []
+    for operands, op in ContentStream(page.get_contents(), page.pdf).operations:
+        if op == b"q":
+            stack.append(ctm)
+        elif op == b"Q" and stack:
+            ctm = stack.pop()
+        elif op == b"cm":
+            ctm = pdf_matrix.mul([float(v) for v in operands], ctm)
+        elif op == b"Do" and operands[0] in shown:
+            a, b, c, d, e, f = ctm
+            xs, ys = (e, e + a, e + c, e + a + c), (f, f + b, f + d, f + b + d)
+            out.append((min(xs), min(ys), max(xs), max(ys)))
+    return out
+
+
 def own_size(runs, size):
     """A test for a run of the clue list under a heading whose clues are set
     in a size of their own (1763: Across in 9pt, Down in 8pt)."""
@@ -620,7 +678,7 @@ def read_pdf(data):
                  and not re.search(r"(?i)solution|prizewinners", t)), default=(0, 0, ""))[2].strip()
     m = re.search(r"(?i)No\.?\s*(\d{1,2},?\d{3})", title)
     number = int(m.group(1).replace(",", "")) if m else None
-    found = read_bars(segments(ops))
+    found = read_bars(segments(ops)) or picture_bars(data)
     if not found:
         return {"number": number, "preamble": "", "grid": None, "printed": {}, "lines": {}}
     grid, xs, ys = found
@@ -639,7 +697,7 @@ def read_pdf(data):
     # A heading that says "Plain" has no instructions to read: text above
     # its ACROSS is a notice (2498's postponed lunch), not a preamble.
     pre = "" if re.search(r"(?i)\bPlain\b", title) else pdf_preamble(runs, lines, size, xs, ys)
-    return {"number": number, "preamble": pre, "title": title,
+    return {"number": number, "preamble": pre, "note": chambers_note(runs), "title": title,
             "grid": grid, "printed": printed, "lines": sections(lines)}
 
 
@@ -706,6 +764,58 @@ def full_width(lines):
     return [ln for col in cols for ln in col]
 
 
+def lines_above(runs, first, below):
+    """The lines standing straight above `first`, a preamble's first line read ((column, y, text)), at its own left
+    edge and spacing and under the grid's foot `below`, top first: 2272 sets the opening line half a point smaller
+    than the rest, which the clue-sized lines leave out."""
+    _c, y, text = first
+    at = next((r for r in runs if r[0] == 0 and round(r[2]) == y and text.startswith(r[4].strip()[:12])), None)
+    out = []
+    while at:
+        at = next((r for r in runs if r[0] == 0 and abs(r[1] - at[1]) < 2 and 0 < r[2] - at[2] < 1.4 * at[3]
+                   and r[2] < below and 0 < abs(r[3] - at[3]) < 1.1 and re.search(r"[a-z]{2}", r[4])
+                   and not FORM_LABELS.match(r[4].strip())), None)
+        if at:
+            out.insert(0, (first[0], round(at[2]), at[4].strip()))
+    return out
+
+
+def chambers_note(runs):
+    """What the footer "The Chambers Dictionary (2014) is recommended." goes on to say ("It does not give two familiar
+    proper names or the common collocation at 25 Down"), "" for the line alone: instructions the page prints under
+    its clues, not above them."""
+    for start in runs:
+        if start[0] == 0 and re.match(r"(?i)\s*(?:the\s+)?chambers dictionary \(\d{4}\)", start[4]):
+            break
+    else:
+        return ""
+    lines = collections.defaultdict(list)
+    for r in runs:
+        if r[0] == 0 and start[1] - 3 < r[1] < start[1] + 250 and r[2] <= start[2] + 1 and abs(r[3] - start[3]) < 1.1:
+            lines[round(r[2])].append(r)
+    text, y = "", start[2]
+    for at in sorted(lines, reverse=True):
+        line = sorted(lines[at], key=lambda r: r[1])
+        if abs(line[0][1] - start[1]) > 3:
+            continue        # another column's
+        words = " ".join(r[4].strip() for r in line)
+        if y - at > 1.5 * start[3] or CLUE_START.match(words) and ENUM_END.search(words):
+            break
+        text = text[:-1] + words if text.endswith("-") else f"{text} {words}"
+        y = at
+    # Bold numbers are set twice over ("34 34"), and one footer says "is recommended" twice (1857).
+    text = re.sub(r"\b(\d+) \1\b", r"\1", clue_text.mac_ligatures(re.sub(r"\s+", " ", text).strip()))
+    note = CHAMBERS.sub("", text.replace("is recommended is recommended", "is recommended")).strip()
+    return "" if re.search(r"(?i)\bsee preamble\b", note) or len(note.split()) < 4 else note
+
+
+def instructions(copy):
+    """The copy's instructions as a puzzle's preamble holds them: those printed above the clues without the line on
+    which Chambers to use, then what the page's footer adds to that line."""
+    pre, note = CHAMBERS.sub("", copy["preamble"] or "").strip(), copy.get("note") or ""
+    return f"{pre} {note}".strip() if note not in pre else pre
+
+
 def pdf_preamble(runs, lines, size, xs, ys):
     """A special's instructions off its PDF: the clue-sized lines read before
     the ACROSS heading (since ~2016 they run on under the grid and into the
@@ -718,12 +828,15 @@ def pdf_preamble(runs, lines, size, xs, ys):
             break
         if not FORM_LABELS.match(line[2]):
             head.append(line)
+    if head:
+        head = lines_above(runs, head[0], ys[-1]) + head
     head = [t for _c, _y, t in full_width(head)]
     if not head:
+        # The clue list's own heading, under the grid: the solution box's notes print another higher up (1914).
         across = [(x, y) for p, x, y, _s, t in runs
-                  if p == 0 and re.fullmatch(r"(?i)a\s*c\s*r\s*o\s*s\s*s", t.strip())]
+                  if p == 0 and xs[0] - 15 < x < xs[-1] and re.fullmatch(r"(?i)a\s*c\s*r\s*o\s*s\s*s", t.strip())]
         ax, ay = max(across, key=lambda a: a[1], default=(None, None))
-        if ax is not None and xs[0] - 15 < ax < xs[-1]:
+        if ax is not None:
             under = [r for r in runs if r[0] == 0 and ay < r[2] < ys[-1] - 5 and xs[0] - 15 < r[1] < xs[-1]
                      and abs(r[3] - size) >= 0.6 and r[3] > 5 and r[4].strip()]
             if under:
@@ -871,31 +984,56 @@ def clue_list(lines, wanted):
 LEFT_OUT = "The copy prints no clue here"
 
 
+#: How a special's light the paper leaves unclued by design is filed (a CLUE_NUMBER_WRONG row "5 See preamble").
+POINTER = "See preamble"
+
+
 def renumbered(pid, lines, lights):
     """(`lines` with the clues of `pid`'s CLUE_NUMBER_WRONG rows numbered as their lights are, and the clues the copy
-    leaves out put in their place; the lights filed with no words). None, () when a row is not of this copy: its
+    leaves out put in their place; {light: the clue filed} of those with no words of their own: a missing clue,
+    or a special's pointer to its preamble, "See preamble"). None, {} when a row is not of this copy: its
     light is not in the grid, or its line is not printed exactly once."""
     rows = {eid: row for (row_pid, eid), row in CLUE_NUMBER_WRONG.items() if row_pid == pid}
     if not rows:
-        return lines, ()
-    out, wordless = {way: list(ls) for way, ls in lines.items()}, []
+        return lines, {}
+    out, wordless = {way: list(ls) for way, ls in lines.items()}, {}
     for eid, (was, belongs, _why) in rows.items():
         n, way = eid.split("-")
         light = (int(n), way)
         if light not in lights or was is not None and lines.get(way, []).count(was) != 1:
-            return None, ()
+            return None, {}
         if was is not None:
             out[way][lines[way].index(was)] = belongs
-        elif belongs is None:
-            wordless.append(light)
+        elif belongs in (None, f"{n} {POINTER}"):
+            if any((m := opened(t)) and m[0] == int(n) for t in lines.get(way, [])):
+                return None, {}     # the copy prints a clue for it
+            wordless[light] = {"missing": True} if belongs is None else {"text": POINTER}
     for eid, (was, belongs, _why) in rows.items():
         n, way = eid.split("-")
         if was is None:
             after = [i for i, t in enumerate(out[way]) if (m := opened(t)) and m[0] > int(n)
                      and (m[0], way) in lights and (not i or ENUM_END.search(out[way][i - 1]))]
-            line = belongs or f"{n} {LEFT_OUT} ({len(lights[(int(n), way)])})"
+            line = belongs if (int(n), way) not in wordless else f"{n} {LEFT_OUT} ({len(lights[(int(n), way)])})"
             out[way].insert(after[0] if after else len(out[way]), line)
-    return out, tuple(wordless)
+    return out, wordless
+
+
+def renumbered_scan(pid, clues, lights):
+    """A scan's `clues` ({light: text}) with `pid`'s CLUE_NUMBER_WRONG rows put right, as renumbered does a text
+    copy's lines; None when a row is not of this copy, or its clue is already on the light it belongs to. Only a
+    clue printed under another number: a scan files no left-out clue."""
+    out = dict(clues)
+    for (row_pid, eid), (was, belongs, _why) in CLUE_NUMBER_WRONG.items():
+        if row_pid != pid:
+            continue
+        n, way = eid.split("-")
+        light, (old, text) = (int(n), way), opened(was or "") or (0, "")
+        if light not in lights or (old, way) in lights or clues.get((old, way)) != text or not text \
+                or clues.get(light) or belongs != f"{n} {text}":
+            return None
+        del out[(old, way)]
+        out[light] = text
+    return out
 
 
 def clue_sequence(lines, way, wanted):
@@ -1053,6 +1191,21 @@ def can_ocr():
     return bool(ocr_remote.hosts()) or importlib.util.find_spec("rapidocr") is not None
 
 
+#: Clues read again, each off its own crop, and agreed by two readers, for the ones the page vote left blank:
+#: "number clue text letter_count readers", tab-separated, clue as "26a", text "" where still unagreed.
+REREAD = CACHE / "reread.tsv"
+
+
+def reread_clues(number):
+    """{light: "text (count)"} REREAD gives No `number`, past scan_copy's filters: they hold a page read's
+    doubtful words, and these are agreed, misprints ("peform") and all."""
+    if not REREAD.exists():
+        return {}
+    rows = (line.split("\t") for line in REREAD.read_text().splitlines()[1:])
+    return {(int(r[1][:-1]), {"a": "across", "d": "down"}[r[1][-1]]): f"{r[2]} ({r[3]})"
+            for r in rows if r[0] == str(number) and r[2]}
+
+
 def read_scan(path, number, ocr=True):
     """The copy dict assemble() takes, read off a scan by the shared clue vote
     (gale_listener.read_page: every ocr_clues reader, voted) and the barred
@@ -1067,7 +1220,7 @@ def read_scan(path, number, ocr=True):
     if store.exists():
         got = json.loads(downloads.read_text(store))
         if got["sha"] == sha and got["version"] == SCAN_VERSION:
-            return scan_copy(got)
+            return scan_copy(got, reread_clues(number))
     if not ocr:
         return "scan"
     img = page_image(path)
@@ -1093,7 +1246,7 @@ def read_scan(path, number, ocr=True):
            "clues": {k: [t, e] for k, (t, e, _g) in (voted or {}).items()}}
     SCAN_STORE.mkdir(parents=True, exist_ok=True)
     store.write_text(json.dumps(got))
-    return scan_copy(got)
+    return scan_copy(got, reread_clues(number))
 
 
 #: A scan's reader runs two words together where the print spaces them
@@ -1167,8 +1320,13 @@ def light_lengths(rows):
     return {f"{n}-{d}": len(cells) for (n, d), cells in rg.light_cells(rows).items()}
 
 
-def scan_copy(got):
-    """read_scan's stored reading as the copy dict assemble() takes."""
+#: A line of the prizewinners' list ("2 D.J. Bexson, Bridford, Devon"), numbered like a clue: names and places alone,
+#: a comma between, and no count.
+PRIZEWINNER = re.compile(r"(?:Mrs?|Ms|Miss|Dr|Rev)?\.?\s*(?:[A-Z][\w'’-]*\.?\s*)+(?:,\s*(?:[A-Z][\w'’-]*\.?\s*)+)+$")
+
+
+def scan_copy(got, reread=None):
+    """read_scan's stored reading as the copy dict assemble() takes, `reread` (reread_clues) over it."""
     rows = got["rows"]
     printed = {}
     if rows and got["exact"]:
@@ -1187,6 +1345,8 @@ def scan_copy(got):
             # misread one ("1" or "83" for 11 or 8). With no words, or the
             # words another light's clue has, it holds nothing back.
             continue
+        if printed and light not in lengths and not enum and PRIZEWINNER.match(text):
+            continue
         text = FOOTER.sub("", text or "").strip()
         text = re.sub(r"[A-Za-z]+", lambda m: split_run(m.group(0)) or m.group(0), text)
         if enum and (m := GLUED_COUNT.search(text)) and m.group(1) == enum:
@@ -1200,6 +1360,7 @@ def scan_copy(got):
         ok = text and not ocr_clues.suspect(text) and not any(
             run_together(w) for w in re.findall(r"[A-Za-z'\u2019]+", text))
         clues[light] = f"{text} ({enum})" if ok and enum else text if ok else ""
+    clues.update({light: text for light, text in (reread or {}).items() if light in lengths})
     return {"number": None, "preamble": "", "title": "", "grid": rows, "printed": printed,
             "clues": clues}
 
@@ -1338,6 +1499,10 @@ def assemble(number, copy, url, date, post, kind=""):
     grid = copy["grid"]
     if not grid:
         return None, "grid-unread", ""
+    # The paper's own slips in the diagram (source_rows.DIAGRAM_BAR_WRONG); every other bar stands as printed.
+    grid = mended_bars(series_meta.puzzle_id(SERIES, number), grid)
+    if grid is None:
+        return None, "bars-differ", "a DIAGRAM_BAR_WRONG row is not what the page prints"
     lights = rg.light_cells(grid)
     starts = {cells[0]: n for (n, _d), cells in lights.items()}
     read_numbers = split_numbers({k: str(v) for k, v in copy["printed"].items()}, starts)
@@ -1355,12 +1520,17 @@ def assemble(number, copy, url, date, post, kind=""):
         return None, form or "numbers-differ", f"{off} cells"
     if "clues" in copy and not copy["clues"]:
         return None, "scan-no-clues", ""
-    wordless = ()
+    wordless = {}
     if "clues" not in copy:
         lines, wordless = renumbered(series_meta.puzzle_id(SERIES, number), copy["lines"], lights)
         if lines is None:
             return None, "clues-differ", "a CLUE_NUMBER_WRONG row is not what the copy prints"
         copy = {**copy, "lines": lines}
+    else:
+        clues = renumbered_scan(series_meta.puzzle_id(SERIES, number), copy["clues"], lights)
+        if clues is None:
+            return None, "clues-differ", "a CLUE_NUMBER_WRONG row is not what the copy prints"
+        copy = {**copy, "clues": clues}
     clues = copy["clues"] if "clues" in copy else clue_list(copy["lines"], set(lights))
     if blank := sorted(k for k in lights if k in clues and not clues[k]):
         return None, "ocr-blank", f"{len(blank)} clues, e.g. {blank[:3]}"
@@ -1382,7 +1552,7 @@ def assemble(number, copy, url, date, post, kind=""):
     for k in lights:
         if is_special and not re.search(r"[A-Za-z]", re.sub(r"\([^()]*\)\s*$", "", clues[k])):
             count = ENUM_END.search(clues[k])
-            clues = {**clues, k: "See preamble" + (f" ({count.group(1)})" if count else "")}
+            clues = {**clues, k: POINTER + (f" ({count.group(1)})" if count else "")}
     entries = [entry_of(k, clues[k], {}) for k in lights]
     if post:
         answers = post_answers(post, entries, lights)
@@ -1418,12 +1588,11 @@ def assemble(number, copy, url, date, post, kind=""):
         return None, ("answers-disagree" if "disagree" in why else "clues-differ"), why
     for e in puzzle["entries"]:
         if (e["number"], e["direction"]) in wordless:
-            e["clue"] = {"missing": True}
-    pre = CHAMBERS.sub("", copy["preamble"] or "").strip()
-    if pre:
+            e["clue"] = dict(wordless[(e["number"], e["direction"])])
+    if is_special and not CHAMBERS.sub("", copy["preamble"] or "").strip():
+        puzzle["awaitsPreamble"] = True     # a footer's note alone does not explain a special
+    elif pre := instructions(copy):
         puzzle["preamble"] = pre
-    elif is_special:
-        puzzle["awaitsPreamble"] = True
     puzzle["source"] = {"url": url, "gridOrigin": "published"}
     if post:
         puzzle["solutions"]["check"] = (
@@ -1486,8 +1655,8 @@ def preambles(numbers, write=True, fetch_missing=False, log=print):
     read its device; the copy andlit routes to has it. (filed, left): the ids
     given a preamble, and a cause for each number left as it was. Only the
     cached copies are read unless `fetch_missing`; a copy that is a scan, of
-    another number, or of a Plain puzzle gives nothing. A preamble already
-    there is never replaced."""
+    another number, or of a Plain puzzle with no footer note gives nothing. A
+    preamble already there is never replaced, but takes the footer's note it lacks."""
     known, filed, left = urls(), [], {}
     for n in sorted(numbers):
         path = puzzle_path(SERIES, n)
@@ -1495,9 +1664,6 @@ def preambles(numbers, write=True, fetch_missing=False, log=print):
             left[n] = "no puzzle file"
             continue
         puzzle = read_puzzle_file(path)
-        if puzzle.get("preamble"):
-            left[n] = "has a preamble"
-            continue
         if cached(n) is None and fetch_missing:
             download(n, known, log)
         copy_path = cached(n)
@@ -1508,9 +1674,13 @@ def preambles(numbers, write=True, fetch_missing=False, log=print):
         if not isinstance(copy, dict) or copy.get("number") not in (None, n):
             left[n] = "copy unread or of another puzzle"
             continue
-        pre = CHAMBERS.sub("", copy["preamble"] or "").strip()
+        held = puzzle.get("preamble") or ""
+        pre = f"{held} {copy.get('note') or ''}".strip() if held else instructions(copy)
         if not pre:
             left[n] = "copy prints no instructions"
+            continue
+        if held and (not copy.get("note") or copy["note"] in held):
+            left[n] = "has a preamble"
             continue
         if write:
             write_puzzle_file(path, dict(puzzle, preamble=pre))

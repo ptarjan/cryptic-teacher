@@ -15,8 +15,91 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-27",
+  "check": "32 entries, 64 crossings, 0 conflicts",
+  "looked": {
+   "2-down": {
+    "answer": "AUGURY",
+    "sure": 98,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "KANAKA",
+    "sure": 97,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "HAGUE",
+    "sure": 98,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "PRINTERS",
+    "sure": 92,
+    "flag": false
+   },
+   "8-across": {
+    "answer": "AVIARY",
+    "sure": 98,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "TIMING",
+    "sure": 94,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "PARKKEEPER",
+    "sure": 97,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "BEE",
+    "sure": 99,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "RAP",
+    "sure": 93,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "EVERYDAY",
+    "sure": 97,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "HELP",
+    "sure": 97,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "OFFICE",
+    "sure": 92,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "LOCKOFHAIR",
+    "sure": 99,
+    "flag": false
+   },
+   "26-down": {
+    "answer": "KINKY",
+    "sure": 96,
+    "flag": false
+   },
+   "30-across": {
+    "answer": "GRAYSELEGY",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +112,58 @@
    "clue": {
     "text": "Broken shank in a vessel is part of a car",
     "enumeration": "10"
+   },
+   "solution": "CRANKSHAFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part of a car",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in says that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a vessel",
+       "at": 16,
+       "gives": "CRAFT",
+       "note": "craft is a general word for a boat or ship"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Broken",
+         "at": 0,
+         "note": "something broken is no longer in its proper order, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "shank",
+         "at": 7
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A snapped shank lying in some container turns out to be a motor component.",
+     "walkthrough": "The surface makes 'vessel' a bucket or jar in a garage; here it is one that sails.",
+     "definitionFit": "This rotating engine component turns the movement of the pistons into rotary motion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "vessel"
+    }
    }
   },
   {
@@ -42,6 +177,40 @@
    "clue": {
     "text": "Power can point to historical Indian spot",
     "enumeration": "8"
+   },
+   "solution": "CAWNPORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "historical Indian spot",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "point to",
+       "at": 10,
+       "note": "point to says these letters lead to something else, a light signal that they are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Power can",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Those with authority are able to indicate a site from India's past.",
+     "walkthrough": "The anagram signal is faint: 'point to' only says that the letters lead to the place. The city is now spelt Kanpur.",
+     "definitionFit": "This is the colonial spelling of an Indian city known for a siege in the 1857 uprising."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
    }
   },
   {
@@ -55,6 +224,35 @@
    "clue": {
     "text": "Ominous practice of bird-watching",
     "enumeration": "6"
+   },
+   "solution": "AUGURY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ominous practice of bird-watching",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ominous practice of bird-watching",
+       "at": 0,
+       "note": "ominous is meant literally, 'to do with omens': Roman priests watched birds in flight to foretell events"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is something sinister about a birdwatcher's hobby.",
+     "walkthrough": "'Ominous' seems to mean threatening; take it back to its root, 'omen', and the birdwatchers are Roman priests.",
+     "definitionFit": "Roman priests foretold the future by reading signs in the flight of birds."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Ominous"
+    }
    }
   },
   {
@@ -68,6 +266,34 @@
    "clue": {
     "text": "Australia used to import him for native labour",
     "enumeration": "6"
+   },
+   "solution": "KANAKA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Australia used to import him for native labour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Australia used to import him for native labour",
+       "at": 0,
+       "note": "he was a Pacific islander, brought to work on the sugar plantations of Queensland in the 19th century"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Australia once brought in a man from abroad to do the work of local people.",
+     "walkthrough": "This is a plain piece of history: Pacific islanders were shipped to Queensland's sugar fields, often by force or trickery. The word is now often considered offensive.",
+     "definitionFit": "The word, Hawaiian for 'person', was used of Pacific islanders taken to work in Queensland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "native"
+    }
    }
   },
   {
@@ -81,6 +307,34 @@
    "clue": {
     "text": "The focus of international justice",
     "enumeration": "5"
+   },
+   "solution": "HAGUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The focus of international justice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The focus of international justice",
+       "at": 0,
+       "note": "the focus is a place: the Dutch city where the International Court of Justice sits"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lawyers around the world concentrate on one central concern.",
+     "walkthrough": "'Focus' suggests a subject of attention, but it is a city. Its name normally begins with 'The', which the clue supplies.",
+     "definitionFit": "The International Court of Justice sits in this Dutch city."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "focus"
+    }
    }
   },
   {
@@ -92,8 +346,42 @@
    },
    "length": 8,
    "clue": {
-    "text": "In them man is childish, and mast rant to get them",
+    "text": "In them man is childish, and must rant to get them",
     "enumeration": "8"
+   },
+   "solution": "TANTRUMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In them man is childish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to get them",
+       "at": 39,
+       "note": "to get them says the letters must be worked on to produce what is wanted, a light signal for rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "words": "must rant",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grown man in certain moods behaves like a child, and has to shout to get into them.",
+     "walkthrough": "The anagram signal is faint: 'to get them' only says that the letters produce the word.",
+     "definitionFit": "These fits of bad temper are typical of toddlers, so an adult having them is childish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "get"
+    }
    }
   },
   {
@@ -107,6 +395,50 @@
    "clue": {
     "text": "It flies but its greater part is a rodent",
     "enumeration": "8"
+   },
+   "solution": "TITMOUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It flies but its greater part is a rodent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "but its greater part is",
+       "at": 9,
+       "note": "this says that the longer part of the word is what comes next, joined to the shorter part"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It flies",
+       "at": 0,
+       "gives": "TIT",
+       "note": "a tit is a small songbird, so it flies"
+      },
+      {
+       "words": "a rodent",
+       "at": 33,
+       "gives": "MOUSE",
+       "note": "a mouse is a small rodent"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Some strange winged creature is mostly rat or squirrel.",
+     "walkthrough": "The 'greater part' is of the word, not the animal: five of its eight letters.",
+     "definitionFit": "It is a small songbird, and the longer portion of its name is a rodent's."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "part"
+    }
    }
   },
   {
@@ -120,6 +452,34 @@
    "clue": {
     "text": "It is through them that the public becomes familiar with authors",
     "enumeration": "8"
+   },
+   "solution": "PRINTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is through them that the public becomes familiar with authors",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is through them that the public becomes familiar with authors",
+       "at": 0,
+       "note": "it sounds like introductions at a party, but the public meets authors on the page, thanks to the people who produce the books"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain people introduce members of the public to writers socially.",
+     "walkthrough": "'Familiar with authors' suggests knowing them in person; it means knowing their books.",
+     "definitionFit": "They turn an author's manuscript into copies that the public can read."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "familiar"
+    }
    }
   },
   {
@@ -133,6 +493,35 @@
    "clue": {
     "text": "A region of limited flying",
     "enumeration": "6"
+   },
+   "solution": "AVIARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A region of limited flying",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A region of limited flying",
+       "at": 0,
+       "note": "it sounds like restricted airspace, but the flyers are feathered and the limits are wire netting"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Aircraft are only allowed restricted movements in this zone.",
+     "walkthrough": "'Limited flying' suggests air-traffic rules; the limit is really the walls of a large cage.",
+     "definitionFit": "Birds kept in a large enclosure have room to fly, but only as far as the netting."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flying"
+    }
    }
   },
   {
@@ -156,6 +545,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "WIGANDGOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trappings of justice",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "broke up",
+       "at": 26,
+       "note": "something that broke up fell to bits, so the letters come apart and are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "window gang",
+       "at": 37
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The paraphernalia of the law dispersed a gang hanging about a window.",
+     "walkthrough": "In Britain, judges and barristers traditionally wear a horsehair headpiece and a black robe in court.",
+     "definitionFit": "This is the traditional court dress of British judges and barristers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Trappings"
+    }
    }
   },
   {
@@ -169,6 +592,35 @@
    "clue": {
     "text": "Watch out for this at sports!",
     "enumeration": "6"
+   },
+   "solution": "TIMING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Watch out for this at sports!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Watch out for this at sports!",
+       "at": 0,
+       "note": "it reads as a warning, but the watch is a stopwatch, taken out at an athletics meeting"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Spectators at an athletics meeting are warned to beware of something.",
+     "walkthrough": "'Watch out' looks like a verb meaning beware; make 'watch' a noun and the official has a stopwatch out.",
+     "definitionFit": "Officials at a race have a stopwatch out to measure how long the runners take."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Watch"
+    }
    }
   },
   {
@@ -188,6 +640,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PARKKEEPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As a result of his work we should have a tidy idea of open spaces",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "As a result of his work we should have a tidy idea of open spaces",
+       "at": 0,
+       "note": "a tidy idea sounds like a fair notion, but tidy is literal: he clears the litter from public gardens"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Thanks to some scholar's labours, we know a fair amount about open country.",
+     "walkthrough": "'A tidy idea' suggests good knowledge, as from a geographer; the man really makes the spaces tidy.",
+     "definitionFit": "He looks after a public green space and keeps it neat for visitors."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tidy"
+    }
    }
   },
   {
@@ -201,6 +682,12 @@
    "clue": {
     "text": "Still awaiting employment, having us at heart",
     "enumeration": "6"
+   },
+   "solution": "UNUSED",
+   "annotationWithheld": {
+    "why": "'Still awaiting employment, having us at heart': the wordplay gives only the middle letters US; no clue word supplies the outer letters UN and ED",
+    "clue": "Still awaiting employment, having us at heart",
+    "answer": "UNUSED"
    }
   },
   {
@@ -214,6 +701,46 @@
    "clue": {
     "text": "Brewery product that, given aid, figures in a pub",
     "enumeration": "4"
+   },
+   "solution": "BARM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brewery product",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "that, given",
+       "at": 16,
+       "note": "the clue says what results once something more is given, so take that extra piece away again"
+      }
+     ],
+     "parts": [
+      {
+       "words": "figures in a pub",
+       "at": 33,
+       "gives": "BARMAID",
+       "note": "someone who figures in a pub, serving the drinks, is a barmaid"
+      },
+      {
+       "words": "aid",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A beer, with some assistance, turns up at the local.",
+     "walkthrough": "The clue describes the longer word you get by adding 'aid', so work back from the person serving drinks.",
+     "definitionFit": "This is the yeasty froth that forms on fermenting malt liquor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "figures"
+    }
    }
   },
   {
@@ -227,6 +754,35 @@
    "clue": {
     "text": "Something undesirable in a bonnet",
     "enumeration": "3"
+   },
+   "solution": "BEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something undesirable in a bonnet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Something undesirable in a bonnet",
+       "at": 0,
+       "note": "the saying about having an insect in one's bonnet means being obsessed with an idea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hat, or the front of a car, has something nasty in it.",
+     "walkthrough": "In Britain a bonnet is also a car's hood, but this one is the hat of the proverbial saying.",
+     "definitionFit": "To have this buzzing insect in your bonnet is to be obsessed with something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bonnet"
+    }
    }
   },
   {
@@ -240,6 +796,35 @@
    "clue": {
     "text": "One of the lesser strikes",
     "enumeration": "3"
+   },
+   "solution": "RAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of the lesser strikes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of the lesser strikes",
+       "at": 0,
+       "note": "it sounds like a small industrial dispute, but the strike is a light, sharp blow, as on a door"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A minor walkout by workers was one of several.",
+     "walkthrough": "'Strikes' suggests trade unions stopping work; here a strike is simply a hit.",
+     "definitionFit": "This is a quick, light knock, milder than a punch or a thump."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "strikes"
+    }
    }
   },
   {
@@ -253,6 +838,47 @@
    "clue": {
     "text": "Geometrical feature having human feature in besides",
     "enumeration": "7"
+   },
+   "solution": "ELLIPSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Geometrical feature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 41,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "besides",
+       "at": 44,
+       "gives": "ELSE",
+       "note": "else means besides, as in 'what else?'"
+      },
+      {
+       "words": "human feature",
+       "at": 27,
+       "gives": "LIP",
+       "note": "a lip is a feature of the human face"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shape in geometry has something human about it as well.",
+     "definitionFit": "This is a closed oval curve, one of the conic sections studied in geometry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "besides"
+    }
    }
   },
   {
@@ -272,6 +898,49 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LEANOVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Incline",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to suggest",
+       "at": 8,
+       "note": "to suggest says the pieces that follow, put together, bring the wanted word to mind"
+      }
+     ],
+     "parts": [
+      {
+       "words": "what a batsman might consider",
+       "at": 19,
+       "gives": "LEAN",
+       "note": "a batsman wants runs, so a spell that yields none would seem lean, meaning meagre"
+      },
+      {
+       "words": "a maiden",
+       "at": 49,
+       "gives": "OVER",
+       "note": "in cricket a maiden is an over, a set of six balls, from which no runs are scored"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You are inclined to hint at a batsman's opinion of a young woman.",
+     "walkthrough": "'Maiden' looks like a girl, but it is a cricket term for six balls bowled without a run being scored.",
+     "definitionFit": "To incline is to tilt or bend from the upright."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "maiden"
+    }
    }
   },
   {
@@ -285,6 +954,36 @@
    "clue": {
     "text": "Soldiers in reserve may suffer it through not being it",
     "enumeration": "8"
+   },
+   "solution": "INACTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Soldiers in reserve may suffer it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IN ACTION",
+     "parts": [
+      {
+       "words": "through not being it",
+       "at": 34,
+       "note": "the second 'it' is the same letters cut in two: what troops are when fighting, and reserves are not"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Troops held back may be afflicted by something precisely because they lack it.",
+     "walkthrough": "The two uses of 'it' look the same but differ by a space: one names the idleness, the other the fighting that reserves miss.",
+     "definitionFit": "Troops held back from the fighting have nothing to do, so idleness is their complaint."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "it"
+    }
    }
   },
   {
@@ -298,6 +997,48 @@
    "clue": {
     "text": "Bob appears to be vocal about elevation",
     "enumeration": "8"
+   },
+   "solution": "SHILLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bob",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 24,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "appears to be vocal",
+       "at": 4,
+       "gives": "SING",
+       "note": "to sing is to be vocal"
+      },
+      {
+       "words": "elevation",
+       "at": 30,
+       "gives": "HILL",
+       "note": "a hill is a piece of raised ground"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man named Bob seems to have plenty to say about height.",
+     "walkthrough": "Bob is not a man here: it was British slang for a coin worth twelve old pence, a twentieth of a pound.",
+     "definitionFit": "Bob was the everyday British slang for this pre-decimal coin, worth twelve pence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bob"
+    }
    }
   },
   {
@@ -311,6 +1052,41 @@
    "clue": {
     "text": "Slander with serpentine tongue?",
     "enumeration": "7"
+   },
+   "solution": "ASPERSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Slander",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "serpentine",
+       "at": 13,
+       "gives": "ASP",
+       "note": "an asp is a venomous snake, here called up by the adjective for snakes"
+      },
+      {
+       "words": "tongue",
+       "at": 24,
+       "gives": "ERSE",
+       "note": "Erse is a Gaelic language, and a tongue is a language"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone speaks ill of others with a snake-like, venomous tongue.",
+     "walkthrough": "'Serpentine tongue' looks like one image of a forked, spiteful tongue; split it into a snake and a language.",
+     "definitionFit": "Both verbs mean to attack someone's reputation with damaging remarks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tongue"
+    }
    }
   },
   {
@@ -330,6 +1106,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "EVERYDAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When most watches get the wind up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "When most watches get the wind up",
+       "at": 0,
+       "note": "to get the wind up is slang for to become frightened, but clockwork watches need winding, usually at bedtime"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Most sentries become frightened at a certain time.",
+     "walkthrough": "To 'get the wind up' is British slang for taking fright; say 'wind' to rhyme with 'kind' and it is a turn of the watch's crown.",
+     "definitionFit": "A mechanical watch usually ran for little more than twenty-four hours, so its owner wound it daily."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wind"
+    }
    }
   },
   {
@@ -343,6 +1148,34 @@
    "clue": {
     "text": "Given this one can get a job done more quickly",
     "enumeration": "4"
+   },
+   "solution": "HELP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Given this one can get a job done more quickly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Given this one can get a job done more quickly",
+       "at": 0,
+       "note": "'given this' means when somebody else provides it: a second pair of hands speeds up the work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "With a certain thing supplied, a person finishes work sooner.",
+     "walkthrough": "There is no hidden machinery here: ask what others can give you that shortens a task.",
+     "definitionFit": "Assistance from other people lets a worker finish sooner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Given"
+    }
    }
   },
   {
@@ -356,6 +1189,52 @@
    "clue": {
     "text": "Country initially distant I use for sporting effort",
     "enumeration": "6"
+   },
+   "solution": "SAFARI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sporting effort",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "use for",
+       "at": 28,
+       "note": "use tells the solver to put the pieces together to make what comes next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Country initially",
+       "at": 0,
+       "gives": "SA",
+       "note": "SA is South Africa written by its initials"
+      },
+      {
+       "words": "distant",
+       "at": 18,
+       "gives": "FAR",
+       "note": "far means distant"
+      },
+      {
+       "words": "I",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "I make use of a country that was at first remote for some sporting endeavour.",
+     "walkthrough": "The surface runs 'initially distant' together; 'initially' belongs with 'Country', which is named by its initials.",
+     "definitionFit": "A hunting expedition in Africa was regarded as sport when this clue was written."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "initially"
+    }
    }
   },
   {
@@ -369,6 +1248,34 @@
    "clue": {
     "text": "After the holidays one must go to it, and get down to it",
     "enumeration": "6"
+   },
+   "solution": "OFFICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "After the holidays one must go to it, and get down to it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "After the holidays one must go to it, and get down to it",
+       "at": 0,
+       "note": "one goes back to a place of work, and then gets down to the work itself"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Once the break is over, a person has to set to with energy.",
+     "walkthrough": "'Go to it' sounds like a rousing call to start; it is meant literally, as a journey to one's desk.",
+     "definitionFit": "A clerical worker returns to this place, and to its duties, when a holiday ends."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "go"
+    }
    }
   },
   {
@@ -382,6 +1289,49 @@
    "clue": {
     "text": "As easily persuaded as an airman in a line on parade",
     "enumeration": "6"
+   },
+   "solution": "FACILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As easily persuaded as",
+      "at": 0,
+      "note": "the 'As ... as' only sets up the comparison; the sense wanted is easily persuaded"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 33,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a line on parade",
+       "at": 36,
+       "gives": "FILE",
+       "note": "a file is a line of soldiers, one behind another"
+      },
+      {
+       "words": "an airman",
+       "at": 23,
+       "gives": "AC",
+       "note": "AC is the abbreviation for aircraftman, the lowest rank in Britain's Royal Air Force"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is as ready to obey as a serviceman being drilled.",
+     "walkthrough": "'As ... as' makes the whole clue one comparison; the meaning wanted is only 'easily persuaded'.",
+     "definitionFit": "An older sense of the word is pliant or yielding, used of someone easily led."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "line"
+    }
    }
   },
   {
@@ -405,6 +1355,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LOCKOFHAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Keepsake for some lover cut off from his beloved",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Keepsake for some lover cut off from his beloved",
+       "at": 0,
+       "note": "it seems the lover is cut off, but it is the keepsake that has been cut off, with scissors"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lover kept apart from their sweetheart has a memento.",
+     "walkthrough": "'Cut off' looks like separation between two people; attach it to 'Keepsake' and it is a snip with the scissors.",
+     "definitionFit": "Sweethearts traditionally kept a few strands snipped from the loved one's head."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cut"
+    }
    }
   },
   {
@@ -418,6 +1397,33 @@
    "clue": {
     "text": "Describes that negroid hair",
     "enumeration": "5"
+   },
+   "solution": "KINKY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Describes that negroid hair",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Describes that negroid hair",
+       "at": 0,
+       "note": "the adjective wanted is one for hair that is tightly curled"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is giving a description of a person's hair.",
+     "walkthrough": "This is a plain description with no wordplay. The clue's racial term is from 1952 and is now considered offensive.",
+     "definitionFit": "The adjective means full of tight curls or twists."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -431,6 +1437,53 @@
    "clue": {
     "text": "Fragment in friend designed to entrance",
     "enumeration": "6"
+   },
+   "solution": "PORTAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "entrance",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "in puts one piece inside another"
+      },
+      {
+       "text": "designed to",
+       "at": 19,
+       "note": "designed to says the pieces are arranged so as to produce what follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "friend",
+       "at": 12,
+       "gives": "PAL",
+       "note": "a pal is a friend"
+      },
+      {
+       "words": "Fragment",
+       "at": 0,
+       "gives": "ORT",
+       "note": "an ort is an old word for a scrap or leftover of food"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A little part of a friend's character is meant to enchant.",
+     "walkthrough": "After 'designed to', 'entrance' reads as a verb meaning enchant; stress its first syllable and it is a way in.",
+     "definitionFit": "Both are words for a doorway or gate, especially a grand one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "entrance"
+    }
    }
   },
   {
@@ -442,8 +1495,41 @@
    },
    "length": 10,
    "clue": {
-    "text": "It is proved to be the same if deed it is put right",
+    "text": "It is proved to be the same if indeed it is put right",
     "enumeration": "10"
+   },
+   "solution": "IDENTIFIED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is proved to be the same",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is put right",
+       "at": 41,
+       "note": "something put right is rearranged into its proper order, so letters are to be reordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "if indeed it",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thing is shown to be unchanged, provided it really has been corrected.",
+     "definitionFit": "Establishing that a thing is the very one in question is recognising it for certain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
    }
   },
   {
@@ -457,6 +1543,47 @@
    "clue": {
     "text": "A great name sufficient in the navy",
     "enumeration": "6"
+   },
+   "solution": "RENOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A great name",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 24,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the navy",
+       "at": 27,
+       "gives": "RN",
+       "note": "RN is the abbreviation for Britain's Royal Navy"
+      },
+      {
+       "words": "sufficient",
+       "at": 13,
+       "gives": "ENOW",
+       "note": "enow is an old form of the word enough"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A famous surname is all you need to get on in the naval service.",
+     "definitionFit": "To have a great name is to enjoy fame and high reputation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "name"
+    }
    }
   },
   {
@@ -476,6 +1603,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GRAYSELEGY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A famous poem that contains many familiar quotations",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A famous poem that contains many familiar quotations",
+       "at": 0,
+       "note": "the poem did not borrow the quotations: its own lines, such as 'far from the madding crowd', became them"
+      }
+     ]
+    },
+    "spelling": "GRAY'S ELEGY",
+    "explanation": {
+     "surface": "A celebrated piece of verse seems to be full of borrowed lines.",
+     "walkthrough": "The poem is the 1751 meditation set in a country churchyard, source of 'the paths of glory lead but to the grave'.",
+     "definitionFit": "Thomas wrote this churchyard meditation, whose lines are among the most quoted in English."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "contains"
+    }
    }
   }
  ]

@@ -15,7 +15,7 @@ What reads them, and how far back:
   a resumed run (tools/claude_session.sh)                        1 day
   burn_review.py, burn_waste.py                                  1 day
   annotate_audit.py (48h against the 48h before), its ledger     4 days
-  prereset_plan.py's bridge mean, household's usage meter        7 days
+  burn_pace.py's bridge mean, household's usage meter        7 days
   puzzle_worker.sh's salvage records (a session id to look up)  14 days
   household's log-audit/tokenspend.py (this week against last)  14 days
   turn_cost.py                   35 days, from its own cache of each session
@@ -26,7 +26,7 @@ STRIP_IDLE_HOURS has each image's base64 replaced, in all three copies the CLI
 writes (the tool result, toolUseResult and the logged API request). Only those
 strings change: every other byte of the line, and the file's mtime, stay. The
 file is replaced atomically; household's usage meter counts a shrunk transcript
-once (ef777c0cd) and prereset_plan.py's reader tells a replaced one by its inode.
+once (ef777c0cd) and burn_pace.py's reader tells a replaced one by its inode.
 
 With the machine's small footprint on (tools/footprint.py), --finished cuts
 the images of a session as soon as it can no longer be resumed, instead of

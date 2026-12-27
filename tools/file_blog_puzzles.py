@@ -246,6 +246,18 @@ def sequence_window(rows):
     return fits
 
 
+def christmas(series, row):
+    """The 25 December a special's post is of, or None for a row that is no
+    special: its number is outside the sequence, and the paper prints it on
+    Christmas Day while the blog may post it in December or January."""
+    if not series_meta.is_special(series, row["number"]):
+        return None
+    posted = datetime.date.fromisoformat(row["date"])
+    if posted.month not in (12, 1):
+        return None
+    return datetime.date(posted.year - (posted.month == 1), 12, 25)
+
+
 def slips(number):
     """Every number one typing slip from this one: a digit changed, two
     adjacent digits swapped, or a digit left out ("Mephisto 309" for 3029)."""
@@ -848,8 +860,11 @@ def run(source, grids, parsed, write=True, newest=None):
     claims = collections.defaultdict(list)
     strays = []
     for (_, series, dated, _), group in sources.items():
-        fits = sequence_window(group)
+        fits = sequence_window([r for r in group if not christmas(series, r)])
         for row in group:
+            if christmas(series, row):
+                claims[(series, row["number"])].append((row, dated))
+                continue
             if fits(row["date"], row["number"]):
                 claims[(series, row["number"])].append((row, dated))
             else:
@@ -870,7 +885,11 @@ def run(source, grids, parsed, write=True, newest=None):
     renumbered = {row["post_id"]: row["number"]
                   for claim in claims.values() for row, _ in claim if row.get("titled")}
     dates, notes = source.print_dates(recs.values(), renumbered)
-    dates = every_day(claims, recs, dates)
+    specials = {(series, number): christmas(series, claim[0][0])
+                for (series, number), claim in claims.items()
+                if christmas(series, claim[0][0])}
+    dates = every_day({k: v for k, v in claims.items() if k not in specials}, recs, dates)
+    dates.update(specials)
     typed = typed_counts(recs.values())
     filed, kept, drifted = collections.Counter(), 0, []
     redated, renamed, retold = collections.Counter(), collections.Counter(), collections.Counter()

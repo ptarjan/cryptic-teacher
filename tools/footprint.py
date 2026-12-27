@@ -40,7 +40,7 @@ What it changes:
     tools/gale_inbox.sh), run one at a time, and start only with SIDE_FREE of
     memory available (`turn`); what does not get its turn is skipped quietly.
   * the burn: at most small_footprint_burn_width runs, its two side lanes one
-    run each. A run is 230 MB (prereset_plan.RUN_RSS_KB, 387 MB at its peak),
+    run each. A run is 230 MB (burn_pace.RUN_RSS_KB, 387 MB at its peak),
     so 4 + 2 is about 2.3 GB at peak, beside the re-plan (0.7-1.7 GB) and one
     daily unit (~0.6 GB); the planner's memory cap still lowers it further.
   * the floor: under it no job tree is made (tools/nightly_worktree.sh,

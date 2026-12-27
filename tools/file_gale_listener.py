@@ -1933,6 +1933,10 @@ def run(store=gl.STORE, inbox=gl.SAVED, puzzles=None, write=True, out=sys.stdout
             blank = unproven(puzzle, verdict.get("mended"))
             if blank:
                 verdict["lacks"] = f"clues unread: {len(blank)} lights the grid numbers have no clue read: " + ", ".join(blank)
+                # Those are the unproven ones alone; the number lacks every other blank too (92 numbers said 1, 83 lacked more).
+                if more := sum(1 for e in puzzle["entries"] if f"{e['number']}-{e['direction']}" not in blank
+                               and not (e["clue"].get("text") or "").strip() and e["clue"] != {"missing": True}):
+                    verdict["lacks"] += f"; {more} more clues blank"
         if printed and write:
             Path(reports_to).mkdir(parents=True, exist_ok=True)
             (Path(reports_to) / f"{printed['id']}.json").write_text(json.dumps(printed, indent=1) + "\n")

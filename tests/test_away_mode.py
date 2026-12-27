@@ -159,6 +159,8 @@ check("cpu mean: readings older than the span leave", 50, mg.window_mean(w, 240.
 check("cpu mean: an unread probe is unknown, not the mean", None, mg.window_mean(w, 1e6, None))
 cpu_reads = []
 mg._win_cpu = lambda url: cpu_reads.pop(0) if cpu_reads else None
+idle_share = [0]
+real_share, mg.idle_class_share = mg.idle_class_share, lambda: idle_share[0]
 reads[:] = []
 
 
@@ -193,5 +195,50 @@ reads[:] = [3000]
 c._run()
 check("cpu: readings from before the ceiling moved do not average in, and one 98% after it holds", 13, int(open(ceiling_path).read().split()[0]))
 check("cpu: a sustained 95% cuts on the second probe", 9, cpu_probes([95, 95, 95], ceiling=11))
+
+
+# --- CPU used by idle-class processes does not count against a step up; memory and the step down are unchanged
+def up(cpu, idle_cpu, free_mb=9000, **k):
+    return mg.ceiling_step(8, free_mb, cpu, 6, 24, 98, 92, idle_cpu=idle_cpu, **k)
+
+
+check("idle class: 96% of which 16% is idle-class steps up; with none it holds", (10, 8), (up(96, 16), up(96, 0)))
+check("idle class: the rest still over the line holds", 8, up(96, 3))
+check("idle class: unknown CPU still counts as busy", 8, up(None, 50))
+check("idle class: short memory, faults or swap hold or cut all the same", (6, 8, 8),
+      (up(96, 16, free_mb=1500), up(96, 16, faults=mg.FAULTS_HOLD + 1), up(96, 16, swap_mb=mg.SWAP_HOLD_MB + 1)))
+check("idle class: the step down judges the whole figure", 6, up(99, 50))
+check("idle share: ticks of the processes in both readings, over the processors and the time", 25.0,
+      mg.idle_class_percent({(1, 5): 100, (2, 6): 40, (3, 7): 9}, {(1, 5): 600, (2, 6): 540, (4, 8): 999}, 10, 4, 100))
+with tempfile.TemporaryDirectory() as proc:
+    for pid, policy in ((11, 5), (12, 0)):
+        os.makedirs(f"{proc}/{pid}")
+        stat = ["0"] * 50
+        stat[11], stat[12], stat[19], stat[38] = "70", "30", "1234", str(policy)
+        with open(f"{proc}/{pid}/stat", "w") as f:
+            f.write(f"{pid} (a b) c) " + " ".join(stat) + "\n")
+    check("idle ticks: only the SCHED_IDLE process, user + system", {(11, 1234): 100}, mg.idle_class_ticks(proc))
+
+
+def controller_up(cpu, share):
+    """The ceiling after one probe from 8 with Windows roomy, `cpu` busy and `share` of it idle-class."""
+    with open(ceiling_path, "w") as f:
+        f.write("8\n")
+    c = mg.CeilingController("micro@h", "http://m", "")
+    c.running = 8
+    idle_share[0] = share
+    cpu_reads.append(cpu)
+    reads[:] = [9000]
+    c._run()
+    return int(open(ceiling_path).read().split()[0]), c.lines
+
+
+os.environ.update(CT_CEILING_LO="6", CT_CEILING_CPU_HI="98", CT_CEILING_CPU_LO="92")
+got, lines = controller_up(96, 16.4)
+check("ctl: idle-class work lets the step up through, and the line says how much", (10, True),
+      (got, any("cpu 96% (16% idle class)" in l for l in lines)))
+check("ctl: the same reading with no idle-class work holds", 8, controller_up(96, 0)[0])
+if hasattr(os, "SCHED_IDLE"):
+    check("idle share: a short live reading is a percentage", True, 0 <= real_share(0.05) <= 100)
 
 sys.exit(1 if fails else 0)

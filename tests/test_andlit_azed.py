@@ -82,6 +82,31 @@ print("misprint-row-off", [numbered(rows, page) for rows, page in (
     ({"r2c3": (4, None, ""), "r1c3": (None, 3, "")}, extra),   # one of its rows is wrong of the page
 )])
 
+# A bar the diagram misprints passes only by its own row: the cell, its bars as printed and as they belong.
+barred9 = ["r..", "...", "..."]
+def rebarred(rows, grid, number=1800):
+    source_rows.DIAGRAM_NUMBER_WRONG = {}
+    source_rows.DIAGRAM_BAR_WRONG = {("azed-1800", k): v for k, v in rows.items()}
+    lights = rg.light_cells(barred9)
+    copy = {"number": None, "preamble": "", "title": "", "grid": grid,
+            "clues": {k: f"Some clue ({len(c)})" for k, c in lights.items()},
+            "printed": {c[0]: str(n) for (n, _d), c in lights.items()}}
+    return A.assemble(number, copy, "u", None, None, "Plain")[1]
+bar = {"r1c1": (".", "r", "")}
+below, moved = ["+..", "...", "..."], ["...", "r..", "..."]
+print("bar-listed", [rebarred(bar, grid9), rebarred({"r1c1": ("+", "r", "")}, below),
+                     rebarred({**bar, "r2c1": ("r", ".", "")}, moved)], rebarred({}, barred9))
+print("bar-unlisted", [rebarred({}, g) for g in (grid9, below, moved)], rebarred(bar, grid9, number=1801))
+print("bar-row-off", [rebarred(rows, page) for rows, page in (
+    (bar, barred9),                                 # the page prints the bar: the row is stale
+    ({"r1c1": ("b", "r", "")}, grid9),              # the page prints no bar below either
+    ({"r1c1": (".", ".", "")}, grid9),              # a row that changes nothing
+    ({"r1c1": (".", "x", "")}, grid9),              # no such bar
+    ({"r9c1": (".", "r", "")}, grid9),              # no such cell
+    ({**bar, "r2c2": ("r", ".", "")}, grid9),       # one of its rows is wrong of the page
+)])
+source_rows.DIAGRAM_BAR_WRONG = {}
+
 # A clue the copy numbers wrong, or leaves out, is put right only by a row that is of its page.
 def relisted(rows, across, number=1800):
     A.CLUE_NUMBER_WRONG = {("azed-1800", k): v for k, v in rows.items()}
@@ -95,6 +120,54 @@ fix = {"5-across": ("4 Cc (3)", "5 Cc (3)", ""), "4-across": (None, None, "")}
 print("relist", relisted(fix, short), relisted({**fix, "4-across": (None, "4 Bb (3)", "")}, short))
 print("relist-refused", relisted({}, short), relisted(fix, short, number=1801),
       relisted({**fix, "5-across": ("4 Cx (3)", "5 Cx (3)", "")}, short), relisted({**fix, "6-across": (None, None, "")}, short))
+
+# A scan's clue under a wrong number moves by its row, and only then; a prizewinner's line is no clue.
+def moved(rows, clues, number=1800):
+    A.CLUE_NUMBER_WRONG = {("azed-1800", k): v for k, v in rows.items()}
+    got = A.renumbered_scan(f"azed-{number}", clues, {(1, "across"): 0, (4, "across"): 0})
+    return got and sorted(got.items())
+row = {"4-across": ("5 Cc (3)", "4 Cc (3)", "")}
+scanned = {(1, "across"): "Aa (3)", (5, "across"): "Cc (3)"}
+good = [((1, "across"), "Aa (3)"), ((4, "across"), "Cc (3)")]
+assert moved(row, scanned) == good
+assert moved(row, scanned, number=1801) == sorted(scanned.items())
+assert moved(row, dict(good)) is None                                       # stale: the page prints it right
+assert moved(row, {**scanned, (5, "across"): "Cx (3)"}) is None             # another clue
+assert moved(row, {**scanned, (4, "across"): "Dd (3)"}) is None             # the light has a clue
+assert moved({"4-across": ("5 Cc (3)", "4 Cd (3)", "")}, scanned) is None    # a row that rewords
+A.CLUE_NUMBER_WRONG = {}
+assert all(A.PRIZEWINNER.match(t) for t in ("D J. Bexson, Bridford, Devon", "Mr T. Hallam, Nottingham"))
+assert not any(A.PRIZEWINNER.match(t) for t in ("Blocks draughts", "Teacher, holding hour's gathering", "Rufus the commissar?"))
+
+# Instructions under the grid: the clue list's own ACROSS heads them, not the solution notes' (1914), and an
+# opening line set smaller than the rest is theirs (2272).
+xs6, ys6 = [40, 60, 80, 100, 120, 140, 160], [300, 280, 260, 240, 220, 200, 180]
+notes = [(0, 400, 500, 7.0, "ACROSS")]
+text7 = [(0, 40, 170, 7.0, "From each answer one letter"), (0, 40, 162, 7.0, "is dropped before entry.")]
+assert A.pdf_preamble([*notes, *text7, (0, 40, 150, 8.0, "ACROSS")], [], 9.0, xs6, ys6) \
+    == "From each answer one letter is dropped before entry."
+small = [(0, 40, 176, 6.0, "In the diagram eight"), (0, 40, 169.5, 6.5, "words may be seen."), (0, 40, 150, 8.0, "ACROSS")]
+assert A.pdf_preamble(small, [(0, 170, "words may be seen."), (0, 150, "ACROSS")], 7.0, xs6, ys6) \
+    == "In the diagram eight words may be seen."
+
+# What the footer adds to its Chambers line is an instruction; the line alone, or a clue set below it, is none.
+def footer(*lines):
+    return A.chambers_note([(0, x, y, 7.0, t) for x, y, t in lines])
+line = "The Chambers Dictionary (2014) is recommended."
+assert footer((284, 56, line)) == "" == footer((284, 56, line), (284, 48, "29 Sign of sulkiness? (4)"))
+assert footer((284, 56, line + " It does not give one"), (36, 52, "9 Another column (4)"), (284, 48, "name at 25 Down.")) \
+    == "It does not give one name at 25 Down."
+assert footer((284, 56, "The Chambers Dictionary (2008) is recommended (see preamble).")) == ""
+plain = {"preamble": "", "title": "No 1 Plain", "note": "It does not give 6."}
+assert A.instructions(plain) == "It does not give 6." and not A.special("Plain", plain)
+
+# A light a special leaves unclued by design files as a pointer to the preamble, with no count; not where a clue is printed.
+A.CLUE_NUMBER_WRONG = {("azed-1800", "4-across"): (None, "4 See preamble", ""), ("azed-1800", "1-across"): (None, "1 See preamble", "")}
+got = A.renumbered("azed-1800", {"across": ["5 Cc (3)"], "down": []}, rg.light_cells(grid9))
+assert got[1] == {(4, "across"): {"text": "See preamble"}, (1, "across"): {"text": "See preamble"}}, got
+assert [A.opened(t)[0] for t in got[0]["across"]] == [1, 4, 5], got
+assert A.renumbered("azed-1800", {"across": ["1 Aa (3)", "5 Cc (3)"], "down": []}, rg.light_cells(grid9)) == (None, {})
+A.CLUE_NUMBER_WRONG = {}
 
 # The HTML print page: a 2px right or bottom border is a bar; the frame is not.
 cell = '<td valign="top" id=square{}><font>{}</font></td>'
@@ -304,6 +377,12 @@ check('the same misprint with no row, or with the row of another puzzle, is refu
 check('a row that does not match its page, a clean page too, or leaves another misprint, is refused',
       "['numbers-differ', 'numbers-differ', 'numbers-differ', 'numbers-differ', 'numbers-differ', 'numbers-differ']",
       line('misprint-row-off'))
+check("a bar the diagram misprints passes by its rows; a page with none passes as ever",
+      '[None, None, None] None', line('bar-listed'))
+check('the same bar with no row, or with the row of another puzzle, is refused',
+      "['clues-differ', 'numbers-differ', 'numbers-differ'] clues-differ", line('bar-unlisted'))
+check('a bar row that is stale, or is not of its page, is refused',
+      "['bars-differ', 'bars-differ', 'bars-differ', 'bars-differ', 'bars-differ', 'bars-differ']", line('bar-row-off'))
 check('a clue numbered wrong and one left out are put right by their rows',
       "['Aa', {'missing': True}, 'Cc'] ['Aa', 'Bb', 'Cc']", line('relist'))
 check('with no row, another puzzle\'s, or a row that is not of the page, they are refused',
