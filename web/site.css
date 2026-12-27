@@ -2,8 +2,7 @@
    web/shared.css in site.css (tools/web_build.js). */
 
 /* ---------- the lesson, at /learn/ ---------- */
-/* Its sections land as h2, which .static-main already styles; these are the
-   subsections and the worked examples inside them. */
+/* The lesson's h2s are styled by .static-main; these are the subsections and worked examples. */
 .tutorial-static h3 { margin: 20px 0 4px; }
 .tutorial-static .mini {
   background: var(--card); border: 1px solid var(--line); border-radius: 8px;
@@ -24,12 +23,12 @@
 .chart .band { fill: currentColor; opacity: .8; }
 .chart .axis { stroke: var(--line); stroke-width: 1; }
 .chart figcaption { color: var(--muted); font-size: .82rem; margin-top: 4px; }
-/* The hub's per-series difficulty strip: small, one per section. */
+/* The per-series difficulty strip: small, one per section. */
 .chart.strip { margin: 6px 0 8px; max-width: 420px; }
 .chart.strip text { font-size: 10px; }
 .chart .median { stroke: var(--fg); stroke-width: 2; }
-/* /progress/: one colour per kind of work left (coverage_plans.KINDS), for its bars and dots, then the chart's two
-   lines (hinted, filed). */
+/* /progress/: one colour per kind of work left (KINDS in tools/coverage_plans.py), then the chart's two lines
+   (hinted, filed). */
 .ph-hints { color: #2b6cc4; }
 .ph-answers { color: #d9701c; }
 .ph-read { color: #d1a514; }
@@ -57,9 +56,8 @@
 .chart rect[class^="ph-"] { fill: currentColor; }
 .chart .track { fill: var(--line); opacity: .6; }
 .chart .grid { stroke: var(--line); stroke-width: 1; opacity: .6; }
-/* /enjoyment/: bars of the four enjoyment words, in the badges' own colours. They are HTML,
-   not SVG, so the text keeps its size and a label shows in full: a grid of label, bar and
-   count, with the label above its bar on a phone. */
+/* /enjoyment/'s bars, in the badges' own colours. HTML, not SVG, so the text keeps its size and a label shows
+   in full. */
 .hbars .hgrid { display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; gap: 6px 10px; align-items: center; }
 .hbars .hrow { display: contents; }
 .hbars .hl, .hbars .hn { font-size: .85rem; color: var(--muted); }
@@ -68,7 +66,6 @@
 .hbars .seg { display: block; height: 100%; }
 .hbars .hkey { display: flex; flex-wrap: wrap; gap: 6px 8px; margin-top: 10px; font-size: .8rem; color: var(--muted); align-items: center; }
 .hbars .hl .badge { vertical-align: middle; }
-/* Bars read the very variables the badges do. */
 .hbars .seg.joy-loved { background: var(--joy-loved); }
 .hbars .seg.joy-liked { background: var(--joy-liked); }
 .hbars .seg.joy-average { background: var(--joy-average); }
@@ -88,7 +85,7 @@
   .hbars .hl { grid-column: 1 / -1; margin-top: 8px; }
 }
 /* /progress/ by paper: each row opens to its piles. Every column but the bar's is a fixed width, so the bars
-   line up; the marker is drawn here because a grid summary loses the browser's own. */
+   line up. The marker is drawn here because a grid summary loses the browser's own. */
 .papers summary { display: grid; grid-template-columns: .8em 11.5rem minmax(0, 1fr) 6rem; gap: 6px 10px; align-items: center; padding: 6px 0; cursor: pointer; list-style: none; }
 .papers summary::-webkit-details-marker { display: none; }
 .papers summary::before { content: "\25B8"; color: var(--muted); }
@@ -117,7 +114,7 @@
 .left-table .n { text-align: right; font-variant-numeric: tabular-nums; }
 .left-table .total { font-weight: 700; }
 @media (max-width: 520px) {
-  /* A kind a block: name, count and date on one line, what is being done under them. */
+  /* One block per kind: name, count and date on one line, what is being done under them. */
   .left-table, .left-table tbody { display: block; }
   .left-table tr { display: grid; grid-template-columns: minmax(0, 1fr) 4.5em 6.5em; padding: 5px 0; border-bottom: 1px solid var(--line); }
   .left-table th, .left-table td { border: 0; }
@@ -129,9 +126,7 @@
   background: currentColor; margin-right: .4em; }
 .tutorial-static code { font-family: ui-monospace, Menlo, monospace; font-size: .85em; }
 
-/* The glossary is long on purpose — it is a lookup table, not a lesson, and a
-   solver arrives at it holding one word. Word plain, letters loud, so the eye
-   runs down the column it came for. */
+/* A lookup table: the word plain and the letters bold, so the eye can run down the column. */
 .glossary-jump { font-weight: 700; word-spacing: .4em; }
 .glossary-families { margin: 4px 0 12px; font-size: .9rem; }
 .glossary-families > div { margin: 0 0 8px; }
@@ -143,19 +138,14 @@ dl.glossary > div { break-inside: avoid; display: flex; gap: 8px; padding: 1px 4
   scroll-margin-top: 80px; }
 dl.glossary dt { margin: 0; }
 dl.glossary dd { margin: 0 0 0 auto; text-align: right; font-weight: 700; color: var(--def-fg); }
-/* A reading's clue count: beside the letters, quieter than them. */
 .glossary-families .n, dl.glossary .n, .glossary-common .n { font-weight: 400; font-size: .85em; }
 .glossary-common { font-size: .9rem; line-height: 1.7; }
 .glossary-common strong { color: var(--def-fg); }
-/* Linked to from a hint, which arrives at one row in a thousand. The browser
-   scrolls it into view; :target is what makes it findable once you are there. */
+/* A hint links to one row; :target makes it findable once the browser has scrolled there. */
 dl.glossary > div:target { background: var(--accent-soft); outline: 2px solid var(--accent); }
 
 /* ---------- static pages (tools/build_seo_pages.py) ----------
-   The archive pages under /puzzles/<n>/ and /learn/ are plain documents with no
-   JavaScript, so they get a narrower measure and prose-first spacing rather than
-   the app's two-column solving layout. They share this stylesheet on purpose:
-   one set of colours, one dark mode, nothing to keep in sync. */
+   Plain documents, so a narrower measure than the app's two-column layout. */
 .static-page { max-width: 760px; }
 .static-page .brand { padding-top: 18px; }
 .home-link { color: inherit; text-decoration: none; font-size: 1.35rem; }
@@ -172,25 +162,19 @@ dl.glossary > div:target { background: var(--accent-soft); outline: 2px solid va
   padding: 9px 16px; border-radius: 8px; text-decoration: none; font-weight: 700;
 }
 .cta:hover { filter: brightness(1.12); }
-/* An accent slab with near-black text is a light-mode button, and in a dark page
-   it reads as one — the brightest thing on the screen, and foreign to it. Tinted
-   instead, in the palette's own colours, so it is still plainly the thing to
-   press. */
+/* An accent slab with near-black text is too bright on a dark page, so it is tinted instead. */
 @media (prefers-color-scheme: dark) {
   .cta, .cta:visited { background: var(--accent-soft); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 }
 
-/* A clue, as tools/build_seo_pages.py clue_html() writes it, a million times
-   over: <article> holding the clue as its <h3>, then a <p> of number <span>,
-   answer <b> and the "Try with hints" <a>, the definition as <dfn>, fragments
-   and indicators as <mark>. Elements rather than classes, because a class repeated on every clue
-   of every page is most of what the site weighs. None of these elements is on
-   the clue-text whitelist (esc_clue), so a publisher's markup cannot pick one
-   of these styles up; <i> is, but only in the <h3>, so a note is an <i> in a <p> or <li>. */
+/* A clue, as clue_html() in tools/page_puzzle.py writes it: an <article> with the clue as its <h3>, then a <p>
+   of number <span> and "Try with hints" <a>, the definition as <dfn>, fragments and indicators as <mark>, and
+   the answer <b> in a closed <details>. Elements rather than classes, because a class on every clue is most of
+   what the pages would weigh. The clue's own text can carry only <i>, and only in the <h3>, so a note is an <i>
+   in a <p> or <li>. */
 .s-list article { border-bottom: 1px solid var(--line); padding: 14px 0; }
 .s-list article:last-child { border-bottom: 0; }
-/* The clue a visitor arrived at (landing.js, or a #12-across link): marked the
-   way the glossary marks its :target, its Try with hints filled in. */
+/* The clue a visitor arrived at (landing.js, or a #12-across link), marked like the glossary's :target. */
 .s-list article.s-landed, .s-list article:target {
   background: var(--accent-soft); box-shadow: 0 0 0 8px var(--accent-soft); border-radius: 2px;
 }
@@ -228,18 +212,12 @@ dl.glossary > div:target { background: var(--accent-soft); outline: 2px solid va
 .s-list article > p.s-walk { margin: 0; font-size: .95rem; }
 .s-list article > p.muted { font-size: .9rem; margin: 1em 0; }
 
-/* ONE grid for the whole list, not one grid per row. Every <a> used to be its
-   own grid container, so each row sized its own columns from its own contents
-   and nothing lined up down the page: thirty-four setter names and thirty-four
-   dates each starting at a different x, which is what made the archive look
-   like a pile rather than a table. Subgrid is what lets the row keep being a
-   real anchor — its own padding, hover and single click target — while taking
-   its column positions from the list above it. A browser without subgrid drops
-   the declaration and falls back to the shared per-row template, i.e. exactly
-   the old ragged-but-working layout, so there is nothing to guard. */
 /* /setters/: every setter's name, flowing into as many columns as fit. */
 .s-setters { list-style: none; padding: 0; margin: 14px 0 0; columns: 14em; column-gap: 20px; }
 .s-setters li { break-inside: avoid; padding: 4px 0; color: var(--muted); }
+/* One grid for the whole list, so the columns line up down the page. Subgrid lets each row stay a real anchor
+   and take its columns from the list. A browser without subgrid drops the declaration and uses the per-row
+   template in shared.css. */
 .s-index {
   list-style: none; padding: 0; margin: 18px 0 0;
   display: grid; grid-template-columns: auto 1fr auto; gap: 0 10px;
@@ -251,9 +229,9 @@ dl.glossary > div:target { background: var(--accent-soft); outline: 2px solid va
 }
 @media (hover: hover) { .s-index a:hover { background: var(--accent-soft); } }
 .s-index a { -webkit-tap-highlight-color: transparent; }
-/* An archive row's small link to the answer page, beside the row link that
-   opens the puzzle in the app. Two-line rows put it at the end of the badge
-   line, which leaves it room; the wide row gives it a track of its own. */
+/* An archive row's small link that opens the puzzle in the app, beside the row link to its answer page. On
+   two-line rows it sits at the end of the badge line, which leaves it room; the wide row gives it its own
+   track. */
 .s-index a.p-answers {
   grid-column: -2 / -1; grid-row: 1; display: block; z-index: 1;
   align-self: end; justify-self: end; padding: 0 10px 11px;
@@ -262,28 +240,18 @@ dl.glossary > div:target { background: var(--accent-soft); outline: 2px solid va
 .s-index li:has(.p-answers) .p-tags { padding-right: 4.5em; }
 .s-index .p-num { min-width: 5.4em; }
 .s-index .p-meta { font-size: .82rem; }
-/* The archive is a full-width page rather than a 430px panel, so once there is
-   room it collapses back to the single line the two-line row stands in for.
-   "Room" is 760px because that is .static-page's max-width: below it the list
-   is still growing with the window and the badges wrap, at it and above it the
-   list is 728px whatever the window does. A breakpoint that fires before the
-   page has stopped growing is a breakpoint that fires before it fits. */
+/* With enough room the row is a single line. 760px is .static-page's max-width: below it the list is still
+   growing with the window and the badges wrap. */
 @media (min-width: 760px) {
-  /* No content-sized track on this list, because the list is twelve thousand
-     rows long and a content-sized track is as wide as its worst row. The
-     badges' track takes the slack, which is what keeps them on one line, and a
-     long setter in the paper chip uses the ellipsis .series-setter carries
-     rather than widening anything. */
+  /* No content-sized track for the badges: it would be as wide as the list's longest row. They take the slack,
+     and a long setter uses .series-setter's ellipsis. */
   .s-index { grid-template-columns: auto minmax(0, 1fr) auto auto; }
   .s-index a { grid-column: 1 / -2; }
   .s-index a.p-answers { grid-column: -2 / -1; align-self: center; padding: 4px 6px; }
   .s-index li:has(.p-answers) .p-tags { padding-right: 0; }
   .s-index a { align-items: center; }
-  /* Every item on this line names its row as well as its column. Grid's
-     auto-placement is sparse: the date is column 3 and comes before the badges
-     in the DOM, so a badge box that names only column 2 asks for a column the
-     cursor has already passed and is given a second line instead. One line
-     means saying so. */
+  /* Name the row as well as the column. The date (column 3) comes before the badges in the DOM and
+     auto-placement does not go back, so badges that named only column 2 would get a second line. */
   .s-index .p-tags { grid-column: 2; grid-row: 1; justify-self: start; min-width: 0; }
   .s-index .p-meta { grid-column: 3; grid-row: 1; }
 }

@@ -3,18 +3,14 @@
 .header-controls { display: flex; gap: 8px; }
 .ghost { background: transparent; }
 a.ghost { text-decoration: none; display: inline-block; background: transparent; }
-/* a.ghost outranks the bare .ghost rule above, so without this the Learn link
-   kept the card fill its button siblings drop, and showed an underline. */
+/* a.ghost outranks the bare .ghost rule in shared.css, so the link needs these to match its button siblings. */
 a.ghost:visited { color: var(--fg); }
 a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 .tool { font-size: .8rem; padding: 4px 10px; }
 .tool.danger:hover { border-color: var(--wrong); color: var(--wrong); }
 
-/* A phone-width header has no room next to the four controls for the brand
-   row too, so the controls get their own line — but that line still has to
-   stay one line. Controls never wrap their own label across two lines: a
-   button that shrinks below its text is a broken layout, not a compact one.
-   So each control is nowrap and sized down instead. */
+/* On a phone the header controls get a line of their own, and it must stay one line: a label that wraps inside
+   its button is a broken layout, so each control is nowrap and smaller instead. */
 @media (max-width: 480px) {
   .header-controls { gap: 4px; flex-wrap: nowrap; }
   /* Six controls fit a phone's row only without their carets. */
@@ -28,19 +24,13 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 .panel {
   position: absolute; z-index: var(--z-popover); right: 16px; top: 64px;
   width: min(430px, calc(100vw - 32px)); max-height: 70vh; overflow: auto;
-  /* The gutter is kept whether or not the content scrolls. Without it the
-     content box is a scrollbar wider once the content fits, and every
-     wrapping row inside (the picker's completion chips) breaks somewhere else. */
+  /* Kept whether or not the content scrolls. Otherwise the content box widens by a scrollbar once the content
+     fits, and every wrapping row inside breaks somewhere else. */
   scrollbar-gutter: stable;
   background: var(--card); border: 1px solid var(--line); border-radius: 10px;
   box-shadow: 0 10px 30px rgba(0,0,0,.25); padding: 12px 14px;
 }
 .panel-head { display: flex; justify-content: space-between; align-items: center; }
-/* The filter box is the picker's navigation, not a nicety: the collection grows
-   by a puzzle a night and the panel is 70vh tall, so scrolling stopped being a
-   way to find anything at around thirty rows. Full width and first in the panel
-   because it is focused on open — it should look like the thing you're already
-   typing into. */
 #picker-search {
   width: 100%; margin: 10px 0 2px; padding: 7px 10px;
   font: inherit; font-size: .92rem;
@@ -55,13 +45,9 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
   display: grid; width: 100%; text-align: left;
   background: none; border: none; padding: 8px 4px; font-size: .92rem;
 }
-/* A row is for tapping, not for painting under a finger. On a touch screen
-   :hover sticks to whatever was last touched, and iOS paints its own grey
-   tap-highlight on the row the moment a finger lands, which is the moment a
-   scroll starts: scrolling the list lit up the rows it passed under. So the
-   hover tint is for a pointer that can hover (the same guard as .clue-list
-   and .s-index below), the system flash is off, and a drag cannot start a
-   text selection or the long-press callout on a row. */
+/* Scrolling must not light up rows. On a touch screen :hover sticks to the last thing touched, so the tint is
+   only for a pointer that can hover; iOS's own tap flash is off; and a drag cannot start a text selection or
+   the long-press callout. */
 #picker-list button { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 @media (hover: hover) { #picker-list button:hover { background: var(--accent-soft); } }
 #picker-list .p-num { min-width: 4.6em; }
@@ -74,29 +60,21 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 #btn-offline:disabled { text-decoration: none; cursor: default; opacity: .7; }
 #offline-status.flash { animation: offline-flash 1.2s ease-out; }
 @keyframes offline-flash { from { background: var(--accent-soft); } to { background: transparent; } }
-/* Not a badge, so it is exempt from the one-colour-per-axis rule below: it is
-   the only green in the row, and green already means "right" everywhere else
-   in the app (a checked letter, a solved clue in the list). */
+/* Not a badge, so it may use green, which means "right" everywhere in the app (see the badge colours in
+   shared.css). */
 .p-prog.done { color: var(--ok); font-weight: 600; }
 
-/* The anagram ring: fodder laid out with no first letter and no last one, so
-   there is no reading order for the eye to fall back into. Absolute placement
-   round a disc rather than a flex row — a row is the thing it exists to avoid.
-   See ringHTML() in app.js for why it is a circle and not a search box.
-   Once a letter from the grid pins a tile, the order is real and the same
-   tiles stand in a line (.ana-line) in answer order instead. */
+/* The anagram ring: the letters stand round a disc, so there is no reading order to fall back into. Once a
+   letter from the grid pins a tile, the order is real and the tiles stand in a line (.ana-line) in answer
+   order. See circleHTML() and lineHTML() in wheel.js. */
 .anagram-ring { margin: 16px 0 2px; display: flex; flex-direction: column; align-items: center; }
 .anagram-ring p { margin: 2px 0 6px; text-align: center; max-width: 34em; }
-/* cursor:text is the only hint that clicking empty space here does something —
-   it focuses #ana-kbd (see app.js), which is how typing gets in. */
-/* Centres the disc. One disc always — a multi-word answer breaks the circle
-   rather than adding a second one; see ringHTML. */
+/* Always one disc: a multi-word answer leaves gaps in the circle (circleHTML in wheel.js). Clicking empty space
+   in it focuses #ana-kbd, which is how typing gets in; cursor:text hints at that. */
 .ana-discs { display: flex; justify-content: center; align-items: center; }
 .ana-disc { position: relative; cursor: text; }
-/* The visible focus ring the letters area needs to feel like a text field.
-   Not :focus-within — #ana-kbd is not a DOM descendant of the disc (see its
-   comment in index.html for why it has to live outside #hint-body), so the
-   class is set by ringHTML() itself off document.activeElement instead. */
+/* Not :focus-within: #ana-kbd is not a descendant of the disc (index.html says why), so ringDraw() sets the
+   class from document.activeElement. */
 .ana-disc.ana-focus { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 50%; }
 .ana-disc.ana-line.ana-focus { border-radius: 10px; }
 .ana-tile {
@@ -106,40 +84,29 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
   color: var(--fg); background: var(--card);
   border: 1px solid var(--line); border-radius: 7px; cursor: pointer;
 }
-/* Only where a pointer really hovers: on a touch screen :hover sticks to the
-   last thing tapped, which read as a selection that backspace never cleared. */
+/* On a touch screen :hover sticks to the last thing tapped and would read as a selection. */
 @media (hover: hover) { .ana-tile:hover { border-color: var(--accent); } }
-/* Struck, not removed: what you have placed is still part of the count, and a
-   tile that vanished would leave a gap the eye reads as a missing letter. */
+/* Struck, not removed: a placed letter is still part of the count, and a gap would read as a missing letter. */
 .ana-tile.struck { opacity: .5; text-decoration: line-through; font-weight: 400;
   border-style: dashed; background: transparent; }
-/* Selected: the tile the next tap (or Backspace) crosses off. Filled like the
-   grid cursor (--cell-sel is only defined inside #grid, so the page's --sel
-   stands in out here) and ringed, with no transform: the tile's position and the ring's
-   FLIP animation both live in transform, and a class that set one would yank it. */
+/* The tile the next tap or Backspace crosses off. Filled like the grid cursor (--cell-sel exists only inside
+   #grid, so --sel stands in here). No transform: the tile's position and the FLIP animation both use it. */
 .ana-tile.sel { background: var(--cell-sel, var(--sel)); color: #1a1a1a; border-color: var(--accent);
   box-shadow: 0 0 0 2px var(--accent); }
 .ana-tile.fixed.sel { box-shadow: inset 0 0 0 1px var(--accent), 0 0 0 2px var(--accent); }
 /* Room so the focus outline round the disc clears the Shuffle button. */
 .ana-discs { margin-bottom: 18px; }
-/* Pinned: this letter is in the grid already, so the ring is showing WHERE it
-   goes rather than offering it to be moved. It has to read as settled at a
-   glance, including when it is struck as well. */
+/* Pinned: this letter is already in the grid, so the tile shows where it goes and cannot be moved. */
 .ana-tile.fixed { border-color: var(--accent); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
-/* A deleted tile's stand-in while it fades — see ghostRingTile() in app.js.
-   Fixed and pointer-events:none so it can never be mistaken for a live tile. */
+/* A deleted tile's stand-in while it fades (ghostRingTile in wheel.js). Never a target. */
 .ana-ghost { position: fixed; display: flex; align-items: center; justify-content: center; z-index: var(--z-scrim); }
 @media (prefers-reduced-motion: reduce) {
-  /* Belt and braces: JS already skips every ring animation when this is set
-     (reduceMotion() in app.js), so this only catches a transform left inline
-     by code that forgot to check. */
+  /* JS already skips the ring animations here (reduceMotion in dom.js); this catches one that forgot to check. */
   .ana-tile, .ana-ghost { transition: none !important; }
 }
 
-/* Off-screen and inert like #kbd, and for the same reason: a real input is the
-   only way to take a hardware keyboard directly and raise a phone's on-screen
-   one, and it must never be where a stray tap can land instead of on a tile
-   or the disc's own click handler. */
+/* Off-screen like #kbd: only a real input takes a hardware keyboard and raises a phone's on-screen one.
+   pointer-events:none so a stray tap cannot land on it instead of a tile or the disc. */
 #ana-kbd {
   position: fixed; opacity: 0; left: 0; top: 0; width: 1px; height: 1px;
   border: none; padding: 0; pointer-events: none;
@@ -147,13 +114,9 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 /* In the picker a tap on one opens the page that explains it, not the puzzle. */
 #picker-list .badge.diff, #picker-list .badge.joy { cursor: help; }
 
-/* The filter menus under the search box, two by two. Native selects, because
-   the phone's own picker is the one that fits twenty papers, and the bar is as
-   tall however many papers there are.
-   appearance:none drops the OS chrome (iOS's grey pill and blue arrows, the
-   desktop's heavy black chevron) so they match #picker-search above them; the
-   chevron is an inline SVG stroked in --muted (a data URI cannot read a
-   variable, so dark mode repeats it with the dark --muted). */
+/* Native selects, because the phone's own picker fits a long list of papers. appearance:none drops the OS
+   chrome so they match #picker-search. The chevron is an inline SVG in --muted's colour; a data URI cannot read
+   a variable, so dark mode repeats it with the dark value. */
 .picker-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 8px 0 0; }
 .picker-bar select {
   min-width: 0; padding: 7px 24px 7px 9px;
@@ -169,14 +132,10 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
   .picker-bar select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%239a9891' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 }
 .picker-bar select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-/* A menu set to anything but "all" is a filter in force, so it says so. */
 .picker-bar select.on { border-color: var(--fg); font-weight: 600; }
-/* The open list. Where the browser lets a page draw it (the customizable
-   select, Chromium 135+), it is drawn in the site's palette instead of the OS
-   one, and at least as wide as its longest row so no count is clipped.
-   Elsewhere the native list is left exactly as it was. The closed box keeps
-   the rules above; only the built-in arrow is dropped, since the box already
-   draws its own chevron. */
+/* The open list. Where the browser supports the customizable select it is drawn in the site's palette, at least
+   as wide as its longest row so no count is clipped. Elsewhere the native list stays. The built-in arrow is
+   dropped because the closed box draws its own chevron. */
 @supports (appearance: base-select) {
   .picker-bar select, .picker-bar select::picker(select) { appearance: base-select; }
   .picker-bar select::picker-icon { display: none; }
@@ -197,7 +156,6 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
     background: color-mix(in srgb, var(--accent-soft) 65%, transparent); outline: none;
   }
   .picker-bar option:checked { background: var(--accent-soft); font-weight: 600; }
-  /* A group label is a heading over its rows, not one more row. */
   .picker-bar optgroup {
     padding: 8px 12px 2px; font-size: .7rem; font-weight: 600;
     letter-spacing: .06em; text-transform: uppercase; color: var(--muted);
@@ -207,14 +165,12 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 /* Completions for what is being typed: setters, weekdays, solved/unfinished. */
 .picker-filters { display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; margin: 8px 0 0; }
 .picker-filters:empty { display: none; }
-/* The series floor lines up a column of picker rows; the notify panel's
-   one-paper-per-row checklist has no column, so a chip there is its word's width. */
+/* The min-width of a series badge lines up a column of picker rows; the notify checklist has no such column. */
 #notify-list .badge.series { min-width: 0; }
 /* A completion whose word is already in the box. */
 .picker-filters .badge[aria-pressed="true"] {
   opacity: 1; outline: 2px solid var(--fg); outline-offset: 1px;
 }
-/* Neutral: a setter's name has no colour the rows could teach it by. */
 .badge.term { background: none; border: 1px solid var(--line); color: inherit; }
 #picker-note:empty { display: none; }
 @media (pointer: coarse) { .picker-filters button.badge { padding: 5px 10px; } }
@@ -222,16 +178,13 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 /* ---------- layout ---------- */
 .puzzle-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 14px; margin: 14px 0 4px; }
 .puzzle-head h2 { margin: 0; font-size: 1.15rem; }
-/* A themed puzzle's special instructions: a line of its own under the title. */
 .puzzle-head .preamble { flex-basis: 100%; order: 1; margin: 0; font-style: italic; }
-/* Shrinks and wraps its own text rather than taking a row of its own, so a
-   long line (the paper-mode note) never pushes the menu button down a row. */
+/* Shrinks and wraps its own text, so a long line never pushes the menu button down a row. */
 #scorebar { font-size: .85rem; color: var(--muted); flex: 1 1 0; min-width: 12em; }
 #scorebar strong { color: var(--fg); }
 #streak { font-size: .85rem; color: var(--muted); }
 #streak strong { color: var(--fg); }
-/* Achievement toasts: top centre, since the bottom of a phone is the
-   keyboard's while solving. The whole toast is the link to the stats. */
+/* Top centre, since the bottom of a phone is the keyboard's while solving. */
 #toasts {
   position: fixed; left: 50%; top: 12px; transform: translateX(-50%); z-index: var(--z-toast);
   display: flex; flex-direction: column; gap: 8px; width: min(92vw, 420px); pointer-events: none;
@@ -293,28 +246,15 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 .year rect.l4 { fill: var(--sel); }
 .year rect.clean { stroke: var(--accent); stroke-width: 1.5; }
 
-/* Finishing the grid used to move one number in the scorebar from 27 to 28 —
-   completing the grid deserves some celebration.
-   The sentence is the celebration; the fireworks are trim. Anyone who has asked
-   their browser for less motion still gets the sentence, and gets it without
-   three dozen things flying past it. */
-/* Full width of the column, not clamped to a reading measure: this is the one
-   moment the page has something to say, and a narrow card the width of a
-   paragraph reads as a footnote to the grid above it. The width is also what
-   the fireworks need — three shells spread across a 62ch box on a tablet had
-   most of their sparks flying into `overflow: hidden`.
-   min-height is the same fact from the other side: the sentence and the tally
-   are only two short lines, so without it the box is a strip too shallow to
-   burst anything inside. */
+/* Full width of the column, and at least 150px tall, so the fireworks have room: overflow:hidden cuts off any
+   spark that leaves the box. */
 #celebrate {
   position: relative; overflow: hidden; margin: 10px 0 18px; padding: 22px 20px;
   border: 2px solid var(--accent-soft); border-radius: 12px;
   background: var(--card); min-height: 150px;
 }
-/* No dismiss button. The scoreline is a fact about the puzzle, so it stays as
-   long as the grid is full and comes back when you reopen it; the fireworks are
-   the part that only go off once. A "Thanks" that hides your own result is asking
-   you to clear away the thing you earned. */
+/* No dismiss button: the scoreline shows whenever the grid is full, also on a reopened puzzle. Only the
+   fireworks are once. */
 #celebrate .shout { margin: 0 0 6px; font-size: 1.35rem; font-weight: 700; }
 #celebrate .tally { margin: 0; font-size: .95rem; color: var(--muted); }
 #celebrate .tally strong { color: var(--fg); }
@@ -322,19 +262,13 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 #celebrate .recap-head { margin: 0 0 2px; font-weight: 700; }
 #celebrate .recap ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 16px; }
 
-/* The finish box's own shells; the page-wide canvas show (finishFireworks in
-   app.js) goes off with them. Ten shells, going off once, behind the scoreline rather
-   than over it — the sentence is still the celebration, so the scoreline takes
-   a layer of its own and the sparks paint under it.
-   Each spark is flown by --dx/--dy, set per spark in shellsHTML(). */
+/* The finish box's own shells; the page-wide canvas show (fireworks.js) goes off with them. They paint under
+   the scoreline, which has a layer of its own. shellsHTML() in celebrate.js sets each spark's --dx/--dy. */
 #celebrate .fireworks { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
 #celebrate .scoreline { position: relative; z-index: 1; }
 #celebrate .shell { position: absolute; width: 0; height: 0; }
-/* Nine pixels and a glow, not four flat ones. A spark is only ever drawn on
-   --card, and at 4px in a badge colour it measured 1.3:1 against it — visible
-   in a screenshot if you were told where to look, and never in the two seconds
-   it is actually there. The negative margin centres the dot on the shell,
-   which at this size is the difference between a burst and a smear. */
+/* Large and glowing, because a small flat dot is not noticed on --card. The negative margin centres it on the
+   shell. */
 #celebrate .spark {
   position: absolute; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px;
   border-radius: 50%; opacity: 0;
@@ -346,26 +280,14 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 #celebrate .shell:nth-child(3n) .spark {
   background: var(--burst-3); box-shadow: 0 0 12px 2px var(--burst-3);
 }
-/* Held until the box is actually on screen, and held by NOT HAVING the
-   animation rather than by pausing one. A paused animation still has a start
-   time, and nothing guarantees a browser rewinds one that was held for a
-   minute — held long enough it would resume past its own end and, being
-   `forwards`, sit at opacity 0 for ever. Declared on the off-hold state
-   instead, the hold coming off IS the start, so the burst always begins at 0%.
-   fireBurst() in app.js owns the class.
-   The hold is what makes both devices work. The box sits between the title and
-   the grid, so at the moment the last letter goes in it is either off the TOP
-   of the band (a phone, scrolled down to the grid with the keyboard up) or
-   already fully in view (a tablet, whole page visible): a scroll in the first
-   case and none in the second. Waiting for the box to be SEEN covers both;
-   waiting for a scroll covers only the first. */
+/* Held until the box is on screen, by not having the animation rather than by pausing one: a paused animation
+   keeps its start time and could resume past its own end, leaving every spark at opacity 0. Taking .hold off is
+   the start, so the burst always begins at 0%. fireBurst() in celebrate.js owns the class. It waits for the box
+   to be seen, not for a scroll: on a tablet the box may already be in view. */
 #celebrate .fireworks:not(.hold) .spark {
   animation: ct-burst 1.5s cubic-bezier(.12, .75, .3, 1) forwards;
 }
-/* Full brightness is held for half the flight rather than touched at one
-   keyframe. The old curve hit opacity 1 at 12% and spent the remaining 970ms
-   fading, so peak visibility was a single instant — which is why a burst that
-   played perfectly still read as nothing happening. */
+/* Full brightness is held for half the flight; a peak at a single keyframe is too brief to see. */
 @keyframes ct-burst {
   0% { transform: translate(0, 0) scale(.4); opacity: 0; }
   10% { opacity: 1; }
@@ -384,10 +306,7 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
   margin: 8px 0 4px; font-size: .85rem; text-transform: uppercase; letter-spacing: 1px;
   border-bottom: 1px solid var(--line); padding-bottom: 3px;
 }
-/* The clue list is not a table of contents you glance at, it is the text you
-   read for minutes at a time while you think — .92rem was sized like chrome.
-   Body-copy size and a real line-height instead; the list
-   gets taller, which costs nothing, the column scrolls anyway. */
+/* Body-copy size: the clue list is read for minutes at a time. */
 .clue-list ol { list-style: none; margin: 0; padding: 0; font-size: 1.02rem; line-height: 1.45; }
 .clue-list li { padding: 5px 6px; border-radius: 5px; cursor: pointer; display: flex; gap: 7px; }
 @media (hover: hover) { .clue-list li:hover { background: var(--accent-soft); } }
@@ -395,47 +314,27 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 .clue-list li.active { background: var(--accent-soft); outline: 1px solid var(--accent); }
 .clue-list li.solved { opacity: .55; }
 .clue-list li.solved .clue-text::after { content: " ✓"; color: var(--ok); }
-/* A clue solved with no hints and no letter reveals keeps a quiet gold star
-   instead of the plain check — a persistent marker, not another animation, so
-   it is still there next time the list renders (reload, restore, any
-   refreshClues()) rather than only for the moment it was earned. `--sel` is
-   the same gold used for the current square in the letter-pattern strip; reused
-   rather than inventing a colour, since both mean "this one, specifically".
-   See noHintsSolve() in app.js — a revealed answer never gets this, because
-   revealing always shows a rung or costs a letter, so it can never price at
-   zero. */
+/* Solved with no hints and no letter revealed: a gold star that stays on every render, in the gold of the
+   current square. See noHintsSolve() in check.js; a revealed answer never counts. */
 .clue-list li.solved.no-hints .clue-text::after { content: " ★"; color: var(--sel); }
 .clue-num { font-weight: 700; min-width: 1.7em; text-align: right; }
-/* An off-grid clue's answer box (app.js offGridBox), sized by its maxlength. */
+/* An off-grid clue's answer box (offGridBox in clues.js), sized by its maxlength. */
 .offgrid-answer { flex: none; align-self: flex-start; font: inherit; font-family: monospace;
   text-transform: uppercase; letter-spacing: .1em; padding: 1px 4px; max-width: 45%; }
-/* Checking letters (app.js checkerDots): one dot per crossing square, filled
-   when you already have that letter. Sized to be read by scanning the column
-   rather than by looking at any one row — 4px, right-aligned so the dots form
-   their own vertical strip, and pinned to the first line so a clue that wraps
-   does not float them down the middle of nowhere. Small enough to ignore while
-   you read the clue, dense enough that the well-crossed clue jumps out. */
+/* Checking letters (checkerDots in clues.js): one dot per crossing square, filled when you have that letter.
+   Right-aligned so the dots form a strip you can scan down, and pinned to the clue's first line when it wraps. */
 .checkers { margin-left: auto; align-self: flex-start; padding-top: .55em; }
 .dots { display: flex; gap: 2px; }
 .dots i { width: 4px; height: 4px; border-radius: 50%; background: var(--line); }
 .dots i.on { background: var(--accent); }
 
 /* ---------- grid ----------
-   Cells stay lighter than their letters in BOTH schemes (crossword convention —
-   a dark-on-dark grid is unreadable), but in dark mode they are a dimmed paper
-   tone rather than pure white, so a 15x15 grid isn't a slab of glare. Cell size
-   scales to viewport width via --cols (set by JS). Blocked squares are solid
-   black; separator lines are a quiet mid grey, so the two never look alike. */
-/* Cell size is measured off the box the grid actually sits in, not off the
-   window. `100vw` was the wrong ruler twice over: it ignores body's 1180px
-   max-width and the flex column's share of the row, and on iOS it is the one
-   length on the page that moves with the browser chrome — Safari resolved it
-   before the toolbar had settled, drew undersized cells, and only recomputed at
-   the first scroll-triggered relayout, so the grid started small and jumped
-   bigger the moment you scrolled. A container query
-   unit is resolved against #grid-wrap at layout time, so it cannot be stale and
-   cannot disagree with the column the grid has to fit inside. The breakpoints
-   below tune --cellcap only; nobody should be writing viewport maths again. */
+   Cells stay lighter than their letters in both schemes, since a dark-on-dark grid is unreadable; dark mode
+   uses a dimmed paper tone against glare. Blocks are solid black and separator lines mid grey, so the two never
+   look alike. */
+/* Cells are measured off this container, never the window. 100vw ignores body's max-width and the column's
+   share of the row, and iOS Safari resolves it before its toolbar settles, so the grid would start small and
+   jump. Breakpoints tune --cellcap only (checked by tools/smoke/static_checks.js). */
 #grid-wrap { position: relative; container-type: inline-size; }
 .cell {
   width: var(--cellsize); height: var(--cellsize);
@@ -444,8 +343,7 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
   font: 700 calc(var(--cellsize) * .62)/1 -apple-system, Helvetica, Arial, sans-serif;
   user-select: none; cursor: pointer;
 }
-/* Blocks bleed over the 1px gap so a run of them reads as one solid black mass
-   (newspaper convention) instead of a grey-latticed checkerboard. */
+/* Blocks bleed over the 1px gap, so a run of them reads as one solid mass. */
 .cell.block {
   background: var(--blockfill); cursor: default;
   box-shadow: 0 0 0 1px var(--blockfill); z-index: 1;
@@ -454,10 +352,9 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
   position: absolute; top: 1px; left: 2px;
   font-size: max(8px, calc(var(--cellsize) * .28)); font-weight: 400; color: var(--numfg);
 }
-/* An unclued light's squares are shaded, as the paper prints them; the
-   highlight and selection rules below still win. */
+/* An unclued light's squares are shaded, as the paper prints them. The .hl and .sel rules below must still win. */
 .cell.unclued { background: color-mix(in srgb, var(--cellbg) 78%, var(--blockfill)); }
-/* A letter the setter printed is given, not typed: drawn in the number colour. */
+/* A letter the setter printed is given, not typed. */
 .cell.printed .letter { color: var(--numfg); font-weight: 400; }
 .cell.hl { background: var(--cell-hl); }
 .cell.sel { background: var(--cell-sel); color: #1a1a1a; }
@@ -472,8 +369,7 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 .cell.sep-b { border-bottom: 3px solid var(--blockfill); }
 .cell.bar-r { border-right: 3px solid var(--blockfill); }
 .cell.bar-b { border-bottom: 3px solid var(--blockfill); }
-/* The bar sits inside its cell, so the 1px grid gap beside it would show as a
-   second, grey line; a 1px shadow paints that gap the bar's colour. */
+/* The bar sits inside its cell, so the 1px gap beside it would show as a grey line; a shadow paints the gap. */
 .cell:is(.sep-r, .bar-r) { box-shadow: 1px 0 0 var(--blockfill); }
 .cell:is(.sep-b, .bar-b) { box-shadow: 0 1px 0 var(--blockfill); }
 .cell:is(.sep-r, .bar-r):is(.sep-b, .bar-b) { box-shadow: 1px 1px 0 var(--blockfill); }
@@ -485,37 +381,27 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
   content: ""; position: absolute; bottom: -4px; left: 50%; width: 2px; height: 7px;
   background: var(--blockfill); z-index: 2;
 }
-/* The invisible input that raises the soft keyboard. Fixed, not absolute: iOS
-   scrolls the focused element into view when the keyboard opens, so an input
-   parked at the top of the document drags the page there and overrides the
-   scroll the app just computed. Fixed means it is always in view and there is
-   nothing to scroll to — provided it is somewhere the keys cannot cover, which
-   is the top of the visible band: focusHidden() in app.js sets `top` to it on
-   every focus, since iOS can pan that band down. pointer-events:none so a
-   stray pixel cannot swallow a tap — focus is only ever set from code. It must
-   not be nested inside a query container (#grid-wrap), or "fixed" quietly
-   means "absolute" again. */
+/* The invisible input that raises the soft keyboard. Fixed, not absolute: iOS scrolls the focused element into
+   view, so an input at the top of the document would drag the page there. It must also sit where the keys
+   cannot cover it: focusHidden() in typing.js sets `top` to the top of the visible area on every focus, since
+   iOS can pan that. pointer-events:none so it cannot swallow a tap; only code focuses it. It must stay outside
+   #grid-wrap: a query container is the containing block of its fixed children. */
 #kbd {
   position: fixed; opacity: 0; left: 0; top: 0; width: 1px; height: 1px;
   border: none; padding: 0; pointer-events: none;
 }
 
-/* Only paper mode's own checks are ever on this row; off paper it is empty and
-   takes no space. Everything else that used to be here is in the title row's
-   menu (.menu-wrap). */
+/* Holds only paper mode's own checks. Off paper it is empty and takes no space. */
 .toolbar {
   display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
   margin: 10px 0 14px; font-size: .8rem;
 }
 .toolbar:not(:has(.tool:not(.hidden))) { display: none; }
-/* The title row's menu: one button at the row's far end, a small panel under it.
-   Paper mode, clear word and reset puzzle are rare, and the last two destroy
-   work, so they sit behind a tap instead of on the solving path. */
+/* The title row's menu. Its actions are rare and two of them destroy work, so they sit behind a tap. */
 .menu-wrap { position: relative; margin-left: auto; align-self: center; }
-/* The button is taller than the score line beside it: a finger-sized target on
-   touch screens. Negative margins of half the difference let it hang over the
-   row's edges, so the row is only as tall as its text and the gap under it
-   matches the gap above it. The menu still opens below the button. */
+/* The button is taller than the score line beside it. Negative margins of half the difference let it hang over
+   the row's edges, so the row is only as tall as its text. --btn-font and --btn-pad must match the button's
+   own. */
 .puzzle-head .menu-wrap { --btn-font: 1rem; --btn-pad: 4px;
   margin-block: calc((.85rem * 1.25 - var(--btn-font) - 2 * var(--btn-pad) - 2px) / 2); }
 .menu-btn { font-size: 1rem; line-height: 1; padding: 4px 12px; letter-spacing: .1em; }
@@ -528,11 +414,9 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 .menu.hidden { display: none; }
 .menu .tool { text-align: left; }
 .menu .paper-toggle { padding: 6px 4px; font-size: .88rem; }
-/* Paper mode's switch: a checkbox, one tap anywhere on the words. */
 .paper-toggle { display: inline-flex; gap: 4px; align-items: center; color: var(--muted); cursor: pointer; }
 
-/* A check must always report what it found — a silent check reads as a dead
-   button. See announceCheck()/pulseCells() in app.js. */
+/* A check always reports what it found: a silent one reads as a dead button. See announceCheck() in check.js. */
 .check-result {
   margin: -8px 0 14px; padding: 3px 0 3px 9px; font-size: .8rem; line-height: 1.4;
   color: var(--muted); border-left: 3px solid var(--line);
@@ -541,7 +425,7 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 .check-result.ok  { color: var(--ok); border-left-color: var(--ok); }
 .check-result.bad { color: var(--wrong); border-left-color: var(--wrong); }
 
-/* the squares a check just examined flash, so its scope is visible too */
+/* The squares a check just examined flash, so its scope is visible (pulseCells in check.js). */
 @keyframes cell-pulse {
   from { box-shadow: inset 0 0 0 3px var(--accent); }
   to   { box-shadow: inset 0 0 0 3px transparent; }
@@ -549,20 +433,10 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 .cell.pulse { animation: cell-pulse .6s ease-out; }
 @media (prefers-reduced-motion: reduce) { .cell.pulse { animation: none; } }
 
-/* A clue's own solve gets a quiet tint that settles away — smaller than the
-   whole-puzzle #celebrate above, on purpose: that one fires fireworks because the
-   grid finishing IS the finish, and a single clue coming out is not (see the
-   note on #celebrate). Green (--ok) rather than the check pulse's --accent, so
-   the two reads never blur into each other. Fires once, from the moment
-   typing completes an entry — never on re-render, restore, or a revealed
-   answer — see celebrateSolve() in app.js. Box-shadow only, so it cannot shift
-   layout or touch focus.
-
-   Solving with no hints and no letter reveals gets the same shape, same
-   duration, in gold (--sel, the letter-strip's "this one" colour) instead of
-   green — a second tier distinguished by which colour it is, never by being
-   longer or louder. `.clean` only sets which colour the shared
-   keyframe reads. */
+/* One solved clue: a small tint that settles away, green so it differs from the check pulse. It fires once,
+   when typing completes an entry, never on re-render, restore or a revealed answer (celebrateSolve in
+   check.js). Box-shadow only, so it cannot shift layout. .clean (no hints, no letter revealed) changes only the
+   colour, to gold. */
 @keyframes cell-solve {
   from { box-shadow: inset 0 0 0 3px var(--solve-tint, var(--ok)); }
   to   { box-shadow: inset 0 0 0 0 transparent; }
@@ -570,15 +444,12 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 .cell.solved-flash { animation: cell-solve .45s ease-out; }
 .cell.solved-flash.clean { --solve-tint: var(--sel); }
 @media (prefers-reduced-motion: reduce) {
-  /* No motion, but still a state change: a held tint for the same span the
-     animation would have run, cleared by the same JS timeout. */
+  /* No motion, but still a state change: a held tint. REDUCED_TINT_MS in check.js clears it and matches the
+     .45s above. */
   .cell.solved-flash { animation: none; box-shadow: inset 0 0 0 3px var(--solve-tint, var(--ok)); }
 }
 
-/* The tick beside a clue that is out. Same entrance the verdict pill uses, then
-   it stays put: a mark, not a flash, because the flash on the cells is the one
-   you miss when your eyes were on the clue. Gold when nothing was bought for it,
-   matching .cell.solved-flash.clean. */
+/* The tick beside a solved clue; it stays. Gold when no hint was used, like .cell.solved-flash.clean. */
 .clue-done { display: inline-block; margin-right: 4px; font-weight: 700; color: var(--ok); }
 .clue-done.clean { color: var(--sel); }
 @media (prefers-reduced-motion: no-preference) {
@@ -590,39 +461,26 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
   border: 1px solid var(--line); border-left: 4px solid var(--accent);
   border-radius: 8px; background: var(--card); padding: 12px 15px; margin-top: 4px;
 }
-/* The clue is read in both forms — as a row of picking chips and, at rest,
-   as the same chips inert (see .gw.still below) — so this element's own
-   metrics never move between them; only the words' border colour does. */
-/* One size, everywhere. The clue used to read a step smaller on a wide screen
-   than on a tablet, and the big one is the right one on both: it is the thing
-   being read — render the clue as big as when it's selected, all the time.
-   Stated once so the two cannot drift apart again. */
+/* The clue is the same size at every width, and has the same metrics at rest (.gw.still) as while its words are
+   being picked. */
 .hint-clue { font-size: 1.3rem; line-height: var(--gw-line); margin-bottom: 6px; }
 .hint-clue .entry-tag { font-weight: 700; font-family: -apple-system, Helvetica, sans-serif; margin-right: 6px; }
 #hint-meter { font-size: .8rem; margin-bottom: 8px; }
 .pat-boxes { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; }
-/* One row per word of the enumeration, so the divisions are visible and a long
-   entry wraps between words in preference to inside one. The gap that says "new
-   word" has to be plainly bigger than the gap between two letters of the same
-   word, or it says nothing. */
+/* One row per word of the enumeration, so a long entry wraps between words before it wraps inside one. The gap
+   between words must be plainly bigger than the gap between letters. */
 .pat-word { display: flex; gap: 3px; }
 .pat-word.brk-space { margin-right: 10px; }
 .pat-sep { margin: 0 1px; color: var(--muted); font: 700 1.05rem/1 -apple-system, Helvetica, Arial, sans-serif; }
-/* These are not decoration, they are the control you tap to say which square you
-   are typing into, and you read the letters in them while you do it. At .82rem
-   they were ~20x23px — under a fingertip and under the 44px iOS minimum, and the
-   letters too small to check at a glance. Sized in em off the
-   box's own font-size, so the one number below moves the letter and the target
-   together and the breakpoint only has to raise the font. */
+/* These are tap targets that choose the square you type into. Sized in em off the box's own font-size, so one
+   number moves the letter and the target together. */
 .pat-box {
   width: 1.7em; height: 1.95em; border-radius: 3px;
   display: inline-flex; align-items: center; justify-content: center;
   font: 700 1.05rem/1 -apple-system, Helvetica, Arial, sans-serif;
-  /* Shrink to fit, never grow past the size above. 1.72 rather than 1.7 is a
-     hair of slack so rounding never costs a whole line, and the 12px is what a
-     word break costs on top of the gap already counted. The floor is the iOS tap
-     minimum: below it the box stops being a control you can hit, so the strip
-     goes back to wrapping instead. */
+  /* Shrink to fit, never grow past the size above. --n is the number of boxes and --w of word breaks
+     (patternHTML in guess.js). 1.72 rather than the 1.7em width is slack for rounding; 12px is what a word
+     break adds. Below the floor the strip wraps between words instead. */
   font-size: clamp(.62rem, calc((100cqw - (var(--n, 1) - 1) * 3px - var(--w, 0) * 12px) / var(--n, 1) / 1.72), 1.05rem);
   background: var(--bg); color: var(--fg); border: 1px solid var(--line);
   padding: 0; margin: 0; cursor: pointer; -webkit-appearance: none;
@@ -633,9 +491,8 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 .pat-box.unchecked { border: 1px dashed var(--muted); }
 .pat-box.revealed { color: var(--accent); }
 .pat-box.wrong { color: var(--wrong); border-color: var(--wrong); }
-/* The selected box: tapping a letter selects it, and the next Backspace deletes it
-   or the next letter typed replaces it. Filled like the grid's own cursor square
-   so the two read as one selection, and it moves with the cursor. */
+/* The selected box: the next Backspace deletes it or the next letter replaces it. Filled like the grid's
+   cursor. */
 .pat-box.cur { outline: 2px solid var(--sel); outline-offset: 1px; background: var(--cell-sel, var(--sel)); color: #1a1a1a; }
 .hint-step { margin: 10px 0; padding-top: 8px; border-top: 1px dashed var(--line); }
 .hint-step .step-label {
@@ -643,19 +500,14 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
   text-transform: uppercase; letter-spacing: 1px; color: var(--accent);
   display: block; margin-bottom: 4px;
 }
-/* A rung won by pointing at the right words. Green and a left rule, because the
-   label is the only place these differ from a bought rung and one extra word in
-   the same colour disappears into the row of them. */
+/* A step earned by a right answer rather than bought: a green rule and one extra word in the label. */
 .hint-step.won { border-left: 3px solid var(--ok); padding-left: 8px; }
 .step-won {
   color: var(--ok); margin-left: 8px; letter-spacing: .06em;
 }
 .hint-step p, .hint-step ul { margin: 4px 0; }
-/* One colour pair per hint step, keyed by step: the note (by id, so no markup
-   carries a class) and the step chooser chip (by class) both read --step-bg /
-   --step-fg from here. Pieces wears the accent its picked words wear. The
-   Letters tab (the anagram wheel, a free tool rather than a note) has its own
-   pair too. */
+/* One colour pair per hint step: its note (by id) and its chip on the track (by class) both read --step-bg and
+   --step-fg. The Letters tab, a free tool, has a pair too. */
 [id^="hint-note-indicators"], .hint-track button.step.ind { --step-bg: var(--ind-bg); --step-fg: var(--ind-fg); }
 #hint-note-definition, .hint-track button.step.def { --step-bg: var(--def-bg); --step-fg: var(--def-fg); }
 #hint-note-type, .hint-track button.step.typ { --step-bg: var(--typ-bg); --step-fg: var(--typ-fg); }
@@ -670,16 +522,13 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 }
 .hint-step[hidden] { display: none; }
 .hint-step ul { padding-left: 20px; }
-/* The general rule: a small chip at the end of the rung's last line, opening
-   in place under it, so the rung takes no extra room until it is tapped. */
+/* The general rule: a small chip at the end of the step's last line, opening in place under it. */
 .rule-chip { display: inline; font: inherit; font-size: .72rem; font-weight: 700; line-height: 1.2;
   letter-spacing: .04em; color: var(--accent); background: var(--accent-soft); border: 0;
   border-radius: 9px; padding: 1px 7px; margin-left: 2px; cursor: pointer; vertical-align: 1px; }
 .rule-chip[aria-expanded="true"] { color: var(--bg); background: var(--accent); }
-/* The clue's formula. Under the type rung it is a picture (blank chips are
-   spans: plain, not tappable); under the blocks rung the blank chips are
-   buttons, dashed, and a taken piece keeps its place and goes solid. Wraps
-   rather than scrolls, so it reads on a phone. */
+/* The clue's formula. Under the type step it is a picture, and its blank chips are spans. Under the blocks step
+   the blank chips are buttons, dashed, and a taken piece goes solid in place. It wraps, for a phone. */
 .formula { margin-top: 6px; line-height: 2; }
 .formula-lead, .formula-word { color: var(--muted); font-size: .88rem; }
 .formula-chip { font: inherit; font-size: .82rem; font-weight: 700; color: var(--accent);
@@ -693,19 +542,10 @@ span.formula-chip:not(.got) { color: var(--muted); background: none; border: 1px
   border-left: 3px solid var(--accent-soft); font-size: .88rem; color: var(--muted); }
 .device-rule .learn-link { white-space: nowrap; }
 .hint-step .gives { font-weight: 700; font-family: -apple-system, Helvetica, sans-serif; }
-/* The precise (compound) clue type — named only once the family, definition and
-   indicators have already been given away. Quieter than the prose above it. */
+/* The precise (compound) clue type, quieter than the prose above it. */
 .hint-step .mechanism { font-size: .8rem; color: var(--muted); }
-/* The newcomer's line, directly above the buttons it is about. Quiet on
-   purpose: it is not a step of the ladder and must not read as one, so no card,
-   no border box and no colour of its own — a rule down the side, the muted text
-   the rest of the panel uses for asides, and it is gone for good after the
-   first hint. See NUX_LINES in app.js for when each one is spent. */
-/* The welcome modal: step one of the same cursor the .nux lines are, drawn as a
-   dialog instead of a line because it is the only one that has to be read BEFORE
-   the grid, and the panel it would otherwise sit in is below the fold on a
-   phone. Fixed and centred over a scrim, so there is nothing else to look at and
-   nothing to scroll past — the two buttons are the only way out. */
+/* The welcome modal: worked example and all, fixed and centred over a scrim. The rest of the newcomer's walk is
+   .nux. */
 .welcome {
   position: fixed; inset: 0; z-index: var(--z-toast);
   display: flex; align-items: center; justify-content: center;
@@ -719,9 +559,6 @@ span.formula-chip:not(.got) { color: var(--muted); background: none; border: 1px
 }
 .welcome-card h2 { margin: 0 0 8px; font-size: 1.25rem; }
 .welcome-card p { margin: 8px 0; }
-/* The worked example is the whole point of the dialog — a rule of prose about
-   definitions teaches nobody, one clue taken apart teaches everybody — so it is
-   the one block with a box of its own. */
 .welcome-eg {
   margin: 12px 0; padding: 10px 12px;
   background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
@@ -731,15 +568,9 @@ span.formula-chip:not(.got) { color: var(--muted); background: none; border: 1px
 .welcome-eg ul { margin: 0; padding-left: 1.1em; }
 .welcome-eg li { margin: 3px 0; font-size: .9rem; color: var(--muted); }
 .welcome-do { margin-top: 14px; }
-/* The call to action is the one button on the site that has to be pressed, so it
-   is the one button that does not look like the toolbar. */
 .welcome-cta { font-size: 1rem; padding: 10px 16px; background: var(--accent); color: var(--card); border-color: var(--accent); }
 
-/* The rung the welcome dialog just promised. Pulses only while the first-grid
-   cursor is on the ladder line and only on the rung that line is about: the
-   dialog says "take the first one", and on a phone the solver arrives at a row
-   of five identical buttons with no idea which. Stops for good at the first
-   hint, like every other part of this. */
+/* The step the newcomer's line is about. Pulses only while that line is up (nuxFreeRung). */
 .rung-point { box-shadow: 0 0 0 0 var(--accent); animation: rung-point 1.8s ease-out 3; }
 @keyframes rung-point {
   0% { box-shadow: 0 0 0 0 rgba(120,120,120,.55); }
@@ -748,35 +579,26 @@ span.formula-chip:not(.got) { color: var(--muted); background: none; border: 1px
 }
 @media (prefers-reduced-motion: reduce) { .rung-point { animation: none; } }
 
-/* The walk pointing INSIDE a question, and at the empty squares once the pieces
-   are out. It keeps a steady ring as well as the pulse, and the pulse does not
-   stop: the line beside it says to tap what is lit up, and a pointer that times
-   out after three beats leaves that sentence pointing at nothing. */
+/* The walk pointing at something inside a question, or at the empty squares. The pulse does not stop, and there
+   is a steady ring too: the line beside it says to tap what is lit up. */
 .walk-point { outline: 2px solid var(--accent); outline-offset: 1px;
   box-shadow: 0 0 0 0 var(--accent); animation: rung-point 1.8s ease-out infinite; }
 @media (prefers-reduced-motion: reduce) { .walk-point { animation: none; } }
 
-/* The scrim, cut through at one control. A huge spread rather than four edge
-   divs: one box, no seams, and it follows the rung with a single rect. It never
-   takes a tap — the press it is asking for has to reach the button under the
-   hole — so it is out of hit testing entirely, like the .nux line below. */
+/* The scrim, cut through at one control: one box with a huge shadow, so there are no seams and one rect moves
+   it. It never takes a tap, because the tap has to reach the control under the hole. */
 .spotlight {
-  /* Absolute, in page coordinates, so the hole is welded to the thing it is
-     pointing at: a fixed hole has to be redrawn on every frame of a scroll,
-     and the frame it misses is the one where it sits over the wrong row. The
-     shadow is spread far enough to darken any viewport the page can show. */
+  /* Absolute, in page coordinates, so the hole scrolls with what it points at. A fixed hole would need
+     redrawing on every scroll frame and would lag. The shadow is spread enough to darken any viewport. */
   position: absolute; z-index: var(--z-scrim);
   border-radius: 10px; pointer-events: none;
   outline: 2px solid var(--accent);
   box-shadow: 0 0 0 9999px rgba(0,0,0,.55);
 }
 
-/* The walk's sentence, beside the hole rather than inside it. What is being
-   pointed at can be anywhere on the page — the squares to type into are
-   nowhere near the panel the line lives in — and one hole big enough to hold
-   both is the whole screen, which lights nothing. It rides the spotlight, so
-   it paints over the scrim without needing a z-index the panel cannot give it,
-   and it flips above the hole when the hole is near the foot of the screen. */
+/* The walk's sentence, beside the hole: the hole can be far from the panel, and one big enough for both would
+   light nothing. It is the spotlight's child, so it paints over the scrim, and it flips above the hole near the
+   foot of the window. */
 .spot-say {
   position: absolute; left: 0; top: 100%; margin: 8px 0 0;
   min-width: 14em; max-width: 24em; padding: 7px 10px;
@@ -786,65 +608,45 @@ span.formula-chip:not(.got) { color: var(--muted); background: none; border: 1px
   box-shadow: 0 2px 10px rgba(0,0,0,.35);
 }
 .spotlight.say-above .spot-say { top: auto; bottom: 100%; margin: 0 0 8px; }
-/* One sentence, one place. While the spotlight is saying it this line holds no
-   words at all (see sayIt in app.js) — the words themselves are never in two
-   nodes at once, so no stylesheet can be the thing standing between the solver
-   and reading the instruction twice. What is left here is an empty box with a
-   border down its left, and that is what this hides. */
+/* The newcomer's line (NUX_LINES in newcomer.js). While the spotlight says the sentence this node holds no
+   words (sayIt), so the sentence is never in two places; this hides its empty box. */
 .nux.in-spot { display: none; }
 
 .nux {
   margin: 10px 0 0; padding: 2px 0 2px 10px;
   border-left: 2px solid var(--accent);
   font-size: .85rem; color: var(--muted); max-width: 46em;
-  /* Nothing here is tappable, and a tap that landed on it would blur #kbd — the
-     keyboard leaving reflows the viewport just as the next rung opens, which is
-     the flash every other thing in this panel wires a mousedown keeper against.
-     Out of hit testing entirely is the version with no hazard to keep: a tap
-     passes through to the panel, exactly as a tap beside the line already does. */
+  /* Not tappable, and a tap that landed on it would blur #kbd: the keyboard closing reflows the page. Out of
+     hit testing, a tap passes through to the panel. */
   pointer-events: none;
   animation: nux-in var(--mo-in) var(--mo-ease) both;
 }
 @keyframes nux-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .nux { animation: none; } }
 #hint-next { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
-/* A flex item is squeezed before the strip wraps, so the longest label breaks
-   across two lines inside its own box while the box beside it keeps its room —
-   "What kind of clue is this?" read as two lines on an iPad. A button is the
-   width of its words: the strip wraps instead. Same rule for the letter chunks
-   of the matching question, which are a fixed width each. */
+/* A button keeps the width of its words: the strip wraps, not the label. */
 #hint-next button { flex: 0 0 auto; }
-/* Once the clue is solved the rest of the ladder costs nothing. The decision to
-   open one is made at the button, so the button has to be the thing that says
-   so — the meter line above it was already saying it and was still being missed. */
 #hint-next button.free { border-color: var(--ok); color: var(--ok); }
 #hint-escape { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line); font-size: .8rem;
   display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 #hint-escape:empty { display: none; }
 #hint-escape button { color: var(--muted); }
 #hint-escape button:hover { color: var(--fg); }
-/* The one help button, in the question (or the card of a step with no
-   question), right under the prompt: the accent, because it is the way to be
-   told or to lock in. (arm-cost, further down, still wins when armed.) */
+/* The one help button, right under the prompt. The .arm-cost rule further down must stay after this one to win. */
 .tell-row { margin: 8px 0 0; }
 .tell-row button.help-show { color: var(--accent); border-color: var(--accent); font-weight: 600;
   max-width: 100%; white-space: normal; text-align: left; }
 .tell-row button.help-show:hover { color: var(--accent); filter: brightness(1.12); }
 .help-next { margin: 10px 0 0; }
 .help-next .step-label { display: block; }
-/* "More": rare things (Reveal answer, Report a bad hint, the blog link) on a
-   row of their own under the bar. */
+/* The "More" actions, on a row of their own under the bar. */
 #hint-escape .help-more { flex-basis: 100%; margin-top: 4px; }
 #hint-escape .help-more[hidden], #hx-letter[hidden] { display: none; }
 #hint-escape .help-more button { margin: 0 6px 4px 0; }
 #hint-escape .blog-link { display: inline-block; margin: 4px 0 0 6px; color: var(--muted); }
 #hint-escape .blog-link:hover { color: var(--fg); }
-/* In the strip, in place of the button that opened it — reporting a bad hint
-   must not cost a panel, a page or an address to write to. But it is still a
-   sentence about what went wrong, so it gets the full width of the strip and
-   two lines to start with, and grows from there (app.js) up to this cap. Both
-   ends of that have been wrong in a day — one line was "comically small", four
-   was "too big" — so the box is small at rest and only the typing enlarges it. */
+/* The note for reporting a bad hint, in place of the button that opened it. Small at rest; report.js grows it
+   as you type, up to this max-height. */
 .rp-note {
   display: block; width: 100%; box-sizing: border-box; margin: 6px 0;
   font: inherit; font-size: .85rem; line-height: 1.45; padding: 8px 10px;
@@ -854,37 +656,18 @@ span.formula-chip:not(.got) { color: var(--muted); background: none; border: 1px
 }
 #hint-next button { border-color: var(--accent); color: var(--accent); background: transparent; }
 #hint-next button:hover { background: var(--accent-soft); }
-/* The rungs you can skip ahead to. Deliberately quieter than the next one: the
-   ladder's order is still the advice, this is just the door out of it. */
 #hint-next button.ghost { border-color: var(--line); color: var(--muted); }
 #hint-next button.ghost:hover { border-color: var(--accent); color: var(--accent); }
-/* Rungs from a later tier: visible so the ladder's shape is legible, disabled
-   because they give away the ones above them. Shown rather than hidden — a
-   button that appears out of nowhere reads as a glitch, one that unlocks reads
-   as progress. */
 #hint-next button.locked, #hint-next button.locked:hover {
   border-color: var(--line); color: var(--muted);
   opacity: .45; cursor: not-allowed; background: transparent;
 }
 
-/* Pointing at the words before the rung points at them. The clue is reprinted
-   as buttons rather than the marked-up copy above being made tappable, because
-   that copy already carries the setter's italics and every highlight bought so
-   far — a word there is three things at once, and a fourth would be one too
-   many. Down here it is only ever "picked" or "not". */
-/* One line-height for the clue in every state it is ever in. Grading swaps the
-   markup underneath these words, and any metric that differs between the two
-   forms re-wraps the whole clue at the moment the solver is trying to read what
-   changed. Nothing below may override it. It is the same token .hint-clue is
-   set from — the copy nested inside it and the standalone copy a linked clue
-   gets are the same sum, so there is no second number to keep in step. */
+/* One line-height for the clue in every state, shared with .hint-clue: grading swaps the markup under the
+   words, and any metric that differed would re-wrap the clue. Nothing below may override it. */
 .guess-clue { line-height: var(--gw-line); }
-/* The question appears in the panel BELOW while the thing to tap is the clue
-   ABOVE it, so nothing on screen moves at the place the solver has to act. One
-   flash when picking begins, sending the eye up to the line that just became
-   interactive. It fires once because the class goes on the
-   element rather than into the markup setHTML rewrites, so a re-render mid-guess
-   does not restart it. */
+/* The question appears below while the thing to tap is the clue above it, so the clue flashes once when picking
+   begins. panel.js puts the class on the element, not in the markup, so a re-render does not restart it. */
 .hint-clue.picking {
   border-radius: 6px; animation: clue-live var(--mo-pulse) var(--mo-ease) 1;
 }
@@ -894,97 +677,52 @@ span.formula-chip:not(.got) { color: var(--muted); background: none; border: 1px
   100% { box-shadow: 0 0 0 0 transparent; }
 }
 @media (prefers-reduced-motion: reduce) { .hint-clue.picking { animation: none; } }
-/* A word you point at wears the colour of the thing you are pointing it out AS:
-   green on the definition rung because a definition is green everywhere else on
-   the page, pink on the others because that is what an indicator and a wordplay
-   fragment wear. Picking used to have its own neutral accent,
-   which taught one colour for "I chose this" and a different one for the thing
-   just correctly chosen. The site has exactly these two highlight colours; the
-   picker must not invent a third. */
+/* A picked word wears the colour its kind of thing has everywhere else: green for a definition, pink for an
+   indicator. */
 .guess-clue { --pick-bg: var(--ind-bg); --pick-fg: var(--ind-fg); }
 .guess-clue.pick-definition { --pick-bg: var(--def-bg); --pick-fg: var(--def-fg); }
-/* Picking letters (the Pieces question, the letter wheel's words) is not
-   picking an indicator, so it gets its own colour: the Pieces blue. */
+/* Picking letters or pieces is not picking an indicator, so it wears the Pieces blue. */
 .guess-clue.pick-blocks, .guess-clue.pick-letters { --pick-bg: var(--accent-soft); --pick-fg: var(--accent); }
-/* Dragging across the words picks the run under the finger, so the browser must
-   not read the same gesture as selecting text. pan-y rather than none: a drag
-   that starts on a word still has to be able to scroll the page. */
+/* Dragging across the words picks a run, so it must not select text. pan-y rather than none: a drag that starts
+   on a word must still scroll the page. */
 .guess-clue { -webkit-user-select: none; user-select: none; }
-/* Except at rest (see .gw.still below): nothing is being dragged there, so the
-   clue reads as a normal sentence and can be selected and copied like one. */
+/* At rest nothing is dragged, so the clue can be selected and copied. */
 .guess-clue.still { -webkit-user-select: text; user-select: text; }
 .guess-clue .gw { touch-action: pan-y; }
-/* Every property that decides the box, set the same for every form a word
-   takes: a <button> while it is tappable, a <span> once it has been graded,
-   and a <span> again — .gw.still — for the ordinary case of nothing being
-   asked about it yet. A UA stylesheet dresses a button and a span very
-   differently, and an unset property here is paid either in the words
-   shuffling on the tap that grades them or in the whole clue reflowing the
-   moment picking starts or ends. */
+/* Every property that decides the box, set the same for every form a word takes: a <button> while it is
+   tappable, a <span> when graded or at rest (.gw.still). Browsers dress the two differently, so a property left
+   unset here would shift the words when one becomes the other. */
 .gw {
   display: inline-block; box-sizing: border-box; vertical-align: baseline;
   -webkit-appearance: none; appearance: none;
   font: inherit; line-height: 1.35; text-align: center;
-  /* A hairline down, and across a box that paints wider than it measures. Room
-     MEASURED here is added to the clue AT REST, because the box is carried in
-     every state, visible or transparent: across it lands in the gap between two
-     words and the clue stops reading as a sentence, and down it is worse still,
-     since this box is the floor of the clue's line box (see --gw-box) and a
-     pixel added for a thumb is a pixel of white between two lines of a clue that
-     wrapped, which no line-height takes back. So the horizontal room is given
-     straight back as margin — the same trick the band's seam uses below — and
-     the border sits 4px off its word without a glyph moving. Down there is no
-     such trick, so a hairline is the whole budget: grow the target by growing
-     --gw-box, which grows the leading with it, on purpose. */
+  /* The box is there in every state, so its room is added to the clue at rest too. Across, the padding is given
+     back as margin, so the words keep their spacing. Down there is no such trick: this box is the floor of the
+     line box, so any extra height is white space between lines. To grow the target, grow --gw-box, which grows
+     the leading with it. */
   padding: 1px 4px; margin: 0 -4px;
   background: transparent; border: 1px solid var(--line); border-radius: 4px;
 }
-/* A hairline in --line is the border every inert box on the page wears, so an
-   untapped word read as a box rather than as a target. Only the ones that are
-   actually buttons get the dashed rule in the rung's own colour: .gw is also
-   rendered as a <span> once the guess has been graded, and a graded word must
-   not still look like something to press. */
+/* Only real buttons get the dashed border: a graded word is a <span> and must not look like something to press. */
 button.gw { border-style: dashed; border-color: var(--pick-fg); }
-/* This sentence is the only thing that says WHERE to act, and it was muted grey
-   — the page's styling for an aside. It is the instruction. */
 .tap-hint { color: var(--accent); font-weight: 600; }
 .gw.on { background: var(--pick-bg); border-color: var(--pick-fg); color: var(--pick-fg); }
-/* A word an earlier rung already named. Still there — knowing where the
-   definition ends is most of knowing where the wordplay starts — but plainly not
-   one of the things being asked about: no border to read as a target, and
-   dimmed, so what is left to choose from is what stands out. */
+/* A word an earlier step already named: still shown, but dimmed and with no border to read as a target. */
 .gw.known {
   border-color: transparent; color: var(--muted); opacity: .75;
 }
-/* The clue at rest, nothing currently asked: still one .gw box per word — same
-   padding, same margin, same border WIDTH as a picking button — just an inert
-   one, so nothing about the clue's own shape has to change the moment picking
-   starts. A transparent border, not no border, is what makes that true. */
+/* At rest: the same box with a transparent border, not no border, so the clue keeps its shape when picking
+   starts. */
 .gw.still { border-color: transparent; }
 
-/* The seven families, offered whole and in ladder order under every clue that
-   asks: the list IS the vocabulary the site teaches, so it is the same list
-   every time and never narrowed to the plausible ones. The tap is the answer,
-   so they are targets before they are anything else.
-
-   Two columns, not one row. The seven labels come to 92 characters and two of
-   them run past 28, so one row needs roughly 740px of strip — wider than any
-   panel this site draws. Sizing the type off the width could not win that: it
-   bottomed out at its .7rem floor AND wrapped anyway, leaving "&lit" alone on a
-   line of its own. A grid cannot orphan a chip, because the cells
-   are equal and aligned whatever is in them, and an odd last chip takes the
-   whole width instead of sitting by itself in column one. The type is a plain
-   readable size now that no layout depends on it. */
+/* The clue-type families: the same list, commonest first (FAMILY_CHIPS in steps.js), under every clue that asks.
+   Two columns, because one row of labels is wider than the panel and would wrap unevenly. An odd last chip takes
+   the whole width. */
 .guess-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 8px 0 0; }
 .guess-choices .gc:last-child:nth-child(odd) { grid-column: 1 / -1; }
 
-/* Grading, worn by the words. A count in a sentence cannot say WHICH words, and
-   which words is the whole lesson — so the ones that were right keep the colour
-   they were picked in. These are entrances, not a slot to read in: the marked clue stays put.
-   Every animation here is scoped to .fresh, which the verdict wears only on the
-   draw that first shows it: the panel is rewritten on every keystroke and every
-   selection, and an entrance that replays on each one is a fidget, not an
-   entrance. */
+/* The right words keep the colour they were picked in. Every entrance here is scoped to .fresh, which the
+   verdict wears only the first time it is drawn, because the panel is rewritten on every keystroke. */
 .gw.hit { background: var(--pick-bg); border-color: var(--pick-fg); color: var(--pick-fg); }
 .guess-result.fresh .gw.hit { animation: gw-hit var(--mo-in) var(--mo-ease); }
 @keyframes gw-hit {
@@ -992,45 +730,23 @@ button.gw { border-style: dashed; border-color: var(--pick-fg); }
   45%  { transform: scale(1.14); }
   to   { transform: scale(1); }
 }
-/* Scoped to match the rules above, or it loses to them on specificity. */
+/* Must match the specificity of the rules above, or it loses to them. */
 @media (prefers-reduced-motion: reduce) {
   .guess-result.fresh .gw.hit { animation: none; }
 }
 
-/* The verdict, immediately above the rung it judged. Right is stated in the
-   definition's own colour, because being right about where the definition sat
-   is the thing the colour has meant all along. A miss is not coloured at all:
-   it is a step in the lesson, not an error state. */
+/* The verdict on a right answer, just above the step it opened, in the definition's colour. */
 .guess-result { margin-top: 12px; }
 .guess-result .guess-clue { margin: 4px 0 0; }
-/* The graded clue travels from the bottom of the panel, where the question was,
-   up to the rung it judged — see flipPlay. The transform is set inline; this is
-   only here to say the element is expected to move. */
+/* The graded clue travels from where the question was up to its step. flipPlay() in guess.js sets the transform
+   inline. */
 .guess-clue { will-change: transform; }
 @media (prefers-reduced-motion: reduce) { .guess-clue { will-change: auto; } }
-/* Which way it went has to land before the sentence is read: a colour change on
-   one line of small text is easy to miss, and on the type rung the sentence is
-   the whole verdict — there are no words to mark up underneath it. So right
-   arrives, and a miss shakes its head. A miss still isn't coloured; the motion
-   says it instead. */
-/* And it has to be FOUND before it can be read. It was .9rem — smaller than the
-   body text it was announcing a result to — so the eye was not drawn to the
-   right verdict when it appeared. The answer is not another
-   animation: the marked clue is travelling at that moment and motion beside
-   motion is a race. It is size and a shape — the right verdict is an object on
-   the page, in the definition's own tint, not a coloured line of small print. */
+/* Bigger than the body text, so the verdict is noticed when it appears. */
 .guess-verdict { margin: 10px 0 2px; font-size: 1.05rem; }
-/* A block that shrinks to its text, NOT an inline-block. The pill was sitting in
-   a line box, so it was aligned on a baseline it did not share with anything and
-   carried a strip of leading under it that belonged to text that was not there —
-   the gap above it and the gap below it were different sizes for no reason the
-   page could show you. A block has no line box and no
-   baseline to answer to, and fit-content keeps it the width of the sentence. */
-/* The radius is one line tall, not 999px. A pill's radius is half its height,
-   so on the two-line verdicts — a compound clue's "yes, and it is also this" is
-   two sentences — a 999px corner curved in far enough to sit under the words.
-   1em curves the ends of a single line exactly as before and
-   stops growing when the sentence wraps. */
+/* Shrinks to its text but stays a block, not an inline-block: a line box would add leading under it and make
+   the gaps above and below differ. The radius is 1em, not 999px, whose corners would cut under the words when
+   the sentence wraps. */
 .guess-verdict.right {
   width: fit-content; color: var(--def-fg); font-weight: 700; line-height: 1.4;
   background: var(--def-bg); padding: 6px 12px; border-radius: 1em;
@@ -1044,39 +760,21 @@ button.gw { border-style: dashed; border-color: var(--pick-fg); }
 @media (prefers-reduced-motion: reduce) {
   .guess-result.fresh .guess-verdict.right { animation: none; }
 }
-/* How the last lock-in went, one line: carried onto the next question, and above
-   the step a wrong one opened. Right wears the right verdict's tint; a miss is
-   plain muted text, never red. */
+/* How the last answer went, in one line: carried onto the next question, or above the step a wrong one opened.
+   A miss is muted, never red. */
 .step-result { margin: 4px 0 8px; font-weight: 600; line-height: 1.4; }
 .step-result.right {
   width: fit-content; color: var(--def-fg); background: var(--def-bg);
   padding: 3px 10px; border-radius: 1em;
 }
 .step-result.miss { color: var(--muted, #666); }
-/* Everywhere but the picker a mark is one element around a whole phrase, and the
-   padding and rounding above make it a pill. The picker prints the clue a word
-   at a time — a .gw box per word, the spaces between them marked up on their own
-   (see pickableClueHTML) — so ONE marked run arrives there as a piece per word
-   and a piece per space. A pill per piece paints a run as a row of beads. In
-   there a mark is a fragment of a band, not a pill: it paints edge to edge, and
-   only the run's two ends, which markUp names with data-edge, are rounded.
-
-   Class-agnostic on purpose, and it must stay below the pill rules it undoes:
-   the two selectors weigh the same, so source order is what decides, and a mark
-   class added later has to arrive already banded rather than beaded.
-
-   A piece keeps the pill's room on all four sides; what it must not keep is the
-   WIDTH. Padding on an inline box is width, and width on every piece is the gap
-   that beaded the run in the first place — so the sides are handed straight back
-   as margin. The colour then paints --band-pad past each piece into its
-   neighbours', which is what makes a run read as one long pill, while the clue
-   measures exactly as it does with no mark on it at all. That overlap is also
-   what carries the band under the 1px border every .gw wears, across the marked
-   space between two words included, so --band-pad has to stay the wider of the
-   two or the run is beaded again at hairline width. The chips are lifted above
-   it — a positioned element paints after its unpositioned siblings — so a picked
-   word's coloured border still draws ON TOP of the band instead of being painted
-   out by it. */
+/* The picker prints the clue a word at a time, with the spaces between marked up on their own (pickableClueHTML
+   in ask.js), so one marked run arrives in pieces. In here a mark is a stretch of a band, square except at the
+   run's two ends, which markUp() names with data-edge. This must stay below the mark pills in shared.css: the
+   selectors weigh the same, so source order decides. It names no class, so a new mark class is covered. The
+   side padding is handed back as margin: the colour overlaps the next piece and joins the run, and the clue
+   measures as if unmarked. That overlap also has to cover the 1px border of every .gw, so --band-pad must stay
+   wider than it. The .gw boxes are positioned so that a picked word's border paints on top of the band. */
 .guess-clue mark {
   padding: var(--band-pad); margin: 0 calc(-1 * var(--band-pad)); border-radius: 0;
 }
@@ -1084,21 +782,14 @@ button.gw { border-style: dashed; border-color: var(--pick-fg); }
 .guess-clue mark[data-edge~="end"] { border-radius: 0 3px 3px 0; }
 .guess-clue mark[data-edge~="start"][data-edge~="end"] { border-radius: 3px; }
 .guess-clue .gw { position: relative; }
-/* A highlight fades in rather than snapping on. Taking a rung repaints the
-   clue, and the coloured span appearing at full strength — padding and all —
-   reads as the line jumping under the words being read — when the definition
-   gets bigger, animate it, not just the mark. The marks are
-   new elements every time the clue is rewritten, so this fires exactly when the
-   markup changed: setHTML() declines to write markup identical to what is
-   already there, which is what keeps an idle re-render from replaying it. */
+/* A mark fades in rather than snapping on. Marks are new elements every time the clue is rewritten, so panel.js
+   sets .marks-new only when the marks themselves changed; otherwise the fade would replay. */
 .hint-clue.marks-new mark { animation: mark-in var(--mo-in) var(--mo-ease) both; }
 @keyframes mark-in { from { background-color: transparent; color: inherit; box-shadow: none; } }
 @media (prefers-reduced-motion: reduce) { .hint-clue.marks-new mark { animation: none; } }
 
-/* What solvers thought of it, under the ladder once the answer is out and under
-   the tally when the grid is finished. Quiet on purpose: it is the last line of
-   a panel somebody opened for help, and a bright call to action there reads as
-   being sold something at the end of a lesson. */
+/* The vote, under the ladder once the answer is out and under the tally when the grid is finished. Quiet on
+   purpose. */
 .vote-row {
   display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
   margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line);
@@ -1106,14 +797,8 @@ button.gw { border-style: dashed; border-color: var(--pick-fg); }
 }
 .vote-ask, .vote-mine { color: var(--fg); }
 .vote-said { color: var(--muted); font-size: .85rem; }
-/* Unlike the row inside a hint panel — which is deliberately quiet, because a
-   bright call to action at the end of a lesson reads as being sold something —
-   this one is the only question the page ever asks, and small ghost buttons
-   under a muted tally look like a caption. It gets the room and the weight of
-   an actual question.
-   It stays on the panel's left edge, because the shout and the tally above it
-   are left-aligned paragraphs: a centred row under them is the only thing in
-   the box not lined up with anything. */
+/* The finish box's vote is the one question the page asks, so it gets more weight than the row in the panel.
+   Left-aligned like the lines above it. */
 #celebrate .vote-row {
   border-top: 1px solid var(--line);
   margin-top: 16px; padding-top: 14px; font-size: 1rem;
@@ -1121,55 +806,38 @@ button.gw { border-style: dashed; border-color: var(--pick-fg); }
 #celebrate .vote-ask { font-weight: 600; }
 #celebrate .vote-btn { font-size: .95rem; padding: 8px 16px; border-width: 2px; }
 #celebrate .vote-btn:first-of-type { border-color: var(--accent-soft); }
-/* why a definition may fairly disagree with the answer's number or part of speech */
+/* Why a definition may fairly disagree with the answer's number or part of speech. */
 .def-note {
   font-size: .85rem; color: var(--muted);
   border-left: 3px solid var(--line); padding-left: 9px; margin: 6px 0 0;
 }
-/* why the answer actually means the definition — the last thing read before the
-   answer itself, so it is emphasised rather than muted like the footnotes. */
+/* Why the answer means the definition. */
 .def-fit { margin: 8px 0 0; }
 
-/* The rung is called "Full walkthrough" and arrives as three unannounced
-   paragraphs, so a reader cannot tell which question each one answers. These
-   name them. Small and muted: they are signposts to read past, not headings —
-   the sentence after each one is the content. */
+/* Names the parts of the full walkthrough. Small and muted: signposts, not headings. */
 .wt-part {
   display: block; font-size: .7rem; letter-spacing: .06em; text-transform: uppercase;
   color: var(--muted); margin-bottom: 1px;
 }
 
-/* The app's page is wider than the documents'; the crawl links and the footer
-   under it keep the documents' measure (.static-page's 760px less its 2 x 16px
-   padding) so the footer wraps the same everywhere. */
+/* The app's page is wider than the documents'. The crawl links and footer keep the documents' measure
+   (.static-page's 760px less 2 x 16px padding), so the footer wraps the same everywhere. */
 body:not(.static-page) .seo-nav, body:not(.static-page) footer { max-width: 728px; }
 
-/* Tablets sat in the desktop two-column layout and it never fitted. The left
-   column's basis is 640px, but at 768-1024px it shrinks to ~430-600px while the
-   grid still lays out 15 cells at the 40px cap — 619px — so the grid overflowed
-   its own column AND the hint panel, the part you actually read, was squeezed
-   into a little over half the width. Two columns only earn their keep once the
-   left column can hold a full-size grid at its full basis (640 + 380 + gap +
-   padding = 1078px); below that they cost more than they give. Stacking hands
-   the current clue and its hints the whole width instead of 56% of it, and the
-   type goes up with the measure — a wider column with the same 1.02rem clue
-   would just be a longer line to squint at. */
+/* Two columns only once the left one can hold a full-size grid (640 + 380 + gap + padding = 1078px). Below that
+   the grid would overflow its column and squeeze the hint panel, so they stack. */
 @media (max-width: 1079px) {
   .left-col, .clues-col { flex: 1 1 100%; }
 }
 @media (max-width: 1079px), (pointer: coarse) {
-  /* Touch targets. .tool is 4px/.8rem — about 26px tall, which is fine under a
-     cursor and mean under a thumb. */
+  /* Touch targets: the default .tool is too short for a thumb. */
   .toolbar { gap: 8px; }
   .tool { font-size: .88rem; padding: 8px 14px; }
   .puzzle-head .menu-wrap { --btn-font: .88rem; --btn-pad: 8px; }
   #hint-next { gap: 10px; }
   #hint-next button, #hint-escape button, .tell-row button { font-size: .95rem; padding: 9px 14px; }
-  /* Same reasoning as .tool, and it matters more here: this strip is how you pick
-     the square you are typing into, so it gets tapped far more often than any
-     button on the page. 1.35rem carries the em box to ~38x43px, at the iOS
-     minimum. A 15-letter entry is then ~660px, which still fits the stacked
-     column. */
+  /* This strip picks the square you type into, so its boxes come close to the 44px iOS minimum. A 15-letter
+     entry still fits the stacked column. */
   .pat-box {
     font-size: 1.35rem;
     font-size: clamp(.62rem, calc((100cqw - (var(--n, 1) - 1) * 5px - var(--w, 0) * 15px) / var(--n, 1) / 1.72), 1.35rem);
@@ -1179,22 +847,15 @@ body:not(.static-page) .seo-nav, body:not(.static-page) footer { max-width: 728p
   .pat-sep { font-size: 1.35rem; }
   #hint-panel { padding: 14px 18px; }
   #hint-meter { font-size: .85rem; }
-  /* The clue itself wants every pixel — it is one line and it is the thing being
-     read. The walkthrough prose does not: stacked on a landscape tablet the panel
-     is ~990px, which at this size is a 95-character line, and long measures are
-     the other way text gets hard to read. Cap the paragraphs, not the panel. */
+  /* Cap the paragraphs, not the panel: the clue wants the full width, but prose at that width is hard to read. */
   .hint-step p, .hint-step ul { font-size: 1.08rem; max-width: 64ch; }
   .hint-step .mechanism { font-size: .9rem; }
   .def-note { font-size: .95rem; }
   .clue-list ol { font-size: 1.14rem; }
 }
 
-/* Two columns, but on a touch screen. .left-col does not grow on the desktop —
-   640px holds a 15x40px grid exactly and the spare width is better spent on the
-   clue list. With touch-sized cells that stops being true: an iPad in landscape
-   is 1180px, of which the grid was given 640 and the clue list 482, so the cells
-   came out at 41px against portrait's 52 no matter how high the cap went. The
-   grid is the thing being poked at, so here it takes the slack. */
+/* Two columns on a touch screen: the cells may grow past 40px, so the grid's column takes the slack that the
+   desktop gives to the clue list. */
 @media (pointer: coarse) and (min-width: 1080px) {
   .left-col { flex: 1 1 640px; }
 }
@@ -1202,31 +863,23 @@ body:not(.static-page) .seo-nav, body:not(.static-page) footer { max-width: 728p
   .layout { gap: 10px; }
 }
 
-/* Step 9: the one clue. boot.js moves #hint-clue out of the panel (below the
-   fold) into .left-col, right before the hint panel, wherever the page scrolls
-   (PIN_CLUE_MQ in dom.js). On a phone it is sticky there: in flow it sits
-   flush on top of the answer boxes, and once the page scrolls past that spot it
-   sticks to the top of the visible area while the panel scrolls under it, so
-   the clue never parts from the boxes it is the clue for. --vv-top is how far
-   the iOS keyboard has panned the visible area down (0 with no keyboard; see
-   trackVisualViewport). No ancestor sets overflow, so sticky has the whole
-   column. The 700px query is CLUE_PHONE_MQ in dom.js; the two must stay
-   identical. */
+/* The one clue. boot.js moves #hint-clue out of the panel to just before it, wherever the page scrolls
+   (PIN_CLUE_MQ in dom.js). On a phone it is sticky, so it stays in view while the panel scrolls under it.
+   --vv-top is how far the iOS keyboard has panned the visible area down (trackVisualViewport in boot.js). No
+   ancestor may set overflow, or sticky loses the column. The 700px query must stay identical to CLUE_PHONE_MQ
+   in dom.js. */
 @media (max-width: 700px) {
   #hint-clue {
     position: sticky; top: max(env(safe-area-inset-top, 0px), var(--vv-top, 0px)); z-index: var(--z-sticky);
     background: var(--bg); padding: 4px 0 6px; margin: 6px 0 0;
     border-bottom: 1px solid var(--line);
-    /* A pinned bar floats over the grid, so a rounded corner (the .picking flash
-       sets one) would show the grid's pixels through it. It is square. */
+    /* Square, because a rounded corner (.picking sets one) would show the grid through it. */
     border-radius: 0;
   }
   #hint-clue + #hint-panel { margin-top: 0; }
 }
 .left-col:has(> #hint-panel.hidden) > #hint-clue { display: none; }
-/* A tablet's grid is a screen tall, so the row (.near-panel, placed by
-   placeClueRow) sits right above the hint panel in normal flow, nothing floats,
-   and the two read as one card: the row is the card's head. */
+/* A tablet's row (.near-panel, set by placeClueRow) is in normal flow and reads as the head of the hint card. */
 #hint-clue.near-panel {
   margin: 4px 0 0; padding: 12px 15px 0; background: var(--card);
   border: 1px solid var(--line); border-bottom: 0; border-left: 4px solid var(--accent);
@@ -1256,7 +909,7 @@ body:not(.static-page) .seo-nav, body:not(.static-page) footer { max-width: 728p
   #app .clue-list {
     flex: 1 1 0; min-width: 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
     padding-right: 4px;
-    /* The margin scrollIntoView keeps around the active row; the top clears the sticky heading. */
+    /* The margin scrollIntoView keeps around the active row. The top clears the sticky heading. */
     scroll-padding: 30px 0 8px;
   }
   .clue-list h3 { position: sticky; top: 0; background: var(--bg); z-index: 1; margin-top: 0; }
@@ -1268,16 +921,13 @@ body:not(.static-page) .seo-nav, body:not(.static-page) footer { max-width: 728p
   .hint-step p, .hint-step ul { font-size: 1.05rem; max-width: none; }
 }
 
-/* While app.js boots (html.ct-boot, set in index.html's head and cleared by
-   showApp) the crawl links and footer wait, and an empty 15x15 stands where the
-   grid will draw, so the first thing on screen is the shape of the puzzle and
-   not a page of links with the footer in the middle of it. */
+/* While the app boots (html.ct-boot, set in index.html's head and cleared by showApp), the crawl links and
+   footer are hidden and an empty 15x15 stands where the grid will draw. */
 #boot-grid { display: none; }
 html.ct-boot .seo-nav, html.ct-boot footer { display: none; }
 html.ct-boot #boot-grid { display: block; }
-/* The skeleton reuses .layout/.left-col/.clues-col/.clue-list, so columns and
-   stacking follow the real page's rules. The grid box takes its --cellsize from
-   the #grid rule above (same container width, same --cellcap rules), for a 15x15: 15 cells + 14 gaps + 2x2px border. */
+/* The skeleton reuses the real page's layout classes, so columns and stacking follow it. --cellsize comes from
+   the "#grid, .bg-grid" rule in shared.css; 18px is a 15x15's 14 gaps + 2x2px border. */
 #boot-grid .bg-title { height: 1.725rem; margin: 14px 0 4px; opacity: .6;
   background: linear-gradient(var(--line), var(--line)) left top 4px / min(14em, 70%) 1.15rem no-repeat; }
 #boot-grid .bg-wrap { container-type: inline-size; }
@@ -1299,28 +949,20 @@ html.ct-boot #boot-grid { display: block; }
 #boot-grid .bg-lines b:nth-child(3n+1) { width: 92%; }
 @media (max-width: 1079px), (pointer: coarse) {
       }
-/* The real title row wraps once there is less width (title, then the score line
-   under it): measured 64px on an iPad, ~120px on a 390px phone. */
+/* The real title row wraps on narrower screens (title, then the score line under it); these are its heights. */
 @media (max-width: 1079px) { #boot-grid .bg-title { height: 63px; } }
 @media (max-width: 700px) {
   #boot-grid .bg-title { height: 119px; }
   #boot-grid .bg-lines b:nth-child(n+7) { display: none; }
 }
 
-/* The sync code is going to be read off one screen and typed into another, by
-   hand, probably on a phone. Monospaced and spaced out so O/0-style misreads
-   are impossible to make — the alphabet in app.js already excludes the
-   ambiguous glyphs, this makes the rest legible from arm's length — and
-   select-all on a single tap for anyone whose browser withholds the clipboard.
-
-   The QR above it keeps its white surround in dark mode. The border is not
-   decoration: a scanner locks onto the quiet zone, and a code that runs into a
-   dark panel is one a camera will sit and stare at. */
+/* The sync code is read off one screen and typed into another by hand, so it is large, monospaced and spaced
+   out, and one tap selects it all. The QR keeps its white surround in dark mode: a scanner needs that quiet
+   zone. */
 .sync-qr { display: block; margin: 10px auto; background: #fff; border: 8px solid #fff;
            border-radius: 6px; }
 .sync-qr[hidden] { display: none; }
-/* Same width as the QR it is pointed at, so the panel does not jump when the
-   camera opens. */
+/* Same width as the QR, so the panel does not jump when the camera opens. */
 .sync-scan-video { display: block; width: 100%; max-width: 260px; margin: 10px auto;
                    border-radius: 8px; background: #000; }
 .sync-code-row { display: flex; align-items: baseline; gap: 10px; }
@@ -1336,27 +978,20 @@ html.ct-boot #boot-grid { display: block; }
 }
 #sync-panel p { margin: 8px 0; }
 
-/* One paper per row, and the whole row is the label: a checkbox on its own is a
-   13px target on a phone, and the word beside it is what a thumb actually lands
-   on. The pill is the picker's series badge, so a paper looks the same wherever
-   it is named. */
+/* One paper per row, and the whole row is the label: a checkbox alone is too small a target on a phone. */
 #notify-list { list-style: none; margin: 10px 0; padding: 0; }
 #notify-list li { border-top: 1px solid var(--line); }
 #notify-list li.small-note { border-top: none; padding: 6px 4px; }
 #notify-list label { display: flex; align-items: center; gap: 10px; padding: 9px 4px; cursor: pointer; }
 #notify-list input {
   width: 17px; height: 17px; margin: 0; accent-color: var(--accent);
-  /* The page declares no color-scheme, so a browser paints its form controls in
-     light-mode colours — a white box sitting on the dark card. This is the only
-     native control the app has, so it carries the declaration itself. */
+  /* The page declares no color-scheme, so without this the control is painted light on the dark card. */
   color-scheme: light dark;
 }
 #notify-panel p { margin: 8px 0; }
 
-/* The earliest hour of the day this device will be woken. Sits under the papers
-   as one row: it is a single answer about all of them, not a per-paper setting.
-   Same color-scheme declaration as the checkboxes above, and for the same
-   reason — a native time field otherwise renders light on the dark card. */
+/* The earliest hour of the day this device is notified: one answer for all the papers. Its color-scheme is
+   there for the same reason as the checkboxes'. */
 .notify-when { display: flex; align-items: center; gap: 10px; }
 .notify-when input {
   padding: 6px 8px; border: 1px solid var(--line); border-radius: 5px;
@@ -1364,8 +999,8 @@ html.ct-boot #boot-grid { display: block; }
   color-scheme: light dark;
 }
 
-/* A hidden-letter device: the clue's letter once solved, and the phrase those
-   letters spell, filled in under the grid (app.js renderHiddenMessage). */
+/* A hidden-letter device: the clue's letter once solved, and the phrase those letters spell, under the grid
+   (renderHiddenMessage in clues.js). */
 .hidden-letter { margin-left: .35em; padding: 0 .3em; border: 1px solid currentColor;
   border-radius: 3px; font-size: .85em; font-weight: 600; white-space: nowrap; }
 .clue-reconstructed { font-size: .75em; font-style: italic; opacity: .7; white-space: nowrap; }
@@ -1374,22 +1009,14 @@ html.ct-boot #boot-grid { display: block; }
 .hm-letter, .hm-slot { display: inline-block; min-width: 1em; border-bottom: 2px solid currentColor; }
 .hm-slot { height: 1.2em; opacity: .5; }
 .hm-gap { min-width: .6em; display: inline-block; }
-/* A building block that costs a hint takes two taps (app.js, blocksCost). The
-   first one arms the button and its label says what the second will do; the
-   colour is the price, the same red a wrong letter wears. */
+/* A button that costs a hint takes two taps (ledger.js). The first arms it, and its label says what the second
+   will do. */
 #hint-next button.arm-cost, #hint-escape button.arm-cost, .tell-row button.arm-cost,
 #hint-next button.arm-cost:hover, #hint-escape button.arm-cost:hover, .tell-row button.arm-cost:hover {
   border-color: var(--wrong); color: var(--wrong); background: transparent;
 }
 
-/* The home-screen app (appnav.js): a bottom tab bar and a back link, only
-   when the site runs standalone with no browser around it. The room for the
-   bar is the body's bottom padding, set from html.standalone before the first
-   paint, so nothing moves when the bar arrives and nothing hides under it.
-   It stays put while a keyboard is up (kbd-up hides only the bar), because
-   padding that came and went would reflow the grid under the solver's finger. */
-/* The "a new version is ready" pill (update.js): clear of the tab bar when
-   there is one, of the home indicator when there is not. */
+/* The "a new version is ready" pill: clear of the tab bar when there is one, else of the home indicator. */
 .update-pill {
   position: fixed; left: 50%; transform: translateX(-50%); z-index: var(--z-update);
   bottom: calc(max(var(--tabbar-clear, 0px), env(safe-area-inset-bottom, 0px)) + 20px);
@@ -1397,38 +1024,29 @@ html.ct-boot #boot-grid { display: block; }
   background: var(--ok); color: var(--bg); box-shadow: 0 2px 10px rgba(0,0,0,.3);
 }
 
-/* Home-screen app: the Puzzles and Stats tabs are pages, not sheets. Each fills
-   the screen above the tab bar like a native tab, with no close button (the tab
-   bar is how you leave) and nothing floating over the puzzle. */
+/* Home-screen app: the Puzzles and Stats tabs are pages filling the screen above the tab bar. No close button,
+   because the tab bar is how you leave. */
 html.standalone #picker-panel, html.standalone #stats-panel {
   position: fixed; z-index: var(--z-page-panel); left: 0; right: 0; top: 0;
   bottom: calc(56px + max(12px, env(safe-area-inset-bottom, 0px)));
   width: auto; max-height: none; border: 0; border-radius: 0; box-shadow: none;
   background: var(--bg); padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
   box-sizing: border-box; overflow-y: auto; -webkit-overflow-scrolling: touch;
-  /* The panel is the page now, so a drag that runs off its end stops there.
-     Left to chain, it carried on into the puzzle underneath (still scrolled to
-     wherever the solver left it) and the list stayed put while the background
-     moved: the "scrolling after visiting a puzzle" bug. */
+  /* Otherwise a drag that runs off the panel's end scrolls the puzzle underneath. */
   overscroll-behavior: contain;
 }
-/* And while a tab is up the document behind it does not scroll at all: a list
-   that is shorter than the screen, or a gesture that starts on the tab bar's
-   edge, has no panel to scroll and would otherwise move the page. The window
-   keeps its scroll position, so the puzzle is where it was on the way back. */
+/* The document behind a tab does not scroll either: a list shorter than the screen, or a gesture that starts on
+   the tab bar's edge, has no panel to scroll and would move the page. */
 html.standalone:has(#picker-panel:not(.hidden)), html.standalone:has(#stats-panel:not(.hidden)) { overflow: hidden; overscroll-behavior: none; }
 html.standalone:has(#picker-panel:not(.hidden)) body, html.standalone:has(#stats-panel:not(.hidden)) body { overflow: hidden; }
 html.standalone #btn-picker-close, html.standalone #btn-stats-close { display: none; }
 
-/* First visit: one hint line by the grid instead of a blocking dialog. */
 #tap-hint { margin: 0 0 8px; padding: 8px 12px; border-left: 3px solid var(--accent); background: var(--card); font-size: 1rem; }
 #tap-hint .linklike { display: block; margin-top: 2px; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-size: .9rem; text-decoration: underline; cursor: pointer; }
 html.ct-nopush #btn-notify { display: none; }
 
-/* The step track: one chip per step this clue has. Open steps are filled in
-   the colour their highlight wears in the clue (ticked once open, worked out
-   or paid for; the indicators share one chip),
-   available ones are outlined, later tiers are dim. */
+/* The step track: one chip per step this clue has, in the colour its highlight wears in the clue. The step in
+   front is filled, the others are outlined, and later tiers are dim. */
 .hint-track { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
 .hint-track:empty { display: none; }
 .hint-track button.step { --chip: var(--step-fg, var(--accent)); --chip-bg: var(--step-bg, var(--accent-soft)); flex: 0 0 auto;
@@ -1440,23 +1058,18 @@ html.ct-nopush #btn-notify { display: none; }
 .hint-track button.step.locked, .hint-track button.step.locked:hover { border-color: transparent;
   background: var(--line); color: var(--muted); opacity: .6; cursor: not-allowed; }
 .hint-track button.step.arm-cost { border-color: var(--bad, #b3261e); color: var(--bad, #b3261e); }
-/* The one Indicator chip while some indicators are open and more are left:
-   a mark that there is more to find, never how much. */
+/* Some indicators are open and more are left. It never says how many. */
 .hint-track button.step.more::after { content: " +"; font-weight: 700; opacity: .75; }
-/* The indicators found so far, above the question that asks for the rest. */
 .ind-found { margin: 4px 0 6px; }
 
-/* The answer boxes take the panel's whole width, each box shrinking to fit,
-   and a word never breaks inside itself. */
+/* Boxes shrink to fit the panel's width, and a word never breaks inside itself. */
 .pat-word { flex-wrap: nowrap; }
 .pat-box { min-width: 0; flex: 0 1 auto; }
 
-/* Text that wraps on a phone: balanced so no line ends on an orphan word, chips
-   and buttons never wider than the panel, and a label never splits mid-chip. */
+/* Wrapped text leaves no orphan word, and no chip or button is wider than the panel. */
 #hint-body p, #hint-body li, .guess-result, #check-result, #hint-meter { text-wrap: pretty; overflow-wrap: anywhere; }
 #hint-next button, #hint-escape button, .tell-row button { text-wrap: balance; max-width: 100%; }
 .hint-track button.step { max-width: 100%; white-space: nowrap; }
-
 
 /* A redacted word of a clue (a run of "$", one a letter): the puzzle's own black block. */
 .redacted { background: #000; color: #000; border-radius: 2px; user-select: none; }
