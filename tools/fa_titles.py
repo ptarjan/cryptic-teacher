@@ -19,8 +19,8 @@ import trove_grid
 from clue_text import number_digits
 from fa_page import OPEN_ALIGN, OPEN_ROWS, SCAN_WIDTH, rule_runs, squared, window_measure
 from fa_papers import (
-    ACROSS_LINE, FT_SETTER, FT_SOLUTION_SPAN, GALE, GALE_INDEPENDENT, GALE_SUNDAY_TIMES, HOLIDAY_LAGS, JOIN_REACH,
-    LOOSE_SOLUTION, NUMBER_UNDER, PRIZE_LAG, QUICK_CAPTION, SOLUTION_LAGS, SUNDAY_TIMES_SLACK, TELEGRAPH_PRIZE,
+    ACROSS_LINE, FT_SETTER, FT_SOLUTION_SPAN, GALE, GALE_INDEPENDENT, GALE_SUNDAY_TIMES, HOLIDAY_LAGS, IOS_HEAD_BEELZEBUB,
+    JOIN_REACH, LOOSE_SOLUTION, NUMBER_UNDER, PRIZE_LAG, QUICK_CAPTION, SOLUTION_LAGS, SUNDAY_TIMES_SLACK, TELEGRAPH_PRIZE,
     TELEGRAPH_PRIZE_DROP, TELEGRAPH_PRIZE_LAGS, TELEGRAPH_PRIZE_REST, TELEGRAPH_SOLUTION_SPAN, box_of, centred,
     clue_block_heading, independent_day_solutions, like, lines_under, number_of, on_quick_row_or_under,
     printed_lines, solution_at, solution_headings, solution_number, sunday_times_expected_number,
@@ -464,11 +464,6 @@ def sunday_near_titled(found):
                for p in found.get("puzzles") or ())
 
 
-#: The Independent on Sunday's Beelzebub heading wherever its line starts, as the readers give it ("BEELZEBUBPRIZECrosswordNo28",
-#: "BEEIZEBUBPRIZECrosswordNO217", "BEELZEBUB PRIZE Crossword No 8"): the page's other columns' words (a page number, a bridge
-#: column's last words) stand before it on the same row, which is why no line opens on it.
-IOS_HEAD_BEELZEBUB = re.compile(r"b[eil1]{2,3}[zl]\w{0,3}b\w{0,3}\W{0,2}(?:prize\W{0,2})?cr[o0]ss\s?w[o0]rd\W{0,3}"
-                                r"(?:n[o0]\W{0,3})?\s*([\dIlOT|]{1,4})(?![\dIlOT|,])", re.IGNORECASE)
 #: The 2005-12 on heading "THE PRIZE Crossword" (by Quixote), its number "No 1024, 27 September 2009" a line of its own
 #: right of it on the row or under it, a "by <setter>" line between; or "THE PRIZE CROSSWORD by Quixote No 826, 4 December 2005".
 IOS_HEAD_PRIZE = re.compile(r"^\W*(?:t?he\s*)?prize\s*cr[o0]ss\s?w[o0]rd\W{0,3}(?:by\s*[A-Za-z]+\W{0,3})?"

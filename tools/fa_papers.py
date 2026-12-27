@@ -1559,13 +1559,17 @@ def indy_sunday_headings(lines, titles=()):
     return puzzles, solutions
 
 
+#: The Independent on Sunday's Beelzebub heading wherever its line starts, as the readers give it ("BEELZEBUBPRIZECrosswordNo28",
+#: "BEEIZEBUBPRIZECrosswordNO217", "BEELZEBUB PRIZE Crossword No 8"): the page's other columns' words (a page number, a bridge
+#: column's last words) stand before it on the same row, which is why no line opens on it.
+IOS_HEAD_BEELZEBUB = re.compile(r"b[eil1]{2,3}[zl]\w{0,3}b\w{0,3}\W{0,2}(?:prize\W{0,2})?cr[o0]ss\s?w[o0]rd\W{0,3}"
+                                r"(?:n[o0]\W{0,3})?\s*([\dIlOT|]{1,4})(?![\dIlOT|,])", re.IGNORECASE)
 #: The Prize Crossword's own title line, "The Prize Crossword No 1084".
 INDY_PRIZE_TITLE = re.compile(r"^\W*(?:t?he\s*)?(?:independent\s+on\s+sunday\s+)?prize\s*cr[o0]ss", re.IGNORECASE)
 
 
 def beelzebub_page(lines):
     """Whether a line of `lines` is a Beelzebub heading."""
-    from fa_titles import IOS_HEAD_BEELZEBUB  # fa_titles imports this module
     return any(IOS_BEELZEBUB_LINE.match(t) or IOS_HEAD_BEELZEBUB.search(t)
                for t in (" ".join(str(w[4]) for w in ws) for ws in lines))
 
