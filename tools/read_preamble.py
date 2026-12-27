@@ -123,6 +123,13 @@ def due(pid, puzzle):
     return preamble_grants.unread(puzzle) or ask_path(pid).exists()
 
 
+def met(puzzle, asked):
+    """Whether `puzzle`'s reading already gives what a withdrawn run asked for, another reading having added it."""
+    ids = [entry_id(e) for e in puzzle["entries"]]
+    want = asked.get("clues")
+    return all((all if want else any)(preamble_grants.allows(puzzle, k, i) for i in want or ids) for k in asked["grants"])
+
+
 def park(pid, why):
     """Record the withdrawal that was left unrecorded while its second reading was still to be made."""
     subprocess.run([sys.executable, str(Path(__file__).with_name("failed_inputs.py")), "record", "annotate", pid,
@@ -176,6 +183,9 @@ def main(argv=None):
             kept.parent.mkdir(parents=True, exist_ok=True)
             kept.write_text(json.dumps({**asked, "why": args.why}))
         pending = json.loads(kept.read_text()) if kept.exists() else None
+        if pending and not asked and met(puzzle, pending):
+            kept.unlink()
+            pending = None
         if not (due(pid, puzzle) or again):
             continue
         from author_trial import claude, parse_object

@@ -287,4 +287,10 @@ with tempfile.TemporaryDirectory() as tmp:
     same("made before that run and adding nothing, it parks the puzzle and launches nothing",
          [code, ask_file.exists(), parked], [1, False, [("ct-1", "they sound")]])
 
+    ask_file.write_text('{"grants": ["homophone"], "clues": [], "why": "they sound"}')
+    parked.clear()
+    code, _ = run_reader(puzzle(grants=[HOMOPHONE], preamble=SOUND), ["ct-1"], tmp, out_of_time)
+    same("an ask another reading already met is dropped, with no call and no park",
+         [code, ask_file.exists(), parked], [0, False, []])
+
 sys.exit(1 if fails else 0)
