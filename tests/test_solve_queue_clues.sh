@@ -164,7 +164,7 @@ json.dump([p["id"] for p in json.load(open(sys.argv[1]))["puzzles"]], open(sys.a
 EOF
 export BURN_REQUESTS="$sand/requests.json"
 run() (  # the line itself against the sandbox; the skip note goes to $sand/note
-  cd "$sand" && SOLVE_MAX=${1:-5} solve_blocked="ct-tried ct-answered" \
+  cd "$sand" && SOLVE_MAX=${1:-5} solve_blocked="ct-tried ct-answered" annotate_blocked="ct-parked" \
     burn_up="" eval "$pick_fn; $pick" 2>"$sand/note" && printf '%s\n' "$unsolved"
 )
 check "the blank grid and the half-blank one are not handed to a model" \
@@ -189,6 +189,23 @@ check "and it is behind every dated puzzle, ahead only of the undated" \
   "$(run 9 | tr ' ' '\n' | tail -2 | head -1)" "ct-reprint"
 check "so a night short of budget spends it on the dated ones" \
   "$(run 3)" "quiptic-1 ct-most ct-gap"
+
+echo "a second solve goes behind them all, and only where one is owed"
+python3 - "$sand/puzzles/index.json" <<'EOF'
+import json, sys
+index = json.load(open(sys.argv[1]))
+partial = {"hasSolutions": False, "partial": 1, "modelPartial": True}
+index["puzzles"] += [
+    # A model's solve left a light blank and the clue has no hint.
+    {"id": "ct-again", "date": "2026-09-10", "annotated": False, "unannotated": 1, **partial},
+    # Hinted whole, and no file says a solve may be asked for its light.
+    {"id": "ct-hinted", "date": "2026-09-11", "annotated": True, **partial},
+    # Held on the annotate ledger: the hints of its solve were refused.
+    {"id": "ct-parked", "date": "2026-09-12", "annotated": False, "unannotated": 1, **partial}]
+json.dump(index, open(sys.argv[1], "w"))
+EOF
+check "the newest of them is the last picked" \
+  "$(run 9)" "quiptic-1 ct-most ct-gap ct-whole ct-reprint ct-nodate ct-again"
 
 echo "and an answerless grid joins the ANNOTATION queue by the same rule"
 # Step 3a places it where the annotation would reach it; the loop solves it

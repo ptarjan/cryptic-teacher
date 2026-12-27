@@ -745,7 +745,9 @@ Other fields:
   definitions. The other answers are filed; a model's blank light is also `annotationWithheld`, and the
   index row's `modelPartial` has the solve queue offer the blank lights once more (the packet shows the
   filed answers as the crossing pattern; a retry that changes one is refused; the solve ledger stops a
-  second try on the same inputs). A retry that fills them drops `partial` and the withheld record.
+  second try on the same inputs), a puzzle hinted whole included, behind every puzzle with no hints. Not a
+  light still withheld, nor one in `solutions.setAside`. A retry that fills them drops `partial`, the withheld
+  record and any hint written round the blank light, which alone is then due.
 - `solutions.setAside` ({entry id: word}) marks a light whose answer a scan read wrong, where the solve
   could not prove what was printed: a fill's `answerTypo` changed more letters than a misprint does while
   a crossing it files contradicts the word (`tools/apply_solution.py`, `answer_typos`; at most

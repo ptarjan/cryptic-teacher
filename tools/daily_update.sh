@@ -1277,7 +1277,8 @@ solve_pick() {   # max blocked-ids
   echo "no answerless puzzle is offered this tick: the pick failed or took over ${SOLVE_PICK_SECS:-180}s; the next tick looks again" >&2
 }
 solve_blocked=$(python3 tools/failed_inputs.py skipped solve)
-unsolved=$(solve_pick "$SOLVE_MAX" "$solve_blocked")
+# The annotate ledger's too, as the burn's queue leaves out both: a solve whose hints were refused is recorded there.
+unsolved=$(solve_pick "$SOLVE_MAX" "$solve_blocked $annotate_blocked")
 # How many of both queues are held out on a recorded failure, so the log says
 # what the queues above left out and not only what they chose.
 python3 tools/failed_inputs.py summary

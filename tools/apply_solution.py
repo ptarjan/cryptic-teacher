@@ -1563,7 +1563,9 @@ def main():
         # A hint explains the answer it was written for (a reopened puzzle
         # keeps its other clues'), so one whose answer this fill changes goes,
         # and the annotation run writes it again.
-        if entry.get("solution") and entry["solution"] != new:
+        # So does one written round a light a model's solve left blank: it was held to no answer, and it
+        # is then the one hint owed (annotate_check.to_write; with none missing the run takes the whole puzzle).
+        if entry.get("solution") != new and (entry.get("solution") or retry):
             entry.pop("annotation", None)
         entry["solution"] = new
         frm = froms.get(entry_id(entry))

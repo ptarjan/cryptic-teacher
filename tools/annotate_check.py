@@ -345,10 +345,13 @@ def nothing_due(puzzle):
     for a hand-started re-annotation and wrong for the burn: a queue entry
     gone stale (its shape rows pruned since the plan was read) bought a
     whole-puzzle rewrite of azed-2573 (b5320ba868, ~114k tokens, 36 clues
-    already hinted). The burn skips such a puzzle (pool_launch)."""
+    already hinted). The burn skips such a puzzle (pool_launch). One owed a second
+    solve of a blank light (prereset_plan.retry_owed) has that to do."""
+    import prereset_plan
     clues = [e for e in puzzle["entries"] if entry_id(e) not in groups.leader_of(puzzle["entries"])]
     return (to_write(puzzle, None) is None
-            and any(e.get("annotation") for e in clues))
+            and any(e.get("annotation") for e in clues)
+            and not prereset_plan.retry_owed(puzzle))
 
 
 def nothing_due_id(pid):

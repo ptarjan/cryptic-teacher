@@ -4,7 +4,8 @@
 patched here does not reach its code.
 
 The queue is backlog(): every un-annotated puzzle, those without all their
-answers included (the burn solves them cold, then annotates them), and every
+answers included (the burn solves them cold, then annotates them), every hinted
+one owed a second solve of a blank light (hinted_retries), and every
 puzzle held as its clues alone (tools/clues_only.py), whose solve derives its
 grid in tools/apply_solution.py as the nightly's does. Those rank by the same
 rules as an index row: clues_only_rows() gives them one. Its order
@@ -227,9 +228,26 @@ def rows_now(ids):
     return {r["id"]: r for r in read_rows([f for f in files if f and tree in Path(f).resolve().parents])}
 
 
-def backlog(rows, annotate_blocked=(), solve_blocked=(), only=(), index=None, known=frozenset(), copies=None):
+def retry_row(row):
+    """Whether a solve of this index row is a second one: a model's solve left a light blank, and the puzzle has hints."""
+    return bool(row.get("modelPartial") and (row.get("annotated") or row.get("unannotated")))
+
+
+def hinted_retries(rows, read=None):
+    """The ids of `rows` that are hinted whole, the blank light of a model's partial solve too, and whose file says a
+    solve may be asked for that light (blank_lights_asked_again). The index calls such a puzzle annotated, so until
+    12-27 the burn never queued it. The solve ledger is the caller's to ask."""
+    read = read or read_listed
+    asked = {r["id"]: read(r["id"]) for r in rows if r.get("annotated") and r.get("modelPartial")}
+    return {pid for pid, puzzle in asked.items() if puzzle and blank_lights_asked_again(puzzle)}
+
+
+def backlog(rows, annotate_blocked=(), solve_blocked=(), only=(), index=None, known=frozenset(), copies=None, read=None):
     """The burn's queue: every un-annotated row, round-robin across the series,
     newest first inside each one.
+
+    Then the second solves (retry_row): a hinted puzzle a model's solve left a light blank in, one hinted
+    whole included (hinted_retries, which reads its file with `read`), unless the solve ledger holds it out.
 
     A row without all its answers is in it too, when a model can read enough
     of its clues to solve it cold (puzzle_io.cold_solvable) and that solve
@@ -260,15 +278,20 @@ def backlog(rows, annotate_blocked=(), solve_blocked=(), only=(), index=None, kn
     but one of `known` (queued_already()), judged when it was queued. A dict
     passed as `copies` is given {id left out as a copy: the puzzle it copies}."""
     annotate_blocked, solve_blocked, only = set(annotate_blocked), set(solve_blocked), set(only)
+    blocked = annotate_blocked | solve_blocked
+    again = hinted_retries([p for p in rows if p["id"] not in blocked], read)
     todo = [p for p in rows
-            if not p["annotated"] and p["id"] not in annotate_blocked and not row_hold(p)
+            if (not p["annotated"] or p["id"] in again) and p["id"] not in annotate_blocked and not row_hold(p)
             and (p.get("hasSolutions") or p.get("modelPartial") or p["id"] not in solve_blocked)
             and (not only or p["series"] in only)]
     import puzzle_paths
     with puzzle_paths.listed_once():   # it reads each cold solve's file: one listing a series, not one an id
         todo = without_copies(todo, rows, index, known=known, copies=copies)
     todo = without_reprint_twins(todo, copies)
-    return round_robin(todo) + reannotate_tier(rows, annotate_blocked, only, {p["id"] for p in todo})
+    second = [p for p in todo if retry_row(p) and p["id"] not in solve_blocked]
+    ids = {p["id"] for p in second}
+    return (round_robin([p for p in todo if p["id"] not in ids]) + round_robin(second)
+            + reannotate_tier(rows, annotate_blocked, only, {p["id"] for p in todo}))
 
 
 def queued_now(rows, held_out=None, held=None):
@@ -1107,6 +1130,12 @@ def solve_owed(puzzle):
     return False
 
 
+def retry_owed(puzzle):
+    """Whether a second solve is owed for the lights a model's solve left blank (solve_owed, the ledger asked): a run
+    on the puzzle has that to do though every clue is hinted (annotate_check.nothing_due)."""
+    return bool(provenance.model_partial(puzzle)) and solve_owed(puzzle)
+
+
 def newest_first(queue, rows):
     """The queue's ids round-robin newest first (round_robin), whatever order
     they came in; ids the index lacks keep their order at the back."""
@@ -1530,7 +1559,8 @@ def head_of_queue(queue, pinned, rows, wanted=(), tagged=(), small=(), asked=(),
     The cold solves go behind every answered puzzle in this order: the recent ones (recent_first) as before, then those in
     `mostly` (solutions_wanted.mostly_ids: released with most of their answers already filed, so only the few blank lights
     are solved), then the rest in their order. A cold solve in `pending` (reread_pending(): another machine is about to
-    file its printed answers) goes after the others, a `mostly` one excepted."""
+    file its printed answers) goes after the others, a `mostly` one excepted. A second solve (retry_row, none of `tried`)
+    goes after every one of them."""
     queue = newest_first(queue, rows)
     straight = {r["id"] for r in rows if r.get("style")}
     # The re-annotation tier is pinned by nothing but a lockout: promote(),
@@ -1605,6 +1635,8 @@ def head_of_queue(queue, pinned, rows, wanted=(), tagged=(), small=(), asked=(),
     rest_t = [p for p in tail if p not in recent_ids and p not in mostly]
     tail = ([p for p in recent_t if p not in pending] + mostly_t + [p for p in rest_t if p not in pending]
             + [p for p in recent_t + rest_t if p in pending])
+    again = {p for p in tail if retry_row(by_id[p]) and p not in tried}
+    tail = [p for p in tail if p not in again] + [p for p in tail if p in again]
     queue = [pid for pid in queue if pid not in gone] + tail
     stages += [partly_k, asked_n, tails_k, new_k, redo_k, finish_k, priority_k]
     return queue, pinned, stages
@@ -1940,7 +1972,8 @@ def nightly_solve(limit, tried, today=None):
     Order: the last two days first (a prize puzzle withholds its key for a week), then the small series
     (small_series), then a series' first puzzle, newest first. Puzzles held as their clues alone
     (tools/clues_only.py) are solved here too, those a builder can promote; dateless reprints, they go last within
-    their series' place. A puzzle that is not a cryptic (`style`) goes last of all."""
+    their series' place. A puzzle that is not a cryptic (`style`) goes behind those, and a second solve (retry_row) last
+    of all; one hinted whole is offered only if a solve may be asked for its blank light (hinted_retries, as backlog)."""
     import clues_only
     import index_store
     from puzzle_write import clue_index
@@ -1977,9 +2010,11 @@ def nightly_solve(limit, tried, today=None):
     tried = set(tried) | cold_hold(unsolved_rows + records, asked)
     cutoff = (today or dt.date.today()) - dt.timedelta(days=2)
     straight = {p["id"] for p in listed if p.get("style")}
+    second = {p["id"] for p in listed if retry_row(p)}
+    tried |= {p["id"] for p in listed if p.get("annotated") and p["id"] in second} - hinted_retries(listed)
 
     def key(name, day, pid):
-        return (pid not in straight, day >= cutoff, -(small.index(name) if name in small else len(small)),
+        return (pid not in second, pid not in straight, day >= cutoff, -(small.index(name) if name in small else len(small)),
                 series.is_first_issue(pid), day, pid)
 
     todo = sorted([(key(p.get("series"), series.puzzle_day(p) or dt.date.min, p["id"]), False)
