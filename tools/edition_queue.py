@@ -671,24 +671,9 @@ if _snapshot is not None and _spec.get("brief"):
         sys.exit(1)
 if _spec.get("unit", {}).get("kind") in ("scan", "read"):
     load_unit(_spec["unit"]["paper"])
-    # trove_solution_ocr.framings() kept by its picture (a sizing: no key moves, the answers are the same).
-    import framing_memo
-    framing_memo.install()
-    # Recogniser and detector runs made by the card server while one is switched on (tools/ocr_gpu.py use.json; nothing without
-    # it; a sizing: the same words, no key moves). Before ort_memo, so a kept detector answer is never sent.
-    import ocr_gpu
-    ocr_gpu.install_sessions()
-    # RapidOCR's detectors' answers kept by their input (a sizing: the same input, the same answer).
-    import ort_memo
-    ort_memo.install()
-    # The solution grid's recogniser reads made side by side on idle cores (a sizing: each read is the same function of the
-    # same input, so the same words; ocr_parallel's tokens, CT_OCR_PARALLEL=0 off).
-    import grid_parallel
-    grid_parallel.install()
-    # trove_solution_ocr.straightened()'s 82 shear scores made side by side on idle cores (a sizing: each score is a function of
-    # the picture and one step, the first maximum wins as in the serial loop, so the same shears; ocr_parallel's tokens).
-    import shear_parallel
-    shear_parallel.install()
+    # Speed-only patches, the same here as in `laptop_ocr.py collect` (tools/unit_sizing.py).
+    import unit_sizing
+    unit_sizing.install()
     if _snapshot is not None:
         os.close(_snapshot)
     # Where the unit's main thread spends its wall time, one line to corpus_queue/unit_profile.jsonl when it ends (a sampler

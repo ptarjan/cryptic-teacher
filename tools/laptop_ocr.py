@@ -1369,6 +1369,10 @@ def cmd_collect(a):
     # old Trove ledger).
     for name in ("edition_commit", "scan_queue"):
         importlib.import_module(name)
+    # As a queue's unit reads: on the card while one is switched on, a detector run once for both readers. A title the
+    # laptop could not vouch (it has no neighbouring issues) sends this process on to bands nobody has read yet.
+    import unit_sizing
+    unit_sizing.install()
     root = batch_dir(a.share)
     results = Path(a.results or root / "out")
     state = Path(a.state)
