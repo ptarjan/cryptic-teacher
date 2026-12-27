@@ -37,6 +37,10 @@ its own last start. `cls` caps how many of a kind run at once (the queue's
 LIMITS), and SLOTS caps them all. While the batch hold exists (tools/batch_hold.py)
 a tick starts no unit of the classes the queue lists in HOLD_CLS; those running
 finish, and the tick says so once per hold.
+A long unit (a limit over SHORT_UNIT) waits, in its own process, for the
+household's memory gate (wait_for_memory) before it takes a tree or starts its
+clock: its row is "wait", it counts against its class but holds no tree, and
+a TERM ends it with nothing to record.
 A backfill drains at the source's own pace, not a cadence: a unit that stops
 with work left (its wall-clock budget spent) calls backlog_left(), its end
 row says "more", and it is due again at the next tick, whatever its `every`.
@@ -57,6 +61,7 @@ from pathlib import Path
 import batch_hold
 import footprint
 import gitio
+import local_config
 import mem_gate
 from unit_more import backlog_left as backlog_left
 
@@ -156,10 +161,12 @@ class Ledger:
                     self.rows.append(json.loads(line))
                 except ValueError:
                     continue  # a line cut off by a kill mid-write
-        self.last_start, self.last_end, self.last_ok, self.fails = {}, {}, {}, {}
+        self.last_start, self.last_end, self.last_ok, self.fails, self.last_wait = {}, {}, {}, {}, {}
         for r in self.rows:
             k = r["key"]
-            if r["event"] == "start":
+            if r["event"] == "wait":
+                self.last_wait[k] = r
+            elif r["event"] == "start":
                 self.last_start[k] = r
             elif r["event"] == "end":
                 self.last_end[k] = r
@@ -181,12 +188,22 @@ class Ledger:
         return held(lock_path(self.queue, key))
 
     def running_units(self):
-        """{key: its start row} of every unit whose lock is held now."""
+        """{key: its start row} of every unit that started and holds its lock now."""
+        waiting = self.waiting_units()
         return {k: r for k, r in self.last_start.items()
-                if (k not in self.last_end or self.last_end[k]["at"] < r["at"]) and self.running(k)}
+                if k not in waiting and (k not in self.last_end or self.last_end[k]["at"] < r["at"]) and self.running(k)}
+
+    def waiting_units(self):
+        """{key: its wait row} of every unit holding its lock that waits for
+        memory (wait_for_memory) and has not started."""
+        return {k: r for k, r in self.last_wait.items()
+                if all(seen[k]["at"] < r["at"] for seen in (self.last_start, self.last_end) if k in seen)
+                and self.running(k)}
 
     def started_since(self, prefix, t, tag=None):
-        return sum(1 for r in self.rows if r["event"] == "start" and r["key"].startswith(prefix) and r["at"] >= t
+        """How many units the queue began since `t`, those still waiting for memory among them."""
+        begun = [r for r in self.rows if r["event"] == "start"] + list(self.waiting_units().values())
+        return sum(1 for r in begun if r["key"].startswith(prefix) and r["at"] >= t
                    and (tag is None or r.get("tag") == tag))
 
     def compact(self):
@@ -269,6 +286,10 @@ def spawn(queue, unit, logfile):
 #: measured peak RSS in .update.log is 399 MB (ratings) to 630 MB (the worst
 #: blog-facts row-cache build), so 1 GB of headroom beyond the UNIT charge
 #: covers the biggest light unit with room to spare and starts at ~1.6 GB.
+#: This floor stands beside the household's gate (wait_for_memory), which only
+#: weighs this room against what the machine has left: the floor also holds
+#: when the room holds little, covers the short units, charges the units one
+#: tick starts together, and is the only gate where the household tool is not.
 LIGHT_FLOOR = 1 << 30
 #: What the memory gate reads (tests swap it); None is mem_gate.available.
 MEM_READER = None
@@ -301,8 +322,11 @@ def tick(queue, dry=False):
         ledger.compact()
     now = time.time()
     running = ledger.running_units()
+    # Units waiting for memory count against their class, so no more pile up
+    # behind them, but hold no tree.
+    queued = ledger.waiting_units()
     per_cls = {}
-    for r in running.values():
+    for r in (*running.values(), *queued.values()):
         per_cls[r.get("cls", "")] = per_cls.get(r.get("cls", ""), 0) + 1
     free = getattr(mod, "SLOTS", 0) - len(running) if getattr(mod, "SLOTS", 0) else None
     started, waiting = [], []
@@ -362,7 +386,8 @@ def tick(queue, dry=False):
     print(f"{queue}: {len(running)} running ({' '.join(sorted(running)) or 'none'}), "
           f"{len(started)} started, {len(waiting)} due waiting for a slot"
           + (f" ({' '.join(waiting[:8])}{' ...' if len(waiting) > 8 else ''})" if waiting else "")
-          + (f", {len(later)} due waiting for this machine's hours" if later else ""))
+          + (f", {len(later)} due waiting for this machine's hours" if later else "")
+          + (f", {len(queued)} waiting for memory ({' '.join(sorted(queued))})" if queued else ""))
     if hasattr(mod, "after_tick") and not dry:
         mod.after_tick(Ledger(queue), now)
     if not dry and getattr(mod, "SLOTS", 0) and not running and not started and not waiting:
@@ -504,6 +529,47 @@ def _niced():
     os.nice(max(0, UNIT_NICE - os.nice(0)))
 
 
+#: A unit whose limit is this or less is short and light: it starts without
+#: waiting for memory.
+SHORT_UNIT = 30 * 60
+STOP_SIGNALS = (signal.SIGTERM, signal.SIGINT, signal.SIGHUP)
+
+
+def space_tool():
+    """The household's memory gate: `job_after.py space` returns once this room
+    may start another long job, letting queued ones go one at a time."""
+    return Path(local_config.path("household_dir")) / "tools" / "job_after.py"
+
+
+def wait_for_memory(key, tool):
+    """Block until `tool space` returns. True to go on (also when it failed:
+    a broken gate must not stop the queue); False when signalled to stop."""
+    waiter, stopped = None, []
+
+    def stop(sig, _):
+        stopped.append(sig)
+        if waiter is not None:
+            waiter.terminate()
+    old = {s: signal.signal(s, stop) for s in STOP_SIGNALS}
+    try:
+        waiter = subprocess.Popen([sys.executable, str(tool), "space"], stdin=subprocess.DEVNULL,
+                                  stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        if stopped:
+            waiter.terminate()
+        for raw in waiter.stdout:
+            log(f"[{key}] {raw.decode(errors='replace').rstrip()}")
+        rc = waiter.wait()
+    finally:
+        for s, handler in old.items():
+            signal.signal(s, handler)
+    if stopped:
+        log(f"[{key}] stopped while waiting for memory; nothing ran")
+        return False
+    if rc:
+        log(f"[{key}] {tool.name} space failed (rc={rc}); starting anyway")
+    return True
+
+
 def run(queue, key, timeout, cls, argv, tag=""):
     """One unit in the foreground: its lock, a tree, its time limit, its rows.
     Its output, each line prefixed with its key, goes to this process's
@@ -513,6 +579,16 @@ def run(queue, key, timeout, cls, argv, tag=""):
     if lk is None:
         log(f"[{key}] already running; not started twice")
         return 0
+    # Before the tree and the clock: a wait costs the unit neither.
+    tool = space_tool()
+    if timeout > SHORT_UNIT and tool.exists():
+        Ledger(queue).append({"key": key, "event": "wait", "at": time.time(), "cls": cls, "pid": os.getpid(),
+                              **({"tag": tag} if tag else {})})
+        if not wait_for_memory(key, tool):
+            return 143
+        if cls in getattr(mod, "HOLD_CLS", ()) and batch_hold.held():
+            log(f"[{key}] a batch hold began while it waited for memory; not started")
+            return 0
     env = dict(os.environ)
     pass_fds = ()
     if getattr(mod, "SLOTS", 0):
@@ -562,9 +638,8 @@ def run(queue, key, timeout, cls, argv, tag=""):
             os.killpg(child.pid, signal.SIGTERM)
         except ProcessLookupError:
             pass
-    signal.signal(signal.SIGTERM, on_signal)
-    signal.signal(signal.SIGINT, on_signal)
-    signal.signal(signal.SIGHUP, on_signal)
+    for s in STOP_SIGNALS:
+        signal.signal(s, on_signal)
     timed_out = False
     deadline = t0 + timeout
     while True:
@@ -616,11 +691,13 @@ def run(queue, key, timeout, cls, argv, tag=""):
 
 def status(queue):
     ledger = Ledger(queue)
-    running = ledger.running_units()
+    running, queued = ledger.running_units(), ledger.waiting_units()
     now = time.time()
-    for k in sorted(set(ledger.last_start) | set(ledger.last_end)):
+    for k in sorted(set(ledger.last_start) | set(ledger.last_end) | set(queued)):
         e, s = ledger.last_end.get(k), ledger.last_start.get(k)
-        if k in running:
+        if k in queued:
+            state = f"waiting for memory {(now - queued[k]['at']) / 60:.0f}m"
+        elif k in running:
             state = f"running {(now - s['at']) / 60:.0f}m{' in ' + s['tree'] if s.get('tree') else ''}"
         elif e:
             state = f"rc={e.get('rc')} {(now - e['at']) / 3600:.1f}h ago in {e.get('secs', 0)}s"

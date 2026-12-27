@@ -44,6 +44,11 @@ media disk alone; the rest of the unit is CI's), `checks` (`hintless_overdue` re
 local failure ledger and usage gate, `turn_cost` the Claude transcripts) and
 `cache-sync` (its whole job is writing the media disk).
 
+A unit whose limit is over 30 minutes first waits, in its own process, for the
+household's memory gate (`job_after.py space`, where that tool is): the wait is
+outside its limit, holds no tree, counts against its class, and `status` shows
+it. The queue's own memory, CPU and burn-first gates still decide what starts.
+
 A slow or failing unit holds up only itself: a failure is retried after ten
 minutes, doubling each time, and a unit past its limit is killed and alerted.
 A puzzle published mid-morning is fetched within the hour and annotated at the

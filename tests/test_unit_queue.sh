@@ -27,6 +27,8 @@ cleanup() {
 trap cleanup EXIT
 export UNIT_QUEUE_STATE="$tmp/state" UNIT_QUEUE_PATH="$tmp/q" CT_MAIN_CHECKOUT="$tmp/main"
 export UNIT_QUEUE_ALERT="$tmp/q/alert.sh"
+# No household memory gate, except in the section that fakes one.
+export CT_HOUSEHOLD_DIR="$tmp/no-household"
 mkdir -p "$tmp/q" "$tmp/main"
 cat >"$tmp/q/alert.sh" <<'SH'
 #!/bin/sh
@@ -152,6 +154,88 @@ grep -q "start big" <<<"$out" && fail "a heavy unit started outside the hours: $
 grep -q "1 due waiting for this machine's hours" <<<"$out" || fail "the held unit was not said: $out"
 out=$(CT_SMALL_FOOTPRINT=1 CT_SMALL_FOOTPRINT_HOURS="00:00-24:00" UNIT_QUEUE_STATE="$tmp/hours-state" q tick held)
 grep -q "start big" <<<"$out" || fail "a heavy unit did not start in the hours: $out"
+# The household's memory gate (job_after.py space): a long unit waits for it in
+# its own process, before its clock; a short one does not.
+mkdir -p "$tmp/household/tools"
+cat >"$tmp/household/tools/job_after.py" <<'PY'
+import os, sys, time
+assert sys.argv[1:] == ["space"]
+free = os.environ["FAKE_FREE"]
+if not os.path.exists(free):
+    print("queued behind this room's other work: test", file=sys.stderr, flush=True)
+    while not os.path.exists(free):
+        time.sleep(0.2)
+PY
+cat >"$tmp/q/mem_units.py" <<'PY'
+import os
+from unit_queue import SHORT_UNIT, Unit
+LOG = "mem.log"
+LIMITS = {"one": 1}
+HOLD_CLS = ("one",)
+D = os.path.dirname(__file__)
+def plan(ledger, now):
+    return [Unit(key=k, argv=["sh", "-c", f"echo $CT_UNIT_DEADLINE >>{D}/{k}.runs"], timeout=t, cls=c, every=3600)
+            for k, t, c in (("long", SHORT_UNIT + 1, "one"), ("long2", SHORT_UNIT + 1, "one"), ("short", 30, ""))]
+PY
+export CT_HOUSEHOLD_DIR="$tmp/household" FAKE_FREE="$tmp/free" CT_PRERESET_PAUSE="$tmp/hold/prereset.pause"
+# The pid of `long` while it waits for memory, else nothing.
+waiting_pid() { python3 -c 'import sys; sys.path.insert(0, "tools"); import unit_queue as u; print(u.Ledger("mem").waiting_units().get("long", {}).get("pid", ""))'; }
+wait_waiting() {
+  for _ in $(seq 200); do pid=$(waiting_pid); [ -n "$pid" ] && return 0; sleep 0.2; done
+  cat "$tmp/main/mem.log"; fail "long never waited for memory"
+}
+wait_gone() {  # the unit's lock is free again
+  for _ in $(seq 200); do q running mem long || return 0; sleep 0.2; done
+  cat "$tmp/main/mem.log"; fail "long still holds its lock"
+}
+rows() { grep -c "\"key\": \"long\", \"event\": \"$1\"" "$UNIT_QUEUE_STATE/mem.jsonl" || true; }
+out=$(q tick mem)
+grep -q "start long " <<<"$out" && grep -q "start short" <<<"$out" || fail "long and short were not started: $out"
+grep -q "start long2" <<<"$out" && fail "long2 started beside long although cls one allows one: $out"
+wait_waiting
+for _ in $(seq 200); do [ -s "$tmp/q/short.runs" ] && break; sleep 0.2; done
+[ -s "$tmp/q/short.runs" ] || fail "a short unit waited for memory"
+[ ! -e "$tmp/q/long.runs" ] && [ "$(rows start)" = 0 ] || fail "long started while memory was short"
+grep -q "long .*waiting for memory" <<<"$(q status mem)" || fail "status does not show the wait"
+out=$(q tick mem)
+grep -q "start long" <<<"$out" && fail "a unit was started while one of its class waits: $out"
+grep -q "1 waiting for memory (long)" <<<"$out" || fail "the waiting unit was not said: $out"
+python3 -c 'import sys; sys.path.insert(0, "tools"); import unit_queue as u; sys.exit(u.Ledger("mem").started_since("long", 0) != 1)' \
+  || fail "a waiting unit is missing from the queue's budget count"
+# The gate's own line in the log says the runner is inside its wait.
+for _ in $(seq 200); do grep -q "\[long\] queued behind" "$tmp/main/mem.log" && break; sleep 0.2; done
+# A TERM while it waits ends it with no start or end row, and it is due again.
+kill -TERM "$pid"
+wait_gone
+[ "$(rows start)$(rows end)" = 00 ] || fail "a unit stopped while waiting left a start or end row"
+grep -q "^.* \[long\] stopped while waiting for memory" "$tmp/main/mem.log" || fail "the stop was not logged"
+out=$(q tick mem)
+grep -q "start long " <<<"$out" || fail "a unit stopped while waiting was not due again: $out"
+wait_waiting
+# A batch hold that begins during the wait still holds it.
+mkdir -p "$tmp/hold" && touch "$CT_PRERESET_PAUSE" "$FAKE_FREE"
+wait_gone
+[ ! -e "$tmp/q/long.runs" ] || fail "a unit started under a batch hold that began while it waited"
+rm "$CT_PRERESET_PAUSE" "$FAKE_FREE"
+# The wait counts against neither the start row's time nor the soft deadline.
+out=$(q tick mem)
+grep -q "start long " <<<"$out" || fail "long was not started once the hold was gone: $out"
+wait_waiting
+sleep 2
+freed=$(date +%s)
+touch "$FAKE_FREE"
+for _ in $(seq 200); do [ "$(rows end)" = 1 ] && break; sleep 0.2; done
+python3 - "$UNIT_QUEUE_STATE/mem.jsonl" "$tmp/q/long.runs" "$freed" <<'PY' || fail "the wait was counted against the unit's clock"
+import json, sys
+sys.path.insert(0, "tools")
+import budget, unit_queue
+start = [r for r in map(json.loads, open(sys.argv[1])) if r["key"] == "long" and r["event"] == "start"][0]
+freed = int(sys.argv[3])
+assert start["at"] >= freed, (start["at"], freed)
+assert int(open(sys.argv[2]).read()) >= freed + budget.SHARE * (unit_queue.SHORT_UNIT + 1) - 1
+PY
+unset CT_PRERESET_PAUSE FAKE_FREE
+export CT_HOUSEHOLD_DIR="$tmp/no-household"
 # Tree slots, in a scratch repo: the units run tools/nightly_worktree.sh as
 # the real ones do.
 export HOME="$tmp/home" CT_WORKTREE_ROOT="$tmp/trees" GIT_CONFIG_NOSYSTEM=1
