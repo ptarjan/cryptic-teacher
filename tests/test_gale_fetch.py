@@ -803,29 +803,23 @@ class Pages:
         return {"pageDocuments": [{"pageNumber": str(p), "mediaRecordId": f"R{p}"} for p in range(1, 80)]}
 
 
-got_pages = []
-real_lattice = gf.lattice_in
-gf.lattice_in = lambda body: body == "R64"
 sun = D(1969, 7, 6)
 first = {"doc": "FP1", "title": "Daphne Du Maurier Crossword Competition", "page": 55, "records": ["R55"],
          "others": [{"doc": "FP2", "title": "Crossword", "page": 64, "records": ["R64"]}]}
-body, near = gf.grid_page("STHA", sun, first, Pages(), lambda e: got_pages.append(e["records"][0]) or e["records"][0],
-                          log=lambda *a: None)
-assert got_pages == ["R54", "R56", "R53", "R57", "R52", "R58", "R64"], got_pages
-assert (body, near["doc"], near["page"], "others" in near) == ("R64", "FP2", 64, False), near
+scans = list(gf.grid_scans("STHA", sun, first, Pages()))
+got_pages = [e["records"][0] for e in scans]
+assert got_pages[:7] == ["R54", "R56", "R53", "R57", "R52", "R58", "R64"], got_pages
+near = scans[6]
+assert (near["doc"], near["page"], "others" in near) == ("FP2", 64, False), near
 assert near["how"].startswith("candidate 2 of 2 (Crossword)"), near["how"]
-got_pages.clear()
-assert gf.grid_page("STHA", sun, {**first, "others": [{**first["others"][0], "records": ["R56"], "page": 56}]},
-                    Pages(), lambda e: got_pages.append(e["records"][0]) or "none", log=lambda *a: None) is None
+got_pages = [e["records"][0] for e in gf.grid_scans(
+    "STHA", sun, {**first, "others": [{**first["others"][0], "records": ["R56"], "page": 56}]}, Pages())]
 assert got_pages.count("R56") == 1, got_pages
 # A guessed Telegraph page: every candidate's own page first, then only the even pages round each.
-got_pages.clear()
 guess = {"doc": "G1", "title": "Crossword", "page": 16, "records": ["R16"], "how": "page guess",
          "others": [{"doc": "G2", "title": "Crossword", "page": 20, "records": ["R20"], "how": "page guess"}]}
-assert gf.grid_page("TGRH", D(1937, 3, 6), guess, Pages(), lambda e: got_pages.append(e["records"][0]) or "none",
-                    log=lambda *a: None) is None
+got_pages = [e["records"][0] for e in gf.grid_scans("TGRH", D(1937, 3, 6), guess, Pages())]
 assert got_pages == ["R20", "R14", "R18", "R22"], got_pages
-gf.lattice_in = real_lattice
 
 # 13. have_docs: a document fetched with no grid found by an older matcher is
 #     not got (it is fetched again); by the current matcher, or with a grid, it is.

@@ -35,7 +35,8 @@ def calling(fn):
         ocr_remote.call, ocr_remote.local_slot = real, slot
 
 
-for name, target in (("clue_vote", "file_trove_puzzles.vote_there"), ("solution_fits", "trove_solution_ocr.fits_there")):
+for name, target in (("clue_vote", "file_trove_puzzles.vote_there"), ("solution_fits", "trove_solution_ocr.fits_there"),
+                     ("gale_lattice", "gale_inbox.lattice_there")):
     check(f"CALLS names {name}", target, ocr_remote.CALLS.get(name))
 
 # The vote: the stage's answer travels pickled; None (or an empty reply) runs it here.

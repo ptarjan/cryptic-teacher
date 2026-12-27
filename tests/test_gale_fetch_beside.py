@@ -142,7 +142,7 @@ out, _, asked, noted, _, _ = go(keep_page=lambda doc: time.sleep(0.05), reload=l
 assert isinstance(out, gf.Reload) and asked and noted == asked, (out, asked, noted)
 
 # 4. A page with no grid: its neighbours are asked for by the downloading thread, paced, and the one with the grid kept.
-real = gf.lattice_in, gf.gale_docs.neighbour_entries, gf.gale_docs.Gale
+real = gf.lattice_in, gf.lattice_only, gf.gale_docs.neighbour_entries, gf.gale_docs.Gale
 gf.gale_docs.Gale = lambda: None
 gf.gale_docs.neighbour_entries = lambda prod, day, e, gale: [{**e, "page": 19, "records": ["R19"], "how": "scan 19"}]
 gridless = ROWS[1][2]["doc"]
@@ -155,18 +155,62 @@ def one_gridless(i):
 
 
 gf.lattice_in = lambda body: body != PDF + b"1"
+gf.lattice_only = lambda body: True
 out, starts, asked, noted, _, _ = go(one_gridless, limit=5, check_page=True,
                                     store=lambda body, prod, day, doc, e: kept.update({doc: e.get("how")}))
 assert out[0] == 5 and asked.count(gridless) == 2 and kept[gridless] == "scan 19" and sorted(noted) == sorted(set(asked)), (asked, kept)
 assert min(b - a for a, b in zip(starts, starts[1:])) >= gf.GAP[0], "a neighbour is paced too"
-gf.lattice_in, gf.gale_docs.neighbour_entries, gf.gale_docs.Gale = real
 
-# The game check is asked for before each download, in the layout thread, so that the page's layout finds it answered.
-real, order = gf.playing, []
-gf.playing = lambda: order.append("asked")
-out, starts, *_ = go(lambda i: order.append("download") or PDF, limit=3)
+# While its scans are checked the next rows are downloaded, and every scan is tried before the page is kept as it is;
+# a run that reaches its limit ends the searches first.
+SCANS = [{"page": 18 + k, "records": [f"S{k}"], "how": f"scan {18 + k}"} for k in range(4)]
+gf.gale_docs.neighbour_entries = lambda prod, day, e, gale: [{**e, **x} for x in SCANS]
+checked, hold = [], threading.Event()
+
+
+def none_of_them(body):
+    checked.append(body)
+    assert hold.wait(20)
+    return False
+
+
+gf.lattice_in, gf.lattice_only = lambda body: body != PDF + b"0", none_of_them
+bodies, kept = [], {}
+
+
+def release(i):
+    if i == 4:  # the scan's check is still held: the rows went on without it
+        hold.set()
+    return one_gridless(i)
+
+
+first_row = ROWS[0][2]["doc"]
+out, starts, asked, noted, _, _ = go(release, limit=8, check_page=True,
+                                     store=lambda body, prod, day, doc, e: kept.update({doc: (body, e.get("how"))}))
+assert out[0] == 8 and hold.is_set() and len(checked) == len(SCANS) and asked.count(first_row) == 1 + len(SCANS), (out, asked)
+assert kept[first_row][0] == PDF + b"0" and kept[first_row][1].startswith("no lattice"), kept[first_row]
+assert len(noted) == len(set(noted)) == 8 and min(b - a for a, b in zip(starts, starts[1:])) >= gf.GAP[0]
+
+# Many pages with no grid: each search ends, every scan tried.
+gf.lattice_in, gf.lattice_only = lambda body: False, lambda body: False
+out, _, asked, noted, _, _ = go(limit=10, check_page=True)
+assert out[0] == 10 and len(asked) == 10 * (1 + len(SCANS)) and sorted(noted) == sorted(set(asked)), (out, len(asked))
+gf.lattice_in, gf.lattice_only, gf.gale_docs.neighbour_entries, gf.gale_docs.Gale = real
+
+# Whether a game is on is asked in a thread of its own while pages come, and holds no page up.
+real, game = gf.playing, []
+
+
+def slow_game():
+    game.append(threading.current_thread().name)
+    time.sleep(3)
+
+
+gf.playing = slow_game
+began = time.time()
+out, *_ = go(lambda i: time.sleep(0.1) or PDF, limit=30)
 gf.playing = real
-assert out[0] == 3 and order.count("asked") == len(starts), order
+assert out[0] == 30 and set(game) == {"games"} and time.time() - began < 3 * 30, (game, out)
 
 # 5. The planner: waits for a plan only with no row left; a row handed out since a plan began is not handed out again.
 plans, release = [], threading.Event()

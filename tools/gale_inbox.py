@@ -490,6 +490,22 @@ def layout_pages(data):
     return {"pages": pages}, b"".join(jpegs)
 
 
+def lattice_there(data):
+    """Whether a page of the Gale PDF `data` holds a crossword's lattice, as tools/ocr_remote.py's CALLS answers it."""
+    import tempfile
+    with tempfile.TemporaryDirectory() as t:
+        path = Path(t) / "page.pdf"
+        path.write_bytes(data)
+        return any(has_lattice(img) for img, _ in images(path)), b""
+
+
+def holds_lattice(data):
+    """lattice_there(data), run on the desktop when it answers: layout_pages's "lattice", without the page laid out."""
+    import ocr_remote
+    got = ocr_remote.call("gale_lattice", data=data)
+    return (got if got is not None else lattice_there(data))[0]
+
+
 def layout_there(data):
     """layout_pages, as tools/ocr_remote.py's CALLS runs it on the desktop."""
     return layout_pages(data)

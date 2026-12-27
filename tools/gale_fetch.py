@@ -144,6 +144,8 @@ REPLAN = 45
 PLAN_ROWS, BATCH = 400, 5
 #: Pages downloaded and not yet kept at which the next download waits for the oldest.
 AHEAD = 3
+#: Pages whose grid is being looked for on the scans round them, beside the other downloads.
+SEARCHES = 4
 #: The rows a reloaded run had left, for the next to start on while its own first plan is made; not after NEXT_KEEP s.
 NEXT_ROWS = Path(os.path.expanduser("~/.cache/gale_inbox/next_rows.pickle"))
 NEXT_KEEP = 6 * 3600
@@ -1105,15 +1107,18 @@ def lattice_in(body):
     return any(p.get("lattice") for p in gale_inbox.layout(body)[0]["pages"])
 
 
-def grid_page(prod, day, e, gale, get, log=print, holds=None):
-    """(PDF, its entry) of the first page holding a grid, entry `e`'s own
-    indexed page having held none: the scans round it, nearest first, then
-    each other candidate article's page (e["others"], gale_docs.crosswords)
-    and the scans round that; None when none does. For a guessed Telegraph
-    page (gale_docs.even_guess) every candidate's own page comes before any scan
-    round one. `get(entry)` downloads a
-    page; a scan already tried is not fetched twice. `holds(PDF)`: whether it
-    holds a grid (lattice_in)."""
+def lattice_only(body):
+    """lattice_in for a scan most likely to be dropped: only the answer comes back from the gaming PC, not the page
+    laid out (some 5 MB)."""
+    import gale_inbox
+    return gale_inbox.holds_lattice(body)
+
+
+def grid_scans(prod, day, e, gale):
+    """The entries to look for a grid on, entry `e`'s own indexed page having held none: the scans round it, nearest
+    first, then each other candidate article's page (e["others"], gale_docs.crosswords) and the scans round that. For
+    a guessed Telegraph page (gale_docs.even_guess) every candidate's own page comes before any scan round one. A scan
+    already tried is not given twice."""
     tried = {tuple(e["records"]), *(tuple(r) for r in e.get("held") or ())}
     cands = [e, *(e.get("others") or ())]
     own = [(k, {**c, "how": f"indexed p.{c['page']}"}) for k, c in enumerate(cands) if k]
@@ -1129,23 +1134,26 @@ def grid_page(prod, day, e, gale, get, log=print, holds=None):
                 yield k, near
 
     for k, near in pages():
-        cand = cands[k]
         if tuple(near["records"]) in tried:
             continue
         tried.add(tuple(near["records"]))
-        body = get(near)
-        if (holds or lattice_in)(body):
-            how = near["how"] if k == 0 else f"candidate {k + 1} of {len(cands)} ({cand['title']}): {near['how']}"
-            near = {**{f: v for f, v in near.items() if f != "others"}, "how": how}
-            log(f"{day} {near['doc']}: grid on {how}")
-            return body, near
-    return None
+        how = near["how"] if k == 0 else f"candidate {k + 1} of {len(cands)} ({cands[k]['title']}): {near['how']}"
+        yield {**{f: v for f, v in near.items() if f != "others"}, "how": how}
 
 
 def alert(text, quiet=False):
     """Wake the room (`quiet`: queued for its next turn); never raises."""
     print(f"ALERT: {text}", flush=True)
     wake_room.wake(f"Gale downloader: {text}" if quiet else f"Gale downloader stopped: {text}", CHANNEL, quiet=quiet)
+
+
+class Search:
+    """A search for `job`'s grid beside the downloads: the `scans` left to try, and the last one downloaded (its entry
+    `near` and PDF `body`) with, `done`, the future of its check."""
+
+    def __init__(self, job, scans):
+        self.job, self.scans = job, scans
+        self.near = self.body = self.done = None
 
 
 class Page:
@@ -1211,7 +1219,7 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
             return
         now = pacer.clock()
         start, count = in_window(limits, fetched, now)
-        count += len(jobs)  # downloaded, not yet noted
+        count += len(jobs) + len(searches)  # downloaded, not yet noted
         if count >= cap and start + span > now:
             log(f"{count} downloads in the window since {iso(start)}, the cap is {cap}: waiting until"
                 f" {iso(start + span)}")
@@ -1327,16 +1335,28 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
     pending = None  # the doc skipped as broken, until a later download succeeds
     failures = (urllib.error.URLError, http.client.HTTPException, OSError, subprocess.SubprocessError)
     jobs = collections.deque()  # the pages downloaded and not yet noted, oldest first
+    searches = []  # those of them whose grid is looked for beside the downloads (Search), oldest first
     mine = set()  # the documents this run got
     again, rest = [], []  # rows to try again, and those of the batch after them
     hands = concurrent.futures.ThreadPoolExecutor(1, thread_name_prefix="layout") if beside else None
 
+    downloading = [0.0]  # when the last download was about to start
+    over = threading.Event()
+
+    def watch_games():
+        """Keep the PC's answer to whether a game is on fresh while pages come, in a thread of its own: the PC takes
+        ten seconds or more to say, and each check of a page waited for it (half the layout thread's time,
+        2026-12-27). While one probe runs, the last answer stands (desktop_busy.busy)."""
+        while not over.wait(2.0):
+            if time.time() - downloading[0] < 120:
+                with contextlib.suppress(OSError, ValueError, subprocess.SubprocessError):
+                    playing()
+
     def game_soon():
-        """Ask in the layout thread, while the next download waits its turn, whether a game is on: the PC takes ten
-        seconds or more to say, and the page's layout would wait for it (a third of the layout thread's time,
-        2026-12-27)."""
-        if hands:
-            hands.submit(playing)
+        downloading[0] = time.time()
+
+    if hands:
+        threading.Thread(target=watch_games, daemon=True, name="games").start()
 
     def shelve(job):
         """Lay job's page out and keep it; False, and nothing kept, when its page should hold a grid and does not."""
@@ -1388,13 +1408,24 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
                 settle(job)
 
     def settle_ready():
-        """Settle the pages done, and the oldest while AHEAD wait."""
+        """Settle the pages done, and the oldest while AHEAD wait; then one search goes on, a download each time, so
+        that the rows and the searches take turns, and the oldest while SEARCHES are open."""
         while jobs and not again and (jobs[0].done.done() or len(jobs) >= AHEAD):
             settle(jobs[0])
+        turn = True
+        while searches and not again and not errors:
+            ready = next((s for s in searches if s.done is None or s.done.done()), None)
+            if len(searches) < SEARCHES and not (ready and turn):
+                break
+            advance(ready or searches[0])
+            turn = False
 
     def settle_all():
-        while jobs and not again:
-            settle(jobs[0])
+        while (jobs or searches) and not again:
+            if jobs:
+                settle(jobs[0])
+            else:
+                advance(searches[0])
 
     def unkept(job, ex):
         """`job`'s page came but could not be kept: its row is tried again after a wait."""
@@ -1408,24 +1439,47 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
         pacer.sleep(BACKOFF * store_errors)
 
     def search(job):
-        """`job`'s page holds no grid: the pages grid_page finds one on, or its own after all, kept instead."""
+        """`job`'s page holds no grid: the pages grid_scans gives are tried, beside the next rows' downloads (advance),
+        or at once while an error is being tried again."""
         nonlocal gale
-        prod, day, doc, e = job.prod, job.day, job.doc, job.e
-        holds = (lambda body: hands.submit(lattice_in, body).result()) if hands else None  # the layout thread's session
+        gale = gale or gale_docs.Gale()
+        s = Search(job, grid_scans(job.prod, job.day, job.e, gale))
+        searches.append(s)
+        while s in searches and (errors or not hands):
+            advance(s)
+
+    def advance(s):
+        """The next step of search `s`: its last scan's check is waited for; that scan is kept when it holds a grid, else
+        the next is downloaded, and after the last the page it began with is kept after all."""
+        job = s.job
         try:
-            gale = gale or gale_docs.Gale()
-            found = grid_page(prod, day, e, gale, lambda near: fetch_page(prod, day, near), log, holds)
+            if s.done and s.done.result():
+                log(f"{job.day} {s.near['doc']}: grid on {s.near['how']}")
+                searches.remove(s)
+                searched(job, s.body, s.near)
+                return
+            s.near = next(s.scans, None)
+            if s.near is None:
+                searches.remove(s)
+                searched(job)
+                return
+            s.body = fetch_page(job.prod, job.day, s.near)
+            s.done = hands.submit(lattice_only, s.body) if hands else concurrent.futures.Future()
+            if not hands:
+                s.done.set_result(lattice_only(s.body))
         except Stop:
             raise
         except failures as ex:
-            body = failed(ex, job.row, job.url, day, doc)
+            searches.remove(s)
+            body = failed(ex, job.row, job.url, job.day, job.doc)
             if body is not None:
-                submit(Page(job.row, prod, day, doc, e, job.url, body, False))
+                submit(Page(job.row, job.prod, job.day, job.doc, job.e, job.url, body, False))
                 settle(jobs[-1])
-            return
-        body = job.body
-        if found:
-            body, chosen = found
+
+    def searched(job, body=None, chosen=None):
+        """Keep the page the search for `job`'s grid ended on: `chosen`, its PDF `body`, or `job`'s own."""
+        prod, day, doc, e = job.prod, job.day, job.doc, job.e
+        if chosen:
             if chosen["doc"].upper() != doc:
                 # Another candidate's page holds it: the cache names that article now.
                 asked = {"kind": f"page-{e['asked']}"} if "asked" in e else {}
@@ -1443,7 +1497,7 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
             e = {**e, "how": f"no lattice on the pages of {tried} candidate article{'s' * (tried > 1)}"
                              f" or {gale_docs.NEIGHBOURS} scans either side of each"}
             log(f"{day} {doc}: {e['how']}")
-        submit(Page(job.row, prod, day, doc, e, job.url, body, False))
+        submit(Page(job.row, prod, day, doc, e, job.url, body or job.body, False))
         if errors or not hands:
             settle(jobs[-1])
 
@@ -1520,7 +1574,7 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
             idle = 0
             for i, row in enumerate(todo):
                 prod, day, e, *ask = row
-                if limit is not None and n + len(jobs) >= limit:
+                if limit is not None and n + len(jobs) + len(searches) >= limit:
                     settle_all()
                     if n >= limit:
                         break
@@ -1575,7 +1629,7 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
                 else:
                     looked = False
                 doc = e["doc"].upper()
-                if doc in got or any(doc == job.doc for job in jobs):
+                if doc in got or any(doc == job.doc for job in (*jobs, *(s.job for s in searches))):
                     if looked:
                         # Logged so a long run of re-checks is not read as a stall.
                         log(f"{prod} {day}: looked up again, {doc} already got")
@@ -1633,6 +1687,7 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
                     landed(job)
             except Exception as ex:  # its row is planned again
                 log(f"{job.day} {job.doc}: not kept: {type(ex).__name__}: {ex}")
+        over.set()
         if hands:
             hands.shutdown()
             for t in _PUSHER:
