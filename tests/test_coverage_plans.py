@@ -95,6 +95,11 @@ led.exists, led.filed = {1, 2, 3}, {3}
 led.claim(1, "gale", "blank-clues")
 led.dates = {1: {"1990-01-05"}}
 assert coverage.piles_by_key({"tls": led}) == {"tls": {"reread": [1, "1990-01-05"]}}
+# The same walk gives a row a puzzle of the target, with its estimated date.
+led.estimate = lambda n: 726473  # 1990-01-06
+rows = []
+coverage.piles_by_key({"tls": led}, rows)
+assert [r for r in rows if r[1] == 1] == [["tls", 1, "reread", "gale/blank-clues", ["1990-01-05"], "1990-01-06"]], rows
 # Hints written move their pile even on a day new puzzles refilled it; clues with no grid move when one is filed.
 site = P.site_piles({"2026-12-20": {"times": [20, 12, 10, 8, 5, None, None, None]},
                      "2026-12-21": {"times": [20, 12, 12, 11, 7, None, None, None]},

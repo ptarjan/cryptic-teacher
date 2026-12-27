@@ -1472,27 +1472,37 @@ def moved(nights):
     return coverage_plans.last_fell([(day, pile_counts(ledger)) for day, ledger in nights])
 
 
-def piles_by_key(ledgers):
+def piles_by_key(ledgers, items=None):
     """{series: {coverage_plans key: [print date or number]}} of the target's missing puzzles: which pile each is in,
-    for tools/pile_track.py. A numbered series' puzzle is under its number and, where a page's date is known, that too."""
+    for tools/pile_track.py. A numbered series' puzzle is under its number and, where a page's date is known, that too.
+    `items`, a list, also gets one row a puzzle from the same walk: [series, number or print date, pile,
+    "source/cause", the print dates of its pages, the estimated print date or None]."""
     out = {}
     for s, led in ledgers.items():
         piles = collections.defaultdict(list)
         for key in led.exists - led.filed:
             bucket = led.claims.get(key, ("none", "no-source"))
-            if not coverage_plans.outside(*bucket):
-                piles[coverage_plans.plan_key(*bucket)] += [key, *led.dates.get(key, ())]
+            if coverage_plans.outside(*bucket):
+                continue
+            pile, dates = coverage_plans.plan_key(*bucket), sorted(led.dates.get(key, ()))
+            piles[pile] += [key, *dates]
+            if items is not None:
+                day = led.estimate(key) if led.estimate and isinstance(key, int) else None
+                items.append([s, key, pile, "/".join(bucket), dates,
+                              datetime.date.fromordinal(day).isoformat() if day else None])
         if piles:
             out[s] = {pile: sorted(keys, key=str) for pile, keys in piles.items()}
     return out
 
 
 def write_piles(ledgers):
-    """Save piles_by_key() for the pile tracker."""
-    tmp = STATE / "piles.tmp"
-    tmp.write_text(json.dumps({"at": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
-                               "keys": piles_by_key(ledgers)}))
-    tmp.replace(STATE / "piles.json")
+    """Save piles_by_key() for the pile tracker (piles.json) and its row a puzzle (missing.json)."""
+    at, items = datetime.datetime.now().astimezone().isoformat(timespec="seconds"), []
+    keys = piles_by_key(ledgers, items)
+    for name, held in (("piles", {"keys": keys}), ("missing", {"items": items})):
+        tmp = STATE / f"{name}.tmp"
+        tmp.write_text(json.dumps({"at": at, **held}, separators=(",", ":")))
+        tmp.replace(STATE / f"{name}.json")
 
 
 def unplanned(ledger):
