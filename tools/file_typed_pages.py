@@ -743,12 +743,27 @@ def note_of(path):
     return {k: v for k, v in out.items() if not NO_NOTE.match(v)}
 
 
+def without_notice(texts):
+    """`texts` ({reader: preamble}) with the prize notice one reader typed ahead of the preamble cut off: only where another
+    reader's whole text is how the longer one ends, word for word, and what stands before it is the notice."""
+    import gale_preamble
+    out = dict(texts)
+    for name, text in texts.items():
+        words = text.split()
+        for other in texts.values():
+            tail = other.split()
+            if 0 < len(tail) < len(words) and words[-len(tail):] == tail \
+                    and gale_preamble.NOT_PREAMBLE.search(" ".join(words[:-len(tail)])):
+                out[name] = other
+    return out
+
+
 def preamble_of(own, notes):
     """(the preamble to file or None, a remark or None): the one of `notes` ({reader: text}) and our reading's `own` two
     readings agree on word for word (gale_preamble.vote), as our own reader files one; else our own."""
     import gale_preamble
     import quotes
-    said = {n: quotes.straight(t) for n, t in notes.items()}
+    said = without_notice({n: quotes.straight(t) for n, t in notes.items()})
     if not said:
         return own, None
     texts = [*said.values(), *([own] if own else [])]
