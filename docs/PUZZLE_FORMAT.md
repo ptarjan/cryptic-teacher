@@ -604,6 +604,10 @@ tree.
   number will take, and `clues_only.promote` copies it onto the grid puzzle.
   Filing it changes the puzzle's failed-inputs hash, so a withdrawn annotate
   run is due again.
+- `grid` (clues-only records only) is the blank diagram a jigsaw's paper printed,
+  rows of `.` and `#`. `clues_only.fit_jigsaw` places the solved answers on it and
+  refuses them unless they fill it one way. A clue of a lettered jigsaw keeps its
+  label, `(A) `, which is no part of its definition or wordplay.
 - `preambleReport` (puzzle level) is the special instructions of a puzzle whose
   printed wording we do not hold, in our own words: `{"from": "blog", "text", "url"}`
   (as a solver's blog describes them; the page credits and links the post) or
