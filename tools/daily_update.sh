@@ -1271,13 +1271,13 @@ burn_up=""
 # Telling a clue list from a held puzzle's lists every file of the corpus: seconds, but minutes on a stalled disk,
 # and the tick's own limit then killed it with none of its units started, at every tick until the disk was calm. Past
 # SOLVE_PICK_SECS the tick goes on without a cold solve, and the next one looks again.
-solve_pick() {
+solve_pick() {   # max blocked-ids
   [ -z "$burn_up" ] || return 0
-  timeout -k 5 "${SOLVE_PICK_SECS:-180}" python3 tools/prereset_plan.py --nightly-pick solve "$SOLVE_MAX" \
-    "$(python3 tools/failed_inputs.py skipped solve)" && return 0
+  timeout -k 5 "${SOLVE_PICK_SECS:-180}" python3 tools/prereset_plan.py --nightly-pick solve "$1" "$2" && return 0
   echo "no answerless puzzle is offered this tick: the pick failed or took over ${SOLVE_PICK_SECS:-180}s; the next tick looks again" >&2
 }
-unsolved=$(solve_pick)
+solve_blocked=$(python3 tools/failed_inputs.py skipped solve)
+unsolved=$(solve_pick "$SOLVE_MAX" "$solve_blocked")
 # How many of both queues are held out on a recorded failure, so the log says
 # what the queues above left out and not only what they chose.
 python3 tools/failed_inputs.py summary

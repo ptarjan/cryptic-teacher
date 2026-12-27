@@ -19,8 +19,9 @@ REPO="$PWD"
 . "$REPO/tests/_check.sh"
 check() { got_want_indented "$@"; }
 
-pick=$(grep '^unsolved=\$(python3 ' tools/daily_update.sh)
-[ -n "$pick" ] ||
+pick=$(grep '^unsolved=\$(solve_pick ' tools/daily_update.sh)
+pick_fn=$(sed -n '/^solve_pick() {/,/^}/p' tools/daily_update.sh)
+[ -n "$pick" ] && [ -n "$pick_fn" ] ||
   { echo "FAIL: the solve-queue block is no longer where this test reads it from"; exit 1; }
 
 echo "the queue reads an index this checkout wrote"
@@ -30,7 +31,7 @@ echo "the queue reads an index this checkout wrote"
 # only once a rebuild by this checkout's indexer has finished (index_ready).
 reindex_at=$(grep -n '^if ! index_ready; then$' tools/daily_update.sh |
              cut -d: -f1 | head -1)
-select_at=$(grep -n '^unsolved=\$(python3 ' tools/daily_update.sh | cut -d: -f1 | head -1)
+select_at=$(grep -n '^unsolved=\$(solve_pick ' tools/daily_update.sh | cut -d: -f1 | head -1)
 check "the index is rebuilt before the queue is chosen" \
   "$([ -n "$reindex_at" ] && [ "$reindex_at" -lt "$select_at" ] && echo yes || echo no)" yes
 
@@ -164,7 +165,7 @@ EOF
 export BURN_REQUESTS="$sand/requests.json"
 run() (  # the line itself against the sandbox; the skip note goes to $sand/note
   cd "$sand" && SOLVE_MAX=${1:-5} solve_blocked="ct-tried ct-answered" \
-    eval "$pick" 2>"$sand/note" && printf '%s\n' "$unsolved"
+    burn_up="" eval "$pick_fn; $pick" 2>"$sand/note" && printf '%s\n' "$unsolved"
 )
 check "the blank grid and the half-blank one are not handed to a model" \
   "$(run 9)" "quiptic-1 ct-most ct-gap ct-whole ct-reprint ct-nodate"
