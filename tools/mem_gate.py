@@ -184,8 +184,51 @@ def drop_below_mb(away=False):
     return AWAY_DROP_BELOW_MB if away else DROP_BELOW_MB
 
 
+#: Seconds over which the CPU time of idle-class processes is measured beside each Windows CPU reading.
+IDLE_CLASS_SPAN = 5
+
+
+def idle_class_ticks(proc="/proc"):
+    """{(pid, start time): CPU ticks used so far} of the processes now in the idle scheduling class (SCHED_IDLE)."""
+    out = {}
+    try:
+        pids = [p for p in os.listdir(proc) if p.isdigit()]
+    except OSError:
+        return out
+    for p in pids:
+        try:
+            with open(f"{proc}/{p}/stat") as f:
+                text = f.read()
+            stat = text[text.rindex(")") + 2:].split()  # (from field 3 on; the name before may hold spaces)
+            if int(stat[38]) == 5:  # field 41, the policy: SCHED_IDLE
+                out[(int(p), int(stat[19]))] = int(stat[11]) + int(stat[12])
+        except (OSError, ValueError, IndexError):
+            continue
+    return out
+
+
+def idle_class_percent(before, after, seconds, ncpu, hz):
+    """The percent of `ncpu` processors the idle-class processes used between two idle_class_ticks readings `seconds`
+    apart. Only a process in both counts (one that started, ended or changed class between them is left out, so the
+    figure errs low, which only makes a step up harder)."""
+    used = sum(max(0, ticks - before[key]) for key, ticks in after.items() if key in before)
+    return 100 * used / hz / seconds / ncpu
+
+
+def idle_class_share(span=IDLE_CLASS_SPAN):
+    """idle_class_percent over the next `span` seconds. 0 without SCHED_IDLE (the Mac), and 0 when this process is in
+    the idle class itself: its units would then not be run ahead of the others."""
+    idle = getattr(os, "SCHED_IDLE", None)
+    if idle is None or os.sched_getscheduler(0) == idle:
+        return 0
+    before, start = idle_class_ticks(), time.monotonic()
+    time.sleep(span)
+    after = idle_class_ticks()
+    return idle_class_percent(before, after, time.monotonic() - start, os.cpu_count() or 1, os.sysconf("SC_CLK_TCK"))
+
+
 def ceiling_step(ceiling, free_mb, cpu, lo=8, hi=24, cpu_hi=90, cpu_lo=80, swap_mb=None, faults=None,
-                 low_mb=None, running=None, away=False):
+                 low_mb=None, running=None, away=False, idle_cpu=0):
     """The new ceiling: halved (toward lo) under severe pressure (VM swap over SEVERE_SWAP_MB a minute,
     Windows free under SEVERE_FREE_MB, faults over 2 x FAULTS_DOWN); else -2 when Windows has under 2000 MB
     free (free_mb, or low_mb, the reading before a cache drop), CPU is over cpu_hi, the VM swaps over
@@ -196,7 +239,10 @@ def ceiling_step(ceiling, free_mb, cpu, lo=8, hi=24, cpu_hi=90, cpu_lo=80, swap_
     step-up line; over it they just hold a step up. Clamped to lo..hi. No RAM figure: unchanged.
     `away` (the owner is off the desktop): the Windows free lines are AWAY_SEVERE_FREE_MB (halve),
     AWAY_DOWN_FREE_MB (-2) and AWAY_UP_FREE_MB (+2) in place of SEVERE_FREE_MB, 2000 and 4500; every other
-    rule is the same. away=False is the rule as it always was."""
+    rule is the same. away=False is the rule as it always was.
+    `idle_cpu` is the part of `cpu` (percent) that idle-class processes used: they give the processor up to the
+    units, so it does not count against a step up (cpu - idle_cpu under cpu_lo). The step down judges all of `cpu`:
+    the VLM on Windows shares the host with them whatever their class in the VM."""
     if free_mb is None:
         return ceiling
     new = ceiling
@@ -211,7 +257,7 @@ def ceiling_step(ceiling, free_mb, cpu, lo=8, hi=24, cpu_hi=90, cpu_lo=80, swap_
         new = min(ceiling - 2, ceiling // 2)
     elif low < down or (cpu or 0) > cpu_hi or swap > SWAP_DOWN_MB or thrash > FAULTS_DOWN:
         new = ceiling - 2
-    elif free_mb > up and (100 if cpu is None else cpu) < cpu_lo and swap <= SWAP_HOLD_MB \
+    elif free_mb > up and (100 if cpu is None else cpu - idle_cpu) < cpu_lo and swap <= SWAP_HOLD_MB \
             and (faults or 0) <= FAULTS_HOLD and (running is None or running >= ceiling - IDLE_SLACK):
         new = ceiling + 2
     return max(lo, min(hi, new))
@@ -992,6 +1038,7 @@ class CeilingController:
         self.past_joint = collections.deque()
         self.cpus = collections.deque()  # (monotonic, Windows CPU %) of the last DROP_SPAN at the ceiling `cpu_at` (window_mean)
         self.cpu_at = None
+        self.idles = collections.deque()  # (monotonic, idle-class CPU %) beside each of `cpus`
         self.prev_faults = None  # the last probe's raw faults reading (faults_for_step)
         self.lows = collections.deque()  # (monotonic, (VM MemAvailable, room headroom to high, to max)) of the last DROP_SPAN (low_water)
         self.low_at = None  # the ceiling at the last probe, and whether units were ended since (pool_shrank)
@@ -1047,11 +1094,14 @@ class CeilingController:
         low = free  # (the reading before a cache drop: logged, but the step is made on the settled one, below)
         faults = _win_faults(self.host)
         step_faults, self.prev_faults = faults_for_step(faults, self.prev_faults), faults
+        idle_now = idle_class_share() if self.metrics else 0  # (measured just before the reading it is taken off)
         cpu_now = _win_cpu(self.metrics) if self.metrics else None
         if at != self.cpu_at:  # (readings from before a step say nothing of the load the new ceiling brings: the mean starts again)
             self.cpus.clear()
+            self.idles.clear()
             self.cpu_at = at
         cpu = window_mean(self.cpus, time.monotonic(), cpu_now)
+        idle_cpu = 0 if cpu is None else window_mean(self.idles, time.monotonic(), int(idle_now))
         if free is not None and free < drop_below_mb(away) and self.drop_cmd and not returned:
             try:
                 subprocess.run(["sh", "-c", self.drop_cmd], stdin=subprocess.DEVNULL, capture_output=True, timeout=40)
@@ -1099,7 +1149,7 @@ class CeilingController:
         step_cpu = min(cpu, int(env("CT_CEILING_CPU_HI") or 90)) if cpu is not None and len(self.cpus) < 2 else cpu
         new = ceiling_step(cur, free, step_cpu, lo, int(env("CT_CEILING_HI") or CEILING_HI),
                            int(env("CT_CEILING_CPU_HI") or 90), int(env("CT_CEILING_CPU_LO") or 80), swap,
-                           step_faults, None, self.running, away)
+                           step_faults, None, self.running, away, idle_cpu)
         # Step down: the VM under FLOOR, or the room over memory.high (throttling). The room is not held to FLOOR.
         if new >= cur and ((vm is not None and vm < FLOOR) or (room_hr is not None and room_hr[0] is not None and room_hr[0] < 0)):
             new = max(lo, cur - 2)
@@ -1132,11 +1182,11 @@ class CeilingController:
         held = step_up_held(cur, new, now, self.cool_until, vm_low, reserve, room_low)
         if held is None and new == cur and swap and swap > SWAP_HOLD_MB and ceiling_step(
                 cur, free, step_cpu, lo, int(env("CT_CEILING_HI") or CEILING_HI),
-                int(env("CT_CEILING_CPU_HI") or 90), int(env("CT_CEILING_CPU_LO") or 80), 0, step_faults, None, self.running, away) > cur:
+                int(env("CT_CEILING_CPU_HI") or 90), int(env("CT_CEILING_CPU_LO") or 80), 0, step_faults, None, self.running, away, idle_cpu) > cur:
             held = f"VM swap traffic {swap} MB/min, over {SWAP_HOLD_MB}"
         bound = f", room headroom {room_hr[0] >> 20} MB under high" if room_bound and room_hr and room_hr[0] is not None else ""
         if held:
-            self.lines.append(f"ceiling: step up from {cur} held: {held}{bound} (win free {free} MB, cpu {cpu}%, "
+            self.lines.append(f"ceiling: step up from {cur} held: {held}{bound} (win free {free} MB, cpu {cpu}% ({idle_cpu}% idle class), "
                               f"swap {swap} MB/min, faults {faults}/s)")
         new = hold_step_up(cur, new, now, self.cool_until, vm_low, reserve, room_low)
         if new != cur:
@@ -1148,7 +1198,7 @@ class CeilingController:
             except OSError as e:
                 self.lines.append(f"ceiling: cannot write {path}: {e}")
                 return
-            self.lines.append(f"ceiling: win free {free} MB (low {low}) cpu {cpu}% swap {swap} MB/min "
+            self.lines.append(f"ceiling: win free {free} MB (low {low}) cpu {cpu}% ({idle_cpu}% idle class) swap {swap} MB/min "
                               f"faults {faults}/s{bound}{' (owner away)' if away else ''}"
                               f"{'' if cpu_now == cpu else f' (cpu now {cpu_now}%)'}: {cur} -> {new}")
 
