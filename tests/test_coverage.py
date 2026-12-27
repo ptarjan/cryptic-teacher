@@ -524,6 +524,15 @@ cov.claim_dated(led, "gale", ["1995-03-07"], "downloaded")
 res = led.result()
 assert {(b["source"], b["cause"]): b["puzzles"] for b in res["buckets"]} == {
     ("gale", "downloaded"): 1, ("none", "no-source"): 1}, res
+# A post whose number is held claims no gap: the filed Tuesday's undated post is not Wednesday's.
+led = cov.Ledger("times", "print dates")
+led.exists, led.filed = {"2016-06-21", "2016-06-22", "2016-06-23"}, {"2016-06-21"}
+cov.claim_posts({"times": led}, {}, [("timesforthetimes", "times", 26444, ["2016-06-21", "2016-06-22"], "filed"),
+                                     ("timesforthetimes", "times", 26446, ["2016-06-23"], "no-grid")],
+                lambda s: {26444})
+res = led.result()
+assert {(b["source"], b["cause"]): b["puzzles"] for b in res["buckets"]} == {
+    ("timesforthetimes", "no-grid"): 1, ("none", "no-source"): 1}, res
 
 
 def ledger(filed, buckets):

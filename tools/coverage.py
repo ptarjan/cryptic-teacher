@@ -954,6 +954,22 @@ def claim_dated(led, source, dates, cause):
             return
 
 
+def claim_posts(ledgers, numbered, rows, held):
+    """Claim each blog post's (blog, series, number, dates, cause) for its gap.
+    A dated series' post whose number `held(series)` already lists claims
+    nothing: an undated post's dates are its own day and the next, so a filed
+    Tuesday's post would otherwise claim a missing Wednesday."""
+    have = {}
+    for blog, s, n, dates, cause in rows:
+        if s in ledgers:
+            if s not in have:
+                have[s] = held(s)
+            if n not in have[s]:
+                claim_dated(ledgers[s], blog, dates, cause)
+        elif s in numbered:
+            numbered[s][2].add((n, blog, cause))
+
+
 def build(today=None):
     return render(collect(today))
 
@@ -984,11 +1000,7 @@ def collect(today=None):
             if n is not None:
                 numbered[s][2].add((n, "gale", cls))
                 dated[s][n].add(date)
-    for blog, s, n, dates, cause in blog_rows():
-        if s in ledgers:
-            claim_dated(ledgers[s], blog, dates, cause)
-        elif s in numbered:
-            numbered[s][2].add((n, blog, cause))
+    claim_posts(ledgers, numbered, blog_rows(), held_numbers)
     import fetch_times_feed
     for s, n, date in fetch_times_feed.cached_numbers():
         if s in ledgers:

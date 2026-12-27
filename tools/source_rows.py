@@ -672,6 +672,11 @@ PRINTED_COUNT_WRONG = {
     ('nation-3442', '22-across'): (
         '3,5', '7',
         "the page's printed grid picture, which is not half-turn symmetric, numbers exactly as the clue list does and gives 22-across seven cells"),
+    ("nation-816", "18-across"): (
+        "6", "5",
+        "18-across is the fifth of the nine across lights, the one that is its own mirror, so its length is "
+        "odd: the other counts read 9,5,7,7 | ? | 7,7,5,9 around it in a symmetric grid. AMIGO (\"Ami go\") "
+        "is five, and with it the page's clue numbers and these answers fit one grid only"),
     ("nation-3167", "15-down"): (
         "10", "9",
         "the page's printed grid picture (half-turn symmetric, numbering exactly as the clue list does) "

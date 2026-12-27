@@ -682,6 +682,19 @@ def apply_solution_counts(pid, page, across, down):
     return unrecorded
 
 
+def apply_recorded_counts(pid, across, down):
+    """Give each plain light with a source_rows.PRINTED_COUNT_WRONG row on the
+    count the page prints the length the row reads it by: a grid derived from
+    the answers, or given to build(), is held to the real length, with no
+    picture or solution block to measure it."""
+    for direction, lights in (("across", across), ("down", down)):
+        for lg in lights:
+            if lg[2] == "plain" and len(lg) > 3 and lg[3]:
+                fixed = printed_count_wrong(pid, f"{lg[0]}-{direction}", lg[3].get("enumeration"))
+                if fixed:
+                    lg[1] = sum(enumeration.counts(fixed))
+
+
 def read_page(page, known=None):
     """((meta, head, across, down, groups), None) or (None, why not): the
     page's clue list as light_spec lights, before any grid search."""
@@ -707,6 +720,7 @@ def read_page(page, known=None):
     if damage:
         return None, "clue list damaged: " + "; ".join(damage)
     apply_solution_counts(puzzle_id(SERIES, m["number"]), page, across, down)
+    apply_recorded_counts(pid, across, down)
     # A linked answer's count is by words, not by lights ("1 and 5 (4,3,3,4)"
     # may be 7+7 or 4+10), so its lights' lengths are left to the grid.
     for lg in across + down:

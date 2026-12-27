@@ -66,4 +66,8 @@ STANDS = {
     # one definition either key covers that differs from before the edit.
     "54a9511926775069": "9dad4add12b3b5f8",  # the readKey: laptop_ocr.read_key, warm_first
     "0d8ccfc1b998f2d5": "e2ad59202a88d6be",  # file_gale_listener's join_key, the one master computed then
+    # source_rows.PRINTED_COUNT_WRONG gains one row, nation-816's 18-across. The table is looked up by puzzle id only,
+    # so no scanned page's reading or join changes.
+    "18a045961337d3da": "9dad4add12b3b5f8",  # the readKey: laptop_ocr.read_key, warm_first
+    "087073f176730369": "e2ad59202a88d6be",  # file_gale_listener's join_key
 }
