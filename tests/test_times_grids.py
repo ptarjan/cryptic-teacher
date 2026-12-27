@@ -486,6 +486,11 @@ print("RESETTLE", [(r["post_id"], len(r.get("corrections", []))) for r in map(js
 # Barred puzzles have no black squares, so numbering inverts to nothing. They
 # are parsed and then deliberately not sized here; a typo in the name would
 # look identical, so check both halves.
+# A Mephisto prints 11 wide by 13 deep some weeks (No 3246 on).
+_wide = [{"number": n, "direction": d, "answer": w, "enumeration": None, "clue": "x"}
+         for n, d, w in ((1, "across", "A" * 11), *((n, "down", "A" * 13) for n in range(1, 12)))]
+_grids, _why = T.solve_barred({"series": "Mephisto", "entries": _wide}, 12)
+print("BARRED_SHAPE", _why, len(_grids[0]), len(_grids[0][0]))
 print("BARRED", sorted(s for s in P.SERIES.values() if s not in T.SIZE), sorted(T.BARRED))
 # The Sunday Times's Christmas puzzle is a Jumbo in the weekly's numbering:
 # the entry count, not the label, sizes it.
@@ -655,6 +660,7 @@ check('a post the parser reads again is tried again', '[9]', field('REPARSED'))
 check('a retried refusal rebuilds with a wordplay-settled answer, as a correction', "[(2, ['Z'])]", field('SETTLED'))
 check('the answers table is per blog: same post id, different puzzle; a blog it lacks gets none', "True {(9, 'down'): 'OTHER'} {}", field('PER_BLOG'))
 check('--resettle corrects the grids already written and refuses the rest', '[(1, 1)] [4]', field('RESETTLE'))
+check('a Mephisto of 11 columns by 13 rows is rebuilt', 'unique 13 11', field('BARRED_SHAPE'))
 check('only the Azed and Mephisto of the barred series are rebuilt, by the parsed names', "['Other Crosswords'] ['Azed', 'Mephisto', 'azed', 'mephisto']", field('BARRED'))
 check("a Weekend post with a Jumbo's entries is rebuilt at 23x23; the Club and TLS at 15x15", '15 23 15 15 15', field('SIZE'))
 check('a Jumbo with more lights than a 23x23 holds is rebuilt at 27x27', '23 27 27', field('SUPERJUMBO'))
