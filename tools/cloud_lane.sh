@@ -388,6 +388,15 @@ cloud_requeue() {
   echo "  ${#back[@]} puzzles the cloud gave back are next in the queue"
 }
 
+# This host's one turn for a pass over most of the puzzle set (tools/whole_set.py), waited for and then held on
+# descriptor 7 by the subshell that calls this and by what it runs: over when they end, however they end.
+whole_set_turn() {   # who
+  local slot
+  slot=$(python3 tools/whole_set.py path 2>/dev/null) && [ -n "$slot" ] || return 0
+  { exec 7<>"$slot"; } 2>/dev/null || return 0
+  python3 tools/whole_set.py wait 7 "$1" || true
+}
+
 # Start a pick for a new batch beside the pool, off the queue past the launches now due (none of what waits for the
 # cloud is): all of it, as the pick skips for nothing what an earlier one ruled out.
 cloud_pick() {
@@ -396,7 +405,9 @@ cloud_pick() {
   batch="$(date +%m%d-%H%M%S)-$RANDOM"
   rm -f "$CLOUD_DIR"/pick-*   # what a pick left whose burn was stopped: its leases run out by themselves
   printf '%s\n' "${queue[@]:$from}" >"$CLOUD_DIR/pick-$batch.in"
-  ( CT_BURN_RUNS="$RUNS" tools/low_cpu.sh python3 tools/cloud_burn.py pick "$batch" \
+  ( whole_set_turn "the cloud pick"
+    kill -0 $$ 2>/dev/null || exit   # the burn ended while this waited: nobody would send what it leased
+    CT_BURN_RUNS="$RUNS" tools/low_cpu.sh python3 tools/cloud_burn.py pick "$batch" \
       <"$CLOUD_DIR/pick-$batch.in" >"$CLOUD_DIR/pick-$batch.out" || python3 tools/cloud_burn.py pick-failed "$batch"
     : >"$CLOUD_DIR/pick-$batch.done" ) 9>&- &
   CLOUD_PICK_PID=$! CLOUD_PICKING=$batch

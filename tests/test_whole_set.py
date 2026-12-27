@@ -1,0 +1,207 @@
+#!/usr/bin/env python3
+"""tools/whole_set.py: one pass at a time, no parent waiting on a child that waits on it, the turn freed when its holder
+is killed, a wait counted in no limit; and cross_validate.py's walk of the model-solved files, which stops at its
+deadline and goes on from there. Every step waits for the event before it; the sleeps are only polls."""
+import contextlib
+import io
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+TOOLS = Path(__file__).resolve().parent.parent / "tools"
+sys.path.insert(0, str(TOOLS))
+from _check import quiet_got_want as check, fails
+
+#: What whole_set.py uses of the household's tools/hostslots.py.
+HOSTSLOTS = '''
+import json, os
+from pathlib import Path
+D = Path(__file__).resolve().parent.parent / "slots"
+def slot_dir(): return D
+def record_holder(fd, argv):
+    os.ftruncate(fd, 0)
+    os.pwrite(fd, json.dumps({"pid": os.getpid(), "cmd": " ".join(argv)}).encode(), 0)
+def holders(kind, slots, d=None): return [json.loads((D / f"{kind}-0.lock").read_text() or "{}")]
+def describe(held): return "; ".join(h.get("cmd", "?") for h in held)
+def memory_short(): return "short" if (D / "short").exists() else ""
+'''
+PASS = '''
+import sys, time
+from pathlib import Path
+sys.path.insert(0, sys.argv[1])
+import whole_set
+name, d = sys.argv[2], Path(sys.argv[3])
+with whole_set.turn(name):
+    with open(d / "events", "a") as f: f.write(f"{name} in\\n")
+    (d / f"{name}.in").touch()
+    while not (d / f"{name}.go").exists(): time.sleep(0.02)
+    with open(d / "events", "a") as f: f.write(f"{name} out\\n")
+'''
+
+
+def until(what, true, seconds=60):
+    end = time.monotonic() + seconds
+    while not true():
+        if time.monotonic() > end:
+            check(f"{what}, in time", False, True)
+            return
+        time.sleep(0.02)
+
+
+with tempfile.TemporaryDirectory() as t:
+    t = Path(t)
+    (t / "household/tools").mkdir(parents=True)
+    (t / "household/tools/hostslots.py").write_text(HOSTSLOTS)
+    os.environ["CT_HOUSEHOLD_DIR"] = str(t / "household")
+    os.environ.pop("CT_DEADLINE", None)
+    os.environ.pop("UNIT_QUEUED", None)
+    said = {}
+
+    def start(name, **env):
+        said[name] = open(t / f"{name}.err", "w+")
+        return subprocess.Popen([sys.executable, "-c", PASS, str(TOOLS), name, str(t)], stderr=said[name],
+                                env={**os.environ, **env})
+
+    def waiting(name):
+        return lambda: "waits" in (t / f"{name}.err").read_text()
+
+    # Two passes: the second begins when the first is over, and what it waited is counted for its unit.
+    a = start("a")
+    until("the first pass begins", (t / "a.in").exists)
+    b = start("b", UNIT_QUEUED=str(t / "queued"))
+    until("the second waits", waiting("b"))
+    check("and says behind whom", "behind a" in (t / "b.err").read_text(), True)
+    until("its wait is counted while it lasts", (t / "queued").exists)
+    check("it has not begun", (t / "b.in").exists(), False)
+    (t / "a.go").touch()
+    until("the second begins", (t / "b.in").exists)
+    (t / "b.go").touch()
+    check("both end well", (a.wait(60), b.wait(60)), (0, 0))
+    check("one after the other", (t / "events").read_text().split("\n")[:4], ["a in", "a out", "b in", "b out"])
+
+    # A holder that is killed outright leaves the turn to the next.
+    c = start("c")
+    until("a pass begins", (t / "c.in").exists)
+    d = start("d")
+    until("another waits", waiting("d"))
+    c.kill()
+    c.wait()
+    until("the turn of a killed holder is free", (t / "d.in").exists)
+    (t / "d.go").touch()
+    check("and the next ends well", d.wait(60), 0)
+
+    # A shell's turn lasts as long as the subshell and what it runs, and ends with them.
+    lane = subprocess.run(["bash", "-c", f'''cd "{TOOLS.parent}"
+        eval "$(sed -n '/^whole_set_turn() {{/,/^}}/p' tools/cloud_lane.sh)"
+        free() {{ flock -n "{t}/household/slots/whole-set-0.lock" true && echo free || echo held; }}
+        ( whole_set_turn "a shell's"; free )
+        free'''], capture_output=True, text=True)
+    check("a shell holds it for its subshell alone", lane.stdout.split(), ["held", "free"])
+
+    # The Gale downloader waits for a child that takes the turn: the parent holds nothing, its limit counts from the
+    # child's turn, and an end asked for while the child waits ends it.
+    import budget
+    import gale_fetch
+    import whole_set
+    began = t / "child.began"
+    child = [sys.executable, "-c", f"""import sys; sys.path.insert(0, {str(TOOLS)!r})
+import whole_set; from pathlib import Path
+with whole_set.turn('child'): Path({str(began)!r}).touch()"""]
+    gale_fetch.plan_process(child, timeout=60, began=began)
+    check("a child has its turn while its parent waits for it", began.exists(), True)
+    began.unlink()
+    import threading
+    with whole_set.turn("another"):
+        got = []
+
+        def plan():
+            try:
+                gale_fetch.plan_process(child, timeout=0, began=began)
+            except BaseException as err:
+                got.append(type(err).__name__)
+        planner = threading.Thread(target=plan)
+        planner.start()
+        until("a child is planning", lambda: gale_fetch._PLANNING)
+        planner.join(1)
+        check("a child in the queue is not out of time", got, [])
+        gale_fetch.stop_planning()
+        planner.join(60)
+        check("and is stopped there when the run ends", got, ["Reload"])
+
+    # Short memory holds a pass back, but not for ever; the wait moves its deadline.
+    (t / "household/slots/short").touch()
+    was, whole_set.MEMORY_S, whole_set.POLL_S = whole_set.MEMORY_S, 0.2, 0.05
+    os.environ["CT_DEADLINE"] = "1000"
+    with contextlib.redirect_stderr(io.StringIO()) as err, whole_set.turn("x"):
+        check("a pass goes ahead over short memory", "though short" in err.getvalue(), True)
+    check("its deadline is as much later", 1000.2 <= budget.deadline() < 1060, True)
+    os.environ["CT_DEADLINE"] = "0"
+    with contextlib.redirect_stderr(io.StringIO()), whole_set.turn("x"):
+        check("a deadline of 0 stays it", budget.spent(), True)
+    del os.environ["CT_DEADLINE"]
+    whole_set.MEMORY_S = was
+    os.environ["CT_HOUSEHOLD_DIR"] = str(t / "nowhere")
+    with whole_set.turn("x"):
+        check("with no slot tool nothing waits", whole_set.tool(), None)
+
+    # The walk of the model-solved files.
+    import cross_validate as cv
+    disk = {f"x-{n}": t / f"x-{n}.json" for n in range(1, 7)}
+    read, asked, left = [], [], []
+
+    class Copy(cv.Adapter):
+        name, series = "copy", ("x",)
+
+        def ids(self):
+            asked.append(sorted(self.only))
+            return {p: p for p in cv.held(self) if p != "x-3"}
+
+        def puzzle(self, key):
+            return None
+
+    cv.ADAPTERS, cv.REPORTS = {"copy": Copy}, t / "reports"
+    cv.LEADS, cv.CURSOR, cv.MODEL_CURSOR = (cv.REPORTS / n for n in ("leads.jsonl", "cursor.json", "model.json"))
+    cv.held_paths = lambda series: dict(disk)
+    cv.model_solved_ids = lambda held: [p for p in sorted(held) if p != "x-6"]
+    cv.read_puzzle_file = lambda path: read.append(path.stem) or {"id": path.stem}
+    cv.unit_more.backlog_left = lambda: left.append(1)
+
+    def walk(most, also=()):
+        """The files read by a run whose time is up after `most` puzzles."""
+        read.clear()
+        turns = iter(range(100))
+        cv.budget.spent = lambda reserve=0: next(turns) >= most
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            cv.corroborate_all(model=True, write=True, also=also)
+        return list(read), out.getvalue()
+    first, out = walk(2)
+    check("a run out of time has done what it could", first, ["x-1", "x-2"])
+    check("says it has more, and how many it visited", (left, "visited 2;" in out), ([1], True))
+    check("and where it stopped", json.loads(cv.MODEL_CURSOR.read_text()), {"after": "x-2"})
+    second, out = walk(99, also=["x-1", "x-6"])
+    check("the next goes on from there, with what it was given; one no source has is not read",
+          second, ["x-1", "x-4", "x-5", "x-6"])
+    check("which is all it asks the sources about", asked[-1], ["x-1", "x-3", "x-4", "x-5", "x-6"])
+    check("every one is counted", "visited 5; copies per puzzle {0: 5}" in out, True)
+    check("and the walk starts over", (walk(99)[0], left), (["x-1", "x-2", "x-4", "x-5"], [1]))
+
+    # A blog's records: those asked about, or every one.
+    posts = t / "parsed.jsonl"
+    posts.write_text("".join(json.dumps({"series": "telegraph", "number": n, "clue": "caf\u00e9"}) + "\n" for n in (1, 2, 2, 3)))
+
+    class Blog(cv.BigDave44):
+        parsed = posts
+    blog = Blog()
+    check("a blog's every record", (sorted(blog.ids()), len(blog._recs["telegraph-2"])),
+          (["telegraph-1", "telegraph-2", "telegraph-3"], 2))
+    blog = Blog()
+    blog.only = {"telegraph-2", "telegraph-9"}
+    check("a blog's records of the puzzles asked about", {p: len(r) for p, r in blog._recs.items()} if blog.ids() else None,
+          {"telegraph-2": 2})
+
+print("whole_set: ok" if not fails else f"whole_set: {len(fails)} failed")
+sys.exit(1 if fails else 0)

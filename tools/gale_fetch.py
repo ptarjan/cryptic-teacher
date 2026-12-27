@@ -100,6 +100,7 @@ import json_merge
 import local_config
 import media_manifest
 import wake_room
+import whole_set
 from gale_http import Chrome, click_headers, verifies
 
 #: Seconds between one download's end and the next request, drawn uniformly.
@@ -702,11 +703,14 @@ def plan(got, skip=SKIP, only=None):
 _PLANNING = []  # the planning process running now
 
 
-def plan_process(cmd, check=True, timeout=PLAN_TIMEOUT):
-    """subprocess.run for planned(), whose process stop_planning can end (then Reload)."""
+def plan_process(cmd, check=True, timeout=PLAN_TIMEOUT, began=None):
+    """subprocess.run for planned(), whose process stop_planning can end (then Reload). `began`: a file the process
+    makes when its turn has come (tools/whole_set.py); `timeout` counts from then, not from the queue."""
     with subprocess.Popen(cmd) as p:
         _PLANNING[:] = [p]
         try:
+            while began and not began.exists() and p.poll() is None:
+                time.sleep(0.5)
             rc = p.wait(timeout)
         except subprocess.TimeoutExpired:
             p.kill()
@@ -795,6 +799,7 @@ class Planner:
         if self.key is not None:
             kept = {"key": self.key, "at": time.time(), "got": self.got, "rows": self.rows}
             json_merge.write_atomic(self.path, pickle.dumps(kept), sync=False)
+        whole_set.give_back()  # the logs read since the last batch: this process stood at 311 MB, only downloading
 
     def leave(self):
         stop_planning()
@@ -830,7 +835,7 @@ def planned(skip=SKIP, only=None, log=print, run=plan_process):
         cmd = [sys.executable, __file__, "--plan-to", str(out), "--skip", str(skip),
                *(["--only", ",".join(sorted(only))] if only else [])]
         try:
-            run(cmd, check=True, timeout=PLAN_TIMEOUT)
+            run(cmd, check=True, timeout=PLAN_TIMEOUT, began=out.with_suffix(".began"))
             return pickle.loads(out.read_bytes())
         except subprocess.TimeoutExpired:  # no quicker in this process, and there it could not be stopped
             raise
@@ -1666,9 +1671,13 @@ def main(argv=None):
     if a.plan_to:
         import gale_inbox
         import puzzle_paths
-        gale_inbox.filed_as_of("origin/master")  # what is filed now, not when this tree was last moved, and no stat
-        with puzzle_paths.holding():  # the list of filed puzzles is read once, not nine times (18 of 32 minutes, 2026-12-27)
-            Path(a.plan_to).write_bytes(pickle.dumps(plan_now(a.skip, products)))
+        parent = os.getppid()
+        # This process takes the turn, never the run that waits for it; a wait whose run has gone ends.
+        with whole_set.turn("the Gale downloader's plan", wanted=lambda: os.getppid() == parent):
+            Path(a.plan_to).with_suffix(".began").touch()
+            gale_inbox.filed_as_of("origin/master")  # what is filed now, not when this tree was last moved, and no stat
+            with puzzle_paths.holding():  # the list of filed puzzles is read once, not nine times (18 of 32 minutes, 2026-12-27)
+                Path(a.plan_to).write_bytes(pickle.dumps(plan_now(a.skip, products)))
         return 0
     sys.stdout.reconfigure(line_buffering=True)
     for log in (FETCHED, gale_docs.CACHE):

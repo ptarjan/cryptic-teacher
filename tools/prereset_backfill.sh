@@ -1517,8 +1517,19 @@ pool_plan_due() { [ "$(pool_plan_key)" = "$POOL_PLAN_KEY" ] || POOL_REPLAN_DUE=1
 # with swap full launches nothing, and the pool drains to 0. sqlite rolls a killed writer back.
 POOL_PLAN_SECS="${POOL_PLAN_SECS:-600}"
 POOL_PLAN_POLL="${POOL_PLAN_POLL:-1}"
+# The longest it waits for the host's turn at a pass over the set (whole_set_turn), which is not counted in
+# POOL_PLAN_SECS; past it the queue keeps its order and the plan is due again at the next checkpoint. At a start, with
+# no width read and so nothing launched meanwhile, a minute.
+POOL_PLAN_QUEUE_SECS="${POOL_PLAN_QUEUE_SECS:-600}"
+# Seconds since the planner began, or since it was asked while it waits for its turn (f, t0: pool_replan's own).
+pool_plan_age() {
+  local from=$t0
+  [ ! -s "$f.began" ] || from=$(<"$f.began")
+  echo $(( (${EPOCHREALTIME/[.,]/} - from) / 1000000 ))
+}
 pool_replan() {
-  local f pid t0 waited p why planner_s key cut=0
+  local f pid t0 waited p why planner_s key cut=0 queue_s=$POOL_PLAN_QUEUE_SECS
+  [ "${wide:-0}" -gt 0 ] || [ "$queue_s" -le 60 ] || queue_s=60
   local merged=()
   f=$(mktemp "${TMPDIR:-/tmp}/ct-prereset-plan.XXXXXX") || return
   POOL_LAND_HOLD=0  # the tree moves once this is over: what finishes meanwhile is landed
@@ -1530,6 +1541,9 @@ pool_replan() {
   : >"$f.new"
   t0=${EPOCHREALTIME/[.,]/}
   (
+    whole_set_turn "the burn's re-plan"
+    t0=${EPOCHREALTIME/[.,]/}
+    echo "$t0" >"$f.began.tmp" && mv "$f.began.tmp" "$f.began"
     # The planner's soft deadline (tools/budget.py), well inside the kill: a
     # cold row cache (new wordplay code, a grown corpus) is made a batch at a
     # time, each stored, and what it cannot finish by then the plan goes
@@ -1565,8 +1579,15 @@ pool_replan() {
   echo "--- re-planning the queue in the background (up to ${POOL_PLAN_SECS}s), ${#POOL_RUNS[@]} in flight ---"
   pool_topup  # before the deadline check: a slow turn must not leave the free slots empty for the whole re-plan
   while kill -0 "$pid" 2>/dev/null; do
-    waited=$(( (${EPOCHREALTIME/[.,]/} - t0) / 1000000 ))
-    if [ "$waited" -ge "$POOL_PLAN_SECS" ]; then
+    waited=$(pool_plan_age)
+    if [ ! -s "$f.began" ]; then
+      if [ "$waited" -ge "$queue_s" ]; then
+        pool_kill_tree "$pid"
+        POOL_REPLANNED_US=0
+        echo "--- another pass over the puzzle set still runs after ${waited}s: the re-plan is put off, the queue keeps its order ---"
+        break
+      fi
+    elif [ "$waited" -ge "$POOL_PLAN_SECS" ]; then
       pool_kill_tree "$pid"
       echo "--- re-plan still running after ${waited}s: stopped ---"
       break
@@ -1581,8 +1602,8 @@ pool_replan() {
     pool_topup
     # Not past the budget: the turn must come back round to the check above. Nor past an order that
     # is ready: the pool launches off the old one until it is taken.
-    while [ ! -e "$f.done" ] && [ $(( (${EPOCHREALTIME/[.,]/} - t0) / 1000000 )) -lt "$POOL_PLAN_SECS" ] &&
-          ! pool_plan_cut $(( (${EPOCHREALTIME/[.,]/} - t0) / 1000000 )) && p=$(pool_finished) && [ -n "$p" ]; do pool_reap; done
+    while [ ! -e "$f.done" ] && [ "$(pool_plan_age)" -lt "$POOL_PLAN_SECS" ] &&
+          ! pool_plan_cut "$(pool_plan_age)" && p=$(pool_finished) && [ -n "$p" ]; do pool_reap; done
     sleep "$POOL_PLAN_POLL"
   done
   wait "$pid" 2>/dev/null
@@ -1624,7 +1645,7 @@ pool_replan() {
     fi
     CLOUD_ASK_US=0   # whose the new ones are, a hand request among them, is asked at once
   fi
-  rm -f "$f" "$f.in" "$f.wait" "$f.new" "$f.out" "$f.done" "$f.rc" "$f.secs" "$f.held" "$f.early" "$f".*.tmp "$f".{queue,going,merged}
+  rm -f "$f" "$f.in" "$f.wait" "$f.new" "$f.out" "$f.done" "$f.rc" "$f.secs" "$f.held" "$f.early" "$f.began" "$f".*.tmp "$f".{queue,going,merged}
   POOL_PLAN_BUSY=""
 }
 # Whether the re-plan, $1 seconds under way, makes room for a reload that is asked: once it has left an order to take,

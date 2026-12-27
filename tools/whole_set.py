@@ -1,0 +1,141 @@
+#!/usr/bin/env python3
+"""One pass over most of the puzzle set at a time on this host.
+
+    with whole_set.turn("the cross-check"):   # the part that loads the set, never the whole job
+        ...
+    python3 tools/whole_set.py path           # for a shell: the slot's file ("" where there is no slot tool)
+    python3 tools/whole_set.py wait FD NAME   # wait for the turn on FD, that file opened by the shell (whole_set_turn)
+
+Four jobs load most of the set, some hundreds of MB each: the burn's re-plan and its cloud pick
+(prereset_backfill.sh, cloud_lane.sh), the Gale downloader's plan (gale_fetch.py) and the cross-check
+(cross_validate.py all). Side by side on 2026-12-27 they left 313 MB of 15 GB free, every task stalled a third of the
+time.
+
+The slot is the household's (tools/hostslots.py, kind "whole-set", one of them): a flock on its file, so the kernel
+frees it when the holder and whatever it handed the descriptor to are gone, a kill -9 included, and
+`hostslots.py status --kind whole-set` names who has it. Where the household is not checked out (CI), or its tool
+fails, nothing waits: the pass matters more than the cap.
+
+The rules that keep it from stopping anything:
+  * Nobody holds it while waiting on another who needs it. The downloader's planning child takes it, not the parent;
+    a shell takes it in the background subshell that plans, not in the pool.
+  * With the slot, a pass waits for free memory at most MEMORY_S, then goes ahead.
+  * A wait is no part of a time limit: it moves CT_DEADLINE on, and tools/unit_queue.py adds it to the unit's limit
+    (budget.queued).
+"""
+import contextlib
+import ctypes
+import gc
+import importlib.util
+import os
+import sys
+import time
+from pathlib import Path
+
+import budget
+import local_config
+
+KIND = "whole-set"
+POLL_S = 1.0
+#: The longest a pass that has the slot waits for memory: longer, and it would keep the others from theirs.
+MEMORY_S = 120
+
+
+def tool():
+    """The household's hostslots module, or None."""
+    path = Path(local_config.path("household_dir")) / "tools" / "hostslots.py"
+    try:
+        spec = importlib.util.spec_from_file_location("hostslots", path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module
+    except Exception:  # any fault of another repo's file: no slot, not no pass
+        return None
+
+
+def slot_file(slots):
+    """The slot's lock file, its folder made."""
+    folder = slots.slot_dir()
+    folder.mkdir(parents=True, exist_ok=True)
+    return folder / f"{KIND}-0.lock"
+
+
+def say(text):
+    print(f"whole-set turn: {text}", file=sys.stderr, flush=True)
+
+
+def wait(fd, name, slots, wanted=lambda: True, sleep=time.sleep):
+    """Return once `fd`, the slot's file open, has its lock and there is memory (or MEMORY_S has passed). Exits 1 when
+    `wanted()` says that nobody waits for this pass any more."""
+    import fcntl  # not on the OCR desktop (Windows), which imports what imports this
+    began, had, told = time.monotonic(), None, False
+    before = budget.queued()
+    while True:
+        if had is None:
+            try:
+                fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                had = time.monotonic()
+                slots.record_holder(fd, [name])
+            except BlockingIOError:
+                why = f"behind {slots.describe(slots.holders(KIND, 1))}"
+        if had is not None:
+            why = slots.memory_short()
+            if not why or time.monotonic() - had >= MEMORY_S:
+                break
+        if not told:
+            say(f"{name} waits: {why}")
+            told = True
+        sleep(POLL_S)
+        budget.count_queue(before + time.monotonic() - began)
+        if not wanted():
+            sys.exit(1)
+    waited = time.monotonic() - began
+    if told:
+        say(f"{name} begins after {waited:.0f}s" + (f", though {why}" if why else ""))
+    if budget.deadline():   # 0 is "stop at the first check", and stays it
+        os.environ["CT_DEADLINE"] = str(budget.deadline() + waited)
+
+
+@contextlib.contextmanager
+def turn(name, wanted=lambda: True):
+    """The slot for the block. Freed at its end for any child still alive too (LOCK_UN, not only a close)."""
+    slots, fd = tool(), None
+    try:
+        if slots is not None:
+            fd = os.open(slot_file(slots), os.O_RDWR | os.O_CREAT | os.O_CLOEXEC, 0o666)
+            wait(fd, name, slots, wanted)
+    except Exception as err:  # as tool(): a broken gate stops no pass
+        say(f"{name} goes on without it: {err!r}")
+    try:
+        yield
+    finally:
+        if fd is not None:
+            import fcntl
+            fcntl.flock(fd, fcntl.LOCK_UN)
+            os.close(fd)
+
+
+def give_back():
+    """Hand the memory freed so far back to the system: Python and glibc keep it otherwise (one blog's records, read and
+    dropped, left 120 MB with the process, 33 MB after this)."""
+    gc.collect()
+    with contextlib.suppress(OSError, AttributeError):  # no glibc: nothing to ask
+        ctypes.CDLL(None).malloc_trim(0)
+
+
+def main(argv):
+    slots = tool()
+    if argv == ["path"]:
+        if slots is not None:
+            print(slot_file(slots))
+        return 0
+    if len(argv) == 3 and argv[0] == "wait":
+        if slots is not None:
+            wait(int(argv[1]), argv[2], slots)
+        return 0
+    print(__doc__, file=sys.stderr)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

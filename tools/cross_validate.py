@@ -110,6 +110,7 @@ the page prints above the clues; see refile_guardian(), refile_independent() and
 refile_ft().
 """
 import argparse
+import contextlib
 import html
 import http.client
 import json
@@ -124,6 +125,7 @@ from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import budget
 import groups
 from groups import cells
 import downloads
@@ -132,6 +134,8 @@ import json_merge
 import media_manifest
 import provenance
 import row_cache
+import unit_more
+import whole_set
 from fetch_puzzle import puzzle_files
 from puzzle_io import read_puzzle_file
 
@@ -170,6 +174,13 @@ class Adapter:
     #: How far this copy is from the paper's print (PAPER, SCAN or BLOG):
     #: the tie-break when it and ours are the only two votes.
     authority = None
+    #: The puzzle ids a run asks about, when it knows them (corroborate_all): ids() then reads no other puzzle's file
+    #: and keeps no other's record. None: every one.
+    only = None
+
+    def asked(self, pid):
+        """Whether the run asks about `pid`."""
+        return self.only is None or pid in self.only
 
     def origin_of(self, ours):
         return self.origin or self.name
@@ -584,6 +595,8 @@ class Globe(Adapter):
         each Quick, off the Quicks' source.reprintedIn."""
         out = {}
         for pid, path in held_paths(("timesquick",)).items():
+            if not self.asked(pid):
+                continue
             for p in (read_puzzle_file(path).get("source") or {}).get("reprintedIn") or []:
                 if p["series"] == "globeandmail":
                     out[pid] = ("timesquick", p["date"].replace("-", ""))
@@ -901,10 +914,11 @@ class ParsedBlog(GeorgeHo):
     def ids(self):
         if self._recs is None:
             self._recs = defaultdict(list)
-            for line in self.parsed.read_text(encoding="utf-8").splitlines():
-                rec = json.loads(line)
-                for pid in self.pids(rec):
-                    self._recs[pid].append(rec)
+            with self.parsed.open(encoding="utf-8") as posts:   # a line at a time: a blog's posts are 240 MB as records
+                for line in posts:
+                    rec = json.loads(line)
+                    for pid in filter(self.asked, self.pids(rec)):
+                        self._recs[pid].append(rec)
         return {pid: pid for pid in self._recs}
 
     def records(self, ours):
@@ -1146,7 +1160,7 @@ def held(adapter):
     each file on disk in its series, read by adapter.load()."""
     if hasattr(adapter, "held"):
         return adapter.held()
-    return held_paths(adapter.series)
+    return {pid: path for pid, path in held_paths(adapter.series).items() if adapter.asked(pid)}
 
 
 # The corpus listing, globbed once per process: held_paths is asked by every
@@ -1682,6 +1696,8 @@ def refile(adapter, limit=None):
 VOTED = ("ANSWER", "ENUMERATION", "CLUE")
 LEADS = REPORTS / "all-leads.jsonl"
 CURSOR = REPORTS / "all-cursor.json"
+#: Where an `all --model --apply` that ran out of time (CT_DEADLINE) stopped: the next one goes on after it.
+MODEL_CURSOR = REPORTS / "all-model-cursor.json"
 
 
 #: Counts left at a clue's tail: a page that prints the count twice
@@ -1980,6 +1996,21 @@ def changed_files():
             if line[3:].strip().endswith(".json")}
 
 
+def selected(disk, limit, only, new, start, model, also, after):
+    """The ids of `disk` that corroborate_all visits, in order; `after`: where the last model run stopped."""
+    if only:
+        return [p for p in only if p in disk]
+    if new:
+        return sorted(changed_files() & disk.keys())
+    if model:
+        return [p for p in model_todo(disk, also) if p > after or p in also]
+    order = sorted(disk)
+    if start is None:
+        start = json.loads(CURSOR.read_text()).get("after", "") if CURSOR.exists() else ""
+    todo = [p for p in order if p > start] + [p for p in order if p <= start]
+    return todo[:limit] if limit else todo
+
+
 def corroborate_all(series=None, limit=None, only=None, new=False, write=False, start=None,
                     model=False, also=()):
     """Every copy of each selected puzzle against ours at once (majority()),
@@ -1988,37 +2019,52 @@ def corroborate_all(series=None, limit=None, only=None, new=False, write=False, 
     `limit` held puzzles after the cursor, wrapping, so bounded runs walk the
     whole corpus in turn (the cursor moves only when `write`, so a
     report-only run leaves it). A model's solve that a copy answers is
-    graded (grade_model), and with `write` the grade is kept."""
+    graded (grade_model), and with `write` the grade is kept.
+
+    A `model` run that writes stops between two puzzles at its deadline (tools/budget.py), so what it graded is
+    committed; the next goes on from there (MODEL_CURSOR), and one that reaches the end starts the walk over.
+
+    Listing the set and reading the sources' indexes takes the host's turn for such a pass (tools/whole_set.py); the
+    puzzles are then read one by one, without it."""
+    whole = not (only or new)
+    resumable = model and write and not series
+    after = ""
     adapters = [cls() for cls in ADAPTERS.values()
                 if series is None or set(cls.series) & set(series)]
     for a in adapters:
         a.offline = True
     wanted = set(series) if series else {s for a in adapters for s in a.series}
-    disk = held_paths(wanted)
-    if only:
-        todo = [p for p in only if p in disk]
-    elif new:
-        todo = sorted(changed_files() & disk.keys())
-    elif model:
-        todo = model_todo(disk, also)
-    else:
-        order = sorted(disk)
-        if start is None:
-            start = json.loads(CURSOR.read_text()).get("after", "") if CURSOR.exists() else ""
-        todo = [p for p in order if p > start] + [p for p in order if p <= start]
-        todo = todo[:limit] if limit else todo
+    with whole_set.turn("the cross-check of every copy") if whole else contextlib.nullcontext():
+        disk = held_paths(wanted)
+        if resumable and MODEL_CURSOR.exists():
+            after = json.loads(MODEL_CURSOR.read_text()).get("after", "")
+        todo = selected(disk, limit, only, new, start, model, also, after)
+        keys = {}
+        for a in adapters if todo else ():
+            a.only = frozenset(todo)
+            try:
+                keys[a.name] = a.ids()
+            except (Exception, SystemExit) as err:  # any raise, or ids()'s missing-cache exit: no vote
+                print(f"{a.name}: no copies ({type(err).__name__}: {err})")
+        whole_set.give_back()
+    if after:
+        print(f"the last run stopped at {after}: {len(todo)} puzzles from there on")
     if not todo:
         print("nothing to corroborate")
+        if after:
+            json_merge.write_atomic(MODEL_CURSOR, json.dumps({"after": ""}))
         return 0
-    keys = {}
-    for a in adapters:
-        try:
-            keys[a.name] = a.ids()
-        except (Exception, SystemExit) as err:  # any raise, or ids()'s missing-cache exit: no vote
-            print(f"{a.name}: no copies ({type(err).__name__}: {err})")
     pair, verdict_tally, leads, fixed_files = Counter(), Counter(), {}, 0
     copies_seen = Counter()
+    stopped, last = False, after
     for pid in todo:
+        if resumable and budget.spent():
+            stopped = True
+            break
+        last = max(last, pid) if pid > after else last   # one of `also` from before `after` moves nothing back
+        if not any(pid in have for have in keys.values()):   # most: no source has it, so its file is not read
+            copies_seen[0] += 1
+            continue
         ours = read_puzzle_file(disk[pid])
         held_copies = copies(pid, ours, adapters, keys)
         copies_seen[len(held_copies)] += 1
@@ -2068,7 +2114,12 @@ def corroborate_all(series=None, limit=None, only=None, new=False, write=False, 
             for p, r in sorted(kept.items()) if r))
         if write and not (new or model) and todo:
             json_merge.write_atomic(CURSOR, json.dumps({"after": todo[-1]}))
-    print(f"visited {len(todo)}; copies per puzzle {dict(sorted(copies_seen.items()))}")
+        if resumable and (stopped or after):
+            json_merge.write_atomic(MODEL_CURSOR, json.dumps({"after": last if stopped else ""}))
+    if stopped:
+        unit_more.backlog_left()
+        print(f"out of time after {sum(copies_seen.values())} of {len(todo)} puzzles; the next run goes on after {last}")
+    print(f"visited {sum(copies_seen.values())}; copies per puzzle {dict(sorted(copies_seen.items()))}")
     print("mismatches by pair (ours against each copy):")
     names = sorted({n for n, _ in pair})
     for n in names:

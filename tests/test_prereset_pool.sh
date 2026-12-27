@@ -67,7 +67,7 @@ ROUND_LAUNCHED=0           # pool_launch counts into it; the script sets it at t
 NAP_SAID=0 SHAPE_SWEPT=0 BURN_ROUND=1 annotate_stopped=0   # the script sets these at top level; run_pool and REEXEC_VARS read them
 ledger_tick() { :; }        # the sync's cost-ledger tick; run_pool calls it
 for fn in queue_save pool_what bag_rule pool_live pool_mark pool_launch pool_reap pool_drain pool_interval_start pool_checkpoint run_pool \
-          pool_replan pool_plan_cut pool_plan_key pool_plan_due pool_kill_tree pool_topup pool_topup_room weekly_read pool_finished pool_lane_free pool_adopted_done \
+          pool_replan pool_plan_age pool_plan_cut pool_plan_key pool_plan_due pool_kill_tree pool_topup pool_topup_room weekly_read pool_finished pool_lane_free pool_adopted_done \
           pool_forget pool_held_tick pool_checks_of pool_path pool_refused pool_refuse \
           pool_session pool_over pool_rc pool_turn_limited pool_land pool_land_job pool_landed pool_sync_due commit_puzzle \
           needs_solve solve_applied pool_apply_fill pool_fill_kept resumed_first reload_due pool_ask_looks pool_nap \
@@ -219,6 +219,7 @@ wave_width() {  # runs in a $(...) subshell: the schedule's state is kept in fil
 after_wave() { echo "after failed=$4 avg=$3 hours=$2 pool=$5" >>"$EVENTS"; return 0; }
 sync_wave() { echo "sync inflight=${#POOL_RUNS[@]}" >>"$EVENTS"; }
 past_deadline() { false; }
+whole_set_turn() { :; }   # the host's turn is had at once
 pool_pressed() { false; }   # the machine's own memory pressure is not the test's
 alert() { echo "ALERT $*" >>"$EVENTS"; }
 python3() {
@@ -582,6 +583,21 @@ check "a reload asked mid re-plan stops it: the order it left is taken, the relo
 check "a second plan cut running is not made again at once" \
   "queue=a3 a2 a1 reload=yes since=7 cut=0" "$(POOL_PLAN_KEPT=0; cut_replan 1 2>/dev/null | grep '^queue=')"
 check "and the planner it stopped is gone" 0 "$(gone "4000.$$")"
+# While another pass has the host's turn no planner runs and none is timed out: past POOL_PLAN_QUEUE_SECS the queue
+# keeps its order and the plan is due again at once.
+turnless() {
+  queue=(a1 a2 a3) at=0
+  : >"$EVENTS"
+  RELOAD_ASKED=0 POOL_HOLD=0 POOL_REPLANNED_US=7
+  whole_set_turn() { sleep "5000.$$"; }
+  pool_topup() { echo topup >>"$EVENTS"; }
+  cloud_tick() { :; }
+  wide=4 POOL_PLANNED=0 POOL_PLAN_SECS=0 POOL_PLAN_QUEUE_SECS=1 POOL_PLAN_POLL=0.1 pool_replan
+  echo "queue=${queue[*]} since=$POOL_REPLANNED_US planned=$(grep -c '^replan' "$EVENTS") topped=$(( $(grep -c '^topup' "$EVENTS") > 1 ))"
+}
+check "a re-plan whose turn does not come is put off, the pool topped up meanwhile" \
+  "queue=a1 a2 a3 since=0 planned=0 topped=1" "$(turnless 2>/dev/null | grep '^queue=')"
+check "and it waits no more" 0 "$(gone "5000.$$")"
 grace() { local f="$tree/no-such-plan"; pool_plan_cut "$1" && echo "$1 cut" || echo "$1 kept"; }
 check "with no order left yet it is given POOL_PLAN_GRACE seconds, and all it needs when no reload is asked" \
   "29 kept 30 cut 500 kept" \
@@ -1095,6 +1111,7 @@ sync_wave() {
 after_wave() { return 0; }
 wave_width() { echo 3; }
 past_deadline() { false; }
+whole_set_turn() { :; }   # the host's turn is had at once
 pool_pressed() { false; }   # the machine's own memory pressure is not the test's
 needs_solve() { false; }
 pool_fill_kept() { return 1; }   # no kept fill here (tested above)

@@ -53,6 +53,25 @@ def spent(reserve=0):
     return s is not None and s <= reserve
 
 
+def queued():
+    """Seconds this unit has waited for its turn at a pass over the set (tools/whole_set.py), which are no part of its
+    limit: tools/unit_queue.py adds them to it."""
+    try:
+        with open(os.environ["UNIT_QUEUED"]) as f:
+            return float(f.read())
+    except (KeyError, OSError, ValueError):
+        return 0.0
+
+
+def count_queue(seconds):
+    """Set queued() to `seconds`, at each turn of a wait: one that dies waiting stops the count. Nothing outside a unit."""
+    path = os.environ.get("UNIT_QUEUED")
+    if path:
+        with open(path + ".tmp", "w") as f:
+            f.write(str(seconds))
+        os.replace(path + ".tmp", path)
+
+
 class Stopped(SystemExit):
     """stop()'s exit: a SystemExit, so a tool needs no handler of its own."""
 

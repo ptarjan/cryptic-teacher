@@ -765,7 +765,7 @@ import pickle
 asked = []
 
 
-def planning(cmd, check, timeout):
+def planning(cmd, check, timeout, began):
     asked.append(cmd[2:3] + cmd[4:])
     Path(cmd[3]).write_bytes(pickle.dumps(({"A1"}, [("INDA", datetime.date(1995, 1, 1), None)])))
 
@@ -774,7 +774,7 @@ assert gf.planned(2, {"TGRH", "INDA"}, run=planning) == ({"A1"}, [("INDA", datet
 assert asked == [["--plan-to", "--skip", "2", "--only", "INDA,TGRH"]], asked
 
 
-def killed(cmd, check, timeout):
+def killed(cmd, check, timeout, began):
     raise gf.subprocess.CalledProcessError(-9, cmd)
 
 

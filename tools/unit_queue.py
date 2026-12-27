@@ -604,6 +604,10 @@ def run(queue, key, timeout, cls, argv, tag=""):
     more = lock_path(queue, key).with_suffix(".more")
     more.unlink(missing_ok=True)
     env["UNIT_MORE"] = str(more)
+    # What the unit waited for its turn at a pass over the set is no part of its limit (tools/whole_set.py).
+    waits = more.with_suffix(".queued")
+    waits.unlink(missing_ok=True)
+    env["UNIT_QUEUED"] = os.environ["UNIT_QUEUED"] = str(waits)   # budget.queued reads it here too
     ledger = Ledger(queue)
     t0 = time.time()
     # The unit's soft deadline (tools/budget.py), which a unit that opts in
@@ -643,6 +647,8 @@ def run(queue, key, timeout, cls, argv, tag=""):
     timed_out = False
     deadline = t0 + timeout
     while True:
+        if not timed_out:
+            deadline = t0 + timeout + budget.queued()
         try:
             rc = child.wait(timeout=min(5, max(0.1, deadline - time.time())) if not stopped else STOP_GRACE)
             break
@@ -678,6 +684,7 @@ def run(queue, key, timeout, cls, argv, tag=""):
     secs = time.time() - t0
     left = more.exists()
     more.unlink(missing_ok=True)
+    waits.unlink(missing_ok=True)
     last_line = next((t.strip()[:200] for t in reversed(tail) if t.strip()), "")
     ledger.append({"key": key, "event": "end", "at": time.time(), "rc": rc, "secs": round(secs),
                    **({"more": True} if left else {}), **({"err": last_line} if rc and last_line else {})})
