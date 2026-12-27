@@ -73,6 +73,7 @@ STANDS = {
     # source_rows.PRINTED_COUNT_WRONG is read from tools/data/printed_count_wrong.json: the same 111 rows, and the one
     # definition either key covers that differs from the commit before, whose own keys these stand as. A new row is
     # data, and moves neither key.
+    "abde7706ea4c2313": "146beccd7aa2d288",  # file_gale_listener's join_key, over the commits that landed with it
     "a95f2b47a9f6a167": "132d4b468e791f00",  # the readKey: laptop_ocr.read_key, warm_first
     "ce694d047ba74fc1": "ac7fc36fe1f865ad",  # file_gale_listener's join_key
 }
