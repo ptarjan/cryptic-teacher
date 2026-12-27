@@ -18,8 +18,8 @@ const FILES = ["web/app/state.js", "web/app/dom.js", "web/app/text.js", "web/app
                "web/app/model.js", "web/app/grid.js", "web/app/clues.js", "web/app/select.js",
                "web/app/typing.js", "web/app/check.js", "web/app/steps.js", "web/app/ladder.js",
                "web/app/ledger.js", "web/app/wheel.js", "web/app/ask.js", "web/app/guess.js",
-               "web/app/redraw.js", "web/app/help.js", "web/app/report.js", "web/app/panel.js",
-               "web/app/score.js", "web/app/stats.js", "web/app/fireworks.js", "web/app/badges.js",
+               "web/app/redraw.js", "web/app/help.js", "web/app/report.js", "web/app/panelview.js",
+               "web/app/panel.js", "web/app/score.js", "web/app/stats.js", "web/app/fireworks.js", "web/app/badges.js",
                "web/app/picker.js", "web/app/open.js", "web/app/celebrate.js", "web/app/offline.js",
                "web/app/update.js", "web/app/boot.js"];
 const HEAD = '/* Cryptic Teacher: vanilla JS. */\n' +

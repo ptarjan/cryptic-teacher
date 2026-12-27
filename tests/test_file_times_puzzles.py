@@ -182,7 +182,8 @@ print("TIDIED_NOTE", got["entries"][0]["annotation"]["definitions"][0]["text"], 
 fits = lambda date, n: 5040 <= n <= 5050
 print("RETYPED", B.retyped({"number": 5445, "date": "2023-02-12"}, fits, {5044, 5046}),
       B.retyped({"number": 5445, "date": "2023-02-12"}, fits, {5045}),
-      B.retyped({"number": 2019, "date": "2019-02-23"}, fits, set()))
+      B.retyped({"number": 2019, "date": "2019-02-23"}, fits, set()),
+      B.retyped({"number": 504, "date": "2023-02-12"}, lambda date, n: n == 5043, set()))
 
 # WordPress turns a title's thousands comma into a hyphen in the slug, so the
 # slug's first number is the tail of the puzzle's.
@@ -190,7 +191,10 @@ def numbered(slug, title):
     return P.puzzle_number({"slug": slug, "id": 1, "title": {"rendered": title}})
 print("THOUSANDS", numbered("times-28-373-i-sukkot-solving", "Times 28,373: I Sukkot Solving"),
       numbered("times-27-815-trumpowder", "Times 27, 815: Trumpowder"),
-      numbered("times-28445-x", "Times 28,445: X"))
+      numbered("times-28445-x", "Times 28,445: X"),
+      numbered("times-cryptic-29406-sat-13-december-2025", "Times Cryptic 29412"),
+      numbered("times-1038-not-so-tricky-thursday", "Times 29536. Not-so-tricky Thursday"),
+      numbered("times-26971-we-like-sheep", "Times 26;971"))
 
 # A puzzle filed with no setter is given the title's; a name never is replaced.
 sp = puzzle_paths.find("sundaytimes-4321")
@@ -291,12 +295,12 @@ check("the filer's ledger records each row's cause as a key",
       '1:filed,2:filed,3:out-of-sequence,4:filed,5:no-clue,6:no-clue,7:filed,8:filed,9:filed,10:no-parsed-record',
       got('LEDGER'))
 
-check('a mistyped title is renumbered only onto one free slot that fits',
-      '5045 None None',
+check('a mistyped title is renumbered only onto one free slot that fits, a dropped digit too',
+      '5045 None None 5043',
       got('RETYPED'))
 
-check('a slug split at the thousands comma is read from the title',
-      '28373 27815 28445',
+check('a slug split at the thousands comma, or typed before the title was corrected, is read from the title',
+      '28373 27815 28445 29412 29536 26971',
       got('THOUSANDS'))
 
 check('the clue keeps its enumeration',

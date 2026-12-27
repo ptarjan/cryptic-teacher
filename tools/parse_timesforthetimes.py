@@ -196,8 +196,6 @@ MIN_LIGHT = 3
 #: Blog slugs put the puzzle number first: times-29572-…, qc-1255-by-hurley,
 #: monthly-club-special-20231-…. The title is the fallback when it does not.
 NUMBER_IN = re.compile(r"(\d{3,5})")
-#: A bare year, which a slug may carry where the puzzle's number belongs.
-YEAR_NUMBER = re.compile(r"(?:19|20)\d\d")
 #: A month and its year, which a slug or title may print before the number:
 #: april-2015-club-monthly-20175. The year is not the puzzle's number.
 MONTH_YEAR = re.compile(r"(?i)\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?[\W_]+(?:19|20)\d\d\b")
@@ -311,36 +309,23 @@ def puzzle_number(post):
     A slug WordPress made up itself is the post id -- "50707-2" -- and says
     nothing about the puzzle, so the title answers instead, where a number may
     be printed with its thousands comma: "Times 27,365". So does a title whose
-    number is one slip from the slug's (one_slip). With no number of three
-    digits or more in either, a Quick Cryptic's short number (QUICK_NUMBER).
+    number is as long as the slug's or longer: WordPress fixes the slug from
+    the first title typed, so where the two differ the title is the one the
+    blogger corrected ("Times 29412" under times-cryptic-29406-..., "Times
+    29536" under times-1038-..., "Times 28,373" under times-28-373-..., whose
+    first number is 373). A shorter one is a title mistyped since ("Times
+    26;971"). With no number of three digits or more in either, a Quick
+    Cryptic's short number (QUICK_NUMBER).
     """
     m = NUMBER_IN.search(MONTH_YEAR.sub("", post.get("slug", "")))
     title = html.unescape(post.get("title", {}).get("rendered", ""))
     t = NUMBER_IN.search(MONTH_YEAR.sub("", re.sub(r"(?<=\d),\s?(?=\d{3}\b)", "", title)))
     if (not m or int(m.group(1)) == post.get("id")
-            or (t and one_slip(m.group(1), t.group(1)))
-            or (t and len(t.group(1)) > len(m.group(1)) and t.group(1).endswith(m.group(1)))
-            or (t and len(t.group(1)) == 5 and YEAR_NUMBER.fullmatch(m.group(1)))):
-        # The third test is WordPress's slug for a thousands comma:
-        # "Times 28,373" is times-28-373-..., whose first number is 373. The
-        # fourth is a slug naming a year ("...championship-2026-semi-final...")
-        # over a title that leads with the number ("29703 Times Crossword ...").
+            or (t and len(t.group(1)) >= len(m.group(1)))):
         m = t
     if not m:
         m = QUICK_NUMBER.search(title) or QUICK_NUMBER.search(post.get("slug", ""))
     return int(m.group(1)) if m else None
-
-
-def one_slip(a, b):
-    """Are digit strings `a` and `b` one typing slip apart: a digit changed, or
-    two adjacent digits swapped? WordPress fixes the slug from the first title
-    typed, so when the two are a slip apart the title is the one the blogger
-    corrected: slug 28445 under "Times 28443", posted the day before 28444."""
-    if len(a) != len(b) or a == b:
-        return False
-    diff = [i for i in range(len(a)) if a[i] != b[i]]
-    return len(diff) == 1 or (len(diff) == 2 and diff[1] == diff[0] + 1
-                              and a[diff[0]] == b[diff[1]] and a[diff[1]] == b[diff[0]])
 
 
 WEEKDAY = r"(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day\b"
