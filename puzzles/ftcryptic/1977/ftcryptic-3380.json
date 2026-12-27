@@ -19,7 +19,8 @@
   "previousOrigin": "model"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -654,15 +655,41 @@
    },
    "length": 5,
    "clue": {
-    "text": "A Mu tic comes across- the ship",
+    "text": "A smile comes across the ship",
     "enumeration": "5"
    },
    "solution": "ABEAM",
-   "annotationWithheld": {
-    "why": "Clue held as 'A Mu tic comes across- the ship': 'Mu tic' is garbled, so the word that gives BEAM after A cannot be read, and there is no scan",
-    "clue": "A Mu tic comes across- the ship",
-    "answer": "ABEAM",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "across the ship",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "smile",
+       "at": 2,
+       "gives": "BEAM",
+       "note": "to beam is to smile broadly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's grin travels over a vessel to reach an onlooker.",
+     "walkthrough": "'Comes across' looks like a single verb; cut it after 'comes', and 'across' belongs with the ship.",
+     "definitionFit": "At sea it describes something lying at right angles to the vessel's length, off its side."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "across"
+    }
    }
   },
   {

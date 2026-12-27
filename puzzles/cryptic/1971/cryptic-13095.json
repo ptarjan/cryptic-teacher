@@ -85,7 +85,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1293,15 +1294,55 @@
    },
    "length": 4,
    "clue": {
-    "text": "Biblical character turns up Temple Bar",
+    "text": "Biblical character turns up in Temple Bar",
     "enumeration": "4"
    },
    "solution": "ABEL",
-   "annotationWithheld": {
-    "why": "Clue held as 'Biblical character turns up Temple Bar': ABEL is hidden backwards in 'Temple Bar', but no word signals the hiding, so 'turns up' would do two jobs. The OCR may have dropped 'in' before 'Temple Bar'; no page image exists to confirm it.",
-    "clue": "Biblical character turns up Temple Bar",
-    "answer": "ABEL",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Biblical character",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turns up",
+       "at": 19,
+       "note": "in a down clue, turns up says the letters are read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 28,
+         "note": "in says the letters wanted lie inside the words that come next"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Temple Bar",
+         "at": 31,
+         "gives": "LEBA"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A figure from scripture appears at a London landmark.",
+     "walkthrough": "'Turns up' looks like 'appears'; it is a direction of reading. Temple Bar is the old gateway between the City of London and Westminster.",
+     "definitionFit": "He is the second son of Adam and Eve in Genesis, killed by his brother Cain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
    }
   },
   {
@@ -1466,15 +1507,61 @@
    },
    "length": 7,
    "clue": {
-    "text": "Nothing about a new sort space of breathing space",
+    "text": "Nothing about a new sort of breathing space",
     "enumeration": "7"
    },
    "solution": "NOSTRIL",
-   "annotationWithheld": {
-    "why": "Clue held as 'Nothing about a new sort space of breathing space': the first 'space' looks like a stray duplicate (NIL about an anagram of 'sort' gives the answer without it), but no page image exists to confirm the printed wording.",
-    "clue": "Nothing about a new sort space of breathing space",
-    "answer": "NOSTRIL",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "breathing space",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 8,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nothing",
+       "at": 0,
+       "gives": "NIL",
+       "note": "nil means nothing, as in a football score"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "a new",
+         "at": 14,
+         "note": "a new version of something is a remade one, so the letters take a fresh order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sort",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is no novelty in the kind of rest being offered.",
+     "walkthrough": "'Breathing space' usually means a pause for rest; here it is a literal opening that air passes through.",
+     "definitionFit": "It is an opening in the nose through which air is drawn in and let out."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "breathing"
+    }
    }
   }
  ]

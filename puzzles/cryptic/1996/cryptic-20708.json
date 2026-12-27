@@ -38,7 +38,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -396,7 +397,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Greek poem about Irish re-assembly that is extremely ests honest",
+    "text": "Greek poem about Irish assembly that is extremely honest",
     "enumeration": "3,5",
     "separators": [
      {
@@ -406,11 +407,67 @@
     ]
    },
    "solution": "THEILIAD",
-   "annotationWithheld": {
-    "why": "Held as 'Greek poem about Irish re-assembly that is extremely ests honest': the stray fragments 're-' and 'ests' ran in from another column, and no page image exists to confirm the printed words.",
-    "clue": "Greek poem about Irish re-assembly that is extremely ests honest",
-    "answer": "THEILIAD",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Greek poem",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 11,
+       "note": "about can mean turned round, so what it governs is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Irish assembly",
+         "at": 17,
+         "gives": "DAIL",
+         "note": "the Dail is the lower house of the Irish parliament"
+        },
+        {
+         "words": "that is",
+         "at": 32,
+         "gives": "IE",
+         "note": "i.e. is short for the Latin id est, meaning that is"
+        },
+        {
+         "op": "outer",
+         "indicators": [
+          {
+           "text": "extremely",
+           "at": 40,
+           "note": "extremely points to the extremes of a word, its first and last letters"
+          }
+         ],
+         "parts": [
+          {
+           "words": "honest",
+           "at": 50
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ancient verse describes a very truthful parliament in Dublin.",
+     "walkthrough": "'About' looks like 'concerning', as if it gave the poem's subject; it turns the whole of the rest of the clue round.",
+     "definitionFit": "Homer's epic of the Trojan War is among the most famous poems in ancient Greek."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
