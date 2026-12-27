@@ -670,9 +670,13 @@ def puzzles(ocr, title=""):
         if heads_[k] == "cryptic" and heads_[k + 1] in ("quick", None):
             chunks[k] = carried_on(chunks[k], chunks[k + 1])
     if "cryptic" in heads_:
-        own = " ".join(" ".join(c) for what, c in zip(heads_, chunks) if what == "cryptic")
-        unproved = unproved or any(what in ("quick", None) and sum(c not in own for c in wordy(chunk)) >= HEADLESS_RUN
-                                   for what, chunk in zip(heads_, chunks))
+        # Only the clues the whole page's lists hold, and the split would drop, count against it.
+        bare = lambda text: re.sub(r"[^a-z0-9]", "", text.lower())
+        own = bare(" ".join(chunks[heads_.index("cryptic")]))  # the one chosen(), not a second cryptic
+        held = bare(" ".join((sections(ocr) or {}).values()))
+        unproved = unproved or any(
+            what in ("quick", None) and sum((end := bare(c)[-14:]) in held and end not in own for c in wordy(chunk))
+            >= HEADLESS_RUN for what, chunk in zip(heads_, chunks))
     if unproved:
         heads_, chunks = ["cryptic"], [lines]
     out = []
