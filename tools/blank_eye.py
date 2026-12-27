@@ -351,6 +351,15 @@ WORDS_COUNT = re.compile(r"\(\s*(?:two|three|four|five|[2-5])\s+words[^\w)]*(?=\
 SECOND = re.compile(r"(?<=.{4})(?<![\d(\[,])(?<![,.\-\u2014] )\d{1,2}\s*[\"\u201c']?[A-Z][a-z]")
 
 
+#: A quotation with its source: the word to find is left out as a long dash, which readers often pass over.
+QUOTED = re.compile(r"\s*[\"\u201c].*[\"\u201d]\s*\([A-Z][^)]*\)\W*")
+
+
+def blankless(text):
+    """Whether `text` is a quotation that shows no blank."""
+    return bool(QUOTED.fullmatch(text)) and "\u2014" not in text and "--" not in text
+
+
 #: A clue naming another light: its number, whatever is printed after it, and the way it runs.
 CROSS = re.compile(r"(?<![\d\u00a3$,.])(\d+)([^\w\s()\-]*)\s*(across|down)\b")
 
@@ -413,7 +422,7 @@ def judge(readers, entries, lid, planned, cols, pitch, replies, parse, more=None
             enum = ",".join("-".join(re.findall(r"\d+", part)) for part in re.split(r"[,.:;]", count)) if count else str(cells)
             a = _squeeze(text)
             if not re.match(r"[^A-Za-z0-9]*[A-Z0-9]", text) or re.search(r"[&*]", text) or len(ocr_clues.tokens(text)) < 1 \
-                    or ocr_clues.merged(text) or ocr_clues.fault(text, enum, cells) or ocr_clues.suspect(text) or no_such_light(text, entries) \
+                    or ocr_clues.merged(text) or ocr_clues.fault(text, enum, cells) or ocr_clues.suspect(text) or no_such_light(text, entries) or blankless(text) \
                     or ocr_clues.unfit(text, enum, cells) or _relay_doubt(text, "") or SPACED.search(text) or broken(text):
                 why = "unfit: " + text
                 continue

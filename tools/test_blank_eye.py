@@ -83,6 +83,11 @@ class SeenAt(unittest.TestCase):
         self.assertTrue(seen(rows("")))
         self.assertIsNone(seen(rows(" u")))
 
+    def test_a_quotation_without_its_blank_lost_the_dash(self):
+        self.assertTrue(blank_eye.blankless('"And his were gleaming" (Byron)'))
+        self.assertFalse(blank_eye.blankless('"And his \u2014\u2014 were gleaming" (Byron)'))
+        self.assertFalse(blank_eye.blankless('"Dearest egg" (anag.)'))
+
 
 if __name__ == "__main__":
     unittest.main()
