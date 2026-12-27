@@ -1,8 +1,9 @@
 #!/bin/bash
-# _worker_finish (tools/puzzle_worker.sh) run down each of its ways out: the facts it notes are the ones that
-# happened, tools/worker_verdict.py says of them what the shell did, what it did is that verdict's action to the end
-# (its status, and what it put back, sent back, recorded, committed and alerted, in order), and a Python that crashes,
-# hangs or is not there changes nothing the shell does (worker_shadow). The table itself: tests/test_worker_verdict.py.
+# _worker_finish (tools/puzzle_worker.sh) run down each of its ways out: the facts it finds are the ones that
+# happened, tools/worker_verdict.py gives the verdict on them, and what the shell then does is that verdict's action to
+# the end (its status, and what it put back, sent back, recorded, committed and alerted, in order). A Python that
+# crashes, hangs or says a word the shell does not know, at any of the times it is asked, ships nothing and leaves the
+# puzzle due. The table itself: tests/test_worker_verdict.py.
 #
 #     bash tests/test_worker_verdict.sh
 set -uo pipefail
@@ -91,7 +92,6 @@ acts() {
         s/ zz-1//; s#/tmp/[^ ]*/#D/#; /^ALERT/s/\( —\|,\).*//; s/ *$//; p; }' "$1"
   } | paste -sd';' | sed 's/;/; /g'
 }
-logged() { awk '{sub("shell=", "", $5); print $5}' "$d/verdicts" 2>/dev/null | xargs; }
 
 names=() wants_verdicts=() wants_facts=() wants_acts=() args=()
 way() {   # name verdicts facts acts NAME=value...
@@ -198,6 +198,9 @@ way "blanks the deploy refuses of a file with clues dropped" "fix park" \
 way "the failing clues dropped, a second time" "fix ship-partial" \
   "judge=alert" \
   "0; FIXRUN; JUDGE less its clues; ALERT Annotate shipped without 5-down; COMMIT Annotate p alert   ERROR: 5D: block gives II" LOOK1="$BAD" LOOK2="$BAD" LOOK3="$BLANK" DROPS=5-down
+way "clues dropped though the validator named none" "fix park" \
+  "drops=5-down; first=failed; fix_rc=0; fixed=1; judge=ledger" \
+  "1; FIXRUN; JUDGE less its clues; JUDGE less its clues; RECORD ERROR: 5D: no annotation. Every clue; DISCARD less its clues" LOOK1="$BAD" LOOK2="Traceback: boom" LOOK3="$BLANK" DROPS=5-down JUDGE=ledger
 way "one no rerun can mend" "fix park" \
   "judge=silent" \
   "1; FIXRUN; JUDGE; RECORD ERROR: 5D: block gives II; DISCARD" LOOK1="$BAD" LOOK2="$BAD" JUDGE=silent
@@ -226,66 +229,77 @@ way "a shape rule's backfill that changed nothing" "ship-rows" \
   "rows=1; unchanged=1" \
   "0; COMMIT Backfill wordplay.anaStandIn for" CHANGED="" WHAT="Backfill wordplay.anaStandIn for" ROWS=1
 
-echo "each way out: the shell's verdicts, the same from the Python, what it did, and the facts"
-WORKER_VERDICT_LOG="$d/verdicts"
+echo "each way out: its verdicts, what it did, and the facts"
+export WORKER_VERDICT_LOG="$d/verdicts"
+asks=()   # how often each way asks the table
 for i in "${!names[@]}"; do
   rm -f "$d/verdicts"
   eval "finish ${args[$i]}" >"$d/plain.$i"
   echo " ${names[$i]}"
-  shadow_agrees "$d/verdicts" "${wants_verdicts[$i]}"
+  asks+=("$(wc -l <"$d/verdicts")")
+  decided "$d/verdicts" "${wants_verdicts[$i]}"
   last=$(tail -n 1 "$d/verdicts")
   check "what it did" "$(acts "$d/plain.$i")" "${wants_acts[$i]}"
   check "its facts" "$([[ "$last" == *"${wants_facts[$i]}"* ]] && echo there || echo "$last")" there
 done
 check "between them they reach every verdict of the table" \
   "$(tr ' ' '\n' <<<"${wants_verdicts[*]}" | LC_ALL=C sort -u | xargs)" \
-  "$(command python3 -c 'import sys; sys.path.insert(0, "tools"); import worker_verdict as v; print(*sorted({r[0] for r in v.TABLE}))')"
+  "$(command python3 -c 'import sys; sys.path.insert(0, "tools"); import worker_verdict as v; print(*sorted({r[0] for r in v.TABLE if ":" not in r[0]}))')"
+check "a sound run asks the table once" "${asks[0]}" 1
 
-echo "a Python that fails leaves the run as it was"
+echo "no verdict: nothing ships, the puzzle goes back and stays due"
 mkdir "$d/bin"
 real=$(type -P python3)
-plant() {   # the shell text the verdict's Python runs instead
+plant() {   # the shell text the verdict's Python runs instead, the $FAIL_AT'th time it is asked
   # shellcheck disable=SC2016  # the planted script's own variables
-  printf '#!/bin/bash\ncase "$1" in *worker_verdict.py) %s ;; esac\nexec %q "$@"\n' "$1" "$real" >"$d/bin/python3"
+  printf '#!/bin/bash\ncase "$1" in *worker_verdict.py)\n  echo x >>%q; [ "$(wc -l <%q)" -ne "$FAIL_AT" ] || { %s; } ;;\nesac\nexec %q "$@"\n' \
+    "$d/asked" "$d/asked" "$1" "$real" >"$d/bin/python3"
   chmod +x "$d/bin/python3"
 }
-same_as_plain() {   # label, the word logged for the Python, the ways to try
-  local i label="$1" word="$2" bad=""
-  shift 2
-  for i in "$@"; do
-    rm -f "$d/verdicts"
-    PATH="$d/bin:$PATH" eval "finish ${args[$i]}" >"$d/planted"
-    cmp -s "$d/plain.$i" "$d/planted" || bad+="${names[$i]}: $(diff "$d/plain.$i" "$d/planted"); "
-    [ "$(logged)" = "${wants_verdicts[$i]}" ] || bad+="${names[$i]}: logged $(logged); "
-    [ "$(awk '{print $3, $6}' "$d/verdicts" | sort -u)" = "DIFFERENT python=$word" ] || bad+="${names[$i]}: $(cat "$d/verdicts"); "
-  done
-  check "$label: status, words and steps unchanged, and it is logged" "$bad" ""
+# Up to where it has no verdict the way is as it was; then an alert and the puzzle put back, whole, and no more.
+no_verdict() {   # way n: the n'th time that way asks
+  local did want="${wants_acts[$1]}"
+  : >"$d/asked"; rm -f "$d/verdicts"
+  FAIL_AT="$2" PATH="$d/bin:$PATH" eval "finish ${args[$1]}" >"$d/planted"
+  did=$(acts "$d/planted")
+  did="${did#1 stays-due; }"
+  case "$did" in *"ALERT test has no verdict from tools/worker_verdict.py on a finished run; DISCARD") ;; *) echo "${names[$1]} at $2: $did"; return ;; esac
+  did="${did%ALERT test has no verdict*}"
+  want="${want#*; }; "
+  [ "${want#"$did"}" != "$want" ] || [ -z "$did" ] || echo "${names[$1]} at $2: not its own steps before: $did"
+  case "$did" in *COMMIT*|*RECORD*|*ASKED*|*WITHDRAW*|*AWAIT*) echo "${names[$1]} at $2: too late: $did" ;; esac
+  grep -q '^rc=1 returned=1 rows= queued=|$' "$d/planted" || echo "${names[$1]} at $2: $(head -n 1 "$d/planted")"
+  grep -q 'NO VERDICT' "$d/planted" || echo "${names[$1]} at $2: not said in the log"
 }
+export FAIL_AT
 plant 'echo "RuntimeError: boom" >&2; exit 1'
-same_as_plain "a crash, on every way out" none "${!names[@]}"
-check "the log says what it died of" "$(grep -c 'exit 1: RuntimeError: boom$' "$d/verdicts")" 1
+bad=""
+for i in "${!names[@]}"; do
+  for ((n = 1; n <= asks[i]; n++)); do bad+=$(no_verdict "$i" "$n"); done
+done
+check "a crash, each time each way asks" "$bad" ""
+no_verdict 0 1
+check "the log says what it died of" "$(grep -c '^RuntimeError: boom$' "$d/planted")" 1
 plant 'cat >/dev/null; echo ship-it; exit 0'
-same_as_plain "a wrong answer, on every way out" ship-it "${!names[@]}"
+bad=""
+for i in "${!names[@]}"; do bad+=$(no_verdict "$i" "${asks[$i]}"); done
+check "a word it does not know, in place of the last answer of each way" "$bad" ""
+# A sound run, one the fix run mends, one reopened, one with clues dropped.
+for said in 'echo unknown' ':' 'echo ask:nothing'; do
+  plant "cat >/dev/null; $said; exit 0"
+  check "so too: $said" "$(no_verdict 0 1; no_verdict 7 2; no_verdict 12 4; no_verdict 17 8)" ""
+done
+plant 'cat >/dev/null; echo ask:look; exit 0'
+check "nor is a fact asked for again" "$(no_verdict 0 1; no_verdict 7 2; no_verdict 17 8)" ""
+plant 'cat >/dev/null; echo fix; exit 0'
+check "and a second fix run is never made" "$(no_verdict 7 2; no_verdict 12 4; no_verdict 17 8)" ""
 plant 'trap "" TERM; while :; do sleep 1; done'
 export WORKER_VERDICT_WAIT=0.2
 began=$SECONDS
-# A sound run, one the fix run mends, one reopened, one parked.
-same_as_plain "a hang that ignores its first signal" none 0 7 12 13
+check "a hang that ignores its first signal" "$(no_verdict 0 1; no_verdict 7 2; no_verdict 12 3; no_verdict 17 5)" ""
 check "each was cut short" "$([ $((SECONDS - began)) -lt 40 ] && echo yes || echo "$((SECONDS - began)) s")" yes
 unset WORKER_VERDICT_WAIT
-rm -rf "$d/bin"
-
-WORKER_VERDICT_LOG="$d/none/verdicts"
-eval "finish ${args[7]}" >"$d/planted"
-check "a log that cannot be written: nothing is changed or said" "$(cat "$d/planted")" "$(cat "$d/plain.7")"
-
-echo "the log is the neighbour of the burn's debug log"
-unset WORKER_VERDICT_LOG
-CT_MAIN_CHECKOUT="" finish >/dev/null
-check "in the main checkout, beside every tree's records" "$(awk '{print $3, $4}' "$d/.prereset.verdict.log")" "same zz-1"
-mkdir "$d/home"
-CT_MAIN_CHECKOUT="$d/home" finish >/dev/null
-check "where the burn says its main checkout is" "$(awk '{print $3, $4}' "$d/home/.prereset.verdict.log")" "same zz-1"
+rm -rf "${d:?}/bin"
 
 [ "$fails" = 0 ] && echo "worker verdict: all checks passed" || echo "worker verdict: $fails FAILED"
 exit $((fails > 0))

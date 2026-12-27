@@ -48,7 +48,7 @@ check "six counted side by side are all counted" \
   "$(python3 -c 'import json, sys; print(sum(k.startswith("p-") for k in json.load(open(sys.argv[1]))))' "$d/counts.json")" 6
 
 echo "wired in: only the alert verdict wakes"
-check "alert is gated on the verdict" "$(grep -c '"\$verdict" = alert \] && alert "\$what \$id was discarded' tools/puzzle_worker.sh)" 1
+check "alert is gated on the verdict" "$(grep -c '\[ -z "\$WORKER_LOUD" \] || alert "\$what \$id was discarded' tools/puzzle_worker.sh)" 1
 
 [ "$fails" = 0 ] && echo "discard alert: all checks passed" || echo "discard alert: $fails FAILED"
 exit $((fails > 0))
