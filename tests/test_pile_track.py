@@ -161,13 +161,49 @@ state["piles"]["ftcryptic/own-page"].update(until=T + 9000, why="a private reaso
 assert pt.public(state, T + 4000) == {"at": T + 4000, "piles": {"ftcryptic": {"own-page": {
     "is": "wait", "work": T, "done": T, "until": T + 9000}}}}
 
+# A wait nobody has checked for three hours is asked about, whatever its end: one wake a room, the largest first.
+state = fresh(azed__copy=57, book__book=900, nation__form=3, times__reread=8)
+for paper, pile in (("azed", "copy"), ("book", "book"), ("nation", "form")):
+    pt.record(state, {}, {"at": T, "paper": paper, "pile": pile, "action": "wait", "until": T + 9000 * MIN, "why": f"{paper} why"})
+pt.record(state, {}, {"at": T, "paper": "times", "action": "queue", "until": T + 9000 * MIN, "feed": True})
+for pile in state["piles"].values():
+    pile["work"] = pile["done"] = T - 9000 * MIN
+assert not heard(state, T + 179 * MIN)
+got = dict(heard(state, T + 180 * MIN))
+assert set(got) == {pt.SITE, pt.SCANS}, got
+assert got[pt.SITE].index("book book: 900") < got[pt.SITE].index("azed copy: 57") and "azed why" in got[pt.SITE]
+assert "nation" not in got[pt.SITE] and "queue's" in got[pt.SCANS], got
+assert not heard(state, T + 359 * MIN)
+# A check answers for three hours, moves no end and is no work; an unanswered pile is asked about again.
+pt.record(state, {}, {"at": T + 200 * MIN, "paper": "book", "pile": "book", "action": "checked", "found": "the log"})
+assert (state["piles"]["book/book"]["until"], state["piles"]["book/book"]["work"]) == (T + 9000 * MIN, T - 9000 * MIN)
+text = dict(heard(state, T + 360 * MIN))[pt.SITE]
+assert "azed copy" in text and "book book" not in text, text
+assert "book book" in dict(heard(state, T + 540 * MIN))[pt.SITE]
+# A state from before checks were kept: due at once. A wake that fails is tried again.
+del state["piles"]["azed/copy"]["checked"]
+state["rechecked"] = {}
+pt.wake(state, T + 1, tell=lambda text, room, quiet: 1)
+assert state["rechecked"] == {}
+assert "last checked never" in dict(heard(state, T + 1))[pt.SITE]
+# An ended wait's reason does not pass to the queue's next start.
+state = fresh(times__reread=8)
+pt.record(state, {}, {"at": T, "paper": "times", "pile": "reread", "action": "wait", "until": T + MIN, "why": "old"})
+pt.record(state, {}, {"at": T + 2 * MIN, "paper": "times", "action": "queue", "until": T + 900 * MIN, "feed": True})
+assert "why" not in state["piles"]["times/reread"]
+
 # `note` and `wait` say so, and exit 1, where there is no store to record in.
 with tempfile.TemporaryDirectory() as d:
     for store, code in ((Path(d) / "missing", 1), (Path(d), 0)):
-        for cmd in (["note"], ["wait", "--until", "2026-12-27T09:00", "--why", "a fix"]):
+        for cmd in (["note"], ["wait", "--until", "2026-12-27T09:00", "--why", "a fix"],
+                    ["checked", "--found", "the queue"]):
             run = subprocess.run([sys.executable, pt.__file__, cmd[0], "azed", "copy", *cmd[1:]], capture_output=True,
                                  text=True, env={**os.environ, "PILE_TRACK_STATE": str(store)})
             assert run.returncode == code, (cmd, run.stderr)
             assert (str(store) in run.stderr) == bool(code)
-    assert [json.loads(x)["action"] for x in (Path(d) / "notes.jsonl").read_text().splitlines()] == ["read", "wait"]
+    assert [json.loads(x)["action"] for x in (Path(d) / "notes.jsonl").read_text().splitlines()] == ["read", "wait", "checked"]
+    for bad in (["azed"], ["azed", "nopile"], ["azed", "copy", "--found", " "]):
+        run = subprocess.run([sys.executable, pt.__file__, "checked", "--found", "x", *bad], capture_output=True,
+                             env={**os.environ, "PILE_TRACK_STATE": d})
+        assert run.returncode == 2, bad
 print("ok")

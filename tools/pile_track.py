@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """When each pile of /progress/ (tools/coverage_plans.py) was last worked on, and a wake for its owner after an
-hour in which nothing was.
+hour in which nothing was, or after three in which nobody checked why it waits.
 
     python3 tools/pile_track.py tick [--alarm] [--publish]   # the cryptic-pile-track plugin, every five minutes
     python3 tools/pile_track.py show                         # every pile as the state has it, and what would alarm
     python3 tools/pile_track.py note azed copy [--action read|refused|ruled_out] [--key 1763]
     python3 tools/pile_track.py wait azed copy --until 2026-12-27T09:00 --why "reader fix is being tested"
+    python3 tools/pile_track.py checked azed copy [PAPER PILE ...] --found "what was looked at"
 
 A tick reads only what was added since the last one: new lines of the logs below, from the byte it stopped at, and the
 new commits of origin/master as this machine already fetched it. It recounts nothing and reads nothing off the
@@ -67,6 +68,7 @@ HOUR = 3600
 IDLE = HOUR              # no work for this long alarms
 AGAIN = 3 * HOUR         # and the same spell again after this
 ROOM_GAP = HOUR          # a room is woken at most this often
+RECHECK = 3 * HOUR       # a wait nobody has checked for this long is asked about, and a room at most this often
 LISTED = 15              # piles a wake gives a line each; the rest it names
 TURN_MAX = 3 * HOUR      # how long "its worker is busy on another paper" excuses a pile
 DARK_IDLE = 24 * HOUR    # nothing finished for this long, where no record of the work reaches here
@@ -95,6 +97,10 @@ FETCH = ("download", "unlisted", "wrong-page")
 READ = ("read", "reread", "wrong-page", "mismatch", "reprint")
 FILED = (*READ, "found", "copy", "own-page", "blog", "book", "grid", "form", "download", "unlisted", "unsorted")
 DEFAULTS = {"lookup": FETCH, "download": FETCH, "filed": FILED}
+
+
+#: What a command may name.
+PAPERS = sorted({*series_meta.SERIES, "canberra"})
 
 
 def epoch(text):
@@ -389,11 +395,19 @@ def record(state, where, ev):
                 continue  # an owner's own `wait` stands until it ends
             # The queue gives a new start each time it slips: the first one given since the pile was worked on stands.
             if pile.get("given", -1) < last_touch(pile) or ev["until"] < pile["until"]:
-                pile.update(until=ev["until"], given=at, estimated=ev.get("estimated"))
+                pile.update(until=ev["until"], given=at, checked=at, estimated=ev.get("estimated"))
+                pile.pop("why", None)  # an ended `wait`'s reason is not this start's
+                pile.pop("found", None)
         return
     if action == "wait":
-        piles.setdefault(f"{s}/{ev['pile']}", {"n": 0}).update(until=epoch(ev.get("until")), why=ev.get("why"), noted=at,
-                                                                      estimated=False)
+        row = piles.setdefault(f"{s}/{ev['pile']}", {"n": 0})
+        row.update(until=epoch(ev.get("until")), why=ev.get("why"), noted=at, checked=at, estimated=False)
+        row.pop("found", None)
+        return
+    if action == "checked":  # a look at why it waits: no work on the pile, and no later end
+        row = piles.get(f"{s}/{ev['pile']}")
+        if row is not None:
+            row.update(checked=at, found=ev.get("found"))
         return
     known = where.setdefault(s, {})
     pile = pile_of(state, known, ev)
@@ -524,8 +538,42 @@ def alarms(state, now):
     return dict(out)
 
 
+def unchecked(state, now):
+    """{room: [(pile, line)]} of the waiting piles whose reason nobody checked in RECHECK, the largest first."""
+    out = collections.defaultdict(list)
+    for name, at in sorted(statuses(state, now).items(), key=lambda kv: -state["piles"][kv[0]]["n"]):
+        s, key = name.split("/", 1)
+        pile = state["piles"][name]
+        if at != "wait" or key in NO_ALARM or now - pile.get("checked", 0) < RECHECK:
+            continue
+        why = pile.get("why") or ("none given: the start is the desktop reader's queue's"
+                                  + (", an estimate" if pile.get("estimated") else ""))
+        checked = local(pile["checked"]) if pile.get("checked") else "never"
+        out[coverage_plans.plan(s, key).owner].append(
+            (name, f"- {s} {key}: {pile['n']:,} puzzles, waits until {local(pile['until'])}, last checked {checked}. "
+                   f"Reason: {why}"))
+    return dict(out)
+
+
+def recheck(state, now, tell):
+    """Ask each owner to prove its unchecked waits: one wake naming all, at most one in RECHECK."""
+    rooms = state.setdefault("rechecked", {})
+    for room, rows in unchecked(state, now).items():
+        if now - rooms.get(room, 0) < RECHECK:
+            continue
+        text = ("Pile tracker (tools/pile_track.py): these piles of yours are waiting, and their reasons have not been "
+                "checked for 3 hours or more. Prove that each reason still holds (look now, do not assume), and start "
+                "whatever can go. Then answer with `python3 tools/pile_track.py checked PAPER PILE [PAPER PILE ...] "
+                "--found TEXT`, TEXT being what you looked at. That does not move an end time. Where a reason no longer "
+                "holds, give the pile its new one with `wait`, its --until now if nothing holds it.\n"
+                + "\n".join(line for _, line in rows))
+        if tell(text, room, quiet=False) == 0:
+            rooms[room] = now
+
+
 def wake(state, now, tell=wake_room.wake):
-    """Wake each owner with a pile that stands still and was not told of this spell in AGAIN: one wake, naming all."""
+    """Wake each owner with a pile that stands still and was not told of this spell in AGAIN: one wake, naming all.
+    Then recheck() the waits."""
     rooms = state.setdefault("rooms", {})
 
     def told(name):
@@ -546,6 +594,7 @@ def wake(state, now, tell=wake_room.wake):
             rooms[room] = now
             for name, _ in rows:
                 state["piles"][name]["alarmed"] = now
+    recheck(state, now, tell)
     down = last_word(state)
     if down and now - down >= FEED_STALE and state.get("feed_told") != down:
         text = ("Pile tracker (tools/pile_track.py): the desktop reader's record of its work has said nothing since "
@@ -624,10 +673,17 @@ def publish(state, now):
 def show(state, now):
     for name, at in sorted(statuses(state, now).items(), key=lambda kv: (kv[1], kv[0])):
         pile = state["piles"][name]
+        why = pile.get("why") or ""
+        if (pile.get("until") or 0) > now:
+            checked = local(pile["checked"]) if pile.get("checked") else "never"
+            found = f" (found: {pile['found']})" if pile.get("found") else ""
+            why = f" until {local(pile['until'])}, checked {checked}{found}. {why}"
         print(f"{at:8} {name:26} {pile['n']:6,}  worked {local(pile.get('work')):16} finished {local(pile.get('done')):16}"
-              f" {sum(pile.get('hours', {}).values())} in a day {pile.get('why') or ''}")
+              f" {sum(pile.get('hours', {}).values())} in a day {why}")
     for room, rows in alarms(state, now).items():
         print(f"\nwould wake {room}:\n" + "\n".join(line for _, line in rows))
+    for room, rows in unchecked(state, now).items():
+        print(f"\ndue for a recheck by {room}:\n" + "\n".join(line for _, line in rows))
     print(f"\ndesktop feed: last line {local(last_word(state))}. {state.get('feed_error') or ''}")
 
 
@@ -659,7 +715,7 @@ def main(argv=None):
     sub.add_parser("show")
     for cmd in ("note", "wait"):
         p = sub.add_parser(cmd)
-        p.add_argument("paper", choices=sorted({*series_meta.SERIES, "canberra"}), metavar="paper")
+        p.add_argument("paper", choices=PAPERS, metavar="paper")
         p.add_argument("pile", choices=sorted(coverage_plans.PLANS), metavar="pile")
         if cmd == "wait":
             p.add_argument("--until", required=True, help="ISO time")
@@ -667,16 +723,29 @@ def main(argv=None):
         else:
             p.add_argument("--action", default="read", choices=("read", "refused", "ruled_out"))
             p.add_argument("--key", help="print date or number")
+    p = sub.add_parser("checked")
+    p.add_argument("piles", nargs="+", metavar="PAPER PILE")
+    p.add_argument("--found", required=True, help="what was looked at")
     args = ap.parse_args(argv)
     if args.cmd == "tick":
         tick(args.alarm, args.publish)
     elif args.cmd == "show":
         show(load(STATE, {"piles": {}}), time.time())
     else:
-        if args.cmd == "wait" and not epoch(args.until):
-            ap.error("--until is not an ISO time")
-        more = {"key": args.key} if args.cmd == "note" else {"until": args.until, "why": args.why}
-        if not pile_notes.add(args.paper, args.pile, args.action if args.cmd == "note" else "wait", **more):
+        if args.cmd == "checked":
+            named = list(zip(args.piles[::2], args.piles[1::2]))
+            if len(args.piles) % 2 or any(s not in PAPERS or k not in coverage_plans.PLANS for s, k in named):
+                ap.error("name each pile as PAPER PILE, as `show` prints them")
+            if not args.found.strip():
+                ap.error("--found is empty")
+            action, more = "checked", {"found": args.found}
+        else:
+            named = [(args.paper, args.pile)]
+            if args.cmd == "wait" and not epoch(args.until):
+                ap.error("--until is not an ISO time")
+            action = args.action if args.cmd == "note" else "wait"
+            more = {"key": args.key} if args.cmd == "note" else {"until": args.until, "why": args.why}
+        if not all(pile_notes.add(s, k, action, **more) for s, k in named):
             print(f"nothing recorded: no pile tracker store here ({pile_notes.STORE}); run it on the home server "
                   "or ask #cryptic-crosswords to", file=sys.stderr)
             return 1

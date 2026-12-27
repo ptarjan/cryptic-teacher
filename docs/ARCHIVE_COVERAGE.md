@@ -210,4 +210,6 @@ the room of a bucket with no plan, and writes which pile each missing puzzle is 
 itself, keeps when each pile was last worked on and last finished one, and wakes the pile's owner after an hour with
 no work. A pile whose work no log shows is said to be so, and alarms only after a day with nothing finished. Work with
 no log is recorded with `pile_track.py note PAPER PILE`; a pile that waits for something says so with `pile_track.py
-wait PAPER PILE --until TIME --why TEXT`, which holds its alarm until then.
+wait PAPER PILE --until TIME --why TEXT`, which holds its alarm until then. A reason can stop being true before that,
+so a waiting pile nobody has checked for three hours is named to its room, which proves the wait and answers with
+`pile_track.py checked PAPER PILE --found TEXT`.
