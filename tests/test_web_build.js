@@ -43,7 +43,12 @@ const same = (a, b) => a.length === b.length && a.every((t, i) => t === b[i]);
 const source = app.read(ROOT);
 const built = outputs(ROOT);
 check(same(tokens(source), tokens(built["app.js"])), "app.js has the source's tokens and line breaks");
-check(built["app.js"].length < source.length * 0.7, "and its comments are gone: " + built["app.js"].length + " of " + source.length);
+const comments = (code) => {
+  const list = [];
+  acorn.parse(code, { ecmaVersion: "latest", onComment: list });
+  return list.length;
+};
+check(comments(source) > 0 && comments(built["app.js"]) === 0, "and none of its comments: " + comments(built["app.js"]) + " left");
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ct-web-build-"));
 function drawn(name, code) {
@@ -115,8 +120,7 @@ const plainCss = (text) => text.replace(/("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*
 for (const [name, files] of [...Object.entries(css.SHEETS), ["style.css", css.ALL]]) {
   const src = css.read(ROOT, files);
   check(plainCss(built[name]) === plainCss(src), name + " is " + files.join(" + ") + " but for comments and whitespace");
-  check(!built[name].includes("/*") && built[name].length < src.length * 0.8,
-    "and its comments are gone: " + built[name].length + " of " + src.length);
+  check(src.includes("/*") && !built[name].includes("/*"), "and none of their comments");
 }
 const web = (name) => fs.readFileSync(path.join(ROOT, "web", name), "utf8");
 for (const name of SCRIPTS) check(same(tokens(web(name)), tokens(built[name])), name + " has its source's tokens and line breaks");
