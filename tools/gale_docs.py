@@ -672,14 +672,13 @@ MATCHER[CONTENTS_KIND] = 1
 def keep_contents(prod, day, dvis, folder=None):
     """Write the contents and page records of `day`'s issues `dvis` to <folder>/<prod>-<date>.json.gz."""
     import gzip
+
+    import json_merge
     folder = folder or CONTENTS
     folder.mkdir(parents=True, exist_ok=True)
     kept = [{"contents": dvi["originalDocument"].get("articleTableOfContents"), "pages": dvi.get("pageDocuments")}
             for dvi in dvis]
-    out = folder / f"{prod}-{day}.json.gz"
-    tmp = out.with_suffix(".tmp")
-    tmp.write_bytes(gzip.compress(json.dumps(kept).encode()))
-    tmp.replace(out)
+    json_merge.write_atomic(folder / f"{prod}-{day}.json.gz", gzip.compress(json.dumps(kept).encode()), sync=False)
 
 
 def contents(prod, day, folder=None):
