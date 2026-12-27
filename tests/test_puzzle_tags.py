@@ -48,7 +48,7 @@ check("cryptic-30098's blank 12-across is an unclued answer", "unclued" in tagge
 check("a ring of unclued squares is unclued answers", "unclued" in tagged(real("cyclops-511")))
 check("a puzzle whose feed lost most of its clues is not",
       "unclued" not in tagged(real("cryptic-22917")))
-check("a blank with no count printed is not", "unclued" not in tagged(real("canberra-671014")))
+check("a blank with no count printed is not", "unclued" not in tagged(real("times-13714")))
 
 # --- jigsaw: the preamble withholds where the answers go ---
 check("a jigsaw-wise preamble is a jigsaw", "jigsaw" in tagged(real("cryptic-24331")))
