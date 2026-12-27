@@ -26,7 +26,9 @@ where our own reading of the page is one of the two; else the page is held and t
   - Listener: file_gale_listener.join() of our stored reading with the typed clues in place of its own, on the page's
     grids; no typed clue may be lost or changed, no light left unread but one the page prints no clue for: two readers
     typed none, our reading has no words on it, and another clue cites it, the theme line names it, or the preamble
-    accounts for it (names these lights, or counts as many). The preamble is filed as that reader files
+    accounts for it (names these lights, or counts as many), or says only that lights are unclued and all five of
+    unclued_seen's checks hold, one of them a row a light in data/listener_unclued_eye.tsv of what a person saw on the
+    whole page. A reader's <id>.blank says which lights it looked at (blanks_of). The preamble is filed as that reader files
     one: where two readings agree word for word (gale_preamble.vote).
     Where barred_grid.from_counts settles the grid off the clue numbers and counts with the page's picture for its
     evidence (counted_grid), a page whose picture's own grid passes with other lights is held, and one whose picture's
@@ -100,15 +102,27 @@ def same_words(a, b):
 
 
 #: The label a print sets before the clue of linked lights, its own number first: "(20, 27) 'Or if...", "(1 & 8) Words".
-LABEL = re.compile(r"^\(\s*(\d{1,2})((?:\s*(?:,|&|and\b)\s*\d{1,2})+)\s*\)\s*(?=\W*[^\W\d_])")
+#: A number may carry the letter of its list or of the way it is entered ("(9U, 57A)").
+LABEL = re.compile(r"^\(\s*(\d{1,2}[ADUBR]?(?:\s*(?:,|&|and\b)\s*\d{1,2}[ADUBR]?)+)\s*\)\s*(?=\W*[^\W\d_])")
+#: The direction a label's letter says: A or B (backwards) across, D or U (upwards) down; R or none, the head's own.
+LETTERED = {"A": "across", "B": "across", "D": "down", "U": "down"}
+
+
+def labelled(light, text):
+    """[light id] each light the LABEL of the clue of `light` names, `light` first; [] with no label of its own."""
+    m = LABEL.match(text or "")
+    if not m:
+        return []
+    number, way = light.split("-")
+    named = [(int(n), LETTERED.get(letter, way)) for n, letter in re.findall(r"(\d+)([ADUBR]?)", m.group(1))]
+    return [f"{n}-{d}" for n, d in named] if named[0] == (int(number), way) else []
 
 
 def unlabelled(light, text):
     """(`text` without its LABEL, [the numbers the label names]) of the clue of `light`, or (text, [])."""
-    m = LABEL.match(text or "")
-    if not m or int(m.group(1)) != int(light.split("-")[0]):
+    if not (named := labelled(light, text)):
         return text, []
-    return text[m.end():], [int(n) for n in re.findall(r"\d+", m.group(1) + m.group(2))]
+    return text[LABEL.match(text).end():], [int(k.split("-")[0]) for k in named]
 
 
 def split_word(split, whole):
@@ -863,8 +877,8 @@ def listener_reading(reading, clues, alike):
             text = rest
         laid[light] = {"text": text, "enumeration": count}
         if numbers and count and not mine.get("group"):  # a label both readers typed, where ours names no group
-            way = light.split("-")[1]
-            laid[light].update(text=rest, group=[light, *(f"{n}-{way}" for n in numbers if n != numbers[0])])
+            tails = [k for k in labelled(light, clues[light][0]) if k != light]
+            laid[light].update(text=rest, group=[light, *tails])
         if light in alike and (odd := held_copies.odd_alike(text)):
             laid[light]["asPrinted"] = odd
         if mine.get("group") and same_words(mine.get("text"), text):
@@ -1006,7 +1020,100 @@ def accounts_for(preamble, blank, lights):
     return counts == {len(blank)} and len(blank) >= LONE_COUNT
 
 
-def listener_puzzle(fgl, reading, grids, readers, own=(), preambles=()):
+# ------------------------------------------------------------ lights a preamble leaves unclued without naming them
+
+#: A light left over under a preamble that says only that some are unclued: what a person saw on the whole page.
+#: page, light ("5A"), the clue numbers its direction's printed list runs from and to ("-": it starts or ends there), who.
+UNCLUED_SEEN = Path(__file__).resolve().parent / "data" / "listener_unclued_eye.tsv"
+SAYS_UNCLUED = re.compile(r"\bun-?clued\b", re.IGNORECASE)
+#: A count of one direction's unclued lights ("the eight unclued Across lights").
+WAY_COUNT = re.compile(rf"\b{_COUNT}\s+un-?clued\s+(across|down)\b", re.IGNORECASE)
+#: What join() says it did to fit a grid or list that did not fit as read: no page filed by the unclued rule has one.
+UNSURE = ("lenient", "blanked", "numbersMisread", "numberMoved", "strayNumber", "numbering", "flipped", "asRead", "counted")
+
+
+def light_id(short):
+    return f"{int(short[:-1])}-{'across' if short[-1] == 'A' else 'down'}"
+
+
+def seen_rows(path=UNCLUED_SEEN):
+    """{page: {light id: (number before or None, number after or None)}} of UNCLUED_SEEN's rows that say who looked."""
+    out = collections.defaultdict(dict)
+    for line in path.read_text(encoding="utf-8").splitlines()[1:] if path.exists() else ():
+        page, light, before, after, who = line.split("\t")
+        if who.strip():
+            out[page][light_id(light)] = tuple(None if n == "-" else int(n) for n in (before, after))
+    return dict(out)
+
+
+def blanks_of(path):
+    """What a reader's <id>.blank says it looked for: True for "whole" (it typed the whole page, so it saw no clue for
+    any light it typed no line for), else the lights ("5A" a word) it was asked about and saw none for; None unsaid."""
+    if not path.exists():
+        return None
+    words = path.read_text(encoding="utf-8").split()
+    return True if words == ["whole"] else {light_id(w) for w in words}
+
+
+def unclued_seen(page, puzzle, verdict, left):
+    """Why the lights `left` without a clue may not be filed as unclued, or None where all five hold. `page`:
+    {"preamble": the one to file, "preambles": each reader's, "readers": {reader: (lights it typed, blanks_of)},
+    "seen": {light: (before, after)}}. 1: the preamble says "unclued", each reader typed it so, and any count it states
+    is theirs. 2: each of two readers looked for exactly these and saw no clue. 3: every other light has its clue and
+    its count fills it. 4: the grid fitted the page's picture with nothing mended. 5: each light has its row, naming the
+    clue numbers its printed list runs from and to."""
+    def number(word):
+        return int(word) if word.isdigit() else NUMBER_WORDS[word.lower()]
+    said, filed = page["preambles"], page["preamble"]
+    if not filed or len(said) < 2 or not all(SAYS_UNCLUED.search(p) for p in (filed, *said)):
+        return "the preamble to file, and two readers' of it, must say unclued"
+    if any(held_copies.words(p) != held_copies.words(filed) for p in said):
+        return "the readers' preambles differ"
+    for m in UNCLUED_COUNT.finditer(filed):
+        if not WAY_COUNT.match(filed, m.start()) and number(next(g for g in m.groups() if g)) != len(left):
+            return f"the preamble counts {m.group()!r}: {len(left)} lights are blank"
+    for m in WAY_COUNT.finditer(filed):
+        if number(m.group(1)) != sum(k.endswith(m.group(2).lower()) for k in left):
+            return f"the preamble counts {m.group()!r}, not as many as are blank"
+    lights = {held_copies.light_of(e) for e in puzzle["entries"]}
+    typed = set().union(*(t for t, _ in page["readers"].values())) if page["readers"] else set()
+    if len(page["readers"]) < 2:
+        return "one reader"
+    for name, (lines, looked) in sorted(page["readers"].items()):
+        none = lights - lines if looked is True else (looked or set()) - lines
+        if unconfirmed := sorted(set(left) - none):
+            return f"{name} did not look and see no clue for {unconfirmed}"
+        if differ := sorted((none - set(left)) & typed):
+            return f"{name} saw no clue for lights another reader typed one for: {differ}"
+    if unsure := [k for k in UNSURE if verdict.get(k)]:
+        return f"the grid or list did not fit as read: {unsure}"
+    if mended := sorted(set(verdict.get("mended") or ()) - set(left)):
+        return f"clued lights mended: {mended}"
+    length = {held_copies.light_of(e): e.get("length") for e in puzzle["entries"]}
+    tails = {k for e in puzzle["entries"] for k in (e.get("group") or ())[1:]}
+    wrong = []
+    for e in puzzle["entries"]:
+        lid, clue = held_copies.light_of(e), e["clue"]
+        if lid in left or lid in tails or POINTER.fullmatch(clue.get("text") or ""):
+            continue
+        cells = [length.get(k) for k in (e.get("group") or [lid])]
+        if None in cells or sum(map(int, re.findall(r"\d+", clue.get("enumeration") or ""))) != sum(cells):
+            wrong.append(lid)
+    if wrong:
+        return f"no count that fills the light: {sorted(wrong)}"
+    bad = []
+    for lid in left:
+        n, way = lid.split("-")
+        listed = sorted(int(k.split("-")[0]) for k in typed if k.endswith(way))
+        want = (max((x for x in listed if x < int(n)), default=None), min((x for x in listed if x > int(n)), default=None))
+        if int(n) in listed or page["seen"].get(lid) != want:
+            bad.append(lid)
+    if bad:
+        return f"no row of the whole page seen, or one that disagrees with the typed list, for {sorted(bad)}"
+    return None
+
+
+def listener_puzzle(fgl, reading, grids, readers, own=(), preambles=(), page=None):
     """(puzzle, verdict, None) of the typed `reading` joined with the page's grids, or (None, verdict, why). A light is
     one printed with no clue only on the word of two readers, where our own reading laid none (`own`: the lights it has
     words for), and where join() takes it so (another clue cites it, the theme line names it) or the preamble itself
@@ -1026,7 +1133,19 @@ def listener_puzzle(fgl, reading, grids, readers, own=(), preambles=()):
     unclued = {held_copies.light_of(e) for e in puzzle["entries"] if e["clue"] == {"missing": True}}
     blank = sorted((held_copies.light_of(e) for e in puzzle["entries"] if not (e["clue"].get("text") or "").strip()), key=fgl.order)
     if blank := [k for k in blank if k not in unclued or readers < 2 or k in own]:
-        return None, verdict, f"gate: no clue typed for {blank}"
+        refused = f"gate: no clue typed for {blank}"
+        if not (page and readers >= 2 and any(SAYS_UNCLUED.search(p) for p in preambles)):
+            return None, verdict, refused
+        left = sorted((held_copies.light_of(e) for e in puzzle["entries"] if not (e["clue"].get("text") or "").strip()),
+                      key=fgl.order)
+        ours = sorted(set(left) & set(own))
+        if why := f"our reading has words for {ours}" if ours else unclued_seen(page, puzzle, verdict, left):
+            return None, verdict, f"{refused}; unclued rule: {why}"
+        for e in puzzle["entries"]:
+            if held_copies.light_of(e) in left:
+                e["clue"] = {"missing": True}
+        unclued = set(left)
+        verdict["uncluedSeen"] = left
     # a clue moved to the light the page misnumbers keeps its words; one dropped, or cut, is a clue lost
     now = collections.Counter(held_copies.words(e["clue"].get("text")) for e in puzzle["entries"])
     was = collections.Counter(held_copies.words(t) for k, t in typed.items() if k not in (verdict.get("cites") or {}))
@@ -1303,6 +1422,10 @@ def main(argv=None):
         given = "rows" in told or "add" in told
         preamble, remark = preamble_of(reading.get("preamble"), said)
         dates = dict(dated_of("listener"))
+        seen = {"preamble": preamble, "preambles": list(said.values()), "seen": seen_rows().get(pid, {}),
+                "readers": {n: ({*(held_copies.typed_clues([d / f"{stem_of[pid]}.txt"])[0] or ()),
+                                 *figure_clues(d / f"{stem_of[pid]}.txt")}, blanks_of(d / f"{stem_of[pid]}.blank"))
+                            for n, d in pages[pid].items()}}
 
         def judge(page):
             rows_told = None
@@ -1316,7 +1439,8 @@ def main(argv=None):
             waived = source_rows.counts_waived({"preamble": preamble}) and {f"{n}-{d}": len(c) for (n, d), c in lit.items()}
             meant, misprinted = meant_counts(pid, laid["clues"], waived)
             puzzle, verdict, why = listener_puzzle(fgl, {**laid, "clues": meant}, found_grids, readers,
-                                                   {k for k, (text, _) in own.items() if text.strip()}, list(said.values()))
+                                                   {k for k, (text, _) in own.items() if text.strip()}, list(said.values()),
+                                                   seen)
             if not why and rows_told:
                 if verdict.get("flipped") or {(e["number"], e["direction"], e["length"]) for e in puzzle["entries"]} \
                         != {(n, d, len(c)) for (n, d), c in lit.items()}:
@@ -1346,7 +1470,10 @@ def main(argv=None):
             else:
                 puzzle, verdict, why = again
                 row["linked"] = links
-        row.update({k: verdict[k] for k in ("flipped", "mended", "cites", "lenient", "counted") if verdict.get(k)})
+        row.update({k: verdict[k] for k in ("flipped", "mended", "cites", "lenient", "counted", "uncluedSeen")
+                    if verdict.get(k)})
+        if not why and verdict.get("uncluedSeen") and verdict.get("counted"):  # no unclued light's length is counted
+            why = "held: unclued lights on a grid the counts settled, not the picture's"
         if why:
             row["result"] = why
             return

@@ -460,6 +460,69 @@ def test_a_count_in_words_is_held_to_its_light():
         assert "does not fill" in typed.worded_misfit(puzzle((5, 9, text))), text
 
 
+def test_a_link_label_may_letter_its_numbers():
+    text = "(9U, 57A) Not to be confused"
+    assert typed.unlabelled("9-down", text) == ("Not to be confused", [9, 57])
+    assert typed.labelled("9-down", text) == ["9-down", "57-across"]
+    assert typed.unlabelled("9-across", text) == (text, [])  # the head's letter says the other list
+    laid = typed.listener_reading({"clues": {}}, {"9-down": (text, "10")}, set())["clues"]
+    assert laid["9-down"] == {"text": "Not to be confused", "enumeration": "10", "group": ["9-down", "57-across"]}
+
+
+def test_lights_a_preamble_only_calls_unclued_need_both_readers_and_a_row_of_the_page():
+    def change(clues):
+        out = {k: {**c, "enumeration": c.get("enumeration")} for k, c in clues.items()}
+        return {**out, "3-down": {"text": "", "missing": True}}
+
+    class Sized(Fgl):
+        def join(self, *a, **kw):
+            puzzle, verdict, x = super().join(*a, **kw)
+            for e in puzzle["entries"]:
+                e["length"] = int(e["clue"].get("enumeration") or 6)
+            return puzzle, verdict, x
+
+    said = "The unclued lights are all of a kind."
+    lines = set(LIST)
+    good = {"preamble": said, "preambles": [said, said], "seen": {"3-down": (2, None)},
+            "readers": {"a": (lines, True), "b": (lines, {"3-down"})}}
+
+    def run(fgl=None, own=(), **over):
+        reading = typed.listener_reading({"number": 7, "clues": {}}, LIST, set())
+        page = {**good, **over}
+        return typed.listener_puzzle(fgl or Sized(change), reading, [], 2, own, page["preambles"], page)
+
+    puzzle, verdict, why = run()
+    assert why is None and verdict["uncluedSeen"] == ["3-down"]
+    assert [e["clue"] for e in puzzle["entries"] if e["number"] == 3] == [{"missing": True}]
+    other = "Some lights are all of a kind."
+    for kw in ({"preamble": None}, {"preambles": [said, other]}, {"preambles": [other, other], "preamble": other},
+               {"preamble": "The two unclued lights.", "preambles": ["The two unclued lights."] * 2},
+               {"preamble": "One unclued across light.", "preambles": ["One unclued across light."] * 2},
+               {"seen": {}}, {"seen": {"3-down": (1, None)}}, {"seen": {"3-down": (2, 5)}},
+               {"readers": {"a": (lines, True), "b": (lines, None)}}, {"readers": {"a": (lines, True), "b": (lines, set())}},
+               {"readers": {"a": (lines, True), "b": (lines - {"2-down"}, {"2-down", "3-down"})}},
+               {"readers": {"a": (lines, True), "b": (lines | {"3-down"}, {"3-down"})}},
+               {"readers": {"a": (lines, True)}}, {"own": {"3-down"}}):
+        assert "no clue typed for ['3-down']" in (run(**kw)[2] or ""), kw
+    assert "did not fit as read" in run(Sized(change, flipped=[[0, 0, "r"]]))[2]
+    short = Sized(change)
+    short.join = lambda *a, **kw: (lambda p, v, x: ([p["entries"][0].update(length=9)], (p, v, x))[1])(*Sized(change).join(*a, **kw))
+    assert "no count that fills" in run(short)[2]
+
+
+def test_the_rows_seen_and_what_a_reader_looked_for():
+    with tempfile.TemporaryDirectory() as tmp:
+        rows = Path(tmp, "rows.tsv")
+        rows.write_text("page\tlight\tbefore\tafter\tlooked\nlistener-7\t1A\t-\t5\tme\nlistener-7\t3D\t2\t-\t\n")
+        assert typed.seen_rows(rows) == {"listener-7": {"1-across": (None, 5)}}
+        blank = Path(tmp, "a.blank")
+        assert typed.blanks_of(blank) is None
+        blank.write_text("whole\n")
+        assert typed.blanks_of(blank) is True
+        blank.write_text("1A 3D\n")
+        assert typed.blanks_of(blank) == {"1-across", "3-down"}
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
