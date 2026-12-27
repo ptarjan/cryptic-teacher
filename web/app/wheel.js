@@ -19,7 +19,7 @@ import { renderHintPanel } from "./panel.js";
   // tap or Backspace crosses it off, and a letter already in the grid sits fixed.
   // The tab comes to the front once per clue by itself, and only when the WHOLE answer is an anagram: on a right
   // Anagram pick in Clue type, else when every piece is out on the Pieces step (dealWheel).
-  export let ring = null;     // { key, letters, order, struck, sel, words, forbidden, dealt }: the current clue's wheel
+  export let ring = null;     // { key, letters, order, struck, sel, words, dealt }: the current clue's wheel
   // Every clue's wheel, by entryKey, so coming back to a clue finds its letters as they were left. In memory only.
   const rings = {};
   // Clues whose wheel has already come to the front by itself (dealWheel), so it does so only once. In memory
@@ -31,24 +31,15 @@ import { renderHintPanel } from "./panel.js";
     Object.keys(rings).forEach((k) => delete rings[k]); ring = null;
   }
 
-  // Deal an order that spells none of the `forbidden` words.
-  // `from` and `spots` are for a re-shuffle: only the ring POSITIONS in `spots` trade places, and the rest of
-  // `from` is carried through untouched. Omit both to deal the whole ring.
-  export function dealRing(letters, forbidden, from, spots) {
-    const bad = forbidden.map((w) => (w || "").toUpperCase().replace(/[^A-Z]/g, ""));
-    const base = from || letters.map((_, i) => i);
-    const free = spots || base.map((_, pos) => pos);
-    let order = base;
-    for (let attempt = 0; attempt < 20; attempt++) {
-      order = base.slice();
-      for (let i = free.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        const a = free[i], b = free[j];
-        [order[a], order[b]] = [order[b], order[a]];
-      }
-      if (bad.indexOf(order.map((i) => letters[i]).join("")) < 0) return order;
+  // A re-shuffle: only the ring POSITIONS in `spots` trade places, and the rest of `from` is carried through.
+  export function dealRing(from, spots) {
+    const order = from.slice();
+    for (let i = spots.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const a = spots[i], b = spots[j];
+      [order[a], order[b]] = [order[b], order[a]];
     }
-    return order;  // repeated letters can make every deal a forbidden one
+    return order;
   }
 
   // Whether the hidden #ana-kbd input has focus. Read off document.activeElement, not tracked in a variable:
@@ -124,7 +115,7 @@ import { renderHintPanel } from "./panel.js";
     const key = entryKey(e);
     wheelDealt.add(key);
     if (!wheelFodder(ann)) return false;
-    ring = rings[key] || (rings[key] = { key, letters: [], forbidden: [], order: [], struck: {} });
+    ring = rings[key] || (rings[key] = { key, letters: [], order: [], struck: {} });
     ring.dealt = true;
     S.wheelOn = key;
     return true;
@@ -148,12 +139,11 @@ import { renderHintPanel } from "./panel.js";
     return isShown(e, "type") || isShown(e, "blocks");
   }
 
-  // The wheel for this clue, empty if it has never been opened here. `forbidden` is empty too: nothing is dealt,
-  // so there is no fodder or answer to steer a shuffle away from.
+  // The wheel for this clue, empty if it has never been opened here.
   export function wheelHTML(e, ann) {
     const key = entryKey(e);
     if (!ring || ring.key !== key) {
-      ring = rings[key] || (rings[key] = { key, letters: [], forbidden: [], order: [], struck: {} });
+      ring = rings[key] || (rings[key] = { key, letters: [], order: [], struck: {} });
     }
     const drawn = ringDraw(ann, key);
     return fodderRight(e) ? drawn + `<p class="ana-ok muted">Those are the right letters.</p>` : drawn;
@@ -198,17 +188,6 @@ import { renderHintPanel } from "./panel.js";
     // Recomputed on EVERY render, not kept: the letters in the grid change while the ring is open.
     ring.pins = ringPins(ring.letters, key);
     ring.order = applyRingPins(ring.order, ring.pins);
-    // A deal is checked against the forbidden words BEFORE the pins move its tiles, so a clean deal can still pin
-    // into one. Check again what is actually drawn, and re-deal only the positions still in play, as Shuffle does.
-    const spelled = ring.order.map((i) => ring.letters[i]).join("");
-    const bad = ring.forbidden.map((w) => (w || "").toUpperCase().replace(/[^A-Z]/g, ""));
-    if (bad.indexOf(spelled) >= 0) {
-      const free = [];
-      ring.order.forEach((idx, pos) => {
-        if (!ring.struck[idx] && ring.pins[pos] === undefined) free.push(pos);
-      });
-      ring.order = dealRing(ring.letters, ring.forbidden, ring.order, free);
-    }
   }
 
   // The lengths of the runs the ring is cut into: one per word of the answer, but only while the words account for
