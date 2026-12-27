@@ -106,8 +106,6 @@ land() {   # the id the result came under
   for id in "${KEEP[@]}"; do specs+=("$(puzzle_spec "$id")" "$(clues_spec "$id")"); done
   changed=$(git diff --name-only "$(<"$in/base")" HEAD -- "${specs[@]}") || leave "the commit its run read is not to be had"
   [ -z "$changed" ] || leave "changed while the cloud had it"
-  # A reading is a commit of its own before the hints, and this machine makes one commit of all that passed.
-  [ ! -d "$in/grants" ] || leave "its preamble was read with its hints, and home files a reading before them"
   cloud_unpack "$in" "$kind" "${KEEP[@]}"
   cloud_apply "$in" "$kind" "${KEEP[@]}"
   [ "$kind" != solve ] || [ "$(<"$run.apply")" = 0 ] || leave "its solve is refused: $(worker_verdict_line "$run.verdict")"

@@ -295,18 +295,11 @@ worker_quickset() {   # id
 # committed; its puzzle then waits for the next run, rather than be withdrawn
 # for a rule its preamble lifts.
 worker_read_preambles() {   # ids...
-  local read rc=0
+  local read id rc=0
+  local -a specs all=()
   read=$(python3 tools/read_preamble.py --model "$WORKER_MODEL" --effort "$WORKER_EFFORT" "$@") || rc=1
   [ -n "$read" ] || return "$rc"
-  # shellcheck disable=SC2086  # one id per word
-  worker_commit_readings $read || rc=1
-  return "$rc"
-}
-# Commit the readings just written to these puzzles' files. Non-zero, with the files put back, when it could not be done.
-worker_commit_readings() {   # ids...
-  local id rc=0
-  local -a specs all=()
-  for id in "$@"; do
+  for id in $read; do
     puzzle_specs "$id" specs
     all+=("${specs[@]}")
   done
@@ -316,9 +309,10 @@ worker_commit_readings() {   # ids...
     index_unlock
     rc=1
   else
-    worker_commit "Read the preamble of $*" "${all[@]}" || rc=1
+    worker_commit "Read the preamble of $(echo $read)" "${all[@]}" || rc=1
   fi
-  [ "$rc" = 0 ] || for id in "$@"; do restore_puzzle "$id"; done
+  # shellcheck disable=SC2086  # one id per word
+  [ "$rc" = 0 ] || for id in $read; do restore_puzzle "$id"; done
   return "$rc"
 }
 

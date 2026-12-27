@@ -13,9 +13,8 @@
 #
 # It pushes to one branch, claude/burn-BATCH, which shares no history with master: results/<the job's first id>/
 # holds the run's exit status, log, session id, author, model, effort and base commit, the replies to its second
-# look's calls, its fill and its annotations as it left them (a hint job's in ann/<id>.json), its withdrawal if it made one, its rows of the
-# shared tables, and in grants/<id>.json what a preamble nobody had read lets the clues leave out: that is read first, by a
-# model run of its own (tools/read_preamble.py), and committed in this clone alone, as a hint run may not change what is committed. No puzzle file is in it: home builds that itself (tools/cloud_burn.py read_result,
+# look's calls, its fill and its annotations as it left them (a hint job's in ann/<id>.json), its withdrawal if it made one, and its rows of the
+# shared tables. No puzzle file is in it: home builds that itself (tools/cloud_burn.py read_result,
 # tools/cloud_lane.sh cloud_land).
 set -uo pipefail
 cd "$(dirname "$0")/.." || exit 1
@@ -58,19 +57,13 @@ publish() (
 # the puzzles of a hint job.
 take_down() {
   local id="$1" rec="$RUNS/$1" out="$WORK/out/$1" p m signed=""
-  local -a list
   rm -rf "$out" && mkdir -p "$out/rows" || return 1
   echo "$2" >"$out/rc"
   tail -c 200000 "$rec.log" >"$out/log"
   worker_sid "$rec.sid" >"$out/sid"
   echo "$WORKER_MODEL" >"$out/model"
   echo "$WORKER_EFFORT" >"$out/effort"
-  cp "$WORK/base" "$out/base"
-  list=("${@:3}")
-  [ ${#list[@]} -gt 0 ] || list=("$id")
-  for m in "${list[@]}"; do
-    [ ! -s "$WORK/read/$m.json" ] || { mkdir -p "$out/grants" && cp "$WORK/read/$m.json" "$out/grants/"; }
-  done
+  git rev-parse HEAD >"$out/base"
   if [ $# -eq 2 ]; then
     [ ! -s "$rec.fill" ] || cp "$rec.fill" "$out/fill.json"
     if [ -s "tools/_ann_$id.json" ]; then cp "tools/_ann_$id.json" "$out/ann.json"; signed=1; fi
@@ -124,22 +117,6 @@ hint() {
   return 0
 }
 
-# Read the preambles of a job's puzzles that nobody has, before anything else is asked about them, and keep what was read.
-# Non-zero when one could not be had: the job is not run then, and home, which gets no result, has its puzzles back.
-read_first() {   # id...
-  worker_read_preambles "$@" || return 1
-  python3 tools/cloud_burn.py keep-readings "$WORK/read" "$(<"$WORK/base")" "$@"
-}
-
-# Puzzle $1's run ended with $2: one more in a row that a limit, the login or the network ended, or none.
-count_cut_off() {
-  if [ "$2" -ne 0 ] && python3 -c 'import sys; sys.path.insert(0, "tools"); import failed_inputs as f; sys.exit(not f.TRANSIENT.search(open(sys.argv[1], errors="replace").read()))' "$RUNS/$1.log"; then
-    echo "$1" >>"$WORK/cut-off"
-  else
-    rm -f "$WORK/cut-off"
-  fi
-}
-
 # One job: its run, the one resume a refused fill or refused hints get (worker_apply, as at home), its
 # result pushed. The apply here only decides on that resume; home applies the fill again and judges.
 one() {
@@ -147,12 +124,6 @@ one() {
   case "$1" in hint:*) IFS=, read -ra ids <<<"${1#hint:}" ;; esac
   id="${ids[0]:-$1}" rec="$RUNS/${ids[0]:-$1}"
   prompt="${ANNOTATE_PROMPT//@/$id}"
-  if ! read_first "${ids[@]:-$id}" >"$rec.log" 2>&1; then
-    echo "$id is left for home, its preamble could not be read: $(tail -n 1 "$rec.log" | cut -c1-200)"
-    count_cut_off "$id" 1
-    echo "$id" >>"$WORK/finished"
-    return
-  fi
   if [ ${#ids[@]} -gt 0 ]; then
     hint "$prompt" "${ids[@]}"
   else
@@ -182,7 +153,11 @@ one() {
   # that reads differently there.
   [ ${#ids[@]} -gt 0 ] || ids=("$id")
   [ "$applied" -ne 0 ] || python3 tools/second_look.py --ask "$WORK/out/$id/asked" "${ids[@]}" || true
-  count_cut_off "$id" "$rc"
+  if [ "$rc" -ne 0 ] && python3 -c 'import sys; sys.path.insert(0, "tools"); import failed_inputs as f; sys.exit(not f.TRANSIENT.search(open(sys.argv[1], errors="replace").read()))' "$rec.log"; then
+    echo "$id" >>"$WORK/cut-off"
+  else
+    rm -f "$WORK/cut-off"
+  fi
   mkdir -p "$WORK/tree/results" && mv "$WORK/out/$id" "$WORK/tree/results/$id"
   publish "Hint batch $batch: $id" && echo "$id finished (exit $rc)"
   echo "$id" >>"$WORK/finished"
@@ -193,22 +168,7 @@ drive() {
   # Not told to anyone here: home judges the same run again and says it there.
   alert() { echo "$*"; }
   . tools/puzzle_worker.sh
-  # The one commit made here is a reading (worker_commit_readings, with the index lock held), in this clone alone: what is
-  # pushed is the results, and their base is the commit the batch began on.
-  worker_commit() {   # subject paths...
-    local rc=1
-    case "$1" in
-      "Read the preamble of "*)
-        git -c user.name="Hint batch" -c user.email=noreply@anthropic.com -c commit.gpgsign=false commit -q --no-verify -m "$1"
-        rc=$? ;;
-      *) echo "a batch commits nothing here" ;;
-    esac
-    [ "$rc" -eq 0 ] || git reset -q -- "${@:2}"
-    index_unlock
-    return "$rc"
-  }
-  # A withdrawn run's ask for a second reading goes home with its withdrawal, and is made there.
-  worker_reread_preamble() { return 1; }
+  worker_commit() { echo "a batch commits nothing here"; return 1; }
   # A puzzle held as its clues alone whose preamble waited for its solve: home files the fill and reads the preamble
   # then (worker_apply's 5), so no model is paid for that here.
   worker_file_unread() {
@@ -220,7 +180,6 @@ drive() {
   read -r _ WORKER_MODEL WORKER_EFFORT <"$WORK/args"
   WORKER_JOB="the cloud batch" WORKER_WRAP="timeout 60m"
   RUNS="$(worker_runs cloud)" || exit 1
-  git rev-parse HEAD >"$WORK/base"
   # Home sends no puzzle that has a page image, and grids are searched on this VM.
   export CT_NO_PAGE_IMAGE=1 OCR_REMOTE=
   CT_NO_BLOG_POST="$(cat "$WORK/nopost" 2>/dev/null)"

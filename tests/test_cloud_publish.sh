@@ -108,12 +108,9 @@ for arg in args:
     ids = ids.split(",")
     job = {"ids": ids, "solve": len(ids) == 1}
     jobs.append(job)
-    read, word = word.startswith("READ+"), word.removeprefix("READ+")
     files = {"rc": "0", "sid": "01234567-89ab-cdef-0123-456789abcdef", "by": "claude-opus-5-6", "model": "opus",
              "effort": "medium", "base": base, "log": "", "asked": "[]"}
     files.update({"fill.json": word, "ann.json": "{}"} if job["solve"] else {f"ann/{p}.json": word + "\n" for p in ids})
-    if read:
-        files[f"grants/{ids[0]}.json"] = "[]"
     for rel, text in files.items():
         rows += f"100644 {git('hash-object', '-w', '--stdin', input=text)}\tresults/{ids[0]}/{rel}\n"
 env = {**os.environ, "GIT_INDEX_FILE": f"{clone}/../index-{batch}"}
@@ -155,16 +152,15 @@ check "master has the two" "$P-11|$P-12 GOOD|changed|$P-14 GOOD" "$(master 11)|$
 check "and the tree is clean again" "" "$(git status --porcelain)"
 
 # --- held as its clues alone ------------------------------------------------------------
+git fetch -q origin master && git checkout -q -f -B master origin/master
 echo "clues 32, read again" >"clues_only/$P/$P-32.json" && git commit -qam "a re-read" && git push -q origin HEAD:master
-batch batch-d "$P-31=GOOD" "$P-32=GOOD" "$P-16=READ+GOOD"
+batch batch-d "$P-31=GOOD" "$P-32=GOOD"
 before=$(git ls-remote origin refs/heads/master | cut -f1)
 turn; check "a turn with two held as their clues alone" 0 $?
 check "the one whose clues are as its run read them is landed" "31:landed 32:home" "$(says | xargs -n1 | grep '^3[12]:' | xargs)"
 git fetch -q origin master
 check "filed with its grid and gone from the clues, in one commit" "GOOD A puzzles/$P/1900/$P-31.json D clues_only/$P/$P-31.json" \
   "$(master 31) $(git diff --no-renames --name-status "$before" origin/master | sort | sed "s/\t/ /" | xargs)"
-check "one whose preamble was read there too is home's, which files the reading first" "16:home 1 $P-16" \
-  "$(says | xargs -n1 | grep '^16:') $(why 16 | grep -c 'preamble was read') $(master 16)"
 check "the other is as it was" "clues 32, read again" "$(git show "origin/master:clues_only/$P/$P-32.json")"
 
 # --- the loop, and a replay ----------------------------------------------------------

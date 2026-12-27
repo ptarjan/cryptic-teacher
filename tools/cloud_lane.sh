@@ -228,33 +228,11 @@ cloud_unpack() {   # in kind id...
   fi
 }
 
-# The preamble readings the session made before its hints (grants/ in $1), checked and committed as one made here is
-# (worker_read_preambles), so that the hints after it cannot change it. 1 when one is refused or not committed: then
-# no hint of the result is applied, as at home none is written.
-cloud_readings() {   # in id...
-  local in="$1" run="/tmp/ct-prereset-$2" read rc=0 part
-  shift
-  read=$(python3 tools/cloud_burn.py readings "$in" "$@" 2>>"$run.txt") || rc=1
-  [ -n "$read" ] || return "$rc"
-  # shellcheck disable=SC2086  # one id per word
-  worker_commit_readings $read || return 1
-  # What tells a landed puzzle (cloud_settle) is its file committed anew: from here on, by the hints.
-  if [ -s "$in/landing" ]; then
-    { head -n 1 "$in/landing"; for part in "$@"; do echo "$part $(cloud_blob "$part")"; done; } >"$in/.landing" &&
-      mv "$in/.landing" "$in/landing"
-  fi
-  return "$rc"
-}
-
 # The result in $1 (cloud_unpack) put on its committed puzzles, and the second look's calls that are still wanted
 # made. Leaves its exit status in the run's .rc, a solve's worker_apply status in its .apply.
 cloud_apply() {   # in kind id...
   local in="$1" kind="$2" id="$3" run="/tmp/ct-prereset-$3" rc applied
   rc=$(<"$in/rc")
-  if [ -d "$in/grants" ] && ! cloud_readings "$in" "${@:3}"; then
-    echo 1 >"$run.rc"
-    return 1
-  fi
   if [ "$kind" = solve ]; then
     if [ "$rc" -eq 0 ]; then
       python3 tools/own_rows.py graft "$id" "$in/rows"
@@ -335,14 +313,7 @@ cloud_land() {   # the id the result came under
     keep=("${ids[@]}")
   elif changed=$(git diff --name-only "$(<"$in/base")" HEAD -- "${specs[@]}" 2>/dev/null); then
     for id in "${ids[@]}"; do
-      # A reading of its preamble alone, this result's own (a landing that was stopped after it) or another's, moves no clue.
-      case "$changed" in
-        *"/$id.json"*)
-          if [ -e "$in/grants/$id.json" ] && python3 tools/cloud_burn.py read-since "$(<"$in/base")" "$id"; then
-            keep+=("$id")
-          else moved+=("$id"); fi ;;
-        *) keep+=("$id") ;;
-      esac
+      case "$changed" in *"/$id.json"*) moved+=("$id") ;; *) keep+=("$id") ;; esac
     done
   else
     moved=("${ids[@]}")

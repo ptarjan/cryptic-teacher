@@ -38,7 +38,6 @@ import post_index
 import prereset_plan
 import puzzle_io
 import puzzle_paths
-import read_preamble
 
 BASE = "a" * 40
 SID = "01234567-89ab-cdef-0123-456789abcdef"
@@ -353,14 +352,11 @@ class Choice(Case):
         self.assertIn("page image", self.why(plain, no_image=False))
         self.assertIn("blog", self.why(plain, posts=True))
         self.assertIsNone(self.why({"entries": [{"annotation": {}}, {"annotation": {"x": 1}, "solution": "A"}]}))
-        # A preamble nobody has read is read by the batch; a second reading, asked for here, is home's.
+        self.assertIn("preamble", self.why({**plain, "preamble": "Read me"}))
+        self.assertIsNone(self.why({**plain, "preamble": "Read me", "preambleGrants": {}}))
         report = {**plain, "preambleReport": {"from": "blog", "text": "Read me", "url": "https://x.test"}}
-        ask = self.dir / "times-1.ask"
-        with mock.patch.object(read_preamble, "ask_path", lambda pid: ask):
-            for puzzle in ({**plain, "preamble": "Read me"}, {**plain, "preamble": "Read me", "preambleGrants": []}, report):
-                self.assertIsNone(self.why(puzzle))
-            ask.write_text("{}")
-            self.assertEqual(self.why({**plain, "preamble": "Read me", "preambleGrants": []}), cb.UNREAD_PREAMBLE)
+        self.assertIn("preamble", self.why(report))
+        self.assertIsNone(self.why({**report, "preambleGrants": []}))
         self.assertTrue(self.why(plain, path=None))
         fills = self.dir / ".failed_fills"
         fills.mkdir()
@@ -619,13 +615,6 @@ class Intake(Case):
         # What does not parse is the applier's to refuse, as a local run's is.
         self.assertEqual(cb.read_result(solve("times-1"), result(fill__json=b"{"))["fill.json"], b"{")
 
-    def test_a_reading_of_its_own_preamble_is_taken(self):
-        plain = ("100644", b"[]")
-        for job in (solve("times-1"), hints("times-1", "times-2")):
-            files = {**result(**({} if job["solve"] else {"fill__json": None, "ann__json": None})), "grants/times-1.json": plain}
-            self.assertEqual(cb.read_result(job, files)["grants/times-1.json"], b"[]")
-            self.assertIn("grants/times-3.json is not a file", self.refused({**files, "grants/times-3.json": plain}, job))
-
     def test_a_bags_files_are_taken_and_no_one_elses(self):
         bag, plain = hints("times-1", "times-2"), ("100644", b"{}")
         files = {**result(fill__json=None, ann__json=None), "ann/times-1.json": plain, "ann/times-2.json": plain,
@@ -690,8 +679,8 @@ class Origin(Case):
         return self.git("ls-remote", "origin", f"refs/heads/{cb.BRANCH}*").split()
 
 
-class Files(Origin):
-    """An origin with puzzle files."""
+class There(Origin):
+    """What master has already of a result's puzzles."""
 
     def file(self, pid, **entry):
         path = self.repo / "puzzles" / "times" / "1900" / f"{pid}.json"
@@ -702,10 +691,6 @@ class Files(Origin):
         self.git("add", "-A")
         self.git("commit", "-q", "-m", "files")
         return self.git("rev-parse", "HEAD").strip()
-
-
-class There(Files):
-    """What master has already of a result's puzzles."""
 
     def master(self, **files):
         """Master as another has moved it, and this tree left where it was."""
@@ -741,36 +726,6 @@ class There(Files):
         self.lend("batch-a", "times-1")
         cb.poll()
         self.assertEqual((cb.root() / "master").read_text().strip(), self.base.decode())
-
-
-class Readings(Files):
-    """What tells a preamble's reading from any other change of a puzzle, in the session and at home."""
-
-    def put(self, pid, **top):
-        path = self.repo / "puzzles" / "times" / "1900" / f"{pid}.json"
-        path.write_text(json.dumps({**json.loads(path.read_text()), **top}))
-
-    def test_the_session_keeps_the_readings_it_committed_and_no_other(self):
-        for pid in ("times-1", "times-2", "times-3"):
-            self.file(pid)
-        self.put("times-3", preambleGrants=[])   # read before the batch began
-        base = self.commit()
-        self.put("times-1", preambleGrants=[{"grants": ["noDefinition"], "words": "as it says"}])
-        self.commit()
-        self.put("times-2", preambleGrants=[])   # what a hint run writes is not committed
-        cb.main(["keep-readings", str(self.dir / "read"), base, "times-1", "times-2", "times-3", "book-1"])
-        self.assertEqual({p.name: json.loads(p.read_text()) for p in (self.dir / "read").iterdir()},
-                         {"times-1.json": [{"grants": ["noDefinition"], "words": "as it says"}]})
-
-    def test_a_reading_alone_moves_no_clue(self):
-        for pid in ("times-1", "times-2", "times-3"):
-            self.file(pid)
-        base = self.commit()
-        self.put("times-1", preambleGrants=[])
-        self.file("times-2", clue={"text": "Mended"})
-        self.put("times-2", preambleGrants=[])
-        self.commit()
-        self.assertEqual([cb.main(["read-since", base, p]) for p in ("times-1", "times-2", "times-3", "times-9")], [0, 1, 1, 1])
 
 
 class Unpushed(Origin):
