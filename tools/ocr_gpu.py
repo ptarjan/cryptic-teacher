@@ -42,6 +42,7 @@ big, another version) the unit runs on its own CPU session at once.
 The worker holds at most CARD_BUDGET_MB of card memory (an arena limit a
 model, CARD_MODELS), starts only with CARD_START_MB free, and runs one input at
 a time, each as the unit sent it (none merged or split).
+A unit whose turn would come after its own processor's run would end is told busy.
 Between runs its arenas keep what they took while the card has room (Arenas); status gives "kept" and "kept_s",
 the runs that did and their time, beside "runs" and "run_s".
 
@@ -181,7 +182,7 @@ class Client:
 
 
 _CLIENT = Client()
-_STATS = {"gpu": 0, "cpu": 0, "busy": 0, "absent": 0, "off": 0, "refused": 0, "gpu_cpu_s": 0.0, "cpu_cpu_s": 0.0}
+_STATS = {"gpu": 0, "cpu": 0, "busy": 0, "absent": 0, "off": 0, "refused": 0, "small": 0, "gpu_cpu_s": 0.0, "cpu_cpu_s": 0.0}
 _STATS_AT = [0.0]
 
 
@@ -472,13 +473,19 @@ CARD_FLOOR_MB = 300  # less than this free while it runs: another program needs 
 KEEP_FREE_MB = 1500
 KEEP_RISE_MB = 2048
 RELEASE_S = 10
-#: Largest inputs sent: the detector's pixels, the recogniser's lines x width. Fewer columns than MIN_COLUMNS (one
-#: short word) is not worth a trip: it would be a burst of its own for milliseconds of CPU.
+#: Largest inputs sent: the detector's pixels, the recogniser's lines x width.
 DET_PIXELS = 2048 * 2048
 REC_COLUMNS = 6 * 2000
-MIN_COLUMNS = 400
-#: Requests inside the worker (the one running and those waiting) before it answers busy.
+#: Requests inside the worker (the one running and those waiting) before it answers busy, at the most: it says busy
+#: sooner when a unit's turn would come later than the unit's own run would end (CardServer.turn_s).
 CARD_QUEUE = 6
+#: Processor seconds one thread takes for a million input pixels of each model (proof samples read on the card and on
+#: one thread in turn, load 30 on 28 threads, 2026-12-26): what a unit's own run would take.
+CPU_S_PER_MPX = {"ch_PP-OCRv4_det_infer.onnx": 1.3, "ch_PP-OCRv4_rec_infer.onnx": 9.8,
+                 "en_PP-OCRv5_rec_mobile_infer.onnx": 6.6}
+#: An input the unit's own thread reads sooner than this is not sent: the server spent 0.54 processor seconds on a
+#: run at the mean, whatever its size, so a small one costs more processor time on the card than off it.
+MIN_CARD_S = 1.0
 CONNECT_S = 0.5
 REPLY_S = 15
 MAX_BYTES = 64 << 20
@@ -558,6 +565,12 @@ def model_hash(path):
 # ---------------- the unit's side
 
 
+def own_s(name, shape):
+    """Processor seconds the unit's own run of this input would take."""
+    n, _, h, w = shape
+    return CPU_S_PER_MPX[name] * n * h * w / 1e6
+
+
 class Sessions:
     """One unit's connections to the card server: run() is onnxruntime.InferenceSession.run's answer from the card,
     or None (the caller runs it itself)."""
@@ -584,14 +597,14 @@ class Sessions:
         if getattr(x, "ndim", 0) != 4 or x.shape[1] != 3 or str(x.dtype) != "float32":
             return None
         n, _, h, w = x.shape
-        if "_det_" in name:
-            if n * h * w > DET_PIXELS:
-                return None
-        elif not MIN_COLUMNS <= n * w <= REC_COLUMNS:
+        if (n * h * w > DET_PIXELS) if "_det_" in name else (n * w > REC_COLUMNS):
             return None
         if sess.get_providers() != ["CPUExecutionProvider"]:
             return None
         if output_names is not None and list(output_names) != [o.name for o in sess.get_outputs()]:
+            return None
+        if own_s(name, x.shape) < MIN_CARD_S:
+            count(small=1)
             return None
         return path, x
 
@@ -624,8 +637,9 @@ class Sessions:
         """(the outputs, None), or (None, "busy" | "refused" | "absent")."""
         import numpy as np
         x = np.ascontiguousarray(x)
-        head = {"v": VERSION, "op": "run", "model": os.path.basename(path), "sha": model_hash(path),
-                "shape": list(x.shape), "bytes": x.nbytes}
+        name = os.path.basename(path)
+        head = {"v": VERSION, "op": "run", "model": name, "sha": model_hash(path),
+                "shape": list(x.shape), "bytes": x.nbytes, "cpu_s": round(own_s(name, x.shape), 3)}
         while True:
             with self.lock:
                 pooled = self.idle.pop() if self.idle else None
@@ -747,13 +761,13 @@ class CardServer:
         self.pacer = pacer or Pacer()
         self.lock, self.jobs, self.runner = threading.Lock(), queue.Queue(), None
         self.inside, self.failed, self.memory = 0, 0, {}
-        self.ran_at = -math.inf
+        self.ran_at, self.run_avg = -math.inf, 0.0
         self.stopping = False  # winding down to leave: no new request is taken
         self.lap, self.batches, self.lap_at = collections.Counter(), collections.Counter(), time.monotonic()
         self.reset()
 
     def reset(self):
-        self.tally = {"runs": 0, "busy": 0, "refused": 0, "run_s": 0.0, "kept": 0, "kept_s": 0.0}
+        self.tally = {"runs": 0, "busy": 0, "late": 0, "refused": 0, "run_s": 0.0, "kept": 0, "kept_s": 0.0}
         self.since, self.cpu0 = time.monotonic(), time.process_time()
 
     def note(self, key, n=1):
@@ -776,11 +790,19 @@ class CardServer:
         sizes = ", ".join(f"{k} x{n}" for k, n in sorted(batches.items())) or "none"
         mem = self.memory
         each = f"{1000 * lap['run_s'] / lap['runs']:.0f}" if lap["runs"] else "-"
-        return (f"last {secs:.0f} s: requests {lap['runs']} (busy {lap['busy']}, refused {lap['refused']}, "
+        return (f"last {secs:.0f} s: requests {lap['runs']} (busy {lap['busy']}, {lap['late']} of them for a long "
+                f"wait, refused {lap['refused']}, "
                 f"arenas kept {lap['kept']}), {each} ms a run, "
                 f"batches {sizes}; load {self.pacer.level:.3f} of cap {self.duty()}, ran "
                 f"{100 * lap['run_s'] / secs:.0f}% of the time; card used {mem.get('used_mb')} MB (rise "
                 f"{mem.get('peak_rise_mb')}), free {mem.get('free_mb')} MB; power max {peak} W")
+
+    def turn_s(self, ahead):
+        """Seconds until a request made now is answered, with `ahead` before it: runs as long as the latest ones,
+        with the load's gaps."""
+        d = max(0.01, self.pacer.level)
+        each = max(MIN_PERIOD_S, self.run_avg + min(MAX_GAP_S, self.run_avg * (1 - d) / d))
+        return ahead * each + self.run_avg
 
     def answer(self, head, data):
         """(the reply's line, its outputs)."""
@@ -791,8 +813,11 @@ class CardServer:
         if self.models.get(name) != head.get("sha"):
             return {"refuse": f"{name} is not loaded here, or another file", "unserved": True}, []
         with self.lock:
-            if self.stopping or self.inside >= CARD_QUEUE:
+            # An idle card takes it whatever the estimate, which also keeps run_avg current.
+            late = self.inside > 0 and "cpu_s" in head and self.turn_s(self.inside) > head["cpu_s"]
+            if self.stopping or late or self.inside >= CARD_QUEUE:
                 self.note("busy")
+                self.note("late", int(late))
                 return {"busy": True}, []
             self.inside += 1
             if self.runner is None:
@@ -855,6 +880,8 @@ class CardServer:
         finally:
             took = time.monotonic() - t
             self.ran_at = t + took
+            if job.get("out"):
+                self.run_avg = 0.8 * self.run_avg + 0.2 * took if self.run_avg else took
             self.note("run_s", took)
             if job.get("out") and getattr(self.run, "last_kept", False):
                 self.note("kept")
