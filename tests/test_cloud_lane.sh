@@ -68,7 +68,8 @@ chmod +x "$d/cloud_worker"; echo 0 >"$d/worker-rc"; : >"$d/home"
 python3() {
   case "$1" in
     tools/cloud_burn.py) [ "$2" != home ] || [ ! -e "$d/home-fails" ] || return 1
-      command python3 "$d/cloud_burn.py" "${@:2}" ;;
+      command python3 "$d/cloud_burn.py" "${@:2}" || return
+      [ "$2" != pick ] || [ ! -e "$d/late" ] || echo "0123 solve" >"$RUNS/$(<"$d/late").sid" ;;
     tools/own_rows.py) echo "graft $3" >>"$d/calls" ;;
     *) command python3 "$@" ;;
   esac
@@ -134,18 +135,18 @@ check "with no setting nothing is picked" "" "$CLOUD_PICKING$(ls "$CLOUD_DIR")"
 
 # --- a batch goes out ----------------------------------------------------------
 echo "1 2" >"$CLOUD_DIR/batches"
+echo "$P-3" >"$d/late"   # the pool starts it before its lease stands
+sent() { local n; for n in $(seq 200); do compgen -G "$CLOUD_DIR/pick-*.done" >/dev/null && return 0; sleep 0.1; done; return 1; }
 cloud_tick 0
-settle_bg 'pick-*.done'
-check "the pick starts past the launches now due" "$P-2 $P-3" "$(ls "$CLOUD_DIR/lease" | xargs)"
-cloud_leased "$P-2"; check "the launch passes over a leased puzzle" 0 $?
-queue=(done "$P-1" "$P-2" "$P-4") at=3   # the launch passed over 2, and had started 3 before its lease stood
-POOL_RUNS[1]="$P-3"
-queue=(done "$P-1" "$P-2" "$P-4")
-cloud_tick 0
-for _ in $(seq 100); do [ -s "$d/brief" ] && grep -q '"sent"' "$CLOUD_DIR/log.jsonl" 2>/dev/null && break; sleep 0.1; done
-check "what the pool had started is given back, the other sent" "$P-2" "$(ls "$CLOUD_DIR/lease" | xargs)"
+sent   # and no turn of the pool since: its shell stands still in a reload's sync for minutes
+check "a batch is picked and sent with no turn of the pool" 1 "$(log_of sent "$P-2")"
+check "past the launches now due, and without what the pool had started" "$P-2" "$(ls "$CLOUD_DIR/lease" | xargs)"
 check "the brief names only that one" "yes no" \
   "$(grep -q "opus medium $P-2\$" "$d/brief" && echo yes) $(grep -q "$P-3" "$d/brief" && echo yes || echo no)"
+rm -f "$d/late" "$RUNS/$P-3.sid"
+cloud_leased "$P-2"; check "the launch passes over a leased puzzle" 0 $?
+queue=(done "$P-1" "$P-2" "$P-4") at=2
+cloud_tick 0
 check "the queue keeps the rest" "$P-4" "${queue[*]:$at}"
 check "after a batch was sent the next pick need not wait" 0 "$CLOUD_PICK_US"
 check "a bag does not take it" "$P-4" "$(printf '%s\n' "$P-2" "$P-4" | cloud_unleased)"
@@ -154,6 +155,28 @@ cloud_tick 0
 check "no second batch over the setting" "" "$CLOUD_PICKING"
 check "the width log's line" 1 "$(cloud_tick 0 | grep -c '^--- cloud: 1 of 1 batches out, 1 puzzles there')"
 POOL_RUNS=() CLOUD_SKIPPED=()
+
+# One start fills the setting; a stop is heard between two batches; what the pool runs is given back when it hears.
+rm -f "$CLOUD_DIR"/batch/* "$CLOUD_DIR"/lease/*
+echo "2 1" >"$CLOUD_DIR/batches"
+queue=(done "$P-41" "$P-42" "$P-43") at=1 wide=0 WIDE_PACE=3 CLOUD_PICK_US=0
+for n in 41 42 43; do echo '{}' >"puzzles/$P/2000/$P-$n.json"; done
+cloud_tick 0 >/dev/null; sent
+check "one start sends as many batches as are wanted" "$P-41 $P-42" "$(ls "$CLOUD_DIR/lease" | xargs)"
+POOL_RUNS[1]="$P-42"
+cloud_tick 0 >/dev/null
+check "they leave the queue at the pool's next turn" "$P-43" "${queue[*]:$at}"
+check "one the pool had started by then is given back" "$P-41" "$(ls "$CLOUD_DIR/lease" | xargs)"
+POOL_RUNS=() CLOUD_SKIPPED=()
+rm -f "$CLOUD_DIR"/batch/* "$CLOUD_DIR"/lease/* "$CLOUD_DIR"/pick-*
+CLOUD_PICKING=batch-s CLOUD_PICK_PID=$$; : >"$CLOUD_DIR/pick-batch-s.go"
+cloud_tick 1 >/dev/null
+check "a stopping pool lets no further batch go" no "$([ -e "$CLOUD_DIR/pick-batch-s.go" ] && echo yes || echo no)"
+echo "$P-43" >"$CLOUD_DIR/pick-batch-s.in"
+cloud_fill batch-s "$CLOUD_DIR/pick-batch-s" opus
+check "and none goes" "" "$(ls "$CLOUD_DIR/lease")"
+CLOUD_PICKING="" CLOUD_PICK_PID="" wide=1 WIDE_PACE=""
+rm -f "$CLOUD_DIR"/pick-* puzzles/"$P"/2000/"$P"-4[123].json
 echo 0 >"$CLOUD_DIR/batches"
 
 # --- a result is landed --------------------------------------------------------

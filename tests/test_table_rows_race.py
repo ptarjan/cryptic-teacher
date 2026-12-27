@@ -9,6 +9,7 @@
 # (12-10: times-23246, 20193, 22276, 24375: filed, then "clue changed under an annotation").
 # tests/test_annotate_filed_rows.py holds annotate_check's own filing to it.
 import _path  # puts tools/ on sys.path
+import json
 import multiprocessing
 import os
 import re
@@ -144,6 +145,30 @@ with tempfile.TemporaryDirectory() as tmp:
         merge_held_rows.three_way = real
     check("a row filed while a sync merges its shard stays, and the merge is done over it",
           len(merges) == 2 and held(data) == {"times-20100/1-across", "times-20200/2-down", "times-20193/3-down", *SIBLING})
+
+# The version a copy grew from is told from the one the sync moved off, no version parsed that cannot be nearer.
+with tempfile.TemporaryDirectory() as d:
+    real = merge_held_rows.moved_from, merge_held_rows.versions, merge_held_rows.parse
+    parsed = []
+
+    def text(*ids):
+        return json.dumps(dict.fromkeys(ids, 1))
+
+    def grew_from(was, *versions):
+        parsed.clear()
+        merge_held_rows.moved_from = lambda path: was
+        merge_held_rows.versions = lambda path, head: [head, *versions]
+        merge_held_rows.parse = lambda t: (parsed.append(t), json.loads(t))[1]
+        return merge_held_rows.common_version("x", text("a", "b", "c"), {"a": 1, "b": 1, "new": 1})
+    try:
+        old = [text("a", *map(str, range(n))) for n in range(9)]
+        check("a copy with a row of its own grew from the version the sync moved off", grew_from(text("a", "b"), *old) == text("a", "b"))
+        check("and no other is parsed", len(parsed) == 1)
+        near = text("a", "b", "new")
+        check("one that holds more of the copy is still found", grew_from(text("a", "b"), *old, near) == near)
+        check("with no such version the oldest of the nearest is", grew_from(None, text("a", "b"), text("a")) == text("a", "b"))
+    finally:
+        merge_held_rows.moved_from, merge_held_rows.versions, merge_held_rows.parse = real
 
 # A shard deleted or cut down in the tree by code that knew another layout comes back at the sync.
 with tempfile.TemporaryDirectory() as d:

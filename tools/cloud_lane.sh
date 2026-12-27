@@ -31,7 +31,7 @@ CLOUD_LOOK_MAX="${CLOUD_LOOK_MAX:-32}"       # and at their second look, a call 
 CLOUD_ASK_SECS="${CLOUD_ASK_SECS:-300}"      # how often it is asked again whose the queue's puzzles are
 CLOUD_POLL_US=0 CLOUD_PICK_US=0 CLOUD_SAY_US=0 CLOUD_ASK_US=0
 CLOUD_POLL_PID=""
-CLOUD_PICKING="" CLOUD_PICK_PID=""   # the batch whose pick runs beside the pool, a re-exec of its shell included
+CLOUD_PICKING="" CLOUD_PICK_PID=""   # what picks and sends beside the pool, a re-exec of its shell included
 declare -A CLOUD_SKIPPED=()   # ids the launch passed over because they were lent out, since the last pick
 CLOUD_GATE=""                 # 1: only home's puzzles start here; 0: any does; "": not known yet
 CLOUD_ASKING="" CLOUD_ASK_PID=""   # the files' prefix of the answer being worked out, and who does
@@ -399,60 +399,92 @@ whole_set_turn() {   # who [seconds]
   python3 tools/whole_set.py wait 7 "$@" || true
 }
 
-# Start a pick for a new batch beside the pool, off the queue past the launches now due (none of what waits for the
-# cloud is): all of it, as the pick skips for nothing what an earlier one ruled out.
-cloud_pick() {
-  local batch from=$((at + wide))
-  [ "$CLOUD_GATE" != 1 ] || from=$at
-  batch="$(date +%m%d-%H%M%S)-$RANDOM"
-  rm -f "$CLOUD_DIR"/pick-*   # what a pick left whose burn was stopped: its leases run out by themselves
-  printf '%s\n' "${queue[@]:$from}" >"$CLOUD_DIR/pick-$batch.in"
-  ( whole_set_turn "the cloud pick"
-    kill -0 $$ 2>/dev/null || exit   # the burn ended while this waited: nobody would send what it leased
-    CT_BURN_RUNS="$RUNS" tools/low_cpu.sh python3 tools/cloud_burn.py pick "$batch" \
-      <"$CLOUD_DIR/pick-$batch.in" >"$CLOUD_DIR/pick-$batch.out" || python3 tools/cloud_burn.py pick-failed "$batch"
-    : >"$CLOUD_DIR/pick-$batch.done" ) 9>&- &
-  CLOUD_PICK_PID=$! CLOUD_PICKING=$batch
+# How many batches are out.
+cloud_out() { cat "$CLOUD_DIR"/batch/*.json 2>/dev/null | grep -vc '"closed"'; }
+
+# Those of the ids on stdin that a run at home has begun: its launch looked for a lease before there was one.
+cloud_begun() {
+  local id
+  while read -r id; do
+    { [ -s "$RUNS/$id.sid" ] || cat "$RUNS"/*.bag 2>/dev/null | grep -qxF -- "$id"; } && echo "$id"
+  done
 }
 
-# A finished pick: the ids it leased leave the queue and are sent. One the pool started meanwhile, before its
-# lease was there to see, is given back; one the launch passed over for a lease the pick then dropped is queued.
+# Fill the setting beside the pool: pick a batch and send it, till enough are out, one finds too few or one does not
+# start. The pool's shell only starts this and hears of it (cloud_picked). It can stand still for minutes, in a
+# reload's sync above all, and what waited for it then was not sent (2026-12-27: no batch in 90 minutes). A re-exec of
+# the shell leaves this at work. It ends after the batch at hand when the pool takes its `go` file away or is gone.
+# The host's turn (whole_set_turn) is not asked for: a pick reads a few hundred puzzles, and ones over the whole
+# set held it up for nine minutes. The queue it is given is the one past the launches now due (none of what waits for
+# the cloud is): all of it, as the pick skips for nothing what an earlier one ruled out.
+cloud_pick() {
+  local name from=$((at + wide)) f
+  [ "$CLOUD_GATE" != 1 ] || from=$at
+  name="$(date +%m%d-%H%M%S)-$RANDOM"
+  rm -f "$CLOUD_DIR"/pick-*   # what a pick left whose burn was stopped: its leases run out by themselves
+  f="$CLOUD_DIR/pick-$name"
+  printf '%s\n' "${queue[@]:$from}" >"$f.in"
+  : >"$f.go"
+  ( cloud_fill "$name" "$f" "$(burn_model)"
+    : >"$f.done" ) 9>&- &
+  CLOUD_PICK_PID=$! CLOUD_PICKING=$name
+}
+
+cloud_fill() {   # name file-prefix model: each batch's ids are in FILE.sent-BATCH once it is out
+  local batch="$1" f="$2" n=0 back ids=()
+  while [ -e "$f.go" ] && kill -0 $$ 2>/dev/null && cloud_want && [ "$(cloud_out)" -lt "$CLOUD_WANT" ]; do
+    [ "$n" = 0 ] || batch="$1-$n"
+    n=$((n + 1))
+    CT_BURN_RUNS="$RUNS" python3 tools/cloud_burn.py pick "$batch" <"$f.in" >"$f.out" ||
+      { python3 tools/cloud_burn.py pick-failed "$batch"; return; }
+    back=$(cloud_begun <"$f.out")
+    # shellcheck disable=SC2086
+    [ -z "$back" ] || python3 tools/cloud_burn.py free "$batch" $back
+    mapfile -t ids < <(grep -vxFf <(printf '%s\n' "$back" | grep .) "$f.out")
+    [ ${#ids[@]} -gt 0 ] || return
+    [ -e "$f.go" ] && kill -0 $$ 2>/dev/null || { python3 tools/cloud_burn.py free "$batch" "${ids[@]}"; return; }
+    CT_CLOUD_MODEL="$3" CT_CLOUD_EFFORT="$ANNOTATE_EFFORT" python3 tools/cloud_burn.py send "$batch" "${ids[@]}" || return
+    printf '%s\n' "${ids[@]}" >"$f.new" && mv "$f.new" "$f.sent-$batch"
+  done
+}
+
+# What cloud_pick has sent leaves the queue, at every turn; one the pool started before its lease was there to see is
+# given back. Once it has ended, one the launch passed over for a lease that was then dropped is queued.
 cloud_picked() {
-  local batch="$CLOUD_PICKING" id ids=() rest=() send=() back=()
+  local name="$CLOUD_PICKING" id sent rest=() ended=0
   local -A mine=()
-  [ -n "$batch" ] || return 0
-  if [ ! -e "$CLOUD_DIR/pick-$batch.done" ]; then
-    ! kill -0 "$CLOUD_PICK_PID" 2>/dev/null || return 0
-    [ -e "$CLOUD_DIR/pick-$batch.done" ] || { CLOUD_PICKING=""; return 0; }   # killed: its leases run out
+  [ -n "$name" ] || return 0
+  if [ -e "$CLOUD_DIR/pick-$name.done" ] || ! kill -0 "$CLOUD_PICK_PID" 2>/dev/null; then ended=1; fi   # killed: a batch not sent runs out
+  for sent in "$CLOUD_DIR/pick-$name".sent-*; do
+    [ -e "$sent" ] || continue
+    while read -r id; do
+      mine[$id]=1
+      ! cloud_running "$id" || python3 tools/cloud_burn.py free "${sent##*.sent-}" "$id"
+    done <"$sent"
+    rm -f "$sent"
+    CLOUD_PICK_US=0  # there was work to send: a setting not yet filled gets its next batch at once
+  done
+  if [ ${#mine[@]} -gt 0 ]; then
+    for id in "${queue[@]:$at}"; do [ -n "${mine[$id]:-}" ] || rest+=("$id"); done
+    queue=("${queue[@]:0:$at}" ${rest[@]+"${rest[@]}"})
+    for id in "${!mine[@]}"; do unset "CLOUD_SKIPPED[$id]"; done
   fi
+  [ "$ended" = 1 ] || return 0
   CLOUD_PICKING=""
-  mapfile -t ids <"$CLOUD_DIR/pick-$batch.out"
-  rm -f "$CLOUD_DIR/pick-$batch".{in,out,done}
-  for id in ${ids[@]+"${ids[@]}"}; do mine[$id]=no; done
-  for id in "${queue[@]:$at}"; do
-    if [ -n "${mine[$id]:-}" ]; then mine[$id]=yes; else rest+=("$id"); fi
-  done
-  for id in "${!CLOUD_SKIPPED[@]}"; do
-    if [ -n "${mine[$id]:-}" ]; then mine[$id]=yes
-    elif [ ! -e "$CLOUD_DIR/lease/$id" ]; then rest=("$id" ${rest[@]+"${rest[@]}"}); fi
-  done
+  rm -f "$CLOUD_DIR/pick-$name".*
+  rest=()
+  for id in "${!CLOUD_SKIPPED[@]}"; do [ -e "$CLOUD_DIR/lease/$id" ] || rest+=("$id"); done
   CLOUD_SKIPPED=()
-  for id in ${ids[@]+"${ids[@]}"}; do
-    if [ "${mine[$id]}" = yes ] && ! cloud_running "$id"; then send+=("$id"); else back+=("$id"); fi
-  done
-  queue=("${queue[@]:0:$at}" ${rest[@]+"${rest[@]}"})
-  [ ${#back[@]} -eq 0 ] || python3 tools/cloud_burn.py free "$batch" "${back[@]}"
-  [ ${#send[@]} -gt 0 ] || { CLOUD_ASK_US=0; return 0; }   # it may have found too few for a batch: home's now
-  CLOUD_PICK_US=0  # there was work to send: a setting not yet filled gets its next batch at once
-  ( CT_CLOUD_MODEL="$(burn_model)" CT_CLOUD_EFFORT="$ANNOTATE_EFFORT" \
-      python3 tools/cloud_burn.py send "$batch" "${send[@]}" ) 9>&- &
+  queue=("${queue[@]:0:$at}" ${rest[@]+"${rest[@]}"} "${queue[@]:$at}")
+  [ "$CLOUD_PICK_US" = 0 ] || CLOUD_ASK_US=0   # it may have found too few for a batch: home's now
 }
 
 # One turn of the lane. $1 is 1 when the pool is stopping: what has ended is settled, nothing new starts.
 cloud_tick() {   # stop
-  local now=${EPOCHREALTIME/[.,]/} busy=0 held=0 looks=0 landing=0 dir line out run
+  local now=${EPOCHREALTIME/[.,]/} busy=0 held=0 looks=0 landing=0 dir line run
   local -a home
   [ -d "$CLOUD_DIR" ] && [ "$DRY_RUN" != 1 ] && [ "$WAVE_WHAT" = Annotate ] || return 0
+  if [ -n "$CLOUD_PICKING" ] && { [ "${1:-0}" != 0 ] || ! cloud_open; }; then rm -f "$CLOUD_DIR/pick-$CLOUD_PICKING.go"; fi
   for dir in "$CLOUD_DIR"/in/*/; do
     dir="${dir%/}"
     cloud_landed "${dir##*/}" && continue
@@ -501,8 +533,7 @@ cloud_tick() {   # stop
   # A new batch: under the setting, with none being picked, and only while the quota allows runs.
   cloud_open && [ -z "$CLOUD_PICKING" ] &&
     [ $((now - CLOUD_PICK_US)) -ge $((CLOUD_PICK_SECS * 1000000)) ] || return 0
-  out=$(cat "$CLOUD_DIR"/batch/*.json 2>/dev/null | grep -vc '"closed"')
-  [ "$out" -lt "$CLOUD_WANT" ] || return 0
+  [ "$(cloud_out)" -lt "$CLOUD_WANT" ] || return 0
   CLOUD_PICK_US=$now
   cloud_pick
 }

@@ -51,8 +51,8 @@ it. The queue's own memory, CPU and burn-first gates still decide what starts.
 
 Passes over most of the puzzle set go one at a time on a host (`tools/whole_set.py`):
 the cross-check while it lists the set and reads its sources' indexes, the burn's
-re-plan, its cloud pick and the Gale downloader's plan. A wait for the turn is added
-to the unit's limit. `cross_validate.py all --model` stops between puzzles at the
+re-plan and the Gale downloader's plan. A wait for the turn is added to the unit's
+limit. The burn's cloud pick reads a few hundred puzzles and waits for none of them. `cross_validate.py all --model` stops between puzzles at the
 unit's soft deadline, its grades are committed, and the next tick goes on from there.
 
 A slow or failing unit holds up only itself: a failure is retried after ten

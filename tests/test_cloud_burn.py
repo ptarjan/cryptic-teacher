@@ -316,6 +316,18 @@ class Choice(Case):
         self.assertEqual(got, [[], [], queue[150:155]])
         self.assertEqual(len(looks), len(set(looks)), "one ruled out is not read again")
 
+    def test_a_slow_disk_does_not_cut_a_pick_short_of_a_batch(self):
+        # 2026-12-27: every pick was out of its 240 s with fewer than a batch needs, gave them back and sent nothing.
+        queue, clock = [f"times-{n}" for n in range(30)], [0]
+
+        def slow():
+            clock[0] += cb.LOOK_S / 4
+            return clock[0]
+        with mock.patch.object(cb.time, "monotonic", slow):
+            got = self.pick("batch-a", 20, queue)
+        self.assertGreaterEqual(len(got), cb.LEAST)
+        self.assertLess(len(got), 20)
+
     def test_what_the_launch_refuses_does_not_stand_in_the_way(self):
         # 2026-12-23: the same ten, refused by the launch checks, were leased and given back at every pick.
         queue = [f"times-{n}" for n in range(40)]

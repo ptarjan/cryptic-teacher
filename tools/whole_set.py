@@ -7,7 +7,7 @@
     python3 tools/whole_set.py wait FD NAME [MOST]   # wait for the turn on FD, that file opened by the shell (whole_set_turn)
 
 Some jobs load most of the set, hundreds of MB each: the burn's re-plan, backlog and list of held puzzles
-(prereset_backfill.sh), its cloud pick and what it asks of whose the queue is (cloud_lane.sh), the Gale downloader's
+(prereset_backfill.sh), what it asks of whose the queue is (cloud_lane.sh; its pick reads less and does not wait), the Gale downloader's
 plan (gale_fetch.py), the cross-check (cross_validate.py all) and the search for reprints (carry_reprint_answers.py). Side by side on 2026-12-27 they left 313 MB of 15 GB free, every task stalled a third of the
 time.
 

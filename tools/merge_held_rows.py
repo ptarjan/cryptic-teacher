@@ -156,21 +156,26 @@ def common_version(path, head, work):
     The commit the tree sat on before this sync moved it (ORIG_HEAD, which the sync's
     `reset --keep` leaves) is the version the copy grew from, so when it ties for the
     fewest it is taken before any guess; when it holds every row of the copy none has fewer, and no
-    other is read."""
+    other is read. Nor is one whose text names none of the rows it lacks, which cannot have fewer: the
+    400 versions of 13 shards took a sync 12 minutes to parse, the pool standing still (2026-12-27)."""
     mine = keys(work)
     was = moved_from(path)
     held = parse(was) if was is not None else None
     if held is not None and mine <= keys(held):
         return was
     best, best_n = head, None
+    lacked = mine - keys(held) if held is not None else set()
+    plain = held is not None and all(isinstance(k, str) and json.dumps(k) == f'"{k}"' for k in lacked)
     for text in versions(path, head):
+        if plain and not any(k in text for k in lacked):
+            continue
         v = parse(text)
         if v is None:
             continue
         n = len(mine - keys(v))
         if best_n is None or n <= best_n:
             best, best_n = text, n
-    if held is not None and len(mine - keys(held)) == best_n:
+    if held is not None and (best_n is None or len(lacked) <= best_n):
         return was
     return best
 

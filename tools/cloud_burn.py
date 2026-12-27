@@ -96,8 +96,9 @@ HOURS = 3.0
 #: A batch leased but never sent (the burn was stopped between the two) is given back after this.
 UNSENT_S = 900
 #: Puzzles read for one pick, and the seconds it may take. An id whose answer is remembered is no look, so
-#: a pick goes on past what earlier ones ruled out, however long that stretch is.
-LOOK, LOOK_S = 900, 240
+#: a pick goes on past what earlier ones ruled out, however long that stretch is. One with too few for a batch
+#: by then has LONGEST_S, inside the time its leases hold (UNSENT_S).
+LOOK, LOOK_S, LONGEST_S = 900, 240, 600
 #: Ids of the queue ahead a pick asks the cold hold about at a time.
 COLD_ASK = 300
 #: Fewer puzzles than this are not worth a session, unless the setting asks for so few.
@@ -475,11 +476,12 @@ def pick(batch, size, queue, now=None):
     if any(r.get("why") == "not sent" and now - r["at"] < REST_S for r in log_rows()):
         return []
     whose = Whose(now)
-    until, end = now + UNSENT_S, time.monotonic() + LOOK_S
+    until = now + UNSENT_S
     fits, mine, jobs, looked, cut, bag = set(), set(), [], 0, False, None
     cold, judged = set(), set()
     waiting = set()
     ahead = unpushed()   # not remembered as home's: the cloud's once the push is done
+    begun = time.monotonic()   # git's answer, minutes on a busy disk, is no time of the reading's
 
     def fit(pid):
         """Whether the cloud can do `pid`. No for the rest once this pick has read its share."""
@@ -490,7 +492,9 @@ def pick(batch, size, queue, now=None):
             return True
         if whose.known(pid) not in (None, "", TOO_FEW) or leased(pid, now):
             return False
-        if looked >= LOOK or time.monotonic() > end:
+        # Out of time with too few for a batch, all it read would go for nothing: it reads on, to LONGEST_S.
+        spent, enough = time.monotonic() - begun, sum(len(j["ids"]) for j in jobs) >= min(LEAST, size)
+        if looked >= LOOK or spent > (LOOK_S if enough else LONGEST_S):
             cut = True
             return False
         looked += 1   # one remembered as the cloud's is read again before it is lent
@@ -560,6 +564,8 @@ def pick(batch, size, queue, now=None):
             for p in keep:
                 _drop(p, batch)
             _batch_path(batch).unlink(missing_ok=True)
+            print(f"cloud: pick {batch} sends nothing: {len(keep)} found, {looked} of {len(queue)} queued read in "
+                  f"{time.monotonic() - begun:.0f}s" + (", cut short" if cut else ""), file=sys.stderr)
             return []
         for p in keep:
             _write_lease(p, batch, until)
