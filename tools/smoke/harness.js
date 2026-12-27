@@ -13,6 +13,7 @@ function stripTags(s, rep) {
   return s;
 }
 const pp = require("../puzzle_paths");
+const acorn = require("../vendor/acorn.js");
 
 const watchdog = require("./watchdog");
 const T = module.exports = {};
@@ -101,7 +102,7 @@ T.onPages = (name, check, any) => {
 // tools/make_hint_packets.js boots the same app to walk the same hint ladder.
 // One stub, so a grader can never mark a rung the app does not actually show.
 const { registry, document, storage, docListeners, winListeners, canonicalLink, FakeEl,
-        app, appSrc, beacons } = require("../fake_dom.js").boot({ expose: ["tokensOfClue", "enumBreaks"] });
+        app, appSrc, beacons } = require("../fake_dom.js").boot({ expose: ["tokensOfClue", "enumBreaks", "ladderSteps"] });
 // The app's own helpers, imported rather than retyped: a copy is how this file and the page came to disagree about
 // what an entry's id or a clue's printed line is.
 const { esc: htmlEsc } = require("../../web/app/text.js");
@@ -176,29 +177,32 @@ const reported = (mark) => beacons.slice(mark).map((b) => b.body.parts);
 // used everywhere this test drives the picker.
 const numberOf = (id) => (((global.CRYPTIC_INDEX || {}).puzzles || [])
   .find((p) => p.id === id) || { number: id }).number;
-// The literal text of each `html:` template in app.js, cut at every ${…}
-// placeholder (nested templates inside a placeholder are skipped whole).
-function rungTemplateProse(src) {
-  const out = [];
-  for (const m of src.matchAll(/html:\s*`/g)) {
-    let i = m.index + m[0].length, lit = "";
-    while (i < src.length && src[i] !== "`") {
-      if (src[i] === "$" && src[i + 1] === "{") {
-        out.push(lit);
-        lit = "";
-        let depth = 1;
-        i += 2;
-        while (i < src.length && depth) {
-          if (src[i] === "`") { i++; while (i < src.length && src[i] !== "`") i++; }
-          else if (src[i] === "{") depth++;
-          else if (src[i] === "}") depth--;
-          i++;
-        }
-      } else lit += src[i++];
-    }
-    out.push(lit);
-  }
-  return out;
+// The fixed texts of the hint ladder: what its module (web/app/ladder.js) writes the same on every clue. Read by parsing
+// it, so a text counts wherever in the module it stands: every string and template, a template cut at its placeholders
+// and rid of its tags. Left out are
+//   - a text of one word: "and" cut out of a rung would hide an answer that holds it;
+//   - what a function that makes the walkthrough and no other step writes: no earlier rung shows it.
+const LADDER_FILE = "web/app/ladder.js";
+function ladderTexts(src) {
+  const out = new Set();
+  const add = (text) => text.replace(/<[^>]*>|&[#\w]+;/g, " ").split("\0").map((t) => t.replace(/\s+/g, " ").trim())
+    .filter((t) => /[A-Za-z]\W* \W*[A-Za-z]/.test(t)).forEach((t) => out.add(t));
+  const visit = (node, see) => {
+    if (!node || typeof node !== "object") return;
+    if (Array.isArray(node)) node.forEach((n) => visit(n, see));
+    else if (see(node) !== false) Object.values(node).forEach((n) => visit(n, see));
+  };
+  const walkthroughOnly = (fn) => {
+    const keys = new Set();
+    visit(fn.body, (n) => { if (n.type === "Property" && n.key.name === "key") keys.add(n.value.value); });
+    return keys.size === 1 && keys.has("walkthrough");
+  };
+  visit(acorn.parse(src, { ecmaVersion: "latest", sourceType: "module" }), (n) => {
+    if (n.type === "ImportDeclaration" || (n.type === "FunctionDeclaration" && walkthroughOnly(n))) return false;
+    if (n.type === "TemplateLiteral") add(n.quasis.map((q) => q.value.cooked).join("\0"));
+    if (n.type === "Literal" && typeof n.value === "string") add(n.value);
+  });
+  return [...out];
 }
 
 // The ladder: the order of site_words.json's steps, which the index carries to the app.
@@ -216,4 +220,4 @@ const rowHasNumber = (html, num) => html.includes(`data-number="${num}"`);
 Object.assign(T, { APP_BLOCKS, CTQuotes, EVENTS, LADDER, ROOT, app, appSrc, assert, beacons, canonicalLink, clueText,
   cpToIdx, defTexts, dismissNext, docListeners, document, entryId, fs, groupsOf, htmlEsc, numberOf,
   builtPage, nuxLine, panelHTML, path, piecesTold, pp, printedClue, readBuilt, registry, reported, rowHasNumber,
-  rungTemplateProse, saveFromAnotherTab, settledWords, storage, stripTags, winListeners });
+  ladderTexts, LADDER_FILE, saveFromAnotherTab, settledWords, storage, stripTags, winListeners });

@@ -3,9 +3,9 @@
 "use strict";
 const T = require("./harness");
 const watchdog = require("./watchdog");
-const { BACKLOG, CLIMBABLE, CLUE_TYPES, LADDER, ROOT, allPuzzles, answerShown, appSrc, assert, clueText,
-  confirmArmed, cpToIdx, enough, entryId, fs, htmlEsc, inSlice, isAsking, late, openFromPicker, path, pickerRowFor, printedClue,
-  registry, reopenForSweep, rungTemplateProse, saveFromAnotherTab, settleOpen, shape, shed, storage, stripTags,
+const { BACKLOG, CLIMBABLE, CLUE_TYPES, LADDER, LADDER_FILE, ROOT, allPuzzles, answerShown, app, appSrc, assert, clueText,
+  confirmArmed, cpToIdx, enough, entryId, fs, htmlEsc, inSlice, isAsking, ladderTexts, late, openFromPicker, path, pickerRowFor, printedClue,
+  registry, reopenForSweep, saveFromAnotherTab, settleOpen, shape, shed, storage, stripTags,
   takeRung } = T;
 const { clueWord, walkthroughNames, indicatorMarked } = require("./clue_checks.js");
 // --- the picker says which puzzles you have finished ---
@@ -165,15 +165,22 @@ const { clueWord, walkthroughNames, indicatorMarked } = require("./clue_checks.j
       }
     }
     shape("a cryptic definition whose answer the ladder must not leak", cds.length);
-    // The fixed prose is the family and type blurbs and labels and every
-    // literal stretch of the rungs' html templates in app.js: "picture
-    // something else at first" is not a leak of FIRST, nor "Mechanism:
-    // cryptic definition" of CRYPT (app.js masks a label only where it is the
-    // answer as a word).
+    // The ladder's own texts, found by parsing its module. The count is what it holds today: texts moved to
+    // another module, or written in a form the parse does not take, are missing from it, and every clue whose
+    // answer sits in one of them would then read as a leak.
+    const LADDER_TEXTS = 45;
+    const texts = ladderTexts(fs.readFileSync(path.join(ROOT, LADDER_FILE), "utf8"));
+    assert(texts.length >= LADDER_TEXTS,
+      `${LADDER_FILE} holds ${texts.length} fixed texts of the hint ladder, not the ${LADDER_TEXTS} it did: if they moved, ` +
+      "point ladderTexts (tools/smoke/harness.js) at where they are; if they were taken out, lower LADDER_TEXTS");
+    // The fixed prose is the family and type blurbs and labels and the
+    // ladder's texts: "picture something else at first" is not a leak of
+    // FIRST, nor "Mechanism: cryptic definition" of CRYPT (app.js masks a
+    // label only where it is the answer as a word).
     const LADDER_PROSE = [
       ...CLUE_TYPES.families.flatMap(f => [f.blurb, f.label]),
       ...CLUE_TYPES.types.flatMap(t => [t.blurb, t.label]),
-      ...rungTemplateProse(appSrc).map(t => t.replace(/<[^>]*>|&[#\w]+;/g, " ")),
+      ...texts,
       // The rule chip's label, its lesson link and the general rules behind it
       // (DEVICE_RULES, FAMILY_RULES) are written once for every clue too:
       // "often flags the playful kind" is not a leak of FLAG.
@@ -206,6 +213,38 @@ const { clueWord, walkthroughNames, indicatorMarked } = require("./clue_checks.j
       // CRYPT or PLAY (in "playful") would read as a leak that is not there.
       // The track's chip names are not in #hint-body, so they are not listed.
       .sort((a, b) => b.length - a.length);
+    const spellsOut = (html, secrets) => {
+      // The rung's text, not its markup: tag names are letters too, and
+      // The formula's lead ("definition (4) =") is fixed prose too: after a
+      // clue ending "together" it read as HERD.
+      // "a spade a spade" + "</span>" reads as SPADES. The ladder's fixed
+      // prose is cut out, each piece leaving a break: "built from any" reads
+      // as OMAN, and no clue put it there.
+      let bare = html
+        .replace(/<span class="(?:step-label|formula-lead)">[^<]*<\/span>/g, " ")
+        // A block or chip boundary is a break, not a join: the muted note
+        // "...a hundred" then the chip "The last sheep..." read as HUNDREDTH
+        // though no learner sees them run together. Inline emphasis tags
+        // stay joined so a word split by <mark>/<strong> is still caught.
+        .replace(/<\/?(?:mark|strong|em|b|i|u)\b[^>]*>/g, "\u0001")
+        .replace(/<[^>]*>|&[#\w]+;/g, " ").replace(/\u0001/g, "").replace(/[^A-Za-z]/g, "").toUpperCase();
+      for (const fixed of LADDER_PROSE) bare = bare.split(fixed).join("-");
+      return secrets.some((s) => bare.includes(s));
+    };
+    // "There's no separate wordplay here" says nothing about the answer THERE; a hint's own note that says it does.
+    {
+      const clue = "Not all so placed";
+      const rungs = (note) => app.ladderSteps({ answer: "THERE", type: ["cryptic_definition"],
+        definitions: [{ text: clue, at: 0 }], blocks: [{ clueFragment: "so placed", note }],
+        // Without one, a puzzle tagged straight that happens to be open leaves the note's rung out (straightLadder).
+        indicators: [{ text: "Not all", at: 0 }] }, clue)
+        .filter((s) => s.key !== "walkthrough").map((s) => s.html);
+      const clean = rungs("in that spot"), planted = rungs("over there");
+      assert(clean.some((h) => h.includes("There's no separate wordplay here")) && !clean.some((h) => spellsOut(h, ["THERE"])),
+        "the ladder's own sentence is no leak of THERE: " + clean.join(" | "));
+      assert(planted.filter((h) => spellsOut(h, ["THERE"])).length === 1,
+        "the answer planted in a hint's note is a leak: " + planted.join(" | "));
+    }
     for (const cd of cds.filter(mine)) {
       const ans = (cd.e.annotation.answer || "").replace(/[^A-Za-z]/g, "").toUpperCase();
       const where = `${cd.id} ${entryId(cd.e)} (${ans})`;
@@ -225,22 +264,7 @@ const { clueWord, walkthroughNames, indicatorMarked } = require("./clue_checks.j
         if (!CLIMBABLE(btn)) break;
         if (/walkthrough/i.test(btn.textContent)) break;
         takeRung(btn);
-        // The rung's text, not its markup: tag names are letters too, and
-        // The formula's lead ("definition (4) =") is fixed prose too: after a
-        // clue ending "together" it read as HERD.
-        // "a spade a spade" + "</span>" reads as SPADES. The ladder's fixed
-        // prose is cut out, each piece leaving a break: "built from any" reads
-        // as OMAN, and no clue put it there.
-        let bare = registry["hint-body"].innerHTML
-          .replace(/<span class="(?:step-label|formula-lead)">[^<]*<\/span>/g, " ")
-          // A block or chip boundary is a break, not a join: the muted note
-          // "...a hundred" then the chip "The last sheep..." read as HUNDREDTH
-          // though no learner sees them run together. Inline emphasis tags
-          // stay joined so a word split by <mark>/<strong> is still caught.
-          .replace(/<\/?(?:mark|strong|em|b|i|u)\b[^>]*>/g, "\u0001")
-          .replace(/<[^>]*>|&[#\w]+;/g, " ").replace(/\u0001/g, "").replace(/[^A-Za-z]/g, "").toUpperCase();
-        for (const fixed of LADDER_PROSE) bare = bare.split(fixed).join("-");
-        assert(!secrets.some((s) => bare.includes(s)),
+        assert(!spellsOut(registry["hint-body"].innerHTML, secrets),
           `${where}: a rung before the walkthrough spells the answer out — ` +
           registry["hint-body"].innerHTML);
       }
