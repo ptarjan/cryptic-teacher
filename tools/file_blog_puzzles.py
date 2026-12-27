@@ -556,7 +556,10 @@ def hold_clues(rec, series, date, setter, tool, n):
                        "enumeration": None, "linked": True})
         linked += [{"number": n, "direction": d, "answer": "", "enumeration": None,
                     "clue": f"See {lead}" + (f" {way}" if d != way else "")} for n, d in rest]
-    rec = dict(rec, entries=rec["entries"] + linked)
+    # A post (or georgeho's copy of it) may give a continuation its own "See 3" row: that row is the light.
+    # A second one made a clue list no grid holds (independent-8853, 14 and 26 down).
+    rows = {(e["number"], e["direction"]) for e in rec["entries"]}
+    rec = dict(rec, entries=rec["entries"] + [e for e in linked if (e["number"], e["direction"]) not in rows])
     missing = tg.gaps(tg.triples(rec))
     if missing:
         problems.append("the post gives no clue numbered " + ", ".join(map(str, missing)))
