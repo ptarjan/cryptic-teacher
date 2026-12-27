@@ -23114,7 +23114,7 @@ _SOLUTION_PINS = {# The split of this file into the fa_*.py stages: the same def
                   # once as RAW_FIRST (raw_stale reads such a kept one again); the rest stand.
                   "282105088f7942e0": "432a5818529a9b11",
                    # GALE_INDY_PRIZE joins FILERS (read_solution reaches paper_of): a new paper's items, no old row moves.
-                   "2dd8aee8853ae727": "432a5818529a9b11"}
+                   "2c62fdb8f8a0385b": "432a5818529a9b11"}
 #: {solution key a ledger row holds: the solution_key() whose code reads the same answers}, for a key move
 #: that no pin caught before rows were written under the new key (a pin now would move solution_key()
 #: off the key those rows hold). c69c4949fce (10-26 14:13 MDT, a lint fix: recognisers()'s
@@ -24116,7 +24116,7 @@ _SOLVED_CODE = []
 #: readings kept under the old one stand. grid_ocr_cache (read_lights' recogniser outputs kept on
 #: disk by their input; outputs compared alike on cached crops, 10-26).
 _SOLVED_PINS = {# GALE_INDY_PRIZE in FILERS (_SOLUTION_PINS): no kept reading moves.
-                "831179c4112798c1": "38e723ed4569aa42",
+                "c0e6d660ee67d6ec": "38e723ed4569aa42",
                 # The split of this file into the fa_*.py stages: the same definitions, each hashed with its module's name.
                 "58c8d4d080a035bd": "38e723ed4569aa42",
                 # read_framed's `fitted` (_SOLUTION_PINS): a kept reading is read again only where drifted_stale says so.
