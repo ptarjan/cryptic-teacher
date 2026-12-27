@@ -116,10 +116,53 @@ class Fgl:
         return {"entries": [{"number": int(k[0]), "direction": k[2:], "clue": c} for k, c in clues.items()]}, self.verdict, None
 
 
-def listener(fgl, readers=2, own=()):
+def listener(fgl, readers=2, own=(), preambles=()):
     reading = typed.listener_reading({"number": 7, "preamble": "x", "alternatives": [1], "clues": {}}, LIST, set())
     assert "alternatives" not in reading and "preamble" not in reading
-    return typed.listener_puzzle(fgl, reading, [], readers, own)
+    return typed.listener_puzzle(fgl, reading, [], readers, own, preambles)
+
+
+def lights_of(*ids):
+    return {f"{n}-{'across' if d == 'a' else 'down'}" for n, d in ((i[:-1], i[-1]) for i in ids)}
+
+
+def test_a_preamble_accounts_for_the_lights_it_names_or_counts():
+    grid = lights_of("1a", "1d", "5d", "6a", "10a", "12d", "15a", "15d", "18a", "21a", "32a", "33d", "40a", "7a")
+    for preamble, blank in (
+            ("'1ac 21ac 32ac' (nine words)", lights_of("1a", "21a", "32a")),
+            ("Lights of a kind at 6, 10 across and 12, 15 down are unclued.", lights_of("6a", "10a", "12d", "15d")),
+            ("The chain: 18A-6A-40-1A-1D. The above word-chain begins with a noun.", lights_of("18a", "6a", "40a", "1a", "1d")),
+            ("Fifteen lights are historically associated. Five clues each refer to three of these lights.",
+             {f"{n}-across" for n in range(1, 16)}),
+            ("Of the three unclued lights two belong to a group.", lights_of("1a", "5d", "33d"))):
+        assert typed.accounts_for(preamble, blank, grid | blank), preamble
+    six = lights_of("1a", "5d", "6a", "7a", "10a", "12d")
+    for preamble, blank in (
+            (None, lights_of("1a")),
+            ("", six),
+            ("Lights of a kind at 6, 10 across are unclued.", lights_of("6a", "10a", "12d")),  # one it does not name
+            ("Lights of a kind at 6, 10 across and 12 down are unclued.", lights_of("6a", "10a")),  # one it names is clued
+            ("Answers at 6, 10 across are to be entered backwards.", lights_of("6a", "10a")),  # not said to be unclued
+            ("The chain: 15-6A.", lights_of("15a", "6a")),  # 15 is either of two lights
+            ("Of the twelve unclued lights eleven belong to a group.", six),
+            ("Six lights are clued without definitions.", six),
+            ("Three lights are linked.", lights_of("1a", "5d", "6a")),  # too few for a count that says nothing of clues
+            ("The other six lights are normal.", six),
+            ("Prize for the first five correct solutions opened: Book token, value 12s. 6d. Closing date: First post on "
+             "Thursday, September 1", lights_of("4a", "14a", "3d"))):  # No 1013: a false light of a misread grid
+        assert not typed.accounts_for(preamble, blank, grid | blank), preamble
+
+
+def test_a_light_the_preamble_accounts_for_is_one_the_page_prints_no_clue_for():
+    bare = lambda c: {**c, "3-down": {"text": "", "missing": True}}  # join() mends it "no clue read"
+    said = ["The one unclued light is the theme."] * 2
+    puzzle, _, why = listener(Fgl(bare), preambles=said)
+    assert why is None and [e["clue"] for e in puzzle["entries"] if e["number"] == 3] == [{"missing": True}]
+    for kw in ({"preambles": []}, {"preambles": said[:1]}, {"preambles": [said[0], "Another."]}, {"readers": 1, "preambles": said},
+               {"own": {"3-down"}, "preambles": said}):
+        assert "3-down" in listener(Fgl(bare), **kw)[2], kw
+    # No 1022's 11 across, which both readers left out by mistake: no preamble says it has no clue
+    assert "3-down" in listener(Fgl(bare), preambles=["", ""])[2]
 
 
 def test_a_listener_loses_no_typed_clue_and_leaves_no_light_unread():

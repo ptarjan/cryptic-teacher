@@ -16,7 +16,9 @@ where our own reading of the page is one of the two; else the page is held and t
   - Mephisto: the bars gale_mephisto_read reads off the page, set by the typed counts where it would set them by its own
     lists' (mirror_fit); every light typed, every count its light's.
   - Listener: file_gale_listener.join() of our stored reading with the typed clues in place of its own, on the page's
-    grids; no typed clue may be lost or changed, no light left unread. The preamble is filed as that reader files
+    grids; no typed clue may be lost or changed, no light left unread but one the page prints no clue for: two readers
+    typed none, our reading has no words on it, and another clue cites it, the theme line names it, or the preamble
+    accounts for it (names these lights, or counts as many). The preamble is filed as that reader files
     one: where two readings agree word for word (gale_preamble.vote).
 Number, day, title and setter are ours, never the typed files'. No answer is filed. A clue filed in other words than our
 reading's gets a "Scan reads: " source_clue_wrong row naming its readers, so no reread undoes it.
@@ -359,14 +361,109 @@ def listener_reading(reading, clues, alike):
     return {**{k: v for k, v in reading.items() if k not in ("alternatives", "preamble")}, "clues": laid}
 
 
-def listener_puzzle(fgl, reading, grids, readers, own=()):
-    """(puzzle, verdict, None) of the typed `reading` joined with the page's grids, or (None, verdict, why). A light join()
-    takes as printed with no clue is one only on the word of two readers and where our own reading laid none (`own`: the
-    lights it has words for): No 1022's 11 across, left out by both, would have filed so."""
+# ------------------------------------------------------------ the lights a Listener prints no clue for
+
+#: A light as a preamble names it: "33D", "1ac", "15", "12 down". LIGHT_ITEM is one, LIGHT_RUN two or more listed or
+#: chained ("15—5—46", "1ac 21ac 32ac", "6, 10 across and 12, 15 down").
+LIGHT_ITEM = re.compile(r"(\d{1,2})(?:(across|down|ac|dn|a|d)(?![A-Za-z0-9])|\s+(across|down)\b)?", re.IGNORECASE)
+_ITEM = r"\d{1,2}(?:(?:across|down|ac|dn|a|d)(?![A-Za-z0-9])|\s+(?:across|down)\b)?"
+LIGHT_RUN = re.compile(rf"(?<![\w.,£/]){_ITEM}(?:(?:\s*(?:,\s*and\b|,|&|\band\b|[—–-])\s*|\s+){_ITEM})+(?![\w/])",
+                       re.IGNORECASE)
+#: The sentence of a run of lights says they have no clue: it calls them so, or calls the run a chain (Zander's Missing
+#: Links: the chain's links are the lights to be found).
+NO_CLUE = re.compile(r"\bun-?clued\b|\bno clues?\b|\bnot clued\b|\bwithout clues\b|\bchain\b", re.IGNORECASE)
+_UNITS = "one two three four five six seven eight nine".split()
+NUMBER_WORDS = {w: n for n, w in enumerate(
+    _UNITS + "ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(), 1)}
+NUMBER_WORDS.update({f"{ten}{sep}{unit}".rstrip("- "): t + u for t, ten in ((20, "twenty"), (30, "thirty"), (40, "forty"), (50, "fifty"))
+                     for u, unit in enumerate(["", *_UNITS]) for sep in ("-", " ")})
+_COUNT = rf"(\d{{1,2}}|{'|'.join(sorted(NUMBER_WORDS, key=len, reverse=True))})"
+_LIGHTS = r"(?:lights?|words?|entry|entries|answers?)"
+#: A count of lights said to have no clue ("the twelve unclued lights", "Six lights are unclued").
+UNCLUED_COUNT = re.compile(rf"\b{_COUNT}\s+(?:(?:other|remaining)\s+)?un-?clued\s+{_LIGHTS}\b|"
+                           rf"\b{_COUNT}\s+{_LIGHTS}\s+(?:are\s+|have\s+been\s+left\s+|have\s+)?(?:un-?clued\b|not\s+clued\b|no\s+clues?\b)",
+                           re.IGNORECASE)
+#: A count of lights alone ("Fifteen lights are historically associated"): read only in a sentence that speaks of no
+#: clue, only where the preamble states no unclued count, and of LONE_COUNT lights or more.
+LIGHTS_COUNT = re.compile(rf"\b(?<!other )(?<!remaining ){_COUNT}\s+lights\b", re.IGNORECASE)
+LONE_COUNT = 5
+
+
+def sentence_of(text, start, end):
+    """The sentence of `text` that holds text[start:end]."""
+    before = [m.end() for m in re.finditer(r"[.!?]\s", text[:start])]
+    after = re.search(r"[.!?](?:\s|$)", text[end:])
+    return text[before[-1] if before else 0:end + after.end() if after else len(text)]
+
+
+def named_lights(run, lights):
+    """The lights ([id]) a LIGHT_RUN names of the grid's `lights`, or None where one is no light or could be either of
+    two. "across" or "down" written out after a list is every number's of the list before it; a letter set on a number
+    ("33D") is its own; a bare number is the grid's one light of that number."""
+    items, waiting = [], []
+    for m in LIGHT_ITEM.finditer(run):
+        number, set_on, word = int(m.group(1)), m.group(2), m.group(3)
+        way = (set_on or word or "").lower()[:1]
+        way = {"a": "across", "d": "down"}.get(way)
+        if word:
+            for i in waiting:
+                items[i][1] = way
+            waiting = []
+        elif set_on:
+            waiting = []
+        else:
+            waiting.append(len(items))
+        items.append([number, way])
+    out = []
+    for number, way in items:
+        got = [k for k in (f"{number}-across", f"{number}-down") if k in lights and (not way or k.endswith(way))]
+        if len(got) != 1:
+            return None
+        out.append(got[0])
+    return out
+
+
+def accounts_for(preamble, blank, lights):
+    """Whether `preamble` itself says the lights `blank` (of the grid's `lights`) have no clue: it names them, those and
+    no others, in a sentence that calls them unclued or a chain, or is nothing but their names; or it counts as many
+    unclued lights as are blank."""
+    import quotes
+    text = quotes.straight(" ".join(str(preamble or "").split()))
+    for m in LIGHT_RUN.finditer(text):
+        named = named_lights(m.group(), lights)
+        if not named or len(named) != len(set(named)) or set(named) != set(blank):
+            continue
+        rest = re.sub(r"\([^()]*\)", " ", text[:m.start()] + " " + text[m.end():])
+        if NO_CLUE.search(sentence_of(text, m.start(), m.end())) or not re.search(r"[A-Za-z]", rest):
+            return True
+
+    def number(word):
+        return int(word) if word.isdigit() else NUMBER_WORDS[word.lower()]
+    counts = {number(next(g for g in m.groups() if g)) for m in UNCLUED_COUNT.finditer(text)}
+    if counts:
+        return counts == {len(blank)}
+    counts = {number(m.group(1)) for m in LIGHTS_COUNT.finditer(text)
+              if not re.search(r"clue", sentence_of(text, m.start(), m.end()), re.IGNORECASE)}
+    return counts == {len(blank)} and len(blank) >= LONE_COUNT
+
+
+def listener_puzzle(fgl, reading, grids, readers, own=(), preambles=()):
+    """(puzzle, verdict, None) of the typed `reading` joined with the page's grids, or (None, verdict, why). A light is
+    one printed with no clue only on the word of two readers, where our own reading laid none (`own`: the lights it has
+    words for), and where join() takes it so (another clue cites it, the theme line names it) or the preamble itself
+    accounts for it, in each of the `preambles` two readers or more typed (accounts_for): No 1022's 11 across, left out
+    by both, would have filed so."""
     typed = {k: c["text"] for k, c in reading["clues"].items() if (c.get("text") or "").strip()}
     puzzle, verdict, _ = fgl.join(reading, grids, [], None, read_probs=lambda *a: {}, read_strips=lambda *a: {})
     if puzzle is None or verdict.get("lacks"):
         return None, verdict, f"gate: {verdict.get('lacks')}"
+    lights = {held_copies.light_of(e) for e in puzzle["entries"]}
+    bare = {held_copies.light_of(e) for e in puzzle["entries"] if not (e["clue"].get("text") or "").strip()}
+    bare -= set(typed) | set(own)
+    if bare and readers >= 2 and len(preambles) >= 2 and all(accounts_for(p, bare, lights) for p in preambles):
+        for e in puzzle["entries"]:
+            if held_copies.light_of(e) in bare:
+                e["clue"] = {"missing": True}
     unclued = {held_copies.light_of(e) for e in puzzle["entries"] if e["clue"] == {"missing": True}}
     blank = sorted((held_copies.light_of(e) for e in puzzle["entries"] if not (e["clue"].get("text") or "").strip()), key=fgl.order)
     if blank := [k for k in blank if k not in unclued or readers < 2 or k in own]:
@@ -524,15 +621,16 @@ def main(argv=None):
         ledger, where = cache["listener"]
         mine = [(sha, where[e["file"]]) for sha, e in ledger.items() if e.get("number") == number and e["file"] in where]
         grids = [fgl.uncut(fgl.page_grids(p, sha), p) for sha, p in mine]  # as cached, else found now (~35 s a page)
+        notes = {n: note_of(d / f"{pid}.note.txt") for n, d in pages[pid].items()}
+        said = {n: v["preamble"] for n, v in notes.items() if v.get("preamble")}
         puzzle, verdict, why = listener_puzzle(fgl, listener_reading(reading, clues, alike),
                                                [g for gs in grids for g in gs if g["fit"]], readers,
-                                               {k for k, (text, _) in own.items() if text.strip()})
+                                               {k for k, (text, _) in own.items() if text.strip()}, list(said.values()))
         row.update({k: verdict[k] for k in ("flipped", "mended", "cites", "lenient") if verdict.get(k)})
         if why:
             row["result"] = why
             return
-        notes = {n: note_of(d / f"{pid}.note.txt") for n, d in pages[pid].items()}
-        preamble, remark = preamble_of(reading.get("preamble"), {n: v["preamble"] for n, v in notes.items() if v.get("preamble")})
+        preamble, remark = preamble_of(reading.get("preamble"), said)
         if preamble:
             puzzle["preamble"] = preamble
         if remark:
