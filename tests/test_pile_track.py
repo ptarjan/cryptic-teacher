@@ -168,6 +168,8 @@ for paper, pile in (("azed", "copy"), ("book", "book"), ("nation", "form")):
 pt.record(state, {}, {"at": T, "paper": "times", "action": "queue", "until": T + 9000 * MIN, "feed": True})
 for pile in state["piles"].values():
     pile["work"] = pile["done"] = T - 9000 * MIN
+# The silent feed was told of already, so only the unchecked waits are heard.
+state["feed_told"] = pt.last_word(state)
 assert not heard(state, T + 179 * MIN)
 got = dict(heard(state, T + 180 * MIN))
 assert set(got) == {pt.SITE, pt.SCANS}, got

@@ -281,6 +281,19 @@ def reread_waiting_self_test():
         got = pp.reread_waiting([{"id": b}], (), held, lambda pid, s=solutions: dict(printed, id=pid, solutions=s)) == {b}
         if wrong(got != want):
             print(f"FAIL reread_waiting: {name} {'waits' if got else 'does not wait'}", file=sys.stderr)
+    # nor where the puzzle's own hints prove the printed answers: by wordplay, by two definitions, or by the letters crossed
+    def grid(*notes):
+        lights = [("across", y, w) for y, w in ((0, "TREACLE"), (2, "ELASTIC"))] + [("down", 0, "TEE")]
+        return {"id": b, "solutions": {"origin": "published"}, "entries": [
+            {"number": n, "direction": d, "length": len(w), "solution": w, "position": {"x": 0, "y": y},
+             **({"annotation": note} if note else {})} for n, ((d, y, w), note) in enumerate(zip(lights, notes, strict=True), 1)]}
+    parsed, twice, once = {"wordplay": {"op": "x"}}, {"definitions": [{}, {}]}, {"definitions": [{}]}
+    for name, notes, want in (("every answer proved, one by its crossings", (parsed, twice, None), False),
+                              ("a light one crossing checks", (parsed, None, parsed), True),
+                              ("a hint of one definition proves nothing", (parsed, once, parsed), True),
+                              ("no hint", (None, None, None), True)):
+        if wrong((pp.reread_waiting([{"id": b}], (), held, lambda pid, p=grid(*notes): p) == {b}) != want):
+            print(f"FAIL reread_waiting: {name}", file=sys.stderr)
     if wrong(pp.reread_waiting([{"id": b}], (), held, lambda pid: None) != {b}):
         print("FAIL reread_waiting let go a puzzle whose file it could not read", file=sys.stderr)
     if wrong(pp.newest_read(held) != new["readAt"] or pp.newest_read({}) != "never"):

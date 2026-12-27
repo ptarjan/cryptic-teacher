@@ -36,6 +36,8 @@ unclued = (light(1, "across", "Unclued", "CHARTER"), light(5, "across", "Unclued
 check("unclued stubs are no clue", clue_cutoff.repeated_lights(puzzle("blog", *unclued)), [])
 check("a repeat in an OCR'd puzzle is held", clue_cutoff.repeated_lights(puzzle("newspaper", *two)),
       [["25-across", "26-across"]])
+check("Greek words in a scanned clue are no garble (listener-10)", clue_cutoff.clue_why("νόσος — πῆμα θάλλον, Philoctetes.", None, True), None)
+check("a Greek letter inside a word is", bool(clue_cutoff.clue_why("the wοrdz thrqx of it", None, True)), True)
 
 print("FAIL" if fails else "ok")
 sys.exit(1 if fails else 0)

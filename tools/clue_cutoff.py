@@ -109,6 +109,10 @@ def _letters(enum):
     return sum(int(n) for n in re.findall(r"\d+", enum or ""))
 
 
+#: A word wholly in Greek letters, accented ones included; one Greek letter among Latin ones is a misreading.
+GREEK = re.compile(r"[\u0370-\u03ff\u1f00-\u1fff]+")
+
+
 def clue_why(text, enum, ocr=False):
     """Why this clue looks cut short or garbled, or None. Never for an empty,
     short or "See N" clue: those are legitimate."""
@@ -124,7 +128,8 @@ def clue_why(text, enum, ocr=False):
         return f"ends mid-word ({text[-12:]!r})"
     if ocr:
         lex = lexicon()
-        tokens = [t for t in tokens if "'" not in t and "’" not in t]
+        # A word printed in Greek (listener-10's Homer) is in no English lexicon and is no misreading.
+        tokens = [t for t in tokens if "'" not in t and "’" not in t and not GREEK.fullmatch(t)]
         scraps = [t for t in tokens if len(t) <= 2 and t.lower() not in SHORT_OK and not t.isupper()]
         unknown = [t for t in tokens if len(t) >= 3 and t.islower()
                    and t.lower() not in lex and t.lower().rstrip("s") not in lex and "-" not in t]

@@ -1378,10 +1378,28 @@ def held_puzzle(pid):
 def reread_can_change(puzzle):
     """Whether a solution reread may change an answer of `puzzle`: it holds one the paper's printed solution gave. A
     model's own solve, a write-up's answer and one a person read off the print (solutions.hand) stand whatever the
-    reread says, so a puzzle of only those waits for nothing."""
+    reread says, and so does an answer the puzzle's accepted hints prove (hint_proved), so a puzzle of only those
+    waits for nothing."""
     import provenance
     return bool(set(provenance.printed_answers(puzzle)) - set(provenance.hand_lights(puzzle))
-                - set(provenance.writeup_answers(puzzle)))
+                - set(provenance.writeup_answers(puzzle)) - hint_proved(puzzle))
+
+
+def hint_proved(puzzle):
+    """The lights whose answer the puzzle's own accepted hints prove: the clue gives it twice over, by its wordplay (the
+    checker accepts no other answer) or by two definitions, or at least every other letter of it is a letter of such an
+    answer. Another puzzle's solution grid, or a word misread off the right one, passes neither."""
+    from groups import cells, entry_id
+
+    def twice(note):
+        return bool(note.get("wordplay")) or len(note.get("definitions") or ()) > 1
+    entries = puzzle.get("entries") or []
+    proved = {i for e in entries if twice(e.get("annotation") or {}) for i in e.get("group") or [entry_id(e)]}
+    letters = {(cell, e["direction"]) for e in entries if entry_id(e) in proved for cell in cells(e)}
+    across = {"across": "down", "down": "across"}
+    checked = {entry_id(e) for e in entries if entry_id(e) not in proved
+               and sum((cell, across[e["direction"]]) in letters for cell in cells(e)) >= max(2, e["length"] // 2)}
+    return proved | checked
 
 
 def reread_waiting(rows, asked=(), sources=None, read=held_puzzle):
