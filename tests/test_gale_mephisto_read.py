@@ -108,17 +108,17 @@ check("outside any run it stands at NUMBER_FIX", True,
 fixed = {**stale, "numberFix": gm.NUMBER_FIX, "runFix": gm.RUN_FIX}
 check("a bridged gap's refusal before BRIDGE_FIX is due", False, gm.read_done({**fixed, "date": "1963-05-05"}))
 check("a bridged gap's refusal at BRIDGE_FIX stands", True, gm.read_done({**fixed, "date": "1963-05-05", "bridgeFix": gm.BRIDGE_FIX}))
-check("an unbridged gap (1976-02..1978-01, outside 1977-02-13..06-19) is not re-due", True, gm.read_done({**fixed, "date": "1977-07-03"}))
+check("an unbridged gap (1976-02..1977-01-09, before the 1977 headings) is not re-due", True, gm.read_done({**fixed, "date": "1976-07-04"}))
 check("an anchored week's refusal before ANCHOR_FIX is due", False, gm.read_done({**fixed, "date": "1966-03-06"}))
 check("an anchored week's refusal at ANCHOR_FIX stands", True,
       gm.read_done({**fixed, "date": "1966-03-06", "anchorFix": gm.ANCHOR_FIX}))
 check("an anchored week takes the weekly count", -111, gm.run_offset(D(1966, 3, 6)))
 check("the week after a missing Sunday (1979-12-23) is not anchored", None, gm.run_offset(D(1979, 12, 30)))
-check("a gap between different offsets is not bridged", None, gm.run_offset(D(1977, 7, 3)))
+check("a gap between different offsets is not bridged", None, gm.run_offset(D(1977, 12, 18)))
 check("the gap 1961-02-26..1965-07-04 (both ends -110) is bridged", -110, gm.run_offset(D(1963, 5, 5)))
-check("1977-02-13..06-19 (the -126 stretch) is anchored", -126, gm.run_offset(D(1977, 5, 1)))
-check("a -126 week with a number above its offset is refused", None, gm.run_number(D(1977, 5, 1), f"Mephisto Crossword No {gm.week(D(1977, 5, 1)) - 125}"))
-check("a -126 week with no number takes the count", gm.week(D(1977, 5, 1)) - 126, gm.run_number(D(1977, 5, 1), "nothing"))
+check("1977-02-13..06-19 (the -125 stretch) is anchored", -125, gm.run_offset(D(1977, 5, 1)))
+check("a -125 week with a number above its offset is refused", None, gm.run_number(D(1977, 5, 1), f"Mephisto Crossword No {gm.week(D(1977, 5, 1)) - 124}"))
+check("a -125 week with no number takes the count", gm.week(D(1977, 5, 1)) - 125, gm.run_number(D(1977, 5, 1), "nothing"))
 check("the weeks before the first anchor are not", None, gm.run_offset(D(1960, 12, 18)))
 check("a bridged page takes the weekly count", gm.week(D(1963, 5, 5)) - 110, gm.run_number(D(1963, 5, 5), ""))
 check("a bridged page whose printed number disagrees is refused", None,
@@ -138,7 +138,7 @@ check("only misreads far off, none at the offset: refused", None,
 check("NUMBER_FIX 3 re-dues a number refusal inside a run", False,
       gm.read_done({**stale, "numberFix": 2, "runFix": gm.RUN_FIX}))
 check("NUMBER_FIX 3 leaves a gap page (no run) as it was", True,
-      gm.read_done({**stale, "date": "1977-07-09", "numberFix": 2, "runFix": gm.RUN_FIX}))
+      gm.read_done({**stale, "date": "1976-07-04", "numberFix": 2, "runFix": gm.RUN_FIX}))
 check("a one-page run needs its own number printed", None, gm.run_number(D(1978, 2, 26), "nothing"))
 check("number_of takes the run's number before 1995", (w - 121, "offset run"),
       gm.number_of((None, D(1975, 3, 9)), "Mephisto Crossword No %d" % (w - 121), None))
@@ -436,19 +436,19 @@ check("a bracket page read at BRACKET_FIX is not due again", True,
       gm.read_done({"file": sorted(gm.bracket_names())[0], "refused": gm.UNNUMBERED, "version": gm.VERSION, "numberFix": gm.NUMBER_FIX,
                     "bracketFix": gm.BRACKET_FIX, "date": "1976-02-22"}))
 
-_fa = [(D(1977, 6, 19), -126), (D(1978, 1, 1), -128)]
+_fa = [(D(1977, 6, 19), -125), (D(1978, 1, 1), -127)]
 _fl = frozenset(D(1977, 6, 19) + datetime.timedelta(weeks=k) for k in range(0, 28)) - {D(1977, 12, 18), D(1977, 12, 25)}
-check("falls equal to the Sundays missing between two anchors number the weeks before the first missing one", gm.week(D(1977, 7, 3)) - 126,
+check("falls equal to the Sundays missing between two anchors number the weeks before the first missing one", gm.week(D(1977, 7, 3)) - 125,
       gm.fall_number(D(1977, 7, 3), _fa, _fl))
 _fl3 = _fl - {D(1977, 8, 14)}
 check("a gap with more Sundays missing than falls numbers nothing between its first and last missing Sunday", None,
       gm.fall_number(D(1977, 9, 4), _fa, _fl3))
 check("a gap with more Sundays missing than falls numbers the weeks before its first missing Sunday at the first anchor's offset",
-      gm.week(D(1977, 7, 3)) - 126, gm.fall_number(D(1977, 7, 3), _fa, _fl3))
-_fa2 = [(D(1977, 6, 19), -126), (D(1978, 3, 5), -128)]
+      gm.week(D(1977, 7, 3)) - 125, gm.fall_number(D(1977, 7, 3), _fa, _fl3))
+_fa2 = [(D(1977, 6, 19), -125), (D(1978, 3, 5), -127)]
 _fl2 = frozenset(D(1977, 6, 19) + datetime.timedelta(weeks=k) for k in range(0, 40)) - {D(1977, 8, 14), D(1977, 12, 18), D(1977, 12, 25)}
 check("a gap with more Sundays missing than falls numbers the weeks after its last missing Sunday at the second anchor's offset",
-      gm.week(D(1978, 1, 8)) - 128, gm.fall_number(D(1978, 1, 8), _fa2, _fl2))
+      gm.week(D(1978, 1, 8)) - 127, gm.fall_number(D(1978, 1, 8), _fa2, _fl2))
 check("a gap with fewer Sundays missing than falls numbers nothing", None,
       gm.fall_number(D(1978, 1, 8), [(D(1977, 6, 19), -126), (D(1978, 3, 5), -130)], _fl2))
 check("a Sunday the list lacks is not numbered", None, gm.fall_number(D(1977, 12, 18), _fa, _fl))
@@ -724,5 +724,14 @@ _row = {"file": "GALE_FP1802762274.pdf", "version": gm.VERSION, "blank": ["27-ac
 check("a listed page is due", True, gm.column_foot_due(_row))
 check("stamped, whole and unlisted ones are not", [False] * 3,
       [gm.column_foot_due({**_row, **x}) for x in ({"columnFoot": 1}, {"whole": True}, {"file": "other.pdf"})])
+
+# HEADING_FIX: the Across heading's own number beats the offset; a solution's "Across" and the ordinary crossword's do not count.
+_hd = D(1978, 10, 15)
+_hb = (-182, -125)
+check("the Across heading's number is read", [1007], gm.heading_numbers(_hd, "ACROSS No. 1007 difficulty South", _hb))
+check("the ordinary crossword's heading is no Mephisto's", [], gm.heading_numbers(_hd, "ACROSS No. 2794 4 Not on time", _hb))
+check("a solution's Across after its number is not the heading", [], gm.heading_numbers(_hd, "Solution to Mephisto. No. 1006 Across: 1, PSYCHE", _hb))
+check("the page's heading numbers it, not the offset", (1007, "page heading"), gm.number_of((None, _hd), "ACROSS No. 1007 Mephisto No. 1006 Across:"))
+check("1978 runs are those the headings print", -129, gm.run_offset(_hd))
 
 sys.exit(1 if fails else 0)

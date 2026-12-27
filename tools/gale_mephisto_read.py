@@ -238,6 +238,23 @@ def offset_bounds(day, titled=None):
 #: one a run contradicts is the title over last week's answers (RUN_FIRST_FIX). Weeks with no anchor are left refused,
 #: not guessed: 1976-02-01..1978-01-08 (which of eight missing Sundays is only a gap in the list is unknown), 1978-02-26
 #: ..1980-03-23 (-128 to -180 over the strike) and 1979-12-23..1980-03-22 (-180 or -181) cannot be proved from any page.
+#: HEADING_FIX 1: the 1977-79 rows were one low (measured from the solutions' headings): 57 pages' own Across headings
+#: (heading_numbers) give -125 (1977), -127 (early 1978), -129 (rest of 1978) and -179 (late 1979). The rows are those
+#: now, and a page's own heading beats its run (number_of). tools/data/mephisto_heading_fix.json names the pages whose
+#: number that changes, read again once.
+HEADING_FIX = 1
+HEADING_FIX_FILE = ROOT / "tools" / "data" / "mephisto_heading_fix.json"
+_HEADING_FIX_NAMES = None
+
+
+def heading_fix_names():
+    """The bare GALE_*.pdf names whose number HEADING_FIX changes (a committed list nothing writes)."""
+    global _HEADING_FIX_NAMES
+    if _HEADING_FIX_NAMES is None:
+        _HEADING_FIX_NAMES = gi.committed_names(HEADING_FIX_FILE)
+    return _HEADING_FIX_NAMES
+
+
 #: Bumped when only the offset runs change: pages refused for want of a number inside a run are read again.
 RUN_FIX = 1
 #: (first date, last date, offset) of the stretches of Sundays 1965-94 whose Mephisto number less the week count is
@@ -249,7 +266,7 @@ RUN_FIX = 1
 OFFSET_RUNS = (
     ("1965-07-04", "1965-09-26", -110), ("1966-10-09", "1966-12-18", -111), ("1967-01-29", "1969-03-30", -112),
     ("1969-06-08", "1970-12-13", -115), ("1971-01-10", "1971-11-14", -116), ("1972-01-09", "1973-11-25", -117),
-    ("1974-02-17", "1974-02-17", -120), ("1974-03-31", "1976-01-25", -121), ("1978-02-26", "1978-02-26", -128),
+    ("1974-02-17", "1974-02-17", -120), ("1974-03-31", "1976-01-25", -121), ("1978-02-26", "1978-02-26", -127),
     ("1980-03-23", "1980-03-23", -180), ("1981-05-17", "1981-06-28", -181), ("1981-08-16", "1982-10-17", -182),
     ("1983-02-06", "1983-10-02", -183), ("1983-12-18", "1983-12-18", -185), ("1984-01-15", "1988-12-18", -187),
     ("1989-01-01", "1994-12-11", -188),
@@ -294,9 +311,9 @@ ANCHOR_BRIDGES = (
     ("1965-09-27", "1965-12-19", -110), ("1966-01-02", "1966-10-08", -111), ("1967-01-01", "1967-01-28", -112),
     ("1969-04-06", "1969-04-19", -112), ("1969-05-25", "1969-06-01", -115), ("1970-12-14", "1970-12-26", -115),
     ("1971-01-03", "1971-01-09", -116), ("1971-11-15", "1971-12-25", -116), ("1971-12-27", "1972-01-08", -117),
-    ("1973-11-26", "1974-01-12", -117), ("1978-01-01", "1978-03-25", -128), ("1978-04-09", "1978-11-26", -130),
-    ("1979-11-18", "1979-12-22", -180), ("1980-03-30", "1981-04-19", -180), ("1981-05-03", "1981-05-16", -181),
-    ("1977-02-13", "1977-06-19", -126),
+    ("1973-11-26", "1974-01-12", -117), ("1978-01-01", "1978-03-25", -127), ("1978-04-09", "1978-11-26", -129),
+    ("1979-11-18", "1979-12-22", -179), ("1980-03-30", "1981-04-19", -180), ("1981-05-03", "1981-05-16", -181),
+    ("1977-01-09", "1977-12-11", -125),
 )
 
 
@@ -516,6 +533,21 @@ PRINTED_SOLUTION = re.compile(rf"\b(so\w{{3,8}})\s+to\s+{_MEPH}\W{{0,3}}(\d{{3,4
 PRINTED_PLAIN = re.compile(rf"\b{_MEPH}\W{{0,3}}(\d{{3,4}})\b", re.IGNORECASE)
 
 
+#: The clue list's own heading: the MEPHISTO banner is printed white on black, which the OCR does not read, and the
+#: number stands on the Across heading's line under it ("ACROSS   No. 1007"). A solution's column heads the other way
+#: round ("Solution to Mephisto No. 1006 Across:"), so the number after "Across" is this page's own puzzle's.
+PRINTED_ACROSS = re.compile(r"\bacross\W{0,4}n[o0]\W{1,3}(\d{3,4})\b", re.IGNORECASE)
+
+
+def heading_numbers(day, text, bounds=None):
+    """The numbers a clue list of `day`'s page heads itself with (PRINTED_ACROSS) that can be a Mephisto's: their
+    offset inside the titled neighbours' (offset_bounds) or RUN_RANGE short of them. The ordinary crossword's own
+    "ACROSS No. 2794" beside it is far outside both."""
+    lo, hi = bounds or offset_bounds(day) or RUN_RANGE
+    text = re.sub(r"\s+", " ", text or "")
+    return sorted({n for n in (int(m.group(1)) for m in PRINTED_ACROSS.finditer(text)) if lo <= n - week(day) <= hi})
+
+
 def printed_numbers(text):
     """[Mephisto numbers the page's text gives for its own puzzle]: the title's, the plain "Mephisto N", one more than
     last week's "Solution to Mephisto N" and the same as the entry form's "Solutions to Mephisto N"."""
@@ -608,7 +640,7 @@ def near_offsets(day, rows, own=None):
         d = datetime.date.fromisoformat(r["date"])
         if d == day or abs((d - day).days) > NEAR_DAYS:
             continue
-        if r.get("number") and r.get("numberFrom") in ("docs title", "docs neighbours", "page printed", "citation"):
+        if r.get("number") and r.get("numberFrom") in ("docs title", "docs neighbours", "page heading", "page printed", "citation"):
             out.add(r["number"] - week(d))
         elif r.get("seen") is not None:
             out.add(r["seen"])
@@ -626,6 +658,13 @@ def number_of(cited, text, doc=None, near=()):
         if n:
             return n, "docs title" if n == doc[1] else "docs neighbours"
     if day < COUNT_FROM:
+        # The clue list's own heading beats any offset. One far off the run its date is in is a misread digit
+        # ("952" for 962): left to the readings below, which refuse or number the page by its run.
+        head = heading_numbers(day, text)
+        run = run_offset(day)
+        if len(head) == 1 and (abs(head[0] - week(day) - run) <= RUN_AMBIGUOUS if run is not None
+                               else head[0] - week(day) in near):
+            return head[0], "page heading"
         # No titled neighbours agree: the page's own printed number, inside the neighbours' offsets and sure.
         got = printed_offset(day, text, None, near)
         n = run_number(day, text)
@@ -739,6 +778,8 @@ def read_done(row, done=None):
         return False
     if row and row.get("refused") == STALE_UNNUMBERED:
         return False
+    if row and row.get("headingFix", 0) < HEADING_FIX and row.get("file") in heading_fix_names():
+        return False  # numbered one low (or refused) before HEADING_FIX
     if gale_read.down_row(row):
         return False  # a VLM outage's row, not a verdict
     if gale_read.gate_due(row):
@@ -4530,7 +4571,7 @@ def stamped(verdict, store=STORE):
                 "latticeFix": LATTICE_FIX, "vlmAllFix": VLM_ALL_FIX, "enumFix": ENUM_FIX, "downGap": DOWN_GAP,
                 "vlmMissFix": VLM_MISS_FIX, "stripFix": STRIP_FIX, "hangFix": HANG_FIX, "downLeft": DOWN_LEFT, "leftGap": LEFT_GAP, "priorFix": PRIOR_FIX,
                 "strayFix": STRAY_FIX, "gapFix": GAP_FIX, "aboveFix": ABOVE_FIX, "sideFix": SIDE_FIX, "sideTail": SIDE_TAIL,
-                "tallHead": TALL_HEAD, "leadFix": LEAD_FIX, "columnStop": COLUMN_STOP, "headingGap": HEADING_GAP, "leftTitle": LEFT_TITLE, "aboveWide": ABOVE_WIDE, "wideBelow": WIDE_BELOW, "riseFix": RISE_FIX, "formFix": FORM_FIX, "barWindow": BAR_WINDOW, "barPitch": BAR_PITCH, "wideRefit": WIDE_REFIT, "answersFix": ANSWERS_FIX, "runFirstFix": RUN_FIRST_FIX, "bracketFix": BRACKET_FIX, "fallFix": FALL_FIX, "misreadFix": MISREAD_FIX, "headlessFix": HEADLESS_FIX, "numberedCut": NUMBERED_CUT, "noList": NO_LIST, "swapDir": SWAP_DIR, "noParse": NO_PARSE, "vlmGrid": VLM_GRID, "regroupFix": REGROUP, "listenerFix": LISTENER_FIX, "readTrial": READ_TRIAL, "alignedEdge": ALIGNED_EDGE, "numberless": NUMBERLESS, "lowTrial": LOW_TRIAL, "renumber": RENUMBER, "renumberGap": RENUMBER_GAP, "keepBest": KEEP_BEST, "lostMany": LOST_MANY, "gapClue": GAP_CLUE, "gapEdge": GAP_EDGE, "printedFix": PRINTED_FIX, "windowFix": WINDOW, "windowRead": WINDOW_READ, "splitFix": SPLIT_FIX, "listsRead": LISTS_READ, "columnFoot": COLUMN_FOOT}, store)
+                "tallHead": TALL_HEAD, "leadFix": LEAD_FIX, "columnStop": COLUMN_STOP, "headingGap": HEADING_GAP, "leftTitle": LEFT_TITLE, "aboveWide": ABOVE_WIDE, "wideBelow": WIDE_BELOW, "riseFix": RISE_FIX, "formFix": FORM_FIX, "barWindow": BAR_WINDOW, "barPitch": BAR_PITCH, "wideRefit": WIDE_REFIT, "answersFix": ANSWERS_FIX, "runFirstFix": RUN_FIRST_FIX, "bracketFix": BRACKET_FIX, "fallFix": FALL_FIX, "misreadFix": MISREAD_FIX, "headlessFix": HEADLESS_FIX, "numberedCut": NUMBERED_CUT, "noList": NO_LIST, "swapDir": SWAP_DIR, "noParse": NO_PARSE, "vlmGrid": VLM_GRID, "regroupFix": REGROUP, "listenerFix": LISTENER_FIX, "readTrial": READ_TRIAL, "alignedEdge": ALIGNED_EDGE, "numberless": NUMBERLESS, "lowTrial": LOW_TRIAL, "renumber": RENUMBER, "renumberGap": RENUMBER_GAP, "keepBest": KEEP_BEST, "lostMany": LOST_MANY, "gapClue": GAP_CLUE, "gapEdge": GAP_EDGE, "printedFix": PRINTED_FIX, "windowFix": WINDOW, "windowRead": WINDOW_READ, "splitFix": SPLIT_FIX, "listsRead": LISTS_READ, "columnFoot": COLUMN_FOOT, "headingFix": HEADING_FIX}, store)
 
 
 def read_unit(rel, saved=SAVED, store=STORE):
