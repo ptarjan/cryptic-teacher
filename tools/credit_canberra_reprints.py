@@ -25,6 +25,10 @@ printed between them (guardian_number): a held Canberra file so numbered is file
 puzzle (link_canberra_reprints.link, fold_reprints), and one read later is, the night after. The
 numbers still not held are kept in canberra_london_numbers.GUARDIANS, for the coverage ledger.
 
+What each held puzzle is compared by (original_row) is kept between runs (tools/row_cache.py), so only
+a new or changed file is read. Under a unit's deadline (tools/budget.py) the run stops cleanly, while
+reading puzzles or between two folds, and the next tick goes on from there.
+
 One original may be credited with several dates: the paper re-ran whole stretches (1972 in 1979),
 and each date is proven on its own text. One date is credited once. A date whose Canberra file is
 held is no credit: the file is folded into its original, on the same grid only.
@@ -42,7 +46,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
 import canberra_london_numbers as london
-from unit_more import backlog_left
+import row_cache
 
 #: The Canberra Times on Trove; an article dated before it is misdated.
 FIRST_ARTICLE, LAST_ARTICLE = "1926-01-01", "1995-12-31"
@@ -61,10 +65,6 @@ MIN_CLUE = 12
 #: An article prints a puzzle when it holds this share of its clues, and this many.
 PROOF_SHARE = 0.5
 PROOF_CLUES = 10
-#: Held copies folded a run: each is a full checked write of its original, minutes on a loaded host, and a
-#: nightly stopped at its limit would keep none of them. A run that leaves copies waiting says so
-#: (unit_more), and the next tick takes the next ones, after this run's are committed.
-FOLDS = 5
 
 
 def grams(text):
@@ -99,21 +99,31 @@ def series_dir(path):
     return path.parent.parent.name
 
 
-def originals(texts, paths):
-    """{article id: path} of the held puzzle each of `texts` ({id: text}) holds most of. The puzzles
-    are read one at a time and not kept. A book's copy of a paper's puzzle is no rival to it: the
-    paper's takes the credit."""
+def original_row(path):
+    """What a held puzzle file is compared and counted by, or None when it cannot be parsed."""
+    try:
+        p = json.loads(path.read_text(encoding="utf-8"))
+    except ValueError:
+        return None
+    return {"triples": set().union(*map(sampled, clue_texts(p))), "number": p.get("number"), "date": p.get("date"),
+            "printed": [r["date"] for r in (p.get("source") or {}).get("reprintedIn") or () if r["series"] == "canberra"]}
+
+
+def original_rows(paths):
+    """{path: original_row} of the held puzzles at `paths`; a file read on an earlier run is not read again."""
+    return dict(zip(paths, row_cache.cached_map("credit_canberra_reprints", original_row, paths)))
+
+
+def originals(texts, rows):
+    """{article id: path} of the held puzzle (`rows`, original_rows()) each of `texts` ({id: text}) holds
+    most of. A book's copy of a paper's puzzle is no rival to it: the paper's takes the credit."""
     index = {}
     for aid, text in texts.items():
         for t in sampled(text):
             index.setdefault(t, []).append(aid)
     best = collections.defaultdict(list)
-    for path in paths:
-        try:
-            puzzle = json.loads(path.read_text(encoding="utf-8"))
-        except (OSError, ValueError):
-            continue
-        mine = set().union(*map(sampled, clue_texts(puzzle)))
+    for path, row in rows.items():
+        mine = row["triples"] if row else ()
         if len(mine) < MIN_TRIPLES:
             continue
         for aid, n in collections.Counter(a for t in mine for a in index.get(t, ())).items():
@@ -171,11 +181,11 @@ def canberra_id(date):
     return f"canberra-{int(date[2:].replace('-', ''))}"
 
 
-def credits(arts, paths, printed):
+def credits(arts, rows, printed):
     """[(original's path, article id, date)] to credit for `arts` ([(id, date, text)]) against the
-    held puzzles at `paths`; `printed` holds the Canberra ids credited already."""
+    held puzzles `rows` (original_rows()); `printed` holds the Canberra ids credited already."""
     todo = {aid: (date, text) for aid, date, text in arts if date >= FIRST_ARTICLE and canberra_id(date) not in printed}
-    found = originals({aid: text for aid, (_, text) in todo.items()}, paths)
+    found = originals({aid: text for aid, (_, text) in todo.items()}, rows)
     out, taken = [], set()
     for aid, path in sorted(found.items(), key=lambda kv: (todo[kv[0]][0], kv[0])):
         date, text = todo[aid]
@@ -196,15 +206,14 @@ def write(path, date):
     write_atomic(path, puzzle_text(puzzle_schema.order(reprints.with_print(held, "canberra", number, date))))
 
 
-def guardian_days(prints, files):
+def guardian_days(prints, rows):
     """({Canberra date: Guardian number}, {Guardian number: its own print date}): the prints recorded on the
-    held Guardian puzzles among `files`, with those `prints` (credits()) finds, and every held number."""
+    held Guardian puzzles among `rows` (original_rows()), with those `prints` (credits()) finds, and every held number."""
     known, own = {}, {}
-    for path in files:
-        if series_dir(path) == "cryptic":
-            p = json.loads(path.read_text(encoding="utf-8"))
-            own[p["number"]] = p.get("date")
-            known |= {r["date"]: p["number"] for r in (p.get("source") or {}).get("reprintedIn") or () if r["series"] == "canberra"}
+    for path, row in rows.items():
+        if row and series_dir(path) == "cryptic":
+            own[row["number"]] = row["date"]
+            known |= {date: row["number"] for date in row["printed"]}
     known |= {date: int(path.stem.split("-")[1]) for path, _, date in prints if series_dir(path) == "cryptic"}
     return known, own
 
@@ -266,7 +275,8 @@ def main(argv=None):
     arts = london.articles(last=LAST_ARTICLE, counts=london.KEPT_COUNTS)
     files = reprints.original_files("canberra")
     filed = {p.stem: p for p in puzzle_paths.puzzle_files("canberra")}
-    prints = credits(arts, files, coverage.reprinted_ids("canberra"))
+    rows = original_rows(files)
+    prints = credits(arts, rows, coverage.reprinted_ids("canberra"))
     found = [p for p in prints if canberra_id(p[2]) not in filed]
     for path, aid, date in found:
         print(f"{canberra_id(date)} (article {aid}) reprints {path.stem}")
@@ -275,24 +285,20 @@ def main(argv=None):
     per = collections.Counter(series_dir(p) for p, _, _ in found)
     print(f"{'would credit' if a.dry_run else 'credited'} {len(found)} Canberra prints to held originals"
           + (f": {', '.join(f'{n} {s}' for s, n in sorted(per.items()))}" if per else ""))
-    unheld = unheld_guardians(*guardian_days(prints, files))
+    unheld = unheld_guardians(*guardian_days(prints, rows))
     print(f"{len(unheld)} Canberra days print a Guardian puzzle not held")
     if not a.dry_run:
         write_atomic(london.GUARDIANS, json.dumps(unheld, indent=0) + "\n")
     copies = filed_copies([p for p in prints if canberra_id(p[2]) in filed], filed, unheld)
-    print(f"{len(copies)} filed Canberra copies are of a known original; folding up to {FOLDS} a run")
+    print(f"{len(copies)} filed Canberra copies are of a known original")
     # A Guardian puzzle nothing else holds is missing until its copy is folded: those go first.
     held = {p.stem for p in files}
-    waiting = len(copies)
-    copies = dict(sorted(copies.items(), key=lambda kv: (kv[1] in held, kv[0]))[:FOLDS])
+    copies = dict(sorted(copies.items(), key=lambda kv: (kv[1] in held, kv[0])))
     for cid, oid in copies.items():
         print(f"{cid} is {oid}")
     if copies and not a.dry_run:
         import link_canberra_reprints
-        print(f"folded {link_canberra_reprints.link(copies)} of {len(copies)} filed Canberra copies")
-        # A copy that did not fold is stamped reprintOf and not counted again, so this ends.
-        if waiting > len(copies):
-            backlog_left()
+        print(f"folded {link_canberra_reprints.link(copies)} of {len(copies)} filed Canberra copies", flush=True)
     return 0
 
 

@@ -385,10 +385,19 @@ unit_progress_counts() {
 # Every Canberra Times article that prints a puzzle held now credited to it (source.reprintedIn), then
 # the London number of each against the Times files held now. A puzzle filed today claims its reprints
 # tonight. The article texts are kept on the local disk between runs (canberra_london_numbers.ARTICLE_CACHE):
-# the media drive is listed once and only a new article is read off it. A night with nothing new writes nothing.
+# the media drive is listed once and only a new article is read off it. What each puzzle file is matched
+# by is kept too (tools/row_cache.py). A night with nothing new writes nothing. Past the unit's deadline
+# (with_deadline) it stops between puzzles or folds with rc 0, so what it did is committed, and the next
+# tick goes on.
 unit_canberra_reprints() {
-  tools/low_cpu.sh python3 tools/credit_canberra_reprints.py &&
-    tools/low_cpu.sh python3 tools/canberra_london_numbers.py
+  with_deadline
+  tools/low_cpu.sh python3 tools/credit_canberra_reprints.py || return
+  if past_deadline; then
+    echo "London numbers put off: past the unit's deadline; the next tick runs them"
+    unit_backlog_left
+    return 0
+  fi
+  tools/low_cpu.sh python3 tools/canberra_london_numbers.py
 }
 
 # A series that has stopped arriving, and the puzzles themselves. Daily.

@@ -20,8 +20,10 @@ reprints_pending.json, named by fold_reprints. Two reprints of one original
 import argparse
 import collections
 import json
+import os
 import re
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -111,25 +113,43 @@ def rounds(found):
 
 def link(found):
     """Stamp reprintOf on each of `found` (listed pending, which the write
-    path demands) and fold it. Returns the number folded."""
+    path demands) and fold it, one at a time. Returns the number folded.
+
+    Under a unit's deadline (tools/budget.py) no fold starts with less time
+    left than the slowest so far took: the rest are not stamped, and the unit
+    says it has backlog left. A fold under way sees no deadline, so nothing it
+    calls stops it half written."""
+    import budget
+    from unit_more import backlog_left
     import puzzle_write
     import puzzle_io
     import fold_reprints
     import puzzle_paths
     import reprints
-    folded = 0
-    for ids in rounds(found):
-        data = json.loads(reprints.PENDING_PATH.read_text(encoding="utf-8"))
-        data["ids"] = sorted({*data["ids"], *ids})
-        reprints.PENDING_PATH.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
-        for cid in ids:
+    folded, slowest = 0, 0
+    order = [cid for ids in rounds(found) for cid in ids]
+    for done, cid in enumerate(order):
+        if budget.spent(slowest):
+            print(f"out of time (CT_DEADLINE): {len(order) - done} of {len(order)} copies wait for the next run; "
+                  f"a fold has taken up to {slowest:.0f}s", flush=True)
+            backlog_left()
+            break
+        started, deadline = time.monotonic(), os.environ.pop("CT_DEADLINE", None)
+        try:
+            data = json.loads(reprints.PENDING_PATH.read_text(encoding="utf-8"))
+            data["ids"] = sorted({*data["ids"], cid})
+            reprints.PENDING_PATH.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
             path = puzzle_paths.find(cid)
             c = puzzle_io.read_puzzle_file(path)
             c["source"] = {**c["source"], "reprintOf": found[cid]}
             puzzle_write.write_puzzle_file(path, c)
-        before = len(reprints.pending())
-        fold_reprints.main(ids)
-        folded += before - len(reprints.pending())
+            before = len(reprints.pending())
+            fold_reprints.main([cid])
+            folded += before - len(reprints.pending())
+        finally:
+            if deadline is not None:
+                os.environ["CT_DEADLINE"] = deadline
+        slowest = max(slowest, time.monotonic() - started)
     return folded
 
 

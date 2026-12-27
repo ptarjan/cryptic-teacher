@@ -19,6 +19,7 @@ os.chdir(Path(__file__).resolve().parent.parent / "tools")
 import _path  # puts tools/ on sys.path
 import credit_canberra_reprints as C
 import edition_queue
+import row_cache
 from _check import got_want_expected as check, fails
 
 
@@ -29,6 +30,7 @@ def clues(tag, n=24):
 
 
 tmp = Path(tempfile.mkdtemp())
+row_cache.STORE = tmp / "rows.sqlite"
 try:
     def held(series, number, date, texts):
         d = tmp / series / (date or "undated")[:4]
@@ -52,13 +54,13 @@ try:
     arts = [("1", "1975-02-10", page(alpha)), ("2", "1982-06-04", page(beta)), ("3", "1979-01-06", page(alpha[:20])),
             ("4", "1975-02-11", page(clues("other"))), ("5", "1975-02-12", page(alpha[:6] + clues("other")[:18])),
             ("6", "1975-02-13", page(gamma)), ("7", "1975-02-10", page(alpha))]
-    check("each print goes to its original, a re-run too", names(C.credits(arts, paths, set())),
+    check("each print goes to its original, a re-run too", names(C.credits(arts, C.original_rows(paths), set())),
           [("times-13001", "1975-02-10"), ("times-13001", "1979-01-06"), ("cryptic-13002", "1982-06-04")])
-    check("a date credited already is left", names(C.credits(arts, paths, {"canberra-750210"})),
+    check("a date credited already is left", names(C.credits(arts, C.original_rows(paths), {"canberra-750210"})),
           [("times-13001", "1979-01-06"), ("cryptic-13002", "1982-06-04")])
-    check("a book alone takes the credit", names(C.credits(arts[1:2], [a, book], set())), [("book-1030", "1982-06-04")])
+    check("a book alone takes the credit", names(C.credits(arts[1:2], C.original_rows([a, book]), set())), [("book-1030", "1982-06-04")])
     rival = held("times", 13009, "1974-01-02", alpha)
-    check("two papers' files alike: neither", names(C.credits(arts[:1], [a, rival], set())), [])
+    check("two papers' files alike: neither", names(C.credits(arts[:1], C.original_rows([a, rival]), set())), [])
     check("clue share counts whole clues", C.clue_share(page(alpha[:6]), json.loads(a.read_text())), (6, 24))
     check("a misread letter a clue is forgiven", C.proven(page(alpha).replace("SOLDIER", "SOLDJER"),
                                                            json.loads(a.read_text()), "1975-02-10"), True)
@@ -99,8 +101,8 @@ try:
     for cid, p in filed.items():
         (tmp / f"{cid}.json").write_text(json.dumps(p))
         filed[cid] = tmp / f"{cid}.json"
-    prints = C.credits(copies, files, set())
-    known, own = C.guardian_days(prints, files)
+    prints = C.credits(copies, C.original_rows(files), set())
+    known, own = C.guardian_days(prints, C.original_rows(files))
     check("the days that print a held Guardian, recorded or found now", (known, own),
           ({"1982-06-24": 12962, "1982-06-26": 12964}, {12962: "1971-06-17", 12964: "1971-06-19"}))
     unheld = C.unheld_guardians(known, own)

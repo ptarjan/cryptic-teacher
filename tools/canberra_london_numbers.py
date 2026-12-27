@@ -192,11 +192,13 @@ def _in_range(path):
 def readings(dirs=(TIMES,)):
     """{number: (date, clue word triples)} of the Times readings and files; a number's first reading
     (dirs in order, files sorted) wins."""
+    import row_cache  # here: coverage.py and the filers import this module only to read the map
     out = {}
     for d in dirs:
         paths = [p for p in sorted(Path(d).glob("**/times-*.json")) if _in_range(p)]
         print(f"readings: reading {len(paths)} files of {d}", file=sys.stderr, flush=True)
-        for r in _pool_map(_reading, paths):
+        # Kept between runs: only a new or changed file is read.
+        for r in row_cache.cached_map("canberra_london_numbers", _reading, paths):
             if r and r[0] not in out:
                 out[r[0]] = (r[1], r[2])
     print(f"readings: {len(out)} numbers", file=sys.stderr, flush=True)
