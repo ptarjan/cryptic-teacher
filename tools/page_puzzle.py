@@ -130,7 +130,7 @@ def blog_credit(inferred, blog_note):
     return []
 
 
-def no_explanation(clue):
+def no_explanation(e):
     """The line under a clue that nothing explains."""
     # Two different silences, and telling them apart is the whole point —
     # the same split app.js makes off clue.missing. "No explanation yet"
@@ -141,10 +141,11 @@ def no_explanation(clue):
     # reason the page shows an answer and no way to get to it, so the
     # hand-written clue.missingNote carries it; the annotation queue never
     # writes one, having no words to read.
-    if clue.get("redacted"):
+    if e["clue"].get("redacted"):
         return '<p class="muted">This clue is redacted by the puzzle\'s own device, so there is no wordplay to explain.</p>'
-    if clue.get("missing"):
-        why = esc(clue["missingNote"]) if "missingNote" in clue else "With no clue, there is no wordplay to explain."
+    if e["clue"].get("missing"):
+        why = (esc(e["clue"]["missingNote"]) if "missingNote" in e["clue"]
+               else "With no clue, there is no wordplay to explain.")
         return f'<p class="muted">The paper printed no clue here. {why}</p>'
     return '<p class="muted">No explanation yet.</p>'
 
@@ -182,7 +183,7 @@ def clue_html(e, blog_note=True, pid=None, puz=None, anchor=None):
     if prose.get("surface"):
         bits.append(f'<p class="s-walk"><em>What it seems to say:</em> {esc(prose["surface"])}</p>')
     if not ann:
-        bits.append(no_explanation(e["clue"]))
+        bits.append(no_explanation(e))
 
     # Everything that spells the answer goes in `spoiler`, closed inside one
     # <details> at the end of the clue: the text stays in the HTML for search
