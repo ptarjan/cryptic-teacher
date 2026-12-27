@@ -7,7 +7,7 @@
 const { plain: check, fails } = require("./_check.js");
 const { page } = require("./_page.js");
 
-page({ puzzles: ["p1", "p2", "p3"].map((id) => ({ id, series: "cryptic", number: id.slice(1), file: id + ".js" })) });
+page({ puzzles: ["p1", "p2", "p3", "p4"].map((id) => ({ id, series: "cryptic", number: id.slice(1), file: id + ".js" })) });
 // Timers run only when the test says so. No script tag loads either: the network is down for it too.
 const timers = [];
 global.setTimeout = (fn) => timers.push(fn);
@@ -46,5 +46,18 @@ const tick = () => new Promise((ok) => setImmediate(ok));
   await tick(); await tick(); await tick();
   loadPuzzle("p3", () => { done++; });
   check(done === 2 && asked === 1, "an answered 404 settles the puzzle as missing, and it is not asked for again");
+  // 4. Opening a puzzle that will not load asks once, and a later tap asks once more.
+  const { openPuzzle } = await import("../web/app/open.js");
+  asked = 0;
+  window.fetch = () => (++asked > 5 ? new Promise(() => {}) : Promise.reject(new Error("no network")));
+  openPuzzle("p4");
+  for (let i = 0; i < 20; i++) await tick();
+  check(asked === 1, "opening a puzzle the network will not give asks once: " + asked);
+  openPuzzle("p4");
+  for (let i = 0; i < 20; i++) await tick();
+  check(asked === 2, "and opening it again asks again: " + asked);
+  let threw = null;
+  try { openPuzzle("nosuch"); } catch (e) { threw = e; }
+  check(!threw, "opening an id no row names does nothing: " + threw);
   process.exit(fails.length ? 1 : 0);
 })();
