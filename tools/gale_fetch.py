@@ -562,8 +562,6 @@ def plan(got, skip=SKIP, only=None):
     urgent = set(urgent_rows())
     for row in sorted(requested_rows(), key=lambda r: r not in urgent):  # the urgent first, else in file order
         prod, day, *kind = row
-        if kind == [gale_docs.INDA_PRIZE_KIND] and row not in urgent:
-            continue  # taken in its own place below
         (out.extend if row in urgent else take)(want(prod, day, docs, got, kind=kind[0] if kind else None))
     # The editions that print the answers to puzzles we hold unanswered (gale_solutions), whether or not
     # that date's own puzzle is filed: ahead of every generic backlog, so a solution is never waiting on one.
@@ -597,7 +595,7 @@ def plan(got, skip=SKIP, only=None):
         for day in gale_inbox.misfiled(prod):
             take(want(prod, day, docs, got))
     # The Independent on Sunday's Prize Crossword, which no page of the Beelzebub's holds: behind the papers a reader
-    # reads now, until one reads it too (2026-12-26).
+    # reads now (2026-12-26), but for the Sundays REQUESTS puts in a place of their own.
     for day in gale_inbox.prize_wanted():
         take(want("INDA", day, docs, got, kind=gale_docs.INDA_PRIZE_KIND))
     if few():

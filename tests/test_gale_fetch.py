@@ -498,11 +498,11 @@ assert gf.urgent_rows() == [("INDA", D(1995, 1, 3))], gf.urgent_rows()
 assert gf.plan(set(), 0, {"TGRH"})[0] == ("INDA", D(1995, 1, 3), None), gf.plan(set(), 0, {"TGRH"})
 assert ("INDA", D(1995, 1, 2), None) not in gf.plan(set(), 0, {"TGRH"})
 assert [r[1] for r in gf.plan(set(), 0)[:2]] == [D(1995, 1, 3), D(1995, 1, 2)], "an urgent date goes before the asked ones"
-# A Prize Crossword asked for waits behind the papers' own rows (nothing reads it yet), unless marked urgent.
+# The Prize Crossword waits behind the papers' own rows, unless its Sunday is asked for.
 gale_inbox.prize_wanted, gale_inbox.sunday_wanted = (lambda: [D(1997, 3, 9)]), (lambda prod: [D(1998, 3, 1)] if prod == "TGRH" else [])
-for mark, first in (("", "TGRH"), ("!", "INDA")):
-    gf.REQUESTS.write_text(f"{mark}INDA/inda-prize/1997-03-09\n")
-    assert [r[0] for r in gf.plan(set(), 0, {"INDA", "TGRH"})][0] == first, (mark, gf.plan(set(), 0, {"INDA", "TGRH"}))
+for asked_for, first in (("", "TGRH"), ("INDA/inda-prize/1997-03-09", "INDA")):
+    gf.REQUESTS.write_text(asked_for)
+    assert [r[0] for r in gf.plan(set(), 0, {"INDA", "TGRH"})][0] == first, (asked_for, gf.plan(set(), 0, {"INDA", "TGRH"}))
 # A repeat lookup is ranked by its own kind and weekday: the Beelzebub's Sundays keep their place, the Independent's
 # weekdays and the Mephisto do not.
 gf.REQUESTS.write_text("INDA/1995-01-02 INDA/1995-01-01 !STHA/1995-01-08\n")
@@ -552,21 +552,22 @@ assert {r[0] for r in gf.plan(set(), 0)} == {"TTDA"}, "other papers wait while t
 # paper's own backlog is not hidden behind rows that are left out.
 assert gf.plan(set(), 0, {"TGRH"}) == [("TGRH", D(2000, 1, 4), None)], gf.plan(set(), 0, {"TGRH"})
 # main hands it to every plan of the run, not only the first; a reload keeps it.
-_kept = (gf.run, gf.plan, gf.learned, gf.in_window, gf.gale_docs.compact, os.environ.get("CT_AUTO_RELOAD"))
+_kept = (gf.run, gf.plan, gf.learned, gf.in_window, gf.gale_docs.compact, os.environ.get("CT_AUTO_RELOAD"), gf.planned)
 _asked = []
 
 
 def _run(*a, **kw):
-    kw["plan_of"](set())
-    kw["plan_of"]({"x"})
+    kw["planner"]()
+    kw["planner"]()
     return 0, "stub"
 
 
-gf.run, gf.plan = _run, lambda got, skip=0, only=None: _asked.append(only) or []
+gf.run, gf.planned = _run, lambda skip=0, only=None: _asked.append(only) or (set(), [])
 gf.learned, gf.in_window, gf.gale_docs.compact = lambda *a: (None, 3600), lambda *a: (0, 0), lambda *a: False
 os.environ["CT_AUTO_RELOAD"] = "0"
 assert gf.main(["--only", "TGRH"]) == 0 and _asked == [{"TGRH"}, {"TGRH"}], _asked
 gf.run, gf.plan, gf.learned, gf.in_window, gf.gale_docs.compact = _kept[:5]
+gf.planned = _kept[6]
 os.environ.pop("CT_AUTO_RELOAD") if _kept[5] is None else os.environ.update(CT_AUTO_RELOAD=_kept[5])
 
 
