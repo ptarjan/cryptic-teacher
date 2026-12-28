@@ -70,7 +70,7 @@ for fn in queue_save pool_what bag_rule pool_live pool_mark pool_launch pool_rea
           pool_replan pool_read_changed pool_plan_age pool_plan_cut pool_plan_key pool_plan_due pool_kill_tree pool_topup pool_topup_room weekly_read pool_finished pool_lane_free pool_adopted_done \
           pool_forget pool_held_tick pool_checks_of pool_path pool_refused pool_refuse \
           pool_session pool_over pool_rc pool_turn_limited pool_land pool_land_job pool_landed pool_sync_due commit_puzzle \
-          needs_solve solve_applied pool_apply_fill pool_fill_kept resumed_first reload_due pool_ask_looks pool_nap \
+          needs_solve solve_applied pool_apply_fill pool_fill_kept resumed_first reload_due pool_reload_waits pool_ask_looks pool_nap \
           set_width pool_say_closed hand_next pool_room pool_waits \
           pool_ahead_going pool_ahead_drop pool_ahead_over pool_checks_current pool_release_tails pool_has pool_join; do
   block="$(sed -n "/^$fn() {/,/^}/p" "$SCRIPT")"
@@ -623,6 +623,10 @@ check "with no order left yet it is given POOL_PLAN_GRACE seconds, and all it ne
   "$(POOL_HOLD=0 POOL_PLAN_GRACE=30 POOL_REPLAN_CUT=0; RELOAD_ASKED=1; echo "$(grace 29) $(grace 30) $(RELOAD_ASKED=0; grace 500)")"
 check "the plan after one that was cut has its time: only a whole one brings new ids in" "299 kept 300 cut" \
   "$(echo 1 >"$tree/no-such-plan.began"; POOL_HOLD=0 POOL_PLAN_GRACE=30 POOL_PLAN_KEPT=300 POOL_REPLAN_CUT=1 RELOAD_ASKED=1; echo "$(grace 299) $(grace 300)")"
+# While a reload waits for a landing no re-plan starts (it would let more landings start), and one waits for nothing else.
+waits() { pool_reload_waits && echo wait || echo plan; }
+check "a re-plan waits for a reload that waits for a landing" "wait plan plan plan" \
+  "$(POOL_HOLD=0 RELOAD_ASKED=1; POOL_LANDING=([1]=run); a=$(waits); b=$(POOL_LANDING=(); waits); c=$(RELOAD_ASKED=0; waits); d=$(POOL_HOLD=1; waits); echo "$a $b $c $d")"
 # The changed puzzles are read beside the pool by a process that is no child of it, one at a time: no reload waits for it
 # or stops it.
 changed_read() {
@@ -1092,7 +1096,7 @@ tools/low_cpu.sh() { "$@"; }   # the python3 stub below, not a niced real one
 for fn in queue_save pool_what bag_rule pool_live pool_mark pool_launch pool_reap pool_adopted_done pool_forget pool_checks_of pool_path pool_refused pool_refuse pool_interval_start \
           pool_session pool_over pool_rc pool_turn_limited pool_finished pool_lane_free pool_land pool_land_job pool_landed pool_sync_due \
           set_width pool_say_closed hand_next pool_room pool_waits \
-          pool_checkpoint run_pool resumed_first shell_sum reexec_self reexec_load pool_plan_key pool_plan_due pool_topup pool_topup_room weekly_read reload_due pool_apply_fill \
+          pool_checkpoint run_pool resumed_first shell_sum reexec_self reexec_load pool_plan_key pool_plan_due pool_topup pool_topup_room weekly_read reload_due pool_reload_waits pool_apply_fill \
           pool_ahead_going pool_ahead_drop pool_ahead_over pool_checks_current pool_release_tails pool_has pool_join; do
   block="$(sed -n "/^$fn() {/,/^}/p" "$SCRIPT")"
   [ -n "$block" ] || { echo "ALERT tools/prereset_backfill.sh no longer defines $fn()" >>"$EVENTS"; exit 1; }

@@ -1851,7 +1851,7 @@ pool_interval_start() {
      { [ $(( ${EPOCHREALTIME/[.,]/} - POOL_REPLANNED_US )) -ge $(( POOL_SYNC_SECS * 1000000 )) ] ||
        { { [ "$POOL_REPLAN_DUE" = 1 ] || [ -e "$RUNS/.rows_joined" ]; } &&
          [ $(( ${EPOCHREALTIME/[.,]/} - POOL_REPLANNED_US )) -ge $(( POOL_REPLAN_MIN_SECS * 1000000 )) ]; }; } &&
-     { [ "$DRY_RUN" = 0 ] || [ "$POOL_PLANNED" = 0 ]; }; then
+     { [ "$DRY_RUN" = 0 ] || [ "$POOL_PLANNED" = 0 ]; } && ! pool_reload_waits; then
     POOL_REPLANNED_US=${EPOCHREALTIME/[.,]/}
     POOL_REPLAN_DUE=0
     rm -f "$RUNS/.rows_joined"
@@ -2396,6 +2396,10 @@ reload_due() {
   [ "$RELOAD_ASKED" = 1 ] && [ "$POOL_HOLD" = 0 ] && [ -z "${POOL_PLAN_BUSY:-}" ] &&
     { [ ${#POOL_LANDING[@]} -eq 0 ] || [ "$POOL_LAND_HOLD" = 0 ]; }
 }
+# Whether a reload is asked and waits for the landings under way. No re-plan starts then: one lets landings start, which
+# hold the tree in their turn, and is cut for the reload itself, so on a busy machine the two kept new code out for over
+# an hour (2026-12-27). The plan is due still, and is made on the new code.
+pool_reload_waits() { [ "$RELOAD_ASKED" = 1 ] && [ "$POOL_HOLD" = 0 ] && [ ${#POOL_LANDING[@]} -gt 0 ]; }
 reload_burn() {
   RELOAD_ASKED=0
   echo "=== reload asked: moving the tree to origin/master, ${#POOL_RUNS[@]} runs in flight stay ==="
