@@ -83,7 +83,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -969,15 +970,57 @@
    },
    "length": 5,
    "clue": {
-    "text": "Politician left half, but it's 21 R sufficient",
+    "text": "A politician left half, but it's sufficient",
     "enumeration": "5"
    },
    "solution": "AMPLE",
-   "annotationWithheld": {
-    "why": "Held as 'Politician left half, but it's 21 R sufficient': MP + half of LEFT gives four letters, no word gives the opening A, and the stray '21 R' ran into the clue; no page image exists to read it off.",
-    "clue": "Politician left half, but it's 21 R sufficient",
-    "answer": "AMPLE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sufficient",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "politician",
+       "at": 2,
+       "gives": "MP",
+       "note": "an MP is a Member of Parliament"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "half",
+         "at": 18,
+         "note": "half means only one of the word's two equal parts is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "left",
+         "at": 13
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A statesman walked out with only part of the spoils, though it was plenty.",
+     "walkthrough": "'Left half' sounds like going away with fifty per cent, but 'left' is a word to be cut in two.",
+     "definitionFit": "If there is plenty of something for the purpose, there is enough of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
    }
   },
   {

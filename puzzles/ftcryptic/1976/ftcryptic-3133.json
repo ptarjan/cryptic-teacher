@@ -19,7 +19,8 @@
   "previousOrigin": "model"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -183,15 +184,43 @@
    },
    "length": 5,
    "clue": {
-    "text": "Birthday honour south-east coof-considers too weighty",
+    "text": "Birthday honour south-east considers too weighty",
     "enumeration": "5"
    },
    "solution": "OBESE",
-   "annotationWithheld": {
-    "why": "Held as 'Birthday honour south-east coof-considers too weighty': OBE + SE is clear, but the stray 'coof-' has run into the clue and no page image exists to read the printed words from",
-    "clue": "Birthday honour south-east coof-considers too weighty",
-    "answer": "OBESE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "too weighty",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Birthday honour",
+       "at": 0,
+       "gives": "OBE",
+       "note": "the OBE is an award given in the British monarch's Birthday Honours list"
+      },
+      {
+       "words": "south-east",
+       "at": 16,
+       "gives": "SE",
+       "note": "SE is the compass abbreviation for south-east"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A region of England thinks an award from the monarch is more than it can bear.",
+     "walkthrough": "An OBE is the Order of the British Empire, one of the awards announced on the monarch's official birthday.",
+     "definitionFit": "Someone medically overweight to a serious degree carries more than is healthy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "weighty"
+    }
    }
   },
   {

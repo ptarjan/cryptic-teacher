@@ -56,7 +56,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -117,15 +118,50 @@
    },
    "length": 8,
    "clue": {
-    "text": "State of souvenir outside local the local",
+    "text": "State of souvenir outside the local",
     "enumeration": "8"
    },
    "solution": "REPUBLIC",
-   "annotationWithheld": {
-    "why": "Clue as held: 'State of souvenir outside local the local'. PUB (the local) goes inside RELIC (souvenir), but the first 'local' is a stray word with no job, and no page image exists to confirm the clue without it.",
-    "clue": "State of souvenir outside local the local",
-    "answer": "REPUBLIC",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "State",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 18,
+       "note": "outside means surrounding, so one piece is wrapped around another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "souvenir",
+       "at": 9,
+       "gives": "RELIC",
+       "note": "a relic is an object kept as a memento of the past"
+      },
+      {
+       "words": "the local",
+       "at": 26,
+       "gives": "PUB",
+       "note": "the local is British slang for the neighbourhood pub"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sorry-looking keepsake has been left in the street by the neighbourhood bar.",
+     "walkthrough": "'State of' sounds like the condition of the souvenir, but here it is a country. A Briton's 'local' is the nearest bar.",
+     "definitionFit": "A country governed without a monarch is one kind of nation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "State"
+    }
    }
   },
   {

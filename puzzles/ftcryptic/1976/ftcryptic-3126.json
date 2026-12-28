@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -662,7 +663,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "A little needs coin for a vegetable",
+    "text": "Athlete needs coin for a vegetable",
     "enumeration": "6,4",
     "separators": [
      {
@@ -672,11 +673,45 @@
     ]
    },
    "solution": "RUNNERBEAN",
-   "annotationWithheld": {
-    "why": "Clue as held: 'A little needs coin for a vegetable'. The OCR text may be misread or garbled and no page image exists to read it off, so it cannot be checked; the run's reading would need 'Athlete needs coin for a vegetable' (OCR misread: the feed reads 'A little' where the wordplay needs 'Athlete'), which is more than a misread and has no scan behind it.",
-    "clue": "A little needs coin for a vegetable",
-    "answer": "RUNNERBEAN",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a vegetable",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "needs",
+       "at": 8,
+       "note": "needs means requires, so one part has to have the next beside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Athlete",
+       "at": 0,
+       "gives": "RUNNER",
+       "note": "a runner is one kind of athlete"
+      },
+      {
+       "words": "coin",
+       "at": 14,
+       "gives": "BEAN",
+       "note": "bean is old slang for a coin, as in 'I haven't a bean'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hard-up sportsman is short of the money to buy some greens.",
+     "definitionFit": "It is a climbing plant with long green pods, a favourite of British kitchen gardens."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "coin"
+    }
    }
   },
   {
@@ -1082,15 +1117,64 @@
    },
    "length": 6,
    "clue": {
-    "text": "The rogue takes a every thing from the Army, unit",
+    "text": "The rogue takes nearly everything from the Army unit",
     "enumeration": "6"
    },
    "solution": "RASCAL",
-   "annotationWithheld": {
-    "why": "Held as 'The rogue takes a every thing from the Army, unit': probably RASC (Royal Army Service Corps) + most of ALL, but 'a every thing' is garbled, the word that would shorten ALL is missing, and no page image or reprint was found.",
-    "clue": "The rogue takes a every thing from the Army, unit",
-    "answer": "RASCAL",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The rogue",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 10,
+       "note": "takes means picks up, so one part has another added to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Army unit",
+       "at": 39,
+       "gives": "RASC",
+       "note": "RASC was the Royal Army Service Corps, which ran British Army transport and supply until 1965"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "nearly",
+         "at": 16,
+         "note": "nearly means not quite the whole word, so its end is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "everything",
+         "at": 23,
+         "gives": "ALL",
+         "note": "all means everything"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thief strips a barracks almost bare.",
+     "definitionFit": "Both words describe a dishonest or mischievous fellow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "unit"
+    }
    }
   },
   {

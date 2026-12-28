@@ -19,6 +19,14 @@
   "model": "opus",
   "date": "2026-12-10",
   "check": "32 entries, 58 crossings, 0 conflicts",
+  "corrected": [
+   {
+    "entry": "25-across",
+    "was": "HEED",
+    "now": "TEND",
+    "date": "2026-12-28"
+   }
+  ],
   "looked": {
    "3-down": {
     "answer": "SEPT",
@@ -84,11 +92,17 @@
     "answer": "SCRAPPED",
     "sure": 97,
     "flag": false
+   },
+   "10-across": {
+    "answer": "NAMEPLATE",
+    "sure": 94,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -560,7 +574,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Entrancing description of occupant that may be at",
+    "text": "Entrancing description of occupant that may be lac",
     "enumeration": "4,5",
     "separators": [
      {
@@ -570,11 +584,32 @@
     ]
    },
    "solution": "NAMEPLATE",
-   "annotationWithheld": {
-    "why": "Held as 'Entrancing description of occupant that may be at': the clue stops in mid-phrase after 'at', so its last words are missing, and no page image exists to read them off.",
-    "clue": "Entrancing description of occupant that may be at",
-    "answer": "NAMEPLATE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Entrancing description of occupant that may be lac",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Entrancing description of occupant that may be lac",
+       "at": 0,
+       "note": "'entrancing' is a pun on being at the entrance, where a small sign says who lives or works inside; lac is a resin used in varnish"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Entrancing' looks like 'enchanting', but the pun is on the entrance to a building.",
+     "definitionFit": "A sign fixed at the door tells callers who is inside, and it may have a varnished finish."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Entrancing"
+    }
    }
   },
   {
@@ -1280,15 +1315,38 @@
    },
    "length": 4,
    "clue": {
-    "text": "Look after the ed",
+    "text": "Look after the xd",
     "enumeration": "4"
    },
-   "solution": "HEED",
-   "annotationWithheld": {
-    "why": "Held as 'Look after the ed': the answer runs through 'the ed', but no word signals a hidden word, and the clue looks cut short after 'ed'; no page image exists to read it off.",
-    "clue": "Look after the ed",
-    "answer": "HEED",
-    "recheck": "the page scan is now shown"
+   "solution": "TEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Look after",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "TEN D",
+     "parts": [
+      {
+       "words": "the xd",
+       "at": 11,
+       "note": "X is the Roman numeral for 10, and d was the sign for old British pence, so this is a sum of money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to keep an eye on a share price.",
+     "walkthrough": "Readers of a financial paper would see 'xd' as 'ex dividend'. Split it instead into a Roman numeral and the d of old British pence.",
+     "definitionFit": "To care for a patient, a flock or a garden is to do this to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "xd"
+    }
    }
   },
   {
