@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1234,14 +1235,35 @@
    },
    "length": 3,
    "clue": {
-    "text": "They won't come 47 out at eleven; the pitch is soaked 49 (hidden)."
+    "text": "They won't come out at eleven; the pitch is soaked (hidden)."
    },
    "solution": "ATE",
-   "annotationWithheld": {
-    "why": "Clue as held: \"They won't come 47 out at eleven; the pitch is soaked 49 (hidden).\". The OCR text may be misread or garbled and no page image exists to read it off, so it cannot be checked; the run's reading would need \"They won't come out at eleven; the pitch is soaked (hidden).\" (OCR misread: '47' and '49' are clue numbers from the next column run into the sentence, which reads on without them), which is more than a misread and has no scan behind it.",
-    "clue": "They won't come 47 out at eleven; the pitch is soaked 49 (hidden).",
-    "answer": "ATE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "hidden",
+       "at": 52,
+       "note": "the setter says outright that the answer is concealed in the words of the sentence"
+      }
+     ],
+     "parts": [
+      {
+       "words": "They won't come out at eleven; the pitch is soaked",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rain has waterlogged the cricket field, so the players will not start at eleven.",
+     "walkthrough": "There is no definition: in these early Times puzzles '(hidden)' marks a sentence that merely conceals the answer in consecutive letters. Cricket matches of the day began in the late morning."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pitch"
+    }
    }
   },
   {
