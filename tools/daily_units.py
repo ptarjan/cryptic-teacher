@@ -355,10 +355,11 @@ def after_tick(ledger, now):
     alert_fetch_streaks(ledger)
 
 
-#: A fetch:* unit is alerted, once per streak and with its own last error
-#: line, when it has failed (rc not 0, and not 3 = "nothing new") this many
-#: runs in a row, or when the streak's first failure is over FETCH_FAIL_AGE
-#: old, whichever comes first. A failing fetcher runs only about every 6h
+#: A fetch:* unit, and `solutions` (which fails when the cross-check on GitHub
+#: has stopped leaving it a list), is alerted, once per streak and with its own
+#: last error line, when it has failed (rc not 0, and not 3 = "nothing new";
+#: 75 = deferred is neither) this many runs in a row, or when the streak's first
+#: failure is over FETCH_FAIL_AGE old, whichever comes first. A failing fetcher runs only about every 6h
 #: (fetch:tls_puzzles failed 27 in a row, 20:14, 02:16, 08:24, ... and only the
 #: 18-day staleness check spoke), so a count alone would take days.
 FETCH_FAIL_ALERT = 3
@@ -367,12 +368,12 @@ FETCH_FAIL_AGE = 24 * 3600
 
 def fetch_streaks(rows):
     """{key: (failures in a row, last error line, time of the first)} for each
-    fetch:* unit whose most recent end rows are failures; an end with rc 0 or
-    3 ends a streak."""
+    fetch:* or solutions unit whose most recent end rows are failures; an end
+    with rc 0 or 3 ends a streak, a deferred one (75) is passed over."""
     run, err, first = {}, {}, {}
     for r in rows:
         k = r.get("key", "")
-        if r.get("event") != "end" or not k.startswith("fetch:"):
+        if r.get("event") != "end" or not (k.startswith("fetch:") or k == "solutions") or r.get("rc") == 75:
             continue
         if r.get("rc") in (0, 3):
             run[k] = 0
