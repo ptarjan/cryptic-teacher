@@ -493,18 +493,19 @@ assert cov.gale_cause("listener", "1950-12-23") == "by-hand-only"
 assert cov.gale_cause("listener", "1950-12-23", 4) == "page-held"
 cov._gale_docs = _docs
 # A document held is whatever gale_fetch counts as got (an edition's own too), not only its fetched records.
-import gale_docs, gale_fetch
-kept_ = gale_docs.load, gale_fetch.have_docs
-gale_docs.load, gale_fetch.have_docs = lambda: {"TTDA/1971-01-02": {"doc": "e5"}}, lambda: {"E5"}
-_docs.cache_clear()
-assert cov.gale_cause("times", "1971-01-02") == "page-held"
-gale_docs.load, gale_fetch.have_docs = kept_
-_docs.cache_clear()
-# With no editions manifest: a machine that fetched nothing still counts; one with fetched records stops.
-import media_manifest
-kept_ = media_manifest.DIR, gale_fetch.FETCHED
+# The manifest and records are this test's own, so no machine's copies decide what is held.
+import gale_docs, gale_fetch, gale_inbox, media_manifest
+kept_ = gale_docs.load, gale_fetch.have_docs, media_manifest.DIR, gale_fetch.FETCHED
 with tempfile.TemporaryDirectory() as tmp:
     media_manifest.DIR, gale_fetch.FETCHED = Path(tmp), Path(tmp) / "fetched.json"
+    media_manifest.path(gale_inbox.EDITIONS).write_text("")
+    gale_docs.load, gale_fetch.have_docs = lambda: {"TTDA/1971-01-02": {"doc": "e5"}}, lambda: {"E5"}
+    _docs.cache_clear()
+    assert cov.gale_cause("times", "1971-01-02") == "page-held"
+    gale_docs.load, gale_fetch.have_docs = kept_[:2]
+    # With no editions manifest: a machine that fetched nothing still counts; one with fetched records stops.
+    media_manifest.path(gale_inbox.EDITIONS).unlink()
+    _docs.cache_clear()
     assert _docs()[1] == set()
     _docs.cache_clear()
     gale_fetch.FETCHED.write_text('{"e5": {}}')
@@ -514,7 +515,7 @@ with tempfile.TemporaryDirectory() as tmp:
         pass
     else:
         raise AssertionError("a missing manifest was passed over")
-media_manifest.DIR, gale_fetch.FETCHED = kept_
+media_manifest.DIR, gale_fetch.FETCHED = kept_[2:]
 _docs.cache_clear()
 # A page's number is its verdict's, whatever series its old id names.
 assert cov.page_number({"verdicts": [{"id": "indysunday-954", "number": 954}], "scan": {"puzzles": [{"number": 12}]}}) == 954
