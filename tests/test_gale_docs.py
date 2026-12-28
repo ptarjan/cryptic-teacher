@@ -419,12 +419,25 @@ check("with no neighbouring week, its usual places inside", (16, [18, 22]), (e["
 class Previews(FakeGale):
     def __init__(self, days):
         super().__init__(days)
-        self.looked = []
+        self.looked, self.glanced, self.openers = [], {}, {"TGRH": 1}
     def preview(self, prod, record):
         self.looked.append(record)
         return record
     def get(self, prod, url, xhr=False):
         return ""
+# A guess with other pages: the first whose preview shows a grid goes first, each page looked at once.
+saved_grid, gd.preview_grid = gd.preview_grid, lambda jpeg: jpeg == "R22"
+pv, guess = Previews({}), {"doc": "A", "page": 16, "records": ["R16"], "how": "page guess",
+                           "others": [{"doc": "B", "page": 22, "records": ["R22"], "how": "page guess"}]}
+e = gd.best_guess("TGRH", D(1937, 3, 6), guess, pv)
+check("the guessed page whose preview shows a grid goes first", ("B", ["A"], ["R16", "R22"]),
+      (e["doc"], [o["doc"] for o in e["others"]], pv.looked))
+gd.preview_grid = lambda jpeg: False
+pv = Previews({})
+check("with none, the guess as it was", guess, gd.best_guess("TGRH", D(1937, 3, 6), guess, pv))
+gd.glance("TGRH", D(1937, 3, 6), guess, pv)
+check("no page is previewed twice", ["R16", "R22"], pv.looked)
+gd.preview_grid = saved_grid
 # The Sunday Times' Mephisto, not in the contents: looked for beside the columns printed with it, by a barred grid.
 sunday = D(1994, 1, 30)
 columns = issue([("The Sunday Times Crossword", 5, 1), ("Chess", 8, 1), ("Brainteaser", 20, 1), ("Bridge", 20, 1),

@@ -1157,8 +1157,8 @@ def alert(text, quiet=False):
 
 
 class Search:
-    """A search for `job`'s grid beside the downloads: the `scans` left to try, and the last one downloaded (its entry
-    `near` and PDF `body`) with, `done`, the future of its check."""
+    """A search for `job`'s grid beside the downloads: the `scans` left to look at, and the last one whose preview showed
+    a grid and which was downloaded (its entry `near` and PDF `body`) with, `done`, the future of its check."""
 
     def __init__(self, job, scans):
         self.job, self.scans = job, scans
@@ -1178,7 +1178,7 @@ class Page:
 def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None, got_of=None, log=print,
         fetched=FETCHED, text_of=None, skip=SKIP, lookup_of=None, keep=None, limits=LIMITS, tell=None, reload=None, broken=BROKEN,
         check_page=None, lookups_only=False, push=None, planner=None, control_of=None,
-        beside=None, ahead_first=None):
+        beside=None, ahead_first=None, glance=None):
     """Fetch until `limit` downloads, no row left, or a stop. `lookups_only`
     (with a plan of rows not looked up, miss_rows): each is looked up and kept,
     nothing downloaded; `limit` counts the lookups and it ends with the last
@@ -1191,7 +1191,8 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
     an error is being tried again nothing runs beside: each page is kept
     before the next request, as the count of errors in a row needs. Returns
     (downloads, why it ended); raises Stop to stop, and Reload between two
-    downloads when `reload()` says so."""
+    downloads when `reload()` says so. `glance(prod, day, entry)`: whether a scan's preview shows a grid, so that only
+    such a scan is downloaded in a search for one (every scan, where a test gives none)."""
     pacer = pacer or Pacer()
     push = push or (push_staged if store is None else lambda log: None)
     check_page = (store is None and fetch is None) if check_page is None else check_page  # real runs only
@@ -1219,6 +1220,18 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
         nonlocal gale
         gale = gale or gale_docs.Gale()
         return look_up(prod, day, gale, *ask)
+
+    def real_glance(prod, day, near):
+        nonlocal gale
+        gale = gale or gale_docs.Gale()
+        try:
+            game_soon()
+            return gale_docs.glance(prod, day, near, gale)
+        except (urllib.error.URLError, http.client.HTTPException, OSError, ValueError) as ex:
+            log(f"{day}: preview of scan {near['page']}: {type(ex).__name__}: {ex}; downloading it to see")
+            return True
+
+    glance = glance or (real_glance if fetch is real_fetch else lambda *near: True)
 
     def hold():
         """At the window's cap, wait out the window, then start a new one;
@@ -1464,12 +1477,12 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
 
     def advance(s):
         """The next step of search `s`: its last scan's check is waited for; that scan is kept when it holds a grid, else
-        the next is downloaded, and after the last the page it began with is kept after all."""
+        the next whose preview shows one (glance) is downloaded, and after the last the page it began with is kept after all."""
         job = s.job
         try:
             found = bool(s.done and s.done.result())
             if not found:
-                s.near = next(s.scans, None)
+                s.near = next((near for near in s.scans if glance(job.prod, job.day, near)), None)
             if s.near and not found:
                 s.body = fetch_page(job.prod, job.day, s.near)
                 s.done = hands.submit(lattice_only, s.body) if hands else concurrent.futures.Future()

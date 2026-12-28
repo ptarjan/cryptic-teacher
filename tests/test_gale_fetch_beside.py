@@ -166,6 +166,15 @@ out, starts, asked, noted, _, _ = go(one_gridless, limit=5, check_page=True,
 assert out[0] == 5 and asked.count(gridless) == 2 and kept[gridless] == "scan 19" and sorted(noted) == sorted(set(asked)), (asked, kept)
 assert min(b - a for a, b in zip(starts, starts[1:])) >= gf.GAP[0], "a neighbour is paced too"
 
+# A scan whose preview shows no grid is not downloaded.
+SEEN = [{"page": 18 + k, "records": [f"S{k}"], "how": f"scan {18 + k}"} for k in range(4)]
+gf.gale_docs.neighbour_entries = lambda prod, day, e, gale: [{**e, **x} for x in SEEN]
+bodies, kept, glanced = [], {}, []
+out, _, asked, noted, _, _ = go(one_gridless, limit=5, check_page=True,
+                                glance=lambda prod, day, near: glanced.append(near["page"]) or near["page"] == 20,
+                                store=lambda body, prod, day, doc, e: kept.update({doc: e.get("how")}))
+assert asked.count(gridless) == 2 and kept[gridless] == "scan 20" and glanced == [18, 19, 20], (asked, kept, glanced)
+
 # While its scans are checked the next rows are downloaded, and every scan is tried before the page is kept as it is;
 # a run that reaches its limit ends the searches first.
 SCANS = [{"page": 18 + k, "records": [f"S{k}"], "how": f"scan {18 + k}"} for k in range(4)]

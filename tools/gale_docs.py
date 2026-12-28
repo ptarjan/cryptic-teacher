@@ -73,6 +73,7 @@ class Gale:
     def __init__(self, pace=PACE):
         self.pace, self.last, self.openers, self.pages, self.months = pace, 0.0, {}, {}, {}
         self.fixed, self.dvis, self.misdated, self.opened = {}, {}, [], 0
+        self.glanced = {}  # (product, page record): whether its preview shows a grid (glance)
 
     def get(self, prod, url, xhr=False):
         """`url`'s body, browsed as Chrome does (tools/gale_http.py): the
@@ -1158,6 +1159,30 @@ def shows_grid(jpeg, kind=None):
     return globals()[name](jpeg) if got is None else got[0]
 
 
+def glance(prod, day, e, gale):
+    """Whether the preview of entry `e`'s page shows a crossword's grid: a small image, not a whole page of the
+    archive's download allowance and the pause that goes with it. 36 kept pages of 1930-2008 answered as at full size
+    but one, a Sunday Times grid with dashed rules (2026-12-27)."""
+    for record in e["records"]:
+        if (prod, record) not in gale.glanced:
+            if prod not in gale.openers:
+                gale.get(prod, f"{GALE}/browseByDate/issuesForMonth?monthYear=1{day:%Y%m}&prodId={prod}&u=alberta_portal",
+                         xhr=True)  # a preview is asked in a session on its archive
+            gale.glanced[prod, record] = shows_grid(gale.preview(prod, record))
+        if gale.glanced[prod, record]:
+            return True
+    return False
+
+
+def best_guess(prod, day, e, gale):
+    """page_guess's entry `e` with the first of its pages whose preview shows a grid put first; `e` when none does."""
+    if not e or not e.get("others"):
+        return e
+    pages = [{k: v for k, v in e.items() if k != "others"}, *e["others"]]
+    k = next((k for k, p in enumerate(pages) if glance(prod, day, p, gale)), 0)
+    return {**pages[k], "others": pages[:k] + pages[k + 1:]}
+
+
 def seen_there(jpeg, name):
     """preview_there(jpeg, name) as the gaming PC answers it, or None: no PC, or its session is still being opened (a
     new version of the code is copied there first, many minutes), which no preview waits for."""
@@ -1323,7 +1348,7 @@ def lookup(prod, day, gale, number=None, kind=None, docs=None):
     look = previewed(prod, day, kind) or bool(skip) and prod in PREVIEW_PRODUCTS
     if kind not in KINDS:
         e = text_entry(prod, day, dvis, gale, docs) or (
-            None if look else page_guess(prod, day, dvis, docs))
+            None if look else best_guess(prod, day, page_guess(prod, day, dvis, docs), gale))
         if e:
             return e
     if look:
