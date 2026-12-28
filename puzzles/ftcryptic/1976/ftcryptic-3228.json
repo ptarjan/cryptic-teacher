@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -420,15 +421,53 @@
    },
    "length": 8,
    "clue": {
-    "text": "Early invaders were strange soldiers",
+    "text": "Early invaders were Nero's strange soldiers",
     "enumeration": "8"
    },
    "solution": "NORSEMEN",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Early invaders were strange soldiers'. 'Early invaders' defines it and 'soldiers' is MEN, but nothing printed gives NORSE: 'strange' has no fodder, so a word is lost or misread, and no page image exists.",
-    "clue": "Early invaders were strange soldiers",
-    "answer": "NORSEMEN",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Early invaders",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "strange",
+         "at": 27,
+         "note": "strange means odd or unfamiliar, so the letters take an unusual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Nero's",
+         "at": 20
+        }
+       ]
+      },
+      {
+       "words": "soldiers",
+       "at": 35,
+       "gives": "MEN",
+       "note": "men is a usual word for the soldiers under an officer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Roman emperor's peculiar troops were the first to attack.",
+     "walkthrough": "Nero points to a Roman invasion of Britain; the invaders came from Scandinavia.",
+     "definitionFit": "The Vikings raided and settled Britain from the eighth century."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "strange"
+    }
    }
   },
   {

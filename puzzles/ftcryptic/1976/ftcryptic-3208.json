@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -713,7 +714,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Open to dispute, but one gets on after investigation ( 8) 6.00",
+    "text": "Open to dispute, but one gets on after investigation",
     "enumeration": "2,8",
     "separators": [
      {
@@ -723,11 +724,63 @@
     ]
    },
    "solution": "INQUESTION",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Open to dispute, but one gets on after investigation ( 8) 6.00'. The OCR text may be misread or garbled and no page image exists to read it off, so it cannot be checked; the run's reading would need 'Open to dispute, but one gets on after investigation' (OCR misread: the feed runs on into '( 8) 6.00', a broken letter count and a broadcast time from the next column), which is more than a misread and has no scan behind it.",
-    "clue": "Open to dispute, but one gets on after investigation ( 8) 6.00",
-    "answer": "INQUESTION",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Open to dispute",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 33,
+       "note": "after means later than, so this part of the clue comes behind the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "investigation",
+       "at": 39,
+       "gives": "INQUEST",
+       "note": "an inquest is an official investigation, above all into a sudden death"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "gets",
+         "at": 25,
+         "note": "gets means acquires, so the next part is joined on to it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one",
+         "at": 21,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "on",
+         "at": 30,
+         "gives": "ON"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A matter can be argued about, yet someone makes progress once it has been looked into.",
+     "walkthrough": "'Gets on' reads as makes progress; split it, and each word has its own job.",
+     "definitionFit": "A claim that can be challenged is not settled, so it is open to dispute."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gets"
+    }
    }
   },
   {
@@ -1220,15 +1273,34 @@
    },
    "length": 5,
    "clue": {
-    "text": "\"Things or things evangelical, things sacred or Walk.11. things profane\" (Bunyan)",
+    "text": "\"Things ——, or things evangelical, things sacred or things profane\" (Bunyan)",
     "enumeration": "5"
    },
    "solution": "MORAL",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Things or things evangelical, things sacred or Walk.11. things profane' (Bunyan). The stray 'Walk.11.' has run in from a neighbouring column and the gap after 'Things' is lost; no page image exists.",
-    "clue": "\"Things or things evangelical, things sacred or Walk.11. things profane\" (Bunyan)",
-    "answer": "MORAL",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Things ——, or things evangelical, things sacred or things profane\" (Bunyan)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Things ——, or things evangelical, things sacred or things profane\" (Bunyan)",
+       "at": 0,
+       "note": "a quotation with one word left out, from Talkative's list of subjects for conversation in The Pilgrim's Progress"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a gap to fill. In John Bunyan's The Pilgrim's Progress, Talkative offers to discuss pairs of contrasting subjects, and this is one side of a pair.",
+     "definitionFit": "Bunyan sets matters of right and wrong conduct beside matters of the Gospel."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {

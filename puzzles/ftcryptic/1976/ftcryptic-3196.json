@@ -78,7 +78,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1014,15 +1015,60 @@
    },
    "length": 7,
    "clue": {
-    "text": "Summaries getting us * unmanback among the engineers",
+    "text": "Summaries getting us back among the engineers",
     "enumeration": "7"
    },
    "solution": "RESUMES",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Summaries getting us * unmanback among the engineers'. The wordplay is US turned back inside REMES, but the stray '* unman' has run in, and no page image exists to read the clue without it.",
-    "clue": "Summaries getting us * unmanback among the engineers",
-    "answer": "RESUMES",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Summaries getting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 26,
+       "note": "among means in the middle of, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the engineers",
+       "at": 32,
+       "gives": "REMES",
+       "note": "REME is the Royal Electrical and Mechanical Engineers, a British Army corps, made plural for its members"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 21,
+         "note": "back means going the other way, so the letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "us",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Brief reports help some people to rejoin their technical colleagues.",
+     "walkthrough": "The corps is usually singular; the setter adds an S for its soldiers.",
+     "definitionFit": "A summary of a career or of events is a condensed account, known by this French word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "engineers"
+    }
    }
   },
   {
