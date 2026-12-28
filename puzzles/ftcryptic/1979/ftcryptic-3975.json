@@ -61,7 +61,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1154,15 +1155,43 @@
    },
    "length": 7,
    "clue": {
-    "text": "But the French put in chains draw in",
+    "text": "Hut the French put in chains",
     "enumeration": "7"
    },
    "solution": "SHACKLE",
-   "annotationWithheld": {
-    "why": "Held as 'But the French put in chains draw in': SHACK (Hut, misread 'But') + LE (the French) gives the answer, defined by 'put in chains', but the stray words 'draw in' have no job and no page image exists to read the clue off.",
-    "clue": "But the French put in chains draw in",
-    "answer": "SHACKLE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "put in chains",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Hut",
+       "at": 0,
+       "gives": "SHACK",
+       "note": "a hut is a roughly built cabin"
+      },
+      {
+       "words": "the French",
+       "at": 4,
+       "gives": "LE",
+       "note": "le is a French word for the"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nation has fastened up a small wooden cabin.",
+     "walkthrough": "'The French' looks like a people doing the chaining; it is only their word for 'the'.",
+     "definitionFit": "To fasten someone's wrists or ankles with metal links is to restrain them so."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
    }
   },
   {

@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -982,15 +983,48 @@
    },
    "length": 7,
    "clue": {
-    "text": "Doctor since facial disorder Burner: 9. has become severe",
+    "text": "Doctor since facial disorder has become severe",
     "enumeration": "7"
    },
    "solution": "DRASTIC",
-   "annotationWithheld": {
-    "why": "Held as 'Doctor since facial disorder Burner: 9. has become severe': DR + AS + TIC with 'severe' as definition works, but the stray words 'Burner: 9.' have run in from elsewhere on the page and no page image exists to read the clue off.",
-    "clue": "Doctor since facial disorder Burner: 9. has become severe",
-    "answer": "DRASTIC",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "severe",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Doctor",
+       "at": 0,
+       "gives": "DR"
+      },
+      {
+       "words": "since",
+       "at": 7,
+       "gives": "AS",
+       "note": "since can mean because"
+      },
+      {
+       "words": "facial disorder",
+       "at": 13,
+       "gives": "TIC",
+       "note": "an involuntary twitch, often of the face"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A medical man's twitch has grown much worse.",
+     "walkthrough": "'Since' reads as a word of time, but here it means because.",
+     "definitionFit": "Both describe measures that are extreme or harsh."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "since"
+    }
    }
   },
   {

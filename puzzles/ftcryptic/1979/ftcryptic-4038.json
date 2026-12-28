@@ -52,7 +52,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1505,15 +1506,55 @@
    },
    "length": 8,
    "clue": {
-    "text": "Example set this month by an English church down",
+    "text": "Example set this month by an English church",
     "enumeration": "8"
    },
    "solution": "INSTANCE",
-   "annotationWithheld": {
-    "why": "Held as 'Example set this month by an English church down': the stray word 'down' is the heading DOWN run into the clue, and there is no page image to confirm the clue as printed.",
-    "clue": "Example set this month by an English church down",
-    "answer": "INSTANCE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Example",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 23,
+       "note": "by means next to, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "this month",
+       "at": 12,
+       "gives": "INST",
+       "note": "inst., short for instant, means of the current month in old business letters"
+      },
+      {
+       "words": "an",
+       "at": 26,
+       "gives": "AN"
+      },
+      {
+       "words": "English church",
+       "at": 29,
+       "gives": "CE",
+       "note": "CE is the abbreviation for Church of England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A parish has lately been showing everyone how to behave.",
+     "walkthrough": "'Inst.' survives mainly in old commercial letters, as in 'your letter of the 5th inst.'",
+     "definitionFit": "Both words mean a single case that illustrates a general point."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "set"
+    }
    }
   }
  ]

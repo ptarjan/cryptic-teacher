@@ -52,7 +52,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -787,7 +788,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Friday governor fights the poachers",
+    "text": "Plucky governor fights the poachers",
     "enumeration": "4,6",
     "separators": [
      {
@@ -797,11 +798,40 @@
     ]
    },
    "solution": "GAMEWARDEN",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Friday governor signs the documents'. The OCR text may be misread or garbled and no page image exists to read it off, so it cannot be checked; the run's reading would need 'Bridge governor fights the poachers' (OCR misread: the feed reads 'Friday' where the wordplay needs 'Bridge', an example of a game), which is more than a misread and has no scan behind it.",
-    "clue": "Friday governor fights the poachers",
-    "answer": "GAMEWARDEN",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fights the poachers",
+      "at": 16,
+      "note": "a description of the job, standing for the person who does it"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Plucky",
+       "at": 0,
+       "gives": "GAME",
+       "note": "plucky means brave and willing to have a go"
+      },
+      {
+       "words": "governor",
+       "at": 7,
+       "gives": "WARDEN",
+       "note": "a governor is a person in charge of an institution"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brave colonial ruler takes on the men stealing his pheasants.",
+     "walkthrough": "The definition describes what the person does, so read it as 'one who fights the poachers'.",
+     "definitionFit": "This official protects wild animals on a reserve from people hunting them illegally."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "governor"
+    }
    }
   },
   {

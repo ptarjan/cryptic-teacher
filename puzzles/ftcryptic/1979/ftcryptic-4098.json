@@ -38,7 +38,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -361,7 +362,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "He's not bound to be given my eye away by spy",
+    "text": "He's not bound to be given away by spy",
     "enumeration": "4,5",
     "separators": [
      {
@@ -371,11 +372,46 @@
     ]
    },
    "solution": "FREEAGENT",
-   "annotationWithheld": {
-    "why": "Held as 'He's not bound to be given my eye away by spy': the parse is FREE (given away) + AGENT (spy), but the stray words 'my eye' were run in from elsewhere, no page image exists and a web search found no reprint of the clue.",
-    "clue": "He's not bound to be given my eye away by spy",
-    "answer": "FREEAGENT",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's not bound",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 32,
+       "note": "by means next to, so the two pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "given away",
+       "at": 21,
+       "gives": "FREE",
+       "note": "something given away costs nothing"
+      },
+      {
+       "words": "spy",
+       "at": 35,
+       "gives": "AGENT",
+       "note": "a spy is a secret operative working for a government"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man need not fear being betrayed by a secret operative.",
+     "walkthrough": "'Given away' suggests betrayal, but it is meant in the shop sense, of something handed out without charge.",
+     "definitionFit": "Someone such as a sportsman out of contract is tied to no club or employer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "given"
+    }
    }
   },
   {

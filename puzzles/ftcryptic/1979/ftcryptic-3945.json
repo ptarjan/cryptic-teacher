@@ -48,7 +48,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -737,15 +738,65 @@
    },
    "length": 7,
    "clue": {
-    "text": "Put it in a crowd to moving keep moving",
+    "text": "Put it in a crowd to keep moving",
     "enumeration": "7"
    },
    "solution": "AGITATE",
-   "annotationWithheld": {
-    "why": "Held as 'Put it in a crowd to moving keep moving': the first 'moving' is a stray word run into the clue, and no page image exists to read the true wording. Likely 'Put it in a crowd to keep moving', A + GATE round IT.",
-    "clue": "Put it in a crowd to moving keep moving",
-    "answer": "AGITATE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "keep moving",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 10,
+       "gives": "A"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "Put",
+         "at": 0,
+         "note": "put is an instruction to place some letters somewhere"
+        },
+        {
+         "text": "in",
+         "at": 7,
+         "note": "in tells you that some letters go within others"
+        }
+       ],
+       "parts": [
+        {
+         "words": "crowd",
+         "at": 12,
+         "gives": "GATE",
+         "note": "a gate is the number of people attending a sports match"
+        },
+        {
+         "words": "it",
+         "at": 4,
+         "gives": "IT",
+         "note": "the word it is used just as it stands"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is dropped among a mass of people to stop them standing still.",
+     "walkthrough": "In British sport the 'gate' is the number of spectators who paid to get in.",
+     "definitionFit": "To stir or shake something is to stop it from settling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "crowd"
+    }
    }
   },
   {

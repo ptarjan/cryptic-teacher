@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1220,15 +1221,54 @@
    },
    "length": 5,
    "clue": {
-    "text": "Competitor overturns eng",
+    "text": "Competitor overturns engineers' vehicle",
     "enumeration": "5"
    },
    "solution": "RACER",
-   "annotationWithheld": {
-    "why": "Held as 'Competitor overturns eng': the clue is cut short after 'eng' (perhaps engineers' car, RE + CAR reversed); no page image exists and a web search found no copy of the full clue.",
-    "clue": "Competitor overturns eng",
-    "answer": "RACER",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Competitor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "overturns",
+       "at": 11,
+       "note": "overturns means flips over, so the letters run the opposite way"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "engineers'",
+         "at": 21,
+         "gives": "RE",
+         "note": "RE is the abbreviation for the Royal Engineers, a British Army corps"
+        },
+        {
+         "words": "vehicle",
+         "at": 32,
+         "gives": "CAR",
+         "note": "a motor vehicle for a few passengers"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rival driver crashes a van belonging to some technicians.",
+     "definitionFit": "Anyone taking part in a contest of speed is trying to beat the others."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "overturns"
+    }
    }
   },
   {
