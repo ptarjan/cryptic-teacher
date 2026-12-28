@@ -354,6 +354,17 @@ held["TGRH/1931-05-08"] = {"doc": "OWN", "records": ["R9"]}
 e = gale_docs.lookup("TGRH", day, Gale(), kind="page-14", docs=held)
 assert (e["doc"], e["records"], e["held"]) == ("NEAR", ["R14"], [["R9"]]) and "others" not in e, e
 assert not gale_docs.stale("TGRH", {**e, "matcher": gale_docs.matcher("TGRH", "page-14")})
+# The Independent on Sunday's Beelzebub by name, where the date's own row holds the Prize Crossword's page.
+Gale.arts = [("PZ", "The Prize Crossword", 3), ("SOL", "Beelzebub solutions", 5), ("BZ", "Beezebub Crossword No. 1160", 14)]
+e = gale_docs.lookup("INDA", D(2012, 5, 27), Gale(), kind="beelzebub", docs={})
+assert (e["doc"], e["records"], e["kind"]) == ("BZ", ["R14"], "beelzebub"), e
+assert gale_docs.known_kind("beelzebub") and gale_docs.previewed("INDA", D(2012, 5, 27), "beelzebub")
+# Untitled: the previews start at the page a neighbouring week's Beelzebub was on, never one a Prize row names.
+beside = {"INDA/2015-09-13": {"doc": "A", "title": "Beelzebub Crossword", "page": 108},
+          "INDA/2015-08-30": {"doc": "B", "title": "The Prize Crossword", "page": 40},
+          "INDA/2015-09-06": {"doc": "C", "title": "The Prize Crossword", "page": 39}}
+pages = gale_docs.preview_pages("INDA", D(2015, 9, 6), 150, beside, "beelzebub")
+assert pages[:3] == [108, 107, 109] and 40 not in pages, pages
 gale_docs.articles = real_articles
 gf.REQUESTS = tmp / "requests.txt"
 gf.REQUESTS.write_text("!TGRH/page-14/1931-05-08 TGRH/page-x/1931-05-08")

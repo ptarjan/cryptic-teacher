@@ -89,7 +89,7 @@ GALE = {"TTDA": ("times", None), "LSNR": ("listener", "listener"), "TGRH": ("tel
         "FTHA": ("ftcryptic", None), "INDA": ("independent", "beelzebub"), "STHA": (None, "sundaytimes"),
         "TLSH": ("tls", "tls")}
 #: The first word of a lookup's kind (gale_docs.KINDS), "inda-prize" whole.
-KINDS = {"inda-prize": "indysunday", "mephisto": "mephisto", "jumbo": "timesjumbo", "listener": "listener"}
+KINDS = {"inda-prize": "indysunday", "beelzebub": "beelzebub","mephisto": "mephisto", "jumbo": "timesjumbo", "listener": "listener"}
 #: The desktop reader's names of papers, where they are not the series'.
 FEED_PAPERS = {"ft": "ftcryptic", "guardian": "cryptic", "sunday-times": "sundaytimes", "sunday-telegraph": "sundaytel",
                "independent-on-sunday": "beelzebub", "times-jumbo": "timesjumbo"}

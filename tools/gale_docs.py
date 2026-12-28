@@ -613,6 +613,21 @@ def inda_prize_article(titles, number=None):
     return min(cands)[1] if cands else None
 
 
+#: The Independent on Sunday's Beelzebub asked for by name (INDA/beelzebub/2015-09-06): the date's plain row saved
+#: the issue's other crossword page, so its document is held and the plain row is never fetched again. A row of its
+#: own kind, filed as the date's edition beside that page.
+BEELZEBUB_KIND = "beelzebub"
+MATCHER[BEELZEBUB_KIND] = 1
+#: Its title, OCR's "Beezebub" too.
+BEELZEBUB_TITLE = re.compile(r"\bb\w{3,8}bub", re.IGNORECASE)
+
+
+def beelzebub_article(titles, number=None):
+    """The index into `titles` of the Beelzebub, or None."""
+    return next((i for i, t in enumerate(titles)
+                 if BEELZEBUB_TITLE.search(t) and not re.search(r"solutions?\b|winners|answers", t, re.IGNORECASE)), None)
+
+
 #: The Jumbo's solution, printed one or two Saturdays after the puzzle (same
 #: Saturday/Bank Holiday issues, on the puzzles page): "Solution to Jumbo 477",
 #: "Solution to Bank Holiday Jumbo 168", "Solution to Jumbo Corssword 169"
@@ -696,7 +711,7 @@ def contents(prod, day, folder=None):
 #: The finder of each kind of row in TTDA beside the daily cryptic.
 KINDS = {LISTENER_KIND: listener_article, JUMBO_KIND: jumbo_article, JUMBO_SOLUTION_KIND: jumbo_solution_article,
          MEPHISTO_KIND: mephisto_article, MEPHISTO_SOLUTION_KIND: mephisto_solution_article,
-         INDA_PRIZE_KIND: inda_prize_article, CONTENTS_KIND: lambda titles, number=None: None}
+         INDA_PRIZE_KIND: inda_prize_article, BEELZEBUB_KIND: beelzebub_article, CONTENTS_KIND: lambda titles, number=None: None}
 
 
 #: Documents known not to be the day's cryptic (one line each, last word the
@@ -1027,7 +1042,8 @@ PREVIEW_PRODUCTS = ("FTHA", "INDA", "STHA", "TGRH", "LSNR", "TTDA")
 #: The Times Jumbo and the Independent on Sunday's Prize are told from the other grids of their pages by their size
 #: (gale_grids): of known pages, 12 of 12 Jumbos of 1998-2014 and 10 of 10 Prizes of 1990-2013, and no other of the
 #: some 320 pages previewed beside them (2026-12-27).
-PREVIEW_KINDS = (("TTDA", LISTENER_KIND), ("STHA", MEPHISTO_KIND), ("TTDA", JUMBO_KIND), ("INDA", INDA_PRIZE_KIND))
+PREVIEW_KINDS = (("TTDA", LISTENER_KIND), ("STHA", MEPHISTO_KIND), ("TTDA", JUMBO_KIND), ("INDA", INDA_PRIZE_KIND),
+                 ("INDA", BEELZEBUB_KIND))
 #: The rows of another puzzle the same issue prints, whose known page is not previewed for this one.
 OTHER_PUZZLES = (("STHA", MEPHISTO_KIND), ("TTDA", LISTENER_KIND))
 PREVIEWS = 12
@@ -1050,6 +1066,9 @@ def preview_pages(prod, day, last, docs, kind=None):
         near = list(dict.fromkeys(near_pages(row, day, docs)[:3] + week_pages(prod, day, docs)))
     else:
         near = near_pages(row, day, docs) or near_pages(row, day, docs, 52)
+    if kind == BEELZEBUB_KIND:  # its own rows are few: the plain rows that did save a Beelzebub say where it is
+        named = {k: e for k, e in docs.items() if BEELZEBUB_TITLE.search((e or {}).get("title") or "")}
+        near = near_pages(prod, day, named) or near_pages(prod, day, named, 52)
     if kind == INDA_PRIZE_KIND:
         others = []  # its grid is told by its size, and on a spread the Beelzebub's indexed page is the Prize's too
     else:
@@ -1133,7 +1152,7 @@ def preview_entry(prod, day, dvis, gale, docs=None, kind=None, grid=None, skip=(
             seen.append(page)
             if grid(gale.preview(prod, by_page[page])):
                 # Not the document the ordinary crossword's row has: a page is downloaded once a document.
-                if kind in (JUMBO_KIND, INDA_PRIZE_KIND):
+                if kind in (JUMBO_KIND, INDA_PRIZE_KIND, BEELZEBUB_KIND):
                     # These rows share a page with many articles, any of which another row may have downloaded.
                     used = {str(e.get("doc")).upper() for e in docs.values()}
                     a = min(arts, key=lambda a: (str(a["docId"]).upper() in used, abs(int(a["startingPage"]) - page)))
@@ -1147,7 +1166,8 @@ def preview_entry(prod, day, dvis, gale, docs=None, kind=None, grid=None, skip=(
 
 
 #: The check a kind's previews are put to, preview_grid for any other row.
-PREVIEW_CHECKS = {MEPHISTO_KIND: "preview_barred", JUMBO_KIND: "preview_jumbo", INDA_PRIZE_KIND: "preview_prize"}
+PREVIEW_CHECKS = {MEPHISTO_KIND: "preview_barred", JUMBO_KIND: "preview_jumbo", INDA_PRIZE_KIND: "preview_prize",
+                  BEELZEBUB_KIND: "preview_barred"}
 _EYES = []  # the thread that asks the gaming PC, with its own session there, and the future of that session's opening
 
 

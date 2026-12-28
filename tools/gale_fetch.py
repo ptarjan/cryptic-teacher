@@ -916,7 +916,9 @@ def solution_rows(got, docs=None, prods=None, years=None):
 #: a bare ISO date is the Times'; PROD/date (INDA/1995-01-01, the gale_docs
 #: cache-key form) another Gale product's (never rewritten here; a date with
 #: nothing to fetch costs nothing once looked up); PROD/kind/date
-#: (INDA/inda-prize/1997-03-09) its row of a gale_docs.KINDS kind; TGRH/page-14/1931-05-08 a page of an issue whose
+#: (INDA/inda-prize/1997-03-09) its row of a gale_docs.KINDS kind (the Independent on Sunday's two puzzles are asked
+#: apart: INDA/inda-prize/date the Prize Crossword, INDA/beelzebub/date the Beelzebub where the date's plain row saved
+#: the other page); TGRH/page-14/1931-05-08 a page of an issue whose
 #: saved page was the wrong one (gale_docs.asked_page), kept beside that one. A leading "!" marks a date
 #: urgent: a run narrowed by --only fetches it too, whatever its product.
 REQUESTS = Path(os.path.expanduser("~/.cache/gale_inbox/requests.txt"))
@@ -1094,7 +1096,7 @@ def file_page(body, prod, day, doc, e):
         gale_inbox.lay_out_fetched(day, doc, body, e, prod=prod, staging=TGRH_STAGING)
         return
     put(body, f"GALE_{doc}.pdf", fetched_dir(prod, e.get("kind"), day))
-    if e.get("kind") in gale_docs.KINDS and e["kind"] != gale_docs.INDA_PRIZE_KIND:
+    if e.get("kind") in gale_docs.KINDS and e["kind"] not in (gale_docs.INDA_PRIZE_KIND, gale_docs.BEELZEBUB_KIND):
         # Not that date's edition (the daily crossword's) nor a magazine
         # page: only kept, and so, with no local layout, nothing to guard
         # when the Mac's media root is not mounted.
