@@ -71,10 +71,12 @@ with tempfile.TemporaryDirectory() as t:
         git(main, "worktree", "add", "-q", "--detach", "--no-checkout", str(t / name), "master")
         return t / name
 
-    def index_later():
-        """The main checkout's index as written well after its files: an entry as new as the index is not trusted."""
+    def index_later(*trees):
+        """The main checkout's index, and each of `trees`', as written well after its files: an entry as new as the
+        index is not trusted, and one tick of a runner's clock can hold both writes."""
         due = time.time() + link_tree.REFRESH_SECS + 60
-        os.utime(main / ".git" / "index", (due, due))
+        for d in (main, *trees):
+            os.utime(git(d, "rev-parse", "--path-format=absolute", "--git-path", "index").strip(), (due, due))
         return due
 
     if os.geteuid() == 0:
@@ -162,7 +164,7 @@ with tempfile.TemporaryDirectory() as t:
     os.geteuid = uid
     git(plain, "reset", "-q", "--hard")
     check("then an ordinary checkout", (held(plain), shared(plain)), (four, 0))
-    index_later()
+    index_later(plain)
     check("which a refresh links whole", (link_tree.refresh(main, plain), held(plain), dirty(plain)), (19, four, ""))
 
     # A shortage of disk leaves a linked tree; removing one leaves the main checkout.
