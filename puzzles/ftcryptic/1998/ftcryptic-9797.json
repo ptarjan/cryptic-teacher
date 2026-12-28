@@ -16,8 +16,51 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-28",
+  "check": "30 entries, 60 crossings, 0 conflicts",
+  "looked": {
+   "4-down": {
+    "answer": "CHARGED",
+    "sure": 96,
+    "flag": false
+   },
+   "5-across": {
+    "answer": "OBJECT",
+    "sure": 99,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "EIGHT",
+    "sure": 88,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "EMBER",
+    "sure": 96,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "SATYR",
+    "sure": 96,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "STRAND",
+    "sure": 99,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "LONGTRAIN",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +73,36 @@
    "clue": {
     "text": "Seamy side of the Black and White Minstrel Show?",
     "enumeration": "8"
+   },
+   "solution": "COALFACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seamy side",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "COAL FACE",
+     "parts": [
+      {
+       "words": "Black and White Minstrel Show",
+       "at": 18,
+       "note": "the performers on this old British television show wore make-up as dark as the household fuel, and that is what they had on show"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An exposé promises the sordid truth behind an old television variety programme.",
+     "walkthrough": "The Black and White Minstrel Show was a BBC variety programme (1958-78) whose white singers wore black make-up. 'Seamy' is meant literally: having a seam.",
+     "definitionFit": "It is the exposed wall of a mine, the side where the seam is being cut."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Seamy"
+    }
    }
   },
   {
@@ -43,6 +116,47 @@
    "clue": {
     "text": "Plenty in the firm not worth much?",
     "enumeration": "6"
+   },
+   "solution": "CHEAPO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not worth much?",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in tells you that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the firm",
+       "at": 10,
+       "gives": "CO",
+       "note": "Co is the abbreviation for company"
+      },
+      {
+       "words": "Plenty",
+       "at": 0,
+       "gives": "HEAP",
+       "note": "a heap is an informal word for a large amount"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether having lots of money in the company is really any use.",
+     "definitionFit": "It is an informal word for something inexpensive and usually of poor quality."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Plenty"
+    }
    }
   },
   {
@@ -56,6 +170,68 @@
    "clue": {
     "text": "A drink, around tidal wave time, in the trees",
     "enumeration": "9"
+   },
+   "solution": "ARBORETUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the trees",
+      "at": 33,
+      "note": "the phrase describes where a visitor to this place would be, rather than naming the place itself"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "around",
+         "at": 9,
+         "note": "around can mean surrounding, so one piece goes about others"
+        }
+       ],
+       "parts": [
+        {
+         "words": "drink",
+         "at": 2,
+         "gives": "RUM",
+         "note": "rum is a spirit made from sugar cane"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "tidal wave",
+           "at": 16,
+           "gives": "BORE",
+           "note": "a bore is a tidal wave that runs up a river, as on the Severn in England"
+          },
+          {
+           "words": "time",
+           "at": 27,
+           "gives": "T"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody enjoys a tipple up in the branches as the great wave is due.",
+     "walkthrough": "The definition is loose: it describes being in the place rather than naming it. A tidal wave here is the kind that runs up a river.",
+     "definitionFit": "It is a botanical garden devoted to trees, so a visitor there is among them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drink"
+    }
    }
   },
   {
@@ -78,7 +254,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "FORLEGALREASONS"
   },
   {
    "number": 4,
@@ -91,6 +268,30 @@
    "clue": {
     "text": "Accused of having been aggressive?",
     "enumeration": "7"
+   },
+   "solution": "CHARGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Accused",
+      "at": 0,
+      "meaning": "formally said by the police to have committed a crime"
+     },
+     {
+      "text": "having been aggressive?",
+      "at": 11,
+      "meaning": "rushed forward to attack, as a bull or a cavalry regiment does"
+     }
+    ],
+    "explanation": {
+     "surface": "A defendant faces a complaint about violent behaviour.",
+     "walkthrough": "The whole clue reads as one courtroom sentence, but each half means the word by itself.",
+     "definitionFit": "One sense is facing a formal allegation in court; the other is having rushed at an enemy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "aggressive"
+    }
    }
   },
   {
@@ -104,6 +305,30 @@
    "clue": {
     "text": "Don't approve of a thing",
     "enumeration": "6"
+   },
+   "solution": "OBJECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Don't approve",
+      "at": 0,
+      "meaning": "to say that you are against something"
+     },
+     {
+      "text": "a thing",
+      "at": 17,
+      "meaning": "any item that can be seen and touched"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody is hard to please and dislikes everything.",
+     "walkthrough": "The two halves are pronounced differently: the verb is stressed on its second syllable, the noun on its first.",
+     "definitionFit": "As a verb it is to express opposition; as a noun it is any material item."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "thing"
+    }
    }
   },
   {
@@ -126,7 +351,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "BORNSOBEAUTIFUL"
   },
   {
    "number": 7,
@@ -139,6 +365,31 @@
    "clue": {
     "text": "The next is a shell",
     "enumeration": "5"
+   },
+   "solution": "EIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The next",
+      "at": 0,
+      "meaning": "look at this clue's own number and count one more"
+     },
+     {
+      "text": "a shell",
+      "at": 12,
+      "meaning": "a shell is a light, narrow racing boat, here one named for the size of its crew"
+     }
+    ],
+    "explanation": {
+     "surface": "A beachcomber, or perhaps a gunner, says what is coming next.",
+     "walkthrough": "The clue refers to its own place in the list: it is number 7. The shell is for rowing, not from a beach or a gun.",
+     "definitionFit": "It is the number following this clue's seven, and also a rowing boat with that many oarsmen."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shell"
+    }
    }
   },
   {
@@ -158,6 +409,60 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TRAMRIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this should keep me on the rails",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "in tells you that some letters sit within another word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "business",
+       "at": 12,
+       "gives": "TRADE",
+       "note": "trade is business, the buying and selling of goods"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Sir",
+         "at": 0,
+         "gives": "MR",
+         "note": "Mr is a title for a man, as Sir is"
+        },
+        {
+         "words": "I'm",
+         "at": 5,
+         "gives": "I",
+         "note": "I'm is read as I am, and the I is what is used"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reformed character assures a gentleman that his new job will keep him out of trouble.",
+     "walkthrough": "Staying 'on the rails' suggests behaving well; here the rails are real ones, set in a city street.",
+     "definitionFit": "It is a journey in a vehicle that runs on tracks along the street."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rails"
+    }
    }
   },
   {
@@ -171,6 +476,47 @@
    "clue": {
     "text": "Office in old city held by lover",
     "enumeration": "6"
+   },
+   "solution": "BUREAU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Office",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "held by",
+       "at": 19,
+       "note": "something held is gripped on both sides by whatever holds it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lover",
+       "at": 27,
+       "gives": "BEAU",
+       "note": "a beau is a boyfriend or male admirer"
+      },
+      {
+       "words": "old city",
+       "at": 10,
+       "gives": "UR",
+       "note": "Ur was an ancient city of Mesopotamia, a crossword favourite"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody's sweetheart owns business premises in the historic part of town.",
+     "definitionFit": "It can be an agency or a government department, as in the Federal one of Investigation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lover"
+    }
    }
   },
   {
@@ -184,6 +530,31 @@
    "clue": {
     "text": "Fast time out of the fire",
     "enumeration": "5"
+   },
+   "solution": "EMBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fast time",
+      "at": 0,
+      "meaning": "fast here means going without food: the word is attached to certain days of fasting in the church calendar"
+     },
+     {
+      "text": "out of the fire",
+      "at": 10,
+      "meaning": "a glowing piece of coal or wood that comes from a fire"
+     }
+    ],
+    "explanation": {
+     "surface": "An athlete sets a quick time in escaping the flames.",
+     "walkthrough": "'Fast' has nothing to do with speed. Four times a year the Church kept three days of fasting and prayer known by this name.",
+     "definitionFit": "The word names certain church fasting days, and also a hot fragment left from a blaze."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Fast"
+    }
    }
   },
   {
@@ -203,6 +574,51 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "AQUAREGIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to dissolve gold",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "funny Irish",
+       "at": 2,
+       "gives": "QUARE",
+       "note": "quare is an Irish form of queer, meaning odd or funny, as in Brendan Behan's play The Quare Fellow"
+      },
+      {
+       "words": "American soldier",
+       "at": 14,
+       "gives": "GI",
+       "note": "a GI is a private in the US army"
+      },
+      {
+       "words": "one",
+       "at": 32,
+       "gives": "A",
+       "note": "one is a, as in 'a hundred' for 'one hundred'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A comical GI with Irish roots has a talent for melting down bullion.",
+     "walkthrough": "'Irish' belongs with 'funny', giving a dialect word, not with 'American'. The Latin name means 'royal water', because it attacks the noble metals.",
+     "definitionFit": "It is a mixture of nitric and hydrochloric acids, used on gold because neither acid works alone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Irish"
+    }
    }
   },
   {
@@ -216,6 +632,56 @@
    "clue": {
     "text": "Shark with head of parrot or dog",
     "enumeration": "9"
+   },
+   "solution": "PORBEAGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shark",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head of",
+         "at": 11,
+         "note": "the head of a word is the letter that leads it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "parrot",
+         "at": 19
+        }
+       ]
+      },
+      {
+       "words": "or",
+       "at": 26
+      },
+      {
+       "words": "dog",
+       "at": 29,
+       "gives": "BEAGLE",
+       "note": "a beagle is a small hound used for hunting hares"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sea monster has the face of some quite different animal.",
+     "walkthrough": "The 'or' looks like a choice between two animals, but it is there for its own letters.",
+     "definitionFit": "It is a large species of the North Atlantic, related to the great white."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "or"
+    }
    }
   },
   {
@@ -229,6 +695,30 @@
    "clue": {
     "text": "Wolf as god of the woods",
     "enumeration": "5"
+   },
+   "solution": "SATYR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wolf",
+      "at": 0,
+      "meaning": "a wolf is a man who pursues women lustfully"
+     },
+     {
+      "text": "god of the woods",
+      "at": 8,
+      "meaning": "a woodland deity of Greek myth, part man and part goat"
+     }
+    ],
+    "explanation": {
+     "surface": "A forest tribe worships a wild animal as its deity.",
+     "walkthrough": "The wolf is a human one: slang for a predatory womaniser.",
+     "definitionFit": "In Greek myth it is a lustful woodland being, and so the word also describes a lecherous man."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Wolf"
+    }
    }
   },
   {
@@ -242,6 +732,30 @@
    "clue": {
     "text": "Leave on shore is in Central London",
     "enumeration": "6"
+   },
+   "solution": "STRAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leave on shore",
+      "at": 0,
+      "meaning": "to run a ship aground, or to abandon someone on a beach"
+     },
+     {
+      "text": "in Central London",
+      "at": 18,
+      "meaning": "a famous street running from Trafalgar Square towards the City of London"
+     }
+    ],
+    "explanation": {
+     "surface": "A sailor on shore leave spends it in the capital.",
+     "walkthrough": "'Leave' looks like a sailor's holiday but is a verb. The London half is a street, familiar from the British Monopoly board.",
+     "definitionFit": "To beach someone is one sense; the other is a street in Westminster, home of the Savoy Hotel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Leave"
+    }
    }
   },
   {
@@ -255,6 +769,40 @@
    "clue": {
     "text": "Erect, although bloody and bound we may be",
     "enumeration": "7"
+   },
+   "solution": "UNBOWED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Erect, although bloody",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may be",
+       "at": 36,
+       "note": "may be suggests a possible form the letters could take"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bound we",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Beaten and tied-up prisoners still stand tall.",
+     "walkthrough": "The definition recalls W. E. Henley's poem Invictus, in which the speaker's head is bloody but still held high.",
+     "definitionFit": "Someone who has not given in keeps the head upright, just as in Henley's famous line."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "bound"
+    }
    }
   },
   {
@@ -279,11 +827,46 @@
      }
     ]
    },
+   "solution": "WHOCANNOT",
    "group": [
     "16-down",
     "20-down",
     "3-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A man none, before the law's door clangs, can identify (especially your reporter?)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "can identify",
+       "at": 42,
+       "note": "can identify suggests that these letters are able to establish something else, once rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A man none, before the law's door clangs",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Before the cell door shuts, nobody may reveal the prisoner, least of all the press.",
+     "walkthrough": "The whole clue describes the answer, a stock phrase of British court reporting. The anagram signal, 'can identify', is a loose one, and the bracketed words only add to the description.",
+     "definitionFit": "Newspapers use this phrase of a person whose identity the courts forbid them to print."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "clangs"
+    }
+   }
   },
   {
    "number": 17,
@@ -311,10 +894,39 @@
      }
     ]
    },
+   "solution": "WHYWASHE",
    "group": [
     "17-down",
     "6-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A question of his congenital fairness, before that of his very existence",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A question of his congenital fairness, before that of his very existence",
+       "at": 0,
+       "note": "fairness here is good looks, and congenital means present from birth; a rude song asks about that first, and then why he came into the world at all"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A philosopher debates whether a man is naturally just, and then whether he exists.",
+     "walkthrough": "This is the opening of a mocking song sung by British rugby players and at parties; its next line asks why he was born at all.",
+     "definitionFit": "The song's first line asks how he came to be good-looking from birth; the next asks why he exists."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fairness"
+    }
+   }
   },
   {
    "number": 18,
@@ -327,6 +939,52 @@
    "clue": {
     "text": "Sound at the back certain to be from the shoulder",
     "enumeration": "7"
+   },
+   "solution": "HUMERUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to be from the shoulder",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Sound",
+       "at": 0,
+       "gives": "HUM",
+       "note": "a hum is a low, continuous sound"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "at the back",
+         "at": 6,
+         "note": "at the back suggests starting from the rear, so letters are read from last to first"
+        }
+       ],
+       "parts": [
+        {
+         "words": "certain",
+         "at": 18,
+         "gives": "SURE",
+         "note": "sure means certain, having no doubt"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A noise behind someone must be coming from their shoulder.",
+     "definitionFit": "It is the bone of the upper arm, which runs from the shoulder to the elbow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sound"
+    }
    }
   },
   {
@@ -340,6 +998,41 @@
    "clue": {
     "text": "Her identity was questioned, as Livy expounded",
     "enumeration": "6"
+   },
+   "solution": "SYLVIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Her identity was questioned",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "expounded",
+       "at": 37,
+       "note": "expounded means set out in detail, so the letters are set out afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "as Livy",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Roman historian describes doubts over who some woman really was.",
+     "walkthrough": "The question is Shakespeare's: a song in The Two Gentlemen of Verona, set to music by Schubert, asks who she is. Livy was a Roman historian.",
+     "definitionFit": "The song 'Who is Silvia?' asks about her; her name has this other common spelling."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "questioned"
+    }
    }
   },
   {
@@ -353,6 +1046,56 @@
    "clue": {
     "text": "Proclaim what the shield says — fire nearly working?",
     "enumeration": "6"
+   },
+   "solution": "BLAZON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Proclaim what the shield says",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "nearly",
+         "at": 37,
+         "note": "nearly means not quite all, so the final letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fire",
+         "at": 32,
+         "gives": "BLAZE",
+         "note": "a blaze is a large fire"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "words": "working",
+       "at": 44,
+       "gives": "ON",
+       "note": "a machine that is working is on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A knight reads out the motto on his shield while the hearth smoulders.",
+     "walkthrough": "The shield is a heraldic one: the verb means both to proclaim and to describe a coat of arms in the proper terms.",
+     "definitionFit": "In heraldry it is to describe a coat of arms formally; more widely, to announce publicly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shield"
+    }
    }
   },
   {
@@ -375,7 +1118,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "BENAMED"
   },
   {
    "number": 21,
@@ -388,6 +1132,47 @@
    "clue": {
     "text": "Cape Horn, a terrible fix for sailors?",
     "enumeration": "6"
+   },
+   "solution": "ANCHOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fix for sailors?",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "terrible",
+       "at": 13,
+       "note": "terrible means very bad, so the letters are in a bad state and need rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cape",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the abbreviation for cape on maps"
+      },
+      {
+       "words": "Horn, a",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rounding the tip of South America puts a crew in dreadful trouble.",
+     "walkthrough": "'Fix' looks like a predicament, but here it is something that fixes a thing in place.",
+     "definitionFit": "It is the heavy iron device that sailors drop to hold a ship fast."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fix"
+    }
    }
   },
   {
@@ -401,6 +1186,52 @@
    "clue": {
     "text": "Western girl (either way) says she would … go home?",
     "enumeration": "5"
+   },
+   "solution": "WANNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "says she would … go home?",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Western",
+       "at": 0,
+       "gives": "W"
+      },
+      {
+       "op": "palindrome",
+       "indicators": [
+        {
+         "text": "either way",
+         "at": 14,
+         "note": "either way means the name is the same read forwards or backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "girl",
+         "at": 8,
+         "gives": "ANNA",
+         "note": "Anna is a girl's name"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A homesick cowgirl hints that she would like to leave.",
+     "walkthrough": "The definition needs its last two words as context: the girl says she '... go home', in casual speech.",
+     "definitionFit": "It is casual speech for 'want to', as a homesick person might say it before 'go home'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Western"
+    }
    }
   },
   {
@@ -414,6 +1245,40 @@
    "clue": {
     "text": "Wandering? No, worse than that",
     "enumeration": "5"
+   },
+   "solution": "NOMAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wandering?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "No",
+       "at": 11
+      },
+      {
+       "words": "worse than that",
+       "at": 15,
+       "gives": "MAD",
+       "note": "someone whose mind is worse than wandering is mad"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A doctor says the patient is not merely rambling but in a far worse state.",
+     "walkthrough": "'Wandering' is used twice over: of the feet for the definition, and of the mind for what is 'worse than that'.",
+     "definitionFit": "It describes a member of a people who move from place to place with no fixed home."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Wandering"
+    }
    }
   },
   {
@@ -433,6 +1298,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LONGTRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Follower of the bride",
+      "at": 0,
+      "meaning": "the trailing part of a wedding dress, when there is plenty of it"
+     },
+     {
+      "text": "has many coaches",
+      "at": 22,
+      "meaning": "coaches are railway carriages, and this has a lot of them"
+     }
+    ],
+    "explanation": {
+     "surface": "A bridesmaid turns out to have a whole team of sports instructors.",
+     "walkthrough": "The follower is not a bridesmaid but part of the dress, and the coaches are railway carriages.",
+     "definitionFit": "It sweeps along the aisle behind a grand wedding gown; on a railway, it pulls lots of carriages."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "coaches"
+    }
    }
   },
   {
@@ -446,6 +1336,40 @@
    "clue": {
     "text": "Pommy is US version of powwow",
     "enumeration": "9"
+   },
+   "solution": "SYMPOSIUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "powwow",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "version of",
+       "at": 12,
+       "note": "a version of something is another form of it, so the letters take a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pommy is US",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Englishman abroad is what Americans have in place of a tribal gathering.",
+     "walkthrough": "'Pommy' is Australian slang for an English person, there only for its letters.",
+     "definitionFit": "It is a conference where people meet to discuss a subject."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pommy"
+    }
    }
   },
   {
@@ -459,6 +1383,43 @@
    "clue": {
     "text": "Bird making a noise in church",
     "enumeration": "5"
+   },
+   "solution": "FINCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "making a noise",
+       "at": 5,
+       "gives": "F",
+       "note": "F stands for forte, the musical instruction to play loudly"
+      },
+      {
+       "words": "in",
+       "at": 20
+      },
+      {
+       "words": "church",
+       "at": 23,
+       "gives": "CH"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sparrow trapped among the pews disturbs the service.",
+     "definitionFit": "It is a small seed-eating songbird, such as the chaffinch's family."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "noise"
+    }
    }
   },
   {
@@ -472,6 +1433,40 @@
    "clue": {
     "text": "First in the field establishes a claim",
     "enumeration": "6"
+   },
+   "solution": "ELDEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "First",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "in tells you to look within the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the field establishes a claim",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pioneer stakes out his plot before anyone else arrives.",
+     "walkthrough": "The surface also hints at the answer: by the old rule of inheritance, the first child had the claim to the estate.",
+     "definitionFit": "The first child to be born in a family is senior to all the others."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "field"
+    }
    }
   },
   {
@@ -485,6 +1480,43 @@
    "clue": {
     "text": "I bow down where I shouldn't: I'm performing in due course",
     "enumeration": "8"
+   },
+   "solution": "IDOLATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I bow down where I shouldn't",
+      "at": 0,
+      "note": "the speaker describes himself, and the answer is the word for such a person"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I'm performing",
+       "at": 30,
+       "gives": "IDO",
+       "note": "to perform is to do, so the speaker says 'I do'"
+      },
+      {
+       "words": "in due course",
+       "at": 45,
+       "gives": "LATER",
+       "note": "later means at some time after now"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nervous actor practises his bows in the wrong place before going on stage.",
+     "walkthrough": "The bowing looks like an actor's, but it is an act of worship offered to the wrong thing.",
+     "definitionFit": "Such a person worships false gods, kneeling before images, which the Ten Commandments forbid."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bow"
+    }
    }
   }
  ]

@@ -30,8 +30,31 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-28",
+  "check": "29 entries, 52 crossings, 0 conflicts",
+  "looked": {
+   "3-down": {
+    "answer": "ATLANTEAN",
+    "sure": 99,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "TRAFFIC",
+    "sure": 98,
+    "flag": false
+   },
+   "10-down": {
+    "answer": "WRAPPEDUP",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -45,10 +68,33 @@
     "text": "Coal-pit dross",
     "enumeration": "6:6"
    },
+   "solution": "DORCAS",
    "group": [
     "1-across",
     "4-across"
-   ]
+   ],
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Coal-pit dross",
+       "at": 0,
+       "note": "the preamble tells you to rearrange the letters of each across clue into two names"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "This is the waste rock and dust left over from mining.",
+     "walkthrough": "The first is a minor part, and the second is a swaggering soldier who follows Falstaff.",
+     "definitionFit": "Dorcas is a shepherdess in The Winter's Tale and Pistol a braggart soldier in the Henry plays, so both are Shakespearean characters."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 1,
@@ -61,6 +107,58 @@
    "clue": {
     "text": "Harsh lawmaker turns car during party",
     "enumeration": "5"
+   },
+   "solution": "DRACO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Harsh lawmaker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "during",
+       "at": 25,
+       "note": "during means in the course of, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "party",
+       "at": 32,
+       "gives": "DO",
+       "note": "a do is an informal word for a party"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns",
+         "at": 15,
+         "note": "turns means goes round to face the other way, so letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "car",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stern legislator does a spot of driving while the guests are celebrating.",
+     "walkthrough": "He drew up the first written laws of Athens, which punished even small offences with death.",
+     "definitionFit": "He was the Athenian legislator whose severe code gave English the word 'draconian'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
    }
   },
   {
@@ -74,6 +172,41 @@
    "clue": {
     "text": "States the facts about summons",
     "enumeration": "7"
+   },
+   "solution": "RECITES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "States the facts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 17,
+       "gives": "RE",
+       "note": "re means about or concerning, as at the head of a letter"
+      },
+      {
+       "words": "summons",
+       "at": 23,
+       "gives": "CITES",
+       "note": "to cite someone is to summon them to appear in court"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A witness explains what happened with a court order.",
+     "walkthrough": "'Summons' looks like a noun, a court document, but it is a verb here.",
+     "definitionFit": "To recite is to list or relate things aloud in order, as one might give the facts of a case."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "summons"
+    }
    }
   },
   {
@@ -87,6 +220,29 @@
    "clue": {
     "text": "Leyland bus from an imaginary island",
     "enumeration": "9"
+   },
+   "solution": "ATLANTEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leyland bus",
+      "at": 0,
+      "meaning": "a double-decker model built by the British firm Leyland from the 1950s to the 1980s"
+     },
+     {
+      "text": "from an imaginary island",
+      "at": 12,
+      "meaning": "belonging to the legendary land that Plato said sank beneath the sea"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Leyland was a British vehicle maker, and this rear-engined double-decker was a common sight in British cities.",
+     "definitionFit": "Leyland gave this name to a double-decker, and it is also the adjective for the mythical sunken land of Atlantis."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "from"
+    }
    }
   },
   {
@@ -99,7 +255,8 @@
    "length": 6,
    "clue": {
     "text": "See 1A."
-   }
+   },
+   "solution": "PISTOL"
   },
   {
    "number": 5,
@@ -112,6 +269,40 @@
    "clue": {
     "text": "Does little wrecking slide",
     "enumeration": "5"
+   },
+   "solution": "IDLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does little",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wrecking",
+       "at": 12,
+       "note": "wrecking means smashing up, so the letters are broken apart and rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "slide",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Vandalising the playground equipment has hardly any effect.",
+     "walkthrough": "'Does little' reads as 'has little effect', but here it means being lazy.",
+     "definitionFit": "Someone who idles spends the time lazily and gets hardly anything done."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "little"
+    }
    }
   },
   {
@@ -125,6 +316,30 @@
    "clue": {
     "text": "Rush-hour drug-dealings?",
     "enumeration": "7"
+   },
+   "solution": "TRAFFIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rush-hour",
+      "at": 0,
+      "meaning": "the mass of vehicles that clogs the roads when people travel to and from work"
+     },
+     {
+      "text": "drug-dealings",
+      "at": 10,
+      "meaning": "illegal trade, especially in narcotics"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Read together, it is dealers at work at the busiest time of day; cut it in two and each half points to the same word.",
+     "definitionFit": "The word covers both the vehicles jamming the roads at busy times and illicit trade in narcotics."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Rush-hour"
+    }
    }
   },
   {
@@ -138,6 +353,58 @@
    "clue": {
     "text": "Untruths about wild scene with publicans",
     "enumeration": "9"
+   },
+   "solution": "LICENSEES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "publicans",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 9,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Untruths",
+       "at": 0,
+       "gives": "LIES",
+       "note": "lies are untrue statements"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wild",
+         "at": 15,
+         "note": "wild means out of control, so the letters are thrown into disorder"
+        }
+       ],
+       "parts": [
+        {
+         "words": "scene",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "False stories are told of a rowdy incident involving pub landlords.",
+     "walkthrough": "'About' looks like 'concerning', but it means 'around'.",
+     "definitionFit": "Pub landlords in Britain must hold a permit to sell alcohol, which makes them holders of a licence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -152,10 +419,34 @@
     "text": "Lemon camel-calf",
     "enumeration": "7:7"
    },
+   "solution": "MALCOLM",
    "group": [
     "8-across",
     "9-across"
-   ]
+   ],
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Lemon camel-calf",
+       "at": 0,
+       "note": "the preamble tells you to rearrange the letters of each across clue into two names"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A young desert animal has turned out bright yellow.",
+     "walkthrough": "Both names come from the same Scottish tragedy.",
+     "definitionFit": "Malcolm is Duncan's son and Fleance is Banquo's son, both in Macbeth, so both are Shakespearean characters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 9,
@@ -167,7 +458,8 @@
    "length": 7,
    "clue": {
     "text": "See 8A."
-   }
+   },
+   "solution": "FLEANCE"
   },
   {
    "number": 10,
@@ -186,6 +478,29 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "WRAPPEDUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stopped talking",
+      "at": 0,
+      "meaning": "fell silent, as in the rude British order to be quiet"
+     },
+     {
+      "text": "in warm clothes",
+      "at": 16,
+      "meaning": "dressed in coat, scarf and gloves against the cold"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Wrap up!' is British slang for 'be quiet!', as well as advice for a cold day.",
+     "definitionFit": "To wrap up is British slang for falling silent, and also means to put on thick layers for the cold."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -200,10 +515,33 @@
     "text": "Staff ran on brig",
     "enumeration": "10:4"
    },
+   "solution": "FORTINBRAS",
    "group": [
     "11-across",
     "12-across"
-   ]
+   ],
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Staff ran on brig",
+       "at": 0,
+       "note": "the preamble tells you to rearrange the letters of each across clue into two names"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "The crew dashed about on the deck of a sailing ship.",
+     "walkthrough": "The longer name is a prince who arrives at the end of a tragedy; the shorter is a very small part.",
+     "definitionFit": "Fortinbras is the Norwegian prince in Hamlet and Fang a sheriff's officer in Henry IV Part 2, so both are Shakespearean characters."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -215,7 +553,8 @@
    "length": 4,
    "clue": {
     "text": "See 11A."
-   }
+   },
+   "solution": "FANG"
   },
   {
    "number": 13,
@@ -229,10 +568,33 @@
     "text": "Fleet's recipes",
     "enumeration": "5:8"
    },
+   "solution": "FESTE",
    "group": [
     "13-across",
     "14-across"
-   ]
+   ],
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Fleet's recipes",
+       "at": 0,
+       "note": "the preamble tells you to rearrange the letters of each across clue into two names"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "The navy's cooks have their own collection of dishes.",
+     "walkthrough": "One is a professional fool; the other has a whole play named after him.",
+     "definitionFit": "Feste is Olivia's clown in Twelfth Night and Pericles the Prince of Tyre in his own play, so both are Shakespearean characters."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -251,6 +613,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FLAKESOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chips away",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Cereal",
+       "at": 12,
+       "gives": "FLAKES",
+       "note": "flakes are a breakfast cereal, as in corn or bran"
+      },
+      {
+       "words": "cancelled",
+       "at": 19,
+       "gives": "OFF",
+       "note": "off means cancelled, as a match may be"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "With no fries to be had, breakfast has been called off as well.",
+     "walkthrough": "'Chips' looks like the food, but it is a verb: what old paint does.",
+     "definitionFit": "Paint that chips away comes loose from a surface in small thin pieces."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Chips"
+    }
    }
   },
   {
@@ -263,7 +661,8 @@
    "length": 8,
    "clue": {
     "text": "See 13A."
-   }
+   },
+   "solution": "PERICLES"
   },
   {
    "number": 15,
@@ -276,6 +675,67 @@
    "clue": {
     "text": "Travelled, we hear, on horse to river and country club",
     "enumeration": "9"
+   },
+   "solution": "ROADHOUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "country club",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 20,
+       "note": "in a down clue, one piece written on another stands above it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "ROAD",
+       "indicators": [
+        {
+         "text": "we hear",
+         "at": 11,
+         "note": "we hear means a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Travelled",
+         "at": 0,
+         "gives": "RODE",
+         "note": "rode means travelled, as on a bike or a bus"
+        }
+       ]
+      },
+      {
+       "words": "horse",
+       "at": 23,
+       "gives": "H",
+       "note": "horse and H are both slang for heroin"
+      },
+      {
+       "words": "river",
+       "at": 32,
+       "gives": "OUSE",
+       "note": "the Ouse is a river in England, flowing through York"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rider reportedly made for the waterside and a smart rural venue.",
+     "walkthrough": "'Travelled on horse' suggests a single word for riding, but 'horse' supplies a letter of its own, by way of drug slang.",
+     "definitionFit": "It is an inn, bar or nightclub beside a main route outside town, so a club in the country."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "horse"
+    }
    }
   },
   {
@@ -290,10 +750,33 @@
     "text": "Peanuts in cage",
     "enumeration": "8:5"
    },
+   "solution": "PATIENCE",
    "group": [
     "16-across",
     "18-across"
-   ]
+   ],
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Peanuts in cage",
+       "at": 0,
+       "note": "the preamble tells you to rearrange the letters of each across clue into two names"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Someone has left a snack behind bars for a pet or a zoo animal.",
+     "walkthrough": "Both are small parts, and the first looks like an ordinary word for a virtue.",
+     "definitionFit": "Patience is Queen Katherine's attendant in Henry VIII and Angus a Scottish thane in Macbeth, so both are Shakespearean characters."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 17,
@@ -306,6 +789,45 @@
    "clue": {
     "text": "One so small organ",
     "enumeration": "7"
+   },
+   "solution": "ISOMERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "organ",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "so",
+       "at": 4
+      },
+      {
+       "words": "small",
+       "at": 7,
+       "gives": "MERE",
+       "note": "mere means small or slight, no more than what is stated"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is a remarkably tiny part of the body, or a miniature church instrument.",
+     "walkthrough": "The answer is a rare biological term; 'organ' is meant in the bodily sense, not the musical one.",
+     "definitionFit": "In biology this is a part or limb corresponding to one in another creature, or a repeated one in the same creature."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "organ"
+    }
    }
   },
   {
@@ -318,7 +840,8 @@
    "length": 5,
    "clue": {
     "text": "See 16A."
-   }
+   },
+   "solution": "ANGUS"
   },
   {
    "number": 19,
@@ -331,6 +854,63 @@
    "clue": {
     "text": "Early machine-gun with name in silver gilt, maybe",
     "enumeration": "7"
+   },
+   "solution": "GATLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Early machine-gun",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 28,
+       "note": "in puts one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "maybe",
+         "at": 44,
+         "note": "maybe suggests other possibilities, so the letters may be ordered another way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "silver",
+         "at": 31,
+         "gives": "AG",
+         "note": "Ag is the chemical symbol for silver"
+        },
+        {
+         "words": "gilt",
+         "at": 38
+        }
+       ]
+      },
+      {
+       "words": "name",
+       "at": 23,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old weapon has its maker's name engraved in precious metal.",
+     "walkthrough": "'Silver gilt' reads as one material, but the two words are treated separately.",
+     "definitionFit": "This hand-cranked, multi-barrelled weapon was patented by an American inventor in 1862, ahead of fully automatic guns."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gilt"
+    }
    }
   },
   {
@@ -345,10 +925,33 @@
     "text": "On the hot course",
     "enumeration": "4:10"
    },
+   "solution": "HERO",
    "group": [
     "20-across",
     "21-across"
-   ]
+   ],
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "On the hot course",
+       "at": 0,
+       "note": "the preamble tells you to rearrange the letters of each across clue into two names"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Golfers or racegoers are sweltering in the sunshine.",
+     "walkthrough": "Both names are also everyday words, but here they come from two of the comedies.",
+     "definitionFit": "Hero is Leonato's daughter in Much Ado About Nothing and Touchstone the court fool in As You Like It, so both are Shakespearean characters."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -360,7 +963,8 @@
    "length": 10,
    "clue": {
     "text": "See 20A."
-   }
+   },
+   "solution": "TOUCHSTONE"
   },
   {
    "number": 21,
@@ -373,6 +977,41 @@
    "clue": {
     "text": "Quavering sound from nostril? Laughable!",
     "enumeration": "5"
+   },
+   "solution": "TRILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quavering sound",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 16,
+       "note": "from means taken out of, so the letters are extracted from a longer run"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nostril? Laughable",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's nose is making a wobbly noise, which is very funny.",
+     "walkthrough": "The question mark and the space are there to hide the join between the two words.",
+     "definitionFit": "In music it is a rapid alternation between two neighbouring notes, which makes the sound waver."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Laughable"
+    }
    }
   },
   {
@@ -386,6 +1025,41 @@
    "clue": {
     "text": "How many of the men in estate?",
     "enumeration": "5"
+   },
+   "solution": "NINES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How many",
+      "at": 0,
+      "note": "asks for a number, and the reply here is a number in the plural"
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 9,
+       "note": "of means belonging to, so the letters are part of a longer run"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the men in estate",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks what share of the males live on the housing development.",
+     "walkthrough": "'How many' looks like a question about the men, but it only tells you to look for a number.",
+     "definitionFit": "'How many' calls for a number, and this is a single-digit one in its plural form."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "many"
+    }
    }
   },
   {
@@ -400,10 +1074,34 @@
     "text": "Curia in galleon",
     "enumeration": "7:7"
    },
+   "solution": "GONERIL",
    "group": [
     "23-across",
     "24-across"
-   ]
+   ],
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Curia in galleon",
+       "at": 0,
+       "note": "the preamble tells you to rearrange the letters of each across clue into two names"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "The papal court has put to sea in an old Spanish ship.",
+     "walkthrough": "Both are sisters: one a tragic villain, the other from a comedy of mistaken twins.",
+     "definitionFit": "Goneril is King Lear's cruel eldest daughter and Luciana is Adriana's sister in The Comedy of Errors, so both are Shakespearean characters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd"
+    }
+   }
   },
   {
    "number": 24,
@@ -415,7 +1113,8 @@
    "length": 7,
    "clue": {
     "text": "See 23A."
-   }
+   },
+   "solution": "LUCIANA"
   },
   {
    "number": 25,
@@ -429,10 +1128,33 @@
     "text": "Sever beef leg",
     "enumeration": "6:6"
    },
+   "solution": "FEEBLE",
    "group": [
     "25-across",
     "26-across"
-   ]
+   ],
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "Sever beef leg",
+       "at": 0,
+       "note": "the preamble tells you to rearrange the letters of each across clue into two names"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A butcher is told to cut a joint off the carcass.",
+     "walkthrough": "The first is one of Falstaff's ragged recruits; the second is Dogberry's elderly partner in the watch.",
+     "definitionFit": "Feeble is a woman's tailor recruited in Henry IV Part 2 and Verges a parish officer in Much Ado About Nothing, so both are Shakespearean characters."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -444,7 +1166,8 @@
    "length": 6,
    "clue": {
     "text": "See 25A."
-   }
+   },
+   "solution": "VERGES"
   }
  ]
 }
