@@ -76,6 +76,10 @@ HISTORY = ROOT / "tools" / "data" / "progress.json"
 #: recoverable]}, "piles": {s: {"<source>/<cause>": puzzles}}, "moved": {s: {coverage_plans key: day}}, "readPace": n}: each
 #: series' ledger buckets, and the day each of its piles last shrank (coverage.moved); read_pace() of the unread pages.
 COUNTS = ROOT / "tools" / "data" / "progress_counts.json"
+#: The same ledger buckets night by night, for /progress/'s lines: {day: {"known": {s: [known, acquired]}, "piles": as
+#: COUNTS has them, "clues": {s: clue_lists() of that night, where it was counted}}}. One line a day, merged per day
+#: (tools/json_merge.py). The buckets are kept, not the piles they make, so a new plan redraws every night alike.
+PILE_NIGHTS = ROOT / "tools" / "data" / "pile_nights.json"
 PHASES = ("known", "acquired", "filed", "solved", "hinted", "downloaded", "queued", "recoverable")
 KNOWN, ACQUIRED, FILED, SOLVED, HINTED, DOWNLOADED, QUEUED, RECOVERABLE = range(len(PHASES))
 
@@ -203,6 +207,22 @@ def load_counts(path=None):
         return {}
 
 
+def load_nights(path=None):
+    """PILE_NIGHTS, or {} with none."""
+    return load_counts(path or PILE_NIGHTS)
+
+
+def night_splits(days, nights):
+    """{day: {series: Split}} for each night whose buckets and whose row of the history are both held; no other day
+    has one."""
+    out = {}
+    for day in sorted(nights.keys() & days.keys()):
+        night = nights[day]
+        row = with_counts(days[day], {"piles": night["piles"], "series": night["known"]})
+        out[day] = {s: split(c, night["piles"].get(s, {}), night.get("clues", {}).get(s, 0)) for s, c in row.items()}
+    return out
+
+
 def with_counts(row, counts):
     """`row` ({series: count per PHASES}) with known and acquired as `counts` (COUNTS) has them, for each
     series it holds the piles of: the piles add up only against the count they were made with."""
@@ -225,9 +245,14 @@ def clue_lists(root=ROOT):
     """{series: puzzles held as clues with no grid}: the files in clues_only/, less a book's copy of a puzzle
     held elsewhere (renamed_ids.json). Counted off the files, never as the ledger's acquired less the row's filed:
     those are two counts of two hours, and every puzzle filed between them read as one with no grid."""
+    return count_clue_lists((root / "clues_only").glob("*/*.json"), root)
+
+
+def count_clue_lists(paths, root=ROOT):
+    """clue_lists() of the files named."""
     renamed = renamed_ids.read(root / "tools" / "data" / "renamed_ids.json")
-    return collections.Counter(series_meta.parse_id(p.stem)[0] for p in (root / "clues_only").glob("*/*.json")
-                               if p.stem not in renamed)
+    return collections.Counter(series_meta.parse_id(stem)[0] for stem in (Path(p).stem for p in paths)
+                               if stem not in renamed)
 
 
 def split(c, buckets, gridless=0):

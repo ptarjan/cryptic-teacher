@@ -211,7 +211,7 @@ import coverage_plans
 def left_rows(page):
     """(kind, name, puzzles, done by) of each row of What's left, and the total it gives."""
     rows = re.findall(r'<tr><td class="kind"><span class="key-dot ph-([a-z]+)"></span>([^<]+)</td>'
-                      r'<td class="n">([\d,]+)</td><td class="what">[^<]+</td><td class="by">([^<]+)</td>', page)
+                      r'<td class="n">([\d,]+)</td><td class="what">[^<]+(?:<span class="trend">.*?</span></span>)?</td><td class="by">([^<]+)</td>', page)
     total = re.search(r'<tr class="total"><td class="kind">Total left</td><td class="n">([\d,]+)</td>', page)
     return [(k, l, int(n.replace(",", "")), d) for k, l, n, d in rows], int(total.group(1).replace(",", ""))
 
@@ -345,10 +345,79 @@ assert total == 24 and rows[0][3] == B.NO_DATE, rows
 assert main.index("<h2>What") < main.index("<h2>By paper") < main.index("<h2>On the site") < main.index("<h2>Not in our")
 night["2026-10-09"]["times"] = [10, 3, 4, 3, 2, 30, 4]
 P.save(night, path)
+# The piles night by night (page_trends): what a change means is told only where the paper's own sums prove it.
+from unittest import mock
+import page_trends as T
+
+
+def night_of(hinted, outside=0, **piles):
+    """One paper's night, its piles named by kind of work."""
+    return {"times": P.Split(hinted, piles, {"no-source": outside} if outside else {})}
+
+
+assert T.sums(night_of(5, 7, read=3, hints=2)) == (17, 7, 5)
+
+
+def cause(before, after, kind):
+    """A kind's change between two nights, and what the page calls it."""
+    step = T.tally(after, T.by_kind)[kind] - T.tally(before, T.by_kind)[kind]
+    return step, T.why(kind, step, T.changes(before, after, T.by_kind)[kind])
+
+
+# Pages read became answers to find: neither end is finished work, nor newly found.
+a, b = night_of(10, read=50, answers=5), night_of(10, read=20, answers=35)
+assert cause(a, b, "read") == (-30, "moved on"), cause(a, b, "read")
+assert cause(a, b, "answers") == (30, "moved in"), cause(a, b, "answers")
+# Puzzles written up are finished; a pile that grew with the target is newly found; one that left it is not work.
+assert cause(night_of(10, hints=9), night_of(19), "hints") == (-9, "finished")
+assert cause(night_of(10, read=5), night_of(10, read=45), "read") == (40, "newly found")
+assert cause(night_of(10, read=45), night_of(10, 40, read=5), "read") == (-40, "no longer counted")
+# Half new and half from another pile: said as either, never as one of them.
+assert cause(night_of(0, read=20, hints=20), night_of(0, read=60), "read") == (40, "moved in or newly found")
+
+nights = {"2026-10-01": night_of(10, 40, read=50, answers=5), "2026-10-07": night_of(10, 40, read=50, answers=5),
+          "2026-10-08": night_of(12, 10, read=48, answers=35)}
+said = T.news(nights)
+assert "<b>Since yesterday:</b> 2 finished, 30 newly found. 55 left then, 83 now." in said, said
+trend = T.Trends(nights, T.by_kind)
+assert trend.said("answers", "answers") == "<b>+30</b> since yesterday, newly found \u00b7 <b>+30</b> in 7 days", \
+    trend.said("answers", "answers")
+assert "<b>\u22122</b> since yesterday, moved on" in trend.show("read", "read"), trend.show("read", "read")
+# Until tonight's count is in, its piles are last night's: no "since yesterday" for them.
+assert T.Trends(nights, T.by_kind, "2026-10-07").said("read", "read") == "<b>\u22122</b> in 7 days"
+# The chart: a column a counted night, the rise numbered and explained, and a summary to read aloud.
+chart = T.left_chart(nights)
+assert 'aria-label="Puzzles left each day: 55 on 1 Oct, 83 now.' in chart, chart
+assert "<li><b>8 Oct</b> 28 more left: a free copy was found of 30 puzzles we had none for.</li>" in chart, chart
+assert re.search(r'class="ph-read" d="([^"]+)"', chart).group(1).count("M") == 3, chart
+alone = {"2026-10-08": nights["2026-10-08"]}
+assert T.left_chart(alone) == T.news(alone) == "", "one night has no change to tell"
+# Across a recount no pile's change is told, its line breaks and turns faint, and the chart says why; the site's own
+# puzzles were not recounted.
+with mock.patch.dict(T.RECOUNTED, {"2026-10-08": "counted a new way."}):
+    trend = T.Trends(nights, T.by_kind)
+    assert trend.said("read", "read") == "" and trend.show("read", "read").count('<polyline class="old"') == 1
+    assert trend.said("answers", "answers") and 'class="old"' not in trend.show("answers", "answers")
+    assert "2 finished. The way of counting changed" in T.news(nights) and "newly" not in T.news(nights), T.news(nights)
+    assert T.marks(nights) == [("2026-10-08", "counted a new way.")], T.marks(nights)
+    assert "8 Oct" in T.recount_note("2026-10-09") and T.recount_note("2026-10-15") == ""
+
+# A night is kept as the ledger's own buckets, a line a day, and read back as piles only beside its row of the history.
+kept = Path(TMPDIR) / "pile_nights.json"
+buckets = [{"source": "gale", "cause": "downloaded", "puzzles": 4}, {"source": "none", "cause": "no-source", "puzzles": 0}]
+for day in ("2026-10-08", "2026-10-09"):
+    R.write_night(day, {"times": {"exist": 10, "filed": 3, "buckets": buckets}}, {"times": 1}, kept)
+held = P.load_nights(kept)
+assert held["2026-10-09"]["piles"] == {"times": {"gale/downloaded": 4}} and held["2026-10-09"]["clues"] == {"times": 1}, held
+lines = kept.read_text(encoding="utf-8").splitlines()
+assert len(lines) == 4 and all('"2026-10-0' in line for line in lines[1:3]), lines
+shown = P.night_splits({"2026-10-09": {"times": [10, 3, 4, 3, 2, 30, 4, 4]}}, held)
+assert list(shown) == ["2026-10-09"] and shown["2026-10-09"]["times"].hinted == 2, shown
+assert P.load_nights(Path(TMPDIR) / "none.json") == {}
+
 # One counting path: a night's row and the overlay apply the index's own tests.
 import index_build
 import puzzle_io
-from unittest import mock
 
 
 def told(solved, annotated, f):

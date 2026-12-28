@@ -12,6 +12,7 @@ from coverage_plans import PLANS
 from page_html import BASE, asset, esc, site_url, static_page
 from page_lists import listings, series_name, series_path
 from page_charts import hint_chart, kind_bar, short_day
+from page_trends import Trends, by_kind, left_chart, news, recount_note, window
 
 # -------------------------------------------------------------- progress page
 
@@ -119,13 +120,14 @@ def split_kinds(series, sp):
     return out
 
 
-def left_table(kinds, wait, today):
-    """What's left: a row a kind that has puzzles, the most first, and their total."""
+def left_table(kinds, wait, today, trends=None):
+    """What's left: a row a kind that has puzzles, the most first, and their total. `trends` (page_trends.Trends by
+    kind) adds how each has moved."""
     # A kind's piles are all dated by one stage (tests/test_coverage_plans.py).
     stage = {p.kind: STAGES.index(p.stage) for p in PLANS.values()}
     rows = "".join(
         f'<tr><td class="kind"><span class="key-dot ph-{k}"></span>{coverage_plans.KINDS[k].name}</td>'
-        f'<td class="n">{n:,}</td><td class="what">{coverage_plans.KINDS[k].text}</td>'
+        f'<td class="n">{n:,}</td><td class="what">{coverage_plans.KINDS[k].text}{trends.show(k, k) if trends else ""}</td>'
         f'<td class="by">{done_by(wait[stage[k]], today)}</td></tr>'
         for k, n in sorted(kinds.items(), key=lambda kv: -kv[1]) if n)
     return ('<table class="progress-table left-table"><tr><th class="kind">Work</th><th class="n">Puzzles</th>'
@@ -134,28 +136,29 @@ def left_table(kinds, wait, today):
             '<td class="what"></td><td class="by"></td></tr></table>')
 
 
-def pile_line(plan, n, when, moved=None, pile=""):
+def pile_line(plan, n, when, moved=None, pile="", trend=""):
     """One pile of one paper: how many, its kind of work, the date it is done or how it stands, the day it last
     shrank, and its plan where that says more than the kind's. `pile`, "<paper>/<key>", is what piles.js knows it by:
-    it puts when the pile was last worked on in place of the day."""
+    it puts when the pile was last worked on in place of the day. `trend` is how it has moved (page_trends)."""
     kind = coverage_plans.KINDS[plan.kind]
     notes = [coverage_plans.STATES[plan.state] if when == NO_DATE else f"done by {when}"]
     more = "" if plan.text == kind.text else f'<span class="more">{esc(plan.text)}</span>'
     return (f'<li><span class="key-dot ph-{plan.kind}"></span><b>{n:,}</b> {kind.name} '
             f'<span class="muted">\u00b7 {" \u00b7 ".join(notes)}'
-            f'<span class="live" data-pile="{pile}">{f" \u00b7 last moved {short_day(moved)}" if moved else ""}</span></span>{more}</li>')
+            f'<span class="live" data-pile="{pile}">{f" \u00b7 last moved {short_day(moved)}" if moved else ""}</span></span>{more}{trend}</li>')
 
 
-def pile_list(series, sp, wait, today, moved=None):
+def pile_list(series, sp, wait, today, moved=None, trends=None):
     """One paper's piles, largest first. `moved` is the day each last shrank, by pile, off the nightly counts."""
     out = []
     for key, n in sorted(sp.piles.items(), key=lambda kv: -kv[1]):
         plan = coverage_plans.plan(series, key)
-        out.append(pile_line(plan, n, done_by(wait[STAGES.index(plan.stage)], today), (moved or {}).get(key), f"{series}/{key}"))
+        out.append(pile_line(plan, n, done_by(wait[STAGES.index(plan.stage)], today), (moved or {}).get(key),
+                             f"{series}/{key}", trends.show((series, key), plan.kind) if trends else ""))
     return f'<ul class="piles">{"".join(out)}</ul>'
 
 
-def paper_bars(splits, wait, today, pages=(), moved=None):
+def paper_bars(splits, wait, today, pages=(), moved=None, trends=None):
     """Each paper's own bar over its target, the most left first, opening to its piles; the
     finished ones are named in a line after. A paper in `pages` links to its page (Paul 10-12: "clicking By
     series should take you to that series")."""
@@ -169,7 +172,7 @@ def paper_bars(splits, wait, today, pages=(), moved=None):
     rows = "".join(f'<details class="paper"><summary><span class="hl">{name(s)}</span>'
                    f'{kind_bar(papers[s].hinted, split_kinds(s, papers[s]))}'
                    f'<span class="hn">{sum(papers[s].piles.values()):,} left</span></summary>'
-                   f'{pile_list(s, papers[s], wait, today, (moved or {}).get(s))}</details>' for s in left)
+                   f'{pile_list(s, papers[s], wait, today, (moved or {}).get(s), trends)}</details>' for s in left)
     return (f'<div class="hbars papers">{rows}</div>'
             + (f'<p>Finished: {", ".join(map(name, done))}. Every puzzle of theirs with a known free copy is done.</p>'
                if done else ""))
@@ -196,10 +199,10 @@ def outside_section(splits):
             f'<table class="progress-table"><tr><th>Paper</th><th>Puzzles</th></tr>{rows}</table>')
 
 
-def progress_page(idx, today=None, now=None, counts=None):
+def progress_page(idx, today=None, now=None, counts=None, nights=None):
     """/progress/: how much of the target is hinted, what is left and what gets it done, paper by paper,
     then the puzzles outside the target. Filed, solved and hinted are this build's (every deploy); the rest
-    are the newest recorded night's (tools/progress.py; `counts` its load_counts()). now is the build's
+    are the newest recorded night's (tools/progress.py; `counts` its load_counts(), and `nights` its load_nights(), what each night before counted). now is the build's
     London time the page says it is as of."""
     if now is None and today is None:
         from zoneinfo import ZoneInfo
@@ -223,6 +226,7 @@ def progress_page(idx, today=None, now=None, counts=None):
     for s, sp in splits.items():
         for kind, n in split_kinds(s, sp).items():
             kinds[kind] += n
+    nights = window(progress.night_splits(days, progress.load_nights() if nights is None else nights), today, splits)
     left, held, todo = target - stages[0], sum(stages[:3]), stages[1] + stages[2]
     share = f"{1000 * stages[0] // max(target, 1) / 10:.1f}%"
     # The site's puzzles are all hinted when the slower of their two queues is empty, the target when every one is.
@@ -245,9 +249,10 @@ def progress_page(idx, today=None, now=None, counts=None):
     body = [f"<h1>{title}</h1>",
             f'<p class="takeaway">{lead}</p>',
             f'<div class="hbars">{kind_bar(stages[0], kinds)}</div>',
-            "<h2>What\u2019s left</h2>", left_table(kinds, wait, today),
+            "<h2>What\u2019s left</h2>", news(nights), left_chart(nights),
+            left_table(kinds, wait, today, Trends(nights, by_kind, counts.get("at"))), recount_note(today),
             "<h2>By paper</h2>", f'<p>Open a paper to see its piles.<span id="piles-age" data-from="{LIVE_PILES}"></span></p>',
-            paper_bars(splits, wait, today, set(listings(idx)), moved),
+            paper_bars(splits, wait, today, set(listings(idx)), moved, Trends(nights, lambda s, key: (s, key), counts.get("at"))),
             "<h2>On the site</h2>", f"<p>{here}</p>", hint_chart(days, today, site),
             outside_section(splits),
             (f'<p class="muted small-note">As of {as_of}. Dates assume the usual day of the last week. '

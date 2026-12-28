@@ -83,6 +83,7 @@ This file is the command (main()), and every name is imported here. The rest is 
   page_lists      the hub, series, year and showcase pages
   page_ratings    /difficulty/, /enjoyment/, label and setter pages
   page_progress   /progress/
+  page_trends     /progress/'s piles over time
   page_charts     the charts of the ratings and progress pages
   page_learn      /learn/, /abbreviations/, /indicators/
   page_lexicon    the abbreviations and indicators those list, and the clue each links to
@@ -135,6 +136,8 @@ from page_ratings import (
 from page_charts import (
     CHART_DAYS, bands_chart, hbars, hint_chart, joy_key, joy_rows, kind_bar, nice_step, scatter, short_day, signed,
     svg, weights_chart)
+from page_trends import (
+    MARKS, RECOUNTED, RISE, SITE_KINDS, SURE, Trends, by_kind, changes, left_chart, marks, news, recount_note, window)
 from page_puzzle import app_return, clue_html, landing_script, page_row, puzzle_page, unverified_note
 from page_progress import (
     DATED, NO_DATE, PACE_DAYS, READING_DAYS, STAGES, at_stages, done_by, left_table, outside_section, paper_bars,

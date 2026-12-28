@@ -209,6 +209,13 @@ counts` commits each paper's piles and the day each last shrank to `tools/data/p
 the room of a bucket with no plan, and writes which pile each missing puzzle is in to `piles.json`, with a row a
 puzzle (series, number, pile, bucket, print dates, estimated date) in `missing.json`.
 
+The same recording adds the night to `tools/data/pile_nights.json` (a line a day, merged per day), which
+`tools/page_trends.py` draws: the puzzles left by day, each pile's small line and change, and what changed since the
+night before. It keeps the ledger's buckets, so a new plan redraws every night alike. A change of the ledger's own
+rules that moves puzzles between buckets, or in or out of the target, adds its first night to
+`page_trends.RECOUNTED` with a reader's words for it: no change is told across that night, as it would show counting
+as work. A missed night is a gap, which `progress_record.py backfill-piles` fills from the saved ledger.
+
 `tools/pile_track.py` (the `cryptic-pile-track` job, every five minutes) reads that map and the logs of the work
 itself, keeps when each pile was last worked on and last finished one, and wakes the pile's owner after an hour with
 no work. A pile whose work no log shows is said to be so, and alarms only after a day with nothing finished. Work with

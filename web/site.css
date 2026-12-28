@@ -99,6 +99,20 @@
   .papers .hl { grid-column: 2 / -1; margin-top: 0; }
   .papers .hbar { grid-column: 2; }
 }
+/* The piles over time (tools/page_trends.py): the stacked days, then a small line beside each pile's change. */
+.left-chart { max-width: 560px; }
+.chart path[class^="ph-"] { fill: currentColor; }
+.chart circle.mark { fill: var(--fg); }
+.chart text.mark { fill: var(--bg); font-size: 9.5px; font-weight: 700; }
+.marks { margin: 8px 0 0; padding-left: 1.6em; font-size: .85rem; }
+.marks li { margin: 4px 0; }
+.trend { display: flex; align-items: center; gap: 8px; margin-top: 3px; font-size: .82rem; color: var(--muted); text-indent: 0; }
+.trend b { color: var(--fg); font-weight: 600; font-variant-numeric: tabular-nums; }
+.trend .won, .trend .won b { color: var(--accent); }
+.spark { flex: none; width: 72px; height: 22px; }
+.spark polyline { fill: none; stroke: currentColor; stroke-width: 4; stroke-linejoin: round; }
+.spark .old { opacity: .4; }
+.spark circle { fill: currentColor; }
 .takeaway { font-weight: 600; margin: 0 0 18px; }
 .chart .line { fill: none; stroke: currentColor; stroke-width: 2.2; }
 .chart text.key { fill: currentColor; font-weight: 700; }

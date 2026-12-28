@@ -9,6 +9,7 @@ tools/progress.py for the phases and the backfill's dating).
                                                       # dated off the media disk (edition_backlog.dated)
     python3 tools/progress_record.py backfill-recoverable   # recoverable on days without it,
                                                             # from the saved dated coverage ledgers
+    python3 tools/progress_record.py backfill-piles   # the piles of every saved ledger not held yet
 """
 import collections
 import datetime
@@ -273,6 +274,39 @@ def record(today=None):
 COUNTS = progress.COUNTS
 
 
+def held_clue_lists():
+    """progress.clue_lists() off the commit, for a tree that holds tools/ alone; None where git has no answer."""
+    got = subprocess.run(["git", "ls-tree", "-r", "--name-only", "HEAD", "clues_only/"], cwd=progress.ROOT,
+                         stdout=subprocess.PIPE, text=True, check=False)
+    return progress.count_clue_lists(got.stdout.split()) if got.returncode == 0 else None
+
+
+def write_night(day, led, clues=None, path=None):
+    """Add `day`'s ledger series `led` to progress.PILE_NIGHTS, the history of the piles."""
+    night = {"known": {s: progress.own(r) for s, r in led.items()},
+             "piles": {s: {f"{b['source']}/{b['cause']}": b["puzzles"] for b in r["buckets"] if b["puzzles"]}
+                       for s, r in led.items()}}
+    if clues is not None:
+        night["clues"] = dict(clues)
+    path = path or progress.PILE_NIGHTS
+    path.write_text(json_merge.dump_lines({**progress.load_nights(path), day: night}), encoding="utf-8")
+
+
+#: The first night the ledger told the puzzles with no free copy from the rest as it does now: earlier ones
+#: would draw that sorting as work.
+PILES_SINCE = "2026-11-15"
+
+
+def backfill_piles():
+    """write_night() for every saved ledger since PILES_SINCE that is not held yet. The clue lists were not saved with
+    them, so only the newest night gets today's."""
+    held, ledgers = progress.load_nights(), coverage.history()
+    new = [(day, led) for day, led in ledgers if day >= PILES_SINCE and day not in held]
+    for day, led in new:
+        write_night(day, led["series"], held_clue_lists() if day == ledgers[-1][0] else None)
+    return [day for day, _ in new]
+
+
 def write_counts(today):
     """Save today's coverage ledger and media-disk counts to COUNTS. 75 (never
     began, retried at the next tick) with no ledger yet."""
@@ -298,6 +332,7 @@ def write_counts(today):
               for s in sorted(led.keys() | queue.keys())}
     piles = {s: {f"{b['source']}/{b['cause']}": b["puzzles"] for b in r["buckets"] if b["puzzles"]}
              for s, r in led.items()}
+    write_night(today, led, held_clue_lists())
     fell = collections.defaultdict(dict)
     nights = [n for n in coverage.history() if n[0] <= today]
     unread = [(day, sum(n for (_, key), n in coverage.pile_counts(led).items() if key == "read")) for day, led in nights]
@@ -474,6 +509,8 @@ def main(argv):
     elif argv[1:] == ["backfill-queue"]:
         filled = backfill_queue()
         print(f"downloaded/queued filled on {len(filled)} day(s): {filled[:1]}..{filled[-1:]}")
+    elif argv[1:] == ["backfill-piles"]:
+        print(f"piles added for {len(backfill_piles())} night(s)")
     elif argv[1:] == ["backfill-recoverable"]:
         filled = backfill_recoverable()
         print(f"recoverable filled on {len(filled)} day(s): {filled[:1]}..{filled[-1:]}")
