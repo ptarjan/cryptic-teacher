@@ -72,10 +72,11 @@ function app(name) {
 }
 
 /* Puts one unsolved clue in front, with no hint taken: { text, answer, annotation }. It is a clue off the grid, so no
-   squares are needed; type its answer into `typed` to solve it. `hints` is a save's hint record (hints.js loadHints). */
+   squares are needed; type its answer into `typed` to solve it. A clue whose answer we do not hold has no `answer`.
+   `hints` is a save's hint record (hints.js loadHints). */
 async function openClue({ text, answer, annotation, ...more }, hints) {
   const { S } = await app("state"), { loadHints } = await app("hints"), { forgetPanel } = await app("help");
-  const e = { number: 1, direction: "offgrid", offGrid: true, typed: "", clue: { text }, solution: answer, length: answer.length,
+  const e = { number: 1, direction: "offgrid", offGrid: true, typed: "", clue: { text }, solution: answer, length: answer ? answer.length : 0,
               annotation: annotation && { answer, ...annotation }, ...more };
   const key = `${e.number}-${e.direction}`;
   Object.assign(S, { P: { id: "test-1", entries: [e], dimensions: { rows: 0, cols: 0 } }, entries: [e], byId: { [key]: e }, leaderOf: {}, holders: new Map(),

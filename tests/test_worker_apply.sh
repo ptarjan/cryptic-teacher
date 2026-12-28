@@ -126,7 +126,7 @@ way "no fill, and the run can still write it" \
 
 echo "each way out: what it did"
 for i in "${!names[@]}"; do
-  check "${names[$i]}" "$(eval "apply ${args[$i]}" | sed "s#D/$id#D/zz#g; s#$d/$id#D/zz#g" | did)" "${wants[$i]}"
+  check "${names[$i]}" "$(eval "apply ${args[$i]}" | sed "s#$d/#D/#g; s#D/$id#D/zz#g" | did)" "${wants[$i]}"
 done
 
 echo "no verdict: the puzzle is put back, and the fill and its conversation wait for the next launch"
