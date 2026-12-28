@@ -411,8 +411,8 @@ def typed_copy(fa, copy_, clues, alike=(), like=None, unprinted=(), groups=None)
         if light_of(e) in kept:
             if light_of(e) in said:  # "See 13" as typed; else the copy's own, the page printing no line for it
                 e["clue"] = {"text": said[light_of(e)]}
-            elif light_of(e) in {k for group in (linked or {}).values() for k in group[1:]}:
-                e["clue"] = {"text": f"See {next(g[0] for g in linked.values() if light_of(e) in g).split('-')[0]}"}
+            elif light_of(e) in {k for group in (groups or {}).values() for k in group[1:]}:
+                e["clue"] = {"text": f"See {next(g[0] for g in groups.values() if light_of(e) in g).split('-')[0]}"}
             continue
         text, count = clues[light_of(e)]
         e["clue"] = {"text": text, **(bare[light_of(e)] if light_of(e) in bare else {"enumeration": count} if count else {})}
