@@ -15,8 +15,31 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-28",
+  "check": "28 entries, 48 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "COMMONER",
+    "sure": 97,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "BRANCHES",
+    "sure": 95,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "UNEVEN",
+    "sure": 95,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +52,31 @@
    "clue": {
     "text": "He's an M.P. of the more vulgar kind",
     "enumeration": "8"
+   },
+   "solution": "COMMONER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's an M.P.",
+      "at": 0,
+      "meaning": "a member of the lower house at Westminster, as opposed to a peer in the Lords"
+     },
+     {
+      "text": "of the more vulgar kind",
+      "at": 13,
+      "meaning": "a comparative adjective: coarser, less refined than another"
+     }
+    ],
+    "explanation": {
+     "surface": "A politician is sneered at for having worse manners than his colleagues.",
+     "walkthrough": "The two halves are different parts of speech: a noun for the man in the British House of Commons, then a comparative adjective.",
+     "definitionFit": "A member of the House of Commons can be called this, and as an adjective it means coarser or less refined."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "vulgar"
+    }
    }
   },
   {
@@ -42,6 +90,40 @@
    "clue": {
     "text": "Harold got nothing for the ring",
     "enumeration": "4"
+   },
+   "solution": "HALO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ring",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Harold",
+       "at": 0,
+       "gives": "HAL",
+       "note": "Hal is a familiar short form of Harold"
+      },
+      {
+       "words": "nothing",
+       "at": 11,
+       "gives": "O",
+       "note": "nothing is zero, written as the round letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Poor Harold sold a piece of jewellery and came away empty-handed.",
+     "definitionFit": "The circle of light round a saint's head is a ring."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ring"
+    }
    }
   },
   {
@@ -55,6 +137,41 @@
    "clue": {
     "text": "Stays to measure and fix in position",
     "enumeration": "6"
+   },
+   "solution": "CORSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stays",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "measure",
+       "at": 9,
+       "gives": "COR",
+       "note": "a cor is an ancient Hebrew measure of capacity"
+      },
+      {
+       "words": "fix in position",
+       "at": 21,
+       "gives": "SET",
+       "note": "to set something is to place it firmly where it should be"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone remains behind to take measurements and fasten a thing in place.",
+     "walkthrough": "'Stays' looks like a verb meaning remains, but it is an old noun for a laced undergarment.",
+     "definitionFit": "Stays is an old plural name for one stiffened, laced undergarment that shapes the waist."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stays"
+    }
    }
   },
   {
@@ -68,6 +185,47 @@
    "clue": {
     "text": "The plant is no good in the country!",
     "enumeration": "7"
+   },
+   "solution": "SYRINGA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plant",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "in tells you that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the country",
+       "at": 24,
+       "gives": "SYRIA",
+       "note": "Syria is a country in the Middle East"
+      },
+      {
+       "words": "no good",
+       "at": 13,
+       "gives": "NG"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener complains that a town shrub will not thrive in rural soil.",
+     "walkthrough": "'The country' suggests rural land, but a particular nation is wanted.",
+     "definitionFit": "It is the botanical name of the lilac genus, and also a popular name for the mock orange shrub."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "country"
+    }
    }
   },
   {
@@ -81,6 +239,12 @@
    "clue": {
     "text": "To be there, always content, is heavenly",
     "enumeration": "8"
+   },
+   "solution": "ETHEREAL",
+   "annotationWithheld": {
+    "why": "'To be there, always content, is heavenly' for ETHEREAL: 'heavenly' defines it, but no parse found. THERE inside leaves E+AL, which 'To be' and 'always' do not give.",
+    "clue": "To be there, always content, is heavenly",
+    "answer": "ETHEREAL"
    }
   },
   {
@@ -94,6 +258,39 @@
    "clue": {
     "text": "Fidgets can be alert in a place of worship",
     "enumeration": "10"
+   },
+   "solution": "TABERNACLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a place of worship",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Fidgets",
+       "at": 0,
+       "note": "to fidget is to keep shifting about restlessly, so letters will not stay in their places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "can be alert",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Restless wriggling in the pews shows that a churchgoer is still awake.",
+     "definitionFit": "The word is used for the Israelites' portable sanctuary and for some Nonconformist or Mormon meeting houses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fidgets"
+    }
    }
   },
   {
@@ -107,6 +304,48 @@
    "clue": {
     "text": "Summoned the clergyman in good French",
     "enumeration": "6"
+   },
+   "solution": "BIDDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Summoned",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in tells you that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "good French",
+       "at": 26,
+       "gives": "BIEN",
+       "note": "bien is a French word for good or well"
+      },
+      {
+       "words": "the clergyman",
+       "at": 9,
+       "gives": "DD",
+       "note": "DD stands for Doctor of Divinity, a degree held by senior clergy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sends for the vicar, speaking with an excellent Parisian accent.",
+     "walkthrough": "'Good French' sounds like praise for someone's accent, but it asks for a French word.",
+     "definitionFit": "To bid someone is to call or command them to come, and this is the past participle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
    }
   },
   {
@@ -120,6 +359,48 @@
    "clue": {
     "text": "Turning blue after a course of duty",
     "enumeration": "8"
+   },
+   "solution": "ROTATORY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Turning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 13,
+       "note": "after means following, so one piece comes later than another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "course of duty",
+       "at": 21,
+       "gives": "ROTA",
+       "note": "a rota is a roster showing whose turn of duty it is"
+      },
+      {
+       "words": "blue",
+       "at": 8,
+       "gives": "TORY",
+       "note": "blue is the colour of the British Conservative Party, so a blue is a Tory"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A worker changes colour, perhaps from cold, at the end of a long shift.",
+     "walkthrough": "'Turning blue' reads as one phrase; split it, and the blue is political, a British Conservative.",
+     "definitionFit": "Here 'turning' is an adjective for something that spins round on an axis."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "blue"
+    }
    }
   },
   {
@@ -133,6 +414,60 @@
    "clue": {
     "text": "Vehicle returned without the soldier; it's very sad",
     "enumeration": "6"
+   },
+   "solution": "TRAGIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "very sad",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 17,
+       "note": "without has its old sense of outside, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returned",
+         "at": 8,
+         "note": "returned means sent back the way it came, so letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Vehicle",
+         "at": 0,
+         "gives": "CART",
+         "note": "a cart is a simple wheeled vehicle"
+        }
+       ]
+      },
+      {
+       "words": "the soldier",
+       "at": 25,
+       "gives": "GI",
+       "note": "a GI is an American soldier"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An army truck comes back to base with its driver missing, to everyone's grief.",
+     "walkthrough": "'Without' suggests something is missing, but it is the old opposite of 'within', as in the hymn's 'green hill far away, without a city wall'.",
+     "definitionFit": "Something causing deep sorrow, like a fatal accident, is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   },
   {
@@ -146,6 +481,53 @@
    "clue": {
     "text": "Objection; the graduate brought back an old reading desk!",
     "enumeration": "4"
+   },
+   "solution": "AMBO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an old reading desk",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "brought back",
+         "at": 24,
+         "note": "brought back means returned, so letters run in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the graduate",
+         "at": 11,
+         "gives": "MA",
+         "note": "an MA is a Master of Arts, someone with a degree"
+        }
+       ]
+      },
+      {
+       "words": "Objection",
+       "at": 0,
+       "gives": "BO",
+       "note": "bo is a variant of boo, a sound expressing disapproval"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A former student returns an antique piece of furniture, and somebody protests.",
+     "walkthrough": "The clue names the protest first, although its letters come last.",
+     "definitionFit": "It is the raised stand or pulpit in early Christian churches from which the Gospel was read."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "graduate"
+    }
    }
   },
   {
@@ -159,6 +541,40 @@
    "clue": {
     "text": "Shrew dines unroariously with the pig-keepers",
     "enumeration": "10"
+   },
+   "solution": "SWINEHERDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pig-keepers",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "unroariously",
+       "at": 12,
+       "note": "a play on uproariously, in a wild and disorderly way, so letters are thrown into disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Shrew dines",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bad-tempered person has a surprisingly quiet dinner with some farmhands.",
+     "definitionFit": "Swine are pigs, and a herd is an old word for someone who tends animals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Shrew"
+    }
    }
   },
   {
@@ -172,6 +588,40 @@
    "clue": {
     "text": "Crank letter-writer is occupied by a chain on the leg",
     "enumeration": "6"
+   },
+   "solution": "ANKLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a chain on the leg",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "is occupied by",
+       "at": 20,
+       "note": "is occupied by means has something living inside, so look within the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Crank letter-writer",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An eccentric who pesters newspapers is busy with a shackle on their limb.",
+     "walkthrough": "'Occupied' suggests being kept busy; think instead of a house and its tenant.",
+     "definitionFit": "This piece of jewellery is worn round the lower leg, just above the foot."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "occupied"
+    }
    }
   },
   {
@@ -185,6 +635,51 @@
    "clue": {
     "text": "He writes the words like a beginner — trite bits abound",
     "enumeration": "10"
+   },
+   "solution": "LIBRETTIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He writes the words",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "like a beginner",
+       "at": 20,
+       "gives": "L",
+       "note": "L is the letter on a British learner driver's plates, so it marks a beginner"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "abound",
+         "at": 49,
+         "note": "abound suggests letters leaping about all over the place"
+        }
+       ],
+       "parts": [
+        {
+         "words": "trite bits",
+         "at": 38
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A novice author's prose is packed with clichés.",
+     "walkthrough": "'He writes the words' sounds like any author, but these words are written for someone else's music.",
+     "definitionFit": "W. S. Gilbert did this job for Sullivan's operas: one person composes the music and another supplies the text."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "words"
+    }
    }
   },
   {
@@ -198,6 +693,51 @@
    "clue": {
     "text": "Head girl has a bent for getting bits of information",
     "enumeration": "8"
+   },
+   "solution": "GLEANING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "getting bits of information",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Head",
+         "at": 0,
+         "note": "the head of a word is its front, so take the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "girl",
+         "at": 5
+        }
+       ]
+      },
+      {
+       "words": "bent",
+       "at": 16,
+       "gives": "LEANING",
+       "note": "a bent is a natural inclination or tendency"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The senior pupil at a school has a talent for picking up gossip.",
+     "walkthrough": "'Head girl' is the leading pupil of a British school; here the two words do separate jobs.",
+     "definitionFit": "Collecting stray ears of corn after harvest gave us this figurative word for picking up facts little by little."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Head"
+    }
    }
   },
   {
@@ -217,6 +757,40 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "CRYBABY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Childish, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "weep",
+       "at": 23,
+       "gives": "CRY",
+       "note": "to weep is to shed tears"
+      },
+      {
+       "words": "little one",
+       "at": 29,
+       "gives": "BABY",
+       "note": "a little one is an infant"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small child is told that it is all right to shed some tears.",
+     "definitionFit": "Used before a noun, it describes someone who bursts into tears too easily, as an infant might."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "little"
+    }
    }
   },
   {
@@ -230,6 +804,29 @@
    "clue": {
     "text": "Divides into subsidiaries",
     "enumeration": "8"
+   },
+   "solution": "BRANCHES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Divides",
+      "at": 0,
+      "meaning": "splits or forks, as a road or a tree limb does"
+     },
+     {
+      "text": "subsidiaries",
+      "at": 13,
+      "meaning": "local offices or shops belonging to a larger company"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Divides' is a verb and 'subsidiaries' a noun, and one word serves for both.",
+     "definitionFit": "A road that forks does this, and a bank's local offices are its smaller offshoots."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Divides"
+    }
    }
   },
   {
@@ -243,6 +840,41 @@
    "clue": {
     "text": "Mohammed being unable to serve the wine …",
     "enumeration": "7"
+   },
+   "solution": "ALICANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wine",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Mohammed",
+       "at": 0,
+       "gives": "ALI",
+       "note": "the boxer Muhammad Ali, whose first name is also spelt Mohammed"
+      },
+      {
+       "words": "being unable",
+       "at": 9,
+       "gives": "CANT",
+       "note": "someone who is unable to do a thing can't do it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Muslim host finds that he may not pour alcohol for his guests.",
+     "walkthrough": "'Mohammed' looks like a reference to Islam's ban on alcohol, but it is the boxer.",
+     "definitionFit": "It is a strong, sweet red variety made near the Spanish port of Alicante."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mohammed"
+    }
    }
   },
   {
@@ -256,6 +888,40 @@
    "clue": {
     "text": "They open out to a new convert",
     "enumeration": "8"
+   },
+   "solution": "NEOPHYTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a new convert",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 10,
+       "note": "out can mean dislocated or not in the proper place, so letters need rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "words": "They open",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reserved group begins to share its feelings with someone who has just joined.",
+     "walkthrough": "'Open out' reads as one phrase; split it after 'open'.",
+     "definitionFit": "From the Greek for 'newly planted', it means someone recently received into a religion, or any beginner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "open"
+    }
    }
   },
   {
@@ -269,6 +935,44 @@
    "clue": {
     "text": "Subject to close examination, sounds as if the girl doesn't tell the truth",
     "enumeration": "7"
+   },
+   "solution": "ANALYSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Subject to close examination",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ANALYSE",
+     "indicators": [
+      {
+       "text": "sounds as if",
+       "at": 30,
+       "note": "sounds as if means going by the ear, not by the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the girl doesn't tell the truth",
+       "at": 43,
+       "gives": "ANNALIES",
+       "note": "if Anna is the girl, Anna lies"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young witness being cross-examined appears to be fibbing.",
+     "walkthrough": "'Subject' is a verb here, stressed on its second syllable: to subject something to scrutiny.",
+     "definitionFit": "To study something in detail, part by part, is to put it under scrutiny."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Subject"
+    }
    }
   },
   {
@@ -282,6 +986,59 @@
    "clue": {
     "text": "… the supreme ruler, Zeus, is constrained to take water",
     "enumeration": "8"
+   },
+   "solution": "SUZERAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "supreme ruler",
+      "at": 6
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to take",
+       "at": 42,
+       "note": "to take means to receive, so another piece is added on"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "is constrained",
+         "at": 27,
+         "note": "constrained means forced, so letters are forced into a new shape"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Zeus",
+         "at": 21
+        }
+       ]
+      },
+      {
+       "words": "water",
+       "at": 50,
+       "gives": "RAIN",
+       "note": "rain is water falling from the sky"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The king of the Greek gods is forced to drink something weaker than wine.",
+     "walkthrough": "'Supreme ruler' seems to describe Zeus himself, but it is the definition and his name is only letters.",
+     "definitionFit": "It is the title of a feudal overlord, or of a state holding power over another."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Zeus"
+    }
    }
   },
   {
@@ -295,6 +1052,29 @@
    "clue": {
     "text": "Not well matched, but is that irregular?",
     "enumeration": "6"
+   },
+   "solution": "UNEVEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not well matched",
+      "at": 0,
+      "meaning": "describes a contest in which one side is much stronger than the other"
+     },
+     {
+      "text": "irregular",
+      "at": 30,
+      "meaning": "not smooth, level or consistent, like a bumpy surface"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone asks whether an ill-assorted pair breaks the rules.",
+     "definitionFit": "A one-sided contest is ill-matched, and a bumpy surface or erratic pulse is not regular."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "irregular"
+    }
    }
   },
   {
@@ -308,6 +1088,60 @@
    "clue": {
     "text": "Wanderer reflects about the English spirit",
     "enumeration": "6"
+   },
+   "solution": "DAEMON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "spirit",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 18,
+       "note": "about can mean around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "reflects",
+         "at": 9,
+         "note": "reflects means throws back an image, as a mirror does, so letters are turned round"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Wanderer",
+         "at": 0,
+         "gives": "NOMAD",
+         "note": "a nomad is a person who roams with no fixed home"
+        }
+       ]
+      },
+      {
+       "words": "the English",
+       "at": 24,
+       "gives": "E",
+       "note": "E is the abbreviation for English"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller muses on the national character of England.",
+     "walkthrough": "'Reflects about' looks like thinking something over, but the two words give separate instructions.",
+     "definitionFit": "In Greek myth it is a supernatural being between gods and humans, or a person's guiding genius."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reflects"
+    }
    }
   },
   {
@@ -321,6 +1155,40 @@
    "clue": {
     "text": "Poet in a comfortable retreat?",
     "enumeration": "6"
+   },
+   "solution": "DRYDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "comfortable",
+       "at": 10,
+       "gives": "DRY",
+       "note": "to be dry is to be comfortable, sheltered from the wet"
+      },
+      {
+       "words": "retreat",
+       "at": 22,
+       "gives": "DEN",
+       "note": "a den is a private room or hideaway"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer of verse has settled into a cosy hideaway.",
+     "definitionFit": "John, the first official Poet Laureate of England, wrote 'Absalom and Achitophel'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "retreat"
+    }
    }
   },
   {
@@ -334,6 +1202,56 @@
    "clue": {
     "text": "Straight up, it's a flippin' cert; Vi is a pal!",
     "enumeration": "10"
+   },
+   "solution": "VERTICALLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Straight up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "flippin'",
+         "at": 20,
+         "note": "flipping is tossing over and about, so letters are tossed into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cert",
+         "at": 29
+        },
+        {
+         "words": "Vi",
+         "at": 35
+        }
+       ]
+      },
+      {
+       "words": "a pal",
+       "at": 41,
+       "gives": "ALLY",
+       "note": "an ally is a friend or supporter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Cockney swears that Vi is a true friend.",
+     "walkthrough": "'Straight up' is British slang for 'honestly', but here it is meant literally, as a direction.",
+     "definitionFit": "A rocket at lift-off rises like this, at right angles to the ground."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Straight"
+    }
    }
   },
   {
@@ -347,6 +1265,40 @@
    "clue": {
     "text": "Each causes the other pain",
     "enumeration": "4"
+   },
+   "solution": "ACHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pain",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "causes the other",
+       "at": 5,
+       "note": "one thing causing another means the same letters produce a different word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Each",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two people in an unhappy relationship keep hurting one another.",
+     "walkthrough": "'The other' seems to be a second person, but it is the other word that these letters make.",
+     "definitionFit": "A dull, continuous hurt, such as a sore tooth gives, is known by this word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "other"
+    }
    }
   },
   {
@@ -360,6 +1312,44 @@
    "clue": {
     "text": "When everything's said, they're boring instruments",
     "enumeration": "4"
+   },
+   "solution": "AWLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "boring instruments",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "AWLS",
+     "indicators": [
+      {
+       "text": "said",
+       "at": 18,
+       "note": "said means spoken, so go by the ear and not by the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "everything's",
+       "at": 5,
+       "gives": "ALLS",
+       "note": "everything is all, so everything's is all's"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "When you come down to it, these musical instruments are dull.",
+     "walkthrough": "'Boring' is what the tools do, making holes, and has nothing to do with being dull.",
+     "definitionFit": "Shoemakers use these pointed tools to bore holes in leather."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "boring"
+    }
    }
   },
   {
@@ -373,6 +1363,46 @@
    "clue": {
     "text": "If he's got the lease, le' me have a look",
     "enumeration": "6"
+   },
+   "solution": "LESSEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If he's got the lease",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "le'",
+       "at": 23,
+       "note": "le' is 'let' said carelessly with its last letter dropped, so the same letter is lost here"
+      }
+     ],
+     "parts": [
+      {
+       "words": "me have a look",
+       "at": 27,
+       "gives": "LETSSEE",
+       "note": "'let me have a look' is another way of saying 'let's see'"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks a tenant to show the rental agreement.",
+     "walkthrough": "The clipped 'le'' is a real instruction, not a misprint: whoever says 'le' me' would clip the everyday phrase for 'let me have a look' in the same way.",
+     "definitionFit": "A person who holds a lease is the tenant, as opposed to the lessor who grants it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "le'"
+    }
    }
   },
   {
@@ -386,6 +1416,48 @@
    "clue": {
     "text": "Like a star, say, is put in to give complete satisfaction",
     "enumeration": "8"
+   },
+   "solution": "STELLATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Like a star",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is put in",
+       "at": 18,
+       "note": "is put in means placed within, so one piece goes into another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "give complete satisfaction",
+       "at": 31,
+       "gives": "SATE",
+       "note": "to sate is to satisfy fully"
+      },
+      {
+       "words": "say",
+       "at": 13,
+       "gives": "TELL",
+       "note": "to say something to someone is to tell them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A celebrity performer is brought into the show to delight the audience.",
+     "walkthrough": "'Like a star' suggests a celebrity, but the definition is about shape.",
+     "definitionFit": "From the Latin for star, it describes things with points or rays, such as certain leaves."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "star"
+    }
    }
   }
  ]

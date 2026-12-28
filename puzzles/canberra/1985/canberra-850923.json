@@ -15,8 +15,66 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-28",
+  "check": "30 entries, 58 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "DECLINE",
+    "sure": 98,
+    "flag": false
+   },
+   "1-down": {
+    "answer": "DIGEST",
+    "sure": 99,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "EARTH",
+    "sure": 99,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "CLUELESS",
+    "sure": 96,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "EGYPTIAN",
+    "sure": 98,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "LIGHTHEADED",
+    "sure": 99,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "JABBER",
+    "sure": 98,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "SETTLE",
+    "sure": 98,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "RULER",
+    "sure": 98,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "RESERVE",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +87,30 @@
    "clue": {
     "text": "Refuse to go downhill",
     "enumeration": "7"
+   },
+   "solution": "DECLINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Refuse",
+      "at": 0,
+      "meaning": "to say no to an offer or invitation"
+     },
+     {
+      "text": "go downhill",
+      "at": 10,
+      "meaning": "to get worse, or to slope towards a lower level"
+     }
+    ],
+    "explanation": {
+     "surface": "A nervous skier will not set off down the slope.",
+     "walkthrough": "'Refuse to' reads as one instruction with what follows; cut the clue after 'Refuse' and each part means the same verb.",
+     "definitionFit": "Turning down an offer and deteriorating are two everyday senses of the same verb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "downhill"
+    }
    }
   },
   {
@@ -42,6 +124,30 @@
    "clue": {
     "text": "Absorb the summary",
     "enumeration": "6"
+   },
+   "solution": "DIGEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Absorb",
+      "at": 0,
+      "meaning": "to take in, whether food or information"
+     },
+     {
+      "text": "the summary",
+      "at": 7,
+      "meaning": "a shortened version of a longer text or set of articles"
+     }
+    ],
+    "explanation": {
+     "surface": "A busy reader takes in the short version of a report.",
+     "walkthrough": "It reads as one instruction to a reader; divide it after 'Absorb' to find a verb and a noun, stressed differently when spoken.",
+     "definitionFit": "As a verb it is to take in food or facts; as a noun it is a condensed version."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Absorb"
+    }
    }
   },
   {
@@ -55,6 +161,54 @@
    "clue": {
     "text": "Carnivore in company taking sugar, mostly",
     "enumeration": "6"
+   },
+   "solution": "COUGAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Carnivore",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "company",
+       "at": 13,
+       "gives": "CO"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "mostly",
+         "at": 35,
+         "note": "mostly means not completely, so one letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sugar",
+         "at": 28
+        },
+        {
+         "gives": "S",
+         "note": "the letter that is left out"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A meat-eating guest has a sweet tooth.",
+     "walkthrough": "'Mostly' usually costs a word its last letter; here it is the first that goes.",
+     "definitionFit": "This large American wild cat, also known as a puma, lives on meat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "company"
+    }
    }
   },
   {
@@ -68,6 +222,48 @@
    "clue": {
     "text": "The Spanish show's around — not quite nice",
     "enumeration": "10"
+   },
+   "solution": "INDELICATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not quite nice",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 19,
+       "note": "around means on all sides of, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "show's",
+       "at": 12,
+       "gives": "INDICATE",
+       "note": "to indicate is to show; the 's is not used for letters"
+      },
+      {
+       "words": "The Spanish",
+       "at": 0,
+       "gives": "EL",
+       "note": "el is a Spanish word for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A touring entertainment from Spain is slightly improper.",
+     "walkthrough": "'The Spanish show' looks like one entertainment, but 'The Spanish' stands alone as a foreign word for 'the'.",
+     "definitionFit": "Something slightly improper or tactless is politely described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "show's"
+    }
    }
   },
   {
@@ -81,6 +277,35 @@
    "clue": {
     "text": "Planet for foxes",
     "enumeration": "5"
+   },
+   "solution": "EARTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Planet for foxes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Planet for foxes",
+       "at": 0,
+       "note": "foxes live in underground dens, and the usual name for such a den is shared with a planet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somewhere in space is a world populated by foxes.",
+     "walkthrough": "No separate world is needed: think of what a fox's den is called.",
+     "definitionFit": "Our world shares its name with the hole in which a fox lives."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Planet"
+    }
    }
   },
   {
@@ -94,6 +319,41 @@
    "clue": {
     "text": "Fight with fighting cock, maybe",
     "enumeration": "7"
+   },
+   "solution": "SPARROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cock, maybe",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fight",
+       "at": 0,
+       "gives": "SPAR",
+       "note": "to spar is to box or fight, especially in practice"
+      },
+      {
+       "words": "fighting",
+       "at": 11,
+       "gives": "ROW",
+       "note": "a row is a noisy quarrel, so fighting"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone takes on a bird bred for the cockpit.",
+     "walkthrough": "'Fighting cock' looks like one bird, but the two words belong to different parts of the clue. A 'cock' form of this bird turns up in the nursery rhyme Who Killed Cock Robin?",
+     "definitionFit": "The male of this small brown bird is known as a cock, and 'maybe' marks it as one example."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fighting"
+    }
    }
   },
   {
@@ -113,6 +373,48 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "SNUBNOSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not Roman",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Slight",
+       "at": 0,
+       "gives": "SNUB",
+       "note": "a snub is an insult or slight"
+      },
+      {
+       "words": "little number",
+       "at": 7,
+       "gives": "NO",
+       "note": "No is the abbreviation for number"
+      },
+      {
+       "words": "but Latin",
+       "at": 22,
+       "gives": "SED",
+       "note": "sed is the Latin word for 'but'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small dancer is from South America, not from Italy.",
+     "walkthrough": "'Roman' describes the shape of a facial feature with a high bridge, not a citizen of Rome.",
+     "definitionFit": "A Roman nose has a high bridge, while this describes someone whose is short and turned up."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Roman"
+    }
    }
   },
   {
@@ -126,6 +428,48 @@
    "clue": {
     "text": "He follows Bill in pain",
     "enumeration": "4"
+   },
+   "solution": "ACHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pain",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follows",
+       "at": 3,
+       "note": "follows means comes later, so one piece is placed behind another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bill",
+       "at": 11,
+       "gives": "AC",
+       "note": "AC is the abbreviation for account, a bill"
+      },
+      {
+       "words": "He",
+       "at": 0,
+       "gives": "HE",
+       "note": "the pronoun is used as it stands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An injured man limps along behind his friend Bill.",
+     "walkthrough": "Bill is not a man but a statement of money owed.",
+     "definitionFit": "Each is a word for physical hurt, especially a dull and lasting one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bill"
+    }
    }
   },
   {
@@ -145,6 +489,61 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ROOFTOPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Overheads",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 21,
+       "note": "found in means located inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 40,
+         "note": "back means in the opposite direction, so the letters are read from the end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the trail",
+         "at": 30,
+         "gives": "SPOOR",
+         "note": "a spoor is the track or scent left by an animal"
+        }
+       ]
+      },
+      {
+       "words": "frequently",
+       "at": 10,
+       "gives": "OFT",
+       "note": "oft is an old or poetic word for often"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Business costs keep turning up on the return route.",
+     "walkthrough": "'Overheads' suggests the running costs of a business; read it literally, as things above you.",
+     "definitionFit": "These parts of buildings are above people's heads."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Overheads"
+    }
    }
   },
   {
@@ -158,6 +557,58 @@
    "clue": {
     "text": "Traveller from a distance comes in awfully weary",
     "enumeration": "8"
+   },
+   "solution": "WAYFARER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Traveller",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "comes in",
+       "at": 26,
+       "note": "comes in means enters, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "awfully",
+         "at": 35,
+         "note": "awfully means badly, so the letters are put in a bad order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "weary",
+         "at": 43
+        }
+       ]
+      },
+      {
+       "words": "from a distance",
+       "at": 10,
+       "gives": "FAR",
+       "note": "far means at or from a great distance"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An exhausted visitor arrives after a long journey.",
+     "walkthrough": "'Traveller from a distance' runs together smoothly, but only its first word is the definition.",
+     "definitionFit": "It is a literary word for someone on a journey, especially on foot."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "awfully"
+    }
    }
   },
   {
@@ -169,8 +620,42 @@
    },
    "length": 5,
    "clue": {
-    "text": "Tree dug or fruit?",
+    "text": "Free dug or fruit?",
     "enumeration": "5"
+   },
+   "solution": "GOURD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fruit",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Free",
+       "at": 0,
+       "note": "free means loose and unrestrained, so the letters may move about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dug or",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener wonders whether something was dug up or picked.",
+     "walkthrough": "The clue as held opens with 'Tree', which gives no signal for the wordplay; 'Free' is the likely printed word.",
+     "definitionFit": "It is the large, hard-skinned produce of a climbing plant related to the pumpkin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Free"
+    }
    }
   },
   {
@@ -190,6 +675,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ROUGHCOPY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inaccurate imitation?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Inaccurate",
+       "at": 0,
+       "gives": "ROUGH",
+       "note": "rough can mean approximate, as in a rough guess"
+      },
+      {
+       "words": "imitation",
+       "at": 11,
+       "gives": "COPY",
+       "note": "a copy is something made to look like another"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A forger has produced a fake that would fool nobody.",
+     "walkthrough": "The whole clue serves both as the definition and as the two pieces. The phrase usually means a first draft, which the question mark allows for.",
+     "definitionFit": "Taken literally, the everyday name for a first draft describes a reproduction that is not exact."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "imitation"
+    }
    }
   },
   {
@@ -209,6 +730,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "STABLEHAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Horseman, as it were",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "firm",
+       "at": 25,
+       "gives": "STABLE",
+       "note": "stable means steady and not likely to move"
+      },
+      {
+       "words": "control",
+       "at": 30,
+       "gives": "HAND",
+       "note": "a hand can mean control, as in having matters in hand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rider keeps a tight grip on the reins.",
+     "walkthrough": "The definition wants a rider, but 'as it were' warns that this person works with horses rather than necessarily riding them.",
+     "definitionFit": "This worker feeds and grooms the animals, so is a man of horses in a loose sense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "firm"
+    }
    }
   },
   {
@@ -222,6 +778,43 @@
    "clue": {
     "text": "It smokes before retiring",
     "enumeration": "4"
+   },
+   "solution": "ETNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It smokes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "retiring",
+       "at": 17,
+       "note": "retiring can mean withdrawing or going back, so the letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "before",
+       "at": 10,
+       "gives": "ANTE",
+       "note": "ante is Latin for before, used in English as a prefix"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has a last cigarette at bedtime.",
+     "walkthrough": "'Retiring' suggests going to bed; here it means drawing back.",
+     "definitionFit": "This Sicilian volcano often gives off fumes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "retiring"
+    }
    }
   },
   {
@@ -235,6 +828,54 @@
    "clue": {
     "text": "Colossal bills for professional excavation",
     "enumeration": "10"
+   },
+   "solution": "PRODIGIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Colossal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "for",
+       "at": 15,
+       "note": "for hands this piece over to the others, so it goes on behind them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "professional",
+       "at": 19,
+       "gives": "PRO",
+       "note": "pro is short for professional"
+      },
+      {
+       "words": "excavation",
+       "at": 32,
+       "gives": "DIG",
+       "note": "a dig is an archaeological excavation"
+      },
+      {
+       "words": "bills",
+       "at": 9,
+       "gives": "IOUS",
+       "note": "IOUs are written promises to pay, so debts or bills"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Archaeologists charge a fortune for their work.",
+     "walkthrough": "'Colossal bills' belongs together only in the story; the bills are notes acknowledging a debt.",
+     "definitionFit": "Both adjectives describe something enormous in size or amount."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bills"
+    }
    }
   },
   {
@@ -248,6 +889,52 @@
    "clue": {
     "text": "Beast with a sharpener: he's a disaster",
     "enumeration": "11"
+   },
+   "solution": "CATASTROPHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a disaster",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Beast",
+       "at": 0,
+       "gives": "CAT",
+       "note": "a cat is an animal, so a beast"
+      },
+      {
+       "words": "a",
+       "at": 11
+      },
+      {
+       "words": "sharpener",
+       "at": 13,
+       "gives": "STROP",
+       "note": "a strop is a leather strap for sharpening razors"
+      },
+      {
+       "words": "he's",
+       "at": 24,
+       "gives": "HE",
+       "note": "'he's' is 'he is': the pronoun gives the letters and 'is' leads to the definition"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wild animal armed with a blade-grinder causes havoc.",
+     "walkthrough": "The sharpener is not for pencils: it is the leather strap a barber uses on a razor.",
+     "definitionFit": "A sudden calamity on a large scale is described by both."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "sharpener"
+    }
    }
   },
   {
@@ -261,6 +948,40 @@
    "clue": {
     "text": "Hut opener appears after that",
     "enumeration": "9"
+   },
+   "solution": "THEREUPON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "after that",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "appears",
+       "at": 11,
+       "note": "appears suggests that something emerges in a new form, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hut opener",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone turns up later to unlock the shed.",
+     "walkthrough": "'Appears' is a mild signal for an anagram: the letters show up in another form.",
+     "definitionFit": "It is a formal adverb meaning immediately following something just mentioned."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "opener"
+    }
    }
   },
   {
@@ -274,6 +995,30 @@
    "clue": {
     "text": "? (That's silly!)",
     "enumeration": "8"
+   },
+   "solution": "CLUELESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "?",
+      "at": 0,
+      "meaning": "a lone question mark where the words should be, so the solver is given nothing to work with"
+     },
+     {
+      "text": "That's silly",
+      "at": 3,
+      "meaning": "foolish or stupid"
+     }
+    ],
+    "explanation": {
+     "surface": "A baffled person asks a question and is told off for it.",
+     "walkthrough": "The blank is deliberate: the setter has supplied no words to solve, and the missing words are themselves the hint.",
+     "definitionFit": "It describes a silly person with no idea, and literally a light for which the setter has offered no help."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -287,6 +1032,29 @@
    "clue": {
     "text": "\"Rare ——!\" (Cleopatra)",
     "enumeration": "8"
+   },
+   "solution": "EGYPTIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rare ——",
+      "at": 1,
+      "meaning": "a quotation to complete: Agrippa's exclamation about the queen in Shakespeare's Antony and Cleopatra"
+     },
+     {
+      "text": "Cleopatra",
+      "at": 12,
+      "meaning": "the queen who ruled at Alexandria, described by nationality"
+     }
+    ],
+    "explanation": {
+     "surface": "An admirer exclaims over an exceptional queen.",
+     "walkthrough": "The dash is a gap to fill in a line from Shakespeare's Antony and Cleopatra, spoken by Agrippa in Act 2.",
+     "definitionFit": "Agrippa uses the word of the queen in Shakespeare's play, and it states the country she ruled."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -306,6 +1074,31 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "LIGHTHEADED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Giddy",
+      "at": 0,
+      "meaning": "dizzy, as if about to faint"
+     },
+     {
+      "text": "blonde",
+      "at": 6,
+      "meaning": "having pale hair, taken literally as a description of the top of the body"
+     }
+    ],
+    "explanation": {
+     "surface": "A fair-haired woman is being frivolous.",
+     "walkthrough": "The question mark covers the second meaning, which takes the parts of the word literally: a pale colour on top.",
+     "definitionFit": "One sense is feeling dizzy; the other is a playful literal description of someone with fair hair."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "blonde"
+    }
    }
   },
   {
@@ -319,6 +1112,31 @@
    "clue": {
     "text": "Inoculator of rapid talk?",
     "enumeration": "6"
+   },
+   "solution": "JABBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inoculator",
+      "at": 0,
+      "meaning": "someone who gives injections, informally known in Britain as jabs"
+     },
+     {
+      "text": "rapid talk",
+      "at": 14,
+      "meaning": "fast speech that is hard to understand"
+     }
+    ],
+    "explanation": {
+     "surface": "A doctor giving vaccinations chatters at great speed.",
+     "walkthrough": "In Britain a 'jab' is an informal word for an injection, which gives the first meaning.",
+     "definitionFit": "A person giving injections could be called this, and it is also a word for fast, unclear speech."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Inoculator"
+    }
    }
   },
   {
@@ -332,6 +1150,30 @@
    "clue": {
     "text": "Agree on a seat",
     "enumeration": "6"
+   },
+   "solution": "SETTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Agree on",
+      "at": 0,
+      "meaning": "to decide or fix something, such as a price or a date"
+     },
+     {
+      "text": "a seat",
+      "at": 9,
+      "meaning": "a long wooden bench with a high back and arms"
+     }
+    ],
+    "explanation": {
+     "surface": "Two people decide where to sit.",
+     "walkthrough": "The seat is a piece of furniture: a high-backed wooden bench, often seen in old inns.",
+     "definitionFit": "To fix terms is one sense; a high-backed wooden bench is the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "seat"
+    }
    }
   },
   {
@@ -345,6 +1187,41 @@
    "clue": {
     "text": "Point to the agent's notice",
     "enumeration": "4"
+   },
+   "solution": "ESPY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "notice",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Point",
+       "at": 0,
+       "gives": "E",
+       "note": "E is the abbreviation for east, a point of the compass"
+      },
+      {
+       "words": "the agent's",
+       "at": 9,
+       "gives": "SPY",
+       "note": "a spy is a secret agent; the 's is not used for letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone draws attention to a sign put up by an estate agent.",
+     "walkthrough": "'Notice' looks like a noun, a sign on display, but the definition is the verb.",
+     "definitionFit": "To notice something is to catch sight of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "notice"
+    }
    }
   },
   {
@@ -358,6 +1235,12 @@
    "clue": {
     "text": "Great order for putting the clock back",
     "enumeration": "10"
+   },
+   "solution": "RETROGRADE",
+   "annotationWithheld": {
+    "why": "'Great order for putting the clock back': the anagram needs all ten letters of 'Great order' as fodder, and 'order' is also the only word that could signal the anagram, so it does two jobs",
+    "clue": "Great order for putting the clock back",
+    "answer": "RETROGRADE"
    }
   },
   {
@@ -371,6 +1254,31 @@
    "clue": {
     "text": "Lord made to measure?",
     "enumeration": "5"
+   },
+   "solution": "RULER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lord",
+      "at": 0,
+      "meaning": "someone who governs or has power over others"
+     },
+     {
+      "text": "made to measure",
+      "at": 5,
+      "meaning": "manufactured for finding lengths, not tailored to fit"
+     }
+    ],
+    "explanation": {
+     "surface": "A nobleman seems to have been fitted by a tailor.",
+     "walkthrough": "'Made to measure' usually describes a tailored suit; read it literally, as made for the purpose of measuring.",
+     "definitionFit": "One is a person who governs; the other is a straight strip marked in centimetres or inches."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "measure"
+    }
    }
   },
   {
@@ -384,6 +1292,40 @@
    "clue": {
     "text": "Copy of city house?",
     "enumeration": "4"
+   },
+   "solution": "ECHO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Copy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "city",
+       "at": 8,
+       "gives": "EC",
+       "note": "EC is the postcode area of the City of London, the financial district"
+      },
+      {
+       "words": "house",
+       "at": 13,
+       "gives": "HO"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An architect has built a replica of a town residence.",
+     "walkthrough": "EC stands for East Central, the postal district covering the City, London's financial quarter.",
+     "definitionFit": "To repeat someone's words or ideas is to imitate them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "city"
+    }
    }
   },
   {
@@ -397,6 +1339,58 @@
    "clue": {
     "text": "Bishop's poem about Southern stone",
     "enumeration": "9"
+   },
+   "solution": "EPISCOPAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bishop's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 14,
+         "note": "about can mean surrounding, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "poem",
+         "at": 9,
+         "gives": "EPIC",
+         "note": "an epic is a long heroic poem"
+        },
+        {
+         "words": "Southern",
+         "at": 20,
+         "gives": "S"
+        }
+       ]
+      },
+      {
+       "words": "stone",
+       "at": 29,
+       "gives": "OPAL",
+       "note": "an opal is a gemstone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A churchman has written verses on a rock from the south.",
+     "walkthrough": "'About' looks like the subject of the verses, but it is an instruction for placing one piece round another.",
+     "definitionFit": "This adjective means belonging to or relating to a senior churchman, matching the possessive."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -410,6 +1404,39 @@
    "clue": {
     "text": "Round path or segment",
     "enumeration": "5"
+   },
+   "solution": "ORBIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Round path",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "or",
+       "at": 11
+      },
+      {
+       "words": "segment",
+       "at": 14,
+       "gives": "BIT",
+       "note": "a bit is a small part, so a segment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Geometry offers a choice between a circular track and part of one.",
+     "walkthrough": "'Or' looks like a mere joining word, but its letters are needed.",
+     "definitionFit": "A satellite or planet travels on this curved course round another body."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "or"
+    }
    }
   },
   {
@@ -423,6 +1450,48 @@
    "clue": {
     "text": "Ruin among three quarters at the end of the day",
     "enumeration": "7"
+   },
+   "solution": "SUNDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the end of the day",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 5,
+       "note": "among means in the midst of, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "three quarters",
+       "at": 11,
+       "gives": "SWN",
+       "note": "S, W and N are the abbreviations for south, west and north, three of the four quarters of the compass"
+      },
+      {
+       "words": "Ruin",
+       "at": 0,
+       "gives": "UNDO",
+       "note": "to undo someone is to ruin them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "By evening, most of the place lies in wreckage.",
+     "walkthrough": "'Three quarters' is not a fraction: the quarters are compass directions.",
+     "definitionFit": "Daylight finishes when evening comes and the sun drops below the horizon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quarters"
+    }
    }
   },
   {
@@ -436,6 +1505,30 @@
    "clue": {
     "text": "Spare timidity?",
     "enumeration": "7"
+   },
+   "solution": "RESERVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spare",
+      "at": 0,
+      "meaning": "an extra one kept back in case it is needed"
+     },
+     {
+      "text": "timidity",
+      "at": 6,
+      "meaning": "shyness, or a reluctance to show one's feelings"
+     }
+    ],
+    "explanation": {
+     "surface": "A plea is made to go easy on somebody shy.",
+     "walkthrough": "'Spare' looks like a verb asking for mercy; it means an extra one.",
+     "definitionFit": "A substitute kept back and a shy, restrained manner are two senses of the same noun."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Spare"
+    }
    }
   }
  ]
