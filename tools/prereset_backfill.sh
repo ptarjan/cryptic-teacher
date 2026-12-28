@@ -1569,8 +1569,7 @@ pool_replan() {
     # (they come back through the backlog once their edition is read); the lockout's
     # requeued/resumed runs and the hand requests stay.
     if [ "$POOL_PLANNED" = 1 ]; then
-      # shellcheck disable=SC2046 # lists of ids
-      printf '%s\n' "${queue[@]:$at}" "${POOL_RUNS[@]}" $(cat "$RUNS"/*.bag 2>/dev/null) $(cloud_ids) ${POOL_WAITING[@]+"${POOL_WAITING[@]}"} >"$f.held"
+      pool_has >"$f.held"
     fi
     timeout -k 5 "$POOL_PLAN_SECS" python3 tools/prereset_plan.py --replan "$f" "$requeued$resumed"
     echo "$?" >"$f.rc"

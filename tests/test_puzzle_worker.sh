@@ -815,6 +815,8 @@ check "pool_launch bags before it starts the run" \
   "$(awk '/^pool_launch\(\) \{/,/^\}/' tools/prereset_backfill.sh | awk '/pool_bag "\$id"/{b=NR} /run_claude /{r=NR} END{print (b && r && b < r)}')" "1"
 check "a re-plan, a pool refill and the shape sweep hold the ids in running bags, so none queues them again" \
   "$(grep -c 'cat "\$RUNS"/\*\.bag' tools/prereset_backfill.sh)" "3"
+check "the re-plan, the reader of changed puzzles and what it found to join all ask pool_has, which reads the bags" "1 3" \
+  "$(awk '/^pool_has\(\) \{/,/^\}/' tools/prereset_backfill.sh | grep -c 'cat "\$RUNS"/\*\.bag') $(grep -cE 'pool_has (>|\|)' tools/prereset_backfill.sh)"
 
 echo "a run that changed nothing marks its queue rows tried (12-03: ~15% of annotate runs, rows never counted)"
 # shellcheck disable=SC2329  # its stubs are called by the sourced worker

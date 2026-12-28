@@ -643,11 +643,13 @@ rm -f "$RUNS/.rows_joined" "$RUNS/.rows.lock"
 join_changed() {
   queue=(a0 a1 a2) at=1 POOL_REORDER=1
   POOL_RUNS=([1]=r1)
-  printf '%s\n' n1 a2 r1 n2 >"$RUNS/.joining"
+  printf '%s\n' n1 a2 r1 b2 n2 >"$RUNS/.joining"
+  printf '%s\n' b1 b2 >"$RUNS/b1.bag"
   pool_join >/dev/null; pool_join
+  rm -f "$RUNS/b1.bag"
   echo "${queue[*]}"
 }
-check "what it found joins the queue once, less what the pool has" "a0 a1 a2 n1 n2" "$(join_changed)"
+check "what it found joins the queue once, less what the pool has, a bag's ids too" "a0 a1 a2 n1 n2" "$(join_changed)"
 # An order that is whole when the reload is asked is taken as it is.
 reload_replan() {
   queue=(a1 a2 a3) at=0 POOL_PLAN_KEY=""
