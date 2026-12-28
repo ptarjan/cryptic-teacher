@@ -7,7 +7,7 @@ from fix_reasons import Reason
 
 # due() asks no date (the row's "answersAsked" makes it once): this is the cutoff a tool adding the reread to a saved
 # plan gives its unit (tools_local/due_into_plan.py).
-REREAD = "2026-12-27T23:59:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
+REREAD = "2026-12-28T02:21:00+00:00"  # placeholder: the lander stamps the push minute (UTC)
 
 def due(row):
     import answer_waits
