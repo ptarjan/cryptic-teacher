@@ -783,7 +783,8 @@ def mend_left_counts(puzzle, generator=None):
         figures = enumeration.counts(text[len(cut):]) if cut is not None else None
         if figures and sum(figures) not in totals:
             misfit[entry_id(e)] = i
-    for ids in duplicated_clues(out or (), one_list=True):
+    # counts=False: counted_apart excuses only lights whose own printed counts fill them, and a stray's did not
+    for ids in duplicated_clues(out or (), one_list=True, counts=False):
         strays = [lid for lid in ids if lid in misfit]
         if len(strays) == len(ids):
             continue  # no light of them holds it by its count: none to keep

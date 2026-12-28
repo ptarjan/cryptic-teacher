@@ -46,14 +46,17 @@ SHARDED = ("source_clue_wrong", "blog_disagree", "source_answer_wrong")
 BUCKET = {"times": 1000}
 BUCKET_DEFAULT = 5000
 #: Puzzle numbers per file: each bucket is cut into equal parts this wide. Part 0 keeps the
-#: bucket's name, the others add "-1", "-2"... One width for every series, small enough that no
-#: file nears check_file_sizes' 512 KB: cutting only the shards that had filled let five fill in
-#: turn, and each time the burn's commits went out without their rows. To change it, load() and
+#: bucket's name, the others add "-1", "-2"... One width per series (PART, or PART_OF's), small
+#: enough that no file nears check_file_sizes' 512 KB: cutting only the shards that had filled let
+#: five fill in turn, and each time the burn's commits went out without their rows. To change it, load() and
 #: save() every table with the old rule's files in place; a commit made before the change is
 #: folded into the new files where it replays (tools/legacy_table.py), but only by a tree on the
 #: new code: reload the burn first thing after the push. One commit replayed by the old code (12-21,
 #: 8cb4e517150) put 88 emptied files back whole beside the new ones; save(name, load(name)) drops them.
 PART = 250
+#: A series whose rows crowd its low numbers is cut finer: the Nation's archive pages alone took
+#: nation-00 past the limit at 250.
+PART_OF = {"nation": 50}
 _ID = re.compile(r"([a-z][a-z0-9]*)-(\d+)")
 
 
@@ -65,7 +68,7 @@ def shard_of(key):
     series, num = m.group(1), int(m.group(2))
     bucket = BUCKET.get(series, BUCKET_DEFAULT)
     shard = f"{series}-{num // bucket:02d}"
-    part = num % bucket // PART
+    part = num % bucket // PART_OF.get(series, PART)
     return f"{shard}-{part}" if part else shard
 
 
