@@ -1059,7 +1059,7 @@ unit_commit() {  # subject
         [ -d "$(git rev-parse --git-path rebase-apply)" ] || return 1
       # A conflicted puzzle is no builder's to rewrite, and they cannot read its
       # markers: the rebase is abandoned and the commits are published one by one.
-      ! git status --porcelain --untracked-files=no -- puzzles clues_only | grep -qE '^(UU|AA|UD|AU|UA) ' || return 1
+      ! git status --porcelain --untracked-files=no -- puzzles clues_only | grep -E '^(UU|AA|UD|AU|UA) ' >/dev/null || return 1
       # A path master deleted that this run wrote to (modify/delete; `DU`, since
       # in a rebase "us" is master) stays deleted: master retired the file, and
       # what this run wrote there came from tools master has since changed not to
