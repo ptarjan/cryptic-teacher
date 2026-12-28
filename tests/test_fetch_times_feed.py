@@ -465,6 +465,37 @@ def index():
 check("the cached puzzles are listed by series, number and date, each file read once",
       "[('timesquick', 1371, '2019-06-11')] True", index())
 
+def reprinted(held_clue):
+    """A Daily the feed prints again, against the puzzle held under its number."""
+    import json
+    import tempfile
+    import fetch_puzzle
+    data = {"copy": {"title": "Times Cryptic No 13414", "id": "4688", "crosswordtype": "Cryptic",
+                     "gridsize": {"cols": "3", "rows": "3"}, "settings": {"solution": "CATO EWED"},
+                     "clues": [{"title": "Across", "clues": [
+                         {"number": "1", "clue": "Pet", "format": "3", "answer": "CAT"},
+                         {"number": "3", "clue": "Married", "format": "1-2", "answer": "W-ED"}]},
+                         {"title": "Down", "clues": [
+                             {"number": "1", "clue": "Dairy animal", "format": "3", "answer": "COW"},
+                             {"number": "2", "clue": "Digit", "format": "3", "answer": "TED"}]}]}}
+    puzzle, why = f.convert(data, datetime.date(2015, 5, 20))
+    if why:
+        return why
+    puzzle["entries"][0]["clue"] = {**puzzle["entries"][0]["clue"], "text": held_clue}
+    kept = f.CACHE, fetch_puzzle.puzzle_path
+    tmp = Path(tempfile.mkdtemp())
+    f.CACHE = tmp
+    (tmp / "20150520-4688.json").write_text(json.dumps(data))
+    (tmp / "held").write_text(json.dumps(puzzle))
+    fetch_puzzle.puzzle_path = lambda series, number: tmp / "held"
+    out = f.prints_held("times", 13414, "2015-05-20")
+    f.CACHE, fetch_puzzle.puzzle_path = kept
+    return str(out)
+
+
+check("an old puzzle the feed prints again is one we hold", "True", reprinted("pet."))
+check("another puzzle under a held number is not", "False", reprinted("Another clue"))
+
 check("a missing Quick is dated from its nearest held neighbour",
       "2019-06-11", f.jumbo_dates(1371, {}, {1372: datetime.date(2019, 6, 12)}, f.QUICK)[0].isoformat())
 

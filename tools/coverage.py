@@ -1106,7 +1106,11 @@ def collect(today=None):
     import fetch_times_feed
     for s, n, date in fetch_times_feed.cached_numbers():
         if s in ledgers:
-            claim_dated(ledgers[s], "times-feed", [date], "cached-not-filed")
+            led = ledgers[s]
+            if date in led.exists - led.filed and fetch_times_feed.prints_held(s, n, date):
+                led.filed.add(date)
+                led.reprinted.add(date)
+            claim_dated(led, "times-feed", [date], "cached-not-filed")
         elif s in numbered:
             numbered[s][2].add((n, "times-feed", "cached-not-filed"))
     if "timesquick" in numbered:
