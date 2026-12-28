@@ -24,15 +24,80 @@
  "solutions": {
   "origin": "model",
   "model": "opus",
-  "date": "2026-12-05",
-  "check": "32 entries, 64 crossings, 0 conflicts, 1-down left blank (its definition is mid-clue)",
+  "date": "2026-12-28",
+  "check": "32 entries, 64 crossings, 0 conflicts",
   "officialKey": "never",
-  "partial": [
-   "1-down"
-  ]
+  "looked": {
+   "2-down": {
+    "answer": "CAVALRY",
+    "sure": 98,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "ALTERNATING",
+    "sure": 96,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "EAR",
+    "sure": 98,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "TACTILE",
+    "sure": 96,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "LEVERET",
+    "sure": 98,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "RADICAL",
+    "sure": 97,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "CUCUMBERS",
+    "sure": 98,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "MANSION",
+    "sure": 95,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "POD",
+    "sure": 95,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "MINUTEGUN",
+    "sure": 98,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "DOLCE",
+    "sure": 97,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "EPITAPH",
+    "sure": 97,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "SYNGE",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -111,9 +176,44 @@
     "text": "Jeeves is the last to leave old-time dance",
     "enumeration": "5"
    },
-   "annotationWithheld": {
-    "why": "The clue as held opens 'NAOH WND', which is scan rubbish and not words, so the start of the clue is unproven and the light has no filed answer.",
-    "clue": "NAOH WND Jeeves is the last to leave old-time dance"
+   "solution": "VALET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jeeves",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "the last to leave",
+       "at": 10,
+       "note": "the last to leave says that the final letter departs, so a word loses its ending"
+      }
+     ],
+     "parts": [
+      {
+       "words": "old-time dance",
+       "at": 28,
+       "gives": "VALETA",
+       "note": "the valeta, or veleta, is a ballroom round dance in waltz time, devised in England around 1900"
+      },
+      {
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bertie Wooster's man lingers on the dance floor until everyone else has gone home.",
+     "walkthrough": "'The last to leave' looks like a description of a lingering guest, but it is an instruction about a letter. The dance is more often spelt 'veleta'.",
+     "definitionFit": "Jeeves is Bertie Wooster's manservant in the P. G. Wodehouse stories, a famous example of a gentleman's personal attendant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leave"
+    }
    }
   },
   {

@@ -24,15 +24,65 @@
  "solutions": {
   "origin": "model",
   "model": "opus",
-  "date": "2026-12-05",
-  "check": "32 entries, 60 crossings, 0 conflicts, 1-down left blank (its definition is mid-clue)",
+  "date": "2026-12-28",
+  "check": "32 entries, 60 crossings, 0 conflicts",
   "officialKey": "never",
-  "partial": [
-   "1-down"
-  ]
+  "looked": {
+   "2-down": {
+    "answer": "SPINNER",
+    "sure": 97,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "LULU",
+    "sure": 98,
+    "flag": false
+   },
+   "9-down": {
+    "answer": "BELL",
+    "sure": 96,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "EPISTLE",
+    "sure": 98,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "MIDWIFERY",
+    "sure": 98,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "EASEFUL",
+    "sure": 99,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "LINKMAN",
+    "sure": 88,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "MARCH",
+    "sure": 98,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "CIRCUMFLEX",
+    "sure": 99,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "REFEREE",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -114,9 +164,57 @@
     "text": "Having no fancy for perverted male in female gear!",
     "enumeration": "9"
    },
-   "annotationWithheld": {
-    "why": "Held as 'OANA NWN Having no fancy for perverted male in female gear!': the opening 'OANA NWN' is scan noise, so the definition does not start the clue, and the solve left this light blank.",
-    "clue": "OANA NWN Having no fancy for perverted male in female gear!"
+   "solution": "DREAMLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Having no fancy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 35,
+       "note": "in means one piece sits inside another, so something is placed within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "female gear",
+       "at": 38,
+       "gives": "DRESS",
+       "note": "gear is an informal word for clothes, and a dress is a woman's garment"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perverted",
+         "at": 20,
+         "note": "perverted means twisted out of its proper form, so the letters it applies to are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "male",
+         "at": 30
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A disapproving speaker declares no liking for a depraved man who wears women's clothes.",
+     "walkthrough": "'Having no fancy for' reads as one phrase meaning 'not attracted to'; stop before 'for', which only joins the two parts of the clue.",
+     "definitionFit": "A fancy is something imagined, so a sleeper who has none passes the night without visions."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fancy"
+    }
    }
   },
   {
