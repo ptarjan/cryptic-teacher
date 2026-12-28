@@ -15,8 +15,86 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-28",
+  "check": "32 entries, 64 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "APPLICATION",
+    "sure": 98,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "POOL",
+    "sure": 96,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "TEMPLAR",
+    "sure": 90,
+    "flag": false
+   },
+   "9-down": {
+    "answer": "TEETOTALLER",
+    "sure": 98,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "WALL",
+    "sure": 96,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "SEER",
+    "sure": 95,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "LASTING",
+    "sure": 96,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "CASTS",
+    "sure": 96,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "OUCH",
+    "sure": 96,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "STRINGS",
+    "sure": 82,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "LEAD",
+    "sure": 96,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "WRIT",
+    "sure": 94,
+    "flag": false
+   },
+   "26-down": {
+    "answer": "BEAN",
+    "sure": 96,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "TELEPRINTER",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +107,30 @@
    "clue": {
     "text": "Diligence required of the candidate for the job",
     "enumeration": "11"
+   },
+   "solution": "APPLICATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Diligence",
+      "at": 0,
+      "meaning": "steady effort and hard work given to a task"
+     },
+     {
+      "text": "required of the candidate for the job",
+      "at": 10,
+      "meaning": "the formal request, often a filled-in form, that someone seeking a post has to send"
+     }
+    ],
+    "explanation": {
+     "surface": "An employer wants a hard-working person for the post.",
+     "walkthrough": "It reads as one demand made of a job-seeker; cut it after the first word and each part means the same thing.",
+     "definitionFit": "The one word covers both sustained effort and the letter or form a job-seeker sends in."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Diligence"
+    }
    }
   },
   {
@@ -42,6 +144,35 @@
    "clue": {
     "text": "Into which a gambler might dip?",
     "enumeration": "4"
+   },
+   "solution": "POOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Into which a gambler might dip?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Into which a gambler might dip?",
+       "at": 0,
+       "note": "dip suggests a swim, but a gambler dips into a shared fund of stakes; one word names both the water and the money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A betting man considers going for a swim.",
+     "walkthrough": "'Dip' works both for bathing and for reaching into the shared stakes.",
+     "definitionFit": "It is both the combined stakes in a game and a place to take a swim."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dip"
+    }
    }
   },
   {
@@ -55,6 +186,53 @@
    "clue": {
     "text": "Country boy with a scheme at heart",
     "enumeration": "7"
+   },
+   "solution": "LAPLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Country",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 12,
+       "note": "with means having, so one part contains another"
+      },
+      {
+       "text": "at heart",
+       "at": 26,
+       "note": "at heart means in the middle, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "boy",
+       "at": 8,
+       "gives": "LAD",
+       "note": "a lad is a boy"
+      },
+      {
+       "words": "a scheme",
+       "at": 17,
+       "gives": "PLAN",
+       "note": "a plan is a scheme"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rustic youth is secretly plotting something.",
+     "walkthrough": "'Country boy' looks like a rustic lad, but the two words are separate.",
+     "definitionFit": "It is the northern region of Scandinavia, home of the Sami people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Country"
+    }
    }
   },
   {
@@ -68,6 +246,47 @@
    "clue": {
     "text": "Use 100 if not 500, for a security line",
     "enumeration": "4"
+   },
+   "solution": "CORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a security line",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Use 100",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the Roman numeral for 100"
+      },
+      {
+       "words": "if not",
+       "at": 8,
+       "gives": "OR",
+       "note": "or offers an alternative, as 'if not' does"
+      },
+      {
+       "words": "500",
+       "at": 15,
+       "gives": "D",
+       "note": "D is the Roman numeral for 500"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Instructions say how many men are needed to guard a boundary.",
+     "walkthrough": "The numbers are Roman numerals, and the 'line' is one you tie with.",
+     "definitionFit": "It is a string or thin rope, which can tie something securely."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "line"
+    }
    }
   },
   {
@@ -81,6 +300,31 @@
    "clue": {
     "text": "A lawyer, and if he's a good one he will be 9 down",
     "enumeration": "7"
+   },
+   "solution": "TEMPLAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A lawyer",
+      "at": 0,
+      "meaning": "a barrister with chambers in the Inner or Middle Temple in London"
+     },
+     {
+      "text": "if he's a good one he will be 9 down",
+      "at": 14,
+      "meaning": "put Good in front and you have a member of a temperance society, who drinks no alcohol"
+     }
+    ],
+    "explanation": {
+     "surface": "An honest barrister stays off the drink.",
+     "walkthrough": "The International Order of Good Templars is a temperance society, so 'good' is part of the name and not mere praise.",
+     "definitionFit": "London barristers work in the Temple, and the 'Good' kind belong to a society pledged against alcohol."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "good"
+    }
    }
   },
   {
@@ -94,6 +338,39 @@
    "clue": {
     "text": "Admits it is sown wrongly",
     "enumeration": "4"
+   },
+   "solution": "OWNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Admits",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wrongly",
+       "at": 18,
+       "note": "wrongly means not in the right way, so the letters are out of their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sown",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener confesses to having planted the seed badly.",
+     "definitionFit": "To own that you did something is to confess it, as in 'own up'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sown"
+    }
    }
   },
   {
@@ -113,6 +390,43 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SWALLOWDIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Take a gulp and plunge in from some height?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Take a gulp",
+       "at": 0,
+       "gives": "SWALLOW",
+       "note": "to swallow is to gulp something down"
+      },
+      {
+       "words": "plunge in from some height",
+       "at": 16,
+       "gives": "DIVE",
+       "note": "to dive is to plunge into water, often from a high board"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A nervous swimmer gulps before jumping off the high board.",
+     "walkthrough": "The first word of the answer is really the bird, whose spread wings the diver's arms copy; the clue treats it as a verb.",
+     "definitionFit": "It is a graceful plunge from a high board with the arms spread out like a bird's wings."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "gulp"
+    }
    }
   },
   {
@@ -126,6 +440,48 @@
    "clue": {
     "text": "Not everything in the criticism gives rise to division",
     "enumeration": "11"
+   },
+   "solution": "COMPARTMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "division",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the criticism",
+       "at": 18,
+       "gives": "COMMENT",
+       "note": "a comment can be a critical remark"
+      },
+      {
+       "words": "Not everything",
+       "at": 0,
+       "gives": "PART",
+       "note": "if it is not everything, it is only a part"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some of what a critic says leads to a quarrel.",
+     "walkthrough": "'Division' looks like disagreement here; it means a section, as in a railway carriage.",
+     "definitionFit": "Each is a separate section into which a larger space is split."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "division"
+    }
    }
   },
   {
@@ -145,6 +501,64 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CLOSECOMBAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "more in the soldier's line",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 7,
+       "note": "in a down entry, over means that one part stands above the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Stuffy",
+       "at": 0,
+       "gives": "CLOSE",
+       "note": "close weather is stuffy and airless"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "enveloping",
+         "at": 17,
+         "note": "enveloping means wrapping round, so one part goes outside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "coat",
+         "at": 12
+        },
+        {
+         "words": "the doctor",
+         "at": 28,
+         "gives": "MB",
+         "note": "MB is the abbreviation for Bachelor of Medicine, a doctor's degree"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A doctor is wrapped in a heavy overcoat that would suit a soldier better.",
+     "walkthrough": "'Over coat' looks like the garment, an overcoat; keep the two words apart.",
+     "definitionFit": "Hand-to-hand fighting is the business of a soldier, not of a doctor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
    }
   },
   {
@@ -158,6 +572,35 @@
    "clue": {
     "text": "A score-card that omits the nineteenth hole?",
     "enumeration": "11"
+   },
+   "solution": "TEETOTALLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A score-card that omits the nineteenth hole?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A score-card that omits the nineteenth hole?",
+       "at": 0,
+       "note": "a golf card adds up the strokes for eighteen holes, each begun from a peg; the nineteenth is the clubhouse bar, so think of a person who never goes there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A golf card has no space for an extra hole.",
+     "walkthrough": "The 'nineteenth hole' is golfers' slang for the clubhouse bar. The start of the answer also puns on golf's starting peg, and the rest on adding up a score.",
+     "definitionFit": "A person who never drinks alcohol would skip the clubhouse bar, golf's 'nineteenth hole'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hole"
+    }
    }
   },
   {
@@ -171,6 +614,75 @@
    "clue": {
     "text": "Ran into a back street, father maybe following, to get clear",
     "enumeration": "11"
+   },
+   "solution": "TRANSPARENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "clear",
+      "at": 55
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 37,
+       "note": "following means coming behind, so this part is placed later"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "into",
+         "at": 4,
+         "note": "into shows that one part goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "back",
+           "at": 11,
+           "note": "back means in the reverse direction, so the letters are read from right to left"
+          }
+         ],
+         "parts": [
+          {
+           "words": "street",
+           "at": 16,
+           "gives": "ST"
+          }
+         ]
+        },
+        {
+         "words": "Ran",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "father maybe",
+       "at": 24,
+       "gives": "PARENT",
+       "note": "a father is one example of a parent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A youngster dashes down an alley to escape, perhaps chased by Dad.",
+     "walkthrough": "'Get clear' looks like making an escape, but 'clear' describes something you can see through.",
+     "definitionFit": "Clear glass lets you see right through it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "clear"
+    }
    }
   },
   {
@@ -184,6 +696,35 @@
    "clue": {
     "text": "This street helps to make room for those who want a share!",
     "enumeration": "4"
+   },
+   "solution": "WALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This street helps to make room for those who want a share!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This street helps to make room for those who want a share!",
+       "at": 0,
+       "note": "one word is both the name of New York's financial street, where shares are traded, and a thing that helps to form a room"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A generous street makes space for people who would like a portion.",
+     "walkthrough": "'Make room' is meant literally, as in building one, and the 'share' is the kind bought on the New York stock market.",
+     "definitionFit": "New York's financial street takes this name, and four such structures usually enclose a room."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "share"
+    }
    }
   },
   {
@@ -197,6 +738,34 @@
    "clue": {
     "text": "Onlooker?",
     "enumeration": "4"
+   },
+   "solution": "SEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Onlooker?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Onlooker?",
+       "at": 0,
+       "note": "take it literally as a person who uses their eyes; the question mark hints at the usual sense, a prophet"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The usual meaning is a prophet, but the word is built simply from a verb of vision.",
+     "definitionFit": "A prophet is by word-formation just a person who sees, so any spectator could claim the title."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Onlooker"
+    }
    }
   },
   {
@@ -210,6 +779,31 @@
    "clue": {
     "text": "Permanent work for upper workmen",
     "enumeration": "7"
+   },
+   "solution": "LASTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Permanent",
+      "at": 0,
+      "meaning": "going on without end"
+     },
+     {
+      "text": "work for upper workmen",
+      "at": 10,
+      "meaning": "shoemakers shape a shoe's upper, its top part, over a foot-shaped block called a last"
+     }
+    ],
+    "explanation": {
+     "surface": "Senior employees have secure jobs.",
+     "walkthrough": "The 'upper workmen' are not senior staff: they are shoemakers, who work on the uppers of shoes.",
+     "definitionFit": "Something permanent endures, and shoemakers use the same word for pulling an upper over the foot-shaped block."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "upper"
+    }
    }
   },
   {
@@ -223,6 +817,39 @@
    "clue": {
     "text": "In meagre edibles it will hardly find satisfaction!",
     "enumeration": "5"
+   },
+   "solution": "GREED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it will hardly find satisfaction!",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "In says that the answer lies within the letters of the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "meagre edibles",
+       "at": 3
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hungry is left wanting by a tiny meal.",
+     "definitionFit": "Someone with an insatiable appetite always wants more and is never content."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "In"
+    }
    }
   },
   {
@@ -236,6 +863,36 @@
    "clue": {
     "text": "The demand of Matthews's football fans, just to wind up with!",
     "enumeration": "7"
+   },
+   "solution": "CAPSTAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "just to wind up with!",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "CAP STAN",
+     "parts": [
+      {
+       "words": "The demand of Matthews's football fans",
+       "at": 0,
+       "note": "Stanley Matthews was a famous England winger, and a player picked for his country is awarded a cap, so his fans would call for that"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Supporters of a footballer make a demand simply to finish things off.",
+     "walkthrough": "Stanley Matthews was an English football star of the 1930s to 1960s. 'Wind up' is not finishing or teasing but turning a rope round a drum.",
+     "definitionFit": "It is a ship's revolving drum, turned to haul in a cable or anchor rope."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wind"
+    }
    }
   },
   {
@@ -249,6 +906,35 @@
    "clue": {
     "text": "Surely worms don't make them for the angler!",
     "enumeration": "5"
+   },
+   "solution": "CASTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Surely worms don't make them for the angler!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Surely worms don't make them for the angler!",
+       "at": 0,
+       "note": "one word names both the coils of earth that worms leave on a lawn and the throws of a fishing line"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It seems unlikely that worms would do a fisherman any favours.",
+     "walkthrough": "Worms do make one sort, the little heaps of earth on a lawn; the angler makes the other sort with a rod.",
+     "definitionFit": "Anglers throw out their lines, while worms leave little coils of earth with the same name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "worms"
+    }
    }
   },
   {
@@ -262,6 +948,41 @@
    "clue": {
     "text": "Penny raise is hardly exciting",
     "enumeration": "5"
+   },
+   "solution": "DREAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hardly exciting",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Penny",
+       "at": 0,
+       "gives": "D",
+       "note": "D is the abbreviation for a penny in Britain's old money, from the Latin denarius"
+      },
+      {
+       "words": "raise",
+       "at": 6,
+       "gives": "REAR",
+       "note": "to rear children is to raise them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pay increase of one penny thrills nobody.",
+     "walkthrough": "Before 1971 the British penny was written d, not p. 'Raise' looks like a noun, a pay increase, but it works as a verb.",
+     "definitionFit": "It is a literary short form of dreary, meaning dull and gloomy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "raise"
+    }
    }
   },
   {
@@ -275,6 +996,31 @@
    "clue": {
     "text": "A clasp or buckle that would seem to have a pin sticking out of it!",
     "enumeration": "4"
+   },
+   "solution": "OUCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A clasp or buckle",
+      "at": 0,
+      "meaning": "an old word for a brooch or jewelled fastening, found in the Bible"
+     },
+     {
+      "text": "would seem to have a pin sticking out of it!",
+      "at": 23,
+      "meaning": "it is also the cry of somebody who has just been pricked"
+     }
+    ],
+    "explanation": {
+     "surface": "A faulty fastening has a sharp point showing.",
+     "walkthrough": "The old jewellery word is rare now; the cry of pain from a pinprick is the way in.",
+     "definitionFit": "An archaic name for a brooch is spelt just like the yelp a pinprick causes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pin"
+    }
    }
   },
   {
@@ -288,6 +1034,39 @@
    "clue": {
     "text": "In a superior position at work briefly",
     "enumeration": "4"
+   },
+   "solution": "ATOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In a superior position",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "at",
+       "at": 23
+      },
+      {
+       "words": "work briefly",
+       "at": 26,
+       "gives": "OP",
+       "note": "op is the short form of opus, a musical work"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is the boss at the office for a short time.",
+     "walkthrough": "'At work' looks like being at the office; the work is a composer's opus, cut to its abbreviation.",
+     "definitionFit": "Being on the summit of something puts you above everything else."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "work"
+    }
    }
   },
   {
@@ -301,6 +1080,40 @@
    "clue": {
     "text": "They have been used in recent sales",
     "enumeration": "5"
+   },
+   "solution": "CENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They have been used",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "in means the answer sits within the letters of the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "recent sales",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain things featured in the latest shop bargains.",
+     "walkthrough": "The definition is a loose one: coins are used, that is, spent.",
+     "definitionFit": "These are small American coins, which people use whenever they pay for things."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "used"
+    }
    }
   },
   {
@@ -314,6 +1127,48 @@
    "clue": {
     "text": "School the old king about his standing support",
     "enumeration": "7"
+   },
+   "solution": "COLLEGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "School",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 20,
+       "note": "about can mean around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the old king",
+       "at": 7,
+       "gives": "COLE",
+       "note": "Old King Cole is the merry old soul of the nursery rhyme"
+      },
+      {
+       "words": "his standing support",
+       "at": 26,
+       "gives": "LEG",
+       "note": "a leg is what holds a person up when standing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly monarch needs to be taught how he keeps his popularity.",
+     "walkthrough": "'School' looks like a verb, to teach the king, but it is a noun. The king comes from an English nursery rhyme.",
+     "definitionFit": "Both are places of education; Eton, for one, uses this word in its name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "School"
+    }
    }
   },
   {
@@ -327,6 +1182,35 @@
    "clue": {
     "text": "They should be able to cope with musical ties",
     "enumeration": "7"
+   },
+   "solution": "STRINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They should be able to cope with musical ties",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They should be able to cope with musical ties",
+       "at": 0,
+       "note": "in written music a tie joins two notes, but a tie is also something that binds; one word names both the players and the things you tie with"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain people can manage the links that music brings.",
+     "walkthrough": "A musical tie is a curved line joining two notes of the same pitch; the ordinary ties are the kind round a parcel.",
+     "definitionFit": "This orchestra section plays tied notes, and the same word names cords used for tying things."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ties"
+    }
    }
   },
   {
@@ -340,6 +1224,67 @@
    "clue": {
     "text": "A short measure I go in divine surroundings; well, almost divine",
     "enumeration": "7"
+   },
+   "solution": "DEMIGOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "well, almost divine",
+      "at": 45,
+      "note": "the clue uses an adjective phrase for a being who is partly a god"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "in shows that one part is placed within another"
+      },
+      {
+       "text": "surroundings",
+       "at": 31,
+       "note": "surroundings are what lies on every side, so one part goes on the outside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "divine",
+       "at": 24,
+       "gives": "DD",
+       "note": "DD stands for Doctor of Divinity, a title held by a theologian"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A short measure",
+         "at": 0,
+         "gives": "EM",
+         "note": "an em is a small unit of width used by printers"
+        },
+        {
+         "words": "I",
+         "at": 16
+        },
+        {
+         "words": "go",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone takes a little drink into heavenly scenery.",
+     "walkthrough": "The first 'divine' is a noun, a clergyman with a Doctor of Divinity degree; the second is the godlike kind.",
+     "definitionFit": "Such a being, like Hercules, is half god and half mortal, so not quite fully divine."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "divine"
+    }
    }
   },
   {
@@ -353,6 +1298,68 @@
    "clue": {
     "text": "Of the stars, the rest go to pieces, returning all in",
     "enumeration": "7"
+   },
+   "solution": "STELLAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Of the stars",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 51,
+       "note": "in shows that one part is set within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "go to pieces",
+         "at": 23,
+         "note": "to go to pieces is to break up, so the letters fall into a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rest",
+         "at": 18
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returning",
+         "at": 37,
+         "note": "returning means coming back, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "all",
+         "at": 47
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some celebrities collapse and come home exhausted.",
+     "walkthrough": "'All in' looks like the phrase for exhausted, but its two words do separate jobs.",
+     "definitionFit": "This adjective describes anything relating to stars, from the Latin stella."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -366,6 +1373,42 @@
    "clue": {
     "text": "Meat from the valley",
     "enumeration": "4"
+   },
+   "solution": "VEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Meat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 5,
+       "note": "from is a loose signal that new letters are to be made out of the old ones"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the valley",
+       "at": 10,
+       "gives": "VALE",
+       "note": "vale is a poetic word for a valley"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Welsh lamb, perhaps, is brought down from the hills.",
+     "walkthrough": "The synonym for 'valley' has to be found first and then rearranged, and 'from' is a faint signal: modern setters would avoid both.",
+     "definitionFit": "It is the flesh of a calf, used for escalopes and schnitzel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "from"
+    }
    }
   },
   {
@@ -379,6 +1422,31 @@
    "clue": {
     "text": "The advantage that the navigator may swing",
     "enumeration": "4"
+   },
+   "solution": "LEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The advantage",
+      "at": 0,
+      "meaning": "being in front of one's rivals"
+     },
+     {
+      "text": "that the navigator may swing",
+      "at": 14,
+      "meaning": "a weight on a line, swung out from a ship and dropped to measure the depth of the water"
+     }
+    ],
+    "explanation": {
+     "surface": "A ship's officer may be able to tip the balance.",
+     "walkthrough": "'Swing' looks like influencing an outcome, but it is physical: sailors swung a weighted line to find the depth.",
+     "definitionFit": "Being ahead is an advantage, and the metal weight on a sounding line is swung to test the depth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "swing"
+    }
    }
   },
   {
@@ -392,6 +1460,31 @@
    "clue": {
     "text": "Once penned, it is served",
     "enumeration": "4"
+   },
+   "solution": "WRIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Once penned",
+      "at": 0,
+      "meaning": "once means formerly: an old past form of a verb for putting pen to paper"
+     },
+     {
+      "text": "it is served",
+      "at": 13,
+      "meaning": "a legal document that is formally delivered to someone"
+     }
+    ],
+    "explanation": {
+     "surface": "Something is put in an enclosure and then dished up, like poultry.",
+     "walkthrough": "'Once' means 'in former times', pointing to an archaic form, as in Omar Khayyam's 'The Moving Finger writes; and, having writ, moves on'.",
+     "definitionFit": "It is an archaic form of 'written', and also the court order that is served on someone."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "served"
+    }
    }
   },
   {
@@ -405,6 +1498,50 @@
    "clue": {
     "text": "Has the flying worker reached the Pole? Obviously, yes!",
     "enumeration": "4"
+   },
+   "solution": "BEEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Has the flying worker reached the Pole? Obviously, yes!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "reached",
+       "at": 22,
+       "note": "reached means arrived at, so one part comes right up against the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the flying worker",
+       "at": 4,
+       "gives": "BEE",
+       "note": "a bee flies, and the ones that gather nectar are called workers"
+      },
+      {
+       "words": "the Pole",
+       "at": 30,
+       "gives": "N",
+       "note": "N is the abbreviation for north, one of the two poles"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone asks whether an airman has got to the Arctic.",
+     "walkthrough": "The whole clue also hints at the answer: anyone who has reached a place can say they have visited it.",
+     "definitionFit": "Having reached the Pole, the traveller has visited it, which is this past participle."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "worker"
+    }
    }
   },
   {
@@ -418,6 +1555,31 @@
    "clue": {
     "text": "The old one's a friend, though perhaps quite up the pole!",
     "enumeration": "4"
+   },
+   "solution": "BEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The old one's a friend",
+      "at": 0,
+      "meaning": "with old in front, it is a dated British way to address a chum"
+     },
+     {
+      "text": "perhaps quite up the pole!",
+      "at": 31,
+      "meaning": "a climbing vegetable is grown up a tall stick"
+     }
+    ],
+    "explanation": {
+     "surface": "An elderly friend may have gone a little mad.",
+     "walkthrough": "'Up the pole' is British slang for crazy, but here it is literal: the plant climbs a pole. 'Old' with the answer is a dated British greeting.",
+     "definitionFit": "'Old' plus this word is a dated greeting to a chum, and the runner variety climbs up a pole."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pole"
+    }
    }
   },
   {
@@ -431,6 +1593,35 @@
    "clue": {
     "text": "It provides the type of message that has been cabled",
     "enumeration": "11"
+   },
+   "solution": "TELEPRINTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It provides the type of message that has been cabled",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It provides the type of message that has been cabled",
+       "at": 0,
+       "note": "type here means typed characters, not kind: a machine that turns signals sent along a wire into text on paper"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something tells you what kind of telegram has been sent.",
+     "walkthrough": "'Type' looks like 'kind', but it means printed characters.",
+     "definitionFit": "This machine receives signals by wire and types the message out on paper."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "type"
+    }
    }
   },
   {
@@ -444,6 +1635,40 @@
    "clue": {
     "text": "Give darts in order to sell more, presumably",
     "enumeration": "11"
+   },
+   "solution": "ADVERTISING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to sell more, presumably",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "order",
+       "at": 14,
+       "note": "an order is an arrangement, so the letters are to be put into a new one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Give darts in",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shop hands out free darts to boost its trade.",
+     "walkthrough": "'In order to' looks like one phrase; split it, with 'in' belonging to the letters and 'to' to the definition.",
+     "definitionFit": "Businesses publicise their goods in the hope of increasing sales."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
    }
   }
  ]

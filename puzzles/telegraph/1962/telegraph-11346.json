@@ -15,8 +15,62 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-28",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
+  "printed": {
+   "1-across": "VACATED",
+   "1-down": "VAPOURS",
+   "3-down": "THEN",
+   "4-down": "DIORAMA",
+   "5-down": "AUTHORS",
+   "6-down": "TIES",
+   "10-across": "UNIT",
+   "11-across": "CAPON",
+   "13-down": "TOMMY",
+   "14-down": "HUNCH",
+   "15-across": "SIGNORA",
+   "16-across": "SQUARES",
+   "17-across": "SCHEMES",
+   "17-down": "SPOOFED",
+   "18-down": "SPRAYED",
+   "19-across": "LACTEAL",
+   "19-down": "LEVERET",
+   "20-down": "LARCENY",
+   "21-across": "OUCH",
+   "22-across": "GROVE",
+   "24-down": "EWER",
+   "25-down": "IMPI",
+   "27-across": "DESIRED",
+   "28-across": "THIRSTY"
+  },
+  "looked": {
+   "2-down": {
+    "answer": "CUTTINGTHECARDS",
+    "sure": 97,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "QUARTERSESSIONS",
+    "sure": 97,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "PATTEDONTHEBACK",
+    "sure": 98,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "STEM",
+    "sure": 82,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +84,12 @@
     "text": "Left a pet animal within",
     "enumeration": "7"
    },
-   "solution": "VACATED"
+   "solution": "VACATED",
+   "annotationWithheld": {
+    "why": "Left a pet animal within: 'Left' defines VACATED and 'a pet animal within' points to A CAT inside it, but no clue word gives the surrounding V, ED",
+    "clue": "Left a pet animal within",
+    "answer": "VACATED"
+   }
   },
   {
    "number": 1,
@@ -44,7 +103,30 @@
     "text": "Low spirits arising from strong spirits",
     "enumeration": "7"
    },
-   "solution": "VAPOURS"
+   "solution": "VAPOURS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Low spirits",
+      "at": 0,
+      "meaning": "an old name for a fit of depression or nerves"
+     },
+     {
+      "text": "arising from strong spirits",
+      "at": 12,
+      "meaning": "the fumes that rise from alcohol such as whisky or brandy"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Spirits' is used in two ways: first a person's mood, then strong drink.",
+     "definitionFit": "The word was once used for melancholy, and it also means the fumes given off by alcohol."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spirits"
+    }
+   }
   },
   {
    "number": 2,
@@ -67,6 +149,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CUTTINGTHECARDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reducing the risk of being cheated before the deal is made",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Reducing the risk of being cheated before the deal is made",
+       "at": 0,
+       "note": "the deal is the handing out of a pack to the players, not a business bargain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A careful businessman takes precautions against fraud before signing a contract.",
+     "walkthrough": "'Deal' suggests a business contract, but it is the one at the start of a hand of bridge or poker.",
+     "definitionFit": "Before a hand is dealt, a player divides the pack in two so that the dealer cannot fix the order."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "deal"
+    }
    }
   },
   {
@@ -81,7 +192,39 @@
     "text": "Not now the point",
     "enumeration": "4"
    },
-   "solution": "THEN"
+   "solution": "THEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not now",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the",
+       "at": 8
+      },
+      {
+       "words": "point",
+       "at": 12,
+       "gives": "N",
+       "note": "N is the abbreviation for north, a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone says that this is no longer the main issue.",
+     "walkthrough": "'Not now the point' reads as one remark about relevance; the point is on a compass.",
+     "definitionFit": "It refers to another time, past or future, as opposed to the present."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 4,
@@ -95,7 +238,47 @@
     "text": "Show given by famous dress-designer with early article",
     "enumeration": "7"
    },
-   "solution": "DIORAMA"
+   "solution": "DIORAMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Show",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "famous dress-designer",
+       "at": 14,
+       "gives": "DIOR",
+       "note": "Christian Dior was the French couturier who created the New Look in 1947"
+      },
+      {
+       "words": "early",
+       "at": 41,
+       "gives": "AM",
+       "note": "a.m. marks the hours before noon, the early part of the day"
+      },
+      {
+       "words": "article",
+       "at": 47,
+       "gives": "A",
+       "note": "'a' is the indefinite article in grammar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A celebrated couturier puts on a fashion display including one of his first garments.",
+     "walkthrough": "'Early article' looks like one of the designer's first garments; take the two words separately.",
+     "definitionFit": "It is a three-dimensional scene or model put on display, and once was a popular theatrical spectacle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
+   }
   },
   {
    "number": 5,
@@ -108,6 +291,41 @@
    "clue": {
     "text": "It is of quite an earlier style of production",
     "enumeration": "7"
+   },
+   "solution": "ANTIQUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is of quite an earlier style of production",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "production",
+       "at": 35,
+       "note": "a production is something made out of given material, so the letters are worked up into a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "quite an",
+       "at": 9
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone at a sale explains that a piece was made in the manner of a former age.",
+     "walkthrough": "'Quite an' looks like idle emphasis, yet it supplies every letter, while the whole sentence also describes the thing.",
+     "definitionFit": "Such an object was made long ago, in the manner of a bygone period."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "production"
+    }
    }
   },
   {
@@ -122,7 +340,35 @@
     "text": "They may be just beginners, but are very widely read",
     "enumeration": "7"
    },
-   "solution": "AUTHORS"
+   "solution": "AUTHORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They may be just beginners, but are very widely read",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They may be just beginners, but are very widely read",
+       "at": 0,
+       "note": "a beginner here is one who originates something, and 'widely read' says that many people read them, not that they have read much"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some novices turn out to have a remarkable knowledge of literature.",
+     "walkthrough": "'Widely read' normally describes people who have read a lot; here it is the public that does the reading.",
+     "definitionFit": "Writers are the originators of their works, and successful ones are read by a large public."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "read"
+    }
+   }
   },
   {
    "number": 6,
@@ -136,7 +382,48 @@
     "text": "Are the middle ages for these bonds?",
     "enumeration": "4"
    },
-   "solution": "TIES"
+   "solution": "TIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "these bonds",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Are",
+       "at": 0,
+       "note": "are works as an equals sign: the ages are the clue's small word and the bonds joined together, so take that small word away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "middle ages",
+       "at": 8,
+       "gives": "FORTIES",
+       "note": "a person in their forties is middle-aged"
+      },
+      {
+       "words": "for",
+       "at": 20,
+       "note": "the word is used exactly as it stands in the clue"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether certain shackles belong to medieval times.",
+     "walkthrough": "The 'middle ages' are years in a person's life, not a period of history: they are 'for' followed by 'these'.",
+     "definitionFit": "Things that bind people together, such as family links, are called this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ages"
+    }
+   }
   },
   {
    "number": 7,
@@ -155,6 +442,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "QUARTERSESSIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part-time arrangements for brief proceedings",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Part-time arrangements for brief proceedings",
+       "at": 0,
+       "note": "a brief is a barrister, so the proceedings are in court, and the part of the time is a fourth of the year"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is employed for a few hours a week to run short meetings.",
+     "walkthrough": "'Brief' looks like 'short', but it is British slang for a barrister, and 'part-time' refers to a fraction of the year.",
+     "definitionFit": "These were English criminal courts, abolished in 1972, which sat four times a year and where barristers appeared."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "brief"
+    }
    }
   },
   {
@@ -168,6 +484,61 @@
    "clue": {
     "text": "Not all of them are up and about to travel over the snow",
     "enumeration": "7"
+   },
+   "solution": "ESKIMOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not all of them are up and about to travel over the snow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 27,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 20,
+         "note": "in a down clue, up means that the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Not all of them",
+         "at": 0,
+         "gives": "SOME",
+         "note": "some means a part of the whole number"
+        }
+       ]
+      },
+      {
+       "words": "to travel over the snow",
+       "at": 33,
+       "gives": "SKI",
+       "note": "to ski is to move across snow on long runners"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Part of a group is still in bed and not yet ready for a trip across the snow.",
+     "walkthrough": "'Up and about' reads as one phrase meaning out of bed, but the two words do separate jobs. The whole clue also describes the people.",
+     "definitionFit": "They are the Arctic people, by a name now often avoided, traditionally known for travelling across snow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -195,6 +566,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PATTEDONTHEBACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Complimented in striking fashion by one of the hands aft",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Complimented in striking fashion by one of the hands aft",
+       "at": 0,
+       "note": "the striking is a light blow, the hand is on somebody's arm rather than in a ship's crew, and aft means at the rear of the person praised"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sailor at the stern pays someone a remarkably handsome tribute.",
+     "walkthrough": "'Hands aft' suggests a ship's crew at the stern, but these are human hands and the stern belongs to a person.",
+     "definitionFit": "Congratulation is often given by a friendly tap of the palm between the shoulders, behind the person."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hands"
+    }
    }
   },
   {
@@ -209,7 +609,29 @@
     "text": "One military section maybe",
     "enumeration": "4"
    },
-   "solution": "UNIT"
+   "solution": "UNIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One",
+      "at": 0,
+      "meaning": "the number 1, the figure in the last column of a sum"
+     },
+     {
+      "text": "military section maybe",
+      "at": 4,
+      "meaning": "a body of soldiers treated as a single group, such as a platoon or regiment"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as a single phrase about one part of an army; cut it after 'One' and each half defines the same word.",
+     "definitionFit": "The number 1 and a distinct body of troops both go by this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "One"
+    }
+   }
   },
   {
    "number": 11,
@@ -223,7 +645,37 @@
     "text": "One of those under-cover birds, it seems!",
     "enumeration": "5"
    },
-   "solution": "CAPON"
+   "solution": "CAPON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "birds, it seems",
+      "at": 25,
+      "note": "the clue speaks of birds in general, and the answer is a single one of them"
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "CAP ON",
+     "parts": [
+      {
+       "words": "One of those under-cover",
+       "at": 0,
+       "note": "a person whose head is under a cover is wearing a hat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A secret agent appears to be hiding among the poultry.",
+     "walkthrough": "'Under-cover' suggests spying, but the cover is just something worn on the head.",
+     "definitionFit": "It is a fowl, a castrated cockerel fattened for the table, so one example of the birds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "under-cover"
+    }
+   }
   },
   {
    "number": 12,
@@ -236,6 +688,35 @@
    "clue": {
     "text": "Something in the pot maybe, with a nice head on it sometimes",
     "enumeration": "4"
+   },
+   "solution": "STEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something in the pot maybe, with a nice head on it sometimes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Something in the pot maybe, with a nice head on it sometimes",
+       "at": 0,
+       "note": "the pot is one for plants, not beer or tea, and the head is a bloom"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tankard of beer is served with a good layer of froth.",
+     "walkthrough": "'Pot' and 'head' suggest a frothy pint of beer; think of the windowsill instead.",
+     "definitionFit": "A plant growing in a flowerpot has a stalk, which may carry a flower head at its top."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -250,7 +731,49 @@
     "text": "He got father's medal in to play with, or maybe won it himself",
     "enumeration": "5"
    },
-   "solution": "TOMMY"
+   "solution": "TOMMY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He got father's medal in to play with, or maybe won it himself",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in means inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to play with",
+       "at": 25,
+       "gives": "TOY",
+       "note": "a toy is a thing for a child to play with"
+      },
+      {
+       "words": "father's medal",
+       "at": 7,
+       "gives": "MM",
+       "note": "MM is the abbreviation for the Military Medal, a British award for bravery that a father may have won"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A small boy borrows his father's decoration for a game, unless he earned it.",
+     "walkthrough": "The Military Medal was given to other ranks of the British Army, so the man who won it could well be called this.",
+     "definitionFit": "It is a boy's name and also the nickname of a British private soldier, who could win the Military Medal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "play"
+    }
+   }
   },
   {
    "number": 14,
@@ -264,7 +787,29 @@
     "text": "A hint of the hump",
     "enumeration": "5"
    },
-   "solution": "HUNCH"
+   "solution": "HUNCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A hint",
+      "at": 0,
+      "meaning": "a vague feeling or suspicion that something is so"
+     },
+     {
+      "text": "the hump",
+      "at": 10,
+      "meaning": "a rounded lump on the back"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as a faint sign of a camel or a bad mood; split it at 'of' and each part defines the same word.",
+     "definitionFit": "It can be an intuitive suspicion, or a rounded swelling on someone's back."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hump"
+    }
+   }
   },
   {
    "number": 15,
@@ -278,7 +823,46 @@
     "text": "The symbol or letter for her is Italian",
     "enumeration": "7"
    },
-   "solution": "SIGNORA"
+   "solution": "SIGNORA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "her is Italian",
+      "at": 25,
+      "note": "the clue points to a woman, 'her', and says that she is Italian"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "symbol",
+       "at": 4,
+       "gives": "SIGN",
+       "note": "a symbol is a mark that stands for something, such as a plus or a minus"
+      },
+      {
+       "words": "or",
+       "at": 11
+      },
+      {
+       "words": "letter",
+       "at": 14,
+       "gives": "A",
+       "note": "any letter of the alphabet may be meant, and here it is the first"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman is represented by some character taken from the Italian language.",
+     "walkthrough": "'Or' looks like a mere choice between two things, but it is used as it stands.",
+     "definitionFit": "This is the title of a married woman in Italy, the equivalent of Mrs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "letter"
+    }
+   }
   },
   {
    "number": 16,
@@ -292,7 +876,35 @@
     "text": "Figures of fun to youthful all-rounders?",
     "enumeration": "7"
    },
-   "solution": "SQUARES"
+   "solution": "SQUARES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Figures of fun to youthful all-rounders?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Figures of fun to youthful all-rounders?",
+       "at": 0,
+       "note": "these figures are both shapes in geometry and the old-fashioned people whom the hip young of the 1960s mocked; 'rounders' hints at a contrasting shape"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Young cricketers who both bat and bowl find certain people ridiculous.",
+     "walkthrough": "An all-rounder is a cricketer who both bats and bowls, but here the word is chosen for the 'round' in it, set against figures with corners.",
+     "definitionFit": "In sixties slang these were stuffy, conventional people, laughed at by the young; they are also four-sided shapes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "all-rounders"
+    }
+   }
   },
   {
    "number": 17,
@@ -306,7 +918,12 @@
     "text": "Systems that have a borderline case as a central feature",
     "enumeration": "7"
    },
-   "solution": "SCHEMES"
+   "solution": "SCHEMES",
+   "annotationWithheld": {
+    "why": "Systems that have a borderline case as a central feature: 'Systems' defines SCHEMES and HEM (border) is at its centre, but no clue word gives the surrounding SC, ES",
+    "clue": "Systems that have a borderline case as a central feature",
+    "answer": "SCHEMES"
+   }
   },
   {
    "number": 17,
@@ -320,7 +937,48 @@
     "text": "Hoodwinked when the common sort of money got around fast",
     "enumeration": "7"
    },
-   "solution": "SPOOFED"
+   "solution": "SPOOFED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hoodwinked",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "got around",
+       "at": 41,
+       "note": "a thing that is got around is surrounded, so one piece goes outside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fast",
+       "at": 52,
+       "gives": "SPED",
+       "note": "sped means went fast"
+      },
+      {
+       "words": "the common sort of money",
+       "at": 16,
+       "gives": "OOF",
+       "note": "oof is an old slang word for money, common in the sense of not refined"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People were deceived when ordinary cash began to circulate quickly.",
+     "walkthrough": "'Common' here means slangy: 'oof' was British slang for cash, familiar to readers of P. G. Wodehouse.",
+     "definitionFit": "To have hoodwinked people is to have fooled them, often with a hoax."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "common"
+    }
+   }
   },
   {
    "number": 18,
@@ -334,7 +992,35 @@
     "text": "Many a farmer with sick crops has this and this beheaded",
     "enumeration": "7"
    },
-   "solution": "SPRAYED"
+   "solution": "SPRAYED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Many a farmer with sick crops has this and this beheaded",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Many a farmer with sick crops has this and this beheaded",
+       "at": 0,
+       "note": "the farmer has done two things for the crops, one practical and one religious, and the second word is the first without its opening letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farmer with diseased plants takes drastic action and chops off their tops.",
+     "walkthrough": "Behead the answer and you have what the farmer may also have done: asked for help from heaven.",
+     "definitionFit": "A farmer whose crops are diseased has often treated them with a chemical mist."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "beheaded"
+    }
+   }
   },
   {
    "number": 19,
@@ -348,7 +1034,12 @@
     "text": "For the tea-call something of this nature will be needed",
     "enumeration": "7"
    },
-   "solution": "LACTEAL"
+   "solution": "LACTEAL",
+   "annotationWithheld": {
+    "why": "For the tea-call something of this nature will be needed: 'tea-call' is an anagram of LACTEAL, but no clue word signals the anagram apart from those that define the answer",
+    "clue": "For the tea-call something of this nature will be needed",
+    "answer": "LACTEAL"
+   }
   },
   {
    "number": 19,
@@ -362,7 +1053,35 @@
     "text": "Later on when he's out of form he may find himself in jug!",
     "enumeration": "7"
    },
-   "solution": "LEVERET"
+   "solution": "LEVERET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Later on when he's out of form he may find himself in jug!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Later on when he's out of form he may find himself in jug!",
+       "at": 0,
+       "note": "a form is the hollow in the grass where a certain animal lies, and a jug is the pot in which its meat is stewed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man whose performance has declined may eventually end up in prison.",
+     "walkthrough": "'Jug' is old slang for prison, and 'out of form' suggests a sportsman playing badly, but both words belong to one animal.",
+     "definitionFit": "A young hare is born in a form, and when grown it may be cooked as jugged hare."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "jug"
+    }
+   }
   },
   {
    "number": 20,
@@ -376,7 +1095,35 @@
     "text": "The foot in short, legally speaking",
     "enumeration": "7"
    },
-   "solution": "LARCENY"
+   "solution": "LARCENY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The foot in short, legally speaking",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The foot in short, legally speaking",
+       "at": 0,
+       "note": "foot in short is ft, and set directly after 'The' it makes theft, for which the lawyers have their own word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lawyer gives a brief account of an injury to someone's foot.",
+     "walkthrough": "The abbreviation of 'foot' joins the word before it to name a crime, and the clue wants the legal term for that crime.",
+     "definitionFit": "This is the traditional legal term for stealing, that is, for theft."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "foot"
+    }
+   }
   },
   {
    "number": 21,
@@ -390,7 +1137,29 @@
     "text": "Pained reference to a jewelled item!",
     "enumeration": "4"
    },
-   "solution": "OUCH"
+   "solution": "OUCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pained reference",
+      "at": 0,
+      "meaning": "a cry made by somebody who has just been hurt"
+     },
+     {
+      "text": "a jewelled item",
+      "at": 20,
+      "meaning": "an old word, found in the King James Bible, for a brooch or a clasp set with gems"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second sense is archaic: in Exodus, precious stones are set in clasps of gold that go by this name.",
+     "definitionFit": "It is what one exclaims when hurt, and also an archaic name for a gem-set brooch."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reference"
+    }
+   }
   },
   {
    "number": 22,
@@ -404,7 +1173,12 @@
     "text": "Wood more than enough to wander through",
     "enumeration": "5"
    },
-   "solution": "GROVE"
+   "solution": "GROVE",
+   "annotationWithheld": {
+    "why": "Wood more than enough to wander through: 'Wood' defines GROVE and 'to wander' is ROVE, but no clue word gives the G; 'more than enough' only says that there is something extra",
+    "clue": "Wood more than enough to wander through",
+    "answer": "GROVE"
+   }
   },
   {
    "number": 23,
@@ -417,6 +1191,45 @@
    "clue": {
     "text": "Poetically rapid roller one can get a rise out of",
     "enumeration": "4"
+   },
+   "solution": "ISER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poetically rapid roller",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "one can get a",
+       "at": 24,
+       "note": "one can get this word by working on the letters, so they are the same ones in another order"
+      },
+      {
+       "text": "out of",
+       "at": 43,
+       "note": "getting one word out of another means making it from the same letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rise",
+       "at": 38
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fast-moving poetic type is easily provoked into losing their temper.",
+     "walkthrough": "The poet is Thomas Campbell, whose 'Hohenlinden' describes this river as 'rolling rapidly'. To get a rise out of someone is to provoke them.",
+     "definitionFit": "Campbell's poem 'Hohenlinden' has the line 'Of Iser, rolling rapidly', about the river in Bavaria."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "roller"
+    }
    }
   },
   {
@@ -431,7 +1244,40 @@
     "text": "In few errands to the well was it carried",
     "enumeration": "4"
    },
-   "solution": "EWER"
+   "solution": "EWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to the well was it carried",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in means inside, so look within the neighbouring words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "few errands",
+       "at": 3
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something was seldom taken along on trips to fetch water.",
+     "walkthrough": "The odd word order makes it seem that the errands matter; only their letters do.",
+     "definitionFit": "It is a large jug with a wide mouth, the kind of vessel once used for fetching water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "errands"
+    }
+   }
   },
   {
    "number": 25,
@@ -445,7 +1291,52 @@
     "text": "One member and I together were formidable fighters",
     "enumeration": "4"
    },
-   "solution": "IMPI"
+   "solution": "IMPI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "formidable fighters",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "together",
+       "at": 17,
+       "note": "together means that the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "I is the Roman numeral for 1"
+      },
+      {
+       "words": "member",
+       "at": 4,
+       "gives": "MP",
+       "note": "an MP is a Member of Parliament"
+      },
+      {
+       "words": "I",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker and a colleague made a fearsome pair in battle.",
+     "walkthrough": "'One member' looks like a single phrase, but the two words give separate pieces.",
+     "definitionFit": "It is a body of Zulu warriors, famous for defeating a British force at Isandlwana in 1879."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "member"
+    }
+   }
   },
   {
    "number": 26,
@@ -472,6 +1363,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FARAWAYFROMHOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pining for her distant land?",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 23,
+       "note": "anag. is the usual short form of anagram, a plain instruction to rearrange the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A wry amah off Rome",
+       "at": 1
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A twisted nursemaid near the Italian capital longs for the country she left.",
+     "walkthrough": "An amah is a nursemaid in the East. The label '(anag.)' tells you openly what to do with the quoted words.",
+     "definitionFit": "Someone homesick is a long distance from the country where they belong."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "off"
+    }
    }
   },
   {
@@ -486,7 +1411,48 @@
     "text": "Wanted something done about a title",
     "enumeration": "7"
    },
-   "solution": "DESIRED"
+   "solution": "DESIRED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wanted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 22,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "something done",
+       "at": 7,
+       "gives": "DEED",
+       "note": "a deed is an act, a thing that someone has done"
+      },
+      {
+       "words": "a title",
+       "at": 28,
+       "gives": "SIR",
+       "note": "Sir is the title of a knight or a baronet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hoped for action over a claim to a peerage.",
+     "walkthrough": "'Something done about' sounds like a call for action, but 'about' tells you where one piece goes.",
+     "definitionFit": "To have wanted something is to have wished or longed for it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 28,
@@ -500,7 +1466,50 @@
     "text": "One shilling in quite a few might suggest the need for local expenditure!",
     "enumeration": "7"
    },
-   "solution": "THIRSTY"
+   "solution": "THIRSTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "might suggest the need for local expenditure",
+      "at": 28,
+      "note": "the clue describes what being in this state suggests, where the answer is the adjective for the state"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in means inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "quite a few",
+       "at": 16,
+       "gives": "THIRTY",
+       "note": "thirty is one example of a fairly large number"
+      },
+      {
+       "words": "One shilling",
+       "at": 0,
+       "gives": "S",
+       "note": "s is the abbreviation for shilling, a British coin worth twelve old pence"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small coin among many hints that the district council ought to spend some money.",
+     "walkthrough": "'Local' is the British word for one's neighbourhood pub, so the expenditure is on beer, not on public works.",
+     "definitionFit": "Anyone in need of a drink may have to spend money at the pub, the 'local' in Britain."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "local"
+    }
+   }
   }
  ]
 }
