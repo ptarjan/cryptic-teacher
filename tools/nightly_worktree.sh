@@ -724,7 +724,8 @@ push_or_raced() {
   rc=$?
   [ "$rc" -eq 0 ] && return 0
   printf '%s\n' "$out" >&2
-  printf '%s\n' "$out" | grep -qE '^!	[^	]*	\[rejected\] \((fetch first|non-fast-forward)\)$' && return "$PUSH_RACED"
+  # A here-string: under pipefail, grep -q closing a pipe early kills printf and hides the match.
+  grep -qE '^!	[^	]*	\[rejected\] \((fetch first|non-fast-forward)\)$' <<< "$out" && return "$PUSH_RACED"
   return "$rc"
 }
 
@@ -737,7 +738,7 @@ push_race_retry() {
     rc=$?
     [ -n "$out" ] && printf '%s\n' "$out" >&2
     [ "$rc" -eq 0 ] && return 0
-    [ "$rc" -eq "$PUSH_RACED" ] || printf '%s' "$out" | grep -q "cannot lock ref" || return "$rc"
+    [ "$rc" -eq "$PUSH_RACED" ] || grep "cannot lock ref" <<< "$out" >/dev/null || return "$rc"
     echo "push race: origin/master moved under us (attempt $attempt) — retrying" >&2
     sleep "$(( (attempt < 4 ? attempt : 4) + RANDOM % 3 ))"
   done
