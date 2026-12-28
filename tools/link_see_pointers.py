@@ -93,6 +93,16 @@ def _pointers(entries):
     return out
 
 
+def loose_pointers(puzzle):
+    """[(pointer, [targets])] for every bare "See N" light in no group: the lights numbered N (of the named
+    direction, if it names one) that print a clue of their own, grouped already or not. The class a lost link
+    is drawn from, which withheld_scan_list.py measures."""
+    entries = puzzle.get("entries") or []
+    return [(p, [c for c in entries if c["number"] == n and c is not p and (not way or c["direction"] == way)
+                 and (c["clue"].get("text") or "").strip() and not groups.is_pointer(c["clue"].get("text"), counted=True)])
+            for p, n, way in _pointers(entries).values()]
+
+
 #: The share of a puzzle's own clues that must print a count before one clue's missing count says anything.
 COUNTED_SHARE = 0.8
 
