@@ -597,7 +597,7 @@ SOURCE_REQUIRED = ("publisher", "retrievedFrom", "acquiredBy", "acquiredOn",
 #: The keys that back a claim that the answers are not the publisher's.
 SOLUTION_DETAIL = ("blog", "url", "model", "date", "check", "officialKey",
                    "printed", "corrected", "reopened", "graded", "refuted", "looked", "partial",
-                   "setAside")
+                   "setAside", "leftOut")
 #: What each non-published origin must carry.
 DETAIL_REQUIRED = {"writeup": ("blog", "url", "date", "check"),
                    "model": ("model", "date", "check")}
@@ -659,8 +659,8 @@ def writeup_keyed(puzzle):
     Not so of a partial key (solutions.partial, see partial_lights): a blog
     that left a light or two out on purpose (Times for the Times does) is
     keyed except for the lights it lists, and a model may fill exactly
-    those."""
-    if partial_lights(puzzle):
+    those. Once one has, solutions.leftOut lists them (left_out)."""
+    if partial_lights(puzzle) or left_out(puzzle):
         return False
     return ("blog" in solution_detail(puzzle)
             or (puzzle.get("source") or {}).get("retrievedFrom") == "blog")
@@ -685,6 +685,23 @@ def partial_lights(puzzle):
     if not isinstance(listed, list) or not blanks <= set(listed):
         return []
     return [i for i in listed if i in blanks]
+
+
+def left_out(puzzle):
+    """The entry ids solutions.leftOut lists: on a puzzle read off a blog, the lights its write-up gave no answer
+    for and a model's solve filled (apply_solution). Every other answer in the grid stays credited to who gave it
+    (uncredited), so none of the blog's reads as ours. [] on any other puzzle."""
+    listed = (puzzle.get("solutions") or {}).get("leftOut")
+    return listed if isinstance(listed, list) and "model" in solution_detail(puzzle) else []
+
+
+def uncredited(puzzle):
+    """The answered lights outside left_out(puzzle) that no source is credited with: a write-up or another copy
+    (solutions.graded), the paper (printed) or a person's reading of the print (hand)."""
+    held = {**((puzzle.get("solutions") or {}).get("graded") or {}), **printed_answers(puzzle), **hand_lights(puzzle)}
+    return sorted(entry_id(e) for e in puzzle.get("entries") or []
+                  if (e.get("solution") or "").strip() and entry_id(e) not in held
+                  and entry_id(e) not in left_out(puzzle))
 
 
 def model_partial(puzzle):
@@ -1233,6 +1250,16 @@ def check(puzzle):
             "solutions.origin is 'model' on a puzzle retrieved from a blog, whose "
             "write-up is the answer key: a light it left blank is a parser miss to "
             "mend, or stays blank; a model fill would badge every answer unverified")
+    if "leftOut" in solutions:
+        ids = {entry_id(e) for e in puzzle.get("entries") or []}
+        if not left_out(puzzle) or not set(left_out(puzzle)) <= ids:
+            findings.append(f"solutions.leftOut is {solutions['leftOut']!r}: it lists entries a blog's write-up left "
+                            f"out and a model filled, so it needs both the entries and solutions.model")
+        elif ours := uncredited(puzzle):
+            findings.append(f"solutions.leftOut lists the lights the blog gave no answer for, but {', '.join(ours)} "
+                            f"is outside it and credited to no source (solutions.graded, printed or hand)")
+        elif both := sorted(set(left_out(puzzle)) & set(printed_answers(puzzle))):
+            findings.append(f"solutions.leftOut lists {', '.join(both)}, whose answer the paper printed")
     findings += check_answer_detail(puzzle)
 
     credits = puzzle.get("annotatedBy")

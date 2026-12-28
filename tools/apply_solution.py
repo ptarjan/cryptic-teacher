@@ -527,7 +527,8 @@ def check_writeup(puzzle):
     A partial key (solutions.partial: the blog left those lights out on
     purpose) is let through, because writeup_keyed is false for it. The fill
     then goes into the listed lights only: every blog answer is a printed
-    answer to check_printed, which refuses a fill that changes one."""
+    answer to check_printed, which refuses a fill that changes one. The file
+    then lists them in solutions.leftOut and credits the rest to the blog."""
     if not provenance.writeup_keyed(puzzle):
         return []
     blank = [entry_id(e) for e in puzzle["entries"] if not (e.get("solution") or "").strip()]
@@ -1563,6 +1564,9 @@ def main():
         kept.pop(eid, None)
     # Read before the fill goes into the grid: a write-up's file that marks no light took all it holds from the blog.
     credit = {eid: blog for eid, blog in provenance.writeup_answers(puzzle).items() if eid not in aside}
+    # The lights the blog this puzzle was read off gave no answer for, all this fill may answer (check_printed).
+    blog_left = (provenance.partial_lights(puzzle) if (puzzle.get("source") or {}).get("retrievedFrom") == "blog"
+                 and "model" not in provenance.solution_detail(puzzle) else [])
     posted = provenance.solution_detail(puzzle).get("date") if "blog" in provenance.solution_detail(puzzle) else None
     held_words = {entry_id(e): e.get("solution") for e in puzzle["entries"]}
     for entry in puzzle["entries"]:
@@ -1638,13 +1642,15 @@ def main():
     # What earlier runs did to this grid's answers outlives a re-solve: a
     # reopened entry is solved again once, never twice.
     # `url` is where a source's answers were read: a write-up's post, the page of a printed solution.
-    for key in ("url", "corrected", "reopened", "graded", "refuted", "looked"):
+    for key in ("url", "corrected", "reopened", "graded", "refuted", "looked", "leftOut"):
         if key in provenance.solution_detail(puzzle):
             detail[key] = puzzle["solutions"][key]
     if typo_url:
         detail.setdefault("url", typo_url)
     if credit:
         detail["graded"] = {**detail.get("graded", {}), **credit}
+    if blog_left:
+        detail["leftOut"] = blog_left
     # Whether a key is ever coming is a fact about the series, not about this
     # solve, so it is read from tools/series.py rather than carried in the fill.
     # It has to be stamped HERE as well as in tools/file_penguin_puzzle.py: a

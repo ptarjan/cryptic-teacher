@@ -752,6 +752,10 @@ Other fields:
   second try on the same inputs), a puzzle hinted whole included, behind every puzzle with no hints. Not a
   light still withheld, nor one in `solutions.setAside`. A retry that fills them drops `partial`, the withheld
   record and any hint written round the blank light, which alone is then due.
+- `solutions.leftOut` lists the lights a blog's write-up gave no answer for and a model's solve filled, on a
+  puzzle read off that blog. Its `origin` is then `model`; every answer outside the list stays credited to the
+  blog (`graded`), the paper (`printed`) or a person's reading (`hand`), or the write is refused. A blank light
+  the blog's file does not list in `partial` is still a parser miss, and no model fills it.
 - `solutions.setAside` ({entry id: word}) marks a light whose answer a scan read wrong, where the solve
   could not prove what was printed: a fill's `answerTypo` changed more letters than a misprint does while
   a crossing it files contradicts the word (`tools/apply_solution.py`, `answer_typos`; at most

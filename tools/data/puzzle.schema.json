@@ -1640,6 +1640,14 @@
      },
      "description": "Entry ids of the lights a blog's write-up left out on purpose, still blank in the grid; the blog's other answers stand. A model may fill these and no other light (tools/apply_blog_answers.py --partial, apply_solution.check_writeup)."
     },
+    "leftOut": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "string"
+     },
+     "description": "Entry ids of the lights a blog's write-up gave no answer for and a model's solve filled, on a puzzle read off that blog; every other answer is credited in graded, printed or hand (tools/apply_solution.py, provenance.left_out)."
+    },
     "setAside": {
      "type": "object",
      "minProperties": 1,

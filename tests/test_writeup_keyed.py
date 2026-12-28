@@ -78,6 +78,21 @@ try:
     extra["entries"][1]["solution"] = None
     check("a second blank the marker omits keeps it keyed", provenance.writeup_keyed(extra))
 
+    # A model's fill of the lights the blog left out: the file lists them, and credits the rest to the blog.
+    solved = provenance.with_solution_detail(filled, {
+        "model": "opus", "date": "2026-12-27", "check": "0 conflicts", "leftOut": [eid],
+        "graded": {i: b for i, b in provenance.writeup_answers(filled).items() if i != eid}})
+    solved["solutions"]["origin"] = "model"
+    about = lambda z: [f for f in provenance.check(z) if "leftOut" in f or "retrieved from a blog" in f]
+    check("a fill of the lights the blog left out may be filed", about(solved) == [])
+    check("and only its own light counts as ours", provenance.unverified(solved)["ours"] == 1)
+    bare = copy.deepcopy(solved)
+    del bare["solutions"]["leftOut"]
+    check("not without the list of them", any("retrieved from a blog" in f for f in about(bare)))
+    grabbed = copy.deepcopy(solved)
+    del grabbed["solutions"]["graded"][entry_id(p["entries"][1])]
+    check("nor with one of the blog's answers uncredited", len(about(grabbed)) == 1)
+
     # The fill may not change a blog answer: check_printed refuses it.
     fill = {entry_id(e): e["solution"] for e in partial["entries"] if e.get("solution")}
     fill[eid] = "X" * partial["entries"][0]["length"]
