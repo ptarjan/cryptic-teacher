@@ -58,8 +58,49 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-28",
+  "check": "50 entries, 108 crossings, 0 conflicts",
+  "reopened": {
+   "10-down": "SNECK"
+  },
+  "looked": {
+   "18-across": {
+    "answer": "TENT",
+    "sure": 97,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "ASKS",
+    "sure": 95,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "LASHER",
+    "sure": 88,
+    "flag": false
+   },
+   "10-down": {
+    "answer": "SNICK",
+    "sure": 82,
+    "flag": true
+   },
+   "14-down": {
+    "answer": "FALLOW",
+    "sure": 98,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "THEA",
+    "sure": 92,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -71,7 +112,8 @@
    "length": 6,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "BLIGHT"
   },
   {
    "number": 6,
@@ -84,6 +126,45 @@
    "clue": {
     "text": "Strangers use arms if stirred up",
     "enumeration": "6"
+   },
+   "solution": "FRAIMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strangers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "use",
+       "at": 10,
+       "note": "use tells you to work with the letters that come next"
+      },
+      {
+       "text": "stirred up",
+       "at": 22,
+       "note": "things stirred up are mixed about, so their letters end up in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "arms if",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Outsiders reach for their weapons when provoked.",
+     "walkthrough": "The answer is a rare dialect word, so the letters matter more than the definition.",
+     "definitionFit": "A Scots and northern dialect noun for people who are not kin, related to 'fremd'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "arms"
+    }
    }
   },
   {
@@ -97,6 +178,47 @@
    "clue": {
     "text": "It wriggles in sand, but Milton's landscape makes it skip",
     "enumeration": "4"
+   },
+   "solution": "LANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It wriggles in sand",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "makes it",
+       "at": 44,
+       "note": "makes it says what the wanted word turns into once a further piece is joined on, so that piece has to be taken off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Milton's landscape",
+       "at": 25,
+       "gives": "LANTSKIP",
+       "note": "Milton's 'L'Allegro' uses the old spelling lantskip for a landscape"
+      },
+      {
+       "words": "skip",
+       "at": 53,
+       "note": "these letters are the extra ones, printed as they stand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A creature squirming in the sand is made to jump by a poet's scenery.",
+     "walkthrough": "The wordplay runs forwards from the answer: add 'skip' to it and you have the poet's spelling, from 'Whilst the lantskip round it measures'.",
+     "definitionFit": "Another name for the sand eel, a slim fish that burrows in wet beaches."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "skip"
+    }
    }
   },
   {
@@ -110,6 +232,48 @@
    "clue": {
     "text": "Welfare State needs study that's found among the Downs",
     "enumeration": "7"
+   },
+   "solution": "WEALDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "found among the Downs",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "needs",
+       "at": 14,
+       "note": "needs says the first piece requires another one next to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Welfare State",
+       "at": 0,
+       "gives": "WEAL",
+       "note": "weal is an old word both for well-being and for the state, as in 'the common weal'"
+      },
+      {
+       "words": "study",
+       "at": 20,
+       "gives": "DEN",
+       "note": "a den is a private room for working in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Government provision requires research of the kind done in the hills of southern England.",
+     "walkthrough": "The Downs are chalk hills in south-east England, with the Weald lying between them.",
+     "definitionFit": "The adjective for the Weald, the district of Kent, Surrey and Sussex lying between the North and South Downs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "study"
+    }
    }
   },
   {
@@ -123,6 +287,58 @@
    "clue": {
     "text": "It's declared a portent if the die is cast",
     "enumeration": "9"
+   },
+   "solution": "SIGNIFIED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "declared",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a portent",
+       "at": 14,
+       "gives": "SIGN",
+       "note": "a portent is an omen, or sign of things to come"
+      },
+      {
+       "words": "if",
+       "at": 24
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "is cast",
+         "at": 35,
+         "note": "something that is cast is thrown, so the letters land in a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the die",
+         "at": 27,
+         "gives": "DIE",
+         "note": "only the noun itself is used here, without its article"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An omen is announced when an irrevocable decision has been taken.",
+     "walkthrough": "'The die is cast' is Caesar's remark on crossing the Rubicon; here only one word of the phrase is thrown.",
+     "definitionFit": "To make something known by words or tokens is to declare it, and both are in the past tense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cast"
+    }
    }
   },
   {
@@ -135,7 +351,8 @@
    "length": 5,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "SHOOT"
   },
   {
    "number": 16,
@@ -148,6 +365,56 @@
    "clue": {
     "text": "Medical licence — not quite nice",
     "enumeration": "7"
+   },
+   "solution": "GALENIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Medical",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "licence",
+       "at": 8,
+       "gives": "GALE",
+       "note": "a gale is a licence to mine a plot of land in the Forest of Dean"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not quite",
+         "at": 18,
+         "note": "not quite means falling just short, so the last letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nice",
+         "at": 28,
+         "note": "this word is taken as printed before it is shortened"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A doctor's freedom with the patient goes slightly beyond good manners.",
+     "walkthrough": "'Medical licence' looks like one phrase, but it splits between definition and wordplay.",
+     "definitionFit": "The adjective comes from Galen, the Greek physician whose teaching ruled medicine for centuries."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "licence"
+    }
    }
   },
   {
@@ -161,6 +428,35 @@
    "clue": {
     "text": "The Scots notice and plug Spanish wine",
     "enumeration": "4"
+   },
+   "solution": "TENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Scots notice",
+      "at": 0,
+      "meaning": "a Scots word for heed or attention"
+     },
+     {
+      "text": "plug",
+      "at": 21,
+      "meaning": "a surgical roll of lint used to plug or widen a wound"
+     },
+     {
+      "text": "Spanish wine",
+      "at": 26,
+      "meaning": "a deep red wine from Spain, once used at communion"
+     }
+    ],
+    "explanation": {
+     "surface": "Drinkers north of the border spot a bottle from Spain and promote it.",
+     "walkthrough": "There are three separate definitions here, each a different word that happens to share one spelling.",
+     "definitionFit": "Heed in Scots, a surgical wad that stops a wound, and a dark red wine from Spain are all covered."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "plug"
+    }
    }
   },
   {
@@ -173,7 +469,8 @@
    "length": 5,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "CHECK"
   },
   {
    "number": 24,
@@ -186,6 +483,46 @@
    "clue": {
     "text": "Small plot points to slave — off with his head!",
     "enumeration": "3"
+   },
+   "solution": "ERF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Small plot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "off with his head",
+       "at": 29,
+       "note": "taking off the head means losing the first letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "slave",
+       "at": 21,
+       "gives": "SERF",
+       "note": "a serf was a labourer bound to his lord's land"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A minor conspiracy implicates a bondsman, who is sentenced to execution.",
+     "walkthrough": "The plot is ground, not a conspiracy; the word is used in South Africa.",
+     "definitionFit": "In South Africa this is a garden plot or a small piece of building land."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "plot"
+    }
    }
   },
   {
@@ -199,6 +536,40 @@
    "clue": {
     "text": "Cry of discovery makes Loki's daughter look",
     "enumeration": "5"
+   },
+   "solution": "HELLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cry of discovery",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Loki's daughter",
+       "at": 23,
+       "gives": "HEL",
+       "note": "Hel, in Norse myth, is Loki's daughter and rules the underworld"
+      },
+      {
+       "words": "look",
+       "at": 39,
+       "gives": "LO",
+       "note": "lo is an old exclamation meaning look or behold"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shout on finding something turns the head of a Norse god's child.",
+     "definitionFit": "People exclaim this in surprise on coming across something unexpected, as in '..., what's this?'"
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "look"
+    }
    }
   },
   {
@@ -212,6 +583,30 @@
    "clue": {
     "text": "Invites newts",
     "enumeration": "4"
+   },
+   "solution": "ASKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Invites",
+      "at": 0,
+      "meaning": "requests the company of someone, for example to a party"
+     },
+     {
+      "text": "newts",
+      "at": 8,
+      "meaning": "a dialect plural for these small amphibians"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second sense is a dialect word, found in Scotland and the north of England.",
+     "definitionFit": "To request someone's company is to invite them, and the same spelling is a dialect plural for small pond amphibians."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Invites"
+    }
    }
   },
   {
@@ -224,7 +619,8 @@
    "length": 4,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "CLUE"
   },
   {
    "number": 30,
@@ -237,6 +633,52 @@
    "clue": {
     "text": "A guy gets the Italian seething",
     "enumeration": "5"
+   },
+   "solution": "ABOIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "seething",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 6,
+       "note": "gets says that one piece acquires the next, side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "guy",
+       "at": 2,
+       "gives": "BO",
+       "note": "bo is American slang for a fellow, used in addressing a man"
+      },
+      {
+       "words": "the Italian",
+       "at": 11,
+       "gives": "IL",
+       "note": "il is the Italian word for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some fellow makes a man from Rome furious.",
+     "walkthrough": "'The Italian' is not a person but the definite article as an Italian would say it.",
+     "definitionFit": "Liquid that is bubbling with heat is seething, and this is a rare adjective for that state."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Italian"
+    }
    }
   },
   {
@@ -250,6 +692,42 @@
    "clue": {
     "text": "Well minced step",
     "enumeration": "3"
+   },
+   "solution": "SPA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Well",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "minced",
+       "at": 5,
+       "note": "minced food is chopped up small, so the letters are cut up and rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "step",
+       "at": 12,
+       "gives": "PAS",
+       "note": "a pas is a step in ballet, from the French"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An affected little walk is neatly performed.",
+     "walkthrough": "The shuffled word is not printed, so you must first think of the dancer's term for 'step'.",
+     "definitionFit": "A mineral spring, or a resort that has one, is a well in the old sense, as at Tunbridge Wells."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Well"
+    }
    }
   },
   {
@@ -263,6 +741,46 @@
    "clue": {
     "text": "Fibre is found in the earth's outer shell",
     "enumeration": "5"
+   },
+   "solution": "SISAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fibre",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 9,
+       "note": "found in says that one piece lies within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the earth's outer shell",
+       "at": 18,
+       "gives": "SAL",
+       "note": "sal is a geologist's name for the outer rocks of the globe, rich in silica and alumina, also called sial"
+      },
+      {
+       "words": "is",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Threadlike material turns up in the crust of the planet.",
+     "walkthrough": "The commoner spelling of the geological term is 'sial', which would leave a letter too many; the shorter form is needed.",
+     "definitionFit": "A tough material from the leaves of a Mexican agave, used for making rope."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shell"
+    }
    }
   },
   {
@@ -275,7 +793,8 @@
    "length": 4,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "SPOT"
   },
   {
    "number": 37,
@@ -288,6 +807,47 @@
    "clue": {
     "text": "Apple's a popular favourite, when served among the fish",
     "enumeration": "7"
+   },
+   "solution": "COSTARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Apple",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "when served among",
+       "at": 29,
+       "note": "something served among another thing is placed in the midst of it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the fish",
+       "at": 47,
+       "gives": "COD",
+       "note": "cod is a common white food fish"
+      },
+      {
+       "words": "a popular favourite",
+       "at": 8,
+       "gives": "STAR",
+       "note": "a star is a performer the public loves"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fruit goes down very well as an accompaniment to seafood.",
+     "definitionFit": "This is a large ribbed English cooking variety, from which the word 'costermonger' comes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "favourite"
+    }
    }
   },
   {
@@ -301,6 +861,58 @@
    "clue": {
     "text": "A bit of a sprint on inferior track",
     "enumeration": "5"
+   },
+   "solution": "SPOOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "track",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 18,
+       "note": "on says that one piece is set next to the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "A bit of a",
+         "at": 0,
+         "note": "a bit of a word is a small portion, here just its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sprint",
+         "at": 11
+        }
+       ]
+      },
+      {
+       "words": "inferior",
+       "at": 21,
+       "gives": "POOR",
+       "note": "poor means of low quality"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone runs a short dash at a second-rate stadium.",
+     "walkthrough": "The track is an animal's, not an athlete's.",
+     "definitionFit": "The trail or scent left by a hunted animal is its track, a word English took from Afrikaans."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "track"
+    }
    }
   },
   {
@@ -313,6 +925,62 @@
    "length": 9,
    "clue": {
     "text": "The nosy operator does heel over, receiving the awful 999! (9, two words)"
+   },
+   "solution": "LISTENSIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The nosy operator does",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "receiving the",
+       "at": 34,
+       "note": "receiving says that one piece takes on another beside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "heel over",
+       "at": 23,
+       "gives": "LIST",
+       "note": "a ship that heels over leans to one side, or lists"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "awful",
+         "at": 48,
+         "note": "awful means in a bad state, so the letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "999",
+         "at": 54,
+         "gives": "NINES",
+         "note": "the figures are three nines, so spell out that plural"
+        }
+       ]
+      }
+     ]
+    },
+    "spelling": "LISTENS IN",
+    "explanation": {
+     "surface": "A prying telephonist faints on taking a dreadful emergency call.",
+     "walkthrough": "999 is the British emergency telephone number, but here its digits must be described in a word before they are disturbed.",
+     "definitionFit": "A telephone operator who is nosy eavesdrops on the callers' conversations."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "heel"
+    }
    }
   },
   {
@@ -326,6 +994,49 @@
    "clue": {
     "text": "Get the iron — the old mate's about to score at St. Andrews",
     "enumeration": "7"
+   },
+   "solution": "FERRITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the iron",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 30,
+       "note": "about means surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the old mate's",
+       "at": 15,
+       "gives": "FERE",
+       "note": "fere is an archaic word for a companion or spouse"
+      },
+      {
+       "words": "to score at St. Andrews",
+       "at": 36,
+       "gives": "RIT",
+       "note": "rit is a Scots verb meaning to scratch or score, St Andrews being in Scotland"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fetch a club, as your elderly friend is on the point of holing out in Scotland.",
+     "walkthrough": "St Andrews is the home of golf, so 'iron' and 'score' suggest a round; the scoring is really scratching a line.",
+     "definitionFit": "This is the metallurgist's name for the pure form of the metal found in steel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "score"
+    }
    }
   },
   {
@@ -339,6 +1050,41 @@
    "clue": {
     "text": "Mosquito with reversible barb",
     "enumeration": "4"
+   },
+   "solution": "GNAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mosquito",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "reversible",
+       "at": 14,
+       "note": "reversible means able to be turned about, so the piece is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "barb",
+       "at": 25,
+       "gives": "TANG",
+       "note": "a tang is a sting or sharp point"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An insect has a sting that can work in either direction.",
+     "definitionFit": "A mosquito is one kind of small biting two-winged fly that goes by this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "barb"
+    }
    }
   },
   {
@@ -351,7 +1097,8 @@
    "length": 6,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "FLURRY"
   },
   {
    "number": 46,
@@ -363,7 +1110,8 @@
    "length": 6,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "SWITCH"
   },
   {
    "number": 1,
@@ -375,7 +1123,8 @@
    "length": 5,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "BLAST"
   },
   {
    "number": 2,
@@ -388,6 +1137,35 @@
    "clue": {
     "text": "Rather slack rope in the pool",
     "enumeration": "6"
+   },
+   "solution": "LASHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rather slack",
+      "at": 0,
+      "meaning": "comparative of an old adjective meaning slow or slack"
+     },
+     {
+      "text": "rope",
+      "at": 13,
+      "meaning": "a cord for binding one thing to another"
+     },
+     {
+      "text": "the pool",
+      "at": 21,
+      "meaning": "the water below a weir, a word used on the Thames"
+     }
+    ],
+    "explanation": {
+     "surface": "A loose line lies in the swimming bath.",
+     "walkthrough": "There are three definitions; the first is the comparative of an obsolete adjective.",
+     "definitionFit": "An old word for slacker, a cord used for binding, and the water below a Thames weir all share this spelling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pool"
+    }
    }
   },
   {
@@ -401,6 +1179,61 @@
    "clue": {
     "text": "No score in twice not out — and you've got a bump on the head!",
     "enumeration": "5"
+   },
+   "solution": "INION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bump on the head",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "twice",
+         "at": 12,
+         "note": "twice says that the same piece is used two times over"
+        }
+       ],
+       "parts": [
+        {
+         "words": "not out",
+         "at": 18,
+         "gives": "IN",
+         "note": "a batsman who is not out is still in"
+        }
+       ]
+      },
+      {
+       "words": "No score",
+       "at": 0,
+       "gives": "O",
+       "note": "no score is nought, written as the figure 0"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unlucky cricketer survives two innings without a run and gets hit by the ball.",
+     "walkthrough": "In cricket a batsman who has not been dismissed is 'not out'. The bump is one that everybody has.",
+     "definitionFit": "An anatomist's term for the bony lump at the back of the skull."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bump"
+    }
    }
   },
   {
@@ -413,7 +1246,8 @@
    "length": 4,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "HINT"
   },
   {
    "number": 5,
@@ -425,7 +1259,8 @@
    "length": 4,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "TWIG"
   },
   {
    "number": 7,
@@ -437,7 +1272,8 @@
    "length": 4,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "RAIL"
   },
   {
    "number": 8,
@@ -450,6 +1286,56 @@
    "clue": {
     "text": "Almost every eye is turned toward shelter",
     "enumeration": "4"
+   },
+   "solution": "ALEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "turned toward shelter",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Almost",
+         "at": 0,
+         "note": "almost means not quite complete, so the final letter is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "every",
+         "at": 7,
+         "gives": "ALL",
+         "note": "all means every one"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      },
+      {
+       "words": "eye",
+       "at": 13,
+       "gives": "EE",
+       "note": "ee is the Scots word for an eye"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nearly everybody is looking for somewhere to hide from the weather.",
+     "walkthrough": "Nothing printed warns you that 'eye' is to be given in Scots.",
+     "definitionFit": "A sailor's adverb for the side away from the wind, where a ship finds protection."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turned"
+    }
    }
   },
   {
@@ -463,6 +1349,47 @@
    "clue": {
     "text": "Fine words, though vulgar, follow me in Lucerne",
     "enumeration": "6"
+   },
+   "solution": "MEDICK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lucerne",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follow",
+       "at": 27,
+       "note": "follow says that one piece comes after another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "me",
+       "at": 34
+      },
+      {
+       "words": "Fine words, though vulgar",
+       "at": 0,
+       "gives": "DICK",
+       "note": "dick is old slang for fine words, a shortening of 'dictionary'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Eloquent but coarse language pursues the speaker round a Swiss city.",
+     "walkthrough": "The Swiss city is a disguise: lucerne is also a plant grown for fodder.",
+     "definitionFit": "Lucerne, also called alfalfa, is a clover-like fodder plant belonging to this group."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Lucerne"
+    }
    }
   },
   {
@@ -489,6 +1416,30 @@
    "clue": {
     "text": "Brownish-yellow land neglected by the plough",
     "enumeration": "6"
+   },
+   "solution": "FALLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brownish-yellow",
+      "at": 0,
+      "meaning": "the pale coat colour of a kind of deer"
+     },
+     {
+      "text": "land neglected by the plough",
+      "at": 16,
+      "meaning": "ground left unsown for a season so that it can recover"
+     }
+    ],
+    "explanation": {
+     "surface": "The colour of untilled soil is somewhere between tan and gold.",
+     "walkthrough": "The two senses come from different Old English words.",
+     "definitionFit": "It names the pale tawny colour of a kind of deer, and also ground left unsown for a season."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "neglected"
+    }
    }
   },
   {
@@ -502,6 +1453,48 @@
    "clue": {
     "text": "Cape that's not put on Saints",
     "enumeration": "4"
+   },
+   "solution": "NESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cape",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "put on",
+       "at": 16,
+       "note": "put on says that one piece is joined to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "not",
+       "at": 12,
+       "gives": "NE",
+       "note": "ne is an obsolete word for not, common in Chaucer and Spenser"
+      },
+      {
+       "words": "Saints",
+       "at": 23,
+       "gives": "SS"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cloak is never worn by holy people.",
+     "walkthrough": "The cape is a piece of coast, not a garment.",
+     "definitionFit": "A headland, as in many Scottish and east-coast English place names."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Cape"
+    }
    }
   },
   {
@@ -515,6 +1508,30 @@
    "clue": {
     "text": "Greek goddess provides the cup that cheers",
     "enumeration": "4"
+   },
+   "solution": "THEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Greek goddess",
+      "at": 0,
+      "meaning": "a Titaness, mother of the sun, moon and dawn, also spelt with an extra I"
+     },
+     {
+      "text": "the cup that cheers",
+      "at": 23,
+      "meaning": "a botanical Latin name for the plant that gives us tea"
+     }
+    ],
+    "explanation": {
+     "surface": "A deity from Olympus serves a heartening drink.",
+     "walkthrough": "'The cup that cheers' is a stock phrase for tea, from the poet William Cowper: 'the cups that cheer but not inebriate'.",
+     "definitionFit": "The Titaness who bore the sun and moon shares her name with the old botanical genus of the tea plant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cup"
+    }
    }
   },
   {
@@ -527,7 +1544,8 @@
    "length": 4,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "MEAL"
   },
   {
    "number": 21,
@@ -540,6 +1558,59 @@
    "clue": {
     "text": "On watch about the end of the job — yes, on watch",
     "enumeration": "6"
+   },
+   "solution": "ALBERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "On watch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 9,
+       "note": "about means surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "yes, on watch",
+       "at": 36,
+       "gives": "ALERT",
+       "note": "someone on watch is vigilant, or alert"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "the end of the",
+         "at": 15,
+         "note": "the end of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "job",
+         "at": 30
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sentry is still at his post as his duty finishes, and he insists upon it.",
+     "walkthrough": "The same two words are used in two ways: one is a state of vigilance, the other a thing worn on a pocket watch.",
+     "definitionFit": "A chain fixed to a pocket watch, named after Queen Victoria's husband, is literally to be found on a watch."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "watch"
+    }
    }
   },
   {
@@ -552,7 +1623,8 @@
    "length": 4,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "COIL"
   },
   {
    "number": 23,
@@ -565,6 +1637,42 @@
    "clue": {
     "text": "The painter's whiplash",
     "enumeration": "4"
+   },
+   "solution": "HALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The painter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "whip",
+       "at": 14,
+       "note": "to whip is to beat up, as with cream, so the letters are mixed together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lash",
+       "at": 18,
+       "note": "these letters are used as printed, split off from the longer word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist has hurt his neck in a car accident.",
+     "walkthrough": "One printed word, 'whiplash', has to be cut in two before it will work.",
+     "definitionFit": "Frans, the Dutch portraitist of the seventeenth century, who made 'The Laughing Cavalier'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "whiplash"
+    }
    }
   },
   {
@@ -577,7 +1685,8 @@
    "length": 4,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "FUSS"
   },
   {
    "number": 29,
@@ -590,6 +1699,49 @@
    "clue": {
     "text": "Young animal used for bearing one pound — repeat, one pound",
     "enumeration": "6"
+   },
+   "solution": "LIONEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Young animal used for bearing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "repeat",
+       "at": 42,
+       "note": "repeat says that the same amount is to be put down again"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one pound",
+       "at": 30,
+       "gives": "LI",
+       "note": "one pound is written £1, and the pound sign is a letter L, so L with I for the figure"
+      },
+      {
+       "words": "one pound",
+       "at": 50,
+       "gives": "ONEL",
+       "note": "this time the number is spelt out in full, with L for pound"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A foal carrying loads can be hired for a pound, and then for another.",
+     "walkthrough": "The bearing is heraldic, a device on a coat of arms, not a load. The same amount is written in two different ways.",
+     "definitionFit": "In heraldry, a small or young lion borne on a shield."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bearing"
+    }
    }
   },
   {
@@ -603,6 +1755,50 @@
    "clue": {
     "text": "Coconut oilcake can bind if it's allowed to rise",
     "enumeration": "6"
+   },
+   "solution": "POONAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coconut oilcake",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "if it's allowed to rise",
+       "at": 25,
+       "note": "in a down light, letters that rise are read from the bottom upwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "can",
+         "at": 16
+        },
+        {
+         "words": "bind",
+         "at": 20,
+         "gives": "OOP",
+         "note": "oop is a Scots word meaning to bind with thread, also spelt oup"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tropical pudding holds together provided the dough is given time.",
+     "definitionFit": "The residue left after the oil has been pressed from coconuts, used in Asia as fodder and manure."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rise"
+    }
    }
   },
   {
@@ -615,7 +1811,8 @@
    "length": 5,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "SCOFF"
   },
   {
    "number": 35,
@@ -627,7 +1824,8 @@
    "length": 5,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "POINT"
   },
   {
    "number": 36,
@@ -640,6 +1838,51 @@
    "clue": {
     "text": "Faith, the old crone's a bit of a harridan",
     "enumeration": "5"
+   },
+   "solution": "TROTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Faith",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the old crone's",
+       "at": 7,
+       "gives": "TROT",
+       "note": "trot is an archaic word for an old woman"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "a bit of a",
+         "at": 23,
+         "note": "a bit of a word is a small portion, here just its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "harridan",
+         "at": 34
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Goodness me, that ancient woman is something of a shrew.",
+     "walkthrough": "'Faith' looks like a mild oath, but it is the plain noun.",
+     "definitionFit": "An archaic noun for fidelity or a pledged word, as in 'plight one's ...'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Faith"
+    }
    }
   },
   {
@@ -653,6 +1896,58 @@
    "clue": {
     "text": "To strip will cause a commotion, supposing I vie to follow",
     "enumeration": "4"
+   },
+   "solution": "TIRR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To strip",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "will cause",
+       "at": 9,
+       "note": "will cause says that the wanted word leads to a longer one"
+      },
+      {
+       "text": "supposing",
+       "at": 33,
+       "note": "supposing sets a condition: the longer word appears only if something is added"
+      },
+      {
+       "text": "to follow",
+       "at": 49,
+       "note": "to follow says the addition comes at the end, so take it off there"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a commotion",
+       "at": 20,
+       "gives": "TIRRIVIE",
+       "note": "tirrivie is a Scots word for a tantrum or commotion"
+      },
+      {
+       "words": "I vie",
+       "at": 43,
+       "gives": "IVIE",
+       "note": "these letters are the addition, used as printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Undressing is going to create a stir if the speaker competes next.",
+     "walkthrough": "The wordplay runs forwards from the answer: put 'I vie' after it and you have a Scots word for a tantrum.",
+     "definitionFit": "A Scots verb meaning to bare or uncover, used of taking off clothes or a roof."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "strip"
+    }
    }
   },
   {
@@ -666,6 +1961,42 @@
    "clue": {
     "text": "Odin, Thor, and Co., represented by one gentleman",
     "enumeration": "4"
+   },
+   "solution": "ASIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Odin, Thor, and Co.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one",
+       "at": 36,
+       "gives": "A",
+       "note": "one is treated as the indefinite article"
+      },
+      {
+       "words": "gentleman",
+       "at": 40,
+       "gives": "SIR",
+       "note": "sir is a polite form of address to a gentleman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A firm run by Norse gods has a single man acting for it.",
+     "walkthrough": "The name is more often written with an opening AE; this form drops the E.",
+     "definitionFit": "The chief family of Norse gods, who live in Asgard."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "Co."
+    }
    }
   },
   {
@@ -679,6 +2010,43 @@
    "clue": {
     "text": "Gies up the ghostie — the race is over",
     "enumeration": "4"
+   },
+   "solution": "DEES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gies up the ghostie",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "is over",
+       "at": 31,
+       "note": "something that is over has been turned, so the piece is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the race",
+       "at": 22,
+       "gives": "SEED",
+       "note": "seed in the biblical sense is offspring or race, as in 'the seed of Abraham'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Scottish runner stops trying once the event has finished.",
+     "walkthrough": "The race is a people, not a contest. 'Gies' and 'ghostie' tell you that the answer is in Scots.",
+     "definitionFit": "A Scots spelling of the verb for what one does at the end of life, when one gives up the ghost."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "race"
+    }
    }
   },
   {
@@ -692,6 +2060,48 @@
    "clue": {
     "text": "Cocaine found in brig; send up Customs",
     "enumeration": "4"
+   },
+   "solution": "SNOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cocaine",
+      "at": 0,
+      "meaning": "a slang name for the drug, from its white powder"
+     },
+     {
+      "text": "brig",
+      "at": 17,
+      "meaning": "a vessel much like a brig, with an extra mast for a fore-and-aft sail"
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "send up",
+       "at": 23,
+       "note": "in a down light, to send letters up is to read them from the bottom"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Customs",
+       "at": 31,
+       "gives": "WONS",
+       "note": "wons is an old plural for habits or usual practices"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Smuggled drugs have been discovered aboard a ship, so officials are wanted.",
+     "walkthrough": "The clue offers three routes to one word: the drug, a kind of ship and a reversal. The customs are habits, not officials.",
+     "definitionFit": "It is slang for the white drug, and also a sailing ship very like a brig."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Customs"
+    }
    }
   }
  ]
