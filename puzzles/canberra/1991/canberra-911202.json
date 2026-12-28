@@ -16,8 +16,41 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-28",
+  "check": "30 entries, 60 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "START",
+    "sure": 96,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "RETREATING",
+    "sure": 98,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "UNIFORM",
+    "sure": 99,
+    "flag": false
+   },
+   "12-down": {
+    "answer": "DISTRESSED",
+    "sure": 99,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "RIGHT",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +63,41 @@
    "clue": {
     "text": "Drink ale with adherent",
     "enumeration": "9"
+   },
+   "solution": "SUPPORTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "adherent",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Drink",
+       "at": 0,
+       "gives": "SUP",
+       "note": "to sup is to drink, especially in small mouthfuls"
+      },
+      {
+       "words": "ale",
+       "at": 6,
+       "gives": "PORTER",
+       "note": "porter is a dark brown beer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone shares a beer with a loyal follower.",
+     "walkthrough": "'Drink ale' reads as one act, but each word is replaced separately: a verb for drinking, then a kind of dark beer.",
+     "definitionFit": "An adherent is a follower who backs a person, party or cause."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Drink"
+    }
    }
   },
   {
@@ -43,6 +111,29 @@
    "clue": {
     "text": "Opening jump",
     "enumeration": "5"
+   },
+   "solution": "START",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Opening",
+      "at": 0,
+      "meaning": "the beginning of something"
+     },
+     {
+      "text": "jump",
+      "at": 8,
+      "meaning": "a sudden movement of surprise or fright"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads like the first fence of a horse race; the two words are separate definitions.",
+     "definitionFit": "One is a beginning, the other a sudden twitch when something frightens you."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "jump"
+    }
    }
   },
   {
@@ -54,8 +145,43 @@
    },
    "length": 7,
    "clue": {
-    "text": "Go in front or quietly withdrawn",
+    "text": "Go in front or quietly withdraw",
     "enumeration": "7"
+   },
+   "solution": "PRECEDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go in front",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "quietly",
+       "at": 15,
+       "gives": "P",
+       "note": "P is the abbreviation for piano, the musical direction to play quietly"
+      },
+      {
+       "words": "withdraw",
+       "at": 23,
+       "gives": "RECEDE",
+       "note": "to recede is to draw back"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person must choose between leading the way and slipping off unnoticed.",
+     "walkthrough": "'Or' only joins the two routes to the answer: the definition, then the pieces.",
+     "definitionFit": "To go in front of someone is to come before them in order or time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quietly"
+    }
    }
   },
   {
@@ -69,6 +195,60 @@
    "clue": {
     "text": "Thus theologian is held to overcome inequality",
     "enumeration": "4"
+   },
+   "solution": "ODDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "inequality",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "to overcome",
+       "at": 24,
+       "note": "to overcome is to overthrow, so what comes before it is turned over"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "is held",
+         "at": 16,
+         "note": "something held is gripped on both sides, so one piece goes within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Thus",
+         "at": 0,
+         "gives": "SO",
+         "note": "so means thus or therefore"
+        },
+        {
+         "words": "theologian",
+         "at": 5,
+         "gives": "DD",
+         "note": "DD is the abbreviation for Doctor of Divinity"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A religious scholar is believed to have conquered social injustice.",
+     "walkthrough": "'Held' suggests 'believed', but it is meant physically.",
+     "definitionFit": "An old sense: things at odds or against the odds are unequal, and the word once meant a difference or disparity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "held"
+    }
    }
   },
   {
@@ -82,6 +262,53 @@
    "clue": {
     "text": "Row coming up about it",
     "enumeration": "4"
+   },
+   "solution": "TIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Row",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "coming up",
+       "at": 4,
+       "note": "in a down clue, coming up means the letters are read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "about",
+         "at": 14,
+         "gives": "RE",
+         "note": "re means about or concerning"
+        },
+        {
+         "words": "it",
+         "at": 20,
+         "gives": "IT",
+         "note": "used just as it stands"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An argument is brewing over something.",
+     "walkthrough": "'Row' looks like a quarrel; pronounce it to rhyme with 'go'.",
+     "definitionFit": "Theatre seats rise in these, one level above another."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Row"
+    }
    }
   },
   {
@@ -95,6 +322,30 @@
    "clue": {
     "text": "Going back and undertaking fresh negotiations",
     "enumeration": "10"
+   },
+   "solution": "RETREATING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Going back",
+      "at": 0,
+      "meaning": "withdrawing, as a beaten army does"
+     },
+     {
+      "text": "undertaking fresh negotiations",
+      "at": 15,
+      "meaning": "imagine a hyphen after the prefix: discussing terms once more"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second meaning is a pun: to treat with someone is to negotiate, and the prefix 're-' makes it happen again.",
+     "definitionFit": "One is an army's withdrawal; the other treats 're-' as a prefix, so terms are being discussed once more."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -108,6 +359,41 @@
    "clue": {
     "text": "Soft protuberance, pleasantly fat and rounded",
     "enumeration": "5"
+   },
+   "solution": "PLUMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pleasantly fat and rounded",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Soft",
+       "at": 0,
+       "gives": "P",
+       "note": "P is the abbreviation for piano, the musical direction to play softly"
+      },
+      {
+       "words": "protuberance",
+       "at": 5,
+       "gives": "LUMP",
+       "note": "a lump is something that sticks out or swells"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gentle bulge on the body is described with some affection.",
+     "walkthrough": "'Soft' is a musical instruction here, shortened to its initial.",
+     "definitionFit": "It describes someone chubby in an attractive way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Soft"
+    }
    }
   },
   {
@@ -121,6 +407,58 @@
    "clue": {
     "text": "Banter about changing fliers' buttons",
     "enumeration": "10"
+   },
+   "solution": "PERSIFLAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Banter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 7,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "buttons",
+       "at": 30,
+       "gives": "PAGE",
+       "note": "'buttons' is an old nickname for a page, a hotel boy in a jacket with many buttons"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "changing",
+         "at": 13,
+         "note": "changing means becoming different, so the letters take a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fliers'",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Aircrew tease each other over swapping the fastenings on their uniforms.",
+     "walkthrough": "'Buttons' is a person: the nickname for a uniformed errand boy, and the name of the servant in the British pantomime Cinderella.",
+     "definitionFit": "It is light, frivolous teasing talk."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "buttons"
+    }
    }
   },
   {
@@ -134,6 +472,29 @@
    "clue": {
     "text": "Unvarying type of garb",
     "enumeration": "7"
+   },
+   "solution": "UNIFORM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unvarying",
+      "at": 0,
+      "meaning": "as an adjective: the same throughout"
+     },
+     {
+      "text": "type of garb",
+      "at": 10,
+      "meaning": "as a noun: the standard clothes of a school, army or police force"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It looks like one description of someone who always wears the same thing; cut it after the first word.",
+     "definitionFit": "One is an adjective meaning constant, the other the matching outfit soldiers or pupils wear."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Unvarying"
+    }
    }
   },
   {
@@ -147,6 +508,40 @@
    "clue": {
     "text": "It may help one to see pipe-score perhaps",
     "enumeration": "9"
+   },
+   "solution": "PERISCOPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may help one to see",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 34,
+       "note": "perhaps suggests another possibility, so the letters may be arranged differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pipe-score",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Reading a bagpiper's sheet music might make things clearer.",
+     "walkthrough": "'Pipe-score' is an invented compound, there for its letters; the hyphen is ignored.",
+     "definitionFit": "A submarine crew uses this tube of mirrors or prisms to look above the surface."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "see"
+    }
    }
   },
   {
@@ -166,6 +561,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ABERDEENTERRIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dog",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "city",
+       "at": 7,
+       "gives": "ABERDEEN",
+       "note": "a port in north-east Scotland, known as the Granite City"
+      },
+      {
+       "words": "register",
+       "at": 12,
+       "gives": "TERRIER",
+       "note": "a terrier can be a register or inventory of landed property"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A town hall keeps a pet listed in its official records.",
+     "walkthrough": "The rare sense of 'register' is a book recording the lands of an estate, and it happens to be spelt like a breed of dog.",
+     "definitionFit": "This is an old name for the Scottie, a small black breed from Scotland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "register"
+    }
    }
   },
   {
@@ -179,6 +609,40 @@
    "clue": {
     "text": "Some create embarrassment at having to pour",
     "enumeration": "4"
+   },
+   "solution": "TEEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to pour",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "some means only a part, so just a portion of the words that follow is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "create embarrassment at having",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain guests make things awkward when asked to serve the tea.",
+     "walkthrough": "'At having to pour' is not itself the definition: only 'to pour' matches the answer, and 'at having' just carries the sentence along.",
+     "definitionFit": "Said of heavy rain: it comes down in torrents."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pour"
+    }
    }
   },
   {
@@ -192,6 +656,40 @@
    "clue": {
     "text": "Super-oil dangerous to change",
     "enumeration": "8"
+   },
+   "solution": "PERILOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dangerous",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to change",
+       "at": 20,
+       "note": "to change is to become different, so the letters take up a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Super-oil",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A high-grade engine oil is risky to replace.",
+     "walkthrough": "The hyphen in 'Super-oil' is ignored; only its eight letters matter.",
+     "definitionFit": "Both describe something full of risk, such as a hazardous journey."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
    }
   },
   {
@@ -205,6 +703,30 @@
    "clue": {
     "text": "Upset at having hair removed?",
     "enumeration": "10"
+   },
+   "solution": "DISTRESSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Upset",
+      "at": 0,
+      "meaning": "troubled or suffering anguish"
+     },
+     {
+      "text": "having hair removed?",
+      "at": 9,
+      "meaning": "a pun: tresses are locks of hair, and the prefix 'dis-' takes them away"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The question mark warns of an invented meaning: 'dis-' as in 'disarmed', attached to a word for having long hair.",
+     "definitionFit": "One is the everyday sense of being troubled; the other pretends the word means deprived of one's locks."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hair"
+    }
    }
   },
   {
@@ -218,6 +740,58 @@
    "clue": {
     "text": "Car accessories poor lad found in mountains",
     "enumeration": "10"
+   },
+   "solution": "HEADLIGHTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Car accessories",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 25,
+       "note": "found in means located inside, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mountains",
+       "at": 34,
+       "gives": "HEIGHTS",
+       "note": "heights are high places such as mountains"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "poor",
+         "at": 16,
+         "note": "poor means in a bad state, so the letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lad",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Motoring parts and a needy boy turn up in the hills.",
+     "walkthrough": "'Poor lad' invites sympathy, but 'poor' only tells you what to do with the boy's letters.",
+     "definitionFit": "These are the lamps at the front of a vehicle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "poor"
+    }
    }
   },
   {
@@ -231,6 +805,48 @@
    "clue": {
     "text": "Gift including fish from head of republic",
     "enumeration": "9"
+   },
+   "solution": "PRESIDENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "head of republic",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "including",
+       "at": 5,
+       "note": "including means having within, so one piece holds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gift",
+       "at": 0,
+       "gives": "PRESENT",
+       "note": "a present is something given"
+      },
+      {
+       "words": "fish",
+       "at": 15,
+       "gives": "ID",
+       "note": "an id, more often spelt ide, is a freshwater fish of the carp family"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A national leader sends a parcel with some seafood in it.",
+     "walkthrough": "The fish is usually spelt 'ide', but dictionaries also give the two-letter form needed here.",
+     "definitionFit": "A republic has no monarch, so its head of state usually holds this office."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -244,6 +860,53 @@
    "clue": {
     "text": "Continue to appear always in dark blue",
     "enumeration": "9"
+   },
+   "solution": "PERSEVERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Continue",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to appear",
+       "at": 9,
+       "note": "to appear is to show up somewhere, so one piece turns up within another"
+      },
+      {
+       "text": "in",
+       "at": 26,
+       "note": "in means inside, so one piece is placed within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dark blue",
+       "at": 29,
+       "gives": "PERSE",
+       "note": "perse is an old word for a dark blue or bluish-grey colour"
+      },
+      {
+       "words": "always",
+       "at": 19,
+       "gives": "EVER",
+       "note": "ever means always"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone never wears any colour but navy.",
+     "walkthrough": "The colour is a rare old word, met in Chaucer.",
+     "definitionFit": "To continue despite difficulty is to keep going steadily."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "blue"
+    }
    }
   },
   {
@@ -257,6 +920,63 @@
    "clue": {
     "text": "Place of oblivion for the Italian backing violent mob",
     "enumeration": "5"
+   },
+   "solution": "LIMBO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Place of oblivion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backing",
+         "at": 34,
+         "note": "backing means going backwards, so what it points at is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the Italian",
+         "at": 22,
+         "gives": "IL",
+         "note": "il is an Italian word for 'the'"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "violent",
+         "at": 42,
+         "note": "violent suggests wild, disordered movement, so the letters are thrown about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mob",
+         "at": 50
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Italian who supports a rampaging gang is destined to be forgotten.",
+     "walkthrough": "'The Italian' is not a person but the definite article in that language.",
+     "definitionFit": "It is the region on the edge of hell, and so any state of being forgotten or neglected."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "backing"
+    }
    }
   },
   {
@@ -270,6 +990,29 @@
    "clue": {
     "text": "Do justice to the conservatives",
     "enumeration": "5"
+   },
+   "solution": "RIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Do justice to",
+      "at": 0,
+      "meaning": "as a verb: to set a wronged person or a wrong straight"
+     },
+     {
+      "text": "the conservatives",
+      "at": 14,
+      "meaning": "the side of politics that favours tradition, opposed to the left"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as an appeal to treat a political party fairly; split it after 'to' and each half stands alone.",
+     "definitionFit": "One is the verb for redressing a wrong, the other the political wing opposite the left."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "conservatives"
+    }
    }
   },
   {
@@ -283,6 +1026,40 @@
    "clue": {
     "text": "Justification for way dogs run?",
     "enumeration": "7"
+   },
+   "solution": "GROUNDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Justification",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "way",
+       "at": 18,
+       "note": "a way is a manner of doing something, so the letters are to be laid out in some other manner"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dogs run",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tries to explain why hounds race as they do.",
+     "walkthrough": "'Way' is a loose signal. 'Dogs run' suggests greyhounds and a track, but the phrase is there for its seven letters.",
+     "definitionFit": "A valid reason for a complaint, a divorce or an appeal is called this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
    }
   },
   {
@@ -296,6 +1073,61 @@
    "clue": {
     "text": "Dine out with great style though run down",
     "enumeration": "9"
+   },
+   "solution": "DENIGRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "run down",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 5,
+         "note": "out can mean dislocated or not in its proper place, so the letters are disarranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Dine",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "style",
+         "at": 20,
+         "note": "to style is to design or arrange, as with hair, so the letters are given a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "great",
+         "at": 14
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An exhausted person still enjoys a splendid restaurant meal.",
+     "walkthrough": "'Run down' suggests someone tired and unwell; read it as a verb, what an unkind critic does. Each of the two words is rearranged separately.",
+     "definitionFit": "To run someone down is to belittle or disparage them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "down"
+    }
    }
   },
   {
@@ -309,6 +1141,43 @@
    "clue": {
     "text": "Suffered to be audible it is said",
     "enumeration": "7"
+   },
+   "solution": "ALLOWED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suffered",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ALLOWED",
+     "indicators": [
+      {
+       "text": "it is said",
+       "at": 23,
+       "note": "it is said means the word is spoken, so go by its sound and not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to be audible",
+       "at": 9,
+       "gives": "ALOUD",
+       "note": "aloud means able to be heard"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it that somebody was in pain so that others could hear.",
+     "walkthrough": "'Suffered' has nothing to do with pain here: it is the old sense in 'suffer the little children to come unto me'.",
+     "definitionFit": "To suffer something once meant to permit or tolerate it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Suffered"
+    }
    }
   },
   {
@@ -322,6 +1191,63 @@
    "clue": {
     "text": "Hidden by boy on tiptoes",
     "enumeration": "8"
+   },
+   "solution": "ESOTERIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hidden",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 7,
+       "note": "by means next to, so one piece stands beside the other"
+      },
+      {
+       "text": "on",
+       "at": 14,
+       "note": "in an across clue, one thing on another is commonly written after it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "tip",
+         "at": 17,
+         "note": "to tip is to upset or overturn, so the letters are tumbled into another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "toes",
+         "at": 20
+        }
+       ]
+      },
+      {
+       "words": "boy",
+       "at": 10,
+       "gives": "ERIC",
+       "note": "Eric is a boy's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lad creeps silently about, having concealed something.",
+     "walkthrough": "'Tiptoes' has to be cut in two: its first part acts on its second.",
+     "definitionFit": "Knowledge of this kind is kept secret from all but a few initiates."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tiptoes"
+    }
    }
   },
   {
@@ -335,6 +1261,53 @@
    "clue": {
     "text": "Friend about to return to show appreciation",
     "enumeration": "4"
+   },
+   "solution": "CLAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to show appreciation",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "to return",
+       "at": 13,
+       "note": "to return is to go back, so everything before it is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Friend",
+         "at": 0,
+         "gives": "PAL",
+         "note": "a pal is a friend"
+        },
+        {
+         "words": "about",
+         "at": 7,
+         "gives": "C",
+         "note": "C is the abbreviation for circa, meaning about or approximately"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pal is on the way back to say thank you.",
+     "walkthrough": "'About to return' looks like one phrase, but 'about' is the Latin circa, used with dates.",
+     "definitionFit": "An audience does this with its hands when it has enjoyed a performance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -348,6 +1321,49 @@
    "clue": {
     "text": "Standard you formerly accepted from settler",
     "enumeration": "5"
+   },
+   "solution": "PAYER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "settler",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "accepted",
+       "at": 22,
+       "note": "accepted means taken in, so one piece is taken inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Standard",
+       "at": 0,
+       "gives": "PAR",
+       "note": "par is the standard or expected level, as in golf"
+      },
+      {
+       "words": "you formerly",
+       "at": 9,
+       "gives": "YE",
+       "note": "ye is an old form of 'you'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You once took on the values of a colonist.",
+     "walkthrough": "'Settler' suggests a pioneer in a new land; think of a bill.",
+     "definitionFit": "Someone who settles a bill hands over the money."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "settler"
+    }
    }
   },
   {
@@ -361,6 +1377,63 @@
    "clue": {
     "text": "Oriental chieftain escapes first over border",
     "enumeration": "4"
+   },
+   "solution": "EMIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Oriental chieftain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first",
+         "at": 27,
+         "note": "first points to the opening letter of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "escapes",
+         "at": 19
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "over",
+         "at": 33,
+         "note": "over means turned over, so the letters are read the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "border",
+         "at": 38,
+         "gives": "RIM",
+         "note": "a rim is an edge or border"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An eastern ruler is the earliest to flee the country.",
+     "walkthrough": "'Over border' suggests a flight abroad, but 'over' is an instruction and the border is just an edge.",
+     "definitionFit": "It is a title of Arab and other Muslim rulers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
    }
   },
   {
@@ -374,6 +1447,40 @@
    "clue": {
     "text": "Some giant enterprise at stake",
     "enumeration": "4"
+   },
+   "solution": "ANTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stake",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "some means only a part, so just a portion of the words that follow is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "giant enterprise at",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A huge corporation is in danger of collapse.",
+     "walkthrough": "'At stake' reads as 'at risk', but only 'stake' is the definition, as a noun from the poker table.",
+     "definitionFit": "In poker it is the money each player puts in the pot before the deal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stake"
+    }
    }
   },
   {
@@ -393,6 +1500,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ERNESTHEMINGWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Writer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 26,
+       "note": "over can mean overturned or done afresh, so the letters are set out anew"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Greens may win",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An author might be persuaded to support an environmental party.",
+     "walkthrough": "'Win over' belongs together on the surface, but 'win' is part of the letters and 'over' acts on them.",
+     "definitionFit": "He was the American novelist who wrote The Old Man and the Sea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
    }
   },
   {
@@ -406,6 +1547,40 @@
    "clue": {
     "text": "Relieved to secure a sedate part",
     "enumeration": "5"
+   },
+   "solution": "EASED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Relieved",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "part",
+       "at": 28,
+       "note": "part means only a portion of the words beside it is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "secure a sedate",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actor is thankful to land a calm and dignified role.",
+     "walkthrough": "'Part' looks like a role in a play.",
+     "definitionFit": "Pain that has been relieved has been made less severe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    }
    }
   },
   {
@@ -419,6 +1594,48 @@
    "clue": {
     "text": "Comparatively certain to accept split and resign",
     "enumeration": "9"
+   },
+   "solution": "SURRENDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "resign",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to accept",
+       "at": 22,
+       "note": "to accept is to take in, so one piece is taken inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Comparatively certain",
+       "at": 0,
+       "gives": "SURER",
+       "note": "the comparative of 'sure', meaning more certain"
+      },
+      {
+       "words": "split",
+       "at": 32,
+       "gives": "REND",
+       "note": "to rend is to tear or split apart"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is fairly sure to agree to a break-up and leave the job.",
+     "walkthrough": "'Comparatively' is a grammatical hint: it asks for the '-er' form of an adjective.",
+     "definitionFit": "To resign something is to yield it or give it up to another."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Comparatively"
+    }
    }
   }
  ]
