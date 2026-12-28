@@ -44,8 +44,23 @@
   "origin": "model",
   "model": "opus",
   "date": "2026-12-28",
-  "check": "38 entries, 88 crossings, 0 conflicts"
+  "check": "38 entries, 88 crossings, 0 conflicts",
+  "looked": {
+   "12-across": {
+    "answer": "NOBLE",
+    "sure": 98,
+    "flag": false
+   },
+   "31-down": {
+    "answer": "FAIR",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -59,7 +74,76 @@
     "text": "Disagreement, involving me, about inequality reflected in share-out",
     "enumeration": "12"
    },
-   "solution": "DISBURSEMENT"
+   "solution": "DISBURSEMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "share-out",
+      "at": 58
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 28,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "involving",
+         "at": 14,
+         "note": "involving means taking in, so one piece has another put within it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Disagreement",
+         "at": 0,
+         "gives": "DISSENT",
+         "note": "dissent is difference of opinion"
+        },
+        {
+         "words": "me",
+         "at": 24
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "reflected",
+         "at": 45,
+         "note": "a mirror turns things back to front, so a piece is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "inequality",
+         "at": 34,
+         "gives": "RUB",
+         "note": "a rub is an unevenness of the ground, as in 'rub of the green'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quarrel, with the speaker caught up in it, over an unfair division of the spoils.",
+     "walkthrough": "'Inequality' suggests unfairness, but it is a bump in the ground: bowls players call one a rub.",
+     "definitionFit": "A share-out is the paying of money to those entitled to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "inequality"
+    }
+   }
   },
   {
    "number": 10,
@@ -73,7 +157,50 @@
     "text": "Painful swelling resulting from having eaten nothing?",
     "enumeration": "4"
    },
-   "solution": "GOUT"
+   "solution": "GOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Painful swelling resulting from having eaten nothing?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "having eaten",
+       "at": 32,
+       "note": "what has been eaten is now inside the eater, so one piece holds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "swelling",
+       "at": 8,
+       "gives": "GUT",
+       "note": "a gut is a bulging belly"
+      },
+      {
+       "words": "nothing",
+       "at": 45,
+       "gives": "O",
+       "note": "O is the figure for nought"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone's stomach is sore and distended, supposedly from starving.",
+     "walkthrough": "The whole clue describes the ailment, with the question mark admitting the irony: tradition blames it on rich living, not on an empty stomach.",
+     "definitionFit": "The disease inflames the joints, often the big toe, and is proverbially put down to what one has consumed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "nothing"
+    }
+   }
   },
   {
    "number": 12,
@@ -87,7 +214,34 @@
     "text": "About 33p; generous count, perhaps",
     "enumeration": "5"
    },
-   "solution": "NOBLE"
+   "solution": "NOBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "About 33p",
+      "at": 0,
+      "meaning": "an old English gold coin worth six shillings and eightpence, a third of a pound"
+     },
+     {
+      "text": "generous",
+      "at": 11,
+      "meaning": "large-hearted and high-minded in giving"
+     },
+     {
+      "text": "count, perhaps",
+      "at": 20,
+      "meaning": "a count is an example of a titled person"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Three definitions run together. The old coin was worth 6s 8d, a third of a pound, so about 33p in decimal money.",
+     "definitionFit": "A gold coin worth a third of a pound, an adjective for magnanimous people, and a member of the aristocracy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "count"
+    }
+   }
   },
   {
    "number": 14,
@@ -101,7 +255,41 @@
     "text": "Provided satisfactory market",
     "enumeration": "4"
    },
-   "solution": "SOOK"
+   "solution": "SOOK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "market",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Provided",
+       "at": 0,
+       "gives": "SO",
+       "note": "'so' can mean 'provided that', as in 'so long as'"
+      },
+      {
+       "words": "satisfactory",
+       "at": 9,
+       "gives": "OK",
+       "note": "OK means acceptable"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has laid on a perfectly decent place to shop.",
+     "walkthrough": "'Provided' looks like a verb meaning supplied, but it is the conjunction meaning 'on condition that'.",
+     "definitionFit": "It is a variant spelling of souk, a bazaar in an Arab town."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Provided"
+    }
+   }
   },
   {
    "number": 15,
@@ -123,6 +311,65 @@
       "op": "replacement"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reckless fellow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "throwing",
+       "at": 16,
+       "note": "throwing something off leaves the rest behind, so the answer is one piece and then what remains"
+      },
+      {
+       "text": "to the winds",
+       "at": 36,
+       "note": "what goes to the winds is cast away, so the answer is one piece and then what remains"
+      }
+     ],
+     "parts": [
+      {
+       "words": "moderation",
+       "at": 25,
+       "gives": "HO",
+       "note": "'ho' is an obsolete noun for moderation or restraint, from the cry 'stop!'"
+      },
+      {
+       "op": "cycling",
+       "indicators": [
+        {
+         "text": "tail first",
+         "at": 69,
+         "note": "the tail is the end, and here the end moves to the front"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a quick dash",
+         "at": 55,
+         "gives": "SPURT",
+         "note": "a spurt is a short burst of speed"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A daredevil abandons all restraint and sprints off backwards.",
+     "walkthrough": "The clue works from the answer: cast off the old word for moderation, and what is left is the dash with its last letter moved to the front.",
+     "definitionFit": "The word means a rash, fiery person, after the nickname of the impetuous Sir Henry Percy in Shakespeare's Henry IV."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "moderation"
+    }
    }
   },
   {
@@ -137,7 +384,71 @@
     "text": "Make sharp left turn following sergeant's lead",
     "enumeration": "5"
    },
-   "solution": "STROP"
+   "solution": "STROP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make sharp",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 21,
+       "note": "following means coming after, so one piece is placed behind another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "lead",
+         "at": 42,
+         "note": "the lead is what comes at the front, so only the opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sergeant's",
+         "at": 31
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn",
+         "at": 16,
+         "note": "to turn something round is to make it face the other way, so a piece is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "left",
+         "at": 11,
+         "gives": "PORT",
+         "note": "port is the left side of a ship"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "On the parade ground, soldiers swing round smartly behind their sergeant.",
+     "walkthrough": "'Make sharp left turn' reads as a drill order; stop after 'sharp' and it is about a razor.",
+     "definitionFit": "To treat a razor on a leather strap is to give it a keen edge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sharp"
+    }
+   }
   },
   {
    "number": 17,
@@ -151,7 +462,55 @@
     "text": "Utterance following one note with an identical one",
     "enumeration": "7"
    },
-   "solution": "MIMICRY"
+   "solution": "MIMICRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Utterance following one note with an identical one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 10,
+       "note": "following means coming after, so one piece is placed behind the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one note",
+       "at": 20,
+       "gives": "MI",
+       "note": "mi is the third note of the sol-fa scale"
+      },
+      {
+       "words": "an identical one",
+       "at": 34,
+       "gives": "MI",
+       "note": "the same sol-fa note, mi, a second time"
+      },
+      {
+       "words": "Utterance",
+       "at": 0,
+       "gives": "CRY",
+       "note": "a cry is a sound uttered"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A voice sounds a note and then sounds exactly the same one again.",
+     "walkthrough": "The whole clue is the definition as well as the wordplay.",
+     "definitionFit": "Copying a sound one has just heard, with another exactly like it, is imitation."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "note"
+    }
+   }
   },
   {
    "number": 19,
@@ -165,7 +524,59 @@
     "text": "Insignificant used about a bit of noise",
     "enumeration": "5"
    },
-   "solution": "TINNY"
+   "solution": "TINNY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Insignificant used about a bit of noise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 19,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Insignificant",
+       "at": 0,
+       "gives": "TINY",
+       "note": "tiny means very small"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "a bit of",
+         "at": 25,
+         "note": "a bit of a word is a small part of it, here its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "noise",
+         "at": 34
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Somebody dismisses a slight sound as being of no importance.",
+     "walkthrough": "The whole clue is the definition as well as the wordplay: the word is an adjective people apply to a thin sound.",
+     "definitionFit": "It is an adjective applied to thin, metallic sound, such as that of a cheap radio."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 21,
@@ -179,7 +590,51 @@
     "text": "Clasps a large box back to front",
     "enumeration": "6"
    },
-   "solution": "TACHES"
+   "solution": "TACHES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clasps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cycling",
+     "indicators": [
+      {
+       "text": "back to front",
+       "at": 19,
+       "note": "the letter at the back is carried to the front, and the rest keep their order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 7
+        },
+        {
+         "words": "large box",
+         "at": 9,
+         "gives": "CHEST",
+         "note": "a chest is a big storage box"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hugs a bulky crate that is facing the wrong way.",
+     "walkthrough": "'Back to front' wants to be a full reversal; it is meant literally, as only the back letter travels to the front.",
+     "definitionFit": "The word is an old one for buckles, hooks or other fastenings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Clasps"
+    }
+   }
   },
   {
    "number": 22,
@@ -193,7 +648,54 @@
     "text": "Married name recalled — possibly with a little help from me?",
     "enumeration": "6"
    },
-   "solution": "MNEMON"
+   "solution": "MNEMON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Married name recalled — possibly with a little help from me?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Married",
+       "at": 0,
+       "gives": "M"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "recalled",
+         "at": 13,
+         "note": "recalled can mean called back, so a piece is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "name",
+         "at": 8,
+         "gives": "NOMEN",
+         "note": "nomen is the Latin for name, the second of a Roman's three"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone tries to remember what a friend became called after her wedding.",
+     "walkthrough": "The whole clue hints at the definition: 'me' is the answer speaking, a thing that helps one to remember.",
+     "definitionFit": "It is a theoretical unit of memory in the brain, so it would help in recalling a name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "recalled"
+    }
+   }
   },
   {
    "number": 24,
@@ -207,7 +709,48 @@
     "text": "Fall behind in training at St Tropez perhaps",
     "enumeration": "5"
    },
-   "solution": "PLAGE"
+   "solution": "PLAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "St Tropez perhaps",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "in means inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "training",
+       "at": 15,
+       "gives": "PE",
+       "note": "PE is physical education, exercise lessons at school"
+      },
+      {
+       "words": "Fall behind",
+       "at": 0,
+       "gives": "LAG",
+       "note": "to lag is to fail to keep up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An athlete can't keep up with the squad at a camp on the Riviera.",
+     "walkthrough": "St Tropez is a resort on the French Riviera, and the answer is the French word for what draws people there.",
+     "definitionFit": "It is a fashionable beach or seaside resort, of which the Riviera town is an example."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "training"
+    }
+   }
   },
   {
    "number": 27,
@@ -221,7 +764,69 @@
     "text": "Describing an unearthly place, a vicar gets confused about God's beginning",
     "enumeration": "7"
    },
-   "solution": "AGRAVIC"
+   "solution": "AGRAVIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Describing an unearthly place",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 53,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "gets confused",
+         "at": 39,
+         "note": "confused means muddled, so letters are put into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a vicar",
+         "at": 31
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "beginning",
+         "at": 65,
+         "note": "the beginning of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "God's",
+         "at": 59
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman describing heaven gets into a muddle over how God came to be.",
+     "walkthrough": "'Unearthly' suggests heaven or something ghostly; it is meant literally, as somewhere away from the Earth.",
+     "definitionFit": "The adjective refers to a condition or place of zero gravity, such as outer space."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "unearthly"
+    }
+   }
   },
   {
    "number": 28,
@@ -235,7 +840,47 @@
     "text": "See one clear, showing green light",
     "enumeration": "5"
    },
-   "solution": "VIRID"
+   "solution": "VIRID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "showing green light",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "See",
+       "at": 0,
+       "gives": "V",
+       "note": "v. is the abbreviation for the Latin 'vide', see"
+      },
+      {
+       "words": "one",
+       "at": 4,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "clear",
+       "at": 8,
+       "gives": "RID",
+       "note": "to rid is to clear or free of something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "At the crossing you spot a signal telling you the road is empty.",
+     "walkthrough": "'Green light' suggests a traffic signal or permission, but the colour is all that matters.",
+     "definitionFit": "The adjective, from Latin, describes a thing of verdant colour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "clear"
+    }
+   }
   },
   {
    "number": 29,
@@ -257,6 +902,75 @@
       "op": "replacement"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "midweek",
+      "at": 57
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "interrupting",
+       "at": 34,
+       "note": "to interrupt is to break into something, so one piece splits another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "course",
+       "at": 47,
+       "gives": "WAY",
+       "note": "a way is a course or route"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 19,
+         "note": "about can mean surrounding, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "in confusion",
+           "at": 6,
+           "note": "in confusion means disordered, so letters are put into a new order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Ended",
+           "at": 0,
+           "note": "the letters of this word are used as they stand"
+          }
+         ]
+        },
+        {
+         "words": "sabbath",
+         "at": 25,
+         "gives": "S"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A row about Sunday observance brought a series of lessons to a chaotic halt halfway through.",
+     "walkthrough": "'Course' sounds like a set of lessons, but it is a route.",
+     "definitionFit": "It is the day that falls at the centre of the working days."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "course"
+    }
    }
   },
   {
@@ -271,7 +985,42 @@
     "text": "Whiten using the edges of first piece of limestone",
     "enumeration": "4"
    },
-   "solution": "CAUM"
+   "solution": "CAUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whiten",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "outer",
+     "indicators": [
+      {
+       "text": "edges of",
+       "at": 17,
+       "note": "the edges are the outside parts, so the middle is dropped and two letters are kept at each side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "first piece of limestone",
+       "at": 26,
+       "gives": "CALCIUM",
+       "note": "limestone is calcium carbonate, so calcium is the first element in its name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone brightens a doorstep by rubbing it with the corners of a lump of stone.",
+     "walkthrough": "'First piece of limestone' looks like a call for the letter L; it is chemistry, the first element in calcium carbonate.",
+     "definitionFit": "It is a Scots verb for treating a hearth or doorstep with pipeclay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "piece"
+    }
+   }
   },
   {
    "number": 33,
@@ -293,6 +1042,50 @@
       "op": "replacement"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Italian castle",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bomb",
+       "at": 0,
+       "gives": "VI",
+       "note": "the V-1 was a German flying bomb of the Second World War, its figure one written as I"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "round",
+         "at": 9,
+         "note": "round can mean turned about, so a piece is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "all",
+         "at": 5
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shells rain down on every side of a fortress in Italy.",
+     "walkthrough": "'All round' reads as 'on every side', but the two words do separate jobs.",
+     "definitionFit": "In Italy the word can name a grand fortified country seat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -307,7 +1100,58 @@
     "text": "Rhodes lacks the inception of classical line",
     "enumeration": "4"
    },
-   "solution": "CEIL"
+   "solution": "CEIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "line",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "lacks",
+       "at": 7,
+       "note": "to lack something is to be without it, so a letter is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rhodes",
+       "at": 0,
+       "gives": "CECIL",
+       "note": "Cecil Rhodes was the British imperialist after whom Rhodesia was named"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "inception of",
+         "at": 17,
+         "note": "the inception of a word is its start, its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "classical",
+         "at": 30
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Greek island never saw the birth of an ancient style of design.",
+     "walkthrough": "\"Rhodes\" wants to be the Greek island; it is the man, and his first name is needed.",
+     "definitionFit": "It is a verb: to cover the inside top of a room with plaster or boards."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rhodes"
+    }
+   }
   },
   {
    "number": 35,
@@ -321,7 +1165,65 @@
     "text": "Loving music one novice's wrong in vocal",
     "enumeration": "12"
    },
-   "solution": "PHILHARMONIC"
+   "solution": "PHILHARMONIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Loving music",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 32,
+       "note": "in means inside, so the other pieces go within this one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "vocal",
+       "at": 35,
+       "gives": "PHONIC",
+       "note": "phonic means relating to the sounds of the voice"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one",
+         "at": 13,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "novice's",
+         "at": 17,
+         "gives": "L",
+         "note": "L is for learner, as on a British learner driver's plate"
+        },
+        {
+         "words": "wrong",
+         "at": 26,
+         "gives": "HARM",
+         "note": "to harm someone is to wrong them"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An enthusiastic beginner makes a mistake in a song.",
+     "walkthrough": "The apostrophe in 'novice's' suggests possession, but the S is only the link 'is'.",
+     "definitionFit": "The Greek roots mean fond of harmony, and many orchestras use the word in their names."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "vocal"
+    }
+   }
   },
   {
    "number": 1,
@@ -335,7 +1237,46 @@
     "text": "K, Q or any standard abbreviation amended",
     "enumeration": "6"
    },
-   "solution": "DYNAST"
+   "solution": "DYNAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "K, Q",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "amended",
+       "at": 34,
+       "note": "amended means altered, so letters are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "any",
+       "at": 8
+      },
+      {
+       "words": "standard abbreviation",
+       "at": 12,
+       "gives": "STD",
+       "note": "std is the abbreviation for standard"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An editor has corrected the usual short forms, whether K, Q or something else.",
+     "walkthrough": "K and Q are king and queen, as on playing cards or a chess score, not just letters.",
+     "definitionFit": "Kings and queens are rulers who belong to a hereditary line."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "standard"
+    }
+   }
   },
   {
    "number": 2,
@@ -349,7 +1290,60 @@
     "text": "One who concocts a plot hatched in petition to Queen",
     "enumeration": "8"
    },
-   "solution": "SUBORNER"
+   "solution": "SUBORNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who concocts a plot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 32,
+         "note": "in means inside, so one piece goes within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "petition",
+         "at": 35,
+         "gives": "SUE",
+         "note": "to sue is to petition or appeal"
+        },
+        {
+         "words": "hatched",
+         "at": 24,
+         "gives": "BORN",
+         "note": "a chick that has hatched has been born"
+        }
+       ]
+      },
+      {
+       "words": "Queen",
+       "at": 47,
+       "gives": "R",
+       "note": "R is for Regina, Latin for queen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A conspirator hides his scheme inside an appeal sent to the monarch.",
+     "walkthrough": "'Plot hatched' reads as one idea, a conspiracy; cut between the two words and 'hatched' is about chicks.",
+     "definitionFit": "Such a person bribes or induces others to commit perjury or another crime."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hatched"
+    }
+   }
   },
   {
    "number": 3,
@@ -371,6 +1365,45 @@
       "op": "replacement"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ramblers",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Rugged",
+       "at": 0,
+       "note": "rugged means rough and uneven, so letters are jumbled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "north-east",
+       "at": 7,
+       "gives": "NE",
+       "note": "NE is the compass abbreviation for north-east"
+      },
+      {
+       "words": "rewards",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The wild hills of Northumberland are well worth the trip for hikers.",
+     "walkthrough": "'Rewards' looks like a verb with 'ramblers' as its object, but it is there for its letters.",
+     "definitionFit": "Both words mean people who roam about on foot."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rewards"
+    }
    }
   },
   {
@@ -385,7 +1418,48 @@
     "text": "Word of honour loses past function",
     "enumeration": "4"
    },
-   "solution": "ROLE"
+   "solution": "ROLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "function",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "loses",
+       "at": 15,
+       "note": "to lose something is to be left without it, so letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Word of honour",
+       "at": 0,
+       "gives": "PAROLE",
+       "note": "a parole was originally a prisoner's word of honour"
+      },
+      {
+       "words": "past",
+       "at": 21,
+       "gives": "PA",
+       "note": "pa. is a dictionary abbreviation for past, as in 'pa. t.', past tense"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A solemn promise no longer serves the purpose it once did.",
+     "walkthrough": "'Past function' looks like one phrase, a former use; the two words do separate jobs.",
+     "definitionFit": "Both words mean the part a person or thing plays."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "past"
+    }
+   }
   },
   {
    "number": 5,
@@ -399,7 +1473,59 @@
     "text": "Family leaves kitchen in a mess — eat out",
     "enumeration": "4"
    },
-   "solution": "ETCH"
+   "solution": "ETCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "eat out",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in a mess",
+       "at": 22,
+       "note": "in a mess means untidy, so letters are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "leaves",
+         "at": 7,
+         "note": "to leave is to go away, so letters are taken out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "kitchen",
+         "at": 14
+        },
+        {
+         "words": "Family",
+         "at": 0,
+         "gives": "KIN",
+         "note": "kin are one's relatives"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody has washed up at home, so it is dinner at a restaurant.",
+     "walkthrough": "'Eat out' has nothing to do with restaurants: here acid does the eating.",
+     "definitionFit": "Acid does this to a metal plate, biting away the lines of a design."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "eat"
+    }
+   }
   },
   {
    "number": 6,
@@ -413,7 +1539,61 @@
     "text": "Small pieces of marble or similar articles in colour",
     "enumeration": "6"
    },
-   "solution": "MOSAIC"
+   "solution": "MOSAIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Small pieces of marble or similar articles in colour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "Small pieces of",
+       "at": 0,
+       "note": "a small piece of a word is a little bit of it, here each opening letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "marble",
+       "at": 16
+      },
+      {
+       "words": "or",
+       "at": 23
+      },
+      {
+       "words": "similar",
+       "at": 26
+      },
+      {
+       "words": "articles",
+       "at": 34
+      },
+      {
+       "words": "in",
+       "at": 43
+      },
+      {
+       "words": "colour",
+       "at": 46
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A craftsman gathers bright chips of stone.",
+     "walkthrough": "The whole clue is the definition as well as the wordplay.",
+     "definitionFit": "It is a picture or pattern made by setting little tiles of stone or glass together."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "articles"
+    }
+   }
   },
   {
    "number": 7,
@@ -427,7 +1607,42 @@
     "text": "An hairy man, the reverse of what's fashionable",
     "enumeration": "4"
    },
-   "solution": "EDOM"
+   "solution": "EDOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An hairy man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "the reverse of",
+       "at": 14,
+       "note": "the reverse of something is its opposite direction, so a piece is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "what's fashionable",
+       "at": 29,
+       "gives": "MODE",
+       "note": "the mode is the current fashion"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unshaven fellow is hopelessly out of style.",
+     "walkthrough": "The odd 'An hairy' is a quotation from the King James Bible: 'Esau my brother is a hairy man' (Genesis 27:11, 'an hairy' in older printings).",
+     "definitionFit": "It is another name for Esau, Jacob's twin, who was born covered in hair."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "reverse"
+    }
+   }
   },
   {
    "number": 8,
@@ -441,7 +1656,48 @@
     "text": "Wines to serve in trifles",
     "enumeration": "6"
    },
-   "solution": "TOKAYS"
+   "solution": "TOKAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wines",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in means inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "trifles",
+       "at": 18,
+       "gives": "TOYS",
+       "note": "toys can be things of little value"
+      },
+      {
+       "words": "serve",
+       "at": 9,
+       "gives": "KA",
+       "note": "'ka' is an old verb meaning to serve, as in 'ka me, ka thee'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cook wonders which bottles to pour into the sherry puddings.",
+     "walkthrough": "'Trifles' suggests the British pudding of sponge, custard and sherry; here they are things of no importance.",
+     "definitionFit": "They are sweet Hungarian products of the grape."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trifles"
+    }
+   }
   },
   {
    "number": 9,
@@ -463,6 +1719,48 @@
       "op": "replacement"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "game preserve",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "losing",
+       "at": 11,
+       "note": "to lose something is to be left without it, so letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Anticipate",
+       "at": 0,
+       "gives": "FORESTALL",
+       "note": "to forestall someone is to act before they do"
+      },
+      {
+       "words": "every",
+       "at": 18,
+       "gives": "ALL",
+       "note": "all means every one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pessimistic fan expects defeat in each match.",
+     "walkthrough": "'Every game' reads as one phrase about sport; cut it in two, and the game is deer.",
+     "definitionFit": "Historically it was land, not always wooded, kept for the king's hunting of deer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "game"
+    }
    }
   },
   {
@@ -477,7 +1775,48 @@
     "text": "I might be found in Madrid, for example, in place of power",
     "enumeration": "10"
    },
-   "solution": "CORREGIDOR"
+   "solution": "CORREGIDOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I might be found in Madrid",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 41,
+       "note": "in means inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "place of power",
+       "at": 44,
+       "gives": "CORRIDOR",
+       "note": "'corridors of power' are where government decisions are made"
+      },
+      {
+       "words": "for example",
+       "at": 28,
+       "gives": "EG",
+       "note": "e.g. is the abbreviation for the Latin 'exempli gratia', for example"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician says a capital city is the sort of spot where they hold office.",
+     "walkthrough": "'I' is the answer speaking, a Spanish official. The place of power comes from the phrase 'the corridors of power'.",
+     "definitionFit": "It is the title of a chief magistrate in a Spanish town."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "place"
+    }
+   }
   },
   {
    "number": 13,
@@ -491,7 +1830,42 @@
     "text": "Have a bad reputation over contracts",
     "enumeration": "5"
    },
-   "solution": "KNITS"
+   "solution": "KNITS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "contracts",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 22,
+       "note": "over can mean turned over, so a piece is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Have a bad reputation",
+       "at": 0,
+       "gives": "STINK",
+       "note": "to stink can mean to be in very bad repute"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A firm is notorious for the way it handles its business agreements.",
+     "walkthrough": "'Contracts' looks like a noun, legal agreements; it is a verb.",
+     "definitionFit": "One does this to one's brows, drawing them together in a frown."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "contracts"
+    }
+   }
   },
   {
    "number": 18,
@@ -513,6 +1887,39 @@
       "op": "replacement"
      }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lithe cat could be so described",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could be",
+       "at": 10,
+       "note": "could be means might become, so letters may be put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lithe cat",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A supple animal deserves a fitting adjective.",
+     "walkthrough": "The whole clue is the definition as well as the wordplay.",
+     "definitionFit": "The adjective suits any creature that is supple, agile and physically fit."
+    },
+    "features": {
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -527,7 +1934,56 @@
     "text": "Stokes with endless spruce to blow out steam",
     "enumeration": "5"
    },
-   "solution": "SNIFT"
+   "solution": "SNIFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to blow out steam",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Stokes",
+       "at": 0,
+       "gives": "S",
+       "note": "S has been used as an abbreviation for stokes, the unit of viscosity"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endless",
+         "at": 12,
+         "note": "endless means without an end, so the last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "spruce",
+         "at": 20,
+         "gives": "NIFTY",
+         "note": "nifty means smart or stylish"
+        },
+        {
+         "gives": "Y"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fireman feeds the boiler with an unlimited supply of timber until it vents.",
+     "walkthrough": "'Stokes' and 'spruce' suggest a furnace and its firewood; one is a scientific unit, the other an adjective.",
+     "definitionFit": "It is a dialect word for snort or sniffle, used of an engine's valve that lets out vapour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stokes"
+    }
+   }
   },
   {
    "number": 22,
@@ -541,7 +1997,49 @@
     "text": "Fool has bananas on head",
     "enumeration": "6"
    },
-   "solution": "MADCAP"
+   "solution": "MADCAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fool",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 17,
+       "note": "in a down answer, one piece on another stands above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bananas",
+       "at": 9,
+       "gives": "MAD",
+       "note": "bananas is slang for crazy"
+      },
+      {
+       "words": "head",
+       "at": 20,
+       "gives": "CAP",
+       "note": "to cap something is to head or top it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clown balances a bunch of fruit on his hair.",
+     "walkthrough": "'Bananas' is not fruit but slang for crazy.",
+     "definitionFit": "The word names a reckless, wild person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "bananas"
+    }
+   }
   },
   {
    "number": 23,
@@ -555,7 +2053,61 @@
     "text": "Strike on part of pig over empty litter",
     "enumeration": "6"
    },
-   "solution": "MAHMAL"
+   "solution": "MAHMAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "empty litter",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 22,
+       "note": "over can mean turned over, so the whole run is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "on",
+         "at": 7,
+         "note": "on here means next to, so one piece is joined to another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Strike",
+         "at": 0,
+         "gives": "LAM",
+         "note": "to lam is to beat or thrash"
+        },
+        {
+         "words": "part of pig",
+         "at": 10,
+         "gives": "HAM",
+         "note": "ham is meat from a pig's thigh"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some farm workers walk out in a dispute about a sty with no piglets.",
+     "walkthrough": "The litter is neither piglets nor rubbish but a curtained couch carried on an animal's back.",
+     "definitionFit": "It is the unoccupied camel-borne couch sent to Mecca as a symbol with the pilgrim caravan."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "litter"
+    }
+   }
   },
   {
    "number": 25,
@@ -568,7 +2120,40 @@
    "clue": {
     "text": "'ostile manoeuvring comes to stop when facing the wind (6, 2 words)"
    },
-   "solution": "LIESTO"
+   "solution": "LIESTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "comes to stop when facing the wind",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "manoeuvring",
+       "at": 8,
+       "note": "manoeuvring means moving about skilfully, so letters are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "'ostile",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Cockney describes an enemy ship's movements as it halts in a gale.",
+     "walkthrough": "The H is dropped from 'hostile', as in Cockney speech, because the wordplay has no use for it.",
+     "definitionFit": "It is a nautical phrase: a ship does this when it is almost stationary with its head to the weather."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "'ostile"
+    }
+   }
   },
   {
    "number": 26,
@@ -582,7 +2167,58 @@
     "text": "Heavenly retreat has broken ice outside",
     "enumeration": "6"
    },
-   "solution": "EDENIC"
+   "solution": "EDENIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heavenly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 32,
+       "note": "outside means surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 21,
+         "note": "broken means in pieces, so letters are put into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ice",
+         "at": 28
+        }
+       ]
+      },
+      {
+       "words": "retreat",
+       "at": 9,
+       "gives": "DEN",
+       "note": "a den is a private place to withdraw to"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A blissful winter hideaway has cracked ice at its door.",
+     "walkthrough": "'Heavenly retreat' reads as one idyllic place; cut it after the first word.",
+     "definitionFit": "The adjective refers to the garden of Adam and Eve, a paradise."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "retreat"
+    }
+   }
   },
   {
    "number": 29,
@@ -596,7 +2232,60 @@
     "text": "Mohammedan with mounting assumptions about what's universal",
     "enumeration": "4"
    },
-   "solution": "SUFI"
+   "solution": "SUFI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mohammedan",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 37,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "mounting",
+         "at": 16,
+         "note": "mounting means climbing, so in a down answer a piece is read upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "assumptions",
+         "at": 25,
+         "gives": "IFS",
+         "note": "ifs are conditions or suppositions"
+        }
+       ]
+      },
+      {
+       "words": "what's universal",
+       "at": 43,
+       "gives": "U",
+       "note": "U is an abbreviation for universal, as in the British film certificate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A believer has more and more theories about the truths that apply to everyone.",
+     "walkthrough": "'Mohammedan' is a dated word for a Muslim, and the answer is one particular kind.",
+     "definitionFit": "The word names a mystic within Islam."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mounting"
+    }
+   }
   },
   {
    "number": 30,
@@ -610,7 +2299,46 @@
     "text": "Every gorgeous girl is topless!",
     "enumeration": "4"
    },
-   "solution": "EACH"
+   "solution": "EACH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Every",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "topless",
+       "at": 23,
+       "note": "topless means without its top, so in a down answer the first letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gorgeous girl",
+       "at": 6,
+       "gives": "PEACH",
+       "note": "a peach is old slang for a very attractive young woman"
+      },
+      {
+       "gives": "P"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An excited holidaymaker reports what he has seen on the beach.",
+     "walkthrough": "'Topless' is about the word written downwards, not about clothing.",
+     "definitionFit": "Both words refer to all the members of a group, taken singly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "topless"
+    }
+   }
   },
   {
    "number": 31,
@@ -624,7 +2352,34 @@
     "text": "Suitably prosperous market",
     "enumeration": "4"
    },
-   "solution": "FAIR"
+   "solution": "FAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suitably",
+      "at": 0,
+      "meaning": "in a proper way, as in 'to play' this way"
+     },
+     {
+      "text": "prosperous",
+      "at": 9,
+      "meaning": "an old sense: favourable or promising, as of winds and weather"
+     },
+     {
+      "text": "market",
+      "at": 20,
+      "meaning": "a gathering for buying and selling, often with amusements"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Three definitions run together, though the first two read as one description of the third.",
+     "definitionFit": "An adverb for doing things properly, an adjective for favourable winds, and a periodic gathering of traders."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "prosperous"
+    }
+   }
   }
  ]
 }
