@@ -43,6 +43,7 @@ import sys
 import time
 from pathlib import Path
 import archive_coverage
+import dir_cache
 import downloads
 import file_archive_org_puzzles as fa
 import gale_docs
@@ -204,9 +205,12 @@ def ledger_summary(ledgers=None, path=None):
     """{edition: {"filesHash": ..., "inputs": True when its row has inputs}}
     of archive_coverage's ledgers, the last row of each standing: what a
     tick asks of them (whether an edition was read, and with which files),
-    without parsing their ~16 MB each minute. Each ledger is folded only
-    past where the last tick stopped (kept in LEDGER_CACHE), and whole again
-    when it was rewritten (another inode, shorter, or its tail moved)."""
+    without parsing their ~190 MB each time. Each ledger is folded only
+    past where the last tick stopped (kept in LEDGER_CACHE, after each ledger,
+    so a tick killed in the second keeps the first), and whole again when it
+    was rewritten (shorter, or its tail moved). Never by its inode: the share
+    numbers the same file afresh (dir_cache.mirrored), which had every tick
+    read and parse both ledgers whole. Read from the copy on this disk."""
     import pickle
     ledgers = archive_coverage.LEDGERS if ledgers is None else ledgers
     path = LEDGER_CACHE if path is None else path
@@ -217,18 +221,30 @@ def ledger_summary(ledgers=None, path=None):
             kept = {}
     except (OSError, EOFError, pickle.UnpicklingError, AttributeError, ValueError, TypeError):
         kept = {}
-    out, moved = {}, False
+
+    def keep():
+        try:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            tmp = path.with_name(f"{path.name}.{os.getpid()}.tmp")
+            with open(tmp, "wb") as f:
+                pickle.dump(kept, f, protocol=pickle.HIGHEST_PROTOCOL)
+            os.replace(tmp, path)
+        except OSError:
+            pass
+
+    out = {}
     for ledger in ledgers:
         k = os.fspath(ledger)
         try:
-            fh = open(ledger, "rb")
+            fh = open(dir_cache.local_copy(ledger), "rb")
         except FileNotFoundError:
-            moved |= kept.pop(k, None) is not None
+            if kept.pop(k, None) is not None:
+                keep()
             continue
         with fh:
             st = os.fstat(fh.fileno())
-            ino, done, tail, acc = kept.get(k, (None, 0, b"", None))
-            if (acc is None or ino != st.st_ino or st.st_size < done
+            _, done, tail, acc = kept.get(k, (None, 0, b"", None))
+            if (acc is None or st.st_size < done
                     or os.pread(fh.fileno(), len(tail), done - len(tail)) != tail):
                 done, tail, acc = 0, b"", {}
             fh.seek(done)
@@ -249,19 +265,11 @@ def ledger_summary(ledgers=None, path=None):
                 acc[row["edition"]] = {"filesHash": row.get("filesHash"), **({"inputs": True} if "inputs" in row else {})}
         if end:
             done += end
-            tail = (tail + data[:end])[-64:]
-            moved = True
+            tail = (tail + data[max(0, end - 64):end])[-64:]
         kept[k] = (st.st_ino, done, tail, acc)
+        if end:
+            keep()
         out.update(acc)
-    if moved:
-        try:
-            path.parent.mkdir(parents=True, exist_ok=True)
-            tmp = path.with_name(f"{path.name}.{os.getpid()}.tmp")
-            with open(tmp, "wb") as f:
-                pickle.dump(kept, f, protocol=pickle.HIGHEST_PROTOCOL)
-            os.replace(tmp, path)
-        except OSError:
-            pass
     return out
 
 

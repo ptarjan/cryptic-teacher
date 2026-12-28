@@ -67,12 +67,20 @@ fi
 rm -f "$_ct_lease.said"
 if [ "${CT_IN_WORKTREE:-0}" = 1 ]; then export -n CT_JOB CT_LEASE_BUSY_RC; fi
 
+# A tick (CT_TICK=1, unexported) with no share of the machine ends here, its work left for the next one, instead of
+# being killed at its limit halfway (tools/tick_turn.py, which also lets one through after a while). It asks once
+# and does not wait: waiting used up the tick's own limit.
+if [ "${CT_IN_WORKTREE:-0}" != 1 ] && [ "${CT_NO_WORKTREE:-0}" != 1 ] && [ "${CT_TICK:-0}" = 1 ]; then
+  python3 "$(dirname "${BASH_SOURCE[0]}")/tick_turn.py" "$HOME/.cache/cryptic-teacher/$_ct_job.put-off"
+  [ $? != 3 ] || exit "${CT_LEASE_BUSY_RC:-0}"
+fi
+
 # Memory pressure gate (as tools/prereset_backfill.sh pool_launch): while the
 # machine is refaulting file cache (PSI some avg10 above 1) a new tree reset and
 # its job only deepen it, so hold the start, bounded (CT_PSI_MAX_SECS, 120). Not
 # for the daily_update tick itself, which must return in seconds, and once only
 # (the re-exec into the worktree has CT_IN_WORKTREE=1 and skips it).
-if [ "${CT_IN_WORKTREE:-0}" != 1 ] && [ "$_ct_job" != daily_update ]; then
+if [ "${CT_IN_WORKTREE:-0}" != 1 ] && [ "$_ct_job" != daily_update ] && [ "${CT_TICK:-0}" != 1 ]; then
   _ct_psi_waited=0
   while [ "$_ct_psi_waited" -lt "${CT_PSI_MAX_SECS:-120}" ] &&
     awk -v max="${CT_PSI_HOLD:-1}" '/^some/ { split($2, a, "="); exit !(a[2] > max) }' /proc/pressure/memory 2>/dev/null; do

@@ -18,6 +18,9 @@ if [ "${CT_IN_WORKTREE:-0}" != 1 ] && [ "$*" = sync ]; then
   # job, nor short of memory. The next minute asks again.
   python3 "$(dirname "$0")/footprint.py" turn 0 $$ || exit 0
 fi
+# A tick: put off while the machine is starved, and the main checkout is followed by the jobs that take minutes.
+# shellcheck disable=SC2034  # both read by the sourced nightly_worktree.sh
+[ "$*" != sync ] || { CT_TICK=1; CT_NO_FOLLOW=1; }
 . "$(dirname "$0")/nightly_worktree.sh"
 cd "$(dirname "$0")/.." || exit 1
 # A Listener page's read runs on the desktop (tools/ocr_remote.py) while
@@ -32,6 +35,8 @@ tick_status() {  # tick_status <args> <status>
   [ "$1" = sync ] && [ "$2" -eq 75 ] && return 0
   return "$2"
 }
-tools/low_cpu.sh python3 tools/gale_inbox.py "$@"
+# At the scheduler's own priority: a sync is seconds of processor, and at the lowest one it got 6 s in 565 s
+# (2026-12-27) and was killed at its limit, tick after tick.
+python3 tools/gale_inbox.py "$@"
 tick_status "$*" $?
 exit $?
