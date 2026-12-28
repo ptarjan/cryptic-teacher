@@ -39,8 +39,8 @@ class TurnTest(unittest.TestCase):
 
     def test_starved_too_long_starts_all_the_same(self):
         self.turn("memory")
-        self.assertFalse(self.turn("memory", tick_turn.PUT_OFF_MAX - 1))
-        self.assertTrue(self.turn("memory", tick_turn.PUT_OFF_MAX))
+        self.assertFalse(self.turn("memory", tick_turn.PUT_OFF_MAX - tick_turn.EARLY - 1))
+        self.assertTrue(self.turn("memory", tick_turn.PUT_OFF_MAX - 20))  # the timer fired on time, asked sooner
         self.assertFalse(self.stamp.exists())  # the next one starved waits its own turn
 
     def test_share(self):

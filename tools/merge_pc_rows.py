@@ -5,8 +5,9 @@
 
 The PC drops <ARCHIVE_ORG>/_from_pc/filed.<time>.jsonl and filed-gale.<time>.jsonl, rows for filed.jsonl and
 filed-gale.jsonl, each with <name>.sha256 beside it (the file's sha256 in hex, alone or as sha256sum prints it),
-written after the data file. A file is merged once, whole or not at all: its sum must match and every line be a
-ledger row. The ledger is only appended to, under its writer lock (scan_queue.append_locked), with the file's own
+written after the data file. A file is merged once, and only when its sum matches and it ends whole. A line that
+is no ledger row never reaches a ledger: it is set aside in <name>.bad beside the file, reported once, and holds back
+none of the file's other rows. The ledger is only appended to, under its writer lock (scan_queue.append_locked), with the file's own
 bytes; a line the ledger already holds is left out. What is compared is the ledger's local copy
 (dir_cache.local_copy), never the share. The incoming files stay; STATE records which are merged.
 
@@ -85,27 +86,30 @@ def _shape_error(row):
 
 
 def rows_of(raw):
-    """[(line with its newline, row)] of an incoming file's bytes; Refused unless every line is a whole ledger row."""
+    """([(line with its newline, row)], [(line number, why, line)] of the lines that are no ledger row) of an incoming
+    file's bytes; Refused when the file itself is not whole."""
     if not raw:
-        return []
+        return [], []
     if not raw.endswith(b"\n"):
         raise Refused("the last line has no newline")
     if b"\r" in raw:
         raise Refused("it has carriage returns")
-    out = []
+    out, bad = [], []
     for n, line in enumerate(raw[:-1].split(b"\n"), 1):
         try:
             row = json.loads(line.decode("utf-8"))
         except ValueError:
-            raise Refused(f"line {n} does not parse") from None
+            bad.append((n, "does not parse", line + b"\n"))
+            continue
         why = _shape_error(row)
         if why:
-            raise Refused(f"line {n}: {why}")
+            bad.append((n, why, line + b"\n"))
+            continue
         # Only what ordering needs: a whole row is ~5 KB of objects, and a first drop has thousands.
         slim = {k: row[k] for k in ("edition", "readAt", "replaced") if k in row}
         slim["verdicts"] = [{"id": v["id"]} for v in row.get("verdicts") or () if v.get("id")]
         out.append((line + b"\n", slim))
-    return out
+    return out, bad
 
 
 def plan(local, size_before, incoming):
@@ -210,7 +214,7 @@ def _save(path, state):
 
 
 def _checked(path):
-    """(rows_of(path), its sha256): Refused when it differs from <name>.sha256, None when there is no .sha256 yet."""
+    """(*rows_of(path), its sha256): Refused when it differs from <name>.sha256, None when there is no .sha256 yet."""
     try:
         said = path.with_name(path.name + ".sha256").read_text().split()
     except FileNotFoundError:
@@ -219,11 +223,20 @@ def _checked(path):
     digest = hashlib.sha256(raw).hexdigest()
     if not said or said[0].lower() != digest:
         raise Refused(f"its sha256 is {digest}, the .sha256 beside it says {said[0] if said else 'nothing'}")
-    return rows_of(raw), digest
+    return *rows_of(raw), digest
 
 
-def merge(path, ledger, rows, digest, state, state_path):
-    """Append `path`'s `rows` to `ledger` and record it merged; returns the record."""
+def set_aside(path, bad):
+    """Keep `path`'s lines that are no ledger row, byte for byte, in <name>.bad beside it; returns that file."""
+    aside = path.with_name(path.name + ".bad")
+    tmp = path.with_name(f".{aside.name}.{os.getpid()}.tmp")
+    tmp.write_bytes(b"".join(line for _, _, line in bad))
+    os.replace(tmp, aside)
+    return aside
+
+
+def merge(path, ledger, rows, bad, digest, state, state_path):
+    """Append `path`'s `rows` to `ledger` and record it merged (with how many `bad` lines); returns the record."""
     counts = {}
 
     def make():
@@ -242,7 +255,7 @@ def merge(path, ledger, rows, digest, state, state_path):
         return data
 
     scan_queue.append_locked(ledger, make)
-    record = {**counts, "sha256": digest, "ledger": ledger.name, "at": scan_queue.now()}
+    record = {**counts, "bad": len(bad), "sha256": digest, "ledger": ledger.name, "at": scan_queue.now()}
     state["merged"][path.name] = record
     state["pending"].pop(path.name, None)
     state["failed"].pop(path.name, None)
@@ -300,7 +313,9 @@ def tick(drop=None, ledgers=None, state_path=None):
                         _say(f"waiting for {name}.sha256")
                     continue
                 ledger = ledgers[NAME.fullmatch(name)[1]]
-                record = merge(path, ledger, *got, state, state_path)
+                rows, bad, digest = got
+                aside = set_aside(path, bad) if bad else None  # before the record: a merged file is not read again
+                record = merge(path, ledger, rows, bad, digest, state, state_path)
             except Refused as e:
                 refuse(name, str(e))
                 continue
@@ -309,6 +324,11 @@ def tick(drop=None, ledgers=None, state_path=None):
                 break
             _say(f"merged {name} -> {record['ledger']}: {record['added']} rows added, {record['skipped']} skipped "
                  f"(already there), {record['again']} standing rows appended again after older ones")
+            if bad:
+                n, why, _ = bad[0]
+                said = f"{len(bad)} lines that are no ledger row (first: line {n}: {why}) are set aside in {aside}"
+                _say(f"{name}: {said}")
+                problems.append(f"PC rows set aside from {path}: {said}. Its other rows were merged.")
             merged += 1
     return problems
 

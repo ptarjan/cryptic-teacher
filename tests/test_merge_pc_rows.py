@@ -116,9 +116,6 @@ class MergeTest(unittest.TestCase):
         self.ledger.write_text(held)
         good = row("A/2", NEW, "times-2")
         for text, sum_of, why in ((good, good + "x", "sha256"),
-                                  (good + "{torn\n", None, "line 2 does not parse"),
-                                  (good + '{"edition": "A/3"}\n', None, "line 2: no scan"),
-                                  (good + row("A/3", "yesterday"), None, "line 2: readAt"),
                                   (good + row("A/3").rstrip("\n"), None, "no newline")):
             self.drop_file(text, sum_of=sum_of)
             problems, log = self.tick()
@@ -130,6 +127,18 @@ class MergeTest(unittest.TestCase):
         self.drop_file(good)
         self.tick()
         self.assertEqual(self.ledger.read_text(), held + good)
+
+    def test_a_line_that_is_no_row_is_set_aside_and_holds_back_no_other(self):
+        self.ledger.write_text("")
+        good, later = row("A/1", NEW, "times-1"), row("A/2", NEW, "times-2")
+        bad = ['{"date": "2008-10-07"}\n', "{torn\n", '{"edition": "A/3"}\n', row("A/4", "yesterday")]
+        self.drop_file(bad[0] + good + "".join(bad[1:]) + later)
+        problems, _ = self.tick()
+        self.assertEqual(self.ledger.read_text(), good + later)
+        self.assertEqual((self.drop / (FIRST + ".bad")).read_text(), "".join(bad))
+        self.assertEqual(len(problems), 1)
+        self.assertIn("4 lines that are no ledger row (first: line 1: no edition)", problems[0])
+        self.assertEqual(self.tick(), ([], ""))
 
     def test_a_file_waits_for_its_sum(self):
         self.ledger.write_text("")

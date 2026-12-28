@@ -12,7 +12,7 @@ over TRY_WALL seconds to get them, or a machine stalled on memory (mem_gate.calm
 before the tree's setup.
 
 Never for good: STAMP is made by the first tick put off and removed by one that starts, and once it is PUT_OFF_MAX old
-the tick starts whatever the load, so work that never gets its turn still ends in the runner's time limit and its alarm."""
+(less EARLY) the tick starts whatever the load, so work that never gets its turn still ends in the runner's time limit and its alarm."""
 import sys
 import time
 from pathlib import Path
@@ -23,6 +23,9 @@ import mem_gate
 TRY_CPU = 0.1
 TRY_WALL = 2.0
 PUT_OFF_MAX = 2 * 3600
+#: How early a tick may count as PUT_OFF_MAX old: a timer's ticks ask some seconds after it fires, never the same
+#: number, so an hourly job's second tick after the one put off could fall just short and wait a third hour.
+EARLY = 300
 PUT_OFF = 3
 
 
@@ -57,7 +60,7 @@ def turn(stamp, now=None, short=why_not, out=sys.stdout):
         print(f"{time.strftime('%F %H:%M')} the machine is short of {why}: this tick and the next leave their work until "
               f"it is not, {PUT_OFF_MAX // 3600} h at most", file=out)
         return False
-    if why and waited < PUT_OFF_MAX:
+    if why and waited < PUT_OFF_MAX - EARLY:
         return False
     if waited is not None:
         print(f"{time.strftime('%F %H:%M')} the tick starts, first put off {waited / 60:.0f} min ago"
