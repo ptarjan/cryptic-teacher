@@ -1542,7 +1542,8 @@ pool_replan() {
   : >"$f.new"
   t0=${EPOCHREALTIME/[.,]/}
   (
-    whole_set_turn "the burn's re-plan"
+    # Nothing stands still for it, so it does not start on a host short of memory either: it is put off (below).
+    CT_WHOLE_SET_MEMORY_S=$((queue_s * 2)) whole_set_turn "the burn's re-plan"
     t0=${EPOCHREALTIME/[.,]/}
     echo "$t0" >"$f.began.tmp" && mv "$f.began.tmp" "$f.began"
     # The planner's soft deadline (tools/budget.py), well inside the kill: a

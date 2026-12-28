@@ -40,7 +40,7 @@ import local_config
 KIND = "whole-set"
 POLL_S = 1.0
 #: The longest a pass that has the slot waits for memory: longer, and it would keep the others from theirs.
-MEMORY_S = 120
+MEMORY_S = int(os.environ.get("CT_WHOLE_SET_MEMORY_S") or 120)
 
 
 def tool():
