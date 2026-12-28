@@ -514,7 +514,7 @@ def typed_answers(puzzle, readings, day, replace=False, bars=None, altered=None)
 
 def alter(puzzle, was, altered):
     """Put `altered`'s alterations on the lights just filled, and take off any on a light that no longer holds the entry
-    (`was`, {entry id: entry}) it ended on; the refusal as a string, else None."""
+    (`was`, {entry id: entry}) it ended on. The hint of a light whose plain answer changes goes; the refusal as a string, else None."""
     ids = {entry_id(e) for e in puzzle["entries"]}
     if set(altered) - ids:
         return f"--altered names no light of the puzzle: {', '.join(sorted(set(altered) - ids))}"
@@ -523,6 +523,8 @@ def alter(puzzle, was, altered):
         if was.get(lid) != e["solution"]:
             e.pop("alteration", None)
         if lid in altered:
+            if (e.get("alteration") or {}).get("from") != altered[lid]["from"]:
+                e.pop("annotation", None)    # it explained another answer
             e["alteration"] = altered[lid]
     flags = []
     puzzle_integrity.check_alterations(puzzle, flags)
