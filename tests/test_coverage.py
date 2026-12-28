@@ -496,8 +496,8 @@ cov._gale_docs = _docs
 # The manifest and records are this test's own, so no machine's copies decide what is held.
 import gale_docs, gale_fetch, gale_inbox, media_manifest
 kept_ = gale_docs.load, gale_fetch.have_docs, media_manifest.DIR, gale_fetch.FETCHED
-with tempfile.TemporaryDirectory() as tmp:
-    media_manifest.DIR, gale_fetch.FETCHED = Path(tmp), Path(tmp) / "fetched.json"
+with tempfile.TemporaryDirectory() as own:
+    media_manifest.DIR, gale_fetch.FETCHED = Path(own), Path(own) / "fetched.json"
     media_manifest.path(gale_inbox.EDITIONS).write_text("")
     gale_docs.load, gale_fetch.have_docs = lambda: {"TTDA/1971-01-02": {"doc": "e5"}}, lambda: {"E5"}
     _docs.cache_clear()
