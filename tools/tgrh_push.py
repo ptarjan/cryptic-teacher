@@ -73,15 +73,24 @@ def deliver(folder, dest, run):
         return f"holds what its manifest does not name: {', '.join(other)}"
     final, part = f"{dest}/{item}/{name}", f"{dest}/{item}/.{name}.part"
     held = f"{dest.rsplit('/', 1)[0]}/{HELD}/{item}/{name}"
+    pdf = next((n for n in names if n.startswith("GALE_") and n.endswith(".pdf")), None)
     # dest first: the PC moving it meanwhile is then found in held.
     rc, out = bash(run, f's=absent\nfor d in {final} {held}; do [ -e $d ] || continue\n'
                         f'h=$(sha256sum $d/manifest.json | cut -d" " -f1)\n'
-                        f'if [ "$h" = {hashlib.sha256(body).hexdigest()} ]; then s=same; break; fi; s=different; done\n'
+                        f'if [ "$h" = {hashlib.sha256(body).hexdigest()} ]; then s=same; break; fi\n'
+                        f'if [ -e $d/{pdf} ]; then s=different; else s=another; fi; done\n'
                         f'if [ $s = absent ]; then rm -rf -- {part} || exit 1; fi; echo STATE=$s\n')
     if rc == 0 and "STATE=same" in out:
         return None
     if rc == 0 and "STATE=different" in out:
         return f"{item}/{name} is on the PC with another manifest"
+    if rc == 0 and "STATE=another" in out:
+        # The page got before had no grid, and this one was found for its date since: beside it, as an asked page goes.
+        beside = folder.with_name(f"{name}~{pdf[5:-4]}") if pdf and "~" not in name else None
+        if beside and not beside.exists():
+            folder.rename(beside)
+            return f"the PC holds another page of that date: goes as {beside.name}"
+        return f"{item}/{name} is on the PC with another page"
     if rc or "STATE=absent" not in out:
         return f"asking failed ({rc}): {out[-300:]}"
     missing = [n for n in names if not (folder / n).is_file()]
