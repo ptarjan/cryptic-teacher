@@ -213,7 +213,8 @@ def test_packs_are_indexed_together_past_the_limit():
     with tempfile.TemporaryDirectory() as name:
         repo = Path(name)
         objects = repo / ".git" / "objects"
-        me = ("-c", "user.name=x", "-c", "user.email=x@example.com", "-c", "commit.gpgsign=false")
+        me = ("-c", "user.name=x", "-c", "user.email=x@example.com", "-c", "commit.gpgsign=false",
+              "-c", "maintenance.auto=false")   # a commit's own upkeep merges packs in some git versions
 
         def packs(n):
             for _ in range(n):
@@ -226,7 +227,9 @@ def test_packs_are_indexed_together_past_the_limit():
         assert gitio.index_packs(repo, most=3) == "" and not (objects / "pack" / "multi-pack-index").exists()
         assert gitio.index_packs(repo, most=2) == "" and not gitio.loose_packs(objects)
         packs(1)
-        assert len(gitio.loose_packs(objects)) == 1 and len(list(objects.glob("pack/*.pack"))) == 4, "nothing is repacked"
+        held = sorted(p.name for p in objects.glob("pack/*"))
+        assert len(list(objects.glob("pack/*.pack"))) == 4, f"nothing is repacked: {held}"
+        assert len(gitio.loose_packs(objects)) == 1, f"the index covers the first three: {held}"
         (objects / "pack" / "multi-pack-index.lock").touch()
         assert "lock" in gitio.index_packs(repo, most=0), "a failure is said, not raised"
     assert gitio.index_packs(repo) == "", "no clone there"
