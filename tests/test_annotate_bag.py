@@ -101,6 +101,25 @@ with contextlib.redirect_stdout(io.StringIO()) as buf2:
 check("the second run re-checks only the failing puzzle", calls == ["a", "b", "b"])
 check("all clean ends the run", rc == 0 and "all 2 puzzles checked" in buf2.getvalue())
 
+# A command time limit the check cannot fit in: one puzzle a run, and it says so.
+annotate_bag.done_path("a").unlink()
+saved = os.environ.get("BASH_DEFAULT_TIMEOUT_MS")
+os.environ["BASH_DEFAULT_TIMEOUT_MS"] = "1000"
+margin, annotate_bag.CHECK_MARGIN_S = annotate_bag.CHECK_MARGIN_S, 1 - 1e-9  # leaves 1 ns
+with contextlib.redirect_stdout(io.StringIO()) as buf3:
+    annotate_bag.check(f)
+check("a check near the command limit stops between puzzles and asks to be run again",
+      "NOT FINISHED: 1 puzzles" in buf3.getvalue() and "puzzles checked." not in buf3.getvalue())
+annotate_bag.CHECK_MARGIN_S = margin
+os.environ["BASH_DEFAULT_TIMEOUT_MS"] = "900000"
+with contextlib.redirect_stdout(io.StringIO()) as buf4:
+    annotate_bag.check(f)
+check("the next run checks the rest", "all 2 puzzles checked" in buf4.getvalue())
+if saved is None:
+    del os.environ["BASH_DEFAULT_TIMEOUT_MS"]
+else:
+    os.environ["BASH_DEFAULT_TIMEOUT_MS"] = saved
+
 f.write_text('{"a": {"1-across": {"wp": "x", "notes": {"p": "q"}}}, "b": {"2-down": {"wp": "y"}}}')
 pf = annotate_bag.TOOLS / "fix.json"
 pf.write_text('{"a": {"1-across": {"wp": "z", "notes": {"r": "s"}}}}')

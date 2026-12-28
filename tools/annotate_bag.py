@@ -24,7 +24,9 @@ bag has ONE view and ONE annotations file:
          part is split to its own tools/_ann_<id>.json and annotate_check.main
          runs on it as it always did; a clean puzzle prints one line, a failing
          one its full report. A puzzle already reported clean is not run again.
-         Fix a failing puzzle by Editing its part of FILE.
+         Fix a failing puzzle by Editing its part of FILE. In a session whose
+         commands have a time limit (BASH_DEFAULT_TIMEOUT_MS), a check stops
+         between puzzles before reaching it and asks to be run again.
 """
 import check_slot  # first: waits for a slot before anything heavy loads
 import regex_cache  # before the heavy imports: their patterns come compiled
@@ -34,6 +36,7 @@ import json
 import os
 import re
 import sys
+import time
 from pathlib import Path
 
 import preamble_grants
@@ -41,6 +44,7 @@ import preamble_grants
 TOOLS = Path(__file__).resolve().parent
 DONE = "clean, index refreshed — done"
 ADVISORY = "advisory warn — done"
+CHECK_MARGIN_S = 300  # of the command limit, kept for the slot wait and the puzzle in hand
 
 
 def bag_path(first):
@@ -307,9 +311,15 @@ def check(path):
         return 2
     done = set(done_path(first).read_text().split()) if done_path(first).exists() else set()
     worst, failing = 0, []
-    for pid, part in data.items():
-        if pid in done:
-            continue
+    # A check killed at the limit loses its last report and sends the session looking for why.
+    budget = int(os.environ.get("BASH_DEFAULT_TIMEOUT_MS") or 0) / 1000 - CHECK_MARGIN_S
+    todo = [pid for pid in data if pid not in done]
+    left, started = 0, time.monotonic()
+    for n, pid in enumerate(todo):
+        if n and budget > 0 and time.monotonic() - started > budget:
+            left = len(todo) - n
+            break
+        part = data[pid]
         check_slot.leave_if_orphaned()  # between puzzles: no file is half written
         part, bad = annotate_rows.from_rows(part)
         if bad:
@@ -350,7 +360,11 @@ def check(path):
               f"A line you cannot act on: `python3 tools/validate_annotations.py --explain "
               f"<[check_name]>` (print it once, do not cat it to a file). The clean ones are "
               f"not re-run.")
-    else:
+    if left:
+        print(f"NOT FINISHED: {left} puzzles not checked yet. The check stopped to stay inside "
+              f"the command time limit, which is expected on a busy machine. Fix any report above, "
+              f"then run `python3 tools/annotate_bag.py check tools/{path.name}` again.")
+    elif not failing:
         import annotate_check
         print(f"all {len(done)} puzzles checked.")
         print(annotate_check.STOP_NOW)

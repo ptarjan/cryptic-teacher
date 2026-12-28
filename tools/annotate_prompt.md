@@ -404,6 +404,9 @@ Working here:
   one clue's fields, use a patch, not Edit.
 - Run the check as a single command: no `&&`, `;`, pipes or `rm`; a compound command
   needs an approval this run cannot give and runs nothing.
+- A check can take many minutes because the machine is shared, and nothing you do changes
+  that. So a reminder that a command was slow needs no action: run the same single command,
+  and do not time, profile, split or chain it or look at processes (`ps`, `uptime`).
 - **Your tools are Read, Write, Edit, `python3`, `node`, WebSearch and WebFetch, nothing else.** `grep`,
   `sed`, `cat`, `ls`, `awk`, `mkdir`, `rm`, `cd`, heredocs and any `>` redirect are
   refused and cost a turn. Never `python3 -c` a puzzle file: the view's `entries` are strings
