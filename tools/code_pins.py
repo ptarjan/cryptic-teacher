@@ -104,4 +104,8 @@ STANDS = {
     # before the figures were kept. No scanned page's reading or join changes.
     "e6566830b864df11": "00047c62e0f157c0",  # the readKey: laptop_ocr.read_key, warm_first
     "1d45d61c2e8ca41f": "5fe597a5bcefc7cc",  # file_gale_listener's join_key
+    # PUBLISHED_WRONG loses the rows of listener-1782, 2659 and 3060, whose findings are no longer made: lookups by
+    # the id of three filed puzzles, so no scanned page's reading or join changes.
+    "a9cb2927a31a10f9": "949af17f02649338",  # the readKey: laptop_ocr.read_key, warm_first
+    "164e524fc01b9cfb": "76bc62093820b87c",  # file_gale_listener's join_key
 }

@@ -277,15 +277,6 @@ PUBLISHED_WRONG = {
     ("ftcryptic-8738", "dated 1995-04-16, a Sunday: ftcryptic is never printed on one"):
         "archive.org's scan of the paper is dated Easter Sunday; No 8,737 is Saturday the 15th's and No 8,739 Wednesday "
         "the 19th's, and no other copy of the page says which day between it is",
-    ("listener-1782", "37-down: clue says (3) = 3, answer holds 5"):
-        "RUSTY fills the five cells the grid gives it, on both the puzzle's page and its printed solution, under a "
-        "count printed (3)",
-    ("listener-2659", "28-across: clue says (5) = 5, answer holds 6"):
-        "SCAMPI fills the six cells the grid gives it, on both the puzzle's page and its printed solution, under a "
-        "count printed (5)",
-    ("listener-3060", "3-down: clue says (3) = 3, answer holds 5"):
-        "OOAAS fills the five cells the grid gives it, on both the puzzle's page and its printed solution, under a "
-        "count printed (3)",
     ("everyman-3072", "14-across: clue says (4,2,6) = 12, answer holds 13"):
         "ROAD TO NOWHERE fills the thirteen cells the grid gives it, and the "
         "Guardian's own separator positions (4 and 6) spell 4,2,7 under a count "
