@@ -15,8 +15,91 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-28",
+  "check": "32 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "HUMBER",
+    "sure": 96,
+    "flag": false
+   },
+   "1-down": {
+    "answer": "HOLDUP",
+    "sure": 94,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "ROTATE",
+    "sure": 98,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "POSSET",
+    "sure": 98,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "HARRIS",
+    "sure": 92,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "DARN",
+    "sure": 98,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "SLUR",
+    "sure": 96,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "GOC",
+    "sure": 96,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "EULOGY",
+    "sure": 98,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "URN",
+    "sure": 97,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "PECK",
+    "sure": 97,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "KRIS",
+    "sure": 98,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "MULL",
+    "sure": 99,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "ERRONEOUS",
+    "sure": 99,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "GLOSSY",
+    "sure": 90,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +113,30 @@
     "text": "River one might see running along the road.",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "HUMBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "River",
+      "at": 0,
+      "meaning": "a large estuary on the east coast of England, reaching the sea near Hull"
+     },
+     {
+      "text": "one might see running along the road",
+      "at": 6,
+      "meaning": "a make of British car, common on the roads in the 1930s"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The sentence reads as a river beside a road; cut it after 'River' and the second half is a motor car, from a British maker long since gone.",
+     "definitionFit": "One sense is the estuary on England's east coast, the other a British make of motor car."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "running"
+    }
    }
   },
   {
@@ -44,6 +151,30 @@
     "text": "Drill sergeant's instruction to the recruit or the highwayman's work.",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "HOLDUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drill sergeant's instruction to the recruit",
+      "at": 0,
+      "meaning": "an order to keep the head high and stand straight"
+     },
+     {
+      "text": "the highwayman's work",
+      "at": 47,
+      "meaning": "an armed robbery of travellers on the road"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "One phrase serves two trades: the parade ground wants the recruit's head high, the robber wants the coach stopped.",
+     "definitionFit": "The sergeant tells a recruit to keep his head high; the highwayman carries out an armed robbery."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "work"
+    }
    }
   },
   {
@@ -58,6 +189,49 @@
     "text": "This dish is to wave about.",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "BRAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This dish is to wave about",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "This",
+       "at": 0,
+       "note": "this stands for the missing part that comes before the next word, so take that next word off the whole"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to wave about",
+       "at": 13,
+       "gives": "BRANDISH",
+       "note": "to brandish is to wave something about, as with a sword"
+      },
+      {
+       "words": "dish",
+       "at": 5,
+       "note": "the word itself, the closing part of the longer word"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A strange serving instruction says that a certain plate is meant to be flourished in the air.",
+     "walkthrough": "Read 'This' as a blank to fill: the blank followed by 'dish' makes one verb.",
+     "definitionFit": "The whole clue describes the missing opening: put it before 'dish' and the result means to flourish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "dish"
+    }
    }
   },
   {
@@ -72,6 +246,32 @@
     "text": "Spin.",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "ROTATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Spin",
+       "at": 0,
+       "note": "to turn round and round on an axis"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain definition with no wordplay, so the crossing letters do the work.",
+     "definitionFit": "Both mean to turn round and round about a centre."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -86,6 +286,34 @@
     "text": "Common chemical of which the name suggests its possible origin.",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "POTASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Common chemical",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "POT ASH",
+     "parts": [
+      {
+       "words": "of which the name suggests its possible origin",
+       "at": 16,
+       "note": "the name splits into a vessel and the residue of a fire, which is how it was first made"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chemistry lesson on how a familiar substance came by its name.",
+     "walkthrough": "The derivation is genuine: wood residue was leached and boiled down in iron vessels.",
+     "definitionFit": "This is a potassium compound long used in making soap, glass and fertiliser."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -100,6 +328,32 @@
     "text": "Beverage of former days.",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "POSSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beverage of former days",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Beverage of former days",
+       "at": 0,
+       "note": "hot milk curdled with ale or wine and spiced, once taken for colds"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain definition; the drink was a bedtime remedy, and Lady Macbeth drugs the grooms' cups of it.",
+     "definitionFit": "It was hot milk curdled with ale or wine, drunk in Shakespeare's time as a remedy for colds."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -114,6 +368,42 @@
     "text": "Phthisis never occurs without this.",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "THIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Phthisis never occurs without this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "never occurs without",
+       "at": 9,
+       "note": "if one thing never occurs without another, it always contains it, so look among its letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Phthisis",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A doctor names the one symptom that always accompanies tuberculosis.",
+     "walkthrough": "Phthisis is an old name for tuberculosis, but the claim is about spelling and not medicine. The clue's last word is to be taken literally.",
+     "definitionFit": "The whole clue is literally true of it: the disease's name cannot be spelt without these four letters."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "occurs"
+    }
    }
   },
   {
@@ -128,6 +418,33 @@
     "text": "Source of a sportsman's material.",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "HARRIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Source of a sportsman's material",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Source of a sportsman's material",
+       "at": 0,
+       "note": "the material is tweed cloth, worn for shooting and fishing, and the source is a place in the Outer Hebrides"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Material' suggests equipment or stories; it is cloth, the tweed worn on Scottish shooting and fishing trips.",
+     "definitionFit": "This part of the Outer Hebrides gives its name to the tweed worn by shooting and fishing parties."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "material"
+    }
    }
   },
   {
@@ -142,6 +459,12 @@
     "text": "I can't fast (anag.).",
     "enumeration": "9",
     "countFrom": "grid"
+   },
+   "solution": "FANTASTIC",
+   "annotationWithheld": {
+    "why": "\"I can't fast (anag.).\": the three words are all anagram fodder and no word defines the answer",
+    "clue": "I can't fast (anag.).",
+    "answer": "FANTASTIC"
    }
   },
   {
@@ -156,6 +479,48 @@
     "text": "This kind of writer shows a fish on the Continent.",
     "enumeration": "9",
     "countFrom": "grid"
+   },
+   "solution": "FREELANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This kind of writer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 33,
+       "note": "being on a landmass means being within its bounds, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Continent",
+       "at": 36,
+       "gives": "FRANCE",
+       "note": "France is a country on the Continent, as the British call mainland Europe"
+      },
+      {
+       "words": "a fish",
+       "at": 26,
+       "gives": "EEL",
+       "note": "an eel is a long, snake-like fish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An author on holiday abroad displays the catch of the day.",
+     "walkthrough": "'The Continent' is British for mainland Europe, and here one country stands for the whole of it.",
+     "definitionFit": "Such a writer sells work to various papers and is on the staff of none."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Continent"
+    }
    }
   },
   {
@@ -170,6 +535,12 @@
     "text": "Noisy, though mostly affectionate.",
     "enumeration": "9",
     "countFrom": "grid"
+   },
+   "solution": "CLAMOROUS",
+   "annotationWithheld": {
+    "why": "\"Noisy, though mostly affectionate.\": 'mostly affectionate' hints at AMOROUS as most of CLAMOROUS, but no clue word gives the opening CL",
+    "clue": "Noisy, though mostly affectionate.",
+    "answer": "CLAMOROUS"
    }
   },
   {
@@ -184,6 +555,34 @@
     "text": "Suitable exclamation from the seamstress.",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "DARN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suitable exclamation from the seamstress",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Suitable exclamation from the seamstress",
+       "at": 0,
+       "note": "a mild oath that is also a word for mending holes in socks"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Suitable' is the nudge: the cry of annoyance has to fit the speaker's trade of needle and thread.",
+     "definitionFit": "It is a mild curse, and also what someone does when mending a hole with thread."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Suitable"
+    }
    }
   },
   {
@@ -198,6 +597,32 @@
     "text": "Stigma.",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "SLUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stigma",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stigma",
+       "at": 0,
+       "note": "a mark of disgrace or a stain on someone's reputation"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain definition with no wordplay, so the crossing letters have to choose among the synonyms.",
+     "definitionFit": "Both are a blot on a person's good name."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -212,6 +637,48 @@
     "text": "Pass round this for some food.",
     "enumeration": "3",
     "countFrom": "grid"
+   },
+   "solution": "TIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pass round this for some food",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "round this",
+       "at": 5,
+       "note": "the clue's other word goes round the outside of what is wanted, so take that word away from the result"
+      }
+     ],
+     "parts": [
+      {
+       "words": "some food",
+       "at": 20,
+       "gives": "PASTIES",
+       "note": "pasties are small folded pies of meat and vegetables"
+      },
+      {
+       "words": "Pass",
+       "at": 0,
+       "note": "the word itself, whose letters are the ones wrapped round the outside"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "An instruction at the dinner table to hand something round in return for a meal.",
+     "walkthrough": "The clue tells you what the answer becomes when 'Pass' is written round it, so work backwards from the food.",
+     "definitionFit": "The whole clue describes the missing middle: with 'Pass' written round it, the result is a baked snack."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pass"
+    }
    }
   },
   {
@@ -226,6 +693,12 @@
     "text": "May be a promise, mostly outside.",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "PLEDGE",
+   "annotationWithheld": {
+    "why": "\"May be a promise, mostly outside.\": 'mostly outside' hints at LEDGE (or EDGE) as most of PLEDGE, but no clue word gives the opening P",
+    "clue": "May be a promise, mostly outside.",
+    "answer": "PLEDGE"
    }
   },
   {
@@ -240,6 +713,34 @@
     "text": "Stands for the big brass-hat.",
     "enumeration": "3",
     "countFrom": "grid"
+   },
+   "solution": "GOC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stands for the big brass-hat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stands for the big brass-hat",
+       "at": 0,
+       "note": "a brass-hat is slang for a senior army officer, and three initials stand for the one in charge"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Stands for' sounds like rising in respect; it means abbreviates. The initials are those of General Officer Commanding, a British army post.",
+     "definitionFit": "These are the initials of General Officer Commanding, and a brass-hat is slang for a senior officer."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Stands"
+    }
    }
   },
   {
@@ -254,6 +755,48 @@
     "text": "A gland hybridly suggestive of your mouse.",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "THYMUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A gland",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "hybridly suggestive of",
+       "at": 8,
+       "note": "a hybrid word joins parts from two different languages, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "your",
+       "at": 31,
+       "gives": "THY",
+       "note": "thy is the old word for your"
+      },
+      {
+       "words": "mouse",
+       "at": 36,
+       "gives": "MUS",
+       "note": "mus is the Latin for mouse"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strange crossbred gland that puts you in mind of a pet rodent.",
+     "walkthrough": "'Hybridly' is a scholar's word: a hybrid coinage mixes languages, here old-fashioned English and Latin.",
+     "definitionFit": "It is an organ in the upper chest that belongs to the immune system."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hybridly"
+    }
    }
   },
   {
@@ -268,6 +811,12 @@
     "text": "Biru.",
     "enumeration": "3",
     "countFrom": "grid"
+   },
+   "solution": "HEN",
+   "annotationWithheld": {
+    "why": "\"Biru.\" as held is no English word; it is probably a misread of \"Bird.\" (HEN), but the clue was typed off the page and no scan can be opened here to confirm it",
+    "clue": "Biru.",
+    "answer": "HEN"
    }
   },
   {
@@ -282,6 +831,12 @@
     "text": "A cold-tailed fish.",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "PLAICE",
+   "annotationWithheld": {
+    "why": "\"A cold-tailed fish.\": 'cold-tailed' gives ICE at the end of PLAICE, but no clue word gives the opening PLA",
+    "clue": "A cold-tailed fish.",
+    "answer": "PLAICE"
    }
   },
   {
@@ -296,6 +851,54 @@
     "text": "Is this music that of a pig with something painful inside it?",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "PIPING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is this music",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 28,
+       "pick": 1,
+       "note": "with says that the one thing has the other along with it, held in its middle"
+      },
+      {
+       "text": "inside it",
+       "at": 51,
+       "note": "inside it says that one piece is placed within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pig",
+       "at": 24,
+       "note": "the word itself, the animal"
+      },
+      {
+       "words": "something painful",
+       "at": 33,
+       "gives": "PIN",
+       "note": "a pin is painful when it pricks you"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A listener wonders if the awful noise is the squealing of an animal with a bellyache.",
+     "walkthrough": "The image of a squealing animal is a fair insult to the bagpipes, the likeliest source of this music.",
+     "definitionFit": "It is the music of a pipe or of the bagpipes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "painful"
+    }
    }
   },
   {
@@ -310,6 +913,32 @@
     "text": "Praise.",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "EULOGY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Praise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Praise",
+       "at": 0,
+       "note": "here a noun, high commendation in speech or writing"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain definition with no wordplay; take the word as a noun.",
+     "definitionFit": "Both are nouns for high commendation, as in a funeral tribute."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -324,6 +953,12 @@
     "text": "Wander (anag.).",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "ANDREW",
+   "annotationWithheld": {
+    "why": "\"Wander (anag.).\": the only word is anagram fodder and no word defines the answer",
+    "clue": "Wander (anag.).",
+    "answer": "ANDREW"
    }
   },
   {
@@ -338,6 +973,45 @@
     "text": "English ranges make a French town.",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "ANGERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a French town",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "English",
+       "at": 0,
+       "note": "English marks the word as only the English form of the letters, to be changed into something foreign"
+      },
+      {
+       "text": "make",
+       "at": 15,
+       "note": "to make something from materials is to build it anew, so the letters are put together in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ranges",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mountains or kitchen stoves from England are used to build a town across the Channel.",
+     "walkthrough": "The nationalities are a contrast: an ordinary English word is remade as a French name.",
+     "definitionFit": "It stands on the Maine in western France, the old capital of Anjou."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ranges"
+    }
    }
   },
   {
@@ -352,6 +1026,44 @@
     "text": "Tree that seems to be a bad payer.",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "WILLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tree",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "WILLOW",
+     "indicators": [
+      {
+       "text": "that seems to be",
+       "at": 5,
+       "note": "what something seems to be is only an impression, here one made on the ear"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a bad payer",
+       "at": 22,
+       "gives": "WILLOWE",
+       "note": "a person who does not settle debts will owe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tree has a reputation for never settling its debts.",
+     "walkthrough": "The bad payer is described by a two-word phrase, 'will owe', and not by a noun such as 'debtor'.",
+     "definitionFit": "It is a waterside species with long, drooping branches, whose wood makes cricket bats."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "payer"
+    }
    }
   },
   {
@@ -366,6 +1078,34 @@
     "text": "Often to be found in a barrow.",
     "enumeration": "3",
     "countFrom": "grid"
+   },
+   "solution": "URN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Often to be found in a barrow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Often to be found in a barrow",
+       "at": 0,
+       "note": "a barrow here is an ancient burial mound, not a gardener's cart"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The barrow wants to be a wheelbarrow or a street trader's cart; it is a prehistoric grave mound.",
+     "definitionFit": "Vessels holding cremated remains are regularly dug out of prehistoric burial mounds."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "barrow"
+    }
    }
   },
   {
@@ -380,6 +1120,34 @@
     "text": "Obviously the suitable quantity of bird seed to buy.",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "PECK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Obviously the suitable quantity of bird seed to buy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Obviously the suitable quantity of bird seed to buy",
+       "at": 0,
+       "note": "an old dry measure, a quarter of a bushel, whose name is also what a bird does with its beak"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Dry goods such as seed were once sold by the bushel and its fractions, and one of those measures suits a bird by name.",
+     "definitionFit": "It is an old measure for dry goods, two gallons, and also the way a bird eats."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "suitable"
+    }
    }
   },
   {
@@ -394,6 +1162,32 @@
     "text": "Malay dagger.",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "KRIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Malay dagger",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Malay dagger",
+       "at": 0,
+       "note": "a weapon of Malaysia and Indonesia with a wavy blade"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain definition with no wordplay; the weapon has several spellings, and the crossing letters settle this one.",
+     "definitionFit": "It is the wavy-bladed weapon of Malaysia and Indonesia, also spelt with a double E."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -408,6 +1202,32 @@
     "text": "Scottish island.",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "MULL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scottish island",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Scottish island",
+       "at": 0,
+       "note": "one of the larger islands of the Inner Hebrides, off the west coast near Oban"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain definition with no wordplay; the crossing letters pick out which of the many islands is meant.",
+     "definitionFit": "It lies in the Inner Hebrides, with Tobermory as its main town."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -422,6 +1242,48 @@
     "text": "Add two strokes to 23 across to make this beast.",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "MULE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this beast",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "Add two strokes to",
+       "at": 0,
+       "note": "strokes are the lines of a written capital, and two more short bars turn one capital into another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "23 across",
+       "at": 19,
+       "gives": "MULL",
+       "note": "the solution at 23 across, written in capitals"
+      },
+      {
+       "gives": "L"
+      },
+      {
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone finishes a drawing of an animal with two touches of the pen.",
+     "walkthrough": "Take 'strokes' as pen strokes and work in capitals: L with two extra bars is E.",
+     "definitionFit": "It is the offspring of a donkey and a horse, proverbially stubborn."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "strokes"
+    }
    }
   },
   {
@@ -436,6 +1298,32 @@
     "text": "Mistaken.",
     "enumeration": "9",
     "countFrom": "grid"
+   },
+   "solution": "ERRONEOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mistaken",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mistaken",
+       "at": 0,
+       "note": "wrong, or based on an error"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain definition with no wordplay, so the crossing letters do the work.",
+     "definitionFit": "Both describe a belief or statement that is wrong."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -450,6 +1338,32 @@
     "text": "Lustrous.",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "GLOSSY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lustrous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lustrous",
+       "at": 0,
+       "note": "having a smooth shine"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A plain definition with no wordplay, so the crossing letters do the work.",
+     "definitionFit": "Both describe a smooth, shining surface, such as well-groomed hair."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -464,6 +1378,44 @@
     "text": "Children's game that sounds like some nautical adage.",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "SEESAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Children's game",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SEESAW",
+     "indicators": [
+      {
+       "text": "that sounds like",
+       "at": 16,
+       "note": "to sound like something is to match it by ear and not by spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "some nautical adage",
+       "at": 33,
+       "gives": "SEASAW",
+       "note": "a saw is an old saying, so a sailor's one could be a sea saw"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A playground pastime puts someone in mind of an old sailors' proverb.",
+     "walkthrough": "'Adage' is the key: a saw is a proverb as well as a tool.",
+     "definitionFit": "It is the playground plank on which two riders go up and down in turn."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "adage"
+    }
    }
   }
  ]

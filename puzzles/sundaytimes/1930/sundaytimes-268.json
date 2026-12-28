@@ -15,8 +15,111 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-28",
+  "check": "42 entries, 73 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "BUSTLE",
+    "sure": 97,
+    "flag": false
+   },
+   "4-across": {
+    "answer": "ADRIFT",
+    "sure": 97,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "DEEM",
+    "sure": 98,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "ISLAND",
+    "sure": 97,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "TOWELS",
+    "sure": 97,
+    "flag": false
+   },
+   "10-down": {
+    "answer": "MAT",
+    "sure": 97,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "FARCE",
+    "sure": 92,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "DOT",
+    "sure": 94,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "ADDER",
+    "sure": 88,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "SAP",
+    "sure": 96,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "PET",
+    "sure": 97,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "ODD",
+    "sure": 96,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "REBOUND",
+    "sure": 95,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "ACT",
+    "sure": 95,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "ANNE",
+    "sure": 92,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "TEE",
+    "sure": 97,
+    "flag": false
+   },
+   "27-down": {
+    "answer": "TUT",
+    "sure": 96,
+    "flag": false
+   },
+   "28-down": {
+    "answer": "EBB",
+    "sure": 98,
+    "flag": false
+   },
+   "33-across": {
+    "answer": "BARBER",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +133,48 @@
     "text": "Piece of verse not at all good about everything.",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "BALLAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Piece of verse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 31,
+       "note": "about can mean surrounding, so one part is wrapped round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "not at all good",
+       "at": 15,
+       "gives": "BAD",
+       "note": "something not at all good is bad"
+      },
+      {
+       "words": "everything",
+       "at": 37,
+       "gives": "ALL",
+       "note": "everything is all there is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poem takes a gloomy view of the whole world.",
+     "walkthrough": "'About' reads as 'concerning', giving the poem a subject; here it says where the pieces stand.",
+     "definitionFit": "It is a poem, usually telling a story in short stanzas and often sung."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -44,6 +189,30 @@
     "text": "Excitement our grandmothers found wearing.",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "BUSTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Excitement",
+      "at": 0,
+      "meaning": "a state of busy, noisy activity"
+     },
+     {
+      "text": "our grandmothers found wearing",
+      "at": 11,
+      "meaning": "a padded frame Victorian women wore under the back of a skirt"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Found wearing' looks like 'found tiring'; it is meant literally, of clothes. The grandmothers are those of a reader in about 1930.",
+     "definitionFit": "It is both busy commotion and the frame that puffed out the back of a Victorian skirt."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wearing"
+    }
    }
   },
   {
@@ -58,6 +227,42 @@
     "text": "More than fifty falsehoods in a blooming bunch!",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "LILIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a blooming bunch!",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "More than fifty",
+       "at": 0,
+       "gives": "LI",
+       "note": "fifty-one is more than fifty, and is LI in Roman numerals"
+      },
+      {
+       "words": "falsehoods",
+       "at": 16,
+       "gives": "LIES",
+       "note": "falsehoods are lies"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An exasperated person has counted dozens of untruths from one wretched crowd.",
+     "walkthrough": "'Blooming' sounds like a mild British swear word, but it is meant literally. 'More than fifty' is just one more, in Roman numerals.",
+     "definitionFit": "They are flowers, so a bunch of them is in bloom."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "blooming"
+    }
    }
   },
   {
@@ -72,6 +277,52 @@
     "text": "A little thing for you to see to in the morning.",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "ATOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A little thing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "for you to see",
+       "at": 15,
+       "note": "this invites you to look for something placed within something else"
+      },
+      {
+       "text": "in",
+       "at": 33,
+       "note": "in says that a part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the morning",
+       "at": 36,
+       "gives": "AM",
+       "note": "a.m. is the abbreviation for the morning hours"
+      },
+      {
+       "words": "to",
+       "at": 30,
+       "gives": "TO"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small job is waiting for your attention after breakfast.",
+     "walkthrough": "'See to' reads as 'deal with', but the second 'to' stands on its own as letters.",
+     "definitionFit": "It is the tiny particle of which matter is made."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "thing"
+    }
    }
   },
   {
@@ -86,6 +337,34 @@
     "text": "At the mercy of current tendencies.",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "ADRIFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "At the mercy of current tendencies",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "At the mercy of current tendencies",
+       "at": 0,
+       "note": "current looks like 'present-day', but think of moving water and a boat with nobody steering"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue sounds like a remark on following fashion; 'current' is a flow of the sea.",
+     "definitionFit": "A boat without mooring or power floats wherever the tide takes it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "current"
+    }
    }
   },
   {
@@ -100,6 +379,32 @@
     "text": "Consider.",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "DEEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Consider",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Consider",
+       "at": 0,
+       "note": "a plain description: to judge or hold an opinion, as in 'I consider it an honour'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A bare synonym with no wordplay; the crossing letters settle which one.",
+     "definitionFit": "To judge or regard something in a certain way, as in thinking it wise."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -114,6 +419,33 @@
     "text": "The aeroplane has lessened its isolation.",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "ISLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The aeroplane has lessened its isolation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The aeroplane has lessened its isolation",
+       "at": 0,
+       "note": "'its' refers to a place cut off by the sea, which flight has made easier to reach"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Its' seems to refer to the aeroplane itself, but it points to the place being sought.",
+     "definitionFit": "Land surrounded by water was reached only by boat until people could fly there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "its"
+    }
    }
   },
   {
@@ -128,6 +460,34 @@
     "text": "Play a great part in converting \"wets\" to \"drys.\"",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "TOWELS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Play a great part in converting \"wets\" to \"drys.\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Play a great part in converting \"wets\" to \"drys.\"",
+       "at": 0,
+       "note": "in Prohibition America wets and drys were for and against alcohol; here take both words literally, as after a bath"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Wets' and 'drys' were the opponents and supporters of Prohibition in the United States; the conversion here happens in the bathroom.",
+     "definitionFit": "They are the cloths that turn wet bathers into dry ones."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "converting"
+    }
    }
   },
   {
@@ -142,6 +502,41 @@
     "text": "Sarah is depressed, as her appearance indicates.",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "SALLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "as her appearance indicates",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Sarah",
+       "at": 0,
+       "gives": "SAL",
+       "note": "Sal is a pet form of the name Sarah"
+      },
+      {
+       "words": "is depressed",
+       "at": 6,
+       "gives": "LOW",
+       "note": "someone who is depressed is low in spirits"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman's face shows how unhappy she is.",
+     "walkthrough": "The definition leans on the rest of the clue: the look in question is an unhealthy complexion.",
+     "definitionFit": "It describes a yellowish, unhealthy complexion, the look of someone unwell or miserable."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "appearance"
+    }
    }
   },
   {
@@ -156,6 +551,12 @@
     "text": "An acrobatic bird.",
     "enumeration": "3",
     "countFrom": "grid"
+   },
+   "solution": "WAD",
+   "annotationWithheld": {
+    "why": "An acrobatic bird: DAW (a bird) turned over gives WAD, but no word of the clue defines it",
+    "clue": "An acrobatic bird.",
+    "answer": "WAD"
    }
   },
   {
@@ -170,6 +571,48 @@
     "text": "If you want it ripe cut down about a measure.",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "MELLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If you want it ripe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 29,
+       "note": "about can mean on both sides of, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cut down",
+       "at": 20,
+       "gives": "MOW",
+       "note": "to cut down grass or corn is to mow it"
+      },
+      {
+       "words": "a measure",
+       "at": 35,
+       "gives": "ELL",
+       "note": "an ell is an old measure of length, used for cloth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice on harvesting a crop: take off roughly a certain quantity.",
+     "walkthrough": "'About a measure' suggests a rough amount. An ell was an old English cloth measure of 45 inches.",
+     "definitionFit": "Fruit that has reached this state is soft, sweet and fully matured."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -184,6 +627,34 @@
     "text": "For sole use of visitors.",
     "enumeration": "3",
     "countFrom": "grid"
+   },
+   "solution": "MAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For sole use of visitors",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "For sole use of visitors",
+       "at": 0,
+       "note": "sole looks like 'exclusive', but think of the underside of a shoe at the front door"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It reads like a notice reserving something for guests; the sole is on the caller's shoe.",
+     "definitionFit": "Callers wipe the soles of their shoes on it at the door."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sole"
+    }
    }
   },
   {
@@ -198,6 +669,12 @@
     "text": "This woman is girlish at heart.",
     "enumeration": "5",
     "countFrom": "grid"
+   },
+   "solution": "MADAM",
+   "annotationWithheld": {
+    "why": "This woman is girlish at heart: only the middle letters ADA (a girl's name) are clued; no clue word gives the outer letters M and M",
+    "clue": "This woman is girlish at heart.",
+    "answer": "MADAM"
    }
   },
   {
@@ -212,6 +689,12 @@
     "text": "Lady who is not without learning.",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "DOLORES",
+   "annotationWithheld": {
+    "why": "Lady who is not without learning: only the middle letters LORE (learning) are clued; no clue word gives the outer letters DO and S",
+    "clue": "Lady who is not without learning.",
+    "answer": "DOLORES"
    }
   },
   {
@@ -226,6 +709,12 @@
     "text": "Life is very mixed here.",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "LIEF",
+   "annotationWithheld": {
+    "why": "Life is very mixed here: an anagram of 'Life' gives LIEF, but no word of the clue defines it",
+    "clue": "Life is very mixed here.",
+    "answer": "LIEF"
    }
   },
   {
@@ -240,6 +729,33 @@
     "text": "Not a serious subject, however the heart may be inclined.",
     "enumeration": "5",
     "countFrom": "grid"
+   },
+   "solution": "FARCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a serious subject, however the heart may be inclined",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a serious subject, however the heart may be inclined",
+       "at": 0,
+       "note": "think of the theatre: a kind of play that stays light whatever mood its audience brings"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue seems to be about love; it describes a stage entertainment that nobody takes seriously.",
+     "definitionFit": "A comic play full of ridiculous situations is the opposite of serious drama."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "subject"
+    }
    }
   },
   {
@@ -254,6 +770,34 @@
     "text": "See the point?",
     "enumeration": "3",
     "countFrom": "grid"
+   },
+   "solution": "DOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "See the point",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "See the point",
+       "at": 0,
+       "note": "seeing the point usually means grasping an argument; here it is a small mark you can look at"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "To 'see the point' is normally to understand; here the point is a mark made by a pen.",
+     "definitionFit": "A point is a tiny round mark, such as a full stop."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "point"
+    }
    }
   },
   {
@@ -268,6 +812,40 @@
     "text": "Plant found in Manilla.",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "ANIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 6,
+       "note": "found in says the word can be picked out, letters in order, from inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Manilla",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has come across a botanical specimen in the Philippines.",
+     "walkthrough": "The word is rare outside crosswords: it is a West Indian shrub.",
+     "definitionFit": "It is the indigo shrub, grown for its blue dye."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Manilla"
+    }
    }
   },
   {
@@ -282,6 +860,33 @@
     "text": "A dry brother of 23 ac, at least to the eye.",
     "enumeration": "5",
     "countFrom": "grid"
+   },
+   "solution": "ADDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A dry brother of 23 ac, at least to the eye",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A dry brother of 23 ac, at least to the eye",
+       "at": 0,
+       "note": "the light at 23 across is a long, thin swimmer; this creature has a similar shape but lives on land"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The 'brother' is no relation: it only looks alike. 'Dry' means living on land rather than in water.",
+     "definitionFit": "This snake has the same long, slithering shape as the fish, but lives on land."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "brother"
+    }
    }
   },
   {
@@ -296,6 +901,34 @@
     "text": "Spring shoots it up.",
     "enumeration": "3",
     "countFrom": "grid"
+   },
+   "solution": "SAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spring shoots it up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Spring shoots it up",
+       "at": 0,
+       "note": "spring is the season, when liquid rises through the stems of growing things"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Spring' and 'shoots' suggest a coil or a gun; both belong to the garden.",
+     "definitionFit": "It is the juice of a plant, which rises when the new season's growth begins."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Spring"
+    }
    }
   },
   {
@@ -310,6 +943,32 @@
     "text": "Caress.",
     "enumeration": "3",
     "countFrom": "grid"
+   },
+   "solution": "PET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Caress",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Caress",
+       "at": 0,
+       "note": "a plain description: to stroke fondly, as you might a cat"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A bare synonym with no wordplay; the crossing letters settle which one.",
+     "definitionFit": "To stroke or fondle affectionately, as with a dog or cat."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -324,6 +983,33 @@
     "text": "Not a match, certainly.",
     "enumeration": "3",
     "countFrom": "grid"
+   },
+   "solution": "ODD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a match, certainly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a match, certainly",
+       "at": 0,
+       "note": "think of a pair, such as gloves or socks, where the two do not go together"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The match is neither a game nor something to strike: it is a thing that pairs with another.",
+     "definitionFit": "A sock or glove without its proper partner is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "match"
+    }
    }
   },
   {
@@ -338,6 +1024,41 @@
     "text": "It is singular that money, while it can do most things, cannot hide this.",
     "enumeration": "3",
     "countFrom": "grid"
+   },
+   "solution": "ONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is singular",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "while it can do most things, cannot hide this",
+       "at": 27,
+       "note": "this says that something fails to stay concealed: look inside the neighbouring words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "that money",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A philosopher finds it odd that wealth, for all its power, cannot conceal something.",
+     "walkthrough": "'Singular' reads as 'strange', but it is meant as the opposite of plural.",
+     "definitionFit": "It is the number that is not plural."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "singular"
+    }
    }
   },
   {
@@ -352,6 +1073,33 @@
     "text": "A come-back, after arrested progress.",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "REBOUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A come-back, after arrested progress",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A come-back, after arrested progress",
+       "at": 0,
+       "note": "picture a ball whose flight is stopped by a wall and what it does next"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue suggests a stalled career revived, but the return is that of a moving object.",
+     "definitionFit": "A ball stopped by a wall springs back the way it came."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "come-back"
+    }
    }
   },
   {
@@ -366,6 +1114,47 @@
     "text": "This performance is all in the wager.",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "BALLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This performance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 24,
+       "note": "in says that a part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the wager",
+       "at": 27,
+       "gives": "BET",
+       "note": "a wager is a bet"
+      },
+      {
+       "words": "all",
+       "at": 20,
+       "gives": "ALL"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A show has been staged purely to settle a gamble.",
+     "walkthrough": "'All in the wager' sounds like 'entirely a matter of betting'; take 'in' literally.",
+     "definitionFit": "It is a stage show told through dance and music."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -380,6 +1169,34 @@
     "text": "One must not this in a manner contrary to it.",
     "enumeration": "3",
     "countFrom": "grid"
+   },
+   "solution": "ACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One must not this in a manner contrary to it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One must not this in a manner contrary to it",
+       "at": 0,
+       "note": "'this' stands for a verb meaning behave and 'it' for the same word as a noun, a law passed by Parliament"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The same word fills both places: first as a verb for behaving, then as a noun for a statute.",
+     "definitionFit": "As a verb it means behave; as a noun it is a law passed by Parliament, which nobody may break."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "contrary"
+    }
    }
   },
   {
@@ -394,6 +1211,48 @@
     "text": "This creature shows mother in 16 ac.",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "ANIMAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This creature",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 27,
+       "note": "in says that a part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "16 ac",
+       "at": 30,
+       "gives": "ANIL",
+       "note": "this stands for the plant that is the answer at 16 across"
+      },
+      {
+       "words": "mother",
+       "at": 20,
+       "gives": "MA",
+       "note": "ma is an informal word for mother"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A beast displays its parent inside another entry of the puzzle.",
+     "walkthrough": "Solve 16 across first: its answer supplies the outer letters.",
+     "definitionFit": "Any living beast can be called this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shows"
+    }
    }
   },
   {
@@ -408,6 +1267,12 @@
     "text": "Quite the opposite of a sheltered position.",
     "enumeration": "3",
     "countFrom": "grid"
+   },
+   "solution": "EEL",
+   "annotationWithheld": {
+    "why": "Quite the opposite of a sheltered position: reversing LEE (a sheltered position) gives EEL, but no word of the clue defines it",
+    "clue": "Quite the opposite of a sheltered position.",
+    "answer": "EEL"
    }
   },
   {
@@ -422,6 +1287,12 @@
     "text": "Rubbish mostly colourful.",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "LUMBER",
+   "annotationWithheld": {
+    "why": "Rubbish mostly colourful: only UMBER (a colour), most of the answer, is clued; no clue word gives the first letter L",
+    "clue": "Rubbish mostly colourful.",
+    "answer": "LUMBER"
    }
   },
   {
@@ -436,6 +1307,46 @@
     "text": "It's quite fair to spy about a little bit (slang).",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "SPORTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "quite fair",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 23,
+       "note": "about can mean surrounding, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "spy",
+       "at": 19
+      },
+      {
+       "words": "a little bit (slang)",
+       "at": 29,
+       "gives": "ORT",
+       "note": "an ort is a scrap or leftover morsel, an old dialect word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Snooping a little on somebody is perfectly acceptable.",
+     "walkthrough": "'Spy about' reads as 'snoop around', but the two words do separate jobs. 'Ort' is an old word for a scrap of food.",
+     "definitionFit": "It means generous and fair-minded, as a good loser is in a game."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -450,6 +1361,32 @@
     "text": "Girl's name.",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "ANNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girl's name",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Girl's name",
+       "at": 0,
+       "note": "a plain description: a short feminine first name, borne by a British queen"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay here: it is a bare description, and the crossing letters decide which name.",
+     "definitionFit": "A common feminine first name, borne by the last Stuart queen of Britain."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -464,6 +1401,34 @@
     "text": "If the ball does not go off well one can always blame this.",
     "enumeration": "3",
     "countFrom": "grid"
+   },
+   "solution": "TEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If the ball does not go off well one can always blame this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "If the ball does not go off well one can always blame this",
+       "at": 0,
+       "note": "the ball is not a dance: it is a golf ball, and 'go off' is the opening stroke at a hole"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a hostess whose dance has flopped; the excuse belongs to a golfer after a bad drive.",
+     "definitionFit": "The golfer's little peg holds the ball for the drive, so it gets the blame for a bad one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ball"
+    }
    }
   },
   {
@@ -478,6 +1443,32 @@
     "text": "Exclamation.",
     "enumeration": "3",
     "countFrom": "grid"
+   },
+   "solution": "TUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exclamation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Exclamation",
+       "at": 0,
+       "note": "a plain description: a sound of mild disapproval or impatience"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay; many short cries would do, and the crossing letters settle it.",
+     "definitionFit": "People click this out to express mild annoyance or disapproval."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -492,6 +1483,33 @@
     "text": "Decline.",
     "enumeration": "3",
     "countFrom": "grid"
+   },
+   "solution": "EBB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Decline",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Decline",
+       "at": 0,
+       "note": "a plain description: to dwindle or recede, as the tide does"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Decline' could mean refuse; here it is to sink or fall away.",
+     "definitionFit": "To recede or fade away, as the tide or someone's strength does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Decline"
+    }
    }
   },
   {
@@ -506,6 +1524,12 @@
     "text": "With this before us you may be sure of a noise.",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "RUMP",
+   "annotationWithheld": {
+    "why": "With this before us you may be sure of a noise: RUMP before 'us' makes RUMPUS (a noise), but no word of the clue defines RUMP",
+    "clue": "With this before us you may be sure of a noise.",
+    "answer": "RUMP"
    }
   },
   {
@@ -520,6 +1544,41 @@
     "text": "With this hat it is as well to have a conveyance handy.",
     "enumeration": "5",
     "countFrom": "grid"
+   },
+   "solution": "BUSBY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With this hat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "conveyance",
+       "at": 38,
+       "gives": "BUS",
+       "note": "a bus is a public conveyance"
+      },
+      {
+       "words": "handy",
+       "at": 49,
+       "gives": "BY",
+       "note": "handy here means near at hand, so by"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in awkward headgear had better have transport waiting.",
+     "walkthrough": "'Handy' means close at hand rather than useful. The headgear is the tall fur kind worn by British hussars.",
+     "definitionFit": "It is the tall fur headdress of hussars and some other British soldiers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "handy"
+    }
    }
   },
   {
@@ -534,6 +1593,12 @@
     "text": "Hidden in \"He advised us to go at one, so it will be a near thing.\"",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "BEAN",
+   "annotationWithheld": {
+    "why": "Hidden in \"He advised us to go at one, so it will be a near thing.\": BEAN is hidden in 'be a near', but no word of the clue defines it",
+    "clue": "Hidden in \"He advised us to go at one, so it will be a near thing.\"",
+    "answer": "BEAN"
    }
   },
   {
@@ -548,6 +1613,42 @@
     "text": "If this learned place loses its head it may be drunk.",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "YALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If this learned place",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "loses its head",
+       "at": 22,
+       "gives": "Y",
+       "note": "the head is the first letter, here Y: it is what the place loses to leave the drink"
+      },
+      {
+       "words": "it may be drunk",
+       "at": 37,
+       "gives": "ALE",
+       "note": "ale is a drink, so it may be drunk"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A university that panics could turn out to be tipsy.",
+     "walkthrough": "The clue works backwards: take the first letter off the place and a drink is left. 'It may be drunk' is about swallowing, not tipsiness.",
+     "definitionFit": "It is a famous American university, in New Haven, Connecticut."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "drunk"
+    }
    }
   },
   {
@@ -562,6 +1663,53 @@
     "text": "There's bound to be hinderance about the little devil, he is so hard to shift.",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "LIMPET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he is so hard to shift",
+      "at": 55
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "There's bound to be",
+       "at": 0,
+       "note": "bound suggests being wrapped or enclosed, so something here is tied up within something else"
+      },
+      {
+       "text": "about",
+       "at": 31,
+       "note": "about can mean surrounding, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hinderance",
+       "at": 20,
+       "gives": "LET",
+       "note": "a let is an old word for a hindrance, as in 'without let or hindrance'"
+      },
+      {
+       "words": "the little devil",
+       "at": 37,
+       "gives": "IMP",
+       "note": "an imp is a small devil"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A naughty child who will not budge is certain to cause trouble.",
+     "walkthrough": "'He' is the seashore creature; the clue makes it sound like a stubborn child. 'Hinderance' is an old spelling of hindrance.",
+     "definitionFit": "This shellfish clings to rocks so tightly that it is a byword for being immovable."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "bound"
+    }
    }
   },
   {
@@ -576,6 +1724,34 @@
     "text": "Always bobbing and scraping.",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "BARBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Always bobbing and scraping",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Always bobbing and scraping",
+       "at": 0,
+       "note": "bobbing is cutting hair short and scraping is what a razor does to a chin"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a servile person forever curtseying and bowing; both verbs belong to a shop with a striped pole.",
+     "definitionFit": "He cuts hair into bobs and scrapes chins with a razor all day."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bobbing"
+    }
    }
   },
   {
@@ -590,6 +1766,49 @@
     "text": "To give thanks before a fast affair shows ability.",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "TALENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ability",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 15,
+       "note": "before puts the piece already found ahead of the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "To give thanks",
+       "at": 0,
+       "gives": "TA",
+       "note": "ta is an informal British word of thanks"
+      },
+      {
+       "words": "a fast affair",
+       "at": 22,
+       "gives": "LENT",
+       "note": "Lent is the Christian season of fasting before Easter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Saying grace ahead of a hasty romance is evidence of skill.",
+     "walkthrough": "'Fast' is about going without food, not speed. 'Ta' is an informal British thank-you.",
+     "definitionFit": "A natural gift or aptitude for doing something well."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fast"
+    }
    }
   },
   {
@@ -604,6 +1823,12 @@
     "text": "Vigorous, and give ear to the inside.",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "HEARTY",
+   "annotationWithheld": {
+    "why": "Vigorous, and give ear to the inside: only EAR (or HEAR) inside the answer is clued; no clue word gives the remaining letters T and Y",
+    "clue": "Vigorous, and give ear to the inside.",
+    "answer": "HEARTY"
    }
   }
  ]
