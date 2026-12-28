@@ -52,20 +52,22 @@ asked = []
 
 def git(cmd, **kw):
     asked.append(cmd[2:])
-    out = b"".join(f"100644 blob {b}\t{p}\0".encode() for p, b in blobs.items()) if "ls-tree" in cmd else cmd[-1].encode()
-    return subprocess.CompletedProcess(cmd, 0, out)
+    return subprocess.CompletedProcess(cmd, 0, b"".join(f"100644 blob {b}\t{p}\0".encode() for p, b in blobs.items()))
 
 
 real_run, subprocess.run = subprocess.run, git
+real_blobs = mtime_cache.gitio.blobs
+mtime_cache.gitio.blobs = lambda specs, repo=None: asked.append(specs) or [s.encode() for s in specs]
 form = re.compile(r"[^/]+/zz-[0-9][^/]*\.json")
 want = {"puzzles/zz/2001/zz-1.json": "b1", "puzzles/zz/2001/zz-3.json": "b3"}
 check("scan_commit reads the blobs", want, mtime_cache.scan_commit("c", "puzzles/zz", form, lambda f: f.read_text(), "X"))
-check("asking the commit named", ["ls-tree", "-r", "-z", "X", "--", "puzzles/zz/"], asked[0])
+check("asking the commit named, and for the files all at once",
+      [["ls-tree", "-r", "-z", "X", "--", "puzzles/zz/"], ["b1", "b3"]], asked)
 asked.clear()
 blobs["puzzles/zz/2001/zz-3.json"] = "b4"
-check("then only a changed one", ({**want, "puzzles/zz/2001/zz-3.json": "b4"}, 2),
-      (mtime_cache.scan_commit("c", "puzzles/zz", form, lambda f: f.read_text(), "X"), len(asked)))
-subprocess.run = real_run
+check("then only a changed one", ({**want, "puzzles/zz/2001/zz-3.json": "b4"}, ["b4"]),
+      (mtime_cache.scan_commit("c", "puzzles/zz", form, lambda f: f.read_text(), "X"), asked[-1]))
+subprocess.run, mtime_cache.gitio.blobs = real_run, real_blobs
 mtime_cache.SAVE_EVERY = -1
 
 
