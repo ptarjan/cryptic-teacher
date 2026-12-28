@@ -67,8 +67,6 @@ assert t.push(staging, str(dest), run, lines.append) == 1 and "1 of them <date>~
 # Another page under a name the PC already has stays staged.
 stage(body=b"other")
 assert push() == 0 and (folder / "GALE_IO1.pdf").read_bytes() == b"other"
-shutil.rmtree(tmp)
-print("test_tgrh_push: ok")
 # The PC holds another page of the date (one with no grid): this one goes beside it, on the next pass.
 folder = staging / "Item" / "1953-12-24"
 folder.mkdir()
@@ -80,3 +78,5 @@ assert push() == 1 and (dest / "Item" / "1953-12-24~IO2" / "GALE_IO2.pdf").read_
 # The same page with another manifest stays here.
 folder = stage(body=b"page, again")
 assert push() == 0 and folder.is_dir()
+shutil.rmtree(tmp)
+print("test_tgrh_push: ok")
