@@ -39,6 +39,7 @@ On the runner (CT_CLOUD_DIR is a scratch folder there):
 import contextlib
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -56,6 +57,8 @@ WAIT_S = 1500
 MARGIN_S = 900
 #: The workflow is started again when a result has waited this long, and not more often.
 NUDGE_S = 420
+#: Of the results at home, how many offer_again leaves to the pool.
+SPARE = 5
 TRIES = 6
 #: What reading or writing the ledger ends with when it cannot be done.
 UNSAID = (subprocess.SubprocessError, OSError, ValueError)
@@ -159,6 +162,56 @@ def offer(batch, jobs, until):
         unsaid(f"batch {batch} could not be offered to the landing workflow", e)
         return
     start_workflow()
+
+
+def offer_again(most, now=None):
+    """Up to `most` results that wait here to be landed are the runner's to judge once more, as if it had never looked:
+    for when what it may land has changed. The last to come home go first, and the SPARE that came first stay, as the
+    pool may be taking them up (cloud_lane.sh cloud_tick, the longest home first). Returns their first ids.
+    The caller holds poll.lock."""
+    now = now or time.time()
+    until, chosen = int(now + cb.HOURS * 3600), {}
+    with cb.locked():
+        recs = cb.batches()
+        waits = sorted((cb.root() / "in").glob("[a-z]*/base"), key=lambda p: p.stat().st_mtime, reverse=True)
+        for home in [p.parent for p in waits][:-SPARE]:
+            ids, (_, batch) = (home / "ids").read_text().split(), cb.lease_of(home.name) or (0, "")
+            job = next((j for j in cb.jobs_of(recs.get(batch, {"ids": []})) if j["ids"] == ids), None)
+            if sum(map(len, chosen.values())) >= most or not job or not recs[batch].get("closed") or \
+                    any((home / f).exists() for f in ("landing", "mended", "waits")):
+                continue
+            for pid in ids:   # held by its lease alone from here on
+                cb._write_lease(pid, batch, until, ids[0])
+            home.rename(home.with_name(f".again.{home.name}"))
+            chosen.setdefault(batch, []).append(job)
+    if not chosen:
+        return []
+
+    def edit(ledger):
+        for batch, jobs in chosen.items():
+            ledger[batch] = {"jobs": jobs, "until": until - MARGIN_S, "done": {}}
+    try:
+        change(edit)
+    except UNSAID as e:
+        unsaid("no result could be offered to the landing workflow again", e)
+        for jobs in chosen.values():
+            for job in jobs:
+                kept = cb.root() / "in" / f".again.{job['ids'][0]}"
+                kept.rename(kept.with_name(job["ids"][0]))
+        return []
+    leads = []
+    with cb.locked():
+        recs = cb.batches()
+        for batch, jobs in chosen.items():
+            rec, back = recs[batch], {p for j in jobs for p in j["ids"]}
+            leads += [j["ids"][0] for j in jobs]
+            rec.update(again=True, until=until, got=sorted(set(rec.get("got", ())) - back))
+            rec.setdefault("seen", {}).update({j["ids"][0]: int(now) for j in jobs})
+            cb._save(batch, rec)
+        for lead in leads:
+            shutil.rmtree(cb.root() / "in" / f".again.{lead}", ignore_errors=True)
+    start_workflow()
+    return leads
 
 
 def take_back(batch, leads):

@@ -304,7 +304,7 @@ worker_read_preambles() {   # ids...
 }
 # Commit the readings just written to these puzzles' files. Non-zero, with the files put back, when it could not be done.
 worker_commit_readings() {   # ids...
-  local id rc=0
+  local id rc=0 subject="Read the preamble of $1"
   local -a specs all=()
   for id in "$@"; do
     puzzle_specs "$id" specs
@@ -316,7 +316,8 @@ worker_commit_readings() {   # ids...
     index_unlock
     rc=1
   else
-    worker_commit "Read the preamble of $*" "${all[@]}" || rc=1
+    if [ $# -gt 1 ]; then subject="Read the preamble of $# puzzles" WORKER_COMMIT_BODY="$(printf '%s' "$*" | fold -s -w 72)"; fi
+    worker_commit "$subject" "${all[@]}" || rc=1
   fi
   [ "$rc" = 0 ] || for id in "$@"; do restore_puzzle "$id"; done
   return "$rc"

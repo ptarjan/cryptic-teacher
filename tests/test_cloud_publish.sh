@@ -2,8 +2,10 @@
 # The runner's landing of cloud results (tools/cloud_publish.sh), whole turns of it in a scratch clone with the real
 # worker, ledger and push, and stubs for the checkers:
 #   - what passes whole reaches master in one commit, and the ledger says so in the same push;
-#   - a refused solve, a failed validation, a doubted answer, a look not made and a puzzle master changed since are
-#     each left to home, with the reason, and nothing of them stays in the tree or reaches master;
+#   - a refused solve, a failed validation, a look not made and a puzzle master changed since are each left to home,
+#     with the reason, and nothing of them stays in the tree or reaches master;
+#   - a doubted answer is blanked and the rest published, in a commit of its own kind, and one that cannot be is home's;
+#   - a preamble read with the hints is published before them, and one whose reading is refused is home's;
 #   - one home takes back during the checks is not published;
 #   - one whose commit conflicts costs only itself;
 #   - a replay judges and publishes nothing.
@@ -55,7 +57,17 @@ case "\$1" in
       exit 0
     fi
     exec "$real" "$d/ledger.py" "\${@:2}" ;;
-  tools/cloud_burn.py) for id in "\${@:4}"; do cat "\$3/ann/\$id.json" >>"\$(file "\$id")"; done ;;
+  tools/cloud_burn.py)
+    if [ "\$2" = readings ]; then
+      for id in "\${@:4}"; do
+        [ -e "\$3/grants/\$id.json" ] && ! grep -q '^read' "\$(file "\$id")" || continue
+        ! grep -q BADLY "\$3/grants/\$id.json" || exit 1
+        echo read >>"\$(file "\$id")"; echo "\$id"
+      done
+      exit 0
+    fi
+    [ "\$2" != read-since ] || { grep -q '^read' "\$(file "\$4")"; exit; }
+    for id in "\${@:4}"; do cat "\$3/ann/\$id.json" >>"\$(file "\$id")"; done ;;
   tools/apply_solution.py)
     fill=\$(<"\$4")
     case "\$fill" in
@@ -68,6 +80,10 @@ case "\$1" in
   tools/validate_annotations.py) for id in "\${@:2}"; do ! grep -q INVALID "\$(file "\$id")" || { echo "  ERROR 1A: no"; exit 1; }; done ;;
   tools/second_look.py) if grep -q DOUBTED "\$(file "\$2")"; then echo "flagged: 1a"; else echo "flagged: "; fi ;;
   tools/puzzle_paths.py) file "\$2" ;;
+  tools/reopen_answers.py)
+    [ "\$2" != --alone ] || exit 0
+    ! grep -q FOREVER "\$4" || { echo "not a model's"; exit 1; }
+    echo "\$(sed s/DOUBTED/BLANKED/ "\$4")" >"\$(file "\$2")"; echo "reopen_answers: \$2: \$5 blanked" ;;
   tools/provenance.py) echo "Made-by: a test" ;;
   tools/downloads.py|*/resolve_promotion_conflict.py|*/reapply_annotation.py|*/legacy_table.py) exit 1 ;;
 esac
@@ -108,12 +124,13 @@ for arg in args:
     ids = ids.split(",")
     job = {"ids": ids, "solve": len(ids) == 1}
     jobs.append(job)
-    read, word = word.startswith("READ+"), word.removeprefix("READ+")
+    how, read, rest = word.partition("+")   # READ+ or BADLY+ a fill: its preamble was read first
+    word = rest or how
     files = {"rc": "0", "sid": "01234567-89ab-cdef-0123-456789abcdef", "by": "claude-opus-5-6", "model": "opus",
              "effort": "medium", "base": base, "log": "", "asked": "[]"}
     files.update({"fill.json": word, "ann.json": "{}"} if job["solve"] else {f"ann/{p}.json": word + "\n" for p in ids})
     if read:
-        files[f"grants/{ids[0]}.json"] = "[]"
+        files[f"grants/{ids[0]}.json"] = how
     for rel, text in files.items():
         rows += f"100644 {git('hash-object', '-w', '--stdin', input=text)}\tresults/{ids[0]}/{rel}\n"
 env = {**os.environ, "GIT_INDEX_FILE": f"{clone}/../index-{batch}"}
@@ -135,14 +152,16 @@ turn; check "with no ledger nothing is out" 4 $?
 
 # --- a turn ------------------------------------------------------------------------
 echo changed >>"puzzles/$P/1900/$P-6.json" && git commit -qam "a re-read" && git push -q origin HEAD:master
-batch batch-a "$P-1=GOOD" "$P-2=REFUSED" "$P-3=INVALID" "$P-4=DOUBTED" "$P-5=UNLOOKED" "$P-6=GOOD" "$P-7,$P-8=HINT"
+batch batch-a "$P-1=GOOD" "$P-2=REFUSED" "$P-3=INVALID" "$P-4=DOUBTED" "$P-5=UNLOOKED" "$P-6=GOOD" "$P-7,$P-8=HINT" "$P-9=DOUBTED FOREVER"
 before=$(git rev-parse origin/master)
 turn; check "a turn that did something" 0 $?
-check "the ledger says what became of each" "1:landed 2:home 3:home 4:home 5:home 6:home 7:landed" "$(says)"
+check "the ledger says what became of each" "1:landed 2:home 3:home 4:landed 5:home 6:home 7:landed 9:home" "$(says)"
 check "what passed is on master" "$P-1 GOOD|$P-7 HINT|$P-8 HINT" "$(master 1)|$(master 7)|$(master 8)"
-check "in one commit that holds nothing else" "1 $P-1.json $P-7.json $P-8.json" \
-  "$(git rev-list --count "$before..origin/master") $(git diff --name-only "$before" origin/master | sed 's|.*/||' | sort -V | xargs)"
-check "the reasons are kept" 5 "$( { why 2 | grep 'does not fit'; why 3 | grep 'mend it'; why 4 | grep 'doubts an answer'; why 5 | grep 'not made'; why 6 | grep 'changed while'; } | wc -l)"
+check "in one commit that holds nothing else, with the ones sent back after it" \
+  "Annotate 3 puzzles|Reopen $P-4 $P-1.json $P-7.json $P-8.json" \
+  "$(git log --reverse --format=%s "$before..origin/master" | paste -sd'|') $(git diff --name-only "$before" origin/master^ | sed 's|.*/||' | sort -V | xargs)"
+check "the doubted answer is not on master, what stands beside it is" "$P-4 BLANKED" "$(master 4)"
+check "the reasons are kept" 5 "$( { why 2 | grep 'does not fit'; why 3 | grep 'mend it'; why 9 | grep 'could not reopen'; why 5 | grep 'not made'; why 6 | grep 'changed while'; } | wc -l)"
 check "with what home is to ask of a scan" 1 "$(git show refs/seen:landings.json | grep -c printedClue)"
 check "nothing of the rest stays in the tree" "" "$(git status --porcelain)"
 turn; check "then nothing is out" 4 $?
@@ -157,15 +176,16 @@ check "and the tree is clean again" "" "$(git status --porcelain)"
 # --- held as its clues alone ------------------------------------------------------------
 git fetch -q origin master && git checkout -q -f -B master origin/master
 echo "clues 32, read again" >"clues_only/$P/$P-32.json" && git commit -qam "a re-read" && git push -q origin HEAD:master
-batch batch-d "$P-31=GOOD" "$P-32=GOOD" "$P-16=READ+GOOD"
+batch batch-d "$P-31=GOOD" "$P-32=GOOD" "$P-16=READ+GOOD" "$P-17=BADLY+GOOD" "$P-18=READ+INVALID"
 before=$(git ls-remote origin refs/heads/master | cut -f1)
 turn; check "a turn with two held as their clues alone" 0 $?
 check "the one whose clues are as its run read them is landed" "31:landed 32:home" "$(says | xargs -n1 | grep '^3[12]:' | xargs)"
 git fetch -q origin master
 check "filed with its grid and gone from the clues, in one commit" "GOOD A puzzles/$P/1900/$P-31.json D clues_only/$P/$P-31.json" \
   "$(master 31) $(git diff --no-renames --name-status "$before" origin/master | sort | sed "s/\t/ /" | xargs)"
-check "one whose preamble was read there too is home's, which files the reading first" "16:home 1 $P-16" \
-  "$(says | xargs -n1 | grep '^16:') $(why 16 | grep -c 'preamble was read') $(master 16)"
+check "a preamble read there too is published before the hints" \
+  "16:landed 17:home 18:home $P-16 read GOOD|$P-17|$P-18 read|Read the preamble of 2 puzzles 1" \
+  "$(says | xargs -n1 | grep '^1[678]:' | xargs) $(master 16)|$(master 17)|$(master 18)|$(git log --reverse --format=%s "$before..origin/master" | head -1) $(why 17 | grep -c 'reading of its preamble is refused')"
 check "the other is as it was" "clues 32, read again" "$(git show "origin/master:clues_only/$P/$P-32.json")"
 
 # --- the loop, and a replay ----------------------------------------------------------
@@ -176,7 +196,7 @@ check "and has master's checks started" "gh workflow run check.yml --ref master 
 before=$(git ls-remote origin refs/heads/master refs/heads/burn-landings)
 git checkout -q -f -B master origin/master
 PATH="$d/bin:$PATH" CT_PUBLISH_DIR="$d/work" tools/cloud_publish.sh replay batch-a >"$d/said" 2>&1
-check "a replay judges a landed batch as its runs read it" "home $P-2 home $P-3 home $P-4 home $P-5 landed $P-1 landed $P-6 landed $P-7 landed $P-8" \
+check "a replay judges a landed batch as its runs read it" "home $P-2 home $P-3 home $P-5 home $P-9 landed $P-1 landed $P-4 landed $P-6 landed $P-7 landed $P-8" \
   "$(grep -E '^(landed|home) ' "$d/said" | cut -d' ' -f1,2 | sort -V | xargs)"
 check "and publishes nothing" "$before" "$(git ls-remote origin refs/heads/master refs/heads/burn-landings)"
 ( unset GITHUB_ACTIONS; tools/cloud_publish.sh turn ) 2>/dev/null; check "it does not run at home" 1 $?

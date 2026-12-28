@@ -10,9 +10,13 @@
 # The checks are the home burn's own, not a copy: a result is laid out and applied by tools/cloud_lane.sh
 # (cloud_unpack, cloud_apply) and judged by tools/puzzle_worker.sh (worker_apply, worker_finish), as at home. What
 # differs is that this machine has no model, no scans, no ledgers and nobody to alert. So whatever the worker would do
-# but commit a puzzle that passed whole (a fix run, a reopened answer, a dropped clue, a record of a failure, an alert)
-# leaves the result to home, which judges it again from the start. No check is made easier here, and none is skipped:
-# what this machine cannot check (cloud_landings.py needs) is left too.
+# but commit a puzzle that passed (a fix run, a dropped clue, a record of a failure, an alert) leaves the result to home,
+# which judges it again from the start. No check is made easier here, and none is skipped: what this machine cannot
+# check (cloud_landings.py needs) is left too.
+#
+# Two things of home's need no model and are done here as there. An answer the second look doubts is blanked, once, to be
+# solved again, and what stands beside it is published without it (worker_look_reopen). And a preamble that was read
+# before the hints is published first, in a commit of its own, so the hints are judged by it (read_first).
 #
 # The branch claude/burn-<batch> is a stranger's data, read as home reads it (cloud_burn.py read_result), and only for
 # the jobs home lent. Who lands what is settled in the ledger (tools/cloud_landings.py), which moves in one atomic push
@@ -46,7 +50,7 @@ setup() {
   mkdir -p "$WORK"
   TURN="$(mktemp -d "$WORK/turn.XXXXXX")" || exit 1
   export CT_CLOUD_DIR="$TURN/cloud"
-  mkdir -p "$TURN"/{passed,left,said,held,reread} "$CT_CLOUD_DIR/in"
+  mkdir -p "$TURN"/{passed,left,said,held,reread,reopened} "$CT_CLOUD_DIR/in"
 }
 
 # As the launcher has them (tools/prereset_backfill.sh): the fill applied under the model that wrote it. The second
@@ -81,16 +85,24 @@ land() {   # the id the result came under
   export CT_NO_BLOG_POST CT_SCAN_AT_HOME
   alert() { leave "at home this is said out loud: $*"; }
   worker_annotate() { leave "it does not pass as it is, and the model is asked to mend it"; }
-  worker_reopen() { leave "answers are to be solved again"; }
   worker_mark_alone() {
     [ $# -eq 0 ] || [ -z "$(python3 tools/reopen_answers.py --alone "$@" 2>/dev/null)" ] ||
       leave "an answer sent back is still to be solved"
   }
-  worker_look_reopen() { leave "the second look doubts an answer"; }
   worker_withdraw() { leave "withdrawn: $2"; }
   worker_file_unread() { leave "its preamble is to be read"; }
   worker_read_filed() { leave "its preamble is to be read"; }
-  worker_commit() { leave "it would commit something else: $1"; }
+  # Only a puzzle with its doubted answers blanked comes here (worker_reopen, which holds the index lock): it stays in
+  # the tree and goes out with the turn's others of its kind.
+  worker_commit() {   # subject paths...
+    local id
+    git reset -q -- "${@:2}"
+    index_unlock
+    case "$1" in "Reopen "*) ;; *) leave "it would commit something else: $1" ;; esac
+    id="${1#Reopen }" id="${id%% *}"
+    LANDED_IDS+=("$id")
+    : >"$TURN/reopened/$LEAD"
+  }
   # What passed whole is published with the rest of the turn; a clue dropped or still wrong is home's to record.
   worker_commit_soon() {
     [ -z "$3$5" ] || leave "part of it does not pass: $5"
@@ -107,9 +119,14 @@ land() {   # the id the result came under
   worker_in_turn() { "$@"; }
   for id in "${KEEP[@]}"; do specs+=("$(puzzle_spec "$id")" "$(clues_spec "$id")"); done
   changed=$(git diff --name-only "$(<"$in/base")" HEAD -- "${specs[@]}") || leave "the commit its run read is not to be had"
-  [ -z "$changed" ] || leave "changed while the cloud had it"
-  # A reading is a commit of its own before the hints, and this machine makes one commit of all that passed.
-  [ ! -d "$in/grants" ] || leave "its preamble was read with its hints, and home files a reading before them"
+  # A reading alone (read_first's, or another's) moves no clue, as at home (cloud_lane.sh cloud_land).
+  for id in "${KEEP[@]}"; do
+    case "$changed" in
+      *"/$id.json"*)
+        [ -e "$in/grants/$id.json" ] && python3 tools/cloud_burn.py read-since "$(<"$in/base")" "$id" ||
+          leave "changed while the cloud had it" ;;
+    esac
+  done
   cloud_unpack "$in" "$kind" "${KEEP[@]}"
   cloud_apply "$in" "$kind" "${KEEP[@]}"
   [ "$kind" != solve ] || [ "$(<"$run.apply")" = 0 ] || leave "its solve is refused: $(worker_verdict_line "$run.verdict")"
@@ -123,10 +140,54 @@ land() {   # the id the result came under
   printf '%s\n' "${KEEP[@]}" >"$TURN/passed/$LEAD"
 }
 
+# The preamble readings the results $2... bring, checked as one made at home is (cloud_burn.py readings) and committed
+# before any hint is applied. $1 is "publish", or "keep" for a replay, whose commit stays in this clone. A result whose
+# reading is refused or does not reach master is home's.
+read_first() {   # publish|keep lead...
+  local how="$1" lead in id read base ok=1
+  local -a ids=() got=() with=() specs=()
+  shift
+  for lead in "$@"; do
+    in="$CT_CLOUD_DIR/in/$lead"
+    [ -d "$in/grants" ] || continue
+    mapfile -t ids <"$in/ids"
+    specs=()
+    for id in "${ids[@]}"; do specs+=("$(puzzle_spec "$id")"); done
+    git diff --quiet "$(<"$in/base")" HEAD -- "${specs[@]}" || continue   # land says what of that
+    if read=$(python3 tools/cloud_burn.py readings "$in" "${ids[@]}"); then
+      with+=("$lead")
+      # shellcheck disable=SC2206  # one id per word
+      got+=($read)
+    else
+      for id in $read; do discard_puzzle "$id"; done
+      echo "the reading of its preamble is refused" >"$TURN/left/$lead"
+    fi
+  done
+  [ ${#got[@]} -gt 0 ] || return 0
+  base=$(git rev-parse HEAD) specs=()
+  for id in "${got[@]}"; do specs+=("$(puzzle_spec "$id")"); done
+  if [ "$how" = keep ]; then
+    git add -A -- "${specs[@]}" && git commit -q --no-verify -m "As the runs read their preambles" || ok=0
+  else
+    # Its own word is not taken for it (worker_commit goes on after a push that failed): master's is.
+    PUSH_NOW=1 worker_commit_readings "${got[@]}" && git fetch -q --no-tags origin master &&
+      git diff --quiet HEAD FETCH_HEAD -- "${specs[@]}" || ok=0
+    [ "$(git rev-parse HEAD)" = "$base" ] || echo "$base" >>"$WORK/pushed"
+  fi
+  if [ "$ok" = 1 ]; then
+    echo "read before their hints: ${got[*]}"
+    return 0
+  fi
+  git reset -q "$base"
+  for id in "${got[@]}"; do discard_puzzle "$id"; done
+  for lead in "${with[@]}"; do echo "the reading of its preamble did not reach master" >"$TURN/left/$lead"; done
+}
+
 # Judge the results $@, $WIDTH at a time.
 judge() {
   local lead
   for lead in "$@"; do
+    [ ! -e "$TURN/left/$lead" ] || continue
     while [ "$(jobs -pr | wc -l)" -ge "$WIDTH" ]; do wait -n; done
     ( land "$lead" ) >"$TURN/said/$lead" 2>&1 &
   done
@@ -137,10 +198,12 @@ judge() {
 }
 
 # Publish the results $@, all passed, in one commit, and the verdicts so far with it. When that push is refused, by
-# halves, so that one that cannot go out costs only itself.
-publish() {   # the ids the results came under
-  local lead id with tip base half
+# halves, so that one that cannot go out costs only itself. $1 is the commit's verb: "Annotate", or "Reopen" for those with
+# a doubted answer blanked, whose answers are not given to a reprint before that one is solved, as at home.
+publish() {   # verb, the ids the results came under
+  local what="$1" lead id with tip base half
   local -a gone=() open=()
+  shift
   mapfile -t gone < <(python3 tools/cloud_landings.py settled "$@")
   for lead in "$@"; do
     if [[ " ${gone[*]} " == *" $lead "* ]]; then drop "$lead"; echo "[$lead] home took it back"; else open+=("$lead"); fi
@@ -157,7 +220,8 @@ publish() {   # the ids the results came under
   if [ -n "$with" ]; then
     id="${WORKER_BATCH_IDS[*]}"
     # Its own word is not taken for it (worker_commit goes on after a push that failed): the ledger's is.
-    PUSH_NOW=1 PUSH_WITH="$with" worker_commit_batch Annotate
+    ( [ "$what" = Annotate ] || worker_carry() { :; }
+      PUSH_NOW=1 PUSH_WITH="$with" worker_commit_batch "$what" )
     tip=$(git ls-remote origin "refs/heads/$LEDGER" | cut -f1)
     if [ "$tip" = "${with%% *}" ]; then
       echo "published $(wc -w <<<"$id") puzzles: $id"
@@ -173,8 +237,8 @@ publish() {   # the ids the results came under
     return 0
   fi
   half=$((${#open[@]} / 2))
-  publish "${open[@]:0:half}"
-  publish "${open[@]:half}"
+  publish "$what" "${open[@]:0:half}"
+  publish "$what" "${open[@]:half}"
 }
 
 # A passed result that is not published after all: its puzzles go back as committed.
@@ -186,14 +250,19 @@ drop() {
 
 turn() {
   local rc lead new branch old
-  local -a leads=() passed=()
+  local -a leads=() passed=() reopened=()
   setup
   python3 tools/cloud_landings.py claim "$MOST" >"$TURN/claimed"; rc=$?
   [ "$rc" = 0 ] || return "$rc"
   mapfile -t leads < <(grep . "$TURN/claimed")
+  read_first publish ${leads[@]+"${leads[@]}"}
   judge ${leads[@]+"${leads[@]}"}
-  for lead in "$TURN"/passed/*; do [ ! -e "$lead" ] || passed+=("${lead##*/}"); done
-  [ ${#passed[@]} -eq 0 ] || publish "${passed[@]}"
+  for lead in "$TURN"/passed/*; do
+    [ -e "$lead" ] || continue
+    if [ -e "$TURN/reopened/${lead##*/}" ]; then reopened+=("${lead##*/}"); else passed+=("${lead##*/}"); fi
+  done
+  [ ${#passed[@]} -eq 0 ] || publish Annotate "${passed[@]}"
+  [ ${#reopened[@]} -eq 0 ] || publish Reopen "${reopened[@]}"
   # The rest of the verdicts, when no puzzle's push took them along.
   new=$(python3 tools/cloud_landings.py verdicts "$TURN") || return 1
   if [ -n "$new" ]; then
@@ -252,6 +321,7 @@ replay() {
   git commit -q --no-verify -m "As the runs read them"
   echo "replaying ${#leads[@]} results of $n puzzles, $WIDTH at a time"
   SECONDS=0
+  read_first keep "${leads[@]}"
   judge "${leads[@]}"
   echo "judged in ${SECONDS}s"
   for lead in "$TURN"/passed/*; do [ ! -e "$lead" ] || sed 's/^/landed /' "$lead"; done

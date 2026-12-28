@@ -19,6 +19,7 @@ what is out still comes home.
 
     python3 tools/cloud_burn.py batches [N [SIZE]]   # print the setting, or write it
     python3 tools/cloud_burn.py land [home|cloud]    # who checks and publishes the results first (cloud_landings.py)
+    python3 tools/cloud_burn.py land-again MOST      # that many results waiting here are the runner's again (offer_again)
 
 WHOSE A PUZZLE IS is decided here and nowhere else (class Whose): a pick, the burn's launch gate and `count` all ask
 it. While the cloud takes work, home starts only what is home's: what a cloud run cannot do (home_only), what the
@@ -1103,7 +1104,8 @@ def _landed_waits():
 
 
 def release_landed():
-    """End the leases of the published puzzles this tree's HEAD now has: their file is no longer as the run read it."""
+    """End the leases of the published puzzles this tree's HEAD now has: their file is no longer as the run read it, by
+    more than the reading of its preamble, which the runner publishes a commit ahead of the hints."""
     waits = _landed_waits()
     if not waits:
         return
@@ -1113,7 +1115,7 @@ def release_landed():
             here[base] = {Path(p).stem for p in git("diff", "--name-only", "--no-renames", base, "HEAD", "--", "puzzles").split()}
     with locked():
         waits = _landed_waits()
-        for pid in [p for p, base in waits.items() if p in here.get(base, ()) or not holds(p, LANDED)]:
+        for pid in [p for p, base in waits.items() if (p in here.get(base, ()) and not read_since(base, p)) or not holds(p, LANDED)]:
             _drop(pid, LANDED)
             del waits[pid]
         _replace(root() / "landed.json", json.dumps(waits))
@@ -1164,7 +1166,7 @@ def poll(now=None):
     if not recs:
         return
     ledger, over = {}, []
-    if any(r.get("land") and not r.get("closed") for r in recs.values()):
+    if any(r.get("land") and (r.get("again") or not r.get("closed")) for r in recs.values()):
         try:
             ledger, _ = cloud_landings.read()
         except cloud_landings.UNSAID as e:
@@ -1178,7 +1180,7 @@ def poll(now=None):
         note_master(master)
     for batch, rec in recs.items():
         sha, ref = heads.get(batch), REF + batch
-        if rec.get("closed"):
+        if rec.get("closed") and not rec.get("again"):   # again: some of it is the runner's once more (cloud_landings.offer_again)
             if now - rec["closed"] > KEEP_BRANCH_S:
                 if not rec.get("usage"):   # a report that came after the batch was closed
                     with contextlib.suppress(subprocess.CalledProcessError):
@@ -1226,6 +1228,7 @@ def poll(now=None):
                 freed = _give_back(batch, [p for p in rec["ids"] if p not in got],
                                    "not in the batch's report" if done else "its lease ended")
                 rec["closed"] = int(now)
+                rec.pop("again", None)
                 over += [batch] if rec.get("land") else []
                 print(f"cloud: batch {batch} {'reported' if done else 'ran out of time'}: "
                       f"{len(got)} of {len(rec['ids'])} came back, {len(freed)} are the queue's again")
@@ -1474,6 +1477,12 @@ def main(argv):
         if args:
             cloud_landings.set_land(args[0])
         print("results are landed by " + ("a GitHub runner, and at home when it does not" if cloud_landings.at_cloud() else "home"))
+    elif cmd == "land-again" and len(args) == 1:
+        import cloud_landings
+        with open(root() / "poll.lock", "a") as f:   # a poll writes back the batches it read when it began
+            fcntl.flock(f, fcntl.LOCK_EX)
+            leads = cloud_landings.offer_again(int(args[0]))
+        print(f"{len(leads)} results are the landing workflow's again: {' '.join(leads)}")
     elif cmd == "width" and not args:
         print(RUN_WIDTH)
     elif cmd == "pick" and len(args) == 1:

@@ -166,6 +166,55 @@ class Ledger(t.Origin):
         self.assertFalse(cb.leased("times-1"))
         self.assertEqual(json.loads((cb.root() / "landed.json").read_text()), {})
 
+    def test_one_whose_preamble_alone_has_arrived_stays_leased(self):
+        path = self.repo / "puzzles" / "times" / "1900" / "times-1.json"
+        path.parent.mkdir(parents=True)
+
+        def commit(**puzzle):
+            path.write_text(json.dumps({"id": "times-1", **puzzle}))
+            self.git("add", "-A")
+            self.git("commit", "-q", "-m", "synced")
+            return self.git("rev-parse", "HEAD").strip()
+        base = commit()
+        self.offered("batch-a", "times-1")
+        self.push("batch-a", {"times-1": t.result(base=base)})
+        self.says("times-1", "landed")
+        cb.poll()
+        commit(preambleGrants=[])
+        cb.poll()
+        self.assertTrue(cb.leased("times-1"))
+        commit(preambleGrants=[], entries=[])
+        cb.poll()
+        self.assertFalse(cb.leased("times-1"))
+
+    def test_results_at_home_are_offered_to_the_runner_again(self):
+        ok = t.result(base=self.base)
+        pids = [f"times-{n}" for n in range(1, cl.SPARE + 4)]
+        self.offered("batch-a", *pids)
+        self.push("batch-a", dict.fromkeys(pids, ok), "all\n\nCloud-Report: cw-1")
+        for p in pids:
+            self.says(p, "home")
+        cb.poll()
+        self.assertEqual((self.home(), cl.read()[0]), (pids, {}))
+        for n, p in enumerate(pids):
+            os.utime(cb.root() / "in" / p / "base", (n, n))
+        (cb.root() / "in" / pids[-1] / "landing").write_text("1 it is being landed\n")
+        with self.broken("push", "fatal: the remote hung up\n"), contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(cl.offer_again(9), [])
+        self.assertEqual(self.home(), pids)
+        self.assertEqual(cl.offer_again(9), pids[-2:-4:-1])
+        self.assertEqual(self.home(), sorted({*pids} - {*pids[-3:-1]}))
+        self.assertEqual([j["ids"] for j in cl.read()[0]["batch-a"]["jobs"]], [[p] for p in pids[-2:-4:-1]])
+        cb.poll()
+        self.assertTrue(cb.batches()["batch-a"]["again"])   # both wait for the runner
+        self.says(pids[-2], "landed")
+        self.says(pids[-3], "home")
+        cb.poll()
+        self.assertEqual(self.home(), sorted({*pids} - {pids[-2]}))
+        self.assertEqual((cb.root() / "published").read_text(), pids[-2] + "\n")
+        self.assertNotIn("again", cb.batches()["batch-a"])
+        self.assertEqual(cl.read()[0], {})
+
     def test_home_asks_for_the_scan_of_a_published_puzzle_by_the_clues_its_run_read(self):
         import scan_queue
         path = self.repo / "puzzles" / "times" / "1900" / "times-1.json"

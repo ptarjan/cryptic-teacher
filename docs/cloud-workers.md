@@ -29,7 +29,7 @@ committed in the session's clone, which no one else sees, so the hint run after 
 result as `grants/<id>.json`. A job whose preamble could not be read is not run, and its puzzles are home's. Home files the
 reading through the same checks (`cloud_burn.file_readings`) in a commit of its own, then applies the hints, which are judged
 by it. If the puzzle has a reading by then, that one stands. A refused reading lands none of the hints. A
-GitHub runner makes one commit of all it lands, so it leaves such a result to home. A second reading, which a run
+GitHub runner does the same: it publishes a turn's readings first, then judges the hints. A second reading, which a run
 that withdrew asks for, is made at home.
 
 **What a batch pushes.** One commit a job, on a branch that shares no history with `master`: `results/<id>/`,
@@ -113,8 +113,10 @@ code and the shell functions home lands with (`cloud_unpack`, `cloud_apply`, `wo
 time, and one commit for all that passed in a turn. One run at a time, by the workflow's concurrency group. The
 session's branch is still only data, and the session still has no way to `master`.
 
-**The runner only publishes.** A puzzle that passes every check is published; anything else is left to home, which
-judges it again from the start and alone files failures, withdraws, mends, reopens an answer or asks a model.
+**The runner only publishes.** A puzzle that passes every check is published. One with an answer the second look doubts is
+published without that answer, which is sent back once to be solved again, as at home, in a commit "Reopen N puzzles". Anything
+else is left to home, which judges it again from the start and alone files failures, withdraws, mends or asks a model.
+`cloud_burn.py land-again MOST` hands results that wait at home to the runner once more, for when it has learned to land them.
 So a not-landed row is always home's, and so is its reason. A bag goes as a whole: one puzzle left leaves them all.
 
 **The ledger** is the branch `burn-landings`, one commit holding `landings.json`: the batches offered to the runner, and
