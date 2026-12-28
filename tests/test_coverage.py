@@ -321,6 +321,13 @@ for fn in (cov.due_number, cov.number_runs):
     assert fn("toughie", {2000, 2001, 100012}, D(2021, 1, 1), dated) == fn("toughie", {2000, 2001}, D(2021, 1, 1), dated), fn.__name__
 # A paper that stopped mid-year is downloadable to its last issue, not to the year's end.
 assert cov.gale_spans()["beelzebub"][1] == cov.gale_spans()["indysunday"][1] == "2016-03-20"
+# Beelzebub ended with the Independent on Sunday (20 March 2016): the numbers its pace puts after that never appeared,
+# but for one filed or read off a page. The paper's cryptic went on on the web, so its numbers do count.
+for name, gone in (("beelzebub", {1361, 1363}), ("indysunday", set())):
+    led = cov.Ledger(name, "numbers")
+    led.exists, led.filed = set(range(1355, 1365)), {1364}
+    led.estimate = cov.estimated_dates({1311: "2015-04-19", 1312: "2015-04-26"})
+    assert cov.never_printed(led, name, {1360, 1362}) == gone, name
 # The Nation is one series, Nos 1-3529 (1943-2020), ended: not a running series carried on to today.
 runs = cov.number_runs("nation", {268, 336}, D(2026, 12, 8), weekly)
 assert runs == [(1, 3529)], runs

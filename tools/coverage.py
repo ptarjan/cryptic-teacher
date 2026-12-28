@@ -881,6 +881,24 @@ def listener_dates():
             for r in gale_listener.index(fetch=False, times=True)}
 
 
+def last_printed(series):
+    """The date of the last issue of the Sunday paper `series` was printed in alone, None for one that still runs. The
+    Independent on Sunday's Beelzebub ended with the paper; its cryptic (indysunday) went on, weekly, on the web."""
+    import gale_inbox
+    return next((gale_inbox.LAST_PRINTED[prod] for prod, row in gale_inbox.SUNDAYS.items()
+                 if row.series == series and prod in gale_inbox.LAST_PRINTED), None)
+
+
+def never_printed(led, series, read):
+    """The numbers of `led` whose estimated date is past the paper's last issue (last_printed): the count runs to the
+    highest number we hold, which one misread number carries past the end. Not one filed, nor one a page was `read` as."""
+    last = last_printed(series)
+    if last is None:
+        return set()
+    end = last.toordinal() + ISSUE_SLACK
+    return {n for n in led.exists - led.filed - read if (day := led.estimate(n)) is not None and day > end}
+
+
 def claim_numbered_sources(led, series, by_number):
     """Claim each missing number of `series` no recoverable source claimed yet:
     its page read (pages_read) or, by its estimated print date, downloaded
@@ -906,6 +924,7 @@ def claim_numbered_sources(led, series, by_number):
         def at(n):
             return dates[n].toordinal() if dates.get(n) else led.estimate(n)
     read = pages_read(series) if span else set()
+    led.exists -= never_printed(led, series, read)
     ordinals = [datetime.date.fromisoformat(d).toordinal() for d in issues]
     held = {datetime.date.fromisoformat(d).toordinal(): done for d, done in laid.items()}
     held_days = sorted(held)
