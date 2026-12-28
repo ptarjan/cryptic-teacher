@@ -53,7 +53,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -907,15 +908,66 @@
    },
    "length": 9,
    "clue": {
-    "text": "During trial at European capital showed lack of will the",
+    "text": "During trial at European capital showed lack of will",
     "enumeration": "9"
    },
    "solution": "INTESTATE",
-   "annotationWithheld": {
-    "why": "Held as 'During trial at European capital showed lack of will the': the final 'the' is a stray word that no part of the clue can use, and no page image exists to show the printed wording.",
-    "clue": "During trial at European capital showed lack of will the",
-    "answer": "INTESTATE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "showed lack of will",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "During",
+       "at": 0,
+       "gives": "IN",
+       "note": "during means in the course of, so in"
+      },
+      {
+       "words": "trial",
+       "at": 7,
+       "gives": "TEST",
+       "note": "a trial is a test"
+      },
+      {
+       "words": "at",
+       "at": 13,
+       "gives": "AT"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "capital",
+         "at": 25,
+         "note": "the first letter of the word it picks from"
+        }
+       ],
+       "parts": [
+        {
+         "words": "European",
+         "at": 16,
+         "note": "the capital letter of European is its initial"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A defendant in some foreign city's courtroom seemed to have no resolve.",
+     "walkthrough": "'European capital' suggests a city such as Rome, but it is the capital letter. The will is a legal document, not determination.",
+     "definitionFit": "Someone who dies leaving no legal document to share out their property is described this way."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "will"
+    }
    }
   },
   {

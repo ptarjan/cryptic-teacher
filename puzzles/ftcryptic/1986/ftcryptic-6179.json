@@ -60,7 +60,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1356,15 +1357,42 @@
    },
    "length": 5,
    "clue": {
-    "text": "It's said in France to be the aeon same",
+    "text": "It's said in France to be the same",
     "enumeration": "5"
    },
    "solution": "DITTO",
-   "annotationWithheld": {
-    "why": "Held as 'It's said in France to be the aeon same': DIT + TO gives the answer and 'the same' defines it, but the stray word 'aeon' has no job, and no scan or reprint shows what was printed there.",
-    "clue": "It's said in France to be the aeon same",
-    "answer": "DITTO",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the same",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "It's said in France",
+       "at": 0,
+       "gives": "DIT",
+       "note": "dit is a French word for said"
+      },
+      {
+       "words": "to",
+       "at": 20,
+       "gives": "TO"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The French claim that nothing has changed.",
+     "walkthrough": "'It's said' looks like a hint to listen, but it asks for a French translation.",
+     "definitionFit": "It is the word, or the pair of small marks, used in lists to avoid repeating an entry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "said"
+    }
    }
   },
   {

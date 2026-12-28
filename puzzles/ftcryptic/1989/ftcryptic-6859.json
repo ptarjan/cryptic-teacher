@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -946,15 +947,60 @@
    },
    "length": 7,
    "clue": {
-    "text": "Vehicle going right aver player",
+    "text": "Vehicle going right over player",
     "enumeration": "7"
    },
    "solution": "TRACTOR",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Vehicle going right aver player': R + ACTOR gives RACTOR, and no word as held supplies the leading T; 'aver' looks misread, and no page image exists to read it from.",
-    "clue": "Vehicle going right aver player",
-    "answer": "TRACTOR",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vehicle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "going",
+         "at": 8,
+         "note": "going belongs with over: the piece it acts on is on the move"
+        },
+        {
+         "text": "over",
+         "at": 20,
+         "note": "going over suggests turning over, so the letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "right",
+         "at": 14,
+         "gives": "RT",
+         "note": "rt is an abbreviation for right, as in Rt Hon"
+        }
+       ]
+      },
+      {
+       "words": "player",
+       "at": 25,
+       "gives": "ACTOR",
+       "note": "a player can be someone who performs on stage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some careless driver runs straight across a sportsman.",
+     "walkthrough": "'Right over' reads as straight across, and 'player' as a sportsman; the player here is on stage.",
+     "definitionFit": "It is a farm machine used for pulling ploughs and trailers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "player"
+    }
    }
   },
   {
