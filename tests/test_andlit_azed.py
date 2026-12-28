@@ -511,8 +511,8 @@ _couplets = {(n, "across"): f"Line {n}" + (" (4, 5)" if n % 2 == 0 else "") for 
 _couplets |= {(12, "across"): "Line 12 (4 (2 words), 5)", (14, "across"): "Line 14 (4, 2)"}
 _sizes = {(n, "across"): "x" * (4 + (n % 2 == 0)) for n in range(1, 15)}
 check("couplets whose printed counts are off join as the rest of the list does, a lone one does not",
-      "['Line 11 Line 12 (4 (2 words), 5)', 'Line 13 Line 14 (4, 2)', 'Line 13']",
-      str([andlit_azed.review_clues(_couplets, _sizes)[(n, "across")] for n in (11, 13)] + [andlit_azed.review_clues(
+      "['Line 11 Line 12 (4, 2 words)', 'Line 11 Line 12 (5)', 'Line 13 Line 14 (4)', 'Line 13 Line 14 (2)', 'Line 13']",
+      str([andlit_azed.review_clues(_couplets, _sizes)[(n, "across")] for n in (11, 12, 13, 14)] + [andlit_azed.review_clues(
           {k: c for k, c in _couplets.items() if k[0] > 10}, _sizes)[(13, "across")]]))
 check("a pair's counts are read past the words one of them names",
       "['8,5', '4,5', None]",

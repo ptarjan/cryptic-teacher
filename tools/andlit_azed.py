@@ -1072,6 +1072,22 @@ REVIEWS = 5
 NESTED_COUNT = re.compile(r"\((?=.*\(\d words?\))(\d{1,2}(?:\s*\(\d words?\))?(?:,\s*\d{1,2}(?:\s*\(\d words?\))?)*)\)\s*$")
 
 
+#: One light's share of a joint count: its number, with its words where the count names them.
+COUNT_SHARE = re.compile(r"\d{1,2}(?:\s*\(\d words?\))?")
+
+
+def joint_shares(text, group):
+    """{light: `text` closing on its own count} for the lights `group` whose one
+    printed count ("(7, 5)", "(8 (2 words), 5)") counts them in order: the
+    text stands on every light, each carrying its own number, since each light
+    holds an answer of its own. A printed number that is not its light's stays
+    as printed (a source_rows.PRINTED_COUNT_WRONG row says what it counts)."""
+    count = ENUM_END.search(text) or NESTED_COUNT.search(text)
+    head = text[:count.start()].rstrip()
+    shares = [re.sub(r"\s*\((\d words?)\)", r", \1", part) for part in COUNT_SHARE.findall(count.group(1))]
+    return {k: f"{head} ({share})" for k, share in zip(group, shares, strict=True)}
+
+
 def review_clues(clues, lights):
     """`clues` with each mini-review's text whole on every light it clues. A
     "Summer Reading" special (No 2,350) prints one continuous review for three
@@ -1080,10 +1096,10 @@ def review_clues(clues, lights):
     own, so the first two lights held a fragment with no count. A clue closing
     on a count of n >= 2 numbers that equal the lengths of its light and the
     n-1 lights before it in the direction, each of those clued with no count,
-    is such a review's end: the n texts are joined and each light carries all
-    of it. In a list that has REVIEWS of n such, the rest of n are joined
+    is such a review's end: the n texts are joined, and each light carries all
+    of it with its own number of the count (joint_shares). In a list that has REVIEWS of n such, the rest of n are joined
     though a printed number is not its light's (2202's couplets: "(8, 2)" for
-    lights of 8 and 4), the count kept as printed. Nothing else changes."""
+    lights of 8 and 4), each number kept as printed. Nothing else changes."""
     out, exact, loose = dict(clues), collections.Counter(), []
 
     def join(group):
@@ -1093,8 +1109,7 @@ def review_clues(clues, lights):
             text = f"{text}{gap}{clues[k]}" if text else clues[k]
         # The joined text skips the importer's clue tidying: quotes and
         # dashes are stored straight and house.
-        text = dashes.normal(quotes.straight(text))
-        out.update({k: text for k in group})
+        out.update(joint_shares(dashes.normal(quotes.straight(text)), group))
 
     for way in ("across", "down"):
         keys = sorted(k for k in clues if k[1] == way)
