@@ -1120,7 +1120,8 @@ def build(reading, rows, page=None, runs=()):
              "length": len(cells),
              "clue": {"text": text, **({"enumeration": enum} if enum else {}),
                       **({"asPrinted": clue["asPrinted"]} if clue.get("asPrinted") else {})}
-             if text else {"missing": True} if clue.get("noCluePrinted") else {"text": "", "missing": True},
+             if text else {**({"enumeration": enum} if enum else {}), "missing": True} if clue.get("noCluePrinted")
+             else {"text": "", "missing": True},
              "solution": None}
         if clue.get("group") and text:
             e["group"] = clue["group"]

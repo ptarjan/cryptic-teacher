@@ -378,6 +378,38 @@ def test_a_light_the_preamble_accounts_for_is_one_the_page_prints_no_clue_for():
     assert "3-down" in listener(Fgl(bare), preambles=["", ""])[2]
 
 
+def test_a_listener_light_printed_as_its_number_and_count_alone_keeps_the_count():
+    """A light tools/data/unprinted_clues.json names, typed as the count alone, is filed with no clue and that count."""
+    import file_gale_listener as fgl
+    reading = {"number": 7, "name": "x", "date": "1960-01-07", "source": {"url": "u"}, "clues": {}}
+    clues = {"1-across": ("Words", "4"), "1-down": ("", "4")}
+    laid = typed.listener_reading(reading, clues, set(), alone={"1-down"})["clues"]
+    assert laid["1-down"] == {"text": "", "enumeration": "4", "noCluePrinted": True}, laid
+    assert "noCluePrinted" not in typed.listener_reading(reading, clues, set())["clues"]["1-down"]
+    built = fgl.build({**reading, "clues": laid}, ["....", ".###", ".###", ".###"])
+    assert [e["clue"] for e in built["entries"] if e["direction"] == "down"] == [{"enumeration": "4", "missing": True}], built
+    bare = Fgl(lambda c: {**c, "3-down": {"enumeration": "4", "missing": True}})
+    assert listener(bare)[2] is None, listener(bare)[2]
+    assert "3-down" in listener(bare, 1)[2] and "3-down" in listener(bare, own={"3-down"})[2]
+
+
+def test_a_listener_page_our_reader_stored_no_reading_of_takes_the_index_and_ledger():
+    """Listener pack 04: 91 of its pages had no stored reading ("no reading parses"), and each was held unread."""
+    import gale_listener as gl
+    idx = [{"number": 11, "title": "A Title", "setter": "Afrit", "date": datetime.date(1930, 6, 11)},
+           {"number": 12, "title": "[No crossword]", "setter": None, "date": datetime.date(1930, 6, 18)}]
+    saved = {"a": {"number": 11, "file": "GM2500000001.pdf", "why": "no clue list on the page"},
+             "b": {"number": 11, "file": "GM2500000002.pdf", "why": "no reading parses"},
+             "c": {"number": 12, "file": "GM2500000003.pdf", "why": "no reading parses"}}
+    where = {e["file"]: Path(e["file"]) for e in saved.values()}
+    got = typed.unread_reading(gl, 11, idx, saved, where)
+    assert got["source"]["file"] == "GM2500000002.pdf" and "GM2500000002" in got["source"]["url"]
+    assert (got["id"], got["date"], got["setter"], got["clues"]) == ("listener-11", "1930-06-11", "Afrit", {})
+    assert got["name"] == "Listener crossword No 11: A Title" and "preamble" not in got
+    assert typed.unread_reading(gl, 12, idx, saved, where) is None  # the index prints no puzzle
+    assert typed.unread_reading(gl, 11, idx, saved, {}) is None  # no saved page
+
+
 def test_a_listener_loses_no_typed_clue_and_leaves_no_light_unread():
     assert listener(Fgl())[2] is None
     assert "no clue for 3-down" in listener(Fgl(lacks="grid: no clue for 3-down"))[2]
@@ -525,6 +557,16 @@ def test_notes_and_the_preamble_two_readings_agree_on():
         assert got is None and remark
     prize = "Closing date first post Thursday. " + text
     assert typed.preamble_of(None, {"a": prize, "b": prize})[0] is None
+
+
+def test_a_preamble_cut_through_is_not_filed_and_a_look_is_one_reading_more():
+    cut = "{?} surname of a literary figure."
+    got, remark = typed.preamble_of(None, {"a": cut, "b": cut})
+    assert got is None and remark
+    assert typed.preamble_of(cut, {})[0] is None
+    a, b = "Each across light is the name of a river.", "Each across light is the name of a liver."
+    assert typed.preamble_of(None, {"a": a, "b": b})[0] is None
+    assert typed.preamble_of(None, {"a": a, "b": b}, {"eye": a}) == (a, None)
 
 
 def test_the_row_names_its_readers():
@@ -706,7 +748,7 @@ def test_a_link_label_may_letter_its_numbers():
     assert typed.labelled("9-down", text) == ["9-down", "57-across"]
     assert typed.unlabelled("9-across", text) == (text, [])  # the head's letter says the other list
     laid = typed.listener_reading({"clues": {}}, {"9-down": (text, "10")}, set())["clues"]
-    assert laid["9-down"] == {"text": "Not to be confused", "enumeration": "10", "group": ["9-down", "57-across"]}
+    assert laid["9-down"] == {"text": text, "enumeration": "10", "group": ["9-down", "57-across"]}  # the U is print
 
 
 def test_lights_a_preamble_only_calls_unclued_need_both_readers_and_a_row_of_the_page():
@@ -1171,7 +1213,7 @@ def test_a_typed_link_label_names_the_tail():
     with tempfile.TemporaryDirectory() as d:
         (path := Path(d) / "a.txt").write_text("A 1 & 4 Blow it! (3,3,6,2)\nD 4 Its own clue (5)\n")
         clues, _ = held.typed_clues([path])
-    assert clues["1-across"] == ("& 4 Blow it!", "3,3,6,2")
+    assert clues["1-across"] == ("(1, 4) Blow it!", "3,3,6,2")  # typed_clues reads the printed label as the bracketed one
     laid, grouped = held.label_links(copy_, clues)
     assert laid["1-across"] == ("Blow it!", "3,3,6,2") and laid["4-across"] == ("See 1", None)
     assert held.linked_tails(grouped, laid, {"1-across": 6, "4-across": 8}) == {"1-across": ["1-across", "4-across"]}
@@ -1554,8 +1596,6 @@ def test_a_folder_holding_a_grid_alone_is_a_reading_of_the_grid():
         assert list(typed.readers_of(Path(d))["telegraph-0"]) == ["sonnet"]
         # so a closer look holding a grid alone is the second typed grid of a page
         assert typed.typed_grid(None, typed.typed_grids(Path(d), "telegraph-0"))[1] != "held: no grid of ours, and not two typed"
-
-
 
 
 def test_a_blank_margin_takes_the_paper_s_tone():
@@ -2004,13 +2044,6 @@ def test_a_mephisto_whose_bars_misread_takes_the_grid_the_numbers_and_counts_set
     assert typed.counted_bars(wrong, [found]) is None
 
 
-if __name__ == "__main__":
-    for name, fn in list(globals().items()):
-        if name.startswith("test_"):
-            fn()
-    print(json.dumps("ok"))
-
-
 def test_a_tail_line_that_repeats_its_label_is_no_second_head():
     """nation-1142: "(17, 3D, 2D)" over 17 across, and 2 down's own line "(2, 3) See 17 across"."""
     cells = {"17-across": 4, "3-down": 4, "2-down": 4}
@@ -2027,3 +2060,79 @@ def test_a_column_in_the_gutters_shadow_is_brought_to_the_papers_tone():
     page[40:60, :] *= .2  # ink across both
     out = typed.evened(page)
     assert out[0, 0] == out[0, 50] == 200 and out[50, 0] == out[50, 50] == 40
+
+
+def test_a_typed_preamble_is_never_dropped():
+    note = "Note. Clue for 3 down is in italics."
+    assert typed.unfiled_preamble(note, {"a": note, "b": note.upper()}) is None
+    assert "not filed" in typed.unfiled_preamble(None, {"a": note})
+    assert "not filed" in typed.unfiled_preamble(note, {"a": note, "b": note + " * A footnote too."})
+    assert typed.unfiled_preamble(note, {"a": note, "b": note + " * A footnote too."}, [note]) is None
+    verse = "ACROSS (1) One line. (7) Two line. (9) Three line. (11) Four line."
+    assert "clue lines" in typed.unfiled_preamble(verse, {"a": verse, "b": verse})
+    rules = "Five kinds: 1. Sixes. Text. 2. Tour. Text. 3. Heads. Text. 4. Print. Text."
+    assert typed.unfiled_preamble(rules, {"a": rules, "b": rules}) is None
+
+
+def test_lost_print_names_marks_lines_and_linked_partners():
+    puzzle = {"entries": [{"number": 1, "direction": "across", "clue": {"text": "Head of it"}},
+                          {"number": 5, "direction": "down", "clue": {"text": ""}}]}
+    assert typed.lost_print(puzzle, {"a": {"1-across": ("Head of it", "4")}}, None) is None
+    assert "marks" in typed.lost_print(puzzle, {"a": {"1-across": ("Head of it*", "4")}}, None)
+    assert "nowhere" in typed.lost_print(puzzle, {"a": {"9-down": ("Another clue", "4")}}, None)
+    assert "partners" in typed.lost_print(puzzle, {"a": {"1-across": ("(1, 5D) Head of it", "4")}}, None)
+
+
+def test_a_note_keeps_the_star_that_keys_a_footnote():
+    with tempfile.TemporaryDirectory() as d:
+        path = Path(d) / "a.note.txt"
+        for line, said in [("preamble: * A word is wanted.", "* A word is wanted."),
+                           ("preamble: *Letter missing. **Two missing.", "*Letter missing. **Two missing."),
+                           ("**Preamble:** Solve it.", "Solve it."), ("**Preamble**: Solve it.", "Solve it."),
+                           ("**Preamble:** * A footnote.", "* A footnote.")]:
+            path.write_text(line, encoding="utf-8")
+            assert typed.note_of(path) == {"preamble": said}
+
+
+def test_a_page_is_made_under_the_typed_puzzles_series():
+    """An Independent on Sunday page numbers its Quixote and its Beelzebub alike: built as the paper files by default,
+    the typed Quixote was beelzebub-958 and was written over it."""
+    import file_archive_org_puzzles as fa
+    edition = "GaleIndependentSunday2008UKEnglish/2008-06-22"
+    grid = ["." * 15 if r % 2 == 0 else ".#" * 7 + "." for r in range(15)]
+    with tempfile.TemporaryDirectory() as tmp:
+        (Path(tmp) / edition).mkdir(parents=True)
+        (Path(tmp) / edition / "pages.json").write_text("{}")
+        stub = SimpleNamespace(CACHE=Path(tmp), CROPS=Path(tmp), PAGE_URL=fa.PAGE_URL, paper_of=fa.paper_of,
+                               edition_date=fa.edition_date, filing_series=fa.filing_series, build=fa.build)
+        pages = {edition: (edition, {"number": 958, "leaf": 0}, "", {"number": 958, "leaf": 0})}
+        for series, pid in (("indysunday", "indysunday-958"), ("beelzebub", "beelzebub-958"), (None, "beelzebub-958")):
+            copy_, _, why = typed.new_copy(stub, pages, {}, told=grid, series=series)
+            assert why is None and copy_["id"] == pid, (series, why, copy_ and copy_["id"])
+        assert "file no times puzzle" in typed.new_copy(stub, pages, {}, told=grid, series="times")[2]
+
+
+def test_a_filed_puzzle_of_another_series_or_with_other_clues_is_not_replaced():
+    def puzzle(pid, text):
+        return {"id": pid, "number": 958, "date": "2008-06-22",
+                "entries": [{"number": 1, "direction": "across", "clue": {"text": text}}]}
+    with tempfile.TemporaryDirectory() as tmp:
+        kept = Path(tmp) / "filed.json"
+        kept.write_text(json.dumps(puzzle("indysunday-958", "Filed words")))
+        filed = {"indysunday-958": kept}
+        with mock.patch("puzzle_paths.find", filed.get), \
+                mock.patch.object(held, "judge", side_effect=AssertionError("no write may be tried")):
+            for built, why in ((puzzle("beelzebub-958", "New words"), "is beelzebub-958: not written"),
+                               (puzzle("indysunday-958", "New words"), "holds other clues")):
+                got = [held.dated_judge(None, None, None, "indysunday-958", built, ("E", {}, "", None), {}, {}, {},
+                                        file, {})["result"] for file in (False, True)]
+                assert got[0] == got[1] and why in got[0], got
+            assert held.refused_write("indysunday-958", puzzle("indysunday-958", "Filed words")) is None
+            assert held.refused_write("indysunday-960", puzzle("indysunday-960", "New words")) is None
+
+
+if __name__ == "__main__":
+    for name, fn in list(globals().items()):
+        if name.startswith("test_"):
+            fn()
+    print(json.dumps("ok"))

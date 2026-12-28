@@ -207,11 +207,6 @@ def test_a_clue_seen_printed_keeps_the_number_it_ends_on(monkeypatch):
     assert clue_repair.trailing_count("He ought to be 8", "8") == "He ought to be 8"
 
 
-if __name__ == "__main__":
-    import _calls
-    _calls.run(globals())
-
-
 def test_a_page_held_as_not_whole_says_why():
     class Fa:
         def faults(self, puzzle):
@@ -306,3 +301,17 @@ def _renamed_id_is_free(tmp_path):
     # another puzzle now at the new id: origin/master's 221 is still held
     put("timesjumbo-222", "another-page")
     assert held.filed_ids(tmp_path) == {"timesjumbo-221", "timesjumbo-222"}
+
+
+def test_a_linked_label_typed_as_printed_reads_as_the_bracketed_one():
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        a, b = Path(tmp) / "a.txt", Path(tmp) / "b.txt"
+        a.write_text("A 1 (1, 6) Fruit in flight (6,3,5)\nD 3 (3, 24) Auntie aches (10,4)\nD 9 (9, 20D) Irrelevant (6,3,4)\n", encoding="utf-8")
+        b.write_text("A 1 , 6 Fruit in flight (6,3,5)\nD 3 & 24 Auntie aches (10,4)\nD 9 and 20 Down Irrelevant (6,3,4)\n", encoding="utf-8")
+        assert held.typed_clues([a]) == held.typed_clues([b])
+
+
+if __name__ == "__main__":
+    import _calls
+    _calls.run(globals())

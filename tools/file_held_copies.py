@@ -155,6 +155,10 @@ TYPED = re.compile(r"^([AD]) (\d{1,2})(?: |(?=[&,]))\s*(.*\S)\s*$")
 COUNT = re.compile(r"\s*\(\s*(\d{1,2}(?:\s*[,\-:'\u2019]\s*\d{1,2})*)\s*(?:\.(?:\s?\.\s?\.)?|\u2026)?\s*\)$")
 
 
+#: The rest of a linked label after the clue's own number, printed without brackets: ", 6 ", "& 24 ", "and 11 Across ".
+LINKED_TAIL = re.compile(r"^(?:(?:,|&)\s*[0-9]{1,2}[ADUBR]?\s+|and\s+[0-9]{1,2}\s+(?:Across|Down)\s+)+")
+
+
 def typed_clues(paths, moved=None):
     """({light: (text, enumeration or None)}, None) from a reader's files, a later file's line laid over an earlier one's; or
     (None, why) for a file holding CUT or a line that is no clue.
@@ -175,6 +179,8 @@ def typed_clues(paths, moved=None):
             if not m:
                 return None, f"not a clue line: {line[:80]!r}"
             said = re.sub(r"\((\d{1,2})\s*&\s*(\d{1,2})\)$", r"(\1,\2)", m.group(3))  # "(5 & 5)", a linked pair's
+            if tail := LINKED_TAIL.match(said):  # "A 1 , 6 ..." / "D 3 & 24 ...": the label "(1, 6)" typed as printed
+                said = f"({', '.join([m.group(2), *(n + way[:1] for n, way in re.findall(r'([0-9]+) *(Across|Down|[ADUBR])?', tail.group(0)))])}) {said[tail.end():]}"
             text, count = said, COUNT.search(said)
             if count:
                 text, count = text[:count.start()], quotes.straight(re.sub(r"\s", "", count.group(1)))
@@ -242,6 +248,12 @@ EITHER_COUNT = re.compile(r"\(\s*(\d{1,2})\s*,\s*(?:one\s+word|(?:one|two|three)
                           r"\s*\)\s*$", re.IGNORECASE)
 
 
+#: "(12. Two words)", "(12 two words)", "(12, two words.)": the barred papers of the 1960s print the words after a full
+#: stop or a space, or close the note with one. Its total.
+POINTED_WORDS = re.compile(r"\(\s*(\d{1,2})\s*[.,]?\s+(?:two|three|four|five|six|seven|eight|[2-8])\s+words\s*\.?\s*\)\s*$",
+                           re.IGNORECASE)
+
+
 def worded_total(text):
     """The total of a count in words ending `text`, "(12, 2 words)", "(10, hyphen)" or "(8, one word or two)", else None. Such a count stays on
     the text as printed, with no `enumeration`."""
@@ -251,7 +263,8 @@ def worded_total(text):
         return said[0]
     if m := HYPHEN_PARTS.search(text or ""):
         return int(m.group(1)) + int(m.group(2))
-    return int(m.group(1)) if (m := HYPHEN_COUNT.search(text or "") or EITHER_COUNT.search(text or "")) else None
+    m = HYPHEN_COUNT.search(text or "") or EITHER_COUNT.search(text or "") or POINTED_WORDS.search(text or "")
+    return int(m.group(1)) if m else None
 
 
 #: A clue's words running to their end: closing punctuation, a quote or bracket after it or not.
@@ -762,6 +775,23 @@ def why_held_before(was, row):
     return "no hold recorded on the last verdict (a word the lists lacked then, or a later read's row)"
 
 
+def refused_write(pid, puzzle):
+    """Why `puzzle`, built for the typed page `pid`, may not be written, or None: it is another id's (the Independent on
+    Sunday page numbers its Quixote and its Beelzebub alike), or a filed puzzle of the id holds other clues. Asked before
+    any write, on a dry run as on a filing one."""
+    import puzzle_paths
+    if puzzle.get("id") != pid:
+        return f"gate: the puzzle built for {pid} is {puzzle.get('id')}: not written"
+    if not (path := puzzle_paths.find(pid)):
+        return None
+
+    def clues(p):
+        return {light_of(e): words((e.get("clue") or {}).get("text")) for e in p["entries"]}
+    if clues(json.loads(path.read_text(encoding="utf-8"))) != clues(puzzle):
+        return f"gate: a filed {pid} holds other clues: not replaced"
+    return None
+
+
 def dated_judge(fa, commit_of, ledger, pid, puzzle, found, held, dated, rows, file, row, typed=False):
     """`row` filled with judge()'s answer for `puzzle`, and written when `file` and it files; None while the page is being read.
     A second number for a day its series holds is not filed."""
@@ -771,6 +801,9 @@ def dated_judge(fa, commit_of, ledger, pid, puzzle, found, held, dated, rows, fi
     series = series_meta.parse_id(pid)[0]
     date = str(puzzle.get("date") or "")
     row["date"] = date
+    if why := refused_write(pid, puzzle):
+        row["result"] = why
+        return row
     if series not in dated:
         # filed, or on the list already: one puzzle a day, so a second number for a day is a misread one
         dated[series] = {str(day)[:10]: n for n, day in fa.held_dates(series).items()}

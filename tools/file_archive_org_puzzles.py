@@ -22924,7 +22924,9 @@ _SOLUTION_KEY = []
 #: only a grid every ink box was refused for: those rows are due once as REFUSED_GRID. So is
 #: name_only (a surname cmudict alone lists decodes only where every cell is sure: TROEGER), which
 #: only takes fewer lights: a row read before it reads no more for it.
-_SOLUTION_PINS = {# listener_grid measures a bar by its ink (whole at an askew rule's end, no wider than a rule is a rule): an Independent
+_SOLUTION_PINS = {# ios_barred.agreement is quicker, its answer the same: no solution grid reads otherwise.
+                "202bf9869140de38": "432a5818529a9b11",
+                # listener_grid measures a bar by its ink (whole at an askew rule's end, no wider than a rule is a rule): an Independent
                 # on Sunday barred solution's bars can read otherwise raw, and they only say whose solution the grid is (SOLUTION_MATCH);
                 # its letters are cut on the same lattice. 12 solution grids and 27 puzzle grids of 1990-2013 settle to the same bars.
                 "28a99768af08ab6e": "432a5818529a9b11",
@@ -24133,7 +24135,9 @@ _SOLVED_CODE = []
 #: {_SOLVED_CODE of newer code: the one it stands in for}, for a change that reads the same: the
 #: readings kept under the old one stand. grid_ocr_cache (read_lights' recogniser outputs kept on
 #: disk by their input; outputs compared alike on cached crops, 10-26).
-_SOLVED_PINS = {# listener_grid measures a bar by its ink (_SOLUTION_PINS): no kept reading's letters move.
+_SOLVED_PINS = {# ios_barred.agreement is quicker (_SOLUTION_PINS): no kept reading moves.
+                "91b457d6e6fa0288": "38e723ed4569aa42",
+                # listener_grid measures a bar by its ink (_SOLUTION_PINS): no kept reading's letters move.
                 "ecdb400f64a73d62": "38e723ed4569aa42",
                 # GALE_INDY_PRIZE in FILERS (_SOLUTION_PINS): no kept reading moves.
                 "c0e6d660ee67d6ec": "38e723ed4569aa42",

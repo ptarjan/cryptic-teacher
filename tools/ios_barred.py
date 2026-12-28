@@ -105,14 +105,17 @@ def wanted_of(parsed):
 def agreement(rows, wanted):
     """How well the lights of `rows` lie on the listed clues `wanted` (wanted_of): a light of a listed clue's
     number and direction scores 1 at its length, LENGTH_OFF at another, one no clue is listed for costs UNLISTED."""
-    lights = rg.light_cells(rows)
+    lengths = {light: len(cells) for light, cells in rg.light_cells(rows).items()}
     score = 0.0
+    listed = set()
     for numbers, direction, length in wanted:
-        got = [len(cells) for (n, d), cells in lights.items() if d == direction and n in numbers]
+        own = [(n, direction) for n in numbers]
+        listed.update(own)
+        got = [lengths[light] for light in own if light in lengths]
         if got:
             score += 1.0 if length is None or length in got else LENGTH_OFF
-    for (n, d) in lights:
-        if not any(dd == d and n in nn for nn, dd, _ in wanted):
+    for light in lengths:
+        if light not in listed:
             score -= UNLISTED
     return score
 

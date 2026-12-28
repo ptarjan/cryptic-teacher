@@ -1580,13 +1580,11 @@ COMB_KEEP = 4
 _COMB = {}
 
 
-def comb_lattices(ink, keep=COMB_KEEP):
-    """[(ys, xs)] of up to `keep` lattices of a 12x12 grid whose rules are too broken for long_rules (the later
-    pages print the thin rules dotted): the window (pitch, left, top) whose 13 rule rows and 13 rule columns hold
-    more ink than the rows and columns half a cell between them, on the page pooled to ~COMB_POOL px wide. The
-    lines are then set to the ink peaks beside them at the page's full size. Memoised on the page."""
+def _comb_windows(ink):
+    """(pooling factor, [(score, pitch, left, top)] best first) of comb_lattices' search, the last page's kept: a page is
+    asked for its few best and then for more of them."""
     import numpy as np
-    tag = (ink.shape, hash(ink[::53, ::53].tobytes()), keep)
+    tag = (ink.shape, hash(ink[::53, ::53].tobytes()))
     if tag in _COMB:
         return _COMB[tag]
     h, w = ink.shape
@@ -1602,30 +1600,42 @@ def comb_lattices(ink, keep=COMB_KEEP):
         side = int(round(12 * p))
         if side + 4 >= min(ph, pw):
             continue
+        # Every left edge at once (the 13 + 12 rows and columns each a table of top x left): one left at a time took half
+        # the filing time of a page (2026-12-28).
         tops = np.arange(0, ph - side - 2)
-        for x0 in range(0, pw - side - 2, 2):
-            x1 = x0 + side
-            on = np.zeros(len(tops), np.float32)
-            off = np.zeros(len(tops), np.float32)
-            for k in range(13):
-                r = np.clip(np.round(tops + k * p).astype(int), 0, ph - 1)
-                on += cx[r, x1] - cx[r, x0]
-                if k < 12:
-                    r = np.clip(np.round(tops + (k + 0.5) * p).astype(int), 0, ph - 1)
-                    off += cx[r, x1] - cx[r, x0]
-            bot = tops + side
-            von = np.zeros(len(tops), np.float32)
-            voff = np.zeros(len(tops), np.float32)
-            for k in range(13):
-                c = min(pw - 1, int(round(x0 + k * p)))
-                von += cy[bot, c] - cy[tops, c]
-                if k < 12:
-                    c = min(pw - 1, int(round(x0 + (k + 0.5) * p)))
-                    voff += cy[bot, c] - cy[tops, c]
-            score = (on / 13 - off / 12 + von / 13 - voff / 12) / side
-            i = int(np.argmax(score))
-            found.append((float(score[i]), float(p), x0, int(tops[i])))
+        lefts = np.arange(0, pw - side - 2, 2)
+        if not len(tops) or not len(lefts):
+            continue
+
+        def held(steps):
+            rows = np.zeros((len(tops), len(lefts)), np.float32)
+            cols = np.zeros_like(rows)
+            for k in steps:
+                line = cx[np.clip(np.round(tops + k * p).astype(int), 0, ph - 1)]
+                rows += line[:, side:side + 2 * len(lefts):2] - line[:, :2 * len(lefts):2]
+                c = np.minimum(pw - 1, np.round(lefts + k * p).astype(int))
+                cols += span[:, c]
+            return rows, cols
+
+        span = cy[tops + side] - cy[tops]
+        on, von = held(range(13))
+        off, voff = held([k + 0.5 for k in range(12)])
+        score = (on / 13 - off / 12 + von / 13 - voff / 12) / side
+        best = np.argmax(score, axis=0)
+        found += [(float(score[i, j]), float(p), int(lefts[j]), int(tops[i])) for j, i in enumerate(best)]
     found.sort(reverse=True)
+    _COMB.clear()
+    _COMB[tag] = f, found
+    return f, found
+
+
+def comb_lattices(ink, keep=COMB_KEEP):
+    """[(ys, xs)] of up to `keep` lattices of a 12x12 grid whose rules are too broken for long_rules (the later
+    pages print the thin rules dotted): the window (pitch, left, top) whose 13 rule rows and 13 rule columns hold
+    more ink than the rows and columns half a cell between them, on the page pooled to ~COMB_POOL px wide. The
+    lines are then set to the ink peaks beside them at the page's full size. The search is memoised on the
+    page (_comb_windows)."""
+    f, found = _comb_windows(ink)
     out, kept = [], []
     for score, p, x0, y0 in found:
         if any(abs(x0 - a) < 6 * p and abs(y0 - b) < 6 * p for _, _, a, b in kept):
@@ -1636,8 +1646,6 @@ def comb_lattices(ink, keep=COMB_KEEP):
             out.append(lat)
         if len(kept) >= keep:
             break
-    _COMB.clear()
-    _COMB[tag] = out
     return out
 
 
@@ -1752,6 +1760,42 @@ def unblobbed(ink):
         return None
     blob = cv2.dilate(blob.astype(np.uint8), np.ones((k, k), np.uint8)) > 0
     return ink & ~blob
+
+
+#: The comb lattices read_fitting tries (read_barred tries the best COMB_KEEP).
+FITTING_COMBS = 12
+
+
+def every_lattice(ink):
+    """(ink, ys, xs) of every candidate lattice of the page: each rule setting of find_lattices (which stops at the first
+    that finds any), on the ink and on it with its solid areas out, then the combs and the boxes of ruling."""
+    for use in (ink, unblobbed(ink)):
+        if use is None:
+            continue
+        for share, need in ((RULE_SHARE, MATCHED), (RULE_SHARE, FEW_MATCHED), (SHORT_RULE_SHARE, FEW_MATCHED)):
+            rules = long_rules(use, share)
+            for ys in lattices_1d([r[0] for r in rules], need=need):
+                if xs := x_lines(use, ys, rules):
+                    yield use, ys, xs
+    for ys, xs in comb_lattices(ink, keep=FITTING_COMBS):
+        yield ink, ys, xs
+    for ys, xs in box_lattices(ink):
+        yield ink, ys, xs
+
+
+def read_fitting(gray, accept, wanted=None):
+    """The rows of the first of every_lattice's readings that `accept` passes and that bars a Mephisto's number of cells,
+    or None. For a caller holding the lights' counts: read_barred stands at the first lattice with symmetric bars, which
+    can be one on the text or a cell off while the grid's own comes later."""
+    import numpy as np
+    import listener_grid as lg
+    binary = len(np.unique(gray[::7, ::7])) <= 2
+    ink = gray < (128 if binary else max(lg.trove_grid.otsu(gray), 1))
+    for use, ys, xs in every_lattice(ink):
+        rows = read_lattice(gray, use, ys, xs, wanted)[0]
+        if rows is not None and BAR_CELLS[0] <= sum(c != "." for r in rows for c in r) <= BAR_CELLS[1] and accept(rows):
+            return rows
+    return None
 
 
 def read_barred(gray, lattice=None, wanted=None):

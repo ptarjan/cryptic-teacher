@@ -285,10 +285,6 @@ def test_only_a_new_or_moved_date_is_held_to_its_neighbours(tmp_path, monkeypatc
     assert push_checks.date_problems("HEAD^", [filed(17724), filed(17727)]) == []
 
 
-if __name__ == "__main__":
-    _calls.run(globals())
-
-
 def test_a_filed_puzzle_with_its_clues_only_copy_left(tmp_path, monkeypatch):
     subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
     twin, filed = "clues_only/book/book-1.json", "puzzles/book/2005/book-1.json"
@@ -301,3 +297,7 @@ def test_a_filed_puzzle_with_its_clues_only_copy_left(tmp_path, monkeypatch):
     assert push_checks.twin_problems(base, [filed], tip), "a burn's push asks of the commit it is about to push"
     push(tmp_path, {filed: "{ }"})
     assert push_checks.twin_problems("HEAD^", [filed]) == [], "BASE already held both"
+
+
+if __name__ == "__main__":
+    _calls.run(globals())

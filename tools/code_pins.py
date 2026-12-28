@@ -112,4 +112,9 @@ STANDS = {
     # file_typed_pages.listener_puzzle's readings carry "typed"; run() joins the stored page readings, which have no such
     # key and join as they did.
     "27ce7caffbdd83ca": "b2ae5fcb55301008",  # file_gale_listener's join_key
+    # ios_barred.agreement counts each light's cells once instead of listing them per clue (the same score), pinned in
+    # _SOLUTION_PINS and _SOLVED_PINS; file_gale_listener.build keeps the enumeration typed for a light whose clue is not
+    # printed (noCluePrinted), which a stored page reading never carries. So no read or join changes.
+    "106cceed928f2a95": "7d58117a6e786072",  # the readKey: laptop_ocr.read_key, warm_first
+    "369d7b9a12fe1f49": "d946937a5ed42a1a",  # file_gale_listener's join_key
 }
