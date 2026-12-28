@@ -323,22 +323,19 @@ def page_unasked(puzzle):
     """Whether `puzzle`, which has a page image, has nothing yet that asks for a look at it: no clue is withheld for its
     text or until its page is read, blank or set aside as misread, and none looks cut short or garbled. One hinted in
     part is mostly a solve sent back for an answer. A clue the run withholds for its text all the same is due again at
-    home (due_again)."""
+    home (due_again). So a puzzle still to be solved whole goes with its damaged clues, which its packet names
+    (solve_packet.damaged): the page would mend those few, and the rest is most of the work."""
     import clue_cutoff
     import groups
     import provenance
     import puzzle_io
-    import withheld_scan_list
+    from withheld_scan_list import asks_for_page
 
-    def asks(item):
-        held = item.get(puzzle_io.WITHHELD)
-        return bool(held) and (not isinstance(held, dict) or held.get(puzzle_io.RECHECK) == puzzle_io.RECHECK_SCAN or withheld_scan_list.blames_text(
-            str(held.get("why") or ""), (item.get("clue") or {}).get("text") or ""))
     entries = puzzle.get("entries") or []
     items = [*entries, *(item for *_, item in groups.also_clues(entries))]
-    return (bool(entries) and not any(map(asks, items))
-            and len(puzzle_io.clued(entries)) == len(entries)
-            and not provenance.set_aside(puzzle) and not clue_cutoff.suspects(puzzle))
+    whole = not any(e.get("solution") or e.get("annotation") for e in entries)
+    return (bool(entries) and len(puzzle_io.clued(entries)) == len(entries) and not provenance.set_aside(puzzle)
+            and (whole or not any(map(asks_for_page, items)) and not clue_cutoff.suspects(puzzle)))
 
 
 #: {id: what a runner answered of it} (burn_facts.load) for the ids asked about, once use_facts has them. None: this
@@ -373,7 +370,6 @@ def home_only(pid):
     """Why `pid` must be hinted at home, or None when a cloud run has all that a home run would: the repo."""
     import annotate_check
     import corroborate
-    import kept_fill
     import puzzle_paths
     import read_preamble
     from puzzle_io import read_puzzle_file
@@ -399,8 +395,6 @@ def home_only(pid):
         puzzle = read_puzzle_file(path)
         if read_preamble.ask_path(pid).exists():   # one never read is read by the batch, before its hints
             return UNREAD_PREAMBLE
-    if kept_fill.kept(pid):
-        return "an earlier run's fill is kept at home"
     if corroborate.may_have_post(pid):
         return "its answers are compared with a blog post cached at home, or the posts' index does not read"
     if said:
@@ -499,7 +493,7 @@ def bagger(runs, queue):
 
 
 #: Raised when home_only's answer changes for a puzzle: what was remembered under another rule is asked again.
-RULE = 8
+RULE = 9
 
 
 class Whose:
@@ -777,6 +771,8 @@ def home(queue, now=None):
 #: The word of the task that names the blog-series puzzles home found no post of (cloud_run.sh start).
 NO_POST_ARG = "no-post:"
 SCAN_ARG = "scan:"
+#: The word that says branch KEPT + batch holds what earlier runs left of some of its puzzles (push_kept).
+KEPT_ARG, KEPT = "kept", "claude/kept-"
 
 BRIEF = """Hint batch {batch}: {n} crossword puzzles.
 
@@ -800,15 +796,43 @@ def jobs_of(rec, ids=None):
     return [{**j, "ids": left} for j in jobs if (left := [p for p in j["ids"] if ids is None or p in ids])]
 
 
-def brief(batch, jobs, model, effort):
+def brief(batch, jobs, model, effort, kept=False):
     """The session's task. A cold solve is named by its id, hints on held answers as hint:ID[,ID...], a bag's together;
-    before them NO_POST_ARG and the ids of the jobs' "nopost", then SCAN_ARG and those of their "scan"."""
+    before them NO_POST_ARG and the ids of the jobs' "nopost", then SCAN_ARG and those of their "scan". KEPT_ARG
+    is first, when `kept`."""
     words = [j["ids"][0] if j["solve"] else "hint:" + ",".join(j["ids"]) for j in jobs]
     for arg, key in ((SCAN_ARG, "scan"), (NO_POST_ARG, "nopost")):
         if named := [p for j in jobs for p in j.get(key, ())]:
             words.insert(0, arg + ",".join(named))
+    if kept:
+        words.insert(0, KEPT_ARG)
     return BRIEF.format(batch=batch, n=sum(len(j["ids"]) for j in jobs), branch=BRANCH + batch, model=model, effort=effort,
                         ids=" ".join(words))
+
+
+def push_kept(batch, ids):
+    """Push the fills and hints earlier runs were paid for on `ids` (kept_fill.files) as the one commit of the branch
+    KEPT + `batch`, for its session to start from. False when there are none, or they could not go: it starts afresh."""
+    import kept_fill
+    rows = []
+    try:
+        for f in [f for p in ids for f in kept_fill.files(p)]:
+            rows.append(f"100644 blob {git('hash-object', '-w', '--no-filters', str(f)).strip()}\t{f.name}\n")
+        if not rows:
+            return False
+        tree = gitio.out("mktree", repo=REPO, input="".join(rows), timeout=300).strip()
+        commit = git("-c", "user.name=Hint batch", "-c", "user.email=noreply@anthropic.com", "-c", "commit.gpgsign=false",
+                     "commit-tree", tree, "-m", f"Kept for hint batch {batch}").strip()
+        git("push", "-q", "--no-verify", "origin", f"+{commit}:refs/heads/{KEPT}{batch}")
+    except (*UNREAD, subprocess.TimeoutExpired) as e:
+        print(f"cloud: batch {batch} goes without what is kept of its puzzles: {type(e).__name__}: {e}")
+        return False
+    return True
+
+
+def drop_kept(batch):
+    """Delete the branch push_kept made for `batch`, whose session no longer needs it. Home has the files."""
+    gitio.run("push", "-q", "--no-verify", "origin", f":refs/heads/{KEPT}{batch}", repo=REPO, timeout=300)
 
 
 def send(batch, ids, run=subprocess.run):
@@ -821,6 +845,7 @@ def send(batch, ids, run=subprocess.run):
     told = {"nopost": {p for p in ids if corroborate.needs_posts(p) and not corroborate.may_have_post(p)},
             "scan": {p for p in ids if has_page_image(p)}}
     land = {"land": "cloud"} if cloud_landings.at_cloud() else {}
+    kept = {"kept": True} if push_kept(batch, ids) else {}
     with locked():
         ids = [p for p in ids if holds(p, batch)]
         jobs = jobs_of(batches().get(batch) or {"ids": ids}, set(ids))
@@ -831,14 +856,16 @@ def send(batch, ids, run=subprocess.run):
                 _write_lease(p, batch, until, j["ids"][0])
         if not ids:
             _batch_path(batch).unlink(missing_ok=True)
+            if kept:
+                drop_kept(batch)
             return False
         # Written before the start, so a stop in the middle leaves the leases to run out, not a second sender.
         outer, once = session_model()
         if once:
             (root() / "session").unlink()   # under the lock, and before the start: one trial, whatever becomes of it
-        _save(batch, {"ids": ids, "jobs": jobs, "at": int(now), "until": int(until), **({"session": outer} if outer else {}), **land})
+        _save(batch, {"ids": ids, "jobs": jobs, "at": int(now), "until": int(until), **({"session": outer} if outer else {}), **land, **kept})
     path = root() / f"brief-{batch}.txt"
-    path.write_text(brief(batch, jobs, os.environ.get("CT_CLOUD_MODEL") or "opus", os.environ.get("CT_CLOUD_EFFORT") or "medium"))
+    path.write_text(brief(batch, jobs, os.environ.get("CT_CLOUD_MODEL") or "opus", os.environ.get("CT_CLOUD_EFFORT") or "medium", bool(kept)))
     try:
         tool = os.environ.get("CT_CLOUD_WORKER")
         if not tool:
@@ -854,6 +881,8 @@ def send(batch, ids, run=subprocess.run):
     except (OSError, SystemExit, TypeError) as e:
         said, out = str(e), False
     path.unlink(missing_ok=True)
+    if kept and not out:
+        drop_kept(batch)
     with locked():
         if not out:
             _give_back(batch, ids, "not sent")
@@ -1121,6 +1150,28 @@ def keep_unlanded(batch, ref):
                     kept_fill.mark(pid, home=home)   # the next run starts from it
 
 
+def keep_cut_off(job, files):
+    """Keep the fill and hints that a run a limit ended had written, at once: its puzzles go out again within the hour,
+    and that run starts from them. Marked with the clues of the commit this one read."""
+    import kept_fill
+    home = gitio.live_checkout(REPO) / ".failed_fills"
+    base = files["base"].decode("ascii", "replace").strip()
+    for pid in job["ids"]:
+        left = [(files.get(f"ann/{pid}.json"), ".ann.json")]
+        if job["solve"]:
+            left = [(files.get(name), PAID[name]) for name in ("fill.json", "ann.json")]
+        left = [(data, suffix) for data, suffix in left if data and data.strip() not in (b"", b"{}")]
+        if not left:
+            continue
+        try:
+            said = kept_fill.digest(_at(base, _rel(pid, base)))
+        except UNREAD:   # held as its clues alone
+            said = ""
+        for data, suffix in left:
+            kept_fill.keep(home, pid, suffix, data)
+        kept_fill.mark(pid, home=home, said=said)
+
+
 USAGE = re.compile(r"^Cloud-Usage: (\S+) input=(\d+) cache_read=(\d+) cache_5m=(\d+) cache_1h=(\d+) output=(\d+)", re.M)
 USAGE_KEYS = ("input", "cache_read", "cache_5m", "cache_1h", "output")
 
@@ -1215,6 +1266,7 @@ def landed_there(batch, job, listed, said):
     commits left to its shell (cloud_lane.sh cloud_published), and its lease held until this tree has it. `said` is
     the ledger's word on it."""
     import cloud_landings
+    import kept_fill
     import solve_misses
     blobs = {rel: git("cat-file", "blob", listed[rel][1]) for rel in ("base", "log") if rel in listed}
     if job["solve"]:
@@ -1230,6 +1282,7 @@ def landed_there(batch, job, listed, said):
         waits = _landed_waits()
         for pid in job["ids"]:
             log("landed", batch, pid, by="cloud")
+            kept_fill.spent(pid, gitio.live_checkout(REPO) / ".failed_fills")
             if holds(pid, batch):
                 _write_lease(pid, LANDED, time.time() + LANDED_S)
                 waits[pid] = blobs["base"].strip()
@@ -1294,6 +1347,8 @@ def take_result(batch, job, listed, left=None):
         if not all(holds(p, batch) for p in ids):
             return "late: its lease had ended"
         if why:
+            if why == CUT_OFF:
+                keep_cut_off(job, files)
             _give_back(batch, ids, why)
             return why
         store(job, {**files, "left": left.encode()} if left else files)
@@ -1340,6 +1395,8 @@ def poll(now=None):
                         print(f"cloud: batch {batch}: what it left is not kept yet, so its branch stays: {e}")
                         continue
                     git("push", "-q", "origin", f":refs/heads/{BRANCH}{batch}")
+                if rec.get("kept"):
+                    drop_kept(batch)
                 gitio.run("update-ref", "-d", ref, repo=REPO)
                 _batch_path(batch).unlink(missing_ok=True)
             continue
@@ -1419,6 +1476,7 @@ def settle(outcome, pids):
     """The results of `pids` were landed or judged: their leases end, and a result goes with its last puzzle.
     A not-landed row says why (tools/cloud_why.py)."""
     import cloud_why
+    import kept_fill
     with locked():
         for pid in pids:
             held, home = lease_of(pid), root() / "in" / lead_of(pid)
@@ -1429,6 +1487,8 @@ def settle(outcome, pids):
             if outcome != "landed":
                 # A puzzle that moved has other clues now: its work is kept, not marked for reuse.
                 keep_result(home, pid, outcome == "not-landed")
+            else:
+                kept_fill.spent(pid, gitio.live_checkout(REPO) / ".failed_fills")
             _lease_path(pid).unlink(missing_ok=True)
             left = [p for p in (home / "ids").read_text().split() if p != pid] if (home / "ids").exists() else []
             if left:

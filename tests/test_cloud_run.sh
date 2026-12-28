@@ -111,6 +111,14 @@ print("taken", len(cb.read_result({"ids": ["times-1"], "solve": True}, files)))
 EOF
 )"
 
+# --- what earlier runs left ---
+kept=$(printf '100644 blob %s\ttimes-14.json\n' "$(echo '{"old": 1}' | git hash-object -w --stdin)" | git mktree)
+git push -q origin "$(git commit-tree "$kept" -m kept):refs/heads/claude/kept-b-kept"
+tools/cloud_run.sh start b-kept cw-9 opus medium kept hint:times-14 >/dev/null
+check "a batch with kept work runs its jobs" "1 of 1 finished" "$(tools/cloud_run.sh wait b-kept | tail -n 2 | head -n 1)"
+check "and has that work where its runs look for it" '{"old": 1}' "$(cat .failed_fills/times-14.json)"
+rm -f turns
+
 # --- hints on held answers ---
 tools/cloud_run.sh start b-hint cw-2 opus medium hint:times-11,times-12 hint:times-13 >/dev/null
 check "a bag is one run" "2 of 2 finished" "$(tools/cloud_run.sh wait b-hint | tail -n 2 | head -n 1)"

@@ -396,13 +396,11 @@ class Choice(Case):
             ask.write_text("{}")
             self.assertEqual(self.why({**plain, "preamble": "Read me", "preambleGrants": []}), cb.UNREAD_PREAMBLE)
         self.assertTrue(self.why(plain, path=None))
-        fills = self.dir / ".failed_fills"
+        fills = self.dir / ".failed_fills"   # an earlier run's fill goes with it (push_kept)
         fills.mkdir()
         (fills / "times-1.json").write_text("{}")
         (fills / "times-1.reuse").write_text("asked\n")
         with mock.patch.object(kept_fill, "current", lambda pid: "asked"):
-            self.assertIn("kept at home", self.why(plain))
-        with mock.patch.object(kept_fill, "current", lambda pid: "corrected since"):
             self.assertIsNone(self.why(plain))
 
     def test_one_pick_fills_several_batches(self):
@@ -421,13 +419,31 @@ class Choice(Case):
             return self.why({"id": "times-1", "series": "times", "entries": entries, **more}, no_image=False)
         self.assertIsNone(why())
         self.assertIsNone(why({"annotation": {"x": 1}}))
-        for first in ({"annotationWithheld": {"why": "garbled"}}, {"clue": {"text": ""}},
+        self.assertIn("page image", why({"clue": {"text": ""}}) or "")
+        begun = {"solution": "ANIMAL"}
+        for first in ({"annotationWithheld": {"why": "garbled"}},
                       {"alsoLeads": [{"clue": {"text": "x"}, "annotationWithheld": {"why": "garbled"}}]}):
-            self.assertIn("page image", why(first) or "", first)
+            self.assertIsNone(why(first), first)   # all of it is still to be solved: the damaged clue goes along
+            self.assertIn("page image", why({**begun, **first}) or "", first)
         with mock.patch.object(provenance, "set_aside", lambda puzzle: ["1-across"]):
             self.assertIn("page image", why() or "")
         with mock.patch.object(clue_cutoff, "suspects", lambda puzzle: {"1-across": "cut short"}):
-            self.assertIn("page image", why() or "")
+            self.assertIsNone(why())
+            self.assertIn("page image", why(begun) or "")
+
+    def test_a_solve_away_from_the_page_is_told_which_clues_may_be_misprinted(self):
+        import solve_packet
+        entries = [{"number": n, "direction": "across", "length": 4, "clue": {"text": text}, **more} for n, text, more in (
+            (1, "Animal in", {}), (2, "Small bird", {"annotationWithheld": {"why": "the clue is garbled"}}), (3, "Quiet study", {}))]
+        puzzle = {"id": "times-1", "name": "Times 1", "dimensions": {"cols": 9, "rows": 9}, "entries": entries}
+        with mock.patch.object(clue_cutoff, "suspects", lambda puzzle: {"1-across": "it stops short"}), \
+             mock.patch.object(solve_packet, "crossing_map", lambda entries: {}):
+            self.assertNotIn("misprinted", solve_packet.packet(puzzle))   # at home the page is opened
+            with mock.patch.dict(os.environ, {annotate_check.SCAN_AT_HOME_ENV: "times-1"}):
+                said = solve_packet.packet(puzzle)
+        self.assertIn("2 clue(s) below may be misprinted", said)
+        self.assertEqual(said.count("    may be misprinted: "), 2)
+        self.assertIn("may be misprinted: it stops short", said)
 
     def test_a_clue_withheld_away_from_its_page_is_due_again_at_home(self):
         self.lend("batch-a", jobs=[solve("times-1"), hints("times-2", "times-3")])
@@ -631,6 +647,8 @@ class Page(unittest.TestCase):
 
         def held(why, **more):
             return {puzzle_io.WITHHELD: {"why": why, "clue": "Tree", **more}}
+        whole = [{k: v for k, v in e.items() if k != "annotation"} for e in puzzle(**held("the clue is cut short"))["entries"]]
+        self.assertTrue(cb.page_unasked({**puzzle(), "entries": whole}))
         for want, second in ((True, {}), (True, held("no wordplay gives the K")), (True, held("no answer yet", recheck="its solve is still to come")),
                              (False, held("the clue is cut short")), (False, held("no wordplay", recheck=puzzle_io.RECHECK_SCAN))):
             self.assertEqual(cb.page_unasked(puzzle(**second)), want, second)
@@ -655,6 +673,18 @@ class Sending(Case):
         self.assertNotIn(str(Path.home()), brief)
         self.assertNotRegex(brief, r"@|/data|/Users|/Volumes")
         self.assertGreater(cb.lease_of("times-1")[0], time.time() + cb.HOURS * 3600 - 60)
+
+    def test_a_batch_with_kept_work_says_so_and_one_not_sent_leaves_no_branch(self):
+        dropped = []
+        with mock.patch.object(cb, "push_kept", lambda batch, ids: True), mock.patch.object(cb, "drop_kept", dropped.append):
+            self.lend("batch-a", "times-1", "times-2", until=time.time() + 60)
+            _, [(_, brief)] = self.send(1)
+            self.assertEqual(dropped, ["batch-a"])
+            self.lend("batch-a", "times-1", "times-2", until=time.time() + 60)
+            self.assertTrue(self.send(0)[0])
+        self.assertIn("start batch-a RUN opus medium kept times-1 times-2\n", brief)
+        self.assertEqual(dropped, ["batch-a"])
+        self.assertTrue(cb.batches()["batch-a"]["kept"])
 
     def test_a_bag_is_one_word_of_the_task_and_comes_under_its_first(self):
         self.lend("batch-a", jobs=[hints("times-3", "times-1", "times-2"), hints("times-4"), solve("times-5")])
@@ -943,6 +973,26 @@ class Poll(Origin):
         self.assertEqual((kept / "times-2.json").read_bytes(), b'{"1-across": "X"}')
         kept_fill.keep(kept, "times-2", ".json", b"{}")   # one with fewer answers does not replace it
         self.assertEqual((kept / "times-2.json").read_bytes(), b'{"1-across": "X"}')
+
+    def test_what_a_cut_off_run_left_is_kept_and_goes_out_with_the_next_batch(self):
+        fill, ann = b'{"1-across": "TURF"}', b'{"1-across": {"def": "Grass"}}'
+        cut = result(base=self.base, rc=b"1", log=b"You've hit your weekly limit", fill__json=fill, ann__json=ann)
+        self.lend("batch-a", "times-1", "times-2")
+        self.push("batch-a", {"times-1": cut, "times-2": {**cut, "fill.json": ("100644", b"{}"), "ann.json": ("100644", b"{}")}})
+        with mock.patch.object(kept_fill, "current", lambda pid: "asked"):
+            cb.poll()
+            self.assertEqual(self.freed(), ["times-1", "times-2"])
+            kept = self.repo / ".failed_fills"
+            self.assertEqual(sorted(p.name for p in kept.iterdir()), ["times-1.ann.json", "times-1.json", "times-1.reuse"])
+            self.assertTrue(cb.push_kept("batch-b", ["times-1", "times-2"]))
+            self.assertFalse(cb.push_kept("batch-c", ["times-2"]))
+        self.git("fetch", "-q", "origin", f"+refs/heads/{cb.KEPT}batch-b:refs/y")
+        self.assertEqual(self.git("ls-tree", "--name-only", "refs/y").split(), ["times-1.ann.json", "times-1.json", "times-1.reuse"])
+        self.assertEqual(self.git("show", "refs/y:times-1.json").encode(), fill)
+        cb.drop_kept("batch-b")
+        self.assertFalse(self.git("ls-remote", "origin", f"refs/heads/{cb.KEPT}*"))
+        kept_fill.spent("times-1", kept)   # it landed: a redo of its clues starts afresh
+        self.assertEqual(sorted(p.name for p in kept.iterdir()), ["times-1.ann.json", "times-1.json"])
 
     def test_a_bag_comes_home_or_goes_back_as_one(self):
         ok = {**result(base=self.base, fill__json=None, ann__json=None), "ann/times-1.json": ("100644", b"{}")}

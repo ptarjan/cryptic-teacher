@@ -3,13 +3,16 @@
 # never at home, it solves and annotates the batch's puzzles several at a time with the burn's own worker
 # (tools/puzzle_worker.sh) and pushes what each run left, for home to check and land.
 #
-#   tools/cloud_run.sh start BATCH RUN MODEL EFFORT [no-post:ID,...] JOB...  # start the batch beside this shell
+#   tools/cloud_run.sh start BATCH RUN MODEL EFFORT [kept] [no-post:ID,...] JOB...  # start the batch beside this shell
 #   tools/cloud_run.sh wait BATCH                           # up to 9 minutes; prints "all done" at the end
 #   tools/cloud_run.sh report BATCH USAGE_FILE              # the report commit, once all are done
 #
 # A JOB is one session: a puzzle's id, solved cold and then hinted; hint:ID, hints on the answers it holds; or
 # hint:ID,ID..., a bag, the few clues due on each of several puzzles. no-post: names those of the jobs' puzzles
 # whose series has blog posts and home found none of (corroborate.NO_POST_ENV): their check does not wait for one.
+#
+# kept: the branch claude/kept-BATCH holds the fills and hints earlier runs left of some of them (cloud_burn.push_kept),
+# which their runs here start from. Without it they start afresh.
 #
 # It pushes to one branch, claude/burn-BATCH, which shares no history with master: results/<the job's first id>/
 # holds the run's exit status, log, session id, author, model, effort and base commit, the replies to its second
@@ -19,7 +22,7 @@
 # tools/cloud_lane.sh cloud_land).
 set -uo pipefail
 cd "$(dirname "$0")/.." || exit 1
-usage() { sed -n '2,18p' tools/cloud_run.sh >&2; exit 2; }
+usage() { sed -n '2,21p' tools/cloud_run.sh >&2; exit 2; }
 [ "${CLAUDE_CODE_REMOTE:-}" = true ] || { echo "cloud_run.sh runs in a cloud session only" >&2; exit 1; }
 [ $# -ge 2 ] || usage
 cmd="$1" batch="$2"
@@ -131,6 +134,17 @@ read_first() {   # id...
   python3 tools/cloud_burn.py keep-readings "$WORK/read" "$(<"$WORK/base")" "$@"
 }
 
+# What earlier runs left, where worker_annotate looks for it. Never fails: a run without it solves afresh.
+fetch_kept() {
+  local pause ref="claude/kept-$batch"
+  for pause in 0 5 20; do
+    sleep "$pause"
+    git fetch -q --no-tags origin "+refs/heads/$ref:refs/kept" && mkdir -p .failed_fills &&
+      git archive refs/kept | tar -x -C .failed_fills && return
+  done
+  echo "$ref could not be read: its puzzles start afresh"
+}
+
 # Puzzle $1's run ended with $2: one more in a row that a limit, the login or the network ended, or none.
 count_cut_off() {
   if [ "$2" -ne 0 ] && python3 -c 'import sys; sys.path.insert(0, "tools"); import failed_inputs as f; sys.exit(not f.TRANSIENT.search(open(sys.argv[1], errors="replace").read()))' "$RUNS/$1.log"; then
@@ -228,6 +242,7 @@ drive() {
   export CT_NO_BLOG_POST CT_SCAN_AT_HOME
   eval "$(grep '^ANNOTATE_PROMPT=' tools/prereset_backfill.sh)"
   python3 tools/build_annotate_prompt.py
+  [ ! -e "$WORK/kept" ] || fetch_kept
   local id
   while IFS= read -r id; do
     while [ "$(jobs -pr | wc -l)" -ge "$WIDTH" ]; do wait -n; done
@@ -248,6 +263,7 @@ case "$cmd" in
     mkdir "$WORK" 2>/dev/null || { echo "batch $batch is already started: wait for it"; exit 0; }
     echo "$1 $2 $3" >"$WORK/args"
     shift 3
+    case "${1:-}" in kept) : >"$WORK/kept"; shift ;; esac
     case "${1:-}" in no-post:*) echo "${1#no-post:}" >"$WORK/nopost"; shift ;; esac
     case "${1:-}" in scan:*) echo "${1#scan:}" >"$WORK/scan"; shift ;; esac
     printf '%s\n' "$@" >"$WORK/ids"

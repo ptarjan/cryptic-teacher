@@ -49,6 +49,14 @@ def blames_text(why, clue=""):
     return bool(FAULT.search(_QUOTED.sub(" ", why)))
 
 
+def asks_for_page(item):
+    """Whether `item`, an entry or a clue printed on one, is withheld for its text or until its page is read."""
+    import puzzle_io
+    held = item.get(puzzle_io.WITHHELD)
+    return bool(held) and (not isinstance(held, dict) or held.get(puzzle_io.RECHECK) == puzzle_io.RECHECK_SCAN or blames_text(
+        str(held.get("why") or ""), (item.get("clue") or {}).get("text") or ""))
+
+
 def withheld(puzzle):
     """[(clue id, entry)] of the entries of `puzzle` that carry an annotationWithheld."""
     out = []

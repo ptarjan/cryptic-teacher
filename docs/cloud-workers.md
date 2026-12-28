@@ -69,9 +69,15 @@ A batch's own session only starts the runs, waits and reports; `session` names i
 until it is set to off, which is the default. The runs that solve keep theirs. A batch whose session stops early is
 handled as any other: what its runs pushed is landed, and the rest goes back to the queue when its time is up.
 
-A puzzle with a page image goes only while nothing asks for a look at it: no clue is hinted, withheld, blank or
-damaged (`cloud_burn.page_unasked`). No picture leaves home. The run is told that the page is kept elsewhere, and a clue it
+A puzzle with a page image goes only while nothing asks for a look at it: no clue is withheld for its text, blank or
+damaged (`cloud_burn.page_unasked`). One still to be solved whole goes with its damaged clues, and its packet names them as
+possibly misprinted (`solve_packet.damaged`): the page would mend those few, and the rest is most of the work. No picture leaves home. The run is told that the page is kept elsewhere, and a clue it
 withholds because its text looks damaged (`withheld_scan_list.blames_text`) comes home marked `recheck`, so home's next run on the puzzle asks for that clue again with the page open.
+
+What an earlier run left of a puzzle, its fill or hints (`tools/kept_fill.py`), goes with it: home pushes those files as the
+one commit of `claude/kept-BATCH`, and the batch's runs start from them. A run that a usage limit ended leaves what it
+had written, which home keeps as it takes the result in, so the next batch pays for the rest only (`cloud_burn.keep_cut_off`).
+The mark that has kept work used again goes when the puzzle lands.
 
 The number of batches is 0 by default and read by the burn at every turn, so a change needs no restart. The width log
 carries the same status words. A batch takes the first puzzles in the burn's order that need only this
@@ -94,7 +100,7 @@ stands behind. `python3 tools/cloud_burn.py count` tells of a queue on stdin how
 time `master` has moved, and pushes the answers as the one commit of the branch `burn-facts` (`tools/burn_facts.py`): whether it is a solve,
 how many clues are due, whether a clue asks for the page, which launch checks refuse it, and its index row. A pick fetches
 that file and opens no puzzle. A puzzle `master` changed since it was judged waits for the next file. Home adds what only it
-has: the leases, the failure ledger, kept fills, blog posts and page images. With no file younger than an hour and a half home reads
+has: the leases, the failure ledger, blog posts and page images. With no file younger than an hour and a half home reads
 the puzzles itself, as before. The burn's re-plan goes by the same file (`prereset_plan.replan`), so it waits for no
 other pass over the set: the file's first line has the lists made of every puzzle (the oldest of each series, `/showcase/`'s
 picks, the indicators no hint links yet), and each puzzle's line which held puzzles it copies, which clues look cut short

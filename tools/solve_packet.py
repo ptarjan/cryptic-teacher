@@ -74,6 +74,20 @@ def looked_line(puzzle, entry, was):
             f"differed. Decide afresh from the clue and its crossings; keeping {was} is fine")
 
 
+def damaged(puzzle):
+    """{entry id: why} of the clues whose held text may not be what was printed, where the page that would show it
+    cannot be opened (a cloud run: annotate_check.scan_at_home). A run that can open the page looks at it."""
+    import annotate_check
+    import clue_cutoff
+    from puzzle_io import WITHHELD
+    from withheld_scan_list import asks_for_page
+    if not annotate_check.scan_at_home(puzzle):
+        return {}
+    held = {entry_id(e): e[WITHHELD] for e in puzzle["entries"] if asks_for_page(e)}
+    return {**{eid: str(note.get("why") if isinstance(note, dict) else note) for eid, note in held.items()},
+            **clue_cutoff.suspects(puzzle)}
+
+
 def packet(puzzle):
     lines = [
         f"{puzzle['name']} — setter {puzzle.get('setter') or 'unknown'}",
@@ -111,10 +125,18 @@ def packet(puzzle):
                   f"{len(open_lights)} light(s) out on purpose ({', '.join(open_lights)}). Every "
                   f"given answer is right: copy each into your fill as given and work out only "
                   f"the open lights, which must agree with every crossing.", ""]
+    suspect = damaged(puzzle)
+    if suspect:
+        lines += [f"The text of {len(suspect)} clue(s) below may be misprinted or cut short ({', '.join(suspect)}), and the "
+                  f"printed page cannot be opened here. Solve the rest first, then answer each of these from its crossings "
+                  f"and what its text does say. Annotate it if the text proves sound; else withhold that clue, saying what "
+                  f"its text lacks, and it is read again off the page. It is no reason to withdraw the puzzle.", ""]
     notes = nation_key.notes_for(puzzle)
     for e in sorted(puzzle["entries"],
                     key=lambda e: (e["direction"], e["number"])):
         lines.append(f"{entry_id(e)}  {label(e)} ({e['length']}) {e['clue'].get('text', '')}")
+        if entry_id(e) in suspect:
+            lines.append(f"    may be misprinted: {suspect[entry_id(e)]}")
         if entry_id(e) in printed:
             lines.append(f"    printed answer: {printed[entry_id(e)]} (the paper's own: your fill must agree)")
         elif entry_id(e) in filed:

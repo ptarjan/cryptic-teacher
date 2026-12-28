@@ -73,11 +73,12 @@ def kept(pid):
     return bool(marked) and held and marked == current(pid)
 
 
-def mark(pid, seen=None, home=None):
-    """Mark the kept fill of `pid`. `seen` is the file a solving run's digest was written to as it began
+def mark(pid, seen=None, home=None, said=""):
+    """Mark the kept fill of `pid`. `said` is the digest of what it answers, when the caller has it. `seen` is the file a solving run's digest was written to as it began
     (tools/puzzle_worker.sh worker_annotate): master can move the puzzle under a run. Without it, the
     puzzle as it is now."""
-    said = Path(seen).read_text(encoding="utf-8").strip() if seen and Path(seen).is_file() else ""
+    if not said and seen and Path(seen).is_file():
+        said = Path(seen).read_text(encoding="utf-8").strip()
     said = said or current(pid)
     target = Path(home or folder()) / f"{pid}.reuse"
     if not said:
@@ -85,6 +86,16 @@ def mark(pid, seen=None, home=None):
         return
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(said + "\n", encoding="utf-8")
+
+
+def spent(pid, home=None):
+    """What was kept of `pid` has landed: a later redo of its clues does not start from it. The files stay, for an audit."""
+    (Path(home or folder()) / f"{pid}.reuse").unlink(missing_ok=True)
+
+
+def files(pid):
+    """The kept files the next run on `pid` starts from, its mark among them; none when it starts afresh."""
+    return [f for f in (folder() / f"{pid}{end}" for end in (".json", ".ann.json", ".reuse")) if f.is_file()] if kept(pid) else []
 
 
 def stash(pid, fill=None, ann=None, seen=None):
