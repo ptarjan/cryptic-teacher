@@ -164,10 +164,9 @@ check("yesterday's ledger is not today's", plans_counts(time.mktime((2026, 10, 1
 
 # The choice, read off what each unit runs before its own build step.
 for k in [f"fetch:{f}" for f in du.FETCHERS + du.SLOW_FETCHERS] + ["wayback:privateeye", "solutions", "cache-sync",
-          "ft-pdf", "progress-counts", "canberra-reprints", "minute", "reports", "checks"]:
+          "ft-pdf", "progress-counts", "canberra-reprints", "minute", "reports", "checks", "annotate:p1"]:
     check(f"{k} skips the start rebuild", du.reads_generated(k), False)
-for k in ["annotate:p1", "miss:p1:3a"]:
-    check(f"{k} keeps the start rebuild", du.reads_generated(k), True)
+check("miss keeps the start rebuild", du.reads_generated("miss:p1:3a"), True)
 
 # The CLI daily_update.sh reads: "none" skips, anything else (an unknown kind
 # prints nothing) rebuilds.
@@ -178,7 +177,8 @@ def generated(kind):
 
 
 check("generated fetch:fetch_independent", generated("fetch:fetch_independent"), "none")
-check("generated annotate:x", generated("annotate:x"), "all")
+check("generated annotate:x", generated("annotate:x"), "none")
+check("generated miss:x:3a", generated("miss:x:3a"), "all")
 check("generated of an unknown kind prints nothing", generated("nosuch"), "")
 # A fetch:* unit failing FETCH_FAIL_ALERT ticks in a row alerts once, with its own last error line.
 import unit_queue

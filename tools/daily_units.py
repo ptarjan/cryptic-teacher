@@ -212,13 +212,12 @@ GENERATED = {
     # puzzle_integrity.py and turn_cost.py nothing generated. Waiting for the
     # rebuild took 35 of its 45 minutes and got it killed (2026-10-15).
     "checks": False,
-    # The validators and tools/smoke_test.js read index.js, the shims and
-    # abbreviations.js, and a run that edits tools/ pushes through its tests.
-    # Only the node harnesses read a shim's content, and they boot through
-    # tools/reindex.js, which has any shim the rebuild left unchecked
-    # (puzzles/shims.lazy) made first: the rebuild itself makes only the
-    # shims that are missing or of a changed puzzle.
-    "annotate": True,
+    # The session and the checks of its answers read puzzle files, the clue store and the abbreviations' source, as in
+    # a cloud session or the hint burn's tree, which hold no index either.
+    "annotate": False,
+    # Its session edits tools/ and runs the tests, whose node harnesses read index.js, abbreviations.js and the shims.
+    # They boot through tools/reindex.js, which has any shim the rebuild left unchecked (puzzles/shims.lazy) made
+    # first: the rebuild itself makes only the shims that are missing or of a changed puzzle.
     "miss": True,
 }
 
