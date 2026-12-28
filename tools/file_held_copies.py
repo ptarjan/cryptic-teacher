@@ -257,10 +257,12 @@ def typed_copy(fa, copy_, clues, alike=(), like=None, unprinted=()):
     import puzzle_io
     import quick_set_held
     lengths = {light_of(e): e.get("length") for e in copy_["entries"]}
-    # a list typed without one count is a paper's that prints none, where most of the copy's own clues lack one too
+    # a list typed without a count is a paper's that prints none, where most of the copy's own clues lack one too. Some such
+    # papers count the answer of several words alone, "(3-4)" (The Nation, 1943-46): a count of one part is of another kind
     like = like or copy_
-    countless = not any(count for _, count in clues.values()) and count_of("", like, 0) is not None
-    bare = {k: count_of(text, like, lengths[k]) for k, (text, _) in clues.items() if k in lengths} if countless else {}
+    countless = all(not count or re.search(r"\d\D+\d", count) for _, count in clues.values()) and count_of("", like, 0) is not None
+    bare = {k: count_of(text, like, lengths[k]) for k, (text, count) in clues.items()
+            if k in lengths and not count} if countless else {}
     clues = {k: (text, count or bare.get(k, {}).get("enumeration")) for k, (text, count) in clues.items()}
     lengths = {k: v for k, v in lengths.items() if k not in unprinted}
     tails = linked_tails(copy_, clues, lengths)
