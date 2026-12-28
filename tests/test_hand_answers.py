@@ -11,6 +11,7 @@ import _path  # puts tools/ on sys.path
 import file_archive_org_puzzles as archive
 import hand_answers as H
 import provenance
+import source_rows
 from _check import indented as check, fails
 
 
@@ -254,11 +255,51 @@ eight = sheet(number="8", caption="CROSSWORD SOLUTION 8")
 check("a number as many readers read otherwise is not the puzzle's",
       "read otherwise by c, d" in H.typed_answers(blank, {"a": sheet(), "b": sheet(), "c": eight, "d": eight}, "2000-01-02")[2])
 check("one who reads it otherwise is outvoted", "otherwise" not in typed(sheet(), sheet(), eight)[2])
+# A number no one can read for sure: a solve made from the clues names the grid by its letters, and nothing less does.
+clues = copy.deepcopy(solved)
+clues["entries"][2]["solution"] = "TEA"
+blurred = [sheet(), eight, sheet(number=None, caption="CROSSWORD SOLUTION")]
+
+
+def named(sheets, of=clues):
+    return H.typed_answers(of, dict(zip("abcd", sheets)), "2000-01-02")
+
+
+def regrid(*grids):
+    return [[{**g[0], "grid": rows}] for g, rows in zip(blurred, grids)]
+
+
+check("its letters name a grid whose number is blurred", named(blurred)[0] == {"1-across": "CAT", "1-down": "COW", "2-down": "TEA"})
+check("and the lights that did are counted",
+      H.named_by_letters(clues, dict(zip("abc", blurred)))[1] == {"agreed": 3, "solved": 3, "lights": 3})
+check("two readers do not name one", "three are wanted" in named(blurred[:2])[2])
+check("the blocks alone do not: it waits for a solve", "waits for a solve" in named(blurred, blank)[2])
+part = copy.deepcopy(clues)
+part["entries"][2]["solution"] = None
+check("nor a solve of under 80% of the lights", "waits for a solve" in named(blurred, part)[2])
+marked = copy.deepcopy(clues)
+marked["solutions"]["printed"] = {"2-down": "TEA"}
+check("an answer off a page is no part of the solve", "waits for a solve" in named(blurred, marked)[2])
+other = regrid(*[["CAT", "O#E", "W#N"]] * 3)
+check("an answer all read otherwise is another puzzle's", "2-down is solved TEA, typed TEN" in named(other)[2])
+source_rows.SOURCE_ANSWER_WRONG[("times-1", "2-down")] = ("TEN", "TEA", "why")
+check("but a proven misprint still names it",
+      H.named_by_letters(clues, dict(zip("abc", other)))[1] == {"agreed": 2, "solved": 3, "lights": 3})
+del source_rows.SOURCE_ANSWER_WRONG[("times-1", "2-down")]
+torn = regrid(["CAT", "O#E", "W#?"], ["CAT", "O#E", "W#A"], ["CAT", "O#E", "W#A"])
+check("one square of a light unread leaves it named", named(torn)[0]["2-down"] == "TEA")
+torn = regrid(["CAT", "O#?", "W#?"], ["CAT", "O#E", "W#A"], ["CAT", "O#E", "W#A"])
+check("two do not", "2 squares not read" in named(torn)[2])
+
 filed = copy.deepcopy(blank)
 for e in filed["entries"]:
     e["solution"] = typed(*[sheet()] * 3)[0][entry_id(e)]
 filed["solutions"]["origin"] = "published"
 check("answers filed as the paper's pass provenance", not provenance.check(filed))
+filed["solutions"]["namedByLetters"] = {"agreed": 3, "solved": 3, "lights": 3}
+check("so do those named by their letters", not provenance.check(filed))
+filed["solutions"]["namedByLetters"] = {"agreed": 4, "solved": 3, "lights": 3}
+check("counts that cannot be are refused", any("namedByLetters" in f for f in provenance.check(filed)))
 
 # A barred grid has no blocks: the thick lines read off the print must be its own, every one.
 own = ["r..", "..b", "..."]

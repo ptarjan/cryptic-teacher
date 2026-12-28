@@ -1665,6 +1665,17 @@
      },
      "description": "Entry id -> the date a person read that light off the paper's printed solution grid by eye (tools/hand_answers.py). The answer is the print's; no reread, repair or merge changes or drops it."
     },
+    "namedByLetters": {
+     "type": "object",
+     "required": ["agreed", "solved", "lights"],
+     "additionalProperties": false,
+     "properties": {
+      "agreed": {"type": "integer", "minimum": 1},
+      "solved": {"type": "integer", "minimum": 1},
+      "lights": {"type": "integer", "minimum": 1}
+     },
+     "description": "The printed solution was known for this puzzle's by its letters, the number over it being too blurred to read (hand_answers.named_by_letters): of the puzzle's lights, how many a solve made from the clues had answered, and how many of those read letter for letter the same."
+    },
     "restored": {
      "type": "object",
      "minProperties": 1,

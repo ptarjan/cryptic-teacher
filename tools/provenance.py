@@ -1135,6 +1135,9 @@ def derive(puzzle, claimed, acquired_on, previously=None):
     # A restored mark is the file's too (restored_lights): kept on every write, or the next reread's clearing rule blanks the word again.
     if restored_lights(puzzle):
         solutions["restored"] = restored_lights(puzzle)
+    # How the printed solution was known for this puzzle's, its number blurred (hand_answers.named_by_letters)
+    if origin == "published" and (puzzle.get("solutions") or {}).get("namedByLetters"):
+        solutions["namedByLetters"] = puzzle["solutions"]["namedByLetters"]
     # Only the run that wrote the hints knew its model; dropped with the hints.
     credits = puzzle.get("annotatedBy") if has_hints(puzzle) else None
     return {"source": source, "solutions": solutions,
@@ -1239,6 +1242,13 @@ def check(puzzle):
             if lid not in held or not held[lid] or not isinstance(day, str) or not ISO_DATE.fullmatch(day):
                 findings.append(f"solutions.hand lists {lid!r} dated {day!r}, but it must be an answered light "
                                 f"of the file and a date (YYYY-MM-DD)")
+    if "namedByLetters" in solutions:
+        named = solutions["namedByLetters"]
+        if not (origin == "published" and isinstance(named, dict) and set(named) == {"agreed", "solved", "lights"}
+                and all(isinstance(n, int) for n in named.values())
+                and 0 < named["agreed"] <= named["solved"] <= named["lights"] == len(puzzle.get("entries") or [])):
+            findings.append(f"solutions.namedByLetters is {named!r}: it holds the counts agreed, solved and lights, "
+                            f"on a published answer key")
     if "restored" in solutions:
         held = {entry_id(e): (e.get("solution") or "").strip() for e in puzzle.get("entries") or []}
         for lid, word in (restored_lights(puzzle) or {"restored": None}).items():
