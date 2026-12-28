@@ -35,5 +35,16 @@ check("a quoted clue word 'hidden' is not the card's own signal",
 check("the card's own 'hidden' still trips the check",
       raises("The answer is hidden in the clue itself"))
 
+# An answer written in digits has no letters to underline. The span search then matched an
+# empty run and died with IndexError, which stopped every deploy (2026-12-28).
+try:
+    m.hidden_span("Year seen in 1984 book", "1984", "1984")
+    refused = False
+except SystemExit:
+    refused = True
+check("a hidden answer of digits is refused, not crashed on", refused)
+check("a hidden answer of letters is still found",
+      m.hidden_span("Some pest omitted", "pest omitted", "PESTO") == (5, 11))
+
 print("FAIL" if fails else "ok")
 sys.exit(1 if fails else 0)

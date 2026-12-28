@@ -176,6 +176,8 @@ def hidden_span(clue, fragment, answer):
     fs, fe = span_of(clue, fragment)
     letters = [i for i in range(fs, fe) if clue[i].isalpha()]
     want = validate_base.letters(answer)
+    if not want:                # an answer of digits hides no letters
+        raise SystemExit(f"og card: {answer!r} has no letters to find in {fragment!r}")
     for k in range(len(letters) - len(want) + 1):
         run = letters[k:k + len(want)]
         if "".join(clue[i] for i in run).upper() == want:
