@@ -408,6 +408,11 @@ with mock.patch.dict(T.RECOUNTED, {"2026-10-08": "counted a new way."}):
     old, bar = re.search(r'class="old" points="([^"]*)"', line)[1], re.search(r'<line x1="(\d+)"', line)[1]
     assert old.split()[-1].split(",")[0] == bar == re.search(r'<circle cx="(\d+)"', line)[1], line
     assert "counted a new way since 8 Oct" in line, line
+    # The old line goes on along the upright to the new count: to the dot alone, or to the new line's start.
+    assert old.split()[-1] == ",".join(re.search(r'<circle cx="(\d+)" cy="(\d+)"', line).groups()), line
+    line = T.spark({"2026-10-06": 9, "2026-10-07": 8, "2026-10-08": 3, "2026-10-09": 5}, "read")
+    old, new = re.findall(r'<polyline[^>]* points="([^"]*)"', line)
+    assert old.split()[-1] == new.split()[0], line
     assert "8 Oct" in T.recount_note("2026-10-09") and T.recount_note("2026-10-15") == ""
 
 # A night is kept as the ledger's own buckets, a line a day, and read back as piles only beside its row of the history.

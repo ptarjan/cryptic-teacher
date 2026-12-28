@@ -147,7 +147,7 @@ def since(day, today):
 
 def spark(counts, kind):
     """A pile's counts by day as a small line from zero up. At a recount a dashed upright divides it, and the
-    line before it is faint and runs level up to it."""
+    line before it is faint, runs level up to it and then up or down it to the first count made the new way."""
     days, top = list(counts), max(counts.values(), default=0)
     if len(days) < 2 or not top:
         return ""
@@ -159,12 +159,13 @@ def spark(counts, kind):
         return f"{PAD + (ordinal(day) - first) * (W - 2 * PAD) / span:.0f}"
 
     for day, n in counts.items():
+        y = f"{H - PAD - n * (H - 2 * PAD) / top:.0f}"
         if last and kind not in SITE_KINDS and recounted(last, day):
-            runs[-1].append(f"{x_of(day)},{runs[-1][-1].split(',')[1]}")
+            runs[-1] += [f"{x_of(day)},{runs[-1][-1].split(',')[1]}", f"{x_of(day)},{y}"]
             runs.append([])
             bars += f'<line x1="{x_of(day)}" x2="{x_of(day)}" y1="0" y2="{H}"/>'
             since = f", counted a new way since {short_day(day)}"
-        runs[-1].append(f"{x_of(day)},{H - PAD - n * (H - 2 * PAD) / top:.0f}")
+        runs[-1].append(f"{x_of(day)},{y}")
         last = day
     lines = ""
     for run in runs:
