@@ -425,16 +425,37 @@ def printed_pair(entries, ids):
     return len(text.split()) < PRINTED_PAIR_WORDS and not re.match(r"see\b", text, re.I)
 
 
-def duplicated_clues(entries, one_list=False, times=False):
+def counted_apart(entries, ids):
+    """Whether the lights `ids` carry the same words under counts that all differ, each a printed one filling its own
+    light: "Cut (7)" and "Cut (6)" are two printed clues, a line read twice brings one count with it."""
+    by = {entry_id(e): e for e in entries}
+    said = []
+    for i in ids:
+        e = by.get(i) or {}
+        clue = e.get("clue") or {}
+        count = clue.get("enumeration")
+        if not count or clue.get("countFrom") == "grid" or e.get("group") \
+                or sum(enumeration.counts(count)) != e.get("length"):
+            return False
+        said.append(count)
+    return len(set(said)) == len(said)
+
+
+def duplicated_clues(entries, one_list=False, times=False, counts=True):
     """[[entry id, ...]] of lights served the same clue words, "See N" stubs,
     "See preamble" pointers (PREAMBLE_POINTER)
     and clues with no letters aside. A source serving one clue on two lights has lost
     one of them; SOURCE_CLUE_WRONG is where the printed one goes.
+    Lights whose clues all carry `printedTwice` are none either: the typed
+    page printed the words on each (file_typed_pages.printed_twice).
+    A group whose every clue is marked `printedRepeat` is the print's own
+    repeat (file_typed_pages.printed_repeats) and is left out.
     With `one_list`, only lights in the same direction count: a reading lays
     each printed line in its own list, so the same words under ACROSS and
     under DOWN are printed twice (Listener No 3's 32A and 2D, "An
     exclamation."). With `times`, so is a printed_pair of the Times.
-    The mend_held rereads pass it for a Times file."""
+    The mend_held rereads pass it for a Times file. counts=False keeps the
+    lights counted_apart excuses, for the caller that marks them."""
     seen = {}
     for e in entries:
         text = (e.get("clue") or {}).get("text") or ""
@@ -442,7 +463,12 @@ def duplicated_clues(entries, one_list=False, times=False):
         if words and not is_continuation(text) and not PREAMBLE_POINTER.fullmatch(text.strip(" .…\t\n")):
             seen.setdefault((e.get("direction") if one_list else None, words), []).append(entry_id(e))
     # With `times`, a printed_pair of the Times is no duplicate.
-    return [ids for ids in seen.values() if len(ids) > 1 and not (times and printed_pair(entries, ids))]
+    # Each mark excuses only lights that all carry it: printedRepeat also excuses the run of words (interleaved), so it
+    # takes a look at the page, which printedTwice (counts that differ) does not.
+    marked = [{entry_id(e) for e in entries if (e.get("clue") or {}).get(k)} for k in ("printedTwice", "printedRepeat")]
+    return [ids for ids in seen.values()
+            if len(ids) > 1 and not any(set(ids) <= m for m in marked) and not (times and printed_pair(entries, ids))
+            and not (counts and counted_apart(entries, ids))]
 
 
 def clue_leftovers(entries):

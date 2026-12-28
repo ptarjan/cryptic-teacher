@@ -169,6 +169,9 @@ check("a linked clue's second light the grid has only in the other list is that 
 got, notes = f.mended(OPEN, {**across_link, only_down: {"text": f"See {hn}A."}})
 check("and so where that one reads 'See NA.' (No 273's 26 Down, 'See 37A.')", (None, [head, only_down]),
       (f.lights_fit(OPEN, got), got[head]["group"]))
+got, notes = f.mended(OPEN, {**across_link, only_down: {"text": f"See {hn}."}})
+check("a pointer at the head on that light stands as printed (No 351's 'See 5.')",
+      ([head, only_down], f"See {hn}."), (got[head]["group"], got[only_down]["text"]))
 own = {**named, head: {"text": "clue", "group": [head, only_down.replace("down", "across")]},
        only_down.replace("down", "across"): {"text": f"See {hn}"}}
 got, notes = f.mended(OPEN, {**own, only_down: {"text": "its own words"}})
@@ -720,6 +723,15 @@ check("... part of a longer run", True, "no whole run" in gate(bars=[".....", ".
 check("... a run an entry covers", True, "is an entry's" in gate(unnumberedRuns=[one(0, 0)]))
 check("... a run listed twice", True, "listed twice" in gate(unnumberedRuns=[one(0, 1), one(0, 1)]))
 check("... a run on a grid with no bars", True, "no bars" in gate(bars=None))
+# a blocked grid with a run of two the page leaves unnumbered (No 1301) lists it too
+blocked = {"dimensions": {"cols": 3, "rows": 3}, "unnumberedRuns": [one(0, 2)], "entries": [
+    {"number": 1, "direction": "across", "position": {"x": 0, "y": 0}, "length": 3},
+    {"number": 1, "direction": "down", "position": {"x": 0, "y": 0}, "length": 3}]}
+check("a blocked grid lists its unnumbered run of two", None, puzzle_integrity.unnumbered_fault(
+    {**blocked, "entries": blocked["entries"] + [{"number": 2, "direction": "down", "position": {"x": 1, "y": 0}, "length": 3}]}))
+check("a blocked grid's blocks and runs pass page_bars", None, f.page_bars(
+    {"sides": {(r, c, s): 1.0 for r in range(3) for c in range(3) for s in "rb" if (c < 2 if s == "r" else r < 2)}, "thin": 1.0},
+    ["r.#", "...", "..."])[2])
 check("a bar the page does not print is refused", True,
       "does not print" in (f.page_bars({"sides": rules, "thin": 1.0}, ["..r..", ".r...", ".....", "....."])[2] or ""))
 check("a run whose side was not measured is refused", True, "not measured" in (f.page_bars(

@@ -80,5 +80,45 @@ def test_a_citation_of_the_solution_heading():
     assert not cited_heading(2761, 2762, None, None) and not cited_heading(2683, 2683, 2683, None)
 
 
+def test_the_title_a_page_files_off_is_recorded():
+    titles = [{"number": 1583, "leaf": 0}]
+    assert ftyped.read_as(titles, 1588, 0) == {"read_as": 1583}
+    assert ftyped.read_as(titles, 1583, 0) == {} and ftyped.read_as([], 1588, 0) == {}
+
+
+def test_a_grid_of_another_size_or_a_solution_judges_no_typing(tmp_path):
+    from PIL import Image, ImageDraw
+    quick = ["." * 13] * 13
+    assert ftyped.no_evidence(quick, {"a": ["." * 15] * 15}, tmp_path / "none.png")
+    assert not ftyped.no_evidence(quick, {"a": quick}, tmp_path / "none.png")
+    for letters in (False, True):
+        img = Image.new("L", (460, 460), 255)
+        draw = ImageDraw.Draw(img)
+        rows = ["".join("#" if r % 2 and c % 2 else "." for c in range(15)) for r in range(15)]
+        for r in range(15):
+            for c in range(15):
+                box = (5 + 30 * c, 5 + 30 * r, 35 + 30 * c, 35 + 30 * r)
+                draw.rectangle(box, fill=0 if rows[r][c] == "#" else 255, outline=0, width=2)
+                if letters and rows[r][c] == ".":
+                    draw.rectangle((box[0] + 10, box[1] + 9, box[0] + 20, box[1] + 23), fill=0)
+        img.save(tmp_path / "grid.png")
+        assert ftyped.solved(tmp_path / "grid.png", rows) == letters
+
+
+def test_two_numbers_the_paper_swapped():
+    import datetime
+    from fa_titles import swapped_weeks
+    held = {3027: datetime.date(1984, 5, 13), 3029: datetime.date(1984, 5, 20)}
+    assert swapped_weeks(3028, datetime.date(1984, 5, 27), held)
+    assert not swapped_weeks(3030, datetime.date(1984, 5, 27), held)
+
+
+def test_a_recorded_misprinted_count_fills_its_light():
+    import file_held_copies
+    assert file_held_copies.count_fits("sundaytimes-3975", "17-down", "7", 9)
+    assert not file_held_copies.misfit({"17-down": 9}, {"17-down": ("Gives up", "7")}, pid="sundaytimes-3975")
+    assert not file_held_copies.count_fits("sundaytimes-3975", "1-across", "7", 9)
+
+
 if __name__ == "__main__":
     _calls.run(globals())

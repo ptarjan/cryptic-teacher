@@ -3197,7 +3197,8 @@ def clean(text):
     text = re.sub(r"(?<=[a-z]{2})" + "".join(rf"(?<!\b{a})" for a in ABBREVIATED) + r"\.(?=\s+[a-z])", ",", text)
     # A lone "A" is no abbreviation before a lower-case word: its stop is a
     # speck ("A. junction", No 3's 28D), even where every reader saw it.
-    text = re.sub(r"(?<![A-Za-z.'])A\.(?=\s+[a-z])", "A", text)
+    # One after a capital's stop is an abbreviation's last ("B. A. in turns", "O. P. A. used").
+    text = re.sub(r"(?<![A-Za-z.'])(?<![A-Z]\. )A\.(?=\s+[a-z])", "A", text)
     # A stop read twice after a word ends no clue: "1857..", not an ellipsis.
     text = re.sub(r"(?<=\w)\.\.(?!\.)", ".", text)
     # A speck read as a hyphen after a lone "A" or "to" ("A-town", "to-part");
@@ -3735,8 +3736,12 @@ def bled(text, printed=()):
     clue (scan_queue.file_puzzle)."""
     text = text or ""
     # A number the clue's asPrinted keeps ("24" of "24 English trees": a reference to a light) is the clue's own words.
-    m = next((m for m in NUMBERED_IN.finditer(text) if re.match(r"\s*(\d+)", m.group()).group(1) not in printed), None)
+    kept = {t.strip(EDGE) for t in printed} | set(printed)  # "58." keeps 58
+    m = next((m for m in NUMBERED_IN.finditer(text) if re.match(r"\s*(\d+)", m.group()).group(1) not in kept), None)
+    # So is a number of a clue seen printed on its scan, letter for letter ("put 4 into 3. How pointless").
     if m:
+        import source_rows  # lazy, as ocr_clues takes it elsewhere
+    if m and not source_rows.seen_print(text):
         return f"holds a clue number and text: {text[m.start():m.end() + 12].strip()!r}"
     m = PAGE_TEXT.search(text)
     if m:
@@ -4759,7 +4764,8 @@ EARLIER_REPEAT = "an earlier word repeated inside the clue"
 def lone_printed(text):
     """The lone small letters of a clue a print can itself set, which the stray-letter check passes where two readers typed
     them (asPrinted): an "x" for the times sign, every one directly before a figure ("x 8?"), and an "o" for "of", every
-    one between two words ("a ring o waggons"). Every token of a clue a crop was seen to print letter for letter
+    one between two words ("a ring o waggons"), and a "p." with its stop before a page's figure or "per" ("p. 1",
+    "ten p. per gall."). Every token of a clue a crop was seen to print letter for letter
     (source_rows.seen_print)."""
     import source_rows  # not at the top: source_rows' imports come back round to this module
     raw = (text or "").split()
@@ -4771,8 +4777,11 @@ def lone_printed(text):
 
     def before_figure(i):
         return raw[i + 1:i + 2] != [] and raw[i + 1][:1].isdigit()
+
+    def page_or_pence(i):
+        return before_figure(i) or raw[i + 1:i + 2] == ["per"]
     out = set()
-    for letter, fits in (("x", before_figure), ("o", after_word)):
+    for letter, fits in (("x", before_figure), ("o", after_word), ("p.", page_or_pence)):
         if (at := [i for i, t in enumerate(raw) if t == letter]) and all(map(fits, at)):
             out.add(letter)
     return out
@@ -5162,6 +5171,7 @@ def suspect(text, vouched=(), printed=()):
     return out + [(t, why) for t, why in stray(text)
                   if not (why == "a word doubled" and t in doubled
                           or why == "a stray letter" and t in blanked
+                          or why == "a stray letter" and t.strip(EDGE).lower() == "\xe0"  # "\xe0 la", French's own word
                           or why == "a stray letter" and t in printed and t in lone_printed(text))]
 
 

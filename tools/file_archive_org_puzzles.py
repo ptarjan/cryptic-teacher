@@ -219,7 +219,7 @@ import puzzle_paths
 import downloads
 import edition_commit
 from edition_commit import filer_path, strayed
-from interleaved import CLUE_TOKEN, _HYPHEN_NUMBER, _REFERS, _STRAY_MARK, interleaved_clues
+from interleaved import CLUE_TOKEN, _HYPHEN_NUMBER, _REFERS, _STRAY_MARK, interleaved_clues, printed_repeats
 from ocr_clues import (
     READERS,
     UPSCALE,
@@ -357,7 +357,7 @@ from fa_titles import (  # moved there; every name stays this module's too
     other_headed, other_series_titles, paired_titles, prize_headings, quick_captions, quick_rows, row_joined_lines,
     run_on_solutions, small_titles, solution_heading_words, solution_like, solution_over_number, solution_to_puzzle,
     solution_word, spelt_agrees, spelt_ordinal, split_words, sunday_across_labels, sunday_heading_blocks, sunday_heading_box, sunday_label_next,
-    sunday_headings_loose, cited_heading, sunday_loose_rows, sunday_near_titled, sunday_no_labels, sunday_winners_mended,
+    sunday_headings_loose, cited_heading, sunday_loose_rows, swapped_weeks, sunday_near_titled, sunday_no_labels, sunday_winners_mended,
     tele_loose_heading, tele_numbered_found, tele_numbered_heads, tele_pair_heads, tele_prize_line_date,
     tele_prize_line_numbers, tele_prize_whole_headings, tele_run_on_solutions, telegraph_loose_heading, title_bands,
     title_over_box, title_over_paper, title_strips, titled_solutions, weekly_pairs, window_first_opening)
@@ -6269,7 +6269,7 @@ def sunday_far_title_of(rel, scan):
     return got[0] if got else None
 
 
-def sunday_page_reads(d, leaf):
+def sunday_label_reads(d, leaf):
     """{reader[.tail]: words} of the cached whole-page reads (never made here) of leaf `leaf` of edition directory `d`."""
     reads = {}
     for which, tail in itertools.product(PAGE_READERS, ("", ".gf")):
@@ -6284,7 +6284,7 @@ def sunday_page_reads(d, leaf):
 def sunday_label(d, leaf, day, title, held):
     """fa_titles.sunday_label_next over the cached whole-page reads of leaf `leaf` of Sunday Times edition directory
     `d`: (the number its ACROSS label gives, one over `title`, the label's box), or None."""
-    return sunday_label_next(sunday_page_reads(d, leaf), title, sunday_implied(day, held), filed=held.get(title) == day)
+    return sunday_label_next(sunday_label_reads(d, leaf), title, sunday_implied(day, held), filed=held.get(title) == day)
 
 
 def sunday_label_titled(d, found):
@@ -6304,7 +6304,7 @@ def sunday_label_titled(d, found):
         return found
     n, box = got
     if titles[0].get("box"):
-        box = sunday_heading_box(sunday_page_reads(d, titles[0]["leaf"]), titles[0]["number"], titles[0]["box"])
+        box = sunday_heading_box(sunday_label_reads(d, titles[0]["leaf"]), titles[0]["number"], titles[0]["box"])
     title = {"number": n, "leaf": titles[0]["leaf"], "box": box, "titleReadBy": [SUNDAY_LABEL_TITLE]}
     return {**found, "puzzles": [title if p is titles[0] else p for p in found["puzzles"]],
             "solutions": [s for s in found.get("solutions") or () if s["number"] != n]}
@@ -10500,6 +10500,10 @@ def _filed_number(d, found, hit):
     elif vouched and n == hit["number"] and held.get(n) not in (None, day) and n in held_scans(filing_series(paper)).get(
             (page_url(d, found, hit["leaf"]), held[n].isoformat()), ()):
         return n, held[n], None
+    # SWAPPED_WEEKS: a weekly paper that printed two numbers the wrong way round keeps them as printed.
+    if paper is GALE_SUNDAY_TIMES and n == hit["number"] and swapped_weeks(n, day, held):
+        why = same_scan(n, page_url(d, found, hit["leaf"]), day, filing_series(paper))
+        return (None if why else n), day, why
     number, why = placed(n, day, held, vouched)
     # SAME_DAY_COUNT: a page never files as the count of a day another page already holds that number for (1648's page under
     # the 1,638 filed for its date): the count is that other page's.
@@ -24726,7 +24730,8 @@ def interleaved_lights(puzzle):
     share whole is left out: it does not say which of the two is the spliced one, and a good held clue must not go."""
     texts = {entry_id(e): (e.get("clue") or {}).get("text") for e in puzzle.get("entries") or ()
              if isinstance(e.get("clue"), dict) and e.get("number") and e.get("direction")}
-    out = {k: why for k, why in interleaved_clues({k: t for k, t in texts.items() if t}, puzzle.get("id")).items()
+    out = {k: why for k, why in interleaved_clues({k: t for k, t in texts.items() if t}, puzzle.get("id"),
+                                                  printed_repeats([e for e in puzzle.get("entries") or () if e.get("number") and e.get("direction")])).items()
            if "in pieces" in why or "line-end hyphen" in why}
     # HYPHEN_ALONE: interleaved_clues names a clue by the first thing it finds, and a run two clues share whole (13 across's "May be seen
     # in the" inside 25 across) is no proof which one is spliced; a clue number after a line-end hyphen ("no- 13 May be") is proof alone.

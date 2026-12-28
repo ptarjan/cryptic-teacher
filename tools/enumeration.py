@@ -502,3 +502,16 @@ def glued_count(text, totals=()):
         if counts(printed) and sum(counts(printed)) in set(totals):
             return words, _spelling(printed)
     return None
+
+
+#: A clue's own brackets while its count is parsed off the line: two characters no page prints.
+_BRACKETS, _HELD_BRACKETS = "()", "\ue000\ue001"
+
+
+def hide_brackets(text):
+    """`text` with its brackets out of the count parser's sight; show_brackets puts them back."""
+    return text.translate(str.maketrans(_BRACKETS, _HELD_BRACKETS))
+
+
+def show_brackets(text):
+    return text.translate(str.maketrans(_HELD_BRACKETS, _BRACKETS))

@@ -38,6 +38,7 @@ import argparse
 import collections
 import copy
 import datetime
+import itertools
 import json
 import os
 import re
@@ -135,8 +136,8 @@ def right_edge(fa, edition, verdict, hit):
 #: A typed clue line: "A 1 the clue (4, 3)".
 TYPED = re.compile(r"^([AD]) (\d{1,2})(?: |(?=[&,]))\s*(.*\S)\s*$")
 #: The count a typed clue ends with: an apostrophe ("5'1,4") and a colon ("3,2,6:4,2,3") are marks a paper prints, and a
-#: stop the print sets inside the bracket, "(7.)", is no part of it.
-COUNT = re.compile(r"\s*\(\s*(\d{1,2}(?:\s*[,\-:'\u2019]\s*\d{1,2})*)\s*\.?\s*\)$")
+#: stop or dots of omission the print sets inside the bracket, "(7.)", "(4,3,6 ...)", are no part of it.
+COUNT = re.compile(r"\s*\(\s*(\d{1,2}(?:\s*[,\-:'\u2019]\s*\d{1,2})*)\s*(?:\.(?:\s?\.\s?\.)?|\u2026)?\s*\)$")
 
 
 def typed_clues(paths):
@@ -155,7 +156,8 @@ def typed_clues(paths):
             m = TYPED.match(line.strip())
             if not m:
                 return None, f"not a clue line: {line[:80]!r}"
-            text, count = m.group(3), COUNT.search(m.group(3))
+            said = re.sub(r"\((\d{1,2})\s*&\s*(\d{1,2})\)$", r"(\1,\2)", m.group(3))  # "(5 & 5)", a linked pair's
+            text, count = said, COUNT.search(said)
             if count:
                 text, count = text[:count.start()], quotes.straight(re.sub(r"\s", "", count.group(1)))
             else:  # a count printed with stops, spaces or "and" between its parts, "(6. 5)", "(5 2,6)", "(8 and 6)": kept as printed
@@ -192,9 +194,13 @@ HYPHEN_COUNT = re.compile(r"\(\s*(\d{1,2})\s*(?:,[^()]*\bhyphen(?:s|ated)?|[\u20
 #: "(4, hyphen, 4)": the two parts written out around the word. Its total.
 HYPHEN_PARTS = re.compile(r"\(\s*(\d{1,2})\s*,\s*hyphen\s*,\s*(\d{1,2})\s*\)\s*$", re.IGNORECASE)
 
+#: "(8, one word or two)", "(8, one or two words)", "(8, one word)": a count that leaves open how many words. Its total.
+EITHER_COUNT = re.compile(r"\(\s*(\d{1,2})\s*,\s*(?:one\s+word|(?:one|two|three)(?:\s+words?)?\s+or\s+(?:one|two|three)(?:\s+words?)?)"
+                          r"\s*\)\s*$", re.IGNORECASE)
+
 
 def worded_total(text):
-    """The total of a count in words ending `text`, "(12, 2 words)" or "(10, hyphen)", else None. Such a count stays on
+    """The total of a count in words ending `text`, "(12, 2 words)", "(10, hyphen)" or "(8, one word or two)", else None. Such a count stays on
     the text as printed, with no `enumeration`."""
     import enumeration
 
@@ -202,10 +208,10 @@ def worded_total(text):
         return said[0]
     if m := HYPHEN_PARTS.search(text or ""):
         return int(m.group(1)) + int(m.group(2))
-    return int(m.group(1)) if (m := HYPHEN_COUNT.search(text or "")) else None
+    return int(m.group(1)) if (m := HYPHEN_COUNT.search(text or "") or EITHER_COUNT.search(text or "")) else None
 
 
-def misfit(lengths, clues, countless=False):
+def misfit(lengths, clues, countless=False, pid=None):
     """The gate typed clues ({light: (text, count)}) fail on a grid's lights ({light: length}), or None. `countless`: the
     paper prints no counts, so a clue without one is whole (count_of)."""
     missing, extra = sorted(set(lengths) - set(clues)), sorted(set(clues) - set(lengths))
@@ -217,7 +223,7 @@ def misfit(lengths, clues, countless=False):
 
     def whole(light, text, count):
         if count:
-            return sum(map(int, re.findall(r"\d+", count))) == lengths[light]
+            return count_fits(pid, light, count, lengths[light])
         total = worded_total(text)
         return countless if total is None else total == lengths[light]
     wrong = sorted(k for k, (text, count) in clues.items() if not whole(k, text, count))
@@ -237,15 +243,15 @@ WAYS = {"a": "across", "across": "across", "ac": "across", "d": "down", "down": 
 
 #: A pointer and nothing else as a list prints one: "See 1", "See 1 down", or, on a light two linked answers
 #: share, "See 7 and 8".
-SEE_ITEM = r"\d{1,2}(?:\s+(?:across|down)\b)?"
+SEE_ITEM = r"\d{1,2}(?:\s+(?:across|down|ac|dn)\b\.?)?"
 SEE_LIST = re.compile(rf"see\s+({SEE_ITEM}(?:\s*(?:,|&|and\b)\s*{SEE_ITEM})*)\.?", re.IGNORECASE)
 
 
 def points_at(text, number, direction):
     """Whether `text` is such a pointer naming the clue of light `number`-`direction`."""
     m = SEE_LIST.fullmatch(text)
-    return bool(m) and any(int(n) == int(number) and way.lower() in ("", direction)
-                           for n, way in re.findall(r"(\d{1,2})(?:\s+(across|down))?", m.group(1), re.IGNORECASE))
+    return bool(m) and any(int(n) == int(number) and WAYS.get(way.lower(), "") in ("", direction)
+                           for n, way in re.findall(r"(\d{1,2})(?:\s+(across|down|ac|dn)\b)?", m.group(1), re.IGNORECASE))
 
 
 def label_of(light, text):
@@ -293,11 +299,34 @@ def label_links(copy_, clues):
                 if tail in clues and not pointer(tail):
                     own.setdefault(leader, []).append(tail)
             groups[leader] = group
+    for leader, tail in unlabelled_links(copy_, out, groups):
+        out[tail] = (f"See {leader.split('-')[0]}", None)
+        groups[leader] = [leader, tail]
     if groups:
         copy_ = {**copy_, "entries": [
             {**e, "group": groups[k], **({"selfClued": own[k]} if k in own else {})} if (k := light_of(e)) in groups else e
             for e in copy_["entries"]]}
     return out, copy_
+
+
+def unlabelled_links(copy_, clues, grouped):
+    """[(leader, tail)] of a linked clue typed without the print's "1 & 5" and with no "See 1" line: the one light of
+    `copy_` with no line at all, later in the leader's direction, where the leader's count fills the two together and
+    breaks its words or figures between them. Nothing where two lights have no line."""
+    cells = {light_of(e): e.get("length") for e in copy_["entries"] if len(e.get("group") or []) < 2}
+    bare = [k for k in (light_of(e) for e in copy_["entries"]) if k not in clues]
+    tails = {k for e in copy_["entries"] for k in (e.get("group") or [])[1:]} | {k for g in grouped.values() for k in g}
+    if len(bare) != 1 or bare[0] in tails or not cells.get(bare[0]):
+        return []
+    tail, out = bare[0], []
+    number, direction = tail.split("-")
+    for leader, (_, count) in clues.items():
+        parts = [int(n) for n in re.findall(r"\d+", count or "")]
+        first, way = leader.split("-")
+        if way == direction and int(first) < int(number) and leader not in grouped and cells.get(leader) \
+                and sum(parts) == cells[leader] + cells[tail] and cells[leader] in itertools.accumulate(parts):
+            out.append((leader, tail))
+    return out if len(out) == 1 else []
 
 
 def linked_tails(copy_, clues, lengths):
@@ -321,7 +350,9 @@ def linked_tails(copy_, clues, lengths):
             continue
         if not count and len(group) < 2:
             continue  # a list without counts names its linked lights in the label alone
-        see = re.compile(rf"see {e['number']}( {e['direction']})?\.?", re.IGNORECASE)  # "See 1 down" names 1 down
+        short = {"across": "ac", "down": "dn"}[e["direction"]]
+        # "See 1 down" (or "1 dn.") names 1 down
+        see = re.compile(rf"see {e['number']}( {e['direction']}| {short}\.?)?\.?", re.IGNORECASE)
         if len(group) > 1:
             if group[0] != leader or set(group) - set(by_id) or not all(
                     points_at(clues[k][0] if k in clues else (by_id[k].get("clue") or {}).get("text") or "",
@@ -340,12 +371,24 @@ def linked_tails(copy_, clues, lengths):
     return out
 
 
-def odd_alike(text):
+def odd_alike(text, numbers=()):
     """The odd tokens of a clue two readers of the picture set alike ("135\u00b0", a pun's repeat): the print's own, its
-    asPrinted, not a machine's misread. A stray letter is never one, but those a print sets alone (lone_printed)."""
+    asPrinted, not a machine's misread. A stray letter is never one, but those a print sets alone (lone_printed). A
+    number of the puzzle's lights (`numbers`) set before a capital is the clue citing that light ("One of 13 Mack
+    saw"), kept too."""
     import ocr_clues
-    return list(dict.fromkeys(raw for raw, why in ocr_clues.suspect(text)
-                              if why != "a stray letter" or raw in ocr_clues.lone_printed(text)))
+    cited = [n for m in ocr_clues.NUMBERED_IN.finditer(text)
+             if (n := re.match(r"\s*(\d*)", m.group()).group(1)) and int(n) in numbers]
+    return list(dict.fromkeys(cited + [raw for raw, why in ocr_clues.suspect(text)
+                                       if why != "a stray letter" or raw in ocr_clues.lone_printed(text)]))
+
+
+def count_fits(pid, light, count, length):
+    """Whether the printed `count` of `light` fills its `length` cells, read by the count it means where the paper is
+    recorded to have printed it wrong (source_rows.printed_count_wrong); the clue keeps the printed one."""
+    import source_rows
+    meant = source_rows.printed_count_wrong(pid, light, count) or count
+    return sum(map(int, re.findall(r"\d+", meant))) == length
 
 
 def mostly_countless(clues):
@@ -397,7 +440,7 @@ def typed_copy(fa, copy_, clues, alike=(), like=None, unprinted=(), groups=None)
         bare[k] = {**bare[k], "enumeration": str(lengths[k])}
         clues[k] = (clues[k][0], str(lengths[k]))
     clues = {k: v for k, v in clues.items() if k not in kept}
-    if why := misfit(lengths, clues, countless):
+    if why := misfit(lengths, clues, countless, copy_.get("id")):
         return None, why
     puzzle = copy.deepcopy(copy_)
     for e in puzzle["entries"]:
@@ -416,7 +459,7 @@ def typed_copy(fa, copy_, clues, alike=(), like=None, unprinted=(), groups=None)
             continue
         text, count = clues[light_of(e)]
         e["clue"] = {"text": text, **(bare[light_of(e)] if light_of(e) in bare else {"enumeration": count} if count else {})}
-        if light_of(e) in alike and (odd := odd_alike(text)):
+        if light_of(e) in alike and (odd := odd_alike(text, {x["number"] for x in puzzle["entries"]})):
             e["clue"]["asPrinted"] = odd
     puzzle_io.enumeration_separators(puzzle["entries"])  # the word breaks its count prints, as a reader's build lays them
     # every number and printed count agreed with the grid above (misfit), unless the list prints none
@@ -498,6 +541,16 @@ def letters_tail(text):
     return None
 
 
+def keep_hyphens(puzzle, typed_copy_, typed):
+    """Put back the hyphens a read's mending took out of a typed clue ("an anti-climax" joined as a line's break)."""
+    said = {light_of(e): (e.get("clue") or {}).get("text") or "" for e in typed_copy_["entries"]}
+    for e in puzzle["entries"]:
+        was, clue = said.get(k := light_of(e), ""), e.get("clue") or {}
+        if (typed is True or k in typed) and "-" in was and clue.get("text") != was \
+                and clue.get("text") == was.replace("-", ""):
+            clue["text"] = was
+
+
 def judge(fa, commit_of, pid, copy_, found, held, dry_run, typed=False):
     """(row, verdict) of the copy `copy_` of puzzle `pid` put through the read's steps; the row's "result" is "files", "held"
     (not whole) or why the write was not made. `typed` True: the clues are a reader's off the page, so no cached line mends
@@ -532,6 +585,8 @@ def judge(fa, commit_of, pid, copy_, found, held, dry_run, typed=False):
         if why := quick_set_held.held(puzzle):
             refused.append(why)
             return False
+        if typed:
+            keep_hyphens(puzzle, copy_, typed)
         written[:] = [puzzle]
         return write(where, puzzle, verdict)
     fa.decide(verdict, puzzle, series, None, set(held[series]), commit)

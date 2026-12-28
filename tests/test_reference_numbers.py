@@ -66,6 +66,11 @@ def test_bled_takes_a_printed_number_only():
     assert ocr_clues.bled("Poles 22 Affected by it", ["24"])
 
 
+def test_a_number_after_no_is_the_clues_own():
+    assert not str(ocr_clues.bled("No. 1 Park Drive") or "").startswith("holds a clue number")
+    assert ocr_clues.bled("Poles 22 Affected by it").startswith("holds a clue number")
+
+
 if __name__ == "__main__":
     for name, fn in sorted(globals().items()):
         if name.startswith("test_") and callable(fn):

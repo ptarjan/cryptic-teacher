@@ -161,6 +161,28 @@ def test_a_copy_holding_the_quicks_list_is_not_written():
     assert len(wrote) == 1
 
 
+def test_a_list_with_no_counts_links_a_heads_label_and_counts_the_whole_group_off_the_grid():
+    class Fa:
+        GALE_TELEGRAPH = None
+
+        def concise_gale(self, *a, **k):
+            return False
+    copy_ = {"entries": [{"number": n, "direction": "across", "length": length,
+                          "clue": {"text": "A", "enumeration": str(length), "countFrom": "grid"}}
+                         for n, length in ((1, 8), (5, 6), (9, 4))]}
+    clues = {"1-across": ("(1, 5) The sun at dawn", None), "9-across": ("A bird", None)}
+    got, why = held.typed_copy(Fa(), copy_, clues)
+    assert why is None, why
+    head, tail, _ = got["entries"]
+    assert head["group"] == ["1-across", "5-across"] and head["clue"]["enumeration"] == "14"
+    assert head["clue"]["text"] == "The sun at dawn" and tail["clue"] == {"text": "See 1"}
+
+
+def test_a_tail_line_may_shorten_its_direction():
+    assert held.points_at("See 1 dn.", 1, "down") and not held.points_at("See 1 dn.", 1, "across")
+    assert held.points_at("See 1 ac", 1, "across") and not held.points_at("See 11.", 1, "down")
+
+
 if __name__ == "__main__":
     import _calls
     _calls.run(globals())

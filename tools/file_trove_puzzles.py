@@ -113,7 +113,7 @@ import trove_solution_ocr
 import vlm_reader as vlm
 from fetch_puzzle import puzzle_path
 from puzzle_write import write_puzzle_file
-from source_rows import source_clue
+from source_rows import printed_count_wrong, source_clue
 from puzzle_io import read_puzzle_file
 from file_penguin_puzzle import separators
 from groups import entry_id, join_shared
@@ -154,6 +154,8 @@ CAUSES = [
      "the VLM: an article read while it was down is due once it answers (due_reason)", True, "tools/ocr_clues.py"),
     ("suspect-words", "pending", "a voted clue holds a word OCR made up (ocr_clues.suspect)",
      "better readers or the VLM: the standing full pass re-reads", True, "tools/ocr_clues.py"),
+    ("count-not-as-printed", "pending", "readers typed a count its light does not hold, and no row records the misprint",
+     "look at the page: a printed_count_wrong.json row, or the grid, then --reread", True, "tools/source_rows.py"),
     ("no-print-date", "refused", "the OCR's first line gives no print date",
      "header(), then --reread", True, "tools/file_trove_puzzles.py"),
     ("no-clue-lists", "refused", "the OCR has no ACROSS and DOWN lists",
@@ -1386,7 +1388,10 @@ def match(parsed, grid):
     for direction in ("across", "down"):
         expected = [n for (n, d) in lights if d == direction]
         i = 0
-        clues_here = parsed[direction]
+        # A clue the page prints at its list's end under a number no light
+        # there has (29 across as "20") is read where it is printed.
+        clues_here = sorted(parsed[direction], key=lambda c: bool(
+            c.get("printedLast")) and not set(c["tokens"][0]) & set(expected))
         for ci, clue in enumerate(clues_here):
             # The first light still to come whose number the token can read as.
             first = clue["tokens"][0]
@@ -2537,11 +2542,26 @@ def typed_lists(typed):
     """(parsed, None) of the clues readers typed off the article's pictures ({light id: (text, count or None)}), each put
     through clues() as a list of its own, else (None, why)."""
     parsed = {"across": [], "down": []}
+    last = {}  # {direction: (number, whether it is under the one before it)} of the line each list ends on
+    for lid in typed:
+        number, direction = lid.split("-")
+        last[direction] = lid, int(number) < last.get(direction, (None, False, 0))[-1], int(number)
     for lid, (text, enum) in sorted(typed.items(), key=lambda kv: int(kv[0].split("-")[0])):
         number, direction = lid.split("-")
-        got, why = clues(f"{number} {text}" + (f" ({enum})" if enum else ""))
-        if why or len(got) != 1 or not got[0]["tokens"] or int(number) not in got[0]["tokens"][0]:
+        count_ = f" ({enum})" if enum else ""
+
+        def one(got, why):
+            return not why and len(got) == 1 and got[0]["tokens"] and int(number) in got[0]["tokens"][0]
+        got, why = clues(f"{number} {text}{count_}")
+        if not one(got, why):  # a bracket the setter prints inside the clue ("Union basher (18) ...") is not its count
+            again, error = clues(f"{number} {enumeration.hide_brackets(text)}{count_}")
+            if one(again, error):
+                got, why = again, error
+                got[0]["text"] = enumeration.show_brackets(got[0]["text"])
+        if not one(got, why):
             return None, f"{lid} does not parse as one clue: {why or text!r}"
+        if last[direction][:2] == (lid, True):
+            got[0]["printedLast"] = True
         parsed[direction] += got
     if not all(parsed.values()):
         return None, "no ACROSS or no DOWN clue typed"
@@ -2550,10 +2570,20 @@ def typed_lists(typed):
 
 def typed_printed(text):
     """The tokens of a clue two readers typed alike that stand as printed, its asPrinted: what suspect() would call a
-    misread, and each number that reads as another clue's opening ("Pays attention to 51 British guns")."""
-    odd = [raw for raw, why in ocr_clues.suspect(text) if why != "a stray letter"]
-    numbers = [re.match(r"\s*(\d+)", m.group()).group(1) for m in ocr_clues.NUMBERED_IN.finditer(text)]
+    misread, and each token holding a number that reads as another clue's opening ("Pays attention to 51 British
+    guns", "Point to 58. It's a trick!")."""
+    lone = ocr_clues.lone_printed(text)
+    odd = [raw for raw, why in ocr_clues.suspect(text) if why != "a stray letter" or raw in lone]
+    opens = {re.match(r"\s*(\d+)", m.group()).group(1) for m in ocr_clues.NUMBERED_IN.finditer(text)}
+    numbers = [t for t in text.split() if t.strip(ocr_clues.EDGE) in opens or t in opens]
     return list(dict.fromkeys(odd + numbers))
+
+
+def refers(text, enum, cells, lid, numbers):
+    """Whether `text` ends in a bracketed number naming another clue of the grid, beside a count that fills `cells`."""
+    last = re.search(r"\((\d{1,2})\)\.?$", text)
+    return bool(last and enum and sum(enumeration.counts(enum)) == cells != int(last[1])
+                and int(last[1]) in numbers - {int(lid.split("-")[0])})
 
 
 def typed_vote(laid, grid, alike):
@@ -2562,10 +2592,21 @@ def typed_vote(laid, grid, alike):
     words stand though the lexicon lacks them, and whose oddities are the print's (typed_printed)."""
     lengths = {f"{n}-{dr}": len(c) for (n, dr), c in rg.light_cells(grid).items()}
     # A linked clue's further light the print gives no line of its own ("2, 3 Be ...") is filed pointing at its head.
-    for head, (_, enum, group) in list(laid.items()):
+    # The list parser leaves a count with an apostrophe, "(1'2,3)", on the words.
+    for lid, (text, enum, group) in list(laid.items()):
+        cut, found = enumeration.split(text) if not enum and "'" in text else (None, None)
+        if cut and found and "'" in found:
+            laid[lid] = (cut, found, group)
+    # A light that ends two such answers and has no line of its own names both heads ("See 19 and 22").
+    heads = {}
+    for head, (_, enum, group) in laid.items():
         number, way = head.split("-")
         for tail in (group or [])[1:] if enum else []:
-            laid.setdefault(tail, (f"See {number}" + ("" if tail.endswith(way) else f" {way}"), None, None))
+            if tail not in laid:
+                heads.setdefault(tail, []).append(f"{number}" + ("" if tail.endswith(way) else f" {way}"))
+    for tail, named in heads.items():
+        named = list(dict.fromkeys(named))  # one answer may run through a light twice
+        laid[tail] = (f"See {', '.join(named[:-1])} and {named[-1]}" if named[1:] else f"See {named[0]}", None, None)
     lost = sorted(set(lengths) - set(laid), key=lambda k: (k.split("-")[1], int(k.split("-")[0])))
     if lost:
         return None, ("lights-without-clue", f"no clue for {', '.join(lost)}")
@@ -2573,13 +2614,41 @@ def typed_vote(laid, grid, alike):
     for lid, (text, enum, group) in laid.items():
         vouched = {w.strip(ocr_clues.EDGE).lower() for w in text.split()} if lid in alike else ()
         printed = typed_printed(text) if lid in alike else ()
-        if why := ocr_clues.fault(text, enum, sum(lengths[i] for i in group or [lid]), printed):
+        cells = sum(lengths[i] for i in group or [lid])
+        why = ocr_clues.fault(text, enum, cells, printed)
+        # "... one's bed" (15) over (7,2,4): a bracket naming another clue beside a count that fills (pairedCount)
+        if why and lid in alike and refers(text, enum, cells, lid, {n for n, _ in rg.light_cells(grid)}):
+            why = None
+        if why:
             bad[lid] = why
         elif odd := ocr_clues.suspect(text, vouched, printed):
             bad[lid] = ", ".join(f"{w!r} ({said})" for w, said in odd)
     if bad:
         return laid, ("suspect-words", "suspect words: " + "; ".join(f"{k} {v}" for k, v in sorted(bad.items())))
     return laid, None
+
+
+def as_printed_counts(puzzle, printed):
+    """`puzzle` with each light of `printed` ({light: count}) counted as the page prints it; its separators follow the
+    row's count (source_rows.mend_printed_counts)."""
+    for e in puzzle["entries"]:
+        if n := printed.get(f"{e['number']}-{e['direction']}"):
+            e["clue"]["enumeration"] = n
+    return puzzle
+
+
+def counts_changed(puzzle, typed):
+    """What `puzzle` counts otherwise than the readers typed off the page (`typed`, {light: (text, count or None)}),
+    else None. Two readers' count is no OCR slip: the light never rewrites it."""
+    off = []
+    for e in puzzle["entries"]:
+        lid = f"{e['number']}-{e['direction']}"
+        said = (typed.get(lid) or (None, None))[1]
+        filed = e["clue"].get("enumeration")
+        if said and re.findall(r"\d+", said) != re.findall(r"\d+", filed or ""):
+            off.append(f"{lid}: the page prints ({said}), {filed and f'({filed})' or 'no count'} would file "
+                       f"on {e['length']} squares")
+    return "; ".join(off) or None
 
 
 def consider(d, taken, typed=None, drawn=None):
@@ -2601,8 +2670,14 @@ def consider(d, taken, typed=None, drawn=None):
     if day is None:
         return refuse({}, "no-print-date", "no print date in the OCR's first line"), None, None
     repairs, moved = [], None
+    printed = {}  # {light: count} the page prints wrong, by its printed_count_wrong row
     if typed is not None:
-        parsed, why = typed_lists(typed[0])
+        pid = series_meta.puzzle_id(SERIES, int(day.strftime("%y%m%d")))
+        read = dict(typed[0])
+        for lid, (text, enum) in typed[0].items():
+            if meant := enum and printed_count_wrong(pid, lid, enum):
+                printed[lid], read[lid] = enum, (text, meant)
+        parsed, why = typed_lists(read)
         if why:
             return refuse({}, "clues-dont-parse", why), None, None
     else:
@@ -2681,7 +2756,8 @@ def consider(d, taken, typed=None, drawn=None):
     laid, why = vote(d, laid, grid) if typed is None else typed_vote(laid, grid, typed[1])
     if why:
         wait(verdict, *why)
-        return verdict, None, laid and build(meta["id"], meta, ocr, grid, how, laid, day, typed is not None)
+        return verdict, None, laid and as_printed_counts(
+            build(meta["id"], meta, ocr, grid, how, laid, day, typed is not None), printed)
     held = already_held(laid)
     if held:
         verdict["skip"] = f"already held as {held}"
@@ -2693,8 +2769,19 @@ def consider(d, taken, typed=None, drawn=None):
             clue = e.get("clue") or {}
             if f"{e['number']}-{e['direction']}" in typed[1] and (odd := typed_printed(clue.get("text") or "")):
                 clue["asPrinted"] = odd
+        as_printed_counts(puzzle, printed)
+        if off := counts_changed(puzzle, typed[0]):
+            wait(verdict, "count-not-as-printed", off)
+            return verdict, None, None
     answers, info = trove_solution_ocr.answers_for(d, grid, day, d.parent, None, puzzle["id"])
     verdict["answersRead"] = trove_solution_ocr.fill(puzzle, answers)
+    if typed is not None and verdict["answersRead"]:
+        import clue_answer_fit
+        if other := clue_answer_fit.borrowed_grid(puzzle, clue_answer_fit.neighbour_loader(puzzle["id"])):
+            # the solution found is the next puzzle's on the same grid, its own page not to hand: file unanswered
+            for e in puzzle["entries"]:
+                e["solution"] = None
+            verdict["answersRead"], verdict["answersBorrowed"] = 0, other
     verdict["answersFrom"] = info.get("ocr")
     verdict.update(zone_marks(info))
     if puzzle["id"] in taken and taken[puzzle["id"]] != meta["id"]:

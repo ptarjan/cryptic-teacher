@@ -475,7 +475,8 @@ def linked_across(have, clues):
             group[k] = flip
             if cites(tail, head) and tail not in have:
                 clues.pop(tail, None)
-            if misread or not (clues.get(flip) or {}).get("text"):
+            # a pointer that names this head stands as printed (No 351's "See 5.")
+            if misread and not cites(flip, head) or not (clues.get(flip) or {}).get("text"):
                 clues[flip] = {"text": f"See {number_of(head)[0]} {number_of(head)[1].capitalize()}"}
             notes[flip] = f"linked to {head} from the other list"
         if group != list(c.get("group") or ()):
@@ -832,7 +833,7 @@ def reclosed(rows):
 def page_bars(grid, rows):
     """(page, runs, why): `rows`, whose lights are the puzzle's, with the bars the page prints and no other: "page" is
     them without the bars of no ink (lg.inked) that shut a run of two the page leaves unnumbered (lg.closed), "runs"
-    those runs [(direction, cells)], each measured to have no bar. (None, None, why) where a bar without ink cuts any other run, a side printed as a
+    those runs [(direction, cells)], each measured to have no bar. A blocked grid lists its runs the same way. (None, None, why) where a bar without ink cuts any other run, a side printed as a
     bar for certain (lg.sure_bars) is left out, or an open cell is in no light, which no file can hold."""
     bars, ink = bars_of(rows), lg.inked(grid)
     page = lg.with_bars(rows, {side: True for side in bars if side in ink})
@@ -845,7 +846,7 @@ def page_bars(grid, rows):
             return None, None, f"grid: the bar printed at {[y, x, s]} is left out"
     if any(side not in grid["sides"] for side in bars if side not in ink):
         return None, None, "grid: a run of two left unnumbered was not measured for a bar"
-    if runs and not bars_of(page):
+    if runs and not bars_of(page) and not any("#" in r for r in page):
         return None, None, f"grid: {len(runs)} runs of two are unnumbered in a grid with no bars, which no file can hold"
     if bare := unlit(rows):
         return None, None, f"grid: the open cell {list(min(bare))} is in no light"

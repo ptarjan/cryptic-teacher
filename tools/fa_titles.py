@@ -471,6 +471,13 @@ def cited_heading(cited, number, run, labelled):
     return cited == number - 1 and number in (run, labelled)
 
 
+def swapped_weeks(n, day, held):
+    """Whether a weekly page of `day` printing No `n` is the second of two numbers the paper swapped: No n + 1 is filed a
+    week before and No n - 1 two weeks before (1984: 3027 on 05-13, 3029 on 05-20, 3028 on 05-27)."""
+    week = datetime.timedelta(days=7)
+    return n not in held and held.get(n + 1) == day - week and held.get(n - 1) == day - 2 * week
+
+
 def sunday_label_next(reads, title, run, filed=False):
     """(number, box) where the ACROSS label of `reads` (sunday_label_number) is one over `title`, the stored title, or
     None: the title is then the "CROSSWORD No. N" over last week's solution. The label is taken for no other

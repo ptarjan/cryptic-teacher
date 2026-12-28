@@ -959,18 +959,19 @@ def check_grid(puzzle, flags):
 
 
 def unnumbered_fault(puzzle):
-    """Why `unnumberedRuns` is not the page's, or None: it belongs to a barred grid, and each run it lists is one
+    """Why `unnumberedRuns` is not the page's, or None: it belongs to a barred grid, or a blocked one that lists it
+    (No 1301's lattice), and each run it lists is one
     the printed bars and blocks leave whole and just two cells long, listed once, with no entry of its own."""
     runs = puzzle.get("unnumberedRuns")
     if not runs:
         return None
-    if not puzzle.get("bars"):
-        return "unnumberedRuns on a grid with no bars"
-    prints = {(d, tuple(cells)) for (_, d), cells in light_cells(
-        grid_of({k: v for k, v in puzzle.items() if k != "unnumberedRuns"})).items()}
     covered = {(e["direction"], e["position"]["y"] + (i if e["direction"] == "down" else 0),
                 e["position"]["x"] + (i if e["direction"] == "across" else 0))
                for e in puzzle["entries"] for i in range(e["length"])}
+    if not puzzle.get("bars") and len({(y, x) for _, y, x in covered}) == puzzle["dimensions"]["cols"] * puzzle["dimensions"]["rows"]:
+        return "unnumberedRuns on a grid with no bars and no blocks"
+    prints = {(d, tuple(cells)) for (_, d), cells in light_cells(
+        grid_of({k: v for k, v in puzzle.items() if k != "unnumberedRuns"})).items()}
     seen = set()
     for run in runs:
         way, cells = run["direction"], tuple(run_cells(run))
@@ -1914,14 +1915,17 @@ def check_new_interleaved(old, new, flags):
     import interleaved
     was = clue_texts(old)
     texts = {lid: text for lid, text in clue_texts(new).items() if text}
-    found = dict(interleaved.interleaved_clues(texts, new.get("id")))
+    found = dict(interleaved.interleaved_clues(texts, new.get("id"), interleaved.printed_repeats(new["entries"])))
     printed = interleaved.row_printed(new.get("id"), texts)
     # A whole other clue at the start or end (clue_repair.edge_run_in): the short strays the five-word run
     # misses (independent-3174 3d, 138 17d, 2207 4d).
     import clue_repair
     toks = {k: [m.group().lower() for m in interleaved.CLUE_TOKEN.finditer(t)] for k, t in texts.items()}
+    repeats = interleaved.printed_repeats(new["entries"])
     for lid in (k for k in texts if k not in printed):
         for other in texts:
+            if lid in repeats and other in repeats:
+                continue
             if lid != other and lid not in found and (edge := clue_repair.edge_run_in(toks[lid], toks[other])):
                 found[lid] = f"{'opens' if edge == 'start' else 'ends'} on the whole of {other}'s clue"
             # One stray word or number in front of the other's whole clue ("8 A lake is bursting ...", "Gay Obviously
@@ -2045,7 +2049,10 @@ PRINTED_TWICE = {"book-10093": ({"1-across", "25-across"},), "listener-778": ({"
                  "telegraph-1771": ({"8-down", "21-down"}, {"27-across", "41-across"}),
                  "telegraph-4498": ({"14-down", "16-down"},),
                  # "Mail to fight with?" at (4-3) and at (6-3), both seen on the page's crop
-                 "cryptic-20737": ({"1-across", "10-across"},)}
+                 "cryptic-20737": ({"1-across", "10-across"},),
+                 # "Guy?" at (8,7) and at (4,1,7,3); "He's captivated by girl..." (9) twice: both seen on the page's crop
+                 "independent-3760": ({"10-across", "26-across"},),
+                 "independent-7369": ({"13-across", "21-across"},)}
 
 
 def check_duplicated_clues(puzzle, flags):

@@ -45,9 +45,12 @@ does; else the page is held and the lines printed (and kept in
     number off, the number checked against its printed date as that reader takes it. No grid need be typed: the grid is
     the one that reader reads off the picture, numbered as a crossword's (fa.build), and the typed clues are what check
     it (typed_copy's gates): every light a clue of its number and direction, every clue a light, every count its
-    light's, a linked clue's the sum of its lights in the order printed; else the page is held, naming them. A typed
+    light's (but a printed_count_wrong row's), a linked clue's the sum of its lights in the order printed; else the page is held, naming them. A typed
     .grid must equal the picture's (two typed alike where the reader reads none). Held too: a light one reading types
     twice, a label left on a clue's words, and a clue of the Concise's lists, which the page can print for the same lights.
+Under a preamble that says the print holds misprints (holds_misprints; preambles.json's row or a reader's note) no clue
+word is corrected: a line-end hyphen stands as typed, and a reader's word one letter off ours holds the page until a
+look reads it so.
 Number, day, title and setter are ours, never the typed files'. No answer is filed. A clue filed in other words than our
 reading's gets a "Scan reads: " source_clue_wrong row naming its readers, so no reread undoes it. A page with no reading of
 ours (Mephisto, the Jumbo) gets no such rows, only its line in data/typed_pages.tsv saying who typed it (typed_record).
@@ -55,6 +58,9 @@ ours (Mephisto, the Jumbo) gets no such rows, only its line in data/typed_pages.
   - Canberra: a <id> is canberra-YYMMDD and --editions (columns "id", "page") names its Trove article;
     file_trove_puzzles.consider() reads it with the typed clues in place of the OCR's lists, on the picture's grid, a
     typed .grid ('.' and '#'), or a rebuilt or held one, and its own checks. Set CT_DOWNLOADS to the Trove cache.
+
+--cut <pack>/manifest.jsonl (repeatable; pile_1227/index.jsonl has the same rows) tells the leaf of each typed picture:
+an edition of several leaves whose title our scan did not read is otherwise held, "which leaf ... is not known".
 
 A page already filed is left alone, unless --replace: then the typed clues go into the filed puzzle where the typed grid
 is its grid, through the same settling, gates and write checks, a clue at a time (replaced): solutions stay, and a clue
@@ -71,6 +77,7 @@ import collections
 import contextlib
 import copy
 import datetime
+import filecmp
 import functools
 import json
 import os
@@ -83,6 +90,7 @@ import enumeration
 import file_held_copies as held_copies
 import json_merge
 import source_rows
+from puzzle_io import clue_words
 
 #: What a reader leaves for what it cannot make out.
 UNREAD = re.compile(r"[{}]|\[\?\]")
@@ -131,10 +139,14 @@ def same_words(a, b):
 
 #: The label a print sets before the clue of linked lights, its own number first: "(20, 27) 'Or if...", "(1 & 8) Words".
 #: A number may carry the letter of its list or of the way it is entered ("(9U, 57A)").
-LABEL = re.compile(r"^\(\s*(\d{1,2}[ADUBR]?(?:\s*(?:,|&|and\b)\s*\d{1,2}[ADUBR]?)+)\s*\)\s*(?=$|\W*[^\W\d_]|\W*\w.*?[^\W\d_]{2})")
+LABEL = re.compile(r"^\(\s*(\d{1,2}[ADUBR]?(?:\s*\(R\))?(?:\s*(?:,|&|and\b)\s*\d{1,2}[ADUBR]?(?:\s*\(R\))?)+)\s*\)\s*(?=$|\W*[^\W\d_]|\W*\w.*?[^\W\d_]{2})")
+#: A label whose first number is the clue's own on the page, the rest left before its words, and dropped from them once
+#: the group is laid: "(R) and 36 (R). He had" (No
+#: 616's "40 (R) and 36 (R)."). Its light's count must bear it out (label_tails).
+RUN_ON = re.compile(r"^(?:\(R\)\s*)?(?:and\b|&)\s*(\d{1,2})([ADUB]?)\s*(?:\(R\))?\s*[.:]")
 #: A label chaining its numbers with hyphens ("(4-32-s)"). Anything after them is part of the clue as printed, so this
 #: label only names lights, and only on our reading's word (label_tails): it stays in the text.
-CHAINED = re.compile(r"^\(\s*(\d{1,2}(?:\s*-\s*\d{1,2})+)\s*(?:-\s*s\s*)?\)")
+CHAINED = re.compile(r"^\(\s*(\d{1,2}[ADUBR]?(?:\s*-\s*\d{1,2}[ADUBR]?)+)\s*(?:-\s*s\s*)?\)")
 #: A linked head's further numbers as a reader types them after the first: ", 3", "and 8.", ", 14, 12".
 LINKED_NUMBERS = re.compile(r"^(?:(?:,|&|and\b)\s*\d{1,2}(?:\s*(?:across|down))?\s*)+[.,]?\s*")
 #: The direction a label's letter says: A or B (backwards) across, D or U (upwards) down; R or none, the head's own.
@@ -235,7 +247,27 @@ def backed(read, seen):
     return groups[0] if groups and all(set(g) == set(groups[0]) for g in groups) else {}
 
 
-def settled(readings, own=None, prints=None, one_reader=False, looks=None, alone=()):
+def holds_misprints(preambles):
+    """Whether a preamble of `preambles` says the print holds misprints (hidden_messages' "misprint" pattern): a word
+    that looks wrong is then the setter's, and no reader or mend of ours may put it right."""
+    import hidden_messages
+    return any(re.search(hidden_messages.DEVICE_PATTERNS["misprint"], p or "", re.IGNORECASE) for p in preambles)
+
+
+def one_letter_apart(a, b):
+    """Whether a word of `a` stands in `b` as another word one letter off it ("Puntee", "Puttee")."""
+    import difflib
+    from puzzle_io import clue_words
+    a, b = ([w for w in map(clue_words, re.split(r"[\W_]+", str(t or ""))) if w] for t in (a, b))
+
+    def off(x, y):
+        edits = [o for o in difflib.SequenceMatcher(None, x, y, autojunk=False).get_opcodes() if o[0] != "equal"]
+        return x.isalpha() and y.isalpha() and len(edits) == 1 and max(edits[0][2] - edits[0][1], edits[0][4] - edits[0][3]) == 1
+    return any(tag == "replace" and i2 - i1 == j2 - j1 and any(map(off, a[i1:i2], b[j1:j2]))
+               for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes())
+
+
+def settled(readings, own=None, prints=None, one_reader=False, looks=None, alone=(), misprinted=False):
     """({light: (text, count)}, {light: [readers]}, lights typed alike, lines that differ) of `readings` ({reader: {light:
     (text, count)}}). `own`: our reading's {light: (text, count or None)}; `prints(text)`: whether our reader's lines of
     the page spell that text, for a page with no clue list of ours. A light the readers do not all give, in the same
@@ -243,7 +275,9 @@ def settled(readings, own=None, prints=None, one_reader=False, looks=None, alone
 
     `looks` ({name: {light: (text, count)}}): closer looks at single clues, no reading of the page. Where the rest settles
     nothing, a look that reads the words and count a reader or another look does settles the light on them (backed), and
-    a link's label the readers left off stands where a look sets it before the same words."""
+    a link's label the readers left off stands where a look sets it before the same words. `misprinted` (holds_misprints):
+    a reader's word one letter off ours may be the reader's correction of the print, so it differs unless a look reads it
+    too."""
     import ocr_clues
     import quotes
     own, names = own or {}, sorted(readings)
@@ -277,7 +311,9 @@ def settled(readings, own=None, prints=None, one_reader=False, looks=None, alone
         if not picked and seen:
             picked = backed(read, seen)
         texts = list(picked.values())
-        if not picked or any(v[1] != texts[0][1] or not same_words(v[0], texts[0][0]) for v in texts):
+        if not picked or any(v[1] != texts[0][1] or not same_words(v[0], texts[0][0]) for v in texts) \
+                or misprinted and one_letter_apart((own.get(light) or ("",))[0], texts[0][0]) \
+                and not any(same_words(v[0], texts[0][0]) for v in seen.values()):
             number, direction = light.split("-")
             lines.append("\n  ".join([f"{direction[0].upper()} {number}", *(
                 f"{n}: " + (f"{v[0]} ({v[1]})" if v else "(no such clue)") for n, v in said.items()),
@@ -384,6 +420,33 @@ def stale_claim(verdict, held):
     return not held and "already filed for" in (verdict.get("refused") or "")
 
 
+def read_as(titles, number, leaf):
+    """{"read_as": n} where No `number` is filed off a leaf whose one title reads another number, else {}: the ledger
+    verdict's record of the number the page prints or was read as."""
+    said = {p.get("number") for p in titles if p.get("leaf") == leaf} - {None}
+    return {"read_as": said.pop()} if len(said) == 1 and number not in said else {}
+
+
+def solved(crop, rows):
+    """Whether the grid picture `crop`, read as `rows`, has letters in most of its white cells: a printed solution."""
+    import numpy as np
+    from PIL import Image
+    import listener_grid
+    import trove_grid
+    got, _ = trove_grid.white_cells(np.asarray(Image.open(crop).convert("L"), dtype=np.uint8), False)
+    if got is None:
+        return False
+    ink, _, (x0, y0, x1, y1) = got[:3]
+    cuts = lambda lo, hi, n: np.linspace(lo, hi, n + 1)
+    return listener_grid.filled_share(ink, cuts(y0, y1, len(rows)), cuts(x0, x1, len(rows[0])), rows) > 0.5
+
+
+def no_evidence(ours, typed, crop):
+    """Whether our reader's grid `ours` is another picture than the typed puzzle's, so no judge of the typing: of another
+    size than every typed grid, or a filled solution (the week before's, printed beside it)."""
+    return all(len(g) != len(ours) for g in typed.values()) or (crop.exists() and solved(crop, ours))
+
+
 def tsv(path):
     """The rows of a tab-separated file with a heading row, as dicts."""
     head, *lines = path.read_text(encoding="utf-8").splitlines()
@@ -450,6 +513,26 @@ def day_editions(fa, rows, series, day):
     return sorted(e for e in rows if fa.paper_of(fa.CACHE / e) in papers and str(fa.edition_date(fa.CACHE / e)) == day)
 
 
+def cut_scans(manifests):
+    """{typed stem: the scan its picture was cut from}, off the typed packs' manifest.jsonl rows ("page", "source");
+    a stem the rows give two scans for is left out."""
+    said = collections.defaultdict(set)
+    for path in manifests:
+        for line in Path(path).read_text(encoding="utf-8").splitlines():
+            row = json.loads(line) if line.strip() else {}
+            if row.get("page") and row.get("source"):
+                said[row["page"]].add(row["source"])
+    return {stem: Path(next(iter(s))) for stem, s in said.items() if len(s) == 1}
+
+
+def cut_leaf(leaves, scan):
+    """The one of `leaves` that is the very picture `scan` (the same bytes: a copy held elsewhere counts), else None."""
+    if scan is None or not scan.is_file():
+        return None
+    same = [p for p in leaves if filecmp.cmp(p, scan, shallow=False)]
+    return same[0] if len(same) == 1 else None
+
+
 @contextlib.contextmanager
 def unlisted(fa):
     """The local copy of the scans has no manifest of the media disk: read its pages.json as any folder's (fa.page_url)."""
@@ -460,16 +543,17 @@ def unlisted(fa):
         fa.media_manifest.on_media = on_media
 
 
-def dated_pages(fa, rows, series, day, number, told=None, leaf=None):
+def dated_pages(fa, rows, series, day, number, told=None, leaf=None, scan=None):
     """(ledger_pages' {edition: (edition, verdict, readAt, title hit)} of the one page of `day` that the reader's own
     number-date check (fa.filed_number) files as No `number` of that day, None), or ({}, why). `rows`: day_rows; `told`:
     the edition folder, else every edition of the series' papers that day is tried, one whose title the scan read first.
-    `leaf`: the leaf the typed page was cut from, for an edition of several whose scan read no title."""
+    `leaf`: the leaf the typed page was cut from, for an edition of several whose scan read no title; `scan`: the typed
+    picture's own file (cut_scans), whose leaf it then is."""
     got, whys = [], []
     for edition in [told] if told else day_editions(fa, rows, series, day):
         d, row = fa.CACHE / edition, rows.get(edition) or {}
-        scan = row.get("scan") or {}
-        found = {"date": day, "item": d.parent.name, "puzzles": [], "solutions": [], **(scan if scan.get("date") else {})}
+        read = row.get("scan") or {}
+        found = {"date": day, "item": d.parent.name, "puzzles": [], "solutions": [], **(read if read.get("date") else {})}
         try:
             leaves = sorted(d.glob("leaf_*.jpg"))
         except OSError:
@@ -477,6 +561,9 @@ def dated_pages(fa, rows, series, day, number, told=None, leaf=None):
         if fa.corrected_date(d):  # the scan dated the page by its archive item's name
             found["date"] = day
         titled = [p for p in found["puzzles"] if p.get("number") == number]
+        if cut := cut_leaf(leaves, scan):
+            titled = [p for p in titled if p.get("leaf") == int(cut.stem.split("_")[1])]
+            leaves = [cut]
         told_leaf = leaf is not None and any(int(p.stem.split("_")[1]) == leaf for p in leaves)
         if not leaves or not (titled or told_leaf or len(leaves) == 1):
             whys.append(f"{edition}: " + ("which leaf holds the crossword is not known" if leaves else "no page picture here"))
@@ -487,7 +574,8 @@ def dated_pages(fa, rows, series, day, number, told=None, leaf=None):
         if why or n != number or str(on) != day:
             whys.append(f"number and date disagree: {why or f'that page files as No {n} of {on}'}")
             continue
-        got.append((not titled, edition, (edition, {"number": number, "leaf": hit["leaf"]}, str(row.get("readAt") or ""), hit)))
+        verdict = {"number": number, "leaf": hit["leaf"], **read_as(found["puzzles"], number, hit["leaf"])}
+        got.append((not titled, edition, (edition, verdict, str(row.get("readAt") or ""), hit)))
     if not got:
         return {}, "gate: " + ("; ".join(whys) or f"no page of the {series} papers dated {day} in our ledger")[:300]
     _, edition, page = min(got, key=lambda g: g[:2])
@@ -680,17 +768,47 @@ def unclued_of_walled(rows, copy_, clues):
     if not walled(rows):
         return []
     lengths = {held_copies.light_of(e): e.get("length") for e in copy_["entries"]}
+    clues, copy_ = held_copies.label_links(copy_, clues)  # a "(4, 9)" label clues its tail
     tails = {k for group in held_copies.linked_tails(copy_, clues, lengths).values() for k in group[1:]}
     return sorted(k for k in lengths if k not in tails and not all(clues.get(k) or (None,)))
 
 
-def typed_grid(ours, typed):
+def misnumbered(rows, clues):
+    """How many ways the typed `clues` ({light: (text, count)}) and a grid's lights disagree: a clue on no light, a light
+    with no clue, a count that does not fill its light."""
+    cells = lengths_of(rows)
+    wrong = sum(1 for k, (_, n) in clues.items() if n and k in cells and sum(map(int, re.findall(r"\d+", n))) != cells[k])
+    return len(set(clues) ^ set(cells)) + wrong
+
+
+def outvoted(ours, typed, clues):
+    """The grid that stands against our reader's `ours`, or None: typed alike twice (a reader and a second, or a closer
+    look), at most two squares from ours unless ours is another puzzle's (the Quick's beside it: most typed clues disagree
+    with its numbering), sound as a picture's grid is asked to be, every typed clue on a light of it,
+    and the clue numbering and counts bearing it out better than ours."""
+    import trove_grid
+    grids = list(typed.values())
+    if len(grids) < 2 or any(g != grids[0] for g in grids) or not clues:
+        return None
+    rows = grids[0]
+    anothers = misnumbered(ours, clues) > len(clues) // 2  # another puzzle's grid may be of another size
+    near = [len(r) for r in rows] == [len(r) for r in ours] \
+        and sum(a != b for x, y in zip(rows, ours) for a, b in zip(x, y)) <= 2
+    if not (near or anothers) or trove_grid.unchecked(rows) or rows != [r[::-1] for r in rows[::-1]] \
+            or set(clues) - set(lengths_of(rows)):
+        return None
+    return rows if misnumbered(rows, clues) < misnumbered(ours, clues) else None
+
+
+def typed_grid(ours, typed, clues=None):
     """(rows, None) of the page's grid, or (None, why): `ours` (our reader's of the picture, or None) where every typed
-    grid, or one of two, equals it; without ours, the one two readers typed alike and that passes what our reader asks of
+    grid, or one of two, equals it, or the one that outvotes it (`clues`: a reader's); without ours, the one two readers typed alike and that passes what our reader asks of
     a picture's (trove_grid: its size, no lone cell, one patch, a cell and its half-turn partner alike). Patches apart pass
     where nothing else is wrong (walled); the page's clues must then fill every light."""
     import trove_grid
     if ours:
+        if typed and ours not in typed.values() and (rows := outvoted(ours, typed, clues)):
+            return rows, None
         off = {n: next((f"r{r + 1}c{c + 1}" for r, (a, b) in enumerate(zip(ours, g)) for c, (x, y) in enumerate(zip(a, b))
                         if x != y), f"{len(g)}x{len(g[0])}") for n, g in typed.items() if g != ours}
         return (None, f"held: the typed grid is not our reader's: {off}") if typed and len(off) == len(typed) else (ours, None)
@@ -842,6 +960,20 @@ def judged_by_counts(fgl, ours, counted, judge):
     return puzzle, verdict, why
 
 
+def lay_told_groups(clues, groups):
+    """Lay the linked groups told of a page on its `clues` ({light: clue}): the lead light alone carries the group, and a
+    tail keeps its "See N", or, with no line of its own on the page ("14—32U. Expensive address"), points at its head."""
+    for group in groups:
+        head = group[0]
+        if head not in clues:
+            continue
+        clues[head]["group"] = list(group)
+        number, way = head.split("-")
+        for tail in group[1:]:
+            if not ((clues.get(tail) or {}).get("text") or "").strip():
+                clues[tail] = {"text": f"See {number}{way[0].upper()}.", "ours": True}
+
+
 def told_grids(fgl, ours, told):
     """(grids to join, their rows, None) of a Listener whose grid is told (--told: {"rows": [...]}, the page's bars, beside
     any "unnumberedRuns" (told_lights), or {"add": [[row, column, "r" or "b"], ...]} for bars, from 1, added to our
@@ -922,7 +1054,9 @@ def told_counts(lit, clues):
     wrong, uncounted = [], set(lit)
     for k, clue in clues.items():
         group = list(dict.fromkeys([k, *(clue.get("group") or ())]))
-        if not (said := sum(enumeration.counts(clue.get("enumeration") or ""))):
+        # a count in words stays on the text with no enumeration (held_copies.worded_total): it is a count all the same
+        said = sum(enumeration.counts(clue.get("enumeration") or "")) or held_copies.worded_total(clue.get("text"))
+        if not said:
             continue
         cells = [len(lit[g]) for g in group if g in lit]
         uncounted -= {k} if said == len(lit[k]) else set(group)
@@ -1312,9 +1446,10 @@ def ledger_pages(fa, pids):
     return out
 
 
-def new_copy(fa, pages, typed):
+def new_copy(fa, pages, typed, clues=None, told=None):
     """(copy, found, None) of a page with no held copy, or (None, None, why): the puzzle its reader would build, every
-    clue unread. `pages`: its ledger_pages; `typed`: {reader: grid rows}."""
+    clue unread. `pages`: its ledger_pages; `typed`: {reader: grid rows}. `told`: a barred page's grid proven off its
+    clue numbers and counts (--told "rows"), taken in place of any reading; told_bars then holds it to its checks."""
     if len(pages) != 1:
         return None, None, f"gate: {'two pages' if pages else 'no ledger row'} for the number" + f" {sorted(pages)}" * bool(pages)
     (edition, was, read_at, hit), = pages.values()
@@ -1329,7 +1464,9 @@ def new_copy(fa, pages, typed):
     # A page can carry two grids (the Quickie's beside the prize puzzle's) and the cached crop be of the other one
     if typed and ours not in typed.values():
         ours = next((g for g in block_grids(fa, d, leaf) if g in typed.values()), ours)
-    rows, why = typed_grid(ours, typed)
+    if ours and typed and ours not in typed.values() and no_evidence(ours, typed, crop):
+        ours = None
+    rows, why = (told, None) if told else typed_grid(ours, typed, clues)
     if why:
         return None, None, why
     paper = fa.paper_of(d)
@@ -1337,7 +1474,8 @@ def new_copy(fa, pages, typed):
     url = json.loads((d / "pages.json").read_text()).get("url") or fa.PAGE_URL.format(edition=edition, leaf=leaf)
     puzzle = fa.build(number, day, rows, "image", {}, edition, leaf, series=fa.filing_series(paper),
                       name=paper.name.format(number), url=url)
-    return puzzle, (edition, {"number": number, "leaf": leaf, "grid": "image"}, read_at, hit), None
+    verdict = {"number": number, "leaf": leaf, "grid": "image", **{k: was[k] for k in ("read_as",) if k in was}}
+    return puzzle, (edition, verdict, read_at, hit), None
 
 
 def told_bars(fa, copy_, page, rows):
@@ -1420,9 +1558,11 @@ def relaid_numbers(puzzle, typed):
     now = {held_copies.light_of(e): (e.get("clue") or {}).get("text") for e in puzzle["entries"]}
     out = dict(typed)
     for light in sorted(set(typed) - set(now)):
-        fits = [k for k, text in now.items() if k not in out and held_copies.words(text) == held_copies.words(typed[light])]
-        if len(fits) == 1:
-            out[fits[0]] = out.pop(light)
+        fits = [k for k, text in now.items() if held_copies.words(text) == held_copies.words(typed[light])]
+        if len(free := [k for k in fits if k not in out]) == 1:
+            out[free[0]] = out.pop(light)
+        elif len(fits) == 1 and not free and held_copies.words(out[fits[0]]) == held_copies.words(typed[light]):
+            del out[light]  # one reader typed it under the printed slip, another under its own light
     return out
 
 
@@ -1457,11 +1597,44 @@ def paired_brackets(puzzle, by):
     numbers = {e["number"] for e in puzzle["entries"]}
     for e in puzzle["entries"]:
         light, clue = held_copies.light_of(e), e.get("clue") or {}
-        said, last = clue.get("enumeration"), re.search(r"\((\d{1,2})\)$", clue.get("text") or "")
+        said, last = clue.get("enumeration"), re.search(r"\((\d{1,2})\)\.?$", clue.get("text") or "")
         cells = sum(length.get(g, 0) for g in e.get("group") or [light])
         if (said and last and len(by.get(light) or ()) >= 2 and sum(enumeration.counts(said)) == cells
                 and int(last.group(1)) != cells and int(last.group(1)) in numbers - {e["number"]}):
             clue["pairedCount"] = True
+
+
+def printed_twice(puzzle, typings):
+    """Mark `printedTwice` on lights of one list filed with the same words where the typing itself prints them twice: a
+    reader typed those words on each of the lights, each with a count of its own (Listener 1309 clues foods by their
+    region alone, "China" (8) and "China" (5)). `typings`: {reader: {light: (text, count)}}. One line read onto two lights
+    carries one count with it, so like counts, or none, mark nothing. Without the mark the write is refused as that."""
+    by = {held_copies.light_of(e): e for e in puzzle["entries"]}
+    for ids in source_rows.duplicated_clues(puzzle["entries"], one_list=True, counts=False):
+        words = clue_words(by[ids[0]]["clue"]["text"])
+        for typing in typings.values():
+            said = [typing[i] for i in ids if i in typing and clue_words(typing[i][0]) == words]
+            counts = {count for _, count in said if count}
+            if len(said) == len(ids) == len(counts):
+                for i in ids:
+                    by[i]["clue"]["printedTwice"] = True
+                break
+
+
+def printed_repeats(puzzle, by, readers):
+    """Mark `printedRepeat` on each clue that shares its words with another light's (the gates against one clue read
+    onto two lights: source_rows.duplicated_clues, interleaved_clues) where two readers or more typed it alike and a
+    closer look off the page picture (--looks) read it the same: the repeat is the print's ("Something to eat in the
+    lounge" under "... in the revolution"). Never on one reading, and never on the typists alone: the picture is looked
+    at. `by`: {light: names agreeing} (settled), `readers`: the names that typed the whole page."""
+    import interleaved
+    texts = {held_copies.light_of(e): t for e in puzzle["entries"] if (t := (e.get("clue") or {}).get("text"))}
+    shared = {i for ids in source_rows.duplicated_clues(puzzle["entries"]) for i in ids} | set(interleaved.interleaved_clues(texts))
+    for e in puzzle["entries"]:
+        light = held_copies.light_of(e)
+        names = set(by.get(light) or ())
+        if light in shared and len(names & set(readers)) >= 2 and names - set(readers):
+            e["clue"]["printedRepeat"] = True
 
 
 def worded_misfit(puzzle):
@@ -1487,6 +1660,22 @@ def worded_misfit(puzzle):
     return f"a count in words does not fill its light: {', '.join(out)}" if out else None
 
 
+#: A clue, or a sentence or bracket of one, that sends the solver to an introduction: "See preamble", "... (see
+#: introduction)", "See above (5)". Not wordplay ("See the introduction of spring", "see above the clouds").
+SENDS_BACK = re.compile(r"(?:^|[.;:!?(\[\u2014]\s*)see\s+(?:(?:the\s+)?(?:preamble|introduction|instructions|rubric)\b(?!\s+of\b)"
+                        r"|above(?=\s*(?:$|[.;:)\]]|\(\d)))", re.IGNORECASE)
+
+
+def unintroduced(puzzle):
+    """Why a solver cannot use `puzzle`: a clue sends to an introduction and no preamble is filed (Listener 2578's "See
+    preamble" on three lights), or None."""
+    if (puzzle.get("preamble") or "").strip():
+        return None
+    out = [held_copies.light_of(e) for e in puzzle["entries"]
+           if SENDS_BACK.search(((e.get("clue") or {}).get("text") or "").strip())]
+    return f"a clue sends the solver to a preamble and none is filed: {', '.join(out)}" if out else None
+
+
 def write_checked(tool, series, puzzle, file, dated, replace=False):
     """("files", or "filed" with `file`; the puzzle as written) when every write gate takes `puzzle` with its words as they
     are, else (which refuses it, None). `dated` ({day: number}): the series' filed days."""
@@ -1498,7 +1687,7 @@ def write_checked(tool, series, puzzle, file, dated, replace=False):
         return "already filed", None
     if not replace and dated.get(day, puzzle["number"]) != puzzle["number"]:
         return f"date already filed as {series}-{dated[day]}", None
-    if why := worded_misfit(puzzle):
+    if why := worded_misfit(puzzle) or unintroduced(puzzle):
         return f"held: {why}", None
     verdict, seen = {}, []
 
@@ -1519,6 +1708,10 @@ def write_checked(tool, series, puzzle, file, dated, replace=False):
 
 def unwhole(fa, puzzle, unclued=()):
     """Why `puzzle` is not whole by the test every filer files on (fa.complete), or None."""
+    # a count the paper printed wrong, with its row, is judged as the light reads it
+    meant, printed = meant_counts(puzzle.get("id"), {held_copies.light_of(e): e.get("clue") or {} for e in puzzle["entries"]})
+    if printed:
+        puzzle = {**puzzle, "entries": [{**e, "clue": meant[held_copies.light_of(e)]} for e in puzzle["entries"]]}
     if fa.complete(puzzle, set(unclued)):
         return None
     bad = fa.faults(puzzle)
@@ -1556,17 +1749,35 @@ def saved_pages(reader):
     return out
 
 
+def passed_over(gjr, light, clues, lists):
+    """Whether the page's cryptic lists print under `light`'s number a clue at least as long as the light's typed one
+    that none typed under that number is: the typing left a cryptic clue for the Concise's shorter one. The typed
+    clue's likeness to a list read as the Concise's is no proof alone: a column of short cryptic clues ("Dwarf fish
+    (5)") reads as one."""
+    number = int(light.split("-")[0])
+    typed = [t for k, (t, _) in clues.items() if int(k.split("-")[0]) == number]
+    return any(len(words.split()) >= len(clues[light][0].split())
+               and all(gjr.page_match(number, t, [[(number, words, None)]])[0] < gjr.PAGE_ALIKE for t in typed)
+               for run in lists[0] for n, words, _ in run if n == number)
+
+
 def jumbo_puzzle(gjr, path, number, day, grid, clues, alike, page_ws, lh):
     """(puzzle, None) of the clues on the Jumbo page's grid, or (None, why). `page_ws`, `lh`: our reader's words of the
     whole page and their line height: the page can print the Concise's clues for the same lights, and theirs are not
     filed."""
     import file_archive_org_puzzles as fa
     blank = gjr.built(path, number, day, grid, {})
-    puzzle, why = held_copies.typed_copy(fa, blank, clues, alike)
+    # a count the paper printed wrong, with its row (source_rows.PRINTED_COUNT_WRONG), is checked as the light reads it
+    # and filed as printed
+    printed = {k: count for k, (_, count) in clues.items() if source_rows.printed_count_wrong(blank["id"], k, count)}
+    meant = {k: (text, source_rows.printed_count_wrong(blank["id"], k, count) or count) for k, (text, count) in clues.items()}
+    puzzle, why = held_copies.typed_copy(fa, blank, meant, alike)
     if why:
         return None, why
+    printed_back(puzzle, printed)
     laid = {k: (text, count, None) for k, (text, count) in clues.items()}
-    theirs = sorted(gjr.page_foreign(laid, gjr.page_lists(page_ws, lh)))
+    lists = gjr.page_lists(page_ws, lh)
+    theirs = sorted(k for k in gjr.page_foreign(laid, lists) if passed_over(gjr, k, clues, lists))
     if theirs or gjr.concise_set(puzzle) or gjr.concise_run(puzzle):
         return None, f"held: {gjr.CONCISE_REFUSAL}" + f": {theirs}" * bool(theirs)
     # a linked clue's "& 16" is its group and not its words (label_links); one it did not take off is left on them
@@ -1684,7 +1895,7 @@ def listener_reading(reading, clues, alike, cells=None):
         label_tails(laid, own, clues, cells)
     # A chain's second light has no line of its own: the label prints the link, and it is filed as any linked tail is
     for light, (text, _) in clues.items():
-        if (tail := chained(light, text)) and tail not in clues:
+        if (tail := chained(light, text)) and tail not in clues and (not cells or tail in cells):
             laid[light]["group"] = [light, tail]
             if "rev" not in (label := CHAIN.match(text).group()):
                 laid[light]["text"] = text[len(label):]  # the group says it all: a LABEL goes the same way
@@ -1699,8 +1910,10 @@ def resolved_tails(head, clues, cells):
     text = clues[head][0]
     if labelled(head, text):
         named = re.findall(r"(\d+)([ADUBR]?)", LABEL.match(text).group(1))[1:]
-    elif (m := CHAINED.match(text or "")) and int(m.group(1).split("-")[0]) == int(head.split("-")[0]):
-        named = [(n, "") for n in re.findall(r"\d+", m.group(1))[1:]]
+    elif (m := CHAINED.match(text or "")) and int(re.match(r"\d+", m.group(1)).group()) == int(head.split("-")[0]):
+        named = re.findall(r"(\d+)([ADUBR]?)", m.group(1))[1:]
+    elif clues[head][1] and (m := RUN_ON.match(text or "")):
+        named = [(m.group(1), m.group(2))]
     else:
         return None
     out = []
@@ -1718,18 +1931,29 @@ def resolved_tails(head, clues, cells):
 def label_tails(laid, own, clues, cells):
     """Account in `laid` for the tails of linked clues. A typed label's lights are the clue's group where each is a light
     of the grid and the printed count is the cells of them all; with no count, where our reading's group names exactly
-    the same lights (whatever its words for the head). A tail neither the readers nor our reading (`own`) has words for is "See 9A.", its head's;
+    the same lights (whatever its words for the head), or each of them is typed as a pointer back at the head ("(35-43)
+    Dangerous corner" with 43 across "See 35.": No 221), and then a hyphened label leaves the text too. A tail neither the readers nor our reading (`own`) has words for is "See 9A.", its head's;
     ours where we read that pointer. A tail two clues name, or one our reading has other words on (its head's
     clue, run on into it, is not other words), is left."""
     groups = {}
     for head, (text, count) in clues.items():
         tails = resolved_tails(head, clues, cells) if head in cells else None
+        back = bool(tails) and not count and all((m := POINTER.fullmatch(clues.get(k, ("",))[0])) and m.group(1) == head.split("-")[0]
+                                                 for k in tails)
         if tails and (sum(cells[k] for k in (head, *tails)) == sum(map(int, re.findall(r"\d+", count))) if count else
-                      {head, *tails} == set((own.get(head) or {}).get("group") or ())):
-            laid[head].update(text=unlabelled(head, text)[0], group=[head, *tails])
+                      back or {head, *tails} == set((own.get(head) or {}).get("group") or ())):
+            words = unlabelled(head, text)[0]
+            if back and (m := CHAINED.match(words)) and "s" not in m.group():
+                words = words[m.end():].lstrip()
+            if count and (m := RUN_ON.match(words)):
+                words = ("(R) " if words.startswith("(R)") else "") + words[m.end():].lstrip()
+            laid[head].update(text=words, group=[head, *tails])
             groups[head] = tails
         elif (group := laid[head].get("group")) and group == (own.get(head) or {}).get("group"):
             groups[head] = group[1:]
+    for head, tail in pointed_tails(laid, clues, cells, groups).items():
+        laid[head]["group"] = [head, tail]
+        groups[head] = [tail]
     named = collections.Counter(tail for tails in groups.values() for tail in tails)
     for head, tails in groups.items():
         number, way = head.split("-")
@@ -1821,6 +2045,25 @@ def link_labels(copy_, clues):
     borne out is left in the words, for the gates to hold."""
     laid, _ = link_groups(copy_, clues)
     return {k: laid[k] for k in clues}
+
+
+def pointed_tails(laid, clues, cells, groups):
+    """{head: tail} of the clues whose printed count is not their light's and is the cells of it and of the one light
+    typed as a pointer back at it ("Festival (some day) (10)" over 7 squares, and 34 across's "See 10 ac.": No 713). Two
+    pointers at one head give no order, and a pointer two heads could take is neither's: both are left."""
+    pointers = {k: (int(m.group(1)), {"a": "across", "b": "across", "d": "down", "u": "down"}.get((m.group(2) or "")[:1].lower()))
+                for k, (text, _) in clues.items() if k in cells and (m := POINTER.fullmatch(text or ""))}
+    taken = {k for tails in groups.values() for k in tails}
+    out = {}
+    for head, (_, count) in clues.items():
+        if head not in cells or head in groups or head in pointers or head in taken or not count or laid[head].get("group"):
+            continue
+        number, way = head.split("-")
+        tails = [k for k, (n, d) in pointers.items() if n == int(number) and d in (None, way) and k != head and k not in taken]
+        if len(tails) == 1 and cells[head] + cells[tails[0]] == sum(map(int, re.findall(r"\d+", count))):
+            out[head] = tails[0]
+    named = collections.Counter(out.values())
+    return {head: tail for head, tail in out.items() if named[tail] == 1}
 
 
 #: A clue that is nothing but a pointer to another: "See 33", "(R). See 9U.", "See 6".
@@ -1927,13 +2170,38 @@ def plain_lights(text):
     return HEADED_LISTS.sub(lambda m: f"{lettered(m.group(1), 'A')}, {lettered(m.group(2), 'D')}", text)
 
 
+#: The list's own words after a preamble that has given some lights their clue: "Other clues are :—" (No 724).
+OTHER_CLUES = re.compile(r"\b(?:the\s+)?other\s+clues\s+are\b", re.IGNORECASE)
+
+
+def clued_above(listed, lights):
+    """The lights of `lights` a plain_lights preamble names before its OTHER_CLUES ("... 1 and 1D (25), 52 (13). Other
+    clues are:"), each with its length in brackets or not; a bare number is its one light not also named by its letter.
+    None without those words, or where a number is no light or could be either of two."""
+    if not (m := OTHER_CLUES.search(listed)):
+        return None
+    items = LIGHT_ITEM.findall(re.sub(r"\(\s*\d{1,2}\s*\)", " ", listed[:m.start()]))
+    ways = [{"a": "across", "d": "down"}.get((a or b).lower()[:1]) for _, a, b in items]
+    lettered = {f"{int(n)}-{way}" for (n, _, _), way in zip(items, ways) if way}
+    out = []
+    for (n, _, _), way in zip(items, ways):
+        got = [k for d in ([way] if way else ["across", "down"])
+               if (k := f"{int(n)}-{d}") in lights and (way or k not in lettered)]
+        if len(got) != 1:
+            return None
+        out.append(got[0])
+    return set(out)
+
+
 def accounts_for(preamble, blank, lights):
     """Whether `preamble` itself says the lights `blank` (of the grid's `lights`) have no clue: it names them, those and
-    no others, in a sentence that calls them unclued or a chain, or is nothing but their names; or it counts as many
-    unclued lights as are blank."""
+    no others, in a sentence that calls them unclued or a chain, or is nothing but their names, or before "Other clues
+    are" (clued_above); or it counts as many unclued lights as are blank."""
     import quotes
     text = quotes.straight(" ".join(str(preamble or "").split()))
     listed = plain_lights(text)
+    if blank and clued_above(listed, lights) == set(blank):
+        return True
     for m in LIGHT_RUN.finditer(listed):
         named = named_lights(m.group(), lights)
         if named and len(named) > 2 and named[0] == named[-1]:  # an endless chain ends on its first link
@@ -2106,6 +2374,8 @@ def main(argv=None):
     ap.add_argument("--series", action="append", choices=SERIES, help="only these")
     ap.add_argument("--numbers", type=Path, help='TSV "page, date, number_printed" of the pages named by their day')
     ap.add_argument("--editions", type=Path, help='TSV "page" (edition folder) and "id" or "paper", "date", optional "leaf": the pages told')
+    ap.add_argument("--cut", type=Path, action="append", default=[],
+                    help="a typed pack's manifest.jsonl: the scan each picture was cut from tells its leaf")
     ap.add_argument("--replace", action="store_true", help="put the typed clues into pages already filed")
     ap.add_argument("--seen", type=Path, help="pages (a stem a line) whose printed number was looked at on the page picture: "
                     "the ledger reading it off another day's page does not hold them")
@@ -2114,7 +2384,7 @@ def main(argv=None):
     ap.add_argument("--one-reader", action="store_true", help="take a page one reader alone typed")
     ap.add_argument("--told", type=Path, help='JSON {Listener id: {"rows" or "add", "unnumbered" (told_grids), "nocount": [lights], '
                     '"groups": [[head, tail, ...]], "unnumberedRuns", "misprint" (misprint_proven), "solution" '
-                    '(solution_proven, beside "answerCounts", "clueNumber" or "missingBar")}}: grids and lights settled '
+                    '(solution_proven, beside a fault of SOLUTION_FAULTS)}}: grids and lights settled '
                     'against the page pictures; a barred blocked-series id takes "rows" alone (told_bars)')
     args = ap.parse_args(argv)
     if not os.environ.get("CT_DOWNLOADS"):
@@ -2126,6 +2396,7 @@ def main(argv=None):
     typed = {stem: r for stem, r in readers_of(args.readings).items() if stem.split("-")[0] in (args.series or SERIES)}
     numbers = tsv(args.numbers) if args.numbers else []
     printed = {r["page"]: r.get("number_printed", "") for r in numbers}
+    cuts = cut_scans(args.cut)
     told_of = json.loads(args.told.read_text()) if args.told else {}
     looks_of = readers_of(args.looks) if args.looks else {}
     seen = set(args.seen.read_text(encoding="utf-8").split()) if args.seen else set()
@@ -2175,13 +2446,17 @@ def main(argv=None):
         """settled() of the page's readers, its row noted and its differing lines printed; None when the page is held."""
         import clue_text
         import ocr_clues
+        import puzzle_write
         row, readings, looks = rows[pid], {}, {}
+        misprinted = holds_misprints([puzzle_write.PREAMBLE_ROWS.get(pid, {}).get("preamble"),
+                                      *(note_of(d / f"{stem_of[pid]}.note.txt").get("preamble") for d in pages[pid].values())])
         sources = [(name, folder, readings) for name, folder in pages[pid].items()]
         sources += [(name, folder, looks) for name, folder in looks_of.get(stem_of[pid], {}).items()]
         for name, folder, into in sources:
             clues, why = held_copies.typed_clues([folder / f"{stem_of[pid]}.txt"])
-            clues = clues and {k: (clue_text.line_end_hyphens(t, ocr_clues.is_word, ocr_clues.compound, ended_on(windows)), n)
-                               for k, (t, n) in clues.items()}
+            if not misprinted:  # under a misprinting preamble every mark stands as typed
+                clues = clues and {k: (clue_text.line_end_hyphens(t, ocr_clues.is_word, ocr_clues.compound, ended_on(windows)), n)
+                                   for k, (t, n) in clues.items()}
             if why:
                 row.setdefault("readers", {})[name] = why
             elif clues:  # an empty file is a reader who typed the grid alone: its grid counts, its clues are no reading
@@ -2201,7 +2476,7 @@ def main(argv=None):
             row["result"] = f"held: no whole reading: {row.get('readers')}"
             return None
         readings = {name: number_slips(pid, said) for name, said in readings.items()}
-        clues, by, alike, lines = settled(readings, own, prints, args.one_reader, looks, alone)
+        clues, by, alike, lines = settled(readings, own, prints, args.one_reader, looks, alone, misprinted)
         if lines:
             row["result"], row["differ"] = f"held: the readers differ on {len(lines)} clues", len(lines)
             json_merge.write_atomic(differ / f"{pid}.txt", "\n".join(lines) + "\n")
@@ -2221,8 +2496,13 @@ def main(argv=None):
             and not other_days_copy(json.loads(copy_at.read_text()), day, stem_of[pid], seen)
         # A held copy's grid can be the misread one (a cell, or the Quickie's beside the prize grid): where the typed grid
         # is not it, the page is read afresh, and the typed grid must then be our reader's picture of it (new_copy)
-        stale = bool(held_copy and grids and found[pid][0] in (ledger_of.get(pid) or {})
-                     and typed_grid(fa.trove_solution_ocr.puzzle_grid(json.loads(copy_at.read_text())), grids)[1])
+        said = next((c for d in pages[pid].values() if (c := held_copies.typed_clues([d / f"{stem_of[pid]}.txt"])[0])), None)
+
+        def differs():
+            kept = fa.trove_solution_ocr.puzzle_grid(json.loads(copy_at.read_text()))
+            rows, why = typed_grid(kept, grids, said)
+            return bool(why) or rows != kept
+        stale = bool(held_copy and grids and found[pid][0] in (ledger_of.get(pid) or {}) and differs())
         if held_copy and not stale:
             copy_, page = json.loads(copy_at.read_text()), found[pid]
             if day and str(copy_.get("date"))[:10] != day:
@@ -2239,15 +2519,18 @@ def main(argv=None):
                 known = stale_pages(known, found[pid][0])
             # A read that crashed, or a verdict with no title of the scan's, judged nothing of the page's number: checked afresh
             # nor did a verdict on an edition since found to be of another day
+            # A told edition goes to its own check below: the ledger's other page is one it read this number off wrongly
             on = None
             if len(known) == 1 and (unjudged(*next(iter(known.values())))
                                     or stale_claim(next(iter(known.values()))[1], puzzle_path(series, number).exists())
-                                    or fa.corrected_date(fa.CACHE / next(iter(known)))):
+                                    or fa.corrected_date(fa.CACHE / next(iter(known)))) \
+                    and told_edition.get(stem_of[pid]) in (None, next(iter(known))):
                 edition = next(iter(known))
                 on = str(fa.edition_date(fa.CACHE / edition))
             # A page told another day than that one is found by its own day below
             if on and day in ("", on):
-                known, why = dated_pages(fa, day_rows(fa, [on]), series, on, number, edition, told_leaf.get(pid))
+                known, why = dated_pages(fa, day_rows(fa, [on]), series, on, number, edition, told_leaf.get(pid),
+                                         cuts.get(stem_of[pid]))
                 if why:
                     row["result"] = why
                     return
@@ -2259,14 +2542,20 @@ def main(argv=None):
                 stem = stem_of[pid]
                 edition = told_edition.get(stem) or told_edition.get((series, day))
                 known = {e: p for e, p in known.items() if str(fa.edition_date(fa.CACHE / e)) == day and edition in (None, e)}
-                # another day's page under the number leaves the day's own crashed or gridless verdict unlooked at
-                if afresh(known):
+                # another day's page under the number leaves the day's own crashed or gridless verdict unlooked at; a
+                # verdict with no title of the scan's, or a looked-at number the ledger refused on this day, is judged
+                # again by the reader's check as it is now
+                new = afresh(known)
+                if new or any(p[3] is None for p in known.values()) \
+                        or stem in seen and not any(clues_refused(p[1]) for p in known.values()):
                     leaf = told_leaf.get(stem) or told_leaf.get((series, day))
-                    known, why = dated_pages(fa, of_day, series, day, number, edition or next(iter(known), None), leaf)
+                    known, why = dated_pages(fa, of_day, series, day, number,
+                                             edition or (next(iter(known), None) if new else None), leaf,
+                                             cuts.get(stem))
                     if why:
                         row["result"] = why
                         return
-            copy_, page, why = new_copy(fa, known, grids)
+            copy_, page, why = new_copy(fa, known, grids, said, (told_of.get(pid) or {}).get("rows"))
             row["made"] = True
             if not why:
                 row["edition"], row["date"] = page[0], copy_["date"]
@@ -2278,8 +2567,11 @@ def main(argv=None):
             return
         own = {held_copies.light_of(e): ((e.get("clue") or {}).get("text") or "", (e.get("clue") or {}).get("enumeration"))
                for e in copy_["entries"]}
+        # our reader's lines of the page are cached under the number it read it as, too
         windows = window_lines(fa, page[0], copy_["number"])
         alone = set(unprinted_table().get(pid) or ())  # lights whose count alone is a whole line
+        if other := page[1].get("read_as"):
+            windows += window_lines(fa, page[0], other)
         if not (got := settle(pid, own, lambda text: any(printed_in(w, text) for w in windows), alone, windows)):
             return
         clues, by, alike, readers = got
@@ -2303,6 +2595,8 @@ def main(argv=None):
         # a count the paper printed wrong (its row) is filed as printed, held to its light by the count it means
         meant, misprinted = meant_typed(pid, clues)
         puzzle, why = held_copies.typed_copy(fa, copy_, meant, alike, like, unprinted, groups)
+        if not why:
+            printed_repeats(puzzle, by, pages[pid])
         said = {n: p for n, d in pages[pid].items() if (p := note_of(d / f"{stem_of[pid]}.note.txt").get("preamble"))}
         if not why and len(said) >= 2 and not puzzle.get("preamble") and (preamble := preamble_of(None, said)[0]):
             puzzle["preamble"] = preamble
@@ -2351,6 +2645,7 @@ def main(argv=None):
             row["result"] = why
             return
         row["date"], row["changed"] = puzzle["date"], changed
+        printed_repeats(puzzle, by, pages[pid])
         row["result"], wrote = write_checked((copy_.get("source") or {}).get("acquiredBy") or fa.TOOL, series, puzzle, args.file, {}, replace=True)
         shown[pid] = wrote or puzzle
         if row["result"] == "filed":
@@ -2367,6 +2662,7 @@ def main(argv=None):
         series, _ = series_meta.parse_id(pid)
         row = rows[pid]
         row["date"] = puzzle["date"]
+        printed_repeats(puzzle, by, pages[pid])
         row["result"], wrote = write_checked(tool, series, puzzle, args.file, dated_of(series))
         shown[pid] = wrote or puzzle
         if row["result"] == "filed":
@@ -2491,9 +2787,7 @@ def main(argv=None):
         shapes = [lengths_of(g["fit"]["rows"]) for gs in grids for g in gs if g["fit"] and g["fit"].get("rows")]
         cells = dict(set.intersection(*(set(s.items()) for s in shapes))) if shapes else {}  # what every grid agrees on
         laid = listener_reading(reading, clues, alike, cells)
-        for group in told.get("groups") or ():  # the lead light alone carries it; a tail keeps its "See N"
-            if group[0] in laid["clues"]:
-                laid["clues"][group[0]]["group"] = list(group)
+        lay_told_groups(laid["clues"], told.get("groups") or ())
         given = "rows" in told or "add" in told
         proven = {}
         if told.get("misprint"):
@@ -2549,6 +2843,9 @@ def main(argv=None):
             if not why:
                 printed_back(puzzle, misprinted)
                 paired_brackets(puzzle, by)
+                printed_twice(puzzle, {n: held_copies.typed_clues([d / f"{stem_of[pid]}.txt"])[0] or {}
+                                       for n, d in pages[pid].items()})
+                printed_repeats(puzzle, by, pages[pid])
                 if preamble:
                     puzzle["preamble"] = preamble
                 result, _ = write_checked(fgl.TOOL, "listener", puzzle, False, dict(dates))
@@ -2623,12 +2920,17 @@ def main(argv=None):
         if puzzle["id"] != pid:
             row["result"] = f"gate: number and date disagree: the article is {puzzle['id']}"
             return
-        linked = {held_copies.light_of(e) for e in puzzle["entries"] if e.get("group")}
+        import repair_fetched
+        repair_fetched.self_clue_tails(puzzle)  # a further light with a clue of its own is an answer of its own too
+        # a head's further numbers and a tail's label ("(21, 23) See 19") are the group's, not words of the clue
+        linked = {i for e in puzzle["entries"] for i in e.get("group") or ()}
         if lost := reworded(puzzle, relaid_numbers(puzzle, {light: LINKED_NUMBERS.sub("", text) if light in linked else text
                                                         for light, (text, _) in clues.items()})):
             row["result"] = f"held: the build would change the typed words of {lost}"
             return
         row["date"] = puzzle["date"]
+        paired_brackets(puzzle, by)
+        printed_repeats(puzzle, by, pages[pid])
         # A London reprint is written only while listed pending, as file_trove_puzzles.settle does.
         listed = reprints.allow_pending(pid) if reprints.original_of(puzzle) else False
         row["result"], wrote = write_checked(ftp.TOOL, "canberra", puzzle, args.file, {})

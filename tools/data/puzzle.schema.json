@@ -917,6 +917,14 @@
      "description": "The text ends in a first bracket the source prints beside `enumeration` by design: the Genius's \"(4,3) (7)\", the answer's words then the entry's, or a reference to another clue a preamble calls for, \"(21) (3)\" (tools/file_typed_pages.py paired_brackets). Without it such a first count is read as an echo of the enumeration and cut (tools/enumeration.py split).",
      "const": true
     },
+    "printedTwice": {
+     "description": "The page prints these words on two lights of one list, each with its own count, as the typing of it shows (tools/file_typed_pages.py printed_twice; Listener 1309's foods clued by region alone). Without it a repeated clue is read as one line laid on two lights (tools/source_rows.py duplicated_clues).",
+     "const": true
+    },
+    "printedRepeat": {
+     "description": "The words `text` shares with another light's clue are printed on both: two readers typed each alike and a closer look at the page picture read the same (tools/file_typed_pages.py printed_repeats). Without it such a pair is refused as one clue read onto two lights.",
+     "const": true
+    },
     "reconstructed": {
      "description": "`text` is not the print's: the source lost words of this clue, no other print of the puzzle was found, and the words were rebuilt from the answer's wordplay (a tools/data/source_clue_wrong.json row whose evidence opens fetch_puzzle.RECONSTRUCTED, which says why). The app marks the clue as reconstructed.",
      "const": true

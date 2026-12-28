@@ -501,7 +501,9 @@ def self_clue_tails(puzzle):
                     or not puzzle_io.has_words(tc.get("text") or "") or groups.is_pointer(tc.get("text"), counted=True)
                     or SEE_OPENING.match(tc.get("text") or "")
                     or tc.get("countFrom") == "grid" or not tc.get("enumeration")
-                    or sum(enumeration.counts(tc["enumeration"])) != tail["length"]):
+                    # its own answer: the light, or the linked answer it starts itself ("8, 9 ..." then "9, 22 ...")
+                    or sum(enumeration.counts(tc["enumeration"]))
+                    != sum(by_id[g]["length"] for g in tail.get("group") or [gid] if g in by_id)):
                 continue
             h["selfClued"] = [*(h.get("selfClued") or ()), gid]
             done.append((lead_id, gid))

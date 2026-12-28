@@ -338,9 +338,10 @@ NEXT_CLUE = r"\s+(?:\d{1,2}\.?|[a-zIJ|!^]\d{2})\s+(?!(?:Down|Across|Ac|Dn)\b)[A-
 #: A clue number opening a capitalised clue anywhere in a filed clue's
 #: text: another clue, or the page's text, read into this one ("Poles 22
 #: Affected by", "Saturday 26 The point is"). A cross-reference names its
-#: list ("9 Across", "17 Down") and a date its month ("5 November").
+#: list ("9 Across", "17 Down"), a date its month ("5 November") and a number
+#: written out as one its "No." ("No. 1 Park Drive").
 NUMBERED_IN = re.compile(
-    r"(?:^|\s)\d{1,2}\.?\s+(?!(?:Down|Across|Ac|Dn|Up|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)"
+    r"(?<![Nn]o\.)(?:^|\s)\d{1,2}\.?\s+(?!(?:Down|Across|Ac|Dn|Up|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)"
     r"[a-z]*\b)(?:[A-Z][a-z]|[\"'\u201c\u2018][A-Z])")
 
 #: The page's own words read into a clue: a pointer to another page's
