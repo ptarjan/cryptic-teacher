@@ -498,7 +498,8 @@ def ruled_squares(img):
     """The square boxes on the page that joined ruled lines fill, a tenth to a half of its width across: a grid drawn in
     lines too thin or grey for the lattice finders to box (the 2000 Saturday Telegraph's prize grid). Whether a box is a
     grid is for the reader of it to say."""
-    import cv2
+    from ocr_clues import capped_cv2
+    cv2 = capped_cv2()
     import numpy as np
     import pale_grid
     gray = np.asarray(img.convert("L"))
@@ -519,7 +520,8 @@ def cell_squares(img):
     pairs as a crossword's (trove_grid.LATTICE_PAIRS), at each grey a rule may be printed in (pale_grid.between_cuts). Every
     line of a crossword has a white cell, so its cells span the grid, whatever its frame runs into (a ruled column, a
     tinted strip) and however pale it is ruled, where no lattice block or ruled square boxes it."""
-    import cv2
+    from ocr_clues import capped_cv2
+    cv2 = capped_cv2()
     import numpy as np
     import pale_grid
     import trove_grid

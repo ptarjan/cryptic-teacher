@@ -3963,7 +3963,7 @@ check("a 1941 Gale Times page refused for too few white cells is due PALE_RULES,
       [True, False, False, False, False, True],
       [bool(f.pale_rules_due(_pr)), bool(f.pale_rules_due({**_pr, "readAt": "2026-11-17T00:00:00+00:00"})),
        bool(f.pale_rules_due({**_pr, "verdicts": [{**_pr["verdicts"][0], "wrote": True}]})),
-       bool(f.pale_rules_due({**_pr, "verdicts": [{**_pr["verdicts"][0], "imageUnread": "the white cells span 12 rows and 12 columns"}]})),
+       bool(f.pale_rules_due({**_pr, "verdicts": [{**_pr["verdicts"][0], "imageUnread": "the largest ink patch is 40x900, not a square grid"}]})),
        bool(f.pale_rules_due({**_pr, "scan": {"date": "1950-07-03", "item": "GaleTimes1950UKEnglish"}})) or f.PALE_RULES not in f.RANKS,
        f.pale_grid.pale_whys("too few neighbouring white cells to measure the lattice")])
 import numpy as _np_pg
