@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -847,15 +848,77 @@
    },
    "length": 9,
    "clue": {
-    "text": "Alteration to notice about 5.00 men met round the north",
+    "text": "Alteration to notice about men met round the north",
     "enumeration": "9"
    },
    "solution": "AMENDMENT",
-   "annotationWithheld": {
-    "why": "Held as 'Alteration to notice about 5.00 men met round the north': AD about MEN + MET round N, but '5.00' is stray or garbled text with no job in the parse, and there is no page image to read it from.",
-    "clue": "Alteration to notice about 5.00 men met round the north",
-    "answer": "AMENDMENT",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Alteration",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 21,
+         "note": "about can mean surrounding, so one piece goes on either side of another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "notice",
+         "at": 14,
+         "gives": "AD",
+         "note": "an ad is an advertisement, a public notice"
+        },
+        {
+         "words": "men",
+         "at": 27,
+         "gives": "MEN"
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "round",
+         "at": 35,
+         "note": "round means on all sides of, so one piece encloses another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "met",
+         "at": 31,
+         "gives": "MET"
+        },
+        {
+         "words": "the north",
+         "at": 41,
+         "gives": "N",
+         "note": "N is the abbreviation for north"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sign has been changed to tell of some fellows who gathered in northern parts.",
+     "walkthrough": "'Notice about' reads as one phrase, a sign on some subject; split it and 'about' is an instruction.",
+     "definitionFit": "It is a change made to a text, such as a bill or a contract."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -1328,15 +1391,42 @@
    },
    "length": 4,
    "clue": {
-    "text": "Move slowly inside, church Soon a",
+    "text": "Move slowly inside church",
     "enumeration": "4"
    },
    "solution": "INCH",
-   "annotationWithheld": {
-    "why": "Held as 'Move slowly inside, church Soon a': IN + CH, but 'Soon a' is stray page text with no job in the parse, and there is no page image to read the clue from.",
-    "clue": "Move slowly inside, church Soon a",
-    "answer": "INCH",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Move slowly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "inside",
+       "at": 12,
+       "gives": "IN",
+       "note": "in means inside"
+      },
+      {
+       "words": "church",
+       "at": 19,
+       "gives": "CH"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone walks at a gentle pace within a place of worship.",
+     "walkthrough": "'Inside' looks as if it puts one thing into another, but it simply supplies a short word of its own.",
+     "definitionFit": "As a verb it means to advance a tiny distance at a time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "inside"
+    }
    }
   },
   {

@@ -59,7 +59,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -396,7 +397,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Look all for way to throw 3. fight",
+    "text": "Look all over for way to throw fight",
     "enumeration": "4,5",
     "separators": [
      {
@@ -406,11 +407,39 @@
     ]
    },
    "solution": "CASTABOUT",
-   "annotationWithheld": {
-    "why": "Held as 'Look all for way to throw 3. fight': '3.' is a misread 'a' (CAST + A + BOUT), but the definition 'Look all for way' is also garbled or missing a word, and no page image exists to read it from.",
-    "clue": "Look all for way to throw 3. fight",
-    "answer": "CASTABOUT",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Look all over for way",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "throw",
+       "at": 25,
+       "gives": "CAST",
+       "note": "to cast is to throw, as an angler does with a line"
+      },
+      {
+       "words": "fight",
+       "at": 31,
+       "gives": "ABOUT",
+       "note": "a bout is a fight, as in boxing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boxer searches everywhere for a means of losing on purpose.",
+     "walkthrough": "To 'throw a fight' is to lose it deliberately, but the two words do separate jobs.",
+     "definitionFit": "It means to search in all directions for some means of doing a thing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "throw"
+    }
    }
   },
   {

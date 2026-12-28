@@ -48,7 +48,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -116,15 +117,50 @@
    },
    "length": 6,
    "clue": {
-    "text": "Inspiration for soldiers Bath in bath",
+    "text": "Inspiration for soldiers in Bath",
     "enumeration": "6"
    },
    "solution": "BREATH",
-   "annotationWithheld": {
-    "why": "Held as 'Inspiration for soldiers Bath in bath': RE (soldiers) in BATH gives the answer, but the first 'Bath' is a stray or misread word with no job, and there is no page image to read it from.",
-    "clue": "Inspiration for soldiers Bath in bath",
-    "answer": "BREATH",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inspiration",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "note": "in means within, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bath",
+       "at": 28,
+       "gives": "BATH"
+      },
+      {
+       "words": "soldiers",
+       "at": 16,
+       "gives": "RE",
+       "note": "RE stands for the Royal Engineers, a corps of the British Army"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Troops stationed in a Somerset city find something to stir them.",
+     "walkthrough": "'Inspiration' looks like a bright idea, but its older sense is purely physical. Bath is a city in Somerset, England.",
+     "definitionFit": "To inspire is literally to draw air into the lungs."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Inspiration"
+    }
    }
   },
   {

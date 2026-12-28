@@ -72,7 +72,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -452,15 +453,61 @@
    },
    "length": 8,
    "clue": {
-    "text": "Act about eastern became more profound",
+    "text": "Act about eastern writer became more profound",
     "enumeration": "8"
    },
    "solution": "DEEPENED",
-   "annotationWithheld": {
-    "why": "Held as 'Act about eastern became more profound': DEED (act) about E (eastern) leaves PEN with no clue word. A word such as 'writer' seems to have been lost, and no page image exists to show it.",
-    "clue": "Act about eastern became more profound",
-    "answer": "DEEPENED",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "became more profound",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 4,
+       "note": "about can mean surrounding, so one piece goes on either side of the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Act",
+       "at": 0,
+       "gives": "DEED",
+       "note": "an act is a deed, something done"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "eastern",
+         "at": 10,
+         "gives": "E",
+         "note": "E is the abbreviation for east or eastern"
+        },
+        {
+         "words": "writer",
+         "at": 18,
+         "gives": "PEN",
+         "note": "a pen is an instrument that writes"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A play concerning an author from the Orient grew more thoughtful.",
+     "walkthrough": "'Act about' suggests a piece of theatre on some subject, but 'about' is an instruction.",
+     "definitionFit": "What is profound goes far down, and this verb says it went further still."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {

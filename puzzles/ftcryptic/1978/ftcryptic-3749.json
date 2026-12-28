@@ -68,7 +68,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1369,15 +1370,49 @@
    },
    "length": 5,
    "clue": {
-    "text": "Detected small numbers go Stakes, ing to editor",
+    "text": "Detected small numbers going to editor",
     "enumeration": "5"
    },
    "solution": "NOSED",
-   "annotationWithheld": {
-    "why": "Held as 'Detected small numbers go Stakes, ing to editor': NOS + ED defined by 'Detected', but 'Stakes,' is a stray word run into 'going' from another column and no page image exists to confirm the printed clue.",
-    "clue": "Detected small numbers go Stakes, ing to editor",
-    "answer": "NOSED",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Detected",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "going to",
+       "at": 23,
+       "note": "going to means travelling up to, so one piece runs on into the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "small numbers",
+       "at": 9,
+       "gives": "NOS",
+       "note": "Nos. is the short form of 'numbers'"
+      },
+      {
+       "words": "editor",
+       "at": 32,
+       "gives": "ED"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone noticed that only a few people were visiting the newspaper's boss.",
+     "walkthrough": "'Small' does not mean few here: it asks for the word in its shortened form.",
+     "definitionFit": "Something detected has been sniffed out, as a dog finds a scent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "small"
+    }
    }
   },
   {

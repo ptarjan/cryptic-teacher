@@ -73,7 +73,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -436,15 +437,54 @@
    },
    "length": 6,
    "clue": {
-    "text": "Illness keeps the youngster York 3. inside a month",
+    "text": "Illness keeps the youngster inside a month",
     "enumeration": "6"
    },
    "solution": "MALADY",
-   "annotationWithheld": {
-    "why": "Held as 'Illness keeps the youngster York 3. inside a month': the stray words 'York 3.' ran in from a neighbouring column, and no page image exists to read the clue off.",
-    "clue": "Illness keeps the youngster York 3. inside a month",
-    "answer": "MALADY",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Illness",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "keeps",
+       "at": 8,
+       "note": "to keep something is to hold it, so one piece holds another"
+      },
+      {
+       "text": "inside",
+       "at": 28,
+       "note": "inside means within, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a month",
+       "at": 35,
+       "gives": "MAY",
+       "note": "May is the fifth month of the year"
+      },
+      {
+       "words": "the youngster",
+       "at": 14,
+       "gives": "LAD",
+       "note": "a lad is a boy or young man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sick child is confined indoors for several weeks.",
+     "definitionFit": "It is a rather formal word for a disease or ailment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "keeps"
+    }
    }
   },
   {
@@ -1491,15 +1531,50 @@
    },
    "length": 6,
    "clue": {
-    "text": "Comes up with Bob in a Constellation down",
+    "text": "Comes up with Bob in a Constellation",
     "enumeration": "6"
    },
    "solution": "ARISES",
-   "annotationWithheld": {
-    "why": "Held as 'Comes up with Bob in a Constellation down': the stray word 'down' is probably the DOWN heading run into the clue, and no page image exists to confirm it.",
-    "clue": "Comes up with Bob in a Constellation down",
-    "answer": "ARISES",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Comes up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in means within, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a Constellation",
+       "at": 21,
+       "gives": "ARIES",
+       "note": "Aries, the Ram, is a constellation of the zodiac"
+      },
+      {
+       "words": "Bob",
+       "at": 14,
+       "gives": "S",
+       "note": "a bob was a shilling in old British money, abbreviated to s"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An astronaut called Robert ascends in an airliner named after the stars.",
+     "walkthrough": "The capital suggests a man called Bob; in fact it is old British money.",
+     "definitionFit": "What gets up or crops up, as a problem does, comes up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bob"
+    }
    }
   }
  ]
