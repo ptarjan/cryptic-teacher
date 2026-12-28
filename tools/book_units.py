@@ -11,9 +11,13 @@ No unit borrows: the loans are taken by the room, through a vault-signed-in
 Chrome tab (tools/borrow_book_texts.py), and the tick only wakes it
 (tools/book_queue.py --wake-due).
 """
+import datetime
 import subprocess
 import sys
 from pathlib import Path
+
+import book_mends
+import book_queue as queue
 from unit_queue import Unit, main_checkout
 
 TOOLS = Path(__file__).resolve().parent
@@ -39,7 +43,7 @@ def unit(key, **kw):
     return Unit(key=key, argv=["bash", str(main_checkout() / SCRIPT), "unit", key], **kw)
 
 
-def book_queue(*args):
+def listed(*args):
     run = subprocess.run([sys.executable, str(TOOLS / "book_queue.py"), *args], capture_output=True, text=True, check=False,
                          cwd=str(TOOLS.parent))
     return run.returncode, run.stdout.split()
@@ -47,7 +51,13 @@ def book_queue(*args):
 
 def plan(ledger, now):
     out = []
-    _, due = book_queue("--reread")
+    _, due = listed("--reread")
     for book in due:
-        out.append(unit(f"read:{book}", timeout=READ_SECONDS, cls="read", why="its text is on disk and it is due"))
+        # A book is due since its newest mend or the last reader change (book_queue.due). One not read since is due now, not a day
+        # after its last read (12-27: five mended books stood till the next morning); after that a read that left it due waits its day.
+        key = f"read:{book}"
+        started = (ledger.last_start.get(key) or {}).get("at", 0)
+        asked = datetime.datetime.fromisoformat(max(queue.REREAD_BEFORE, book_mends.since(book))).timestamp()
+        out.append(unit(key, timeout=READ_SECONDS, cls="read", every=0 if started < asked else None,
+                        why="its text is on disk and it is due"))
     return out

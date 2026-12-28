@@ -12,6 +12,7 @@ import os
 import shutil
 import subprocess
 import sys
+import types
 import tempfile
 from pathlib import Path
 
@@ -90,6 +91,11 @@ def plan(ledger, now):
     check("idle() stamped the full tick", True, (u.STATE / "shell.full_tick").exists())
     import book_units
     check("books plan from the ledger and book_queue alone", True, book_units.SELF_PLANNING)
+    book_units.listed = lambda *_: (0, ["mended", "read"])
+    book_units.book_mends.since = lambda b: "2030-01-01T00:00:00+00:00" if b == "mended" else ""
+    _read = types.SimpleNamespace(last_start={f"read:{b}": {"at": 1893000000.0} for b in ("mended", "read")})
+    check("a book mended since its last read is due at once, one read since waits its day", [0, None],
+          [x.every for x in book_units.plan(_read, now)])
     if fails:
         sys.exit(1)
 finally:
