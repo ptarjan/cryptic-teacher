@@ -523,6 +523,9 @@ def dissolve_false_groups(entries, series):
         total = sum(by_id[m].get("length") or 0 for m in members)
         if any(_own_count(by_id[m]) == total for m in members):
             continue
+        # A leader whose clue opens by naming the rest ("With 66 across") says it is linked, whatever it counts.
+        if groups.head_names(by_id[members[0]], [by_id[m] for m in members[1:]]):
+            continue
         carriers = [m for m in members if not is_continuation(by_id[m]["clue"].get("text", ""))]
         complete = [m for m in carriers
                     if _own_count(by_id[m]) == by_id[m].get("length")]

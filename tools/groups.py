@@ -69,6 +69,29 @@ def pointer_target(text, counted=False):
     return int(_NUMBER.search(text).group())
 
 
+_LIGHT = r"\d{1,2}(?:\s*(?:across|down|acr|ac|dn)\b|\s*\((?:across|down)\)|[ad]\b)?\.?"
+#: The print's head of a linked clue left in its words: "With 66 across in the pantomime", "and 20: Highlights",
+#: "& 19 Extremely popular". Only at the start: "a flower with 1 across" and "He split a philtre with 23" are
+#: references a clue makes in its own words, to another answer as often as to its own second half.
+_HEAD = re.compile(rf"^[^\w&]*(?:with|and|&)\s*({_LIGHT}(?:\s*(?:,|and\b|&)\s*{_LIGHT})*)", re.IGNORECASE)
+
+
+def head_label(text):
+    """[(number, "across"/"down"/None)] of the other lights the head of a linked clue's words names, else []."""
+    m = _HEAD.match(text or "")
+    if not m:
+        return []
+    return [(int(n), {"a": "across", "d": "down"}.get(way[:1].lower()))
+            for n, way in re.findall(r"(\d+)[\s(.]*([A-Za-z]*)", m.group(1)) ]
+
+
+def head_names(lead, others):
+    """Whether `lead`'s clue opens by naming exactly the entries `others`, in that order."""
+    label = head_label((lead.get("clue") or {}).get("text"))
+    return bool(label) and len(label) == len(others) and all(
+        o["number"] == n and way in (None, o["direction"]) for (n, way), o in zip(label, others))
+
+
 def share_lights(groups, runs, by_id):
     """Lay answers that share a light into `groups` ({entry id: ids}): each leader's lights are its
     run (`runs`: {leader id: ids in reading order}), and a member clued for itself (`by_id`'s clue

@@ -272,6 +272,9 @@ def prepared(path, puzzle, generator=None, dry_run=False, awaits=True, yielded=N
     # An OCR clue opens with a quote only when it is a quotation: a stray one,
     # or a clue number leaked after it, goes (tools/leading_quote.py).
     puzzle = leading_quote.normalise(puzzle)
+    # A leader whose clue opens "With 66 across" over a bare "See 22" light is one answer: every writer links it.
+    import link_see_pointers  # lazy: most of this module's importers never write
+    link_see_pointers.link_heads(puzzle)
     # An absent key means empty, so no writer can put a null or an empty value
     # on disk: tools/puzzle_schema.py.
     puzzle = puzzle_schema.prune(puzzle)

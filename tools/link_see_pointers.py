@@ -7,7 +7,7 @@
 A light whose clue is only "See 13" continues 13's answer (tools/groups.py). Some filings
 lose the link: the print's "13,16down ... (9,7)" head was not read as a linked clue, so 13-across
 filed with no `group` and a count of its own light or none, and 16-down filed as a bare pointer.
-Linking is a claim about the answer, so it needs proof, and only two kinds count:
+Linking is a claim about the answer, so it needs proof, and only three kinds count:
 
   count     the leader's enumeration counts exactly the leader's cells plus its pointers' and cuts
             into them at word breaks (group_repair._cuts_into), as reconstruct_groups reads a
@@ -16,6 +16,10 @@ Linking is a claim about the answer, so it needs proof, and only two kinds count
             a phrase answer_breaks.json holds (its enumeration is then the leader's), or one
             lexicon word when at least one of the pieces is no word itself (SHOPLIF + TING). Two
             whole words that happen to join (CAMP + BELL) are not proof, but an attested phrase is.
+  head      the leader's clue opens with the print's linked head naming exactly its pointers, in the answer's order
+            ("With 66 across in the pantomime", groups.head_label), and its count, if it prints one, is its own
+            light's or the whole answer's. No answer is needed and no count is written. puzzle_write links these
+            on every write (link_heads).
 
 Not proposed, and left for their own reading:
   * a leader whose clue names the pointer's number ("Not a 27, 13 almanack" over 27-across "See 1"):
@@ -200,6 +204,9 @@ def proposals(puzzle, breaks=None, mixed=None, lexicon=None, allow=()):
         found = {}
         for perm in itertools.permutations(ptrs):
             got = _proof(lead, [lead, *perm], breaks, mixed, lexicon)
+            if not got and groups.head_names(lead, perm) and sum(enumeration.counts(_own_count(lead))) in (
+                    0, lead["length"], lead["length"] + sum(p["length"] for p in perm)):
+                got = "head", None
             if not got and len(ptrs) == 1 and counted and not _own_count(lead) \
                     and (lead["clue"].get("text") or "").strip() and _solved_pair(lead, ptrs[0], breaks):
                 got = "uncounted", None     # the one pointer at a clue that lost its count, in a puzzle that prints them
@@ -207,7 +214,7 @@ def proposals(puzzle, breaks=None, mixed=None, lexicon=None, allow=()):
                 found[tuple(entry_id(p) for p in perm)] = got
         if len(found) == 1:
             (perm, (kind, enum)), = found.items()
-            if lid in named and kind != "count":
+            if lid in named and kind not in ("count", "head"):
                 continue
             chosen[lid] = (lead, perm, kind, enum)
     # a pointer both of two same-numbered lights could take is theirs only if one leader is proved
@@ -416,6 +423,16 @@ def counted_groups(laid, lengths):
                         **({"group": list(group)} if group else {})})
     plans = proposals({"entries": entries}, breaks={}, mixed=frozenset(), lexicon=frozenset())
     return {p["leader"]: p["group"] for p in plans if p["kind"] == "count"}
+
+
+def link_heads(puzzle):
+    """Apply, in place, the links the leaders' own heads state (groups.head_names): the shared write step's part,
+    on the clues alone. A leader that already has a hint is left to the command line, which queues its redo."""
+    entries = puzzle.get("entries") or []
+    headed = {entry_id(e) for e in entries if not e.get("annotation") and groups.head_label((e.get("clue") or {}).get("text"))}
+    if headed:
+        apply(puzzle, [p for p in proposals(puzzle, breaks={}, mixed=frozenset(), lexicon=frozenset())
+                       if p["leader"] in headed and p["kind"] in ("head", "count")])
 
 
 def ordered(puzzle, ids):

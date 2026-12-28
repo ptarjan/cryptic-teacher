@@ -63,6 +63,23 @@ check("a count with the right total that cuts no light boundary links nothing",
 got = plans([light(18, "down", 7, "Strong man's larceny ?", "SHOPLIF"), light(24, "down", 4, "See 18", "TING")])
 check("a word cut across two lights links them", [(p["kind"], p["enumeration"]) for p in got] == [("word", "11")])
 
+# The print's linked head: sundaytimes-3839, the second light's answer printed nowhere and the count the head's own.
+def pair(text, enum="6"):
+    return [light(22, "down", 6, text, "PRINCE", enum, annotationWithheld={"why": "x"}),
+            light(66, "across", 8, "See 22 down", annotationWithheld={"why": "x"})]
+
+
+puzzle = {"id": "x-1", "entries": pair("With 66 across in the pantomime with pincer movement marching out")}
+L.link_heads(puzzle)
+lead, tail = puzzle["entries"]
+check("a clue opening 'With 66 across' takes the light, its count and the unknown answer left as they are",
+      lead.get("group") == ["22-down", "66-across"] and lead["clue"]["enumeration"] == "6" and "solution" not in tail
+      and "annotationWithheld" not in lead and "annotationWithheld" not in tail)
+check("a clue's own reference to another light is not a head", not plans(pair("He split a philtre with 66"), {}, frozenset()))
+check("a head naming a light that does not point back links nothing",
+      not plans(pair("With 66 across and 15 down, pantomime"), {}, frozenset()))
+check("a head over another direction links nothing", not plans(pair("With 66 down in the pantomime"), {}, frozenset()))
+
 # Near misses.
 check("two whole words that happen to join are not proof", not plans(
     [light(26, "across", 4, "Soldiers' home", "CAMP"), light(27, "down", 4, "See 26", "BELL")], {}, WORDS))

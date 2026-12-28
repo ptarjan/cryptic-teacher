@@ -477,11 +477,13 @@ tree.
   the answer repeats its word, and its wordplay builds every letter (a plain
   anagram of all 27), never a deletion that drops the second SEVEN. A light whose clue continues two answers
   ("See 19, 22") is in both leaders' groups. A filing that lost the link is mended by
-  `tools/link_see_pointers.py` on one of four proofs: the leader's count cuts the lights (`count`), the
+  `tools/link_see_pointers.py` on one of five proofs: the leader's count cuts the lights (`count`), the
   answers join into a phrase the corpus holds (`phrase`) or a split word (`word`), or (`uncounted`) the one
   "See N" pointer at a clue that prints no count in a puzzle that counts nearly every clue, with both lights'
-  answers known and not two whole held phrases. Never linked: a clue that prints a count of its own light, one
-  that names the pointer's number (`seeClue`), two pointers at one clue with no phrase to order them.
+  answers known and not two whole held phrases, or (`head`) the leader's clue opens "With 66 across",
+  "and 20" or "& 19" naming exactly its pointers in order, with no answer needed and no count written
+  (every write applies this one). Never linked: a clue that prints a count of its own light or
+  names the pointer's number (`seeClue`), save under that head, and two pointers at one clue with no phrase to order them.
 
   A light that heads more than one printed clue (a shared head: the FT's "28 and 7", "28 and 11", "28, 29
   and 23 across" are three clues under head 28) keeps the first clue as its own `clue`, `group` and
