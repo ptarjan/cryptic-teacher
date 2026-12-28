@@ -1101,6 +1101,24 @@ def results(ref):
     return out
 
 
+#: What a run leaves that was paid for: the name it comes under, and what it is kept as (kept_fill.keep).
+PAID = {"fill.json": ".json", "ann.json": ".ann.json", "withdrawn.txt": ".withdrawn.txt"}
+
+
+def keep_unlanded(batch, ref):
+    """Before a spent branch goes: the fill, hints and withdrawal note of each result that did not land, kept in
+    the main checkout's .failed_fills."""
+    import kept_fill
+    landed = {r.get("id") for r in log_rows() if r.get("batch") == batch and r.get("event") == "landed"}
+    home = gitio.live_checkout(REPO) / ".failed_fills"
+    for lead, listed in results(ref).items():
+        for rel, (mode, blob) in listed.items():
+            bag = re.fullmatch(r"(ann|withdrawn)/([a-z0-9-]+)\.(json|txt)", rel)
+            pid, suffix = (bag[2], PAID[f"{bag[1]}.{bag[3]}"]) if bag else (lead, PAID.get(rel))
+            if suffix and pid not in landed and mode.startswith("100") and re.fullmatch(r"[a-z0-9-]+", pid):
+                kept_fill.keep(home, pid, suffix, git("cat-file", "blob", blob, text=False))
+
+
 USAGE = re.compile(r"^Cloud-Usage: (\S+) input=(\d+) cache_read=(\d+) cache_5m=(\d+) cache_1h=(\d+) output=(\d+)", re.M)
 USAGE_KEYS = ("input", "cache_read", "cache_5m", "cache_1h", "output")
 
@@ -1313,6 +1331,12 @@ def poll(now=None):
                             fetch_batch(batch)
                         record_usage(batch)
                 if sha:
+                    try:
+                        fetch_batch(batch)
+                        keep_unlanded(batch, ref)
+                    except (OSError, subprocess.CalledProcessError) as e:
+                        print(f"cloud: batch {batch}: what it left is not kept yet, so its branch stays: {e}")
+                        continue
                     git("push", "-q", "origin", f":refs/heads/{BRANCH}{batch}")
                 gitio.run("update-ref", "-d", ref, repo=REPO)
                 _batch_path(batch).unlink(missing_ok=True)

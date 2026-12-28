@@ -918,6 +918,24 @@ class Poll(Origin):
         self.assertEqual((self.heads(), cb.batches()), ([], {}))
         self.assertTrue(self.git("ls-remote", "origin", "refs/heads/master"))
 
+    def test_a_spent_branch_leaves_what_did_not_land_at_home(self):
+        ok = result(base=self.base, fill__json=b'{"1-across": "X"}', ann__json=b'{"1-across": {}}',
+                    withdrawn__txt=b"cannot be filed")
+        self.lend("batch-a", jobs=[solve("times-1"), solve("times-2")])
+        self.push("batch-a", {"times-1": ok, "times-2": ok}, "all\n\nCloud-Report: cw-1")
+        cb.poll()
+        cb.settle("landed", ["times-1"])
+        cb.settle("not-landed", ["times-2"])
+        cb.poll()
+        cb.poll(now=time.time() + cb.KEEP_BRANCH_S + 60)
+        self.assertEqual(self.heads(), [])
+        kept = self.repo / ".failed_fills"
+        self.assertEqual(sorted(p.name for p in kept.iterdir()),
+                         ["times-2.ann.json", "times-2.json", "times-2.withdrawn.txt"])
+        self.assertEqual((kept / "times-2.json").read_bytes(), b'{"1-across": "X"}')
+        kept_fill.keep(kept, "times-2", ".json", b"{}")   # one with fewer answers does not replace it
+        self.assertEqual((kept / "times-2.json").read_bytes(), b'{"1-across": "X"}')
+
     def test_a_bag_comes_home_or_goes_back_as_one(self):
         ok = {**result(base=self.base, fill__json=None, ann__json=None), "ann/times-1.json": ("100644", b"{}")}
         self.lend("batch-a", jobs=[hints("times-1", "times-2"), hints("times-3", "times-4"), hints("times-5", "times-6")])

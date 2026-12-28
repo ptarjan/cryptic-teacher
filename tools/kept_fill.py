@@ -24,6 +24,23 @@ def folder():
     return Path(os.environ.get("CT_MAIN_CHECKOUT") or puzzle_paths.ROOT) / ".failed_fills"
 
 
+def keep(home, pid, suffix, data):
+    """Keep `data`, a file a paid run left on `pid`, as `home`/<pid><suffix>: ".json" its fill, ".ann.json" its hints,
+    ".withdrawn.txt" why it took them back. A kept file holding more entries than `data` stays."""
+    def entries(said):
+        try:
+            return len(json.loads(said))
+        except (ValueError, TypeError):
+            return 0
+    target = Path(home) / f"{pid}{suffix}"
+    if target.is_file() and suffix.endswith(".json") and entries(target.read_bytes()) > entries(data):
+        return
+    target.parent.mkdir(parents=True, exist_ok=True)
+    part = target.parent / f".{target.name}.part"
+    part.write_bytes(data)
+    part.replace(target)
+
+
 def digest(puzzle):
     """The digest of a puzzle file's, or a clues-only record's, clues and grid."""
     if "entries" in puzzle:
