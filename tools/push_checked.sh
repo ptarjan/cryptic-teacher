@@ -131,10 +131,10 @@ fold_met() {
   held="" unfolded=""
   [ -f "$here/push_fold.py" ] && [ -n "$since" ] || return 0
   git diff --quiet "$1" HEAD -- puzzles && return 0
-  if ! out=$(python3 "$here/push_fold.py" "$1" HEAD "$since"); then
-    echo "push_fold.py failed; pushing without it" >&2; return 0
+  if ! out=$(python3 "$here/push_fold.py" "$1" HEAD "$since") ||
+     ! sha=$(git rev-parse -q --verify "$(head -n 1 <<<"$out")^{commit}"); then
+    echo "push_fold.py gave no commit; pushing without it" >&2; return 0
   fi
-  sha=$(head -n 1 <<<"$out")
   [ "$sha" != "$(git rev-parse HEAD)" ] || return 0
   unfolded=$(git rev-parse HEAD)
   git merge -q --ff-only "$sha" >&2 || fail 3 "the fold $sha does not go onto this tree"
