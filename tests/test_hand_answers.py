@@ -284,6 +284,12 @@ check("nineteen of twenty lights as solved name it", H.solve_agrees(wide, {"a": 
 check("one reader alone does not", not H.solve_agrees(wide, {"a": other}))
 check("its bars and its number then do not hold it", "held as CAT, typed COT" in H.typed_answers(
     wide, {"a": other, "b": other, "c": other}, "2000-01-02", bars=["r.."] * 20)[2])
+number = copy.deepcopy({**blank, "numeric": True})
+check("a numerical's figures are read", H.typed_grid(number, sheet(("123", "4#5", "6#7")))[1] is None)
+check("and its letters are not", "figure" in H.typed_grid(number, sheet())[1])
+flags = []
+H.puzzle_integrity.check_length({"id": "listener-1", "numeric": True, "entries": [{**entry(1, "across", 0, 0, "123", "123")}]}, flags)
+check("a count over figures is the figures'", not flags)
 poor = sheet(["CAT"] * 17 + ["COT"] * 3)
 check("seventeen are too few", not H.solve_agrees(wide, {"a": poor, "b": poor}))
 

@@ -329,8 +329,10 @@ def count_fault(puzzle, altered=None):
     """The clue, of one light alone, that counts another length than its light, or the answer altered to fill it, has; or None."""
     for e in puzzle["entries"]:
         count = re.findall(r"\d+", (e.get("clue") or {}).get("enumeration") or "")
-        length = len(re.sub(r"[^A-Z]", "", (plain(e, altered) or "").upper())) or e["length"]
-        if count and len(e.get("group") or ()) < 2 and sum(map(int, count)) != length:
+        lengths = {e["length"], len(re.sub(r"[^A-Z]", "", (plain(e, altered) or "").upper()))}
+        if count and len(e.get("group") or ()) < 2 and sum(map(int, count)) not in lengths \
+                and (puzzle["id"], f"{entry_id(e)}: clue says ({e['clue']['enumeration']}) = {sum(map(int, count))}, answer holds "
+                                   f"{e['length']}") not in puzzle_integrity.PUBLISHED_WRONG:
             return f"{entry_id(e)} counts {'-'.join(count)} on a light of {e['length']}: altered on entry, or a misread count"
     return None
 
@@ -363,8 +365,9 @@ def typed_grid(puzzle, grids, known=False):
     if len(mine) != 1:
         return None, f"{len(mine)} grids under No {number} (typed: {', '.join(str(g.get('number')) for g in grids) or 'none'})"
     rows = [str(r).upper() for r in mine[0].get("grid") or ()]
-    if any(ch != "#" and ch != "?" and not "A" <= ch <= "Z" for r in rows for ch in r):
-        return None, "a square holds neither a letter, a block nor '?'"
+    held = "0123456789" if puzzle.get("numeric") else "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    if any(ch not in held + "#?" for r in rows for ch in r):
+        return None, f"a square holds neither a {'figure' if puzzle.get('numeric') else 'letter'}, a block nor '?'"
     if "bars" in puzzle:
         size = puzzle["dimensions"]
         if [len(r) for r in rows] != [size["cols"]] * size["rows"]:

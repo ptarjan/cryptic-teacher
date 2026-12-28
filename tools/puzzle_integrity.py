@@ -277,6 +277,9 @@ PUBLISHED_WRONG = {
     ("ftcryptic-8738", "dated 1995-04-16, a Sunday: ftcryptic is never printed on one"):
         "archive.org's scan of the paper is dated Easter Sunday; No 8,737 is Saturday the 15th's and No 8,739 Wednesday "
         "the 19th's, and no other copy of the page says which day between it is",
+    ("listener-3060", "3-down: clue says (3) = 3, answer holds 5"):
+        "OOAAS fills the five cells the grid gives it, on both the puzzle's page and its printed solution, under a "
+        "count printed (3)",
     ("everyman-3072", "14-across: clue says (4,2,6) = 12, answer holds 13"):
         "ROAD TO NOWHERE fills the thirteen cells the grid gives it, and the "
         "Guardian's own separator positions (4 and 6) spell 4,2,7 under a count "
@@ -740,7 +743,8 @@ def check_length(puzzle, checkable, flags):
         legs = [by_id.get(gid, {}).get("solution") for gid in group]
         if any(not s for s in legs):
             continue  # part of the answer is unpublished; nothing to compare yet
-        held = sum(len(normalise(s, digits=digits_waived(puzzle), symbols=symbols_waived(puzzle))) for s in legs)
+        held = sum(len(normalise(s, puzzle.get("numeric") is True, digits_waived(puzzle), symbols_waived(puzzle)))
+                   for s in legs)
         # A counted continuation counts its own light, in any paper. "See 2 (6)"
         # has no wordplay to count anything else with: cryptic-23578's 7-down is
         # that exactly, six cells of IGNATIUS LOYOLA whose "(8,6)" is printed
