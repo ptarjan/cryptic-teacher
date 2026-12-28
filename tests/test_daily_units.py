@@ -96,7 +96,7 @@ check("and daily_update.sh does not", "ft_puzzles.py --budget-seconds" in daily_
 # A small unit is charged its own memory; one that needs only tools/ gets a tree of that alone.
 planned = {u.key: u for u in du.plan(Ledger(), 0)}
 check("the light units", {k for k, u in planned.items() if u.light}, set(du.LIGHT) & set(planned))
-check("the units in a tree of tools/ alone", {k for k, u in planned.items() if u.tools_only}, set(du.TOOLS_ONLY))
+check("the units in a tree of tools/ alone", {k for k, u in planned.items() if u.tools_only}, set(du.TOOLS_ONLY) & set(planned))   # the counts wait for their ledger
 # The tick plans from the saved choice, until it is too old to stand for the usage gate.
 held = {n: os.environ.pop(n, None) for n in du.PICK_NAMES}
 with tempfile.TemporaryDirectory() as t:
@@ -159,6 +159,7 @@ check("the other phases do not wait for it", "checks" in [u.key for u in du.plan
 check("progress-counts records without the ledger past LEDGER_WAIT_UNTIL", plans_counts(at(du.LEDGER_WAIT_UNTIL)), True)
 (du.COVERAGE_STATE / "2026-10-15.json").write_text("{}")
 check("progress-counts runs once today's ledger is saved", plans_counts(at(3)), True)
+check("in a tree of tools/ alone", [u.tools_only for u in du.plan(Ledger(), at(3)) if u.key == "progress-counts"], [True])
 check("yesterday's ledger is not today's", plans_counts(time.mktime((2026, 10, 16, 3, 0, 0, 0, 0, -1))), False)
 
 # The choice, read off what each unit runs before its own build step.
