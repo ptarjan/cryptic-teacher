@@ -15,8 +15,88 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-28",
+  "check": "40 entries, 72 crossings, 0 conflicts, agrees with the 25 answers the paper printed",
+  "printed": {
+   "1-down": "TURNER",
+   "2-down": "TIGHTS",
+   "3-across": "WORDS",
+   "3-down": "WHARFE",
+   "4-down": "RIPOSTE",
+   "5-down": "SCENARIO",
+   "6-down": "RATTAT",
+   "7-down": "SALUTE",
+   "8-across": "ZURICH",
+   "9-across": "CRAVAT",
+   "10-across": "AMPLE",
+   "11-across": "ANCHOR",
+   "12-across": "NOTOUT",
+   "13-across": "SEA",
+   "14-across": "CRESCENT",
+   "15-down": "ERROR",
+   "18-down": "THEIR",
+   "20-across": "WORNOUT",
+   "22-across": "FORCEPS",
+   "24-down": "WELFARE",
+   "25-across": "DIRECT",
+   "26-down": "IBERIA",
+   "27-down": "EXHALE",
+   "28-across": "EASTERLY",
+   "30-down": "ENIGMA"
+  },
+  "looked": {
+   "16-down": {
+    "answer": "COO",
+    "sure": 88,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "RATTER",
+    "sure": 96,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "RUSTY",
+    "sure": 98,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "UPTODATE",
+    "sure": 98,
+    "flag": false
+   },
+   "31-down": {
+    "answer": "LAUREL",
+    "sure": 94,
+    "flag": false
+   },
+   "34-across": {
+    "answer": "LAIDUP",
+    "sure": 95,
+    "flag": false
+   },
+   "36-across": {
+    "answer": "BILLET",
+    "sure": 95,
+    "flag": false
+   },
+   "37-across": {
+    "answer": "LUMBER",
+    "sure": 95,
+    "flag": false
+   },
+   "38-across": {
+    "answer": "EVERY",
+    "sure": 95,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +110,30 @@
     "text": "British painter whose work was good all round naturally",
     "enumeration": "6"
    },
-   "solution": "TURNER"
+   "solution": "TURNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "British painter",
+      "at": 0,
+      "meaning": "an English landscape artist, famous for The Fighting Temeraire"
+     },
+     {
+      "text": "whose work was good all round naturally",
+      "at": 16,
+      "meaning": "a craftsman at a lathe, whose products come out round"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'All round' sounds like praise for versatility; at a lathe it describes the shape of the finished work.",
+     "definitionFit": "J.M.W. was the landscape artist, and the same surname describes someone who shapes wood on a lathe."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 2,
@@ -44,7 +147,34 @@
     "text": "Many skimpy utility garments deserve to come into this class",
     "enumeration": "6"
    },
-   "solution": "TIGHTS"
+   "solution": "TIGHTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Many skimpy utility garments deserve to come into this class",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Many skimpy utility garments deserve to come into this class",
+       "at": 0,
+       "note": "skimpy clothes cling to the wearer, and this class of clothing is named for doing that"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Utility clothing was Britain's plain, cloth-saving wartime and post-war range. Garments cut that meanly would earn this name by their fit.",
+     "definitionFit": "Legwear that clings closely takes its name from its fit, which skimpy clothes would share."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "class"
+    }
+   }
   },
   {
    "number": 3,
@@ -58,7 +188,47 @@
     "text": "Crosswords lacking a symbol",
     "enumeration": "5"
    },
-   "solution": "WORDS"
+   "solution": "WORDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crosswords lacking a symbol",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "lacking",
+       "at": 11,
+       "note": "lacking means being without, so something is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Crosswords",
+       "at": 0
+      },
+      {
+       "words": "a symbol",
+       "at": 19,
+       "gives": "CROSS",
+       "note": "a cross is the symbol of Christianity"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A puzzle page has been printed with one of its signs missing.",
+     "walkthrough": "The whole clue is both the instruction and the description. The symbol is a religious one, not a mark in the grid.",
+     "definitionFit": "Take the Christian emblem off the name of this kind of puzzle and these units of language are left."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "symbol"
+    }
+   }
   },
   {
    "number": 3,
@@ -72,7 +242,34 @@
     "text": "Vessels can tie up in most of this Yorkshire river",
     "enumeration": "6"
    },
-   "solution": "WHARFE"
+   "solution": "WHARFE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vessels can tie up in most of this Yorkshire river",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Vessels can tie up in most of this Yorkshire river",
+       "at": 0,
+       "note": "'most of this' means most of the river's name: all but its last letter spells a place where ships moor"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a remark about navigable water, but 'most of this' measures the name, not the river. Yorkshire is a county in northern England.",
+     "definitionFit": "It flows through the Yorkshire Dales, and its name less the final letter is a quay for ships."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "most"
+    }
+   }
   },
   {
    "number": 4,
@@ -86,7 +283,33 @@
     "text": "Counter-stroke",
     "enumeration": "7"
    },
-   "solution": "RIPOSTE"
+   "solution": "RIPOSTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Counter-stroke",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Counter-stroke",
+       "at": 0,
+       "note": "in fencing, a quick thrust made in return after parrying an opponent's lunge"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a straight definition, taken from fencing; there is no shop counter in it.",
+     "definitionFit": "In fencing it is the return thrust after a parry, and by extension a sharp retort."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Counter-stroke"
+    }
+   }
   },
   {
    "number": 5,
@@ -100,7 +323,39 @@
     "text": "Stage arrangement made of airs once",
     "enumeration": "8"
    },
-   "solution": "SCENARIO"
+   "solution": "SCENARIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stage arrangement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "made of",
+       "at": 18,
+       "note": "made of says the answer is built from the letters of what comes next, used as raw material"
+      }
+     ],
+     "parts": [
+      {
+       "words": "airs once",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A theatre's setting has been put together out of old tunes.",
+     "definitionFit": "It is the outline of a play, setting out its scenes and action for the stage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "airs"
+    }
+   }
   },
   {
    "number": 6,
@@ -120,7 +375,33 @@
      }
     ]
    },
-   "solution": "RATTAT"
+   "solution": "RATTAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sound of the post's arrival",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sound of the post's arrival",
+       "at": 0,
+       "note": "the noise a postman makes with a door knocker"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In Britain 'the post' is the mail, and postmen traditionally announced a delivery with a double knock.",
+     "definitionFit": "It imitates the sharp knocking of a postman at the front door."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "post's"
+    }
+   }
   },
   {
    "number": 7,
@@ -134,7 +415,33 @@
     "text": "They do this in the army with hands or weapons usually",
     "enumeration": "6"
    },
-   "solution": "SALUTE"
+   "solution": "SALUTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They do this in the army with hands or weapons usually",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They do this in the army with hands or weapons usually",
+       "at": 0,
+       "note": "soldiers show respect to an officer by raising a hand to the cap, or by presenting arms or firing guns"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Hands and weapons suggest fighting, but the act is a courtesy.",
+     "definitionFit": "Soldiers pay respect with a hand raised to the cap, a rifle presented or guns fired."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "weapons"
+    }
+   }
   },
   {
    "number": 8,
@@ -148,7 +455,34 @@
     "text": "Most of this Swiss town is not a poor part",
     "enumeration": "6"
    },
-   "solution": "ZURICH"
+   "solution": "ZURICH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Most of this Swiss town is not a poor part",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Most of this Swiss town is not a poor part",
+       "at": 0,
+       "note": "'most of this' means most of the town's name: its last four letters are the opposite of poor"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It reads as a remark on a well-off district, but 'most' and 'part' refer to the letters of the name.",
+     "definitionFit": "It is Switzerland's banking city, and the last four letters of its name mean wealthy."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "part"
+    }
+   }
   },
   {
    "number": 9,
@@ -162,7 +496,33 @@
     "text": "Alice mistook Humpty Dumpty's for a belt",
     "enumeration": "6"
    },
-   "solution": "CRAVAT"
+   "solution": "CRAVAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Alice mistook Humpty Dumpty's for a belt",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Alice mistook Humpty Dumpty's for a belt",
+       "at": 0,
+       "note": "in Through the Looking-Glass, Alice cannot tell the egg's neck from his waist and misnames what he wears round it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This needs Lewis Carroll's Through the Looking-Glass, where Alice praises Humpty Dumpty's 'beautiful belt' and offends him.",
+     "definitionFit": "In Carroll's story the garment was neckwear, a present from the White King and Queen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "belt"
+    }
+   }
   },
   {
    "number": 10,
@@ -176,7 +536,39 @@
     "text": "Not a whole example but quite enough for the purpose",
     "enumeration": "5"
    },
-   "solution": "AMPLE"
+   "solution": "AMPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "quite enough for the purpose",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Not a whole",
+       "at": 0,
+       "note": "not a whole says only part of the next word is wanted, an unbroken run of its letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "example",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A specimen is incomplete, yet it will still do the job.",
+     "definitionFit": "Something sufficient or more than sufficient for a need is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "example"
+    }
+   }
   },
   {
    "number": 11,
@@ -190,7 +582,34 @@
     "text": "When this gets a hold it may be just by a fluke",
     "enumeration": "6"
    },
-   "solution": "ANCHOR"
+   "solution": "ANCHOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When this gets a hold it may be just by a fluke",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "When this gets a hold it may be just by a fluke",
+       "at": 0,
+       "note": "a fluke is a lucky chance, and also the barbed plate that digs into the seabed to moor a ship"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Fluke' looks like good luck; it is a piece of nautical equipment.",
+     "definitionFit": "The flukes are the pointed plates on its arms, which grip the sea bottom."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fluke"
+    }
+   }
   },
   {
    "number": 12,
@@ -210,7 +629,47 @@
      }
     ]
    },
-   "solution": "NOTOUT"
+   "solution": "NOTOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the umpire's decision",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Apparently",
+       "at": 0,
+       "note": "apparently means by the look of it, so the pieces simply appear side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "no",
+       "at": 11
+      },
+      {
+       "words": "cadger",
+       "at": 14,
+       "gives": "TOUT",
+       "note": "a tout pesters people for custom, much as a cadger pesters them for favours"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "With nobody begging for handouts in sight, the umpire is able to rule.",
+     "walkthrough": "The umpire is a cricket one. The enumeration divides the letters at a different place from the wordplay.",
+     "definitionFit": "In cricket, the umpire's ruling when an appeal is rejected is that the batsman stays in."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cadger"
+    }
+   }
   },
   {
    "number": 13,
@@ -224,7 +683,33 @@
     "text": "What naturally gets disturbed in the 28 ac. winds",
     "enumeration": "3"
    },
-   "solution": "SEA"
+   "solution": "SEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What naturally gets disturbed in the 28 ac. winds",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What naturally gets disturbed in the 28 ac. winds",
+       "at": 0,
+       "note": "strong winds from this quarter make the waters round the coast rough"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The number sends you to another light for the kind of wind; what it ruffles is water.",
+     "definitionFit": "Wind whips up waves, so this body of water is what a blow disturbs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disturbed"
+    }
+   }
   },
   {
    "number": 14,
@@ -238,7 +723,33 @@
     "text": "The opponent once of the symbol of 3 ac.",
     "enumeration": "8"
    },
-   "solution": "CRESCENT"
+   "solution": "CRESCENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The opponent once of the symbol of 3 ac.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The opponent once of the symbol of 3 ac.",
+       "at": 0,
+       "note": "the symbol in that clue is the Christian one; its opponent in the Crusades was the emblem of Islam"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Solve 3 across first: the symbol wanted is the one its clue takes away, not anything in its answer.",
+     "definitionFit": "In the Crusades the emblem of Islam, a curved moon, was set against the Christian cross."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "opponent"
+    }
+   }
   },
   {
    "number": 14,
@@ -251,6 +762,48 @@
    "clue": {
     "text": "Thoroughly frightened by being married in the presence of company",
     "enumeration": "5"
+   },
+   "solution": "COWED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thoroughly frightened",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "in the presence of",
+       "at": 39,
+       "note": "in the presence of means alongside, so one piece stands next to the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "company",
+       "at": 58,
+       "gives": "CO",
+       "note": "Co is the abbreviation for company in business names"
+      },
+      {
+       "words": "being married",
+       "at": 25,
+       "gives": "WED",
+       "note": "someone who is married is wed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nervous bride or groom is terrified at having guests watch the ceremony.",
+     "walkthrough": "'Company' suggests wedding guests, but it is a business firm.",
+     "definitionFit": "Someone intimidated into submission has been badly scared."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "company"
+    }
    }
   },
   {
@@ -265,7 +818,39 @@
     "text": "Go wrong or make a mistake",
     "enumeration": "5"
    },
-   "solution": "ERROR"
+   "solution": "ERROR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mistake",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Go wrong",
+       "at": 0,
+       "gives": "ERR",
+       "note": "to err is to go wrong or do wrong"
+      },
+      {
+       "words": "or",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is warned of two ways of slipping up.",
+     "walkthrough": "'Or' looks like a mere joining word between two descriptions of the same thing, but it supplies letters.",
+     "definitionFit": "A blunder or slip is something got wrong."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "or"
+    }
+   }
   },
   {
    "number": 16,
@@ -278,6 +863,34 @@
    "clue": {
     "text": "It often accompanies the bill with the pigeon loft",
     "enumeration": "3"
+   },
+   "solution": "COO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It often accompanies the bill with the pigeon loft",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It often accompanies the bill with the pigeon loft",
+       "at": 0,
+       "note": "'bill' is a verb for doves touching beaks, and lovers are said to do that and make this soft noise"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'The bill' looks like a demand for payment. It is half of a set phrase about lovebirds.",
+     "definitionFit": "It is the soft murmur of pigeons, paired with 'bill' in the phrase for lovers' behaviour."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bill"
+    }
    }
   },
   {
@@ -291,6 +904,34 @@
    "clue": {
     "text": "The dog that is more likely to chase its head than its tail",
     "enumeration": "6"
+   },
+   "solution": "RATTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The dog that is more likely to chase its head than its tail",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The dog that is more likely to chase its head than its tail",
+       "at": 0,
+       "note": "'its head' is the start of the dog's name: the first three letters are the vermin it hunts"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Dogs proverbially chase their tails; here head and tail are the two ends of the name.",
+     "definitionFit": "It is a dog, often a terrier, kept to hunt the rodent that begins its name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -305,7 +946,42 @@
     "text": "Part of the Irish Free State that really belongs to them",
     "enumeration": "5"
    },
-   "solution": "THEIR"
+   "solution": "THEIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that really belongs to them",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Part of",
+       "at": 0,
+       "note": "part of says that only a run of letters from what follows is needed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Irish Free State",
+       "at": 8,
+       "gives": "THEIR",
+       "note": "the letters run across the end of the first word into the second"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of Ireland rightfully belongs to its people.",
+     "walkthrough": "The Irish Free State was the name of independent Ireland from 1922 to 1937. The definition starts only at 'that', since 'Free State' belongs to the country's name.",
+     "definitionFit": "This possessive marks something as the property of other people already mentioned."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Part"
+    }
+   }
   },
   {
    "number": 19,
@@ -318,6 +994,30 @@
    "clue": {
     "text": "Out of practice in the iron age",
     "enumeration": "5"
+   },
+   "solution": "RUSTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Out of practice",
+      "at": 0,
+      "meaning": "having lost a skill through not using it"
+     },
+     {
+      "text": "in the iron age",
+      "at": 16,
+      "meaning": "in the state that iron reaches as it ages"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'The iron age' looks like prehistory; read it as the age of a piece of iron.",
+     "definitionFit": "A neglected skill and old iron are both described by the reddish coating that metal gathers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "age"
+    }
    }
   },
   {
@@ -338,7 +1038,34 @@
      }
     ]
    },
-   "solution": "WORNOUT"
+   "solution": "WORNOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is the reason for nightshirts' surviving so long because they are not this?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is the reason for nightshirts' surviving so long because they are not this?",
+       "at": 0,
+       "note": "nightshirts are used in bed, never outdoors, so the phrase for threadbare clothes fails them in a second way"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Surviving' suggests a garment that has not gone threadbare; the second sense is about where people have it on.",
+     "definitionFit": "It means threadbare through use, and also describes clothes one goes outdoors in, unlike nightwear."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "surviving"
+    }
+   }
   },
   {
    "number": 21,
@@ -364,6 +1091,34 @@
     "asPrinted": [
      "piccaninny"
     ]
+   },
+   "solution": "UPTODATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Could this describe a modern piccaninny climbing a palm tree?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Could this describe a modern piccaninny climbing a palm tree?",
+       "at": 0,
+       "note": "a phrase for modern also describes going to the top of a tree for its sweet brown fruit"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The palm is the kind that bears sweet fruit. 'Piccaninny' is a dated word for a Black child, now recognised as offensive.",
+     "definitionFit": "It means current or fashionable, and read literally it gives a climber's direction and the fruit aimed at."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "palm"
+    }
    }
   },
   {
@@ -378,7 +1133,40 @@
     "text": "The implement with which to compel a literary addendum",
     "enumeration": "7"
    },
-   "solution": "FORCEPS"
+   "solution": "FORCEPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The implement with which",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "compel",
+       "at": 28,
+       "gives": "FORCE",
+       "note": "to force someone is to compel them"
+      },
+      {
+       "words": "a literary addendum",
+       "at": 35,
+       "gives": "PS",
+       "note": "a PS, or postscript, is something added at the end of a letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer needs a tool for extracting an afterword from somebody.",
+     "definitionFit": "It is a surgeon's or dentist's gripping instrument, resembling pincers or tongs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "addendum"
+    }
+   }
   },
   {
    "number": 23,
@@ -391,6 +1179,12 @@
    "clue": {
     "text": "Shire land",
     "enumeration": "3"
+   },
+   "solution": "RUT",
+   "annotationWithheld": {
+    "why": "Shire land (3): the parse seems to be that RUT with 'land' added makes the shire Rutland, which uses both words of the clue as wordplay; no word defines RUT",
+    "clue": "Shire land",
+    "answer": "RUT"
    }
   },
   {
@@ -405,7 +1199,48 @@
     "text": "Prosperity of a fairy in manufactured goods",
     "enumeration": "7"
    },
-   "solution": "WELFARE"
+   "solution": "WELFARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prosperity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "manufactured goods",
+       "at": 25,
+       "gives": "WARE",
+       "note": "ware means manufactured articles, as in hardware or glassware"
+      },
+      {
+       "words": "a fairy",
+       "at": 14,
+       "gives": "ELF",
+       "note": "an elf is a small fairy of folklore"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A magical being has grown rich by trading in factory products.",
+     "definitionFit": "Both mean a state of doing well, with health, happiness and good fortune."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "fairy"
+    }
+   }
   },
   {
    "number": 25,
@@ -419,7 +1254,30 @@
     "text": "Guide, straight of course",
     "enumeration": "6"
    },
-   "solution": "DIRECT"
+   "solution": "DIRECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Guide",
+      "at": 0,
+      "meaning": "to guide is to show someone the way or manage what they do"
+     },
+     {
+      "text": "straight of course",
+      "at": 7,
+      "meaning": "having a straight course, without detours"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Of course' looks like 'naturally', but it says what is straight: the course taken.",
+     "definitionFit": "As a verb it means to steer or manage; as an adjective it describes a route without detours."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
+   }
   },
   {
    "number": 26,
@@ -433,7 +1291,32 @@
     "text": "Spain and Portugal once",
     "enumeration": "6"
    },
-   "solution": "IBERIA"
+   "solution": "IBERIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spain and Portugal once",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Spain and Portugal once",
+       "at": 0,
+       "note": "the ancient name for the peninsula that the two countries share"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a plain definition: 'once' asks for the old name of the land the two countries occupy.",
+     "definitionFit": "It is the ancient name of the peninsula south-west of the Pyrenees."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -447,7 +1330,34 @@
     "text": "The next thing to do after having some inspiration",
     "enumeration": "6"
    },
-   "solution": "EXHALE"
+   "solution": "EXHALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The next thing to do after having some inspiration",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The next thing to do after having some inspiration",
+       "at": 0,
+       "note": "inspiration is a bright idea, and also the act of drawing in air"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Inspiration' suggests a creative idea to be acted on; take it in its bodily sense.",
+     "definitionFit": "Once you have breathed in, you must let the air out again."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "inspiration"
+    }
+   }
   },
   {
    "number": 28,
@@ -461,7 +1371,34 @@
     "text": "The sort of winds for mid-April this year",
     "enumeration": "8"
    },
-   "solution": "EASTERLY"
+   "solution": "EASTERLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The sort of winds for mid-April this year",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The sort of winds for mid-April this year",
+       "at": 0,
+       "note": "the puzzle appeared in 1949, when a movable Christian festival fell on 17 April"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The date matters more than the weather: in 1949 a church feast fell in the middle of April, and its name begins this compass direction.",
+     "definitionFit": "Winds from the direction of sunrise share their opening letters with the spring festival of the Resurrection."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mid-April"
+    }
+   }
   },
   {
    "number": 29,
@@ -474,6 +1411,42 @@
    "clue": {
     "text": "Thus a great portrait painter makes an only appearance",
     "enumeration": "6"
+   },
+   "solution": "SOLELY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "only appearance",
+      "at": 39,
+      "note": "the sense wanted is the adverb only; 'appearance' just rounds off the phrase"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Thus",
+       "at": 0,
+       "gives": "SO",
+       "note": "so and thus both mean in this way"
+      },
+      {
+       "words": "a great portrait painter",
+       "at": 5,
+       "gives": "LELY",
+       "note": "Sir Peter Lely painted portraits at the court of Charles II"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A famous artist shows himself in public just once.",
+     "walkthrough": "The painter is Sir Peter Lely, court artist to Charles II. The definition is loose: 'only' alone carries the meaning.",
+     "definitionFit": "The adverb means exclusively, or with nothing and nobody else, as 'only' does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "appearance"
+    }
    }
   },
   {
@@ -488,7 +1461,32 @@
     "text": "Some puzzling thing",
     "enumeration": "6"
    },
-   "solution": "ENIGMA"
+   "solution": "ENIGMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some puzzling thing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Some puzzling thing",
+       "at": 0,
+       "note": "something mysterious that is hard to explain or understand"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a straight definition with no trick beyond its brevity.",
+     "definitionFit": "It is a riddle or mystery, a thing that baffles people."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 31,
@@ -501,6 +1499,33 @@
    "clue": {
     "text": "It supplies the amateur's reward for victory",
     "enumeration": "6"
+   },
+   "solution": "LAUREL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It supplies the amateur's reward for victory",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It supplies the amateur's reward for victory",
+       "at": 0,
+       "note": "an amateur wins honour, not money, and the traditional token is a wreath of leaves from this shrub"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Supplies' suggests a sponsor or a prize fund; the supplier is a plant.",
+     "definitionFit": "Its evergreen leaves made the wreaths that crowned winners in the ancient world."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "supplies"
+    }
    }
   },
   {
@@ -514,6 +1539,13 @@
    "clue": {
     "text": "Bring round this if you want to make it hot",
     "enumeration": "3"
+   },
+   "solution": "OIL",
+   "annotationWithheld": {
+    "why": "Bring round this if you want to make it hot (3): OIL fits the crossings and B or BR with it would make BOIL or BROIL ('make it hot'), but the clue as held has no separate word giving B or BR and no word that defines OIL; it may be misprinted and needs the page",
+    "clue": "Bring round this if you want to make it hot",
+    "answer": "OIL",
+    "recheck": "the page image is kept at home and that run could not open it"
    }
   },
   {
@@ -527,6 +1559,40 @@
    "clue": {
     "text": "The way to de-moth clothing?",
     "enumeration": "6"
+   },
+   "solution": "METHOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The way",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "clothing",
+       "at": 19,
+       "note": "clothing is dressing, and here the letters are dressed in a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "de-moth",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wants advice on ridding a wardrobe of insects.",
+     "walkthrough": "The signal is a loose one: 'clothing' has to be taken as a verb, fitting the letters out afresh.",
+     "definitionFit": "A way of doing something is a procedure or system."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "clothing"
+    }
    }
   },
   {
@@ -546,6 +1612,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LAIDUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "But savings thus need not be kept in beds",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "But savings thus need not be kept in beds",
+       "at": 0,
+       "note": "a phrase for money stored away is also used of a person confined to bed by illness"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The picture is of cash under the mattress. The bed matters because the same phrase is used of invalids.",
+     "definitionFit": "Savings stored for the future share this description with patients confined to bed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "beds"
+    }
    }
   },
   {
@@ -559,6 +1653,36 @@
    "clue": {
     "text": "Stone of importance to producers of shows",
     "enumeration": "5"
+   },
+   "solution": "AGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stone",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "A GATE",
+     "parts": [
+      {
+       "words": "of importance to producers of shows",
+       "at": 6,
+       "note": "the gate is the number of people paying to get in, or the money they pay"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gem matters a great deal to theatrical impresarios.",
+     "walkthrough": "In British usage the 'gate' is the paying attendance at an event, or the takings from it.",
+     "definitionFit": "It is a banded variety of chalcedony, used as a semi-precious gem."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "producers"
+    }
    }
   },
   {
@@ -572,6 +1696,30 @@
    "clue": {
     "text": "Small wood in which soldiers may find shelter",
     "enumeration": "6"
+   },
+   "solution": "BILLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Small wood",
+      "at": 0,
+      "meaning": "a short thick piece of wood, such as one cut for the fire"
+     },
+     {
+      "text": "in which soldiers may find shelter",
+      "at": 11,
+      "meaning": "lodgings for troops, often in private houses"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Small wood' suggests a copse where troops hide, but the wood is a single chunk and the shelter is a lodging.",
+     "definitionFit": "A chunk of firewood and a soldier's assigned quarters share one name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "wood"
+    }
    }
   },
   {
@@ -585,6 +1733,32 @@
    "clue": {
     "text": "It may be useless or valuable",
     "enumeration": "6"
+   },
+   "solution": "LUMBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may be useless or valuable",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It may be useless or valuable",
+       "at": 0,
+       "note": "one name covers both discarded household junk and timber sawn for sale"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The two adjectives point to two senses: old furniture cluttering a room, and wood ready for the builder.",
+     "definitionFit": "It can be junk stored out of the way, or sawn timber that fetches a price."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -598,6 +1772,33 @@
    "clue": {
     "text": "All singly",
     "enumeration": "5"
+   },
+   "solution": "EVERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "All singly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "All singly",
+       "at": 0,
+       "note": "the whole number of a group, but taken one at a time"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'All' and 'singly' seem to contradict each other; together they describe a determiner that takes a singular noun.",
+     "definitionFit": "It refers to all the members of a group, considered one by one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "singly"
+    }
    }
   }
  ]
