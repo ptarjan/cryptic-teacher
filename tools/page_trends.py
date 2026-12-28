@@ -131,6 +131,8 @@ class Trends:
         week = self.step(name, kind, self.week)
         if week is not None:
             out.append(f"<b>{minus(week)}</b> in 7 days" if week else "no change in 7 days")
+        if not out and self.before and (late := recount_day(self.today)):
+            return f"counted a new way on {short_day(late)}"
         return " \u00b7 ".join(out)
 
     def show(self, name, kind):
@@ -242,9 +244,10 @@ def left_chart(nights):
             f'<figcaption>{esc(label)}</figcaption>' + (f'<ol class="marks">{notes}</ol>' if notes else "") + "</figure>")
 
 
-def news(nights):
+def news(nights, at=None):
     """What changed since the night before, as a sum that ends at the puzzles left, then the piles that puzzles moved
-    out of and into. Across a recount only the finished are told."""
+    out of and into. Across a recount only the finished are told, and
+    until tonight's count is in (`at`, as Trends has it) only the moves of the site's own puzzles."""
     days = list(nights)
     if len(days) < 2:
         return ""
@@ -262,6 +265,8 @@ def news(nights):
     out = [f"<b>Since {when}:</b> {', '.join(parts) or 'nothing finished and nothing new'}. "
            f"{left(a):,} left then, {left(b):,} now."]
     causes = changes(a, b, by_kind)
+    if at and at <= before:
+        causes = {k: c for k, c in causes.items() if k in SITE_KINDS}
     was, now = tally(a, by_kind), tally(b, by_kind)
     net = {k: now[k] - was[k] for k in causes}
     for cause, word in (("on", "Moved out of"), ("in", "Moved into")):
@@ -273,10 +278,16 @@ def news(nights):
     return f'<p class="news">{" ".join(out)}</p>'
 
 
+def recount_day(today):
+    """The newest recount, while it still hides the week's change; else None."""
+    late = max((d for d in RECOUNTED if d <= today), default=None)
+    return late if late and ordinal(today) - ordinal(late) < 7 else None
+
+
 def recount_note(today):
     """The line under the table while a recount still hides the week's change."""
-    late = max((d for d in RECOUNTED if d <= today), default=None)
-    if late is None or ordinal(today) - ordinal(late) >= 7:
+    late = recount_day(today)
+    if late is None:
         return ""
     return (f'<p class="muted small-note">The counting changed on {short_day(late)}. Lines before it are faint, and '
             "changes over 7 days come back a week after it.</p>")

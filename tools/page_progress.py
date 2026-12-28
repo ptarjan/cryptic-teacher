@@ -249,7 +249,7 @@ def progress_page(idx, today=None, now=None, counts=None, nights=None):
     body = [f"<h1>{title}</h1>",
             f'<p class="takeaway">{lead}</p>',
             f'<div class="hbars">{kind_bar(stages[0], kinds)}</div>',
-            "<h2>What\u2019s left</h2>", news(nights), left_chart(nights),
+            "<h2>What\u2019s left</h2>", news(nights, counts.get("at")), left_chart(nights),
             left_table(kinds, wait, today, Trends(nights, by_kind, counts.get("at"))), recount_note(today),
             "<h2>By paper</h2>", f'<p>Open a paper to see its piles.<span id="piles-age" data-from="{LIVE_PILES}"></span></p>',
             paper_bars(splits, wait, today, set(listings(idx)), moved, Trends(nights, lambda s, key: (s, key), counts.get("at"))),

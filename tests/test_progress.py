@@ -385,6 +385,9 @@ assert trend.said("answers", "answers") == "<b>+30</b> since yesterday, newly fo
 assert "<b>\u22122</b> since yesterday, moved on" in trend.show("read", "read"), trend.show("read", "read")
 # Until tonight's count is in, its piles are last night's: no "since yesterday" for them.
 assert T.Trends(nights, T.by_kind, "2026-10-07").said("read", "read") == "<b>\u22122</b> in 7 days"
+moved = {"2026-10-07": night_of(10, read=50, answers=5), "2026-10-08": night_of(10, read=20, answers=35)}
+assert "Moved out of: Waiting to be read 30. Moved into: Answers to find 30." in T.news(moved), T.news(moved)
+assert "Waiting to be read" not in T.news(moved, "2026-10-07") and "Answers to find 30" in T.news(moved, "2026-10-07")
 # The chart: a column a counted night, the rise numbered and explained, and a summary to read aloud.
 chart = T.left_chart(nights)
 assert 'aria-label="Puzzles left each day: 55 on 1 Oct, 83 now.' in chart, chart
@@ -396,7 +399,7 @@ assert T.left_chart(alone) == T.news(alone) == "", "one night has no change to t
 # puzzles were not recounted.
 with mock.patch.dict(T.RECOUNTED, {"2026-10-08": "counted a new way."}):
     trend = T.Trends(nights, T.by_kind)
-    assert trend.said("read", "read") == "" and trend.show("read", "read").count('<polyline class="old"') == 1
+    assert trend.said("read", "read") == "counted a new way on 8 Oct" and trend.show("read", "read").count('<polyline class="old"') == 1
     assert trend.said("answers", "answers") and 'class="old"' not in trend.show("answers", "answers")
     assert "2 finished. The way of counting changed" in T.news(nights) and "newly" not in T.news(nights), T.news(nights)
     assert T.marks(nights) == [("2026-10-08", "counted a new way.")], T.marks(nights)
