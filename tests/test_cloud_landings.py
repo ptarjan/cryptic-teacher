@@ -289,7 +289,9 @@ class Ledger(t.Origin):
             waits.clear()
             return mock.patch.object(cb, "git", git)
         said = io.StringIO()
-        with mock.patch.object(cb.time, "sleep", waits.append), contextlib.redirect_stdout(said):
+        # Its own clock: subprocess polls a slow exit through the shared time.sleep.
+        clock = mock.Mock(wraps=cb.time, sleep=waits.append)
+        with mock.patch.object(cb, "time", clock), contextlib.redirect_stdout(said):
             with slow(len(cb.PUSH_WAITS)):
                 self.offered("batch-a", "times-1")
             self.assertEqual((waits, said.getvalue()), (list(cb.PUSH_WAITS), ""))
