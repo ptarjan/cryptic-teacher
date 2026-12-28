@@ -14,6 +14,7 @@ import source_rows
 import apply_solution
 import puzzle_integrity
 import annotation
+import validate_base
 from _check import got_want_below as same, fails
 
 
@@ -33,10 +34,10 @@ flags = []
 puzzle_integrity.check_digits(bare, flags)
 same("flag without preamble passes the check", flags, [])
 same("as_held keeps figures", apply_solution.as_held(bare, "127 Hours"), "127HOURS")
-same("held_letters keeps figures", source_rows.held_letters(bare, "127 Hours"), "127HOURS")
+same("held_letters keeps figures", source_rows.held_letters(bare, "127 Hours", validate_base.letters), "127HOURS")
 plain = puzzle(entry("HOURS"))
 same("no flag: figures stripped", apply_solution.as_held(plain, "127 Hours"), "HOURS")
-same("no flag: held_letters is letters", source_rows.held_letters(plain, "127 Hours"), "HOURS")
+same("no flag: held_letters is letters", source_rows.held_letters(plain, "127 Hours", validate_base.letters), "HOURS")
 same("no flag: a digit solution is refused", source_rows.is_grid_answer("127HOURS", plain), False)
 same("spacing counts a figure as a square", annotation.spaced("127HOURS", {
     "solution": "127HOURS", "clue": {"text": "c", "enumeration": "3,5"}}), "127 HOURS")
@@ -48,14 +49,21 @@ same("5x5 Playfair does not", source_rows.digits_stated({"preamble": "Encoded by
 same("a preamble alone waives nothing", source_rows.digits_waived(six), False)
 
 # The alteration check keeps the figures of both the answer and the entry.
-for frm, entered in (("COBALT60", "FK4PP9HY"), ("REVOLTER", "LCXMP9CL")):
-    e = entry(entered, alteration={"from": frm, "steps": [{"op": "substitution"}]})
+def altered(frm, entered, op="substitution", **kw):
     flags = []
-    puzzle_integrity.check_alterations(puzzle(e, digits=True, **six), flags)
-    same(f"{frm} to {entered} with the flag", flags, [])
-    flags = []
-    puzzle_integrity.check_alterations(puzzle(e, **six), flags)
-    same(f"{frm} to {entered} without it", len(flags) == 1, True)
+    e = entry(entered, alteration={"from": frm, "steps": [{"op": op}]})
+    puzzle_integrity.check_alterations(puzzle(e, **six, **kw), flags)
+    return len(flags)
+
+
+same("COBALT60 to FK4PP9HY with the flag", altered("COBALT60", "FK4PP9HY", digits=True), 0)
+same("REVOLTER to LCXMP9CL with the flag", altered("REVOLTER", "LCXMP9CL", digits=True), 0)
+same("REVOLTER to LCXMP9CL without it loses a square", altered("REVOLTER", "LCXMP9CL"), 1)
+same("without the flag FK4PP9HY is no grid answer", source_rows.is_grid_answer("FK4PP9HY", puzzle(**six)), False)
+# A figure entered for a run of letters is their deletion (Genius 204); a figure the answer holds is not.
+same("GROUNDAGES to GRO1DAGES is a deletion", altered("GROUNDAGES", "GRO1DAGES", "deletion", digits=True), 0)
+same("COBALT60 to COBALT6 is one", altered("COBALT60", "COBALT6", "deletion", digits=True), 0)
+same("COBALT60 to COBALT7 is not", altered("COBALT60", "COBALT7", "deletion", digits=True), 1)
 
 
 # Crossing figures agree, and a figure does not agree with a letter.

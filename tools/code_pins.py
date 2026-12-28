@@ -99,4 +99,9 @@ STANDS = {
     # solve files it (tests/test_digit_fills.py), so no read or join changes.
     "db0cf30fc13cc853": "3e42edf2176a5f12",  # the readKey: laptop_ocr.read_key, warm_first
     "4325bd99f22fcd9b": "ce97dbce78e42200",  # file_gale_listener's join_key
+    # held_letters takes its letters-only reading from the caller (source_rows may not import validate_base), and a
+    # `deletion` step reads a figure entered where the word holds none as the dropped letters (Genius 204), as
+    # before the figures were kept. No scanned page's reading or join changes.
+    "e6566830b864df11": "00047c62e0f157c0",  # the readKey: laptop_ocr.read_key, warm_first
+    "1d45d61c2e8ca41f": "5fe597a5bcefc7cc",  # file_gale_listener's join_key
 }

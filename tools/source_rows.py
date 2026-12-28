@@ -20,7 +20,6 @@ import provenance  # where each puzzle came from; see tools/provenance.py
 import quotes
 import series as series_meta  # what each series IS; see tools/series.py
 import sharded_table
-import validate_base
 from groups import entry_id
 from puzzle_io import CLUE_KEYS, clue_words, has_words, is_continuation, quoted, read_puzzle_file, separators
 from puzzle_paths import puzzle_files, puzzle_path
@@ -289,7 +288,7 @@ def is_grid_answer(solution, puzzle=None):
     return not grid_alphabet(puzzle).search(solution or "")
 
 
-def held_letters(puzzle, text, plain=validate_base.letters):
+def held_letters(puzzle, text, plain):
     """An answer's characters as `puzzle` compares them: `plain(text)`, the caller's own letters-only
     reading, except in a puzzle that waives digits, whose figures are kept beside the letters (127HOURS)."""
     if not digits_waived(puzzle):

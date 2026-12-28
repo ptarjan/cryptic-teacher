@@ -792,7 +792,7 @@ def check_length(puzzle, checkable, flags):
         # BRIAN, then BLESSED). Only a group with an altered light is read so; any other is
         # held to the cells as before.
         if any(by_id.get(gid, {}).get("alteration") for gid in group):
-            counted = sum(len(held_letters(puzzle, by_id[gid]["alteration"].get("from"))) if by_id[gid].get("alteration")
+            counted = sum(len(held_letters(puzzle, by_id[gid]["alteration"].get("from"), _alpha)) if by_id[gid].get("alteration")
                           else len(normalise(by_id[gid]["solution"], digits=digits_waived(puzzle),
                                              symbols=symbols_waived(puzzle)))
                           for gid in group)
@@ -1212,6 +1212,14 @@ def _subsequence(short, long):
     return all(ch in it for ch in short)
 
 
+def _deleted(before, after):
+    """Is `after` what is left of `before` with letters taken out? A figure entered where `before` holds none stands
+    for the run of letters dropped there (Genius 204's GRO1DAGES from GROUNDAGES)."""
+    if not re.search(r"[0-9]", before):
+        after = re.sub(r"[0-9]", "", after)
+    return len(after) < len(before) and _subsequence(after, before)
+
+
 def _symbolised(before, after):
     """Is `after` the word `before` with each symbol standing where a word it names stood (RE#ED from
     REHASHED, source_rows.SYMBOL_NAMES)?"""
@@ -1273,7 +1281,7 @@ ALTERATION_OPS = {
     "reversal": lambda before, after: before[::-1] == after != before,
     "anagram": lambda before, after: sorted(before) == sorted(after) and before != after,
     "move": _moved,
-    "deletion": lambda before, after: len(after) < len(before) and _subsequence(after, before),
+    "deletion": _deleted,
     "insertion": lambda before, after: len(after) > len(before) and _subsequence(before, after),
     "substitution": lambda before, after: len(before) == len(after) and before != after,
     # A whole word put in the clue's word's place (ELEPHANT entered as NELLIE): no letters relate them, so
@@ -1328,7 +1336,7 @@ def check_alterations(puzzle, flags):
         if alt.get("builds") == "entered" and not definitions.wordplay_builds_entry(puzzle, where):
             flags.append(("ALTERED", pid, (f"{where}: `builds: entered`, but the preamble, as read in "
                           f"preambleGrants, does not say this clue's wordplay builds the form entered")))
-        word = held_letters(puzzle, alt.get("from"))
+        word = held_letters(puzzle, alt.get("from"), _alpha)
         steps = alt.get("steps") or []
         for n, step in enumerate(steps, 1):
             last = n == len(steps)
@@ -1341,7 +1349,7 @@ def check_alterations(puzzle, flags):
                 break
             after = e["solution"] if last else step["gives"]
             keep = symbols_waived(puzzle) or step.get("op") == "numeral"
-            after = grid_alphabet(puzzle).sub("", str(after).upper()) if keep else held_letters(puzzle, after)
+            after = grid_alphabet(puzzle).sub("", str(after).upper()) if keep else held_letters(puzzle, after, _alpha)
             op = ALTERATION_OPS.get(step.get("op"))
             if step.get("op") == "replacement" and not replaces_word(puzzle):
                 flags.append(("ALTERED", pid, (f"{where}: step {n} is a `replacement`, but the preamble does "
@@ -1390,7 +1398,7 @@ def check_wordplay_sources(puzzle, flags):
         used[src] = i
         within = (swap or {}).get("within")
         if src in ids and within in ("initial", "length"):
-            a, b = held_letters(puzzle, e.get("solution")), held_letters(puzzle, ids[src].get("solution"))
+            a, b = held_letters(puzzle, e.get("solution"), _alpha), held_letters(puzzle, ids[src].get("solution"), _alpha)
             if a and b and ((within == "initial" and a[0] != b[0]) or (within == "length" and len(a) != len(b))):
                 flags.append(("SWAPPED", pid, f"{i}: wordplaySource {src} is not in the same {within} group "
                               f"(wordplaySwap.within)"))
@@ -1440,7 +1448,7 @@ def check_definition_sources(puzzle, flags):
         used[src] = i
         within = (swap or {}).get("within")
         if src in ids and within in ("initial", "length"):
-            a, b = held_letters(puzzle, e.get("solution")), held_letters(puzzle, ids[src].get("solution"))
+            a, b = held_letters(puzzle, e.get("solution"), _alpha), held_letters(puzzle, ids[src].get("solution"), _alpha)
             if a and b and ((within == "initial" and a[0] != b[0]) or (within == "length" and len(a) != len(b))):
                 flags.append(("SWAPPED", pid, f"{i}: definitionSource {src} is not in the same {within} group "
                               f"(definitionSwap.within)"))
