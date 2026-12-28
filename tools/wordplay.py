@@ -23,7 +23,7 @@ Grammar
     op<indicator>(...)    an operation; <indicator words> follow the op they
                           signal, one <...> per phrase; `+<under>` is an
                           indicator on the charade. Every op but + needs its
-                          indicator: no clue word signals it, the op is not there. Two
+                          indicator: no clue word signals it, the op is not there. Three
                           exceptions, each said in the leaf's note: a word that itself
                           means "in X" ("tinned" is in a CAN) is a bare ins([tinned]CAN, x),
                           note "tinned means in a can" ('in', then the letters the leaf
@@ -34,7 +34,11 @@ Grammar
                           shuffle; setters of the day left that out" ("Dry aim of many" MYRIAD).
                           That fodder is the clue's words as printed: a synonym, an
                           abbreviation or a deletion's leftover with no signal word is
-                          `withheld`, never this note
+                          `withheld`, never this note; and, only in
+                          UNSIGNALLED_SOUND_SPANS
+                          a bare sound([words]HEARD, SPELT) for the whole answer, the other
+                          words the definition or a link, note "no word signals the sound;
+                          setters of the day left that out" ("Desert pass?" GOBI)
     ana(x)                anagram of x's letters; ana(x + y + z) shuffles several
                           of the clue's own pieces as one pool. A single letter, a
                           pick at the answer's end, an abbreviation or a synonym

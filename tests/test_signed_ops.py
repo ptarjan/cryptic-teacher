@@ -52,6 +52,27 @@ class SignedOps(unittest.TestCase):
                                "1A", {"wordplay": said}, errors)
             self.assertEqual(len(errors), want, date)
 
+    def test_a_noted_unsignalled_homophone_is_the_eras_to_allow(self):
+        # times-3696 11a DULAC
+        import style_profile
+
+        def bare(note):
+            return {"op": "homophone", "spelt": "DULAC",
+                    "parts": [{"words": "are you short of anything", "gives": "DYOULACK", "note": note}]}
+
+        said = bare("D'you lack? No word signals the sound")
+        self.assertEqual(counts(said), (0, 0))
+        self.assertEqual(V.unindicated_ops(bare("D'you lack?")), 1)
+        inside = {"op": "charade", "parts": [said, {"words": "king", "gives": "R"}]}
+        self.assertEqual(V.unindicated_ops(inside), 1)
+        for pid, date, want in (("times-1", "1941-12-31", 0), ("times-1", "1960-01-01", 1), ("times-1", None, 1),
+                                ("sundaytimes-1", "1950-01-01", 1)):
+            errors = []
+            style = style_profile.of({"id": pid, "date": date})
+            style_profile.emit(style, "homophone.unsignalled", errors, [], ops.check_unsignalled_sound,
+                               "1A", {"wordplay": said}, errors)
+            self.assertEqual(len(errors), want, (pid, date))
+
     def test_a_pin_up_signs_its_reversal(self):
         tree = {"op": "reversal", "parts": [{"words": "a glamour girl", "gives": "PIN", "note": "a pin-up"}]}
         self.assertEqual(counts(tree), (0, 0))

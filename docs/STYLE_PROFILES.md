@@ -172,6 +172,15 @@ refusal. "make", "may be", "might", "into" and "used" are not refused. Stored ca
 redo list as `bareAnagramSignal`. Where the clue reads one way, code mends it (tools/mend_bare_signal.py,
 on fresh annotations too; `python3 tools/repairs.py bare_signal` sweeps the queued ones). A walkthrough sentence that only explains the word as the signal is replaced by one standard sentence, or dropped where the text already says the letters are rearranged; one that carries another fact is left to the model.
 
+### 2.4b Unsignalled homophones (12-27)
+
+Times 1930-1959 also printed homophones with nothing to say they are heard: "Painter, are you short of
+anything?" DULAC (D'you lack), "Desert pass?" GOBI, "Not a gentle bird" RUFF. Of the reasons of withheld clues
+that name a missing sound signal (about 200, a text match), 109 picked by hand from the clue and reason are heard
+whole; those were queued for a hint (tools/recheck_withheld.py). `homophone.unsignalled` allows a bare `sound()` there, only as the
+whole wordplay and only with the note "no word signals the sound". A homophone that is one piece of a charade
+(TAN + CARD for TANKARD) is not covered, nor is any other source or year: they were not measured.
+
 ## 3. How a profile works
 
 - **Strict is the default and has no escape hatches.** An unlisted series or date, or a dated band against an
@@ -183,7 +192,7 @@ on fresh annotations too; `python3 tools/repairs.py bare_signal` sweeps the queu
   the clue, every clue is annotated, type names) have no rule id, so no band can relax them.
 - **A per-clue flag is legal only where a band lists it** (`style_profile.CLUE_FLAGS`).
 - **The run is told before it writes**: the annotate view carries `flagsAllowed`, `flagsRefused` (with the ways
-  out) and `unsignalledAnagrams` (`annotate_check.write_view`). A refusal message names the profile.
+  out), `unsignalledAnagrams` and `unsignalledHomophones` (`annotate_check.write_view`). A refusal message names the profile.
 - A band may match on `from`/`to` and on whether the puzzle prints a preamble or names a theme clue (`when`).
 - `series.py` keeps what each series is, `perLightEnumeration` included; a convention is a fact about a source
   in an era and lives in the bands.

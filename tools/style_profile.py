@@ -33,6 +33,10 @@ DATA = Path(__file__).resolve().parent / "data" / "style_profiles.json"
 UNSIGNALLED_VIEW = ("this source's setters printed some whole-answer anagrams with no signal word: where a clue "
                     "truly has none, file the bare ana() with its note (the grammar, at 'Every op but +')")
 
+#: The same where it relaxes homophone.unsignalled.
+UNSIGNALLED_SOUND_VIEW = ("this source's setters printed some whole-answer homophones with no signal word: where a "
+                          "clue truly has none, file the bare sound() with its note (the grammar, at 'Every op but +')")
+
 #: Per-clue flags a profile may allow or refuse (a subset of annotation.MODEL_PASS). definedByPreamble is
 #: none of them: the puzzle's own preamble allows it, clue by clue (preamble_grants).
 CLUE_FLAGS = ("wordplayOnly",)
@@ -56,7 +60,7 @@ LEVELS = tuple(_ORDER)
 RULES = frozenset("""
 definition.required indicator.required indicator.documented
 indicator.straddle indicator.reversalDirection indicator.label
-anagram.fodderFromClue anagram.unsignalled link.vocabulary link.clear link.notAnOrder coverage.allWordsClaimed
+anagram.fodderFromClue anagram.unsignalled homophone.unsignalled link.vocabulary link.clear link.notAnOrder coverage.allWordsClaimed
 enumeration.words andlit.flagged puzzle.cdefCap answer.doubted house.noTwoEndLetters
 explanation.definitionFit explanation.walkthrough explanation.blockNotes explanation.partOfSpeech
 explanation.features explanation.surface authored.surface authored.twoPieces authored.puns
@@ -162,11 +166,11 @@ def resolve(series, date, preamble):
                    labels=tuple(b["label"] for b in hit if b.get("label")))
 
 
-def unsignalled_spans():
-    """The sources and years whose setters printed anagrams with no signal, as the annotate prompt names them:
-    the labels of the bands that relax anagram.unsignalled."""
+def unsignalled_spans(rule="anagram.unsignalled"):
+    """The sources and years whose setters printed anagrams (homophones, for `rule` homophone.unsignalled) with no
+    signal, as the annotate prompt names them: the labels of the bands that relax `rule`."""
     return "; ".join(b["label"] for b in sorted(bands(), key=lambda b: (b.get("series"), b.get("from") or ""))
-                     if "anagram.unsignalled" in (b.get("relax") or {}))
+                     if rule in (b.get("relax") or {}))
 
 
 def series_of_id(pid):

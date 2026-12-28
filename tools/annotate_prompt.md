@@ -115,7 +115,7 @@ that is your `surface`, your `joke`. A patch (Working here) names its fields.
   theirs as much: a bare one is refused (noIndicator), and an old clue may print none ("Daily woman"
   for LYDIA). Look for the word before the first check; where the clue truly has none, a puzzle whose
   file has `unsignalledAnagrams` files the bare `ana` with a note that says so (the grammar, at "Every
-  op but +"), and any other clue is `withheld`, in the first write. Copy clue words
+  op but +"), one with `unsignalledHomophones` a bare whole-answer `sound` likewise, and any other clue is `withheld`, in the first write. Copy clue words
   exactly (never the letters a piece gives, `[10]IO`: quote the clue's own words, `[To]IO`,
   and put a scan misprint in `printedClue`); `[in#2]` is the second "in". One phrase giving two pieces is quoted twice:
   `[Two bitters]COLD + [Two bitters#2]RAW`; bare letters are only the preamble's (or a
@@ -471,7 +471,7 @@ Generated from tools/wordplay.py, the parser `wp` must satisfy; do not read it t
     op<indicator>(...)    an operation; <indicator words> follow the op they
                           signal, one <...> per phrase; `+<under>` is an
                           indicator on the charade. Every op but + needs its
-                          indicator: no clue word signals it, the op is not there. Two
+                          indicator: no clue word signals it, the op is not there. Three
                           exceptions, each said in the leaf's note: a word that itself
                           means "in X" ("tinned" is in a CAN) is a bare ins([tinned]CAN, x),
                           note "tinned means in a can" ('in', then the letters the leaf
@@ -483,7 +483,11 @@ Generated from tools/wordplay.py, the parser `wp` must satisfy; do not read it t
                           shuffle; setters of the day left that out" ("Dry aim of many" MYRIAD).
                           That fodder is the clue's words as printed: a synonym, an
                           abbreviation or a deletion's leftover with no signal word is
-                          `withheld`, never this note
+                          `withheld`, never this note; and, only in
+                          (Times 1930-1959),
+                          a bare sound([words]HEARD, SPELT) for the whole answer, the other
+                          words the definition or a link, note "no word signals the sound;
+                          setters of the day left that out" ("Desert pass?" GOBI)
     ana(x)                anagram of x's letters; ana(x + y + z) shuffles several
                           of the clue's own pieces as one pool. A single letter, a
                           pick at the answer's end, an abbreviation or a synonym

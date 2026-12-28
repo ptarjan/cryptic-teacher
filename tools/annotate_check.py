@@ -605,6 +605,8 @@ def write_view(path):
         view["flagsRefused"] = refused
     if style_profile.of(puzzle).level("anagram.unsignalled") != "error":
         view["unsignalledAnagrams"] = style_profile.UNSIGNALLED_VIEW    # annotate_prompt.md: no key, not allowed
+    if style_profile.of(puzzle).level("homophone.unsignalled") != "error":
+        view["unsignalledHomophones"] = style_profile.UNSIGNALLED_SOUND_VIEW
     started = current_view(path)
     only = None if started is not None and "annotateOnly" not in started else \
         to_write(puzzle, (started or {}).get("annotateOnly"))

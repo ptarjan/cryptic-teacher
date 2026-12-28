@@ -609,6 +609,30 @@ def check_unsignalled_anagram(tag, ann, errors):
                       f"the clue's indicator word, or parse the clue another way")
 
 
+#: The note that declares a homophone unsignalled, as the grammar (tools/wordplay.py) words it.
+NO_SOUND_SIGNAL_NOTE = "no word signals the sound; setters of the day left that out"
+
+
+def unsignalled_sounds(tree):
+    """ids of the one whole-answer homophone the setter printed with no signal ("Painter, are you short of
+    anything?" DULAC, D'you lack), where the note on the words heard says so ("no word signals the sound").
+    Only when the homophone is the whole wordplay. The era that may do it is the style profile's
+    (homophone.unsignalled, validate_annotations.check_unsignalled_sound)."""
+    if not isinstance(tree, dict) or tree.get("op") != "homophone" or tree.get("indicators") or tree.get("unchecked"):
+        return set()
+    kids = [p for p in tree.get("parts") or [] if isinstance(p, dict)]
+    if len(kids) != 1 or "op" in kids[0] or not kids[0].get("words") or not kids[0].get("gives"):
+        return set()
+    return {id(tree)} if _NO_SIGNAL.search(str(kids[0].get("note") or "")) else set()
+
+
+def check_unsignalled_sound(tag, ann, errors):
+    """A homophone declared unsignalled is refused, except where the profile says the setters printed them."""
+    if any(unsignalled_sounds(tree) for tree in annotation.trees(ann)):
+        errors.append(f"{tag}: a homophone noted as having no signal: this source's setters always give one, so name "
+                      f"the clue's indicator word, or parse the clue another way")
+
+
 #: Words that join or point and never say "rearrange": articles, prepositions, pronouns, conjunctions, auxiliaries
 #: and "use". Before anagrams could be filed unsignalled, runs named one as the indicator to pass the check
 #: ("Sterile as a spear", `ana<as>`). "make", "may be", "might", "into" and "used" are left to a reader.
