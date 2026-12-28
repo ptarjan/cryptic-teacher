@@ -1618,7 +1618,6 @@ def read_page_raw(path, store=STORE, asker=None, known=None):
     is its folder's and whose date is the footer's, else the csv's)."""
     import gale_listener as gl
     import archive_org_jumbo as aj
-    import trove_grid
     img, cite = gi.images(path)[0]
     verdict = {"file": path.name}
     if known:
@@ -1658,7 +1657,7 @@ def read_page_raw(path, store=STORE, asker=None, known=None):
             verdict["refused"] = f"the page prints No {seen}, the anchors give No {n}"
             return verdict, None
     verdict.update(number=n, numberFrom=how, date=day.isoformat())
-    box, g, why = page_grid(img, gpath)
+    box, g, why = page_grid(img, Path(store) / "grids" / f"{path.stem}.png")
     if not g:
         verdict["refused"] = why
         return verdict, None
