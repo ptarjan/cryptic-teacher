@@ -328,6 +328,8 @@ for name, gone in (("beelzebub", {1361, 1363}), ("indysunday", set())):
     led.exists, led.filed = set(range(1355, 1365)), {1364}
     led.estimate = cov.estimated_dates({1311: "2015-04-19", 1312: "2015-04-26"})
     assert cov.never_printed(led, name, {1360, 1362}) == gone, name
+# The website went from the paper's last cryptic (1361) to 1363: 1362 never appeared, and is not counted.
+assert cov.never_printed(led, "indysunday", {1360}) == {1362}
 # The Nation is one series, Nos 1-3529 (1943-2020), ended: not a running series carried on to today.
 runs = cov.number_runs("nation", {268, 336}, D(2026, 12, 8), weekly)
 assert runs == [(1, 3529)], runs

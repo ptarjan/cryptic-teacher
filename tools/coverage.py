@@ -889,14 +889,22 @@ def last_printed(series):
                  if row.series == series and prod in gale_inbox.LAST_PRINTED), None)
 
 
+#: Numbers a paper went past with no puzzle, on paper or web. The Independent on Sunday's 1361 was in its last issue
+#: (20 March 2016); its website, a week behind, ran 1361 on 27 March and 1363 on 3 April.
+SKIPPED_NUMBERS = {"indysunday": {1362}}
+
+
 def never_printed(led, series, read):
-    """The numbers of `led` whose estimated date is past the paper's last issue (last_printed): the count runs to the
-    highest number we hold, which one misread number carries past the end. Not one filed, nor one a page was `read` as."""
+    """The numbers of `led` that never appeared: SKIPPED_NUMBERS, and those whose estimated date is past the paper's
+    last issue (last_printed): the count runs to the highest number we hold, which one misread number carries past
+    the end. Not one filed, nor one a page was `read` as."""
+    missing = led.exists - led.filed - read
+    gone = missing & SKIPPED_NUMBERS.get(series, set())
     last = last_printed(series)
     if last is None:
-        return set()
+        return gone
     end = last.toordinal() + ISSUE_SLACK
-    return {n for n in led.exists - led.filed - read if (day := led.estimate(n)) is not None and day > end}
+    return gone | {n for n in missing if (day := led.estimate(n)) is not None and day > end}
 
 
 def claim_numbered_sources(led, series, by_number):
