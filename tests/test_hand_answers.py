@@ -260,5 +260,26 @@ for e in filed["entries"]:
 filed["solutions"]["origin"] = "published"
 check("answers filed as the paper's pass provenance", not provenance.check(filed))
 
+# A barred grid has no blocks: the thick lines read off the print must be its own, every one.
+own = ["r..", "..b", "..."]
+barred = {**copy.deepcopy(blank), "bars": own, "dimensions": {"cols": 3, "rows": 3}}
+full = [sheet(("CAT", "OXE", "WYA"))] * 3
+
+
+def lined(bars, *sheets, of=barred):
+    return H.typed_answers(of, dict(zip("abc", sheets)), "2000-01-02", bars=bars)
+
+
+check("a barred grid on its own bars is answered", lined(own, *full)[0]["2-down"] == "TEA")
+check("one no reader finds a number for is known by its bars",
+      lined(own, *[sheet(("CAT", "OXE", "WYA"), None, None)] * 3)[0]["1-down"] == "COW")
+check("one side more or less is another grid", "1 bars are not" in lined(["+..", "..b", "..."], *full)[2])
+check("no bars read, no answers", "no bars" in lined(None, *full)[2])
+check("another number over it refuses it", lined(own, *[sheet(("CAT", "OXE", "WYA"), "2", "SOLUTION 2")] * 3)[0] is None)
+check("a letter one reader of three has otherwise is not settled", "not settled" in lined(own, *full[:2], sheet(("CAT", "OXE", "WYB")))[2])
+counted = copy.deepcopy(barred)
+counted["entries"][0]["clue"] = {"text": "Pet", "enumeration": "4"}
+check("a count that is not the light's holds it", "counts 4 on a light of 3" in lined(own, *full, of=counted)[2])
+
 print("FAILED" if fails else "ok")
 raise SystemExit(1 if fails else 0)
