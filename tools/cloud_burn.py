@@ -1117,6 +1117,8 @@ def keep_unlanded(batch, ref):
             pid, suffix = (bag[2], PAID[f"{bag[1]}.{bag[3]}"]) if bag else (lead, PAID.get(rel))
             if suffix and pid not in landed and mode.startswith("100") and re.fullmatch(r"[a-z0-9-]+", pid):
                 kept_fill.keep(home, pid, suffix, git("cat-file", "blob", blob, text=False))
+                if suffix.endswith(".json"):
+                    kept_fill.mark(pid, home=home)   # the next run starts from it
 
 
 USAGE = re.compile(r"^Cloud-Usage: (\S+) input=(\d+) cache_read=(\d+) cache_5m=(\d+) cache_1h=(\d+) output=(\d+)", re.M)
@@ -1397,6 +1399,22 @@ def note_poll(ok, at):
     _replace(root() / "polled", f"{int(at) if ok else read} {int(at)}\n")
 
 
+def keep_result(folder, pid, mark):
+    """Keep what the result in `folder` holds of `pid`, which is about to be removed without having landed."""
+    import kept_fill
+    home = gitio.live_checkout(REPO) / ".failed_fills"
+    held = False
+    for name, suffix in PAID.items():
+        stem, _, ext = name.partition(".")
+        for path in (folder / name, folder / stem / f"{pid}.{ext}"):
+            # The files at the top are a solve's, which is its own lead.
+            if path.is_file() and (path.parent != folder or folder.name == pid):
+                kept_fill.keep(home, pid, suffix, path.read_bytes())
+                held = True
+    if held and mark:
+        kept_fill.mark(pid, home=home)
+
+
 def settle(outcome, pids):
     """The results of `pids` were landed or judged: their leases end, and a result goes with its last puzzle.
     A not-landed row says why (tools/cloud_why.py)."""
@@ -1408,6 +1426,9 @@ def settle(outcome, pids):
             if outcome == "not-landed":
                 sent = max((r["at"] for r in log_rows() if r.get("event") == "sent" and r.get("id") == pid), default=0)
                 more["why"] = cloud_why.why(home, pid, sent, discards_log())
+            if outcome != "landed":
+                # A puzzle that moved has other clues now: its work is kept, not marked for reuse.
+                keep_result(home, pid, outcome == "not-landed")
             _lease_path(pid).unlink(missing_ok=True)
             left = [p for p in (home / "ids").read_text().split() if p != pid] if (home / "ids").exists() else []
             if left:

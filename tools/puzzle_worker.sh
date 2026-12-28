@@ -103,6 +103,7 @@ worker_runs() {   # job -> its record directory, made if missing
 }
 worker_forget() {   # sidfile
   local rec="${1%.sid}"
+  [ ! -s "$rec.fill" ] || python3 tools/kept_fill.py stash "${rec##*/}" --fill "$rec.fill" --seen "$rec.clues" || true
   rm -rf "$rec.sid" "$rec.tree" "$rec.fill" "$rec.aside" "$rec.mended" "$rec.bag" "$rec.turns" "$rec.deferred" "$rec.clues"
 }
 # Whether sid file $1's record holds a finished fill that worker_apply could not
@@ -408,6 +409,12 @@ worker_annotate() {   # id log sidfile task [note] [fill]
   # tool definitions, skill and agent listings) to the same bytes for every
   # puzzle and both kinds of run, and drop the tools, skills and agents these
   # runs never use. --allowedTools, not --tools, decides what a run may call.
+  # A new conversation starts from the hints an earlier one was paid for.
+  local m
+  [ "${sess[0]}" != --session-id ] || for m in $bag; do
+    [ -e "${CT_MAIN_CHECKOUT:-.}/.failed_fills/$m.reuse" ] && python3 tools/kept_fill.py hints "$m" "tools/_ann_$m.json" || continue
+    prompt+=$'\n\n'"An earlier run already wrote hints for $m, and they are at tools/_ann_$m.json (this overrides any instruction that the file does not exist yet). Do not write them again: Read it, run python3 tools/annotate_check.py $m, and mend only what it refuses and the clues it says are missing."
+  done
   claude_warm "$WORKER_MODEL" "$WORKER_EFFORT"
   # shellcheck disable=SC2086 # $WORKER_WRAP is a command and its arguments, or nothing
   # CT_TASK_PUZZLE: tools/puzzle_paths.py resolve_puzzle reads it, so a bare
@@ -579,6 +586,7 @@ worker_apply() {   # id fill log verdict sidfile [notefile]
         discard_puzzle "$id"
         ! worker_mend_hints "$id" "$fill" "$verdict" "$sidfile" "$notefile" || WORKER_FACTS[hints_mended]=1 ;;
       refuse-hints | lose-hints)
+        worker_stash "$id"
         rm -f "tools/_ann_$id.json" "tools/_puzzle_$id.json"
         # apply_annotations' own refusal first: the lines after it are the
         # validator's preview, which may not name what stopped the write.
@@ -652,6 +660,8 @@ worker_drop_solve() {
   discard_puzzle "$id"
   rm -f "tools/_ann_$id.json" "tools/_puzzle_$id.json" "${CT_MAIN_CHECKOUT:-.}/.failed_fills/$id.reuse"
   worker_keep_fill "$id" "$fill"
+  # The next solve starts from it, and pays only for what the check refuses.
+  [ ! -s "$fill" ] || python3 tools/kept_fill.py mark "$id" "${fill%.fill}.clues" || true
 }
 
 # Whether a refused cold solve (verdict $3) is worth resuming instead of
@@ -884,6 +894,15 @@ worker_salvage() {
   find "$SALVAGE_ROOT" -mindepth 1 -maxdepth 1 -type d -empty -delete 2>/dev/null
   return 0
 }
+# The fill and hints the runs on puzzle $1 wrote, about to be dropped, go to .failed_fills where its
+# file does not hold them, and the next run starts from them (tools/kept_fill.py stash).
+worker_stash() {   # id
+  local p runs fill=""
+  runs=$(worker_runs_root 2>/dev/null)
+  for p in "$runs"/*/"$1.fill"; do [ -s "$p" ] && fill=$p; done
+  [ -n "$fill" ] || [ -s "tools/_ann_$1.json" ] || return 0
+  python3 tools/kept_fill.py stash "$1" --fill "$fill" --ann "tools/_ann_$1.json" --seen "${fill%.fill}.clues" || true
+}
 # Undo a run's edits to one puzzle (restore_puzzle) and its rows of the
 # source-correction tables (tools/data/source_*_wrong.json, source_rows.py):
 # back as HEAD has them, then any SOURCE_CLUE_WRONG row left for a clue the
@@ -892,6 +911,7 @@ discard_puzzle() {
   worker_salvage "$1"
   restore_puzzle "$1"
   discard_carried "$1"
+  worker_stash "$1"
   { python3 tools/own_rows.py revert "$1" && python3 tools/discard_clue_rows.py "$1"; } ||
     alert "$WORKER_JOB could not put back $1's rows of tools/source_rows.py after discarding it; the sweep at the end of the run may carry rows its file does not show."
 }

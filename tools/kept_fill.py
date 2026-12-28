@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""The fill a withdrawn run leaves for the next one (.failed_fills/<id>.json), and the clues it answers.
+"""The fill and hints a paid run leaves for the next one (.failed_fills/<id>.json, <id>.ann.json), and the clues they answer.
 
     python3 tools/kept_fill.py digest ID       # what the clues and grid of ID are now
     python3 tools/kept_fill.py mark ID [SEEN]  # mark ID's kept fill for reuse; SEEN holds the digest its run began on
-    python3 tools/kept_fill.py ok ID           # 0 when the next run starts from the kept fill
+    python3 tools/kept_fill.py ok ID           # 0 when the next run starts from the kept work
+    python3 tools/kept_fill.py stash ID [--fill F] [--ann A] [--seen S]  # work about to be dropped
+    python3 tools/kept_fill.py hints ID DEST   # copy the kept hints to DEST; 1 when none are to be reused
 
 The mark, .failed_fills/<id>.reuse, holds a digest of what was solved: each light's place, clue and enumeration,
 no answer and no hint. A corrected clue or grid no longer matches it, so the next run solves afresh (the fill
@@ -61,28 +63,45 @@ def current(pid):
 
 
 def kept(pid):
-    """Whether the next run on `pid` starts from its kept fill. The puzzle is read only when a mark exists."""
+    """Whether the next run on `pid` starts from its kept fill or hints. The puzzle is read only when a mark exists."""
     d = folder()
     try:
         marked = (d / f"{pid}.reuse").read_text(encoding="utf-8").strip()
     except FileNotFoundError:
         return False
-    fill = d / f"{pid}.json"
-    return bool(marked) and fill.is_file() and fill.stat().st_size > 0 and marked == current(pid)
+    held = any(f.is_file() and f.stat().st_size > 0 for f in (d / f"{pid}.json", d / f"{pid}.ann.json"))
+    return bool(marked) and held and marked == current(pid)
 
 
-def mark(pid, seen=None):
+def mark(pid, seen=None, home=None):
     """Mark the kept fill of `pid`. `seen` is the file a solving run's digest was written to as it began
     (tools/puzzle_worker.sh worker_annotate): master can move the puzzle under a run. Without it, the
     puzzle as it is now."""
     said = Path(seen).read_text(encoding="utf-8").strip() if seen and Path(seen).is_file() else ""
     said = said or current(pid)
-    target = folder() / f"{pid}.reuse"
+    target = Path(home or folder()) / f"{pid}.reuse"
     if not said:
         target.unlink(missing_ok=True)
         return
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(said + "\n", encoding="utf-8")
+
+
+def stash(pid, fill=None, ann=None, seen=None):
+    """A run's work on `pid` is about to be dropped, the puzzle put back as committed: keep the fill and the
+    hints of `fill` and `ann` that its file does not already hold, and mark them for the next run."""
+    path = puzzle_paths.find(pid)
+    entries = json.loads(path.read_text(encoding="utf-8"))["entries"] if path else []
+    unanswered = not entries or any(not e.get("solution") for e in entries)
+    unhinted = not entries or any(not e.get("annotation") and not e.get("annotationWithheld") for e in entries)
+    held = False
+    for source, suffix, wanted in ((fill, ".json", unanswered), (ann, ".ann.json", unhinted)):
+        source = Path(source) if source else None
+        if wanted and source and source.is_file() and source.stat().st_size:
+            keep(folder(), pid, suffix, source.read_bytes())
+            held = True
+    if held:
+        mark(pid, seen)
 
 
 def main(argv=None):
@@ -96,6 +115,15 @@ def main(argv=None):
         return 0
     if cmd == "ok":
         return 0 if kept(pid) else 1
+    if cmd == "stash":
+        stash(pid, **{name.removeprefix("--"): value for name, value in zip(rest[::2], rest[1::2])})
+        return 0
+    if cmd == "hints":
+        source = folder() / f"{pid}.ann.json"
+        if not (source.is_file() and kept(pid)):
+            return 1
+        Path(rest[0]).write_bytes(source.read_bytes())
+        return 0
     raise SystemExit(__doc__)
 
 

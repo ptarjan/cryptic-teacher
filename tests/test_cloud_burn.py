@@ -67,7 +67,8 @@ class Case(unittest.TestCase):
         d = tempfile.TemporaryDirectory()
         self.addCleanup(d.cleanup)
         self.dir = Path(d.name)
-        env = mock.patch.dict(os.environ, {"CT_CLOUD_DIR": str(self.dir / "cloud")})
+        env = mock.patch.dict(os.environ, {"CT_CLOUD_DIR": str(self.dir / "cloud"),
+                                           "CT_MAIN_CHECKOUT": str(self.dir / "main")})   # what is kept goes here
         env.start()
         self.addCleanup(env.stop)
         os.environ.pop("CT_BURN_RUNS", None)
@@ -160,6 +161,12 @@ class Why(Case):
         self.ledger.write_text(json.dumps({"solve": {"times-1": {"date": "2099-01-01T00:00:00+00:00",
                                                                 "reason": "only 1 of 28 clues"}}}))
         self.assertEqual(self.settled(rc=b"0"), "only 1 of 28 clues")
+
+    def test_what_did_not_land_is_kept_before_the_result_goes(self):
+        self.settled(rc=b"1", fill__json=b'{"1-across": "X"}', ann__json=b'{"1-across": {}}')
+        kept = self.dir / "main" / ".failed_fills"
+        self.assertEqual((kept / "times-1.json").read_bytes(), b'{"1-across": "X"}')
+        self.assertEqual((kept / "times-1.ann.json").read_bytes(), b'{"1-across": {}}')
 
     def test_a_refusal_of_the_hints_is_kept(self):
         job = hints("times-1")
@@ -763,6 +770,7 @@ class Origin(Case):
         self.git("commit", "-q", "--allow-empty", "-m", "master")
         self.git("push", "-q", "origin", "HEAD:refs/heads/master")
         self.base = self.git("rev-parse", "HEAD").strip().encode()
+        os.environ["CT_MAIN_CHECKOUT"] = str(self.repo)   # restored by Case's patch of the environment
         patch = mock.patch.object(cb, "REPO", self.repo)
         patch.start()
         self.addCleanup(patch.stop)
