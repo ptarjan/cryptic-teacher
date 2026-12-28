@@ -15,8 +15,36 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-28",
+  "check": "27 entries, 52 crossings, 0 conflicts",
+  "looked": {
+   "2-down": {
+    "answer": "HALT",
+    "sure": 88,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "BIGNOISE",
+    "sure": 98,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "FELT",
+    "sure": 96,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "CORNERED",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +57,69 @@
    "clue": {
     "text": "\"Males I encountered in back street\" — a dissertation",
     "enumeration": "6"
+   },
+   "solution": "THESIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a dissertation",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "encountered in",
+       "at": 9,
+       "note": "to be met with in something is to be found within it, so one part sits between the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 24,
+         "note": "back tells you to read a piece from its last letter to its first"
+        }
+       ],
+       "parts": [
+        {
+         "words": "street",
+         "at": 29,
+         "gives": "ST"
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Males",
+         "at": 1,
+         "gives": "HES",
+         "note": "a male is a 'he', so males are 'hes'"
+        },
+        {
+         "words": "I",
+         "at": 7
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The title of an academic paper about men met in an alley.",
+     "walkthrough": "'Back street' looks like a seedy alley, but 'back' is an instruction and 'street' only an abbreviation.",
+     "definitionFit": "A long essay submitted for a university degree goes by either name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -42,6 +133,29 @@
    "clue": {
     "text": "Stop game",
     "enumeration": "4"
+   },
+   "solution": "HALT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stop",
+      "at": 0,
+      "meaning": "to come to a standstill, or order someone to"
+     },
+     {
+      "text": "game",
+      "at": 5,
+      "meaning": "an old adjective for lame, as in a game leg"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Game' is an adjective here, as in 'a game leg'; the answer is an old, biblical word with the same meaning.",
+     "definitionFit": "One sense is to cease moving; the other is an archaic word for lame or limping."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "game"
+    }
    }
   },
   {
@@ -61,6 +175,40 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "SAGEGREEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Colour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the discerning",
+       "at": 16,
+       "gives": "SAGE",
+       "note": "someone discerning is wise, or sage"
+      },
+      {
+       "words": "inexperienced",
+       "at": 35,
+       "gives": "GREEN",
+       "note": "a novice is said to be green"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A paint shade that will suit experts and beginners alike.",
+     "definitionFit": "It is a soft greyish shade named after the leaves of a kitchen herb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "inexperienced"
+    }
    }
   },
   {
@@ -74,6 +222,48 @@
    "clue": {
     "text": "Preserve consumed in filthy abode is barely sufficient",
     "enumeration": "6"
+   },
+   "solution": "SCANTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "barely sufficient",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "consumed in",
+       "at": 9,
+       "note": "something consumed is swallowed up, so one piece ends up inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "filthy abode",
+       "at": 21,
+       "gives": "STY",
+       "note": "a sty is a pigpen, and so any filthy place to live"
+      },
+      {
+       "words": "Preserve",
+       "at": 0,
+       "gives": "CAN",
+       "note": "to can food is to preserve it in a tin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in a squalid home has hardly enough jam to eat.",
+     "walkthrough": "'Preserve' reads as a pot of jam but works as a verb.",
+     "definitionFit": "Something so meagre hardly covers what is needed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Preserve"
+    }
    }
   },
   {
@@ -87,6 +277,48 @@
    "clue": {
     "text": "After a little drink, sat and thought",
     "enumeration": "8"
+   },
+   "solution": "SUPPOSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "thought",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "After",
+       "at": 0,
+       "note": "after means one piece comes later than another, so it goes behind it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a little drink",
+       "at": 6,
+       "gives": "SUP",
+       "note": "a sup is a small mouthful of liquid"
+      },
+      {
+       "words": "sat",
+       "at": 22,
+       "gives": "POSED",
+       "note": "to sit for an artist is to pose, so sat is posed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person has a small tipple, then settles down to ponder.",
+     "walkthrough": "'Sat' is what an artist's model did, not someone taking a chair.",
+     "definitionFit": "Both can mean believed or assumed, as in 'I thought you knew'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sat"
+    }
    }
   },
   {
@@ -113,7 +345,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "SIDEOFTHETRACKS"
   },
   {
    "number": 6,
@@ -126,6 +359,48 @@
    "clue": {
     "text": "French physicist appearing in Palladium gets spoiled",
     "enumeration": "8"
+   },
+   "solution": "PAMPERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "spoiled",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "appearing in",
+       "at": 17,
+       "note": "to appear in something is to be seen inside it, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Palladium",
+       "at": 30,
+       "gives": "PD",
+       "note": "Pd is the chemical symbol for the metal palladium"
+      },
+      {
+       "words": "French physicist",
+       "at": 0,
+       "gives": "AMPERE",
+       "note": "André-Marie Ampère gave his name to the unit of electric current"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scientist from France is treated like a star at a London theatre.",
+     "walkthrough": "The Palladium is a famous London variety theatre, which hides the chemical element.",
+     "definitionFit": "A spoiled child has been indulged with too much comfort and attention."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Palladium"
+    }
    }
   },
   {
@@ -139,6 +414,41 @@
    "clue": {
     "text": "Due to be paid nothing, fly away",
     "enumeration": "5"
+   },
+   "solution": "OWING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Due to be paid",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "nothing",
+       "at": 15,
+       "gives": "O",
+       "note": "O looks like a zero, or nothing"
+      },
+      {
+       "words": "fly away",
+       "at": 24,
+       "gives": "WING",
+       "note": "to wing is to travel through the air, as in winging your way home"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone expecting no wages takes off.",
+     "walkthrough": "The surface runs 'paid nothing' together; the definition stops between those two words.",
+     "definitionFit": "A debt still outstanding is one that has yet to be settled."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
    }
   },
   {
@@ -152,6 +462,64 @@
    "clue": {
     "text": "Leaderless soldiers in need of drilling and coaching, as it were",
     "enumeration": "10"
+   },
+   "solution": "ENTRAINING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "coaching, as it were",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "in need of",
+       "at": 20,
+       "note": "to need something is to want it added, so another piece is joined on"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Leaderless",
+         "at": 0,
+         "note": "leaderless means without a head, so the first letter is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "soldiers",
+         "at": 11,
+         "gives": "MEN",
+         "note": "soldiers are often called men, as in officers and men"
+        },
+        {
+         "gives": "M"
+        }
+       ]
+      },
+      {
+       "words": "drilling",
+       "at": 31,
+       "gives": "TRAINING",
+       "note": "drilling is instruction by repeated exercise"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Troops who have lost their officer require drill and instruction.",
+     "walkthrough": "Coaching looks like teaching, but 'as it were' warns of a pun: the coach is a railway carriage.",
+     "definitionFit": "Boarding a railway carriage could whimsically be called 'coaching', since coaches are what you climb into."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "coaching"
+    }
    }
   },
   {
@@ -165,6 +533,60 @@
    "clue": {
     "text": "Lazy person gets the bullet, a dreary experience in retrospect",
     "enumeration": "8"
+   },
+   "solution": "SLUGGARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lazy person",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gets",
+       "at": 12,
+       "note": "to get something is to acquire it, so one piece has another added to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the bullet",
+       "at": 17,
+       "gives": "SLUG",
+       "note": "a slug is a bullet"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "in retrospect",
+         "at": 49,
+         "note": "in retrospect means looking back, so a piece is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a dreary experience",
+         "at": 29,
+         "gives": "DRAG",
+         "note": "something tedious is a drag"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An idler is sacked and looks back on the job as a miserable time.",
+     "walkthrough": "'Gets the bullet' is British slang for being sacked; here the bullet is ammunition.",
+     "definitionFit": "An idler who hates to get up or do any work is called this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bullet"
+    }
    }
   },
   {
@@ -178,6 +600,59 @@
    "clue": {
     "text": "Half a tick — the abominable yeti is following",
     "enumeration": "6"
+   },
+   "solution": "MOIETY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Half",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "is following",
+       "at": 34,
+       "note": "to follow is to come later, so one piece stands behind another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a tick",
+       "at": 5,
+       "gives": "MO",
+       "note": "a tick and a mo are both informal words for a moment"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "abominable",
+         "at": 18,
+         "note": "abominable means dreadful, so letters are in a bad state and need rearranging"
+        }
+       ],
+       "parts": [
+        {
+         "words": "yeti",
+         "at": 29
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "For a split second, the abominable snowman is on someone's trail.",
+     "walkthrough": "'Half a tick' wants to stay together as a very short time; the definition is its first word alone.",
+     "definitionFit": "It is a formal word for one of two equal parts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "abominable"
+    }
    }
   },
   {
@@ -201,6 +676,48 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GETSONESGOAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "is very irritating",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Acquires",
+       "at": 0,
+       "gives": "GETS",
+       "note": "to acquire is to get"
+      },
+      {
+       "words": "a person's",
+       "at": 9,
+       "gives": "ONES",
+       "note": "one's means belonging to a person"
+      },
+      {
+       "words": "butter",
+       "at": 20,
+       "gives": "GOAT",
+       "note": "a goat butts, so it is a butter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone annoyingly takes another person's butter.",
+     "walkthrough": "'Butter' is not the dairy spread but an animal that butts with its horns.",
+     "definitionFit": "Something that does this to you annoys you intensely; it is an idiom."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "butter"
+    }
    }
   },
   {
@@ -214,6 +731,40 @@
    "clue": {
     "text": "A blast of air given to energise",
     "enumeration": "10"
+   },
+   "solution": "INVIGORATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "energise",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "A blast of",
+       "at": 0,
+       "note": "a blast is an explosion, which throws letters about into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "air given to",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rush of fresh air is supplied to perk someone up.",
+     "walkthrough": "'Given to' looks like a link to the definition, but its letters are needed in the mixture.",
+     "definitionFit": "To fill someone with fresh vigour and life."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "blast"
+    }
    }
   },
   {
@@ -227,6 +778,41 @@
    "clue": {
     "text": "Formerly part of initiation ceremony",
     "enumeration": "4"
+   },
+   "solution": "ONCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Formerly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "part of",
+       "at": 9,
+       "note": "part of says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "initiation ceremony",
+       "at": 17,
+       "gives": "ONCE",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something that used to belong to a ritual for new members.",
+     "definitionFit": "Both mean at some time in the past, as in 'a formerly great city'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    }
    }
   },
   {
@@ -251,10 +837,45 @@
      }
     ]
    },
+   "solution": "THEWRONG",
    "group": [
     "14-across",
     "5-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The slum area",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "swirling",
+       "at": 45,
+       "note": "swirling means moving round in eddies, so letters are stirred into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in dock, where the fog starts",
+       "at": 15,
+       "note": "all six words are used, 23 letters in total"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poor waterside district where the mist first begins to eddy.",
+     "walkthrough": "'Starts' suggests taking first letters, but it is simply part of the long phrase to be mixed.",
+     "definitionFit": "This idiom names the poor part of a town, from railway lines that divided rich districts from shabby ones."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "starts"
+    }
+   }
   },
   {
    "number": 15,
@@ -273,6 +894,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ROVINGEYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What every ogler has",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "manoeuvres",
+       "at": 38,
+       "note": "manoeuvres are planned movements, so letters move to new positions"
+      }
+     ],
+     "parts": [
+      {
+       "words": "every GI on",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Starers and American soldiers on exercise all have something in common.",
+     "walkthrough": "'On manoeuvres' sounds like a single military phrase, but 'on' supplies letters.",
+     "definitionFit": "Someone always looking lustfully at new people is said to have this."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "manoeuvres"
+    }
    }
   },
   {
@@ -286,6 +942,59 @@
    "clue": {
     "text": "Put an end to upsurge of destruction in low haunt",
     "enumeration": "8"
+   },
+   "solution": "DISSOLVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put an end to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 37,
+       "note": "in means one piece is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "low haunt",
+       "at": 40,
+       "gives": "DIVE",
+       "note": "a dive is a disreputable bar or club"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upsurge of",
+         "at": 14,
+         "note": "an upsurge is a rise, so in a down clue a piece is written from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "destruction",
+         "at": 25,
+         "gives": "LOSS",
+         "note": "destruction and loss both describe ruin, as when a ship is lost"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody stops a wave of vandalism in a seedy bar.",
+     "definitionFit": "To formally terminate something, as with a marriage or a parliament."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upsurge"
+    }
    }
   },
   {
@@ -305,6 +1014,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BIGNOISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Likely result of firing",
+      "at": 0,
+      "meaning": "when a gun is fired you would expect a loud bang"
+     },
+     {
+      "text": "a VIP",
+      "at": 24,
+      "meaning": "a slang term for an important person"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Firing a VIP' suggests a sacking, but the firing is of a gun and the VIP is a separate definition.",
+     "definitionFit": "A gun going off makes a loud bang, and the same words are slang for an important person."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "firing"
+    }
    }
   },
   {
@@ -318,6 +1051,48 @@
    "clue": {
     "text": "Climber has to compete around the North",
     "enumeration": "4"
+   },
+   "solution": "VINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Climber",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 23,
+       "note": "around means one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "compete",
+       "at": 15,
+       "gives": "VIE",
+       "note": "to vie is to compete"
+      },
+      {
+       "words": "the North",
+       "at": 30,
+       "gives": "N",
+       "note": "N is the abbreviation for north"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mountaineer must take part in contests across northern parts.",
+     "walkthrough": "The climber is a plant, not a mountaineer.",
+     "definitionFit": "It is a plant that grows up walls and trellises, such as one bearing grapes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Climber"
+    }
    }
   },
   {
@@ -337,6 +1112,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BEARUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "keep cheerful",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Constellation",
+       "at": 0,
+       "gives": "BEAR",
+       "note": "the Great Bear and Little Bear are groups of stars"
+      },
+      {
+       "words": "in the sky",
+       "at": 14,
+       "gives": "UP",
+       "note": "something in the sky is up above"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pattern of stars overhead lifts one's spirits.",
+     "definitionFit": "To stay in good spirits through hard times."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Constellation"
+    }
    }
   },
   {
@@ -356,6 +1165,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "HOUSESURGEON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Resident doctor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "stores",
+       "at": 16,
+       "gives": "HOUSES",
+       "note": "to store something is to house it, so stores is houses"
+      },
+      {
+       "words": "egg",
+       "at": 23,
+       "gives": "URGEON",
+       "note": "to egg someone is to urge on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A live-in medic puts away something for breakfast.",
+     "walkthrough": "'Egg' is a verb here, as in egging someone on, and the word break falls in a different place from the answer's.",
+     "definitionFit": "In Britain this is a junior hospital medic, traditionally living on the premises, who assists with operations."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "egg"
+    }
    }
   },
   {
@@ -369,6 +1213,42 @@
    "clue": {
     "text": "Pull our legs when turning up, darling",
     "enumeration": "5"
+   },
+   "solution": "SUGAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "darling",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "when turning up",
+       "at": 14,
+       "note": "turning up in a down clue means a piece is written from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pull our legs",
+       "at": 0,
+       "gives": "RAGUS",
+       "note": "to pull someone's leg is to rag them, so with 'our' it is rag us"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A request to a loved one to tease us on arrival.",
+     "walkthrough": "'Turning up' suggests arriving, but it gives the direction of reading.",
+     "definitionFit": "Both are affectionate names for a loved one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turning"
+    }
    }
   },
   {
@@ -382,6 +1262,29 @@
    "clue": {
     "text": "Was affected by the material",
     "enumeration": "4"
+   },
+   "solution": "FELT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Was affected by",
+      "at": 0,
+      "meaning": "to be touched or moved by something, as by a loss or the cold"
+     },
+     {
+      "text": "the material",
+      "at": 16,
+      "meaning": "a cloth made by matting and pressing wool fibres"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'The material' might be a script or some evidence; it is a cloth.",
+     "definitionFit": "To have been touched by something, and a cloth of pressed wool used for hats."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "material"
+    }
    }
   },
   {
@@ -393,8 +1296,49 @@
    },
    "length": 6,
    "clue": {
-    "text": "Cattle-good left after animal's skin trouble",
+    "text": "Cattle-food left after animal's skin trouble",
     "enumeration": "6"
+   },
+   "solution": "MANGEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cattle-food",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 17,
+       "note": "after means one piece comes later than another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "animal's skin trouble",
+       "at": 23,
+       "gives": "MANGE",
+       "note": "mange is a skin disease of dogs and other animals, caused by mites"
+      },
+      {
+       "words": "left",
+       "at": 12,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Feed remains uneaten once a beast has had a skin complaint.",
+     "walkthrough": "'Left' looks like 'remaining', but it is the direction, abbreviated.",
+     "definitionFit": "It is a large kind of beet grown as fodder for livestock."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
    }
   },
   {
@@ -408,6 +1352,30 @@
    "clue": {
     "text": "Put in a difficult position, went round the bend",
     "enumeration": "8"
+   },
+   "solution": "CORNERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put in a difficult position",
+      "at": 0,
+      "meaning": "trapped, with no easy way of escape"
+     },
+     {
+      "text": "went round the bend",
+      "at": 29,
+      "meaning": "a car that did this took a turn in the road"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Round the bend' suggests going mad, but here it is literal, about driving.",
+     "definitionFit": "Someone trapped has no way out, and a vehicle taking a turn in the road has done this too."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bend"
+    }
    }
   },
   {
@@ -421,6 +1389,36 @@
    "clue": {
     "text": "What people do with glasses that are improved beyond compare?",
     "enumeration": "8"
+   },
+   "solution": "PEERLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "beyond compare",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "PEER LESS",
+     "parts": [
+      {
+       "words": "What people do with glasses that are improved",
+       "at": 0,
+       "note": "with better lenses, people no longer need to squint and strain so much to see"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A customer wonders how anyone uses superbly upgraded spectacles.",
+     "walkthrough": "The glasses are spectacles: with a stronger pair, there is not so much squinting.",
+     "definitionFit": "Something without an equal cannot be matched by any rival."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "glasses"
+    }
    }
   },
   {
@@ -434,6 +1432,58 @@
    "clue": {
     "text": "Make regular journeys carrying net bursting with a full supply",
     "enumeration": "6"
+   },
+   "solution": "PLENTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a full supply",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "carrying",
+       "at": 22,
+       "note": "to carry something is to hold it, so one piece holds another within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Make regular journeys",
+       "at": 0,
+       "gives": "PLY",
+       "note": "to ply is to travel a route regularly, as a ferry does"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "bursting",
+         "at": 35,
+         "note": "bursting means breaking apart, so letters are scattered into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "net",
+         "at": 31
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fishing boat keeps going back and forth, its net crammed with the catch.",
+     "walkthrough": "'Bursting with' sounds like one phrase about a crammed net, but it splits in two.",
+     "definitionFit": "As much as anyone could need, an ample amount."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bursting"
+    }
    }
   }
  ]
