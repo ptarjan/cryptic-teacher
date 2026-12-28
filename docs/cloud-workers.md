@@ -72,7 +72,7 @@ handled as any other: what its runs pushed is landed, and the rest goes back to 
 A puzzle with a page image goes only while nothing asks for a look at it: no clue is withheld for its text, blank or
 damaged (`cloud_burn.page_unasked`). One still to be solved whole goes with its damaged clues, and its packet names them as
 possibly misprinted (`solve_packet.damaged`): the page would mend those few, and the rest is most of the work. No picture leaves home. The run is told that the page is kept elsewhere, and a clue it
-withholds because its text looks damaged (`withheld_scan_list.blames_text`) comes home marked `recheck`, so home's next run on the puzzle asks for that clue again with the page open.
+withholds because its text looks damaged (`clue_cutoff.blames_text`) comes home marked `recheck`, so home's next run on the puzzle asks for that clue again with the page open.
 
 What an earlier run left of a puzzle, its fill or hints (`tools/kept_fill.py`), goes with it: home pushes those files as the
 one commit of `claude/kept-BATCH`, and the batch's runs start from them. A run that a usage limit ended leaves what it

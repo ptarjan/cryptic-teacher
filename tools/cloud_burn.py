@@ -329,13 +329,12 @@ def page_unasked(puzzle):
     import groups
     import provenance
     import puzzle_io
-    from withheld_scan_list import asks_for_page
 
     entries = puzzle.get("entries") or []
     items = [*entries, *(item for *_, item in groups.also_clues(entries))]
-    whole = not any(e.get("solution") or e.get("annotation") for e in entries)
+    whole = not any(e.get("solution") or e.get("annotation") is not None for e in entries)
     return (bool(entries) and len(puzzle_io.clued(entries)) == len(entries) and not provenance.set_aside(puzzle)
-            and (whole or not any(map(asks_for_page, items)) and not clue_cutoff.suspects(puzzle)))
+            and (whole or not any(map(clue_cutoff.asks_for_page, items)) and not clue_cutoff.suspects(puzzle)))
 
 
 #: {id: what a runner answered of it} (burn_facts.load) for the ids asked about, once use_facts has them. None: this
@@ -1071,11 +1070,11 @@ def read_result(job, files):
 
 
 def due_again(data, clues):
-    """The annotations `data` (an ann file) with each clue they withhold for its text (withheld_scan_list.blames_text;
+    """The annotations `data` (an ann file) with each clue they withhold for its text (clue_cutoff.blames_text;
     `clues` is {clue id: text}) marked due once more: the run could not open the page image home has, and home's next
     run is told to (annotate_check.recheck_view). One withheld for its wordplay or definition stays so, as at home."""
     import puzzle_io
-    import withheld_scan_list
+    import clue_cutoff
     try:
         ann = json.loads(data)
     except ValueError:
@@ -1083,7 +1082,7 @@ def due_again(data, clues):
     if not isinstance(ann, dict):
         return data
     for cid, value in ann.items():
-        if isinstance(value, dict) and withheld_scan_list.blames_text(str(value.get("withheld") or ""), clues.get(cid) or ""):
+        if isinstance(value, dict) and clue_cutoff.blames_text(str(value.get("withheld") or ""), clues.get(cid) or ""):
             value[puzzle_io.RECHECK] = puzzle_io.RECHECK_SCAN
     return json.dumps(ann, ensure_ascii=False).encode()
 

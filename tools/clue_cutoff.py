@@ -297,6 +297,40 @@ def suspects(puzzle):
     return {eid: why for eid, why in raw_suspects(puzzle).items() if (puzzle["id"], eid) not in skip}
 
 
+#: A reason that blames the text of the clue: cut short, garbled, mixed in, missing words, misread.
+#: "No scan": the run was told no page image existed, which scan_crop's Gale page cut (2026-12-20 22:03) may have made untrue since
+#: (timesjumbo-1011 28d "a word is missing after 'A' ... no scan exists", 991 34d "is not a clue to", 964 28d "belongs to another
+#: puzzle" were left out of the 12-21 recheck by the narrower wording). Asked through blames_text, which leaves out
+#: what the reason quotes.
+FAULT = re.compile(
+    r"cut[- ]?short|(?<!\b(?-i:[A-Z]) that is )cut[- ]?off|\b(?:is|was|are) cut\b(?! off)|truncat|garbl|corrupt|mangled|scrambl|(?<!wordplay is )incomplete|unfinished|fragment|"
+    r"mixed|merged|run (?:in)?to|ran into|bled|stray|neighbour|adjacent|other clue|another clue|column|"
+    r"missing (?:word|text|part|letter)|words? (?:missing|lost|dropped)|lost (?:word|text)|"
+    r"mis-?read|mis-?OCR|OCR|not the (?:whole|full) clue|clue text is|clue is (?:cut|garbled|incomplete|wrong)|"
+    r"(?:words?|letters?|text) (?:(?:may|must|might|seems?|appears?|to|have|has|been|be|being|is|are|was|were) )+(?:missing|lost|dropped)|"
+    r"out of order|on two lights|page image|was printed|too many letters|\brestor(?:e|ing)\b|"
+    r"no scan|misprint|wrong clue|is not a clue|belongs? to another|\b(?:is|are|been|was) (?:missing|lost)\b",
+    re.IGNORECASE)
+_QUOTED = re.compile(r"""(?<!\w)['"‘“].{1,300}?['"’”](?!\w)""")
+
+
+def blames_text(why, clue=""):
+    """Whether the withheld reason `why` blames the held text of the clue, so that a look at its page may settle it. A
+    clue that is what was printed ("no word defines the answer") is not changed by one. The clue's own words
+    say nothing of it: 'Mixed tail of 18 down', "This hall has upset fragments in it"."""
+    if clue.strip():
+        why = why.replace(clue.strip(), " ")
+    return bool(FAULT.search(_QUOTED.sub(" ", why)))
+
+
+def asks_for_page(item):
+    """Whether `item`, an entry or a clue printed on one, is withheld for its text or until its page is read."""
+    import puzzle_io
+    held = item.get(puzzle_io.WITHHELD)
+    return bool(held) and (not isinstance(held, dict) or held.get(puzzle_io.RECHECK) == puzzle_io.RECHECK_SCAN or blames_text(
+        str(held.get("why") or ""), (item.get("clue") or {}).get("text") or ""))
+
+
 _SPELT_OPEN = re.compile(r"\(\s*(?:two|three|four|five|six|seven|eight)\b", re.I)
 
 

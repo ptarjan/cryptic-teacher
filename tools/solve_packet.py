@@ -80,10 +80,9 @@ def damaged(puzzle):
     import annotate_check
     import clue_cutoff
     from puzzle_io import WITHHELD
-    from withheld_scan_list import asks_for_page
     if not annotate_check.scan_at_home(puzzle):
         return {}
-    held = {entry_id(e): e[WITHHELD] for e in puzzle["entries"] if asks_for_page(e)}
+    held = {entry_id(e): e[WITHHELD] for e in puzzle["entries"] if clue_cutoff.asks_for_page(e)}
     return {**{eid: str(note.get("why") if isinstance(note, dict) else note) for eid, note in held.items()},
             **clue_cutoff.suspects(puzzle)}
 

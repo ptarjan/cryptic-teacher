@@ -412,7 +412,7 @@ worker_annotate() {   # id log sidfile task [note] [fill]
   # runs never use. --allowedTools, not --tools, decides what a run may call.
   # A new conversation starts from the hints an earlier one was paid for.
   local m
-  [ "${sess[0]}" != --session-id ] || for m in $bag; do
+  [ "${sess[0]:-}" != --session-id ] || for m in $bag; do
     [ -e "${CT_MAIN_CHECKOUT:-.}/.failed_fills/$m.reuse" ] && python3 tools/kept_fill.py hints "$m" "tools/_ann_$m.json" || continue
     prompt+=$'\n\n'"An earlier run already wrote hints for $m, and they are at tools/_ann_$m.json (this overrides any instruction that the file does not exist yet). Do not write them again: Read it, run python3 tools/annotate_check.py $m, and mend only what it refuses and the clues it says are missing."
   done
