@@ -60,7 +60,12 @@ pinned to within PROBE_EVERY; that recovery starts a new window.
 It stops, and wakes the room (tools/wake.sh), at a captcha, a PDF too small
 or naming another document, the portal not opening a session, Gale still
 refusing after every probe, or MAX_ERRORS errors in a row (each retried
-after a backoff). A document answering HTTP 5xx MAX_ERRORS times in a row is
+after a backoff). When every error in that row is a failure to connect (no
+answer at all: a timeout, a refused, reset or closed connection, no DNS;
+unreachable), the network or the site is down for now: it waits
+OFFLINE_WAITS, longer each time, logging each wait and trying again in a
+fresh session, and stops and wakes the room only once that has gone on for
+about two hours. A document answering HTTP 5xx MAX_ERRORS times in a row is
 skipped (BROKEN), provisionally: if the next document does the same before any
 download succeeds, Gale is failing broadly, so the skip is undone and it is
 treated as Gale's limit (recorded, probed every PROBE_EVERY). Resumable: a row whose document is in the Times folder,
@@ -76,6 +81,7 @@ import collections
 import concurrent.futures
 import contextlib
 import datetime
+import errno
 import http.client
 import json
 import os
@@ -84,6 +90,8 @@ import random
 import re
 import shlex
 import signal
+import socket
+import ssl
 import subprocess
 import sys
 import tempfile
@@ -126,13 +134,21 @@ CAP_SHARE, CAP_FLOOR = 0.9, 50
 #: PROBE_MAX (a day), then it stops.
 PROBE_EVERY, PROBE_MAX = 1800.0, 48
 #: Errors in a row (network, 5xx, a write to the Mac) before it stops;
-#: each one waits BACKOFF * its number first.
+#: each one waits BACKOFF * its number first. When all of them are failures
+#: to connect it goes on to OFFLINE_WAITS instead.
 MAX_ERRORS = 3
 #: Seconds to wait after each successive lookup answered HTTP 5xx (a Gale
 #: outage, not a fault of ours: 5, 10, 20, 40, 45 min, two hours in all)
 #: before the run stops and alerts; a lookup that answers resets the count.
 OUTAGE_WAITS = (300, 600, 1200, 2400, 2700)
 BACKOFF = 60.0
+#: Seconds to wait after each further failure to connect once MAX_ERRORS came in a row and none of them was answered
+#: (10, 20, 40, 45 min; two hours in all with the backoffs and the tries) before the run stops and alerts. On
+#: 2026-12-28 an outage of a few minutes had ended the run.
+OFFLINE_WAITS = (600, 1200, 2400, 2700)
+#: curl's codes for a request that got no answer: no DNS (5, 6), no connection (7), a timeout (28), a TLS connect that
+#: failed (35), an empty reply (52), a connection lost while sending or receiving (55, 56).
+CURL_OFFLINE = frozenset({5, 6, 7, 28, 35, 52, 55, 56})
 #: With no row left to fetch: wait this long for a sync to move the list,
 #: at most IDLE_MAX times in a row, then end.
 IDLE, IDLE_MAX = 180.0, 20
@@ -449,6 +465,23 @@ def pdf_of(fetch, url, day, doc, text_of=None):
 def outage_of(ex):
     """Whether lookup error `ex` is Gale answering HTTP 5xx: an outage to wait out."""
     return isinstance(ex, urllib.error.HTTPError) and 500 <= ex.code < 600
+
+
+def unreachable(ex):
+    """Whether error `ex` is a failure to connect, curl_cffi's or urllib's: no answer from the archive, not a refusal,
+    an HTTP error, a certificate it would not trust or a fault of this machine's disk."""
+    if isinstance(ex, urllib.error.HTTPError):
+        return False
+    code = getattr(ex, "code", None)
+    if isinstance(code, int):  # curl_cffi's; its response has status 0 when none came
+        status = getattr(getattr(ex, "response", None), "status_code", None) or 0
+        return code in CURL_OFFLINE and status < 400
+    if isinstance(ex, urllib.error.URLError):
+        ex = ex.reason
+    if isinstance(ex, ssl.SSLCertVerificationError):
+        return False
+    return isinstance(ex, (TimeoutError, ConnectionError, socket.gaierror, ssl.SSLError)) or (
+        isinstance(ex, OSError) and ex.errno in (errno.ENETDOWN, errno.ENETUNREACH, errno.EHOSTDOWN, errno.EHOSTUNREACH))
 
 
 def fetched_dir(prod, kind=None, day=None):
@@ -1354,6 +1387,7 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
     keep = keep or gale_docs.keep
     got_of = got_of or have_docs
     n, errors, idle, outages = 0, 0, 0, 0
+    offline = None  # when the errors in a row began, while each is a failure to connect
     store_errors = 0  # pages in a row that could not be kept
     same = None  # (doc) while every error in the streak is a 5xx on that one document
     pending = None  # the doc skipped as broken, until a later download succeeds
@@ -1528,16 +1562,42 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
         if errors or not hands:
             settle(jobs[-1])
 
+    def count_error(ex, what):
+        """Count archive error `ex` in the row of them, and whether none of that row was answered (offline)."""
+        nonlocal errors, offline
+        began = offline if errors else pacer.clock()
+        offline = began if unreachable(ex) else None
+        errors += 1
+        log(f"{what}{type(ex).__name__}: {ex} (error {errors}/{MAX_ERRORS})")
+
+    def wait_error(ex, of=""):
+        """Wait before the row that got `ex` is tried again: a backoff, then OFFLINE_WAITS while nothing answers.
+        Raises Stop when the errors in a row are too many."""
+        nonlocal gale
+        if errors < MAX_ERRORS:
+            pacer.sleep(BACKOFF * errors)
+            return
+        last = f"the last {of}{type(ex).__name__}: {ex}"
+        if offline is None:
+            raise Stop(f"{MAX_ERRORS} errors in a row, {last}")
+        down, turn = (pacer.clock() - offline) / 60, errors - MAX_ERRORS
+        if turn >= len(OFFLINE_WAITS):
+            raise Stop(f"no connection to the archive for {down:.0f} min, {errors} errors in a row, {last}")
+        log(f"no connection to the archive for {down:.0f} min; waiting {OFFLINE_WAITS[turn] / 60:.0f} min, then trying"
+            f" again in a fresh session (long wait {turn + 1}/{len(OFFLINE_WAITS)})")
+        fresh_session()
+        gale = None
+        pacer.sleep(OFFLINE_WAITS[turn])
+
     def failed(ex, row, url, day, doc):
         """The archive did not give `doc`: counted, waited out or taken for its limit, and the row tried again (None);
         or its PDF, when a probe of the limit got it."""
         nonlocal errors, same, pending
         settle_kept()  # they came before this error: the streak starts after them
-        errors += 1
+        count_error(ex, f"{day} {doc}: ")
         status = getattr(ex, "code", None)
         five = isinstance(status, int) and 500 <= status < 600
         same = doc if five and same in (None, doc) else False
-        log(f"{day} {doc}: {type(ex).__name__}: {ex} (error {errors}/{MAX_ERRORS})")
         again.append(row)
         if errors >= MAX_ERRORS and same == doc and pending and not control_comes():
             # A second document in a row with nothing between: Gale is failing
@@ -1564,10 +1624,8 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
             log(f"{day} {doc}: HTTP {status} {errors} times in a row; parked, asked again later ({broken})")
             errors, same = 0, None
             return None
-        if errors >= MAX_ERRORS:
-            raise Stop(f"{MAX_ERRORS} errors in a row, the last {type(ex).__name__}: {ex}")
         fresh_session()
-        pacer.sleep(BACKOFF * errors)
+        wait_error(ex)
         return None  # the row is still wanted
 
     def fetch_rows():
@@ -1636,13 +1694,10 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
                             gale = None
                             pacer.sleep(OUTAGE_WAITS[outages - 1])
                             break
-                        errors += 1
+                        count_error(ex, f"{day}: lookup ")
                         same = False
-                        log(f"{day}: lookup {type(ex).__name__}: {ex} (error {errors}/{MAX_ERRORS})")
-                        if errors >= MAX_ERRORS:
-                            raise Stop(f"{MAX_ERRORS} errors in a row, the last a lookup's {type(ex).__name__}: {ex}")
                         gale = None
-                        pacer.sleep(BACKOFF * errors)
+                        wait_error(ex, "a lookup's ")
                         break
                     outages = 0
                     if lookups_only:

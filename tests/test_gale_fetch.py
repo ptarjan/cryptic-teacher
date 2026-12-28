@@ -4,7 +4,7 @@
 # record each refusal (login page, HTML, non-PDF) and how long until a
 # download works again, learn its cap from them, stop at a captcha or short
 # PDF, after every probe fails, and after MAX_ERRORS errors in a row (but
-# ride out one), skip documents already got, and give up after IDLE_MAX
+# ride out one, and an outage of the network shorter than two hours), skip documents already got, and give up after IDLE_MAX
 # waits? Does it plan the Listener after the Times and before the other
 # papers, and fetch a Listener report from its own issue?
 #
@@ -23,7 +23,7 @@ tmp = tempfile.mkdtemp()
 atexit.register(shutil.rmtree, tmp, True)
 sys.argv[1:] = [tmp]
 
-import bisect, datetime, json, random, sys, urllib.error, urllib.parse
+import bisect, datetime, errno, http.client, json, random, socket, ssl, sys, types, urllib.error, urllib.parse
 from pathlib import Path
 import gale_fetch as gf
 
@@ -213,12 +213,117 @@ except gf.Stop as e:
     assert f"{gf.MAX_ERRORS} errors in a row" in str(e), e
 assert len(starts) == 1 + gf.MAX_ERRORS and len(stored) == 1, (starts, stored)
 
-# 3b. One document that always 500s is skipped (and recorded, so never offered
-#     again); the next is fetched. 500s on different documents still stop.
+# 3a. Errors in a row that are all failures to connect are an outage: after MAX_ERRORS it waits OFFLINE_WAITS, in a
+#     fresh session, and stops only when they are used up, some two hours on. One answered error among them, and it
+#     stops as in 3. A lookup's failures count and wait the same. A reload ends a long wait.
 def five(url):
     return urllib.error.HTTPError(url, 500, "boom", None, None)
 
 
+class Curl(OSError):  # as curl_cffi's: an OSError with curl's code, and a response whose status is 0 when none came
+    def __init__(self, code, status=0):
+        super().__init__(f"Failed to perform, curl: ({code})")
+        self.code, self.response = code, types.SimpleNamespace(status_code=status)
+
+
+for ex in (Curl(6), Curl(7), Curl(28), Curl(35), Curl(56), TimeoutError("timed out"), ConnectionRefusedError(),
+           http.client.RemoteDisconnected("closed"), urllib.error.URLError(ConnectionResetError()),
+           urllib.error.URLError(socket.gaierror(-3, "no DNS")), urllib.error.URLError(ssl.SSLEOFError()),
+           urllib.error.URLError(OSError(errno.ENETUNREACH, "unreachable"))):
+    assert gf.unreachable(ex), repr(ex)
+for ex in (Curl(60), Curl(28, 503), Curl(18, 200), five("u"), urllib.error.HTTPError("u", 404, "x", None, None),
+           urllib.error.URLError("unknown url type"), urllib.error.URLError(ssl.SSLCertVerificationError()),
+           http.client.IncompleteRead(b""), OSError(errno.ENOSPC, "disk full"), FileNotFoundError(), ValueError("no")):
+    assert not gf.unreachable(ex), repr(ex)
+
+SHORT = [gf.BACKOFF * i for i in range(1, gf.MAX_ERRORS)]
+
+
+def waits(clock):
+    return [s for s in clock.slept if s in (*SHORT, *gf.OFFLINE_WAITS)]
+
+
+def by_lookup(kw, answer):
+    """Rows whose documents are looked up first; `answer(i)`: the i-th lookup's error, or None when it is answered."""
+    asked = []
+
+    def look(prod, day):
+        asked.append(kw["pacer"].clock())
+        ex = answer(len(asked) - 1)
+        if ex:
+            raise ex
+        return dict(next(e for d, e in rows(3) if d == day))
+
+    kw.update(plan_of=lambda g: [("TTDA", d, None) for d, e in rows(3) if e["doc"] not in g], lookup_of=look)
+    return asked
+
+
+# The outage of 2026-12-28, then two more failures: it recovers. After it the next error is a first one again.
+cut = [Curl(28), Curl(35), Curl(35), Curl(7), Curl(6)]
+for looked in (False, True):
+    said = []
+    if looked:
+        clock, starts, stored, kw = harness(n_rows=3)
+        by_lookup(kw, lambda i: cut[i] if i < len(cut) else None)
+    else:
+        clock, starts, stored, kw = harness(bodies=lambda i: cut[i - 1] if 1 <= i <= len(cut) else PDF)
+    n, _ = gf.run(limit=3, **{**kw, "log": said.append})
+    assert n == 3 and len(stored) == 3, (looked, n, stored)
+    assert waits(clock) == [*SHORT, *gf.OFFLINE_WAITS[:3]], (looked, clock.slept)
+    assert sum("long wait" in line for line in said) == 3, said
+    assert not told, told
+clock, starts, stored, kw = harness(bodies=lambda i: Curl(35) if i < 4 or i == 5 else PDF)
+gf.run(limit=2, **kw)
+assert waits(clock) == [*SHORT, *gf.OFFLINE_WAITS[:2], SHORT[0]], clock.slept
+
+# An outage that does not end: every wait is used, then Stop (main wakes the room on it), about two hours on.
+for looked in (False, True):
+    clock, starts, stored, kw = harness(n_rows=3, bodies=lambda i: Curl(28))
+    if looked:
+        starts = by_lookup(kw, lambda i: Curl(28))
+    try:
+        gf.run(limit=2, **kw)
+        raise AssertionError("ran on through an outage past OFFLINE_WAITS")
+    except gf.Stop as e:
+        assert "no connection to the archive" in str(e) and ("lookup" in str(e)) == looked, e
+    assert waits(clock) == [*SHORT, *gf.OFFLINE_WAITS] and len(starts) == gf.MAX_ERRORS + len(gf.OFFLINE_WAITS), clock.slept
+    assert 1.75 * 3600 <= starts[-1] - starts[0] <= 2.25 * 3600, starts
+    assert min(b - a for a, b in zip(starts, starts[1:])) >= gf.BACKOFF, starts
+
+# An HTTP error among them, whichever place it has: the stop after MAX_ERRORS, with no long wait.
+for place in range(gf.MAX_ERRORS):
+    for looked in (False, True):
+        mixed = [Curl(28)] * gf.MAX_ERRORS
+        mixed[place] = urllib.error.HTTPError("u", 404, "HTTP 404", None, None)
+        clock, starts, stored, kw = harness(n_rows=3, bodies=lambda i: mixed[i])
+        if looked:
+            starts = by_lookup(kw, lambda i: mixed[i])
+        try:
+            gf.run(limit=2, **kw)
+            raise AssertionError("ran on past errors that were not all failures to connect")
+        except gf.Stop as e:
+            assert f"{gf.MAX_ERRORS} errors in a row" in str(e), e
+        assert waits(clock) == SHORT and len(starts) == gf.MAX_ERRORS, (place, looked, clock.slept)
+
+# A reload asked during a long wait is raised out of it (main's nap), and nothing more is asked of the archive.
+clock, starts, stored, kw = harness(bodies=lambda i: Curl(7))
+
+
+def nap(s, clock=clock):
+    if s in gf.OFFLINE_WAITS:
+        raise gf.Reload("reload asked")
+    clock.sleep(s)
+
+
+kw["pacer"].sleep = nap
+try:
+    gf.run(limit=2, **kw)
+    raise AssertionError("a reload did not end the long wait")
+except gf.Reload:
+    assert len(starts) == gf.MAX_ERRORS, starts
+
+# 3b. One document that always 500s is skipped (and recorded, so never offered
+#     again); the next is fetched. 500s on different documents still stop.
 bad = rows(3)[1][1]["doc"]
 clock, starts, stored, kw = harness(n_rows=3)
 inner = kw["fetch"]
