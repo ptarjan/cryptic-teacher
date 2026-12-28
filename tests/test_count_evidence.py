@@ -15,4 +15,14 @@ assert ce.better_grid(WRONG, [("1-across", ["9"])]) == ({"1-across": ["9"]}, Non
 # one reading whose count fills the light, or a recorded misprint, is no disagreement
 assert ce.better_grid(RIGHT, [("1-across", ["1"]), ("1-across", ["5"])]) == ({}, None)
 assert ce.better_grid(RIGHT, [("1-across", ["6"])], recorded=lambda lid, c: (lid, c) == ("1-across", "6")) == ({}, None)
+
+
+def clue(n, count, see=None):
+    return {"tokens": [[n]], "enums": [count], "see": see}
+
+
+# numbered: the lists as read and the mended ones are two groups, of any size, an empty one too
+three = [((k,), {"across": [clue(1, "5")], "down": [clue(2, "4", see=1)]}) for k in "abc"]
+for groups in ((three, []), (three[:2], three[2:]), (three[:1], three[1:])):
+    assert ce.numbered(groups) == ([("1-across", ["5"])] * 3, {1: {"2-down"}})
 print("ok")

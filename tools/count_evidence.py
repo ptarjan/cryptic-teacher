@@ -8,6 +8,7 @@ grid on which every printed count and number fits (the clue list's rebuilt grid,
 half-turn partner flipped). With none, or several, the grid read stands. A count is set aside only where a recorded
 misprint covers it (source_rows.PRINTED_COUNT_WRONG).
 """
+import itertools
 import re
 
 import reconstruct_grid as rg
@@ -22,11 +23,11 @@ def lengths_of(grid):
     return {f"{n}-{way}": len(cells) for (n, way), cells in rg.light_cells(grid).items()}
 
 
-def numbered(lists):
-    """(readings, tails) of the clue lists `lists` [(reading, parsed)]: (light, [counts]) for each clue numbered for
-    one light, and {head number: the lights whose clue only points at it}."""
+def numbered(groups):
+    """(readings, tails) of the clue lists in `groups`, each a list of (reading, parsed), as loose_lists gives them:
+    (light, [counts]) for each clue numbered for one light, and {head number: the lights whose clue only points at it}."""
     readings, tails = [], {}
-    for _, parsed in lists:
+    for _, parsed in itertools.chain.from_iterable(groups):
         for way in ("across", "down"):
             for clue in parsed[way]:
                 for n in clue["tokens"][0]:
