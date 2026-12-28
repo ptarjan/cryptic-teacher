@@ -43,7 +43,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -273,15 +274,31 @@
    },
    "length": 7,
    "clue": {
-    "text": "Lightning strike!",
+    "text": "Clothing strike!",
     "enumeration": "7"
    },
    "solution": "CLOBBER",
-   "annotationWithheld": {
-    "why": "Held as 'Lightning strike!': 'strike' defines CLOBBER but 'Lightning' does not. The print was probably 'Clothing strike!', more letters than an OCR repair may change, and no page image can be read.",
-    "clue": "Lightning strike!",
-    "answer": "CLOBBER",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clothing",
+      "at": 0,
+      "meaning": "an informal British word for clothes, or for belongings in general"
+     },
+     {
+      "text": "strike",
+      "at": 9,
+      "meaning": "an informal word meaning to hit someone hard"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two words look like a walk-out by garment workers; each half is a separate informal sense.",
+     "definitionFit": "Both are slang uses: your gear or garments, and to hit somebody hard."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "strike"
+    }
    }
   },
   {

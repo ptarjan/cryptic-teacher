@@ -50,7 +50,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -220,15 +221,31 @@
    },
    "length": 6,
    "clue": {
-    "text": "Perpetrate and learn if it's put To 111017101 memory",
+    "text": "Perpetrate and learn if it's put to memory",
     "enumeration": "6"
    },
    "solution": "COMMIT",
-   "annotationWithheld": {
-    "why": "Held as 'Perpetrate and learn if it's put To 111017101 memory': the stray figures '111017101' stand in the clue, and no page image can be read.",
-    "clue": "Perpetrate and learn if it's put To 111017101 memory",
-    "answer": "COMMIT",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Perpetrate",
+      "at": 0,
+      "meaning": "to carry out something bad, such as a crime"
+     },
+     {
+      "text": "learn if it's put to memory",
+      "at": 15,
+      "meaning": "with the words 'to memory' added, the verb means to learn by heart"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second half gives a phrase to complete: add 'to memory' to the answer and you have a way of saying learn by heart.",
+     "definitionFit": "You can do this to a crime, by carrying it out, or to a poem, by learning it by heart."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Perpetrate"
+    }
    }
   },
   {
@@ -299,15 +316,46 @@
    },
    "length": 6,
    "clue": {
-    "text": "Gin smooth and drink with chatterbox",
+    "text": "Go south and drink with chatterbox",
     "enumeration": "6"
    },
    "solution": "GOSSIP",
-   "annotationWithheld": {
-    "why": "Held as 'Gin smooth and drink with chatterbox': the opening is misread. The answer needs GO + S before SIP (perhaps 'Go south'), too many letters off to repair, and no page image can be read.",
-    "clue": "Gin smooth and drink with chatterbox",
-    "answer": "GOSSIP",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "chatterbox",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Go",
+       "at": 0,
+       "gives": "GO"
+      },
+      {
+       "words": "south",
+       "at": 3,
+       "gives": "S"
+      },
+      {
+       "words": "drink",
+       "at": 13,
+       "gives": "SIP",
+       "note": "to sip is to drink in small mouthfuls"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to head for warmer parts and have a glass with a talkative friend.",
+     "definitionFit": "The word can name a person who loves to talk, especially about other people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "south"
+    }
    }
   },
   {
@@ -839,7 +887,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Stop it going round the north-east, it could be the quarry Radio 2",
+    "text": "Stop it going round the north-east, it could be the quarry",
     "enumeration": "5-3",
     "separators": [
      {
@@ -849,11 +897,44 @@
     ]
    },
    "solution": "STONEPIT",
-   "annotationWithheld": {
-    "why": "Held as 'Stop it going round the north-east, it could be the quarry Radio 2': the words 'Radio 2' ran in from the next column, and no page image can be read.",
-    "clue": "Stop it going round the north-east, it could be the quarry Radio 2",
-    "answer": "STONEPIT",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it could be the quarry",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "going round",
+       "at": 8,
+       "note": "to go round something is to surround it, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Stop it",
+       "at": 0
+      },
+      {
+       "words": "the north-east",
+       "at": 20,
+       "gives": "NE",
+       "note": "NE is the abbreviation for north-east"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wants to halt a thing travelling about Tyneside that may be the prey.",
+     "walkthrough": "'Quarry' looks like something hunted; it is the hole in the ground.",
+     "definitionFit": "It is a hole in the ground from which building material is dug."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quarry"
+    }
    }
   },
   {
@@ -865,15 +946,35 @@
    },
    "length": 8,
    "clue": {
-    "text": "Hills needing hundreds for Ing. 10. former politicians",
+    "text": "Hills needing hundreds for former politicians",
     "enumeration": "8"
    },
    "solution": "CHILTERN",
-   "annotationWithheld": {
-    "why": "Held as 'Hills needing hundreds for Ing. 10. former politicians': the stray 'Ing. 10.' ran in from the next column, and no page image can be read.",
-    "clue": "Hills needing hundreds for Ing. 10. former politicians",
-    "answer": "CHILTERN",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hills needing hundreds for former politicians",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hills needing hundreds for former politicians",
+       "at": 0,
+       "note": "a hundred is an old division of an English county; British MPs may not simply resign, so they ask for a nominal Crown post named after three such districts"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "An MP who wants to leave the House of Commons applies to be Steward of a set of 'Hundreds' named after these hills north-west of London, which disqualifies them from sitting.",
+     "definitionFit": "The range runs north-west of London, and its three 'Hundreds' give their name to the post MPs take in order to resign."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hundreds"
+    }
    }
   },
   {
@@ -1243,15 +1344,49 @@
    },
    "length": 8,
    "clue": {
-    "text": "Virtuous person takes examination nation in a fog",
+    "text": "Virtuous person takes examination in a fog",
     "enumeration": "8"
    },
    "solution": "MORALIST",
-   "annotationWithheld": {
-    "why": "Held as 'Virtuous person takes examination nation in a fog': a stray 'nation' from the line break stands in the clue, and no page image can be read.",
-    "clue": "Virtuous person takes examination nation in a fog",
-    "answer": "MORALIST",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Virtuous person",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 34,
+       "note": "in means inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a fog",
+       "at": 37,
+       "gives": "MIST",
+       "note": "a mist is a thin fog"
+      },
+      {
+       "words": "examination",
+       "at": 22,
+       "gives": "ORAL",
+       "note": "an oral is a spoken examination"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An upright candidate sits a test in a state of confusion.",
+     "definitionFit": "It names someone who lives by, or preaches, strict principles of right and wrong."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fog"
+    }
    }
   },
   {

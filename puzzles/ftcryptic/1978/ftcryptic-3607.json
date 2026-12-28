@@ -54,7 +54,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -910,15 +911,49 @@
    },
    "length": 8,
    "clue": {
-    "text": "Vehicles which cause disturb after tea",
+    "text": "Vehicles which cause disturbances after tea",
     "enumeration": "8"
    },
    "solution": "CHARIOTS",
-   "annotationWithheld": {
-    "why": "Held as 'Vehicles which cause disturb after tea': CHA + RIOTS, but the clue is cut short at 'disturb' (disturbance or disturbances?) and no page image can be read.",
-    "clue": "Vehicles which cause disturb after tea",
-    "answer": "CHARIOTS",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vehicles",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 34,
+       "note": "after means following, so one piece comes later than another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tea",
+       "at": 40,
+       "gives": "CHA",
+       "note": "cha is an informal British word for tea"
+      },
+      {
+       "words": "disturbances",
+       "at": 21,
+       "gives": "RIOTS",
+       "note": "riots are violent public disturbances"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cars or carts make a commotion once the afternoon meal is over.",
+     "definitionFit": "They are the two-wheeled horse-drawn carts used for racing and war in ancient times."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tea"
+    }
    }
   },
   {
@@ -1480,15 +1515,42 @@
    },
    "length": 8,
    "clue": {
-    "text": "Rare rest maybe for a policeman-mud perhaps",
+    "text": "Rare rest maybe for a policeman perhaps",
     "enumeration": "8"
    },
    "solution": "ARRESTER",
-   "annotationWithheld": {
-    "why": "Held as 'Rare rest maybe for a policeman-mud perhaps': an anagram of RARE REST, but 'mud' has no job, looks like a stray word, and no page image can be read.",
-    "clue": "Rare rest maybe for a policeman-mud perhaps",
-    "answer": "ARRESTER",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a policeman perhaps",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "maybe",
+       "at": 10,
+       "note": "maybe suggests the letters could be arranged another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rare rest",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An officer on the beat seldom gets a chance to put their feet up.",
+     "walkthrough": "'Perhaps' marks an example: a police officer is one sort of person who does this.",
+     "definitionFit": "A police officer is one example of someone who takes suspects into custody."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rest"
+    }
    }
   }
  ]

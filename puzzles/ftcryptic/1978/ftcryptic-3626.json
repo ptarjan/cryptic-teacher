@@ -73,7 +73,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -725,15 +726,31 @@
    },
    "length": 9,
    "clue": {
-    "text": "Assert what is said of subject colt to",
+    "text": "Assert what is said of subject",
     "enumeration": "9"
    },
    "solution": "PREDICATE",
-   "annotationWithheld": {
-    "why": "Held as 'Assert what is said of subject colt to': the stray words 'colt to' are run in from a neighbouring column, and no page image can be read.",
-    "clue": "Assert what is said of subject colt to",
-    "answer": "PREDICATE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Assert",
+      "at": 0,
+      "meaning": "a verb: to state that something is true"
+     },
+     {
+      "text": "what is said of subject",
+      "at": 7,
+      "meaning": "a noun from grammar: the part of a sentence that tells you about its subject"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as one instruction, to repeat what people say on a topic; 'subject' is really the grammatical one.",
+     "definitionFit": "As a verb it means to declare; as a noun it is the part of a sentence other than the subject."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "subject"
+    }
    }
   },
   {
@@ -794,7 +811,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Fruit producer with many a few branches",
+    "text": "Fruit producer with many branches",
     "enumeration": "5,4",
     "separators": [
      {
@@ -804,11 +821,32 @@
     ]
    },
    "solution": "PEACHTREE",
-   "annotationWithheld": {
-    "why": "Held as 'Fruit producer with many a few branches': 'many a few' looks run in from a neighbouring column, and no page image can be read.",
-    "clue": "Fruit producer with many a few branches",
-    "answer": "PEACHTREE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fruit producer with many branches",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fruit producer with many branches",
+       "at": 0,
+       "note": "it sounds like a food company with offices all over the country, but the producer grows and its branches are real boughs"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Nothing in the clue says which fruit; the crossing letters decide that.",
+     "definitionFit": "It bears soft, stony, downy-skinned fruit on its boughs."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "branches"
+    }
    }
   },
   {
@@ -820,7 +858,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Assembled when dressed can chance",
+    "text": "Assembled when dressed",
     "enumeration": "6,3",
     "separators": [
      {
@@ -830,11 +868,27 @@
     ]
    },
    "solution": "TURNEDOUT",
-   "annotationWithheld": {
-    "why": "Held as 'Assembled when dressed can chance': the stray words 'can chance' are run in from a neighbouring column, and no page image can be read.",
-    "clue": "Assembled when dressed can chance",
-    "answer": "TURNEDOUT",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Assembled",
+      "at": 0,
+      "meaning": "came out and gathered, as a crowd does for an event"
+     },
+     {
+      "text": "dressed",
+      "at": 15,
+      "meaning": "clothed or presented, usually with a word such as 'well' or 'smartly'"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The picture is of people gathering once they have their clothes on; 'when' only joins the two meanings.",
+     "definitionFit": "A crowd that came out has gathered, and a smartly clothed person is well presented: the same phrase covers both."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dressed"
+    }
    }
   },
   {
@@ -987,15 +1041,58 @@
    },
    "length": 6,
    "clue": {
-    "text": "Speed up hothead with a gun beating",
+    "text": "Speed up hothead with a gun",
     "enumeration": "6"
    },
    "solution": "HASTEN",
-   "annotationWithheld": {
-    "why": "Held as 'Speed up hothead with a gun beating': H + A + STEN leaves 'beating' with no job, apparently a stray word from a neighbouring column, and no page image can be read.",
-    "clue": "Speed up hothead with a gun beating",
-    "answer": "HASTEN",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Speed up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 12,
+         "note": "split it into 'hot head': the head of the word 'hot' is its first letter, H"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hot",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 22,
+       "gives": "A"
+      },
+      {
+       "words": "gun",
+       "at": 24,
+       "gives": "STEN",
+       "note": "a Sten is a British submachine gun of the Second World War"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tells an armed and angry person to go faster.",
+     "walkthrough": "'Hothead' is one word in print, but it works as two.",
+     "definitionFit": "Both verbs mean to go, or make something go, more quickly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hothead"
+    }
    }
   },
   {

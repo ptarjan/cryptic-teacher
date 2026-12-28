@@ -43,7 +43,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1309,15 +1310,61 @@
    },
    "length": 4,
    "clue": {
-    "text": "Smile when old airline went report: over Minehead",
+    "text": "Smile when old airline went over Minehead",
     "enumeration": "4"
    },
    "solution": "BEAM",
-   "annotationWithheld": {
-    "why": "Held as 'Smile when old airline went report: over Minehead': the stray word 'report:' ran in from a neighbouring column, and no page image can be read.",
-    "clue": "Smile when old airline went report: over Minehead",
-    "answer": "BEAM",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Smile",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "went over",
+       "at": 23,
+       "note": "in a down answer, going over something means being written above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "old airline",
+       "at": 11,
+       "gives": "BEA",
+       "note": "BEA was British European Airways, which merged into British Airways in 1974"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 37,
+         "note": "split it into 'mine head': the head of the word 'mine' is its first letter, M"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Mine",
+         "at": 33
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People on the ground grin as a vintage passenger plane passes above a seaside town.",
+     "walkthrough": "Minehead is a real seaside town in Somerset, in the west of England, so it looks like a place being flown over.",
+     "definitionFit": "Both words mean to look radiantly happy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Minehead"
+    }
    }
   },
   {

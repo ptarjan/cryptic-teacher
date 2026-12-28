@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1460,15 +1461,53 @@
    },
    "length": 7,
    "clue": {
-    "text": "The opening price for a intel 3",
+    "text": "The opening price for a lintel",
     "enumeration": "7"
    },
    "solution": "TRANSOM",
-   "annotationWithheld": {
-    "why": "Held as 'The opening price for a intel 3': T + RANSOM is plain, but the end of the clue, with the definition, is garbled and no page image can be read.",
-    "clue": "The opening price for a intel 3",
-    "answer": "TRANSOM",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a lintel",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "opening",
+         "at": 4,
+         "note": "the opening of a word is where it starts, so take the first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "price",
+       "at": 12,
+       "gives": "RANSOM",
+       "note": "a ransom is the price demanded for freeing a captive"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A builder's merchant quotes a starting figure for a door beam.",
+     "walkthrough": "'The opening price' reads as one phrase; the opening belongs to 'The', and the price is one paid to kidnappers.",
+     "definitionFit": "Both are horizontal beams across the top of a door or window."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "opening"
+    }
    }
   },
   {
