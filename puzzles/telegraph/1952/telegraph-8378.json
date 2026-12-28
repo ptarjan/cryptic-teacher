@@ -15,8 +15,65 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-28",
+  "check": "40 entries, 76 crossings, 0 conflicts, agrees with the 37 answers the paper printed",
+  "printed": {
+   "1-across": "DISCUSS",
+   "1-down": "DIVORCE",
+   "2-down": "CAME",
+   "3-down": "SCRIPT",
+   "4-across": "OFFENCE",
+   "5-down": "FINITE",
+   "6-down": "EAST",
+   "8-down": "SCARCE",
+   "9-down": "ARCHTRAITOR",
+   "10-down": "MAUNDYMONEY",
+   "11-across": "OGRE",
+   "12-across": "TABU",
+   "13-across": "OPERATE",
+   "13-down": "ORATION",
+   "14-down": "EVANGEL",
+   "15-across": "COHORT",
+   "16-across": "EVINCE",
+   "17-across": "TEN",
+   "17-down": "THE",
+   "18-down": "NCO",
+   "19-across": "CRUTCH",
+   "20-across": "CONEYS",
+   "21-down": "SPRINGY",
+   "22-across": "EGO",
+   "23-down": "GRUBBY",
+   "25-across": "POISON",
+   "26-down": "NATION",
+   "27-across": "MELODY",
+   "27-down": "MALLET",
+   "28-across": "NATURAL",
+   "29-across": "IRON",
+   "30-down": "NEON",
+   "31-across": "SETH",
+   "31-down": "STYE",
+   "32-across": "RELIABILITY",
+   "33-across": "YAWNING",
+   "34-across": "STREAKY"
+  },
+  "looked": {
+   "7-down": {
+    "answer": "EXHUMED",
+    "sure": 98,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "BYTHEBY",
+    "sure": 88,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +87,12 @@
     "text": "Debate what is mainly athletic equipment",
     "enumeration": "7"
    },
-   "solution": "DISCUSS"
+   "solution": "DISCUSS",
+   "annotationWithheld": {
+    "why": "'Debate what is mainly athletic equipment': 'athletic equipment' gives DISCUS, which is most of the answer, but no clue word supplies the final S",
+    "clue": "Debate what is mainly athletic equipment",
+    "answer": "DISCUSS"
+   }
   },
   {
    "number": 1,
@@ -44,7 +106,33 @@
     "text": "This is always preceded by marriage",
     "enumeration": "7"
    },
-   "solution": "DIVORCE"
+   "solution": "DIVORCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This is always preceded by marriage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This is always preceded by marriage",
+       "at": 0,
+       "note": "think of something in law that cannot happen to a couple unless they have had a wedding first"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like something marriage leads to happily, such as a honeymoon; 'always' rules that out, and it is the legal end of the match.",
+     "definitionFit": "Only a wedded couple can be legally parted, so a wedding must come first."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "preceded"
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +146,47 @@
     "text": "Arrived at morning time in the church",
     "enumeration": "4"
    },
-   "solution": "CANE"
+   "solution": "CAME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arrived",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 24,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the church",
+       "at": 27,
+       "gives": "CE",
+       "note": "CE stands for the Church of England"
+      },
+      {
+       "words": "at morning time",
+       "at": 8,
+       "gives": "AM",
+       "note": "am, for ante meridiem, marks a time in the morning"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody turned up for an early service.",
+     "walkthrough": "The answer first published had a wrong third letter; the wordplay and the crossing entry both settle it.",
+     "definitionFit": "Someone who has arrived has reached the place, the past tense in both cases."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 3,
@@ -72,7 +200,29 @@
     "text": "Handwriting a broadcaster must keep close to",
     "enumeration": "6"
    },
-   "solution": "SCRIPT"
+   "solution": "SCRIPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Handwriting",
+      "at": 0,
+      "meaning": "the style of letters a person forms with a pen"
+     },
+     {
+      "text": "a broadcaster must keep close to",
+      "at": 12,
+      "meaning": "the written text that a radio speaker reads from and should not stray from"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Keeping 'close to' it suggests standing near a microphone, but it means not departing from the words on the page.",
+     "definitionFit": "It is both a style of penmanship and the prepared text a radio speaker reads out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "close"
+    }
+   }
   },
   {
    "number": 4,
@@ -86,7 +236,41 @@
     "text": "This crime has to do with a railing",
     "enumeration": "7"
    },
-   "solution": "OFFENCE"
+   "solution": "OFFENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This crime",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "has to do with",
+       "at": 11,
+       "gives": "OF",
+       "note": "to be of something is to concern it or relate to it"
+      },
+      {
+       "words": "a railing",
+       "at": 26,
+       "gives": "FENCE",
+       "note": "a railing is a barrier that encloses a piece of land"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crime has been committed that involves some iron railings, perhaps their theft.",
+     "walkthrough": "'Has to do with' reads as a plain statement about the crime, but it stands for a single short preposition.",
+     "definitionFit": "A breach of the law is a crime, and the police charge people with one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "railing"
+    }
+   }
   },
   {
    "number": 5,
@@ -100,7 +284,12 @@
     "text": "It's measureless to be in this",
     "enumeration": "6"
    },
-   "solution": "FINITE"
+   "solution": "FINITE",
+   "annotationWithheld": {
+    "why": "'It's measureless to be in this': IN plus the answer makes INFINITE, 'measureless', but no word of the clue defines FINITE itself",
+    "clue": "It's measureless to be in this",
+    "answer": "FINITE"
+   }
   },
   {
    "number": 6,
@@ -114,7 +303,46 @@
     "text": "A bread ingredient beheaded won't go west",
     "enumeration": "4"
    },
-   "solution": "EAST"
+   "solution": "EAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "won't go west",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "beheaded",
+       "at": 19,
+       "note": "beheaded means having lost the head, so the first letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A bread ingredient",
+       "at": 0,
+       "gives": "YEAST",
+       "note": "yeast is what makes bread dough rise"
+      },
+      {
+       "gives": "Y"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something in the loaf has had its head cut off and refuses to travel to America.",
+     "walkthrough": "To 'go west' is also British slang for to die, which suits the beheading.",
+     "definitionFit": "The opposite point of the compass is the one direction that never takes you west."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "west"
+    }
+   }
   },
   {
    "number": 7,
@@ -127,6 +355,34 @@
    "clue": {
     "text": "Brought out of a grave situation",
     "enumeration": "7"
+   },
+   "solution": "EXHUMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brought out of a grave situation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Brought out of a grave situation",
+       "at": 0,
+       "note": "take grave as a noun, a burial place, rather than as an adjective meaning serious"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It reads as being rescued from serious trouble; the situation is a grave in the churchyard.",
+     "definitionFit": "A body dug up from its burial place has been brought out of the grave."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "grave"
+    }
    }
   },
   {
@@ -141,7 +397,12 @@
     "text": "The vehicle inside, if new, certainly is",
     "enumeration": "6"
    },
-   "solution": "SCARCE"
+   "solution": "SCARCE",
+   "annotationWithheld": {
+    "why": "'The vehicle inside, if new, certainly is': CAR stands inside SCARCE, but no clue word supplies the letters S and CE around it",
+    "clue": "The vehicle inside, if new, certainly is",
+    "answer": "SCARCE"
+   }
   },
   {
    "number": 9,
@@ -154,6 +415,12 @@
    "clue": {
     "text": "\"Mama is nicer\" (anag.)",
     "enumeration": "11"
+   },
+   "solution": "AMERICANISM",
+   "annotationWithheld": {
+    "why": "'\"Mama is nicer\" (anag.)': the fodder gives AMERICANISM, but the clue prints no word that defines the answer",
+    "clue": "\"Mama is nicer\" (anag.)",
+    "answer": "AMERICANISM"
    }
   },
   {
@@ -174,7 +441,32 @@
      }
     ]
    },
-   "solution": "ARCHTRAITOR"
+   "solution": "ARCHTRAITOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A real Judas Iscariot, surely",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A real Judas Iscariot, surely",
+       "at": 0,
+       "note": "Judas is the disciple who betrayed Jesus, so his name stands for the worst kind of betrayer"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is little disguise here: the name is used as a type, and 'real' calls for the word to be made as strong as possible.",
+     "definitionFit": "Judas sold his master for thirty pieces of silver, so his name suits a chief betrayer."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -194,7 +486,32 @@
      }
     ]
    },
-   "solution": "MAUNDYMONEY"
+   "solution": "MAUNDYMONEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Largesse distributed yearly by a Royal almoner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Largesse distributed yearly by a Royal almoner",
+       "at": 0,
+       "note": "the gift is a set of specially minted silver coins, given to pensioners at a church service just before Easter"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a plain description. The British sovereign's gift is handed out on the Thursday before Good Friday, and the almoner is the official in charge of it.",
+     "definitionFit": "These are the silver coins given as royal alms every year on the Thursday before Easter."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -208,7 +525,49 @@
     "text": "The king of Bashan joining a part of our army would be unpleasant",
     "enumeration": "4"
    },
-   "solution": "OGRE"
+   "solution": "OGRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "would be unpleasant",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "joining",
+       "at": 19,
+       "note": "joining means linking up, so one piece is attached to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The king of Bashan",
+       "at": 0,
+       "gives": "OG",
+       "note": "Og is the giant king of Bashan defeated by the Israelites in the Old Testament"
+      },
+      {
+       "words": "a part of our army",
+       "at": 27,
+       "gives": "RE",
+       "note": "RE stands for the Royal Engineers, a corps of the British Army"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A biblical monarch enlists with the British forces and proves bad company.",
+     "walkthrough": "The Telegraph is a British paper, so 'our army' is the British one.",
+     "definitionFit": "The man-eating giant of fairy tales is nasty to meet, so he would be unpleasant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "part"
+    }
+   }
   },
   {
    "number": 12,
@@ -222,7 +581,39 @@
     "text": "Forbidden in the constabulary",
     "enumeration": "4"
    },
-   "solution": "TABU"
+   "solution": "TABU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Forbidden",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in tells you to look within the letters of what is printed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "constabulary",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The police force has banned something among its own officers.",
+     "definitionFit": "This is a variant spelling of the word for something banned by social or religious custom."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "constabulary"
+    }
+   }
   },
   {
    "number": 13,
@@ -236,7 +627,34 @@
     "text": "Perhaps musical surgeons can do this best",
     "enumeration": "7"
    },
-   "solution": "OPERATE"
+   "solution": "OPERATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Perhaps musical surgeons can do this best",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Perhaps musical surgeons can do this best",
+       "at": 0,
+       "note": "think of what surgeons do for a living, and of a word for it that opens with a musical stage work"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Musical' is there because the answer's first five letters name a sung drama; the rest of the clue is simply the surgeon's job.",
+     "definitionFit": "Cutting a patient open in theatre is a surgeon's work, and the verb for it begins with a form of music."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "musical"
+    }
+   }
   },
   {
    "number": 13,
@@ -250,7 +668,39 @@
     "text": "Perhaps a few words from Horatio Nelson",
     "enumeration": "7"
    },
-   "solution": "ORATION"
+   "solution": "ORATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Perhaps a few words",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 20,
+       "note": "from says the answer is to be taken out of the letters that are printed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Horatio Nelson",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The great British admiral makes some brief remarks.",
+     "definitionFit": "A formal speech is, perhaps modestly, a few words, as in 'I should like to say a few words'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "from"
+    }
+   }
   },
   {
    "number": 14,
@@ -264,7 +714,32 @@
     "text": "Doctrine",
     "enumeration": "7"
    },
-   "solution": "EVANGEL"
+   "solution": "EVANGEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Doctrine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Doctrine",
+       "at": 0,
+       "note": "a body of religious teaching, and in particular the message of the Christian gospel"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a bare definition with no wordplay, so the crossing letters have to do the work.",
+     "definitionFit": "This old word for the gospel is also used of any set of teachings or principles."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -278,7 +753,33 @@
     "text": "There were many of it on one Roman wall at least, long ago",
     "enumeration": "6"
    },
-   "solution": "COHORT"
+   "solution": "COHORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There were many of it on one Roman wall at least, long ago",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There were many of it on one Roman wall at least, long ago",
+       "at": 0,
+       "note": "the wall is Hadrian's, across northern England, and 'it' is a body of men who served there"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Many of it' suggests stones or bricks, but it means the soldiers who made up a unit of the garrison.",
+     "definitionFit": "This was a unit of several hundred Roman soldiers, a tenth of a legion, and such units manned Hadrian's Wall."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "it"
+    }
+   }
   },
   {
    "number": 16,
@@ -292,7 +793,48 @@
     "text": "Show incorporated shortly in the day before",
     "enumeration": "6"
    },
-   "solution": "EVINCE"
+   "solution": "EVINCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Show",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 26,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the day before",
+       "at": 29,
+       "gives": "EVE",
+       "note": "an eve is the day before an event, as with Christmas"
+      },
+      {
+       "words": "incorporated shortly",
+       "at": 5,
+       "gives": "INC",
+       "note": "Inc is the short form of incorporated, seen after American company names"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An exhibition was briefly added to the previous day's programme.",
+     "walkthrough": "'Show' looks like a noun, a performance, but it is a verb here.",
+     "definitionFit": "To make a quality or feeling plain to others is to show it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Show"
+    }
+   }
   },
   {
    "number": 17,
@@ -306,7 +848,34 @@
     "text": "The Romans had a letter for it",
     "enumeration": "3"
    },
-   "solution": "TEN"
+   "solution": "TEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Romans had a letter for it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The Romans had a letter for it",
+       "at": 0,
+       "note": "the Romans wrote their numbers with letters, and 'it' is one of those numbers"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Letter' suggests correspondence, but it is the numeral X. The wording plays on the saying 'the Greeks had a word for it'.",
+     "definitionFit": "The Roman numeral X, a single letter, stands for this number."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "letter"
+    }
+   }
   },
   {
    "number": 17,
@@ -320,7 +889,12 @@
     "text": "Half a theory wanted here",
     "enumeration": "3"
    },
-   "solution": "THE"
+   "solution": "THE",
+   "annotationWithheld": {
+    "why": "'Half a theory wanted here': half of 'theory' gives THE, but no word of the clue defines the answer",
+    "clue": "Half a theory wanted here",
+    "answer": "THE"
+   }
   },
   {
    "number": 18,
@@ -334,7 +908,34 @@
     "text": "He joins up when company comes together",
     "enumeration": "3"
    },
-   "solution": "NCO"
+   "solution": "NCO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He joins up when company comes together",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He joins up when company comes together",
+       "at": 0,
+       "note": "take the company as a body of soldiers, and joining up as enlisting; he is one of its men, known by his initials"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It reads as a guest joining a party, but the company is a military one. A sergeant or corporal is such a man.",
+     "definitionFit": "A sergeant or corporal, holding rank without a commission, is on hand when a company of soldiers assembles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "company"
+    }
+   }
   },
   {
    "number": 19,
@@ -348,7 +949,33 @@
     "text": "A help to progress for some unfortunate person",
     "enumeration": "6"
    },
-   "solution": "CRUTCH"
+   "solution": "CRUTCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A help to progress for some unfortunate person",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A help to progress for some unfortunate person",
+       "at": 0,
+       "note": "take progress literally, as moving along on foot, and the misfortune as an injured leg"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Progress' sounds like getting on in life, but it is simply walking.",
+     "definitionFit": "A lame person leans on this support under the arm in order to walk."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "progress"
+    }
+   }
   },
   {
    "number": 20,
@@ -362,7 +989,12 @@
     "text": "There's one in rabbits",
     "enumeration": "6"
    },
-   "solution": "CONEYS"
+   "solution": "CONEYS",
+   "annotationWithheld": {
+    "why": "'There's one in rabbits': 'rabbits' defines CONEYS and ONE stands inside it, but no clue word supplies the letters C, Y and S around it",
+    "clue": "There's one in rabbits",
+    "answer": "CONEYS"
+   }
   },
   {
    "number": 21,
@@ -376,7 +1008,34 @@
     "text": "What one should feel about the end of March?",
     "enumeration": "7"
    },
-   "solution": "SPRINGY"
+   "solution": "SPRINGY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What one should feel about the end of March?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What one should feel about the end of March?",
+       "at": 0,
+       "note": "about is a matter of date here: think of the season that begins in late March, and how it might make you feel"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Feel about' suggests an opinion on the month ending, but 'about' means 'around the time of'. The new season starts on or near 21 March.",
+     "definitionFit": "Late March opens the season of new growth, and the adjective made from its name means lively and full of bounce."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 22,
@@ -390,7 +1049,40 @@
     "text": "A character in Peg o' my Heart",
     "enumeration": "3"
    },
-   "solution": "EGO"
+   "solution": "EGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A character",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "in tells you to look within the letters of the title that is quoted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Peg o' my Heart",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone appears in the cast of an old sentimental stage comedy.",
+     "walkthrough": "Peg o' My Heart was a hugely popular play of 1912. 'Character' suggests one of its cast, but it means a person's own nature.",
+     "definitionFit": "A person's self or personality is loosely their character."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "character"
+    }
+   }
   },
   {
    "number": 23,
@@ -404,7 +1096,30 @@
     "text": "Covered with larvae like children's hands?",
     "enumeration": "6"
    },
-   "solution": "GRUBBY"
+   "solution": "GRUBBY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Covered with larvae",
+      "at": 0,
+      "meaning": "infested with the maggots or caterpillars that hatch from insect eggs"
+     },
+     {
+      "text": "like children's hands?",
+      "at": 20,
+      "meaning": "dirty, as the hands of children at play tend to be"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Read together it is a revolting picture; the two halves are separate meanings.",
+     "definitionFit": "Crawling with maggots is the literal sense, and dirty or unwashed is the everyday one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "Covered"
+    }
+   }
   },
   {
    "number": 24,
@@ -427,6 +1142,33 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BYTHEBY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put in in passing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Put in in passing",
+       "at": 0,
+       "note": "to put in is to interject here: think of a phrase that introduces a remark made as an aside"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The doubled 'in' looks like a misprint, but 'put in' means added to the conversation, and 'in passing' means incidentally.",
+     "definitionFit": "A speaker says this to slip in an incidental remark, much like 'incidentally'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "passing"
+    }
    }
   },
   {
@@ -441,7 +1183,45 @@
     "text": "It will kill almost a fish in France",
     "enumeration": "6"
    },
-   "solution": "POISON"
+   "solution": "POISON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It will kill",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "almost",
+       "at": 13,
+       "note": "almost means not quite all, so a letter is missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a fish in France",
+       "at": 20,
+       "gives": "POISSON",
+       "note": "poisson is the French word for fish"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is about to finish off a fish in a French river.",
+     "walkthrough": "'Almost' seems to go with 'kill', but it belongs to the French word. The letter lost is from the middle, not the end as is usual.",
+     "definitionFit": "A toxic substance is a thing that will kill whoever swallows it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "almost"
+    }
+   }
   },
   {
    "number": 26,
@@ -455,7 +1235,48 @@
     "text": "Slightly alter an idea to get a race",
     "enumeration": "6"
    },
-   "solution": "NATION"
+   "solution": "NATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a race",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "Slightly alter",
+       "at": 0,
+       "note": "to alter slightly is to make a small change, here of one letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an idea",
+       "at": 15,
+       "gives": "NOTION",
+       "note": "a notion is an idea or belief"
+      },
+      {
+       "gives": "O"
+      },
+      {
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small change of plan is needed before a sporting contest can be arranged.",
+     "walkthrough": "'Race' suggests a contest of speed, but it means a people.",
+     "definitionFit": "A people sharing descent and history was often called a race in older usage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "race"
+    }
+   }
   },
   {
    "number": 27,
@@ -469,7 +1290,32 @@
     "text": "One of those which unheard are sweeter, according to Keats",
     "enumeration": "6"
    },
-   "solution": "MELODY"
+   "solution": "MELODY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of those which unheard are sweeter, according to Keats",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of those which unheard are sweeter, according to Keats",
+       "at": 0,
+       "note": "this points to a famous line of Keats's Ode on a Grecian Urn about music that nobody can hear"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue rests on knowing the ode, in which the poet looks at pipers painted on a vase and imagines their music.",
+     "definitionFit": "Keats wrote that heard tunes are sweet, 'but those unheard are sweeter', and this is the singular of his word."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -483,7 +1329,12 @@
     "text": "An all-in hammer",
     "enumeration": "6"
    },
-   "solution": "MALLET"
+   "solution": "MALLET",
+   "annotationWithheld": {
+    "why": "'An all-in hammer': 'hammer' defines MALLET and ALL stands inside it, but no clue word supplies the letters M and ET around it",
+    "clue": "An all-in hammer",
+    "answer": "MALLET"
+   }
   },
   {
    "number": 28,
@@ -497,7 +1348,33 @@
     "text": "In or out, it's this to breathe",
     "enumeration": "7"
    },
-   "solution": "NATURAL"
+   "solution": "NATURAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In or out, it's this to breathe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In or out, it's this to breathe",
+       "at": 0,
+       "note": "breathing in and breathing out are both things the body does of its own accord; find the adjective for that"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'In or out' suggests indoors or outdoors, but it is the two directions of a breath.",
+     "definitionFit": "Breathing happens by instinct, without being taught, so it is this to inhale or exhale."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
+   }
   },
   {
    "number": 29,
@@ -511,7 +1388,30 @@
     "text": "A club often held in the kitchen",
     "enumeration": "4"
    },
-   "solution": "IRON"
+   "solution": "IRON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A club",
+      "at": 0,
+      "meaning": "one of the metal-headed clubs in a golfer's bag"
+     },
+     {
+      "text": "often held in the kitchen",
+      "at": 7,
+      "meaning": "a household appliance gripped by its handle to press clothes, often in the kitchen"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Club' first suggests a society that holds its meetings in the kitchen; it is a golf club.",
+     "definitionFit": "Golfers play many shots with one, and whoever presses the laundry holds the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "club"
+    }
+   }
   },
   {
    "number": 30,
@@ -525,7 +1425,12 @@
     "text": "Beheaded or curtailed this gas can be made by one only",
     "enumeration": "4"
    },
-   "solution": "NEON"
+   "solution": "NEON",
+   "annotationWithheld": {
+    "why": "'Beheaded or curtailed this gas can be made by one only': the answer less its first or its last letter is an anagram of ONE, but no clue word supplies the other N",
+    "clue": "Beheaded or curtailed this gas can be made by one only",
+    "answer": "NEON"
+   }
   },
   {
    "number": 31,
@@ -539,7 +1444,43 @@
     "text": "He says of old, by the sound of it",
     "enumeration": "4"
    },
-   "solution": "SETH"
+   "solution": "SETH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SETH",
+     "indicators": [
+      {
+       "text": "by the sound of it",
+       "at": 16,
+       "note": "by the sound of it means a word is taken as it is heard, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "says of old",
+       "at": 3,
+       "gives": "SAITH",
+       "note": "saith is the archaic form of says, as in the King James Bible"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old man is talking, to judge by the noise.",
+     "walkthrough": "'He' is the whole definition, a man's name with nothing more to go on. 'Saith' is traditionally pronounced to rhyme with 'death'.",
+     "definitionFit": "The third son of Adam and Eve had this male name, so it is a 'he'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "He"
+    }
+   }
   },
   {
    "number": 31,
@@ -553,7 +1494,34 @@
     "text": "It is not a complaint to be winked at",
     "enumeration": "4"
    },
-   "solution": "STYE"
+   "solution": "STYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is not a complaint to be winked at",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is not a complaint to be winked at",
+       "at": 0,
+       "note": "to wink at something is to overlook it, but take the wink literally and the complaint as a medical one"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Complaint' suggests a grievance that should not be ignored; it is an ailment, in the very place that does the winking.",
+     "definitionFit": "This sore swelling on the eyelid is an ailment that makes winking painful."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "winked"
+    }
+   }
   },
   {
    "number": 32,
@@ -567,7 +1535,34 @@
     "text": "The kind of trial that motorists willingly undergo",
     "enumeration": "11"
    },
-   "solution": "RELIABILITY"
+   "solution": "RELIABILITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The kind of trial that motorists willingly undergo",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The kind of trial that motorists willingly undergo",
+       "at": 0,
+       "note": "this trial is a sporting event that tests cars and drivers over a long course, not a court case"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Trial' suggests a motorist up before the magistrates, but these trials were long-distance motoring contests popular in Britain.",
+     "definitionFit": "Drivers enter such a trial by choice, to prove that a car will keep going without breaking down."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "trial"
+    }
+   }
   },
   {
    "number": 33,
@@ -581,7 +1576,12 @@
     "text": "Sign of hunger mostly under cover",
     "enumeration": "7"
    },
-   "solution": "YAWNING"
+   "solution": "YAWNING",
+   "annotationWithheld": {
+    "why": "'Sign of hunger mostly under cover': 'cover' gives AWNING, which is most of the answer, but no clue word supplies the opening Y",
+    "clue": "Sign of hunger mostly under cover",
+    "answer": "YAWNING"
+   }
   },
   {
    "number": 34,
@@ -595,7 +1595,34 @@
     "text": "Bacon epithet",
     "enumeration": "7"
    },
-   "solution": "STREAKY"
+   "solution": "STREAKY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bacon epithet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bacon epithet",
+       "at": 0,
+       "note": "an epithet is a describing word, and this one is regularly put before bacon at the butcher's"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The capital B hints at Francis Bacon, the philosopher, but it is the breakfast meat.",
+     "definitionFit": "Bacon from the belly has alternate bands of fat and lean, and is sold under this adjective."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Bacon"
+    }
+   }
   }
  ]
 }
