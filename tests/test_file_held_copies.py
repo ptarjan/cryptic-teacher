@@ -164,3 +164,54 @@ def test_a_copy_holding_the_quicks_list_is_not_written():
 if __name__ == "__main__":
     import _calls
     _calls.run(globals())
+
+
+def test_a_page_held_as_not_whole_says_why():
+    class Fa:
+        def faults(self, puzzle):
+            return {"1-across": "count (4) does not fill its 5 cells"}
+
+        def read_twice(self, puzzle):
+            return []
+    puzzle = {"entries": [{"number": 1, "direction": "across", "clue": {"text": "A"}},
+                          {"number": 2, "direction": "down", "clue": {"text": ""}}]}
+    why = held.unwhole_why(Fa(), puzzle, {"cutClues": ["2-down"]})
+    assert "does not fill" in why and "no clue" in why and "cut short" in why
+
+
+def test_a_heads_label_links_the_lights_the_list_prints_no_line_for():
+    copy_ = {"entries": [{"number": n, "direction": "across", "length": 4} for n in (1, 5)]}
+    lengths = {"1-across": 4, "5-across": 4}
+    clues = {"1-across": ("(1, 5) The sun at dawn", None)}
+    assert held.linked_tails(copy_, clues, lengths) == {"1-across": ["1-across", "5-across"]}
+    assert held.linked_tails(copy_, {"1-across": ("(1, 5) The sun", "3")}, lengths) == {}
+    assert held.linked_tails(copy_, {**clues, "5-across": ("Its own clue", None)}, lengths) == {}
+
+
+def test_a_tail_of_the_other_direction_points_back_at_its_heads():
+    from types import SimpleNamespace
+    fa = SimpleNamespace(concise_gale=lambda *a, **k: False, GALE_TELEGRAPH=None)
+    copy_ = {"entries": [{"number": 1, "direction": "across", "length": 4},
+                         {"number": 5, "direction": "down", "length": 4}]}
+    puzzle, why = held.typed_copy(fa, copy_, {"1-across": ("(1, 5) The sun at dawn", "8")})
+    assert not why and puzzle["entries"][1]["clue"] == {"text": "See 1 across"}
+
+
+def test_a_typed_clue_that_loses_a_number_or_word_is_named():
+    typed = {"27-across": "Cheat to get double 7", "1-across": "(1, 5) The sun", "2-down": "Pot-herb of to-day"}
+    filed = {"27-across": "Cheat to get double", "1-across": "The sun", "2-down": "Potherb of today"}
+    assert held.lost_words(typed, filed) == ["27-across"]
+
+
+def test_a_number_that_is_a_lights_is_not_cut_as_the_total_of_a_count():
+    import clue_repair
+    assert clue_repair.trailing_count("Cheat to get double 7", "3-4", {7, 27}) == "Cheat to get double 7"
+    assert clue_repair.trailing_count("Cheat to get twice 7.", "3-4", {27}) == "Cheat to get twice"
+
+
+def test_a_heads_label_links_tails_typed_as_see_and_a_label_left_over_is_refused():
+    lengths = {"7-down": 6, "8-down": 6}
+    copy_ = {"entries": [{"number": n, "direction": "down", "length": 6} for n in (7, 8)]}
+    clues = {"7-down": ("(7, 8) Like him", "12"), "8-down": ("See 7", None)}
+    assert held.linked_tails(copy_, clues, lengths) == {"7-down": ["7-down", "8-down"]}
+    assert held.linked_tails(copy_, {**clues, "7-down": ("(7, 8) Like him", "6")}, lengths) == {}

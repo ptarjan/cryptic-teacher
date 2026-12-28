@@ -49,7 +49,7 @@ EXITS = {"read": 0, "scanned": 0, "current": 0, "fetched": 0, "busy": 3, "held":
 #: queue's code lock, edition_queue.snapshot): none of them is loaded later
 #: from a tree that moved meanwhile (test_edition_commit.py checks a commit
 #: loads nothing past these).
-MODULES = ("annotation", "blog_store", "clue_repair", "desktop_busy", "dir_cache", "fetch_puzzle", "file_archive_org_puzzles",
+MODULES = ("annotation", "answer_waits", "blog_store", "clue_repair", "desktop_busy", "dir_cache", "fetch_puzzle", "file_archive_org_puzzles",
            "find_answer_leaks", "group_repair", "groups", "guardian_notes", "hidden_messages", "http_fetch", "index_build",
            "key_fit", "local_mirror", "ocr_clues", "ocr_remote", "puzzle_integrity", "puzzle_io", "puzzle_paths", "puzzle_write", "repair_fetched",
            "reprint_rows",
@@ -263,6 +263,10 @@ def row(rel, inputs_key, found, files_hash, scan_key, sol_seen, verdicts, vlm=No
         out["solOnly"] = sol_only
     if full_read and answers_only_row(out):
         out["fullRead"] = full_read  # the last full read's readAt and verdicts (fa.fix_reason asks full_row too)
+    import file_archive_org_puzzles as fa
+    owed = fa.answer_waits.asked(rel, verdicts)
+    if owed:
+        out["answersAsked"] = owed
     if vlm:
         out["vlm"] = vlm
     else:

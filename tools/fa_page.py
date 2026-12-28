@@ -298,15 +298,19 @@ DIRECTION_GUARDED = frozenset({"galetelegraph", "galesundaytelegraph"})
 QUICK_DIRECTION_CLUES = 8
 
 
-def concise_gale(paper, parsed):
+def concise_gale(paper, parsed, fitted=False):
     """Whether `parsed` is a Concise clue set read for a CONCISE_GUARDED paper (blank clues not counted), or, for a
-    DIRECTION_GUARDED paper, has one direction's list that is (a Quick's Down laid beside the cryptic's Across)."""
+    DIRECTION_GUARDED paper, has one direction's list that is (a Quick's Down laid beside the cryptic's Across).
+
+    `fitted`: every clue of `parsed` sits on a light of the puzzle's own grid by its number with a printed count that
+    fills it, both directions. A Quick's list laid beside the Across agrees with neither, so one direction's terse
+    clues are then the setter's; a whole list that is terse is still a Quick's (its own grid fits it too)."""
     if paper.key not in CONCISE_GUARDED:
         return False
     texts = [t for v in parsed.values() for c in v if (t := c.get("text") or "").strip()]
     if len(texts) >= QUICK_CLUES and sum(len(t.split()) for t in texts) < QUICK_WORDS * len(texts):
         return True
-    if paper.key not in DIRECTION_GUARDED:
+    if fitted or paper.key not in DIRECTION_GUARDED:
         return False
     for v in parsed.values():
         words = [len(t.split()) for c in v if (t := c.get("text") or "").strip()]

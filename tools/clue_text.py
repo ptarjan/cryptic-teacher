@@ -701,6 +701,10 @@ FIGURE_WORD = re.compile(r"\d{1,2}\s?(?:hours?|days?|minutes?|seconds?|weeks?|mo
 XREF_GLUED = re.compile(r"(?<!\w)(\d{1,2})(down|across)\b", re.IGNORECASE)
 
 
+#: A cross-reference in the short form, plural and all ("22dns", "non-22dns"): the setter's, no digit slip.
+XREF_SHORT = re.compile(r"(?:non-)?\d{1,2}(?:ac|dn)s?", re.IGNORECASE)
+
+
 def xrefs_spaced(text):
     """`text` with each glued cross-reference ("see 24down") spaced ("see 24 down")."""
     return XREF_GLUED.sub(r"\1 \2", text or "")
@@ -1095,8 +1099,8 @@ def _inline_slips(line):
     set wide, a speck read as a middle dot, a backtick, a
     cross-reference's number read as letters."""
     line = re.sub(r"\((\d) (\d)\)", r"(\1\2)", line)  # a two-digit count set wide, "(1 1)"
-    if "\u00b7" in line:  # a speck read as a middle dot ("study·money", "in· France")
-        line = re.sub(r"\s*\u00b7\s*", " ", line).strip()
+    if "\u00b7" in line:  # a speck read as a middle dot ("study·money", "in· France"), not a raised point ("$0·01")
+        line = re.sub(r"(?!(?<=\d)\u00b7\d)\s*\u00b7\s*", " ", line).strip()
     line = re.sub(r"(?<=\w)`", " `", line).replace("`", "\u2018")  # a backtick is an opening quote read
     line = re.sub(r"(?<=[A-Za-z\"\u201d\u2019?!.])\((?=[\d\u2013\u2014-])", " (", line)  # space lost before a bracket
     # A cross-reference set after the count, "(3,4,3) (see also 12 ac.)"
@@ -1584,13 +1588,14 @@ FURNITURE = re.compile(r"(?i)(?<![\w'])(?<!at )(?<!some )(?<!many )(?<!hard )(?<
 STRAY_HYPHEN = 100
 
 
-def line_end_hyphens(text, is_word, compound):
+def line_end_hyphens(text, is_word, compound, ended=None):
     """`text`, typed off a page with its lines run together, with each word's line-end hyphen left in joined
     ("vege-table"): where `is_word` has the whole word and the corpus's clues print it hyphenated never, or in a stray
-    case (STRAY_HYPHEN). `compound(a, b)`: (hyphenated, closed) counts. Any other hyphen stands as typed."""
+    case (STRAY_HYPHEN). `compound(a, b)`: (hyphenated, closed) counts. `ended(a, b)`: whether the page shows that hyphen at
+    a line's end: one it prints inside a line is the print's ("Pot-herb") and stays. Any other hyphen stands as typed."""
     def join(m):
         a, b = m.groups()
-        if not is_word(a + b):
+        if not is_word(a + b) or ended and not ended(a, b):
             return m.group()
         hyphenated, closed = compound(a, b)
         return a + b if hyphenated * STRAY_HYPHEN <= closed else m.group()

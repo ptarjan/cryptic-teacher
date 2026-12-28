@@ -157,6 +157,31 @@ check("size: a 13x13 is refused for a 15x15 puzzle and a 15x15 for a 13x13, each
       and not ft.looks_like_grid(g13, 15))
 check("size: a puzzle of unknown size refuses nothing", not ft.wrong_size(Image.new("L", (300, 300), 255), 15))
 
+# The grid is the zone with a grid in it, not the squarest one: 850601's zones, whose Across 1-15 column is 465x469.
+def text_column(w, h):
+    im = Image.new("L", (w, h), 255)
+    dr = ImageDraw.Draw(im)
+    dr.rectangle([0, 0, 8, h], fill=0)  # the column rule beside it
+    for y in range(20, h - 20, 34):
+        for x in range(30, w - 30, 19):
+            dr.text((x, y), "Ab", fill=0)
+    return im
+zs = [{"page": 1, "x": x, "y": y, "w": w, "h": h} for x, y, w, h in (
+    (2052, 4644, 897, 77), (2052, 4723, 465, 53), (2052, 4773, 465, 469), (2519, 4723, 440, 1389), (2956, 5378, 464, 737))]
+def pick(zones, pictures):
+    return ft.grid_zone(zones, lambda z: (pictures.get(z["x"], text_column(z["w"], z["h"])), 7))[0]
+check("grid zone: a near-square column of clues is no grid, so no zone is and all stay clues", pick(zs, {}) is None)
+real = {"page": 1, "x": 9, "y": 9, "w": 320, "h": 320}
+check("grid zone: the smaller zone that holds a ruled grid beats the larger column of clues",
+      pick(zs + [real], {9: lit_grid(15, 20)}) == real)
+check("grid zone: a ruled grid counts, a blank box does not",
+      ft.is_grid(lit_grid(15)) and not ft.is_grid(Image.new("L", (460, 460), 255)))
+frameless = Image.new("L", (460, 460), 255)
+for r in range(1, 15, 2):
+    for c in range(1, 15, 2):
+        ImageDraw.Draw(frameless).rectangle([5 + c * 30, 5 + r * 30, 35 + c * 30, 35 + r * 30], fill=0)
+check("grid zone: black squares alone are a grid", ft.is_grid(frameless))
+
 # A solution sought on the date's other articles is sought in the puzzle's own series only.
 sd = Path(tempfile.mkdtemp())
 (sd / "index").mkdir()

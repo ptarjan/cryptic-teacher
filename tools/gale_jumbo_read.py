@@ -2929,6 +2929,36 @@ def read_page_numbered(path, store=STORE, asker=None):
     return merge_second_attempt(first, read_page(path, store, *extra))
 
 
+def page_grid(img, gpath):
+    """(box, grid, None) of the page's own lattice, its crop saved at `gpath`, else (None, None, why)."""
+    boxes = grid_boxes(img)
+    if not boxes:
+        return None, None, "no grid on the page"
+    gpath.parent.mkdir(parents=True, exist_ok=True)
+
+    def reader(box, pad):
+        img.crop((max(0, box[0] - pad), max(0, box[1] - pad), min(img.width, box[2] + pad),
+                  min(img.height, box[3] + pad))).save(gpath)
+        return fa.scaled_grid_read(gpath)  # GRID_FIX: plain read first, then the shrunk and pale reads
+
+    box, g, why = pick_grid(boxes, reader)
+    if not g:
+        # page_grids answers with the shaped boxes alone when the widest is a lattice (a Quick's 13x13): the
+        # Jumbo's own grid, set beside it, is among the page's square patches of ink.
+        more = extra_boxes(img, boxes)
+        box, g, again = pick_grid(more, reader)
+        why = again or why
+    return (box, g, None) if g else (None, None, f"{GRID_UNREAD}: {why}")
+
+
+def built(path, n, day, grid, laid, printed=None):
+    """The puzzle No `n` of the saved page `path`: the clues `laid` on the lights of `grid`."""
+    doc = DOC_ID.search(path.name.upper())  # a 2010s document id has six letters, gale_inbox's only two
+    url = f"https://link.gale.com/apps/doc/{doc.group(0)}/TTDA?sid=bookmark-TTDA" if doc else None
+    return fa.build(n, day, grid, "image", laid, None, 0, series=SERIES, name=f"Times jumbo cryptic crossword No {n:,}",
+                    url=url, printed=printed)
+
+
 def read_one_page(path, store=STORE, asker=None, supplied=False, masked=False):
     """(verdict, puzzle or None) of one saved page. `asker` stands in for the VLM (vlm_mended). `supplied`: the
     page is read with its "Cryptic clues" title's lost headings supplied (cryptic_heads), as read_page asks of
@@ -2954,27 +2984,11 @@ def read_one_page(path, store=STORE, asker=None, supplied=False, masked=False):
         verdict.update(refused=NO_NUMBER, numbered=NUMBER_FIX)
         return verdict, None
     verdict.update(number=n, numberFrom=how, date=day.isoformat())
-    boxes = grid_boxes(img)
-    if not boxes:
-        verdict["refused"] = "no grid on the page"
-        return verdict, None
-    gpath = Path(store) / "grids" / f"{path.stem}.png"
-    gpath.parent.mkdir(parents=True, exist_ok=True)
-
-    def reader(box, pad):
-        img.crop((max(0, box[0] - pad), max(0, box[1] - pad), min(img.width, box[2] + pad),
-                  min(img.height, box[3] + pad))).save(gpath)
-        return fa.scaled_grid_read(gpath)  # GRID_FIX: plain read first, then the shrunk and pale reads
-
-    box, g, why = pick_grid(boxes, reader)
+    box, g, why = page_grid(img, Path(store) / "grids" / f"{path.stem}.png")
     if not g:
-        # page_grids answers with the shaped boxes alone when the widest is a lattice (a Quick's 13x13): the
-        # Jumbo's own grid, set beside it, is among the page's square patches of ink.
-        more = extra_boxes(img, boxes)
-        box, g, again = pick_grid(more, reader)
-        why = again or why
-    if not g:
-        verdict.update(refused=f"{GRID_UNREAD}: {why}", gridded=GRID_FIX)
+        verdict["refused"] = why
+        if why.startswith(GRID_UNREAD):
+            verdict["gridded"] = GRID_FIX
         return verdict, None
     verdict["maskFix"] = MASK_FIX
     verdict["listFix"] = LIST_FIX
@@ -3085,12 +3099,8 @@ def read_one_page(path, store=STORE, asker=None, supplied=False, masked=False):
     for lid in concise_laid:
         laid[lid] = ("", None, laid[lid][2])
         blank[lid] = UNLAID
-    doc = DOC_ID.search(path.name.upper())  # a 2010s document id has six letters, gale_inbox's only two
-    url = f"https://link.gale.com/apps/doc/{doc.group(0)}/TTDA?sid=bookmark-TTDA" if doc else None
-
     def build(laid):
-        return fa.build(n, day, g, "image", laid, None, 0, series=SERIES, name=f"Times jumbo cryptic crossword No {n:,}",
-                        url=url, printed={**(read.get("asPrinted") or {}), **kept_words} or None)
+        return built(path, n, day, g, laid, {**(read.get("asPrinted") or {}), **kept_words} or None)
 
     def gate(laid, blank):
         return gale_read.gate_checked(runs_cut(labels_cut(laid)), blank, lengths, build, TOOL,

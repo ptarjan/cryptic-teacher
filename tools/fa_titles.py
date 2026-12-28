@@ -465,6 +465,12 @@ def sunday_label_number(reads, want, slack=SUNDAY_TIMES_SLACK):
     return (number, boxes[number]) if len(readers) >= 2 else None
 
 
+def cited_heading(cited, number, run, labelled):
+    """Whether Gale's citation `cited` of a Sunday Times page names the heading over last week's solution, not the page's
+    puzzle `number`: one under it, and the filed weekly run (`run`) or the page's ACROSS label (`labelled`) gives `number`."""
+    return cited == number - 1 and number in (run, labelled)
+
+
 def sunday_label_next(reads, title, run, filed=False):
     """(number, box) where the ACROSS label of `reads` (sunday_label_number) is one over `title`, the stored title, or
     None: the title is then the "CROSSWORD No. N" over last week's solution. The label is taken for no other

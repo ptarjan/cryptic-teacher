@@ -247,6 +247,7 @@ assert ct.tidy_ocr_clues("1 9 Nurse (5)") == "19 Nurse (5)"
 assert ct.tidy_ocr_clues("6 3 put more negatively (4)") == "6 3 put more negatively (4)"
 assert ct.tidy_ocr_clues("5... the vice (4-3)") == "5 ... the vice (4-3)"
 assert ct.tidy_ocr_clues("2 study·money (5)") == "2 study money (5)"
+assert ct.tidy_ocr_clues("3 Wants $0·01 back (6)") == "3 Wants $0·01 back (6)"
 # joins: a linked head's tail one digit too many (14 opens a clue of its own)
 assert (ct.tidy_ocr_clues("ACROSS\n11/14 Link (4,7)\n14 Own (5)\nDOWN\n3 x (3)")
         == "ACROSS\n11/4 Link (4,7)\n14 Own (5)\nDOWN\n3 x (3)")

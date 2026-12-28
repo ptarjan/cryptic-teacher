@@ -192,8 +192,10 @@ import enumeration
 import furniture_words
 import heading_words
 import ios_columns
+import count_evidence
 import file_trove_puzzles as ftp
 import clue_preamble
+import answer_waits
 import ocr_clues
 import provenance
 import puzzle_schema
@@ -201,6 +203,7 @@ import punctuation
 import reconstruct_grid as rg
 import scan_queue
 import series as series_meta
+import source_rows
 import pale_grid
 import trove_grid
 import listed_solution
@@ -354,7 +357,7 @@ from fa_titles import (  # moved there; every name stays this module's too
     other_headed, other_series_titles, paired_titles, prize_headings, quick_captions, quick_rows, row_joined_lines,
     run_on_solutions, small_titles, solution_heading_words, solution_like, solution_over_number, solution_to_puzzle,
     solution_word, spelt_agrees, spelt_ordinal, split_words, sunday_across_labels, sunday_heading_blocks, sunday_heading_box, sunday_label_next,
-    sunday_headings_loose, sunday_loose_rows, sunday_near_titled, sunday_no_labels, sunday_winners_mended,
+    sunday_headings_loose, cited_heading, sunday_loose_rows, sunday_near_titled, sunday_no_labels, sunday_winners_mended,
     tele_loose_heading, tele_numbered_found, tele_numbered_heads, tele_pair_heads, tele_prize_line_date,
     tele_prize_line_numbers, tele_prize_whole_headings, tele_run_on_solutions, telegraph_loose_heading, title_bands,
     title_over_box, title_over_paper, title_strips, titled_solutions, weekly_pairs, window_first_opening)
@@ -10002,6 +10005,14 @@ TELEGRAPH_COUNT_DAYS = 60
 TELEGRAPH_COUNT_TOLERANCE = 10
 
 
+def telegraph_issues_held(a, b, cache=None):
+    """How many of the days after `a` up to and including `b` we hold an edition of the Gale Telegraph for: the issues
+    that exist, as far as we hold them, where a count of weekdays runs on through days the paper did not print."""
+    cache = cache or CACHE
+    days = (a + datetime.timedelta(days=i) for i in range(1, (b - a).days + 1))
+    return sum((cache / f"GaleTelegraph{d.year}UKEnglish" / d.isoformat()).is_dir() for d in days)
+
+
 def telegraph_number_off(n, day, held, paper=None, cited=False):
     """Why No `n` cannot be the Telegraph of `day`, or None: the one check every number a Telegraph title settles on
     passes (filed_number). It must lie within the paper's slack of the number the date implies; sit in date order
@@ -10030,6 +10041,11 @@ def telegraph_number_off(n, day, held, paper=None, cited=False):
             continue
         count = near[1] + (issues_between(near[0], day) if near[0] < day else -issues_between(day, near[0]))
         if abs(n - count) > TELEGRAPH_COUNT_TOLERANCE:
+            # A stoppage: the title is the very number the editions held between the two count to. Exactly, no tolerance:
+            # a missing edition would count short.
+            first, last = sorted((near[0], day))
+            if n == near[1] + (1 if near[0] < day else -1) * telegraph_issues_held(first, last):
+                continue
             return (f"No {n} on {day} (the date implies {want}) is {abs(n - count)} from the {count} the filed "
                     f"No {near[1]} of {near[0]} counts to: a misread title")
     return None
@@ -10527,7 +10543,11 @@ def _filed_number(d, found, hit):
     if number is not None and paper is GALE_SUNDAY_TIMES:
         # The page's own title and solution heading agreeing (vouched) outweigh the citation, which on some
         # 1976 pages names the solution heading's number (1976-08-01: title 2683, "Solution" 2682, cited 2682).
-        number = number if vouched or run_fixed else gale_cited_number(d, day, paper) or number
+        # CITED_HEADING: a citation one under the number the run or the page's label gives is the solution heading too.
+        if not (vouched or run_fixed) and (cited := gale_cited_number(d, day, paper)):
+            labelled = sunday_label(d, hit["leaf"], day, cited, held)
+            if not cited_heading(cited, number, sunday_implied(day, steady_held(held, paper)), labelled and labelled[0]):
+                number = cited
         # WEEKLY_STEADY: the run and its slack are counted from the filed puzzles that keep step with their neighbours alone.
         why = sunday_count_off(number, day, steady_held(held, paper))
         # SUNDAY_OFFSET_BOUNDS: Gale's own citation of this very number outranks the anchors' bounds (1972-73 pages cite the
@@ -19672,6 +19692,18 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
         # checked against another reading than its own.
         # The readings no pair tried (the VLM's, Tesseract's) come last.
         lists, loose, src = loose_lists(tried, texts), {}, {}
+        scanned = "image"
+        if not plain:
+            # A count its light cannot hold: the one grid every printed count fits takes the scan's (count_evidence).
+            pid = series_meta.puzzle_id(filing_series(paper), hit["number"])
+            against, better = count_evidence.better_grid(
+                g, *count_evidence.numbered(lists),
+                recorded=lambda lid, count: source_rows.printed_count_wrong(pid, lid, count) is not None,
+                rebuilt=lambda: ftp.rebuild_sides(parsed, None if backsolve else image)[0])
+            if against:
+                verdict["countsAgainst"] = against
+            if better:
+                g, scanned = better, "rebuilt"
         for group in lists:
             for o, p in group:
                 for lid, v in lay_loose(p, g, plain=plain)[0].items():
@@ -19686,7 +19718,7 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
                         loose[lid], src[lid] = v, o
         verdict["looseLaid"] = len(loose)
         if len(loose) >= LOOSE_SHARE * len(rg.light_cells(g)) and not backsolve:
-            grid, how, laid = g, "image", loose
+            grid, how, laid = g, scanned, loose
             verdict["readings"] = sorted({o[0] for o in src.values()})
             stream = [{lid: t for lid, o in src.items() if k != o[0]}
                       for k, t in texts.items() if t.strip()]
@@ -24299,9 +24331,11 @@ def complete(puzzle, unclued=()):
     """Whether every clue of a puzzle has text, none with a word OCR made
     up (ocr_clues.suspect; a token its `asPrinted` keeps is the print's) or
     unfit to file (faults). An entry `unclued` names ("25-down") is one the
-    page prints with no clue: its `{"missing": true}` is the print's."""
+    page prints with no clue: its `{"missing": true}` is the print's, with
+    the count where the page prints that alone."""
     blank = sum(1 for e in puzzle["entries"]
-                if f"{e.get('number')}-{e.get('direction')}" in unclued and e.get("clue") == {"missing": True})
+                if f"{e.get('number')}-{e.get('direction')}" in unclued
+                and {k: v for k, v in (e.get("clue") or {}).items() if k not in ("enumeration", "separators")} == {"missing": True})
     return filled(puzzle)[0] + blank == len(puzzle["entries"]) and not any(
         suspect((e.get("clue") or {}).get("text", ""), printed=(e.get("clue") or {}).get("asPrinted") or ())
         for e in puzzle["entries"]) and not faults(puzzle)
@@ -24709,7 +24743,9 @@ def interleaved_lights(puzzle):
 
 def faults(puzzle):
     """{entry id: why} of each clue of a filed puzzle ocr_clues.fault refuses, or that holds a neighbouring column's words
-    (interleaved_lights)."""
+    (interleaved_lights). A count printed wrong, with its row (source_rows.printed_count_wrong), is judged by the count meant."""
+    import source_rows
+
     def lid(e):
         return f"{e.get('number')}-{e.get('direction')}"
     length = {lid(e): e.get("length") for e in puzzle["entries"]}
@@ -24717,8 +24753,10 @@ def faults(puzzle):
     for e in puzzle["entries"]:
         clue = e.get("clue") or {}
         cells = sum(length.get(i) or 0 for i in e.get("group") or [lid(e)])
-        why = ocr_clues.fault(clue.get("text"), clue.get("enumeration"), cells, clue.get("asPrinted") or ()) \
-            or count_spliced(clue.get("text"), clue.get("enumeration"))
+        said = clue.get("enumeration")
+        count = source_rows.printed_count_wrong(puzzle.get("id"), lid(e), said) or said
+        why = ocr_clues.fault(clue.get("text"), count, cells, clue.get("asPrinted") or ()) \
+            or count_spliced(clue.get("text"), said)
         if why:
             out[lid(e)] = why
     for k, why in interleaved_lights(puzzle).items():
@@ -25031,7 +25069,7 @@ def scan_stands(paper, rel, cache=CACHE, rows=None, keys=None, host=False):
     asking for them. The row's cheap facts (a scan, a current key) are
     tested before the files' hash: most queued scans have neither."""
     row = (standing(paper, cache) if rows is None else rows).get(rel)
-    if host and host_rescan_due(paper, row):
+    if host and (host_rescan_due(paper, row) or lagged_due(rel, row, lambda: _stand_hash(cache, rel))):
         return False  # a HOST_RESCAN (or HOST_SCAN) host's solutions-only read is due once more
     if host and row and "solOnly" in row and only_current(row, paper, _stand_hash(cache, rel)):
         return True  # a HOST_SCAN unit's solutions-only read is done; the edition's own scan is not asked
@@ -35953,6 +35991,16 @@ def blanket_or_fix(row, blanket):
     return why if why in BLANKET_PASSES or refusal_passes(why) else blanket
 
 
+def filed_linked(row, sol_seen):
+    """Whether `row` holds a verdict with no solution read whose number `sol_seen` holds and the row's solutionsSeen
+    did not, its puzzle filed short (answer_waits.owed)."""
+    new = set(sol_seen) - set(row.get("solutionsSeen") or ())
+    if not new:
+        return False
+    series = filing_series(paper_of(row.get("edition", "")))
+    return answer_waits.owed(row, lambda n: filed_state(series, n), new)
+
+
 def due_reason(row, inputs, sol_seen, vlm_up, reread=None, sol_from=None):
     """Why an edition's ledger `row` is read again, or None: never read, its
     files (input_hash) or the solutions it can see moved, a solution it read
@@ -35977,6 +36025,8 @@ def due_reason(row, inputs, sol_seen, vlm_up, reread=None, sol_from=None):
         # A found title never read is unread work whether or not its files moved since: Paul 10-25, 174
         # Gale Times pages of 2006-12 (137 of them 2009-11, mostly Saturdays, their wrong pages fetched
         # again) stood unfiled as "inputs changed", a blanket reason no plan keeps.
+        if not unread_titles(row) and filed_linked(row, sol_seen):
+            return answer_waits.FILED_SINCE_READ
         return UNREAD_TITLES if unread_titles(row) else blanket_or_fix(row, "inputs changed")
     if any(v.get("solutionFrom") and v["solutionFrom"] not in (sol_from or {}).get(v["number"], {v["solutionFrom"]})
            for v in row.get("verdicts", ())):
@@ -36006,8 +36056,22 @@ SOLUTION_DAYS = 7
 
 
 def edition_date(d):
-    """The date in an edition dir's name, or None."""
-    return _date_in(d.name)
+    """The date of an edition dir: its true date where tools/data/edition_dates.json holds one (corrected_date), else
+    the date in its name, or None."""
+    return corrected_date(d) or _date_in(d.name)
+
+
+def corrected_date(d):
+    """The date the page itself prints for the edition dir `d`, where the archive filed it under another, else None."""
+    said = _true_dates().get(f"{d.parent.name}/{d.name}")
+    return datetime.date.fromisoformat(said["date"]) if said else None
+
+
+@functools.lru_cache(maxsize=None)
+def _true_dates():
+    """tools/data/edition_dates.json: {"item/edition": {"date": what its page prints, "seen": where}}."""
+    path = Path(__file__).resolve().parent / "data" / "edition_dates.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
 
 
 @functools.lru_cache(maxsize=None)
@@ -36097,6 +36161,8 @@ FRESH = 3600
 #: The reason of the scan (OCR alone, no VLM ask) of the edition printing the solution of a Times puzzle
 #: filed with every clue and not every answer (solution_hosts); rank 1, ahead of the other scans.
 HOST_SCAN = "scan stale, solution host"
+#: The solutions-only read of another paper's host whose scan stands (answer_waits.host_wants); ranked in tools/reasons.
+HOST_LAGGED = answer_waits.HOST_LAGGED
 #: The reason of the solutions-only read (scan_unit's `host`) of a Gale Times edition printing the
 #: solution of a Times puzzle filed with every clue and not every answer, whose scan stands (or
 #: whose solutions_only read is done) but links none of it, read before REREAD_HOST_HEADINGS:
@@ -36147,7 +36213,7 @@ HOST_ERA_RESCAN = "solution host, the heading's place by its title unread, 1947-
 #: Once: a host of an ERA_HEADINGS year whose solutions_only read is older than this is due (host_rescan_due).
 REREAD_HOST_ERAS = "2026-10-29T08:15:00+00:00"
 #: The reasons of a scan unit read in its solution bands alone (scan_unit's `host`).
-HOST_REASONS = (HOST_SCAN, HOST_RESCAN, HOST_GRID_RESCAN, HOST_COLUMN_RESCAN, HOST_WEEK_ON_RESCAN, HOST_LAYOUT_RESCAN, HOST_ERA_RESCAN)
+HOST_REASONS = (HOST_LAGGED, HOST_SCAN, HOST_RESCAN, HOST_GRID_RESCAN, HOST_COLUMN_RESCAN, HOST_WEEK_ON_RESCAN, HOST_LAYOUT_RESCAN, HOST_ERA_RESCAN)
 #: The refusal causes RANKS' frozen literal ranks; a cause after them is ranked by its own tools/reasons/ file.
 #: (Defined here, not by slicing REFUSALS' definition: that is code read_solution reaches, so editing it moves the solution key.)
 FROZEN_REFUSALS = tuple(c for c in REFUSALS if c != "prize-heading")
@@ -36360,7 +36426,8 @@ def _edition_reason(st, paper, d, rel, row, fh, stale, scan, solutions, sources,
         key = (True, fh, tuple(n in answerless for n in nums), own, any(own) and has_host(d))
     else:
         key = (False, fh, tuple(n in solutions for n in nums + [v["number"] for v in mended_verdicts(scan, row)]), seen_by,
-               tuple(sources.get(v["number"]) for v in row.get("verdicts", ()) if v.get("solutionFrom")))
+               tuple(sources.get(v["number"]) for v in row.get("verdicts", ()) if v.get("solutionFrom")),
+               tuple(_filed_folder(filing_series(paper), v.get("number")) for v in row.get("verdicts", ())))
     hit = st.reasons.get(rel)
     if hit is not None and hit[0] is row and hit[1] == key:
         return hit[2]
@@ -36550,10 +36617,11 @@ def _plan_paper_fresh(paper, cache, ledger, reread, asked, dirs, st=None):
                 u.update(reason=HOST_SCAN, rank=RANKS[HOST_SCAN], gain=hosts[u["rel"]])
         scan_units.sort(key=lambda u: u["reason"] != HOST_SCAN)  # stable: the order within each group stands
     # Hosts whose scan stands but whose solution bands were read before REREAD_HOST_COLUMNS, ahead too.
-    rescans = host_rescans(paper, dirs, rels, stale_set, solutions, held, known)
+    rescans = host_rescans(paper, dirs, rels, stale_set, solutions, held, known, fhs)
     if rescans:
         scan_units[:0] = [{"kind": "scan", "paper": paper.key, "rel": rels[d], "rank": RANKS[HOST_RESCAN], "date": day_of(d),
-                           "reason": host_rescan_reason((known or {}).get(rels[d])), "gain": rescans[rels[d]]}
+                           "reason": host_rescan_reason((known or {}).get(rels[d])) if filing_series(paper) == SERIES else HOST_LAGGED,
+                           "gain": rescans[rels[d]]}
                           for d in sorted((d for d in dirs if rels[d] in rescans), key=newest, reverse=True)]
     # A scan no read waits on, of an edition whose last scan found only puzzles that will not file.
     scans_before = len(scan_units)
@@ -36742,6 +36810,23 @@ def week_on_host(row):
 _WEEK_ON_HOSTS = frozenset(WEEK_ON_SOLUTIONS.values())
 
 
+def lagged_hosts(paper, dirs, rels, solutions, fhs, known):
+    """{rel: puzzles} of the editions `dirs` owed a solutions-only read for filed short puzzles of another paper than
+    the Times (answer_waits.host_wants): none whose heading is linked, none this code read the page for already, and
+    Gale's alone (an archive.org page's text is what its scan reads; solutions_only reads none). Told by the item's
+    name: no file is touched, so a page not yet copied here (local_mirror) is planned and waits for its copy."""
+    out = {}
+    for d in dirs:
+        wants = [n for n in answer_waits.host_wants(paper, edition_date(d)) if n not in solutions]
+        if not wants or not d.parent.name.startswith("Gale"):
+            continue
+        row = (known or {}).get(rels[d]) or {}
+        only = row.get("solOnly") if only_current(row, paper_of(d), (fhs or {}).get(d)) else None
+        if answer_waits.unasked(only, wants):
+            out[rels[d]] = len(wants)
+    return out
+
+
 def host_rescan_reason(row):
     """The reason a host_rescan_due ledger `row` is read: HOST_RESCAN when its solutions_only read is older
     than REREAD_HOST_HEADINGS (or there is none), HOST_GRID_RESCAN when older than REREAD_HOST_GRIDS (loose_bands
@@ -36756,10 +36841,12 @@ def host_rescan_reason(row):
         else HOST_WEEK_ON_RESCAN if at < REREAD_HOST_WEEK_ON and week_on_host(row) else HOST_LAYOUT_RESCAN
 
 
-def host_rescans(paper, dirs, rels, stale_set, solutions, held, known):
+def host_rescans(paper, dirs, rels, stale_set, solutions, held, known, fhs=None):
     """{rel: puzzles} of the Gale Times editions whose scan stands, host_days of a puzzle filed with
     every clue and not every answer (answerless_puzzles), that link none of those puzzles and are
     host_rescan_due: solution_hosts' stale hosts' kin, read in their solution bands alone (HOST_RESCAN)."""
+    if filing_series(paper) != SERIES:
+        return lagged_hosts(paper, [d for d in dirs if d not in stale_set], rels, solutions, fhs, known)
     if paper is not GALE:
         return {}
     want, on = {}, set(map(edition_date, dirs))
@@ -36781,7 +36868,7 @@ def solution_hosts(paper, st, dirs, rels, stale_set, scans, solutions, held, fhs
     (its scan by this code links what it links), as is one whose archive.org text prints headings that link
     none of its puzzles (_text_linked); one with no text or whose text is not read yet is kept."""
     if filing_series(paper) != SERIES:
-        return {}
+        return lagged_hosts(paper, [d for d in dirs if d in stale_set], rels, solutions, fhs, known)
     want, on = {}, set(map(edition_date, dirs))
     for n, day in answerless_puzzles(filing_series(paper), held, solutions).items():
         for host in host_days(day, on):
@@ -37230,6 +37317,13 @@ def scan_of(row, paper, fh=None):
     return scan
 
 
+def lagged_due(rel, row, fh):
+    """Whether edition `rel` (ledger `row`, files hash `fh()`) is owed a solutions-only read by answer_waits."""
+    p = _CURRENT_PAPER.get(rel) or paper_of(Path(rel))
+    wants = answer_waits.host_wants(p, edition_date(Path(rel)))
+    return bool(wants) and answer_waits.unasked(row["solOnly"] if only_current(row, p, fh()) else None, wants)
+
+
 def scan_unit(paper, rel, cache=CACHE, ledger=None, host=False, shed=None):
     """Scan one edition and add its row to the ledger (scan_queue.append),
     unless another unit holds it or its scan stands: "scanned", "busy",
@@ -37252,7 +37346,8 @@ def scan_unit(paper, rel, cache=CACHE, ledger=None, host=False, shed=None):
         if shed is not None:
             shed()
         # A host due its solutions-only read once more (HOST_RESCAN) is read so whether its scan stands or not.
-        due = host and host_rescan_due(paper_of(d), row)
+        wants = answer_waits.host_wants(paper_of(d), edition_date(d)) if host else []
+        due = host and (host_rescan_due(paper_of(d), row) or lagged_due(rel, row, lambda: fh))
         current = scan_current(row, fh, rel)
         if current and not due:
             return "current"
@@ -37266,12 +37361,14 @@ def scan_unit(paper, rel, cache=CACHE, ledger=None, host=False, shed=None):
                 if downloads.media_failure(e):
                     raise  # the media's error: the unit ends deferred or failed, no row kept
                 progress(f"solutions-only read of {rel} failed, scanning whole: {scan_queue.failure((rel,), e)}")
-                found = None
+                found = ((row.get("solOnly") or {}).get("scan") or {"date": str(edition_date(d)), "item": d.parent.name,
+                         "puzzles": [], "solutions": []}) if wants and current else None
             if found is not None:
                 progress(f"scanned {rel} for its solutions: {len(found['solutions'])} solution heading(s)")
                 scan_queue.append(ledger, [{**row, "edition": rel, "solOnly": {
                     "v": SOLUTIONS_ONLY, "scanKey": scan_key(paper_of(d)), "filesHash": fh, "scan": found,
-                    "at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")}}])
+                    "at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+                    **({"asked": wants} if wants else {})}}])
                 return "scanned"
             if current:
                 return "current"  # its scan stands: no whole scan for a host's solutions

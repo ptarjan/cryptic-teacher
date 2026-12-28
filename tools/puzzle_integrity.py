@@ -2021,10 +2021,16 @@ def check_new_punctuation(old, new, flags):
 
 
 #: Puzzles whose page was read and prints one clue on two lights of one list,
-#: each with its own count: {puzzle id: the lights}. book-10093's "One that's
+#: each with its own count: {puzzle id: each such set of lights}. book-10093's "One that's
 #: concerned with at least six clubs, perhaps" is (6) CADDIE and (4) SLAM;
-#: listener-778's "See 11-15" is (4) FROG and (4) MITE, its battle's two sides.
-PRINTED_TWICE = {"book-10093": {"1-across", "25-across"}, "listener-778": {"34-across", "35-across"}}
+#: listener-778's "See 11-15" is (4) FROG and (4) MITE, its battle's two sides. Listener 1309 clues each food or drink
+#: by its region alone (its preamble), and prints "China" at (8) and at (5).
+PRINTED_TWICE = {"book-10093": ({"1-across", "25-across"},), "listener-778": ({"34-across", "35-across"},),
+                 "listener-1309": ({"32-down", "49-down"},),
+                 "telegraph-1771": ({"8-down", "21-down"}, {"27-across", "41-across"}),
+                 "telegraph-4498": ({"14-down", "16-down"},),
+                 # "Mail to fight with?" at (4-3) and at (6-3), both seen on the page's crop
+                 "cryptic-20737": ({"1-across", "10-across"},)}
 
 
 def check_duplicated_clues(puzzle, flags):
@@ -2040,7 +2046,7 @@ def check_duplicated_clues(puzzle, flags):
     for ids in duplicated_clues(puzzle.get("entries") or [], one_list=True):
         if any(corrected_clue(puzzle.get("id"), i) is not None for i in ids):
             continue
-        if set(ids) == PRINTED_TWICE.get(puzzle.get("id")):
+        if set(ids) in PRINTED_TWICE.get(puzzle.get("id"), ()):
             continue
         flags.append(("SHAPE", puzzle.get("id"), Finding(f"{', '.join(ids)}: one clue read onto "
                       f"{len(ids)} lights, so the others' clues were lost: file it on the light "

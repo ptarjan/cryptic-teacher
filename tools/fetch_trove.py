@@ -295,10 +295,9 @@ class Trove:
                  for p in re.findall(r"<p>(.*?)</p>", ocr.decode("utf-8", "replace"), re.DOTALL)]
         with atomic(os.path.join(d, "ocr.txt")) as f:
             f.write("\n".join(p for p in paras if p) + "\n")
-        grid = grid_zone(zones)
+        grid, img, level = grid_zone(zones, lambda z: self.crop(z["page"], z))
         meta["grid"] = grid
         if grid:
-            img, level = self.crop(grid["page"], grid)
             with atomic(os.path.join(d, "grid.jpg"), "wb") as f:
                 img.save(f, format="JPEG", quality=92)
             meta["grid_level"], meta["grid_px"] = level, list(img.size)
@@ -344,10 +343,40 @@ class Trove:
         return canvas.crop((int(x1) - ox, int(y1) - oy, int(x2) - ox, int(y2) - oy)), level
 
 
-def grid_zone(zones):
-    """The crossword grid: the largest roughly square zone at least 300px wide."""
+def grid_zone(zones, crop):
+    """(zone, image, level) of the crossword grid: the largest roughly square zone at least 300px wide whose
+    picture, `crop(zone)` -> (image, level), is a grid (is_grid). Shape alone took a column of clues for one
+    (1 June 1985: Across 1-15, 465x469), which then was left out of the clue zones. (None, None, None) when
+    no zone qualifies: every zone is then a clue zone."""
     sq = [z for z in zones if z["w"] >= 300 and 0.75 <= z["w"] / z["h"] <= 1.33]
-    return max(sq, key=lambda z: z["w"] * z["h"]) if sq else None
+    for z in sorted(sq, key=lambda z: z["w"] * z["h"], reverse=True):
+        img, level = crop(z)
+        if is_grid(img):
+            return z, img, level
+    return None, None, None
+
+
+def is_grid(img):
+    """Whether `img` shows a crossword grid, empty or filled: ruled lines both ways, or solid black squares.
+    Measured on 2,013 saved crops: clue text has at most 1 rule and under 3% solid ink; grids have 5 rules
+    or more, and those without a drawn frame (2 or 3) have 15% solid ink or more."""
+    from PIL import Image, ImageFilter
+    g = img.convert("L")
+    g = g.resize((300, max(30, round(300 * g.height / g.width))), Image.BOX)
+
+    def rules(im):
+        """Long upright rules in the middle one of three bands (a band, so a tilted rule still counts)."""
+        found = []
+        for k in range(3):
+            band = im.crop((0, k * im.height // 3, im.width, (k + 1) * im.height // 3)).point(lambda p: 255 if p < 160 else 0)
+            col = band.resize((im.width, 1), Image.BOX).tobytes()
+            found.append(sum(c >= 153 and (i == 0 or col[i - 1] < 153) for i, c in enumerate(col)))
+        return sorted(found)[1]
+
+    if min(rules(g), rules(g.transpose(Image.TRANSPOSE))) >= 5:
+        return True
+    solid = g.point(lambda p: 255 if p < 128 else 0).filter(ImageFilter.MinFilter(9)).filter(ImageFilter.MaxFilter(9))
+    return solid.histogram()[255] >= 0.15 * g.width * g.height
 
 
 #: Smallest zone width in pixels: Trove's level 6, half the top resolution,

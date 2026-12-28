@@ -139,7 +139,12 @@ check("NUMBER_FIX 3 re-dues a number refusal inside a run", False,
       gm.read_done({**stale, "numberFix": 2, "runFix": gm.RUN_FIX}))
 check("NUMBER_FIX 3 leaves a gap page (no run) as it was", True,
       gm.read_done({**stale, "date": "1976-07-04", "numberFix": 2, "runFix": gm.RUN_FIX}))
-check("a one-page run needs its own number printed", None, gm.run_number(D(1978, 2, 26), "nothing"))
+check("a one-page run needs its own number printed", None, gm.run_number(D(1980, 3, 23), "nothing"))
+# 1978-02-26 prints only the solution to the week before (one below its own) and the winners (two below): the
+# -127 bridge numbers it; a one-page run there had asked for its own number and refused it.
+_w = gm.week(D(1978, 2, 26))
+check("last week's solution and the winners two back number the page one above the solution", (_w - 127, "offset run"),
+      gm.number_of((None, D(1978, 2, 26)), f"awarded Mephisto {_w - 128} Across. Mephisto {_w - 129}: A. Winner", None))
 check("number_of takes the run's number before 1995", (w - 121, "offset run"),
       gm.number_of((None, D(1975, 3, 9)), "Mephisto Crossword No %d" % (w - 121), None))
 part = {"file": "x.pdf", "number": 2055, "whole": False, "blank": ["1-down", "2-down"], "version": gm.VERSION}

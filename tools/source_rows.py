@@ -239,7 +239,11 @@ COUNTS_STATED = re.compile(
     r"(?i)\b(?:apparent|deliberate|intentional)\s+(?:mistakes|errors)\b"
     r"|\b(?:enumerations?|letter[- ]counts?|counts|numbers in brackets|bracketed numbers)\b[^.]{0,60}?"
     r"\b(?:wrong|incorrect|false|misleading|inaccurate|mistaken)\b"
-    r"|\b(?:wrong|incorrect|false|misleading|inaccurate|mistaken)\s+(?:enumerations?|letter[- ]counts?|counts)\b")
+    r"|\b(?:wrong|incorrect|false|misleading|inaccurate|mistaken)\s+(?:enumerations?|letter[- ]counts?|counts)\b"
+    # or that the counts leave part of the answer out (Listener 1782: "...the number of letters in the light,
+    # excluding the significant word or syllable")
+    r"|\b(?:enumerations?|letter[- ]counts?|counts|(?:numbers|figures) in brackets|bracketed (?:numbers|figures))\b"
+    r"[^.:;]{0,100}?\b(?:excluding|exclusive of)\s+(?:the|an?|any|one)\s+(?:\w+\s+){0,2}?(?:words?|syllables?|letters?)\b")
 
 
 def counts_waived(puzzle):
@@ -605,6 +609,21 @@ def mended_numbers(pid, printed, starts):
         if belongs is not None:
             out[cell] = belongs
     return out
+# The clues whose odd letters were seen on the scan: {(puzzle id, entry id): (the clue's text as typed off the page, the
+# same, what a crop of its print showed)}. A letter standing alone ("d ≠ y", "sq. m", "b. Gooch") is a reading's speck
+# far more often than the print's, so the stray-letter check takes one only in these very words (ocr_clues.lone_printed).
+# A row needs a small crop of the clue, and is committed with its puzzle.
+PRINTED_LETTERS = load_source_table("printed_letters")
+
+
+@functools.lru_cache(maxsize=None)
+def _seen_texts():
+    return frozenset(row[0] for row in PRINTED_LETTERS.values())
+
+
+def seen_print(text):
+    """Whether the clue `text`, letter for letter, was seen printed on a scan (PRINTED_LETTERS)."""
+    return (text or "") in _seen_texts()
 
 
 def printed_count_wrong(pid, eid, printed):

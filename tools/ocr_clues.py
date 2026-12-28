@@ -3731,7 +3731,7 @@ def bled(text, printed=()):
     the page's own words (PAGE_TEXT), a list's heading (HEADING_IN), a
     bracket it never closes or opened (unpaired: a speck, or a count torn
     off) unless `printed` (the clue's asPrinted) keeps it, or a square
-    bracket or brace (a misread count or speck). No OCR filer writes such a
+    bracket or brace (a misread count or speck) no crop was seen to print. No OCR filer writes such a
     clue (scan_queue.file_puzzle)."""
     text = text or ""
     # A number the clue's asPrinted keeps ("24" of "24 English trees": a reference to a light) is the clue's own words.
@@ -3754,7 +3754,9 @@ def bled(text, printed=()):
     if k is not None and holding(text, k) not in printed:
         return f"holds a bracket it never pairs: {text[max(0, k - 12):k + 12].strip()!r}"
     m = re.search(r"[\[\]{}]", text)
-    if m:
+    import source_rows  # not at the top: source_rows' imports come back round to this module
+    # a square bracket a crop was seen to print (No 431's "[Chambers '88 not '93]") is the clue's own
+    if m and not source_rows.seen_print(text):
         return f"holds a square bracket or brace, which no clue prints: {text[max(0, m.start() - 12):m.end() + 12].strip()!r}"
     return None
 
@@ -4757,8 +4759,12 @@ EARLIER_REPEAT = "an earlier word repeated inside the clue"
 def lone_printed(text):
     """The lone small letters of a clue a print can itself set, which the stray-letter check passes where two readers typed
     them (asPrinted): an "x" for the times sign, every one directly before a figure ("x 8?"), and an "o" for "of", every
-    one between two words ("a ring o waggons")."""
+    one between two words ("a ring o waggons"). Every token of a clue a crop was seen to print letter for letter
+    (source_rows.seen_print)."""
+    import source_rows  # not at the top: source_rows' imports come back round to this module
     raw = (text or "").split()
+    if source_rows.seen_print(text):
+        return set(raw)
 
     def after_word(i):
         return 0 < i < len(raw) - 1 and raw[i - 1].isalpha() and raw[i + 1][:1].isalpha()
@@ -5083,7 +5089,8 @@ def suspect(text, vouched=(), printed=()):
         s = raw.strip(EDGE)
         if not s or raw in printed or PRINT_OWN.fullmatch(raw.rstrip(",;:)\"'”")):
             continue
-        if clue_text.figure_dashed(raw.strip(",.;:!?()\"'")) or clue_text.XREF_GLUED.fullmatch(s):
+        if clue_text.figure_dashed(raw.strip(",.;:!?()\"'")) or clue_text.XREF_GLUED.fullmatch(s) \
+                or clue_text.XREF_SHORT.fullmatch(s):
             continue
         if DIGIT_IN_WORD.search(s) and not COUNTED.fullmatch(s.lstrip("£$")):
             out.append((raw, "a digit inside a word"))

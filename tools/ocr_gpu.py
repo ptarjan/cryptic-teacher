@@ -1111,7 +1111,8 @@ def worker():
     made.append(server)
     sock = socket.socket()
     sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-    sock.bind((os.environ.get("CT_GPU_BIND") or "0.0.0.0", CARD_PORT))
+    # This container's own address on the docker network, where the units' containers reach it by name; no other interface.
+    sock.bind((os.environ.get("CT_GPU_BIND") or socket.gethostbyname(socket.gethostname()), CARD_PORT))
     sock.listen(64)
     say(f"serving on {CARD_PORT}, version {VERSION}, load cap {load_cap()}, card (used, free) MB {card_memory()}, "
         f"{sorted(models)}")

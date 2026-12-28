@@ -1,7 +1,8 @@
-"""file_typed_pages: two readers' clues settled into one list, and what holds a typed Telegraph, Mephisto or Listener page."""
+"""file_typed_pages: two readers' clues settled into one list, and what holds a typed Telegraph, Mephisto, Jumbo or Listener page."""
 import _path  # puts tools/ on sys.path
 
 import copy
+import datetime
 import json
 import tempfile
 from pathlib import Path
@@ -85,12 +86,34 @@ def test_a_walled_grid_stands_on_two_typings_and_a_clue_and_count_for_every_ligh
     walled = [r[:4] + "#" + r[5:] for r in ROWS]  # the middle column solid: two halves
     assert typed.typed_grid(None, {"a": walled, "b": walled}) == (walled, None)
     assert typed.typed_grid(None, {"a": walled})[0] is None and typed.typed_grid(None, {"a": walled, "b": ROWS})[0] is None
+    flag = ["#...#...#", *walled[1:]]  # a mirror, left to right, and no half turn
+    assert typed.typed_grid(None, {"a": flag, "b": flag}) == (flag, None)
+    plain = ["#" + ROWS[0][1:-1] + "#", *ROWS[1:]]  # the same mirror in one patch stays held
+    assert typed.typed_grid(None, {"a": plain, "b": plain})[0] is None
     entries = [{"number": n, "direction": "across", "length": 4} for n in (1, 3)]
     clues = {"1-across": ("Fish", "4"), "3-across": ("Fowl", "4")}
     assert typed.unclued_of_walled(walled, {"entries": entries}, clues) == []
     for short in ({"1-across": ("Fish", "4")}, {**clues, "3-across": ("Fowl", None)}):
         assert typed.unclued_of_walled(walled, {"entries": entries}, short) == ["3-across"], short
     assert typed.unclued_of_walled(ROWS, {"entries": entries}, {}) == []
+
+
+def test_a_head_clues_printed_label_links_a_tail_the_page_gives_no_line():
+    copy_ = {"entries": [{"number": n, "direction": "across", "length": length} for n, length in ((1, 9), (9, 7), (10, 7))]}
+    lengths = {"1-across": 9, "9-across": 7, "10-across": 7}
+    clues = {"1-across": ("(1, 9) It's really a criminal display", "7,2,7"), "10-across": ("The painter", "7")}
+    assert held.linked_tails(copy_, clues, lengths) == {"1-across": ["1-across", "9-across"]}
+    for off in ({**clues, "1-across": (clues["1-across"][0], "7,2")}, {**clues, "9-across": ("A clue of its own", "7")},
+                {**clues, "1-across": ("(1, 11) It's really a criminal display", "7,2,7")}):
+        assert held.linked_tails(copy_, off, lengths) == {}, off
+
+
+def test_the_days_crashed_or_gridless_verdict_is_checked_afresh():
+    crashed = ("e", {"refused": "crashed: Fail", "cause": "crashed"}, "", {"number": 576})
+    gridless = ("e", {"refused": "the ink under the title is 8x402, not a grid"}, "", {"number": 2801})
+    judged = ("e", {"number": 1}, "", {"number": 1})
+    assert typed.afresh({}) and typed.afresh({"e": crashed}) and typed.afresh({"e": gridless})
+    assert not typed.afresh({"e": judged}) and not typed.afresh({"e": crashed, "f": judged})
 
 
 def test_a_page_the_ledger_refuses_for_its_title_is_not_made():
@@ -395,7 +418,7 @@ def test_the_row_names_its_readers():
 
 
 def test_a_typed_count_lays_its_word_breaks():
-    fa = SimpleNamespace(concise_gale=lambda *a: False, GALE_TELEGRAPH=None)
+    fa = SimpleNamespace(concise_gale=lambda *a, **k: False, GALE_TELEGRAPH=None)
     copy_ = {"entries": [{"number": 1, "direction": "across", "length": 9, "clue": {"text": "", "missing": True}}]}
     puzzle, why = held.typed_copy(fa, copy_, {"1-across": ("Two words", "4,5")})
     assert not why and puzzle["entries"][0]["clue"] == {"text": "Two words", "enumeration": "4,5",
@@ -509,9 +532,10 @@ def test_two_readers_labels_link_lights_of_a_list_with_no_counts():
                          for k, n in lengths.items()]}
     clues = {"1-across": (text, None), "1-down": ("Kept", None)}
     assert "missing ['4-across']" in held.typed_copy(fa, copy_, clues)[1]
-    puzzle, why = held.typed_copy(fa, copy_, clues, linked={"1-across": ["1-across", "4-across"]})
+    puzzle, why = held.typed_copy(fa, copy_, {**clues, "4-across": ("See 1A.", None)},
+                                 groups={"1-across": ["1-across", "4-across"]})
     first, tail, _ = puzzle["entries"]
-    assert why is None and first["group"] == ["1-across", "4-across"] and tail["clue"] == {"text": "See 1"}
+    assert why is None and first["group"] == ["1-across", "4-across"] and tail["clue"] == {"text": "See 1A."}
     assert first["clue"] == {"text": text, "enumeration": "14", "countFrom": "grid"}
 
 
@@ -597,6 +621,18 @@ def test_a_lone_o_between_words_passes_only_as_two_readers_typed_it():
     assert ocr_clues.suspect(clue) and held.odd_alike("Waggons in a ring o") == []
 
 
+def test_a_letter_standing_alone_is_the_prints_only_in_words_seen_on_the_scan():
+    import ocr_clues
+    import source_rows
+    clue = "Elegant way of expressing d \u2260 y"
+    assert source_rows.seen_print(clue) and not source_rows.seen_print(clue + " t")
+    assert held.odd_alike(clue) == ["\u2260", "d", "y"] and ocr_clues.suspect(clue, printed=["\u2260", "d", "y"]) == []
+    assert ocr_clues.suspect(clue)  # not without asPrinted
+    assert held.odd_alike("Elegant way of saying d \u2260 y") == ["\u2260"]  # the letters are not taken
+    _, _, alike, lines = typed.settled({"opus": {"26-across": (clue, "6")}}, {"26-across": ("ours", "6")}, one_reader=True)
+    assert not lines and alike == {"26-across"}
+
+
 def test_a_light_the_page_prints_no_clue_for_is_one_named_that_no_reader_typed():
     copy_ = {"entries": [{"number": 13, "direction": "across", "clue": {"text": "Out of order"}},
                          {"number": 16, "direction": "across", "clue": {"missing": True}}]}
@@ -646,6 +682,23 @@ def test_a_linked_tail_without_text_points_at_its_head():
     for mine, want in (("See 9", "See 9"), ("Two lights", "See 9A."), ("Two lights and the next clue (6)", "See 9A."), ("Another clue", None)):
         laid = typed.listener_reading({"clues": {"12-down": {"text": mine}}}, clues, set(), cells)["clues"]
         assert (laid.get("12-down") or {}).get("text") == want
+
+
+def test_a_told_barred_grid_leaves_its_unnumbered_runs_of_two():
+    import file_gale_listener as fgl
+    rows = ["....", ".r..", "....", "...."]
+    # the print numbers neither run of two of the second row, so the third row's light is 5
+    ours = [{"grid": {"rows": rows}, "fit": {"rows": rows, "printed": [[2, 0, 5], [3, 0, 6]]}}]
+    assert "does not number" in typed.told_grids(fgl, ours, {"rows": rows})[2]
+    runs = [{"x": 0, "y": 1, "direction": "across"}, {"x": 2, "y": 1, "direction": "across"}]
+    found, lit, why = typed.told_grids(fgl, ours, {"rows": rows, "unnumbered": runs})
+    assert not why and lit == ["....", "rrr.", "....", "...."] and found[0]["fit"]["rows"] == lit
+    page, shut, why = fgl.page_bars(found[0]["grid"], lit)
+    assert not why and page == rows and sorted(cells[0] for _, cells in shut) == [(1, 0), (1, 2)]
+    # one run left numbered does not fit the numbers read, and what is no run of two is not taken for one
+    assert "does not number" in typed.told_grids(fgl, ours, {"rows": rows, "unnumbered": runs[:1]})[2]
+    four = {"x": 0, "y": 0, "direction": "across"}
+    assert "no run of two" in typed.told_grids(fgl, ours, {"rows": rows, "unnumbered": [*runs, four]})[2]
 
 
 def test_with_no_count_a_label_stands_where_our_group_names_the_same_lights():
@@ -889,6 +942,349 @@ def test_a_stop_printed_inside_the_count_bracket_is_no_part_of_the_count():
         path = Path(tmp) / "canberra-850405.txt"
         path.write_text("A 10 Gives precedence to Cuban overture (7.)\n", encoding="utf-8")
         assert held.typed_clues([path]) == ({"10-across": ("Gives precedence to Cuban overture", "7")}, None)
+
+
+def test_counts_a_preamble_leaves_part_of_the_answer_out_of_are_waived():
+    waived = typed.source_rows.counts_waived
+    assert waived({"preamble": "The figures in brackets indicate in each case the number of letters in the light, "
+                               "excluding the significant word or syllable: the number of words is not indicated."})
+    assert not waived({"preamble": "The figures in brackets are the numbers of letters in the lights."})
+
+
+def test_a_typed_link_label_names_the_tail():
+    copy_ = {"entries": [{"number": n, "direction": d, "length": k} for n, d, k in
+                         ((1, "across", 6), (4, "across", 8), (4, "down", 5), (6, "down", 4))]}
+    with tempfile.TemporaryDirectory() as d:
+        (path := Path(d) / "a.txt").write_text("A 1 & 4 Blow it! (3,3,6,2)\nD 4 Its own clue (5)\n")
+        clues, _ = held.typed_clues([path])
+    assert clues["1-across"] == ("& 4 Blow it!", "3,3,6,2")
+    laid, grouped = held.label_links(copy_, clues)
+    assert laid["1-across"] == ("Blow it!", "3,3,6,2") and laid["4-across"] == ("See 1", None)
+    assert held.linked_tails(grouped, laid, {"1-across": 6, "4-across": 8}) == {"1-across": ["1-across", "4-across"]}
+    laid, grouped = held.label_links(copy_, {"1-across": (", 4 & 6 Words", "18"), "6-down": ("See 1", None)})
+    assert held.linked_tails(grouped, laid, {"1-across": 6, "4-across": 8, "6-down": 4}) == {
+        "1-across": ["1-across", "4-across", "6-down"]}
+    for text in ("& 9 Words", ", 4 & 9 Words", "& 4 & 6 Words", "Words & 4 more"):
+        assert held.label_links(copy_, {**clues, "1-across": (text, "14")})[0]["1-across"] == (text, "14")
+
+
+def test_a_square_of_thin_grey_lines_is_boxed():
+    from PIL import Image, ImageDraw
+    img = Image.new("L", (1000, 1000), 255)
+    draw = ImageDraw.Draw(img)
+    for i in range(16):
+        draw.line((100 + 20 * i, 500, 100 + 20 * i, 800), fill=180)
+        draw.line((100, 500 + 20 * i, 400, 500 + 20 * i), fill=180)
+    draw.rectangle((500, 100, 900, 200), outline=0)  # a ruled advertisement, no square
+    (box,) = typed.ruled_squares(img)
+    assert max(abs(a - b) for a, b in zip(box, (100, 500, 401, 801))) <= 3
+
+
+def test_a_labelled_across_chain_leaves_the_down_leader_of_its_number_its_own_tail():
+    copy_ = {"entries": [{"number": n, "direction": d} for n, d in ((1, "across"), (4, "across"), (1, "down"), (21, "down"))]}
+    clues, grouped = held.label_links(copy_, {"1-across": ("& 4 Words", "14"), "1-down": ("More", "8,6"),
+                                              "21-down": ("See 1 down", None)})
+    assert held.linked_tails(grouped, clues, {"1-across": 6, "4-across": 8, "1-down": 8, "21-down": 6}) == {
+        "1-across": ["1-across", "4-across"], "1-down": ["1-down", "21-down"]}
+
+
+def test_a_page_refused_for_the_ink_under_its_title_keeps_its_number():
+    for why in ("the ink under the title is 596x448, not a grid", "no ink under the title"):
+        assert typed.clues_refused({"refused": why, "cause": "not-a-grid"}), why
+    assert not typed.clues_refused({"refused": "the grid is the Polymath's, its title heads it", "cause": "not-a-grid"})
+
+
+def test_a_link_that_says_its_direction_may_name_a_light_with_a_clue_of_its_own():
+    entries = [{"number": 8, "direction": "down", "length": 5}, {"number": 22, "direction": "across", "length": 4},
+               {"number": 23, "direction": "across", "length": 5}]
+    clues = {"8-down": ("& 22 across Take the by-pass", "5,4"), "22-across": ("& 23 Static", "4,5")}
+    out, copy_ = typed.held_copies.label_links({"entries": entries}, clues)
+    assert [e.get("group") for e in copy_["entries"]] == [["8-down", "22-across"], ["22-across", "23-across"], None]
+    assert copy_["entries"][0]["selfClued"] == ["22-across"]
+    tails = typed.held_copies.linked_tails(copy_, out, {"8-down": 5, "22-across": 4, "23-across": 5})
+    assert tails == {"8-down": ["8-down", "22-across"], "22-across": ["22-across", "23-across"]}
+    unsaid = {**clues, "8-down": ("& 22 Take the by-pass", "5,4")}
+    assert typed.held_copies.label_links({"entries": entries}, unsaid)[0]["8-down"] == unsaid["8-down"]
+
+
+def test_a_grid_of_grey_rules_is_cut_between_the_ink_split_and_the_paper():
+    import numpy as np
+    import pale_grid
+    gray = np.full((100, 100), 250, dtype=np.uint8)
+    gray[:40] = 10  # blocks
+    gray[60:63] = 190  # a thin grey rule
+    low, high = pale_grid.between_cuts(gray)
+    assert 190 < low < high < 250, (low, high)
+    assert pale_grid.pale_whys("the white cells span 7 rows and 8 columns")
+
+
+def test_a_count_printed_wrong_with_its_row_is_no_fault():
+    import file_archive_org_puzzles as fa
+    import source_rows
+    puzzle = {"id": "telegraph-0", "entries": [{"number": 6, "direction": "down", "length": 6,
+                                                "clue": {"text": "Social distinction", "enumeration": "7"}}]}
+    assert list(fa.faults(puzzle)) == ["6-down"]
+    source_rows.PRINTED_COUNT_WRONG[("telegraph-0", "6-down")] = ["7", "6", ""]
+    try:
+        assert not fa.faults(puzzle)
+    finally:
+        del source_rows.PRINTED_COUNT_WRONG[("telegraph-0", "6-down")]
+
+
+def test_white_cells_a_cell_apart_span_their_grid_and_a_lost_line_is_squared_back():
+    cells = [(100 + 50 * c, 100 + 50 * r, 46, 46) for r in range(9) for c in range(8) if (r + c) % 5]
+    far = [(900, 100 + 50 * r, 46, 46) for r in range(3)]
+    assert typed.lattice_boxes(cells + far, 30) == [(96, 96, 500, 550)]
+    assert typed.lattice_boxes(far, 30) == []
+    assert typed.squared((96, 96, 500, 550)) == [(96, 96, 500, 550), (46, 96, 500, 550), (96, 96, 550, 550)]
+    assert typed.squared((0, 0, 10, 10)) == [(0, 0, 10, 10)]
+
+
+def test_a_page_of_a_day_filed_under_another_number_is_not_this_numbers():
+    known = {"a/1969-06-28": 1, "a/1969-07-04": 2}
+    assert typed.not_elsewhere(known, 13553, {"1969-07-04": 13558}, lambda e: e[2:]) == {"a/1969-06-28": 1}
+    assert typed.unjudged("e", {"cause": "number-date-mismatch", "refused": "x"}, "", {"number": 1})
+
+
+def test_the_issues_held_leave_out_the_days_with_no_edition():
+    import datetime
+    import file_archive_org_puzzles as fa
+    with tempfile.TemporaryDirectory() as d:
+        for day in ("1955-03-25", "1955-04-21", "1955-04-22"):
+            (Path(d) / "GaleTelegraph1955UKEnglish" / day).mkdir(parents=True)
+        assert fa.telegraph_issues_held(datetime.date(1955, 3, 25), datetime.date(1955, 4, 22), Path(d)) == 2
+
+
+def test_a_typed_count_printed_wrong_is_fitted_by_its_row_and_filed_as_typed():
+    import source_rows
+    source_rows.PRINTED_COUNT_WRONG[("telegraph-0", "6-down")] = ("7", "6", "test")
+    try:
+        meant, printed = typed.meant_typed("telegraph-0", {"6-down": ("A clue", "7"), "1-across": ("B", None)})
+        assert meant == {"6-down": ("A clue", "6"), "1-across": ("B", None)} and printed == {"6-down": "7"}
+    finally:
+        del source_rows.PRINTED_COUNT_WRONG[("telegraph-0", "6-down")]
+
+
+def test_a_jumbo_takes_the_cryptic_clues_and_none_of_the_concise_s():
+    import gale_jumbo_read as gjr
+    grid = ["." * 23 if r % 2 == 0 else ".#" * 11 + "." for r in range(23)]
+    path = Path("GALE_IF0501200334.pdf")
+    lights = [e for e in gjr.built(path, 99, datetime.date(1997, 3, 29), grid, {})["entries"]]
+    def typed_as(words):
+        return {held.light_of(e): (words.format(n=chr(96 + e["number"]), way=e["direction"]), str(e["length"])) for e in lights}
+    def made(clues, theirs=()):
+        reader = SimpleNamespace(**{**vars(gjr), "page_foreign": lambda laid, lists: {k: "theirs" for k in theirs}})
+        return typed.jumbo_puzzle(reader, path, 99, datetime.date(1997, 3, 29), grid, clues, set(clues), [], 20)
+    cryptic = typed_as("Stone broken {way} by the old sailor in letter {n} of the set")
+    puzzle, why = made(cryptic)
+    assert not why and puzzle["id"] == "timesjumbo-99" and puzzle["date"] == "1997-03-29", why
+    first = next(iter(cryptic))
+    assert made({**cryptic, first: (cryptic[first][0], "2")})[0] is None
+    assert made(typed_as("Plain thing"))[0] is None  # a whole set of them
+    assert first in made(cryptic, theirs=[first])[1]
+
+
+def filed_jumbo(number):
+    """(made(grid, clues), its grid, its clues as typed) of a Jumbo we filed off its picture, with no grid typed."""
+    import file_archive_org_puzzles as fa
+    import gale_jumbo_read as gjr
+    from fetch_puzzle import puzzle_path
+    filed = json.loads(puzzle_path("timesjumbo", number).read_text())
+    grid = fa.trove_solution_ocr.puzzle_grid(filed)
+    clues = {held.light_of(e): (e["clue"]["text"], e["clue"].get("enumeration")) for e in filed["entries"]}
+    path = Path(f"GALE_{filed['source']['url'].split('/doc/')[1].split('/')[0]}.pdf")
+
+    def made(rows, typed_clues):
+        assert typed.typed_grid(rows, {}) == (rows, None)  # our reader's grid stands with none typed
+        puzzle, why = typed.jumbo_puzzle(gjr, path, number, datetime.date.fromisoformat(filed["date"]), rows,
+                                         typed_clues, set(typed_clues), [], 20)
+        return puzzle, why or typed.unwhole(fa, puzzle)
+    return made, grid, clues
+
+
+def moved(grid, *cells):
+    """`grid` with each (row, column, character) set, and the same at its half-turn partner."""
+    rows, last = [list(r) for r in grid], len(grid) - 1
+    for r, c, ch in cells:
+        rows[r][c] = rows[last - r][last - c] = ch
+    return ["".join(r) for r in rows]
+
+
+def test_a_jumbo_with_no_typed_grid_is_held_by_the_light_or_clue_that_disagrees():
+    made, grid, clues = filed_jumbo(570)
+    puzzle, why = made(grid, clues)
+    assert not why and len(puzzle["entries"]) == len(clues), why
+    r, c, to = next((r, c, c + 1) for r in range(len(grid)) for c in range(len(grid) - 1)
+                    if grid[r][c] == "#" and grid[r][c + 1] == ".")
+    wrong_grid = moved(grid, (r, c, "."), (r, to, "#"))
+    why = made(wrong_grid, clues)[1]
+    assert why.startswith("gate: ") and ("-across" in why or "-down" in why), why
+    light = next(k for k, (_, n) in clues.items() if n and n.isdigit())
+    longer = {**clues, light: (clues[light][0], str(int(clues[light][1]) + 1))}
+    assert made(grid, longer)[1] == f"gate: the count does not fit the light in ['{light}']"
+    assert made(grid, {k: v for k, v in clues.items() if k != light})[1] == (
+        f"gate: numbers differ from the grid's: missing ['{light}'], extra []")
+    assert made(grid, {**clues, "999-down": ("A clue with no light", "4")})[1] == (
+        "gate: numbers differ from the grid's: missing [], extra ['999-down']")
+
+
+def test_a_jumbo_s_linked_clue_fills_both_its_lights_in_the_order_printed():
+    # No 900: "See 10" at 16 across. The filed file lacks the leader's count, so it is supplied here
+    made, grid, clues = filed_jumbo(900)
+    words = clues["10-across"][0]
+    puzzle, why = made(grid, {**clues, "10-across": (words, "5,7")})
+    lead = next(e for e in puzzle["entries"] if held.light_of(e) == "10-across")
+    assert not why and lead["group"] == ["10-across", "16-across"], why
+    labelled = {k: v for k, v in clues.items() if k != "16-across"}
+    puzzle, why = made(grid, {**labelled, "10-across": (f"& 16 {words}", "5,7")})
+    assert not why and next(e for e in puzzle["entries"] if held.light_of(e) == "10-across")["clue"]["text"] == words, why
+    assert made(grid, {**clues, "10-across": (f", 16 across {words}", "5,7")})[1] == (
+        "held: a linked clue's label is still on the words of ['10-across']")
+    assert "10-across" in made(grid, {**clues, "10-across": (words, "5,8")})[1]
+    assert "16-across" in made(grid, {**labelled, "10-across": (words, "5,7")})[1]
+
+
+def test_a_light_one_reading_types_twice_is_a_clue_left_over():
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "c.txt"
+        path.write_text("A 1 Another list's clue (4)\nA 1 The first clue (5)\nD 2 Said twice (4)\nD 2 Said twice (4)\n")
+        assert held.typed_twice(path) == ["1-across"]
+
+
+def test_a_page_with_no_reading_of_ours_is_noted_once_and_gets_no_rows():
+    wrote = {"entries": [{"number": 1, "direction": "across", "clue": {"text": "Typed words", "enumeration": "5"}}]}
+    by = {"1-across": ["sonnet", "opus"]}
+    with tempfile.TemporaryDirectory() as tmp:
+        table = Path(tmp) / "typed.tsv"
+        assert typed.typed_record("timesjumbo-99", {}, wrote, by, table) == {}
+        assert table.read_text() == "timesjumbo-99\topus, sonnet\n"
+        rows = typed.typed_record("times-1", {"1-across": ("Misread words", "5")}, wrote, by, table)
+        assert list(rows) == ["times-1/1-across"] and table.read_text().count("\n") == 1
+
+
+def test_a_page_named_by_number_and_day_keeps_both_and_an_odd_name_is_held():
+    ids, held_ = typed.identified(["indysunday-948_2008-04-27", "indysunday-9x", "indysunday-7"], {}, {}, None)
+    assert ids == {"indysunday-948": ("indysunday-948_2008-04-27", "2008-04-27"), "indysunday-7": ("indysunday-7", "")}
+    assert list(held_) == ["indysunday-9x"]
+
+
+def test_a_folder_holding_a_grid_alone_is_a_reading_of_the_grid():
+    with tempfile.TemporaryDirectory() as d:
+        for name, ext in (("sonnet", "txt"), ("sonnet", "grid"), ("solution", "grid")):
+            (Path(d) / name).mkdir(exist_ok=True)
+            (Path(d) / name / f"telegraph-0.{ext}").write_text(".#\n..\n")
+        assert typed.typed_grids(Path(d), "telegraph-0") == {n: [".#", ".."] for n in ("solution", "sonnet")}
+        assert list(typed.readers_of(Path(d))["telegraph-0"]) == ["sonnet"]
+
+
+
+
+def test_a_blank_margin_takes_the_paper_s_tone():
+    import numpy as np
+    page = np.full((4, 8), 255, dtype=np.uint8)
+    page[:, :4] = [180, 10, 180, 180]
+    toned = typed.margin_toned(page)
+    assert (toned[:, 4:] == 180).all() and (toned[:, :4] == page[:, :4]).all()
+    assert typed.margin_toned(page[:, :4]) is None and typed.margin_toned(page[:, 4:]) is None
+
+
+def test_a_list_counting_only_its_answers_of_several_words_is_a_countless_one():
+    some = {"1-across": ("A", None), "2-down": ("B", "3,2"), "3-down": ("C", None)}
+    assert held.mostly_countless(some)
+    assert not held.mostly_countless({**some, "4-down": ("D", "5"), "5-down": ("E", "4")})
+
+
+def test_a_label_the_grid_bears_out_becomes_the_link():
+    def entry(number, direction, length):
+        return {"number": number, "direction": direction, "length": length, "clue": {}}
+    copy_ = {"entries": [entry(3, "down", 7), entry(21, "across", 8)]}
+    clues = {"3-down": ("(3, 21) What Caesar granted?", "7,8")}
+    assert typed.link_labels(copy_, clues) == {"3-down": ("What Caesar granted?", "7,8")}
+    assert copy_["entries"][0]["group"] == ["3-down", "21-across"]
+    assert copy_["entries"][1]["clue"] == {"text": "See 3 down"}
+    short = {"3-down": ("(3, 21) What Caesar granted?", "7")}
+    assert typed.link_labels({"entries": [entry(3, "down", 7), entry(21, "across", 8)]}, short) == short
+    held_copy = {"entries": [{**entry(3, "down", 7), "group": ["3-down", "21-across"]}, entry(21, "across", 8)]}
+    assert typed.link_labels(held_copy, clues)["3-down"] == ("What Caesar granted?", "7,8")
+
+
+def test_a_refusal_for_date_order_is_judged_afresh():
+    row = {"refused": "No 13554 on 1969-06-30 is out of date order with No 13553 on 1969-07-04"}
+    assert typed.unjudged("e", row, "", {"number": 13554})
+    assert not typed.unjudged("e", {"refused": "No 1 is already filed for 1930-01-01, not 1930-01-02"}, "", {"number": 1})
+
+
+def test_a_misprinted_clue_number_comes_off_the_words():
+    table = {("beelzebub-985", "31-across"): ("313 Inexperienced characters (10, 2 words)",
+                                             "31 Inexperienced characters (10, 2 words)", "crop")}
+    clues = {"31-across": ("3 Inexperienced characters (10, 2 words)", None), "1-down": ("3 other words", "4")}
+    assert typed.number_slips("beelzebub-985", clues, table) == {
+        "31-across": ("Inexperienced characters (10, 2 words)", None), "1-down": ("3 other words", "4")}
+
+
+def test_a_square_bracket_stands_only_where_a_crop_printed_it():
+    import ocr_clues
+    import source_rows
+    seen = source_rows.PRINTED_LETTERS["beelzebub-431", "11-across"][0]
+    assert ocr_clues.bled(seen) is None
+    assert ocr_clues.bled(seen.replace("Littoral", "Coastal"))
+
+
+def test_a_count_with_its_words_after_a_dash_is_the_lights_count():
+    assert typed.dash_counts({"13-across": ("Cut outside venue (9 \u2013 2 words)", None), "1-down": ("Plain (2 words)", "4")}) == {
+        "13-across": ("Cut outside venue (2 words)", "9"), "1-down": ("Plain (2 words)", "4")}
+
+
+def test_a_typed_clue_whose_printed_number_the_grid_lacks_is_compared_where_it_was_laid():
+    puzzle = {"entries": [{"number": 9, "direction": "across", "clue": {"text": "Lane MS involving a saint"}},
+                          {"number": 1, "direction": "across", "clue": {"text": "Footballer"}}]}
+    words = {"6-across": "Lane MS involving a saint", "1-across": "Footballer"}
+    assert typed.reworded(puzzle, typed.relaid_numbers(puzzle, words)) == []
+    assert typed.reworded(puzzle, typed.relaid_numbers(puzzle, {**words, "6-across": "Other words"})) == ["6-across"]
+
+
+def test_a_refuted_held_copy_whose_page_is_another_numbers_is_refused_not_a_crash():
+    known = {"e": ("e", {"number": 13553}, "", {"number": 13553})}
+    assert typed.stale_pages(known, "e") == known
+    kept = typed.not_elsewhere(known, 13553, {"1969-07-04": 13558}, lambda edition: "1969-07-04")
+    assert typed.stale_pages(kept, "e") == {}
+    assert "no ledger row" in typed.new_copy(None, typed.stale_pages(kept, "e"), {})[2]
+
+
+def test_a_light_two_linked_answers_share_points_at_both():
+    lights = ((7, "across", 7), (8, "across", 6), (11, "across", 8), (18, "down", 4), (23, "across", 5), (14, "down", 6))
+    copy_ = {"entries": [{"number": n, "direction": d, "length": k} for n, d, k in lights]}
+    clues = {"7-across": ("(7, 11) Payment", "15"), "8-across": ("(8, 11, 18D) Good", "18"),
+             "11-across": ("See 7 and 8", None), "18-down": ("See 8 and 23", None),
+             "23-across": ("(23, 18D) Arrangement", "9"), "14-down": ("Words", "6")}
+    laid, grouped = held.label_links(copy_, clues)
+    assert held.linked_tails(grouped, laid, {e: k for n, d, k in lights for e in [f"{n}-{d}"]}) == {
+        "7-across": ["7-across", "11-across"], "8-across": ["8-across", "11-across", "18-down"],
+        "23-across": ["23-across", "18-down"]}
+    assert laid["11-across"] == ("See 7 and 8", None)
+    # A shared light the list prints no line for is pointed at by the first answer that names it
+    bare = {k: v for k, v in clues.items() if k != "18-down"}
+    laid, grouped = held.label_links(copy_, bare)
+    assert laid["18-down"] == ("See 8", None) and "selfClued" not in grouped["entries"][4]
+    assert [e["group"] for e in grouped["entries"] if e["number"] == 23] == [["23-across", "18-down"]]
+    assert held.points_at("See 11 and 16", 16, "down") and not held.points_at("See 11 and 16", 1, "down")
+    assert not held.points_at("See 1 down", 1, "across") and not held.points_at("See 7 and 8 words", 7, "across")
+
+
+def test_two_counts_joined_by_and_are_read_as_the_count():
+    with tempfile.TemporaryDirectory() as d:
+        (path := Path(d) / "a.txt").write_text("A 7 It comes from tobacco (8 and 6)\n")
+        assert held.typed_clues([path])[0] == {"7-across": ("It comes from tobacco", "8 and 6")}
+
+
+def test_a_terse_down_list_that_fits_its_grid_is_no_quicks():
+    import file_archive_org_puzzles as fa
+    long = [{"text": "one two three four five"}] * 10
+    terse = [{"text": "Boy king?"}] * 10
+    paper = fa.GALE_TELEGRAPH
+    assert fa.concise_gale(paper, {"across": long, "down": terse})
+    assert not fa.concise_gale(paper, {"across": long, "down": terse}, fitted=True)
+    assert fa.concise_gale(paper, {"across": terse, "down": terse}, fitted=True)
 
 
 if __name__ == "__main__":

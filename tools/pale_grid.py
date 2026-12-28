@@ -25,7 +25,7 @@ from PIL import Image
 import trove_grid
 
 #: The whys of trove_grid.white_cells that a paler paper line may mend.
-PALE_WHYS = ("too few neighbouring white cells", "only ")
+PALE_WHYS = ("too few neighbouring white cells", "only ", "the white cells span")
 #: The percentile of the page's greys that is paper's own.
 PAPER_PERCENTILE = 90
 
@@ -50,21 +50,39 @@ def paper_line(gray):
     return float(mode) - 2.0 * spread
 
 
-def pale_read(path):
-    """(rows, None) or (None, why): trove_grid.read_grid of the crop at `path` cut to black and white at the
-    PAPER_PERCENTILE grey, else, when that does not read, at paper_line's (a page whose ink covers over a tenth of its
-    pixels puts the percentile inside the print; the paper's own grey is measured from the page instead). The first
-    cut that reads wins; read_grid's own checks refuse a lattice that is no crossword's."""
+def between_cuts(gray):
+    """The cuts halfway from the ink split's paper line (trove_grid.white_cells') to the page's own paper (the
+    PAPER_PERCENTILE grey), then halfway again: rules thin and grey over clean paper (the 2000 Telegraph's weekday grid)
+    are lighter than that line and darker than the paper, whose noise the paler cuts above take for walls."""
+    paper = float(np.percentile(gray, PAPER_PERCENTILE))
+    line = (trove_grid.otsu(gray) + paper) / 2
+    out = []
+    for _ in range(2):
+        line = (line + paper) / 2
+        out.append(line)
+    return out
+
+
+def cut_reads(path):
+    """trove_grid.read_grid's (rows, why) of the crop at `path` cut to black and white at each paper line in turn: the
+    PAPER_PERCENTILE grey, paper_line's (a page whose ink covers over a tenth of its pixels puts the percentile inside the
+    print; the paper's own grey is measured from the page instead), then between_cuts'."""
     gray = np.asarray(Image.open(path).convert("L"), dtype=np.uint8)
-    why = None
-    for line in (float(np.percentile(gray, PAPER_PERCENTILE)), paper_line(gray)):
+    for line in (float(np.percentile(gray, PAPER_PERCENTILE)), paper_line(gray), *between_cuts(gray)):
         if line is None:
             continue
         flat = np.where(gray < line, 0, 255).astype(np.uint8)
         buf = io.BytesIO()
         Image.fromarray(flat).save(buf, "PNG")
         buf.seek(0)
-        got, w = trove_grid.read_grid(buf)
+        yield trove_grid.read_grid(buf)
+
+
+def pale_read(path):
+    """(rows, None) or (None, why): the first of cut_reads that reads; read_grid's own checks refuse a lattice that is no
+    crossword's."""
+    why = None
+    for got, w in cut_reads(path):
         if got:
             return got, None
         why = why or w

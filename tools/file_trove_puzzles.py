@@ -104,6 +104,7 @@ import media_manifest
 import clue_repair
 import clue_text
 import ocr_clues
+import puzzle_io
 import reconstruct_grid as rg
 import scan_queue
 import series as series_meta
@@ -2112,8 +2113,9 @@ def vote(d, laid, grid, zones=None):
 
 # ------------------------------------------------------------ the puzzle
 
-def build(aid, meta, ocr, grid, how, laid, day):
-    """The puzzle dict for a grid and the clues laid on it."""
+def build(aid, meta, ocr, grid, how, laid, day, typed=False):
+    """The puzzle dict for a grid and the clues laid on it. `typed`: readers typed the words off the print, so an OCR
+    tidy that would change one is not taken ("Music 5", "(about 100)")."""
     lights = rg.light_cells(grid)
     by_id = {}
     entries = []
@@ -2142,7 +2144,9 @@ def build(aid, meta, ocr, grid, how, laid, day):
                            laid.get(lid, ("", None, None))[0])
         # Its count read after its last word, the brackets lost ("looks? 5",
         # "legislation? 16.4"), goes when it fills the light (the pipeline's cells).
-        text = clue_text.tidy_ocr_clues(text, scope="clue", cells=e["length"], lights=numbers)
+        tidied = clue_text.tidy_ocr_clues(text, scope="clue", cells=e["length"], lights=numbers)
+        if not typed or puzzle_io.clue_words(tidied) == puzzle_io.clue_words(text):
+            text = tidied
         enum = laid.get(lid, ("", None, None))[1]
         line = f"{text} ({enum})" if enum else text
         e["clue"] = enumeration.clue(line, separators=seps.get(lid),
@@ -2677,12 +2681,12 @@ def consider(d, taken, typed=None, drawn=None):
     laid, why = vote(d, laid, grid) if typed is None else typed_vote(laid, grid, typed[1])
     if why:
         wait(verdict, *why)
-        return verdict, None, laid and build(meta["id"], meta, ocr, grid, how, laid, day)
+        return verdict, None, laid and build(meta["id"], meta, ocr, grid, how, laid, day, typed is not None)
     held = already_held(laid)
     if held:
         verdict["skip"] = f"already held as {held}"
         return verdict, None, None
-    puzzle = build(meta["id"], meta, ocr, grid, how, laid, day)
+    puzzle = build(meta["id"], meta, ocr, grid, how, laid, day, typed is not None)
     join_shared(puzzle, shared_clues(numbered, grid))  # a shared head's further clues, as alsoLeads
     if typed is not None:
         for e in puzzle["entries"]:

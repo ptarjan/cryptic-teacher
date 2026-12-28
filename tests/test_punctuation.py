@@ -183,6 +183,7 @@ for what, text, want in (
         ("a middle dot closing up a word", "Clerical establishment where young· servant goes around firing",
          "Clerical establishment where young servant goes around firing"),
         ("a middle dot before a mark", "Sacked for a kiss to the editor·?", "Sacked for a kiss to the editor?"),
+        ("a raised point between figures stands", "Customer who wants $0·01 divided by 51", "Customer who wants $0·01 divided by 51"),
         ("a stop alone between words", "Fodder for the right variety of grey . donkey", "Fodder for the right variety of grey donkey"),
         ("the stop after a lone a", "Fighter thrown in jail for a. short stretch", "Fighter thrown in jail for a short stretch"),
         ("initials keep their stops", "Mutant battles L.A. in The Gastropod Killer", "Mutant battles L.A. in The Gastropod Killer"),
@@ -210,6 +211,12 @@ with tempfile.TemporaryDirectory() as d:
         except Exception as err:  # broad on purpose: the reason is the finding
             got = f"{type(err).__name__}: {err}"[:200]
         check(f"write path via {gen}", want, got)
+
+# Words a crop showed the print sets (tools/data/printed_letters.json) are no fault.
+import source_rows
+seen = "Mostly the famous , old cricketer is serious"
+check("print seen on the scan", (True, []), (source_rows.seen_print(seen), p.faults(seen)))
+check("the same fault in other words", True, bool(p.faults("Mostly the famous , old bowler is serious")))
 
 print(f"{len(fails)} failures")
 sys.exit(1 if fails else 0)

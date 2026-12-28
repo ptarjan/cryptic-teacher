@@ -442,7 +442,9 @@ def trailing_count(text, enum, lights=None):
         len(figures) == 3 or lights is not None and int(figures) not in lights)
     if len(figures) == 3 and figures.isdigit() and not specked:
         return text
-    if got != want and got != [sum(want)] and not slipped and not specked:
+    # one figure for a count of several parts that is also a light's number is a reference ("double 7" of a 3-4)
+    total = got == [sum(want)] and not (len(want) > 1 and lights is not None and int(figures) in lights)
+    if got != want and not total and not slipped and not specked:
         return text
     before = re.findall(r"[A-Za-z]+", text[:m.start()])
     if before and before[-1].lower() in REFERS:

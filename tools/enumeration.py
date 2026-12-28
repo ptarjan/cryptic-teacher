@@ -153,6 +153,10 @@ def disagrees(clue, totals=()):
     m = _tail(clue.get("text") or "")
     if not (m and m.group(1) and m.group(2).strip()) or two_counts(clue):
         return None
+    # a count that closes a quotation is the quoted words': ... the clue "Tide of sentiment (4)"
+    before, marks = (clue.get("text") or "")[:m.start()], m.group(2).strip()
+    if marks == "\u201d" and "\u201c" in before or marks == '"' and before.count('"') % 2:
+        return None
     total = sum(counts(m.group(1)))
     if total > JUNK_LIMIT or total in _own(clue, totals):
         return None

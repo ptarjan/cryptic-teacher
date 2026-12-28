@@ -47,7 +47,7 @@ WEB = {"com", "net", "org", "co", "uk", "tv", "eu", "io", "gov", "edu", "info", 
 ABBREVIATIONS = {"etc", "viz", "esp", "approx", "incl", "cf", "vs", "op", "cit", "no", "nos", "st", "mr", "mrs", "ms",
                  "dr", "co", "ltd", "inc", "vol", "pp", "ed", "eds", "fig", "ch", "sq", "rev", "hon", "rt", "sr", "jr",
                  "bros", "gen", "col", "capt", "lt", "sgt", "prof", "abbr", "misc", "cont", "max", "min", "ft", "ad", "bc",
-                 "am", "pm", "ie", "eg", "nb", "ps", "pt", "mt"}
+                 "am", "pm", "ie", "eg", "nb", "ps", "pt", "mt", "anag"}
 
 #: Titles written with a stop before a name: "Mr. Quiverful".
 TITLES = {"mr", "mrs", "ms", "dr", "st", "no", "prof", "capt", "lt", "sgt", "mt"}
@@ -65,11 +65,11 @@ LOST_SPACE_ABBR = {("e", "g"), ("i", "e")}
 TWO_APOSTROPHES = re.compile(r"''")
 TWO_MARKS = re.compile(r"[,;:][,;:]|[,;:]\.(?!\.)|(?<![\w.])([A-Za-z]{2,})\.(?=[,;:])")
 SPACED_COMMA = re.compile(r"(?<=[A-Za-z]) ,(?=[ A-Za-z]|$)")
-#: Marks a reader made of a speck: a middle dot (never print), a stop standing
+#: Marks a reader made of a speck: a middle dot (print only as the raised point between figures, "$0·01"), a stop standing
 #: alone between two words ("grey . donkey"), two stops at a clue's start or
 #: end (a leader or trailer: ".. and 5", "dive ..": dashes.py leaves ".." in
 #: the middle alone), and the stop after a lone "a" ("for a. child"; not "M.A. or").
-MIDDLE_DOT = re.compile(r" ?· ?")
+MIDDLE_DOT = re.compile(r"(?!(?<=\d)·\d) ?· ?")
 LONE_STOP = re.compile(r"(?<=\S) \.(?= \S)")
 DOUBLE_STOP = re.compile(r"^\.\.(?![.…])|(?<![.…])\.\.$")
 ARTICLE_STOP = re.compile(r"(?<![\w.])[Aa]\.(?= [a-z])")
@@ -103,11 +103,15 @@ def _glued(m):
 
 
 def faults(text, capitals=True):
-    """[(rule, snippet)] for each punctuation fault in `text`, in order.
+    """[(rule, snippet)] for each punctuation fault in `text`, in order;
+    none where a crop showed the print sets these very words (source_rows.seen_print).
     Without `capitals`, not a stop glued to a capital ("Bull.The"), which
     may end a sentence: its mend is a space after it, not its loss."""
+    import source_rows
     text = text or ""
     out = []
+    if source_rows.seen_print(text):
+        return out
     for m in GLUED_STOP.finditer(text):
         if _glued(m) and (capitals or m[2].islower()):
             out.append((m.start(), "a stop glued to the next word", m.group()))
