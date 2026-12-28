@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -977,7 +978,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Well I never see sweetheart burn go to Maine",
+    "text": "Well I never see sweetheart go to Maine",
     "enumeration": "6,2",
     "separators": [
      {
@@ -987,11 +988,46 @@
     ]
    },
    "solution": "DEARIEME",
-   "annotationWithheld": {
-    "why": "Held as 'Well I never see sweetheart burn go to Maine': 'Well I never', DEARIE (sweetheart) and ME (Maine) are clear, but 'see' and 'burn' have no job and look like OCR garble; no page image exists and a web search found no other print.",
-    "clue": "Well I never see sweetheart burn go to Maine",
-    "answer": "DEARIEME",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Well I never",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "go to",
+       "at": 28,
+       "note": "one thing going to another arrives beside it, so the pieces are joined"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sweetheart",
+       "at": 17,
+       "gives": "DEARIE",
+       "note": "an affectionate name for a loved one"
+      },
+      {
+       "words": "Maine",
+       "at": 34,
+       "gives": "ME",
+       "note": "ME is the postal abbreviation for the American state of Maine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is astonished that a loved one is off to New England.",
+     "walkthrough": "'Well I never' looks like the start of a sentence, but it is a complete exclamation by itself.",
+     "definitionFit": "Each is an old-fashioned exclamation of surprise or dismay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "never"
+    }
    }
   },
   {
@@ -1547,15 +1583,36 @@
    },
    "length": 6,
    "clue": {
-    "text": "Meeting of medium interest down",
+    "text": "Meeting of medium interest",
     "enumeration": "6"
    },
    "solution": "SEANCE",
-   "annotationWithheld": {
-    "why": "Held as 'Meeting of medium interest down': the stray word 'down' looks like the Down clues' heading run on to the last Across clue; no page image exists to show that, and without it the clue would be a cryptic definition.",
-    "clue": "Meeting of medium interest down",
-    "answer": "SEANCE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Meeting of medium interest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Meeting of medium interest",
+       "at": 0,
+       "note": "medium can be a noun: a person who claims to pass on messages from the dead"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Medium' looks like an adjective meaning middling, as if the meeting were only fairly interesting.",
+     "definitionFit": "It is a gathering at which a spiritualist tries to contact the dead."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "medium"
+    }
    }
   }
  ]

@@ -98,7 +98,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1575,15 +1576,45 @@
    },
    "length": 6,
    "clue": {
-    "text": "Sounds grave but held out down",
+    "text": "Sounds grave but held out",
     "enumeration": "6"
    },
    "solution": "STAYED",
-   "annotationWithheld": {
-    "why": "Held as 'Sounds grave but held out down': STAYED said aloud is STAID, and it means held out, but 'down' is a stray word (probably the DOWN heading run into the clue) and there is no page image to read it off.",
-    "clue": "Sounds grave but held out down",
-    "answer": "STAYED",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "held out",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "STAYED",
+     "indicators": [
+      {
+       "text": "Sounds",
+       "at": 0,
+       "note": "sounds tells you to go by what the ear hears, not by the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "grave",
+       "at": 7,
+       "gives": "STAID",
+       "note": "serious and sober in manner"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something seems serious, yet someone resisted to the end.",
+     "walkthrough": "'Sounds grave' reads as 'seems serious'; take 'Sounds' literally.",
+     "definitionFit": "Someone who held out lasted the course and did not give up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sounds"
+    }
    }
   }
  ]

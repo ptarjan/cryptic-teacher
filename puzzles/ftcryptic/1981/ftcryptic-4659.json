@@ -73,7 +73,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -460,15 +461,45 @@
    },
    "length": 7,
    "clue": {
-    "text": "Very big ship. Could it be 10.15-11. \"The Bounty\"\"?",
+    "text": "Very big ship. Could it be \"The Bounty\"?",
     "enumeration": "7"
    },
    "solution": "LARGESS",
-   "annotationWithheld": {
-    "why": "Held as 'Very big ship. Could it be 10.15-11. \"The Bounty\"\"?': LARGE + SS defined by 'The Bounty' is clear, but the stray '10.15-11.' looks like a broadcast time run in from the next column, no page image exists and a web search found no other print.",
-    "clue": "Very big ship. Could it be 10.15-11. \"The Bounty\"\"?",
-    "answer": "LARGESS",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Could it be \"The Bounty\"?",
+      "at": 15,
+      "note": "bounty here is generosity or a generous gift, not the vessel"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Very big",
+       "at": 0,
+       "gives": "LARGE",
+       "note": "something very big is of great size"
+      },
+      {
+       "words": "ship",
+       "at": 9,
+       "gives": "SS",
+       "note": "SS stands for steamship, put before a vessel's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone spots a huge vessel and wonders whether it is Captain Bligh's.",
+     "walkthrough": "The Bounty was the ship of the famous 1789 mutiny, and the capital and quotation marks push you towards it; read 'bounty' as an ordinary noun.",
+     "definitionFit": "Both words name generosity in giving, or the gifts that are given."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bounty"
+    }
    }
   },
   {

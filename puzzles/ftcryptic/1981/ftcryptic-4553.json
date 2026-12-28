@@ -54,11 +54,17 @@
     "answer": "GREYEYED",
     "sure": 95,
     "flag": false
+   },
+   "11-across": {
+    "answer": "MOONLIGHT",
+    "sure": 85,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -273,15 +279,52 @@
    },
    "length": 7,
    "clue": {
-    "text": "Sieur has to stick twisted nose",
+    "text": "Sleuth has to stick twisted hose",
     "enumeration": "7"
    },
    "solution": "GUMSHOE",
-   "annotationWithheld": {
-    "why": "Held as 'Sieur has to stick twisted nose': surely 'Sleuth has to stick twisted hose' (GUM + anagram of HOSE), but the OCR is more than three letters off and no page image exists to confirm it.",
-    "clue": "Sieur has to stick twisted nose",
-    "answer": "GUMSHOE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sleuth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "stick",
+       "at": 14,
+       "gives": "GUM",
+       "note": "to stick things together with paste or glue"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "twisted",
+         "at": 20,
+         "note": "twisted means bent out of shape, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hose",
+         "at": 28
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A detective must put up with laddered or tangled stockings.",
+     "definitionFit": "It is American slang for a private detective."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stick"
+    }
    }
   },
   {
@@ -597,15 +640,32 @@
    },
    "length": 9,
    "clue": {
-    "text": "Inferior spirit of Beethoven on",
+    "text": "Inferior spirit of Beethoven sonata",
     "enumeration": "9"
    },
    "solution": "MOONLIGHT",
-   "annotationWithheld": {
-    "why": "Held as 'Inferior spirit of Beethoven on': the clue is garbled or cut short (a Beethoven sonata is surely meant), no reading of the words as held gives the answer, and no page image exists to check it.",
-    "clue": "Inferior spirit of Beethoven on",
-    "answer": "MOONLIGHT",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inferior spirit",
+      "at": 0,
+      "meaning": "an old slang term for smuggled or illicit liquor"
+     },
+     {
+      "text": "Beethoven sonata",
+      "at": 19,
+      "meaning": "the popular name of the composer's Piano Sonata No. 14 in C sharp minor"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Spirit' looks like the mood of the music, but it is something to drink, smuggled in by night.",
+     "definitionFit": "It is a slang name for smuggled liquor, and the nickname of a famous piano work."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spirit"
+    }
    }
   },
   {

@@ -54,7 +54,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -478,15 +479,57 @@
    },
    "length": 8,
    "clue": {
-    "text": "as another",
+    "text": "One bird is on note as well as another",
     "enumeration": "8"
    },
    "solution": "COCKATOO",
-   "annotationWithheld": {
-    "why": "Held as 'as another': the opening words are missing (COCK + A + TOO probably needs 'bird' and 'as well'), so most of the wordplay has no clue words, and no page image exists.",
-    "clue": "as another",
-    "answer": "COCKATOO",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "another",
+      "at": 31,
+      "note": "another here means a second bird, following on from the first"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "is on",
+       "at": 9,
+       "note": "being on something means standing next to it, so the pieces are joined"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One bird",
+       "at": 0,
+       "gives": "COCK",
+       "note": "a male bird, such as a rooster"
+      },
+      {
+       "words": "note",
+       "at": 15,
+       "gives": "A",
+       "note": "A is one of the notes of the musical scale, A to G"
+      },
+      {
+       "words": "as well",
+       "at": 20,
+       "gives": "TOO",
+       "note": "in addition, also"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two birds sing, each hitting the pitch properly.",
+     "walkthrough": "'Another' only makes sense by looking back to 'One bird': the answer is a second kind of bird.",
+     "definitionFit": "It is a crested Australian parrot, so a second bird after the one that opens the clue."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
    }
   },
   {
@@ -1489,15 +1532,43 @@
    },
    "length": 8,
    "clue": {
-    "text": "Soldiers kept-being",
+    "text": "Soldiers kept being cured",
     "enumeration": "8"
    },
    "solution": "RESTORED",
-   "annotationWithheld": {
-    "why": "Held as 'Soldiers kept-being': RE + STORED uses 'Soldiers kept', and the defining word after 'being' is missing; no page image exists to supply it.",
-    "clue": "Soldiers kept-being",
-    "answer": "RESTORED",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cured",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Soldiers",
+       "at": 0,
+       "gives": "RE",
+       "note": "RE stands for the Royal Engineers, a corps of the British Army"
+      },
+      {
+       "words": "kept",
+       "at": 9,
+       "gives": "STORED",
+       "note": "put away for later use"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Troops went on getting better from their illness.",
+     "walkthrough": "'Kept being' reads as one phrase, went on being; split it after 'kept'.",
+     "definitionFit": "Someone brought back to health has been made well again."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "kept"
+    }
    }
   }
  ]
