@@ -15,8 +15,76 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-28",
+  "check": "29 entries, 52 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "PATIENT",
+    "sure": 96,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "NATURAL",
+    "sure": 95,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "GODMOTHER",
+    "sure": 99,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "DART",
+    "sure": 97,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "ZOOKEEPER",
+    "sure": 94,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "SHEEP",
+    "sure": 92,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "SPOON",
+    "sure": 96,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "SHIPWRECK",
+    "sure": 97,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "TALENT",
+    "sure": 90,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "NEARLY",
+    "sure": 97,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "CHAPTERONE",
+    "sure": 97,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "INEXILE",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +97,35 @@
    "clue": {
     "text": "Resigned: case invalid",
     "enumeration": "7"
+   },
+   "solution": "PATIENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Resigned",
+      "at": 0,
+      "meaning": "accepting trouble calmly, without complaint"
+     },
+     {
+      "text": "case",
+      "at": 10,
+      "meaning": "someone under a doctor's care, as in a hospital case"
+     },
+     {
+      "text": "invalid",
+      "at": 15,
+      "meaning": "stressed on the first syllable, a sick person"
+     }
+    ],
+    "explanation": {
+     "surface": "A lawsuit has been thrown out, so somebody has quit.",
+     "walkthrough": "There are three definitions here. 'Resigned' is the adjective, not leaving a job, and 'invalid' is the noun for a sick person.",
+     "definitionFit": "Someone uncomplaining is resigned, and a sick person under medical care is both a case and an invalid."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "invalid"
+    }
    }
   },
   {
@@ -42,6 +139,61 @@
    "clue": {
     "text": "Half a continent lay when under a rug — that is unprofessional",
     "enumeration": "7"
+   },
+   "solution": "AMATEUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that is unprofessional",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "lay when under",
+       "at": 17,
+       "note": "this is a down clue, so a piece lying under another is written below it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a rug",
+       "at": 32,
+       "gives": "AMAT",
+       "note": "a floor covering, taken with its article"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Half",
+         "at": 0,
+         "note": "half of a word means only its first half is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a continent",
+         "at": 5,
+         "gives": "EUROPE",
+         "note": "one of the seven great land masses"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Half the people of a continent were lying beneath a carpet, which is no way to behave.",
+     "walkthrough": "'Lay' also means unprofessional, as in a lay preacher, so the setter slips a second nod to the answer into the middle of the clue.",
+     "definitionFit": "Someone who does a thing without being paid or trained is not a professional."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "lay"
+    }
    }
   },
   {
@@ -56,12 +208,47 @@
     "text": "\"Mend an inflation rate? Try UNO\"! or, \"No loan if in red meant UN ratty\"!",
     "enumeration": "13,8,4"
    },
+   "solution": "INTER",
    "group": [
     "3-down",
     "13-across",
     "23-across",
     "27-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Mend an inflation rate? Try UNO\"!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "or",
+       "at": 35,
+       "note": "or offers an alternative version, so the same letters are put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "No loan if in red meant UN ratty",
+       "at": 40
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two slogans argue over whether the United Nations helps countries with money troubles.",
+     "walkthrough": "The first slogan, besides describing the body, has the same 25 letters and is a second anagram of it. UNO is the United Nations Organisation.",
+     "definitionFit": "This United Nations agency in Washington lends to countries whose economies are in trouble, so it is where to turn over runaway prices."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "ratty"
+    }
+   }
   },
   {
    "number": 4,
@@ -74,6 +261,30 @@
    "clue": {
     "text": "Plain white key",
     "enumeration": "7"
+   },
+   "solution": "NATURAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plain",
+      "at": 0,
+      "meaning": "simple and unadorned, with nothing artificial added"
+     },
+     {
+      "text": "white key",
+      "at": 6,
+      "meaning": "on a piano, a note that is neither sharp nor flat"
+     }
+    ],
+    "explanation": {
+     "surface": "It is a simple key painted white.",
+     "walkthrough": "The clue reads as one description of a door key; cut it after 'Plain' and the key is on a piano.",
+     "definitionFit": "Something plain has nothing artificial added, and the white keys of a piano play the notes that are neither sharp nor flat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "key"
+    }
    }
   },
   {
@@ -93,6 +304,45 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DRAGOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bring forth",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Doctor",
+       "at": 0,
+       "gives": "DR"
+      },
+      {
+       "words": "a",
+       "at": 7,
+       "gives": "A"
+      },
+      {
+       "words": "case of podagra",
+       "at": 9,
+       "gives": "GOUT",
+       "note": "podagra is the medical name for a painful swelling of the joints in the foot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A physician may produce an example of an obscure disease.",
+     "walkthrough": "Podagra is the word to know: from the Greek for a foot trap, it is the old medical term for a painful big toe.",
+     "definitionFit": "To haul something into the open, such as a reluctant confession, is to bring it forth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Doctor"
+    }
    }
   },
   {
@@ -106,6 +356,44 @@
    "clue": {
     "text": "Cut the heart from rebel state",
     "enumeration": "6"
+   },
+   "solution": "REBATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cut",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "the heart from",
+       "at": 4,
+       "note": "the heart is the middle, and from says that it comes away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rebel state",
+       "at": 19,
+       "note": "the two words as printed supply the letters"
+      },
+      {
+       "gives": "ELST"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is told to tear the centre out of a breakaway country.",
+     "walkthrough": "'Cut' belongs to the definition, a price cut, though it also helps the instruction along. The heart is the middle four of the ten letters.",
+     "definitionFit": "A discount, or money given back, is a cut in what you pay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heart"
+    }
    }
   },
   {
@@ -119,6 +407,35 @@
    "clue": {
     "text": "Donna Corleone at the font?",
     "enumeration": "9"
+   },
+   "solution": "GODMOTHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Donna Corleone at the font?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Donna Corleone at the font?",
+       "at": 0,
+       "note": "Don Corleone heads the Mafia family in Mario Puzo's novel; Donna is the feminine of Don, and the font is where babies are christened"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman of the Corleone family attends a christening.",
+     "walkthrough": "Donna is not a first name here. She is the female version of Don Corleone, who was Marlon Brando's part in the film.",
+     "definitionFit": "Don Corleone is the Godfather, so his female counterpart, sponsoring a baby at a christening, takes the female title."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Donna"
+    }
    }
   },
   {
@@ -130,8 +447,61 @@
    },
    "length": 7,
    "clue": {
-    "text": "And an opera by Beng: screech back!",
+    "text": "And an opera by Berg: screech back!",
     "enumeration": "7"
+   },
+   "solution": "ULULATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "screech",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 30,
+       "note": "back means the letters are read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "And",
+         "at": 0,
+         "gives": "ET",
+         "note": "the Latin or French word for and"
+        },
+        {
+         "words": "an",
+         "at": 4,
+         "gives": "A",
+         "note": "an is the form the article a takes before a vowel"
+        },
+        {
+         "words": "opera by Berg",
+         "at": 7,
+         "gives": "LULU",
+         "note": "Alban Berg's unfinished opera about a femme fatale, first staged in 1937"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "At yet another modern opera, the audience shrieks in reply.",
+     "walkthrough": "The composer is Alban Berg, whose name was misprinted in the clue. The article changes from 'an' to 'a' once the opera is named.",
+     "definitionFit": "It means to howl or wail in a high, wavering voice, as owls and mourners do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -155,6 +525,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "YOUNAUGHTYBOY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stricture on him",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Blasted",
+       "at": 0,
+       "note": "something blasted is blown to pieces, so the letters are scattered and rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "young youth by a",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wretched youngster is held back by some restriction placed on him.",
+     "walkthrough": "'Him' is the youth of the surface: the answer is what a cross parent would say to him.",
+     "definitionFit": "A stricture is a severe criticism, and this is the scolding a misbehaving lad gets."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Blasted"
+    }
    }
   },
   {
@@ -168,6 +573,31 @@
    "clue": {
     "text": "Flower might achieve a double top",
     "enumeration": "4"
+   },
+   "solution": "DART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flower",
+      "at": 0,
+      "meaning": "something that flows: a river in Devon, in south-west England"
+     },
+     {
+      "text": "might achieve a double top",
+      "at": 7,
+      "meaning": "in a pub game, double top is the double twenty at the top of the board"
+     }
+    ],
+    "explanation": {
+     "surface": "A bloom could produce two heads at once.",
+     "walkthrough": "'Flower' is the old crossword trick for a river, a thing that flows. Double top is worth forty points on the pub board.",
+     "definitionFit": "One is a Devon river, which flows; the other is the small missile thrown at a board, where double twenty is the top bed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Flower"
+    }
    }
   },
   {
@@ -181,6 +611,72 @@
    "clue": {
     "text": "Singing he walked backwards about and about the Rand, looking miserable",
     "enumeration": "10"
+   },
+   "solution": "TROUBADOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Singing he",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 38,
+         "pick": 2,
+         "note": "about can mean surrounding, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "walked backwards",
+           "at": 11,
+           "note": "going backwards means the letters are taken from right to left"
+          }
+         ],
+         "parts": [
+          {
+           "words": "about",
+           "at": 28,
+           "gives": "ABUOT",
+           "note": "the word itself supplies the letters, though the setter has two of them in the wrong order"
+          }
+         ]
+        },
+        {
+         "words": "the Rand",
+         "at": 44,
+         "gives": "R",
+         "note": "R is the abbreviation for the rand, the South African currency"
+        }
+       ]
+      },
+      {
+       "words": "looking miserable",
+       "at": 54,
+       "gives": "DOUR",
+       "note": "someone with a grim, gloomy face"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gloomy man sings as he wanders in reverse around South Africa's gold country.",
+     "walkthrough": "The setter slipped: 'about' turned round is TUOBA, with its middle vowels the other way from what the answer needs. The Rand is also the gold-mining ridge at Johannesburg.",
+     "definitionFit": "A medieval poet-musician who performed love songs is a man who sings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rand"
+    }
    }
   },
   {
@@ -194,6 +690,43 @@
    "clue": {
     "text": "This dread earth, say",
     "enumeration": "6"
+   },
+   "solution": "TERROR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This dread",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "TERROR",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 18,
+       "note": "say tells you to speak a word and spell what you hear"
+      }
+     ],
+     "parts": [
+      {
+       "words": "earth",
+       "at": 11,
+       "gives": "TERRA",
+       "note": "the Latin word for earth, as in the phrase about firm ground"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone speaks of a fearful planet.",
+     "walkthrough": "'Dread earth' reads as one phrase, but the two words belong to different halves of the clue.",
+     "definitionFit": "Dread as a noun is extreme fear."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dread"
+    }
    }
   },
   {
@@ -212,7 +745,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "NATIONAL"
   },
   {
    "number": 14,
@@ -231,6 +765,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BRAZILNUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cracker?",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Angela",
+       "at": 0,
+       "gives": "BRAZIL",
+       "note": "Angela Brazil was an English writer of schoolgirl stories in the early 1900s"
+      },
+      {
+       "words": "crank",
+       "at": 8,
+       "gives": "NUT",
+       "note": "an eccentric or obsessive person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is Angela an eccentric, or is she a stunner?",
+     "walkthrough": "Angela Brazil wrote popular British boarding-school stories for girls. The question mark warns that 'cracker' is loose: it points to the tool you need at Christmas.",
+     "definitionFit": "It has a very hard shell, so it is one for the cracker, the hinged tool that breaks it open."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cracker"
+    }
    }
   },
   {
@@ -250,6 +820,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "ZOOKEEPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cagey sort of husband",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cagey sort of husband",
+       "at": 0,
+       "note": "cagey can be read as having to do with cages, and to husband is to look after or manage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A married man is being secretive.",
+     "walkthrough": "'Cagey' normally means wary. Here it is about cages, and 'husband' has its old sense of one who tends, as in animal husbandry.",
+     "definitionFit": "Someone who tends caged animals practises a kind of husbandry, among the cages."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Cagey"
+    }
    }
   },
   {
@@ -263,6 +862,35 @@
    "clue": {
     "text": "Crook's haul",
     "enumeration": "5"
+   },
+   "solution": "SHEEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crook's haul",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Crook's haul",
+       "at": 0,
+       "note": "a crook is also a long stick with a hooked end, used on a farm to catch and pull in animals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thief makes off with the loot.",
+     "walkthrough": "'Crook' wants to be a criminal and the haul his swag; this one is a hooked staff.",
+     "definitionFit": "A shepherd uses a hooked staff, the crook, to haul in members of the flock."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Crook's"
+    }
    }
   },
   {
@@ -276,6 +904,31 @@
    "clue": {
     "text": "Dally and long for a bit with the devil",
     "enumeration": "5"
+   },
+   "solution": "SPOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dally",
+      "at": 0,
+      "meaning": "an old-fashioned word for flirting or behaving amorously"
+     },
+     {
+      "text": "long for a bit with the devil",
+      "at": 10,
+      "meaning": "the proverb says that anyone who sups with the devil should use a long one; a bit is a bite to eat"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone dawdles and yearns for a short fling with Satan.",
+     "walkthrough": "'Long for' looks like yearning. Here 'long' is a plain adjective, from the proverb about supping with the devil.",
+     "definitionFit": "Courting couples who do this are dallying, and the proverb advises a long piece of cutlery for supper with the devil."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "long"
+    }
    }
   },
   {
@@ -289,6 +942,44 @@
    "clue": {
     "text": "Job gainsaid",
     "enumeration": "7"
+   },
+   "solution": "PROPHET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Job",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "PROPHET",
+     "indicators": [
+      {
+       "text": "said",
+       "at": 8,
+       "note": "said tells you to speak a word and spell what you hear"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gain",
+       "at": 4,
+       "gives": "PROFIT",
+       "note": "money made in business"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's employment is denied.",
+     "walkthrough": "Split 'gainsaid' into 'gain' and 'said'. Job is the long-suffering man of the Bible, whom Islam counts among God's messengers.",
+     "definitionFit": "Job, the patient sufferer of the Old Testament, is honoured in Islam as a messenger of God."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Job"
+    }
    }
   },
   {
@@ -302,6 +993,35 @@
    "clue": {
     "text": "The main concern of Norman's Woe (Longfellow)",
     "enumeration": "9"
+   },
+   "solution": "SHIPWRECK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The main concern of Norman's Woe (Longfellow)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The main concern of Norman's Woe (Longfellow)",
+       "at": 0,
+       "note": "the main is the sea, and Norman's Woe is a reef off Massachusetts in Longfellow's poem about the schooner Hesperus"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Longfellow poem tells of the chief worry of a sad man called Norman.",
+     "walkthrough": "Norman is not a person: Norman's Woe is a reef near Gloucester, Massachusetts, where Longfellow's schooner Hesperus is lost.",
+     "definitionFit": "In Longfellow's ballad the Hesperus is driven on to the reef of Norman's Woe and lost, a disaster on the main, or sea."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "main"
+    }
    }
   },
   {
@@ -313,8 +1033,45 @@
    },
    "length": 7,
    "clue": {
-    "text": "\"Pips that knock\" (Swift)",
+    "text": "\"Pipes that knock\" (Swift)",
     "enumeration": "7"
+   },
+   "solution": "PANDEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pipes",
+      "at": 1,
+      "note": "the full name is two words, this one and then pipes: a row of reeds blown across the top"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "knock",
+       "at": 12,
+       "gives": "PAN",
+       "note": "to criticise harshly, as a reviewer might"
+      },
+      {
+       "words": "Swift",
+       "at": 20,
+       "gives": "DEAN",
+       "note": "Jonathan Swift, author of Gulliver's Travels, held this church post at St Patrick's in Dublin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The author of Gulliver's Travels once wrote of noisy plumbing.",
+     "walkthrough": "The bracketed 'Swift' looks like the source of a quotation, but he is part of the wordplay: he ran St Patrick's Cathedral in Dublin.",
+     "definitionFit": "It describes the pipes of the Greek god Pan, a set of reeds bound in a row."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Swift"
+    }
    }
   },
   {
@@ -328,6 +1085,44 @@
    "clue": {
     "text": "Soldier shelled out of 14 by the sound of it",
     "enumeration": "7"
+   },
+   "solution": "COLONEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Soldier",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "COLONEL",
+     "indicators": [
+      {
+       "text": "by the sound of it",
+       "at": 26,
+       "note": "by the sound of it tells you to go by what you hear, not the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "shelled out of 14",
+       "at": 8,
+       "gives": "KERNEL",
+       "note": "what comes out of the shell when the answer at 14 is cracked"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier has been driven from his position by gunfire.",
+     "walkthrough": "'Shelled' suggests artillery, but the shell belongs to the thing at 14 across.",
+     "definitionFit": "This is an army officer, usually in command of a regiment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "shelled"
+    }
    }
   },
   {
@@ -341,6 +1136,30 @@
    "clue": {
     "text": "Money-making facility",
     "enumeration": "6"
+   },
+   "solution": "TALENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Money",
+      "at": 0,
+      "meaning": "a large unit of money in ancient Greece and Rome, known from a parable in the Bible"
+     },
+     {
+      "text": "facility",
+      "at": 13,
+      "meaning": "a natural ability or ease in doing something"
+     }
+    ],
+    "explanation": {
+     "surface": "It is a plant that produces cash, such as a mint.",
+     "walkthrough": "A mint wants to be the answer. Split the hyphenated word instead: 'making' only joins the two meanings.",
+     "definitionFit": "It was a sum of money in the ancient world, and today it is a natural gift, or facility, for something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "facility"
+    }
    }
   },
   {
@@ -359,7 +1178,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "MONETARY"
   },
   {
    "number": 24,
@@ -372,6 +1192,30 @@
    "clue": {
     "text": "Hopcraft's man was almost …",
     "enumeration": "6"
+   },
+   "solution": "NEARLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hopcraft's man was",
+      "at": 0,
+      "meaning": "Arthur Hopcraft wrote a British television drama of the 1970s about a politician who just missed the top, with this word in its title"
+     },
+     {
+      "text": "almost",
+      "at": 19,
+      "meaning": "not quite"
+     }
+    ],
+    "explanation": {
+     "surface": "A man known to Hopcraft just missed something.",
+     "walkthrough": "Arthur Hopcraft was a British writer whose television drama starred Tony Britton as a politician who never quite made it.",
+     "definitionFit": "Hopcraft's television play was The Nearly Man, and the word means not quite, or almost."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "man"
+    }
    }
   },
   {
@@ -385,6 +1229,48 @@
    "clue": {
     "text": "Secure fellow in a quandary",
     "enumeration": "5"
+   },
+   "solution": "AFFIX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Secure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "in says that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a quandary",
+       "at": 17,
+       "gives": "AFIX",
+       "note": "an awkward situation, taken with its article"
+      },
+      {
+       "words": "fellow",
+       "at": 7,
+       "gives": "F",
+       "note": "F is the abbreviation for fellow, as in the letters after a scholar's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A confident man faces a dilemma.",
+     "walkthrough": "'Secure' looks like an adjective describing the fellow, but it is a verb.",
+     "definitionFit": "To attach something firmly, such as a stamp, is to secure it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Secure"
+    }
    }
   },
   {
@@ -404,6 +1290,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CHAPTERONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "literally in the First Division",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "literally in the First Division",
+       "at": 2,
+       "note": "literally can point to literature, and a book is split into divisions"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A football team really is in the top league.",
+     "walkthrough": "The First Division was then the top league of English football. Take 'literally' as 'in literature' and the division is part of a book.",
+     "definitionFit": "A book is divided into numbered sections, and this is the opening one: the first division in a literary sense."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "literally"
+    }
    }
   },
   {
@@ -416,7 +1331,8 @@
    "length": 4,
    "clue": {
     "text": "See 3"
-   }
+   },
+   "solution": "FUND"
   },
   {
    "number": 28,
@@ -429,6 +1345,45 @@
    "clue": {
     "text": "Cultured but no head for review",
     "enumeration": "7"
+   },
+   "solution": "ITERATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "review",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "but no head",
+       "at": 9,
+       "note": "having no head means the first letter is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cultured",
+       "at": 0,
+       "gives": "LITERATE",
+       "note": "well read and educated"
+      },
+      {
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A refined person lacks the brain to be a critic.",
+     "walkthrough": "'No head for' sounds like having no talent for something, as in no head for figures; here the head is a first letter.",
+     "definitionFit": "To go over something again is to repeat it, which is to review it in the sense of a second pass."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -448,6 +1403,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "INEXILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How Gregory VII died",
+      "at": 0,
+      "meaning": "the eleventh-century pope was driven out of Rome and ended his days in Salerno"
+     },
+     {
+      "text": "at Coventry",
+      "at": 21,
+      "meaning": "to be sent to Coventry is a British idiom for being shunned by everyone"
+     }
+    ],
+    "explanation": {
+     "surface": "A medieval pope met his end in an English city.",
+     "walkthrough": "Pope Gregory VII never saw Coventry. In Britain, people who are 'sent to Coventry' are ignored by everyone they know.",
+     "definitionFit": "The pope died banished from Rome, and somebody sent to Coventry is an outcast, banished from company."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Coventry"
+    }
    }
   }
  ]
