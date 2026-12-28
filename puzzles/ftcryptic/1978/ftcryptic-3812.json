@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -210,15 +211,61 @@
    },
    "length": 6,
    "clue": {
-    "text": "A French lad accepts nothing Thames to remove the burden",
+    "text": "A French lad accepts nothing to remove the burden",
     "enumeration": "6"
    },
    "solution": "UNLOAD",
-   "annotationWithheld": {
-    "why": "Held as 'A French lad accepts nothing Thames to remove the burden': UN + O in LAD defined by 'to remove the burden', but 'Thames' is a stray word with no job and no page image exists to show the printed clue.",
-    "clue": "A French lad accepts nothing Thames to remove the burden",
-    "answer": "UNLOAD",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to remove the burden",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A French",
+       "at": 0,
+       "gives": "UN",
+       "note": "un is the French word for a or an"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "accepts",
+         "at": 13,
+         "note": "accepts means takes in, so one part receives another inside it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lad",
+         "at": 9,
+         "gives": "LAD",
+         "note": "the clue's own word, a boy"
+        },
+        {
+         "words": "nothing",
+         "at": 21,
+         "gives": "O",
+         "note": "nothing is zero, written as the letter O"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boy from France agrees to lighten someone's load for no reward.",
+     "walkthrough": "'A French lad' reads as one person; split it, and 'A French' is a word of its own.",
+     "definitionFit": "Taking cargo off a lorry or ship relieves it of its burden."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
    }
   },
   {
