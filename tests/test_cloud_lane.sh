@@ -406,6 +406,10 @@ check "the log says it once" "--- only what the cloud cannot take starts here (2
 answer; check "and not again" "" "$said"
 cloud_next
 check "home's come to the front, each part in its order" "$P-33 $P-35 $P-31 $P-32 $P-34" "${queue[*]:$at}"
+CLOUD_HOME[$P-33]=whole
+cloud_next
+check "one that shares a session goes ahead of one that takes its own" "$P-35 $P-33 $P-31 $P-32 $P-34" "${queue[*]:$at}"
+CLOUD_HOME[$P-33]=1 queue=("${queue[@]:0:$at}" "$P-33" "$P-35" "$P-31" "$P-32" "$P-34")
 check "a bag here takes only home's" "$P-35" "$(printf '%s\n' "$P-31" "$P-35" | cloud_unleased)"
 at=3
 check "the rest waits, and stays queued" "1 $P-31 $P-32 $P-34" "$(next)"

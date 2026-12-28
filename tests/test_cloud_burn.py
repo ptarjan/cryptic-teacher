@@ -170,6 +170,18 @@ class Why(Case):
         cb.settle("not-landed", ["times-1"])
         self.assertEqual(cb.log_rows()[-1]["why"], "hints refused: a correction it filed is refused")
 
+    def test_landing_cuts_no_page_picture(self):
+        import annotate_check
+        with mock.patch.object(cb, "_put_hints", lambda *a: repr(annotate_check.PICTURES)):
+            self.assertEqual(cb.put_hints("times-1", cb.root(), "", False), "False")
+        self.assertTrue(annotate_check.PICTURES)
+
+    def test_a_puzzle_with_a_clue_or_two_due_shares_a_session_and_one_with_none_hinted_takes_its_own(self):
+        import prereset_plan
+        rows = {"times-1": {"id": "times-1", "unannotated": 2}, "times-2": {"id": "times-2", "unannotated": 28}}
+        with mock.patch.object(prereset_plan, "fresh_rows_of", lambda ids: rows):
+            self.assertEqual(cb.whole(["times-1", "times-2", "times-3"]), {"times-2"})
+
 
 class Leases(Case):
     def test_two_batches_never_share_a_puzzle_and_keep_the_order(self):

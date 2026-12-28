@@ -58,17 +58,18 @@ cloud_open() {
 }
 
 # Whether queue[at] is there and may start here: 0, and 1 when all that is queued waits for the cloud (or nothing
-# is), 2 while that is not known. Home's puzzles are brought to the front when queue[at] is none, in the order
-# they stand. A conversation begun here, or a finished fill, goes on here whoever could take its puzzle.
+# is), 2 while that is not known. Home's puzzles are brought to the front when queue[at] is none, or takes a session
+# to itself: those that share one first, then the whole ones (CLOUD_HOME's "whole"), each in the order they stand. A
+# conversation begun here, or a finished fill, goes on here whoever could take its puzzle.
 cloud_next() {
-  local id f mine=() rest=()
+  local id f mine=() whole=() rest=()
   local -A begun=()
   [ "$at" -lt "${#queue[@]}" ] || return 1
   [ "$DRY_RUN" != 1 ] && [ "$WAVE_WHAT" = Annotate ] || return 0
   cloud_want
   [ "$CLOUD_WANT" -gt 0 ] && [ "$CLOUD_GATE" != 0 ] || return 0
   id="${queue[$at]}"
-  [ -z "${CLOUD_HOME[$id]:-}${CLOUD_BACK[$id]:-}" ] || return 0
+  [ -z "${CLOUD_HOME[$id]:-}${CLOUD_BACK[$id]:-}" ] || [ "${CLOUD_HOME[$id]:-}" = whole ] || return 0
   for f in "$RUNS"/*.sid "$RUNS"/*.fill /tmp/ct-prereset-*.resume; do
     [ -s "$f" ] || continue
     f="${f##*/}" f="${f#ct-prereset-}"
@@ -76,8 +77,10 @@ cloud_next() {
   done
   [ -z "${begun[$id]:-}" ] || return 0
   for id in "${queue[@]:$at}"; do
-    if [ -n "${CLOUD_HOME[$id]:-}${CLOUD_BACK[$id]:-}${begun[$id]:-}" ]; then mine+=("$id"); else rest+=("$id"); fi
+    if [ -z "${begun[$id]:-}" ] && [ "${CLOUD_HOME[$id]:-}" = whole ]; then whole+=("$id")
+    elif [ -n "${CLOUD_HOME[$id]:-}${CLOUD_BACK[$id]:-}${begun[$id]:-}" ]; then mine+=("$id"); else rest+=("$id"); fi
   done
+  mine+=(${whole[@]+"${whole[@]}"})
   if [ ${#mine[@]} -eq 0 ]; then
     [ -n "$CLOUD_GATE" ] || return 2
     return 1
@@ -118,7 +121,7 @@ cloud_ask() {
 
 # Its answer: what may start here from now on. One that failed keeps nothing from starting.
 cloud_answered() {
-  local f="$CLOUD_ASKING" id what="" word="" say
+  local f="$CLOUD_ASKING" id kind what="" word="" say
   [ -n "$f" ] || return 0
   if ! kill -0 "$CLOUD_ASK_PID" 2>/dev/null; then [ -s "$f.rc" ] || echo killed >"$f.rc"; fi
   [ -s "$f.rc" ] || return 0
@@ -126,7 +129,7 @@ cloud_answered() {
   CLOUD_HOME=()
   if [ "$(<"$f.rc")" = 0 ] && read -r what word <"$f.out" && [ "$what" = own ]; then
     CLOUD_GATE=1
-    while read -r id; do CLOUD_HOME[$id]=1; done < <(tail -n +2 "$f.out")
+    while read -r id kind; do CLOUD_HOME[$id]=${kind:-1}; done < <(tail -n +2 "$f.out")
     [ "$word" = 0 ] || CLOUD_ASK_US=0   # it had no time to read them all: asked again at once
     say="only what the cloud cannot take starts here"
   else

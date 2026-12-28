@@ -704,6 +704,15 @@ def count(queue):
     return out
 
 
+def whole(ids):
+    """Those of `ids` that take a session each. The rest have a clue or a few due and share one, some twenty puzzles
+    to a session, so home starts them first. None of them when the index cannot tell."""
+    import clue_bag
+    import prereset_plan
+    rows = prereset_plan.fresh_rows_of(ids)
+    return {p for p in ids if p in rows and not (clue_bag.row_is_tail(rows[p]) or clue_bag.row_outdated(rows[p]))}
+
+
 def not_taking(now=None):
     """Why home takes everything, by what is on record of the cloud, or "" while the cloud takes work."""
     if not setting()[0]:
@@ -1487,6 +1496,16 @@ def filed_there(pid, folder):
 
 
 def put_hints(pid, folder, by, partial):
+    """_put_hints, with no page picture cut for the views its checks write: the run is over and no model reads them."""
+    import annotate_check
+    pictures, annotate_check.PICTURES = annotate_check.PICTURES, False
+    try:
+        return _put_hints(pid, folder, by, partial)
+    finally:
+        annotate_check.PICTURES = pictures
+
+
+def _put_hints(pid, folder, by, partial):
     """annotate_check, as the run itself called it, on `pid`'s committed file with the hints of the result `folder`.
     What the run may write is read from that file (its view's annotateOnly), so a hint with nothing wrong on
     record is not the run's to touch. Its corrections of the source are filed again, through their own checks,
@@ -1662,8 +1681,9 @@ def main(argv):
         use_facts(queue)
         what, word, ids = home(queue)
         print(what, word)
+        alone = whole(ids)
         for pid in ids:
-            print(pid)
+            print(pid, *(["whole"] if pid in alone else []))
     elif cmd == "count" and not args:
         for why, n in sorted(count(sys.stdin.read().split()).items(), key=lambda r: -r[1]):
             print(f"{n}\t{why or 'can go to the cloud'}")

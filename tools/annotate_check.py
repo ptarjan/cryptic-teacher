@@ -419,6 +419,11 @@ def from_ocr(puzzle):
     return (puzzle.get("source") or {}).get("retrievedFrom") in provenance.OCR_CHANNELS
 
 
+#: False while nobody will read the view (cloud_burn.put_hints, which lands hints a run has already written): write_view
+#: then cuts no page picture, which was most of landing a bag of picture puzzles.
+PICTURES = True
+
+
 def scan_path(puzzle):
     """tools/_scan_<id>.png, the printed clues of a puzzle OCR'd off an
     archive.org scan (tools/scan_crop.py), copied beside the run's view so
@@ -687,7 +692,7 @@ def write_view(path):
                  and entry_id(puzzle["entries"][i]) in linked_ids})
     if kept:
         view["existingAnnotations"] = kept
-    scan, none = scan_state(puzzle)
+    scan, none = scan_state(puzzle) if PICTURES else (None, no_page_image(puzzle))
     if scan:
         view["scan"] = f"{scan.relative_to(ROOT)}: the page these clues were OCR'd from"
         import scan_crop
