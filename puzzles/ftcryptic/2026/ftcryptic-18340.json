@@ -22,6 +22,9 @@
   "date": "2026-04-08",
   "check": "grid rebuilt from the blog's light list (unique, linked answer split by the grid); every answer written into it with each crossing agreeing"
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -47,7 +50,12 @@
     "19-across",
     "25-down",
     "28-across"
-   ]
+   ],
+   "annotationWithheld": {
+    "why": "The linked lights are held in the wrong order: the group 1-down, 19-across, 25-down, 28-across spells LIKE A SORE HEAD A BEAR WITH, but the answer is LIKE A BEAR WITH A SORE HEAD (1-down, 28-across, 19-across, 25-down). Both orders cut into words, so tools/group_repair.py needs a GROUP_ORDER pin. The clue is sound; once the order is fixed the parse is LIKE (perhaps) + A BEAR (black or brown) + WAD (stuff) with IT HAS + ORE (mineral) + HE (explosive) inside, definition 'Ratty'",
+    "clue": "Perhaps black or brown stuff — it has mineral explosive inside, Ratty!",
+    "answer": "LIKE"
+   }
   },
   {
    "number": 2,
@@ -95,7 +103,41 @@
     "3-down",
     "23-across",
     "27-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Toad",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "free",
+       "at": 26,
+       "note": "free suggests letters released from their fixed order, able to settle in a new one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in car keeps footway",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mr Toad, for once, parks his motor considerately and leaves the pavement clear.",
+     "walkthrough": "Toad is the reckless motorist of The Wind in the Willows, so the driving story is apt; the definition uses the name as an ordinary insult.",
+     "definitionFit": "To call a person a toad is to say they are thoroughly unpleasant, as this idiom does."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Toad"
+    }
+   }
   },
   {
    "number": 4,
@@ -109,7 +151,52 @@
     "text": "Shoplifter's first person promising to return BLT?",
     "enumeration": "6"
    },
-   "solution": "SARNIE"
+   "solution": "SARNIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "BLT",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first",
+         "at": 13,
+         "note": "first asks for the opening letter of the word beside it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Shoplifter's",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "person promising to return",
+       "at": 19,
+       "gives": "ARNIE",
+       "note": "Arnold Schwarzenegger, familiarly Arnie, whose film catchphrase is 'I'll be back'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thief in the first person vows to bring back a stolen sandwich.",
+     "walkthrough": "'Shoplifter's first person' reads as one phrase; cut it after 'first'. The promise is the Terminator's catchphrase, 'I'll be back'.",
+     "definitionFit": "A BLT (bacon, lettuce and tomato) is one kind of sandwich, for which this is British slang; the question mark signals the example."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "return"
+    }
+   }
   },
   {
    "number": 5,
@@ -129,7 +216,65 @@
      }
     ]
    },
-   "solution": "COMEAWAY"
+   "solution": "COMEAWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leave",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "clubs",
+       "at": 6,
+       "gives": "C",
+       "note": "C is the abbreviation for clubs in cards"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "to knock out",
+         "at": 29,
+         "note": "knocking something out removes it, so letters are lost here"
+        }
+       ],
+       "parts": [
+        {
+         "words": "both legs of tie",
+         "at": 12,
+         "gives": "HOME",
+         "note": "a two-legged football tie has one match at a team's own ground"
+        },
+        {
+         "words": "Hearts",
+         "at": 42,
+         "gives": "H",
+         "note": "H is the abbreviation for hearts in cards"
+        }
+       ]
+      },
+      {
+       "words": "both legs of tie",
+       "at": 12,
+       "gives": "AWAY",
+       "note": "the other match is played at the opponents' ground"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Football clubs are told to exit after two matches that eliminate the Edinburgh side Hearts.",
+     "walkthrough": "Hearts is a Scottish football club, so every word seems to be about a cup tie; 'clubs' and 'Hearts' are really card suits.",
+     "definitionFit": "Telling someone to leave a place or thing is telling them to move off from it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hearts"
+    }
+   }
   },
   {
    "number": 6,
@@ -143,7 +288,77 @@
     "text": "Masters live: Mcllroy's first triple world champ to crack US",
     "enumeration": "8"
    },
-   "solution": "MAMMALIA"
+   "solution": "MAMMALIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "US",
+      "at": 58,
+      "note": "read as the everyday pronoun 'us', not the country"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to crack",
+       "at": 49,
+       "note": "to crack something is to break it open, so one piece is split to admit others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Masters",
+       "at": 0,
+       "gives": "MA",
+       "note": "MA is the abbreviation for a Master of Arts degree, a master's"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "live",
+         "at": 8,
+         "gives": "AM",
+         "note": "to live is to be, and am is a form of that verb"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "first",
+           "at": 24,
+           "note": "first asks for the opening letter of the word beside it"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Mcllroy's",
+           "at": 14
+          }
+         ]
+        },
+        {
+         "words": "triple world champ",
+         "at": 30,
+         "gives": "ALI",
+         "note": "Muhammad Ali won the world heavyweight boxing title three times"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Live golf coverage: Rory McIlroy, now a three-time champion, aims to conquer America.",
+     "walkthrough": "Everything points to golf at the Masters, but the champion is a boxer and the capitals of 'US' hide an ordinary pronoun.",
+     "definitionFit": "Human beings belong to this class of warm-blooded, milk-producing animals, so it includes us."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "US"
+    }
+   }
   },
   {
    "number": 7,
@@ -157,7 +372,60 @@
     "text": "Quick break during 27 in escalator",
     "enumeration": "6"
    },
-   "solution": "PRESTO"
+   "solution": "PRESTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quick",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "during",
+       "at": 12,
+       "note": "during means in the course of, so one piece lies within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "in escalator",
+         "at": 22,
+         "note": "an escalator can carry things upwards, so in a down entry the letters climb"
+        }
+       ],
+       "parts": [
+        {
+         "words": "27",
+         "at": 19,
+         "gives": "OP",
+         "note": "the number points to the light at 27, and op, short for opus, is a synonym of its entry"
+        }
+       ]
+      },
+      {
+       "words": "break",
+       "at": 6,
+       "gives": "REST",
+       "note": "a break is a pause from activity"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone snatches a short rest on a moving staircase.",
+     "walkthrough": "'Quick break' looks like a single phrase, but the two words do separate jobs.",
+     "definitionFit": "In music this Italian term marks a very fast tempo."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "escalator"
+    }
+   }
   },
   {
    "number": 8,
@@ -177,7 +445,42 @@
      }
     ]
    },
-   "solution": "ISEE"
+   "solution": "ISEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Understood",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ISEE",
+     "indicators": [
+      {
+       "text": "report of",
+       "at": 11,
+       "note": "a report is something heard, so a word is taken by its sound and not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "freezing weather",
+       "at": 21,
+       "gives": "ICY",
+       "note": "icy describes weather that is below zero"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has taken in the forecast of a cold snap.",
+     "definitionFit": "Each is a reply that tells a speaker their point has been grasped."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "report"
+    }
+   }
   },
   {
    "number": 9,
@@ -191,7 +494,36 @@
     "text": "A wrap maybe belonging to old people",
     "enumeration": "5"
    },
-   "solution": "INCAN"
+   "solution": "INCAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "belonging to old people",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IN CAN",
+     "parts": [
+      {
+       "words": "A wrap maybe",
+       "at": 0,
+       "note": "'it's a wrap' says that filming is finished, and film safely shot is stored in a metal container"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shawl that might be the property of a pensioner.",
+     "walkthrough": "The 'old people' are not pensioners but an ancient people of Peru, and the wrap is what a film director calls at the end of a shoot.",
+     "definitionFit": "It describes things of the ancient civilisation of Peru conquered by the Spanish."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wrap"
+    }
+   }
   },
   {
    "number": 10,
@@ -215,7 +547,41 @@
    "group": [
     "10-across",
     "22-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mole's constant",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Not usually",
+       "at": 0,
+       "note": "not in the usual way, so the letters appear in an unaccustomed order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "above ground, as Mr",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mole of The Wind in the Willows is always to be found in his burrow.",
+     "walkthrough": "Mr Mole is a character in The Wind in the Willows, but the mole that matters is the chemist's unit for an amount of substance.",
+     "definitionFit": "In chemistry it is the fixed count of particles, about 6.022 x 10^23, in one mole of a substance."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Mole's"
+    }
+   }
   },
   {
    "number": 11,
@@ -235,7 +601,47 @@
      }
     ]
    },
-   "solution": "EVERSINCE"
+   "solution": "EVERSINCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "from that day to this",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "parting",
+       "at": 19,
+       "note": "parting a word means separating its letters to make a gap"
+      }
+     ],
+     "parts": [
+      {
+       "words": "show",
+       "at": 27,
+       "gives": "EVINCE",
+       "note": "to evince a feeling is to show it"
+      },
+      {
+       "words": "The late monarch's",
+       "at": 0,
+       "gives": "ERS",
+       "note": "ER is Elizabeth Regina, Queen Elizabeth II, who died in 2022; the possessive adds its S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The dead queen's farewell spectacle has gone on from then until now.",
+     "definitionFit": "Both cover the whole time between a past event and the present."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "parting"
+    }
+   }
   },
   {
    "number": 12,
@@ -249,7 +655,45 @@
     "text": "Jacks's cut shot",
     "enumeration": "5"
    },
-   "solution": "MASSE"
+   "solution": "MASSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shot",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "cut",
+       "at": 8,
+       "note": "cut means shortened, so the end of a word is trimmed off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Jacks's",
+       "at": 0,
+       "gives": "MASSES",
+       "note": "a jack is a male ass, so several are 'm asses', M being the abbreviation for male"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The jacks have had a haircut, or perhaps a drink of spirits.",
+     "walkthrough": "Jacks may suggest sailors or playing cards; they are male donkeys, as in jackass.",
+     "definitionFit": "In billiards it is a stroke played with the cue held nearly upright to make the ball swerve."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Jacks's"
+    }
+   }
   },
   {
    "number": 13,
@@ -269,7 +713,52 @@
      }
     ]
    },
-   "solution": "INSTYLE"
+   "solution": "INSTYLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "business-class",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The pig-muckers here",
+       "at": 0,
+       "gives": "INSTY",
+       "note": "those who clean out pigs do it in a sty"
+      },
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "for vacation",
+         "at": 27,
+         "note": "to vacate is to empty, so a word loses everything between its ends"
+        }
+       ],
+       "parts": [
+        {
+         "words": "leave",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Farm workers fly off on holiday in the expensive seats.",
+     "walkthrough": "'Leave' and 'vacation' both suggest a holiday; the second is meant literally, as an emptying.",
+     "definitionFit": "Someone flying business-class travels in comfort and luxury."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "vacation"
+    }
+   }
   },
   {
    "number": 13,
@@ -283,7 +772,57 @@
     "text": "Statesman with a note to meet FT contributor",
     "enumeration": "5"
    },
-   "solution": "IOWAN"
+   "solution": "IOWAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Statesman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to meet",
+       "at": 22,
+       "note": "to meet something is to come up against it, so the pieces touch"
+      }
+     ],
+     "parts": [
+      {
+       "words": "FT contributor",
+       "at": 30,
+       "gives": "IO",
+       "note": "Io is the setter of this Financial Times puzzle"
+      },
+      {
+       "words": "with",
+       "at": 10,
+       "gives": "W"
+      },
+      {
+       "words": "a",
+       "at": 15
+      },
+      {
+       "words": "note",
+       "at": 17,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician carrying a message has an appointment with a journalist.",
+     "walkthrough": "The contributor is the setter, whose pseudonym appears above the puzzle.",
+     "definitionFit": "It is a person from one of the American states, Des Moines being its capital."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Statesman"
+    }
+   }
   },
   {
    "number": 14,
@@ -297,7 +836,46 @@
     "text": "With afflicted responses to prods and pokes, they may weep…",
     "enumeration": "7"
    },
-   "solution": "WILLOWS"
+   "solution": "WILLOWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "they may weep",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "With",
+       "at": 0,
+       "gives": "W"
+      },
+      {
+       "words": "afflicted",
+       "at": 5,
+       "gives": "ILL",
+       "note": "someone afflicted by disease is ill"
+      },
+      {
+       "words": "responses to prods and pokes",
+       "at": 15,
+       "gives": "OWS",
+       "note": "'ow' is a cry of pain, here made more than once"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pained by all the jabbing, some people could burst into tears.",
+     "definitionFit": "The weeping kind is a tree with long drooping branches."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "weep"
+    }
+   }
   },
   {
    "number": 15,
@@ -311,7 +889,44 @@
     "text": "Connery's being the support has-been needs?",
     "enumeration": "5"
    },
-   "solution": "SHELF"
+   "solution": "SHELF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the support has-been needs",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SHELF",
+     "indicators": [
+      {
+       "text": "Connery's",
+       "at": 0,
+       "note": "the actor Sean Connery was famous for saying S as 'sh', so a word is taken in his accent"
+      }
+     ],
+     "parts": [
+      {
+       "words": "being",
+       "at": 10,
+       "gives": "SELF",
+       "note": "a person's self is their essential being"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is Sean Connery the backing that a faded star requires?",
+     "walkthrough": "Connery, the Scottish film star, is here for his accent and not his acting.",
+     "definitionFit": "Someone past their best is said to be 'on' this ledge, set aside and no longer wanted."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "support"
+    }
+   }
   },
   {
    "number": 16,
@@ -325,7 +940,35 @@
     "text": "…one of these turns affecting them in a novel way?",
     "enumeration": "5"
    },
-   "solution": "WINDS"
+   "solution": "WINDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one of these turns affecting them in a novel way",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "one of these turns affecting them in a novel way",
+       "at": 1,
+       "note": "'them' looks back to the trees of the previous clue, and 'novel' is a book: Kenneth Grahame's title has one of these in them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One of several funny spells is upsetting people in a fresh manner.",
+     "walkthrough": "The ellipsis matters: 'them' is the answer to 14 across. 'Turns' also gives a second nudge, as a verb for what a twisting road does.",
+     "definitionFit": "Kenneth Grahame's book The Wind in the Willows puts one such current of air among the trees."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "novel"
+    }
+   }
   },
   {
    "number": 17,
@@ -339,7 +982,69 @@
     "text": "Detailed cycles to transport a very soft stone",
     "enumeration": "8"
    },
-   "solution": "SAPPHIRE"
+   "solution": "SAPPHIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stone",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to transport",
+       "at": 16,
+       "note": "to transport something is to carry it, so one piece holds others within it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "cycling",
+       "indicators": [
+        {
+         "text": "cycles",
+         "at": 9,
+         "note": "cycles means goes round, so letters pass from one end to the other"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Detailed",
+         "at": 0,
+         "gives": "HIRES",
+         "note": "hi-res, short for high-resolution, describes a finely detailed image"
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 29
+        },
+        {
+         "words": "very soft",
+         "at": 31,
+         "gives": "PP",
+         "note": "pp is the musical abbreviation for pianissimo, very soft"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Elaborate bicycles are used for moving a crumbly rock.",
+     "walkthrough": "'Detailed' often tells solvers to drop a last letter; here it is a plain synonym.",
+     "definitionFit": "It is a precious gem, usually blue."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cycles"
+    }
+   }
   },
   {
    "number": 18,
@@ -353,7 +1058,29 @@
     "text": "Power to influence the decision, maybe",
     "enumeration": "3"
    },
-   "solution": "SAY"
+   "solution": "SAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Power to influence the decision",
+      "at": 0,
+      "meaning": "a voice or vote in how something is settled"
+     },
+     {
+      "text": "maybe",
+      "at": 33,
+      "meaning": "a word for introducing an example or a guess, as in 'pick a number, seven maybe'"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The comma divides two meanings, and 'maybe' is a full definition, not a hint of doubt.",
+     "definitionFit": "To have one in a matter is to have influence over it, and the same word can mean 'for example'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "maybe"
+    }
+   }
   },
   {
    "number": 18,
@@ -367,7 +1094,46 @@
     "text": "Plan redevelopment of 4 company",
     "enumeration": "8"
    },
-   "solution": "SCENARIO"
+   "solution": "SCENARIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plan",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "redevelopment of",
+       "at": 5,
+       "note": "redevelopment means building something new from what is there, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "4",
+       "at": 22,
+       "gives": "SARNIE",
+       "note": "the number stands for the entry at 4 down"
+      },
+      {
+       "words": "company",
+       "at": 24,
+       "gives": "CO"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A proposal to regenerate a business.",
+     "definitionFit": "It is an outline of how events might unfold, or of a plot."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Plan"
+    }
+   }
   },
   {
    "number": 19,
@@ -404,7 +1170,56 @@
     "text": "Cross-country enthusiast's completely dropped his head afterwards",
     "enumeration": "8"
    },
-   "solution": "OVERLAND"
+   "solution": "OVERLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cross-country",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "move",
+       "indicators": [
+        {
+         "text": "completely dropped his head",
+         "at": 27,
+         "note": "the head is the first letter, and dropping it completely sends it down to the bottom of the word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "enthusiast's",
+         "at": 14,
+         "gives": "LOVER",
+         "note": "an enthusiast for something is a lover of it"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      },
+      {
+       "words": "afterwards",
+       "at": 55,
+       "gives": "AND",
+       "note": "'and' can mean 'and then', introducing what comes next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tired runner hangs his head low once the race is over.",
+     "walkthrough": "'Dropped his head' suggests a letter lost, but in a down entry it falls to the foot of the word and stays.",
+     "definitionFit": "A journey of this kind goes across country, not by sea or air."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
+   }
   },
   {
    "number": 21,
@@ -418,7 +1233,72 @@
     "text": "Federation turning a fortune is lost by 9",
     "enumeration": "7"
    },
-   "solution": "NONUPLE"
+   "solution": "NONUPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "by 9",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "lost",
+       "at": 32,
+       "note": "lost means gone missing, so letters disappear"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "turning",
+           "at": 11,
+           "note": "turning means going round to face the other way, so letters run backwards"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Federation",
+           "at": 0,
+           "gives": "UNION",
+           "note": "a union is a federation of states or workers"
+          }
+         ]
+        },
+        {
+         "words": "a fortune",
+         "at": 19,
+         "gives": "PILE",
+         "note": "to make a pile is to make a lot of money"
+        }
+       ]
+      },
+      {
+       "words": "is",
+       "at": 29,
+       "gives": "II",
+       "note": "read as a plural: more than one letter I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An alliance that was making a mint is beaten by nine points.",
+     "walkthrough": "The deletion hides in 'is', which must be read as 'I's', so both copies of the letter go.",
+     "definitionFit": "It means multiplied nine times, as 'by 9' does in arithmetic."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "is"
+    }
+   }
   },
   {
    "number": 22,
@@ -482,7 +1362,48 @@
    "group": [
     "23-down",
     "2-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Badger",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "set",
+       "at": 7,
+       "gives": "PUT",
+       "note": "to set something down is to put it there"
+      },
+      {
+       "words": "gaolers",
+       "at": 11,
+       "gives": "THESCREWS",
+       "note": "screws is slang for prison officers, here with the article"
+      },
+      {
+       "words": "to 27",
+       "at": 19,
+       "gives": "ON",
+       "note": "the number points to the light at 27: a machine set going, or to its task, is switched on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Badger of The Wind in the Willows gives the prison warders a job.",
+     "walkthrough": "Badger is another Wind in the Willows character, and a sett is a badger's home; the definition is the verb.",
+     "definitionFit": "To badger someone is to pester and pressure them until they give in."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Badger"
+    }
+   }
   },
   {
    "number": 24,
@@ -496,7 +1417,54 @@
     "text": "Crawler rotating ladies' jam-making kit?",
     "enumeration": "6"
    },
-   "solution": "EARWIG"
+   "solution": "EARWIG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crawler",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cycling",
+     "indicators": [
+      {
+       "text": "rotating",
+       "at": 8,
+       "note": "rotating means going round in a circle, so letters pass from one end to the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "ladies' jam-making",
+         "at": 17,
+         "gives": "WI",
+         "note": "the WI is the Women's Institute, a British organisation proverbially linked with making jam"
+        },
+        {
+         "words": "kit",
+         "at": 36,
+         "gives": "GEAR",
+         "note": "gear is equipment for an activity"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A creepy-crawly is going round and round in the preserving pans.",
+     "walkthrough": "The Women's Institute is a British network of local clubs, popularly summed up as 'jam and Jerusalem'.",
+     "definitionFit": "It is a small insect with pincers at its tail that creeps about in gardens."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Crawler"
+    }
+   }
   },
   {
    "number": 25,
@@ -510,7 +1478,30 @@
     "text": "This is annoying jazz trumpeter",
     "enumeration": "5"
    },
-   "solution": "HUMPH"
+   "solution": "HUMPH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This is annoying",
+      "at": 0,
+      "meaning": "a grunt of displeasure or irritation"
+     },
+     {
+      "text": "jazz trumpeter",
+      "at": 17,
+      "meaning": "the nickname of Humphrey Lyttelton, British bandleader and radio host"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Read straight through, it complains about a musician; cut it after 'annoying'. Lyttelton also chaired the BBC radio comedy I'm Sorry I Haven't a Clue.",
+     "definitionFit": "One is a snort made by someone who is irritated, the other the bandleader Lyttelton's nickname."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "annoying"
+    }
+   }
   },
   {
    "number": 25,
@@ -543,7 +1534,50 @@
     "text": "Acrobatic RAF get close to the ground left brilliant impression",
     "enumeration": "9"
    },
-   "solution": "AFTERGLOW"
+   "solution": "AFTERGLOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "left brilliant impression",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Acrobatic",
+         "at": 0,
+         "note": "acrobatic suggests tumbling and leaping, so the letters are thrown into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "RAF get",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "words": "close to the ground",
+       "at": 18,
+       "gives": "LOW",
+       "note": "something low is not far above the earth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Stunt pilots skim the runway and leave the crowd dazzled.",
+     "definitionFit": "It is the light that lingers once its source, such as the sun, has gone."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "left"
+    }
+   }
   },
   {
    "number": 27,
@@ -593,7 +1627,48 @@
     "text": "Decent shot by archer a point short of champion",
     "enumeration": "5"
    },
-   "solution": "INNER"
+   "solution": "INNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Decent shot by archer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "short of",
+       "at": 30,
+       "note": "short of means lacking, so something is missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "champion",
+       "at": 39,
+       "gives": "WINNER",
+       "note": "the champion is the one who comes first"
+      },
+      {
+       "words": "a point",
+       "at": 22,
+       "gives": "W",
+       "note": "W stands for west, a point of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bowman shoots well but just misses the title by one.",
+     "walkthrough": "The point is on a compass, not a scoreboard.",
+     "definitionFit": "On a target it is the ring next to the bull's-eye, or a hit there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
+   }
   }
  ]
 }
