@@ -79,6 +79,7 @@ import time
 import urllib.error
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
+import book_mends
 import book_queue
 import book_text
 import grid_verdict
@@ -377,7 +378,7 @@ def file_clues_only(puzzle_meta, across, down, identifier, clues_dir, held=None)
     if held:   # a correction: each clue the text reads as held keeps its held form
         record["clues"] = clues_only.keep_held(held, record["clues"])
     try:
-        return clues_only.write(record, clues_dir), []
+        return clues_only.write(book_mends.mark(identifier, record), clues_dir), []
     except puzzle_integrity.RefusedWrite as err:
         return None, [str(err)]
 
@@ -427,7 +428,7 @@ def file_jigsaw(p, identifier, clues_dir, write=True):
         text = book_text.mended(ocr_clues.alone(c.get("clue"), f"{i}-jigsaw", c.get("enumeration")),
                                 c.get("enumeration"))
         clues.append((text, c.get("enumeration")))
-        why = ocr_clues.unfit(text, c.get("enumeration"))
+        why = ocr_clues.unfit(text, c.get("enumeration"), printed=book_mends.kept(identifier, text))
         if why:
             reasons.append(f"clue {i}: {why}")
     if len(clues) < JIGSAW_MIN_CLUES:
@@ -453,7 +454,7 @@ def file_jigsaw(p, identifier, clues_dir, write=True):
     record, problems = clues_only.from_jigsaw(meta, clues, p["preamble"], "tools/acquire_book.py")
     if not problems:
         try:
-            row["filed"] = str(clues_only.write(record, clues_dir))
+            row["filed"] = str(clues_only.write(book_mends.mark(identifier, record), clues_dir))
             row["filing"] = "filed clues-only jigsaw"
             return row
         except puzzle_integrity.RefusedWrite as err:
@@ -853,7 +854,8 @@ def screen_puzzles(args, puzzles, quality, rows, clues_dir, whole_barred=None):
         # puzzle with a blank clue is filed.
         unfit = [(f"{lg[0]}-{side}", why) for side, lights in (("across", across), ("down", down))
                  for lg in lights if (pr := lg[3] if len(lg) > 3 else None) and not pr.get("synthesised")
-                 and (why := ocr_clues.unfit(pr.get("clue"), pr.get("enumeration")))]
+                 and (why := ocr_clues.unfit(pr.get("clue"), pr.get("enumeration"),
+                                             printed=book_mends.kept(args.identifier, pr.get("clue"))))]
         if unfit:
             reasons.append(f"{len(unfit)} clue(s) unfit to file (ocr_clues.unfit), "
                            f"first {unfit[0][0]}: {unfit[0][1]}")
