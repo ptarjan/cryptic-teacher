@@ -16,8 +16,46 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-28",
+  "check": "28 entries, 58 crossings, 0 conflicts",
+  "looked": {
+   "5-across": {
+    "answer": "HOTDOGS",
+    "sure": 98,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "OLDACQUAINTANCE",
+    "sure": 97,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "BACON",
+    "sure": 99,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "WADE",
+    "sure": 97,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "MIND",
+    "sure": 93,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "THUS",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +68,57 @@
    "clue": {
     "text": "Sticker with almost fierce look could be cat",
     "enumeration": "7"
+   },
+   "solution": "BURGLAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "could be cat",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Sticker",
+       "at": 0,
+       "gives": "BUR",
+       "note": "a bur is a prickly seed case that sticks to fur and clothes"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 13,
+         "note": "almost means not quite all the way, so a word stops one letter short"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fierce look",
+         "at": 20,
+         "gives": "GLARE",
+         "note": "a glare is an angry stare"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A label with a nearly ferocious expression on it may show a cat.",
+     "walkthrough": "The definition leans on a stock phrase: a 'cat' one climbs into houses to steal, so the word is an example of what can follow 'cat'.",
+     "definitionFit": "A thief who climbs nimbly into upper storeys is known as a cat one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cat"
+    }
    }
   },
   {
@@ -43,6 +132,50 @@
    "clue": {
     "text": "One in North in 19, born in inlet",
     "enumeration": "4"
+   },
+   "solution": "BABY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One in North in 19",
+      "at": 0,
+      "note": "put N for North into the answer at 19 down and you have a word for the earliest years of life"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "pick": 3,
+       "note": "in means within, so one piece goes inside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "inlet",
+       "at": 28,
+       "gives": "BAY",
+       "note": "a bay is a curved inlet of the sea"
+      },
+      {
+       "words": "born",
+       "at": 20,
+       "gives": "B",
+       "note": "B is the abbreviation for born, as in family trees"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in the north in 1919 came into the world beside a sea inlet.",
+     "walkthrough": "The definition needs 19 down: with N for North placed in it, that answer becomes a word for a time of life, and this is one living through it.",
+     "definitionFit": "Someone in the first months of life is in the stage that 19 down spells once N is added."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "North"
+    }
    }
   },
   {
@@ -66,6 +199,79 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "RICHARDTHEFIRST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crusader",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "having plenty of money",
+       "at": 9,
+       "gives": "RICH",
+       "note": "someone with plenty of money is rich"
+      },
+      {
+       "words": "a",
+       "at": 33
+      },
+      {
+       "words": "refusal of cheque",
+       "at": 35,
+       "gives": "RD",
+       "note": "RD is short for 'refer to drawer', which a bank writes on a cheque it will not pay"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "into",
+         "at": 66,
+         "note": "into means entering, so one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "stealing",
+         "at": 71,
+         "gives": "THEFT",
+         "note": "theft is the crime of stealing"
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "turned",
+           "at": 59,
+           "note": "turned suggests the letters are moved round into a new order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "sir",
+           "at": 54
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rich holy warrior, whose cheque has been turned down, becomes a thief.",
+     "walkthrough": "'Refer to drawer' is what British banks write on a bounced cheque. 'Sir' sounds like polite address, but it is there for its letters.",
+     "definitionFit": "This English king, the Lionheart, was a leader of the Third Crusade against Saladin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sir"
+    }
    }
   },
   {
@@ -79,6 +285,49 @@
    "clue": {
     "text": "Hermits might be old capitalists after 1 down",
     "enumeration": "6"
+   },
+   "solution": "LONERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hermits",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 33,
+       "note": "after says the answer follows another piece in a longer word, so that piece is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "old capitalists",
+       "at": 17,
+       "gives": "BABYLONERS",
+       "note": "a made-up word for people of Babylon, an ancient capital city"
+      },
+      {
+       "words": "1 down",
+       "at": 39,
+       "gives": "BABY",
+       "note": "the answer to 1 down supplies these four letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Recluses may once have been wealthy financiers.",
+     "walkthrough": "The 'capitalists' live in a capital city, Babylon. The word for them is the setter's own coinage; the usual one is Babylonians.",
+     "definitionFit": "Hermits live by themselves and prefer to avoid company."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "capitalists"
+    }
    }
   },
   {
@@ -92,6 +341,41 @@
    "clue": {
     "text": "Take what's given in marriage, eager to go",
     "enumeration": "6"
+   },
+   "solution": "RARING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "eager to go",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Take",
+       "at": 0,
+       "gives": "R",
+       "note": "R is short for the Latin 'recipe', meaning take, as written on prescriptions"
+      },
+      {
+       "words": "what's given in marriage",
+       "at": 5,
+       "gives": "ARING",
+       "note": "a ring is given by one partner to another at a wedding"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone accepts the wedding gifts and is impatient to leave.",
+     "walkthrough": "R for 'Take' comes from doctors' prescriptions, which began with the Latin word for it.",
+     "definitionFit": "It is nearly always met in a phrase with 'to go', describing someone full of enthusiasm to start."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Take"
+    }
    }
   },
   {
@@ -111,6 +395,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "HOTDOGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the food for cool cats?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not the food for cool cats?",
+       "at": 0,
+       "note": "think of a snack whose two words are the opposites of cool and of cats"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Cool cats' are stylish jazz fans, but take each word literally and swap it for its opposite.",
+     "definitionFit": "Sausages in buns have a name that is the opposite of cool followed by the traditional enemies of cats."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cool"
+    }
    }
   },
   {
@@ -124,6 +436,53 @@
    "clue": {
     "text": "Border with a single burden for a wild ass",
     "enumeration": "8"
+   },
+   "solution": "HEMIONUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a wild ass",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 7,
+       "note": "with means together with, so the next piece is joined on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Border",
+       "at": 0,
+       "gives": "HEM",
+       "note": "a hem is the sewn edge of a garment"
+      },
+      {
+       "words": "a single",
+       "at": 12,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "burden",
+       "at": 21,
+       "gives": "ONUS",
+       "note": "an onus is a burden or responsibility"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "At the frontier there is just one load for an untamed donkey to carry.",
+     "definitionFit": "This is the zoological name for the Asiatic species, also called the onager or kiang."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Border"
+    }
    }
   },
   {
@@ -137,6 +496,66 @@
    "clue": {
     "text": "Some of the triflers with female instincts had their fictional day",
     "enumeration": "8"
+   },
+   "solution": "TRIFFIDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "had their fictional day",
+      "at": 43,
+      "note": "these are the ones who had it, in the title of a novel"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 21,
+       "note": "with means together with, so the next piece is joined on"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "Some of",
+         "at": 0,
+         "note": "some of means only a part is wanted, so a run of letters is taken from the words"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the triflers",
+         "at": 8,
+         "gives": "TRIF"
+        }
+       ]
+      },
+      {
+       "words": "female",
+       "at": 26,
+       "gives": "F"
+      },
+      {
+       "words": "instincts",
+       "at": 33,
+       "gives": "IDS",
+       "note": "in Freud's psychology the id is the instinctive part of the mind"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A few idle women with strong urges once enjoyed success in a novel.",
+     "walkthrough": "The 'fictional day' is in the title of John Wyndham's 1951 novel about walking, stinging plants.",
+     "definitionFit": "John Wyndham's novel gives these murderous plants a 'Day' in its title."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "day"
+    }
    }
   },
   {
@@ -156,6 +575,32 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "OLDACQUAINTANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kith?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Kith?",
+       "at": 0,
+       "note": "an archaic word for friends and neighbours, as in 'kith and kin'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Kith survives mainly in 'kith and kin', where it means the people you know as opposed to your relatives.",
+     "definitionFit": "Kith is an archaic word for the friends and neighbours one has long known."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -169,6 +614,65 @@
    "clue": {
     "text": "Crime of film without George or gold with 99 inside",
     "enumeration": "10"
+   },
+   "solution": "SORORICIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crime of film without George",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "inside",
+       "at": 45,
+       "gives": "SIDE",
+       "note": "inside means in SIDE, so the other pieces go within those four letters"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "with",
+         "at": 37,
+         "note": "with means together with, so the next piece is joined on"
+        }
+       ],
+       "parts": [
+        {
+         "words": "or",
+         "at": 29,
+         "gives": "OR"
+        },
+        {
+         "words": "gold",
+         "at": 32,
+         "gives": "OR",
+         "note": "or is the heraldic word for gold"
+        },
+        {
+         "words": "99",
+         "at": 42,
+         "gives": "IC",
+         "note": "IC is one short of a hundred in Roman numerals, though the strict form is XCIX"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A movie offence goes ahead with no George, or with some bullion holding 99.",
+     "walkthrough": "The film is The Killing of Sister George (1968): take George off the title and what is left describes the crime.",
+     "definitionFit": "Without its last word, the 1968 film title The Killing of Sister George describes murdering a female sibling."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "George"
+    }
    }
   },
   {
@@ -182,6 +686,29 @@
    "clue": {
     "text": "Food for supposed playwright",
     "enumeration": "5"
+   },
+   "solution": "BACON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Food",
+      "at": 0,
+      "meaning": "cured meat from a pig, often fried at breakfast"
+     },
+     {
+      "text": "supposed playwright",
+      "at": 9,
+      "meaning": "Sir Francis, the philosopher some people believe wrote Shakespeare's plays"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The playwright is 'supposed' because a long-running theory credits this Elizabethan philosopher with Shakespeare's works.",
+     "definitionFit": "Rashers are eaten at breakfast, and Sir Francis is the man some credit with writing Shakespeare's plays."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "supposed"
+    }
    }
   },
   {
@@ -195,6 +722,48 @@
    "clue": {
     "text": "Rest first and nudge around",
     "enumeration": "9"
+   },
+   "solution": "REMAINDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 21,
+       "note": "around means on both sides of something, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nudge",
+       "at": 15,
+       "gives": "REMINDER",
+       "note": "a nudge can be a prompt to someone who may have forgotten"
+      },
+      {
+       "words": "first",
+       "at": 5,
+       "gives": "A",
+       "note": "A is the first letter of the alphabet, and the mark for first class"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to take a break before giving a gentle push here and there.",
+     "walkthrough": "'Rest' looks like an instruction to relax; here it is a noun, as in 'the rest of the cake'.",
+     "definitionFit": "The rest is whatever is left over when part has been taken away."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rest"
+    }
    }
   },
   {
@@ -214,6 +783,71 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "WARRANTOFFICER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a senior NCO",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 17,
+       "note": "by means next to, so the pieces stand side by side"
+      },
+      {
+       "text": "on",
+       "at": 30,
+       "note": "on here places one piece directly against the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Conflict",
+       "at": 0,
+       "gives": "WAR",
+       "note": "a war is an armed conflict"
+      },
+      {
+       "words": "managed",
+       "at": 9,
+       "gives": "RAN",
+       "note": "someone who managed a business ran it"
+      },
+      {
+       "words": "gentleman",
+       "at": 20,
+       "gives": "TOFF",
+       "note": "a toff is a British slang word for an upper-class person"
+      },
+      {
+       "words": "frozen",
+       "at": 33,
+       "gives": "ICE",
+       "note": "ice is frozen water, and the setter uses the word loosely for the state"
+      },
+      {
+       "words": "river",
+       "at": 40,
+       "gives": "R",
+       "note": "R is the map abbreviation for river"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gentleman on an icy river directs a battle as a senior soldier.",
+     "walkthrough": "An NCO is a non-commissioned officer, a soldier promoted from the ranks.",
+     "definitionFit": "This army rank stands above the sergeants, at the top of those promoted from the ranks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "managed"
+    }
    }
   },
   {
@@ -237,6 +871,39 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "TWICEASFAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "double the distance",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could go",
+       "at": 13,
+       "note": "could go suggests the letters may move about into another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A wise craft",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sensibly built boat is able to travel two times as many miles.",
+     "definitionFit": "Double the distance is two times the length of the journey."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "craft"
+    }
    }
   },
   {
@@ -250,6 +917,35 @@
    "clue": {
     "text": "General helped by Wellington to Virginia?",
     "enumeration": "4"
+   },
+   "solution": "WADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "General",
+      "at": 0,
+      "meaning": "George, the British field marshal who built military roads in the Scottish Highlands"
+     },
+     {
+      "text": "helped by Wellington to",
+      "at": 8,
+      "meaning": "to walk through water, which a rubber wellington boot makes easier"
+     },
+     {
+      "text": "Virginia?",
+      "at": 32,
+      "meaning": "the British tennis player who won the Wimbledon singles title in 1977"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Three definitions in a row: the Duke of Wellington is really a rubber boot, and Virginia is a tennis champion, not the American state.",
+     "definitionFit": "George was a Highland road-building general, Virginia a Wimbledon champion, and wellington boots help you walk through water."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Wellington"
+    }
    }
   },
   {
@@ -263,6 +959,59 @@
    "clue": {
     "text": "Religious woman gets a hundred pounds before gossip",
     "enumeration": "8"
+   },
+   "solution": "QUIDNUNC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gossip",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 38,
+       "note": "before means ahead of, so one piece comes earlier in the answer than the clue shows it"
+      },
+      {
+       "text": "gets",
+       "at": 16,
+       "note": "gets means acquires, so the next piece is joined on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pounds",
+       "at": 31,
+       "gives": "QUID",
+       "note": "quid is British slang for a pound or pounds sterling"
+      },
+      {
+       "words": "Religious woman",
+       "at": 0,
+       "gives": "NUN",
+       "note": "a nun is a woman in a religious order"
+      },
+      {
+       "words": "a hundred",
+       "at": 21,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A convent sister is paid a hundred pounds and then settles down to chat.",
+     "walkthrough": "'A hundred pounds' reads as one sum of money; split it, because the two halves go to opposite ends. The definition is a person, not the chatter.",
+     "definitionFit": "From the Latin for 'what now?', it is a person always asking for the latest news."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pounds"
+    }
    }
   },
   {
@@ -276,6 +1025,45 @@
    "clue": {
     "text": "Water-rat from a rival company",
     "enumeration": "8"
+   },
+   "solution": "ARVICOLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Water-rat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 10,
+       "note": "from says the answer is made out of these letters, put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a rival",
+       "at": 15
+      },
+      {
+       "words": "company",
+       "at": 23,
+       "gives": "CO"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A treacherous sailor has come over from a competing firm.",
+     "walkthrough": "'From' is a light signal for rearranging, easily passed over as a joining word. The definition is the animal's scientific name.",
+     "definitionFit": "It is the Latin genus name of the water vole, popularly called the water-rat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "from"
+    }
    }
   },
   {
@@ -289,6 +1077,58 @@
    "clue": {
     "text": "Cordial island group comes in before",
     "enumeration": "8"
+   },
+   "solution": "ANISETTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cordial",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "comes in",
+       "at": 21,
+       "note": "comes in means enters, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "before",
+       "at": 30,
+       "gives": "ANTE",
+       "note": "ante is Latin for before, as in ante meridiem"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "island",
+         "at": 8,
+         "gives": "I"
+        },
+        {
+         "words": "group",
+         "at": 15,
+         "gives": "SET",
+         "note": "a set is a group of things that belong together"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A friendly band of islanders arrives early.",
+     "walkthrough": "'Cordial' is a noun here, not 'friendly', and 'island group' is two separate pieces, not an archipelago.",
+     "definitionFit": "A cordial can be a sweet liqueur, and this one is flavoured with aniseed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cordial"
+    }
    }
   },
   {
@@ -302,6 +1142,48 @@
    "clue": {
     "text": "Businessman with payment connected",
     "enumeration": "8"
+   },
+   "solution": "COHERENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "connected",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 12,
+       "note": "with means together with, so the next piece is joined on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Businessman",
+       "at": 0,
+       "gives": "COHE",
+       "note": "the business is CO, short for company, and the man is HE"
+      },
+      {
+       "words": "payment",
+       "at": 17,
+       "gives": "RENT",
+       "note": "rent is a regular payment to a landlord"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A well-networked executive has some money to hand over.",
+     "walkthrough": "'Businessman' has to be split into its two halves, business and man, each giving two letters.",
+     "definitionFit": "An argument whose parts are logically joined and hang together is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "connected"
+    }
    }
   },
   {
@@ -315,6 +1197,30 @@
    "clue": {
     "text": "Mark 7 should be brought to?",
     "enumeration": "4"
+   },
+   "solution": "MIND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mark",
+      "at": 0,
+      "meaning": "to take notice of or heed, as in 'mark my words'"
+     },
+     {
+      "text": "7 should be brought to?",
+      "at": 5,
+      "meaning": "the song Auld Lang Syne asks whether the answer at 7 should be forgotten and never brought to this"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Mark 7' looks like a model number; split it, and 7 is the answer to 7 down, as sung about at New Year in Auld Lang Syne.",
+     "definitionFit": "To mark is to heed, and Auld Lang Syne sings of old friends being 'never brought to' this."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Mark"
+    }
    }
   },
   {
@@ -334,6 +1240,48 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "IFANCY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that's my idea",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 21,
+       "note": "outside means one piece surrounds the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "very cold",
+       "at": 11,
+       "gives": "ICY",
+       "note": "icy means very cold"
+      },
+      {
+       "words": "Cooler",
+       "at": 0,
+       "gives": "FAN",
+       "note": "a fan cools you by moving the air"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody thinks the weather is chillier, indeed freezing, out of doors.",
+     "walkthrough": "'Cooler' looks like a comparison of temperatures, but it is a noun: a thing that cools.",
+     "definitionFit": "Said at the end of a remark, it means 'or so I think'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cooler"
+    }
    }
   },
   {
@@ -347,6 +1295,60 @@
    "clue": {
     "text": "Pound in 14 pounds out, taken by 1 across?",
     "enumeration": "6"
+   },
+   "solution": "STOLEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "taken by 1 across?",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "in means within, so one piece joins the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 19,
+         "note": "out can mean dislocated or wrong, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "14 pounds",
+         "at": 9,
+         "gives": "STONE",
+         "note": "a stone is a British unit of weight equal to 14 pounds"
+        }
+       ]
+      },
+      {
+       "words": "Pound",
+       "at": 0,
+       "gives": "L",
+       "note": "L is the abbreviation for a pound, from the Latin libra"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One pound goes in, fourteen come out, and someone at 1 across pockets it.",
+     "walkthrough": "A stone is the 14-pound unit in which the British give their body weight. The definition relies on the trade of the person at 1 across.",
+     "definitionFit": "The person at 1 across is a thief, so anything they take is taken illegally."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "pounds"
+    }
    }
   },
   {
@@ -370,6 +1372,87 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "AFFAIRSOFSTATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Politics",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 12
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 18,
+         "note": "about can mean surrounding, so one part goes on the outside of another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lot",
+         "at": 14,
+         "gives": "FATE",
+         "note": "your lot in life is your fate"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "lovely",
+           "at": 24,
+           "gives": "FAIR",
+           "note": "fair can mean beautiful, as in 'fair maiden'"
+          },
+          {
+           "op": "container",
+           "indicators": [
+            {
+             "text": "round",
+             "at": 38,
+             "note": "round means encircling, so one piece encloses another"
+            }
+           ],
+           "parts": [
+            {
+             "words": "smooth",
+             "at": 31,
+             "gives": "SOFT",
+             "note": "soft and smooth both describe something gentle to the touch"
+            },
+            {
+             "words": "pole",
+             "at": 44,
+             "gives": "S",
+             "note": "S is the abbreviation for South, one of the Earth's poles"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Political life is mostly concerned with a beautiful polished rod.",
+     "walkthrough": "'A lot about' sounds like 'largely concerned with', but the 'lot' is one's destiny, and 'round' is not the shape of the pole.",
+     "definitionFit": "Politics is the business of governing a country, which this phrase names formally."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "lot"
+    }
    }
   },
   {
@@ -383,6 +1466,30 @@
    "clue": {
     "text": "So it makes holy smoke",
     "enumeration": "4"
+   },
+   "solution": "THUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "So",
+      "at": 0,
+      "meaning": "in this way, or therefore"
+     },
+     {
+      "text": "it makes holy smoke",
+      "at": 3,
+      "meaning": "an old word for frankincense, burned in church services"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Holy smoke' is an exclamation of surprise, but here it is literal: the smoke of incense in a church. The incense sense is rare.",
+     "definitionFit": "It can mean 'in this way', and it is also a name for frankincense, burned in church."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "smoke"
+    }
    }
   },
   {
@@ -396,6 +1503,52 @@
    "clue": {
     "text": "7 shouldn't be made to abandon wrecked tent",
     "enumeration": "9"
+   },
+   "solution": "FORGOTTEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "7 shouldn't be made to",
+      "at": 0,
+      "note": "7 is the answer to 7 down, and the song Auld Lang Syne asks if it should be treated so"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "abandon",
+       "at": 23,
+       "gives": "FORGO",
+       "note": "to forgo something is to give it up"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wrecked",
+         "at": 31,
+         "note": "wrecked means smashed up, so the letters are thrown into disorder"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tent",
+         "at": 39
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Seven people should not be forced to leave their ruined camp.",
+     "walkthrough": "The 7 is the answer to 7 down, not a number of campers. The definition recalls the opening question of Auld Lang Syne, sung at New Year.",
+     "definitionFit": "Auld Lang Syne asks whether old friends should slip from memory, and its answer is that they should not."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "7"
+    }
    }
   },
   {
@@ -409,6 +1562,48 @@
    "clue": {
     "text": "Meal, the one across the water with companion",
     "enumeration": "5"
+   },
+   "solution": "LUNCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Meal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 31,
+       "note": "with means accompanied by, so the next piece is joined on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the one across the water",
+       "at": 6,
+       "gives": "LUN",
+       "note": "across the Channel in France, 'the one' is l'un"
+      },
+      {
+       "words": "companion",
+       "at": 36,
+       "gives": "CH",
+       "note": "CH is the abbreviation for Companion of Honour, a British award"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone overseas dines with a friend.",
+     "walkthrough": "'Across the water' means across the English Channel, so 'the one' has to be put into French. The Companion of Honour is a British award.",
+     "definitionFit": "It is the one eaten in the middle of the day."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "water"
+    }
    }
   },
   {
@@ -428,6 +1623,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "RATRACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "competition",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Big guns",
+       "at": 0,
+       "gives": "RA",
+       "note": "RA is the Royal Artillery, the British Army's gunners"
+      },
+      {
+       "words": "draw",
+       "at": 9,
+       "gives": "TRACE",
+       "note": "to trace is to draw by copying an outline"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Important people attract rivals to a contest.",
+     "walkthrough": "'Big guns' suggests important people and 'draw' a tie; here the guns are real ones, and the drawing is done with a pencil.",
+     "definitionFit": "It is the exhausting struggle to get ahead of others in working life."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "draw"
+    }
    }
   },
   {
@@ -441,6 +1671,53 @@
    "clue": {
     "text": "Americans look for negative returns",
     "enumeration": "7"
+   },
+   "solution": "YANKEES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Americans",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returns",
+       "at": 28,
+       "note": "returns means goes back, so what it governs is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "look for",
+         "at": 10,
+         "gives": "SEEK",
+         "note": "to seek is to look for"
+        },
+        {
+         "words": "negative",
+         "at": 19,
+         "gives": "NAY",
+         "note": "nay is an old or dialect word for no"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People in the United States hunt for losses on their investments.",
+     "walkthrough": "'Look for negative returns' sounds like an investor's odd wish; 'returns' is a verb here, acting on everything between it and the definition.",
+     "definitionFit": "The British use this nickname for anyone from the United States."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "returns"
+    }
    }
   }
  ]
