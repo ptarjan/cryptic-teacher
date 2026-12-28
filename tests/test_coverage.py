@@ -40,6 +40,9 @@ def tools_py(code, **env):
 import archive_coverage as ac
 import coverage as cov
 ROOT_REAL = cov.ROOT
+# CI has no editions manifest (gale_fetch.have_docs stops without it): held is the fetched records alone here.
+import gale_fetch
+gale_fetch.have_docs = lambda: {d.upper() for d in gale_fetch.load(gale_fetch.FETCHED)}
 import file_archive_org_puzzles as filer
 
 
