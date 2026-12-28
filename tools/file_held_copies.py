@@ -55,8 +55,9 @@ DERIVED = ("cutClues", "cutKey", "relaid", "edgeExtended", "headsRestored", "sus
            "heldClues", "cutReply", "cutMended", "gridMended", "wrongGrid")
 
 
-def verdicts(fa):
-    """{puzzle id: (edition, its last ledger verdict, readAt, the scan's hit for its number or None)} over the archive ledgers."""
+def verdicts(fa, only=None):
+    """{puzzle id: (edition, its last ledger verdict, readAt, the scan's hit for its number or None)} over the archive ledgers;
+    `only` keeps those ids alone (a run of a few pages: all the ledgers' ids held at once are some 260 MB)."""
     out = {}
     for name in sorted({"filed.jsonl", *fa.LEDGER_NAMES.values()}):
         try:
@@ -69,7 +70,8 @@ def verdicts(fa):
                     row = json.loads(line)
                     hits = {p.get("number"): p for p in (row.get("scan") or {}).get("puzzles") or ()}
                     for v in row.get("verdicts") or ():
-                        if v.get("id") and v.get("number") is not None and not v.get("answersOnly") and not v.get("refused"):
+                        if v.get("id") and v.get("number") is not None and not v.get("answersOnly") and not v.get("refused") \
+                                and (only is None or v["id"] in only):
                             hit = hits.get(v["number"]) or (out.get(v["id"]) or (None,) * 4)[3]
                             out[v["id"]] = (row["edition"], v, str(row.get("readAt") or ""), hit)
                 except (ValueError, KeyError, TypeError, AttributeError):

@@ -2678,7 +2678,7 @@ def main(argv=None):
     if args.show:
         args.show.mkdir(parents=True, exist_ok=True)
     scans = [pid for pid in pages if series_meta.parse_id(pid)[0] not in ("mephisto", "listener", "canberra", "timesjumbo")]
-    found, filed = held_copies.verdicts(fa) if scans else {}, held_copies.filed_ids(fa.ROOT)
+    found, filed = held_copies.verdicts(fa, set(pages)) if scans else {}, held_copies.filed_ids(fa.ROOT)
     ledger_of = ledger_pages(fa, scans) if scans else {}
     held, dated, shown = {}, {}, {}
     rows = {stem: {"id": stem, "series": stem.split("-")[0], "result": why} for stem, why in unknown.items()}
