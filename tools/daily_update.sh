@@ -467,7 +467,7 @@ unit_checks() {
 # only measurement of how often a derived answer is right — it happens once per
 # puzzle, on a day nobody knows in advance, so it has to come and find us. A
 # key that never comes from the paper comes from a solver's blog:
-# cross_validate.py all --model grades every model-solved file against each
+# the vote over every copy grades every model-solved file against each
 # cached copy that answers it (bigdave44, timesforthetimes, fifteensquared,
 # georgeho, scans), through the same grader. A Cyclops its cover page misdates
 # gets the fortnightly cadence's date.
@@ -478,14 +478,6 @@ unit_checks() {
 # its limit shows which step it was in; a buffered one printed only at exit.
 solutions_step() {
   local step_start=$SECONDS step_rc
-  # Past the unit's deadline (with_deadline) the steps left wait for the next
-  # tick: a reindex a step runs keeps its rows (tools/row_cache.py) and stops
-  # there with them stored, so the next run goes on from where this one got.
-  if past_deadline; then
-    echo "solutions step $1: put off, past the unit's deadline; the next tick runs it"
-    unit_backlog_left
-    return 0
-  fi
   # shellcheck disable=SC2086  # a step is a script and its arguments
   PYTHONUNBUFFERED=1 python3 tools/$*
   step_rc=$?
@@ -498,15 +490,15 @@ solutions_step() {
 # (apply_blog_answers.py) need only the network, the tracked puzzles and the posts CI fetches, so
 # they run in GitHub Actions (.github/workflows/daily-units.yml `solutions`), whose job summary
 # carries their grades; the tick notes the keys and answers they land (daily_units.py keyed --scan).
-# So does the search for a solved other print of a puzzle with no answers (cross-check.yml `reprints`).
-# The vote over every copy stays here: the FT's PDFs, archive.org's scans and georgeho's table are on
-# the media disk alone, and a vote needs all of a puzzle's copies in one place. It takes the puzzles
-# CI answered from a write-up along, as unit_commit does those a unit here changes.
+# The search for reprints and the vote over every copy run there too (.github/workflows/cross-check.yml).
+# Here is the vote on the puzzles that run leaves: a vote needs all of a puzzle's copies in one place,
+# and the FT's PDFs, archive.org's scans and the papers' own pages are on the media disk alone. It
+# takes the puzzles CI answered from a write-up along, as unit_commit does those a unit here changes.
+# With no list from GitHub of the last twelve hours it fails, which the queue says: the walk stopped.
 unit_solutions() {
   local refreshed graded written
-  with_deadline
   written=$(python3 tools/daily_units.py keyed --written-up)
-  refreshed=$( { solutions_step cross_validate.py all --model --apply ${written:+--also $written}; } 2>&1 | tee /dev/stderr)
+  refreshed=$( { solutions_step cross_validate.py all --home --apply ${written:+--also $written}; } 2>&1 | tee /dev/stderr)
   # A step that never began (the media disk is not there): quiet, retried next tick.
   if printf %s "$refreshed" | grep -E "^solutions step .*: rc=$DEFERRED_RC in " >/dev/null; then
     return $DEFERRED_RC
@@ -535,7 +527,7 @@ Nothing was dropped and nothing is queued — every annotation on it was written
 off the right answer."
     fi
   fi
-  return 0
+  printf %s "$refreshed" | grep -E "^solutions step .*: rc=0 in " >/dev/null
 }
 
 # The Minute Cryptic reference corpus. Every tree's tools/data/minutecryptic/

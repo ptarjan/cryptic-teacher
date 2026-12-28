@@ -40,9 +40,11 @@ tree of its own (minutes on a busy machine), and leaves its choice in
    alerts about a series gone quiet or a corpus defect.
 
 Every unit ends with a `unit-time <key> <seconds>s rc=<n>` line in `.update.log`.
-Staying local, and why: `solutions` (`cross_validate.py all --model`, the vote
-over every copy: the FT's PDFs, archive.org's scans and other copies are on the
-media disk alone; the rest of the unit is CI's), `checks` (`hintless_overdue` reads the
+Staying local, and why: `solutions` (`cross_validate.py all --home`, the vote
+on the puzzles GitHub leaves because a copy may be on the media disk alone, such
+as the FT's PDFs and archive.org's scans; the rest is CI's, the vote on every
+other puzzle included: `.github/workflows/cross-check.yml`, whose list of home's
+part older than twelve hours fails the unit), `checks` (`hintless_overdue` reads the
 local failure ledger and usage gate, `turn_cost` the Claude transcripts) and
 `cache-sync` (its whole job is writing the media disk).
 
@@ -61,11 +63,10 @@ limit counts from when its tree is ready; a setup over 30 s says in the log whic
 step took it.
 
 Passes over most of the puzzle set go one at a time on a host (`tools/whole_set.py`):
-the cross-check while it lists the set and reads its sources' indexes, the burn's
-re-plan, the Gale downloader's plan and an index made off the deploy's (ten minutes'
+a cross-check by hand while it lists the set and reads its sources' indexes, the
+burn's re-plan, the Gale downloader's plan and an index made off the deploy's (ten minutes'
 wait at most: trees and units stand still for it). A wait for the turn is added to the unit's
-limit. The burn's cloud pick reads a few hundred puzzles and waits for none of them. `cross_validate.py all --model` stops between puzzles at the
-unit's soft deadline, its grades are committed, and the next tick goes on from there.
+limit. The burn's cloud pick reads a few hundred puzzles and waits for none of them.
 
 A slow or failing unit holds up only itself: a failure is retried after ten
 minutes, doubling each time, and a unit past its limit is killed and alerted.

@@ -17,8 +17,8 @@
 #                  its own, each once); the rest wait for a cold solve. A genius or timesjumbo a
 #                  model already filled is graded against its cached post. The home tick notes
 #                  what lands (daily_units.py keyed --scan). The vote over every copy
-#                  (cross_validate all --model) stays local: it reads the media disk, the
-#                  write-ups' puzzles too.
+#                  runs in cross-check.yml; home compares only the puzzles whose copies are
+#                  on the media disk alone, the write-ups' puzzles too.
 #   snitch         daily: tools/fetch_snitch.py into tools/data/snitch.json (was the
 #                  ratings unit's second step; progress_record and the blog comments stay).
 #   retire-books   daily: fetch_puzzle.py --retire-yielded-books, the held book files with no answer or

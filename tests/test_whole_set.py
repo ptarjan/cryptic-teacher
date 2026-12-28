@@ -35,7 +35,7 @@ from pathlib import Path
 sys.path.insert(0, sys.argv[1])
 import whole_set
 name, d = sys.argv[2], Path(sys.argv[3])
-with whole_set.turn(name, put_off="CT_WHOLE_SET_PUT_OFF_S" in os.environ, most_held=float(os.environ["HELD"]) if "HELD" in os.environ else None):
+with whole_set.turn(name, most_held=float(os.environ["HELD"]) if "HELD" in os.environ else None):
     with open(d / "events", "a") as f: f.write(f"{name} in\\n")
     (d / f"{name}.in").touch()
     while not (d / f"{name}.go").exists(): time.sleep(0.02)
@@ -103,15 +103,6 @@ with tempfile.TemporaryDirectory() as t:
     (t / "e.go").touch()
     (t / "f.go").touch()
     check("both of these end well", (e.wait(60), f.wait(60)), (0, 0))
-
-    # A unit that would keep its tree while it waits stops, with work left, and the holder is not disturbed.
-    g = start("g")
-    until("a pass begins", (t / "g.in").exists)
-    h = start("h", CT_WHOLE_SET_PUT_OFF_S="0.1", UNIT_QUEUED=str(t / "queued"), UNIT_MORE=str(t / "more"))
-    check("a unit with no turn in its time ends well", h.wait(60), 0)
-    check("having begun nothing, with work left", ((t / "h.in").exists(), (t / "more").exists(), g.poll()), (False, True, None))
-    (t / "g.go").touch()
-    check("and the holder ends well", g.wait(60), 0)
 
     # A shell's turn lasts as long as the subshell and what it runs, and ends with them.
     lane = subprocess.run(["bash", "-c", f'''cd "{TOOLS.parent}"
@@ -191,13 +182,15 @@ with whole_set.turn('child'): Path({str(began)!r}).touch()"""]
     with whole_set.turn("x"):
         check("with no slot tool nothing waits", whole_set.tool(), None)
 
-    # The walk of the model-solved files.
+    # The walk of the model-solved files: a runner's part, and home's.
     import cross_validate as cv
-    disk = {f"x-{n}": t / f"x-{n}.json" for n in range(1, 7)}
-    read, asked, left = [], [], []
+    root = Path(cv.__file__).resolve().parent.parent
+    disk = {f"x-{n}": root / f"puzzles/x/2001/x-{n}.json" for n in range(1, 7)}
+    read, asked = [], []
 
-    class Copy(cv.Adapter):
-        name, series = "copy", ("x",)
+    class Blog(cv.Adapter):
+        """A source with a copy of each puzzle but x-3."""
+        name, series = "blog", ("x",)
 
         def ids(self):
             asked.append(sorted(self.only))
@@ -206,31 +199,51 @@ with whole_set.turn('child'): Path({str(began)!r}).touch()"""]
         def puzzle(self, key):
             return None
 
-    cv.ADAPTERS, cv.REPORTS = {"copy": Copy}, t / "reports"
-    cv.LEADS, cv.CURSOR, cv.MODEL_CURSOR = (cv.REPORTS / n for n in ("leads.jsonl", "cursor.json", "model.json"))
-    cv.held_paths = lambda series: dict(disk)
+    class Disk(Blog):
+        """One at home, that may hold x-4 and x-5; x-5 is its own."""
+        name, at_home = "disk", True
+
+        def may_hold(self, pid, ours):
+            return pid in ("x-4", "x-5")
+
+        def covers(self, ours):
+            return ours["id"] != "x-5"
+
+    cv.ADAPTERS, cv.REPORTS = {"blog": Blog, "disk": Disk}, t / "reports"
+    cv.LEADS, cv.CURSOR = (cv.REPORTS / n for n in ("leads.jsonl", "cursor.json"))
+    cv.held_paths = lambda series: dict(disk) if "x" in series else {}
     cv.model_solved_ids = lambda held: [p for p in sorted(held) if p != "x-6"]
     cv.read_puzzle_file = lambda path: read.append(path.stem) or {"id": path.stem}
-    cv.unit_more.backlog_left = lambda: left.append(1)
 
-    def walk(most, also=()):
-        """The files read by a run whose time is up after `most` puzzles."""
+    def walk(**how):
+        """What a run says, or why it failed."""
         read.clear()
-        turns = iter(range(100))
-        cv.budget.spent = lambda reserve=0: next(turns) >= most
         with contextlib.redirect_stdout(io.StringIO()) as out:
-            cv.corroborate_all(model=True, write=True, also=also)
-        return list(read), out.getvalue()
-    first, out = walk(2)
-    check("a run out of time has done what it could", first, ["x-1", "x-2"])
-    check("says it has more, and how many it visited", (left, "visited 2;" in out), ([1], True))
-    check("and where it stopped", json.loads(cv.MODEL_CURSOR.read_text()), {"after": "x-2"})
-    second, out = walk(99, also=["x-1", "x-6"])
-    check("the next goes on from there, with what it was given; one no source has is not read",
-          second, ["x-1", "x-4", "x-5", "x-6"])
-    check("which is all it asks the sources about", asked[-1], ["x-1", "x-3", "x-4", "x-5", "x-6"])
-    check("every one is counted", "visited 5; copies per puzzle {0: 5}" in out, True)
-    check("and the walk starts over", (walk(99)[0], left), (["x-1", "x-2", "x-4", "x-5"], [1]))
+            try:
+                cv.corroborate_all(write=True, **how)
+            except SystemExit as err:
+                return f"FAILED {err.code}"
+        return out.getvalue()
+    out = walk(model=True, runner=t / "home.json")
+    left = json.loads((t / "home.json").read_text())
+    check("a runner compares what no source at home may hold", ("visited 4;" in out, asked[-1]),
+          (True, ["x-1", "x-2", "x-3", "x-5"]))
+    check("and lists the rest with its files", (left["ids"], left["files"], left["twins"]),
+          (["x-4"], ["puzzles/x/2001/x-4.json"], {}))
+    disk = {}
+    check("a walk that read nothing is no walk", walk(model=True, runner=t / "none.json")[:6], "FAILED")
+
+    import branch_file
+    cv.held_paths = lambda series: {p.stem: p for p in cv._GIVEN}
+    branch_file.fetch = lambda *a: json.dumps(left)
+    out = walk(home=True)
+    check("home compares those alone, with every source", ("visited 1;" in out, asked[-2:], read),
+          (True, [["x-4"], ["x-4"]], ["x-4"]))
+    left["ids"] = []
+    check("an empty list fails the unit", "it has stopped" in walk(home=True), True)
+    left["ids"], left["at"] = ["x-4"], left["at"] - cv.LEFT_OLD_S - 60
+    check("and so does an old one", "it has stopped" in walk(home=True), True)
+    cv._GIVEN = cv._TWINS = None
 
     # A blog's records: those asked about, or every one.
     posts = t / "parsed.jsonl"
