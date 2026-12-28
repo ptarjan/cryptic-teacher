@@ -6,6 +6,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 import _path  # puts tools/ on sys.path
@@ -250,6 +251,37 @@ assert (state["piles"]["tls/hints"]["n"], len(state["moves"])) == (4, 6), state
 pt.row_at = at
 for name, was in held.items():
     setattr(progress, name, was)
+
+# A day whose ledger is not saved once its last try is over is told once, and again only if the wake failed.
+with tempfile.TemporaryDirectory() as d:
+    held, pt.PILES = pt.PILES, Path(d) / "piles.json"
+    said, state = [], {}
+
+    def clock(at, day=6):
+        return time.mktime((2026, 10, day, *map(int, at.split(":")), 0, 0, 0, -1))
+
+    def ledger(now, rc=0):
+        pt.ledger_missing(state, now, tell=lambda text, room, quiet: said.append(room) or rc)
+        return len(said)
+    assert ledger(clock("14:44")) == 0, "the last try may still be running"
+    assert ledger(clock("14:46"), rc=1) == 1 and ledger(clock("14:50")) == 2 and ledger(clock("23:00")) == 2
+    assert said == [pt.SITE] * 2
+    (Path(d) / "2026-10-07.json").write_text("{}")
+    assert ledger(clock("15:00", 7)) == 2, "saved"
+    pt.PILES = held
+    # A try with the day's ledger saved ends before the launcher, which here would fail.
+    (Path(d) / "coverage_try.sh").write_text((Path(pt.__file__).parent / "coverage_try.sh").read_text())
+    (Path(d) / "coverage.sh").write_text("#!/bin/bash\necho launched $1; exit 7\n")
+    (Path(d) / "coverage.sh").chmod(0o755)
+
+    def attempt():
+        return subprocess.run(["bash", str(Path(d) / "coverage_try.sh"), "daily"], capture_output=True, text=True,
+                              env={**os.environ, "COVERAGE_STATE": d})
+    run = attempt()
+    assert (run.returncode, run.stdout) == (7, "launched daily\n"), run
+    (Path(d) / f"{time.strftime('%Y-%m-%d')}.json").write_text("{}")
+    run = attempt()
+    assert run.returncode == 0 and "launched" not in run.stdout, run
 
 # `note` and `wait` say so, and exit 1, where there is no store to record in.
 with tempfile.TemporaryDirectory() as d:

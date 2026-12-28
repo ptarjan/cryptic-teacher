@@ -148,6 +148,16 @@ def recoverable(row):
     return row.get("recoverable")
 
 
+#: When ratings.yml's daily row is due, UTC: the time of its first cron.
+ROW_DUE = datetime.timedelta(hours=13, minutes=37)
+
+
+def due_day(now=None):
+    """The day the newest row is due for. GitHub may start a run hours late, past midnight UTC: its count belongs
+    to the day it was due, or that day has no row and the next has two."""
+    return ((now or datetime.datetime.now(datetime.timezone.utc)) - ROW_DUE).date().isoformat()
+
+
 def day_row(files, ledger, backlog=None):
     """One day's {series: [count per PHASES]}: files is file_counts(), ledger
     is a saved coverage ledger or None, backlog edition_backlog.counts()'s

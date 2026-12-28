@@ -1,7 +1,9 @@
 about    = "The coverage ledger (tools/coverage.py): every series' puzzles that exist, filed, and each missing one bucketed by cause and owning module; queues the top recoverable buckets and any regression for #cryptic-crosswords"
 room     = "cryptic-crosswords"
 carry    = ["~/github/cryptic-teacher", "~/.cryptic-teacher/media-manifest", "~/.cache/coverage_ledger", "~/.cache/archive_coverage", "~/github/cryptic-teacher/.coverage.log"]
-schedule = "50 5 * * *"
+# The later two are for a morning too loaded to finish it in time, and end at once on a day
+# whose ledger is saved. pile_track.LEDGER_BY follows the last one.
+schedule = "50 5,9,13 * * *"
 where    = "container"
 # The main checkout's copy, only to bootstrap: tools/nightly_worktree.sh
 # (re)creates the job's own worktree under ~/.cryptic-teacher at origin/master
@@ -10,7 +12,7 @@ where    = "container"
 # the tree went (2026-10-24)
 # the bridge listed the plugin as disabled and nothing ran to rebuild it; the
 # coverage ledger went unsaved 10-24..10-28.
-run      = "~/github/cryptic-teacher/tools/coverage.sh"
+run      = "~/github/cryptic-teacher/tools/coverage_try.sh"
 args     = ["daily"]
 log      = "~/github/cryptic-teacher/.coverage.log"
 timeout  = 1800

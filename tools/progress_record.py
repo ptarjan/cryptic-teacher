@@ -250,7 +250,7 @@ def guard_queue(queue, days, today):
 
 
 def record(today=None):
-    today = today or datetime.date.today().isoformat()
+    today = today or (progress.due_day() if os.environ.get("GITHUB_ACTIONS") else datetime.date.today().isoformat())
     rows = corpus()
     if UNREAD:
         # A partial count would chart as a fake drop: the cache is saved, the

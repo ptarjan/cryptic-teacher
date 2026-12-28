@@ -147,7 +147,8 @@ shows whether it is running, held or idle, and how the last pass ended.
   that is no ledger row is set aside in `<name>.bad` beside the file and the
   rest are merged; a file that is not whole (wrong sum, cut short) is left out.
   Either wakes the room once.
-- **`cryptic-archive-coverage`** runs `tools/coverage.sh daily` at 05:50: the
+- **`cryptic-archive-coverage`** runs `tools/coverage_try.sh daily` at 05:50, and again
+  at 09:50 and 13:50 for a day whose ledger is not saved yet: the
   coverage ledger (`tools/coverage.py`, see "The coverage ledger" below).
   The ledger takes this tracker's classes for the scan series and adds every
   other source (blogs, FT PDFs, Gale, Trove, books). It queues the top
@@ -191,7 +192,8 @@ spot a gap by hand. It reads caches and puzzle files only and takes seconds.
   first, largest first. Then come the unrecoverable ones, then each series'
   exist/filed/missing. `--json` writes the same data.
 - **Daily**: the `cryptic-archive-coverage` plugin runs
-  `tools/coverage.sh daily` at 05:50. It saves
+  `tools/coverage_try.sh daily` at 05:50, 09:50 and 13:50, until the day's is saved; with none
+  by 14:45 `tools/pile_track.py` wakes the room once. It saves
   `~/.cache/coverage_ledger/<date>.json` and `latest.json`, and diffs against
   the previous run. It queues a note for #cryptic-crosswords
   (`wake.sh -q`) only when there is work: the top three recoverable buckets
@@ -214,7 +216,10 @@ The same recording adds the night to `tools/data/pile_nights.json` (a line a day
 night before. It keeps the ledger's buckets, so a new plan redraws every night alike. A change of the ledger's own
 rules that moves puzzles between buckets, or in or out of the target, adds its first night to
 `page_trends.RECOUNTED` with a reader's words for it: no change is told across that night, as it would show counting
-as work. A missed night is a gap, which `progress_record.py backfill-piles` fills from the saved ledger.
+as work. A night is drawn when both its ledger and its row in
+`tools/data/progress.json` are held. `progress_record.py backfill-piles` fills a missed night from the saved ledger.
+The row is `ratings.yml`'s: a run GitHub starts late files it under the day it was due (`progress.due_day`), and a
+second run the same day records it where the first did not.
 
 `tools/pile_track.py` (the `cryptic-pile-track` job, every five minutes) reads that map and the logs of the work
 itself, keeps when each pile was last worked on and last finished one, and wakes the pile's owner after an hour with

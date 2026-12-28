@@ -146,25 +146,33 @@ def since(day, today):
 
 
 def spark(counts, kind):
-    """A pile's counts by day as a small line from zero up. A recount breaks it, and what came before is faint."""
+    """A pile's counts by day as a small line from zero up. At a recount a dashed upright divides it, and the
+    line before it is faint and runs level up to it."""
     days, top = list(counts), max(counts.values(), default=0)
     if len(days) < 2 or not top:
         return ""
     W, H, PAD = 144, 44, 4
     first, span = ordinal(days[0]), max(ordinal(days[-1]) - ordinal(days[0]), 1)
-    runs, last = [[]], None
+    runs, last, bars, since = [[]], None, "", ""
+
+    def x_of(day):
+        return f"{PAD + (ordinal(day) - first) * (W - 2 * PAD) / span:.0f}"
+
     for day, n in counts.items():
         if last and kind not in SITE_KINDS and recounted(last, day):
+            runs[-1].append(f"{x_of(day)},{runs[-1][-1].split(',')[1]}")
             runs.append([])
-        runs[-1].append(f"{PAD + (ordinal(day) - first) * (W - 2 * PAD) / span:.0f},{H - PAD - n * (H - 2 * PAD) / top:.0f}")
+            bars += f'<line x1="{x_of(day)}" x2="{x_of(day)}" y1="0" y2="{H}"/>'
+            since = f", counted a new way since {short_day(day)}"
+        runs[-1].append(f"{x_of(day)},{H - PAD - n * (H - 2 * PAD) / top:.0f}")
         last = day
     lines = ""
     for run in runs:
         old = "" if run is runs[-1] else ' class="old"'
         lines += f'<polyline{old} points="{" ".join(run)}"/>' if len(run) > 1 else ""
     x, y = runs[-1][-1].split(",")
-    label = f"{counts[days[0]]:,} on {short_day(days[0])}, {counts[days[-1]]:,} now"
-    return (f'<svg class="spark ph-{kind}" viewBox="0 0 {W} {H}" role="img" aria-label="{label}">{lines}'
+    label = f"{counts[days[0]]:,} on {short_day(days[0])}, {counts[days[-1]]:,} now{since}"
+    return (f'<svg class="spark ph-{kind}" viewBox="0 0 {W} {H}" role="img" aria-label="{label}">{bars}{lines}'
             f'<circle cx="{x}" cy="{y}" r="4"/></svg>')
 
 

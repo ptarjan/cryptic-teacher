@@ -17,7 +17,9 @@ name: Ratings
 
 on:
   schedule:
-    - cron: "37 13 * * *"
+    - cron: "37 13 * * *"   # progress.ROW_DUE
+    # A second try the same day: `due` ends it where the day's row is held.
+    - cron: "37 21 * * *"
   workflow_dispatch:
     inputs:
       push:
@@ -34,7 +36,27 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  due:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      run: ${{ steps.row.outputs.run }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: master   # the run may have waited behind the first try, whose row is newer than its own commit
+          sparse-checkout: tools
+      - id: row
+        shell: bash
+        run: |
+          run=true
+          if [ "${{ github.event.schedule }}" = "37 21 * * *" ]; then
+            run=$(PYTHONPATH=tools python3 -c 'import progress; print(str(progress.due_day() not in progress.load()).lower())')
+          fi
+          echo "run=$run" | tee -a "$GITHUB_OUTPUT"
   ratings:
+    needs: due
+    if: needs.due.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:

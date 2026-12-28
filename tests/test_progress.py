@@ -403,6 +403,11 @@ with mock.patch.dict(T.RECOUNTED, {"2026-10-08": "counted a new way."}):
     assert trend.said("answers", "answers") and 'class="old"' not in trend.show("answers", "answers")
     assert "2 finished. The way of counting changed" in T.news(nights) and "newly" not in T.news(nights), T.news(nights)
     assert T.marks(nights) == [("2026-10-08", "counted a new way.")], T.marks(nights)
+    # The small line's break is drawn as one: the old line reaches the dashed upright, and the label says why.
+    line = T.spark({"2026-10-06": 9, "2026-10-07": 8, "2026-10-08": 3}, "read")
+    old, bar = re.search(r'class="old" points="([^"]*)"', line)[1], re.search(r'<line x1="(\d+)"', line)[1]
+    assert old.split()[-1].split(",")[0] == bar == re.search(r'<circle cx="(\d+)"', line)[1], line
+    assert "counted a new way since 8 Oct" in line, line
     assert "8 Oct" in T.recount_note("2026-10-09") and T.recount_note("2026-10-15") == ""
 
 # A night is kept as the ledger's own buckets, a line a day, and read back as piles only beside its row of the history.
@@ -532,6 +537,10 @@ try:
         R.corpus = corpus_was
 finally:
     R.puzzle_row = real
+
+# A row counted by a run that started past midnight UTC is the day's it was due.
+for at, day in (("2026-12-08T01:18", "2026-12-07"), ("2026-12-07T13:40", "2026-12-07"), ("2026-12-08T13:36", "2026-12-07")):
+    assert P.due_day(datetime.fromisoformat(at + "+00:00")) == day, at
 
 # By paper links each series to its own page (Paul 10-12: "clicking By series
 # should take you to that series"): every one with a page links to

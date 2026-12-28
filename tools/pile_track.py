@@ -72,6 +72,7 @@ ROOM_GAP = HOUR          # a room is woken at most this often
 RECHECK = 3 * HOUR       # a wait nobody has checked for this long is asked about, and a room at most this often
 ACCOUNT_GAP = HOUR / 2   # code looks for the reasons itself (account) at most this often
 GREW = 10                # a pile at more than twice the size its wait's reason was given at, and this many over, has outgrown it
+LEDGER_BY = "14:45"      # the last try at the day's ledger starts at 13:50 and is stopped 30 minutes on
 LISTED = 15              # piles a wake gives a line each; the rest it names
 TURN_MAX = 3 * HOUR      # how long "its worker is busy on another paper" excuses a pile
 DARK_IDLE = 24 * HOUR    # nothing finished for this long, where no record of the work reaches here
@@ -695,6 +696,19 @@ def wake(state, now, tell=wake_room.wake):
             state["feed_told"] = down
 
 
+def ledger_missing(state, now, tell=wake_room.wake):
+    """Wake the site's room, once a day, when the day's coverage ledger is not saved though its last try is over:
+    skipped for want of memory, stopped at its limit or crashed, the piles and /progress/ stand on an old count."""
+    day, at = time.strftime("%Y-%m-%d %H:%M", time.localtime(now)).split()
+    if at < LEDGER_BY or state.get("ledger_told") == day or PILES.with_name(f"{day}.json").exists():
+        return
+    text = (f"Pile tracker (tools/pile_track.py): no coverage ledger was saved today ({day}), and the last try is over, so "
+            "/progress/ has no count for the day. The end of .coverage.log says how each try ended; "
+            "`tools/coverage_try.sh daily` tries again.")
+    if tell(text, SITE, quiet=False) == 0:
+        state["ledger_told"] = day
+
+
 # -------------------------------------------------------------- the desktop's files, and the site's
 
 def pull_feed(state, now):
@@ -793,6 +807,7 @@ def tick(alarm, to_site):
         seen = update(state, now)
         if alarm:
             wake(state, now)
+            ledger_missing(state, now)
         save(STATE, state)
         print(f"{local(now)}: {seen} events, {dict(collections.Counter(statuses(state, now).values()))}")
         if to_site:
