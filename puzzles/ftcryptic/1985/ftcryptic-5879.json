@@ -47,7 +47,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -956,15 +957,60 @@
    },
    "length": 7,
    "clue": {
-    "text": "Cangsto this spot la sad circumstances?",
+    "text": "Clings to this spot in sad circumstances?",
     "enumeration": "7"
    },
    "solution": "ADHERES",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Cangsto this spot la sad circumstances?'. The OCR text may be misread or garbled and no page image exists to read it off, so it cannot be checked; the run's reading would need 'Clings to this spot in sad circumstances?' (OCR misread: the feed runs 'Clings to' together as 'Cangsto' and reads 'in' as 'la', where the wordplay needs a container word), which is more than a misread and has no scan behind it.",
-    "clue": "Cangsto this spot la sad circumstances?",
-    "answer": "ADHERES",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clings to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "in tells you that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "cycling",
+       "indicators": [
+        {
+         "text": "circumstances",
+         "at": 27,
+         "note": "taken literally, circumstances are things standing round in a ring, so the letters move round, one going from the front to the back"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sad",
+         "at": 23
+        }
+       ]
+      },
+      {
+       "words": "this spot",
+       "at": 10,
+       "gives": "HERE",
+       "note": "this spot is the place where the speaker is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone stays put in an unhappy place despite everything.",
+     "walkthrough": "The question mark admits the liberty taken with 'circumstances', whose Latin roots mean 'standing around'.",
+     "definitionFit": "To cling to a surface is to stick to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "circumstances"
+    }
    }
   },
   {

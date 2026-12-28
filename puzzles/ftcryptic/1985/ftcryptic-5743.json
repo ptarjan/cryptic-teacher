@@ -50,7 +50,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -198,15 +199,42 @@
    },
    "length": 6,
    "clue": {
-    "text": "Some people made remarks — this is discouraging",
+    "text": "Some people made terse remarks — this is discouraging",
     "enumeration": "6"
    },
    "solution": "DETERS",
-   "annotationWithheld": {
-    "why": "Held as 'Some people made remarks — this is discouraging': the hidden word needs a word the OCR dropped after 'made' (probably 'terse'), and no page image or web copy shows the printed clue",
-    "clue": "Some people made remarks — this is discouraging",
-    "answer": "DETERS",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "is discouraging",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "some means only a part of the words that follow is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "people made terse remarks",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A few curt comments from others put a person off.",
+     "walkthrough": "'Some' looks as if it counts the people, but it is an instruction to the solver.",
+     "definitionFit": "To put someone off doing something is to dishearten them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Some"
+    }
    }
   },
   {

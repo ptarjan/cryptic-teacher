@@ -54,7 +54,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -941,15 +942,59 @@
    },
    "length": 8,
    "clue": {
-    "text": "Everything I run up is pancake 19.2 One",
+    "text": "Everything I run up is a pancake",
     "enumeration": "8"
    },
    "solution": "TORTILLA",
-   "annotationWithheld": {
-    "why": "Held as 'Everything I run up is pancake 19.2 One': the stray words '19.2 One' ran in from the next clue, and no page image exists to confirm the print (the parse would be ALL + I + TROT reversed).",
-    "clue": "Everything I run up is pancake 19.2 One",
-    "answer": "TORTILLA",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a pancake",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 17,
+       "note": "in a down clue, up means the letters are written from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Everything",
+         "at": 0,
+         "gives": "ALL",
+         "note": "everything is all there is"
+        },
+        {
+         "words": "I",
+         "at": 11
+        },
+        {
+         "words": "run",
+         "at": 13,
+         "gives": "TROT",
+         "note": "to trot is to run at a gentle pace"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Whatever this hopeless dressmaker sews turns out completely flat.",
+     "walkthrough": "'Run up' suggests sewing something quickly; the two words do separate jobs.",
+     "definitionFit": "It is the thin flat Mexican bread, made of maize or wheat and wrapped round a filling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -1197,15 +1242,70 @@
    },
    "length": 6,
    "clue": {
-    "text": "Dazed state, having made not irregular tours round Peter of head",
+    "text": "Dazed state, having made irregular tours round Peter head",
     "enumeration": "6"
    },
    "solution": "STUPOR",
-   "annotationWithheld": {
-    "why": "Held as 'Dazed state, having made not irregular tours round Peter of head': a stray 'not' and the scrambled order 'Peter of head' garble the clue, and no page image exists to give the printed wording.",
-    "clue": "Dazed state, having made not irregular tours round Peter of head",
-    "answer": "STUPOR",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dazed state",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 41,
+       "note": "round means surrounding, so one piece goes about another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "having made irregular",
+         "at": 13,
+         "note": "made irregular means put out of the usual order, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tours",
+         "at": 35
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 53,
+         "note": "the head of a word is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Peter",
+         "at": 47
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller is confused after wandering about a Scottish headland.",
+     "walkthrough": "Peterhead is a fishing port in north-east Scotland, which the last two words bring to mind.",
+     "definitionFit": "It is a condition of near-unconsciousness in which the mind is numbed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
    }
   },
   {

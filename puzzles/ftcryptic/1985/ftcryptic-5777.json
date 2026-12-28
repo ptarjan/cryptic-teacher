@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -237,7 +238,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Something striking like services hastily donned spectacles? parent",
+    "text": "Something striking like hastily donned spectacles?",
     "enumeration": "3-7",
     "separators": [
      {
@@ -247,11 +248,29 @@
     ]
    },
    "solution": "EYECATCHER",
-   "annotationWithheld": {
-    "why": "Clue as held, 'Something striking like services hastily donned spectacles? parent (3-7)', has stray words run in ('services', 'parent'), and no page image exists to read the printed clue from.",
-    "clue": "Something striking like services hastily donned spectacles? parent",
-    "answer": "EYECATCHER",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something striking",
+      "at": 0,
+      "meaning": "a thing so vivid that people cannot help looking at it"
+     },
+     {
+      "text": "like hastily donned spectacles?",
+      "at": 19,
+      "meaning": "glasses pushed on in a hurry may poke the wearer where it hurts, or snag there"
+     }
+    ],
+    "explanation": {
+     "surface": "A pair of glasses put on in a rush looks remarkable.",
+     "walkthrough": "The question mark flags the second half as a literal reading of the answer's two parts.",
+     "definitionFit": "A vivid thing draws people's gaze; glasses put on carelessly might snag the organ of sight."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "striking"
+    }
    }
   },
   {
@@ -749,11 +768,38 @@
     "enumeration": "8"
    },
    "solution": "SCOTTISH",
-   "annotationWithheld": {
-    "why": "Clue as held, 'They hit costs exceptionally (8)': HIT COSTS rearranges to SCOTTISH but 'They' does not define it, and no page image exists to show whether a defining word was lost.",
-    "clue": "They hit costs exceptionally",
-    "answer": "SCOTTISH",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They hit costs exceptionally",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "exceptionally",
+       "at": 15,
+       "note": "exceptionally means in an unusual way, so the letters appear in an unusual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hit costs",
+       "at": 5
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A group of people are remarkably good at cutting expenses.",
+     "walkthrough": "The whole clue doubles as the definition, leaning on an old British stereotype that people from north of the border are careful with money.",
+     "definitionFit": "An old stereotype holds that people from Scotland are thrifty, so they would keep expenses down."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {

@@ -53,7 +53,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -577,11 +578,51 @@
     "enumeration": "8"
    },
    "solution": "SIMULATE",
-   "annotationWithheld": {
-    "why": "Held as 'Insulate one thousand: reproduce conditions': INSULATE has an N that SIMULATE lacks, and no word signals an anagram or a changed letter; the clue looks misread and no page image exists to check it.",
-    "clue": "Insulate one thousand: reproduce conditions",
-    "answer": "SIMULATE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "reproduce conditions",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "Insulate",
+       "at": 0,
+       "gives": "SULATE",
+       "note": "insulate, read as two words, means in SULATE"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one",
+         "at": 9,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "thousand",
+         "at": 13,
+         "gives": "M",
+         "note": "M is the Roman numeral for a thousand"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Instructions for lagging a thousand homes and copying the results.",
+     "walkthrough": "'Insulate' has to be read as two words: its first two letters are the instruction and the rest is what receives the numerals.",
+     "definitionFit": "To imitate a situation artificially, as a flight trainer does, is to copy its circumstances."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Insulate"
+    }
    }
   },
   {
@@ -768,15 +809,67 @@
    },
    "length": 8,
    "clue": {
-    "text": "Not even people on back",
+    "text": "Not even people on back street have leftovers",
     "enumeration": "8"
    },
    "solution": "ODDMENTS",
-   "annotationWithheld": {
-    "why": "Held as 'Not even people on back': ODD and MEN are there, but the words for the final TS and any definition of ODDMENTS are missing; the clue looks cut short and no page image exists to check it.",
-    "clue": "Not even people on back",
-    "answer": "ODDMENTS",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "leftovers",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 16,
+       "note": "on places one piece next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Not even",
+       "at": 0,
+       "gives": "ODD",
+       "note": "a number that is not even is odd"
+      },
+      {
+       "words": "people",
+       "at": 9,
+       "gives": "MEN",
+       "note": "men can stand for people in general"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 19,
+         "note": "back means the piece it goes with is written in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "street",
+         "at": 24,
+         "gives": "ST"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Even the residents of a poor lane do not have scraps to eat.",
+     "walkthrough": "'Not even' looks like an emphatic phrase; it is about numbers.",
+     "definitionFit": "They are the odd scraps and remnants that remain when the rest has gone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "even"
+    }
    }
   },
   {

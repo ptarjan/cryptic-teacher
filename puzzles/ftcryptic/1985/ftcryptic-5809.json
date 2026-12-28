@@ -53,7 +53,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -706,11 +707,39 @@
     "enumeration": "4"
    },
    "solution": "NONE",
-   "annotationWithheld": {
-    "why": "Held as '.1=0': whatever stood before the point is lost, so the wordplay for NONE is incomplete, and no page image exists to read it from.",
-    "clue": ".1=0",
-    "answer": "NONE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "0",
+      "at": 3
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": ".",
+       "at": 0,
+       "gives": "N",
+       "note": "the dot is a point, and N for north is a point of the compass"
+      },
+      {
+       "words": "1",
+       "at": 1,
+       "gives": "ONE",
+       "note": "the figure written out as a word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sum in decimals that is plainly wrong.",
+     "walkthrough": "Read the dot aloud as 'point', then think of a compass. The equals sign joins the two halves of the clue.",
+     "definitionFit": "Zero of something is not any of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -782,7 +811,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "All ice fallible unholy man",
+    "text": "All too fallible unholy man",
     "enumeration": "4,5",
     "separators": [
      {
@@ -792,11 +821,38 @@
     ]
    },
    "solution": "ONLYHUMAN",
-   "annotationWithheld": {
-    "why": "Held as 'All ice fallible unholy man': 'fallible' defines ONLY HUMAN and 'unholy man' is the anagram fodder, but 'All ice' is garbled, the signal for the anagram is lost, and no page image exists.",
-    "clue": "All ice fallible unholy man",
-    "answer": "ONLYHUMAN",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "All too fallible unholy man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "All too fallible",
+       "at": 0,
+       "note": "something fallible is liable to go wrong, so the letters go astray into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "unholy man",
+       "at": 17
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A sinner gives in to weakness once again.",
+     "walkthrough": "The whole clue also serves as the definition: a sinful person with failings is what the phrase excuses.",
+     "definitionFit": "The phrase excuses a person's failings, because everybody makes mistakes."
+    },
+    "features": {
+     "aptDefinition": true
+    }
    }
   },
   {
