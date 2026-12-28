@@ -15,8 +15,51 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-28",
+  "check": "26 entries, 45 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "INVALID",
+    "sure": 96,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "UNITED",
+    "sure": 96,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "OLDKENTROAD",
+    "sure": 97,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "TACKLE",
+    "sure": 98,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "SOAP",
+    "sure": 95,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "CORNER",
+    "sure": 96,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "FLANNEL",
+    "sure": 92,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +72,30 @@
    "clue": {
     "text": "Sick man that won't wash?",
     "enumeration": "7"
+   },
+   "solution": "INVALID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sick man",
+      "at": 0,
+      "meaning": "a person made weak or disabled by illness"
+     },
+     {
+      "text": "that won't wash",
+      "at": 9,
+      "meaning": "if an excuse won't wash, it is not acceptable"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Stress the word on its first syllable for the patient, on its second for the failed argument.",
+     "definitionFit": "One sense is a person weakened by illness; the other describes an argument or excuse that does not hold up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "wash"
+    }
    }
   },
   {
@@ -42,6 +109,58 @@
    "clue": {
     "text": "Stupid fellow gets bad cold before election",
     "enumeration": "8"
+   },
+   "solution": "CLODPOLL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stupid fellow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 28,
+       "note": "before says that one piece comes ahead of the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "bad",
+         "at": 19,
+         "note": "bad can mean gone wrong or spoiled, so the letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cold",
+         "at": 23
+        }
+       ]
+      },
+      {
+       "words": "election",
+       "at": 35,
+       "gives": "POLL",
+       "note": "a poll is a vote, as an election is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A foolish politician falls ill just as the voting is about to start.",
+     "walkthrough": "The answer is an old word, found in Shakespeare, in which the second half originally meant the head.",
+     "definitionFit": "It is an old insult for a blockhead or dolt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cold"
+    }
    }
   },
   {
@@ -55,6 +174,47 @@
    "clue": {
     "text": "Time for redemption (see Guardian article at church)",
     "enumeration": "6"
+   },
+   "solution": "USANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Time for redemption",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Guardian",
+       "at": 25,
+       "gives": "US",
+       "note": "the puzzle appeared in the Guardian, so the paper calls itself us"
+      },
+      {
+       "words": "article",
+       "at": 34,
+       "gives": "AN",
+       "note": "an is the indefinite article in grammar"
+      },
+      {
+       "words": "church",
+       "at": 45,
+       "gives": "CE",
+       "note": "CE is the abbreviation for Church of England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A religious newspaper piece says the hour has come to be saved.",
+     "walkthrough": "Redemption here is financial, not spiritual: paying off a bill. The newspaper refers to itself, a common device in its own crossword.",
+     "definitionFit": "It is the period that commercial custom allows for paying, or redeeming, a foreign bill of exchange."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "redemption"
+    }
    }
   },
   {
@@ -68,6 +228,48 @@
    "clue": {
     "text": "Be restrained when entertaining 7 ancestor",
     "enumeration": "8"
+   },
+   "solution": "FOREBEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ancestor",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "when entertaining",
+       "at": 14,
+       "note": "to entertain guests is to have them in, so one piece takes in another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Be restrained",
+       "at": 0,
+       "gives": "FORBEAR",
+       "note": "to forbear is to hold oneself back"
+      },
+      {
+       "words": "7",
+       "at": 32,
+       "gives": "E",
+       "note": "the first word of the song at 7 across, a nationality, has a one-letter abbreviation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Good manners are called for when seven relatives come round.",
+     "walkthrough": "The number is a cross-reference to the word entered at 7 across, not a count of guests.",
+     "definitionFit": "An ancestor is someone who came earlier in your family line."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "entertaining"
+    }
    }
   },
   {
@@ -81,6 +283,35 @@
    "clue": {
     "text": "How we stand at football?",
     "enumeration": "6"
+   },
+   "solution": "UNITED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How we stand at football?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "How we stand at football?",
+       "at": 0,
+       "note": "the old motto says how we stand, as against 'divided we fall', and the same word ends the names of many football clubs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fan asks about the team's place in the table, or about watching from the terraces.",
+     "walkthrough": "It recalls the motto that ends 'divided we fall'. The same word is found in the names of clubs such as those in Manchester, Leeds and Newcastle.",
+     "definitionFit": "The motto says that we stand this way and fall divided, and many football clubs, such as Manchester's, bear the word."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stand"
+    }
    }
   },
   {
@@ -94,6 +325,50 @@
    "clue": {
     "text": "Quiet border needs a railway first",
     "enumeration": "7"
+   },
+   "solution": "PRIMARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "first",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Quiet",
+       "at": 0,
+       "gives": "P",
+       "note": "P is the musical abbreviation for piano, meaning quiet"
+      },
+      {
+       "words": "border",
+       "at": 6,
+       "gives": "RIM",
+       "note": "a rim is an edge or border"
+      },
+      {
+       "words": "a",
+       "at": 19
+      },
+      {
+       "words": "railway",
+       "at": 21,
+       "gives": "RY"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sleepy frontier region has to have a train line before anything else.",
+     "walkthrough": "'First' reads like an adverb telling you what the region needs before all else, or an order for the pieces, but it is the definition.",
+     "definitionFit": "Both describe what comes at the start or matters most, as in a first school or a first concern."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "first"
+    }
    }
   },
   {
@@ -114,11 +389,45 @@
      }
     ]
    },
+   "solution": "ENGLISH",
    "group": [
     "7-across",
     "8-across",
     "10-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Song scene with named flowers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disturbed by",
+       "at": 31,
+       "note": "something disturbed has been knocked out of its settled order, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "angry thundering close",
+       "at": 44
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pretty floral scene, with a song, is spoiled as a storm rolls in close by.",
+     "walkthrough": "The folk song, a hit for Jimmie Rodgers and Nana Mouskouri, is a long list of the blooms that grow in its setting.",
+     "definitionFit": "The folk song is set in a rural plot and names its blooms one after another: daffodils, hollyhocks, roses and more."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "close"
+    }
+   }
   },
   {
    "number": 8,
@@ -136,7 +445,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "COUNTRY"
   },
   {
    "number": 9,
@@ -149,6 +459,41 @@
    "clue": {
     "text": "4 and 23 are making prisoner optimistic",
     "enumeration": "11"
+   },
+   "solution": "CONSANGUINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "4 and 23 are",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "prisoner",
+       "at": 20,
+       "gives": "CON",
+       "note": "con is short for convict, a prisoner"
+      },
+      {
+       "words": "optimistic",
+       "at": 29,
+       "gives": "SANGUINE",
+       "note": "sanguine means cheerfully confident about the future"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two numbered things are cheering up somebody in jail.",
+     "walkthrough": "The numbers stand for the answers at 4 down and 23 across, two members of a family line.",
+     "definitionFit": "The answers at 4 down and 23 across are both relatives, linked by blood."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "making"
+    }
    }
   },
   {
@@ -161,7 +506,8 @@
    "length": 6,
    "clue": {
     "text": "See 7A."
-   }
+   },
+   "solution": "GARDEN"
   },
   {
    "number": 11,
@@ -174,6 +520,35 @@
    "clue": {
     "text": "The past should bring more money",
     "enumeration": "8"
+   },
+   "solution": "OVERTIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "should bring more money",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "OVER TIME",
+     "parts": [
+      {
+       "words": "The past",
+       "at": 0,
+       "note": "the past is the part of history that is finished and done with"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "History ought to be turned into a bigger earner.",
+     "walkthrough": "The definition describes the result of the extra hours, usually paid at a higher rate, rather than naming them.",
+     "definitionFit": "Hours worked beyond the normal shift are usually paid at a higher rate, so they ought to boost a wage packet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "past"
+    }
    }
   },
   {
@@ -187,6 +562,40 @@
    "clue": {
     "text": "Tower in \"Pale hands I love\"",
     "enumeration": "4"
+   },
+   "solution": "SILO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "in tells you to look within the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pale hands I love",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tower features in the words of a romantic old song.",
+     "walkthrough": "The quoted words echo the Kashmiri Song, 'Pale hands I loved beside the Shalimar', but knowing the song is no help: only its letters matter.",
+     "definitionFit": "On a farm, it is the tall cylindrical structure where grain or fodder is stored."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tower"
+    }
    }
   },
   {
@@ -200,6 +609,46 @@
    "clue": {
     "text": "22 where festival's without end",
     "enumeration": "10"
+   },
+   "solution": "EASTENDERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "22",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 20,
+       "note": "without has an old sense of outside, so one piece stands on both sides of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "festival's",
+       "at": 9,
+       "gives": "EASTERS",
+       "note": "Easter is the Christian spring festival, and the 's stays with it"
+      },
+      {
+       "words": "end",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A numbered place holds a festival that goes on for ever.",
+     "walkthrough": "'Without end' tempts you to cut off a last letter; here 'without' is the opposite of 'within'. The 22 is the answer at 22 across.",
+     "definitionFit": "This is the BBC television serial set in Albert Square, London, so it is an example of what 22 across names."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   },
   {
@@ -223,6 +672,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "OLDKENTROAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Way of the past to 7 10 from the Elephant?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Way of the past to 7 10 from the Elephant?",
+       "at": 0,
+       "note": "the Elephant is the Elephant and Castle, a district of south London; the route heads south-east from there to the county nicknamed the Garden of England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elephant shows someone the way things used to be done.",
+     "walkthrough": "The Elephant is the Elephant and Castle, a London junction, not an animal, and 7 10 points to the nickname 'the Garden of England'.",
+     "definitionFit": "This ancient London street runs from near the Elephant and Castle towards the county known as the Garden of England."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Elephant"
+    }
    }
   },
   {
@@ -236,6 +714,69 @@
    "clue": {
     "text": "Royalty, like doctor about his round",
     "enumeration": "8"
+   },
+   "solution": "KINGSHIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Royalty",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "like",
+       "at": 9,
+       "gives": "KIN",
+       "note": "kin as an adjective means related or of the same kind"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 21,
+         "note": "about can mean surrounding, so one piece goes on both sides of another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "doctor",
+         "at": 14,
+         "gives": "GP",
+         "note": "a GP is a general practitioner, a British family doctor"
+        },
+        {
+         "op": "cycling",
+         "indicators": [
+          {
+           "text": "round",
+           "at": 31,
+           "note": "round suggests going in a circle, so a letter travels from one end to the other"
+          }
+         ],
+         "parts": [
+          {
+           "words": "his",
+           "at": 27
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The royals behave like a physician going out to visit patients.",
+     "walkthrough": "A doctor's round is a series of home visits, which makes 'his round' look like a single phrase; split it.",
+     "definitionFit": "Royalty can mean the state or office of a monarch, not just the people in the family."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -249,6 +790,60 @@
    "clue": {
     "text": "Anger's rising in a girl that's a goose",
     "enumeration": "8"
+   },
+   "solution": "ANSERINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that's a goose",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a girl",
+       "at": 18,
+       "gives": "ANNE",
+       "note": "Anne is a girl's name"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rising",
+         "at": 8,
+         "note": "rising in a down entry means going up the grid, so the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Anger's",
+         "at": 0,
+         "gives": "IRES",
+         "note": "ire is anger, and the 's stays with it"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A silly young woman is getting more and more furious.",
+     "walkthrough": "'Goose' looks like an insult for a silly girl, but the bird is meant. The answer is an adjective, from the Latin anser.",
+     "definitionFit": "The adjective describes anything belonging to or resembling that bird, as feline does for a cat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "goose"
+    }
    }
   },
   {
@@ -262,6 +857,53 @@
    "clue": {
     "text": "Move off course a variable distance when going up to the threshold",
     "enumeration": "7"
+   },
+   "solution": "DOORWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the threshold",
+      "at": 53
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "when going up",
+       "at": 36,
+       "note": "in a down entry, going up means reading from the bottom to the top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Move off course",
+         "at": 0,
+         "gives": "YAW",
+         "note": "to yaw is to swerve from a course, as a ship or aircraft does"
+        },
+        {
+         "words": "a variable distance",
+         "at": 16,
+         "gives": "ROOD",
+         "note": "a rood was an old measure of length that varied from place to place, from about five and a half to eight yards"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A climber strays by differing amounts on the way up to the entrance.",
+     "walkthrough": "A rood is better known as a quarter of an acre, but it was also a length, and one that differed by locality.",
+     "definitionFit": "A threshold is the place where you step into a house or room."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "variable"
+    }
    }
   },
   {
@@ -275,6 +917,41 @@
    "clue": {
     "text": "Money left to be put on?",
     "enumeration": "7"
+   },
+   "solution": "WAGERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to be put on",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Money",
+       "at": 0,
+       "gives": "WAGE",
+       "note": "a wage is money paid for work"
+      },
+      {
+       "words": "left",
+       "at": 6,
+       "gives": "RED",
+       "note": "someone on the political left is called a red"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether the remaining cash should go on a bet.",
+     "walkthrough": "'Left' reads as 'remaining', but it is the political left.",
+     "definitionFit": "Money put on a horse has been staked, or bet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
    }
   },
   {
@@ -294,6 +971,54 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "HOLMANHUNT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "PRB member",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 12,
+       "note": "on sets one piece next to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Short break",
+       "at": 0,
+       "gives": "HOL",
+       "note": "hol is a clipped, informal form of holiday, a break"
+      },
+      {
+       "words": "island",
+       "at": 15,
+       "gives": "MAN",
+       "note": "the Isle of Man lies in the Irish Sea between Britain and Ireland"
+      },
+      {
+       "words": "search",
+       "at": 23,
+       "gives": "HUNT",
+       "note": "to hunt for something is to search for it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone takes a quick island holiday to track down a missing member of a group.",
+     "walkthrough": "PRB is the Pre-Raphaelite Brotherhood, a group of Victorian painters who signed their pictures with those initials. 'Short' applies to the word for the break, not its length.",
+     "definitionFit": "William, painter of The Light of the World, was a founder of the Pre-Raphaelite Brotherhood, whose initials are PRB."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Short"
+    }
    }
   },
   {
@@ -307,6 +1032,40 @@
    "clue": {
     "text": "Zoom in if you want, just a bit, to reduce size",
     "enumeration": "6"
+   },
+   "solution": "MINIFY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to reduce size",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "just a bit",
+       "at": 21,
+       "note": "just a bit means only a portion of the words is needed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Zoom in if you want",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Computer users are told they can enlarge the view slightly to make things smaller.",
+     "walkthrough": "The surface contradicts itself, since zooming in makes things bigger.",
+     "definitionFit": "It is the opposite of magnify: to make something smaller or seem smaller."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Zoom"
+    }
    }
   },
   {
@@ -320,6 +1079,29 @@
    "clue": {
     "text": "Get to grips with gear",
     "enumeration": "6"
+   },
+   "solution": "TACKLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get to grips with",
+      "at": 0,
+      "meaning": "to start dealing with a problem in a determined way"
+     },
+     {
+      "text": "gear",
+      "at": 18,
+      "meaning": "the equipment for a sport or job, such as fishing"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as one instruction, to master a car's gearbox or some equipment; cut it before the last word.",
+     "definitionFit": "As a verb it means to set about dealing with a problem; as a noun it is equipment, such as an angler's."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gear"
+    }
    }
   },
   {
@@ -333,6 +1115,35 @@
    "clue": {
     "text": "Cake at the opera?",
     "enumeration": "4"
+   },
+   "solution": "SOAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cake at the opera?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cake at the opera?",
+       "at": 0,
+       "note": "a cake can be a bar for washing with, and the same word goes in front of opera to name a long-running broadcast serial"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone enjoys a slice of something sweet during a night at the theatre.",
+     "walkthrough": "Nothing here is edible: the cake belongs by the washbasin, and the opera is a television serial, so named because detergent makers sponsored the early ones.",
+     "definitionFit": "A bar for washing is called a cake, and the same word before 'opera' names a television serial."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Cake"
+    }
    }
   },
   {
@@ -346,6 +1157,41 @@
    "clue": {
     "text": "Thousands of pounds 18 by descendant",
     "enumeration": "8"
+   },
+   "solution": "GRANDSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "descendant",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Thousands of pounds",
+       "at": 0,
+       "gives": "GRANDS",
+       "note": "a grand is slang for a thousand pounds, here in the plural"
+      },
+      {
+       "words": "18",
+       "at": 20,
+       "gives": "ON",
+       "note": "the answer at 18 down means staked, and money staked on a horse is said to be on it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A family fortune is handled by one of the heirs.",
+     "walkthrough": "The number is a cross-reference to the answer at 18 down, not a quantity. As in 'I have a tenner on the favourite', a bet that has been placed is described by one tiny word.",
+     "definitionFit": "Your child's male child is two generations down the family line from you."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "18"
+    }
    }
   },
   {
@@ -359,6 +1205,29 @@
    "clue": {
     "text": "Fighter's position in Monopoly …",
     "enumeration": "6"
+   },
+   "solution": "CORNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fighter's position",
+      "at": 0,
+      "meaning": "a boxer sits in one between rounds, where the seconds wait"
+     },
+     {
+      "text": "Monopoly",
+      "at": 22,
+      "meaning": "a trader who buys up all of a commodity has one in that market"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The capital letter suggests the board game, but the everyday noun is wanted: total control of a market.",
+     "definitionFit": "A boxer retires to this part of the ring between rounds, and a dealer with exclusive control of a market has one in it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Monopoly"
+    }
    }
   },
   {
@@ -372,6 +1241,41 @@
    "clue": {
     "text": "… in which the spring gala is near and far from 14",
     "enumeration": "7"
+   },
+   "solution": "MAYFAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "near and far from 14",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "spring",
+       "at": 15,
+       "gives": "MAY",
+       "note": "May is one of the months of spring"
+      },
+      {
+       "words": "gala",
+       "at": 22,
+       "gives": "FAIR",
+       "note": "a fair is a festive public event, as a gala is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spring festival is happening both close by and a long way off.",
+     "walkthrough": "'In which' looks back to Monopoly in 24 across. On the London board, 14 across is the first and cheapest street, and this is the last and dearest.",
+     "definitionFit": "On the Monopoly board the two streets are only two squares apart across Go, yet at opposite ends of the circuit and of the price list."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "near"
+    }
    }
   },
   {
@@ -385,6 +1289,29 @@
    "clue": {
     "text": "Words to conceal ignorance associated with 22",
     "enumeration": "7"
+   },
+   "solution": "FLANNEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Words to conceal ignorance",
+      "at": 0,
+      "meaning": "British slang for evasive waffle, as from a student bluffing in an exam"
+     },
+     {
+      "text": "associated with 22",
+      "at": 27,
+      "meaning": "a British name for a face cloth, used with what 22 across names"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The number points to the answer at 22 across. In Britain a washcloth and evasive talk share a name.",
+     "definitionFit": "In British use it is both the waffle of someone who does not know the answer and the face cloth used in washing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "associated"
+    }
    }
   }
  ]
