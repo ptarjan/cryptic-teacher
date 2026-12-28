@@ -113,6 +113,11 @@ fi
 # nothing else generated, and every one finds HEAD moved.
 # shellcheck disable=SC2034  # read by the sourced nightly_worktree.sh
 [ "${1:-}" = pick ] && CT_GENERATED=none
+# A choice that finds its tree taken never ran: the next tick starts it again, not one an hour on.
+if [ "${1:-}" = pick ] && [ "${CT_IN_WORKTREE:-0}" != 1 ]; then
+  CT_LEASE_BUSY_RC=75
+  trap '[ $? != 75 ] || rm -f "${UNIT_QUEUE_STATE:-${XDG_STATE_HOME:-$HOME/.local/state}/cryptic-teacher/units}/daily.full_tick"' EXIT
+fi
 # A unit gets them at start only if its kind reads them (daily_units.py
 # GENERATED); an unknown kind gets them.
 # shellcheck disable=SC2034  # read by the sourced nightly_worktree.sh

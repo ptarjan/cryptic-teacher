@@ -289,7 +289,7 @@ def memory_need(unit, ledger):
     "peak" MB of its end rows). Only a light unit is charged under
     mem_gate.UNIT. A claude unit is charged UNIT: its growth is what
     mem_gate.FLOOR keeps free."""
-    if unit.cls == "claude":
+    if unit.cls == "claude" and not unit.light:
         return mem_gate.UNIT
     peaks = [r["peak"] for r in ledger.rows if r["key"] == unit.key and r["event"] == "end" and r.get("peak")]
     measured = (max(peaks[-NEED_RUNS:]) << 20) * 5 // 4 if peaks else 0
@@ -395,7 +395,7 @@ def tick(queue, dry=False):
                 burn_bound = True
                 print(f"{queue}: {mem_gate.burn_line(starved)}; due units wait for the next tick")
             continue
-        floor = mem_gate.FLOOR if unit.cls == "claude" else LIGHT_FLOOR
+        floor = mem_gate.FLOOR if unit.cls == "claude" and not unit.light else LIGHT_FLOOR
         need = memory_need(unit, ledger)
         if not mem_gate.room(charged, MEM_READER, floor=floor, unit=need):
             waiting.append(unit.key)

@@ -294,6 +294,7 @@ class L: rows = [{"key": "k", "event": "end", "peak": 100}, {"key": "k", "event"
 unit = lambda **kw: u.Unit(key="k", argv=[], timeout=1, **kw)
 assert u.memory_need(unit(), L) == 1000 << 20
 assert u.memory_need(unit(cls="claude"), L) == mem_gate.UNIT
+assert u.memory_need(unit(cls="claude", light=True), L) == 1000 << 20   # it starts no model itself: its own size
 L.rows = L.rows[:1]
 assert (u.memory_need(unit(), L), u.memory_need(unit(light=True), L)) == (mem_gate.UNIT, 125 << 20)
 PY
