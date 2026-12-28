@@ -73,7 +73,7 @@ class Facts(unittest.TestCase):
     def test_a_pick_by_the_facts_opens_no_puzzle_file(self):
         facts = [judged("times-1", solves=True), judged("times-2", refused=["gridcut"]), judged("times-3", done=True),
                  judged("times-4", page_unasked=False, scan=False), judged("times-5"), judged("times-7", record=True, solves=True),
-                 judged("times-8", record=False, solves=True)]
+                 judged("times-8", record=False, solves=True), judged("times-9")]
         cb.FACTS = {f["row"]["id"]: f for f in facts}
 
         def opened(*args):
@@ -90,8 +90,8 @@ class Facts(unittest.TestCase):
              mock.patch.object(read_preamble, "ask_path", lambda pid: Path(os.devnull) / pid), \
              mock.patch.object(cb, "unpushed", set):
             # times-6 has no fact: it waits for the next ones, and is not noted as home's.
-            got = cb.pick("batch-a", 5, [f"times-{n}" for n in range(1, 9)])
-        self.assertEqual(got, ["times-1", "times-4", "times-5", "times-7"])
+            got = cb.pick("batch-a", 5, [f"times-{n}" for n in range(1, 10)])
+        self.assertEqual(got, ["times-1", "times-4", "times-5", "times-7", "times-9"])
         self.assertEqual(cb.batches()["batch-a"]["jobs"], [{"ids": [p], "solve": p in ("times-1", "times-7")} for p in got])
         self.assertIsNone(cb.Whose().known("times-6"))
 
