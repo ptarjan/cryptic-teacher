@@ -98,6 +98,11 @@ BOOK_PUZZLE_STATUSES = [
 ]
 
 
+def ask_commit(commit):
+    """Have the filed puzzles read off `commit`, for a process whose tree holds no puzzle files."""
+    archive_coverage.COMMIT = commit
+
+
 def book_status(row):
     """The BOOK_PUZZLE_STATUSES key of an unfiled report row."""
     status, filing = row.get("status"), row.get("filing")

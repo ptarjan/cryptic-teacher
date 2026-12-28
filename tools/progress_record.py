@@ -22,7 +22,6 @@ import time
 from pathlib import Path
 
 import annotation
-import archive_coverage
 import coverage
 import puzzle_io
 import gitlog_cache
@@ -287,7 +286,7 @@ def write_counts(today):
         print(f"progress-counts: {what} (after {time.monotonic() - began:.0f}s, {time.process_time():.0f}s of CPU)", flush=True)
     stage("counting the media disk's editions off the manifests")
     # The unit's tree has tools/ alone (daily_units.TOOLS_ONLY): what is filed is asked of the commit it stands at.
-    archive_coverage.COMMIT = "HEAD"
+    coverage.ask_commit("HEAD")
     queue = backlog() or {}
     stage("reading the progress history")
     queue = guard_queue(queue, progress.load(), today)
