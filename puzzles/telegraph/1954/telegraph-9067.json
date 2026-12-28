@@ -15,8 +15,62 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-28",
+  "check": "36 entries, 60 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
+  "printed": {
+   "1-across": "SPRIGHTLY",
+   "2-down": "PARIS",
+   "3-down": "INANE",
+   "4-down": "HUFF",
+   "5-down": "LASSO",
+   "6-down": "SCOTS",
+   "7-down": "MARTINETS",
+   "8-down": "DRAMATIST",
+   "10-across": "BREAKFAST",
+   "12-across": "ASTER",
+   "13-down": "RATES",
+   "14-across": "POLES",
+   "14-down": "PANDORA",
+   "15-down": "LAPLAND",
+   "16-across": "UNIT",
+   "17-down": "GREENWICH",
+   "18-down": "HURRICANE",
+   "21-across": "ROUTE",
+   "23-across": "STORAGE",
+   "24-across": "ECRU",
+   "25-across": "AWARD",
+   "25-down": "ASPEN",
+   "26-down": "REEVE",
+   "27-across": "SALMI",
+   "29-down": "MALTA",
+   "30-across": "WICKS",
+   "31-down": "NEAT",
+   "33-across": "CANOE",
+   "34-across": "YESTERDAY"
+  },
+  "looked": {
+   "9-across": {
+    "answer": "CHAIR",
+    "sure": 96,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "TENTPEG",
+    "sure": 98,
+    "flag": false
+   },
+   "32-across": {
+    "answer": "VEGETABLE",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +84,12 @@
     "text": "Shoot beginning to become very gay",
     "enumeration": "9"
    },
-   "solution": "SPRIGHTLY"
+   "solution": "SPRIGHTLY",
+   "annotationWithheld": {
+    "why": "Shoot beginning to become very gay: 'very gay' defines SPRIGHTLY and a shoot is a SPRIG at the beginning, but no clue word gives the remaining HTLY.",
+    "clue": "Shoot beginning to become very gay",
+    "answer": "SPRIGHTLY"
+   }
   },
   {
    "number": 2,
@@ -44,7 +103,46 @@
     "text": "Equality is necessary to provide capital",
     "enumeration": "5"
    },
-   "solution": "PARIS"
+   "solution": "PARIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "capital",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "necessary to provide",
+       "at": 12,
+       "note": "both parts are needed to provide the whole, so they are joined together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Equality",
+       "at": 0,
+       "gives": "PAR",
+       "note": "par means equality, as in 'on a par with'"
+      },
+      {
+       "words": "is",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A political thinker argues that fairness is needed to raise money.",
+     "walkthrough": "'Capital' suggests money or investment, but it is a seat of government.",
+     "definitionFit": "This city is the seat of the French government."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
+   }
   },
   {
    "number": 3,
@@ -58,7 +156,48 @@
     "text": "Mad having lost a letter, and very silly",
     "enumeration": "5"
    },
-   "solution": "INANE"
+   "solution": "INANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "very silly",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "having lost",
+       "at": 4,
+       "note": "having lost something means being without it, so part of the word goes missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mad",
+       "at": 0,
+       "gives": "INSANE",
+       "note": "insane means mad"
+      },
+      {
+       "words": "a letter",
+       "at": 16,
+       "gives": "S",
+       "note": "the clue does not say which letter goes; here it is S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is furious and foolish after mislaying their post.",
+     "walkthrough": "'A letter' suggests something sent by post, but it is a letter of the alphabet.",
+     "definitionFit": "A remark that is senseless or empty-headed is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "letter"
+    }
+   }
   },
   {
    "number": 4,
@@ -72,7 +211,34 @@
     "text": "To remove a man from the board you have only to give the word",
     "enumeration": "4"
    },
-   "solution": "HUFF"
+   "solution": "HUFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To remove a man from the board you have only to give the word",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "To remove a man from the board you have only to give the word",
+       "at": 0,
+       "note": "the board is for draughts (checkers), where a piece is a man and may be forfeited for failing to capture"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue suggests sacking a company director. In the British game of draughts, a player who missed a capture could lose the piece to this call.",
+     "definitionFit": "In draughts it means to take an opponent's piece as a penalty for not making a possible capture."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "board"
+    }
+   }
   },
   {
    "number": 5,
@@ -86,7 +252,49 @@
     "text": "Give a girl a ring and there might be a catch in it",
     "enumeration": "5"
    },
-   "solution": "LASSO"
+   "solution": "LASSO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "there might be a catch in it",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Give",
+       "at": 0,
+       "note": "giving hands one thing to another, so the second piece is added to the first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a girl",
+       "at": 5,
+       "gives": "LASS",
+       "note": "a lass is a girl, especially in Scotland and northern England"
+      },
+      {
+       "words": "a ring",
+       "at": 12,
+       "gives": "O",
+       "note": "a ring is the shape of the letter O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A suitor is warned that a proposal of marriage may have a hidden snag.",
+     "walkthrough": "The 'catch' is not a snag: it is an animal that has been caught.",
+     "definitionFit": "It is a looped rope thrown to capture cattle or horses."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "catch"
+    }
+   }
   },
   {
    "number": 6,
@@ -100,7 +308,29 @@
     "text": "Payments for thrifty folk",
     "enumeration": "5"
    },
-   "solution": "SCOTS"
+   "solution": "SCOTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Payments",
+      "at": 0,
+      "meaning": "old taxes or contributions, a sense that survives in 'getting off free' of one"
+     },
+     {
+      "text": "thrifty folk",
+      "at": 13,
+      "meaning": "a nation stereotyped in old British jokes as careful with money"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second half relies on an old British stereotype. The first is an old word for a tax, as in the phrase 'scot-free'.",
+     "definitionFit": "A scot was an old tax or payment, and the people of Scotland were stereotyped as careful with money."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Payments"
+    }
+   }
   },
   {
    "number": 7,
@@ -114,7 +344,49 @@
     "text": "Strict people and French birds swallow",
     "enumeration": "9"
    },
-   "solution": "MARTINETS"
+   "solution": "MARTINETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strict people",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "swallow",
+       "at": 31,
+       "note": "to swallow is to take in, so one piece is taken inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "birds",
+       "at": 25,
+       "gives": "MARTINS",
+       "note": "martins are birds of the swallow family"
+      },
+      {
+       "words": "and French",
+       "at": 14,
+       "gives": "ET",
+       "note": "et is the French word for and"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Stern folk and birds from France are having a meal.",
+     "walkthrough": "'Swallow' looks like another bird, but it is a verb. 'And French' means the French for 'and'.",
+     "definitionFit": "They are severe disciplinarians, named after a French drill-master."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "swallow"
+    }
+   }
   },
   {
    "number": 8,
@@ -128,7 +400,34 @@
     "text": "His work includes the supplying of various lines to people",
     "enumeration": "9"
    },
-   "solution": "DRAMATIST"
+   "solution": "DRAMATIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His work includes the supplying of various lines to people",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His work includes the supplying of various lines to people",
+       "at": 0,
+       "note": "the lines are words to be spoken, and the people who receive them are actors"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a salesman offering several lines of goods. The lines are those spoken on a stage.",
+     "definitionFit": "Someone who writes plays provides the words that the actors speak."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lines"
+    }
+   }
   },
   {
    "number": 9,
@@ -141,6 +440,34 @@
    "clue": {
     "text": "Might it be easy for a professor?",
     "enumeration": "5"
+   },
+   "solution": "CHAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Might it be easy for a professor?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Might it be easy for a professor?",
+       "at": 0,
+       "note": "a professor holds a university post named after a piece of furniture, and 'easy' describes a comfortable kind of it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Easy' sounds like a question about ability; it is really half of the name of a comfortable seat.",
+     "definitionFit": "A professorship is known by the name of a seat, and the comfortable sort is called easy."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "easy"
+    }
    }
   },
   {
@@ -155,7 +482,42 @@
     "text": "Altogether an edible transposition of what a bowler may achieve",
     "enumeration": "9"
    },
-   "solution": "BREAKFAST"
+   "solution": "BREAKFAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Altogether an edible",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cycling",
+     "indicators": [
+      {
+       "text": "transposition of",
+       "at": 21,
+       "note": "a transposition moves parts to new places, so the front portion changes places with the back"
+      }
+     ],
+     "parts": [
+      {
+       "words": "what a bowler may achieve",
+       "at": 38,
+       "gives": "FASTBREAK",
+       "note": "in cricket, a ball that turns sharply off the pitch has a fast break"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bowler's cricketing feat is somehow rearranged into something to eat.",
+     "walkthrough": "In cricket a 'break' is the sideways turn of the ball after it bounces. 'Altogether' tells you to run the two words into one.",
+     "definitionFit": "It is a meal, the one eaten in the morning, so the whole thing is edible."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bowler"
+    }
+   }
   },
   {
    "number": 11,
@@ -168,6 +530,40 @@
    "clue": {
     "text": "Compose a motet for something pagan",
     "enumeration": "5"
+   },
+   "solution": "TOTEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "something pagan",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Compose",
+       "at": 0,
+       "note": "to compose is to put together or arrange, so the letters are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "motet",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician is asked to write sacred choral music for a heathen occasion.",
+     "walkthrough": "A motet is a piece of sacred choral music, which makes the pagan result a neat contrast.",
+     "definitionFit": "It is a carved emblem revered by a tribe or clan, an object of non-Christian worship."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Compose"
+    }
    }
   },
   {
@@ -182,7 +578,52 @@
     "text": "It grows like some terrestrial flower",
     "enumeration": "5"
    },
-   "solution": "ASTER"
+   "solution": "ASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flower",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "like",
+       "at": 9,
+       "gives": "AS",
+       "note": "like and as both introduce a comparison"
+      },
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "some",
+         "at": 14,
+         "note": "some means only a part, so just a run of the letters is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "terrestrial",
+         "at": 19,
+         "gives": "TER"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plant is compared with others that grow on the earth.",
+     "walkthrough": "'It grows' only supports the definition; the wordplay starts at 'like'.",
+     "definitionFit": "This is a garden plant with daisy-like blooms, such as the Michaelmas daisy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "like"
+    }
+   }
   },
   {
    "number": 13,
@@ -196,7 +637,51 @@
     "text": "Storms like an artist over a setback",
     "enumeration": "5"
    },
-   "solution": "RATES"
+   "solution": "RATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Storms",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "an artist",
+       "at": 12,
+       "gives": "RA",
+       "note": "RA stands for Royal Academician, a member of Britain's Royal Academy of Arts"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 32,
+         "note": "this word means the letters it governs are turned round, so they are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "set",
+         "at": 29
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A temperamental painter flies into a fury when something goes wrong.",
+     "walkthrough": "'Setback' has to be split.",
+     "definitionFit": "To rate is to scold angrily."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "setback"
+    }
+   }
   },
   {
    "number": 14,
@@ -210,7 +695,30 @@
     "text": "They are Europeans and each is 5½ yards in length",
     "enumeration": "5"
    },
-   "solution": "POLKS"
+   "solution": "POLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are Europeans",
+      "at": 0,
+      "meaning": "people from a country whose capital is Warsaw"
+     },
+     {
+      "text": "each is 5½ yards in length",
+      "at": 23,
+      "meaning": "an old British measure of length, also called a rod or perch"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The old British measure of 5½ yards has three names: rod, perch and the one wanted here.",
+     "definitionFit": "The same word names the people of Warsaw and Cracow and the old measures also called rods or perches."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "yards"
+    }
+   }
   },
   {
    "number": 14,
@@ -224,7 +732,46 @@
     "text": "Is there an animal about or is she just a myth? Both",
     "enumeration": "7"
    },
-   "solution": "PANDORA"
+   "solution": "PANDORA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "she just a myth? Both",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 19,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an animal",
+       "at": 9,
+       "gives": "PANDA",
+       "note": "a panda is a black and white bear-like animal from China"
+      },
+      {
+       "words": "or",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether a creature is on the loose or merely a legend.",
+     "walkthrough": "The word 'or' supplies letters. 'Both' says that the animal and the myth are each present.",
+     "definitionFit": "In Greek legend she was the first woman, who opened a box and released the world's troubles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "or"
+    }
+   }
   },
   {
    "number": 15,
@@ -238,7 +785,48 @@
     "text": "A country where youth holds the plan",
     "enumeration": "7"
    },
-   "solution": "LAPLAND"
+   "solution": "LAPLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A country",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holds",
+       "at": 22,
+       "note": "to hold something is to have it within, so one piece contains another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "youth",
+       "at": 16,
+       "gives": "LAD",
+       "note": "a lad is a youth"
+      },
+      {
+       "words": "the plan",
+       "at": 28,
+       "gives": "PLAN",
+       "note": "plan is used as printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In some nation the young are in charge of the future.",
+     "walkthrough": "The definition is loose: this is a region spread over several nations.",
+     "definitionFit": "It is the northern region of Scandinavia, home of the Sami people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "holds"
+    }
+   }
   },
   {
    "number": 16,
@@ -252,7 +840,41 @@
     "text": "Sheffield United has one thing not shared by Sheffield Wednesday!",
     "enumeration": "4"
    },
-   "solution": "UNIT"
+   "solution": "UNIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one thing not shared by Sheffield Wednesday!",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "has",
+       "at": 17,
+       "note": "to have something is to contain it, so the letters are found within the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sheffield United",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two rival football clubs from one city are compared, and one owns something the other lacks.",
+     "walkthrough": "Sheffield United and Sheffield Wednesday are rival English football clubs. The run of letters is in the first name and not in the second.",
+     "definitionFit": "A single thing is an individual item, and this word for it is found in only one of the club names."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "shared"
+    }
+   }
   },
   {
    "number": 17,
@@ -266,7 +888,34 @@
     "text": "A go-slow movement here would cause untimely confusion",
     "enumeration": "9"
    },
-   "solution": "GREENWICH"
+   "solution": "GREENWICH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A go-slow movement here would cause untimely confusion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A go-slow movement here would cause untimely confusion",
+       "at": 0,
+       "note": "the movement is that of a clock, and the place is the one from which the world's time was measured"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A 'go-slow' is a British form of industrial protest in which staff work at a reduced pace. Here it is a clock that would lose time.",
+     "definitionFit": "The Royal Observatory in this part of London set the world's standard time, so a slow clock there would upset everyone."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "movement"
+    }
+   }
   },
   {
    "number": 18,
@@ -280,7 +929,34 @@
     "text": "This lamp is impervious to heavy blows",
     "enumeration": "9"
    },
-   "solution": "HURRICANE"
+   "solution": "HURRICANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This lamp is impervious to heavy blows",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This lamp is impervious to heavy blows",
+       "at": 0,
+       "note": "the blows are blasts of wind, and the lamp is an oil lantern named after a violent storm"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Blows' suggests hammering, but they are gusts of wind.",
+     "definitionFit": "This type of lantern has a glass chimney that keeps the flame alight in a gale."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "blows"
+    }
+   }
   },
   {
    "number": 19,
@@ -299,6 +975,34 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "TENTPEG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It plays an outside part in hold-ups but is quite familiar with the ropes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It plays an outside part in hold-ups but is quite familiar with the ropes",
+       "at": 0,
+       "note": "think of camping: something outdoors helps to hold up the canvas, and the guy ropes are fastened to it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue suggests an accomplice to armed robbery. The hold-up is of canvas, and the ropes are guy ropes.",
+     "definitionFit": "It is hammered into the ground outside to secure the guy ropes that hold up a camper's shelter."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hold-ups"
+    }
    }
   },
   {
@@ -312,6 +1016,55 @@
    "clue": {
     "text": "Single valleys maybe, in which I disappear",
     "enumeration": "5"
+   },
+   "solution": "GLENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "valleys",
+      "at": 7
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "maybe",
+       "at": 15,
+       "note": "maybe suggests other possibilities, so the letters may be arranged differently"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "in which I disappear",
+         "at": 22,
+         "note": "to disappear is to vanish, so the letter I is taken out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Single",
+         "at": 0
+        },
+        {
+         "gives": "I"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lone walker thinks of getting lost among the hills.",
+     "walkthrough": "'I' looks like the speaker, but it is simply a letter.",
+     "definitionFit": "These are narrow valleys, especially in Scotland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "I"
+    }
    }
   },
   {
@@ -326,7 +1079,46 @@
     "text": "The way to a foreign street is confused",
     "enumeration": "5"
    },
-   "solution": "ROUTE"
+   "solution": "ROUTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The way",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is confused",
+       "at": 28,
+       "note": "something confused is muddled, so the letters lose their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to",
+       "at": 8
+      },
+      {
+       "words": "a foreign street",
+       "at": 11,
+       "gives": "RUE",
+       "note": "rue is the French word for street"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller abroad cannot follow the directions to a street.",
+     "walkthrough": "The 'foreign' word has to be found first, and only then mixed with 'to'.",
+     "definitionFit": "It is the course a traveller takes to get from one place to another."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
+   }
   },
   {
    "number": 22,
@@ -339,6 +1131,39 @@
    "clue": {
     "text": "Something for one to draw and us to plant",
     "enumeration": "5"
+   },
+   "solution": "LOTUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plant",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Something for one to draw",
+       "at": 0,
+       "gives": "LOT",
+       "note": "people draw a lot to settle a matter by chance"
+      },
+      {
+       "words": "us",
+       "at": 30
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One person is given a sketching subject while the others do the gardening.",
+     "walkthrough": "'Draw' suggests a pencil, but it is the drawing done to decide something by chance.",
+     "definitionFit": "This is a water lily, sacred in Egypt and India, so a kind of flowering growth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "draw"
+    }
    }
   },
   {
@@ -353,7 +1178,46 @@
     "text": "You can have a platform around or put goods in it",
     "enumeration": "7"
    },
-   "solution": "STORAGE"
+   "solution": "STORAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "put goods in it",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 24,
+       "note": "around means on both sides of, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a platform",
+       "at": 13,
+       "gives": "STAGE",
+       "note": "a stage is a raised platform for performers"
+      },
+      {
+       "words": "or",
+       "at": 31
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A versatile space could either be fitted with a platform or filled with goods.",
+     "walkthrough": "The small word 'or' looks like a mere joiner of two uses, but it supplies letters.",
+     "definitionFit": "Goods that are not needed at once are placed in it for safe keeping, as in a warehouse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "or"
+    }
+   }
   },
   {
    "number": 24,
@@ -367,7 +1231,40 @@
     "text": "Unsatisfactory cure — hence the pasty colour",
     "enumeration": "4"
    },
-   "solution": "ECRU"
+   "solution": "ECRU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pasty colour",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Unsatisfactory",
+       "at": 0,
+       "note": "something unsatisfactory is not right as it stands, so the letters need rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cure",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient still looks pale because the treatment has not worked.",
+     "walkthrough": "'Pasty' suggests a sickly face, but the wordplay leads to a shade used of fabric.",
+     "definitionFit": "It is a pale fawn shade, the hue of unbleached linen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pasty"
+    }
+   }
   },
   {
    "number": 25,
@@ -381,7 +1278,50 @@
     "text": "There is a draw back to this grant",
     "enumeration": "5"
    },
-   "solution": "AWARD"
+   "solution": "AWARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "grant",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 9
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 16,
+         "note": "back means in the backward direction, so the letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "draw",
+         "at": 11
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some money on offer comes with a disadvantage.",
+     "walkthrough": "'Draw back' is printed as two words, which is the hint to treat them separately.",
+     "definitionFit": "To grant damages or a prize is to bestow it officially."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "draw"
+    }
+   }
   },
   {
    "number": 25,
@@ -395,7 +1335,41 @@
     "text": "Quivering like a writer",
     "enumeration": "5"
    },
-   "solution": "ASPEN"
+   "solution": "ASPEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quivering",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "like",
+       "at": 10,
+       "gives": "AS",
+       "note": "like and as both introduce a comparison"
+      },
+      {
+       "words": "a writer",
+       "at": 15,
+       "gives": "PEN",
+       "note": "a pen is a thing that writes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An author is trembling with nerves.",
+     "walkthrough": "The writer is an implement, not an author. The poplar of this name has leaves that tremble in the slightest breeze.",
+     "definitionFit": "As an adjective it means trembling, like the leaves of the poplar tree."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "writer"
+    }
+   }
   },
   {
    "number": 26,
@@ -409,7 +1383,41 @@
     "text": "Engineers the first woman official, historically speaking",
     "enumeration": "5"
    },
-   "solution": "REEVE"
+   "solution": "REEVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "official, historically speaking",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Engineers",
+       "at": 0,
+       "gives": "RE",
+       "note": "RE stands for the Royal Engineers, a corps of the British Army"
+      },
+      {
+       "words": "the first woman",
+       "at": 10,
+       "gives": "EVE",
+       "note": "Eve was the first woman in the Bible"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pioneering woman in engineering earns a place in the records.",
+     "walkthrough": "'The first woman official' reads as one phrase; cut it before 'official'.",
+     "definitionFit": "He was a local magistrate or steward in medieval England, one of whom appears in Chaucer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Engineers"
+    }
+   }
   },
   {
    "number": 27,
@@ -423,7 +1431,40 @@
     "text": "Food of Islam",
     "enumeration": "5"
    },
-   "solution": "SALMI"
+   "solution": "SALMI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Food",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 5,
+       "note": "of can mean made out of, so the letters serve as raw material for a new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Islam",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The clue seems to ask about the diet of Muslims.",
+     "walkthrough": "The only signal is the little word 'of', in the sense 'made from'.",
+     "definitionFit": "It is a ragout of partly roasted game, stewed in a rich sauce."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "of"
+    }
+   }
   },
   {
    "number": 28,
@@ -436,6 +1477,41 @@
    "clue": {
     "text": "Robin has a dated look",
     "enumeration": "5"
+   },
+   "solution": "ADAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Robin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a dated",
+       "at": 10,
+       "gives": "AD",
+       "note": "AD, for anno Domini, is the label put on a date"
+      },
+      {
+       "words": "look",
+       "at": 18,
+       "gives": "AIR",
+       "note": "a person's air is their look or manner"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird, or perhaps a man, appears rather old-fashioned.",
+     "walkthrough": "'Robin' is neither the bird nor the outlaw, but the first name of the man in an old song.",
+     "definitionFit": "'Robin Adair' is a traditional song, so the forename points to the surname."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Robin"
+    }
    }
   },
   {
@@ -450,7 +1526,48 @@
     "text": "An island graduate holding a high tone",
     "enumeration": "5"
    },
-   "solution": "MALTA"
+   "solution": "MALTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An island",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holding",
+       "at": 19,
+       "note": "to hold something is to have it within, so one piece contains another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "graduate",
+       "at": 10,
+       "gives": "MA",
+       "note": "an MA is a Master of Arts, a university graduate"
+      },
+      {
+       "words": "a high tone",
+       "at": 27,
+       "gives": "ALT",
+       "note": "alt is a musical term for a high range of notes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone with a degree, who lives on an island, sings a sustained high note.",
+     "walkthrough": "'Alt' is a musical term, found in the phrase 'in alt', for the notes just above the treble stave.",
+     "definitionFit": "It lies in the Mediterranean, south of Sicily."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tone"
+    }
+   }
   },
   {
    "number": 30,
@@ -464,7 +1581,34 @@
     "text": "They are often given trimmings for good light effects",
     "enumeration": "5"
    },
-   "solution": "WICKS"
+   "solution": "WICKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are often given trimmings for good light effects",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are often given trimmings for good light effects",
+       "at": 0,
+       "note": "the light comes from candles and oil lamps, and trimming means cutting the burnt part short"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Trimmings' suggests decorations added for show; here something is cut off, so that a flame burns cleanly.",
+     "definitionFit": "The threads in candles and oil lamps are trimmed so that they burn brightly without smoke."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "trimmings"
+    }
+   }
   },
   {
    "number": 31,
@@ -478,7 +1622,29 @@
     "text": "Drink without water! Very clever!",
     "enumeration": "4"
    },
-   "solution": "NEAT"
+   "solution": "NEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drink without water!",
+      "at": 0,
+      "meaning": "describes spirits served undiluted, with nothing added"
+     },
+     {
+      "text": "Very clever!",
+      "at": 21,
+      "meaning": "describes an ingenious idea or trick"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Drink without water' suggests a drought, but it is only how a whisky might be served.",
+     "definitionFit": "Spirits served undiluted are described this way, and so is a clever solution."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Drink"
+    }
+   }
   },
   {
    "number": 32,
@@ -491,6 +1657,34 @@
    "clue": {
     "text": "A kingdom in which no minerals are found",
     "enumeration": "9"
+   },
+   "solution": "VEGETABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A kingdom in which no minerals are found",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A kingdom in which no minerals are found",
+       "at": 0,
+       "note": "the kingdom is one of the three traditional divisions of the natural world, and minerals form another"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a country without mines. Natural history used to be divided into three kingdoms, as in the guessing game Twenty Questions.",
+     "definitionFit": "Nature was traditionally split into animal, mineral and this one, the realm of plants."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "kingdom"
+    }
    }
   },
   {
@@ -505,7 +1699,48 @@
     "text": "A boat made from a hollow stick",
     "enumeration": "5"
    },
-   "solution": "CANOE"
+   "solution": "CANOE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A boat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "made from",
+       "at": 7,
+       "note": "made from means constructed out of, so one part is built into the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stick",
+       "at": 26,
+       "gives": "CANE",
+       "note": "a cane is a walking stick"
+      },
+      {
+       "words": "hollow",
+       "at": 19,
+       "gives": "O",
+       "note": "the round letter O pictures a hollow or hole"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A simple craft has been carved out of a piece of wood.",
+     "walkthrough": "The surface fits a dugout, a craft carved from a single log.",
+     "definitionFit": "It is a light, narrow craft moved with a paddle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stick"
+    }
+   }
   },
   {
    "number": 34,
@@ -519,7 +1754,33 @@
     "text": "The current Daily Telegraph records much that happened this",
     "enumeration": "9"
    },
-   "solution": "YESTERDAY"
+   "solution": "YESTERDAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The current Daily Telegraph records much that happened this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The current Daily Telegraph records much that happened this",
+       "at": 0,
+       "note": "a morning newspaper is printed overnight, so think about when the events it reports took place"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The Daily Telegraph is a British morning newspaper, and the one in which this puzzle was printed. 'This' stands for the answer.",
+     "definitionFit": "A morning paper mostly reports the events of the previous day."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "current"
+    }
+   }
   }
  ]
 }
