@@ -40,9 +40,6 @@ def tools_py(code, **env):
 import archive_coverage as ac
 import coverage as cov
 ROOT_REAL = cov.ROOT
-# CI has no editions manifest (gale_fetch.have_docs stops without it): held is the fetched records alone here.
-import gale_fetch
-gale_fetch.have_docs = lambda: {d.upper() for d in gale_fetch.load(gale_fetch.FETCHED)}
 import file_archive_org_puzzles as filer
 
 
@@ -455,6 +452,22 @@ gale_docs.load, gale_fetch.have_docs = lambda: {"TTDA/1971-01-02": {"doc": "e5"}
 _docs.cache_clear()
 assert cov.gale_cause("times", "1971-01-02") == "page-held"
 gale_docs.load, gale_fetch.have_docs = kept_
+_docs.cache_clear()
+# With no editions manifest: a machine that fetched nothing still counts; one with fetched records stops.
+import media_manifest
+kept_ = media_manifest.DIR, gale_fetch.FETCHED
+with tempfile.TemporaryDirectory() as tmp:
+    media_manifest.DIR, gale_fetch.FETCHED = Path(tmp), Path(tmp) / "fetched.json"
+    assert _docs()[1] == set()
+    _docs.cache_clear()
+    gale_fetch.FETCHED.write_text('{"e5": {}}')
+    try:
+        _docs()
+    except SystemExit:
+        pass
+    else:
+        raise AssertionError("a missing manifest was passed over")
+media_manifest.DIR, gale_fetch.FETCHED = kept_
 _docs.cache_clear()
 # A page's number is its verdict's, whatever series its old id names.
 assert cov.page_number({"verdicts": [{"id": "indysunday-954", "number": 954}], "scan": {"puzzles": [{"number": 12}]}}) == 954

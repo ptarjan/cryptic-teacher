@@ -694,6 +694,13 @@ def _gale_docs():
     only in an edition, set aside or staged is not listed for download again), both read once."""
     import gale_docs
     import gale_fetch
+    import gale_inbox
+    # A machine with neither an editions manifest nor fetched records (CI) never ran the downloader: nothing is
+    # held beyond those records. With records and no manifest, have_docs stops: held pages would read as to download.
+    if not media_manifest.path(gale_inbox.EDITIONS).exists() and not os.path.exists(gale_fetch.FETCHED):
+        print("coverage: no editions manifest or fetched records here, so Gale pages count from the fetched "
+              "records alone (none)", file=sys.stderr)
+        return gale_docs.load(), {d.upper() for d in gale_fetch.load(gale_fetch.FETCHED)}
     return gale_docs.load(), gale_fetch.have_docs()
 
 
