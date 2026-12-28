@@ -246,7 +246,10 @@ COUNTS_STATED = re.compile(
     # or that the counts leave part of the answer out (Listener 1782: "...the number of letters in the light,
     # excluding the significant word or syllable")
     r"|\b(?:enumerations?|letter[- ]counts?|counts|(?:numbers|figures) in brackets|bracketed (?:numbers|figures))\b"
-    r"[^.:;]{0,100}?\b(?:excluding|exclusive of)\s+(?:the|an?|any|one)\s+(?:\w+\s+){0,2}?(?:words?|syllables?|letters?)\b")
+    r"[^.:;]{0,100}?\b(?:excluding|exclusive of)\s+(?:the|an?|any|one)\s+(?:\w+\s+){0,2}?(?:words?|syllables?|letters?)\b"
+    # or that the title tells how an answer changes on its way into the diagram (Listener 1387, "No N.E.W.S. from
+    # Abroad": the printed solution has seven squares for its Canada (12))
+    r"|\blights?\b[^.]{0,80}?\bentered\b[^.]{0,40}?\bin accordance with the instructions?\s+(?:\w+\s+){0,2}?(?:in|by) the title\b")
 
 
 def counts_waived(puzzle):

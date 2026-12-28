@@ -2,6 +2,7 @@
 import _path  # puts tools/ on sys.path
 
 import json
+import subprocess
 import tempfile
 from pathlib import Path
 
@@ -137,6 +138,21 @@ def test_a_whole_typed_list_of_a_paper_that_prints_no_counts():
     assert "does not fit" in typed(("Kept (two words\u20142, 2)", None), {"enumeration": "4"})
 
 
+def test_a_clue_with_no_count_needs_a_second_reading_of_it():
+    """nation-1073 prints six of its clues with no count among the counted ones."""
+    lengths = {f"{n}-across": 4 for n in range(1, 9)}
+    counted = {k: ("Kept.", "4") for k in lengths}
+    bare = {**counted, "1-across": ("Surpasses lost causes, possibly.", None), "2-across": ("Author of \u201cEvensong.\u201d", None)}
+    every = lambda light, text: True
+    assert held.omitted_counts(bare) == set()  # the typing alone
+    assert "does not fit" in held.misfit(lengths, bare, omitted=held.omitted_counts(bare))
+    assert held.omitted_counts(bare, lambda light, text: light == "1-across") == {"1-across"}
+    assert held.misfit(lengths, bare, omitted=held.omitted_counts(bare, every)) is None
+    for text in ("A line cut short of its", "Mantle. (??)"):  # a cut line, a count not read
+        assert held.omitted_counts({**counted, "1-across": (text, None)}, every) == set()
+    assert "does not fit" in held.misfit(lengths, {**bare, "3-across": ("Kept.", "5")}, omitted=held.omitted_counts(bare, every))
+
+
 def test_a_copy_holding_the_quicks_list_is_not_written():
     """sundaytel-841: one clue typed into a copy whose others were the Quick's filed all of them."""
     import file_archive_org_puzzles as fa
@@ -181,6 +197,14 @@ def test_a_list_with_no_counts_links_a_heads_label_and_counts_the_whole_group_of
 def test_a_tail_line_may_shorten_its_direction():
     assert held.points_at("See 1 dn.", 1, "down") and not held.points_at("See 1 dn.", 1, "across")
     assert held.points_at("See 1 ac", 1, "across") and not held.points_at("See 11.", 1, "down")
+
+
+def test_a_clue_seen_printed_keeps_the_number_it_ends_on(monkeypatch):
+    import clue_repair
+    import source_rows
+    assert clue_repair.trailing_count("He ought to be 8", "8") == "He ought to be"
+    monkeypatch.setattr(source_rows, "seen_print", lambda text: text == "He ought to be 8")
+    assert clue_repair.trailing_count("He ought to be 8", "8") == "He ought to be 8"
 
 
 if __name__ == "__main__":
@@ -240,6 +264,8 @@ def test_a_number_that_is_a_lights_is_not_cut_as_the_total_of_a_count():
     assert clue_repair.trailing_count("Cheat to get double 7", "3-4", {7, 27}) == "Cheat to get double 7"
     assert clue_repair.trailing_count("Cheat to get twice 7.", "3-4", {27}) == "Cheat to get twice"
     assert clue_repair.trailing_count("He might supervise a 6.", "6", {6, 22}) == "He might supervise a 6."
+    assert clue_repair.trailing_count("How one regards one's 6.", "6", {6}) == "How one regards one's 6."
+    assert clue_repair.trailing_count("Gather up one's 9.", "9", {6}) == "Gather up one's"
 
 
 def test_a_heads_label_links_tails_typed_as_see_and_a_label_left_over_is_refused():
@@ -248,3 +274,35 @@ def test_a_heads_label_links_tails_typed_as_see_and_a_label_left_over_is_refused
     clues = {"7-down": ("(7, 8) Like him", "12"), "8-down": ("See 7", None)}
     assert held.linked_tails(copy_, clues, lengths) == {"7-down": ["7-down", "8-down"]}
     assert held.linked_tails(copy_, {**clues, "7-down": ("(7, 8) Like him", "6")}, lengths) == {}
+
+
+def test_an_id_this_tree_renamed_is_free_for_the_puzzle_that_prints_it():
+    with tempfile.TemporaryDirectory() as tmp:
+        _renamed_id_is_free(Path(tmp))
+
+
+def _renamed_id_is_free(tmp_path):
+    def git(*args):
+        subprocess.run(["git", "-C", str(tmp_path), "-c", "user.name=t", "-c", "user.email=t@t", *args], check=True,
+                       capture_output=True)
+
+    def put(pid, url):
+        path = tmp_path / "puzzles" / "timesjumbo" / f"{pid}.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps({"id": pid, "source": {"url": url}}))
+        return path
+
+    git("init", "-q")
+    old = put("timesjumbo-221", "page-of-04-24")
+    git("add", "-A")
+    git("commit", "-qm", "x")
+    git("update-ref", "refs/remotes/origin/master", "HEAD")
+    old.unlink()
+    put("timesjumbo-222", "page-of-04-24")
+    table = tmp_path / "tools" / "data" / "renamed_ids.json"
+    table.parent.mkdir(parents=True)
+    table.write_text(json.dumps({"timesjumbo-221": "timesjumbo-222"}))
+    assert held.filed_ids(tmp_path) == {"timesjumbo-222"}
+    # another puzzle now at the new id: origin/master's 221 is still held
+    put("timesjumbo-222", "another-page")
+    assert held.filed_ids(tmp_path) == {"timesjumbo-221", "timesjumbo-222"}

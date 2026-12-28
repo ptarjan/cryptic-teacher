@@ -4368,7 +4368,10 @@ CAPS_IN_WORD = re.compile(r"[a-z][A-Z]")
 #: ("Mr. F.'s", "R. L. S.'s") and a stopped cross-reference's or title's ("1 ac.'s
 #: missile", "18dn.'s desperate", "a Rev.'s"). 10-28: the Gale Times clues blanked
 #: "a stray mark inside a word" so, every reader of each spelling it alike.
-INITIALS_OWN = re.compile(r"(?:[A-Z]\.)+['\u2019]s|(?:\d{1,2})?(?:ac|dn|Rev)\.['\u2019]s")
+#: A stopped abbreviation's or regnal number's too ("A vet.'s idea", "the ref.'s
+#: not looking", "Henry VIII.'s favourite fish": 1948-50 Telegraph, on the scans).
+INITIALS_OWN = re.compile(r"(?:[A-Z]\.)+['\u2019]s|(?:\d{1,2})?(?:ac|dn|Rev)\.['\u2019]s"
+                          r"|(?:vet|ref|[IVX]{2,})\.['\u2019]s")
 #: OCR's commonest letter slips, both ways, for the misread-name test.
 NAME_SLIPS = SLIPS + (("v", "y"),)
 #: Characters stripped off a token's ends before it is judged.

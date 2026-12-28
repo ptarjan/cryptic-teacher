@@ -2075,6 +2075,23 @@ def check_new_punctuation(old, new, flags):
 #: by its region alone (its preamble), and prints "China" at (8) and at (5).
 PRINTED_TWICE = {"book-10093": ({"1-across", "25-across"},), "listener-778": ({"34-across", "35-across"},),
                  "listener-1309": ({"32-down", "49-down"},),
+                 # clues are countries alone, "7, 64, 74. Australia (9) (6) (6)": each light an answer of its own
+                 "listener-1387": ({"7-across", "64-across", "74-across"},
+                                   {"13-across", "19-across", "36-across", "59-across"},
+                                   {"24-across", "25-across"},
+                                   {"27-across", "28-across"},
+                                   {"30-across", "38-across", "44-across", "51-across", "55-across"},
+                                   {"33-across", "50-across"},
+                                   {"39-across", "42-across"},
+                                   {"4-down", "47-down", "68-down"},
+                                   {"2-down", "29-down"},
+                                   {"3-down", "48-down"},
+                                   {"5-down", "70-down"},
+                                   {"6-down", "14-down", "18-down", "37-down", "54-down", "66-down"},
+                                   {"12-down", "34-down", "41-down", "45-down"},
+                                   {"26-down", "51-down"},
+                                   {"35-down", "39-down"},
+                                   {"40-down", "61-down"}),
                  "telegraph-1771": ({"8-down", "21-down"}, {"27-across", "41-across"}),
                  "telegraph-4498": ({"14-down", "16-down"},),
                  # "Mail to fight with?" at (4-3) and at (6-3), both seen on the page's crop

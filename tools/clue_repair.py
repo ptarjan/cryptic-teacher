@@ -426,7 +426,11 @@ def trailing_count(text, enum, lights=None):
     words ("idle gossip 9.", "neat study 2-5."), when they are the clue's
     count as the light has it. Only figures equal to the enumeration's
     parts or its total, and not after a word a reference follows ("see 9",
-    "zero and 5"), so a date or a number the clue is about is not cut."""
+    "zero and 5"), so a date or a number the clue is about is not cut. A
+    clue seen printed so on its scan keeps them ("He ought to be 7" (7))."""
+    import source_rows  # lazy, as ocr_clues takes it: its imports come back round
+    if source_rows.seen_print(text):
+        return text
     m = re.search(r"(?<=[A-Za-z?!,;])\s+(\d{1,3}(?:\s?[-,.]\s?\d{1,2})*)[\s.,;:]*$", text)
     if not m or not enum:
         return text
@@ -449,8 +453,9 @@ def trailing_count(text, enum, lights=None):
     before = re.findall(r"[A-Za-z]+", text[:m.start()])
     if before and before[-1].lower() in REFERS:
         return text
-    # "supervise a 6": a light's number after an article names that light
-    if before and before[-1].lower() in ("a", "an") and lights is not None and figures.isdigit() and int(figures) in lights:
+    # "supervise a 6": a light's number after an article or "one's" names that light
+    article = re.search(r"\b(?:a|an|one['\u2019]s|your)$", text[:m.start()], re.IGNORECASE)  # and "one's 6"
+    if article and lights is not None and figures.isdigit() and int(figures) in lights:
         return text
     return text[:m.start()].rstrip()
 

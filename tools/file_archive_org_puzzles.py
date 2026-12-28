@@ -10083,22 +10083,6 @@ def ft_count_off(n, day, held):
     return None
 
 
-def title_day(n, held):
-    """The one issue day No `n` has between the filed puzzles of `held` ({number: date}), or None: the nearest filed number
-    below it counts forward (issue_step: six a week, none on Sunday) and the nearest above it counts back to the same day,
-    and no filed puzzle holds that day. The 1935-05-14 directory prints 1,648 and the 05-25 one 1,649 while their filed
-    neighbours 1,647 (05-24) and 1,650 (05-28) leave 05-25 and 05-27: each page is that day's. None when a side is missing,
-    the sides count to two days, or the day is taken."""
-    below = max(((m, d) for m, d in held.items() if isinstance(m, int) and m < n), default=None)
-    above = min(((m, d) for m, d in held.items() if isinstance(m, int) and m > n), default=None)
-    if below is None or above is None:
-        return None
-    day = issue_step(below[1], n - below[0])
-    if issue_step(above[1], -(above[0] - n)) != day or day in set(held.values()):
-        return None
-    return day
-
-
 def digit_slip(n, other):
     """Whether number `n` is one digit's misread of `other`, or has a digit lost or gained: what an OCR slip of the same digit
     in a title and in the solution heading beside it can make. Two or more digits off at the same length is no slip."""
@@ -10395,7 +10379,11 @@ def filed_number(d, found, hit):
 def _filed_number(d, found, hit):
     n = hit["number"]
     paper = paper_of(d)
-    edition = datetime.date.fromisoformat(found["date"])
+    # EDITION_DAY: the day is the edition's own (edition_dates.json where the archive filed the page under another), never
+    # one a title counts to: OCR slips the same digit in a title and in the solution heading under it (No 8,444 over 8,443
+    # read as 8414 over 8413), so the two agreeing is no evidence against the date. A number out of its date's order is
+    # settled by the filed neighbours (placed) or refused.
+    edition = corrected_date(d) or datetime.date.fromisoformat(found["date"])
     sure = False
     if paper is FT:
         dated, why, sure = issue_dated(d.name, edition, item_editions(d, found))
@@ -10466,6 +10454,9 @@ def _filed_number(d, found, hit):
     # reading one less: two prints agreeing, which a count of issues may not overrule.
     vouched = n == hit["number"] and any(s["number"] == n - 1 for s in found["solutions"]
                                          if s.get("leaf", hit["leaf"]) == hit["leaf"])
+    # LOOKED_TITLE: a number someone read off the page's own heading in the picture (hit["looked"], the typed filer's
+    # --seen) is vouched likewise: Gale's citation misprints some ("No. 2,098" for the page's 2,093). The count checks stand.
+    vouched = vouched or n == hit["number"] and bool(hit.get("looked"))
     if paper is GALE_INDY_SUNDAY and n in held and held[n] != day:
         n = indy_sunday_run_number(n, day, held) or n
         vouched = vouched and n == hit["number"]
@@ -10489,17 +10480,6 @@ def _filed_number(d, found, hit):
             and sunday_label(d, hit["leaf"], day, n, held) \
             and n not in held_scans(filing_series(paper)).get((page_url(d, found, hit["leaf"]), day.isoformat()), ()):
         n, run_fixed = n + 1, True
-    # TITLE_DAY: a vouched title no filed puzzle holds files under the one issue day its filed neighbours either side leave it,
-    # not the edition's date (the swapped 1935 directories), when no filed puzzle holds that day.
-    if vouched and n == hit["number"] and n not in held:
-        moved = title_day(n, held)
-        if moved is not None and moved != day:
-            day = moved
-    # The same page read again: its title is filed off this very page under that day, so it keeps both (1935-05-27's page,
-    # filed as 1,638 of 05-14, else takes its edition's count again).
-    elif vouched and n == hit["number"] and held.get(n) not in (None, day) and n in held_scans(filing_series(paper)).get(
-            (page_url(d, found, hit["leaf"]), held[n].isoformat()), ()):
-        return n, held[n], None
     # SWAPPED_WEEKS: a weekly paper that printed two numbers the wrong way round keeps them as printed.
     if paper is GALE_SUNDAY_TIMES and n == hit["number"] and swapped_weeks(n, day, held):
         why = same_scan(n, page_url(d, found, hit["leaf"]), day, filing_series(paper))

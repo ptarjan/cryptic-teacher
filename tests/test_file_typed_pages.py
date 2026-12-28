@@ -8,6 +8,7 @@ import re
 import tempfile
 from pathlib import Path
 from types import SimpleNamespace
+from unittest import mock
 
 import clue_text
 import file_held_copies as held
@@ -44,6 +45,21 @@ def test_our_page_lines_settle_two_readings_letter_for_letter():
     a, b = {"2-down": ("Holding a mirror up to nature", "4")}, {"2-down": ("Holding a mirror up to mature", "4")}
     assert settled(a, b, prints=lambda t: typed.printed_in(page, t))[0] == a
     assert settled(b, {"2-down": ("Holding a minor up to nature", "4")}, prints=lambda t: typed.printed_in(page, t))[3]
+
+
+def test_a_line_end_hyphen_is_joined_where_the_other_typist_typed_the_word_whole():
+    import ocr_clues
+    broken = {"2-down": ("A vege-table pot-herb", "4")}
+    whole = {"2-down": ("A vegetable pot-herb", "4")}
+    was = ocr_clues.is_word, ocr_clues.compound
+    ocr_clues.is_word, ocr_clues.compound = lambda w: True, lambda a, b: (0, 5)
+    try:
+        assert settled(broken, whole)[0] == whole
+        # both left it broken, or the preamble says the print holds misprints: it stands as typed
+        assert settled(broken, broken)[0] == broken
+        assert settled(broken, whole, misprinted=True)[0] == broken
+    finally:
+        ocr_clues.is_word, ocr_clues.compound = was
 
 
 def test_a_closer_look_settles_a_clue_on_the_reading_it_shares():
@@ -1118,7 +1134,9 @@ def test_a_typed_link_label_names_the_tail():
     laid, grouped = held.label_links(copy_, {"1-across": (", 4 & 6 Words", "18"), "6-down": ("See 1", None)})
     assert held.linked_tails(grouped, laid, {"1-across": 6, "4-across": 8, "6-down": 4}) == {
         "1-across": ["1-across", "4-across", "6-down"]}
-    for text in ("& 9 Words", ", 4 & 9 Words", "& 4 & 6 Words", "Words & 4 more"):
+    laid, _ = held.label_links(copy_, {"1-across": (",4 Infant's query", "6,8"), "4-across": ("See 1", None)})
+    assert laid["1-across"] == ("Infant's query", "6,8")
+    for text in ("& 9 Words", ", 9 Words", ", 4 & 9 Words", "& 4 & 6 Words", "Words & 4 more"):
         assert held.label_links(copy_, {**clues, "1-across": (text, "14")})[0]["1-across"] == (text, "14")
 
 
@@ -1157,8 +1175,15 @@ def test_a_link_that_says_its_direction_may_name_a_light_with_a_clue_of_its_own(
     assert copy_["entries"][0]["selfClued"] == ["22-across"]
     tails = typed.held_copies.linked_tails(copy_, out, {"8-down": 5, "22-across": 4, "23-across": 5})
     assert tails == {"8-down": ["8-down", "22-across"], "22-across": ["22-across", "23-across"]}
+    # with no direction said, a number two lights have stays as typed, and so does a light heading a link of its own
     unsaid = {**clues, "8-down": ("& 22 Take the by-pass", "5,4")}
+    two = entries + [{"number": 22, "direction": "down", "length": 6}]
+    both = {**unsaid, "22-down": ("Still", "6")}
+    assert typed.held_copies.label_links({"entries": two}, both)[0]["8-down"] == unsaid["8-down"]
     assert typed.held_copies.label_links({"entries": entries}, unsaid)[0]["8-down"] == unsaid["8-down"]
+    # one light's number links where the count fills the two and its own clue heads no link
+    plain = {**unsaid, "22-across": ("Static", "4")}
+    assert typed.held_copies.label_links({"entries": entries}, plain)[0]["8-down"] == ("Take the by-pass", "5,4")
 
 
 def test_a_grid_of_grey_rules_is_cut_between_the_ink_split_and_the_paper():
@@ -1312,6 +1337,58 @@ def test_a_jumbo_takes_the_cryptic_clues_and_none_of_the_concise_s():
     assert first in made(cryptic, theirs=[first])[1]
 
 
+def test_a_page_s_across_heading_opens_another_list():
+    import gale_jumbo_read as gjr
+    long = "one of the longer clues that the cryptic list of this page prints"
+    column = [*((n, long) for n in (20, 21, 22, 23, 24)), "Down", (1, long), (2, long), "Across", *((n, "Short one (5)") for n in (1, 6, 14, 15, 16, 17))]
+    words = []
+    for row, line in enumerate(column):
+        y = 100 + 30 * row
+        if isinstance(line, str):
+            words.append((100, y, 180, y + 20, line))
+            continue
+        number, text = line
+        words.append((100, y, 120, y + 20, str(number)))
+        words += [(130 + 40 * i, y, 165 + 40 * i, y + 20, w) for i, w in enumerate(text.split())]
+    cryptic, concise = gjr.page_lists(words, 20)
+    assert [[n for n, _, _ in run] for run in concise] == [[1, 6, 14, 15, 16, 17]], concise
+    assert [[n for n, _, _ in run] for run in cryptic] == [[20, 21, 22, 23, 24], [1, 2]], cryptic
+
+
+def test_a_jumbo_clue_printed_under_another_light_s_number_goes_to_its_own():
+    import gale_jumbo_read as gjr
+    import source_rows
+    grid = ["." * 23 if r % 2 == 0 else ".#" * 11 + "." for r in range(23)]
+    path = Path("GALE_IF0501200334.pdf")
+    day = datetime.date(1997, 3, 29)
+    lights = gjr.built(path, 99, day, grid, {})["entries"]
+    clues = {held.light_of(e): (f"Stone broken {e['direction']} by the old sailor in letter {chr(96 + e['number'])} of the set",
+                                str(e["length"])) for e in lights}
+    text, count = clues.pop("13-across")
+    clues["12-across"] = text, count  # the grid opens no across light at 12
+    def made():
+        reader = SimpleNamespace(**{**vars(gjr), "page_lists": lambda ws, lh: ([], [])})
+        return typed.jumbo_puzzle(reader, path, 99, day, grid, clues, set(clues), [], 20)
+    assert made()[0] is None
+    key = ("timesjumbo-99", "13-across")
+    source_rows.CLUE_NUMBER_WRONG[key] = (f"12 {text} ({count})", f"13 {text} ({count})", "test")
+    try:
+        puzzle, why = made()
+        assert not why, why
+        assert {held.light_of(e): e["clue"]["text"] for e in puzzle["entries"]}["13-across"] == text
+    finally:
+        del source_rows.CLUE_NUMBER_WRONG[key]
+
+
+def test_a_page_known_to_print_another_s_number_is_read_as_its_own():
+    import gale_jumbo_read as gjr
+    name = "GALE_IF0501300272.pdf"  # 1999-04-24, under the header of 04-17's No 221
+    assert gjr.number_of(None, None, (221, datetime.date(1999, 4, 24)), [], name=name) == (222, "looked")
+    assert gjr.number_of(None, None, (221, datetime.date(1999, 4, 17)), [], name="other.pdf") == (221, "citation")
+    # a look that saw 221 printed there does not give it back
+    assert typed.looked_number(222, "looked", 221, 221, True) == (222, "looked")
+
+
 def test_a_jumbo_looked_at_keeps_the_number_it_prints_over_a_dated_count():
     assert typed.looked_number(219, "dated count", 220, 220, True) == (220, "prize text")
     for printed, looked in ((220, False), (219, True), (None, True)):
@@ -1388,7 +1465,10 @@ def test_a_jumbo_s_linked_clue_fills_both_its_lights_in_the_order_printed():
     labelled = {k: v for k, v in clues.items() if k != "16-across"}
     puzzle, why = made(grid, {**labelled, "10-across": (f"& 16 {words}", "5,7")})
     assert not why and next(e for e in puzzle["entries"] if held.light_of(e) == "10-across")["clue"]["text"] == words, why
-    assert made(grid, {**clues, "10-across": (f", 16 across {words}", "5,7")})[1] == (
+    # a print's comma alone, "10, 16"
+    puzzle, why = made(grid, {**clues, "10-across": (f", 16 {words}", "5,7")})
+    assert not why and next(e for e in puzzle["entries"] if held.light_of(e) == "10-across")["clue"]["text"] == words, why
+    assert made(grid, {**clues, "10-across": (f", 99 {words}", "5,7")})[1] == (
         "held: a linked clue's label is still on the words of ['10-across']")
     assert "10-across" in made(grid, {**clues, "10-across": (words, "5,8")})[1]
     # no label and no "See 10" typed: the one light with no line is the tail where the count breaks between the two
@@ -1428,6 +1508,8 @@ def test_a_folder_holding_a_grid_alone_is_a_reading_of_the_grid():
             (Path(d) / name / f"telegraph-0.{ext}").write_text(".#\n..\n")
         assert typed.typed_grids(Path(d), "telegraph-0") == {n: [".#", ".."] for n in ("solution", "sonnet")}
         assert list(typed.readers_of(Path(d))["telegraph-0"]) == ["sonnet"]
+        # so a closer look holding a grid alone is the second typed grid of a page
+        assert typed.typed_grid(None, typed.typed_grids(Path(d), "telegraph-0"))[1] != "held: no grid of ours, and not two typed"
 
 
 
@@ -1753,8 +1835,132 @@ def test_a_look_decides_between_two_readings_our_page_spells_and_labels_a_bare_t
     assert typed.untailed("12 Musical", [18, 1]) == "12 Musical"
 
 
+def test_which_second_reading_shows_a_clue_with_no_count():
+    text, light = "Surpasses lost causes, possibly.", "1-across"
+
+    def shown(own=("", None), windows=(), by=("one",)):
+        return typed.shows_uncounted(light, text, {light: own}, windows, by)
+
+    def page(*lines):  # one window: a line a row, or (x, row, words)
+        return [[(x, 20 * y, x + 300, 20 * y + 16, words) for x, y, words in lines]]
+    two = ((0, 0, "1 Surpasses lost causes,"), (0, 1, "possibly."))
+    assert not shown()  # the typing alone
+    assert shown(windows=page(*two, (0, 2, "5 The next clue (4)")))
+    assert shown(own=(text, None))
+    assert shown(by=("one", "two"))  # a second typing
+    assert not shown(own=("Other words.", None))
+    assert not shown(own=(text, "4"), windows=page(*two))
+    for counted in (page((0, 0, "1 Surpasses lost causes, possibly. (5)")),  # the count on its line,
+                    page(*two, (0, 2, "(5)")),  # wrapped under it,
+                    page(two[0], two[1], (320, 1, "(5)"))):  # or a box of its own beside it
+        assert not shown(windows=counted)
+        assert not shown(windows=[*page(*two), *counted], by=("one", "two"))
+
+
+def test_a_row_s_words_are_no_second_reading_of_ours():
+    """A "Scan reads: " row fills the empty clue of a copy made afresh with the words a reader typed."""
+    entry = {"number": 1, "direction": "across", "clue": {"text": "Typed words."}}
+    grid = {"number": 2, "direction": "down", "clue": {"text": "Ours.", "enumeration": "4", "countFrom": "grid"}}
+    kept = typed.source_rows.corrected_clue
+    typed.source_rows.corrected_clue = lambda pid, light: "Typed words." if light == "1-across" else None
+    try:
+        assert typed.our_reading("nation-1", {"entries": [entry, grid]}) == {"2-down": ("Ours.", None)}
+    finally:
+        typed.source_rows.corrected_clue = kept
+
+
+def test_a_listener_light_the_table_names_is_laid_with_no_clue_and_keeps_a_count_typed_alone():
+    class Sized(Fgl):
+        def join(self, reading, *a, **kw):
+            puzzle, verdict, x = super().join(reading, *a, **kw)
+            for e in puzzle["entries"]:
+                e["length"] = int(e["clue"].get("enumeration") or 6)
+                if e["clue"].get("noCluePrinted"):
+                    e["clue"] = {"missing": True}
+            return puzzle, verdict, x
+
+    table = {"listener-7": {"3-down": "the list prints (5) alone", "4-down": "no line", "2-down": "ours has words"}}
+    clues = {**LIST, "3-down": ("", "5")}
+    reading = typed.listener_reading({"number": 7, "clues": {}}, clues, set())
+    laid = typed.lay_unprinted("listener-7", reading, clues, {"2-down"}, table)
+    assert laid["clues"]["3-down"] == {"text": "", "enumeration": "5", "noCluePrinted": True}
+    assert laid["clues"]["4-down"] == {"text": "", "noCluePrinted": True}
+    assert laid["clues"]["2-down"] == reading["clues"]["2-down"]
+    assert typed.lay_unprinted("listener-8", reading, clues, set(), table) == reading
+
+    puzzle, _, why = typed.listener_puzzle(Sized(), laid, [], 2)
+    assert why is None
+    assert {e["number"]: e["clue"] for e in puzzle["entries"] if e["number"] in (3, 4)} \
+        == {3: {"enumeration": "5", "missing": True}, 4: {"missing": True}}
+    assert "no clue typed for" in typed.listener_puzzle(Sized(), laid, [], 1)[2]
+    ours = typed.lay_unprinted("listener-7", reading, clues, {"3-down"}, table)  # our words there are a misread
+    assert typed.listener_puzzle(Sized(), ours, [], 2, {"3-down"})[2] is None
+    wrong = {**laid, "clues": {**laid["clues"], "3-down": {**laid["clues"]["3-down"], "enumeration": "4"}}}
+
+    class Six(Sized):
+        def join(self, *a, **kw):
+            puzzle, verdict, x = super().join(*a, **kw)
+            for e in puzzle["entries"]:
+                e["length"] = 6
+            return puzzle, verdict, x
+
+    assert "does not fill 3-down" in typed.listener_puzzle(Six(), wrong, [], 2)[2]
+
+
+def test_a_told_group_drops_the_see_our_misread_one_laid():
+    clues = {"9-down": {"text": "These are vocal", "group": ["9-down", "1-down"]}, "1-down": {"text": "See 9", "ours": True}}
+    typed.lay_told_groups(clues, [["9-down", "11-down"]])
+    assert clues == {"9-down": {"text": "These are vocal", "group": ["9-down", "11-down"]},
+                     "11-down": {"text": "See 9D.", "ours": True}}
+
+
+def test_a_typed_clue_that_would_land_nowhere_holds_the_page():
+    """Listener 1110: a clue numbered "18A" must not vanish because its reader's other lines, or another reader, file."""
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "c.txt"
+        for line in ("A 18A Pull by the ears (5)", "A 18A-19B. Pull by the ears (5)", "18 Pull by the ears (5)"):
+            path.write_text(f"A 18 Scotland (6)\n{line}\n")
+            assert "lands on no light" in held.vanishing(path), line
+        path.write_text("A 18 Scotland (6)\nA 18 Pull by the ears (5)\n")
+        assert held.vanishing(path) == "a reading has two clues for ['18-across']"
+        moved = {("18-across", held.words("Pull by the ears")): "19-across"}
+        assert held.vanishing(path, moved) is None
+        for text in ("A 18 Scotland (6)\n\nD 1 & 4 Russia (5)\nD 2 Twice (4)\nD 2 Twice (4)\n", "CUT: no foot\nA 18A Lost (5)\n"):
+            path.write_text(text)
+            assert held.vanishing(path) is None, text
+
+
+def test_a_number_the_page_prints_twice_sends_the_second_clue_to_its_own_light(tmp_path=None):
+    with tempfile.TemporaryDirectory() as d:
+        f = Path(d) / "x.txt"
+        f.write_text("A 27 Leave for moistening (6)\nA 27 Violent passion close to risk (8)\n", encoding="utf-8")
+        row = {("listener-976", "37-across"): ("27 Violent passion close to risk (8)", "37-across", "printed 27")}
+        with mock.patch.object(typed.source_rows, "CLUE_NUMBER_WRONG", row):
+            got, why = held.typed_clues([f], typed.moved_lines("listener-976"))
+    assert not why and got["27-across"] == ("Leave for moistening", "6"), got
+    assert got["37-across"] == ("Violent passion close to risk", "8"), got
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
             fn()
     print(json.dumps("ok"))
+
+
+def test_a_tail_line_that_repeats_its_label_is_no_second_head():
+    """nation-1142: "(17, 3D, 2D)" over 17 across, and 2 down's own line "(2, 3) See 17 across"."""
+    cells = {"17-across": 4, "3-down": 4, "2-down": 4}
+    clues = {"17-across": ("(17, 3D, 2D) Fables.", "12"), "2-down": ("(2, 3) See 17 across", None)}
+    laid, groups = typed.label_groups(clues, cells)
+    assert groups == {"17-across": ["17-across", "3-down", "2-down"]}
+    assert laid["2-down"] == ("See 17 across", None)
+
+
+def test_a_column_in_the_gutters_shadow_is_brought_to_the_papers_tone():
+    import numpy as np
+    page = np.full((100, 100), 200.0)
+    page[:, :10] = 90  # the shadow
+    page[40:60, :] *= .2  # ink across both
+    out = typed.evened(page)
+    assert out[0, 0] == out[0, 50] == 200 and out[50, 0] == out[50, 50] == 40

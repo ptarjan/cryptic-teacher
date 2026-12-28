@@ -42,6 +42,7 @@ import itertools
 import json
 import os
 import re
+import renamed_ids
 import subprocess
 import sys
 import time
@@ -77,10 +78,22 @@ def verdicts(fa):
 
 
 def filed_ids(root):
-    """The ids origin/master or this tree holds a puzzle file of."""
+    """The ids origin/master or this tree holds a puzzle file of. An id this tree renamed is not held on the strength of
+    origin/master's file when that is the puzzle now here under the new id (the same page's url): the id is free for the
+    puzzle that does print it."""
     names = subprocess.run(["git", "-C", str(root), "ls-tree", "-r", "--name-only", "origin/master", "--", "puzzles", "clues_only"],
                            capture_output=True, text=True, check=True).stdout.split()
-    return {Path(n).stem for n in names} | {p.stem for d in ("puzzles", "clues_only") for p in (root / d).rglob("*.json")}
+    theirs = {Path(n).stem: n for n in names}
+    here = {p.stem: p for d in ("puzzles", "clues_only") for p in (root / d).rglob("*.json")}
+    table = root / "tools" / "data" / "renamed_ids.json"
+    for old, new in (renamed_ids.read(table).items() if table.exists() else ()):
+        if old in theirs and old not in here and new in here:
+            was = subprocess.run(["git", "-C", str(root), "show", f"origin/master:{theirs[old]}"],
+                                 capture_output=True, text=True, check=True).stdout
+            url = (json.loads(was).get("source") or {}).get("url")
+            if url and url == (json.loads(here[new].read_text(encoding="utf-8")).get("source") or {}).get("url"):
+                del theirs[old]
+    return set(theirs) | set(here)
 
 
 def bad_lights(fa, puzzle):
@@ -140,9 +153,12 @@ TYPED = re.compile(r"^([AD]) (\d{1,2})(?: |(?=[&,]))\s*(.*\S)\s*$")
 COUNT = re.compile(r"\s*\(\s*(\d{1,2}(?:\s*[,\-:'\u2019]\s*\d{1,2})*)\s*(?:\.(?:\s?\.\s?\.)?|\u2026)?\s*\)$")
 
 
-def typed_clues(paths):
+def typed_clues(paths, moved=None):
     """({light: (text, enumeration or None)}, None) from a reader's files, a later file's line laid over an earlier one's; or
-    (None, why) for a file holding CUT or a line that is no clue."""
+    (None, why) for a file holding CUT or a line that is no clue.
+
+    `moved` ({(light typed, words()): its light}): a clue the page prints under another light's number goes to its own
+    before it can lie over that number's own clue."""
     import dashes
     import enumeration
     import quotes
@@ -165,18 +181,43 @@ def typed_clues(paths):
                 if cut and printed and re.fullmatch(r"\d{1,2}(?:(?:[\s,.\-]+|\s+and\s+)\d{1,2})+", printed):
                     text, count = cut, printed
             text = dashes.normal(" ".join(text.split()))
+            if count and UNCLOSED_NOTE.search(text):  # "(two words\u2014 (4,7)": the note's own bracket holds the count
+                text = f"{text.rstrip()}{', '.join(count.split(','))})"
+            elif not count and (note := WORDS_NOTE.search(text)):
+                count = noted_count(note)
             light = f"{int(m.group(2))}-{'across' if m.group(1) == 'A' else 'down'}"
-            out[light] = (text, count)
+            out[(moved or {}).get((light, words(text)), light)] = (text, count)
     return out, None
 
 
-def typed_twice(path):
-    """The lights a reader's file gives two clue lines in other words: typed_clues keeps the later, so one is left over."""
+def typed_twice(path, moved=None):
+    """The lights a reader's file gives two clue lines in other words: typed_clues keeps the later, so one is left over.
+    `moved` as typed_clues takes it: a line it sends to another light's number lies over no line of this one."""
     said = {}
     for line in path.read_text(encoding="utf-8").splitlines():
         if m := TYPED.match(line.strip()):
-            said.setdefault(f"{int(m.group(2))}-{'across' if m.group(1) == 'A' else 'down'}", set()).add(words(m.group(3)))
+            light = f"{int(m.group(2))}-{'across' if m.group(1) == 'A' else 'down'}"
+            key = words(COUNT.sub("", m.group(3)))
+            said.setdefault((moved or {}).get((light, key), light), set()).add(words(m.group(3)))
     return sorted(light for light, lines in said.items() if len(lines) > 1)
+
+
+#: A line that opens as a clue line does, with a clue's number.
+NUMBERED = re.compile(r"^(?:[AD]\s*)?\d")
+
+
+def vanishing(path, moved=None):
+    """Why a clue typed in a reader's file would land nowhere unseen, or None: a numbered line that is no clue line
+    ("A 18A-19B Pull by ..."), for which typed_clues sets the whole file aside and the other readers file the page without
+    it, or two lines of one light in other words (typed_twice). A file that says it was CUT is no reading at all."""
+    lines = [line.strip() for line in path.read_text(encoding="utf-8").splitlines()]
+    if any(line.startswith("CUT") for line in lines):
+        return None
+    if odd := next((line for line in lines if NUMBERED.match(line) and not TYPED.match(line)), None):
+        return f"a typed clue lands on no light: {odd[:80]!r}"
+    if twice := typed_twice(path, moved):
+        return f"a reading has two clues for {twice}"
+    return None
 
 
 def words(text):
@@ -211,10 +252,25 @@ def worded_total(text):
     return int(m.group(1)) if (m := HYPHEN_COUNT.search(text or "") or EITHER_COUNT.search(text or "")) else None
 
 
-def misfit(lengths, clues, countless=False, pid=None, uncounted=()):
+#: A clue's words running to their end: closing punctuation, a quote or bracket after it or not.
+FINISHED = re.compile(r"[.?!\u2026][\"'\u201d\u2019)\]]*$")
+#: A bracket of no letters at a clue's end: a count, read or not.
+COUNT_LEFT = re.compile(r"\([^A-Za-z()]*\)\s*$")
+
+
+def omitted_counts(clues, shown=None):
+    """The lights of typed `clues` ({light: (text, count)}) whose count the print left off: a finished sentence ending in
+    no count, which `shown(light, text)` says a second reading of the page shows whole with no count too
+    (file_typed_pages.shows_uncounted). With no second reading none is; every count the list does print must still fill
+    its light (misfit)."""
+    return {k for k, (text, count) in clues.items()
+            if not count and shown and FINISHED.search(text) and not COUNT_LEFT.search(text) and shown(k, text)}
+
+
+def misfit(lengths, clues, countless=False, pid=None, uncounted=(), omitted=()):
     """The gate typed clues ({light: (text, count)}) fail on a grid's lights ({light: length}), or None. `countless`: the
     paper prints no counts, so a clue without one is whole (count_of). `uncounted`: the lights whose line the page prints
-    with none, in a paper that counts the others."""
+    with none, in a paper that counts the others. `omitted`: the lights the print left the count off (omitted_counts)."""
     missing, extra = sorted(set(lengths) - set(clues)), sorted(set(clues) - set(lengths))
     if missing or extra:
         return f"gate: numbers differ from the grid's: missing {missing}, extra {extra}"
@@ -226,7 +282,7 @@ def misfit(lengths, clues, countless=False, pid=None, uncounted=()):
         if count:
             return count_fits(pid, light, count, lengths[light])
         total = worded_total(text)
-        return countless or light in uncounted if total is None else total == lengths[light]
+        return countless or light in uncounted or light in omitted if total is None else total == lengths[light]
     wrong = sorted(k for k, (text, count) in clues.items() if not whole(k, text, count))
     if wrong:
         return f"gate: the count does not fit the light in {wrong}"
@@ -234,8 +290,9 @@ def misfit(lengths, clues, countless=False, pid=None, uncounted=()):
 
 
 #: What a reader keeps of the print's "1 & 4" or "9, 11, 14 & 6" label after the light's own number: "& 4 Blow it!".
+#: Some print a comma alone, "15,70 Infant's query": ",70 Infant's query".
 LINK_ITEM = r"(\d{1,2})(?:\s+(across|down|ac|dn)\b\.?)?"
-LINK_LABEL = re.compile(rf"^((?:,\s*{LINK_ITEM}\s*)*&\s*{LINK_ITEM})\s+(?![&\s])", re.IGNORECASE)
+LINK_LABEL = re.compile(rf"^((?:,\s*{LINK_ITEM}\s*)*&\s*{LINK_ITEM}|,\s*{LINK_ITEM}(?:\s*,\s*{LINK_ITEM})*)\s+(?![&,\s])", re.IGNORECASE)
 #: What a reader writes for the print's "10, 12, 24 Stage direction": its own light first, in brackets, "(10, 12D, 24D)".
 BRACKET_ITEM = r"\d{1,2}(?:[ADad]\b|\s+(?:across|down|ac|dn)\b\.?)?"
 BRACKET_LABEL = re.compile(rf"^\(\s*({BRACKET_ITEM}(?:\s*(?:,|&|and\b)\s*{BRACKET_ITEM})+)\s*\)\s*")
@@ -403,7 +460,7 @@ def mostly_countless(clues):
     return all(not count or re.search(r"\d\D+\d", count) for _, count in clues.values())
 
 
-def typed_copy(fa, copy_, clues, alike=(), like=None, unprinted=(), groups=None, uncounted=()):
+def typed_copy(fa, copy_, clues, alike=(), like=None, unprinted=(), groups=None, uncounted=(), shown=None):
     """(the copy with the typed clues in place of the machine's, None), or (None, the gate they fail). `alike`: the lights
     two readers typed letter for letter alike, whose odd tokens are the print's (odd_alike). `like`: the puzzle whose clues
     show whether the paper prints counts, for a copy with none read (default: the copy). `unprinted`: lights the page prints
@@ -454,7 +511,8 @@ def typed_copy(fa, copy_, clues, alike=(), like=None, unprinted=(), groups=None,
         bare[k] = {**bare[k], "enumeration": str(lengths[k])}
         clues[k] = (clues[k][0], str(lengths[k]))
     clues = {k: v for k, v in clues.items() if k not in kept}
-    if why := misfit(lengths, clues, countless, copy_.get("id"), uncounted):
+    omitted = set() if countless else omitted_counts(clues, shown)
+    if why := misfit(lengths, clues, countless, copy_.get("id"), uncounted, omitted):
         return None, why
     puzzle = copy.deepcopy(copy_)
     for e in puzzle["entries"]:
@@ -477,7 +535,7 @@ def typed_copy(fa, copy_, clues, alike=(), like=None, unprinted=(), groups=None,
             e["clue"]["asPrinted"] = odd
     puzzle_io.enumeration_separators(puzzle["entries"])  # the word breaks its count prints, as a reader's build lays them
     # every number and printed count agreed with the grid above (misfit), unless the list prints none
-    if fa.concise_gale(fa.GALE_TELEGRAPH, quick_set_held.parsed_of(puzzle), fitted=not countless and not drawn):
+    if fa.concise_gale(fa.GALE_TELEGRAPH, quick_set_held.parsed_of(puzzle), fitted=not countless and not drawn and not omitted):
         return None, "gate: the clue list is a Quick's"
     return puzzle, None
 
@@ -489,8 +547,21 @@ def exact(text):
     return re.sub(r"\s+", "", quotes.folded(dashes.normal(text)))
 
 
-#: "(two words\u20145, 4)" at a clue's end: the wartime Telegraph's count, printed inside the note on its words.
-WORDS_NOTE = re.compile(r"\([a-z]+ words\s*[-\u2013\u2014.]+\s*(\d{1,2}(?:\s*[,-]\s*\d{1,2})+)\s*\)$")
+#: A words note left open before its count: the print's "(two words\u20144, 7)" typed with a bracket of the count's own.
+UNCLOSED_NOTE = re.compile(r"\([a-z]+ words\s*[-\u2013\u2014]+\s*$")
+#: A clue's end that is one bracket holding both a note on the words and their count: the wartime Telegraph's
+#: "(two words\u20145, 4)", "(three words 3, 2, 5)", "(two words\u20144 4)", and with the count first, "(4, 2, 4, three words)". The
+#: count is of two parts or more: a lone figure beside the words, "(8, two words)", is a total (worded_total).
+_NOTE_PARTS = r"\d{1,2}(?:(?:\s*[,\-\u2013\u2014]\s*|\s+)\d{1,2})+"
+_NOTE_GAP = r"[\s,.:;\-\u2013\u2014]+"
+WORDS_NOTE = re.compile(rf"\(\s*(?:[a-z]+ words{_NOTE_GAP}({_NOTE_PARTS})|({_NOTE_PARTS}){_NOTE_GAP}[a-z]+ words)\s*\)$",
+                        re.IGNORECASE)
+
+
+def noted_count(note):
+    """The count of a WORDS_NOTE match as an enumeration: a space alone between two parts is a comma."""
+    parts = re.sub(r"\s*([,\-\u2013\u2014])\s*", r"\1", note.group(1) or note.group(2))
+    return re.sub(r"[\u2013\u2014]", "-", re.sub(r"\s+", ",", parts))
 
 
 def count_of(text, copy_, length):
@@ -498,7 +569,7 @@ def count_of(text, copy_, length):
     note's own count, else what most of the copy's other clues have (a paper of no counts: the light's length from the grid, or
     nothing)."""
     if note := WORDS_NOTE.search(text):
-        return {"enumeration": re.sub(r"\s", "", note.group(1))}
+        return {"enumeration": noted_count(note)}
     others = [e["clue"] for e in copy_["entries"] if (e.get("clue") or {}).get("text") and not e["clue"].get("missing")]
     printed = sum(bool(c.get("enumeration")) and c.get("countFrom") != "grid" for c in others)
     if printed * 2 >= len(others):
@@ -635,8 +706,9 @@ def judge(fa, commit_of, pid, copy_, found, held, dry_run, typed=False):
         if result == "files" and lost:
             result = f"held: decide() would change the typed words of {lost}"
         elif result == "held":
-            doubted_ = sorted(light_of(e) for e in copy_["entries"]
-                              if fa.suspect((e.get("clue") or {}).get("text") or ""))
+            # as the write judged them: a token the clue's asPrinted keeps is the print's
+            doubted_ = sorted(light_of(e) for e in puzzle["entries"]
+                              if fa.suspect((c := e.get("clue") or {}).get("text") or "", printed=c.get("asPrinted") or ()))
             if doubted_:
                 result = f"held: a word no list knows in {doubted_}"
             elif why := unwhole_why(fa, puzzle, verdict):

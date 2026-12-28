@@ -1304,10 +1304,24 @@ def counted_number(day, known):
     return up if up == down and up in NUMBERS and day in gale_jumbo.days(day, day) else None
 
 
+#: {page's file name: [number printed, the puzzle's own number, how it is known]} of the pages that print another puzzle's
+#: number (a header reprinted from the week before), or whose printed number the OCR misses (both numbers then the same). Read before the citation, which repeats the print, on every read.
+NUMBER_WRONG_FILE = ROOT / "tools" / "data" / "jumbo_number_wrong.json"
+_NUMBER_WRONG = None
+
+
+def numbers_wrong():
+    global _NUMBER_WRONG
+    if _NUMBER_WRONG is None:
+        _NUMBER_WRONG = json.loads(NUMBER_WRONG_FILE.read_text(encoding="utf-8"))
+    return _NUMBER_WRONG
+
+
 def known_numbers(store=STORE):
-    """[(date, number)] of the pages the ledger read a number off (the citation or the prize text)."""
+    """[(date, number)] of the pages the ledger read a number off (the citation or the prize text), or a page of
+    NUMBER_WRONG_FILE gives."""
     got = sorted((datetime.date.fromisoformat(r["date"]), r["number"]) for r in load_ledger(store).values()
-                 if r.get("number") and r.get("date") and r.get("numberFrom") in ("citation", "prize text"))
+                 if r.get("number") and r.get("date") and r.get("numberFrom") in ("citation", "prize text", "looked"))
     return drop_strays(got)
 
 
@@ -1327,8 +1341,11 @@ def drop_strays(got):
     return keep
 
 
-def number_of(img, key, cited, words, known=None):
+def number_of(img, key, cited, words, known=None, name=None):
+    """(number, how) of the page file `name`, or (None, None)."""
     import ocr_clues
+    if name in numbers_wrong():
+        return numbers_wrong()[name][1], "looked"
     if cited and cited[0]:
         return cited[0], "citation"
     n = number_in_text(ocr_clues.lines_of(words))
@@ -2134,6 +2151,10 @@ _WORDS = re.compile(r"[A-Za-z]{2}|^[AIO]$|^[\"'(\u2018\u201c]|\u2014|^\d")
 #: The entry form's labels, which stand nearer a column than other matter beside it (1034's 43 down "snakes did, being   Address").
 _FORM = re.compile(r"^(?:Name|Address|Postcode|Phone)\W*$")
 _HEADING = re.compile(r"^\W*(?:across|down|acr|dow)", re.IGNORECASE)
+#: A line that is an across heading and nothing else (capitalised: a clue's wrapped "across" is not): it opens another
+#: puzzle's lists. 1013's 1 and 2 down stand over the times2's "Across", too few for its 1 to read as numbers restarting,
+#: and ran on into that list, the Concise's.
+_ACROSS_HEAD = re.compile(r"\W*(?:Across|ACROSS)\W*")
 _COUNT_END = re.compile(r"\(\s*(\d{1,2}(?:\s*[,.\-\u2013\u2014]\s*\d{1,2})*)\s*\)?\W{0,2}$")
 
 
@@ -2210,6 +2231,9 @@ def page_lists(words, lh):
             if clue and (start or heading or mid - at >= 1.9 * lh or _COUNT_END.search(clue[1])):
                 run.append(_clue_of(*clue))
                 clue = None
+            if run and _ACROSS_HEAD.fullmatch(" ".join(w[4] for w in kept)):
+                found.append(run)
+                run = []
             if start and not heading:
                 # a fall from two numbers is a new list wherever it opens: 974's across 53-56 stand over the Concise's, its 1 unread
                 if run and ((start[4] <= RESTART_TO + 2 and run[-1][0] >= start[4] + RESTART_FALL)
@@ -2977,7 +3001,7 @@ def read_one_page(path, store=STORE, asker=None, supplied=False, masked=False):
     day = cited[1]
     key = gl.image_key(img)
     words = gl.page_words(img, key)
-    n, how = number_of(img, key, cited, words)
+    n, how = number_of(img, key, cited, words, name=path.name)
     if n is None:
         n, how = number_by_date(day)
     if n is None:

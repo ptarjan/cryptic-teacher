@@ -117,6 +117,9 @@ rc, said, puzzle = run(NOTE_ROWS + "\n" + column({**PRINTED, (2, "down"): "?"}))
 assert rc == 1 and puzzle is None and "went unread" in said[-1], said
 
 for text, waived in (("Some of the enumerations are wrong.", True), ("Wrong counts are given for six clues.", True),
+                     ("The lights belong to the clues and are to be entered in the diagram in accordance with the "
+                      "instruction implied in the title.", True),
+                     ("Clues are to be read in accordance with the instruction in the title.", False),
                      ("Each across clue contains a misprint in the definition.", False),
                      ("Numbers in brackets are the lengths of the entries.", False)):
     assert source_rows.counts_waived({"preamble": text}) is waived, text
