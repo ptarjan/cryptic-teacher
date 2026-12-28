@@ -1271,22 +1271,16 @@ def trees():
 def page_inputs(today=None):
     """What a render of the progress page reads, by name, size and time, and by git's own names for the code and the filed
     Times puzzles: while it is as it was at the last render the page would say the same, and none of it (~90 MB) is
-    read. None when git cannot say: then the page is rendered."""
-    def state(path):
-        try:
-            st = os.stat(path)
-        except FileNotFoundError:
-            return [str(path), None, None]
-        return [str(path), st.st_size, st.st_mtime_ns]
-    listings = [archive_coverage.CACHE / "items" / f"_group_{g}.json"
-                for g in ("times", *archive_coverage.ONE_ISSUE_GROUPS.get("times", ()))]
+    read. None when git cannot say: then the page is rendered. The media disk is not asked: the ledgers on it by the
+    stamps their writers keep (scan_queue.ledger_mark), archive.org's listings by their manifest."""
+    import scan_queue
     named = trees()
     if not named:
         return None
-    files = [gale_docs.CACHE, FETCHED, LIMITS, SET_ASIDE, *archive_coverage.LEDGERS, *listings,
-             media_manifest.path(EDITIONS), media_manifest.path(archive_coverage.fetcher.IA_ITEMS)]
+    files = [gale_docs.CACHE, FETCHED, LIMITS, SET_ASIDE, *archive_coverage.LEDGERS,
+             *map(media_manifest.path, (EDITIONS, archive_coverage.fetcher.IA_ITEMS, archive_coverage.fetcher.IA_GROUPS))]
     return {"day": (today or datetime.datetime.now().astimezone().date()).isoformat(),   # the page counts today's downloads
-            "trees": named, "files": [state(p) for p in files]}
+            "trees": named, "files": {str(p): scan_queue.ledger_mark(p) for p in files}}
 
 
 def last_render(path=CHECKLIST):
@@ -1337,7 +1331,7 @@ def _sync_locked(out, force):
     if force or time.time() - last_render() > RENDER_EVERY:
         CHECKLIST.parent.mkdir(parents=True, exist_ok=True)
         made_of = page_inputs()   # before the reads: what moves during them is rendered at the next tick due
-        if not force and made_of and CHECKLIST.exists() and load(PAGE_INPUTS, None) == made_of:
+        if not force and made_of and last_render() and load(PAGE_INPUTS, None) == made_of:
             os.utime(CHECKLIST)
         else:
             CHECKLIST.write_text(checklist())

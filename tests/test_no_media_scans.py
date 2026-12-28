@@ -35,7 +35,7 @@ def section_scheduled(arg):
     SCHEDULED = {
         # cryptic-gale-inbox, every minute: gale_inbox.py sync.
         "gale_inbox.py": ["sync", "_sync_locked", "kick", "fresh_unread", "staged_matches", "other_wanted",
-                          "editions", "checklist"],
+                          "editions", "checklist", "page_inputs"],
         # cryptic-books, every ten minutes: book_queue.py --next / --reread.
         "book_queue.py": ["text_of", "queue", "rereads"],
         "media_manifest.py": ["rows", "latest", "unread", "advance", "parse_new", "posts", "post_ids",
