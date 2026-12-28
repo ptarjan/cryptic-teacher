@@ -15,8 +15,91 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-28",
+  "check": "32 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "HAND",
+    "sure": 98,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "STET",
+    "sure": 98,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "ANIMALFARM",
+    "sure": 99,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "EXTREMELY",
+    "sure": 93,
+    "flag": false
+   },
+   "8-across": {
+    "answer": "PINK",
+    "sure": 96,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "REIMBURSE",
+    "sure": 97,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "ROOFGARDEN",
+    "sure": 98,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "SILT",
+    "sure": 92,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "TORPEDO",
+    "sure": 98,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "SCREENS",
+    "sure": 95,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "PACHYDERM",
+    "sure": 98,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "FRAU",
+    "sure": 98,
+    "flag": false
+   },
+   "26-down": {
+    "answer": "HEAT",
+    "sure": 94,
+    "flag": false
+   },
+   "28-down": {
+    "answer": "YARD",
+    "sure": 96,
+    "flag": false
+   },
+   "30-across": {
+    "answer": "SUNBATHERS",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +112,30 @@
    "clue": {
     "text": "Bunch of bananas four inches long",
     "enumeration": "4"
+   },
+   "solution": "HAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bunch of bananas",
+      "at": 0,
+      "meaning": "growers and shippers use this word for a cluster of the fruit, whose pieces are called fingers"
+     },
+     {
+      "text": "four inches long",
+      "at": 17,
+      "meaning": "the length of the old unit in which the height of horses is still given"
+     }
+    ],
+    "explanation": {
+     "surface": "Some disappointingly tiny fruit is on sale.",
+     "walkthrough": "It reads as one description of undersized fruit; cut it after 'bananas' and each part points to the same word.",
+     "definitionFit": "A cluster of the fruit has this name in the trade, and so does the four-inch unit used for measuring horses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "long"
+    }
    }
   },
   {
@@ -42,6 +149,35 @@
    "clue": {
     "text": "Marginal plea for no correction after all",
     "enumeration": "4"
+   },
+   "solution": "STET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Marginal plea for no correction after all",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Marginal plea for no correction after all",
+       "at": 0,
+       "note": "marginal is literal here: a note in the margin of a proof, asking the printer to ignore a change"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone makes a feeble case for being let off a punishment.",
+     "walkthrough": "The correction is a proofreader's, not a punishment. The Latin word means 'let it stand'.",
+     "definitionFit": "Proofreaders write this Latin instruction in the margin to cancel an alteration they have marked."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Marginal"
+    }
    }
   },
   {
@@ -55,6 +191,42 @@
    "clue": {
     "text": "Growl when called up?",
     "enumeration": "4"
+   },
+   "solution": "GNAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Growl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 18,
+       "note": "in a down entry up means towards the top, so the letters are read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "called",
+       "at": 11,
+       "gives": "RANG",
+       "note": "called means rang, as on the telephone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grumpy person snarls at being telephoned or conscripted.",
+     "walkthrough": "'Called up' belongs together on the surface, as a phone call or a conscription; the parse needs the two words separately.",
+     "definitionFit": "It is an old word for snarling, a relative of the commoner 'gnarl'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -68,6 +240,51 @@
    "clue": {
     "text": "Rebuilt queer little railway, one doing royal service",
     "enumeration": "7"
+   },
+   "solution": "EQUERRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one doing royal service",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Rebuilt",
+         "at": 0,
+         "note": "something rebuilt is put together again in a new form, so the letters take a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "queer",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "little railway",
+       "at": 14,
+       "gives": "RY",
+       "note": "RY is the abbreviation for railway; little signals the short form"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quaint restored branch line has a train used by the monarch.",
+     "walkthrough": "The surface keeps to trains throughout, so the royal service sounds like a special carriage, not a person.",
+     "definitionFit": "This is an officer of the British royal household who attends a member of the royal family."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "service"
+    }
    }
   },
   {
@@ -87,6 +304,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ANIMALFARM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Modern satire peopled with stock characters",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Modern satire peopled with stock characters",
+       "at": 0,
+       "note": "stock can mean livestock, so the cast of this book are pigs, horses and sheep"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A recent comic work relies on stereotyped figures.",
+     "walkthrough": "'Stock characters' are normally stereotypes; here they are the beasts of George Orwell's 1945 fable about the Russian Revolution.",
+     "definitionFit": "George Orwell's 1945 satire has livestock for its cast."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stock"
+    }
    }
   },
   {
@@ -100,6 +346,39 @@
    "clue": {
     "text": "What makes a miner quit a West Indian island",
     "enumeration": "10"
+   },
+   "solution": "MARTINIQUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a West Indian island",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "What makes",
+       "at": 0,
+       "note": "what makes a thing is what it is composed of, so these letters are the raw material for something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a miner quit",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Why would a mineworker leave a job in the Caribbean?",
+     "definitionFit": "It is a French island in the Caribbean, in the Lesser Antilles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "makes"
+    }
    }
   },
   {
@@ -113,6 +392,29 @@
    "clue": {
     "text": "Very much as those who go to great lengths react",
     "enumeration": "9"
+   },
+   "solution": "EXTREMELY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Very much",
+      "at": 0,
+      "meaning": "to a high degree, as in being hugely grateful"
+     },
+     {
+      "text": "as those who go to great lengths react",
+      "at": 10,
+      "meaning": "people who go to great lengths take things to the limit, and this is the manner in which they behave"
+     }
+    ],
+    "explanation": {
+     "surface": "Determined people respond with great intensity.",
+     "definitionFit": "The adverb means to a very high degree, and also describes how people behave when they push things to the limit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lengths"
+    }
    }
   },
   {
@@ -126,6 +428,30 @@
    "clue": {
     "text": "Healthy-looking young salmon",
     "enumeration": "4"
+   },
+   "solution": "PINK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Healthy-looking",
+      "at": 0,
+      "meaning": "having a rosy glow in the cheeks"
+     },
+     {
+      "text": "young salmon",
+      "at": 16,
+      "meaning": "an old name for the fish before it is fully grown, also used of a minnow"
+     }
+    ],
+    "explanation": {
+     "surface": "A small fish appears to be in good condition.",
+     "walkthrough": "The clue reads as one description of a fish; divide it after 'Healthy-looking' and each part stands alone.",
+     "definitionFit": "Rosy cheeks suggest good health, and the same word is an old name for a salmon that is not yet adult."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Healthy-looking"
+    }
    }
   },
   {
@@ -139,6 +465,45 @@
    "clue": {
     "text": "The troubled area that's the least colourful in the East?",
     "enumeration": "9"
+   },
+   "solution": "PALESTINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The troubled area",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the least colourful",
+       "at": 25,
+       "gives": "PALEST",
+       "note": "the least colourful is the palest"
+      },
+      {
+       "words": "in",
+       "at": 45
+      },
+      {
+       "words": "the East",
+       "at": 48,
+       "gives": "E",
+       "note": "E is the abbreviation for East, as on a compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A region of unrest is the drabbest place in the Orient.",
+     "walkthrough": "'In the East' looks like a location to be taken whole, but its words are used separately.",
+     "definitionFit": "This Middle Eastern land has long been a place of conflict."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "colourful"
+    }
    }
   },
   {
@@ -152,6 +517,48 @@
    "clue": {
     "text": "Off-putting impression about the soil of France",
     "enumeration": "9"
+   },
+   "solution": "DETERRENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Off-putting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 23,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "impression",
+       "at": 12,
+       "gives": "DENT",
+       "note": "an impression is a dent, a mark pressed into a surface"
+      },
+      {
+       "words": "the soil of France",
+       "at": 29,
+       "gives": "TERRE",
+       "note": "terre is the French word for soil or earth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A visitor takes an unfavourable view of French farmland.",
+     "walkthrough": "'About' looks like 'concerning', and the impression like an opinion; it is a physical mark.",
+     "definitionFit": "Used as an adjective, it describes something that discourages people from acting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "impression"
+    }
    }
   },
   {
@@ -165,6 +572,40 @@
    "clue": {
     "text": "The wood from which John Peel made his stable doors",
     "enumeration": "3"
+   },
+   "solution": "ELM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The wood",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "from which",
+       "at": 9,
+       "note": "from which says that the thing wanted is taken out of the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "John Peel made his stable doors",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A famous huntsman does some carpentry for his horses.",
+     "walkthrough": "John Peel is the huntsman of the English song 'D'ye ken John Peel'; no knowledge of his carpentry is needed.",
+     "definitionFit": "It is a tree whose tough timber is used for furniture and, formerly, for coffins and water pipes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "from"
+    }
    }
   },
   {
@@ -178,6 +619,40 @@
    "clue": {
     "text": "Processed palm oil may keep it going",
     "enumeration": "4"
+   },
+   "solution": "LAMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "oil may keep it going",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Processed",
+       "at": 0,
+       "note": "something processed has been treated and changed, so the letters are worked into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "palm",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A refined vegetable product keeps a machine running.",
+     "walkthrough": "'Palm oil' belongs together on the surface, but the two words have to be split: 'oil' starts the definition.",
+     "definitionFit": "The 'it' is an old-fashioned light, which burns oil as its fuel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "oil"
+    }
    }
   },
   {
@@ -191,6 +666,49 @@
    "clue": {
     "text": "Ring in about tomorrow's fish?",
     "enumeration": "3"
+   },
+   "solution": "ROE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tomorrow's fish",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "in says that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "about",
+       "at": 8,
+       "gives": "RE",
+       "note": "re means about, or concerning, as in business letters"
+      },
+      {
+       "words": "Ring",
+       "at": 0,
+       "gives": "O",
+       "note": "O is the letter shaped like a ring"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone telephones to order seafood for the next day.",
+     "walkthrough": "'Ring in about' looks like making a phone call; 'Ring' is a shape.",
+     "definitionFit": "Fish eggs are the next generation, so they will become fish in time."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Ring"
+    }
    }
   },
   {
@@ -204,6 +722,34 @@
    "clue": {
     "text": "Make a back pay award",
     "enumeration": "9"
+   },
+   "solution": "REIMBURSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make a back pay award",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Make a back pay award",
+       "at": 0,
+       "note": "here to pay back is to return money that somebody has already spent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An employer gives staff wages owed from earlier months.",
+     "walkthrough": "'Back pay' is normally overdue wages; the clue also suggests paying somebody back.",
+     "definitionFit": "To repay people for what they have spent is to award them pay back."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -223,6 +769,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "ROOFGARDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Highly cultivated urban amenity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Highly cultivated urban amenity",
+       "at": 0,
+       "note": "highly is literal, meaning high up, and cultivated refers to growing plants"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A city has a very refined and civilised attraction.",
+     "walkthrough": "'Highly cultivated' suggests refined taste; take 'highly' as a statement of height and 'cultivated' as work with soil.",
+     "definitionFit": "Plants grown on top of a city building are cultivated high above the street."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Highly"
+    }
    }
   },
   {
@@ -236,6 +811,41 @@
    "clue": {
     "text": "Put in Rome in order to be a solicitor",
     "enumeration": "9"
+   },
+   "solution": "IMPORTUNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to be a solicitor",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in order",
+       "at": 12,
+       "note": "in order says the letters have to be arranged, or put into their proper sequence"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Put in Rome",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is posted to the Italian capital to train as a lawyer.",
+     "walkthrough": "'In order to' reads as one phrase, but it splits: 'to' begins the definition. The solicitor is no lawyer, just one who solicits.",
+     "definitionFit": "To solicit is to beg or ask persistently, so a solicitor in that sense is one who pesters."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "solicitor"
+    }
    }
   },
   {
@@ -255,6 +865,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BADSPORTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not cricket people",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Poor",
+       "at": 0,
+       "gives": "BAD",
+       "note": "poor means bad, as in poor weather"
+      },
+      {
+       "words": "abnormal types",
+       "at": 6,
+       "gives": "SPORTS",
+       "note": "in biology sports are plants or animals that differ abnormally from their parents"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some needy, peculiar folk have no interest in a summer game.",
+     "walkthrough": "'Not cricket' is a British idiom for unfair, from the game's reputation for good conduct.",
+     "definitionFit": "In British idiom, unfair behaviour is 'not cricket', and these are people who lose or play without grace."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cricket"
+    }
    }
   },
   {
@@ -268,6 +914,35 @@
    "clue": {
     "text": "The sediment in port, perhaps",
     "enumeration": "4"
+   },
+   "solution": "SILT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The sediment in port, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The sediment in port, perhaps",
+       "at": 0,
+       "note": "port here is a harbour, where fine mud settles on the bottom"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bottle of fortified wine has dregs at the bottom.",
+     "walkthrough": "Sediment in port wants to be the dregs of the wine, lees or crust; the port is a harbour.",
+     "definitionFit": "Fine mud carried by water settles in harbours, which have to be dredged to clear it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "port"
+    }
    }
   },
   {
@@ -281,6 +956,35 @@
    "clue": {
     "text": "Cigar-shaped sea-shell",
     "enumeration": "7"
+   },
+   "solution": "TORPEDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cigar-shaped sea-shell",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cigar-shaped sea-shell",
+       "at": 0,
+       "note": "the shell is an explosive projectile, and this one travels through the sea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A beachcomber finds a long, thin mollusc case.",
+     "walkthrough": "A shell from the beach is the natural picture; this one is ammunition.",
+     "definitionFit": "It is a long, rounded naval missile that explodes on hitting a ship."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sea-shell"
+    }
    }
   },
   {
@@ -294,6 +998,40 @@
    "clue": {
     "text": "A health check claimed for disorder",
     "enumeration": "7"
+   },
+   "solution": "MEDICAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A health check",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for disorder",
+       "at": 23,
+       "note": "disorder is a lack of arrangement, so the letters are to be thrown out of their usual sequence"
+      }
+     ],
+     "parts": [
+      {
+       "words": "claimed",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient says an examination was needed because of an illness.",
+     "walkthrough": "'Disorder' looks like the illness being checked for; it is an instruction about letters.",
+     "definitionFit": "In British use this noun is short for a doctor's examination to see whether someone is fit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disorder"
+    }
    }
   },
   {
@@ -307,6 +1045,31 @@
    "clue": {
     "text": "Riddles one may not be able to see through",
     "enumeration": "7"
+   },
+   "solution": "SCREENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Riddles",
+      "at": 0,
+      "meaning": "a riddle is a coarse sieve, and to riddle is to sift, as with soil or coal"
+     },
+     {
+      "text": "one may not be able to see through",
+      "at": 8,
+      "meaning": "partitions or panels that block the view"
+     }
+    ],
+    "explanation": {
+     "surface": "Some puzzles are too hard for a person to work out.",
+     "walkthrough": "'Riddles' looks like puzzles, with 'see through' meaning solve; the riddles are sieves and the seeing is done with the eyes.",
+     "definitionFit": "Riddles are sieves for grading coal or gravel, and the same word covers partitions that hide what is behind them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Riddles"
+    }
    }
   },
   {
@@ -320,6 +1083,57 @@
    "clue": {
     "text": "Operatic prince I ring King George about",
     "enumeration": "4"
+   },
+   "solution": "IGOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Operatic prince",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I",
+       "at": 16
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 35,
+         "note": "about can mean surrounding, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "King George",
+         "at": 23,
+         "gives": "GR",
+         "note": "GR is the royal cipher of King George, from the Latin Georgius Rex"
+        },
+        {
+         "words": "ring",
+         "at": 18,
+         "gives": "O",
+         "note": "O is the letter shaped like a ring"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stage royal says he is telephoning the British monarch.",
+     "walkthrough": "'Ring' looks like a phone call and 'about' like its unfinished topic.",
+     "definitionFit": "Borodin's opera about a medieval Russian ruler is named after this prince."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ring"
+    }
    }
   },
   {
@@ -333,6 +1147,35 @@
    "clue": {
     "text": "One of the zoo's most heavily covered exhibits?",
     "enumeration": "9"
+   },
+   "solution": "PACHYDERM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of the zoo's most heavily covered exhibits?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of the zoo's most heavily covered exhibits?",
+       "at": 0,
+       "note": "the heavy covering is the creature's own hide"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A popular zoo attraction gets a great deal of press attention.",
+     "walkthrough": "'Covered' could suggest press reports or a roofed cage; it is about skin. The word comes from the Greek for 'thick-skinned'.",
+     "definitionFit": "An elephant, rhinoceros or hippopotamus has a very thick skin as its covering."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "covered"
+    }
    }
   },
   {
@@ -346,6 +1189,39 @@
    "clue": {
     "text": "The Welsh lad who can give aid",
     "enumeration": "3"
+   },
+   "solution": "DAI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Welsh lad",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "who can give",
+       "at": 14,
+       "note": "to give is to yield or produce, so these letters can yield something else when rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "aid",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A helpful boy from Cardiff is ready to assist.",
+     "definitionFit": "This is a familiar Welsh man's name, often a pet form of David."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "give"
+    }
    }
   },
   {
@@ -359,6 +1235,39 @@
    "clue": {
     "text": "To love in excess",
     "enumeration": "3"
+   },
+   "solution": "TOO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in excess",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "To",
+       "at": 0
+      },
+      {
+       "words": "love",
+       "at": 3,
+       "gives": "O",
+       "note": "love is a score of nothing in tennis, written as O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is far more devoted than is wise.",
+     "walkthrough": "'To love' reads as a verb, but the two words are used separately.",
+     "definitionFit": "Something in excess is more than is wanted, as in 'much' or 'many' with this word before it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "love"
+    }
    }
   },
   {
@@ -372,6 +1281,35 @@
    "clue": {
     "text": "Miss no more German",
     "enumeration": "4"
+   },
+   "solution": "FRAU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Miss no more German",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Miss no more German",
+       "at": 0,
+       "note": "miss is the title of an unmarried woman, and she has stopped using it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student is told not to skip any further language lessons.",
+     "walkthrough": "'Miss' looks like a verb about skipped lessons; it is a title, given up on marriage.",
+     "definitionFit": "A German woman who is no longer a Miss is a married one, and this is her title."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Miss"
+    }
    }
   },
   {
@@ -391,6 +1329,57 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "RYEWHISKY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hard liquor",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put into",
+       "at": 13,
+       "note": "put into says that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "potentially dangerous",
+       "at": 22,
+       "gives": "RISKY",
+       "note": "something potentially dangerous is risky"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Curdled",
+         "at": 0,
+         "note": "curdled milk has separated and changed its state, so the letters are disturbed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "whey",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone spoils a strong drink by adding sour milk.",
+     "definitionFit": "It is a spirit distilled from a cereal, popular in North America."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Curdled"
+    }
    }
   },
   {
@@ -404,6 +1393,30 @@
    "clue": {
     "text": "Passion that naturally rises",
     "enumeration": "4"
+   },
+   "solution": "HEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Passion",
+      "at": 0,
+      "meaning": "strong feeling, as in words spoken in anger"
+     },
+     {
+      "text": "that naturally rises",
+      "at": 8,
+      "meaning": "in physics warm air goes upwards, which carries this with it"
+     }
+    ],
+    "explanation": {
+     "surface": "Strong emotion grows of its own accord.",
+     "walkthrough": "'Rises' suggests growing emotion; it is also a plain fact of physics.",
+     "definitionFit": "Strong feeling is one sense of the word, and warmth, which goes up of its own accord, is the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rises"
+    }
    }
   },
   {
@@ -417,6 +1430,41 @@
    "clue": {
     "text": "A bit of Kelso? Hopeless to look for it there!",
     "enumeration": "4"
+   },
+   "solution": "SOHO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "look for it there",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "A bit of",
+       "at": 0,
+       "note": "a bit of something is only a part of it, so only some of the letters are wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Kelso? Hopeless",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A visitor despairs of finding something in a small Scottish town.",
+     "walkthrough": "Kelso is a quiet town in the Scottish Borders. 'It' can be a coy word for sex, which makes sense of the definition.",
+     "definitionFit": "This London district was notorious for its sex trade, so people went there to look for 'it'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "it"
+    }
    }
   },
   {
@@ -430,6 +1478,35 @@
    "clue": {
     "text": "Anti-crime measure",
     "enumeration": "4"
+   },
+   "solution": "YARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Anti-crime measure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Anti-crime measure",
+       "at": 0,
+       "note": "a measure can be a unit of length, and this one shares its name with the short form of London's police headquarters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The government brings in a new policy against lawbreakers.",
+     "walkthrough": "'Measure' looks like a policy; it is a length of three feet. London's detectives are based at Scotland Yard, known by its second word.",
+     "definitionFit": "Scotland Yard, the London police headquarters, fights crime, and its short name is also a unit of three feet."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "measure"
+    }
    }
   },
   {
@@ -443,6 +1520,41 @@
    "clue": {
     "text": "Some place destined to surrender",
     "enumeration": "4"
+   },
+   "solution": "CEDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to surrender",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "Some says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "place destined",
+       "at": 5,
+       "gives": "CEDE",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fortress is doomed to fall to its enemies.",
+     "definitionFit": "It means to give up territory or rights to another, often by treaty."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Some"
+    }
    }
   },
   {
@@ -456,6 +1568,35 @@
    "clue": {
     "text": "They get browned off doing nothing",
     "enumeration": "10"
+   },
+   "solution": "SUNBATHERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They get browned off doing nothing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They get browned off doing nothing",
+       "at": 0,
+       "note": "browned off is British slang for fed up, but here the browning is of the skin"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Idle people become bored and fed up.",
+     "walkthrough": "'Browned off' is British slang for fed up; read 'browned' as a change of colour.",
+     "definitionFit": "People who lie idle on a beach turn brown while doing nothing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "browned"
+    }
    }
   }
  ]
