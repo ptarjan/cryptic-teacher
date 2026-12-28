@@ -15,8 +15,46 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-28",
+  "check": "26 entries, 45 crossings, 0 conflicts",
+  "looked": {
+   "3-down": {
+    "answer": "UNFAIR",
+    "sure": 96,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "FULLCREW",
+    "sure": 93,
+    "flag": false
+   },
+   "7-across": {
+    "answer": "WILLING",
+    "sure": 88,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "EMMA",
+    "sure": 94,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "OUTONALIMB",
+    "sure": 96,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "BARKIS",
+    "sure": 92,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +67,59 @@
    "clue": {
     "text": "Order of the Bath and Order of Merit accepted by the French",
     "enumeration": "7"
+   },
+   "solution": "DIPLOMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Order",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bath",
+       "at": 13,
+       "gives": "DIP",
+       "note": "a dip is a short bathe"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "accepted by",
+         "at": 37,
+         "note": "accepted by means taken in by, so one piece goes within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the French",
+         "at": 49,
+         "gives": "LA",
+         "note": "la is a French word for the"
+        },
+        {
+         "words": "Order of Merit",
+         "at": 22,
+         "gives": "OM",
+         "note": "OM is the abbreviation for the Order of Merit, a British honour"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two British honours are recognised by the people of France.",
+     "walkthrough": "The Order of the Bath is a British order of knighthood, which hides the break after the first word: 'Bath' is just a bathe.",
+     "definitionFit": "It is a document conferring an honour, privilege or qualification, as an order may be."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bath"
+    }
    }
   },
   {
@@ -52,6 +143,46 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ALLINALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Substantially",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "utterly",
+       "at": 31,
+       "gives": "ALL",
+       "note": "all can mean utterly, as in 'all alone'"
+      },
+      {
+       "words": "contained",
+       "at": 39,
+       "gives": "IN",
+       "note": "contained means held in something"
+      },
+      {
+       "words": "completely",
+       "at": 15,
+       "gives": "ALL",
+       "note": "all can mean completely, as in 'all covered in mud'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is held entirely within its limits.",
+     "definitionFit": "Both can mean on the whole, taking everything into account."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "contained"
+    }
    }
   },
   {
@@ -65,6 +196,30 @@
    "clue": {
     "text": "Foul and dark?",
     "enumeration": "6"
+   },
+   "solution": "UNFAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Foul",
+      "at": 0,
+      "meaning": "a foul in sport is an act against the rules, not a just one"
+     },
+     {
+      "text": "dark",
+      "at": 9,
+      "meaning": "dark hair or colouring is the opposite of blond"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The question mark excuses the second half: someone dark is not blond, so the negative prefix is attached to the hair colour.",
+     "definitionFit": "Foul play is unjust, and a dark-haired person is not blond."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Foul"
+    }
    }
   },
   {
@@ -84,6 +239,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FULLCREW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Workers all at sea",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Workers all at sea",
+       "at": 0,
+       "note": "'all at sea' usually means confused; here every one of the workers really is on a ship"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The idiom 'all at sea' means bewildered; take it literally and split off 'all', meaning nobody is missing.",
+     "definitionFit": "When every sailor needed is aboard, the ship has its whole complement."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sea"
+    }
    }
   },
   {
@@ -106,7 +289,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "BUTTHE"
   },
   {
    "number": 6,
@@ -118,7 +302,8 @@
    "length": 7,
    "clue": {
     "text": "See 10"
-   }
+   },
+   "solution": "MADIGAN"
   },
   {
    "number": 7,
@@ -137,6 +322,33 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "WILLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "21 is ———",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "21 is ———",
+       "at": 1,
+       "note": "put the light at 21 in front of 'is' and finish the message a Dickens carrier sends to propose marriage"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The number is the light at 21 down, a carter in 'David Copperfield' who sends his proposal through young David. Dickens prints the last word in dialect, without its final G.",
+     "definitionFit": "In Dickens the carter's famous message says he is ready and eager to marry Peggotty."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "21"
+    }
    }
   },
   {
@@ -150,6 +362,44 @@
    "clue": {
     "text": "A conjuror, say, or one working in similar vein",
     "enumeration": "7"
+   },
+   "solution": "JUGULAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one working in similar vein",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "JUGULAR",
+     "indicators": [
+      {
+       "text": "say",
+       "at": 12,
+       "note": "say tells you to speak a word out loud and go by what the ear hears"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A conjuror",
+       "at": 0,
+       "gives": "JUGGLER",
+       "note": "a conjuror is an old sense of juggler, one who entertains by sleight of hand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One entertainer is being compared with another whose act runs along the same lines.",
+     "walkthrough": "The sound is a near match, not an exact one. 'In similar vein' looks like an idiom for style; take the last word as a blood vessel.",
+     "definitionFit": "It is a blood vessel in the neck, returning blood from the head to the heart."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "vein"
+    }
    }
   },
   {
@@ -178,12 +428,18 @@
      }
     ]
    },
+   "solution": "THESPIRITIS",
    "group": [
     "9-down",
     "7-across",
     "5-down",
     "14-across"
    ],
+   "annotationWithheld": {
+    "why": "White helpless; but thinks. \"Was I fit, girlie …\"! (3,6,2,7,3,3,5,2,4): all the clue's words are the 35 letters of the anagram, so no word is left to signal the shuffle",
+    "clue": "White helpless; but thinks. \"Was I fit, girlie …\"!",
+    "answer": "THESPIRITIS"
+   },
    "selfClued": [
     "7-across"
    ]
@@ -206,10 +462,53 @@
      }
     ]
    },
+   "solution": "ELVIRA",
    "group": [
     "10-across",
     "6-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a splendid Swedish film",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "made",
+       "at": 23,
+       "note": "made means put together, so the letters are built up into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A living",
+       "at": 0
+      },
+      {
+       "words": "English",
+       "at": 9,
+       "gives": "E"
+      },
+      {
+       "words": "drama",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gripping stage play from England is turned into a fine picture by a Swedish director.",
+     "walkthrough": "The film is Bo Widerberg's of 1967, about a circus tightrope walker who runs away with an army officer; its music made a Mozart piano concerto famous.",
+     "definitionFit": "This is the title of Bo Widerberg's admired 1967 picture about a doomed tightrope walker."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "made"
+    }
+   }
   },
   {
    "number": 11,
@@ -222,6 +521,12 @@
    "clue": {
     "text": "Gustav I of Germany",
     "enumeration": "8"
+   },
+   "solution": "HOLSTEIN",
+   "annotationWithheld": {
+    "why": "Gustav I of Germany (8): HOLST (Gustav) + EIN ('I', one, in German), but 'of Germany' is needed both to make 'I' German and to define the region, so it does two jobs",
+    "clue": "Gustav I of Germany",
+    "answer": "HOLSTEIN"
    }
   },
   {
@@ -235,6 +540,34 @@
    "clue": {
     "text": "Pip's novel companion",
     "enumeration": "4"
+   },
+   "solution": "EMMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pip's novel companion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pip's novel companion",
+       "at": 0,
+       "note": "in old army signallers' talk 'pip' was the letter P, and a woman's name went with it for M to say 'in the afternoon'; that name is also the title of a novel"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Pip looks like the hero of 'Great Expectations', but no character of Dickens is wanted: it is the old British signallers' word for P in 'p.m.', and the novel is by Jane Austen.",
+     "definitionFit": "Signallers paired this name with 'pip' to say p.m., and Jane Austen used it as a title."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Pip's"
+    }
    }
   },
   {
@@ -254,6 +587,43 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "RESERVEMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hoping to turn into play",
+      "at": 13,
+      "note": "this describes a person by what he hopes for: a turn in the game"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Book",
+       "at": 0,
+       "gives": "RESERVE",
+       "note": "to book a table or a seat is to reserve it"
+      },
+      {
+       "words": "Adam",
+       "at": 5,
+       "gives": "MAN",
+       "note": "Adam was the first man in the Bible"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fellow called Adam has a novel that he would like to adapt for the stage.",
+     "walkthrough": "The play is on the sports field, not on the stage, and 'book' is a verb.",
+     "definitionFit": "A substitute waits on the sidelines, wanting to be brought into the game."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "play"
+    }
    }
   },
   {
@@ -276,7 +646,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "FLESHISWEAK"
   },
   {
    "number": 15,
@@ -289,6 +660,54 @@
    "clue": {
     "text": "National bridge over one trunk-road",
     "enumeration": "8"
+   },
+   "solution": "SPANIARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "National",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 16,
+       "note": "in a down answer, over means one piece stands above the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bridge",
+       "at": 9,
+       "gives": "SPAN",
+       "note": "a bridge is a span across a gap"
+      },
+      {
+       "words": "one",
+       "at": 21,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "trunk-road",
+       "at": 25,
+       "gives": "ARD",
+       "note": "a trunk-road is a main road, in Britain an A road, with RD short for road"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The country has built a flyover across a major highway.",
+     "walkthrough": "In Britain main routes are numbered with an A, such as the A1. 'National' is a noun here, not an adjective.",
+     "definitionFit": "This is a national of a particular country, the one whose capital is Madrid."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "National"
+    }
    }
   },
   {
@@ -302,6 +721,44 @@
    "clue": {
     "text": "\"—— the hand is worth …\" Saying from the granite city",
     "enumeration": "8"
+   },
+   "solution": "ABERDEEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the granite city",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ABERDEEN",
+     "indicators": [
+      {
+       "text": "Saying",
+       "at": 25,
+       "note": "saying means speaking aloud, so go by the ear and not the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "—— the hand is worth …",
+       "at": 1,
+       "gives": "ABIRDIN",
+       "note": "the missing opening of the proverb that ends 'two in the bush' is 'a bird in'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone quotes a proverb that comes from a Scottish city.",
+     "walkthrough": "'Saying' looks like a noun for the proverb, but it also asks you to speak the missing words. The granite city is a port in north-east Scotland.",
+     "definitionFit": "The Scottish port has this nickname because so many of its buildings are of local grey granite."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Saying"
+    }
    }
   },
   {
@@ -315,6 +772,47 @@
    "clue": {
     "text": "Mussolini ran into a vile captivity",
     "enumeration": "7"
+   },
+   "solution": "DURANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a vile captivity",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 14,
+       "note": "into means entering, so one piece goes within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mussolini",
+       "at": 0,
+       "gives": "DUCE",
+       "note": "Mussolini was called Il Duce, the leader"
+      },
+      {
+       "words": "ran",
+       "at": 10,
+       "gives": "RAN"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Italian dictator fled and ended up in a dreadful prison.",
+     "walkthrough": "'Vile' is there because the old word survives mainly in the set phrase with 'vile' after it.",
+     "definitionFit": "It is an old word for imprisonment, mostly met with 'vile' following it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "into"
+    }
    }
   },
   {
@@ -328,6 +826,12 @@
    "clue": {
     "text": "Doctor let us have pastry",
     "enumeration": "7"
+   },
+   "solution": "STRUDEL",
+   "annotationWithheld": {
+    "why": "Doctor let us have pastry (7): anagram of DR + LET US, but 'Doctor' has to give DR and also be the only word signalling the shuffle, so it does two jobs",
+    "clue": "Doctor let us have pastry",
+    "answer": "STRUDEL"
    }
   },
   {
@@ -355,6 +859,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "OUTONALIMB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Up a tree evidently",
+      "at": 0,
+      "meaning": "someone who has climbed out along a branch is plainly in a tree"
+     },
+     {
+      "text": "trembling in the balance",
+      "at": 25,
+      "meaning": "in a risky, uncertain position that could go either way"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone stuck high in the branches is shaking and about to fall.",
+     "walkthrough": "The first half takes the idiom literally, the second takes it in its usual sense.",
+     "definitionFit": "Taken literally it puts you on a branch; as an idiom it means being in a precarious position."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tree"
+    }
    }
   },
   {
@@ -368,6 +897,42 @@
    "clue": {
     "text": "Something of a flop, a question of not knowing",
     "enumeration": "6"
+   },
+   "solution": "OPAQUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of not knowing",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Something of",
+       "at": 0,
+       "note": "Something of says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "flop, a question",
+       "at": 15,
+       "gives": "OPAQUE",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A venture that failed did so because of ignorance.",
+     "walkthrough": "The definition is loose: it describes what cannot be seen through, and so cannot be known.",
+     "definitionFit": "What is obscure or impenetrable leaves you unable to understand it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "question"
+    }
    }
   },
   {
@@ -381,6 +946,33 @@
    "clue": {
     "text": "\"—— is 7\"",
     "enumeration": "6"
+   },
+   "solution": "BARKIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "—— is 7",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "—— is 7",
+       "at": 1,
+       "note": "the number stands for the light at 7, and a Dickens character fills the gap before 'is' in his own marriage message"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The two clues point at each other. The sentence is a carter's proposal to Peggotty in 'David Copperfield', carried by young David.",
+     "definitionFit": "He is the carter in 'David Copperfield' who proposes to Peggotty with this message."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "7"
+    }
    }
   },
   {
@@ -394,6 +986,40 @@
    "clue": {
     "text": "—— and thank you, young lady!",
     "enumeration": "4"
+   },
+   "solution": "ETTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "young lady",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "and",
+       "at": 3,
+       "gives": "ET",
+       "note": "et is the Latin and French word for and"
+      },
+      {
+       "words": "thank you",
+       "at": 7,
+       "gives": "TA",
+       "note": "ta is informal British for thank you"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl is being politely thanked for something.",
+     "definitionFit": "It is a girl's name, as in the singer James."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "and"
+    }
    }
   },
   {
@@ -407,6 +1033,46 @@
    "clue": {
     "text": "Virtuoso who did not believe in one?",
     "enumeration": "8"
+   },
+   "solution": "PAGANINI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Virtuoso",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "who did not believe",
+       "at": 9,
+       "gives": "PAGAN",
+       "note": "a pagan is a person outside the main religions, an unbeliever"
+      },
+      {
+       "words": "in",
+       "at": 29,
+       "gives": "IN"
+      },
+      {
+       "words": "one",
+       "at": 32,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brilliant performer had no faith in brilliant performers.",
+     "walkthrough": "'One' seems to refer back to a virtuoso, but it is only the number.",
+     "definitionFit": "He was the Italian violinist and composer famed for his dazzling technique."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
    }
   },
   {
@@ -426,6 +1092,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "REDRUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "National hero",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 14,
+       "gives": "RE",
+       "note": "re means about or concerning, as at the head of a letter"
+      },
+      {
+       "words": "to be soundly beaten",
+       "at": 20,
+       "gives": "DRUM",
+       "note": "a drum is something made to be beaten so that it gives a sound"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A country's champion is on the point of a heavy defeat.",
+     "walkthrough": "The National is the Grand National, Britain's most famous steeplechase. 'Soundly' means making a sound here, not thoroughly.",
+     "definitionFit": "He was the racehorse who won the Grand National steeplechase three times in the 1970s."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "soundly"
+    }
    }
   },
   {
@@ -439,6 +1141,77 @@
    "clue": {
     "text": "Insurance man with much tact goes to Egypt with Yemeni leader",
     "enumeration": "7"
+   },
+   "solution": "ACTUARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Insurance man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "goes to",
+       "at": 29,
+       "note": "goes to means travels as far as, so one piece runs up against the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "much",
+         "at": 19,
+         "note": "much of a word means most of it but not all, so a letter is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tact",
+         "at": 24
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      },
+      {
+       "words": "Egypt",
+       "at": 37,
+       "gives": "UAR",
+       "note": "Egypt was officially the United Arab Republic, UAR, from 1958 to 1971"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leader",
+         "at": 55,
+         "note": "the leader is the one at the front, so take the initial letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Yemeni",
+         "at": 48
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diplomatic insurance agent travels to Cairo alongside a head of state.",
+     "walkthrough": "UAR was the United Arab Republic, a union of Egypt and Syria; Egypt kept the name for ten years after Syria left.",
+     "definitionFit": "This person calculates risks and premiums for an insurance company."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leader"
+    }
    }
   },
   {
@@ -452,6 +1225,41 @@
    "clue": {
     "text": "Shipbuilder to drive termites out!",
     "enumeration": "7"
+   },
+   "solution": "RIVETER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shipbuilder",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 30,
+       "note": "out tells you to take something out of the words printed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "drive termites",
+       "at": 15,
+       "gives": "RIVETER",
+       "note": "the letters run across the join between the two words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A builder of wooden vessels must get rid of the insects eating the timber.",
+     "definitionFit": "In a shipyard this worker fastens the steel plates of the hull together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
    }
   }
  ]

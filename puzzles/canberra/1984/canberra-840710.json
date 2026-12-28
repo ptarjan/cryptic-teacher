@@ -15,8 +15,36 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-28",
+  "check": "26 entries, 41 crossings, 0 conflicts",
+  "looked": {
+   "11-down": {
+    "answer": "FLORALDANCE",
+    "sure": 98,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "PATHOLOGIST",
+    "sure": 97,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "NECK",
+    "sure": 95,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "MORECAMBE",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -36,10 +64,76 @@
      }
     ]
    },
+   "solution": "JERUSALEM",
    "group": [
     "1-down",
     "2-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Food",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 21,
+       "note": "on signals that one piece is attached to the next in the run"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "product de",
+         "at": 5,
+         "note": "a product of something is what is made from it ('de' is French for 'of'), so new letters are made out of old ones"
+        }
+       ],
+       "parts": [
+        {
+         "words": "jure",
+         "at": 16
+        }
+       ]
+      },
+      {
+       "words": "sale",
+       "at": 24
+      },
+      {
+       "words": "market",
+       "at": 36,
+       "gives": "MART",
+       "note": "a mart is another word for a market"
+      },
+      {
+       "words": "I",
+       "at": 45
+      },
+      {
+       "words": "can't swallow it",
+       "at": 47,
+       "gives": "CHOKE",
+       "note": "to be unable to get something down the throat is to gag on it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shopper turns up a nose at some legally approved foodstuff on the market stall.",
+     "walkthrough": "'Food product' and the legal tag 'de jure' both have to be cut in two: 'Food' stands alone as the definition, and 'product de' acts on 'jure'.",
+     "definitionFit": "It is a knobbly edible tuber, the root of a kind of sunflower."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "product"
+    }
+   }
   },
   {
    "number": 2,
@@ -51,7 +145,8 @@
    "length": 9,
    "clue": {
     "text": "See 1 and 13"
-   }
+   },
+   "solution": "ARTICHOKE"
   },
   {
    "number": 3,
@@ -71,10 +166,46 @@
      }
     ]
    },
+   "solution": "WELL",
    "group": [
     "3-down",
     "4-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plump, as they say",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the spring",
+       "at": 24,
+       "gives": "WELL",
+       "note": "a spring is a place where water rises from the ground, like a source dug for water"
+      },
+      {
+       "words": "that's sprung",
+       "at": 35,
+       "gives": "UPHOLSTERED",
+       "note": "sprung furniture, such as a sofa, has been fitted with springs, padding and covers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone uses a popular saying to describe the season that has just arrived.",
+     "walkthrough": "'Spring' and 'sprung' look like the season and its arrival; one is a source of water and the other belongs to armchairs.",
+     "definitionFit": "'As they say' flags a humorous euphemism, comparing a stout person to a generously padded armchair."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spring"
+    }
+   }
   },
   {
    "number": 4,
@@ -86,7 +217,8 @@
    "length": 11,
    "clue": {
     "text": "See 3"
-   }
+   },
+   "solution": "UPHOLSTERED"
   },
   {
    "number": 5,
@@ -100,10 +232,16 @@
     "text": "Hat something like a beret?",
     "enumeration": "10"
    },
+   "solution": "STRAW",
    "group": [
     "5-down",
     "21-down"
-   ]
+   ],
+   "annotationWithheld": {
+    "why": "Hat something like a beret? (10): STRAW is the hat and BERRY only resembles 'beret', so every word is wordplay, no word defines the fruit STRAWBERRY, and nothing signals how 'beret' becomes BERRY",
+    "clue": "Hat something like a beret?",
+    "answer": "STRAW"
+   }
   },
   {
    "number": 6,
@@ -117,10 +255,16 @@
     "text": "Bramble? Crikey! Cut me one off!",
     "enumeration": "10"
    },
+   "solution": "BLACK",
    "group": [
     "6-down",
     "21-down"
-   ]
+   ],
+   "annotationWithheld": {
+    "why": "Bramble? Crikey! Cut me one off! (10): 'Bramble' defines BLACKBERRY and the crossings fit, but no parse was found for 'Crikey! Cut me one off!'",
+    "clue": "Bramble? Crikey! Cut me one off!",
+    "answer": "BLACK"
+   }
   },
   {
    "number": 7,
@@ -132,7 +276,8 @@
    "length": 5,
    "clue": {
     "text": "See 9"
-   }
+   },
+   "solution": "METRE"
   },
   {
    "number": 8,
@@ -151,6 +296,36 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "KEEPSTILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Don't move",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "KEEPS TILL",
+     "parts": [
+      {
+       "words": "Looks after the money",
+       "at": 0,
+       "note": "someone who minds the cash drawer in a shop is doing this"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A guard watching over the cash barks an order to freeze.",
+     "walkthrough": "The word break shifts by one letter between the two readings: the S ends a verb in one and begins a word in the other.",
+     "definitionFit": "Both are orders to stay motionless, as a photographer might say to a fidgeting child."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Looks"
+    }
    }
   },
   {
@@ -171,10 +346,82 @@
      }
     ]
    },
+   "solution": "CUBIC",
    "group": [
     "9-across",
     "7-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a basic volume",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 14,
+       "note": "round means surrounding, so one piece is wrapped about others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "French priest",
+       "at": 0,
+       "gives": "CURE",
+       "note": "a curé is a parish priest in France"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "about",
+           "at": 20,
+           "note": "about can mean turned this way and that, so the characters it governs change places"
+          }
+         ],
+         "parts": [
+          {
+           "words": "1",
+           "at": 26,
+           "gives": "I",
+           "note": "the figure 1 looks like the Roman numeral I"
+          },
+          {
+           "words": "B.C.",
+           "at": 28,
+           "gives": "BC",
+           "note": "BC is written here without its full stops"
+          }
+         ]
+        },
+        {
+         "words": "encountered",
+         "at": 33,
+         "gives": "MET",
+         "note": "to have encountered someone is to have come across them"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A history book mentions a priest in Gaul around the year 1 B.C.",
+     "walkthrough": "'Round about 1 B.C.' looks like a single approximate date, but 'round' and 'about' do separate jobs. The 'volume' is not a book.",
+     "definitionFit": "It is the standard metric unit for measuring how much space something fills."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "volume"
+    }
+   }
   },
   {
    "number": 10,
@@ -187,6 +434,57 @@
    "clue": {
     "text": "The ration is meagre with a spear about",
     "enumeration": "9"
+   },
+   "solution": "ALLOWANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The ration",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 26
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 34,
+         "note": "about can mean around, so one piece goes on either side of another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "spear",
+         "at": 28,
+         "gives": "LANCE",
+         "note": "a lance is a long spear carried by a horseman"
+        },
+        {
+         "words": "meagre",
+         "at": 14,
+         "gives": "LOW",
+         "note": "a meagre supply is a small one, as when stocks are running down"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Food is scarce for people when somebody armed with a spear is around.",
+     "walkthrough": "'About' comes last in the clue, yet it applies to the spear, which surrounds the word for 'meagre'.",
+     "definitionFit": "Each is a fixed share or amount given out to somebody."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -206,6 +504,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FLORALDANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wordsworth's daffodils",
+      "at": 0,
+      "meaning": "in the poem 'I wandered lonely as a cloud' the flowers are 'fluttering and dancing in the breeze'"
+     },
+     {
+      "text": "at Helston",
+      "at": 23,
+      "meaning": "the Cornish town of Helston holds a famous procession through its streets each May"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Helston is in Cornwall, in south-west England; its May festival, also called the Furry Dance, was made famous by a 1911 song.",
+     "definitionFit": "The poet's blooms toss their heads in sprightly movement, and the Cornish town's spring festival bears the same name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "daffodils"
+    }
    }
   },
   {
@@ -219,6 +541,34 @@
    "clue": {
     "text": "Not a student of minor roads!",
     "enumeration": "11"
+   },
+   "solution": "PATHOLOGIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a student of minor roads",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a student of minor roads",
+       "at": 0,
+       "note": "a word ending in '-ologist' suggests someone who studies what its opening names, here small tracks, but this expert studies disease"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The first four letters look like a walker's track, but they come from the Greek for suffering.",
+     "definitionFit": "The name sounds like an expert in footways, but this doctor investigates diseases and causes of death."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "roads"
+    }
    }
   },
   {
@@ -239,10 +589,74 @@
      }
     ]
    },
+   "solution": "GLOBE",
    "group": [
     "13-down",
     "2-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "food",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "good",
+       "at": 25,
+       "gives": "G"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "round",
+         "at": 35,
+         "note": "round means on both sides of, so one part of the clue encloses another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "look",
+         "at": 30
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "Bear",
+           "at": 0
+          },
+          {
+           "words": "a small one",
+           "at": 6,
+           "gives": "TICH",
+           "note": "a tich is a British informal word for a small person, from the music-hall comedian Little Tich"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "English",
+       "at": 41,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A little bear inspects what there is to eat in England.",
+     "walkthrough": "'A small one' looks like a description of the bear, but it is a separate piece. 'English food' also splits, with only 'food' defining.",
+     "definitionFit": "It is a thistle-like vegetable whose leaf bases and heart are eaten."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "small"
+    }
+   }
   },
   {
    "number": 14,
@@ -255,6 +669,12 @@
    "clue": {
     "text": "Ragamuffin fell about with a cry of triumph",
     "enumeration": "9"
+   },
+   "solution": "SCARECROW",
+   "annotationWithheld": {
+    "why": "Ragamuffin fell about with a cry of triumph (9): 'Ragamuffin' defines SCARECROW, CROW is a cry of triumph and a scar can be a fell, but nothing in 'about with a' accounts for the remaining E",
+    "clue": "Ragamuffin fell about with a cry of triumph",
+    "answer": "SCARECROW"
    }
   },
   {
@@ -274,6 +694,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FACECREAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cosmetic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "confront",
+       "at": 12,
+       "gives": "FACE",
+       "note": "to confront a problem is to meet it head on"
+      },
+      {
+       "words": "the elite",
+       "at": 21,
+       "gives": "CREAM",
+       "note": "the best people in a group are called the cream of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something purely for show is being done to challenge the upper crust.",
+     "walkthrough": "'Cosmetic' reads as an adjective meaning superficial, but here it is a noun, a product from the bathroom shelf.",
+     "definitionFit": "It is a beauty product smoothed on to moisturise the skin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cosmetic"
+    }
    }
   },
   {
@@ -287,6 +742,29 @@
    "clue": {
     "text": "Isthmus long in the 20",
     "enumeration": "4"
+   },
+   "solution": "NECK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Isthmus",
+      "at": 0,
+      "meaning": "a narrow strip of land joining two larger areas has the name of a body part"
+     },
+     {
+      "text": "long in the 20",
+      "at": 8,
+      "meaning": "20 is the first word of the answer at 20 down, a bird in which this part of the body is noticeably long"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The number 20 sends you to 20 down, where only the opening word, the bird, is wanted.",
+     "definitionFit": "A narrow strip of land and the slender part joining a bird's head to its body share this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "20"
+    }
    }
   },
   {
@@ -300,6 +778,39 @@
    "clue": {
     "text": "Heron disturbed in the river",
     "enumeration": "5"
+   },
+   "solution": "RHONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the river",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disturbed",
+       "at": 6,
+       "note": "something disturbed is no longer in its settled order, so letters are moved about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Heron",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wading bird is startled as it fishes in the water.",
+     "definitionFit": "It flows from the Swiss Alps through Lyon to the Mediterranean."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Heron"
+    }
    }
   },
   {
@@ -314,10 +825,16 @@
     "text": "Ford and Co, by Mrs Gaskell Yates?",
     "enumeration": "9"
    },
+   "solution": "CRAN",
    "group": [
     "18-across",
     "21-down"
-   ]
+   ],
+   "annotationWithheld": {
+    "why": "Ford and Co, by Mrs Gaskell Yates? (9): the clue points to Mrs Gaskell's Cranford (CRAN goes with Ford) and Dornford Yates's Berry and Co (BERRY goes with 'and Co'), but no word defines the fruit CRANBERRY",
+    "clue": "Ford and Co, by Mrs Gaskell Yates?",
+    "answer": "CRAN"
+   }
   },
   {
    "number": 19,
@@ -330,6 +847,59 @@
    "clue": {
     "text": "Tory 21s, if the rule be broken, among cheeses",
     "enumeration": "11"
+   },
+   "solution": "BLUEBERRIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tory 21s",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 33,
+       "note": "among means in the midst of, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cheeses",
+       "at": 39,
+       "gives": "BRIES",
+       "note": "Brie is a soft French cheese, here in the plural"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 25,
+         "note": "something broken is in pieces, so the letters can be put together in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rule be",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Conservatives aged twenty-one might flout a regulation while surrounded by cheese.",
+     "walkthrough": "'21s' is not an age: it means the answer to 21 down, made plural. The Conservatives, or Tories, are the British party whose colour gives the first half.",
+     "definitionFit": "The Conservative party's colour is attached to the small fruits named at 21 down."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "21s"
+    }
    }
   },
   {
@@ -344,11 +914,57 @@
     "text": "Bird stirring the shrubbery — an alternative to the stork?",
     "enumeration": "10,4"
    },
+   "solution": "GOOSE",
    "group": [
     "20-down",
     "21-down",
     "23-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an alternative to the stork",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bird",
+       "at": 0,
+       "gives": "GOOSE",
+       "note": "a large farmyard or wild waterfowl, related to ducks and swans"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "stirring",
+         "at": 5,
+         "note": "stirring means moving about, so the letters are mixed into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "shrubbery",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something with feathers is rustling the bushes, and it may not be a stork.",
+     "walkthrough": "British children who asked where babies come from were told either that the stork brought them or that they were found under this plant.",
+     "definitionFit": "In British nursery tales a baby is either delivered by the bird or discovered beneath this prickly fruit plant."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "alternative"
+    }
+   }
   },
   {
    "number": 21,
@@ -366,7 +982,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "BERRY"
   },
   {
    "number": 22,
@@ -379,6 +996,30 @@
    "clue": {
     "text": "Wise partner on Lancs. coast",
     "enumeration": "9"
+   },
+   "solution": "MORECAMBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wise partner",
+      "at": 0,
+      "meaning": "Ernie Wise was half of a much-loved British television comedy duo, and this was the other half, Eric"
+     },
+     {
+      "text": "on Lancs. coast",
+      "at": 13,
+      "meaning": "Lancs. is short for Lancashire, a county in north-west England with a seaside resort of this name"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Wise' is a surname, not a compliment. The comedian Eric took his stage name from the seaside town where he was born.",
+     "definitionFit": "Ernie's fellow comedian Eric and a Lancashire seaside resort share the name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Wise"
+    }
    }
   },
   {
@@ -391,7 +1032,8 @@
    "length": 4,
    "clue": {
     "text": "See 20"
-   }
+   },
+   "solution": "BUSH"
   },
   {
    "number": 24,
@@ -404,6 +1046,48 @@
    "clue": {
     "text": "14 and 15 start to go round 16",
     "enumeration": "5"
+   },
+   "solution": "SCARF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to go round 16",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "start",
+       "at": 10,
+       "note": "the start of a word is its opening, so only opening letters are taken"
+      }
+     ],
+     "parts": [
+      {
+       "words": "14",
+       "at": 0,
+       "gives": "SCARECROW",
+       "note": "14 stands for the answer to 14 down"
+      },
+      {
+       "words": "15",
+       "at": 7,
+       "gives": "FACECREAM",
+       "note": "15 stands for the answer to 15 down"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two numbered competitors set off on a lap around a third.",
+     "walkthrough": "The numbers are cross-references to other lights. 'Start' is used loosely: it takes four letters from the first word and one from the second.",
+     "definitionFit": "16 across is a part of the body, and this is a strip of cloth wrapped about it for warmth."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -417,6 +1101,47 @@
    "clue": {
     "text": "Send a sister company to Coventry?",
     "enumeration": "9"
+   },
+   "solution": "OSTRACISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Send a sister company to Coventry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Send",
+       "at": 0,
+       "note": "send can mean drive into a frenzy, so the letters are thrown into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a sister",
+       "at": 5
+      },
+      {
+       "words": "company",
+       "at": 14,
+       "gives": "CO"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A business is packing off one of its related firms to a Midlands city.",
+     "walkthrough": "In British idiom, to send someone to Coventry, an English city, is to refuse to speak to them. The whole clue describes the act, while its first part supplies the letters.",
+     "definitionFit": "To shun a colleague or related firm, refusing all dealings, is what the British idiom about Coventry means."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Coventry"
+    }
    }
   },
   {
@@ -431,10 +1156,16 @@
     "text": "Started to be in transport",
     "enumeration": "10"
    },
+   "solution": "LOGAN",
    "group": [
     "26-across",
     "21-down"
-   ]
+   ],
+   "annotationWithheld": {
+    "why": "Started to be in transport (10): GAN (started) + BE in LORRY (transport) gives LOGANBERRY, using every word of the clue, so no word defines the fruit",
+    "clue": "Started to be in transport",
+    "answer": "LOGAN"
+   }
   }
  ]
 }
