@@ -20,6 +20,7 @@ import itertools
 import json
 import re
 import sqlite3
+import subprocess
 import sys
 import time
 from collections import Counter, defaultdict
@@ -591,6 +592,191 @@ class _Few(StoredClueIndex):
         return self.fallback
 
 
+class Covered:
+    """matches() for one puzzle being rewritten, off the store alone: no listing of the corpus, no list of its rows.
+
+    The store names a commit (`covers`) whose every puzzle's content it holds. The puzzles committed since are few: git
+    names them from the two commits' trees, and their contents are taken in from git. What a writer changed and has not
+    committed is there too (keep: puzzle_write.write_puzzle_file). So the hashes of the clues asked about find every
+    row that could hold them, and a row is believed only as its puzzle's file is now: a puzzle some content of which
+    holds enough of the clues to be a copy has it read. covered() is None where the store cannot say this much:
+    StoredClueIndex.open() answers then."""
+
+    def __init__(self, conn, fresh):
+        self.conn, self.fresh = conn, fresh   # fresh: {content: (id in it, its keys)} of what is not in `clues`
+
+    def matches(self, pid, keys):
+        """ClueIndex.matches, for the corpus as the disk has it."""
+        keys = set(keys)
+
+        def enough(shared, size):
+            small = min(len(keys), size)
+            return small >= MIN_CLUES and shared >= THRESHOLD * small
+        near = {other for other, theirs in self.fresh.values() if theirs and enough(len(keys & theirs), len(theirs))}
+        per_row = Counter()
+        for part in _chunks(sorted({_hash(k) for k in keys}), 500):
+            per_row.update(dict(self.conn.execute(
+                f"SELECT id, count(*) FROM clues WHERE h IN ({_marks(part)}) GROUP BY id", part)))
+        for part in _chunks([row for row, n in per_row.items() if n >= THRESHOLD * MIN_CLUES], 500):
+            near.update(other for row, other, size in self.conn.execute(
+                f"SELECT id, pid, nkeys FROM rows WHERE id IN ({_marks(part)})", part) if enough(per_row[row], size))
+        if None in near:
+            raise LookupError("a file that names no id holds these clues")
+        out = []
+        for other in near - {pid}:
+            if known_copy(pid, other):
+                continue
+            path = puzzle_paths.find(other)
+            theirs = (keys_in(path) if path else None) or set()
+            if enough(shared := len(keys & theirs), len(theirs)):
+                out.append((other, shared, len(keys), len(theirs)))
+        return sorted(out, key=lambda m: (-m[1], m[0]))
+
+    def close(self):
+        self.conn.close()
+
+
+#: What keeps a store from covering this checkout's commit: the corpus is listed then.
+UNCOVERED = (sqlite3.Error, OSError, LookupError, ValueError, subprocess.SubprocessError)
+
+
+def _git_puzzles(*args):
+    """{puzzle path: its content on the right} of a raw git diff, what is gone there left out."""
+    import gitio
+    import puzzle_integrity  # lazy: it imports this module
+    said = gitio.out(*args, "--raw", "-r", "-z", "--no-abbrev", "--no-renames", "--", "puzzles",
+                     repo=puzzle_paths.PUZZLE_DIR.parent).split("\0")
+    files = {name: meta.split()[3] for meta, name in zip(said[::2], said[1::2]) if meta and not meta.endswith("D")}
+    return {name: files[name] for name in puzzle_integrity.published(files)}
+
+
+def _missing(conn, shas):
+    """Those of the contents `shas` the store lacks."""
+    want = {bytes.fromhex(sha) for sha in shas}
+    for table in ("fresh", "rows"):   # `rows` is all read: only for what the other has not
+        if want:
+            want -= {blob for blob, in conn.execute(f"SELECT blob FROM {table}")}
+    return want
+
+
+def _take(conn, shas):
+    """Read the contents `shas` that `conn`'s store lacks from git and append them to it: {content: (id, keys)}."""
+    import gitio
+    out = {}
+    for part in _chunks(sorted(_missing(conn, shas)), PART):
+        for blob, data in zip(part, gitio.blobs([b.hex() for b in part], repo=puzzle_paths.PUZZLE_DIR.parent)):
+            if data is None:
+                raise LookupError(f"git has no {blob.hex()}")
+            out[blob.hex()] = _parse(data)
+    _keep(conn, [(bytes.fromhex(sha), pid, _count(keys), json.dumps(sorted(keys or ()))) for sha, (pid, keys) in out.items()])
+    return out
+
+
+def _covers(conn):
+    """The commits every puzzle of which the store holds, the newest first."""
+    if not conn.execute("SELECT 1 FROM sqlite_master WHERE name='covers'").fetchone():
+        return []
+    return [c for c, in conn.execute("SELECT at FROM covers ORDER BY n DESC")]
+
+
+def _cover(conn, commit, there):
+    """Note that the store holds every puzzle of `commit`, if `there()` still says so once no other process can write:
+    one may have dropped rows, or kept what was read from being stored."""
+    try:
+        conn.execute("BEGIN IMMEDIATE")
+        try:
+            if not there():
+                return
+            conn.execute("CREATE TABLE IF NOT EXISTS covers(n INTEGER PRIMARY KEY, at TEXT UNIQUE)")
+            conn.execute("INSERT OR REPLACE INTO covers(at) VALUES(?)", (commit,))
+            conn.execute(f"DELETE FROM covers WHERE n NOT IN (SELECT n FROM covers ORDER BY n DESC LIMIT {COVERS})")
+            conn.execute("COMMIT")
+        finally:
+            if conn.in_transaction:
+                conn.execute("ROLLBACK")
+    except sqlite3.OperationalError as err:
+        if not _busy(err):
+            raise
+
+
+def covered(store_dir=None):
+    """A Covered of this checkout, or None where its store is missing, broken or covers no commit git can compare."""
+    import gitio
+    path, repo = _store_path(STORE_DIR if store_dir is None else store_dir), puzzle_paths.PUZZLE_DIR.parent
+    if not path.exists():
+        return None
+    conn = None
+    try:
+        conn = _connect(path, STORE_WAIT_S)
+        head = gitio.out("rev-parse", "HEAD", repo=repo).strip()
+        taken, seen = {}, _covers(conn)
+        for commit in () if head in seen else seen:
+            if gitio.run("cat-file", "-e", commit + "^{commit}", repo=repo).returncode:
+                continue   # another checkout's
+            taken = _take(conn, set(_git_puzzles("diff-tree", commit, head).values()))
+            _cover(conn, head, lambda base=commit, new=taken: base in _covers(conn) and not _missing(conn, new))
+            break
+        else:
+            if head not in seen:
+                conn.close()
+                return None
+        conn.execute("BEGIN")   # the store as it is now, for every lookup
+        if not _covers(conn):   # dropped meanwhile (_drop_dead)
+            conn.close()
+            return None
+        fresh = {blob.hex(): (pid, set(json.loads(keys)) if n >= 0 else None)
+                 for blob, pid, n, keys in conn.execute("SELECT blob, pid, nkeys, keys FROM fresh")}
+        return Covered(conn, {**taken, **fresh})
+    except UNCOVERED as err:
+        print(f"clue index store {path}: {err!r}; listing the corpus instead", file=sys.stderr)
+        if conn:
+            conn.close()
+        return None
+
+
+def cover_head(store_dir=None):
+    """Bring the store up to this checkout's commit, the whole corpus listed, and note that it covers it."""
+    import gitio
+    repo = puzzle_paths.PUZZLE_DIR.parent
+    head = gitio.out("rev-parse", "HEAD", repo=repo).strip()
+    index = StoredClueIndex.open(store_dir, edits=False)
+    if index.fallback:
+        return
+    index.conn.close()
+    conn = _connect(_store_path(STORE_DIR if store_dir is None else store_dir))
+    try:
+        # The listing is the index's: what the commit has otherwise is taken in too, as is a listed content whose file
+        # is gone from the disk or edited, which was never read.
+        shas = {*(index.files[n] for n in index.names), *_git_puzzles("diff-index", "--cached", "-R", head).values()}
+        _take(conn, shas)
+        _cover(conn, head, lambda: not _missing(conn, shas))
+    finally:
+        conn.close()
+
+
+def keys_in(path):
+    """The clue keys of the puzzle file at `path`, None when it does not read."""
+    return None if (data := _bytes(path)) is None else _parse(data)[1]
+
+
+def keep(text, store_dir=None):
+    """Append the puzzle file written with `text`, not committed yet, to the store there is: what Covered sees it by."""
+    path = _store_path(STORE_DIR if store_dir is None else store_dir)
+    if not path.exists():
+        return
+    data = text.encode("utf-8")
+    pid, keys = _parse(data)
+    row = hashlib.sha1(b"blob %d\0" % len(data) + data).digest(), pid, _count(keys), json.dumps(sorted(keys or ()))
+    try:   # the file is written: nothing here undoes that
+        with contextlib.closing(_connect(path)) as conn:
+            kept = _keep(conn, [row])
+    except sqlite3.Error as err:
+        print(f"clue index store {path}: {err!r}", file=sys.stderr)
+        kept = False
+    if not kept:
+        print(f"clue index: {pid} as written is not in the store until it is committed", file=sys.stderr)
+
+
 def of_blobs(files, read, store_dir=None):
     """The index of `files` ({puzzle path: git blob sha}) alone, whatever the disk holds: a push's files and those
     pushed meanwhile (tools/push_fold.py). What the store lacks is asked of `read` (shas -> their bytes), a part at a
@@ -635,6 +821,8 @@ LAYOUT = 2
 WHOLE = 20000
 #: Files read, and stored, at a time, and how many at once.
 PART, READERS = 200, 8
+#: Commits the store remembers covering: a checkout is compared with the newest one it has.
+COVERS = 8
 #: How long a process that has read what the store lacked waits to store it, before it leaves that to the next.
 STORE_WAIT_S = 2
 #: Rows folded in one write transaction, and dropped in one. Either rewrites most pages of `clues`.
@@ -844,6 +1032,8 @@ def _drop_dead(conn, live):
                         for keys, in conn.execute("SELECT keys FROM keys WHERE id=?", (rid,)) for k in json.loads(keys))
         conn.execute("BEGIN IMMEDIATE")
         try:
+            if _covers(conn):   # what another checkout's commit has may be among them
+                conn.execute("DELETE FROM covers")
             conn.executemany("DELETE FROM clues WHERE h=? AND id=?", hashes)
             conn.executemany("DELETE FROM keys WHERE id=?", ((r,) for r in part))
             conn.executemany("DELETE FROM rows WHERE id=?", ((r,) for r in part))
@@ -868,9 +1058,11 @@ def fold(store_dir=None):
         folded = 0
         while moved := _fold(conn, FOLD_ROWS):
             folded += moved
-        return folded, _drop_dead(conn, live)
+        dropped = _drop_dead(conn, live)
     finally:
         conn.close()
+    cover_head(store_dir)   # at the quiet hour, so that no check has to
+    return folded, dropped
 
 
 def _days_old(path):

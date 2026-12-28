@@ -25,6 +25,7 @@ import reprints  # a book and a paper printing one puzzle; see tools/reprints.py
 import series as series_meta  # what each series IS; see tools/series.py
 import small_print  # the page's competition small print in a clue; see tools/small_print.py
 import style_profile  # its bands, which the views in an index row depend on
+import clue_index as clue_store  # its store by itself, for one rewrite
 from clue_index import ClueIndex, StoredClueIndex, clue_keys  # which puzzles share clues
 from group_repair import order_groups
 from groups import entry_id
@@ -342,7 +343,11 @@ def write_puzzle_file(path, puzzle, generator=None, dry_run=False, awaits=True):
     # Whole or not at all: a long job's checkpoint (tools/durable.sh) commits
     # the corpus while its writer is still filing, and a kill mid-write must
     # not leave half a file for the next start to salvage.
-    write_atomic(dest, puzzle_text(puzzle))
+    text = puzzle_text(puzzle)
+    clues_were = clue_store.keys_in(held) if held else None
+    write_atomic(dest, text)
+    if corpus and puzzle_paths.PUZZLE_DIR == puzzle_paths.ROOT / "puzzles" and clues_were != clue_keys(puzzle):
+        clue_store.keep(text)   # another process's rewrite is judged against it before it is committed
     if held and held.resolve() != dest.resolve():
         held.unlink()
     # A puzzle filed with its grid leaves the clues-only state: one id, one
@@ -661,6 +666,23 @@ def clue_index(edits=True):
     return _CLUE_INDEX
 
 
+def rewrite_index():
+    """What check_not_become_copy asks which puzzles share a held puzzle's clues: the index this process has open, else
+    the store by itself (clue_index.Covered). Listing the corpus for it has git stat every file, and each puzzle of a
+    bag's check is applied in a process of its own: a bag of twenty with corrected clues did it twenty times over
+    (12-28: 15 MB/s for over 6 minutes). The one time the store covers no commit yet, the corpus is listed."""
+    open_here = _CLUE_INDEX is not None and _CLUE_INDEX_DIR[0] == puzzle_paths.PUZZLE_DIR
+    if open_here or puzzle_paths.PUZZLE_DIR != puzzle_paths.ROOT / "puzzles":
+        return clue_index()
+    if (index := clue_store.covered()) is None:
+        try:
+            clue_store.cover_head()
+        except clue_store.UNCOVERED as err:
+            print(f"clue index: this checkout's commit could not be covered: {err!r}", file=sys.stderr)
+        index = clue_store.covered()
+    return index or clue_index()
+
+
 def is_book(pid):
     return pid.rsplit("-", 1)[0] == series_meta.BOOK_SERIES
 
@@ -834,7 +856,7 @@ def fold_held_reprint(rid, path, dest):
     return None
 
 
-def check_not_copy(puzzle, record=True):
+def check_not_copy(puzzle, record=True, index=None):
     """Refuse a page whose clues are another held puzzle's, of any series or
     number. /crosswords/cryptic/591 answers 200 as "cryptic 591" dated 1932 with
     Quiptic 591's clues; /cryptic/2545 served cryptic 25,545's. Filing either
@@ -849,9 +871,9 @@ def check_not_copy(puzzle, record=True):
     (unsolved_book_yields). The other: a Canberra Times reprint held before its
     Guardian original folds into it (held_reprint_folds). Returns [(held id,
     held path)] of both, for the writer to retire or fold once the puzzle is
-    written."""
+    written. `index`: what to ask, clue_index() by default."""
     import puzzle_integrity  # lazy: it imports this module
-    hits = clue_index().matches(puzzle["id"], clue_keys(puzzle))
+    hits = (index or clue_index()).matches(puzzle["id"], clue_keys(puzzle))
     yields = []
     for other, shared, m, _ in hits:
         # A book and a newspaper puzzle already both filed and answering alike are
@@ -892,7 +914,11 @@ def check_not_become_copy(old, puzzle):
         # or an annotation that leaves the clue text alone never opens the
         # index (the corpus listing and its store, ~70 MB a process).
         return
-    idx = clue_index()
-    if idx.matches(puzzle["id"], clue_keys(old)):
-        return
-    check_not_copy(puzzle, record=False)
+    idx = rewrite_index()
+    try:
+        if not idx.matches(puzzle["id"], clue_keys(old)):
+            check_not_copy(puzzle, record=False, index=idx)
+    except LookupError as err:
+        print(f"clue index store: {err}; listing the corpus instead", file=sys.stderr)
+        if not clue_index().matches(puzzle["id"], clue_keys(old)):
+            check_not_copy(puzzle, record=False)

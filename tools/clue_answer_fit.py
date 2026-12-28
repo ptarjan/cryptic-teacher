@@ -291,9 +291,10 @@ def misfiled(puzzle, neighbours):
             f"answers' letters, {shown} of {counted} show its own; refetch it")
 
 
-def neighbour_loader(puzzle_id):
+def neighbour_loader(puzzle_id, held=None):
     """`neighbours(offset)` for the series `puzzle_id` belongs to: the puzzle
-    numbered that many places away, or None (not held, or unreadable)."""
+    numbered that many places away, or None (not held, or unreadable). `held(id)`
+    gives it where the caller has a store (peer_puzzles.peers), else its file is read."""
     import puzzle_paths
     m = re.match(r"^(.*?)(\d+)$", puzzle_id or "")
 
@@ -301,6 +302,8 @@ def neighbour_loader(puzzle_id):
         if not m:
             return None
         n = int(m.group(2)) + off
+        if held:
+            return held(f"{m.group(1)}{n}") if n > 0 else None
         path = n > 0 and puzzle_paths.find_listed(f"{m.group(1)}{n}")
         try:
             return json.loads(Path(path).read_text(encoding="utf-8")) if path else None

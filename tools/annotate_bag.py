@@ -298,6 +298,21 @@ def field_left(pid):
 
 
 def check(path):
+    """Check the bag in `path`: its puzzles are found off one listing of their series' folders, not a look through
+    every year's folder for each clue asked about (shape_queue._running_text)."""
+    import puzzle_paths
+    with puzzle_paths.listed_once():
+        return _check(path)
+
+
+def list_series(pids):
+    """List the folders of the series of `pids` here, before the first apply is forked, for all of them."""
+    import puzzle_paths
+    for series in sorted({pid.rpartition("-")[0] for pid in pids} - {""}):
+        puzzle_paths.folder_listing(series)
+
+
+def _check(path):
     import annotate_rows
     path = Path(path)
     first = path.stem.removeprefix("_ann_bag_")
@@ -314,6 +329,7 @@ def check(path):
     # A check killed at the limit loses its last report and sends the session looking for why.
     budget = int(os.environ.get("BASH_DEFAULT_TIMEOUT_MS") or 0) / 1000 - CHECK_MARGIN_S
     todo = [pid for pid in data if pid not in done]
+    list_series(todo)
     left, started = 0, time.monotonic()
     for n, pid in enumerate(todo):
         if n and budget > 0 and time.monotonic() - started > budget:

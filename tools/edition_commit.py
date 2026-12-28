@@ -51,7 +51,7 @@ EXITS = {"read": 0, "scanned": 0, "current": 0, "fetched": 0, "busy": 3, "held":
 #: loads nothing past these).
 MODULES = ("annotation", "answer_waits", "blog_store", "clue_repair", "desktop_busy", "dir_cache", "fetch_puzzle", "file_archive_org_puzzles",
            "find_answer_leaks", "group_repair", "groups", "guardian_notes", "hidden_messages", "http_fetch", "index_build",
-           "key_fit", "local_mirror", "ocr_clues", "ocr_remote", "puzzle_integrity", "puzzle_io", "puzzle_paths", "puzzle_write", "repair_fetched",
+           "key_fit", "local_mirror", "ocr_clues", "ocr_remote", "peer_puzzles", "puzzle_integrity", "puzzle_io", "puzzle_paths", "puzzle_write", "repair_fetched",
            "reprint_rows",
            "reprints", "scan_queue", "shape_queue", "shims", "source_rows", "trove_solution_ocr", "validate_annotations",
            "vlm_reader", "wordplay")

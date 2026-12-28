@@ -2170,7 +2170,9 @@ def check_new_misfit(old, new, flags):
         return
     why = clue_answer_fit.pair_misfit(new)
     if not why and new.get("id"):
-        why = clue_answer_fit.borrowed_grid(new, clue_answer_fit.neighbour_loader(new["id"]))
+        import peer_puzzles
+        with peer_puzzles.peers() as load:
+            why = clue_answer_fit.borrowed_grid(new, clue_answer_fit.neighbour_loader(new["id"], load))
         why = why and f"its answers are {why}'s, the same grid under other clues"
     if not why and new.get("id"):
         why = misplaced_key(new)
@@ -2246,15 +2248,9 @@ def check_new_foreign_answers(old, new, flags):
     mine = _answers_at_lights(new)
     if all(held.get(k) == v for k, v in mine.items()):
         return
-    import puzzle_paths
-
-    def load(pid):
-        path = puzzle_paths.find(pid)
-        try:
-            return json.loads(Path(path).read_text(encoding="utf-8")) if path else None
-        except (OSError, ValueError):
-            return None
-    found = foreign_answers(new, load)
+    import peer_puzzles
+    with peer_puzzles.peers() as load:
+        found = foreign_answers(new, load)
     if found:
         flags.append(("FIT", new.get("id"), f"its answers are {found[0]}'s at the same lights, under other clues "
                       f"({len(found[1])}: {', '.join(found[1][:5])}): a solution grid read for the wrong puzzle"))
@@ -2265,12 +2261,14 @@ def misplaced_key(puzzle):
     more of it than the puzzle's own, tls-125 holding tls-128's), or None. Reads the neighbours' files."""
     import clue_answer_fit
     import key_fit
-    load = clue_answer_fit.neighbour_loader(puzzle["id"])
+    import peer_puzzles
     near = {}
-    for off in range(-key_fit.NEIGHBOUR_SPAN, key_fit.NEIGHBOUR_SPAN + 1):
-        other = load(off) if off else None
-        if other and other.get("entries"):
-            near[other.get("id") or f"{off:+d}"] = other["entries"]
+    with peer_puzzles.peers() as held:
+        load = clue_answer_fit.neighbour_loader(puzzle["id"], held)
+        for off in range(-key_fit.NEIGHBOUR_SPAN, key_fit.NEIGHBOUR_SPAN + 1):
+            other = load(off) if off else None
+            if other and other.get("entries"):
+                near[other.get("id") or f"{off:+d}"] = other["entries"]
     found = key_fit.belongs_to(puzzle.get("entries") or [], near)
     if found:
         return (f"its key is {found[0]}'s: that puzzle's clues prove {found[1]} of its answers, "
