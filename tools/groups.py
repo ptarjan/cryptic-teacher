@@ -62,6 +62,21 @@ def is_pointer(text, counted=False):
     return bool(POINTER.match(text)) and bool(_NUMBER.search(text))
 
 
+# A pointer that opens a clue and is set off from the rest by brackets: "(See 14) (Lion, strong and
+# willingly ancient!)" on canberra-880321, "See 1 (Alias Maria)" on canberra-841229.
+_OPENING = re.compile(r"(?i)^(?:\(\s*(?P<wrapped>see\b[^()]*)\)\s*(?=\S)|(?P<bare>see\b[^()]*)(?=\(.*\)$))")
+
+
+def opening_pointer(text):
+    """The numbers named by a pointer that opens a clue with a definition of its own after it, else [].
+
+    The brackets are what tell it from wordplay that refers to a light: "See 2 if confused about ..." is not one."""
+    text = (text or "").strip(" .…\t\n")
+    m = _OPENING.match(text)
+    said = m and (m["wrapped"] or m["bare"]).strip()
+    return [int(n) for n in _NUMBER.findall(said)] if said and is_pointer(said) else []
+
+
 def pointer_target(text, counted=False):
     """The first number a pointer names, or None for a real clue (is_pointer)."""
     if not is_pointer(text, counted):

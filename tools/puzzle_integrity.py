@@ -756,7 +756,7 @@ def check_length(puzzle, checkable, flags):
         # which also covers the leg left wordless over its own cell count when
         # the pointer went missing, cryptic-21762's 26-across " (8)".
         per_light = (series_meta.of(puzzle) in PER_LIGHT_ENUMERATION
-                     or prints_own_count(e))
+                     or prints_own_count(e, group))
         # A counted continuation inside a linked answer is not measured at all.
         # Only the leading clue enumerates the answer; a leg's count describes
         # lights, and which lights depends on markup this file does not see —

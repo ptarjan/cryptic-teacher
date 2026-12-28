@@ -367,10 +367,14 @@ def _own_count(entry):
     return sum(counts) if counts else None
 
 
-def prints_own_count(entry):
+def prints_own_count(entry, group=()):
     """Is the count beside this clue its own light's cells, not the answer's?
 
-    Two shapes, both from the Guardian's pre-2015 markup. A counted pointer —
+    With the linked `group` it sits in, also a leg that opens by pointing at another light of that group and then
+    adds a bracketed definition of its own: canberra-841229's 5-down "See 1 (Alias Maria) (3,4)", THE WIND inside
+    TAKING THE WIND OUT OF ONE'S SAILS. The count must be its own light's, so a wrong one is still reported.
+
+    Otherwise two shapes, both from the Guardian's pre-2015 markup. A counted pointer —
     "See 2 (6)" — which is_continuation settles. And a leg the pointer was lost
     from altogether, left wordless over a single number that is exactly its own
     light: cryptic-21762's 26-across is " (8)" over the AURELIUS that finishes
@@ -388,6 +392,9 @@ def prints_own_count(entry):
     clue = entry["clue"].get("text", "")
     if is_continuation(clue):
         return True
+    named = groups.opening_pointer(clue)
+    if named and {str(n) for n in named} <= {eid.split("-")[0] for eid in group if eid != entry_id(entry)}:
+        return _own_count(entry) == entry.get("length")
     said = entry["clue"].get("enumeration")
     if not said or clue.strip():
         return False
