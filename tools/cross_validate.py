@@ -177,6 +177,13 @@ class Adapter:
     #: The puzzle ids a run asks about, when it knows them (corroborate_all): ids() then reads no other puzzle's file
     #: and keeps no other's record. None: every one.
     only = None
+    #: Whether only the home server holds this source's copies (the media disk): a runner has every other source's,
+    #: fetched or built by the workflows, and leaves home the puzzles one of these may hold (runner_split).
+    at_home = False
+
+    def may_hold(self, pid, ours):
+        """Whether an `at_home` source could hold a copy of puzzle `ours`, told from the repository alone."""
+        return pid in self.ids()
 
     def asked(self, pid):
         """Whether the run asks about `pid`."""
@@ -301,6 +308,7 @@ class Guardian(Adapter):
     authority = PAPER
     origin = "guardian-page"
     series = ("cryptic", "quiptic", "everyman")
+    at_home = True
     #: More than two at once draws 429s from theguardian.com.
     delay = 0.25
     workers = 2
@@ -391,6 +399,7 @@ class Independent(Adapter):
     authority = PAPER
     origin = "independent-feed"
     series = ("independent", "indysunday")
+    at_home = True
     #: A CDN: a request a second from each of three workers is polite.
     delay = 1.0
     workers = 3
@@ -410,6 +419,10 @@ class Independent(Adapter):
         served = self.served()
         out.update({pid: ymd for pid, ymd in served.items() if pid in out})
         return out
+
+    def may_hold(self, pid, ours):
+        """The feed starts in June 2015; an undated puzzle has no key in it."""
+        return (ours.get("date") or "") >= "2015-06"
 
     def served(self):
         """{puzzle id: date key} over the 2015 keys cached, read off each
@@ -725,6 +738,9 @@ class FT(Adapter):
     authority = PAPER
     origin = "ft-pdf"
     series = ("ftcryptic",)
+    at_home = True
+    #: The last puzzle the FT printed as a PDF: the set is closed.
+    LAST = 15982
     exact_clues = True
     #: Read once by refile_ft: fifteensquared's posts and the PDF index.
     posts = index = None
@@ -738,6 +754,9 @@ class FT(Adapter):
         """Off the SSD manifest ft_pdf_puzzles appends to, not a listing of the media disk."""
         return {f"ftcryptic-{n[:-4]}": int(n[:-4]) for n in media_manifest.folder_files("ft-pdf", self.cache, "*.pdf")
                 if n[:-4].isdigit()}
+
+    def may_hold(self, pid, ours):
+        return int(pid.rsplit("-", 1)[1]) <= self.LAST
 
     def raw_file(self, number):
         return self.cache / f"{number}.pdf"
@@ -1064,7 +1083,10 @@ class ArchiveOrg(Adapter):
     authority = SCAN
     series = ("times", "canberra", "ftcryptic", "cryptic")
     offline = True
+    at_home = True
     filer = "tools/file_archive_org_puzzles.py"
+    #: No scan of these papers is later than 1999; the last numbers of that year, with room.
+    LAST = {"ftcryptic": 10200, "cryptic": 22000}
 
     @property
     def cache(self):
@@ -1078,6 +1100,10 @@ class ArchiveOrg(Adapter):
             if times_id in out:
                 out[pid] = (pid, out[times_id][1])
         return out
+
+    def may_hold(self, pid, ours):
+        series, _, number = pid.rpartition("-")
+        return series not in self.LAST or not number.isdigit() or int(number) <= self.LAST[series]
 
     def fetch_one(self, key):
         return False
@@ -1127,11 +1153,15 @@ class ListenerReport(Adapter):
     authority = SCAN
     series = ("listener",)
     offline = True
+    at_home = True
     votes = ("ANSWER",)
 
     def ids(self):
         """Off the SSD manifest file_gale_listener.run appends to, not a listing of the media disk."""
         return {n[:-5]: self.cache / n for n in media_manifest.folder_files("listenerreport-source", self.cache, "listener-*.json")}
+
+    def may_hold(self, pid, ours):
+        return True
 
     def fetch_one(self, key):
         return False
@@ -1142,6 +1172,8 @@ class ListenerReport(Adapter):
 
 def reprints():
     """{canberra id: the times id it reprints}, from the canberra files."""
+    if _TWINS is not None:
+        return dict(_TWINS)
     out = {}
     for pid, path in held_paths(("canberra",)).items():
         times_id = (json.loads(path.read_text(encoding="utf-8")).get("source") or {}).get("reprintOf")
@@ -1169,10 +1201,14 @@ def held(adapter):
 # loaded host. A write here can move a file (a corrected date changes its year
 # folder), so every write goes through _write, which drops the listing.
 _LISTING = None
+#: At home, the files the runner's list names (home_part), which stand for the listing; and its reprints().
+_GIVEN = _TWINS = None
 
 
 def _listing():
     global _LISTING
+    if _GIVEN is not None:
+        return [p for p in _GIVEN if p.is_file()]
     if _LISTING is None:
         _LISTING = puzzle_files()
     return _LISTING
@@ -2011,8 +2047,56 @@ def selected(disk, limit, only, new, start, model, also, after):
     return todo[:limit] if limit else todo
 
 
+#: The branch and file a runner leaves home's part in (tools/branch_file.py), and the age past which it has stopped.
+BRANCH, LEFT = "cross-check", "home.json"
+LEFT_OLD_S = 12 * 3600
+
+
+def runner_split(todo, disk, adapters):
+    """`todo` as (the puzzles a runner puts to the vote, those it leaves home): a vote needs every copy of a puzzle in
+    one place, so home has each one that a source only it holds may have a copy of."""
+    here, left = [], []
+    for a in adapters:
+        a.only = frozenset(todo)
+    ours_ids = {a.name: frozenset(a.ids()) for a in adapters if type(a).may_hold is Adapter.may_hold}
+    for pid in todo:
+        may = [a for a in adapters if disk[pid].parent.parent.name in a.series
+               and (a.name not in ours_ids or pid in ours_ids[a.name])]
+        ours = read_puzzle_file(disk[pid]) if may else None
+        (left if any((a.name in ours_ids or a.may_hold(pid, ours)) and a.covers(ours) for a in may) else here).append(pid)
+    return here, left
+
+
+def write_left(path, left, disk):
+    """Home's part of a runner's walk, for home_part(): each puzzle's file, and the Canberra Times reprints of them."""
+    root = Path(__file__).resolve().parent.parent
+    canberra = held_paths(("canberra",))
+    twins = {c: t for c, t in reprints().items() if t in left or c in left}
+    files = {*(disk[p] for p in left), *(canberra[c] for c in twins)}
+    Path(path).write_text(json.dumps({
+        "at": time.time(), "ids": left, "twins": twins,
+        "files": sorted(str(p.relative_to(root)) for p in files)}), encoding="utf-8")
+
+
+def home_part(also=()):
+    """The ids a runner left home, whose files (with those of `also`) now stand for the listing. A list that is not
+    there, is empty or is old ends the run: the walk is not done anywhere then."""
+    global _GIVEN, _TWINS
+    import branch_file
+    import puzzle_paths
+    left = json.loads(branch_file.fetch(BRANCH, LEFT, downloads.LOCAL_SQLITE / LEFT))
+    hours = (time.time() - left["at"]) / 3600
+    if hours * 3600 > LEFT_OLD_S or not left["ids"]:
+        raise SystemExit(f"the cross-check on GitHub (.github/workflows/cross-check.yml) last left home "
+                         f"{len(left['ids'])} puzzles, {hours:.0f} hours ago: it has stopped")
+    root = Path(__file__).resolve().parent.parent
+    _TWINS = left["twins"]
+    _GIVEN = sorted({*(root / p for p in left["files"]), *filter(None, map(puzzle_paths.find, also))})
+    return left["ids"]
+
+
 def corroborate_all(series=None, limit=None, only=None, new=False, write=False, start=None,
-                    model=False, also=()):
+                    model=False, also=(), runner=None, home=False):
     """Every copy of each selected puzzle against ours at once (majority()),
     fixing what a majority settles when `write`. The selection is `only`, the
     files `new` names, every model-solved file when `model` (and those `also` names), or the next
@@ -2026,25 +2110,41 @@ def corroborate_all(series=None, limit=None, only=None, new=False, write=False, 
 
     Listing the set and reading the sources' indexes takes the host's turn for such a pass (tools/whole_set.py); the
     puzzles are then read one by one, without it."""
-    whole = not (only or new)
-    resumable = model and write and not series
+    whole = not (only or new or runner or home)
+    resumable = model and write and whole and not series
     after = ""
     adapters = [cls() for cls in ADAPTERS.values()
                 if series is None or set(cls.series) & set(series)]
     for a in adapters:
         a.offline = True
-    wanted = set(series) if series else {s for a in adapters for s in a.series}
+    if runner:
+        away, adapters = [a for a in adapters if a.at_home], [a for a in adapters if not a.at_home]
+    wanted = set(series) if series else {s for a in [*adapters, *(away if runner else ())] for s in a.series}
+    given = home_part(also) if home else None
     with whole_set.turn("the cross-check of every copy", put_off=True) if whole else contextlib.nullcontext():
         disk = held_paths(wanted)
         if resumable and MODEL_CURSOR.exists():
             after = json.loads(MODEL_CURSOR.read_text()).get("after", "")
-        todo = selected(disk, limit, only, new, start, model, also, after)
+        if home:
+            todo = sorted(p for p in {*given, *also} if p in disk)
+            sorts = {disk[p].parent.parent.name for p in todo}
+            adapters = [a for a in adapters if sorts & set(a.series)]
+        else:
+            todo = selected(disk, limit, only, new, start, model, also, after)
+        if runner:
+            todo, left = runner_split(todo, disk, away)
+            write_left(runner, left, disk)
+            print(f"{len(todo)} puzzles to compare here, {len(left)} left for home")
+            if not todo or not left:
+                raise SystemExit("a walk with nothing in it: the puzzles were not read")
         keys = {}
         for a in adapters if todo else ():
             a.only = frozenset(todo)
             try:
                 keys[a.name] = a.ids()
             except (Exception, SystemExit) as err:  # any raise, or ids()'s missing-cache exit: no vote
+                if runner:   # a vote short of a copy is another vote
+                    raise
                 print(f"{a.name}: no copies ({type(err).__name__}: {err})")
         whole_set.give_back()
     if after:
@@ -2146,6 +2246,10 @@ def main(argv=None):
                     help="all: only the puzzle files git sees as new or changed")
     ap.add_argument("--model", action="store_true",
                     help="all: only the model-solved files, graded against every copy that answers them")
+    ap.add_argument("--runner", metavar="FILE",
+                    help="all --model: on GitHub, those no source at home may hold; the others are listed in FILE")
+    ap.add_argument("--home", action="store_true", help="all: those the last --runner left home")
+    ap.add_argument("--publish", metavar="FILE", help="all: leave home that FILE, and nothing else")
     ap.add_argument("--also", nargs="+", metavar="ID", default=[],
                     help="all --model: these puzzles too, whoever answered them")
     ap.add_argument("--apply", action="store_true",
@@ -2157,9 +2261,13 @@ def main(argv=None):
                     help="refile from the source what the last report found (guardian, independent, ft)")
     ap.add_argument("--show", nargs="+", metavar="ID", help="diff these puzzles and print")
     args = ap.parse_args(argv)
+    if args.publish:
+        import branch_file
+        branch_file.publish(BRANCH, args.publish, "The cross-check's puzzles that home compares")
+        return 0
     if args.source == "all":
         corroborate_all(args.series, args.limit, args.show, args.new, args.apply, args.start,
-                        args.model, args.also)
+                        args.model, args.also, args.runner, args.home)
         return 0
     adapter = ADAPTERS[args.source]()
     if args.fetch:

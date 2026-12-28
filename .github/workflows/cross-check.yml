@@ -1,0 +1,180 @@
+# Two passes over the whole puzzle set that the home server's `solutions` unit made (Paul 2026-12-27: run them in the
+# cloud, not one at a time at home):
+#   copies     tools/cross_validate.py all --model --apply: each puzzle a model solved put to the vote of every copy of
+#              it (the blogs' posts, georgeho's table, the Telegraph's bucket, the Globe, the Canberra Times), and
+#              graded where one answers it. A vote needs all of a puzzle's copies in one place, and the FT's PDFs,
+#              archive.org's scans, the Listener's reports and the Guardian's and Independent's pages are on the media
+#              disk alone: a puzzle one of those may hold is left to home, in the one commit of the branch cross-check.
+#              Home compares those few (daily_update.sh unit_solutions) and fails when this list is twelve hours old.
+#   reprints   tools/carry_reprint_answers.py --unsolved: a puzzle with no answers whose other print is solved takes them.
+# A failed step is a red run. Keys and answers landed here are noted by the home tick (daily_units.py keyed --scan).
+name: Cross-check
+
+on:
+  workflow_dispatch:
+    inputs:
+      push:
+        description: Write and push the result (else only say what the vote finds)
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: cross-check
+  cancel-in-progress: false
+
+env:
+  CT_DOWNLOADS: /tmp/cryptic-downloads
+  OCR_REMOTE: ""
+  PYTHONUNBUFFERED: "1"
+  WRITE: ${{ github.event_name != 'workflow_dispatch' || inputs.push }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  copies:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 100
+          token: ${{ secrets.PUSH_TOKEN || github.token }}
+      - uses: ./.github/actions/setup
+        with:
+          pip: numpy pillow pypdf opencv-python-headless
+      # Each source as its own workflow left it, or from its seed; the paths are spelled as that workflow spells them.
+      - uses: actions/cache/restore@v5
+        with:
+          path: /tmp/cryptic-downloads/fifteensquared
+          key: fifteensquared-${{ github.run_id }}
+          restore-keys: fifteensquared-
+      - uses: ./.github/actions/seed-cache
+        with:
+          asset: fifteensquared-seed.tgz
+          folder: /tmp/cryptic-downloads/fifteensquared
+          required: true
+          unless-dir: /tmp/cryptic-downloads/fifteensquared/posts
+      - uses: actions/cache/restore@v5
+        with:
+          path: /tmp/cryptic-downloads/telegraph-source
+          key: telegraph-source-${{ github.run_id }}
+          restore-keys: telegraph-source-
+      - uses: ./.github/actions/seed-cache
+        with:
+          asset: telegraph-source-seed.tgz
+          folder: /tmp/cryptic-downloads/telegraph-source
+          required: true
+          unless-dir: /tmp/cryptic-downloads/telegraph-source/calendar
+      - id: times
+        uses: actions/cache/restore@v5
+        with:
+          path: |
+            /tmp/cryptic-downloads/timesforthetimes/parsed.jsonl
+            /tmp/cryptic-downloads/timesforthetimes/grids.jsonl
+            /tmp/cryptic-downloads/timesforthetimes/attempts.jsonl
+            /tmp/cryptic-downloads/timesforthetimes/filings.jsonl
+            /tmp/cryptic-downloads/timesforthetimes/categories.json
+            /tmp/cryptic-downloads/timesforthetimes/posts_read.jsonl
+            /tmp/cryptic-downloads/times-listing
+          key: blogchain-times-${{ github.run_id }}
+          restore-keys: blogchain-times-
+      - if: steps.times.outputs.cache-matched-key == ''
+        uses: ./.github/actions/seed-cache
+        with:
+          asset: times-chain-seed.tgz
+          folder: /tmp/cryptic-downloads
+          required: true
+      - id: telegraph
+        uses: actions/cache/restore@v5
+        with:
+          path: |
+            /tmp/cryptic-downloads/bigdave44/parsed.jsonl
+            /tmp/cryptic-downloads/bigdave44/grids.jsonl
+            /tmp/cryptic-downloads/bigdave44/attempts.jsonl
+            /tmp/cryptic-downloads/bigdave44/filings.jsonl
+            /tmp/cryptic-downloads/bigdave44/categories.json
+            /tmp/cryptic-downloads/bigdave44/posts_read.jsonl
+            /tmp/cryptic-downloads/times-listing
+          key: blogchain-telegraph-${{ github.run_id }}
+          restore-keys: blogchain-telegraph-
+      - if: steps.telegraph.outputs.cache-matched-key == ''
+        uses: ./.github/actions/seed-cache
+        with:
+          asset: telegraph-chain-seed.tgz
+          folder: /tmp/cryptic-downloads
+          required: true
+      - name: Restore the Globe's prints
+        uses: actions/cache/restore@v5
+        with:
+          path: |
+            /tmp/cryptic-downloads/genius
+            /tmp/cryptic-downloads/andlit-azed
+            /tmp/cryptic-downloads/azed-scans
+            /tmp/cryptic-downloads/cross-validate
+            /tmp/cryptic-downloads/globe-source
+            ~/.cache/rapidocr
+          key: fetchers-state-${{ github.run_id }}
+          restore-keys: fetchers-state-
+      # Frozen since 2023, so one entry for good; fetched from its own site when that is gone.
+      - id: georgeho
+        uses: actions/cache@v5
+        with:
+          path: /tmp/cryptic-downloads/georgeho
+          key: georgeho-2023-07-15
+      - if: steps.georgeho.outputs.cache-hit != 'true'
+        run: mkdir -p "$CT_DOWNLOADS" && python3 tools/corroborate.py --download
+      - name: See that every source is here
+        run: |
+          rm -rf "$CT_DOWNLOADS/cross-validate"  # the reports of another job's runs
+          for f in fifteensquared/posts telegraph-source/calendar telegraph-source/puzzles georgeho/data.db \
+                   timesforthetimes/parsed.jsonl bigdave44/parsed.jsonl; do
+            [ -s "$CT_DOWNLOADS/$f" ] || { echo "::error::no $f"; exit 1; }
+          done
+          python3 tools/media_manifest.py build posts-fifteensquared
+      - name: Put every copy to the vote
+        id: vote
+        run: |
+          tools/ci_commit.sh
+          apply=""; [ "$WRITE" != true ] || apply=--apply
+          python3 tools/cross_validate.py all --model $apply --runner "$RUNNER_TEMP/home.json" 2>&1 | tee /tmp/vote.out
+          { echo '```'; grep -v '^row cache' /tmp/vote.out | tail -40; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          grep -q "^  miss " /tmp/vote.out && echo "::warning::a puzzle we solved ourselves had misses; its annotations were dropped (see the summary)"
+          tools/ci_commit.sh "Daily solutions"
+      - name: Leave home its part
+        run: python3 tools/cross_validate.py all --publish "$RUNNER_TEMP/home.json"
+      - name: Push, rebasing when master moved
+        if: env.WRITE == 'true'
+        run: PUSH_TRIES=8 PUSH_SKIP_CONFLICTS=1 tools/push_checked.sh
+
+  reprints:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 100
+          token: ${{ secrets.PUSH_TOKEN || github.token }}
+      - uses: ./.github/actions/setup
+        with:
+          pip: numpy pillow pypdf opencv-python-headless
+      - uses: ./.github/actions/corpus-index
+      - uses: actions/cache/restore@v5
+        with:
+          path: ~/.cache/cryptic-teacher/clue-keys-*.sqlite*
+          key: clue-index-cross-check-${{ github.run_id }}
+          restore-keys: clue-index-
+      - name: Carry answers across the reprints
+        run: |
+          tools/ci_commit.sh
+          write=""; [ "$WRITE" != true ] || write=--write
+          python3 tools/carry_reprint_answers.py --unsolved $write
+          tools/ci_commit.sh "Daily solutions"
+      - name: Push, rebasing when master moved
+        if: env.WRITE == 'true'
+        run: PUSH_TRIES=8 PUSH_SKIP_CONFLICTS=1 tools/push_checked.sh
