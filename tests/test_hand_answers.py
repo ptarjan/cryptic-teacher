@@ -328,6 +328,8 @@ check("its bars and its number then do not hold it", "held as CAT, typed COT" in
 number = copy.deepcopy({**blank, "numeric": True})
 check("a numerical's figures are read", H.typed_grid(number, sheet(("123", "4#5", "6#7")))[1] is None)
 check("and its letters are not", "figure" in H.typed_grid(number, sheet())[1])
+themed = {**blank, "digits": True, "preamble": "Figures are entered."}
+check("a themed grid that waives figures holds both", H.typed_grid(themed, sheet(("1AT", "O#E", "W#A")))[1] is None)
 flags = []
 one = entry(1, "across", 0, 0, "123", "123")
 H.puzzle_integrity.check_length({"id": "listener-1", "numeric": True, "entries": [one]}, [one], flags)

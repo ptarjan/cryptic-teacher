@@ -332,7 +332,7 @@ def count_fault(puzzle, altered=None):
     """The clue, of one light alone, that counts another length than its light, or the answer altered to fill it, has; or None."""
     for e in puzzle["entries"]:
         count = re.findall(r"\d+", (e.get("clue") or {}).get("enumeration") or "")
-        lengths = {e["length"], len(re.sub(r"[^A-Z]", "", (plain(e, altered) or "").upper()))}
+        lengths = {e["length"], len(re.sub(r"[^A-Z0-9]", "", (plain(e, altered) or "").upper()))}
         if count and len(e.get("group") or ()) < 2 and sum(map(int, count)) not in lengths \
                 and (puzzle["id"], f"{entry_id(e)}: clue says ({e['clue']['enumeration']}) = {sum(map(int, count))}, answer holds "
                                    f"{e['length']}") not in puzzle_integrity.PUBLISHED_WRONG:
@@ -368,7 +368,8 @@ def typed_grid(puzzle, grids, known=False):
     if len(mine) != 1:
         return None, f"{len(mine)} grids under No {number} (typed: {', '.join(str(g.get('number')) for g in grids) or 'none'})"
     rows = [str(r).upper() for r in mine[0].get("grid") or ()]
-    held = "0123456789" if puzzle.get("numeric") else "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    figures = puzzle.get("numeric") or puzzle_integrity.digits_waived(puzzle)
+    held = ("" if puzzle.get("numeric") else "ABCDEFGHIJKLMNOPQRSTUVWXYZ") + ("0123456789" if figures else "")
     if any(ch not in held + "#?" for r in rows for ch in r):
         return None, f"a square holds neither a {'figure' if puzzle.get('numeric') else 'letter'}, a block nor '?'"
     if "bars" in puzzle:
