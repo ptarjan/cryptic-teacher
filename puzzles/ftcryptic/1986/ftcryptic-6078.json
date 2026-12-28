@@ -52,7 +52,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1170,15 +1171,60 @@
    },
    "length": 6,
    "clue": {
-    "text": "Loves to take winding roads 917p in a certain direction",
+    "text": "Loves to take winding roads in a certain direction",
     "enumeration": "6"
    },
    "solution": "ADORES",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Loves to take winding roads 917p in a certain direction'. The stray '917p' has run into the text, no page image exists to read the print from, and what stood there cannot be shown.",
-    "clue": "Loves to take winding roads 917p in a certain direction",
-    "answer": "ADORES",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Loves",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 28,
+       "note": "in tells you that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "winding",
+         "at": 14,
+         "note": "winding means twisting about, so the letters are bent into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "roads",
+         "at": 22
+        }
+       ]
+      },
+      {
+       "words": "a certain direction",
+       "at": 31,
+       "gives": "E",
+       "note": "E is the abbreviation for east, a compass direction"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A keen driver enjoys twisty country lanes when heading one particular way.",
+     "walkthrough": "Read 'take ... in' as swallowing: the winding letters take in the point of the compass.",
+     "definitionFit": "Both verbs mean feels deep affection for someone or something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "direction"
+    }
    }
   },
   {

@@ -53,7 +53,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -487,15 +488,50 @@
    },
    "length": 5,
    "clue": {
-    "text": "Emperor receives great man 01-5882777",
+    "text": "Emperor receives great man",
     "enumeration": "5"
    },
    "solution": "NEGRO",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Emperor receives great man 01-5882777'. The OCR text may be misread or garbled and no page image exists to read it off, so it cannot be checked; the run's reading would need 'Emperor receives great man' (OCR misread: the digits 01-5882777 are a telephone number from a neighbouring advertisement, not part of the clue), which is more than a misread and has no scan behind it.",
-    "clue": "Emperor receives great man 01-5882777",
-    "answer": "NEGRO",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "man",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "receives",
+       "at": 8,
+       "note": "receives means takes in, so one piece is put inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Emperor",
+       "at": 0,
+       "gives": "NERO",
+       "note": "Nero was the Roman emperor from AD 54 to 68"
+      },
+      {
+       "words": "great",
+       "at": 17,
+       "gives": "G",
+       "note": "G is an abbreviation for great, as in GB"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ruler grants an audience to a distinguished visitor.",
+     "walkthrough": "'Great man' reads as one phrase, but the two words do separate jobs. The answer is a dated word, now considered offensive.",
+     "definitionFit": "An old term, now offensive, for a Black person, used here for a male one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "great"
+    }
    }
   },
   {
@@ -868,15 +904,63 @@
    },
    "length": 7,
    "clue": {
-    "text": "Descriptive remark like sing",
+    "text": "Descriptive remark like core, in aid of drivers reversing",
     "enumeration": "7"
    },
    "solution": "EPITHET",
-   "annotationWithheld": {
-    "why": "Held as 'Descriptive remark like sing' with no page image: 'Descriptive remark' defines EPITHET, but 'like sing' gives none of its letters and looks misread or cut short.",
-    "clue": "Descriptive remark like sing",
-    "answer": "EPITHET",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Descriptive remark",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 30,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "reversing",
+         "at": 48,
+         "note": "reversing means going backwards, so the piece is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "aid of drivers",
+         "at": 33,
+         "gives": "TEE",
+         "note": "a tee is the small peg that holds a golf ball for a drive"
+        }
+       ]
+      },
+      {
+       "words": "like core",
+       "at": 19,
+       "gives": "PITH",
+       "note": "pith is a word like core, meaning the central or essential part"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A comment is made about something that helps motorists back their cars.",
+     "walkthrough": "The drivers are golfers, not motorists.",
+     "definitionFit": "It is a word or phrase that describes a person or thing, often attached to a name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "drivers"
+    }
    }
   },
   {

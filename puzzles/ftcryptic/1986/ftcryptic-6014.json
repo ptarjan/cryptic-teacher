@@ -64,6 +64,11 @@
     "answer": "KNIFE",
     "sure": 90,
     "flag": false
+   },
+   "4-down": {
+    "answer": "PRACTICAL",
+    "sure": 98,
+    "flag": false
    }
   }
  },
@@ -296,15 +301,31 @@
    },
    "length": 9,
    "clue": {
-    "text": "The science exam is realistic sifted",
+    "text": "The science exam is realistic",
     "enumeration": "9"
    },
    "solution": "PRACTICAL",
-   "annotationWithheld": {
-    "why": "The clue as held, \"The science exam is realistic sifted\", ends with a stray word \"sifted\" that neither definition explains, and there is no scan to show what was printed; it is otherwise a double definition, 'The science exam' and 'realistic'.",
-    "clue": "The science exam is realistic sifted",
-    "answer": "PRACTICAL",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The science exam",
+      "at": 0,
+      "meaning": "the test done at a laboratory bench, not with pen and paper"
+     },
+     {
+      "text": "realistic",
+      "at": 20,
+      "meaning": "sensible and concerned with what can actually be done"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as a comment on how true to life the exam is; cut it at 'is' and each half means the same word.",
+     "definitionFit": "School chemistry has a hands-on test in the laboratory, and a realistic person or plan is sensible and workable."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "realistic"
+    }
    }
   },
   {
@@ -718,15 +739,43 @@
    },
    "length": 5,
    "clue": {
-    "text": "Dog number 10 is a collector's for's item",
+    "text": "Dog number 10 is a collector's item",
     "enumeration": "5"
    },
    "solution": "CURIO",
-   "annotationWithheld": {
-    "why": "The clue as held, \"Dog number 10 is a collector's for's item\", has a stray \"for's\" run into it, there is no scan, and no clue word accounts for it; the wordplay is otherwise CUR + IO.",
-    "clue": "Dog number 10 is a collector's for's item",
-    "answer": "CURIO",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a collector's item",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Dog",
+       "at": 0,
+       "gives": "CUR",
+       "note": "a cur is a mongrel or bad-tempered dog"
+      },
+      {
+       "words": "number 10",
+       "at": 4,
+       "gives": "IO",
+       "note": "IO looks like the figures 1 and 0, the number ten"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The tenth dog in a set of ornaments is highly prized.",
+     "walkthrough": "Number 10 also suggests the Prime Minister's house in Downing Street; it is just the figure, with its digits read as letters.",
+     "definitionFit": "It is a rare or unusual object, the sort of thing kept in a cabinet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
    }
   },
   {

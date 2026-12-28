@@ -103,7 +103,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1032,10 +1033,9 @@
    },
    "solution": "EDITED",
    "annotationWithheld": {
-    "why": "Held as 'Revised point I'd put to willingly': 'willingly' is the last word of the clue before it, printed over this clue's real ending, and no page image exists to give the lost word.",
+    "why": "The scan reads 'Revised point I'd put to Edward (6)'. E, DI and TED build the answer, but no word turns I'D round to DI except 'Revised', which is already the definition.",
     "clue": "Revised point I'd put to willingly",
-    "answer": "EDITED",
-    "recheck": "the page scan is now shown"
+    "answer": "EDITED"
    }
   },
   {
@@ -1262,15 +1262,43 @@
    },
    "length": 5,
    "clue": {
-    "text": "Part of the carcase chewed up",
+    "text": "Part of the carcase lions chewed up",
     "enumeration": "5"
    },
    "solution": "LOINS",
-   "annotationWithheld": {
-    "why": "Held as 'Part of the carcase chewed up': LOINS fits the crossings and the definition, but 'chewed up' signals an anagram with no fodder in the clue, so words are lost and no page image exists.",
-    "clue": "Part of the carcase chewed up",
-    "answer": "LOINS",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of the carcase",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "chewed up",
+       "at": 26,
+       "note": "chewed up means mangled, so the letters come out in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lions",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Big cats have been gnawing at a dead animal.",
+     "walkthrough": "The lions seem to be doing the chewing; in the wordplay they are what is chewed.",
+     "definitionFit": "It is a cut of meat from an animal's back, between the ribs and the hip; the plural is used for the region."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "lions"
+    }
    }
   },
   {
@@ -1503,15 +1531,50 @@
    },
    "length": 6,
    "clue": {
-    "text": "Worker goes in taxi from fashion",
+    "text": "Worker goes in taxi from Cambridge",
     "enumeration": "6"
    },
    "solution": "CANTAB",
-   "annotationWithheld": {
-    "why": "Held as 'Worker goes in taxi from fashion': ANT in CAB gives the letters, but 'fashion' strayed in from the clue before it over the real ending, so nothing defines the answer and no page image exists.",
-    "clue": "Worker goes in taxi from fashion",
-    "answer": "CANTAB",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "from Cambridge",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "goes in",
+       "at": 7,
+       "note": "goes in means enters, so one piece is put inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "taxi",
+       "at": 15,
+       "gives": "CAB",
+       "note": "a cab is a taxi"
+      },
+      {
+       "words": "Worker",
+       "at": 0,
+       "gives": "ANT",
+       "note": "an ant is a crossword worker, from the worker caste of the colony"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An employee leaves a university city by cab.",
+     "walkthrough": "The definition is 'from Cambridge', not the city alone: the answer is short for a Latin adjective, used after a degree.",
+     "definitionFit": "It is the abbreviation of Cantabrigian, put after degrees awarded by that English university."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Worker"
+    }
    }
   }
  ]
