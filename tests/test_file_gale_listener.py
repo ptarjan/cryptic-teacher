@@ -119,6 +119,9 @@ got, lost = f.unread(OPEN, {"exact": False}, odd)
 check("not on a grid whose fit is not exact (mirror)", ({}, "count disagrees for 4-down"), (lost, f.lights_fit(OPEN, got)))
 got, lost = f.unread(OPEN, {"exact": True}, odd, False)
 check("nor on a Times page, whose quick crossword's clue may be read for it (mirror)", {}, lost)
+got, lost = f.unread(OPEN, {"exact": True}, odd, typed=True)
+check("a typed clue keeps its words: the count is what holds the page (No 1946's 38 across)",
+      ("count disagrees for 4-down", {}, odd["4-down"]), (f.lights_fit(OPEN, got), lost, got["4-down"]))
 few = {**counted, **{lid: {"text": "words", "enumeration": "9"} for lid in list(counted)[:3]}}
 got, lost = f.unread(OPEN, {"exact": True}, few)
 check("nor where many are off: a grid no count proves (mirror, No 1442)", {}, lost)
@@ -866,4 +869,13 @@ f.gl.read_page = lambda img, key, lengths=None, keep=None: (keep.update(page=[1]
 check("gap_pages cuts a Times page, and takes a magazine page whole", (["cut"], ["whole"]),
       tuple([img for img, _, _ in f.gap_pages([_pl.Path(q)])] for q in ("Listener/Times/Fetched/a.pdf", "Listener/Fetched/b.pdf")))
 f.gi.images, f.gl.times_blocks, f.gl.read_page, f.gl.image_key = saved
+# The whole join of a clue list with one count off its light: a page reading's is read again, a typing's cannot be.
+off = {**lit, "4-down": {**lit["4-down"], "enumeration": "9"}}
+page_read = {"number": 1946, "name": "x", "date": "1967-01-01", "source": {"url": "u"}, "clues": off}
+_, v, _ = f.join(page_read, [sq_grid], [], read_letters)
+check("a page reading's odd count joins blank, to be read again", f.COUNT_NOTE, v["mended"]["4-down"])
+for typed in (True, False):  # two readers, or one
+    p, v, _ = f.join({**page_read, "typed": typed}, [sq_grid], [], read_letters)
+    check(f"a typed one is held for its count, not blanked (typed={typed})", (None, "grid: the grid's lights are not the clue list's: count disagrees for 4-down"),
+          (p, v.get("lacks")))
 sys.exit(1 if fails else 0)

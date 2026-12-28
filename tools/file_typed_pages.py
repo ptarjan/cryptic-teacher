@@ -28,7 +28,8 @@ does; else the page is held and the lines printed (and kept in
     stands only where a second reading of the page shows it so too (shows_uncounted). The clues go through
     file_held_copies --typed's gates (typed_copy, judge: decide() and every write gate).
   - Mephisto: the bars gale_mephisto_read reads off the page, set by the typed counts where it would set them by its own
-    lists' (mirror_fit); every light typed, every count its light's.
+    lists' (mirror_fit); every light typed, every count its light's. Where neither passes, the symmetric grid
+    barred_grid.from_counts settles off the typed numbers and counts with the picture for its evidence (counted_bars).
   - Listener: file_gale_listener.join() of our stored reading with the typed clues in place of its own, on the page's
     grids; no typed clue may be lost or changed, no light left unread but one the page prints no clue for: two readers
     typed none, our reading has no words on it, and another clue cites it, the theme line names it, or the preamble
@@ -152,6 +153,34 @@ CHAINED = re.compile(r"^\(\s*(\d{1,2}[ADUBR]?(?:\s*-\s*\d{1,2}[ADUBR]?)+)\s*(?:-
 LINKED_NUMBERS = re.compile(r"^(?:(?:,|&|and\b)\s*\d{1,2}(?:\s*(?:across|down))?\s*)+[.,]?\s*")
 #: The direction a label's letter says: A or B (backwards) across, D or U (upwards) down; R or none, the head's own.
 LETTERED = {"A": "across", "B": "across", "D": "down", "U": "down"}
+
+
+#: A label a print sets beside a clue's number with no bracket round the whole label: further lights of a link
+#: ("& 45R.", "and 53A.", "or 2.") or a direction ("rev.", "-s.", "(R)", "[B].", "R."). One typing keeps it, another
+#: leaves it out (unsided). A lone capital with no bracket is one only where the page sets it on three lights or more
+#: (side_letters): elsewhere it may be an initial of the clue ("R. Burns").
+SIDE_LABEL = r"(?:(?:&|and\b|or\b)\s*\d{1,2}[ADUBR]?\s*\.|rev\.(?=\s)|-?s\.(?=\s)|\((?:R|B)\)\.?|\[(?:R|B)\]\.?%s)\s*"
+
+
+def side_letters(typings):
+    """The lone capitals ("R.", "B.") that open the clues of three lights or more in `typings` ([{light: (text, count)}])."""
+    seen = {}
+    for lines in typings:
+        for light, (text, _) in lines.items():
+            if m := re.match(r"([RB])\.\s", text or ""):
+                seen.setdefault(m.group(1), set()).add(light)
+    return {letter for letter, lights in seen.items() if len(lights) >= 3}
+
+
+def unsided(values, letters):
+    """`values` ({name: (text, count)} of one clue) with a SIDE_LABEL off the front of each text that another of them has
+    without it, the rest the same; a text no other lacks it from is left as typed. `letters`: side_letters."""
+    lone = "".join(rf"|{c}\.(?=\s)" for c in sorted(letters))
+    opening = re.compile(rf"^(?:{SIDE_LABEL % lone})+(?=.*\w)", re.DOTALL)
+    bare = {name: opening.sub("", text) for name, (text, _) in values.items()}
+    return {name: (bare[name], count)
+            if bare[name] != text and any(same_words(bare[name], other) for other, _ in values.values())
+            else (text, count) for name, (text, count) in values.items()}
 
 
 def labelled(light, text):
@@ -293,6 +322,7 @@ def settled(readings, own=None, prints=None, one_reader=False, looks=None, alone
     own, names = own or {}, sorted(readings)
     clues, by, alike, lines = {}, {}, set(), []
     looks = on_heads(looks or {}, readings)
+    letters = side_letters([*readings.values(), *looks.values()])
 
     def ours(light, said):
         text, count = own.get(light) or ("", None)
@@ -309,6 +339,9 @@ def settled(readings, own=None, prints=None, one_reader=False, looks=None, alone
         bare = any(not unlabelled(light, v[0])[1] for v in read.values())
         if bare:
             read = {n: (unlabelled(light, v[0])[0], v[1]) for n, v in read.items()}
+        # nor is a label beside the number (SIDE_LABEL) that one typing keeps and another leaves off
+        every = unsided({**{(0, n): v for n, v in read.items()}, **{(1, n): v for n, v in seen.items()}}, letters)
+        read, seen = ({n: every[i, n] for n in of} for i, of in enumerate((read, seen)))
         looks_as = seen if bare else looked
         first = next(iter(read.values()), None)
         agree = len(read) == len(names) and all(same_words(v[0], first[0]) and v[1] == first[1] for v in read.values())
@@ -1497,6 +1530,25 @@ def typed_bars(typed, clues):
     return rows, None
 
 
+def counted_bars(clues, founds):
+    """The rows barred_grid.from_counts settles for a Mephisto off the typed numbers and counts, with a picture among
+    `founds` (read_barred's lattices) for its evidence, or None: every light clued, so the grid has those lights and no
+    other; taken only where it is half-turn symmetric and every picture that settles one settles the same."""
+    import barred_grid as bg
+    from clue_text import count_total
+    lights = []
+    for light, (_, count) in clues.items():
+        number, direction = light.split("-")
+        size = count_total(count)
+        lights.append((int(number), direction, size if size and size <= bg.SIZE else None))
+    settled = set()
+    for found in founds:
+        got = bg.from_counts(lights, bg.SIZE, seen=bg.picture(found))
+        if got["status"] == "settled" and got["turn"]:
+            settled.add(tuple(got["rows"]))
+    return list(settled.pop()) if len(settled) == 1 else None
+
+
 def clues_refused(verdict):
     """Whether the ledger's `verdict` left a page unfiled for its clues or grid alone, its title and number standing. A page
     refused for the ink under its title (none, or not a grid's shape) is one; a grid another series' title heads is not."""
@@ -1893,6 +1945,13 @@ def saved_pages(reader):
     return out
 
 
+def of_date(rows, day):
+    """The saved pages of a number, narrowed where there are several to the one dated `day` (--numbers' date of the typed
+    page): the ledger can give two weeks' pages one number. Else `rows` as they are, and the page is held."""
+    dated = [r for r in rows if r.get("date") == day]
+    return dated if len(rows) > 1 and len(dated) == 1 else rows
+
+
 def passed_over(gjr, light, clues, lists):
     """Whether the page's cryptic lists print under `light`'s number a clue at least as long as the light's typed one
     that none typed under that number is: the typing left a cryptic clue for the Concise's shorter one. The typed
@@ -1962,10 +2021,12 @@ def mephisto_puzzle(gm, row, clues, alike, read_barred=None, typed=None):
         gray = np.asarray(gm.gi.images(gm.SAVED / row["file"])[0][0].convert("L"), dtype=np.uint8)
         read_barred = functools.partial(gm.read_barred, gray)
     laid = {k: (text, count, None) for k, (text, count) in clues.items()}
-    whys = []
+    whys, founds = [], []
     # the bars as they read, then as _page_read sets them where they and the lists do not fit: by the lists' counts
     for wanted in (None, gm.wanted_of(laid)):
-        rows, _, why = read_barred(wanted=wanted)
+        rows, found, why = read_barred(wanted=wanted)
+        if found and found not in founds:
+            founds.append(found)
         if rows and typed and rows not in typed.values():
             rows, why = None, "our reader's grid is none of the typed"
         if rows:
@@ -1976,6 +2037,10 @@ def mephisto_puzzle(gm, row, clues, alike, read_barred=None, typed=None):
     if typed:
         rows, why = typed_bars(typed, clues)
         return mephisto_built(gm, row, rows, clues, alike) if rows else (None, why)
+    # the bars misread: the numbers and counts settle the grid, the picture choosing among those that print them
+    if (rows := counted_bars(clues, founds)) and not held_copies.misfit(
+            {f"{n}-{d}": len(cells) for (n, d), cells in rg.light_cells(rows).items()}, clues):
+        return mephisto_built(gm, row, rows, clues, alike)
     return None, whys[0] if whys[0].startswith(("gate", "held")) else f"gate: {whys[0]}"
 
 
@@ -2881,7 +2946,7 @@ def main(argv=None):
         import gale_mephisto_read as gm
         if "mephisto" not in cache:
             cache["mephisto"] = saved_pages(gm)
-        found_ = cache["mephisto"].get(series_meta.parse_id(pid)[1]) or []
+        found_ = of_date(cache["mephisto"].get(series_meta.parse_id(pid)[1]) or [], days.get(stem_of[pid]))
         if len(found_) != 1:
             rows[pid]["result"] = f"gate: {len(found_)} saved pages for the number"
             return

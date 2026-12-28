@@ -249,7 +249,7 @@ COUNT_NOTE = "read with another clue's count: to be read again"
 COUNTS_AGREE = 3
 
 
-def unread(rows, fit, clues, recount=True):
+def unread(rows, fit, clues, recount=True, typed=False):
     """(clues, notes): `clues` with a blank clue ({"text": ""}, which listener_gaps
     reads again from the page's columns) laid on each light of `rows` the
     list names no clue for, where the page itself prints its number: both
@@ -263,7 +263,11 @@ def unread(rows, fit, clues, recount=True):
     a clue whose own words end in the light's count (No 4233's 28 across, "... (9)" beside a neighbour's 6) takes it;
     any other is blank, to be read again (COUNT_NOTE: a neighbour's count, or two clues run together), and is
     filed only with a count that is its light's (run). Not with `recount` false, on a Times page (on_times_page): a
-    clue of the quick crossword beside the Listener's would be read again as well as its own."""
+    clue of the quick crossword beside the Listener's would be read again as well as its own.
+
+    Nor blank with `typed`, the clues typed off the page's picture: no line reader reads one again, so the blank only
+    held the page for want of a clue that was typed (No 1946's 38 across). Its words stand, and lights_fit holds the
+    page for the count, or finds the bar that fits it."""
     printed = {(y, x): n for y, x, n in fit.get("printed") or ()}
     clues, notes = dict(clues), {}
     for (n, d), cells in rg.light_cells(rows).items():
@@ -293,7 +297,7 @@ def unread(rows, fit, clues, recount=True):
             if own and words and gl.al.ftp.count(own) == lengths[lid] and not re.search(r"\(\s*\d", words):
                 clues[lid] = {**clues[lid], "text": words.strip(), "enumeration": own}
                 notes[lid] = f"its own words print ({own})"
-            else:
+            elif not typed:
                 clues[lid] = {"text": ""}
                 notes[lid] = COUNT_NOTE
     return clues, notes
@@ -1411,7 +1415,8 @@ def join_one(reading, grids, reports, read_letters, read_probs=None, read_strips
                         return None
                     on = rows if fit.get("numbering") == "printed" else fit["rows"]
                     laid, notes = mended(on, got[0], theme, lenient)
-                    laid, lost = unread(on, fit, laid, not on_times_page(reading)) if lenient else (laid, {})
+                    # ("typed" is there for any typing, True only on two readers')
+                    laid, lost = unread(on, fit, laid, not on_times_page(reading), "typed" in reading) if lenient else (laid, {})
                     return laid, {**shifted, **got[1], **notes, **lost}
 
                 rows, sides, laid, notes, why, mends = fit_to_clues(g["grid"], g["fit"], lay, wide)

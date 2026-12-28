@@ -108,4 +108,8 @@ STANDS = {
     # the id of three filed puzzles, so no scanned page's reading or join changes.
     "a9cb2927a31a10f9": "949af17f02649338",  # the readKey: laptop_ocr.read_key, warm_first
     "164e524fc01b9cfb": "76bc62093820b87c",  # file_gale_listener's join_key
+    # file_gale_listener.unread keeps the words of a typed reading's clue whose count is not its light's (typed=). Only
+    # file_typed_pages.listener_puzzle's readings carry "typed"; run() joins the stored page readings, which have no such
+    # key and join as they did.
+    "27ce7caffbdd83ca": "b2ae5fcb55301008",  # file_gale_listener's join_key
 }

@@ -127,6 +127,42 @@ def test_a_look_sets_a_linked_clues_label_under_its_head_or_its_tail():
     assert settled(said, said, looks={"look": {"29-across": ("(26, 29) Another clue", None)}})[3]
 
 
+def test_a_look_backs_a_reader_of_a_linked_clue_both_readers_labelled():
+    a = {"5-across": ("(5, 28) Train in Rose and Iris", "6,5")}
+    b = {"5-across": ("(5, 28) Train Rose and Iris", "6,5")}
+    for look in ("(5, 28) Train Rose and Iris", "Train Rose and Iris"):
+        clues, by, _, lines = settled(a, b, looks={"look": {"5-across": (look, "6,5")}})
+        assert not lines and clues == b and by["5-across"] == ["m1", "look"], look
+    assert settled(a, b, looks={"look": {"5-across": ("Train Rose or Iris", "6,5")}})[3]
+    assert settled(a, b, looks={"look": {"5-across": ("Train Rose and Iris", "6,4")}})[3]
+    # readers who name other lights stay apart whatever the look reads
+    other = {"5-across": ("(5, 27) Train Rose and Iris", "6,5")}
+    assert settled(other, b, looks={"look": {"5-across": ("Train Rose and Iris", "6,5")}})[3]
+
+
+def test_a_label_beside_the_number_that_one_typing_leaves_off_is_no_difference():
+    for light, label, words in (
+            ("65-across", "& 45R. ", "Bird only half on top"),  # 1420
+            ("32-down", "& 53A. ", "A small fortune to make forest dweller kind"),  # 1775
+            ("1-down", "or 2. ", "Neck or nothing"),  # 924
+            ("15-across", "rev. ", "Dart may come clean"),  # 699
+            ("35-down", "-s. ", "Trou profond, de science c'est un homme très savant"),  # 723
+            ("44-down", "(R) ", "Social formality? Get cracking")):  # 2311
+        kept, left = {light: (label + words, "5")}, {light: (words, "5")}
+        clues, _, _, lines = settled(kept, left, looks={"tess": kept})
+        assert not lines and clues[light][0] == words, (light, lines)
+        assert settled(kept, {light: (words + " now", "5")})[3]
+    # 1946: a lone "R." where the page sets it on other lights too
+    others = {f"{n}-across": ("R. Wingless following", "3") for n in (18, 26, 35)}
+    kept = {**others, "38-across": ("R. Order the child to sprout", "3")}
+    left = {**others, "38-across": ("Order the child to sprout", "3")}
+    assert settled(kept, left)[0]["38-across"][0] == "Order the child to sprout"
+    # the same letters as words of the clue: an initial, a clergyman, "or so"
+    for words, rest in (("R. Burns wrote it", "Burns wrote it"), ("Rev. Spooner said it", "Spooner said it"),
+                        ("or so they say", "so they say"), ("and 2 more besides", "more besides")):
+        assert settled({"1-down": (words, "5")}, {"1-down": (rest, "5")})[3], words
+
+
 def test_one_reader_is_held_unless_ours_bears_him_out_or_asked():
     assert len(settled(LIST)[3]) == 2
     assert not settled(LIST, own=LIST)[3] and not settled(LIST, one_reader=True)[3]
@@ -184,6 +220,14 @@ def test_a_page_the_ledger_refuses_for_its_title_is_not_made():
     assert not typed.clues_refused({"refused": "its number is out of order with its day"})
     assert typed.new_copy(None, {}, {})[2].startswith("gate: no ledger row")
     assert "two pages" in typed.new_copy(None, {"A/1": (), "A/2": ()}, {})[2]
+
+
+def test_two_saved_pages_of_one_number_are_told_apart_by_the_typed_date():
+    rows = [{"date": "1960-02-07", "file": "a"}, {"date": "1960-02-14", "file": "b"}]
+    assert typed.of_date(rows, "1960-02-14") == rows[1:]
+    for day in (None, "1960-02-21"):
+        assert typed.of_date(rows, day) == rows
+    assert typed.of_date(rows[:1], "1960-02-21") == rows[:1]
 
 
 def mephisto(clues, reads):
@@ -1939,6 +1983,25 @@ def test_a_number_the_page_prints_twice_sends_the_second_clue_to_its_own_light(t
             got, why = held.typed_clues([f], typed.moved_lines("listener-976"))
     assert not why and got["27-across"] == ("Leave for moistening", "6"), got
     assert got["37-across"] == ("Violent passion close to risk", "8"), got
+
+
+def test_a_mephisto_whose_bars_misread_takes_the_grid_the_numbers_and_counts_settle():
+    bars = [".b.r.b..b...", ".b...b..+rr.", ".b...b..b...", "rrr+rr+rb..b", "...b.r..b...", "...+b..b+rr.",
+            "rrrb...rb...", "b..b.+..b...", "...+rr+rrr+.", "...b..b...b.", "rrrb..b...b.", ".......r...."]
+    clues = {k: (f"Clue for {k}", str(n)) for k, n in lights(bars).items()}
+    sides = {(r, c, side): 20 if ch in (side, "+") else 4 for r, row in enumerate(bars) for c, ch in enumerate(row)
+             for side in "rb" if (c < 11 if side == "r" else r < 11)}
+    # two sides read wrong: a bar lost and a rule read thick
+    sides[0, 3, "r"], sides[0, 0, "r"] = 4, 20
+    found = {"sides": sides, "thin": 4.0}
+    misread = ["r" + bars[0][1:3] + "." + bars[0][4:], *bars[1:]]
+    assert typed.counted_bars(clues, [found]) == bars
+    (puzzle, why), built = mephisto(clues, {None: (misread, found, None), "typed counts": (None, found, "unfit")})
+    assert puzzle and not why and built[0][2] == bars
+    # a count typed wrong: no grid prints the list, and the page is held as before
+    light = next(iter(clues))
+    wrong = {**clues, light: (clues[light][0], "12")}
+    assert typed.counted_bars(wrong, [found]) is None
 
 
 if __name__ == "__main__":

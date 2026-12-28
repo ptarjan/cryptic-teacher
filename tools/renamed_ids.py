@@ -2,7 +2,7 @@
 """Every puzzle id the repo has renamed, and the id each one is at now.
 
     python3 tools/renamed_ids.py --check-staged   # refuse a staged rename the map lacks
-    python3 tools/renamed_ids.py --stage          # add the staged renames to the map
+    python3 tools/renamed_ids.py --stage          # add the staged renames to the map and the side lists
     python3 tools/renamed_ids.py --check          # the map against the whole history
     python3 tools/renamed_ids.py --write          # rebuild the map from the whole history
 
@@ -17,7 +17,9 @@ tools/data/renamed_ids.json holds {old id: new id}, the newest rename of each
 old id, and the site build reads that file rather than history, because the
 build's checkout is shallow. Every commit that renames a puzzle carries its
 row: `--check-staged` refuses one that does not, and tools/durable.sh and
-tools/daily_update.sh stage it. One line per id, merged per key
+tools/daily_update.sh stage it. `--stage` also carries every side list of
+tools/data that names an old id to the new one (carry), or the renamed puzzle
+loses its entries and whatever is filed at the old id inherits them. One line per id, merged per key
 (.gitattributes json-keys), since several jobs rename at once.
 
 current() turns the rows into {old id: the id its puzzle has now}.
@@ -172,6 +174,65 @@ def reprinted_in(renamed, live):
     return out
 
 
+def _no_twice(pairs):
+    if len(dict(pairs)) != len(pairs):
+        raise ValueError("a key twice")
+    return dict(pairs)
+
+
+def carry(renames, data):
+    """Every list under the folder `data` (tools/data) that names an old id of `renames` ([(old, new)]) made to name
+    the new one. The per-puzzle tables, ratings and repair queue move by puzzle_rows.retire's own rules; then a quoted
+    id or "id/light" in any other JSON file, a field of a text table, and reflag_queue.json's numbers by series. The
+    map itself is left alone. A JSON file that already has a row at a new id is left as it is and named on stderr:
+    one of the two rows is stale. Returns the paths changed."""
+    data = Path(data)
+    if all(path.name == MAP.name for path in data.iterdir()):
+        return []   # no side list: a tree holding the map alone need not hold the modules below either
+    import puzzle_rows
+    import series as series_meta
+    new, changed = dict(renames), []
+    for old, to in renames:
+        changed += puzzle_rows.retire(old, to, data.parent.parent)
+    theirs = {*puzzle_rows.TABLES, *puzzle_rows.CARRIED, puzzle_rows.QUEUE, MAP.stem, "reflag_queue"}
+    olds = "|".join(map(re.escape, sorted(new, key=len, reverse=True)))
+    quoted = re.compile(rf'(?<=")(?:{olds})(?=["/])')
+    field = re.compile(rf"(?:(?<=\t)|^)(?:{olds})(?=[\t/]|$)", re.MULTILINE)
+    for path in sorted(data.rglob("*")):
+        top = path.relative_to(data).parts[0].partition(".")[0]
+        if path.suffix not in (".json", ".jsonl", ".tsv", ".txt") or not path.is_file() or top in theirs:
+            continue
+        with open(path, encoding="utf-8", newline="") as f:
+            text = f.read()
+        out = (quoted if path.suffix.startswith(".json") else field).sub(lambda m: new[m.group(0)], text)
+        if out == text:
+            continue
+        if path.suffix == ".json":
+            try:
+                json.loads(out, object_pairs_hook=_no_twice)
+            except ValueError:
+                print(f"renamed_ids: {path.name} holds rows of an old id and of its new one; mend it by hand",
+                      file=sys.stderr)
+                continue
+        with open(path, "w", encoding="utf-8", newline="") as f:
+            f.write(out)
+        changed.append(path)
+    queue = data / "reflag_queue.json"
+    if queue.exists():
+        text = queue.read_text(encoding="utf-8")
+        held = json.loads(text)
+        ids = [(series_meta.parse_id(a), series_meta.parse_id(b)) for a, b in renames]
+        gone = [(a, b) for a, b in ids if a[1] in held.get(a[0], [])]
+        for (series, number), _ in gone:
+            held[series].remove(number)
+        for _, (series, number) in gone:
+            held[series] = sorted({*held.get(series, []), number})
+        if gone:
+            queue.write_text(json.dumps(held, separators=(",", ":")) + text[len(text.rstrip()):], encoding="utf-8")
+            changed.append(queue)
+    return changed
+
+
 def same_book(a, b):
     """Whether ids `a` and `b` are of one book: a rename there only corrects a position, and says nothing about the
     puzzle printed at the old one."""
@@ -202,12 +263,13 @@ def main(argv):
             return 1
         return 0
     if argv in (["--stage"], ["--check-staged"]):
-        new = staged()
+        new = staged(ROOT)
         if not new:
             return 0
         if argv == ["--stage"]:
-            write({**read(), **dict(new)})
-            _git(ROOT, "add", "--", str(MAP))
+            write({**read(MAP), **dict(new)}, MAP)
+            carried = carry(new, MAP.parent)
+            _git(ROOT, "add", "-A", "--", str(MAP), *map(str, carried))
             return 0
         index = MAP.relative_to(ROOT).as_posix()
         have = json.loads(_git(ROOT, "show", f":{index}"))
