@@ -425,6 +425,17 @@ class Previews(FakeGale):
         return record
     def get(self, prod, url, xhr=False):
         return ""
+# What a lookup asks of other dates: the whole cache once, then only what was added.
+log = tmp / "placed.json"
+log.write_text(json.dumps({"TGRH/1937-02-27": {"doc": "A", "page": 16, "records": ["R"], "others": [{"doc": "B", "records": ["S"]}]}}))
+check("placed: an entry's page and article, not its records", {"TGRH/1937-02-27": {"doc": "A", "page": 16, "others": [{"doc": "B"}]}},
+      gd.placed(log))
+gd.keep("TGRH/1937-03-06", {"doc": "C", "page": 18, "records": ["T"]}, log)
+whole, gd.read_log = gd.read_log, None  # not read again
+check("placed: then the lines added", {"doc": "C", "page": 18}, gd.placed(log).get("TGRH/1937-03-06"))
+check("placed: nothing new, the same", 2, len(gd.placed(log)))
+gd.read_log = whole
+check("placed: no file, no entries", {}, gd.placed(tmp / "none-placed.json"))
 # A guess with other pages: the first whose preview shows a grid goes first, each page looked at once.
 saved_grid, gd.preview_grid = gd.preview_grid, lambda jpeg: jpeg == "R22"
 pv, guess = Previews({}), {"doc": "A", "page": 16, "records": ["R16"], "how": "page guess",

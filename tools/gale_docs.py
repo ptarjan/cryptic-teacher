@@ -1341,7 +1341,7 @@ def lookup(prod, day, gale, number=None, kind=None, docs=None):
         if e:
             return e
         titles += [a["docTitle"] for a in articles(dvi["originalDocument"].get("articleTableOfContents"))]
-    seen, docs = {}, load() if docs is None else docs
+    seen, docs = {}, placed() if docs is None else docs
     last = docs.get(f"{prod}/{day}") or {}
     guessed = last if last.get("gridless") and kind not in KINDS else {}
     skip = {x["page"] for x in (alone, guessed, *(guessed.get("others") or ())) if x}
@@ -1480,6 +1480,44 @@ def read_log(path):
             n += 1
         elif isinstance(v, dict):
             out.update(v)
+
+
+#: What a lookup reads of other dates' entries: a quarter of their size.
+PLACED = ("doc", "page", "title", "how", "gridless", "alone", "others")
+_PLACED = {}  # cache file: (its inode, bytes read, {key: PLACED of the entry})
+
+
+def placed(cache=CACHE):
+    """Of each found entry of load(cache) its PLACED, for a lookup, which asks what page and article other dates have. Kept,
+    and only the lines added since are read: the whole file took 7 s before each lookup (49 MB, 2026-12-27)."""
+    def slim(e):
+        return {sys.intern(k): [slim(o) for o in v] if k == "others" else v for k, v in e.items() if k in PLACED and v}
+
+    try:
+        st = os.stat(cache)
+    except OSError:
+        return {}
+    ino, read, kept = _PLACED.get(str(cache), (None, 0, None))
+    tail = None
+    if ino == st.st_ino and read <= st.st_size:
+        with open(cache, "rb") as f:
+            f.seek(read)
+            tail = f.read()
+        if tail[:3] not in (b"", b'\n{"'):
+            tail = None  # not what `keep` appends: another file's middle
+    if tail is None:
+        read, kept = st.st_size, {k: slim(e) for k, e in read_log(cache)[0].items() if "doc" in e}
+    else:
+        whole = tail[:tail.rfind(b"\n") + 1]
+        read += len(whole)
+        for line in filter(None, map(bytes.strip, whole.splitlines())):
+            try:
+                row = json.loads(line)
+                kept[row["_key"]] = slim(row["_val"])
+            except (ValueError, KeyError, TypeError, AttributeError):
+                continue
+    _PLACED[str(cache)] = (st.st_ino, read, kept)
+    return kept
 
 
 def keep(key, e, cache=CACHE):
