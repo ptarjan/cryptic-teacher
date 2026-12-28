@@ -84,8 +84,8 @@ got = seed_without_asset("true", "/")
 check("a folder already there seeds nothing", got == (0, ""), got)
 
 wanted = {"blog-chain.yml": [True, True], "ft-chain.yml": [True], "blog-fetch.yml": [False], "fifteensquared-fetch.yml": [False],
-          "telegraph-bucket.yml": [False]}
+          "telegraph-bucket.yml": [False], "cross-check.yml": [True] * 4}
 got = {name: [step["with"].get("required", False) for _, step in calls(name, "seed-cache")] for name in WORKFLOWS}
-check("blog-chain requires its seeds, the fetchers do not", {k: v for k, v in got.items() if v} == wanted, got)
+check("the chains and the cross-check require their seeds, the fetchers do not", {k: v for k, v in got.items() if v} == wanted, got)
 
 sys.exit(1 if fails else 0)
