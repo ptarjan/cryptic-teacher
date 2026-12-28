@@ -135,9 +135,8 @@ def fetch():
     slug = "/".join(_git("remote", "get-url", "origin").strip().removesuffix(".git").replace(":", "/").split("/")[-2:])
     with urllib.request.urlopen(f"https://raw.githubusercontent.com/{slug}/{said[0]}/{FILE}", timeout=60) as r:
         data = r.read()
-    part = kept.with_name(f"{FILE}.{os.getpid()}.part")
-    part.write_bytes(data)
-    part.replace(kept)
+    import json_merge
+    json_merge.write_atomic(kept, data, sync=False)
     name.write_text(said[0])
 
 
