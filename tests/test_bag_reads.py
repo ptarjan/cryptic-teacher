@@ -133,6 +133,17 @@ def test_a_corrected_clue_reads_only_its_own_puzzle(tmp_path, monkeypatch):
     assert seen and not outside(seen, "times-120"), outside(seen, "times-120")
 
 
+def test_a_gate_on_one_puzzle_lists_no_series(tmp_path, monkeypatch):
+    # c90a69ec287: after 16 of the ~60 neighbours it listed every year of the series, held or not.
+    Tree(tmp_path, monkeypatch)
+    listed, real = [], puzzle_paths._folder_listing
+    monkeypatch.setattr(puzzle_paths, "_folder_listing", lambda series: listed.append(series) or real(series))
+    old = puzzle(120, "walker 120")
+    for _ in range(2):
+        gate(old, corrected(old))
+    assert not listed, listed
+
+
 def test_a_commit_since_is_taken_from_git(tmp_path, monkeypatch):
     tree = Tree(tmp_path, monkeypatch)
     old = puzzle(120, "walker 120")

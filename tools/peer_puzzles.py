@@ -81,7 +81,7 @@ class Peers:
         root = str(puzzle_paths.PUZZLE_DIR)
         if (held := self._held(root, pid)) is not None:
             return held
-        path = puzzle_paths.find_listed(pid) or puzzle_paths.find(pid)
+        path = puzzle_paths.find_held(pid)
         try:
             if not path:
                 return None
@@ -104,7 +104,6 @@ class Peers:
 def peers(store=None):
     held = Peers(store)
     try:
-        with puzzle_paths.listed_once():
-            yield held.get
+        yield held.get
     finally:
         held.close()

@@ -176,6 +176,13 @@ def find_listed(pid):
     return got or (find(pid) if str(pid) in folder_listing(series_folder(pid)) else None)
 
 
+def find_held(pid):
+    """find(pid), off the listing of its series where this thread's listed_once() has one already (a bag's check does).
+    It never lists a series itself, however many of its ids are asked after: a gate on one puzzle looks each up."""
+    held = (getattr(_ONCE, "seen", None) or {}).get(series_folder(pid))
+    return (held or {}).get(str(pid)) or find(pid)
+
+
 def find_many(pids):
     """{pid: find(pid)} for each of `pids` held, off one puzzle_files()
     listing: a find per puzzle is a stat per year folder, and the nightly
