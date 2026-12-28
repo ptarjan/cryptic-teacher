@@ -67,6 +67,12 @@ def spend_self_test():
         want = (300 * 4.0 + 500 * 1.0, 400 * 4.0, 0.5)
         if wrong(any(abs(a - b) > 1e-9 for a, b in zip((other, mine, hours), want))):
             print(f"FAIL transcript_spend = {(other, mine, hours)} (want {want})", file=sys.stderr)
+        # The kept reading, and none for another burn.
+        kept = pp.burn_pace.transcript_marks(tmp, "/burn", start, end, read=False)
+        if wrong(kept != pp.burn_pace.transcript_marks(tmp, "/burn", start, end) or len(kept[0]) != 6):
+            print(f"FAIL the kept marks = {kept}", file=sys.stderr)
+        if wrong(pp.burn_pace.transcript_marks(tmp, "/other", start, end, read=False) is not None):
+            print("FAIL another burn's kept marks were used", file=sys.stderr)
         # 12 points in the hour, split 1700:1600 -> the bridge's 12 x 1700/3300, the burn's 12 x 1600/3300 over 0.5 run-hours
         got = pp.split_rates((12.0, 1.0), other, mine, hours)
         want = (12.0 * 1700 / 3300, 12.0 * 1600 / 3300 / 0.5)

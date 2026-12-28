@@ -352,9 +352,12 @@ rm -f "/tmp/ct-prereset-$P-22.look" "/tmp/ct-prereset-$P-23.look"; cloud_tick 0 
 
 # --- given back --------------------------------------------------------------------
 queue=(done "$P-4" "$P-1") at=1
-printf '%s\n' "$P-1" "$P-3" "$P-3" >"$CLOUD_DIR/freed"
+printf '%s\n' "$P-1" "$P-3" "$P-3" "$P-99" >"$CLOUD_DIR/freed"
+echo "$P-99" >"$CLOUD_DIR/again"
 cloud_tick 0 >/dev/null
-check "given back means next, once, and not when still queued" "$P-3 $P-4 $P-1" "${queue[*]:$at}"
+check "given back means next, once, and not when still queued" "$P-3 $P-99 $P-4 $P-1" "${queue[*]:$at}"
+check "it is home's, but not when a limit left it undone" "1 no" "${CLOUD_BACK[$P-3]:-no} ${CLOUD_BACK[$P-99]:-no}"
+queue=(done "$P-3" "$P-4" "$P-1")
 
 # --- a pick that was killed ----------------------------------------------------------
 sleep 0 & CLOUD_FILL_PID=$! CLOUD_FILLING=batch-k; wait "$CLOUD_FILL_PID"

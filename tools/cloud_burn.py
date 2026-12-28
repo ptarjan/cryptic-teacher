@@ -106,6 +106,12 @@ COLD_ASK = 300
 LEAST = 5
 #: A puzzle goes to the cloud once in this long: one that came back undone is the home burn's.
 ONCE_S = 7 * 86400
+#: But one that a limit or a session that stopped left undone, which says nothing of the puzzle, may go so many times
+#: more. These are the reasons _give_back is given for those.
+CUT_OFF, UNREPORTED, SILENT, TIME_UP = ("its run was cut off", "not in the batch's report", "its session fell silent", "its lease ended")
+UNDONE, UNDONE_MOST = (CUT_OFF, UNREPORTED, SILENT, TIME_UP), 3
+#: A batch whose branch has not moved for this long has stopped: its session ended (a usage limit) and reported nothing.
+SILENT_S = 3600
 #: Nothing is picked for this long after a session that would not start.
 REST_S = 1800
 #: Whose a puzzle is is not asked again for this long; nor one the launch checks refused, for this.
@@ -282,10 +288,21 @@ def log_rows():
     return out
 
 
+def undone(rows=None, now=None):
+    """{puzzle: how many times in ONCE_S a batch gave it back without a word on it}."""
+    now = now or time.time()
+    return collections.Counter(r["id"] for r in (log_rows() if rows is None else rows)
+                               if r["event"] == "freed" and r.get("why") in UNDONE and now - r["at"] < ONCE_S)
+
+
 def _give_back(batch, pids, why):
     """Free `pids` of `batch` and name them for the burn's queue (cloud_lane.sh cloud_requeue). Under the lock."""
     freed = [p for p in pids if _drop(p, batch)]
     if freed:
+        if why in UNDONE:   # named beside them, as the lane's own word that they are the cloud's again (cloud_requeue)
+            sent = undone()
+            with open(root() / "again", "a") as f:
+                f.writelines(p + "\n" for p in freed if sent[p] < UNDONE_MOST)
         with open(root() / "freed", "a") as f:
             f.writelines(p + "\n" for p in freed)
         for p in freed:
@@ -428,11 +445,15 @@ class Whose:
         self.now = now or time.time()
         self.runs = Path(os.environ.get("CT_BURN_RUNS") or os.devnull)
         self.memo, self.new, last = self._read(), {}, {}
-        for r in log_rows():
+        rows = log_rows()
+        times = undone(rows, self.now)
+        for r in rows:
             # "moved": the puzzle was changed at home meanwhile (its printed answers typed in, 12-26), which says
             # nothing against the cloud's next run on it.
             if r["event"] in ("sent", "landed", "moved") and self.now - r["at"] < ONCE_S:
                 last[r["id"]] = r["event"]
+            elif r["event"] == "freed" and r.get("why") in UNDONE and times[r["id"]] <= UNDONE_MOST:
+                last.pop(r["id"], None)
         self.sent = {pid for pid, event in last.items() if event == "sent"}
 
     def _read(self):
@@ -1142,7 +1163,7 @@ def take_result(batch, job, listed, left=None):
                                   for rel, (mode, blob) in listed.items()})
         # A limit or the network ended the run: no verdict on the puzzle.
         if files["rc"].strip() != b"0" and failed_inputs.TRANSIENT.search(files.get("log", b"").decode("utf-8", "replace")):
-            why = "its run was cut off"
+            why = CUT_OFF
     except Refused as e:
         why = f"refused: {e}"
     with locked():
@@ -1214,6 +1235,7 @@ def poll(now=None):
                 got.update(lent[pid]["ids"])
                 if what != "home":
                     print(f"cloud: [{' '.join(lent[pid]['ids'])}] of batch {batch} is not taken: {what}")
+        moved = int(now) if fresh or "moved" not in rec else rec["moved"]
         done = bool(sha) and "\nCloud-Report: " in git("log", "-1", "--format=%B", ref)
         recorded = done and not rec.get("usage") and record_usage(batch)
         with locked():
@@ -1221,16 +1243,17 @@ def poll(now=None):
             rec = batches().get(batch)
             if rec is None:
                 continue
-            rec.update(sha=sha, got=sorted(got), **notes)
+            rec.update(sha=sha, got=sorted(got), moved=moved, **notes)
             if recorded:
                 rec["usage"] = True
-            if (done or now > rec["until"]) and not waiting:
+            silent = now - moved > SILENT_S
+            if (done or silent or now > rec["until"]) and not waiting:
                 freed = _give_back(batch, [p for p in rec["ids"] if p not in got],
-                                   "not in the batch's report" if done else "its lease ended")
+                                   UNREPORTED if done else TIME_UP if now > rec["until"] else SILENT)
                 rec["closed"] = int(now)
                 rec.pop("again", None)
                 over += [batch] if rec.get("land") else []
-                print(f"cloud: batch {batch} {'reported' if done else 'ran out of time'}: "
+                print(f"cloud: batch {batch} {'reported' if done else 'ran out of time' if now > rec['until'] else 'fell silent'}: "
                       f"{len(got)} of {len(rec['ids'])} came back, {len(freed)} are the queue's again")
             _save(batch, rec)
     if over:

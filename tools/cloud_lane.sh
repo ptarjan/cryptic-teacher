@@ -369,19 +369,24 @@ cloud_land() {   # the id the result came under
   esac
 }
 
-# The ids a batch gave back go to the front of the queue, unless it has them already.
+# The ids a batch gave back go to the front of the queue, unless it has them already. They are home's now, but for those
+# in `again`, which a usage limit or a session that stopped left undone (cloud_burn.py UNDONE): the next batch takes them.
 cloud_requeue() {
   local id back=() ids=()
-  local -A have=()
+  local -A have=() again=()
   [ -s "$CLOUD_DIR/freed" ] || return 0
   ( flock 7 && mv "$CLOUD_DIR/freed" "$CLOUD_DIR/.freed" ) 7>>"$CLOUD_DIR/lock" || return 0
   mapfile -t ids <"$CLOUD_DIR/.freed"
-  rm -f "$CLOUD_DIR/.freed"
+  if [ -s "$CLOUD_DIR/again" ] && ( flock 7 && mv "$CLOUD_DIR/again" "$CLOUD_DIR/.again" ) 7>>"$CLOUD_DIR/lock"; then
+    while read -r id; do again[$id]=1; done <"$CLOUD_DIR/.again"
+  fi
+  rm -f "$CLOUD_DIR/.freed" "$CLOUD_DIR/.again"
   for id in "${queue[@]:$at}" ${POOL_RUNS[@]+"${POOL_RUNS[@]}"}; do have[$id]=1; done
   for id in "${ids[@]}"; do
     [ -n "$id" ] && [ -z "${have[$id]:-}" ] && [ ! -e "$CLOUD_DIR/lease/$id" ] || continue
     have[$id]=1
-    back+=("$id") CLOUD_BACK[$id]=1
+    back+=("$id")
+    [ -n "${again[$id]:-}" ] || CLOUD_BACK[$id]=1
   done
   CLOUD_ASK_US=0   # a batch that did not start or came back short may say the cloud takes no work
   [ ${#back[@]} -gt 0 ] || return 0

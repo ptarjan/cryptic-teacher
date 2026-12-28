@@ -894,6 +894,30 @@ class Poll(Origin):
         self.assertEqual(self.freed(), ["times-3", "times-4", "times-5", "times-6"])
         self.assertTrue(cb.leased("times-2"))
 
+    def test_a_batch_that_fell_silent_gives_back_what_it_left(self):
+        self.lend("batch-a", "times-1", "times-2", until=time.time() + 9000)
+        self.push("batch-a", {"times-1": result(base=self.base)})
+        now = time.time()
+        cb.poll(now=now)
+        cb.poll(now=now + cb.SILENT_S - 5)
+        self.assertEqual(self.freed(), [])
+        cb.poll(now=now + cb.SILENT_S + 5)
+        self.assertEqual(self.freed(), ["times-2"])
+        self.assertTrue(cb.batches()["batch-a"]["closed"])
+
+    def test_what_a_limit_left_undone_is_the_clouds_again_for_some_times(self):
+        for n in range(cb.UNDONE_MOST + 1):
+            for p in ("times-1", "times-2"):
+                cb.log("sent", f"batch-{n}", p)
+            self.assertIn("did not land", cb.Whose().known("times-1"))   # out, or refused
+            with cb.locked():
+                for p, why in (("times-1", cb.CUT_OFF), ("times-2", "refused: a link")):
+                    self.assertTrue(cb._take(p, f"batch-{n}", time.time() + 999))
+                    cb._give_back(f"batch-{n}", [p], why)
+            self.assertIn("did not land", cb.Whose().known("times-2"))
+            self.assertEqual(cb.Whose().known("times-1") is None, n < cb.UNDONE_MOST)
+        self.assertEqual((cb.root() / "again").read_text().split(), ["times-1"] * cb.UNDONE_MOST)
+
     def test_a_dead_batch_gives_its_puzzles_back_and_a_late_result_is_left(self):
         self.lend("batch-a", "times-1", "times-2", until=time.time() - 1)
         cb.poll()

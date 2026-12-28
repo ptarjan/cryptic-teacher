@@ -207,6 +207,11 @@ NIGHT_GUARD = 1.0
 # bridge alone would reach 99%, gave the burn 0, and the quota went unspent
 # (owner 2026-10-17: "Why aren't we burning").
 SPEND_WINDOW_S = 6 * 3600
+# Finding what the transcripts gained means a look at each of them, minutes on a busy disk for seconds of work, and
+# the pool stood still for it at every checkpoint. So a process of its own reads them (--refresh-spend), begun by a
+# width asked for this long after the last one ended, and the width goes by what that one had read.
+SPEND_REST_S = 600
+SPEND_OLD_S = 2 * 3600  # one older than this, with no read at work, is not gone by: they are read there and then
 # But the 6-hour rate is only for the short term (the night guard, the machine's
 # capacity). paced_need projects the bridge to the reset, a week out, and the
 # rooms' morning peak (1.4-3 pts/h) is not their mean: multiplied by 140 hours
@@ -841,11 +846,56 @@ def transcript_spend(projects, burn_cwd, start, end):
     return (sum(w for b, w, _ in marks if not b), sum(w for b, w, _ in marks if b), hours)
 
 
-def transcript_marks(projects, burn_cwd, start, end):
+def marks_file(week=False):
+    """Where transcript_marks keeps what it has read. Its mtime is when they were last read."""
+    folder = Path(os.environ.get("CT_MTIME_CACHE_DIR") or Path.home() / ".cache" / "ct-mtime")
+    return folder / ("plan-transcripts-week.json" if week else "plan-transcripts.json")
+
+
+def spend_read_lately(now):
+    """Whether the kept reading (marks_file) will do for a width asked at `now`, with a new one begun beside it when it is
+    due. False: there is none, or none lately."""
+    path = marks_file()
+    lock = path.with_suffix(".lock")
+    try:
+        age = now - path.stat().st_mtime
+    except OSError:
+        return False
+    if refresh_running(lock):
+        return True
+    if age > SPEND_REST_S:
+        try:
+            subprocess.Popen([str(Path(__file__).resolve().with_name("low_cpu.sh")), sys.executable,
+                              str(Path(__file__).resolve().with_name("prereset_plan.py")), "--refresh-spend"],
+                             stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                             start_new_session=True)
+        except OSError as exc:
+            print(f"spend: its reading was not started: {exc}", file=sys.stderr)
+            return False
+    return age <= SPEND_OLD_S
+
+
+def refresh_spend():
+    """--refresh-spend: read what the transcripts gained, for the next widths (spend_read_lately)."""
+    import fcntl
+    path = marks_file()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path.with_suffix(".lock"), "w") as hold:
+        try:
+            fcntl.flock(hold, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return 0
+        now = time.time()
+        transcript_marks(projects_dir(), REPO, now - SPEND_WINDOW_S, now)
+    return 0
+
+
+def transcript_marks(projects, burn_cwd, start, end, read=True):
     """([(the burn's?, token weight, epoch)], burn run-hours) over [start, end]
     from every transcript under projects: one mark per message id, the burn's
     being the records whose cwd is burn_cwd; a run-hour is a burn session's first
-    to last record in the span, subagents' records counting as tokens only."""
+    to last record in the span, subagents' records counting as tokens only. Without `read` it is what was kept when
+    they were last read, None when nothing was kept for this burn."""
     spend, spans = {}, {}
     burn_cwd = str(burn_cwd)
     # Per-transcript records are kept between runs with the byte offset read so far, so a
@@ -854,14 +904,19 @@ def transcript_marks(projects, burn_cwd, start, end):
     # One file a window size: the hourly spend (a one-hour window) drops every record older than its
     # start, so sharing one with the weekly bridge-mean refresh made that read the whole week from
     # scratch each day (52 CPU-s and 1.7 GB), and then be pruned to an hour by the next hourly run.
-    name = "plan-transcripts-week.json" if end - start > 2 * 86400 else "plan-transcripts.json"
-    cache_file = Path(os.environ.get("CT_MTIME_CACHE_DIR") or Path.home() / ".cache" / "ct-mtime") / name
+    cache_file = marks_file(week=end - start > 2 * 86400)
     try:
         cache = json.loads(cache_file.read_text(encoding="utf-8"))
         if cache.get("burn_cwd") != burn_cwd or cache.get("prices") != token_prices.STAMP:
             cache = {}  # the records hold weights: another burn's, or at other prices, are not these
     except (OSError, ValueError, AttributeError):
         cache = {}
+    if not read:
+        if "files" not in cache:
+            return None
+        for ent in cache["files"].values():
+            _tally(ent["recs"], start, end, spend, spans)
+        return list(spend.values()), sum(hi - lo for lo, hi in spans.values()) / 3600
     cache["burn_cwd"] = burn_cwd
     cache["prices"] = token_prices.STAMP
     files = cache.setdefault("files", {})
@@ -899,13 +954,7 @@ def transcript_marks(projects, burn_cwd, start, end):
             dirty = True
         recs = [r for r in recs + new if r[0] >= start - 3600]
         files[key] = {"off": tail.off, "ino": st.st_ino, "recs": recs}
-        for when, burn, mid, weight, sid, side in recs:
-            if not start <= when <= end:
-                continue
-            spend[mid] = (burn, weight, when)
-            if burn and not side:
-                lo, hi = spans.get(sid, (when, when))
-                spans[sid] = (min(lo, when), max(hi, when))
+        _tally(recs, start, end, spend, spans)
     for key in [k for k in files if k not in seen]:
         del files[key]
         dirty = True
@@ -915,7 +964,21 @@ def transcript_marks(projects, burn_cwd, start, end):
             json_merge.write_atomic(cache_file, json.dumps(cache), sync=False)
         except OSError:
             pass
+    else:
+        with contextlib.suppress(OSError):
+            os.utime(cache_file)
     return list(spend.values()), sum(hi - lo for lo, hi in spans.values()) / 3600
+
+
+def _tally(recs, start, end, spend, spans):
+    """Add a transcript's kept records over [start, end] to transcript_marks' sums."""
+    for when, burn, mid, weight, sid, side in recs:
+        if not start <= when <= end:
+            continue
+        spend[mid] = (burn, weight, when)
+        if burn and not side:
+            lo, hi = spans.get(sid, (when, when))
+            spans[sid] = (min(lo, when), max(hi, when))
 
 
 def split_rates(rise, other, burn, burn_hours):
@@ -1241,15 +1304,19 @@ def cpu_load(state_path):
     return max(0, busy - burn) / ticks, burn / ticks
 
 
-def spend_marks(now, window):
+def projects_dir():
+    return Path(os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude") / "projects"
+
+
+def spend_marks(now, window, kept=False):
     """(meter_rise, marks, the burn's run-hours) over the last `window` seconds: the
     marks are transcript_marks' and, as not the burn's, the cloud batches'. The rise is
-    None when the meter was not sampled lately."""
+    None when the meter was not sampled lately. `kept`: go by the transcripts as they were last read, if that will do."""
     import cloud_burn
     rise = meter_rise(_read(weekly_usage.SAMPLE_CSV_PATH), now - window, now)
     span = rise[1] * 3600 if rise else window
-    config = Path(os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude")
-    marks, run_hours = transcript_marks(config / "projects", REPO, now - span, now)
+    got = transcript_marks(projects_dir(), REPO, now - span, now, read=False) if kept and spend_read_lately(now) else None
+    marks, run_hours = got or transcript_marks(projects_dir(), REPO, now - span, now)
     return rise, marks + [(False, w, t) for w, t in cloud_burn.spend(now - span, now)], run_hours
 
 
@@ -1298,7 +1365,7 @@ def bridge_spend(home, lines, now=None, hours=None, spawn=True):
     None where `short` is split by tokens alone (it spreads the unseen spend over theirs)."""
     import cloud_burn
     now = now or time.time()
-    rise, marks, run_hours = spend_marks(now, SPEND_WINDOW_S)
+    rise, marks, run_hours = spend_marks(now, SPEND_WINDOW_S, kept=spawn)
     burn = burn_marks(marks)
     text = _read(Path(home) / BRIDGE_MEAN_FILE)
     per_weight, week_slot = fitted(text)

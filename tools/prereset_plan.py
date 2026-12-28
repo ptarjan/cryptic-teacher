@@ -54,6 +54,7 @@ rest in round-robin order). The cover never reorders that tail.
     tools/prereset_plan.py --nightly-pick solve MAX BLOCKED  # the nightly's cold solves (nightly_solve)
     tools/prereset_plan.py --rush [MINUTES]   # burn flat out until the weekly meter hits 100% or its reset (MINUTES is optional, unused)
     tools/prereset_plan.py --weekly           # pace the weekly meter, a window per manual reset (the default)
+    tools/prereset_plan.py --refresh-spend    # read what the transcripts gained, which --width starts and goes by
     tools/prereset_plan.py --refresh-bridge-mean [HOME]  # measure the bridge over 7 days into HOME/.prereset.bridge_mean
     tools/prereset_plan.py --resets           # the manual resets free before the natural one, the plan, and his nights
     tools/prereset_plan.py --resets-left N    # the owner's own count of manual resets left (his word beats the log)
@@ -2441,6 +2442,8 @@ def main():
     if "--refresh-bridge-mean" in sys.argv:
         rest = sys.argv[sys.argv.index("--refresh-bridge-mean") + 1:]
         return burn_pace.refresh_bridge_mean(rest[0] if rest else gitio.live_checkout(REPO))
+    if "--refresh-spend" in sys.argv:
+        return burn_pace.refresh_spend()
     if "--fill-by" in sys.argv:
         rest = sys.argv[sys.argv.index("--fill-by") + 1:]
         return burn_pace.set_fill_by(rest[0] if rest else "")

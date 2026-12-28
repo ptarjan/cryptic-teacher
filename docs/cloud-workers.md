@@ -20,7 +20,8 @@ due on each of several puzzles, in one run).
 - `wait` returns after about nine minutes. Call it again until it says `all done`. A session that ends its turn
   earlier stops its workers with it.
 - A puzzle that failed needs nothing from you: the machine that sent the batch reads the same result,
-  judges it, and queues the puzzle again when that is right.
+  judges it, and queues the puzzle again when that is right. What a usage limit cut off or left unstarted goes to a
+  later batch by itself, and so does the rest of a batch whose session stopped without a report (`cloud_burn.SILENT_S`).
 - If `start` fails, say what it printed in your last message and stop.
 
 **A preamble nobody has read** is read by the batch as a step before the puzzle's first hint: `tools/read_preamble.py`,
