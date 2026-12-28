@@ -218,7 +218,8 @@ def test_packs_are_indexed_together_past_the_limit():
         def packs(n):
             for _ in range(n):
                 gitio.out(*me, "commit", "-q", "--allow-empty", "-m", f"commit {len(list(objects.glob('pack/*.pack')))}", repo=repo)
-                gitio.out("repack", "-q", "-d", repo=repo)
+                # a pack made by hand: what `git repack` does to an index of packs is its version's own affair
+                gitio.out("pack-objects", "-q", str(objects / "pack" / "pack"), input=gitio.out("rev-parse", "HEAD", repo=repo), repo=repo)
         gitio.out("init", "-q", str(repo))
         packs(3)
         assert len(gitio.loose_packs(objects)) == 3
