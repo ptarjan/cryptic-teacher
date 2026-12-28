@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1285,15 +1286,42 @@
    },
    "length": 6,
    "clue": {
-    "text": "Condiment used in cooking the in Germany",
+    "text": "Condiment used in cooking in Germany",
     "enumeration": "6"
    },
    "solution": "GINGER",
-   "annotationWithheld": {
-    "why": "Held as 'Condiment used in cooking the in Germany': a word is missing after 'the', so part of the wordplay has no clue words, and no page image exists to supply it.",
-    "clue": "Condiment used in cooking the in Germany",
-    "answer": "GINGER",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Condiment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "used in",
+       "at": 10,
+       "note": "something used in a phrase is found inside it, so the letters are already there in a row"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cooking in Germany",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A German kitchen reaches for its favourite seasoning.",
+     "walkthrough": "'Used in' reads as plain kitchen talk, but it is the instruction to look within the words that follow.",
+     "definitionFit": "A hot spice, ground or fresh, that is added to flavour food."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "used"
+    }
    }
   },
   {

@@ -63,7 +63,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1011,15 +1012,64 @@
    },
    "length": 9,
    "clue": {
-    "text": "This animal roamed freely in",
+    "text": "This animal roamed freely in dry surroundings",
     "enumeration": "9"
    },
    "solution": "DROMEDARY",
-   "annotationWithheld": {
-    "why": "Held as 'This animal roamed freely in (9)': cut short after 'in'. An anagram of ROAMED goes inside DRY, but the word or words giving DRY are missing and no page image exists.",
-    "clue": "This animal roamed freely in",
-    "answer": "DROMEDARY",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This animal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 26,
+       "note": "in says that one piece sits inside another"
+      },
+      {
+       "text": "surroundings",
+       "at": 33,
+       "note": "surroundings are what lies all round something, so this piece goes on the outside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dry",
+       "at": 29,
+       "gives": "DRY",
+       "note": "dry is used as it stands, for its own letters"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "freely",
+         "at": 19,
+         "note": "freely means without restraint, so the letters may wander into any order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "roamed",
+         "at": 12
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A beast wanders at will across an arid landscape.",
+     "definitionFit": "A one-humped camel, bred for riding across deserts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "roamed"
+    }
    }
   },
   {

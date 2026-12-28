@@ -63,7 +63,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -438,15 +439,41 @@
    },
    "length": 6,
    "clue": {
-    "text": "Severe constriction at the assistant centre",
+    "text": "Severe constriction at the centre",
     "enumeration": "6"
    },
    "solution": "STRICT",
-   "annotationWithheld": {
-    "why": "Held as 'Severe constriction at the assistant centre': the word 'assistant' is stray print from a neighbouring column (the answer is hidden in 'constriction'), and no page image exists to read the true clue from.",
-    "clue": "Severe constriction at the assistant centre",
-    "answer": "STRICT",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Severe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "at the centre",
+       "at": 20,
+       "note": "what is at the centre of a word lies inside it, away from both ends"
+      }
+     ],
+     "parts": [
+      {
+       "words": "constriction",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A road has a bad bottleneck in the middle.",
+     "definitionFit": "Harsh and demanding, as of a teacher who insists that rules are obeyed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Severe"
+    }
    }
   },
   {
@@ -907,15 +934,36 @@
    },
    "length": 8,
    "clue": {
-    "text": "Hit with a service, nasty hangover",
+    "text": "Flattery left him with a nasty hangover",
     "enumeration": "8"
    },
    "solution": "DAMOCLES",
-   "annotationWithheld": {
-    "why": "Held as 'Hit with a service, nasty hangover': the sword hanging over the man suggests 'nasty hangover', but 'Hit with a service,' has no job and looks garbled; no page image exists to read the true clue from.",
-    "clue": "Hit with a service, nasty hangover",
-    "answer": "DAMOCLES",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flattery left him with a nasty hangover",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Flattery left him with a nasty hangover",
+       "at": 0,
+       "note": "it sounds like the morning after a drinking bout; split 'hangover' and think of a courtier with something hanging over him"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In the Greek legend a courtier who flattered King Dionysius was seated at a banquet beneath a sword held by a single hair.",
+     "definitionFit": "The courtier of legend whose fawning on a king earned him a seat under a sword suspended by a hair."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hangover"
+    }
    }
   },
   {
@@ -974,7 +1022,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Siberian place of punish- Peter ment from 3 down",
+    "text": "Siberian place of punishment from 3 down",
     "enumeration": "4-4",
     "separators": [
      {
@@ -984,11 +1032,40 @@
     ]
    },
    "solution": "SALTMINE",
-   "annotationWithheld": {
-    "why": "Held as 'Siberian place of punish- Peter ment from 3 down': the stray word 'Peter' from a neighbouring column splits 'punishment', and no page image exists to read the true clue from.",
-    "clue": "Siberian place of punish- Peter ment from 3 down",
-    "answer": "SALTMINE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Siberian place of punishment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 29,
+       "note": "from means made out of, so the same letters are used again in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "3 down",
+       "at": 34,
+       "gives": "AILMENTS",
+       "note": "this means the word that answers the clue at that number, so solve it first"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A prisoner is sent on to a labour camp from another cell block.",
+     "walkthrough": "'3 down' has to be replaced by its answer before the clue can be worked.",
+     "definitionFit": "Convicts and exiles in Russia were sent to dig in such workings as forced labour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "down"
+    }
    }
   },
   {

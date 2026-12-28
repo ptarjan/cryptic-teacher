@@ -19,7 +19,8 @@
   "previousOrigin": "model"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -302,15 +303,42 @@
    },
    "length": 4,
    "clue": {
-    "text": "None hurried to make port appointed",
+    "text": "None hurried to make port",
     "enumeration": "4"
    },
    "solution": "ORAN",
-   "annotationWithheld": {
-    "why": "Held as 'None hurried to make port appointed': O + RAN gives the port, but the last word 'appointed' is a stray with no job, and no page image exists to confirm the print.",
-    "clue": "None hurried to make port appointed",
-    "answer": "ORAN",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "port",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "None",
+       "at": 0,
+       "gives": "O",
+       "note": "none is nothing, and O looks like a zero"
+      },
+      {
+       "words": "hurried",
+       "at": 5,
+       "gives": "RAN",
+       "note": "to have hurried is to have moved fast on foot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody rushed to reach the harbour in time.",
+     "definitionFit": "A harbour city on the Mediterranean coast of Algeria."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "port"
+    }
    }
   },
   {
@@ -555,15 +583,60 @@
    },
    "length": 7,
    "clue": {
-    "text": "Animal refuge that's about friars, right for a certain group",
+    "text": "Animal-refuge that's about right for a certain group",
     "enumeration": "7"
    },
    "solution": "COTERIE",
-   "annotationWithheld": {
-    "why": "Held as 'Animal refuge that's about friars, right for a certain group': COTE + IE about R gives the answer, but 'friars' has no job; it is probably a misreading, and no page image exists to check.",
-    "clue": "Animal refuge that's about friars, right for a certain group",
-    "answer": "COTERIE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a certain group",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 21,
+       "note": "about can mean surrounding, so the other letters go round this piece"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Animal-refuge",
+         "at": 0,
+         "gives": "COTE",
+         "note": "a cote is a shelter for sheep or doves, as in dovecote"
+        },
+        {
+         "words": "that's",
+         "at": 14,
+         "gives": "IE",
+         "note": "that's is that is, shortened from the Latin id est to i.e."
+        }
+       ]
+      },
+      {
+       "words": "right",
+       "at": 27,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shelter for beasts turns out to suit one set of people.",
+     "walkthrough": "'About right' reads as 'more or less suitable'; split it, and 'about' does its own job.",
+     "definitionFit": "A small, exclusive circle of people who share an interest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
