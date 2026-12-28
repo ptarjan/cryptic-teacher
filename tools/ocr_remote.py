@@ -173,12 +173,17 @@ def kept(name, key_of, compute):
         pass
     value = compute()
     if key_of() == key:
-        KEPT.mkdir(parents=True, exist_ok=True)
-        # Two threads of one process ask at once (acquire_book --jobs 2): each its own file.
-        tmp = path.with_suffix(f".{os.getpid()}.{threading.get_ident()}.part")
-        tmp.write_text(json.dumps(value))
-        tmp.replace(path)
+        keep(path, value)
     return value
+
+
+def keep(path, value):
+    """Write `value` to `path` under KEPT, whole or not at all."""
+    KEPT.mkdir(parents=True, exist_ok=True)
+    # Two threads of one process ask at once (acquire_book --jobs 2): each its own file.
+    tmp = path.with_suffix(f".{os.getpid()}.{threading.get_ident()}.part")
+    tmp.write_text(json.dumps(value))
+    tmp.replace(path)
 
 
 def hash_of(files):
@@ -291,10 +296,7 @@ def code_hash():
         code = json.loads(path.read_text())
     except (OSError, ValueError):
         code = hash_of(tree_files(tree))
-        KEPT.mkdir(parents=True, exist_ok=True)
-        tmp = path.with_suffix(f".{os.getpid()}.part")
-        tmp.write_text(json.dumps(code))
-        tmp.replace(path)
+        keep(path, code)
     _TREES[code] = tree
     return code
 
