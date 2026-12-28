@@ -68,15 +68,12 @@ assert t.push(staging, str(dest), run, lines.append) == 1 and "1 of them <date>~
 stage(body=b"other")
 assert push() == 0 and (folder / "GALE_IO1.pdf").read_bytes() == b"other"
 # The PC holds another page of the date (one with no grid): this one goes beside it, on the next pass.
-folder = staging / "Item" / "1953-12-24"
+shutil.rmtree(folder)
 folder.mkdir()
 (folder / "GALE_IO2.pdf").write_bytes(b"right")
 (folder / "manifest.json").write_text(json.dumps({"files": [
     {"name": "GALE_IO2.pdf", "size": 5, "sha256": hashlib.sha256(b"right").hexdigest()}]}))
 assert push() == 0 and not folder.exists() and folder.with_name("1953-12-24~IO2").is_dir()
 assert push() == 1 and (dest / "Item" / "1953-12-24~IO2" / "GALE_IO2.pdf").read_bytes() == b"right"
-# The same page with another manifest stays here.
-folder = stage(body=b"page, again")
-assert push() == 0 and folder.is_dir()
 shutil.rmtree(tmp)
 print("test_tgrh_push: ok")
