@@ -73,5 +73,18 @@ check("lights that begin another attested phrase are left", repair_fetched.self_
 fixed, notes = repair_fetched.mechanical(copy.deepcopy(puzzle()), repair_fetched.ARCHIVE_FILER)
 check("mechanical names it for an archive reading", fixed["entries"][0].get("selfClued"), ["6-down"])
 
+
+
+def luther(pid):
+    return {"id": pid, "source": {"acquiredBy": "tools/file_gale_listener.py"}, "entries": [
+        entry(10, "down", "LUT", "Reformer who abhorred indulgence", "6", group=["10-down", "38-down"]),
+        entry(38, "down", "HER", "The feminine in 31", "3")]}
+
+
+named, _notes = repair_fetched.mechanical(luther("listener-99999"))
+check("a Listener's one-word head over its lights names the clued tail, whatever filed it",
+      named["entries"][0].get("selfClued"), ["38-down"])
+check("another paper's is left", repair_fetched.self_clue_tails(luther("cryptic-99999")), [])
+
 print(f"self_clue_tails: {'all checks passed' if not fails else f'{len(fails)} FAILED'}")
 raise SystemExit(1 if fails else 0)

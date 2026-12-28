@@ -471,7 +471,8 @@ def self_clue_tails(puzzle):
     "(5,3,9,4)". Nothing reader-side set `selfClued` (it was written by hand), so the gate held each tail's own
     count against the whole answer's and refused. A head whose count is one word over two lights (independent-1592's "(14)" over 7 + 7, its words merged with
     the tail's) or whose label contradicts the group (4026) is a misread and is never touched; nor is a tail whose
-    count the grid gave."""
+    count the grid gave. In a Listener a one-word count over all its lights' cells is read as printed (listener-612's
+    10-down "(6)" LUTHER, over 38-down's own HER)."""
     by_id = {entry_id(e): e for e in puzzle["entries"]}
     done = []
     for lead, h in groups.linked(puzzle["entries"]):
@@ -479,8 +480,12 @@ def self_clue_tails(puzzle):
         lead_id = entry_id(lead)
         clue = h.get("clue") or {}
         counts = enumeration.counts(clue.get("enumeration"))
-        if (not counts or clue.get("countFrom") == "grid" or any(g not in by_id for g in group)
-                or not group_repair._cuts_into(counts, [by_id[g]["length"] for g in group])):
+        if not counts or clue.get("countFrom") == "grid" or any(g not in by_id for g in group):
+            continue
+        lengths = [by_id[g]["length"] for g in group]
+        # The Listener's one-word answer over several lights ("(6)" over LUT + HER) is printed so.
+        one_word = str(puzzle.get("id", "")).startswith("listener-") and counts == [sum(lengths)]
+        if not (one_word or group_repair._cuts_into(counts, lengths)):
             continue
         # A head whose words open on the print's direction label ("Across ...") names the direction of its next lights:
         # a group whose tail runs the other way is not the print's (independent-4026's "Across" over 22-down).
@@ -503,16 +508,26 @@ def self_clue_tails(puzzle):
     return done
 
 
+def _self_clued_note(selves):
+    return f"{len(selves)} clued tail(s) of a linked answer named in selfClued: " + ", ".join(sorted(t for _, t in selves))
+
+
 def mechanical(puzzle, filer=None):
     """(puzzle mended, notes): the repairs above, on a copy, for an archive.org
     filer's file (or any puzzle `filer`, the tool about to write it, names
-    so); any other file comes back as it was. The queue writes each
+    so); a Listener from another filer has its self-clued tails named, and any
+    other file comes back as it was. The queue writes each
     reading through this (tools/scan_queue.file_puzzle), so a re-read never
     files what the sweep would have mended."""
     if any("number" not in e or "direction" not in e for e in puzzle.get("entries") or ()):
         return puzzle, []  # not a laid-out puzzle (a reading mid-build): nothing to name a light by
     if not (read_by_archive_filer(puzzle) or filer == ARCHIVE_FILER):
-        return puzzle, []
+        # A Listener read by any filer: its linked tails that are answers too.
+        if not str(puzzle.get("id", "")).startswith("listener-"):
+            return puzzle, []
+        fixed = copy.deepcopy(puzzle)
+        selves = self_clue_tails(fixed)
+        return (fixed, [_self_clued_note(selves)]) if selves else (puzzle, [])
     fixed = copy.deepcopy(puzzle)
     notes = []
     before = {entry_id(e): copy.deepcopy(e) for e in fixed["entries"]}
@@ -525,7 +540,7 @@ def mechanical(puzzle, filer=None):
                      + ", ".join(sorted(f"{h} {p}" for h, p, _ in swaps)))
     selves = self_clue_tails(fixed)
     if selves:
-        notes.append(f"{len(selves)} clued tail(s) of a linked answer named in selfClued: " + ", ".join(sorted(t for _, t in selves)))
+        notes.append(_self_clued_note(selves))
     marks = mend_clue_marks(fixed)
     if marks:
         notes.append(f"{len(marks)} clue(s) with stray marks or spaces mended")

@@ -163,6 +163,10 @@ to 1959). A band needs a share of about 5% or more and hand-read cases.
 | Book, Canberra, Guardian, Sunday Telegraph | about 2% or less | 24 (book, Canberra, Guardian) | no: rare |
 | Azed, Mephisto, TLS, Everyman | none, or almost none | 0 | no |
 
+Canberra was measured the same way over every hinted year (12-28): none before 1981; 1981-1995 0-4.1% (1988
+4.1%, 1989 3.7%, the rest under 3%), so no Canberra year is banded. A single puzzle can carry many
+(canberra-880131); it stays strict.
+
 No hand-read case had a separate signal word. Page crops checked: sundaytimes-1453, 1652, 1753,
 times-12066, ftcryptic-373, ftcryptic-1467, listener-1039: each clue reads as held.
 
