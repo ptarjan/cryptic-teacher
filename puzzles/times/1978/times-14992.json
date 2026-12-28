@@ -68,7 +68,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -331,15 +332,33 @@
    },
    "length": 6,
    "clue": {
-    "text": "Warren's tenant a 20 player Private please.",
+    "text": "Warren's tenant a 20 player",
     "enumeration": "6"
    },
    "solution": "RABBIT",
-   "annotationWithheld": {
-    "why": "Held as 'Warren's tenant a 20 player Private please.': the stray words 'Private please.' have run in from elsewhere on the page and have no job in the clue; no page image exists to show what was printed.",
-    "clue": "Warren's tenant a 20 player Private please.",
-    "answer": "RABBIT",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Warren's tenant",
+      "at": 0,
+      "meaning": "a warren is a network of burrows, so its tenant is the long-eared animal living there"
+     },
+     {
+      "text": "a 20 player",
+      "at": 16,
+      "meaning": "20 sends you to the answer at 20 across, describing someone very bad at a game such as tennis or golf"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone renting from a landlord called Warren is one of a large group of players.",
+     "walkthrough": "'Warren' looks like a landlord's name. The number is a cross-reference, not a count of players.",
+     "definitionFit": "The burrowing animal lives in a warren, and British sporting slang gives the same name to a very poor player."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Warren's"
+    }
    }
   },
   {
