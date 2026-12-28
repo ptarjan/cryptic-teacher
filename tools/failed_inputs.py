@@ -30,12 +30,16 @@ and decide: `triage annotate` lists them, `clear` retries one.
 
 A transient failure is never recorded, because it says nothing about the item.
 That covers a usage lockout, an expired login, a network error, an overloaded
-API, any other API error (a content filter's too), or a model call that ran out
+API, any other API error, or a model call that ran out
 of time. `record` refuses those itself (TRANSIENT below), so no caller can charge an
 item for them. The check reads the CLI's last words, so it is skipped for
 --judged failures: a validator's or applier's verdict on the output is about the
 item by definition, and it quotes clue text that could contain any word. Only the
 CLI's "API Error:" is refused from those too (API_ERROR), and a row holding it is due.
+
+One API error is the item's: the content filter blocking the model's output
+(BLOCKED). It blocks the same puzzle again, so it is recorded like any failure,
+under REFUSAL, and `triage` lists it.
 
     python3 tools/failed_inputs.py record <kind> <id> --reason "..." [--judged]
     python3 tools/failed_inputs.py clear <kind> <id> [<id> ...]   # it succeeded, or retry it
@@ -95,6 +99,11 @@ TRANSIENT = re.compile(
 # The CLI's own words for a call the API refused or dropped, of any kind (a 5xx, a content filter, a bad request):
 # no validator or applier says them, so they are never a verdict on the item, whoever records them.
 API_ERROR = re.compile(r"\bAPI Error(?::| \()")
+
+# The one API error that is about the item: the output the model wrote for it was blocked. REFUSAL is what the
+# record says, in place of the CLI's line (which API_ERROR would hold due).
+BLOCKED = re.compile(r"Output blocked by content filtering policy")
+REFUSAL = "refused: the content filter blocked the model's output"
 
 # The machine's, never the puzzle's: downloads.MediaMissing / the old import-time exit.
 MEDIA_DOWN = re.compile(r"\.on-media-disk is missing|media disk (?:is )?not mounted", re.IGNORECASE)
@@ -542,12 +551,14 @@ def cmd_record(args):
         print(f"not recording {args.id}: the media disk did not serve the run (missing, or a file on it refused "
               "this account), it stays due")
         sys.exit(3)
-    if (API_ERROR if args.judged else TRANSIENT).search(args.reason or ""):
+    reason = args.reason or ""   # whole: a judgement is read later, never cut
+    if BLOCKED.search(reason):
+        reason = REFUSAL
+    elif (API_ERROR if args.judged else TRANSIENT).search(reason):
         print(f"not recording {args.id}: that failure was ours or the "
               "network's, not the item's — it retries next run")
         sys.exit(3)   # a caller that alerts on a real failure tests for this
     data = load()
-    reason = args.reason or ""   # whole: a judgement is read later, never cut
     held = committed(args.id)
     kind = args.kind
     if args.withdrawn and kind == "annotate" and spent_retry(held, data, args.id):

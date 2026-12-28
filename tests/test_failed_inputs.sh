@@ -69,7 +69,6 @@ check "ct-1 is skipped" "$(ledger skipped annotate)" "ct-1"
 
 echo "a transient failure is not recorded, so it retries next night"
 record_annotate_failure ct-2 "ct-2 failed: API Error: 529 overloaded" >/dev/null
-record_annotate_failure ct-2 "API Error: Output blocked by content filtering policy" >/dev/null
 record_annotate_failure ct-2 "API Error: 400 invalid_request_error" --judged >/dev/null
 record_annotate_failure ct-2 "ct-2 failed: Claude AI usage limit reached" >/dev/null
 record_annotate_failure ct-2 "You've hit your monthly spend limit" >/dev/null
@@ -93,6 +92,12 @@ record_annotate_failure ct-2 "read_preamble: ct-2: model call timed out: claude 
 check "a model call out of time is not the puzzle's" "$(ledger skipped annotate)" "ct-1"
 record_annotate_failure ct-2 "subprocess.TimeoutExpired: Command '['python3', 'tools/annotate_check.py', 'ct-2']' timed out after 600 seconds" >/dev/null
 check "a script of ours out of time on it is" "$(ledger skipped annotate | xargs)" "ct-1 ct-2"
+ledger clear annotate ct-2 >/dev/null
+
+echo "output the content filter blocked is the puzzle's: recorded, parked and listed, not tried without limit"
+record_annotate_failure ct-2 "API Error: Output blocked by content filtering policy " >/dev/null
+check "ct-2 is skipped" "$(ledger skipped annotate | xargs)" "ct-1 ct-2"
+check "and listed as refused" "$(ledger triage annotate | grep -c "refused: the content filter.*ct-2")" "1"
 ledger clear annotate ct-2 >/dev/null
 
 echo "the next night the failed puzzle is left out and the budget refilled"
