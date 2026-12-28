@@ -94,6 +94,16 @@
     "answer": "KISSES",
     "sure": 99,
     "flag": false
+   },
+   "7-down": {
+    "answer": "THEATRE",
+    "sure": 88,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "PAPER",
+    "sure": 82,
+    "flag": false
    }
   }
  },
@@ -468,10 +478,8 @@
     "text": "See 21"
    },
    "solution": "THEATRE",
-   "annotationWithheld": {
-    "why": "'See 21' is all that is printed here, and the clue at 21 across, 'Saving necessity, which brings no', stops short before the words that would cover this light: the page is needed to read it",
-    "clue": "See 21",
-    "answer": "THEATRE"
+   "annotation": {
+    "seeClue": "21-across"
    }
   },
   {
@@ -674,15 +682,14 @@
    },
    "length": 5,
    "clue": {
-    "text": "Woodwork, without cavil:",
+    "text": "Woodwork, without cavil.",
     "enumeration": "5"
    },
    "solution": "ENTRY",
    "annotationWithheld": {
-    "why": "'Woodwork, without cavil:' is CARPENTRY less CARP, giving ENTRY, but no word defines the answer: the clue ends on a colon, so its definition looks to be cut off, and the page is needed to read it",
-    "clue": "Woodwork, without cavil:",
-    "answer": "ENTRY",
-    "recheck": "the page image is kept at home and that run could not open it"
+    "why": "The printed page reads 'Woodwork, without cavil. (5)', with nothing lost after it. CARPENTRY less CARP gives ENTRY, but every word is wordplay and no word defines the answer.",
+    "clue": "Woodwork, without cavil.",
+    "answer": "ENTRY"
    }
   },
   {
@@ -993,15 +1000,31 @@
    },
    "length": 5,
    "clue": {
-    "text": "Saving necessity, which brings no",
+    "text": "Saving necessity, which brings no profit to the 7.",
     "enumeration": "5"
    },
    "solution": "PAPER",
-   "annotationWithheld": {
-    "why": "'Saving necessity, which brings no' stops short after 'no': the rest of the sentence is missing (it seems to run on into 7 down, whose clue is 'See 21'), and the page is needed to read it",
-    "clue": "Saving necessity, which brings no",
-    "answer": "PAPER",
-    "recheck": "the page image is kept at home and that run could not open it"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Saving necessity",
+      "at": 0,
+      "meaning": "in wartime Britain households were told to save this for salvage, because it was scarce"
+     },
+     {
+      "text": "which brings no profit to the 7",
+      "at": 18,
+      "meaning": "7 down is a playhouse, where this is slang for free tickets, which earn nothing"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The puzzle appeared in January 1943, when saving waste for salvage was a national duty; the second half uses stage slang for free tickets.",
+     "definitionFit": "It was collected for salvage in wartime, and in stage slang it means complimentary tickets, which bring in no money."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Saving"
+    }
    }
   },
   {
