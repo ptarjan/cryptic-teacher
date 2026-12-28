@@ -15,8 +15,81 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-28",
+  "check": "28 entries, 60 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "FERMENT",
+    "sure": 95,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "HEIRESS",
+    "sure": 97,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "REGULARINCOME",
+    "sure": 97,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "VACUUMCLEANER",
+    "sure": 98,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "SADISTS",
+    "sure": 96,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "GRAIN",
+    "sure": 93,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "GRANADA",
+    "sure": 97,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "APPLIED",
+    "sure": 97,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "EPITAPH",
+    "sure": 98,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "HOLST",
+    "sure": 98,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "NAILFILES",
+    "sure": 96,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "ALIVE",
+    "sure": 92,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "ROYALSTANDARD",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -35,6 +108,68 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FAMILYBUTCHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "meat supplier",
+      "at": 55
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "off",
+       "at": 21,
+       "note": "off can mean gone bad or awry, so the letters are out of their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "dismiss",
+         "at": 26,
+         "note": "to dismiss is to send away, so something is taken out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "If the lamb curry",
+         "at": 0
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "initial",
+           "at": 47,
+           "note": "initial means at the start, so only an opening letter is wanted"
+          }
+         ],
+         "parts": [
+          {
+           "words": "restaurant's",
+           "at": 34
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diner with a bad curry blames whoever sold the restaurant its meat.",
+     "walkthrough": "The cooking picture runs right through to the definition; 'dismiss' is an order to the solver about one letter, not about a waiter.",
+     "definitionFit": "A small independent shop selling joints and chops provides meat for its customers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dismiss"
+    }
    }
   },
   {
@@ -48,6 +183,29 @@
    "clue": {
     "text": "Make liquor cause a flurry of emotion",
     "enumeration": "7"
+   },
+   "solution": "FERMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make liquor",
+      "at": 0,
+      "meaning": "to turn sugar into alcohol with yeast, as in brewing"
+     },
+     {
+      "text": "cause a flurry of emotion",
+      "at": 12,
+      "meaning": "to stir up excitement or unrest among people"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as one sentence about drink making people emotional; the second half starts at 'cause'.",
+     "definitionFit": "Yeast does this to sugar to produce alcohol, and an agitator does it when stirring up trouble."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cause"
+    }
    }
   },
   {
@@ -61,6 +219,58 @@
    "clue": {
     "text": "Lady teacher, 49, Head of English, discharged for hurting opponents",
     "enumeration": "7"
+   },
+   "solution": "MISSILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "discharged for hurting opponents",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Lady teacher",
+       "at": 0,
+       "gives": "MISS",
+       "note": "miss is what British pupils call a woman teacher"
+      },
+      {
+       "words": "49",
+       "at": 14,
+       "gives": "IL",
+       "note": "IL is one short of L, fifty, in Roman numerals"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Head of",
+         "at": 18,
+         "note": "the head of a word is its front, so only the opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "English",
+         "at": 26
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A middle-aged head of department has been sacked for injuring her rivals.",
+     "walkthrough": "'Discharged' means fired, but from a launcher rather than a job. Strictly 49 is XLIX in Roman numerals; crosswords accept IL.",
+     "definitionFit": "A rocket or other weapon is fired at enemies in order to injure them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "discharged"
+    }
    }
   },
   {
@@ -74,6 +284,41 @@
    "clue": {
     "text": "Varsity chaps having authority over something fundamental",
     "enumeration": "5"
+   },
+   "solution": "BASIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "something fundamental",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Varsity chaps",
+       "at": 0,
+       "gives": "BAS",
+       "note": "a BA is a Bachelor of Arts, a university graduate, here in the plural"
+      },
+      {
+       "words": "having authority over",
+       "at": 14,
+       "gives": "IC",
+       "note": "IC is the abbreviation for in charge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "University men are in control of a thing that really matters.",
+     "walkthrough": "'Varsity' is an old British word for university, especially Oxford or Cambridge.",
+     "definitionFit": "An essential or elementary point, the sort you learn first, is fundamental; the plural is the commoner noun."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "chaps"
+    }
    }
   },
   {
@@ -87,6 +332,40 @@
    "clue": {
     "text": "Crush the counter-revolution!",
     "enumeration": "7"
+   },
+   "solution": "TROUNCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crush",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "revolution",
+       "at": 18,
+       "note": "a revolution is an overturning of the existing order, here the order of the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "counter",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ruler orders that an uprising against the new regime be put down.",
+     "walkthrough": "The hyphen hides the join: 'counter' supplies the letters and 'revolution' is what happens to them.",
+     "definitionFit": "To defeat an opponent heavily is to crush them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "revolution"
+    }
    }
   },
   {
@@ -100,6 +379,34 @@
    "clue": {
     "text": "Lady in waiting?",
     "enumeration": "7"
+   },
+   "solution": "HEIRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lady in waiting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lady in waiting",
+       "at": 0,
+       "note": "not a royal attendant: a woman waiting for something that will one day come to her"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A lady-in-waiting attends a queen; this woman is waiting for a will to be read.",
+     "definitionFit": "A woman due to inherit a fortune has to wait until its present owner dies."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "waiting"
+    }
    }
   },
   {
@@ -119,6 +426,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "REGULARINCOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One's daily bread",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One's daily bread",
+       "at": 0,
+       "note": "bread is slang for money, and daily suggests that it keeps on arriving"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The phrase comes from the Lord's Prayer; here the bread is earned, not baked.",
+     "definitionFit": "Bread is slang for money, so daily bread is money that comes in steadily."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bread"
+    }
    }
   },
   {
@@ -132,6 +467,44 @@
    "clue": {
     "text": "Bug souvenir one left out",
     "enumeration": "5"
+   },
+   "solution": "VIRUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bug",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "left out",
+       "at": 17,
+       "note": "left out means omitted, so some letters are dropped, and out also says the rest are disordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "souvenir",
+       "at": 4
+      },
+      {
+       "words": "one",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An insect keepsake has had one item omitted.",
+     "walkthrough": "The letters of 'one' are scattered through 'souvenir', and what remains still has to be rearranged.",
+     "definitionFit": "A bug is an everyday name for an infection, or for the germ that causes it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bug"
+    }
    }
   },
   {
@@ -151,6 +524,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "VACUUMCLEANER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A remover of dirt in piles",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A remover of dirt in piles",
+       "at": 0,
+       "note": "a pile is also the raised surface of a carpet, where dust collects"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The piles are not heaps of dirt but the tufts of carpets.",
+     "definitionFit": "This household machine sucks dust out of the pile of a carpet."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "piles"
+    }
    }
   },
   {
@@ -164,6 +565,40 @@
    "clue": {
     "text": "Giving bigot's new position",
     "enumeration": "9"
+   },
+   "solution": "BESTOWING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Giving",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "position",
+       "at": 19,
+       "note": "to position things is to place or arrange them, so the letters are set out afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bigot's new",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An intolerant person has taken up a fresh stance.",
+     "walkthrough": "'New' looks like the anagram signal, but its letters are needed; 'position' does the arranging.",
+     "definitionFit": "To confer a gift or an honour on someone is to give it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "new"
+    }
    }
   },
   {
@@ -177,6 +612,49 @@
    "clue": {
     "text": "He makes tea after giving second-rate film to Uncle!",
     "enumeration": "7"
+   },
+   "solution": "BLENDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He makes tea",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after giving",
+       "at": 13,
+       "note": "one thing is given first and the other comes after it, so this sets the order of the pieces"
+      }
+     ],
+     "parts": [
+      {
+       "words": "second-rate film",
+       "at": 26,
+       "gives": "B",
+       "note": "a B film was the cheaper supporting picture in a cinema programme"
+      },
+      {
+       "words": "Uncle",
+       "at": 46,
+       "gives": "LENDER",
+       "note": "uncle is old slang for a pawnbroker, who advances money against goods"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man puts the kettle on once he has handed a relative a poor movie.",
+     "walkthrough": "'Uncle' is not a relative or Uncle Sam: it is old slang for a pawnbroker.",
+     "definitionFit": "A worker who mixes different leaves to create a particular tea makes it, though not in a pot."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Uncle"
+    }
    }
   },
   {
@@ -190,6 +668,40 @@
    "clue": {
     "text": "Shift mice she destroyed",
     "enumeration": "7"
+   },
+   "solution": "CHEMISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shift",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "destroyed",
+       "at": 15,
+       "note": "something destroyed is broken up, so the letters lose their original order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mice she",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to clear away the mice a woman has killed.",
+     "walkthrough": "'Shift' reads as an order to move something; here it is a noun, a garment.",
+     "definitionFit": "A shift is a loose, straight dress or a woman's undergarment, which also goes by this French name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Shift"
+    }
    }
   },
   {
@@ -203,6 +715,51 @@
    "clue": {
     "text": "A little undiluted ale doctor put out of sight!",
     "enumeration": "7"
+   },
+   "solution": "CONCEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "put out of sight",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A little undiluted",
+       "at": 0,
+       "gives": "CONC",
+       "note": "undiluted means concentrated, and a little of that word is its usual abbreviation, conc"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "doctor",
+         "at": 23,
+         "note": "to doctor something is to tamper with it, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ale",
+         "at": 19
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A physician has hidden a drop of strong beer.",
+     "walkthrough": "'Doctor' is a verb here, not a medic, so neither DR nor MO is wanted.",
+     "definitionFit": "To hide something is to place it where nobody can see it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "doctor"
+    }
    }
   },
   {
@@ -216,6 +773,41 @@
    "clue": {
     "text": "Free Council draw",
     "enumeration": "5"
+   },
+   "solution": "UNTIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Free",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Council",
+       "at": 5,
+       "gives": "UN",
+       "note": "the UN is the United Nations, known for its Security Council"
+      },
+      {
+       "words": "draw",
+       "at": 13,
+       "gives": "TIE",
+       "note": "a draw is a match that ends level"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The local authority is running a raffle with no entry charge.",
+     "walkthrough": "'Free' looks like an adjective meaning without charge; it is a verb.",
+     "definitionFit": "To free someone who is bound, you loosen the knots."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Free"
+    }
    }
   },
   {
@@ -229,6 +821,49 @@
    "clue": {
     "text": "Medicine man introduces Princess to poet",
     "enumeration": "9"
+   },
+   "solution": "DISPENSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Medicine man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "introduces",
+       "at": 13,
+       "note": "to introduce something is to lead into it, so one piece comes in front of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Princess",
+       "at": 24,
+       "gives": "DI",
+       "note": "Di is the familiar short name of Diana, Princess of Wales"
+      },
+      {
+       "words": "poet",
+       "at": 36,
+       "gives": "SPENSER",
+       "note": "Edmund Spenser was the Elizabethan poet who wrote The Faerie Queene"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tribal healer presents a royal lady to a writer of verse.",
+     "walkthrough": "'Medicine man' suggests a tribal healer, but this one works at a chemist's shop.",
+     "definitionFit": "A pharmacist makes up and hands out medicines, so he is literally a man of medicine."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "introduces"
+    }
    }
   },
   {
@@ -242,6 +877,33 @@
    "clue": {
     "text": "People are pained by their search for excitement",
     "enumeration": "7"
+   },
+   "solution": "SADISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "People are pained by their search for excitement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "People are pained by their search for excitement",
+       "at": 0,
+       "note": "the people in pain are not the ones doing the searching: 'their' points to somebody else"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds as if thrill-seekers hurt themselves; in fact they hurt others.",
+     "definitionFit": "They get their thrills from being cruel, so other people suffer for their excitement."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "their"
+    }
    }
   },
   {
@@ -255,6 +917,47 @@
    "clue": {
     "text": "Talked about Cronin's first novel hero: a journalist",
     "enumeration": "9"
+   },
+   "solution": "CHATTERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Talked",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 7,
+       "gives": "C",
+       "note": "C is the abbreviation for circa, Latin for about"
+      },
+      {
+       "words": "Cronin's first novel hero",
+       "at": 13,
+       "gives": "HATTER",
+       "note": "A. J. Cronin's first novel was Hatter's Castle (1931), centred on James Brodie, who sells hats"
+      },
+      {
+       "words": "a journalist",
+       "at": 40,
+       "gives": "ED",
+       "note": "ed is the abbreviation for editor, a senior journalist"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People discussed the reporter at the centre of a writer's debut book.",
+     "walkthrough": "'Talked about' wants to be one phrase; split it after 'Talked'. The Cronin reference is to Hatter's Castle, set in Scotland.",
+     "definitionFit": "To chat away or gossip is to talk, here in the past tense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -268,6 +971,70 @@
    "clue": {
     "text": "Showing nimbleness of foot, a foreign soldier is fired by Yorkist chief",
     "enumeration": "7"
+   },
+   "solution": "AGILITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Showing nimbleness of foot",
+      "at": 0,
+      "note": "the clue phrase describes a display of this quality; the grid has the noun for the quality itself"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 55,
+       "note": "by means next to, so one piece stands beside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 28,
+       "gives": "A"
+      },
+      {
+       "words": "foreign soldier",
+       "at": 30,
+       "gives": "GI",
+       "note": "a GI is an American soldier, foreign to a British solver"
+      },
+      {
+       "words": "is fired",
+       "at": 46,
+       "gives": "LIT",
+       "note": "something fired has been set alight, so it is lit"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "chief",
+         "at": 66,
+         "note": "the chief is the one at the head, so only the leading letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Yorkist",
+         "at": 58
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quick-footed mercenary is dismissed by a commander in the Wars of the Roses.",
+     "walkthrough": "'Fired' suggests a sacking, or a shot, but it means set alight. The Yorkists were one side in England's Wars of the Roses.",
+     "definitionFit": "Being light and quick on one's feet is what a gymnast or dancer displays."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fired"
+    }
    }
   },
   {
@@ -281,6 +1048,42 @@
    "clue": {
     "text": "Unusual fuel, tar — easily gives up water content!",
     "enumeration": "7"
+   },
+   "solution": "TEARFUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "easily gives up water content",
+      "at": 20,
+      "note": "the clue phrase says what such a person does; the grid has the adjective describing them"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Unusual",
+       "at": 0,
+       "note": "unusual means out of the ordinary, so the letters are not in their normal order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fuel, tar",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An odd sort of tarry fuel dries out without trouble.",
+     "walkthrough": "The water is not in the fuel: it comes from the eyes.",
+     "definitionFit": "Someone who is apt to weep readily lets water go."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "water"
+    }
    }
   },
   {
@@ -294,6 +1097,29 @@
    "clue": {
     "text": "Makes alcohol in the wood",
     "enumeration": "5"
+   },
+   "solution": "GRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Makes alcohol",
+      "at": 0,
+      "meaning": "barley, rye and the like are what whisky and beer are produced from"
+     },
+     {
+      "text": "in the wood",
+      "at": 14,
+      "meaning": "the pattern of lines you can see in a plank or a table top"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as one phrase, like beer brewed in a cask; cut it after 'alcohol' and each half points to the same word.",
+     "definitionFit": "Cereal such as barley is what whisky is made from, and the lines running through timber share the name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wood"
+    }
    }
   },
   {
@@ -307,6 +1133,29 @@
    "clue": {
     "text": "Iberian Community-TV producers!",
     "enumeration": "7"
+   },
+   "solution": "GRANADA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Iberian Community",
+      "at": 0,
+      "meaning": "a city and province in Andalusia, southern Spain, home of the Alhambra"
+     },
+     {
+      "text": "TV producers",
+      "at": 18,
+      "meaning": "the British company that has made Coronation Street since 1960"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The hyphen in 'Community-TV' is a disguise: divide the clue there. The TV company is based in Manchester and makes the soap Coronation Street.",
+     "definitionFit": "It is both a Spanish city and province and the name of a British television company."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Community"
+    }
    }
   },
   {
@@ -320,6 +1169,29 @@
    "clue": {
     "text": "Showed desire to be a candidate put to practical use",
     "enumeration": "7"
+   },
+   "solution": "APPLIED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Showed desire to be a candidate",
+      "at": 0,
+      "meaning": "sent in a form or letter asking for a job"
+     },
+     {
+      "text": "put to practical use",
+      "at": 32,
+      "meaning": "used for a real purpose, as in the kind of science or maths that is not pure"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as one sentence about a useful ambition; the break comes after 'candidate'.",
+     "definitionFit": "Someone who sent in a form for a job did this, and so did someone who used a theory in practice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "candidate"
+    }
    }
   },
   {
@@ -333,6 +1205,34 @@
    "clue": {
     "text": "Deadline?",
     "enumeration": "7"
+   },
+   "solution": "EPITAPH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deadline",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Deadline",
+       "at": 0,
+       "note": "split it in two: a line of words written for the dead"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The usual sense, a time limit, is the trap; take 'dead' and 'line' separately.",
+     "definitionFit": "An inscription on a tombstone is a line about someone who has died."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Deadline"
+    }
    }
   },
   {
@@ -346,6 +1246,34 @@
    "clue": {
     "text": "Composer associated with the music of the spheres?",
     "enumeration": "5"
+   },
+   "solution": "HOLST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Composer associated with the music of the spheres",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Composer associated with the music of the spheres",
+       "at": 0,
+       "note": "the spheres are heavenly bodies, and an English composer wrote an orchestral suite about them"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The music of the spheres is an ancient idea that heavenly bodies make harmony as they move; here it points to a suite with a movement for each of seven.",
+     "definitionFit": "Gustav, the English composer of The Planets, wrote music about heavenly spheres."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spheres"
+    }
    }
   },
   {
@@ -359,6 +1287,59 @@
    "clue": {
     "text": "Pretended an Italian runner put on nothing clean",
     "enumeration": "7"
+   },
+   "solution": "SHAMPOO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "clean",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "put on",
+       "at": 28,
+       "note": "to put something on is to add it, so more pieces are attached"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pretended",
+       "at": 0,
+       "gives": "SHAM",
+       "note": "sham as an adjective means pretended or false"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "an Italian runner",
+         "at": 10,
+         "gives": "PO",
+         "note": "a runner can be a river, and the Po flows across northern Italy"
+        },
+        {
+         "words": "nothing",
+         "at": 35,
+         "gives": "O",
+         "note": "nothing is zero, written as the letter O"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An athlete from Italy was said, falsely, to have worn no clean clothes.",
+     "walkthrough": "The 'runner' is not an athlete: a river runs too.",
+     "definitionFit": "To clean hair or a carpet with a soapy lather is to do this to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "runner"
+    }
    }
   },
   {
@@ -378,6 +1359,34 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "NAILFILES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Causing abrasions on one's fingertips",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Causing abrasions on one's fingertips",
+       "at": 0,
+       "note": "think of rubbing down the hard part at the end of each finger, as a manicurist does, not of grazed skin"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The surface suggests an injury; the abrasion is deliberate and cosmetic.",
+     "definitionFit": "These manicure tools have a rough surface that wears down the ends of the fingers to shape them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "abrasions"
+    }
    }
   },
   {
@@ -391,6 +1400,29 @@
    "clue": {
     "text": "Switched on quick!",
     "enumeration": "5"
+   },
+   "solution": "ALIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Switched on",
+      "at": 0,
+      "meaning": "said of a circuit or a microphone carrying current, or of an alert person"
+     },
+     {
+      "text": "quick",
+      "at": 12,
+      "meaning": "an old sense, living, as in 'the quick and the dead'"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Quick' has nothing to do with speed: it keeps its old sense, as in 'the quick and the dead'.",
+     "definitionFit": "An electrical circuit with the power on is said to be this, and 'quick' once meant living."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quick"
+    }
    }
   },
   {
@@ -410,6 +1442,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ROYALSTANDARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Has a flutter on the Queen's behalf",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Has a flutter on the Queen's behalf",
+       "at": 0,
+       "note": "a flutter is British slang for a small bet, but here something really does flutter, in the wind"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Nobody is betting: look for something that moves in the breeze. The Queen is Elizabeth II, on the throne when the clue was printed.",
+     "definitionFit": "This flag flies over a palace or other building when the British monarch is there."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flutter"
+    }
    }
   }
  ]
