@@ -15,8 +15,82 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-28",
+  "check": "36 entries, 70 crossings, 0 conflicts, agrees with the 21 answers the paper printed",
+  "printed": {
+   "1-down": "SMOTHER",
+   "2-down": "FOOLISH",
+   "3-down": "ETNA",
+   "6-down": "MONOCLE",
+   "8-across": "IMPOSTOR",
+   "10-across": "STALWART",
+   "11-across": "INSECURE",
+   "12-down": "TAIL",
+   "13-down": "SCUM",
+   "14-across": "ASS",
+   "14-down": "ARBITRATOR",
+   "15-across": "ARCHER",
+   "17-down": "NOTE",
+   "18-down": "YARD",
+   "19-across": "LIMERICK",
+   "20-down": "INITIAL",
+   "21-down": "EXTINCT",
+   "28-across": "WISTARIA",
+   "29-across": "MACARONI",
+   "31-across": "LINNET",
+   "33-across": "SLATER"
+  },
+  "reopened": {
+   "25-down": "EARNING"
+  },
+  "looked": {
+   "5-down": {
+    "answer": "CROSSPATCH",
+    "sure": 98,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "LITERAL",
+    "sure": 97,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "TESS",
+    "sure": 99,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "HEAVENLY",
+    "sure": 98,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "SHORTLY",
+    "sure": 98,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "EARNING",
+    "sure": 70,
+    "flag": true
+   },
+   "27-across": {
+    "answer": "HEAD",
+    "sure": 92,
+    "flag": false
+   },
+   "30-down": {
+    "answer": "CODE",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +104,31 @@
     "text": "Stifle",
     "enumeration": "7"
    },
-   "solution": "SMOTHER"
+   "solution": "SMOTHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stifle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Stifle",
+       "at": 0,
+       "note": "to cut off the air, or to keep something such as a yawn or a rumour from getting out"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "To stop someone breathing, or to suppress a sound or feeling, is the sense both verbs share."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 2,
@@ -44,7 +142,60 @@
     "text": "To upset a game in fish is silly",
     "enumeration": "7"
    },
-   "solution": "FOOLISH"
+   "solution": "FOOLISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "silly",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "one piece sits inside another, as a thing kept in a box does"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fish",
+       "at": 19,
+       "gives": "FISH",
+       "note": "used just as it is printed"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "To upset",
+         "at": 0,
+         "note": "to upset something is to overturn it, so in a down entry the piece runs upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a game",
+         "at": 9,
+         "gives": "LOO",
+         "note": "loo is an old card game played for a pool of stakes"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Spoiling a match played among fish would be a daft thing to do.",
+     "walkthrough": "Loo was a popular British parlour card game; setters of the 1930s expected solvers to know it.",
+     "definitionFit": "Both adjectives describe behaviour lacking good sense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
+   }
   },
   {
    "number": 3,
@@ -58,7 +209,41 @@
     "text": "Upset a prefix and get a mountain",
     "enumeration": "4"
    },
-   "solution": "ETNA"
+   "solution": "ETNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a mountain",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Upset",
+       "at": 0,
+       "note": "upset means overturned, so in a down entry the letters run from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a prefix",
+       "at": 6,
+       "gives": "ANTE",
+       "note": "ante- is a prefix meaning before, as in anteroom"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Disturbing the front of a word somehow conjures up a peak.",
+     "definitionFit": "It is the volcano that towers over eastern Sicily."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Upset"
+    }
+   }
   },
   {
    "number": 4,
@@ -71,6 +256,12 @@
    "clue": {
     "text": "One can see it is in nationality",
     "enumeration": "7"
+   },
+   "solution": "BRITISH",
+   "annotationWithheld": {
+    "why": "One can see it is in nationality: 'it is' gives IT and IS inside the answer, but no clue word gives the BR and H around them",
+    "clue": "One can see it is in nationality",
+    "answer": "BRITISH"
    }
   },
   {
@@ -84,6 +275,12 @@
    "clue": {
     "text": "Pretty, but arrive at the beginning",
     "enumeration": "6"
+   },
+   "solution": "COMELY",
+   "annotationWithheld": {
+    "why": "Pretty, but arrive at the beginning: 'arrive' gives COME at the start, but no clue word gives the final LY",
+    "clue": "Pretty, but arrive at the beginning",
+    "answer": "COMELY"
    }
   },
   {
@@ -97,6 +294,34 @@
    "clue": {
     "text": "Not a first-aid effort, but a bad-tempered person",
     "enumeration": "10"
+   },
+   "solution": "CROSSPATCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a first-aid effort, but a bad-tempered person",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a first-aid effort, but a bad-tempered person",
+       "at": 0,
+       "note": "the word looks like a dressing put on by the Red Cross, but it really names someone grumpy"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The first half warns you off a false reading: split the word and it suggests a Red Cross worker's repair to a wound.",
+     "definitionFit": "It is an old-fashioned name for a grumpy, irritable individual, though its halves hint at medical mending."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "first-aid"
+    }
    }
   },
   {
@@ -111,7 +336,34 @@
     "text": "A one-eyed affair",
     "enumeration": "7"
    },
-   "solution": "MONOCLE"
+   "solution": "MONOCLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A one-eyed affair",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A one-eyed affair",
+       "at": 0,
+       "note": "affair here just means a thing or object, and this one serves a single eye"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'One-eyed' suggests a pirate or a feeble event; here it describes an object made to serve one eye only.",
+     "definitionFit": "It is a single lens worn to correct the sight on one side only."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "affair"
+    }
+   }
   },
   {
    "number": 7,
@@ -124,6 +376,32 @@
    "clue": {
     "text": "According to the letter",
     "enumeration": "7"
+   },
+   "solution": "LITERAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "According to the letter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "According to the letter",
+       "at": 0,
+       "note": "taking words in their strict, exact sense, as in the letter of the law"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It describes a strict reading of words at face value, with no figurative meaning allowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "letter"
+    }
    }
   },
   {
@@ -138,7 +416,31 @@
     "text": "He is not what he claims to be",
     "enumeration": "8"
    },
-   "solution": "IMPOSTOR"
+   "solution": "IMPOSTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He is not what he claims to be",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He is not what he claims to be",
+       "at": 0,
+       "note": "a description of someone who passes himself off under a false identity"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Such a person is a fraud who pretends to be somebody else."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -151,6 +453,40 @@
    "clue": {
     "text": "One rat becomes far from plain",
     "enumeration": "6"
+   },
+   "solution": "ORNATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "far from plain",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "becomes",
+       "at": 8,
+       "note": "to become is to change into something else, so the letters take on a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One rat",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A solitary rodent turns into something quite fancy.",
+     "definitionFit": "Something richly decorated is the opposite of plain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "plain"
+    }
    }
   },
   {
@@ -165,7 +501,61 @@
     "text": "Sturdy proof that the law is upset in the beginning",
     "enumeration": "8"
    },
-   "solution": "STALWART"
+   "solution": "STALWART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sturdy proof",
+      "at": 0,
+      "note": "proof can be an adjective meaning strong enough to resist, as in fireproof, so it backs up sturdy"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 35,
+       "note": "one piece sits inside another, as a thing kept in a box does"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the beginning",
+       "at": 38,
+       "gives": "START",
+       "note": "the start of something is its beginning"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "is upset",
+         "at": 26,
+         "note": "something upset is thrown into disorder, so the letters change their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the law",
+         "at": 18,
+         "gives": "LAW",
+         "note": "the article is only there for the surface; the word itself is used as printed"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Here is firm evidence that legislation goes wrong from the outset.",
+     "walkthrough": "'Sturdy proof' reads as a phrase about evidence, but 'proof' can also be an adjective meaning able to resist, as in 'waterproof'. That makes it a loose companion to 'sturdy'.",
+     "definitionFit": "All these adjectives describe someone or something strong, robust and hard to shift."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "proof"
+    }
+   }
   },
   {
    "number": 11,
@@ -179,7 +569,31 @@
     "text": "Unsafe",
     "enumeration": "8"
    },
-   "solution": "INSECURE"
+   "solution": "INSECURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unsafe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Unsafe",
+       "at": 0,
+       "note": "not firmly fixed or protected, so open to danger"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "A lock or a foothold that cannot be relied on is described by either adjective."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 12,
@@ -192,6 +606,34 @@
    "clue": {
     "text": "A Hardy heroine",
     "enumeration": "4"
+   },
+   "solution": "TESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A Hardy heroine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A Hardy heroine",
+       "at": 0,
+       "note": "Hardy is the novelist Thomas Hardy, not a word for tough"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The capital letter in 'Hardy' is genuine: this is Thomas Hardy, the English novelist of Wessex, and the heroine is one of his d'Urbervilles.",
+     "definitionFit": "She is the title character of Thomas Hardy's 1891 novel about a wronged country girl."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Hardy"
+    }
    }
   },
   {
@@ -206,7 +648,34 @@
     "text": "This light is not a great one, but numbers should be obvious in it",
     "enumeration": "4"
    },
-   "solution": "TAIL"
+   "solution": "TAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This light is not a great one, but numbers should be obvious in it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This light is not a great one, but numbers should be obvious in it",
+       "at": 0,
+       "note": "the light is the small lamp at the back of a car, which has to show up the registration plate"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Numbers' suggests crowds of people; they are the figures on a car's registration plate, which the lamp at the back must illuminate by law.",
+     "definitionFit": "It is the kind of lamp on the rear of a car that makes the registration figures readable at night."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "numbers"
+    }
+   }
   },
   {
    "number": 13,
@@ -220,7 +689,31 @@
     "text": "Surface contamination",
     "enumeration": "4"
    },
-   "solution": "SCUM"
+   "solution": "SCUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Surface contamination",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Surface contamination",
+       "at": 0,
+       "note": "dirt or froth lying on top of a liquid"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is the layer of filth or froth that floats on a liquid such as a stagnant pond."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -234,7 +727,48 @@
     "text": "This in hock is used in churches",
     "enumeration": "3"
    },
-   "solution": "ASS"
+   "solution": "ASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "the wanted letters sit in the other piece, so taking that piece away leaves them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "is used in churches",
+       "at": 13,
+       "gives": "HASSOCK",
+       "note": "a hassock is a cushion for kneeling on in church"
+      },
+      {
+       "words": "hock",
+       "at": 8,
+       "gives": "HOCK",
+       "note": "used just as it is printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some church property has been pawned.",
+     "walkthrough": "The clue works backwards: it says what you get when the answer is put in 'hock'. 'In hock' suggests the pawnshop, but only the letters matter.",
+     "definitionFit": "The pronoun simply stands for the word to be entered, a donkey, which the clue describes by what it can form."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hock"
+    }
+   }
   },
   {
    "number": 14,
@@ -248,7 +782,32 @@
     "text": "A settler of disputes",
     "enumeration": "10"
    },
-   "solution": "ARBITRATOR"
+   "solution": "ARBITRATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A settler of disputes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A settler of disputes",
+       "at": 0,
+       "note": "settler here is someone who resolves a quarrel, not a colonist"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Such a person is an independent judge whom two quarrelling sides agree to obey."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "settler"
+    }
+   }
   },
   {
    "number": 15,
@@ -262,7 +821,30 @@
     "text": "Was this warrior more coy than others?",
     "enumeration": "6"
    },
-   "solution": "ARCHER"
+   "solution": "ARCHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Was this warrior",
+      "at": 0,
+      "meaning": "a fighting man of old armed with a bow"
+     },
+     {
+      "text": "more coy than others?",
+      "at": 17,
+      "meaning": "arch can mean coy or playfully knowing, and this is its comparative form"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The adjective 'arch' means coy or playfully sly; add the comparative ending and it turns into a medieval bowman.",
+     "definitionFit": "One sense is a soldier who fought with a bow; the other is the comparative of 'arch', meaning playfully coy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "coy"
+    }
+   }
   },
   {
    "number": 16,
@@ -275,6 +857,31 @@
    "clue": {
     "text": "Blissful",
     "enumeration": "8"
+   },
+   "solution": "HEAVENLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blissful",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Blissful",
+       "at": 0,
+       "note": "supremely happy or delightful, as if in paradise"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Something divinely delightful, as if from paradise, is described by either adjective."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -289,7 +896,34 @@
     "text": "One does not need to pound a piano to get this",
     "enumeration": "4"
    },
-   "solution": "NOTE"
+   "solution": "NOTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One does not need to pound a piano to get this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One does not need to pound a piano to get this",
+       "at": 0,
+       "note": "pound hints at British money as well as at thumping the keys"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Pound' suggests hammering the keys, but it is also British currency, which came as paper money. A gentle touch on one key will do.",
+     "definitionFit": "A single musical sound comes from a light press of a key, and the word also names a piece of paper money."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pound"
+    }
+   }
   },
   {
    "number": 18,
@@ -303,7 +937,34 @@
     "text": "More than four hundred lines",
     "enumeration": "4"
    },
-   "solution": "LAKE"
+   "solution": "YARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "More than four hundred lines",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "More than four hundred lines",
+       "at": 0,
+       "note": "a line is an old measure, one twelfth of an inch, so these lines add up to a length"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Lines' suggests a long poem or a school punishment. It is an old British unit, a twelfth of an inch, and 36 inches make 432 of them.",
+     "definitionFit": "Three feet is 36 inches, and at twelve old measuring lines to the inch that comes to 432."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lines"
+    }
+   }
   },
   {
    "number": 19,
@@ -317,7 +978,32 @@
     "text": "A poetical effort from Ireland",
     "enumeration": "8"
    },
-   "solution": "LIMERICK"
+   "solution": "LIMERICK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A poetical effort from Ireland",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A poetical effort from Ireland",
+       "at": 0,
+       "note": "a comic five-line verse that shares its name with an Irish city and county"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The verse form need not be Irish at all; 'from Ireland' points to the city and county whose name it bears.",
+     "definitionFit": "It is a comic five-line rhyme named after a city in the west of Ireland."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -331,7 +1017,31 @@
     "text": "First",
     "enumeration": "7"
    },
-   "solution": "INITIAL"
+   "solution": "INITIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "First",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "First",
+       "at": 0,
+       "note": "coming at the very start, before any others"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both adjectives describe what comes at the start, as in an opening payment or impression."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -345,7 +1055,31 @@
     "text": "As dead as the Dodo",
     "enumeration": "7"
    },
-   "solution": "EXTINCT"
+   "solution": "EXTINCT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As dead as the Dodo",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "As dead as the Dodo",
+       "at": 0,
+       "note": "a stock comparison for something that has died out completely"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The dodo was a flightless bird of Mauritius that died out in the 1600s, so the species no longer exists."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -358,6 +1092,12 @@
    "clue": {
     "text": "There's a wrong ending to this wind",
     "enumeration": "7"
+   },
+   "solution": "KHAMSIN",
+   "annotationWithheld": {
+    "why": "There's a wrong ending to this wind: 'wrong' gives SIN as the ending, but no clue word gives the KHAM before it",
+    "clue": "There's a wrong ending to this wind",
+    "answer": "KHAMSIN"
    }
   },
   {
@@ -371,6 +1111,40 @@
    "clue": {
     "text": "This form of escort is often associated with a 14 across",
     "enumeration": "6"
+   },
+   "solution": "COSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "often associated with a 14 across",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "form of",
+       "at": 5,
+       "note": "a form of something is a version of it, so the letters appear in a different arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "escort",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A certain kind of companion is frequently seen with a donkey.",
+     "walkthrough": "A London street trader sold fruit and vegetables from a barrow, traditionally drawn by a donkey, which is the animal at 14 across.",
+     "definitionFit": "This is a London street seller of fruit and vegetables, whose barrow was traditionally pulled by a donkey."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "escort"
+    }
    }
   },
   {
@@ -384,6 +1158,31 @@
    "clue": {
     "text": "Soon",
     "enumeration": "7"
+   },
+   "solution": "SHORTLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Soon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Soon",
+       "at": 0,
+       "note": "in a little while, before much time has passed"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Both adverbs mean in a little while."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -410,6 +1209,46 @@
    "clue": {
     "text": "Suitable exclamation from an Eastern ruler when beheaded",
     "enumeration": "3"
+   },
+   "solution": "HAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suitable exclamation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "when beheaded",
+       "at": 43,
+       "note": "to behead is to cut off the head, so the first letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an Eastern ruler",
+       "at": 26,
+       "gives": "SHAH",
+       "note": "a shah was a king of Persia, now Iran"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An oriental monarch cries out as the axe falls.",
+     "walkthrough": "'Suitable' suits the surface: it is the sort of cry a king might give on losing his head.",
+     "definitionFit": "It is a cry of surprise or triumph, a variant spelling of 'ha'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "beheaded"
+    }
    }
   },
   {
@@ -423,6 +1262,34 @@
    "clue": {
     "text": "This land is washed by the sea",
     "enumeration": "4"
+   },
+   "solution": "HEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This land is washed by the sea",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This land is washed by the sea",
+       "at": 0,
+       "note": "put the wanted word in front of 'land' and you get a cape jutting into the sea"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'This land' is not a country: the answer goes in front of 'land' to make a word for a cape or promontory.",
+     "definitionFit": "Joined to 'land', it makes a word for a promontory that juts out into the waves."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "land"
+    }
    }
   },
   {
@@ -437,7 +1304,12 @@
     "text": "This flowering plant needs air at last",
     "enumeration": "8"
    },
-   "solution": "WISTARIA"
+   "solution": "WISTARIA",
+   "annotationWithheld": {
+    "why": "This flowering plant needs air at last: 'air' gives ARIA at the end, but no clue word gives the WIST before it",
+    "clue": "This flowering plant needs air at last",
+    "answer": "WISTARIA"
+   }
   },
   {
    "number": 29,
@@ -451,7 +1323,34 @@
     "text": "Suitable food for tube workers?",
     "enumeration": "8"
    },
-   "solution": "MACARONI"
+   "solution": "MACARONI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suitable food for tube workers?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Suitable food for tube workers?",
+       "at": 0,
+       "note": "tube suggests the London Underground, but it also describes the shape of the food"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The Tube is the London Underground railway; the joke is that this pasta comes in little tubes.",
+     "definitionFit": "It is pasta made in short hollow pipes, so it would suit staff of London's Tube."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tube"
+    }
+   }
   },
   {
    "number": 30,
@@ -464,6 +1363,33 @@
    "clue": {
     "text": "What secret messages may be put into",
     "enumeration": "4"
+   },
+   "solution": "CODE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What secret messages may be put into",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What secret messages may be put into",
+       "at": 0,
+       "note": "put into here means translated into, not placed inside a container"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Put into' suggests an envelope or a hiding place; here it means converted into.",
+     "definitionFit": "It is a system of symbols or substitute words that keeps a text unreadable to outsiders."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "put"
+    }
    }
   },
   {
@@ -478,7 +1404,31 @@
     "text": "Bird",
     "enumeration": "6"
    },
-   "solution": "LINNET"
+   "solution": "LINNET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bird",
+       "at": 0,
+       "note": "a small brown songster of the finch family"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "It is a small finch, once popular as a caged songster."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 32,
@@ -491,6 +1441,12 @@
    "clue": {
     "text": "Slack, and possibly living on the middle",
     "enumeration": "8"
+   },
+   "solution": "INDOLENT",
+   "annotationWithheld": {
+    "why": "Slack, and possibly living on the middle: 'living on' hints at the DOLE in the middle, but no clue word gives the IN and NT around it",
+    "clue": "Slack, and possibly living on the middle",
+    "answer": "INDOLENT"
    }
   },
   {
@@ -505,7 +1461,31 @@
     "text": "A builder's assistant",
     "enumeration": "6"
    },
-   "solution": "SLATER"
+   "solution": "SLATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A builder's assistant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A builder's assistant",
+       "at": 0,
+       "note": "a tradesman who covers the roof of a new house"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "This is the craftsman who lays the roof on a house for the main contractor."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   }
  ]
 }
