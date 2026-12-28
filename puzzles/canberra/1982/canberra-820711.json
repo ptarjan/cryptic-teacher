@@ -15,8 +15,41 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-28",
+  "check": "26 entries, 48 crossings, 0 conflicts",
+  "looked": {
+   "2-down": {
+    "answer": "REPORTS",
+    "sure": 93,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "SHOEHORN",
+    "sure": 98,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "USURY",
+    "sure": 97,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "UPRIGHT",
+    "sure": 99,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "INRUSH",
+    "sure": 95,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +62,12 @@
    "clue": {
     "text": "Circle part with lower Polish city",
     "enumeration": "6"
+   },
+   "solution": "CRACOW",
+   "annotationWithheld": {
+    "why": "Circle part with lower Polish city (6): 'lower' gives COW and 'Circle part' gives ARC, but the answer needs that piece backwards (CRA) and no word in the clue as held signals a reversal",
+    "clue": "Circle part with lower Polish city",
+    "answer": "CRACOW"
    }
   },
   {
@@ -42,6 +81,29 @@
    "clue": {
     "text": "Special accounts of some loud noises",
     "enumeration": "7"
+   },
+   "solution": "REPORTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Special accounts",
+      "at": 0,
+      "meaning": "the pieces a newspaper's correspondent files on an event"
+     },
+     {
+      "text": "some loud noises",
+      "at": 20,
+      "meaning": "bangs, such as those made by guns going off"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as one phrase, about descriptions of a din; split at 'of', each half means the same word.",
+     "definitionFit": "Journalists' accounts of events go by this name, and so do the bangs that guns make."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "accounts"
+    }
    }
   },
   {
@@ -55,6 +117,41 @@
    "clue": {
     "text": "Had my uncle a very good reason for hiding butcher's tool?",
     "enumeration": "7"
+   },
+   "solution": "CLEAVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "butcher's tool",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "hiding",
+       "at": 36,
+       "note": "hiding means keeping out of sight, so the words conceal a run of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Had my uncle a very good reason for",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether a relative was justified in concealing a meat chopper.",
+     "walkthrough": "The clue asks a question about the uncle's motives, but only the letters of the words matter.",
+     "definitionFit": "A heavy chopping knife is what a butcher uses to cut through joints and bone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "hiding"
+    }
    }
   },
   {
@@ -68,6 +165,51 @@
    "clue": {
     "text": "Was uncooked, but came up as companion of 1 Across",
     "enumeration": "6"
+   },
+   "solution": "WARSAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "companion of 1 Across",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "came up",
+       "at": 18,
+       "note": "came up means rose, so in a down entry the letters run from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Was",
+         "at": 0
+        },
+        {
+         "words": "uncooked",
+         "at": 4,
+         "gives": "RAW",
+         "note": "uncooked food is raw"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An underdone dish was served up alongside another one.",
+     "walkthrough": "The definition leans on the other clue: that one asks for a Polish city, and this is another.",
+     "definitionFit": "This is the capital of Poland, so it pairs with the other Polish city in the grid."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "uncooked"
+    }
    }
   },
   {
@@ -81,6 +223,46 @@
    "clue": {
     "text": "Sticks here in commercials",
     "enumeration": "7"
+   },
+   "solution": "ADHERES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sticks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "in means within, so one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "commercials",
+       "at": 15,
+       "gives": "ADS",
+       "note": "commercials are advertisements, ads for short"
+      },
+      {
+       "words": "here",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone never leaves the world of television advertising.",
+     "walkthrough": "'Sticks here' sounds like staying put; the two words have separate jobs.",
+     "definitionFit": "Something that sticks to a surface clings or holds fast to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sticks"
+    }
    }
   },
   {
@@ -94,6 +276,47 @@
    "clue": {
     "text": "Confiscate — I'm over sixteen ounces",
     "enumeration": "7"
+   },
+   "solution": "IMPOUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Confiscate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 17,
+       "note": "over means on top of, so in a down entry one piece stands above the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I'm",
+       "at": 13
+      },
+      {
+       "words": "sixteen ounces",
+       "at": 22,
+       "gives": "POUND",
+       "note": "sixteen ounces make a pound in the old British system of weights"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who is slightly too heavy demands to be seized.",
+     "walkthrough": "'Over sixteen ounces' suggests something heavier than the weight; 'over' only says which piece stands on top.",
+     "definitionFit": "To confiscate goods is to seize them officially, as customs or the police may do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "over"
+    }
    }
   },
   {
@@ -107,6 +330,46 @@
    "clue": {
     "text": "Wolfsbane has it inside an ice-cream container",
     "enumeration": "7"
+   },
+   "solution": "ACONITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wolfsbane",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 17,
+       "note": "inside means within, so one piece goes into another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an ice-cream container",
+       "at": 24,
+       "gives": "ACONE",
+       "note": "ice cream is served in a cone, and 'an' supplies the article A"
+      },
+      {
+       "words": "it",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poisonous plant has been slipped into somebody's ice cream.",
+     "definitionFit": "Both are names for the same poisonous plant, also called monkshood."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "container"
+    }
    }
   },
   {
@@ -120,6 +383,56 @@
    "clue": {
     "text": "Theoretical when a low fellow upset mice",
     "enumeration": "8"
+   },
+   "solution": "ACADEMIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Theoretical",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 17
+      },
+      {
+       "words": "low fellow",
+       "at": 19,
+       "gives": "CAD",
+       "note": "a cad is a man who behaves dishonourably"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 30,
+         "note": "upset means disturbed or knocked over, so letters are put into disorder"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mice",
+         "at": 36
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In theory only, a scoundrel frightened some small rodents.",
+     "walkthrough": "'Low' suggests a short or gloomy person; here it is a moral judgement.",
+     "definitionFit": "A point that is purely theoretical, with no practical effect, is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "upset"
+    }
    }
   },
   {
@@ -133,6 +446,45 @@
    "clue": {
     "text": "Seem to be a very quiet listener",
     "enumeration": "6"
+   },
+   "solution": "APPEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seem to be",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 11
+      },
+      {
+       "words": "very quiet",
+       "at": 13,
+       "gives": "PP",
+       "note": "PP is the musical abbreviation for pianissimo, very soft"
+      },
+      {
+       "words": "listener",
+       "at": 24,
+       "gives": "EAR",
+       "note": "an ear is the organ that listens"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You give the impression of someone who hears a lot and says little.",
+     "walkthrough": "The 'listener' is a part of the body, not a person: a common crossword trick.",
+     "definitionFit": "To seem to be something is to give that outward impression."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "listener"
+    }
    }
   },
   {
@@ -152,6 +504,34 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "SHOEHORN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It helps you get fit, and not appear down-at-heel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It helps you get fit, and not appear down-at-heel",
+       "at": 0,
+       "note": "the fit is that of footwear, and 'down-at-heel' is meant literally: the back of it trodden flat"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Get fit' suggests exercise and 'down-at-heel' suggests poverty; both phrases are about what you wear on your feet.",
+     "definitionFit": "This curved tool eases the foot into tight footwear without crushing the back of it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fit"
+    }
    }
   },
   {
@@ -165,6 +545,75 @@
    "clue": {
     "text": "In these unimportant matters looking back, I got 6 in Art",
     "enumeration": "6"
+   },
+   "solution": "TRIVIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unimportant matters",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "looking back",
+       "at": 29,
+       "note": "looking back means facing the other way, so the letters are read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 51,
+         "pick": 2,
+         "note": "in means within, so one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Art",
+         "at": 54
+        },
+        {
+         "op": "charade",
+         "indicators": [
+          {
+           "text": "got",
+           "at": 45,
+           "note": "got means acquired, so one piece has the next one beside it"
+          }
+         ],
+         "parts": [
+          {
+           "words": "I",
+           "at": 43
+          },
+          {
+           "words": "6",
+           "at": 49,
+           "gives": "VI",
+           "note": "VI is the Roman numeral for six"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone recalls a poor school mark for painting that no longer matters.",
+     "walkthrough": "The 6 is a number written in Roman style, not a pointer to clue 6.",
+     "definitionFit": "Unimportant matters are petty details, the stuff of pub quizzes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "6"
+    }
    }
   },
   {
@@ -178,6 +627,46 @@
    "clue": {
     "text": "We take in a commercial and walk in water",
     "enumeration": "4"
+   },
+   "solution": "WADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "walk in water",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "take in",
+       "at": 3,
+       "note": "to take in is to absorb, so one piece holds another within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "We",
+       "at": 0
+      },
+      {
+       "words": "a commercial",
+       "at": 11,
+       "gives": "AD",
+       "note": "a commercial is an advertisement, an ad for short"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A couple watch an advertisement and then go for a paddle.",
+     "walkthrough": "'Take in' reads as 'watch', but it is meant physically.",
+     "definitionFit": "To walk in water, as in the shallows at the beach, is to paddle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "commercial"
+    }
    }
   },
   {
@@ -191,6 +680,34 @@
    "clue": {
     "text": "You couldn't have little 22 in this",
     "enumeration": "5"
+   },
+   "solution": "USURY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You couldn't have little 22 in this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "You couldn't have little 22 in this",
+       "at": 0,
+       "note": "22 points to the answer at 22 Across, taken in its money sense: the charge on a loan, which here is never small"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "With 22 Across filled in, the clue seems to say that nobody could be bored by this; the money sense says the rate is never low.",
+     "definitionFit": "This is the lending of money at an exorbitant rate, so the charge on the loan could never be little."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "little"
+    }
    }
   },
   {
@@ -204,6 +721,30 @@
    "clue": {
     "text": "This piano is not really grand but trustworthy",
     "enumeration": "7"
+   },
+   "solution": "UPRIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This piano is not really grand",
+      "at": 0,
+      "meaning": "a piano with vertical strings, the household kind, as opposed to the large horizontal concert grand"
+     },
+     {
+      "text": "trustworthy",
+      "at": 35,
+      "meaning": "honest and honourable, as a good citizen is"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Not really grand' sounds like faint praise, but it names a type of piano.",
+     "definitionFit": "The piano that is not a grand has its strings standing vertically, and the same word describes an honest person."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "grand"
+    }
    }
   },
   {
@@ -217,6 +758,39 @@
    "clue": {
     "text": "Newly-rich person, maybe, puts art in a new perspective",
     "enumeration": "7"
+   },
+   "solution": "UPSTART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Newly-rich person, maybe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in a new perspective",
+       "at": 35,
+       "note": "a new perspective is a changed arrangement, so the letters are set out differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "puts art",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who has just come into money changes the way we see paintings.",
+     "definitionFit": "A person who has suddenly risen to wealth may be scorned by this name, hence 'maybe'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "perspective"
+    }
    }
   },
   {
@@ -230,6 +804,58 @@
    "clue": {
     "text": "Longed to deny coming up around the listener",
     "enumeration": "7"
+   },
+   "solution": "YEARNED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Longed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 25,
+       "note": "around means surrounding, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "coming up",
+         "at": 15,
+         "note": "coming up means rising, so in a down entry the letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "deny",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "words": "the listener",
+       "at": 32,
+       "gives": "EAR",
+       "note": "an ear is the organ that listens"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody ached to say it was untrue that they were approaching the person listening.",
+     "walkthrough": "'Longed to deny' reads as one thought, but the first word stands alone as the definition.",
+     "definitionFit": "Someone who longed for a thing pined or ached for it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "listener"
+    }
    }
   },
   {
@@ -243,6 +869,40 @@
    "clue": {
     "text": "Slide about and move obliquely",
     "enumeration": "5"
+   },
+   "solution": "SIDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "move obliquely",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 6,
+       "note": "about can mean here and there, in all directions, so letters are moved around"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Slide",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone slithers around at an angle.",
+     "walkthrough": "The two halves nearly mean the same, so this can pass for a double definition; 'Slide' in fact supplies all the letters.",
+     "definitionFit": "To move obliquely is to edge along sideways, often furtively."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -256,6 +916,40 @@
    "clue": {
     "text": "Deduce a negative hellish conflagration",
     "enumeration": "7"
+   },
+   "solution": "INFERNO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hellish conflagration",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Deduce",
+       "at": 0,
+       "gives": "INFER",
+       "note": "to deduce is to infer, to work out from evidence"
+      },
+      {
+       "words": "a negative",
+       "at": 7,
+       "gives": "NO",
+       "note": "a negative is a reply of no"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Work out that a photographic negative went up in a terrible blaze.",
+     "definitionFit": "The word is Italian for hell, as in Dante's poem, and is used in English of a huge raging fire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "negative"
+    }
    }
   },
   {
@@ -269,6 +963,48 @@
    "clue": {
     "text": "Predators seen when O.C. breaks up strong passions",
     "enumeration": "7"
+   },
+   "solution": "LOCUSTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Predators",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "breaks up",
+       "at": 25,
+       "note": "to break up is to split, so one piece is cut open by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "strong passions",
+       "at": 35,
+       "gives": "LUSTS",
+       "note": "lusts are powerful desires"
+      },
+      {
+       "words": "O.C.",
+       "at": 20,
+       "gives": "OC",
+       "note": "O.C. is the military abbreviation for Officer Commanding"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dangerous beasts appear as a commanding officer puts a stop to a heated affair.",
+     "walkthrough": "'Predators' suggests big cats or hawks; these are insects, and what they plunder is crops.",
+     "definitionFit": "These insects swarm over fields and devour whatever grows there, so they prey on the farmer's crops."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Predators"
+    }
    }
   },
   {
@@ -282,6 +1018,60 @@
    "clue": {
     "text": "English school for 20 up, without 101",
     "enumeration": "4"
+   },
+   "solution": "ETON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "English school",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 26,
+       "note": "without means lacking, so some letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 22,
+         "note": "up means towards the top, so a down entry is read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "20",
+         "at": 19,
+         "gives": "NOTICE",
+         "note": "20 points to the answer at 20 Down, which supplies the word here"
+        }
+       ]
+      },
+      {
+       "words": "101",
+       "at": 34,
+       "gives": "CI",
+       "note": "CI is the Roman numeral for 101, C being 100 and I being 1"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A school is available for twenty pupils, though not for a hundred and one.",
+     "walkthrough": "One number points to another clue and the other is a Roman numeral. The school is a famous fee-paying one for boys.",
+     "definitionFit": "This is the boys' boarding school near Windsor, in England, attended by many prime ministers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "20"
+    }
    }
   },
   {
@@ -295,6 +1085,63 @@
    "clue": {
     "text": "Kind of printed order to return in pleasant surroundings",
     "enumeration": "6"
+   },
+   "solution": "NOTICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kind of printed order",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 32,
+       "note": "in means within, so one piece goes inside another"
+      },
+      {
+       "text": "surroundings",
+       "at": 44,
+       "note": "surroundings are what lies on all sides, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pleasant",
+       "at": 35,
+       "gives": "NICE",
+       "note": "pleasant means nice"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "return",
+         "at": 25,
+         "note": "to return is to go back, so the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A written command sends someone back to a lovely place.",
+     "walkthrough": "'Order to return' reads as one phrase; the definition stops after 'order'.",
+     "definitionFit": "A printed sheet put up to tell the public what to do, such as 'Keep off the grass', is one of these."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "return"
+    }
    }
   },
   {
@@ -308,6 +1155,41 @@
    "clue": {
     "text": "Not taking 'rocks' in the work place",
     "enumeration": "6"
+   },
+   "solution": "OFFICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the work place",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Not taking",
+       "at": 0,
+       "gives": "OFF",
+       "note": "someone off sugar or off alcohol is not taking it"
+      },
+      {
+       "words": "rocks",
+       "at": 12,
+       "gives": "ICE",
+       "note": "rocks are ice cubes, as in a drink 'on the rocks'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody is stealing stones from the quarry or building site.",
+     "walkthrough": "The quote marks hint that 'rocks' is slang, from the bar rather than the quarry.",
+     "definitionFit": "Many people do their jobs at a desk in one of these."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rocks"
+    }
    }
   },
   {
@@ -321,6 +1203,39 @@
    "clue": {
     "text": "Ten tries madly to arouse one's concern or curiosity",
     "enumeration": "8"
+   },
+   "solution": "INTEREST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "arouse one's concern or curiosity",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "madly",
+       "at": 10,
+       "note": "madly means in a wild, crazy way, so the letters are thrown into disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ten tries",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone makes repeated frantic attempts to get a person to care.",
+     "definitionFit": "To arouse someone's curiosity is to engage or intrigue them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tries"
+    }
    }
   },
   {
@@ -334,6 +1249,34 @@
    "clue": {
     "text": "No walk-out, this — rather the opposite",
     "enumeration": "6"
+   },
+   "solution": "INRUSH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No walk-out, this — rather the opposite",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No walk-out, this — rather the opposite",
+       "at": 0,
+       "note": "a walk-out is a strike, but take it literally as people strolling out, then reverse both the pace and the direction"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Walk-out' suggests an industrial dispute, whose opposite would be a return to work; take each half of the word on its own instead.",
+     "definitionFit": "People or water pouring suddenly into a place are the opposite of a stroll outwards in both speed and direction."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "walk-out"
+    }
    }
   },
   {
@@ -347,6 +1290,40 @@
    "clue": {
     "text": "Airtight version of the crime",
     "enumeration": "8"
+   },
+   "solution": "HERMETIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Airtight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "version of",
+       "at": 9,
+       "note": "a version of something is a different form of it, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the crime",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A suspect's account of the offence has no holes in it.",
+     "walkthrough": "'Airtight' seems to describe an alibi or a story, but it is meant literally, as of a sealed jar.",
+     "definitionFit": "A container sealed so that no gas can get in or out is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Airtight"
+    }
    }
   },
   {
@@ -360,6 +1337,39 @@
    "clue": {
     "text": "Ties go to make up the self-centred one",
     "enumeration": "6"
+   },
+   "solution": "EGOIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the self-centred one",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "make up",
+       "at": 11,
+       "note": "to make up is to put together or construct, so the letters are assembled afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ties go",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Neckwear completes the look of a vain person.",
+     "definitionFit": "A self-centred person thinks and talks chiefly of 'I', which is 'ego' in Latin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ties"
+    }
    }
   }
  ]
