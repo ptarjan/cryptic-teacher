@@ -29,6 +29,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+import gale_log
 from gale_citation import bare_puzzle
 from gale_http import Chrome, click_headers, verifies
 
@@ -1456,8 +1457,8 @@ def absent(prod, kind=None, docs=None):
 
 
 def load(cache=CACHE):
-    """The entries of `cache`: see read_log."""
-    return read_log(cache)[0]
+    """{key: entry} of `cache` as it is now, to be asked and not changed: see gale_log.rows."""
+    return gale_log.rows(cache)
 
 
 #: Gale's permalink for a document, the one its citation prints: opens the
@@ -1470,49 +1471,16 @@ PERMALINK = "https://link.gale.com/apps/doc/{doc}/{prod}?u=alberta_portal&sid=bo
 #: h while the data grew by 4 GB). A file is the old single JSON object (the
 #: snapshot, still read as before) followed by one line per later change,
 #: {"_key": k, "_val": entry}; the last line for a key wins. `keep` appends one
-#: line; `compact` folds the lines back into one snapshot, rarely.
-RECORD = {"_key", "_val"}
+#: line; `compact` folds the lines back into one snapshot, rarely. Read by key
+#: through tools/gale_log.py, which parses only what was added.
 
 
-def read_log(path):
-    """({key: entry}, number of record lines) of a snapshot + record-lines file.
-    A torn last line (a crash mid-append) is skipped."""
-    try:
-        text = Path(path).read_text()
-    except OSError:
-        return {}, 0
-    dec, i, out, n = json.JSONDecoder(), 0, {}, 0
-    while True:
-        while i < len(text) and text[i].isspace():
-            i += 1
-        if i >= len(text):
-            return out, n
-        try:
-            v, i = dec.raw_decode(text, i)
-        except ValueError:
-            j = text.find("\n", i)
-            if j < 0:
-                return out, n
-            i = j
-            continue
-        if isinstance(v, dict) and set(v) == RECORD:
-            out[v["_key"]] = v["_val"]
-            n += 1
-        elif isinstance(v, dict):
-            out.update(v)
-
-
-#: What a lookup reads of other dates' entries: a quarter of their size.
-PLACED = ("doc", "page", "title", "how", "gridless", "alone", "others")
-_PLACED = {}  # cache file: (its inode, bytes read, {key: PLACED of the entry})
+_PLACED = {}  # cache file: (its inode, bytes read, {key: gale_log.brief of the entry})
 
 
 def placed(cache=CACHE):
-    """Of each found entry of load(cache) its PLACED, for a lookup, which asks what page and article other dates have. Kept,
+    """Of each found entry of load(cache) its gale_log.brief, for a lookup, which asks what page and article other dates have. Kept,
     and only the lines added since are read: the whole file took 7 s before each lookup (49 MB, 2026-12-27)."""
-    def slim(e):
-        return {sys.intern(k): [slim(o) for o in v] if k == "others" else v for k, v in e.items() if k in PLACED and v}
-
     try:
         st = os.stat(cache)
     except OSError:
@@ -1526,14 +1494,14 @@ def placed(cache=CACHE):
         if tail[:3] not in (b"", b'\n{"'):
             tail = None  # not what `keep` appends: another file's middle
     if tail is None:
-        read, kept = st.st_size, {k: slim(e) for k, e in read_log(cache)[0].items() if "doc" in e}
+        read, kept = st.st_size, gale_log.briefs(cache)
     else:
         whole = tail[:tail.rfind(b"\n") + 1]
         read += len(whole)
         for line in filter(None, map(bytes.strip, whole.splitlines())):
             try:
                 row = json.loads(line)
-                kept[row["_key"]] = slim(row["_val"])
+                kept[row["_key"]] = gale_log.brief(row["_val"])
             except (ValueError, KeyError, TypeError, AttributeError):
                 continue
     _PLACED[str(cache)] = (st.st_ino, read, kept)
@@ -1573,14 +1541,16 @@ def export_mephisto(changed=None, cache=CACHE, out=None):
     replace) when it differs from what is there; True when it did. `changed`
     ({key: entry}) merges just those entries into the existing export, so one
     `keep` costs a small file read, not a 19 MB index load; None rebuilds it
-    from the whole index."""
+    from the index's Mephisto keys."""
     out = Path(out or MEPHISTO_EXPORT)
     try:
         rows = {r["key"]: r for r in json.loads(out.read_text())["entries"]}
     except (OSError, ValueError, KeyError, TypeError):
         rows = {}
     if changed is None:
-        rows, changed = {}, load(cache)
+        held = load(cache)   # its keys name the kind (gale_fetch.key)
+        rows, changed = {}, dict(row for prod in PRODUCTS for kind in (MEPHISTO_KIND, MEPHISTO_SOLUTION_KIND)
+                                 for row in gale_log.under(held, f"{prod}/{kind}/"))
     for k, e in changed.items():
         if e.get("kind") in (MEPHISTO_KIND, MEPHISTO_SOLUTION_KIND):
             rows[k] = mephisto_row(k, e)
@@ -1606,18 +1576,16 @@ def compact(cache=CACHE, min_lines=1000):
     cache.parent.mkdir(parents=True, exist_ok=True)
     with open(cache.with_suffix(".lock"), "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        try:
-            lines = cache.read_bytes().count(b'\n{"_key": ')
-        except OSError:
+        if gale_log.lines(cache) < min_lines:  # a start read 58 MB of JSON to find nothing to fold
             return False
-        if lines < min_lines:  # counted, not parsed: a start read 58 MB of JSON to find nothing to fold
-            return False
-        docs, n = read_log(cache)
+        docs, n = gale_log.read_log(cache)  # the log itself, never its copy: this is the one place a row could be lost
         if n < min_lines:
             return False
         tmp = cache.with_suffix(".tmp")
         tmp.write_text(json.dumps(docs, indent=0, sort_keys=True))
-        tmp.replace(cache)
+        with open(cache, "rb") as old:
+            tmp.replace(cache)
+            gale_log.moved(cache, old)
     return True
 
 

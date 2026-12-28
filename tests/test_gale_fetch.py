@@ -931,6 +931,7 @@ assert got_pages == ["R20", "R14", "R18", "R22"], got_pages
 saved = gf.media_manifest.rows, gf.FETCHED, gale_inbox.SET_ASIDE
 gf.FETCHED, gale_inbox.SET_ASIDE = tmp / "none.json", tmp / "none-aside.json"
 cur = gf.gale_docs.MATCHER["STHA"]
+gale_inbox._EDITIONS_MEMO.clear()  # read once a process
 gf.media_manifest.rows = lambda name: [
     {"edition": "S/1975-03-16", "sources": [{"docId": "FP0000000010", "grid": True}]},
     {"edition": "S/1975-03-16", "sources": [{"docId": "FP0000000010", "lattice": False}]},
@@ -940,6 +941,7 @@ gf.media_manifest.rows = lambda name: [
     {"edition": "S/1983-12-04", "sources": [{"docId": "FP0000000041", "lattice": True, "prod": "STHA", "matcher": cur}]}]
 assert gf.have_docs() == {"FP0000000020", "FP0000000030", "FP0000000040", "FP0000000041"}, gf.have_docs()
 gf.media_manifest.rows, gf.FETCHED, gale_inbox.SET_ASIDE = saved
+gale_inbox._EDITIONS_MEMO.clear()
 # With no Mac host configured, put() saves through the mounted media share, whole or not at all;
 # with one, it goes over ssh.
 saved_host, saved_ssh = gf.HOST, gf.ssh

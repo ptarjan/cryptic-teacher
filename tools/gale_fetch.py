@@ -105,6 +105,7 @@ from pathlib import Path
 
 import dir_cache
 import gale_docs
+import gale_log
 import hot_reload
 import json_merge
 import local_config
@@ -329,7 +330,7 @@ def park(path, entry):
 def known_good(fetched=FETCHED, docs=None):
     """(product, date, entry) of the newest downloaded page whose cache entry still names it, or None."""
     docs = gale_docs.load() if docs is None else docs
-    got = [(v.get("at", ""), doc, v) for doc, v in load(fetched).items() if isinstance(v, dict) and v.get("date")]
+    got = [(v.get("at", ""), doc, v) for doc, v in gale_log.rows(fetched).items() if isinstance(v, dict) and v.get("date")]
     for _, doc, v in sorted(got, key=lambda g: g[:2], reverse=True):
         prod = v.get("prod", "TTDA")
         e = docs.get(f"{prod}/{v['date']}") or {}
@@ -383,7 +384,7 @@ def noted_since(path, start):
         if tail[:3] not in (b"", b'\n{"'):
             tail = None  # not what gale_docs.keep appends: another file's middle
     if tail is None:
-        read, ats, new = st.st_size, {}, load(path)
+        read, ats, new = st.st_size, {}, gale_log.rows(path)
     else:
         whole = tail[:tail.rfind(b"\n") + 1]
         read, new = read + len(whole), {}
@@ -408,7 +409,7 @@ def mean_gap(fetched, now, last=20):
     """The mean seconds between this script's last `last` downloads before
     `now` (the pace a refusal came at), or None."""
     ats = []
-    for e in load(fetched).values():
+    for e in gale_log.rows(fetched).values():
         try:
             ats.append(stamp(e["at"]))
         except (KeyError, ValueError):
@@ -420,7 +421,7 @@ def mean_gap(fetched, now, last=20):
 def recent(fetched, now, seconds):
     """Downloads logged in `fetched` in the `seconds` before `now`."""
     n = 0
-    for e in load(fetched).values():
+    for e in gale_log.rows(fetched).values():
         try:
             n += 0 <= now - stamp(e["at"]) <= seconds
         except (KeyError, ValueError):
@@ -581,8 +582,8 @@ def have_docs():
 
     def docs(s):
         return {m.group(0).upper() for m in DOC.finditer(f"{s.get('docId') or ''} {s.get('file') or ''}")}
-    got, newest = {d.upper() for d in load(FETCHED)}, {}
-    for row in media_manifest.rows(gale_inbox.EDITIONS):
+    got, newest = {d.upper() for d in gale_log.rows(FETCHED)}, {}
+    for row in gale_inbox.edition_history():
         newest[row.get("edition")] = row
         for s in row.get("sources") or ():
             got |= docs(s)
@@ -619,9 +620,9 @@ def staged_bytes(staging=None):
 
 
 def load(path):
-    """A snapshot-plus-record-lines file (gale_docs.read_log), or the plain
+    """A snapshot-plus-record-lines file (gale_log.read_log), or the plain
     JSON object the older files are."""
-    return gale_docs.read_log(path)[0]
+    return gale_log.read_log(path)[0]
 
 
 def note(doc, day, name, path=FETCHED, at=None, prod="TTDA"):

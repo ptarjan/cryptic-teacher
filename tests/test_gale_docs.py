@@ -431,10 +431,10 @@ log.write_text(json.dumps({"TGRH/1937-02-27": {"doc": "A", "page": 16, "records"
 check("placed: an entry's page and article, not its records", {"TGRH/1937-02-27": {"doc": "A", "page": 16, "others": [{"doc": "B"}]}},
       gd.placed(log))
 gd.keep("TGRH/1937-03-06", {"doc": "C", "page": 18, "records": ["T"]}, log)
-whole, gd.read_log = gd.read_log, None  # not read again
+whole, gd.gale_log.briefs = gd.gale_log.briefs, None  # not read again
 check("placed: then the lines added", {"doc": "C", "page": 18}, gd.placed(log).get("TGRH/1937-03-06"))
 check("placed: nothing new, the same", 2, len(gd.placed(log)))
-gd.read_log = whole
+gd.gale_log.briefs = whole
 check("placed: no file, no entries", {}, gd.placed(tmp / "none-placed.json"))
 # A guess with other pages: the first whose preview shows a grid goes first, each page looked at once.
 saved_grid, gd.preview_grid = gd.preview_grid, lambda jpeg: jpeg == "R22"

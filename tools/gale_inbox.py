@@ -48,6 +48,8 @@ import downloads
 import file_archive_org_puzzles as fa
 import gale_docs
 import gale_fetch
+import gale_log
+import json_merge
 import local_config
 import media_manifest
 import pypdf
@@ -685,16 +687,25 @@ def note_edition(d, sources=None):
 _EDITIONS_MEMO = {}
 
 
-def editions():
-    """{"<item>/<date>": its last EDITIONS row}. The ~19 MB manifest is parsed
+def edition_history():
+    """Every EDITIONS row, oldest first, to be read and not changed. The ~21 MB manifest is parsed
     once per process: a sync asks for it from the checklist and again from
-    kick. No stat to tell if it changed (a tick never looks at the disk,
-    tests/test_no_media_scans.py); this process's own writes (media_manifest.record) drop the memo."""
+    kick, a plan of the downloader's for the documents got and for the dates laid out. No stat to tell if it changed
+    (a tick never looks at the disk, tests/test_no_media_scans.py); this process's own writes (media_manifest.record)
+    drop the memo."""
     if _EDITIONS_MEMO.get("recorded") != media_manifest._RECORDED[0]:
         _EDITIONS_MEMO.clear()
-    if "rows" not in _EDITIONS_MEMO:
+    if "history" not in _EDITIONS_MEMO:
         _EDITIONS_MEMO["recorded"] = media_manifest._RECORDED[0]
-        _EDITIONS_MEMO["rows"] = media_manifest.latest(EDITIONS, "edition")
+        _EDITIONS_MEMO["history"] = media_manifest.rows(EDITIONS)
+    return _EDITIONS_MEMO["history"]
+
+
+def editions():
+    """{"<item>/<date>": its last EDITIONS row}."""
+    history = edition_history()   # which drops the memo when it is old
+    if "rows" not in _EDITIONS_MEMO:
+        _EDITIONS_MEMO["rows"] = {r["edition"]: r for r in history}
     return dict(_EDITIONS_MEMO["rows"])
 
 
@@ -1203,7 +1214,7 @@ def checklist(rows=None, laid=None, docs=None, ledger=None, log=SET_ASIDE,
 
     staged = [day for day, _ in rows if day in matches]
     left = len(rows) - len(staged) - len(gone - set(staged))
-    got = sorted(gale_docs.read_log(fetched)[0].items(), key=lambda kv: kv[1].get("at", ""), reverse=True)
+    got = sorted(gale_log.rows(fetched).items(), key=lambda kv: kv[1].get("at", ""), reverse=True)
     today = sum(v.get("at", "").startswith(now.date().isoformat()) for _, v in got)
     kept = load(limits, {})
     refusals, recoveries = kept.get("refusals", []), kept.get("recoveries", [])
@@ -1243,6 +1254,40 @@ and lays it out for the reader, which files its puzzle. Updated {now:%a %d %b %H
             for y in dict.fromkeys(d.year for d, _ in next_up(rows, (), None))]
     out.append("</table>")
     return "\n".join(out) + "\n"
+
+
+#: What the page on CHECKLIST was made of (page_inputs), kept once it is written.
+PAGE_INPUTS = HOME / "Checklist.inputs.json"
+
+
+def trees():
+    """Git's names for the filed Times puzzles as this process takes them and for this checkout's code, or None."""
+    commit = archive_coverage.COMMIT or "HEAD"
+    got = subprocess.run(["git", "--no-optional-locks", "rev-parse", f"{commit}:puzzles/{fa.TIMES.series}", "HEAD:tools"],
+                         cwd=TOOLS.parent, capture_output=True, text=True)
+    return None if got.returncode else got.stdout.split()
+
+
+def page_inputs(today=None):
+    """What a render of the progress page reads, by name, size and time, and by git's own names for the code and the filed
+    Times puzzles: while it is as it was at the last render the page would say the same, and none of it (~90 MB) is
+    read. None when git cannot say: then the page is rendered."""
+    def state(path):
+        try:
+            st = os.stat(path)
+        except FileNotFoundError:
+            return [str(path), None, None]
+        return [str(path), st.st_size, st.st_mtime_ns]
+    listings = [archive_coverage.CACHE / "items" / f"_group_{g}.json"
+                for g in ("times", *archive_coverage.ONE_ISSUE_GROUPS.get("times", ()))]
+    named = trees()
+    if not named:
+        return None
+    files = [gale_docs.CACHE, FETCHED, LIMITS, SET_ASIDE, *archive_coverage.LEDGERS, *listings,
+             media_manifest.path(EDITIONS), media_manifest.path(archive_coverage.fetcher.IA_ITEMS)]
+    return {"day": (today or datetime.datetime.now().astimezone().date()).isoformat(),   # the page counts today's downloads
+            "trees": named, "files": [state(p) for p in files]}
+
 
 def last_render(path=CHECKLIST):
     return path.stat().st_mtime if path.exists() else 0
@@ -1291,7 +1336,12 @@ def _sync_locked(out, force):
     publish_mephisto(out=out)
     if force or time.time() - last_render() > RENDER_EVERY:
         CHECKLIST.parent.mkdir(parents=True, exist_ok=True)
-        CHECKLIST.write_text(checklist())
+        made_of = page_inputs()   # before the reads: what moves during them is rendered at the next tick due
+        if not force and made_of and CHECKLIST.exists() and load(PAGE_INPUTS, None) == made_of:
+            os.utime(CHECKLIST)
+        else:
+            CHECKLIST.write_text(checklist())
+            json_merge.write_atomic(PAGE_INPUTS, json.dumps(made_of), sync=False)
         if publish(out=out):
             print(f"progress page published to {GALE_ROOT}/{CHECKLIST_NAME}", file=out)
 

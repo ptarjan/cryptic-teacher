@@ -323,9 +323,9 @@ log = tmp / "log.json"
 log.write_text(json.dumps({"A1": {"at": gf.iso(1000)}, "A2": {"at": gf.iso(3000)}}))
 assert set(gf.noted_since(log, 2000)) == {"A2"}
 gale_docs.keep("A3", {"at": gf.iso(4000)}, log)
-whole, gf.load = gf.load, None
+whole, gf.gale_log.rows = gf.gale_log.rows, None
 assert set(gf.noted_since(log, 2000)) == {"A2", "A3"} and set(gf.noted_since(log, 3500)) == {"A3"}
-gf.load = whole
+gf.gale_log.rows = whole
 assert set(gf.noted_since(log, 500)) == {"A1", "A2", "A3"}, "an earlier start reads it all"
 assert gale_docs.compact(log, 1) and not gale_docs.compact(log, 1)
 gale_docs.keep("A4", {"at": gf.iso(5000)}, log)
