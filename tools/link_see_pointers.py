@@ -18,7 +18,9 @@ Linking is a claim about the answer, so it needs proof, and only three kinds cou
             whole words that happen to join (CAMP + BELL) are not proof, but an attested phrase is.
   head      the leader's clue opens with the print's linked head naming exactly its pointers, in the answer's order
             ("With 66 across in the pantomime", groups.head_label), and its count, if it prints one, is its own
-            light's or the whole answer's. No answer is needed and no count is written. puzzle_write links these
+            light's or the whole answer's. A head of bare numbers ("11, 9 points altogether") counts too and is cut
+            from the words, unless the clue counts its own light: then the head is what tells group_repair the group
+            is one answer. No answer is needed and no count is written. puzzle_write links these
             on every write (link_heads).
 
 Not proposed, and left for their own reading:
@@ -477,6 +479,10 @@ def apply(puzzle, plans):
             for i, s in zip(ids, seps):
                 if s:
                     by_id[i]["clue"]["separators"] = s
+        cut = groups.bare_head(lead["clue"].get("text"))
+        if cut and groups.head_names(lead, [by_id[i] for i in ids[1:]]) \
+                and sum(enumeration.counts(_own_count(lead))) != lead["length"]:
+            apply_strip(puzzle, [{"leader": ids[0], "cut": cut}])
         lead["group"] = list(ids)
         for i in ids:
             by_id[i].pop("annotationWithheld", None)

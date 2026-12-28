@@ -91,9 +91,21 @@ _LIGHT = r"\d{1,2}(?:\s*(?:across|down|acr|ac|dn)\b|\s*\((?:across|down)\)|[ad]\
 _HEAD = re.compile(rf"^[^\w&]*(?:with|and|&)\s*({_LIGHT}(?:\s*(?:,|and\b|&)\s*{_LIGHT})*)", re.IGNORECASE)
 
 
+#: The same head printed as bare numbers, "5 11, 9 points altogether": the clue keeps "11, " at the front of its words.
+#: A clue may open that way in its own words ("11, station in Australia"), so only head_names, against lights whose whole
+#: clue points back at this one, makes it a head: a clue cannot define its answer by a light that has no clue but itself.
+_BARE_HEAD = re.compile(r"^(\d{1,2}(?:\s*,\s*\d{1,2})*)\s*,\s+(?=\S)")
+
+
+def bare_head(text):
+    """The length of the bare numbers a clue's words open with ("11, "), else 0."""
+    m = _BARE_HEAD.match(text or "")
+    return m.end() if m else 0
+
+
 def head_label(text):
     """[(number, "across"/"down"/None)] of the other lights the head of a linked clue's words names, else []."""
-    m = _HEAD.match(text or "")
+    m = _HEAD.match(text or "") or _BARE_HEAD.match(text or "")
     if not m:
         return []
     out = []

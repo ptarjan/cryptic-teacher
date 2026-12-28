@@ -88,6 +88,26 @@ check("a head naming a light that does not point back links nothing",
       not plans(pair("With 66 across and 15 down, pantomime"), {}, frozenset()))
 check("a head over another direction links nothing", not plans(pair("With 66 down in the pantomime"), {}, frozenset()))
 
+# The head as bare numbers: canberra-821126 prints "5 11, 9 points altogether to some profit".
+def bare(text, tail="See 5", enum=None):
+    return [light(5, "down", 9, text, "TRYTRYTRY", enum, annotationWithheld={"why": "x"}), light(11, "across", 5, tail)]
+
+
+puzzle = {"id": "x-1", "entries": bare("11, 9 points altogether to some profit")}
+L.link_heads(puzzle)
+lead, tail = puzzle["entries"]
+check("a clue opening on the bare number of the light that points back at it is linked, and the number cut",
+      lead.get("group") == ["5-down", "11-across"] and lead["clue"]["text"] == "9 points altogether to some profit"
+      and "annotationWithheld" not in lead)
+check("a bare number whose light has a clue of its own is the clue's reference",
+      not plans(bare("11, station in Australia", "Where trains stop"), {}, frozenset()))
+check("a bare number naming another light than the pointer is no head", not plans(bare("12, station in Australia"), {}, frozenset()))
+check("a possessive or a figure is no bare head", not any(map(L.groups.bare_head, ("11's work", "1,000 men", "66,500 lively members"))))
+puzzle = {"id": "x-1", "entries": bare("11, nine points altogether", enum="9")}
+L.link_heads(puzzle)
+check("a clue counting its own light keeps the head that says it is linked",
+      puzzle["entries"][0].get("group") and puzzle["entries"][0]["clue"]["text"].startswith("11, "))
+
 # Near misses.
 check("two whole words that happen to join are not proof", not plans(
     [light(26, "across", 4, "Soldiers' home", "CAMP"), light(27, "down", 4, "See 26", "BELL")], {}, WORDS))
