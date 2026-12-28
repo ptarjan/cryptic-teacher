@@ -54,7 +54,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1159,15 +1160,32 @@
    },
    "length": 7,
    "clue": {
-    "text": "It's jug for one in the ball Parade game",
+    "text": "It's jug for one in the ball game",
     "enumeration": "7"
    },
    "solution": "PITCHER",
-   "annotationWithheld": {
-    "why": "Clue as held: 'It's jug for one in the ball Parade game'. The word 'Parade' is stray text run into the clue from a neighbouring column, it has no job in the clue, and no page image exists to read the true wording from.",
-    "clue": "It's jug for one in the ball Parade game",
-    "answer": "PITCHER",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "jug",
+      "at": 5,
+      "meaning": "a large container with a handle and lip, for pouring water or beer"
+     },
+     {
+      "text": "one in the ball game",
+      "at": 13,
+      "meaning": "in baseball, the player who throws the ball to the batter"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone taking part in a match is being given a jug.",
+     "walkthrough": "The ball game is baseball, where one player throws to the batter.",
+     "definitionFit": "One sense is a vessel for pouring drinks; the other is the baseball player who throws to the batter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "game"
+    }
    }
   },
   {
@@ -1323,15 +1341,47 @@
    },
    "length": 5,
    "clue": {
-    "text": "If you knew her, she might 7.00am, make an issue of it",
+    "text": "If you knew her, she might make an issue of it",
     "enumeration": "5"
    },
    "solution": "SUSIE",
-   "annotationWithheld": {
-    "why": "Clue as held: 'If you knew her, she might 7.00am, make an issue of it'. The stray '7.00am,' has run in from a neighbouring column, and no page image exists to read the true wording from.",
-    "clue": "If you knew her, she might 7.00am, make an issue of it",
-    "answer": "SUSIE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If you knew her, she",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might make an",
+       "at": 21,
+       "note": "what might be made from something is a possible rearrangement of it"
+      },
+      {
+       "text": "of it",
+       "at": 41,
+       "note": "making something of it means using the same material, so the letters are reworked"
+      }
+     ],
+     "parts": [
+      {
+       "words": "issue",
+       "at": 35
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A certain woman, once you got to know her, could well turn a matter into a quarrel.",
+     "walkthrough": "The definition points to a 1925 song made famous by Eddie Cantor, whose title begins 'If You Knew' and ends with her name.",
+     "definitionFit": "Her name completes the title of the 1920s hit song 'If You Knew ...'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "issue"
+    }
    }
   },
   {

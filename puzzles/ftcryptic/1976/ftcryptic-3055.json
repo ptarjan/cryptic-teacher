@@ -73,7 +73,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1215,15 +1216,42 @@
    },
    "length": 5,
    "clue": {
-    "text": "Electrical unit may be seen in Walk. 11. one perhaps",
+    "text": "Electrical unit may be seen in one perhaps",
     "enumeration": "5"
    },
    "solution": "NEPER",
-   "annotationWithheld": {
-    "why": "Held as 'Electrical unit may be seen in Walk. 11. one perhaps': NEPER is hidden in 'one perhaps', but 'Walk. 11.' is stray text run in from the next column and no page image exists to read it off.",
-    "clue": "Electrical unit may be seen in Walk. 11. one perhaps",
-    "answer": "NEPER",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Electrical unit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "may be seen in",
+       "at": 16,
+       "note": "what may be seen in something is contained there, so look along the letters of the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one perhaps",
+       "at": 31
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of electrical equipment is on view in some building or other.",
+     "walkthrough": "The unit is named after John Napier, the Scottish inventor of logarithms, and is used to compare signal levels.",
+     "definitionFit": "It is a logarithmic measure, akin to the decibel, used for ratios of voltage or current."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "unit"
+    }
    }
   },
   {

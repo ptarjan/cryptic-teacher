@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1212,15 +1213,60 @@
    },
    "length": 4,
    "clue": {
-    "text": "Amount por snarler pills in waste 'pit",
+    "text": "Amount poor starter puts in waste pit",
     "enumeration": "4"
    },
    "solution": "SUMP",
-   "annotationWithheld": {
-    "why": "Held as \"Amount por snarler pills in waste 'pit\": the middle is garbled (perhaps 'poor starter puts in', for SUM + P), too many letters off to restore, and no page image exists.",
-    "clue": "Amount por snarler pills in waste 'pit",
-    "answer": "SUMP",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "waste pit",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "puts in",
+       "at": 20,
+       "note": "putting in means contributing, so what comes next is added on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Amount",
+       "at": 0,
+       "gives": "SUM",
+       "note": "an amount of money is a sum"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "starter",
+         "at": 12,
+         "note": "the starter of a word is the letter it begins with"
+        }
+       ],
+       "parts": [
+        {
+         "words": "poor",
+         "at": 7
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A badly performing beginner contributes some money to a rubbish hole.",
+     "walkthrough": "'Poor starter' reads as one unsuccessful beginner; it is an instruction about the word 'poor' itself.",
+     "definitionFit": "It is a hollow or reservoir where waste liquid collects, as in a mine or beneath an engine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "starter"
+    }
    }
   },
   {

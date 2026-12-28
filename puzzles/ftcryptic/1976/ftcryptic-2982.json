@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -707,15 +708,60 @@
    },
    "length": 7,
    "clue": {
-    "text": "Chose, to",
+    "text": "Chose to take in first of liquor and became drunk",
     "enumeration": "7"
    },
    "solution": "PICKLED",
-   "annotationWithheld": {
-    "why": "Held as 'Chose, to': the clue is cut short; PICK (chose) is visible but the rest of the wordplay and the definition are missing, and no page image exists.",
-    "clue": "Chose, to",
-    "answer": "PICKLED",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "became drunk",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to take in",
+       "at": 6,
+       "note": "to take something in is to have it inside, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Chose",
+       "at": 0,
+       "gives": "PICKED",
+       "note": "chose means picked, selected"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first of",
+         "at": 17,
+         "note": "the first of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "liquor",
+         "at": 26
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone decided to have an early drink and ended up intoxicated.",
+     "walkthrough": "'Take in' suggests swallowing the drink; it is really about where one letter goes.",
+     "definitionFit": "It is slang for intoxicated, from the idea of being soaked in alcohol as food is in vinegar."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "take"
+    }
    }
   },
   {

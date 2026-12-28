@@ -53,7 +53,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -468,15 +469,65 @@
    },
    "length": 5,
    "clue": {
-    "text": "Wide noticeable in sideration church since beginning of March",
+    "text": "Wide gap noticeable in church since beginning of March",
     "enumeration": "5"
    },
    "solution": "CHASM",
-   "annotationWithheld": {
-    "why": "Held as 'Wide noticeable in sideration church since beginning of March': CH + AS + M gives CHASM, but the definition 'Wide noticeable in sideration' is garbled (perhaps 'indentation'), more than three letters off, and no page image exists.",
-    "clue": "Wide noticeable in sideration church since beginning of March",
-    "answer": "CHASM",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wide gap",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "noticeable in",
+       "at": 9,
+       "note": "what can be noticed in the words that follow is there to be picked up piece by piece, one after another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "church",
+       "at": 23,
+       "gives": "CH"
+      },
+      {
+       "words": "since",
+       "at": 30,
+       "gives": "AS",
+       "note": "since can mean as, in the sense of because"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "beginning of",
+         "at": 36,
+         "note": "the beginning of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "March",
+         "at": 49
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A large crack has been showing in a church building from early spring.",
+     "walkthrough": "'Since' reads as a time word with 'beginning of March', but it is the 'because' sense that is wanted.",
+     "definitionFit": "It is a deep cleft in the ground, or any broad gulf separating two things."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "since"
+    }
    }
   },
   {

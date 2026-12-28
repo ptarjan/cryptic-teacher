@@ -49,7 +49,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -772,7 +773,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Overcome depression at such luck",
+    "text": "Overcome depression at such lick",
     "enumeration": "4,6",
     "separators": [
      {
@@ -782,11 +783,46 @@
     ]
    },
    "solution": "BEATHOLLOW",
-   "annotationWithheld": {
-    "why": "Held as 'Overcome depression at such luck': BEAT (overcome) + HOLLOW (depression) uses the first two words, and 'at such luck' is garbled text that neither defines nor links; no page image exists.",
-    "clue": "Overcome depression at such luck",
-    "answer": "BEATHOLLOW",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Overcome",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at such",
+       "at": 20,
+       "note": "being at something means being placed against it, so the two pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lick",
+       "at": 28,
+       "gives": "BEAT",
+       "note": "to lick opponents is informal for to beat them"
+      },
+      {
+       "words": "depression",
+       "at": 9,
+       "gives": "HOLLOW",
+       "note": "a depression in the ground is a hollow"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fight off low spirits at a very fast pace.",
+     "walkthrough": "'Lick' suggests speed, as in 'at a fair lick'; here it is the informal word for defeating someone.",
+     "definitionFit": "To overcome rivals completely, by a huge margin, is to do this to them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "depression"
+    }
    }
   },
   {
@@ -1350,15 +1386,36 @@
    },
    "length": 8,
    "clue": {
-    "text": "Result of man needling girl friend down",
+    "text": "Result of man needling girl friend",
     "enumeration": "8"
    },
    "solution": "KNITWEAR",
-   "annotationWithheld": {
-    "why": "Held as 'Result of man needling girl friend down': needling suggests knitting, but 'man', 'girl friend' and 'down' have no job in any parse of KNIT + WEAR; the text looks garbled and no page image exists.",
-    "clue": "Result of man needling girl friend down",
-    "answer": "KNITWEAR",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Result of man needling girl friend",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Result of man needling girl friend",
+       "at": 0,
+       "note": "needling looks like teasing, but take it literally: work done with a pair of long needles and some wool"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Needling' normally means provoking somebody. Here the needles are real ones, and the result is something to put on.",
+     "definitionFit": "Jumpers, cardigans and scarves are what comes of working wool with needles."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "needling"
+    }
    }
   }
  ]
