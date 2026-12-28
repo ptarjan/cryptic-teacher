@@ -482,11 +482,13 @@ if [ "${CT_IN_WORKTREE:-0}" != 1 ] && [ "${CT_NO_WORKTREE:-0}" != 1 ]; then
     # A killed git's lock, before anything takes the index: it fails the narrowing, the first checkout and the
     # reset alike. The lease says no run of this job is live, and index_lock_stale that no git is.
     . "$_ct_main/tools/index_lock.sh"
-    _ct_lock="$(_ct_index).lock"
-    if index_lock_stale "$_ct_lock" "$_ct_tree"; then
-      echo "WORKTREE: clearing an index.lock from $(date -r "$_ct_lock" '+%H:%M') with no live git behind it" >&2
-      rm -f "$_ct_lock"
-    fi
+    # sparse-checkout takes a lock of its own, and one left behind fails every narrowing after it.
+    for _ct_lock in "$(git -C "$_ct_tree" rev-parse --path-format=absolute --git-path info/sparse-checkout).lock" "$(_ct_index).lock"; do
+      if index_lock_stale "$_ct_lock" "$_ct_tree"; then
+        echo "WORKTREE: clearing an old ${_ct_lock##*/} from $(date -r "$_ct_lock" '+%H:%M') with no live git behind it" >&2
+        rm -f "$_ct_lock"
+      fi
+    done
     if ! _ct_index_reads; then
       # An index git cannot read is made again from HEAD, the files left as they are, so a dropped run's
       # edits still show as edits to what sets them aside and salvages them below.
@@ -557,7 +559,7 @@ if [ "${CT_IN_WORKTREE:-0}" != 1 ] && [ "${CT_NO_WORKTREE:-0}" != 1 ]; then
     elif ! git -C "$_ct_tree" reset -q --hard "$_ct_onto"; then
       # A lock taken since the one cleared above: a git that ended meanwhile, or one killed.
       if index_lock_stale "$_ct_lock" "$_ct_tree"; then
-        echo "WORKTREE: clearing an index.lock from $(date -r "$_ct_lock" '+%H:%M') with no live git behind it" >&2
+        echo "WORKTREE: clearing an old index.lock from $(date -r "$_ct_lock" '+%H:%M') with no live git behind it" >&2
         rm -f "$_ct_lock"
       fi
       git -C "$_ct_tree" reset -q --hard "$_ct_onto" || {

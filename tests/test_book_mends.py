@@ -12,6 +12,8 @@ from _check import silent_noted_got_want as check, fails
 
 for name, row in book_mends.books().items():
     check(f"{name}: since is a UTC time", datetime.datetime.fromisoformat(row["since"]).utcoffset(), datetime.timedelta(0))
+    # A time ahead of the clock keeps the book due through every read until that time comes.
+    check(f"{name}: since is not in the future", datetime.datetime.fromisoformat(row["since"]) <= datetime.datetime.now(datetime.timezone.utc), True)
     for read, printed, why in row["mends"]:
         check(f"{name}: {read!r} is changed, with its reason", bool(read != printed and why), True)
 

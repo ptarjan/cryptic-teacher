@@ -108,9 +108,18 @@ lock="$(git -C "$tmp/trees/faketask" rev-parse --git-dir)/index.lock"
 touch -t 200001010000 "$lock"
 out="$(run "$tmp/trees")"
 check "a stale index.lock is cleared, not waited on" \
-  "$(echo "$out" | grep -c 'clearing an index.lock')" "1"
+  "$(echo "$out" | grep -c 'clearing an old index.lock')" "1"
 check "and the job still gets its worktree" \
   "$(echo "$out" | grep '^RAN IN ')" "RAN IN $tmp/trees/faketask"
+
+# 2a. sparse-checkout's own lock is left behind the same way, and fails every narrowing after it.
+lock="$(git -C "$tmp/trees/faketask" rev-parse --path-format=absolute --git-path info/sparse-checkout).lock"
+mkdir -p "${lock%/*}"
+: > "$lock"
+touch -t 200001010000 "$lock"
+out="$(run "$tmp/trees")"
+check "a stale sparse-checkout.lock is cleared too" \
+  "$(echo "$out" | grep -c 'clearing an old sparse-checkout.lock')/$([ -e "$lock" ] && echo held || echo gone)" "1/gone"
 
 # 2b. A run in flight holds its tree. A second fire must not reset it: the reset
 #     discards everything the live run has written but not yet committed.
@@ -411,7 +420,7 @@ git -C "$tmp/main" add tools/new.txt && git -C "$tmp/main" commit -qm "new" && g
 want="$(git -C "$tmp/origin.git" rev-parse master) 0"
 out="$(again)"
 check "a lock left seconds ago by a git that is gone stops no run" \
-  "$(echo "$out" | grep -c '^RAN IN ') $(echo "$out" | grep -c 'clearing an index.lock') $(state)" "1 1 $want"
+  "$(echo "$out" | grep -c '^RAN IN ') $(echo "$out" | grep -c 'clearing an old index.lock') $(state)" "1 1 $want"
 
 echo "not an index" >"$index"
 out="$(again)"
