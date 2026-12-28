@@ -15,8 +15,71 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-28",
+  "check": "38 entries, 68 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "POORLY",
+    "sure": 96,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "UNCLE",
+    "sure": 97,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "ERROR",
+    "sure": 97,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "ENTREE",
+    "sure": 96,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "LOT",
+    "sure": 99,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "UNSEALED",
+    "sure": 95,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "TYPE",
+    "sure": 95,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "LEARN",
+    "sure": 98,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "ICE",
+    "sure": 98,
+    "flag": false
+   },
+   "34-across": {
+    "answer": "SIGNAL",
+    "sure": 98,
+    "flag": false
+   },
+   "36-across": {
+    "answer": "BYWORD",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +92,31 @@
    "clue": {
     "text": "With no great success? Well it's not!",
     "enumeration": "6"
+   },
+   "solution": "POORLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With no great success",
+      "at": 0,
+      "meaning": "badly, as when a team performs below its best"
+     },
+     {
+      "text": "Well it's not",
+      "at": 23,
+      "meaning": "not in good health; 'well' is taken as the opposite of ill"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone admits a venture has flopped, then defends the admission.",
+     "walkthrough": "'Well' looks like a conversational opener; here it is about health.",
+     "definitionFit": "Doing badly is having little success, and the same word describes someone who is ill."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Well"
+    }
    }
   },
   {
@@ -42,6 +130,61 @@
    "clue": {
     "text": "Desert man in endless polar curve",
     "enumeration": "8"
+   },
+   "solution": "PARABOLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "curve",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endless",
+         "at": 14,
+         "note": "endless means without its end, so the last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "polar",
+         "at": 22
+        },
+        {
+         "gives": "R"
+        }
+       ]
+      },
+      {
+       "words": "Desert man",
+       "at": 0,
+       "gives": "ARAB",
+       "note": "an Arab is traditionally pictured as a desert dweller"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nomad is lost on an unending Arctic bend.",
+     "walkthrough": "'Polar curve' looks like one phrase from mathematics; only the second word is the definition.",
+     "definitionFit": "It is the symmetrical path a thrown ball follows."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "polar"
+    }
    }
   },
   {
@@ -55,6 +198,70 @@
    "clue": {
     "text": "An adversary who is not one to be confused about a double piano",
     "enumeration": "8"
+   },
+   "solution": "OPPONENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An adversary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 43,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "to be confused",
+         "at": 28,
+         "note": "confused means muddled, so the letters are mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "not one",
+         "at": 20
+        }
+       ]
+      },
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "a double",
+         "at": 49,
+         "note": "double means there are two of the same thing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "piano",
+         "at": 58,
+         "gives": "P",
+         "note": "P is the musical abbreviation for piano, meaning softly"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clear-headed rival knows all about a musical instrument.",
+     "walkthrough": "'Piano' is the musical instruction for softly, not the instrument.",
+     "definitionFit": "An adversary is the person on the other side in a contest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "piano"
+    }
    }
   },
   {
@@ -68,6 +275,39 @@
    "clue": {
     "text": "The Hawaian garland surely and slowly makes an appearance!",
     "enumeration": "9"
+   },
+   "solution": "LEISURELY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "slowly makes an appearance",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The Hawaian garland",
+       "at": 0,
+       "gives": "LEI",
+       "note": "a lei is a wreath of flowers given to visitors in Hawaii"
+      },
+      {
+       "words": "surely",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wreath of flowers is gradually brought out to welcome a visitor.",
+     "walkthrough": "It is 'slowly' that carries the meaning; 'makes an appearance' only says that the word turns up.",
+     "definitionFit": "Someone in no hurry arrives at an unhurried pace, and the word can be an adverb as well as an adjective."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "surely"
+    }
    }
   },
   {
@@ -81,6 +321,36 @@
    "clue": {
     "text": "A bulb used on the Underground perhaps?",
     "enumeration": "8"
+   },
+   "solution": "TUBEROSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bulb",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "TUBE ROSE",
+     "parts": [
+      {
+       "words": "used on the Underground perhaps",
+       "at": 7,
+       "note": "London's Underground railway is nicknamed the Tube, so a flower worn there might fancifully be called this"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An electric light illuminates a station on London's railway.",
+     "walkthrough": "The bulb is one for the garden, not the light socket. The plant's name really comes from 'tuberous', but it can be cut as two words.",
+     "definitionFit": "It is a fragrant white-flowered Mexican plant, grown from a bulbous root."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bulb"
+    }
    }
   },
   {
@@ -94,6 +364,34 @@
    "clue": {
     "text": "If unmarried he was never an only child",
     "enumeration": "5"
+   },
+   "solution": "UNCLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If unmarried he was never an only child",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "If unmarried he was never an only child",
+       "at": 0,
+       "note": "a family relation: with no wife to bring him the title, he must have a brother or sister who is a parent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bachelor grew up with brothers and sisters.",
+     "walkthrough": "A man can gain this title through his wife's family. A bachelor can gain it only through a brother or sister of his own.",
+     "definitionFit": "A bachelor with a niece or nephew must have a sibling, so he was not an only child."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "unmarried"
+    }
    }
   },
   {
@@ -107,6 +405,35 @@
    "clue": {
     "text": "A clerical one might yet be the result of a blundering layman",
     "enumeration": "5"
+   },
+   "solution": "ERROR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A clerical one might yet be the result of a blundering layman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A clerical one might yet be the result of a blundering layman",
+       "at": 0,
+       "note": "'clerical' is about office clerks as well as clergymen, so someone outside the church can still commit this slip"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman's troubles are caused by a clumsy member of his flock.",
+     "walkthrough": "'Clerical' set against 'layman' suggests the church, but the word also describes office paperwork.",
+     "definitionFit": "A slip in office paperwork is called clerical, and anyone who blunders can make one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "clerical"
+    }
    }
   },
   {
@@ -120,6 +447,40 @@
    "clue": {
     "text": "The old are prepared for a severe trial",
     "enumeration": "6"
+   },
+   "solution": "ORDEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a severe trial",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "prepared",
+       "at": 12,
+       "note": "prepared means made ready, so the letters are worked into a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "old are",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Elderly people are braced for hardship.",
+     "walkthrough": "'The old' looks like elderly people, but 'old' and 'are' are there for their letters.",
+     "definitionFit": "It is a painful or testing experience, and once was a trial by fire or water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "old"
+    }
    }
   },
   {
@@ -133,6 +494,31 @@
    "clue": {
     "text": "It gives one the right of admission of course",
     "enumeration": "6"
+   },
+   "solution": "ENTREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It gives one the right of admission",
+      "at": 0,
+      "meaning": "permission to go in, as to high society"
+     },
+     {
+      "text": "course",
+      "at": 39,
+      "meaning": "a part of a meal: the main dish in America, the one before the roast in traditional British dining"
+     }
+    ],
+    "explanation": {
+     "surface": "A pass naturally lets its holder through the door.",
+     "walkthrough": "'Of course' looks like 'naturally', but the course is served at table.",
+     "definitionFit": "It is the privilege of going in, and also a dish at dinner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
    }
   },
   {
@@ -146,6 +532,48 @@
    "clue": {
     "text": "Mend a couple concerning the first part",
     "enumeration": "6"
+   },
+   "solution": "REPAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mend",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "the first part",
+       "at": 25,
+       "note": "the first part says which piece stands at the front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "concerning",
+       "at": 14,
+       "gives": "RE",
+       "note": "RE means about or on the subject of"
+      },
+      {
+       "words": "a couple",
+       "at": 5,
+       "gives": "PAIR",
+       "note": "a couple is two of something, a pair"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone patches up a relationship from its early days.",
+     "walkthrough": "'Mend a couple' suggests marriage guidance, but the definition is the first word alone.",
+     "definitionFit": "To fix something broken is to put it back in working order."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "couple"
+    }
    }
   },
   {
@@ -159,6 +587,48 @@
    "clue": {
     "text": "Attribute an airman with distinction",
     "enumeration": "8"
+   },
+   "solution": "ACCREDIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Attribute",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 20,
+       "note": "with puts one piece alongside the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an airman",
+       "at": 10,
+       "gives": "AC",
+       "note": "AC is short for aircraftman, the lowest rank in Britain's Royal Air Force"
+      },
+      {
+       "words": "distinction",
+       "at": 25,
+       "gives": "CREDIT",
+       "note": "credit is honour or merit, and also a good grade in an exam"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A decorated flyer has some fine quality.",
+     "walkthrough": "'Attribute' reads as a noun, a quality, but it is a verb here.",
+     "definitionFit": "To ascribe a saying or deed to someone is to say it is theirs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Attribute"
+    }
    }
   },
   {
@@ -172,6 +642,42 @@
    "clue": {
     "text": "It might have been a once popular dance, but only for a short time",
     "enumeration": "6"
+   },
+   "solution": "MINUTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "only for a short time",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "It might have been",
+       "at": 0,
+       "note": "might have been suggests another possible form, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a once popular dance",
+       "at": 19,
+       "gives": "MINUET",
+       "note": "the minuet was a stately ballroom dance of the 17th and 18th centuries"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dance craze quickly fades.",
+     "walkthrough": "The dance itself has to be worked out first; only its last two letters then change places.",
+     "definitionFit": "It is sixty seconds, or loosely any brief spell."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dance"
+    }
    }
   },
   {
@@ -185,6 +691,58 @@
    "clue": {
     "text": "It describes some languages but is confused about the indefinite article",
     "enumeration": "5"
+   },
+   "solution": "BANTU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It describes some languages",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 44,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "is confused",
+         "at": 32,
+         "note": "something confused is muddled, so the letters are mixed up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "but",
+         "at": 28
+        }
+       ]
+      },
+      {
+       "words": "the indefinite article",
+       "at": 50,
+       "gives": "AN",
+       "note": "the indefinite article in English is 'a' or 'an'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grammar book is muddled over when to use 'a'.",
+     "walkthrough": "'But' looks like a mere joining word, yet its letters are needed.",
+     "definitionFit": "This is the name of a large family of African tongues, Zulu and Swahili among them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "but"
+    }
    }
   },
   {
@@ -198,6 +756,12 @@
    "clue": {
     "text": "He's had too much to drink, but obviously had some food to finish with",
     "enumeration": "9"
+   },
+   "solution": "INEBRIATE",
+   "annotationWithheld": {
+    "why": "He's had too much to drink, but obviously had some food to finish with: 'had some food' gives only the final ATE of INEBRIATE; no clue word gives the letters INEBRI, so the wordplay is incomplete",
+    "clue": "He's had too much to drink, but obviously had some food to finish with",
+    "answer": "INEBRIATE"
    }
   },
   {
@@ -211,6 +775,49 @@
    "clue": {
     "text": "It plays in time but needs an age for dressing",
     "enumeration": "4"
+   },
+   "solution": "BAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It plays in time",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "needs",
+       "at": 21,
+       "note": "to need something is to be without it, so those letters are missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dressing",
+       "at": 38,
+       "gives": "BANDAGE",
+       "note": "a bandage is a dressing for a wound"
+      },
+      {
+       "words": "an age",
+       "at": 27,
+       "gives": "AGE",
+       "note": "an age is a long period of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musical group is slow to get into its costumes.",
+     "walkthrough": "The 'dressing' is for a wound, not a matter of clothes.",
+     "definitionFit": "A group of musicians keeps to the beat when it performs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "dressing"
+    }
    }
   },
   {
@@ -224,6 +831,44 @@
    "clue": {
     "text": "I got out of the rain and hurried",
     "enumeration": "3"
+   },
+   "solution": "RAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hurried",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "got out of the",
+       "at": 2,
+       "note": "to get out of something is to leave it, so a letter departs"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rain",
+       "at": 17
+      },
+      {
+       "words": "I",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person dashes for shelter from a shower.",
+     "walkthrough": "'I' looks like the person telling the story; it is just a letter.",
+     "definitionFit": "Someone who hurried on foot moved faster than a walk."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "I"
+    }
    }
   },
   {
@@ -237,6 +882,54 @@
    "clue": {
     "text": "With 19 across it makes a Round Table man",
     "enumeration": "5"
+   },
+   "solution": "LANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With 19 across it makes a Round Table man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "With",
+       "at": 0,
+       "note": "with says that another piece must be joined on, so it is absent here"
+      },
+      {
+       "text": "it makes",
+       "at": 15,
+       "note": "it makes introduces the longer word that results from the joining, not the entry itself"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a Round Table man",
+       "at": 24,
+       "gives": "LANCELOT",
+       "note": "Sir Lancelot was one of King Arthur's knights of the Round Table"
+      },
+      {
+       "words": "19 across",
+       "at": 5,
+       "gives": "LOT",
+       "note": "this stands for the word entered at that number in the grid"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Two parts join to produce one of King Arthur's knights.",
+     "walkthrough": "The clue describes the entry only by what it becomes when the other light is added.",
+     "definitionFit": "Joined to the other light, this knightly spear gives the name of Arthur's famous knight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "makes"
+    }
    }
   },
   {
@@ -250,6 +943,51 @@
    "clue": {
     "text": "One can be wrong but surely this was one of a royal race!",
     "enumeration": "4"
+   },
+   "solution": "INCA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "surely this was one of a royal race",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "I",
+       "note": "the Roman numeral for one is I"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "be wrong",
+         "at": 8,
+         "note": "wrong means not in the right order, so the letters need rearranging"
+        }
+       ],
+       "parts": [
+        {
+         "words": "can",
+         "at": 4
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Anybody may make mistakes, but this person was certainly of noble stock.",
+     "walkthrough": "'One can be wrong' sounds like a modest admission; 'can' is there for its letters.",
+     "definitionFit": "The name belonged to the ruling people of Peru before the Spanish conquest, and to their emperor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "can"
+    }
    }
   },
   {
@@ -263,6 +1001,52 @@
    "clue": {
     "text": "I get nothing to eat from a curative element!",
     "enumeration": "6"
+   },
+   "solution": "IODINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a curative element",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "get",
+       "at": 2,
+       "note": "to get something is to acquire it, so the next piece is added on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I",
+       "at": 0
+      },
+      {
+       "words": "nothing",
+       "at": 6,
+       "gives": "O",
+       "note": "nothing is zero, written as the letter O"
+      },
+      {
+       "words": "to eat",
+       "at": 14,
+       "gives": "DINE",
+       "note": "to dine is to eat a meal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hungry patient complains that the treatment offers no food.",
+     "walkthrough": "The 'element' is a chemical one.",
+     "definitionFit": "This chemical element is used in solution as an antiseptic for cuts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "element"
+    }
    }
   },
   {
@@ -276,6 +1060,57 @@
    "clue": {
     "text": "A reformed rebel in the big town becomes a person of great distinction",
     "enumeration": "9"
+   },
+   "solution": "CELEBRITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a person of great distinction",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the big town",
+       "at": 20,
+       "gives": "CITY",
+       "note": "a city is a large town"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "A reformed",
+         "at": 0,
+         "note": "reformed means formed again, so the letters take a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rebel",
+         "at": 11
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A one-time rioter goes straight in the metropolis and earns fame.",
+     "definitionFit": "A famous person is widely known and honoured."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reformed"
+    }
    }
   },
   {
@@ -289,6 +1124,31 @@
    "clue": {
     "text": "The destiny of one whose wife took a turn for the worse!",
     "enumeration": "3"
+   },
+   "solution": "LOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The destiny",
+      "at": 0,
+      "meaning": "a person's fortune or fate in life"
+     },
+     {
+      "text": "one whose wife took a turn for the worse",
+      "at": 15,
+      "meaning": "in the Book of Genesis, his wife turned to look back at Sodom and became a pillar of salt"
+     }
+    ],
+    "explanation": {
+     "surface": "A husband faces the future as his wife's illness deepens.",
+     "walkthrough": "The 'turn' was a literal one: she looked round at the burning city.",
+     "definitionFit": "It is one's fate or portion, and also the biblical man whose wife looked back and turned to salt."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
@@ -302,6 +1162,42 @@
    "clue": {
     "text": "A possible first course means work to many players",
     "enumeration": "4"
+   },
+   "solution": "OPUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "work to many players",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "A possible",
+       "at": 0,
+       "note": "possible suggests one of several arrangements, so the letters may be reordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "first course",
+       "at": 11,
+       "gives": "SOUP",
+       "note": "soup is often served as the first course of a meal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A starter on the menu keeps a crowd of diners busy.",
+     "walkthrough": "'Players' are musicians, not sportsmen, and the 'work' is a composition.",
+     "definitionFit": "To an orchestra's musicians, a piece of music is known by this Latin word for a work."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "players"
+    }
    }
   },
   {
@@ -315,6 +1211,39 @@
    "clue": {
     "text": "A poem, modern in part",
     "enumeration": "3"
+   },
+   "solution": "ODE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A poem",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in part",
+       "at": 15,
+       "note": "in part means only some of the letters are wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "modern",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some verse is partly contemporary in style.",
+     "definitionFit": "It is a lyric in praise of something, such as Keats wrote to a nightingale."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    }
    }
   },
   {
@@ -328,6 +1257,62 @@
    "clue": {
     "text": "Dance and maybe go after one who is devoted",
     "enumeration": "8"
+   },
+   "solution": "FANDANGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 19,
+       "note": "after says that the other pieces come later than this one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one who is devoted",
+       "at": 25,
+       "gives": "FAN",
+       "note": "a fan is a devoted admirer"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "maybe",
+         "at": 10,
+         "note": "maybe suggests another possible version, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "and",
+         "at": 6
+        }
+       ]
+      },
+      {
+       "words": "go",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is urged to take the floor and then chase an admirer.",
+     "walkthrough": "'And' looks like a plain joining word, but it supplies letters.",
+     "definitionFit": "It is a lively Spanish dance for a couple, with castanets."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "and"
+    }
    }
   },
   {
@@ -341,6 +1326,35 @@
    "clue": {
     "text": "Might there be a risk of fall-out from containers posted so?",
     "enumeration": "8"
+   },
+   "solution": "UNSEALED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Might there be a risk of fall-out from containers posted so",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Might there be a risk of fall-out from containers posted so?",
+       "at": 0,
+       "note": "the containers are envelopes, and the danger is that the letter slips from one whose flap is not stuck down"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Radioactive material may leak from packages sent through the mail.",
+     "walkthrough": "'Fall-out' suggests nuclear dust, but here it is just contents dropping from an envelope.",
+     "definitionFit": "Envelopes sent with the flap left open might let their contents drop out."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fall-out"
+    }
    }
   },
   {
@@ -354,6 +1368,31 @@
    "clue": {
     "text": "Key workers do it though it need not be brilliant",
     "enumeration": "4"
+   },
+   "solution": "TYPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Key workers do it",
+      "at": 0,
+      "meaning": "the keys are those of an office machine, and the workers press them"
+     },
+     {
+      "text": "it need not be brilliant",
+      "at": 25,
+      "meaning": "'brilliant' is an old printers' name for a very small size of letter"
+     }
+    ],
+    "explanation": {
+     "surface": "Essential staff get by without being outstanding.",
+     "walkthrough": "The keys are on a keyboard. 'Brilliant' is a printing term, one of the smallest traditional sizes.",
+     "definitionFit": "Typists strike keys for a living, and printers' letters come in many sizes, of which brilliant is just one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Key"
+    }
    }
   },
   {
@@ -367,6 +1406,29 @@
    "clue": {
     "text": "Get to know what the studious do",
     "enumeration": "5"
+   },
+   "solution": "LEARN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get to know",
+      "at": 0,
+      "meaning": "to find out or become aware of something"
+     },
+     {
+      "text": "what the studious do",
+      "at": 12,
+      "meaning": "diligent pupils gain knowledge through their work"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is advised to find out how diligent students spend their time.",
+     "walkthrough": "The clue reads as one instruction; it is two descriptions of the same verb.",
+     "definitionFit": "To find something out is to acquire knowledge, which is also how keen students spend their time."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -380,6 +1442,44 @@
    "clue": {
     "text": "Just short of a sort of coin?",
     "enumeration": "6"
+   },
+   "solution": "SPECIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "coin",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Just short",
+       "at": 0,
+       "note": "just short means not quite complete, so the last letter is missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a sort",
+       "at": 14,
+       "gives": "SPECIES",
+       "note": "a species is a kind or sort, as in biology"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is a little lacking in a kind of money.",
+     "definitionFit": "It is money in metal form, as opposed to notes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "short"
+    }
    }
   },
   {
@@ -393,6 +1493,40 @@
    "clue": {
     "text": "Pour drink etc. and give it a shake-up",
     "enumeration": "6"
+   },
+   "solution": "DECANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pour drink",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "give it a shake-up",
+       "at": 20,
+       "note": "a shake-up disturbs things, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "etc. and",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A barman mixes a cocktail.",
+     "walkthrough": "The mixing is done to the letters of 'etc. and', not to the drink.",
+     "definitionFit": "To pour wine from its bottle into another vessel is to do this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shake-up"
+    }
    }
   },
   {
@@ -406,6 +1540,35 @@
    "clue": {
     "text": "This age of refrigeration?",
     "enumeration": "3"
+   },
+   "solution": "ICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This age of refrigeration",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This age of refrigeration",
+       "at": 0,
+       "note": "a long-past era when much of the earth was frozen, described as if it were our own time of kitchen fridges"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Modern times are summed up by the kitchen fridge.",
+     "walkthrough": "The word wanted goes in front of 'age' to name a glacial period.",
+     "definitionFit": "Glacial times are named after frozen water, which is also what a refrigerator makes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "age"
+    }
    }
   },
   {
@@ -419,6 +1582,50 @@
    "clue": {
     "text": "A summary I take on the meaning of accuracy",
     "enumeration": "9"
+   },
+   "solution": "PRECISION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "accuracy",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "take",
+       "at": 12,
+       "note": "to take something is to acquire it, so the next piece is added on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A summary",
+       "at": 0,
+       "gives": "PRECIS",
+       "note": "a precis is a shortened version of a text"
+      },
+      {
+       "words": "I",
+       "at": 10
+      },
+      {
+       "words": "on",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer agrees to condense an essay about being correct.",
+     "walkthrough": "'Take on' looks like a phrase meaning accept; the two words have separate jobs.",
+     "definitionFit": "Both words mean exactness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "take"
+    }
    }
   },
   {
@@ -432,6 +1639,52 @@
    "clue": {
     "text": "A country foremost in turning to help",
     "enumeration": "5"
+   },
+   "solution": "INDIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A country",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "foremost in",
+       "at": 10,
+       "gives": "IN",
+       "note": "the little word 'in' is used as it stands, and foremost says it comes at the front"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turning",
+         "at": 22,
+         "note": "turning means going the other way, so the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to help",
+         "at": 30,
+         "gives": "AID",
+         "note": "to aid someone is to help them"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One nation leads the world in giving assistance.",
+     "definitionFit": "It is a large nation in South Asia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turning"
+    }
    }
   },
   {
@@ -445,6 +1698,40 @@
    "clue": {
     "text": "Like a well-fed diner, torpid, and showing reluctance to move!",
     "enumeration": "5"
+   },
+   "solution": "INERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "showing reluctance to move",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Like a well-fed",
+       "at": 0,
+       "note": "someone well-fed has plenty inside, so look within the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "diner, torpid",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A guest is slumped in a chair after a huge dinner.",
+     "walkthrough": "'Torpid' already means much the same as the answer, which makes it easy to miss that its letters are needed.",
+     "definitionFit": "Something motionless or sluggish does not stir readily."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "torpid"
+    }
    }
   },
   {
@@ -458,6 +1745,45 @@
    "clue": {
     "text": "A tailless animal that can give distinction to a regiment",
     "enumeration": "5"
+   },
+   "solution": "BADGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "can give distinction to a regiment",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "A tailless",
+       "at": 0,
+       "note": "tailless means lacking the tail, so the last letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "animal",
+       "at": 11,
+       "gives": "BADGER",
+       "note": "a badger is a burrowing animal with a striped face"
+      },
+      {
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Manx cat serves as an army mascot.",
+     "walkthrough": "A regimental mascot comes to mind, but the distinction is something worn on the cap.",
+     "definitionFit": "Soldiers wear an emblem on the cap that marks out their regiment from others."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "distinction"
+    }
    }
   },
   {
@@ -471,6 +1797,47 @@
    "clue": {
     "text": "The type of dealer to manage in small credit",
     "enumeration": "8"
+   },
+   "solution": "CHANDLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The type of dealer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 29,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "small credit",
+       "at": 32,
+       "gives": "CR",
+       "note": "small signals a shortened form, and CR is the abbreviation for credit"
+      },
+      {
+       "words": "to manage",
+       "at": 19,
+       "gives": "HANDLE",
+       "note": "to handle something is to deal with it or manage it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trader gets by without borrowing much.",
+     "definitionFit": "It names a trader in particular goods, such as candles or ships' supplies."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "small"
+    }
    }
   },
   {
@@ -484,6 +1851,31 @@
    "clue": {
     "text": "It's remarkable, but the ways of B.R. show many a one",
     "enumeration": "6"
+   },
+   "solution": "SIGNAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's remarkable",
+      "at": 0,
+      "meaning": "an adjective for something striking, as in a notable achievement or failure"
+     },
+     {
+      "text": "the ways of B.R. show many a one",
+      "at": 21,
+      "meaning": "B.R. is British Rail, the old national train company; its ways are its tracks, and drivers watch for these beside them"
+     }
+    ],
+    "explanation": {
+     "surface": "British Rail has many surprising habits.",
+     "walkthrough": "'Ways' suggests manners, but these are railway lines. B.R. was British Railways, the nationalised train network.",
+     "definitionFit": "As an adjective it means notable, and as a noun it is the stop-or-go device beside a railway line."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ways"
+    }
    }
   },
   {
@@ -497,6 +1889,57 @@
    "clue": {
     "text": "Strange tents hold 15 across but they go in",
     "enumeration": "8"
+   },
+   "solution": "ENTRANTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "they go in",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "hold",
+       "at": 14,
+       "note": "to hold something is to have it inside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Strange",
+         "at": 0,
+         "note": "strange means odd or out of the ordinary, so the letters are disturbed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tents",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "15 across",
+       "at": 19,
+       "gives": "RAN",
+       "note": "this stands for the word entered at that number in the grid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Odd canvas shelters already have occupants, yet more people enter.",
+     "definitionFit": "People who enter a room or a contest are the ones going in."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hold"
+    }
    }
   },
   {
@@ -510,6 +1953,29 @@
    "clue": {
     "text": "A common saying which may well be proverbial",
     "enumeration": "6"
+   },
+   "solution": "BYWORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A common saying",
+      "at": 0,
+      "meaning": "a phrase that people often repeat"
+     },
+     {
+      "text": "which may well be proverbial",
+      "at": 16,
+      "meaning": "a person or thing so well known for a quality that it is cited as the standard example"
+     }
+    ],
+    "explanation": {
+     "surface": "A familiar phrase is probably an old piece of folk wisdom.",
+     "walkthrough": "The two halves are close in sense: a much-repeated phrase, and something so noted for a quality that it becomes proverbial.",
+     "definitionFit": "It can mean a familiar expression, or something notorious enough to be quoted as an example."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   }
  ]
