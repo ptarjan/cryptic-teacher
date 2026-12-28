@@ -155,6 +155,8 @@ with tempfile.TemporaryDirectory() as leaf_dir:
     Image.new("L", (400, 250), 200).save(leaf)
     picture = NS(rect=NS(width=300), get_images=lambda: [], parent=NS(is_pdf=False, name=leaf))
     check("a leaf held as a picture is drawn at its own pixels, not at a guess", abs(scan_crop.native_scale(picture) - 400 / 300) < 1e-9)
+    Image.MAX_IMAGE_PIXELS = 40000   # the leaf is over twice this, as a whole newspaper leaf is over Pillow's own limit
+    check("a very large leaf is measured, not refused", abs(scan_crop.native_scale(picture) - 400 / 300) < 1e-9)
     picture.parent.is_pdf = True
     check("a PDF page with no scan in it keeps the default", scan_crop.native_scale(picture) == 2.5)
     picture.get_images = lambda: [(1, 0, 900), (2, 0, 600)]

@@ -693,6 +693,7 @@ def native_scale(page):
     widths = [i[2] for i in page.get_images()]
     if not widths and not page.parent.is_pdf:
         from PIL import Image
+        Image.MAX_IMAGE_PIXELS = None   # our own scans: a whole newspaper leaf can pass Pillow's 179 million pixels
         with Image.open(page.parent.name) as scan:   # the header alone is read
             widths = [scan.width]
     return max(widths, default=2.5 * page.rect.width) / page.rect.width
