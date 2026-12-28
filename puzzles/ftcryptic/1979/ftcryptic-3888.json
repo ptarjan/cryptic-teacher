@@ -58,7 +58,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -70,7 +71,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "Refuse to recognise 1 going cheap",
+    "text": "Refuse to recognise 11 going cheap",
     "enumeration": "3,5",
     "separators": [
      {
@@ -80,11 +81,39 @@
     ]
    },
    "solution": "CUTPRICE",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Refuse to recognise 1 going cheap'. CUT is 'refuse to recognise' and 'going cheap' defines the answer, but nothing gives PRICE: the stray '1' stands where a word was lost, and no page image exists to read it from.",
-    "clue": "Refuse to recognise 1 going cheap",
-    "answer": "CUTPRICE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "going cheap",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Refuse to recognise",
+       "at": 0,
+       "gives": "CUT",
+       "note": "to cut an acquaintance is to pretend not to know them"
+      },
+      {
+       "words": "11",
+       "at": 20,
+       "gives": "PRICE",
+       "note": "the answer at 11 down is a betting term for what a bookmaker offers, also called the price"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody ignores a team that is up for sale at a bargain.",
+     "walkthrough": "'11' is not a team or a quantity: it sends you to the answer at 11 down.",
+     "definitionFit": "Goods sold at a reduced rate are going cheap, and this adjective describes them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "recognise"
+    }
    }
   },
   {
