@@ -170,18 +170,37 @@ def alteration_letter(entry, correct=False):
     return rest[0]
 
 
+def altered_square(entry):
+    """(square, letter entered) of a one-letter substitution's altered square, or None."""
+    import groups
+    alt = entry.get("alteration")
+    if not isinstance(alt, dict):
+        return None
+    a, b = letters(alt.get("from")), letters(entry.get("solution"))
+    diff = [i for i, (x, y) in enumerate(zip(a, b)) if x != y]
+    if len(a) != len(b) or len(diff) != 1 or len(b) != entry.get("length"):
+        return None
+    return groups.cells(entry)[diff[0]], b[diff[0]]
+
+
 def message_letters(puzzle, msg):
-    """(the letters `msg` reads in order, whether every clue it reads is annotated)."""
+    """(the letters `msg` reads in order, whether every clue it reads is annotated).
+    An altered square an across and a down entry share is one letter of an
+    `alteration` message, read at the first of them."""
     import groups
     continuations = groups.leader_of(puzzle["entries"])
-    got, complete = [], True
+    got, complete, squares = [], True, set()
     for e in clue_order(puzzle["entries"]):
         if entry_id(e) in continuations or e["clue"].get("missing"):
             continue
         if msg.get("direction") and e["direction"] != msg["direction"]:
             continue
         if msg.get("kind") == ALTERATION:
-            got.append(alteration_letter(e, bool(msg.get("correct"))))
+            square = altered_square(e)
+            if square not in squares:
+                got.append(alteration_letter(e, bool(msg.get("correct"))))
+            if square:
+                squares.add(square)
             continue
         ann = e.get("annotation")
         if not ann:

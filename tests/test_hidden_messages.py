@@ -257,6 +257,12 @@ check("the entered letters are not the correct ones", True,
       hm.message_problems({"entries": slips, "messages": [{**slip, "text": "OUT", "correct": True}]}))
 check("`correct` reads alterations only", True,
       hm.message_problems({"entries": slips, "messages": [{**slip, "kind": "extra", "correct": True}]}))
+# An altered square two lights share is one letter (listener-2548): COT across and OAT down share their O.
+crossed = [{"number": 1, "direction": d, "position": {"x": x, "y": y}, "length": 3, "solution": got,
+            "clue": {"text": "x"}, "alteration": {"from": frm, "steps": [{"op": "substitution"}]}}
+           for d, x, y, frm, got in [("across", 0, 0, "CAT", "COT"), ("down", 1, 0, "AAT", "OAT")]]
+check("a shared altered square is one letter", False,
+      hm.message_letters({"entries": crossed}, {"kind": "alteration"}) != ("O", True))
 check("alteration kind passes the schema", False,
       [m for m in puzzle_schema.validate(puzzle_schema.order(puzzle(moved, [{**amsg[0], "text": "SES"}]))) if "messages" in str(m)])
 
