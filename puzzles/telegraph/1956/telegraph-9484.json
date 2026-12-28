@@ -15,8 +15,57 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-28",
+  "check": "32 entries, 60 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
+  "printed": {
+   "1-across": "BACKOUT",
+   "3-down": "OWLS",
+   "4-down": "TEATRAY",
+   "5-across": "BALANCE",
+   "5-down": "BELLOWS",
+   "6-down": "LAWN",
+   "7-down": "NONEBUTTHEBRAVE",
+   "8-down": "EVERTON",
+   "9-across": "FAMILYALLOWANCE",
+   "10-across": "LOOM",
+   "12-across": "ABET",
+   "13-down": "PIGMY",
+   "14-down": "DIVAN",
+   "15-across": "DENSITY",
+   "16-across": "SMITTEN",
+   "17-across": "COALMAN",
+   "17-down": "CHAOTIC",
+   "18-down": "NARRATE",
+   "19-across": "TEACHER",
+   "19-down": "TREACLE",
+   "20-down": "RESPECT",
+   "21-across": "AREA",
+   "22-across": "CRUET",
+   "23-across": "IBIS",
+   "24-down": "LION",
+   "25-down": "PIKE",
+   "26-across": "TROPICALCLIMATE",
+   "27-across": "CAYENNE",
+   "28-across": "EVEREST"
+  },
+  "looked": {
+   "2-down": {
+    "answer": "COMPOUNDAFELONY",
+    "sure": 98,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "GROOM",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -36,7 +85,31 @@
      }
     ]
    },
-   "solution": "BACKOUT"
+   "solution": "BACKOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How to think better of an engagement",
+      "at": 0,
+      "meaning": "to withdraw from something you had promised to do"
+     },
+     {
+      "text": "on leaving a royal presence",
+      "at": 38,
+      "meaning": "court etiquette forbade turning away from the monarch, so visitors left facing the throne"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone has second thoughts about a betrothal as they leave the palace.",
+     "walkthrough": "The second half rests on British court etiquette: nobody turns their rear to the monarch when leaving the room.",
+     "definitionFit": "Both are withdrawals: one from a commitment, the other from a throne room while still facing the monarch."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "engagement"
+    }
+   }
   },
   {
    "number": 1,
@@ -49,6 +122,12 @@
    "clue": {
     "text": "Checked, and finally retreated",
     "enumeration": "7"
+   },
+   "solution": "BAFFLED",
+   "annotationWithheld": {
+    "why": "'Checked, and finally retreated': the answer BAFFLED means checked and ends in FLED (retreated), but no clue word gives the opening letters BAF",
+    "clue": "Checked, and finally retreated",
+    "answer": "BAFFLED"
    }
   },
   {
@@ -72,6 +151,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "COMPOUNDAFELONY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Agree not to prosecute, for a consideration",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Agree not to prosecute, for a consideration",
+       "at": 0,
+       "note": "the legal term for taking a payment in return for letting a serious crime go unreported"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lawyer is asked to drop a case in return for something.",
+     "walkthrough": "This is close to a straight legal definition: 'consideration' is the lawyer's word for payment, not thoughtfulness.",
+     "definitionFit": "In English law this is the offence of accepting a bribe or benefit to let a serious crime go unpunished."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "consideration"
+    }
    }
   },
   {
@@ -86,7 +193,44 @@
     "text": "Beheading some game reveals non-game birds",
     "enumeration": "4"
    },
-   "solution": "OWLS"
+   "solution": "OWLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "non-game birds",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Beheading",
+       "at": 0,
+       "note": "to behead is to cut off the top, so an opening letter is removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "some game",
+       "at": 10,
+       "gives": "FOWLS",
+       "note": "fowls are birds, and wildfowl are among those shot as game"
+      },
+      {
+       "gives": "F"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cutting the heads off shot birds uncovers others nobody shoots.",
+     "definitionFit": "These night hunters are not among the species shot for sport, unlike pheasant or grouse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "game"
+    }
+   }
   },
   {
    "number": 4,
@@ -106,7 +250,35 @@
      }
     ]
    },
-   "solution": "TEATRAY"
+   "solution": "TEATRAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This enables one to carry out some refreshing items",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This enables one to carry out some refreshing items",
+       "at": 0,
+       "note": "'carry out' is meant physically: bringing cups and a pot out to people who want a drink"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some aid helps a person perform a few invigorating tasks.",
+     "walkthrough": "'Carry out' looks like 'perform', but here it means bearing things out of the kitchen.",
+     "definitionFit": "It is the flat board on which cups, pot and milk jug are borne to the drinkers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "carry"
+    }
+   }
   },
   {
    "number": 5,
@@ -120,7 +292,58 @@
     "text": "Can be mixed in a bundle, and lost in the fall",
     "enumeration": "7"
    },
-   "solution": "BALANCE"
+   "solution": "BALANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lost in the fall",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 13,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a bundle",
+       "at": 16,
+       "gives": "BALE",
+       "note": "a bale is a large bound bundle, as of hay or cotton"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "be mixed",
+         "at": 4,
+         "note": "to be mixed is to be stirred about, so letters change their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Can",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something gets jumbled into a parcel and goes missing in a tumble.",
+     "walkthrough": "'Can' looks like a verb, but it is the word to be mixed.",
+     "definitionFit": "Someone who takes a tumble has lost their equilibrium."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Can"
+    }
+   }
   },
   {
    "number": 5,
@@ -134,7 +357,35 @@
     "text": "When they make draughts, temperatures are apt to rise",
     "enumeration": "7"
    },
-   "solution": "BILLOWS"
+   "solution": "BELLOWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When they make draughts, temperatures are apt to rise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "When they make draughts, temperatures are apt to rise",
+       "at": 0,
+       "note": "the draughts are puffs of air blown into a fire, which make it burn hotter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Draughts in the house send everyone down with a fever.",
+     "walkthrough": "A draught normally chills a room; this kind is blown at the coals. The paper's solution printed BILLOWS, which are waves and make no draughts.",
+     "definitionFit": "They are the hand-pumped device that blows air into a fire to make it hotter."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "draughts"
+    }
+   }
   },
   {
    "number": 6,
@@ -148,7 +399,30 @@
     "text": "Material in evidence at a garden party",
     "enumeration": "4"
    },
-   "solution": "LAWN"
+   "solution": "LAWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Material",
+      "at": 0,
+      "meaning": "a fine linen or cotton cloth, used for bishops' sleeves and handkerchiefs"
+     },
+     {
+      "text": "in evidence at a garden party",
+      "at": 9,
+      "meaning": "the mown grass on which the guests stand"
+     }
+    ],
+    "explanation": {
+     "surface": "Dress fabrics are on show at a smart summer gathering.",
+     "walkthrough": "'Material in evidence' sounds like a courtroom phrase or the guests' frocks; cut it after the first word.",
+     "definitionFit": "One sense is a fine linen or cotton fabric, the other the stretch of grass where guests gather."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Material"
+    }
+   }
   },
   {
    "number": 7,
@@ -176,7 +450,35 @@
      }
     ]
    },
-   "solution": "NONEBUTTHEBRAVE"
+   "solution": "NONEBUTTHEBRAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It isn't swings and roundabouts this deserves",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It isn't swings and roundabouts this deserves",
+       "at": 0,
+       "note": "swings and roundabouts belong to a fair, and Dryden's poem 'Alexander's Feast' says who deserves the fair"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has not earned a ride on the playground equipment.",
+     "walkthrough": "Dryden's 'fair' is a beautiful woman, not a fairground with its rides (roundabouts are British merry-go-rounds).",
+     "definitionFit": "Dryden's famous line names who 'deserves the fair', meaning a lovely lady instead of a funfair."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "swings"
+    }
+   }
   },
   {
    "number": 8,
@@ -190,7 +492,52 @@
     "text": "A group of kickers the day before torn to pieces",
     "enumeration": "7"
    },
-   "solution": "EVERTON"
+   "solution": "EVERTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A group of kickers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the day before",
+       "at": 19,
+       "gives": "EVE",
+       "note": "an eve is the day before an event, as with Christmas"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "to pieces",
+         "at": 39,
+         "note": "something gone to pieces is broken up, so letters are disordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "torn",
+         "at": 34
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some violent kickers were ripped apart yesterday.",
+     "walkthrough": "The kickers are a football club from Liverpool, in the north-west of England.",
+     "definitionFit": "It is a Liverpool football club, and footballers kick for a living."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "kickers"
+    }
+   }
   },
   {
    "number": 9,
@@ -210,7 +557,35 @@
      }
     ]
    },
-   "solution": "FAMILYALLOWANCE"
+   "solution": "FAMILYALLOWANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The reasons for drawing it are merely little ones",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The reasons for drawing it are merely little ones",
+       "at": 0,
+       "note": "'drawing' is collecting money, as one draws a pension, and the 'little ones' are children"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist has only trivial motives for making a sketch.",
+     "walkthrough": "This was a British state payment to parents, introduced in 1946 and later replaced by child benefit.",
+     "definitionFit": "It was a weekly state benefit that British parents collected because they had children."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "drawing"
+    }
+   }
   },
   {
    "number": 10,
@@ -224,7 +599,30 @@
     "text": "Is this machine likely to stand out prominently in the future?",
     "enumeration": "4"
    },
-   "solution": "LOOM"
+   "solution": "LOOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is this machine",
+      "at": 0,
+      "meaning": "a weaver's apparatus for making cloth"
+     },
+     {
+      "text": "likely to stand out prominently in the future",
+      "at": 16,
+      "meaning": "to appear ahead, large and often threatening, as a coming event may"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone wonders whether an invention will become famous one day.",
+     "walkthrough": "The clue reads as one question about an invention; the second half is a verb.",
+     "definitionFit": "The noun is a weaver's apparatus; the verb is to appear large and threatening, as a coming event does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "machine"
+    }
+   }
   },
   {
    "number": 11,
@@ -237,6 +635,35 @@
    "clue": {
     "text": "He should make a stable sort of husband",
     "enumeration": "5"
+   },
+   "solution": "GROOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He should make a stable sort of husband",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He should make a stable sort of husband",
+       "at": 0,
+       "note": "'stable' is also the place where horses are kept, and the man wanted is both a horse-keeper and someone marrying"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A steady, reliable man would be a good one to marry.",
+     "walkthrough": "'Stable' reads as 'steady', but it is also the building where he works.",
+     "definitionFit": "The word names both a man who looks after horses and a man on his wedding day."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stable"
+    }
    }
   },
   {
@@ -251,7 +678,39 @@
     "text": "Incite to a tilt at the book?",
     "enumeration": "4"
    },
-   "solution": "ABET"
+   "solution": "ABET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Incite",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 10
+      },
+      {
+       "words": "tilt at the book",
+       "at": 12,
+       "gives": "BET",
+       "note": "a bet is an attempt to beat the bookmaker, whose record of wagers is a book"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is urged to launch an attack on a volume.",
+     "walkthrough": "'Book' is the bookmaker's, not one for reading.",
+     "definitionFit": "To incite someone, especially to a crime, is to encourage or assist them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "book"
+    }
+   }
   },
   {
    "number": 13,
@@ -265,7 +724,41 @@
     "text": "The animal belonging to me is a very small one",
     "enumeration": "5"
    },
-   "solution": "PIGMY"
+   "solution": "PIGMY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a very small one",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The animal",
+       "at": 0,
+       "gives": "PIG",
+       "note": "a pig is a farm animal"
+      },
+      {
+       "words": "belonging to me",
+       "at": 11,
+       "gives": "MY",
+       "note": "my means belonging to me"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An owner says that their pet is tiny.",
+     "walkthrough": "The spelling with I is an accepted variant of the more usual one with Y.",
+     "definitionFit": "The word is used of any person, animal or thing much below the usual size."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "animal"
+    }
+   }
   },
   {
    "number": 14,
@@ -279,7 +772,49 @@
     "text": "There are so few in the tribe they could all sit on this",
     "enumeration": "5"
    },
-   "solution": "DIVAN"
+   "solution": "DIVAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "they could all sit on this",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the tribe",
+       "at": 20,
+       "gives": "DAN",
+       "note": "Dan was one of the twelve tribes of Israel"
+      },
+      {
+       "words": "so few",
+       "at": 10,
+       "gives": "IV",
+       "note": "IV is the Roman numeral for four, a small number"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tribe has dwindled until its members would fit on one seat.",
+     "walkthrough": "'So few' is a number that has to be guessed, written in Roman numerals.",
+     "definitionFit": "It is a long low couch without a back, with room for several people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "few"
+    }
+   }
   },
   {
    "number": 15,
@@ -293,7 +828,47 @@
     "text": "The stupidity of giving opposing directions with a god around",
     "enumeration": "7"
    },
-   "solution": "DENSITY"
+   "solution": "DENSITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The stupidity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 55,
+       "note": "around means one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a god",
+       "at": 49,
+       "gives": "DEITY",
+       "note": "a deity is a god"
+      },
+      {
+       "words": "opposing directions",
+       "at": 24,
+       "gives": "NS",
+       "note": "N and S are north and south, opposite points of the compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is foolish to send people two ways when a divinity is nearby.",
+     "definitionFit": "Someone slow-witted is called dense, and this is the noun for that quality."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "directions"
+    }
+   }
   },
   {
    "number": 16,
@@ -307,7 +882,12 @@
     "text": "Struck mostly with something on hand",
     "enumeration": "7"
    },
-   "solution": "SMITTEN"
+   "solution": "SMITTEN",
+   "annotationWithheld": {
+    "why": "'Struck mostly with something on hand': the answer SMITTEN means struck and MITTEN is something on the hand, but no clue word gives the opening S",
+    "clue": "Struck mostly with something on hand",
+    "answer": "SMITTEN"
+   }
   },
   {
    "number": 17,
@@ -321,7 +901,35 @@
     "text": "It's of no use slating him because of the stuff he delivers …",
     "enumeration": "7"
    },
-   "solution": "COALMAN"
+   "solution": "COALMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's of no use slating him because of the stuff he delivers …",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's of no use slating him because of the stuff he delivers …",
+       "at": 0,
+       "note": "'slating' is British for criticising harshly, and slate is also the useless stone found among household fuel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is pointless to criticise a man harshly over his goods.",
+     "walkthrough": "Slate is a stone that will not burn, and customers grumbled at finding it in their sacks of fuel.",
+     "definitionFit": "He brings sacks of solid fuel to the house, and bits of slate mixed in will not burn."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "slating"
+    }
+   }
   },
   {
    "number": 17,
@@ -335,7 +943,34 @@
     "text": "It is quite out of order",
     "enumeration": "7"
    },
-   "solution": "CHAOTIC"
+   "solution": "CHAOTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is quite out of order",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is quite out of order",
+       "at": 0,
+       "note": "'out of order' means lacking any arrangement at all, not broken down"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A notice says that a machine has broken down.",
+     "walkthrough": "The phrase suggests a broken machine; take it literally, as an absence of order.",
+     "definitionFit": "Something in utter confusion has no order whatever."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 18,
@@ -349,7 +984,51 @@
     "text": "Ran up with speed to give that yarn",
     "enumeration": "7"
    },
-   "solution": "NARRATE"
+   "solution": "NARRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to give that yarn",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 4,
+         "note": "in a down entry, up means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ran",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "speed",
+       "at": 12,
+       "gives": "RATE",
+       "note": "a rate is a speed, as in rate of travel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone dashed over, eager to tell a story.",
+     "walkthrough": "'Ran up' looks like one action; 'up' is an instruction about the word beside it.",
+     "definitionFit": "To give a yarn is to tell a story."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "yarn"
+    }
+   }
   },
   {
    "number": 19,
@@ -363,7 +1042,35 @@
     "text": "… and this one doesn't have things put on the slate nowadays",
     "enumeration": "7"
    },
-   "solution": "TEACHER"
+   "solution": "TEACHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this one doesn't have things put on the slate nowadays",
+      "at": 6
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "this one doesn't have things put on the slate nowadays",
+       "at": 6,
+       "note": "putting things on the slate is British for buying on credit, but pupils once did their written work on real slates"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One customer no longer buys goods on credit.",
+     "walkthrough": "The clue carries on from 17 across. The slate is the writing tablet that pupils used before exercise books.",
+     "definitionFit": "This person's class once wrote on slates, and now uses paper."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "slate"
+    }
+   }
   },
   {
    "number": 19,
@@ -377,7 +1084,34 @@
     "text": "One can make wine of this sweet stuff curtailed",
     "enumeration": "7"
    },
-   "solution": "TREACLE"
+   "solution": "TREACLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One can make wine of this sweet stuff curtailed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One can make wine of this sweet stuff curtailed",
+       "at": 0,
+       "note": "the sweet stuff is a dark syrup; drop its last letter, and what remains can be rearranged into a red wine from Bordeaux"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A home winemaker uses a reduced amount of sugar.",
+     "walkthrough": "The clue works from the answer towards the wine: the wine to test it with is claret.",
+     "definitionFit": "It is the thick dark syrup left from refining sugar, and most of its letters also make a wine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "curtailed"
+    }
+   }
   },
   {
    "number": 20,
@@ -391,7 +1125,39 @@
     "text": "What all performers are entitled to from mere spectators",
     "enumeration": "7"
    },
-   "solution": "RESPECT"
+   "solution": "RESPECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What all performers are entitled to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 36,
+       "note": "from says the answer is taken out of the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mere spectators",
+       "at": 41
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Artists deserve something from those who only watch.",
+     "definitionFit": "Every performer deserves to be treated with regard and consideration."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "from"
+    }
+   }
   },
   {
    "number": 21,
@@ -405,7 +1171,35 @@
     "text": "Is to foot it on this to tread a square measure?",
     "enumeration": "4"
    },
-   "solution": "AREA"
+   "solution": "AREA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is to foot it on this to tread a square measure?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is to foot it on this to tread a square measure?",
+       "at": 0,
+       "note": "to foot it and to tread a measure both mean to dance, while feet and square measure also belong to the measuring of surfaces"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether a certain dance counts as a square dance.",
+     "walkthrough": "'Tread a measure' is an old phrase for dancing; 'square measure' is the system of square feet and square yards.",
+     "definitionFit": "It is the extent of a surface, reckoned in square feet or other square units."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "measure"
+    }
+   }
   },
   {
    "number": 22,
@@ -419,7 +1213,35 @@
     "text": "It makes a contribution to good taste",
     "enumeration": "5"
    },
-   "solution": "CRUET"
+   "solution": "CRUET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It makes a contribution to good taste",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It makes a contribution to good taste",
+       "at": 0,
+       "note": "'taste' is flavour in the mouth, and the contribution is salt, pepper, oil or vinegar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something helps to raise standards of style and refinement.",
+     "walkthrough": "'Good taste' suggests refinement; it is about the flavour of food.",
+     "definitionFit": "It is the table stand or small bottle that supplies salt, pepper, oil or vinegar to flavour food."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "taste"
+    }
+   }
   },
   {
    "number": 23,
@@ -433,7 +1255,33 @@
     "text": "One of the wading birds",
     "enumeration": "4"
    },
-   "solution": "IBIS"
+   "solution": "IBIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of the wading birds",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of the wading birds",
+       "at": 0,
+       "note": "a plain description with no trick: a long-legged bird with a curved bill, sacred in ancient Egypt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird stands in shallow water with others of its kind.",
+     "walkthrough": "There is no wordplay here; setters of the 1950s sometimes gave a plain definition.",
+     "definitionFit": "It is a long-legged marsh bird with a down-curved bill, sacred to the ancient Egyptians."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -447,7 +1295,43 @@
     "text": "He's fierce, but reverse his second half and trample him underfoot",
     "enumeration": "4"
    },
-   "solution": "LION"
+   "solution": "LION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's fierce",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "reverse his second half",
+       "at": 17,
+       "note": "to reverse is to turn back to front, and only the second half is treated so"
+      }
+     ],
+     "parts": [
+      {
+       "words": "trample him underfoot",
+       "at": 45,
+       "gives": "LINO",
+       "note": "lino, short for linoleum, is a floor covering that people walk on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A savage opponent is turned round and then stamped on.",
+     "walkthrough": "The clue works from the answer towards the floor covering; the same turn of the last two letters leads back again.",
+     "definitionFit": "This big cat is a byword for ferocity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "trample"
+    }
+   }
   },
   {
    "number": 25,
@@ -461,7 +1345,31 @@
     "text": "A fish that has killed many a man",
     "enumeration": "4"
    },
-   "solution": "PIKE"
+   "solution": "PIKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A fish",
+      "at": 0,
+      "meaning": "a large freshwater predator with sharp teeth"
+     },
+     {
+      "text": "that has killed many a man",
+      "at": 7,
+      "meaning": "a long-shafted infantry weapon with a pointed steel head"
+     }
+    ],
+    "explanation": {
+     "surface": "A deadly sea creature has claimed many human victims.",
+     "walkthrough": "The clue suggests a shark; the killing was done by a weapon of the same name.",
+     "definitionFit": "One is a sharp-toothed freshwater predator; the other is a long spear once carried by foot soldiers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fish"
+    }
+   }
   },
   {
    "number": 26,
@@ -481,7 +1389,39 @@
      }
     ]
    },
-   "solution": "TROPICALCLIMATE"
+   "solution": "TROPICALCLIMATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "much warmer conditions",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "comes to",
+       "at": 18,
+       "note": "comes to means turns into, so the letters are made into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Male arctic pilot",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An airman from the frozen north lands somewhere hot.",
+     "definitionFit": "Regions near the equator have far hotter weather than the poles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "comes"
+    }
+   }
   },
   {
    "number": 27,
@@ -495,7 +1435,35 @@
     "text": "A hot candidate for the 22 across",
     "enumeration": "7"
    },
-   "solution": "CAYENNE"
+   "solution": "CAYENNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A hot candidate for the 22 across",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A hot candidate for the 22 across",
+       "at": 0,
+       "note": "'hot' means fiery to the tongue, and 22 across is a holder for condiments"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone stands a very good chance of winning a post.",
+     "walkthrough": "Solve 22 across first: it is where this belongs at table. 'Hot' is about spiciness, not favouritism.",
+     "definitionFit": "It is a fiery red pepper, a condiment that might stand with the salt and vinegar."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "candidate"
+    }
+   }
   },
   {
    "number": 28,
@@ -509,7 +1477,35 @@
     "text": "Until a few years ago it stood highest among the top secret features",
     "enumeration": "7"
    },
-   "solution": "EVEREST"
+   "solution": "EVEREST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Until a few years ago it stood highest among the top secret features",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Until a few years ago it stood highest among the top secret features",
+       "at": 0,
+       "note": "the 'top' is a summit, which stayed a secret until climbers first reached it in 1953; 'features' are those of the landscape"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A classified file was once the most closely guarded of all.",
+     "walkthrough": "The puzzle dates from 1956, three years after Hillary and Tenzing reached the summit.",
+     "definitionFit": "The world's tallest mountain kept its summit unknown to climbers until 1953."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "top"
+    }
+   }
   }
  ]
 }

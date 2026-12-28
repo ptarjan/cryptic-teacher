@@ -15,8 +15,96 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-28",
+  "check": "40 entries, 72 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "UNFAIR",
+    "sure": 96,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "ENCORE",
+    "sure": 72,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "NCO",
+    "sure": 96,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "FULLTOSS",
+    "sure": 93,
+    "flag": false
+   },
+   "10-down": {
+    "answer": "YOURS",
+    "sure": 95,
+    "flag": false
+   },
+   "11-down": {
+    "answer": "PETERPAN",
+    "sure": 99,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "PRESERVE",
+    "sure": 98,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "SHERIDAN",
+    "sure": 99,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "EGGS",
+    "sure": 96,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "COLANDER",
+    "sure": 97,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "EPOCH",
+    "sure": 95,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "INVENTOR",
+    "sure": 98,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "THRONG",
+    "sure": 98,
+    "flag": false
+   },
+   "30-across": {
+    "answer": "ACID",
+    "sure": 97,
+    "flag": false
+   },
+   "35-across": {
+    "answer": "RETORT",
+    "sure": 99,
+    "flag": false
+   },
+   "36-across": {
+    "answer": "SLIGHTER",
+    "sure": 95,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +117,12 @@
    "clue": {
     "text": "Relatively begin to open hands",
     "enumeration": "8"
+   },
+   "solution": "UNCLENCH",
+   "annotationWithheld": {
+    "why": "'Relatively begin to open hands': 'to open hands' defines UNCLENCH and 'Relatively begin' says it begins with a relative, UNCLE, but no clue word gives the remaining letters NCH.",
+    "clue": "Relatively begin to open hands",
+    "answer": "UNCLENCH"
    }
   },
   {
@@ -42,6 +136,31 @@
    "clue": {
     "text": "Not just ugly?",
     "enumeration": "6"
+   },
+   "solution": "UNFAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not just",
+      "at": 0,
+      "meaning": "not equitable, as a biased decision is"
+     },
+     {
+      "text": "ugly",
+      "at": 9,
+      "meaning": "the opposite of good-looking, taking the old sense of a beautiful person"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone's appearance is so bad that 'ugly' does not cover it.",
+     "walkthrough": "'Not just' reads as 'not merely', but here 'just' is the adjective meaning equitable.",
+     "definitionFit": "What is inequitable is not just, and since 'fair' can also mean beautiful, its opposite can stand for ugly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "just"
+    }
    }
   },
   {
@@ -61,6 +180,48 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "CALLUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mobilisation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the vessel",
+       "at": 28,
+       "gives": "CUP",
+       "note": "a cup is a drinking vessel"
+      },
+      {
+       "words": "everyone",
+       "at": 16,
+       "gives": "ALL",
+       "note": "everyone means all the people"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The whole ship's company is made ready for war.",
+     "walkthrough": "The vessel suggests a warship, but it is something to drink from.",
+     "definitionFit": "It is the summoning of people for military service, as happens when a country prepares for war."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "vessel"
+    }
    }
   },
   {
@@ -74,6 +235,33 @@
    "clue": {
     "text": "Twice 22 ac.",
     "enumeration": "6"
+   },
+   "solution": "ENCORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Twice 22 ac.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Twice 22 ac.",
+       "at": 0,
+       "note": "solve 22 across first, then think what an audience shouts when a single performance is not enough and it wants a second"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue leans on the answer at 22 across: the shout asks for that to become twice.",
+     "definitionFit": "A performer called back by the audience plays the piece again, so what was heard a single time is heard twice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Twice"
+    }
    }
   },
   {
@@ -94,10 +282,36 @@
      }
     ]
    },
+   "solution": "CUTS",
    "group": [
     "4-down",
     "5-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bisects",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bisects",
+       "at": 0,
+       "note": "a plain description: the geometry term for dividing something into two equal parts, here put in everyday words"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay: the three-word phrase simply says what the verb means.",
+     "definitionFit": "To bisect a line or an angle is to divide it into two equal parts."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -115,7 +329,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "INHALF"
   },
   {
    "number": 6,
@@ -128,6 +343,34 @@
    "clue": {
     "text": "Man, in a corporal sense perhaps",
     "enumeration": "3"
+   },
+   "solution": "NCO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Man, in a corporal sense perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Man, in a corporal sense perhaps",
+       "at": 0,
+       "note": "corporal looks like 'of the body', but it is also an army rank; think of the abbreviation for the group of ranks it belongs to"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The abbreviation covers soldiers such as corporals and sergeants, who hold rank without a commission.",
+     "definitionFit": "A corporal is a non-commissioned officer, so a man who is a corporal is one of these."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "corporal"
+    }
    }
   },
   {
@@ -141,6 +384,40 @@
    "clue": {
     "text": "Admitting that it may upset Hugh a lot",
     "enumeration": "8"
+   },
+   "solution": "ALTHOUGH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Admitting that",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "it may upset",
+       "at": 15,
+       "note": "to upset something is to tip it into disorder, so letters are disturbed from their places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hugh a lot",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone concedes that a piece of news could distress poor Hugh badly.",
+     "walkthrough": "'A lot' looks like 'very much', but it supplies letters along with the name.",
+     "definitionFit": "Both introduce a concession: 'admitting that it was late, we stayed' works equally well with this conjunction."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
    }
   },
   {
@@ -160,6 +437,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FULLTOSS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To be expected from the bowler who's a bully?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "To be expected from the bowler who's a bully?",
+       "at": 0,
+       "note": "the bowler is a cricketer, and bully can be read as 'like a bull'; think what a bull does to people, and of a ball that reaches the batsman without bouncing"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In cricket this is a delivery that reaches the batsman without bouncing. A bull throws its victims into the air with its horns.",
+     "definitionFit": "A cricket bowler delivers it, and a bull is known for tossing people."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bully"
+    }
    }
   },
   {
@@ -173,6 +478,48 @@
    "clue": {
     "text": "It is legal in the doomed Scots but should bring happiness",
     "enumeration": "8"
+   },
+   "solution": "FELICITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "happiness",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "doomed Scots",
+       "at": 19,
+       "gives": "FEY",
+       "note": "fey is a Scots word for fated to die"
+      },
+      {
+       "words": "legal",
+       "at": 6,
+       "gives": "LICIT",
+       "note": "licit means allowed by law"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lawful practice among ill-fated Scottish people ought to make them glad.",
+     "walkthrough": "'Scots' is not the people but the language: it labels 'doomed' as a Scots word.",
+     "definitionFit": "It is a formal word for great joy or bliss."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Scots"
+    }
    }
   },
   {
@@ -186,6 +533,33 @@
    "clue": {
     "text": "It may come truly before your name",
     "enumeration": "5"
+   },
+   "solution": "YOURS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may come truly before your name",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It may come truly before your name",
+       "at": 0,
+       "note": "think of the end of a letter: a word that goes with 'truly' just above the signature"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Truly' looks like an adverb about how it comes, but it is part of the formula that closes a letter.",
+     "definitionFit": "In the traditional sign-off to a letter, this word stands with 'truly' above the writer's signature."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "truly"
+    }
    }
   },
   {
@@ -199,6 +573,12 @@
    "clue": {
     "text": "Entrance starts on the left",
     "enumeration": "6"
+   },
+   "solution": "PORTAL",
+   "annotationWithheld": {
+    "why": "'Entrance starts on the left': 'Entrance' defines PORTAL and 'starts on the left' says it starts with PORT, but no clue word gives the remaining letters AL.",
+    "clue": "Entrance starts on the left",
+    "answer": "PORTAL"
    }
   },
   {
@@ -218,6 +598,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PETERPAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Did he travel half-fare all his life?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Did he travel half-fare all his life?",
+       "at": 0,
+       "note": "children pay half on buses and trains; think of a character in a play who always qualified"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "J. M. Barrie's hero is the boy who would not grow up, so he would never have had to pay as an adult.",
+     "definitionFit": "He is the boy in Barrie's play who never grows up, and children pay half-fare."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "half-fare"
+    }
    }
   },
   {
@@ -238,10 +646,44 @@
      }
     ]
    },
+   "solution": "SORE",
    "group": [
     "12-across",
     "14-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this complaint",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may show",
+       "at": 24,
+       "note": "the letters may show something else once they are put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The orators",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Public speakers may well suffer from a particular ailment.",
+     "walkthrough": "The surface is apt, since people who make long speeches are prone to it. A complaint here is an ailment, not a protest.",
+     "definitionFit": "It is a common ailment, a painful inflammation that makes swallowing or speaking hard."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "complaint"
+    }
+   }
   },
   {
    "number": 13,
@@ -254,6 +696,12 @@
    "clue": {
     "text": "In a postscript is devout",
     "enumeration": "3"
+   },
+   "solution": "IOU",
+   "annotationWithheld": {
+    "why": "'In a postscript is devout': the wordplay is IOU inside PS making PIOUS (devout), which uses every word, and no word of the clue defines IOU.",
+    "clue": "In a postscript is devout",
+    "answer": "IOU"
    }
   },
   {
@@ -266,7 +714,8 @@
    "length": 6,
    "clue": {
     "text": "See 12 ac."
-   }
+   },
+   "solution": "THROAT"
   },
   {
    "number": 15,
@@ -279,6 +728,30 @@
    "clue": {
     "text": "Keep safe some ground set apart for the game",
     "enumeration": "8"
+   },
+   "solution": "PRESERVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Keep safe",
+      "at": 0,
+      "meaning": "to protect something from harm or loss"
+     },
+     {
+      "text": "some ground set apart for the game",
+      "at": 10,
+      "meaning": "private land where animals or birds are protected for hunting"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'The game' suggests a sports pitch, but it is the pheasants and deer that are hunted.",
+     "definitionFit": "As a verb it means to protect; as a noun it is land where game animals are kept for shooting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "game"
+    }
    }
   },
   {
@@ -292,6 +765,42 @@
    "clue": {
     "text": "Change enticement to government",
     "enumeration": "4"
+   },
+   "solution": "RULE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "government",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Change",
+       "at": 0,
+       "note": "to change something is to alter it, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "enticement",
+       "at": 7,
+       "gives": "LURE",
+       "note": "a lure is something that tempts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Voters should turn a tempting offer into real administration.",
+     "walkthrough": "Find a four-letter word for 'enticement' first: it is that word, not the printed one, whose letters are altered.",
+     "definitionFit": "Both can mean the exercise of authority over a country, as in 'under British government'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Change"
+    }
    }
   },
   {
@@ -305,6 +814,34 @@
    "clue": {
     "text": "He had his rivals but made play with them",
     "enumeration": "8"
+   },
+   "solution": "SHERIDAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He had his rivals but made play with them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He had his rivals but made play with them",
+       "at": 0,
+       "note": "give rivals a capital letter and it becomes a title; the clue wants the dramatist who wrote it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'The Rivals' is a comedy of 1775, so its author literally made a play with them.",
+     "definitionFit": "Richard Brinsley, the Irish dramatist, wrote the comedy 'The Rivals'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rivals"
+    }
    }
   },
   {
@@ -318,6 +855,34 @@
    "clue": {
     "text": "Besides votes these were sometimes cast at election times!",
     "enumeration": "4"
+   },
+   "solution": "EGGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Besides votes these were sometimes cast at election times!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Besides votes these were sometimes cast at election times!",
+       "at": 0,
+       "note": "cast can mean thrown as well as voted; think what an angry crowd might throw at a candidate"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Cast' does two things here: votes are cast in a ballot box, and missiles are cast at politicians.",
+     "definitionFit": "Hecklers at political meetings traditionally pelted candidates with them, often rotten ones."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cast"
+    }
    }
   },
   {
@@ -331,6 +896,12 @@
    "clue": {
     "text": "It comes quietly away from 21 ac.",
     "enumeration": "4"
+   },
+   "solution": "ECHO",
+   "annotationWithheld": {
+    "why": "'It comes quietly away from 21 ac.': EPOCH (21 across) without P (quietly) leaves EOCH, and no clue word signals rearranging that to ECHO; nor is there a separate definition beyond 'It'.",
+    "clue": "It comes quietly away from 21 ac.",
+    "answer": "ECHO"
    }
   },
   {
@@ -344,6 +915,34 @@
    "clue": {
     "text": "Its use might be a strain, certainly",
     "enumeration": "8"
+   },
+   "solution": "COLANDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its use might be a strain, certainly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Its use might be a strain, certainly",
+       "at": 0,
+       "note": "strain can be effort, but it is also what a cook does to vegetables to get rid of the water"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue sounds like a warning about hard work, but the straining is done in the kitchen.",
+     "definitionFit": "It is a kitchen bowl full of holes, used to strain water from food."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "strain"
+    }
    }
   },
   {
@@ -357,6 +956,39 @@
    "clue": {
     "text": "A right strange to one's country",
     "enumeration": "5"
+   },
+   "solution": "ALIEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "strange to one's country",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "right",
+       "at": 2,
+       "gives": "LIEN",
+       "note": "a lien is a legal right to hold someone's property until a debt is paid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A legal entitlement seems odd to the people of one's native land.",
+     "walkthrough": "'Right' would usually give just R, but here it is a kind of legal right.",
+     "definitionFit": "Something foreign does not belong to one's country, and so is strange to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
    }
   },
   {
@@ -370,6 +1002,41 @@
    "clue": {
     "text": "Is the airman old-fashioned to inform?",
     "enumeration": "8"
+   },
+   "solution": "ACQUAINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to inform",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the airman",
+       "at": 3,
+       "gives": "AC",
+       "note": "AC is the abbreviation for aircraftman, the lowest rank in Britain's Royal Air Force"
+      },
+      {
+       "words": "old-fashioned",
+       "at": 14,
+       "gives": "QUAINT",
+       "note": "quaint means attractively old-fashioned"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Is a flyer behind the times if he tells tales on others?",
+     "walkthrough": "AC is short for aircraftman, a junior rank in Britain's Royal Air Force.",
+     "definitionFit": "To make someone aware of the facts is to inform them of those facts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "inform"
+    }
    }
   },
   {
@@ -383,6 +1050,32 @@
    "clue": {
     "text": "Synonym of 29 ac.",
     "enumeration": "5"
+   },
+   "solution": "EPOCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Synonym of 29 ac.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Synonym of 29 ac.",
+       "at": 0,
+       "note": "solve 29 across first; this is another word for the same thing, a long stretch of history"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay: the clue depends wholly on the answer at 29 across.",
+     "definitionFit": "Both words name a distinct period of history."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -396,6 +1089,46 @@
    "clue": {
     "text": "Singularly, but a hundred in one",
     "enumeration": "4"
+   },
+   "solution": "ONCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Singularly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 26,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one",
+       "at": 29
+      },
+      {
+       "words": "a hundred",
+       "at": 16,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something stands alone and yet somehow contains a hundred.",
+     "walkthrough": "'Singularly' suggests 'remarkably', but take it as 'a single time'.",
+     "definitionFit": "Take 'singularly' as 'on a single occasion' and the two match."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Singularly"
+    }
    }
   },
   {
@@ -409,6 +1142,52 @@
    "clue": {
     "text": "Benefit a sound head covering",
     "enumeration": "5"
+   },
+   "solution": "AVAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Benefit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 8
+      },
+      {
+       "op": "homophone",
+       "spelt": "VAIL",
+       "indicators": [
+        {
+         "text": "sound",
+         "at": 10,
+         "note": "sound means a word is taken as it is heard, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "head covering",
+         "at": 16,
+         "gives": "VEIL",
+         "note": "a veil is a cloth worn over the head or face"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It pays to wear a sturdy hat.",
+     "walkthrough": "'Sound' looks like an adjective meaning sturdy, but it is about what the ear hears.",
+     "definitionFit": "Both can be a noun for use or advantage, as in 'to no benefit'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
    }
   },
   {
@@ -422,6 +1201,32 @@
    "clue": {
     "text": "A man of bright ideas",
     "enumeration": "8"
+   },
+   "solution": "INVENTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A man of bright ideas",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A man of bright ideas",
+       "at": 0,
+       "note": "a plain description: think of someone such as Edison, who lives by thinking up new devices"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay here, only a description of the person.",
+     "definitionFit": "Someone who devises new machines or gadgets makes a living from clever ideas."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -435,6 +1240,32 @@
    "clue": {
     "text": "Crowd",
     "enumeration": "6"
+   },
+   "solution": "THRONG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crowd",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Crowd",
+       "at": 0,
+       "note": "a plain synonym: a large number of people packed together"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay: the clue is a single synonym, so the crossing letters have to help.",
+     "definitionFit": "Each is a mass of people, and each can also be a verb for packing a place."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -448,6 +1279,40 @@
    "clue": {
     "text": "One can be sure Gretna Green holds this sorrow at times",
     "enumeration": "6"
+   },
+   "solution": "REGRET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this sorrow at times",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "holds",
+       "at": 29,
+       "note": "to hold something is to have it within, so look inside the words themselves"
+      }
+     ],
+     "parts": [
+      {
+       "words": "One can be sure Gretna Green",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Scottish village of runaway weddings surely sees some unhappiness.",
+     "walkthrough": "Gretna Green, just over the Scottish border, was where young English couples eloped to marry.",
+     "definitionFit": "It is a feeling of sadness over something done or lost, which is sometimes a form of sorrow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "holds"
+    }
    }
   },
   {
@@ -461,6 +1326,12 @@
    "clue": {
     "text": "To stroll with Andrew",
     "enumeration": "6"
+   },
+   "solution": "WANDER",
+   "annotationWithheld": {
+    "why": "'To stroll with Andrew': WANDER is an anagram of ANDREW defined by 'To stroll', but no word of the clue as held signals the anagram.",
+    "clue": "To stroll with Andrew",
+    "answer": "WANDER"
    }
   },
   {
@@ -474,6 +1345,43 @@
    "clue": {
     "text": "The Gorgon changed, but her victims did not find themselves this!",
     "enumeration": "6"
+   },
+   "solution": "AMUSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "her victims did not find themselves this",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "changed",
+       "at": 11,
+       "note": "something changed is altered, so the letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The Gorgon",
+       "at": 0,
+       "gives": "MEDUSA",
+       "note": "Medusa is the Gorgon of Greek myth whose look turned people to stone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The mythical monster reformed, but those she had harmed failed to notice it in themselves.",
+     "walkthrough": "In Greek myth anyone who looked at her was turned to stone, so the definition is a dry understatement.",
+     "definitionFit": "People turned to stone by a monster would hardly have been entertained."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "changed"
+    }
    }
   },
   {
@@ -487,6 +1395,41 @@
    "clue": {
     "text": "Times are different and this is one of them",
     "enumeration": "3"
+   },
+   "solution": "ERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Times are different and this is one of them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "different",
+       "at": 10,
+       "note": "different means not the same as before, so the letters take another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "are",
+       "at": 6
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Life has altered, and the present day is just one example.",
+     "walkthrough": "The whole clue also describes the answer: ages differ from one another, and this is a word for one.",
+     "definitionFit": "It is a period of history, one of the 'times' that differ from each other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "are"
+    }
    }
   },
   {
@@ -500,6 +1443,32 @@
    "clue": {
     "text": "The supreme test",
     "enumeration": "4"
+   },
+   "solution": "ACID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The supreme test",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The supreme test",
+       "at": 0,
+       "note": "think of the word that goes before 'test' in the phrase for a conclusive trial, once used to tell real gold from false"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The phrase comes from the liquid used to check whether metal was really gold.",
+     "definitionFit": "This kind of 'test' is the decisive one, named from the corrosive liquid used to prove gold."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -513,6 +1482,46 @@
    "clue": {
     "text": "Does this legislative body meet nearly every 24 hours?",
     "enumeration": "4"
+   },
+   "solution": "DAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does this legislative body meet nearly every 24 hours?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "nearly",
+       "at": 32,
+       "note": "nearly means not quite the whole way, so the last letter is missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "every 24 hours",
+       "at": 39,
+       "gives": "DAILY",
+       "note": "daily means once each day"
+      },
+      {
+       "gives": "Y"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone wonders how often a parliament sits.",
+     "walkthrough": "The body is the lower house of the Irish parliament. The whole clue serves as the definition too.",
+     "definitionFit": "It is the lower house of Ireland's parliament, a body that makes laws and might well sit most days."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nearly"
+    }
    }
   },
   {
@@ -526,6 +1535,41 @@
    "clue": {
     "text": "Goaded, many split",
     "enumeration": "6"
+   },
+   "solution": "DRIVEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Goaded",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "many",
+       "at": 8,
+       "gives": "D",
+       "note": "D is the Roman numeral for 500, a large number"
+      },
+      {
+       "words": "split",
+       "at": 13,
+       "gives": "RIVEN",
+       "note": "riven means torn apart"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Provoked beyond endurance, a large number of people broke away.",
+     "walkthrough": "'Many' in crosswords is often a large Roman numeral, usually C, D or M.",
+     "definitionFit": "To goad cattle or people is to urge them forward, so those goaded have been forced on."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "split"
+    }
    }
   },
   {
@@ -539,6 +1583,44 @@
    "clue": {
     "text": "Listener not wholly eager",
     "enumeration": "3"
+   },
+   "solution": "EAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Listener",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not wholly",
+       "at": 9,
+       "note": "not wholly means that part of the word is missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "eager",
+       "at": 20
+      },
+      {
+       "gives": "GE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in the audience is only half keen.",
+     "walkthrough": "The missing letters come from the middle of the word, not from its end as 'not wholly' might suggest.",
+     "definitionFit": "It is the organ that does the hearing, so it is a listener of a kind."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Listener"
+    }
    }
   },
   {
@@ -552,6 +1634,48 @@
    "clue": {
     "text": "Scowled about the sailor and made a great effort",
     "enumeration": "8"
+   },
+   "solution": "LABOURED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "made a great effort",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 8,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Scowled",
+       "at": 0,
+       "gives": "LOURED",
+       "note": "to lour is to look angry or threatening"
+      },
+      {
+       "words": "the sailor",
+       "at": 14,
+       "gives": "AB",
+       "note": "AB is the abbreviation for able seaman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone frowned over a seaman and then tried very hard.",
+     "walkthrough": "'Lour' is a less common spelling of 'lower', to frown. AB, able-bodied seaman, is a very common crossword sailor.",
+     "definitionFit": "Someone who toiled or worked hard made a great effort."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -565,6 +1689,34 @@
    "clue": {
     "text": "Apparatus for the scientist looking for an answer?",
     "enumeration": "6"
+   },
+   "solution": "RETORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Apparatus for the scientist looking for an answer?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Apparatus for the scientist looking for an answer?",
+       "at": 0,
+       "note": "think of a glass vessel used in a laboratory whose name is also a word for a sharp reply"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The answer the scientist wants looks like a result, but it is also a quick reply.",
+     "definitionFit": "It is a long-necked glass vessel used for distilling, and also a sharp reply."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "answer"
+    }
    }
   },
   {
@@ -578,6 +1730,32 @@
    "clue": {
     "text": "Not so important",
     "enumeration": "8"
+   },
+   "solution": "SLIGHTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not so important",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not so important",
+       "at": 0,
+       "note": "a plain description: a comparative adjective for something more minor or trivial"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay: 'not so' simply signals a comparative.",
+     "definitionFit": "Something more trivial or minor than another thing is not so important as it."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   }
  ]
