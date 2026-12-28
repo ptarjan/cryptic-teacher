@@ -56,7 +56,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -876,7 +877,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "In great detail eventually a short",
+    "text": "In great detail eventually",
     "enumeration": "2,6",
     "separators": [
      {
@@ -886,11 +887,26 @@
     ]
    },
    "solution": "ATLENGTH",
-   "annotationWithheld": {
-    "why": "Held as 'In great detail eventually a short': a double definition with the stray words 'a short' run in from another column; no page image exists to read the clue off.",
-    "clue": "In great detail eventually a short",
-    "answer": "ATLENGTH",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In great detail",
+      "at": 0,
+      "meaning": "fully, as when someone talks on and on about a subject"
+     },
+     {
+      "text": "eventually",
+      "at": 16,
+      "meaning": "after a long time, in the end"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Both senses are everyday ones: speaking for a long time, and happening after a long time.",
+     "definitionFit": "Someone who explains fully speaks this way, and the same phrase means 'after a long wait'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1059,15 +1075,65 @@
    },
    "length": 7,
    "clue": {
-    "text": "Cockney female has followers Sure get on at Victoria",
+    "text": "Cockney female has followers get on at Victoria",
     "enumeration": "7"
    },
    "solution": "ENTRAIN",
-   "annotationWithheld": {
-    "why": "Held as 'Cockney female has followers Sure get on at Victoria': the stray word 'Sure' has run in from another column and has no job; no page image exists to read the clue off.",
-    "clue": "Cockney female has followers Sure get on at Victoria",
-    "answer": "ENTRAIN",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "get on at Victoria",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "has",
+       "at": 15,
+       "note": "to have something is to hold it with you, so the next piece is joined on"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Cockney",
+         "at": 0,
+         "note": "a Cockney, a working-class Londoner, is known for dropping the h at the start of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "female",
+         "at": 8,
+         "gives": "HEN",
+         "note": "a hen is a female bird"
+        },
+        {
+         "gives": "H"
+        }
+       ]
+      },
+      {
+       "words": "followers",
+       "at": 19,
+       "gives": "TRAIN",
+       "note": "a train can be a retinue, the attendants who follow someone important"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An East End woman's admirers board transport at a London terminus.",
+     "walkthrough": "Victoria is a major London railway station, so getting on there means boarding what runs from its platforms.",
+     "definitionFit": "Victoria is a London railway station, so a passenger who boards there is doing exactly this."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "followers"
+    }
    }
   },
   {
@@ -1079,16 +1145,43 @@
    },
    "length": 8,
    "clue": {
-    "text": "Thin spar adapted to take from one era craft. to another S-",
+    "text": "Thin spar adapted to take from one craft to another",
     "enumeration": "8",
     "countFrom": "grid"
    },
    "solution": "TRANSHIP",
-   "annotationWithheld": {
-    "why": "Held as 'Thin spar adapted to take from one era craft. to another S-': the stray fragments 'era' and 'S-' have run in from another column; no page image exists to read the clue off.",
-    "clue": "Thin spar adapted to take from one era craft. to another S-",
-    "answer": "TRANSHIP",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to take from one craft to another",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "adapted",
+       "at": 10,
+       "note": "something adapted is altered to a new use, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Thin spar",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A slender pole is modified so it can be moved between boats.",
+     "walkthrough": "'Spar' and 'craft' keep the picture nautical, but the spar supplies only letters. The answer is an accepted spelling of a word often written with a double S.",
+     "definitionFit": "Cargo moved between vessels partway through its journey has this done to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spar"
+    }
    }
   },
   {
@@ -1214,15 +1307,43 @@
    },
    "length": 4,
    "clue": {
-    "text": "Ancient queen-who was SPAIN responsible for nothing.",
+    "text": "Ancient queen who was responsible for nothing",
     "enumeration": "4"
    },
    "solution": "DIDO",
-   "annotationWithheld": {
-    "why": "Held as 'Ancient queen-who was SPAIN responsible for nothing.': the stray heading 'SPAIN' has run into the clue and has no job; no page image exists to read the clue off.",
-    "clue": "Ancient queen-who was SPAIN responsible for nothing.",
-    "answer": "DIDO",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ancient queen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "was responsible for",
+       "at": 18,
+       "gives": "DID",
+       "note": "the person responsible for a deed is the one who did it"
+      },
+      {
+       "words": "nothing",
+       "at": 38,
+       "gives": "O",
+       "note": "O looks like zero, so it stands for nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch of long ago was blameless in every respect.",
+     "walkthrough": "The surface calls the queen blameless. In Virgil's Aeneid she is the ruler of Carthage who loves Aeneas.",
+     "definitionFit": "She was the legendary founder and ruler of Carthage, abandoned by Aeneas in Virgil's epic."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
    }
   },
   {

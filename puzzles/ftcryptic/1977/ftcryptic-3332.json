@@ -50,7 +50,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -886,15 +887,31 @@
    },
    "length": 8,
    "clue": {
-    "text": "They could be cutting an hot acrobatic feat",
+    "text": "They could be cutting an acrobatic feat",
     "enumeration": "8"
    },
    "solution": "SCISSORS",
-   "annotationWithheld": {
-    "why": "Held as 'They could be cutting an hot acrobatic feat': 'an hot' is garbled or stray, and no page image exists to read what joins the two definitions.",
-    "clue": "They could be cutting an hot acrobatic feat",
-    "answer": "SCISSORS",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They could be cutting",
+      "at": 0,
+      "meaning": "a tool with two blades, used on paper or cloth"
+     },
+     {
+      "text": "an acrobatic feat",
+      "at": 22,
+      "meaning": "a gymnast's or jumper's movement in which the legs open and cross like blades"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Cutting' suggests a hurtful remark, but it is meant literally here. Gymnasts and high jumpers use the same word for a crossing of the legs.",
+     "definitionFit": "A pair of blades cuts paper, and gymnasts use the word for a move with the legs swung across each other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cutting"
+    }
    }
   },
   {

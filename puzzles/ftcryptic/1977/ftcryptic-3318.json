@@ -68,7 +68,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1076,15 +1077,50 @@
    },
    "length": 7,
    "clue": {
-    "text": "Charged a bit to appear in Radio action",
+    "text": "Charged a bit to appear in action",
     "enumeration": "7"
    },
    "solution": "DEBITED",
-   "annotationWithheld": {
-    "why": "The clue as held, 'Charged a bit to appear in Radio action', builds the answer from BIT in DEED (action), but 'Radio' has no job and looks like a stray word; no page image shows the printed wording.",
-    "clue": "Charged a bit to appear in Radio action",
-    "answer": "DEBITED",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Charged",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to appear in",
+       "at": 14,
+       "note": "to appear in something is to be seen inside it, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "action",
+       "at": 27,
+       "gives": "DEED",
+       "note": "a deed is an action, a thing done"
+      },
+      {
+       "words": "a bit",
+       "at": 8,
+       "gives": "BIT",
+       "note": "a bit is a small piece of something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actor asked for a small fee to be in a battle scene.",
+     "walkthrough": "'Charged' suggests soldiers rushing into 'action', but the charge is a financial one.",
+     "definitionFit": "Money taken from a bank account is entered on this side of the ledger."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Charged"
+    }
    }
   },
   {

@@ -78,7 +78,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1277,15 +1278,48 @@
    },
    "length": 5,
    "clue": {
-    "text": "He's doomed to leave key on both. Queen Elizabeth",
+    "text": "He's doomed to leave key on Queen Elizabeth",
     "enumeration": "5"
    },
    "solution": "GONER",
-   "annotationWithheld": {
-    "why": "Held as 'He's doomed to leave key on both. Queen Elizabeth': GO and ER fit, but 'key on both.' is garbled, nothing in it gives the N, and no page image exists to read it off.",
-    "clue": "He's doomed to leave key on both. Queen Elizabeth",
-    "answer": "GONER",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's doomed to leave",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "key",
+       "at": 21,
+       "gives": "G",
+       "note": "G is one of the keys in music"
+      },
+      {
+       "words": "on",
+       "at": 25,
+       "gives": "ON"
+      },
+      {
+       "words": "Queen Elizabeth",
+       "at": 28,
+       "gives": "ER",
+       "note": "ER stands for Elizabeth Regina, the Queen's royal cipher"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A condemned man must hand over a key placed on the monarch.",
+     "walkthrough": "'To leave' looks like the first piece, GO, but that leaves no source for the N. It belongs to the definition, and 'on' is used as it stands.",
+     "definitionFit": "Someone beyond hope, bound to die or depart, is called this in informal speech."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "key"
+    }
    }
   },
   {
