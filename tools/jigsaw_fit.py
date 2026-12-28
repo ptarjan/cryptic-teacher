@@ -557,7 +557,7 @@ def needs_sharing(words, grid):
     return total > sum(n for _, _, n, _ in slots(grid))
 
 
-def fit_grid(words, grid, max_nodes=DEFAULT_MAX_NODES, squeeze=False, share=False):
+def fit_grid(words, grid, max_nodes=DEFAULT_MAX_NODES, squeeze=False, share=False, cuts=None):
     """(placements, None) when the answers fill the printed grid's lights one
     way only, else (None, why). Every light takes one answer, crossings
     agreeing, no answer twice; an answer may take no light (a preamble can
@@ -567,6 +567,10 @@ def fit_grid(words, grid, max_nodes=DEFAULT_MAX_NODES, squeeze=False, share=Fals
     both lights of the grid. `placements` lists (answer index, part, letters,
     x, y, direction) per light, in slots() order: part 0 for an answer in one
     light or a linked answer's leader, 1 for its continuation.
+
+    `cuts` ({answer index: leader lengths}) lets a shorter answer be a linked
+    one too, cut only there: a count of several parts ("6 and 6") over a grid
+    that gives each part its own light.
 
     `squeeze` (a preamble that lets "more than one letter" share a cell) lets
     an answer longer than its light go in with a pair of letters in some of
@@ -624,8 +628,12 @@ def fit_grid(words, grid, max_nodes=DEFAULT_MAX_NODES, squeeze=False, share=Fals
             if n in used:
                 continue
             out += [(n, 0, w, None, t) for t in tokens_for(k, w, True)]
-            if len(w) > longest and MIN_LIGHT <= n_k <= len(w) - MIN_LIGHT:
+            if not MIN_LIGHT <= n_k <= len(w) - MIN_LIGHT:
+                continue
+            at = (cuts or {}).get(n, ())
+            if len(w) > longest or n_k in at:
                 out += [(n, 0, w[:n_k], (n, 1, w[n_k:]), t) for t in tokens_for(k, w[:n_k], False)]
+            if len(w) > longest or len(w) - n_k in at:
                 out += [(n, 1, w[len(w) - n_k:], (n, 0, w[:len(w) - n_k]), t)
                         for t in tokens_for(k, w[len(w) - n_k:], False)]
         for n, part, w in pending:

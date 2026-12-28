@@ -16,6 +16,7 @@ from pathlib import Path
 
 import _path  # puts tools/ on sys.path
 import apply_solution
+import clue_text
 import clues_only
 import puzzle_schema
 from groups import entry_id
@@ -69,6 +70,22 @@ else:
 wrong = {"unplaced": ["ZBCDEFG", *ANSWERS[1:]]}
 if not apply_solution.promote_clues_only(record, wrong)[2]:
     fails.append("a wrong answer was placed")
+
+# "6 and 6" over two six-cell lights of a grid whose longest light, thirteen, could hold all twelve.
+parted = ["......#......", ".############", "............."]
+three = ["ABCDEFGHIJKL", "MNOPQRSTUVWXY", "AZM"]
+record3, _ = held(parted, three, "AMA")
+record3["clues"]["unplaced"][0]["clue"]["enumeration"] = "6 and 6"
+entries, _, problems = clues_only.fit_jigsaw(record3, {"unplaced": three})
+if problems or sorted(e["length"] for e in entries or []) != [3, 6, 6, 13]:
+    fails.append(f"a two-part count was not cut over its two lights: {problems or entries}")
+record3["clues"]["unplaced"][0]["clue"]["enumeration"] = "12"
+if not clues_only.fit_jigsaw(record3, {"unplaced": three})[2]:
+    fails.append("an answer of one part was cut in two")
+
+# One answer under two letters keeps both in its label, "(A,J) ", and neither is part of its definition.
+if clue_text.LETTER_LABEL.sub("", "(A,J) Planted clue") != "Planted clue":
+    fails.append("a two-letter label is read as part of the clue")
 
 square = [".....", ".#.#.", ".....", ".#.#.", "....."]
 both = ["ABCDE", "FGHIJ", "KLMNO", "APFQK", "CRHSM", "ETJUO"]

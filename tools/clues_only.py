@@ -622,6 +622,14 @@ def slots_of(grid, is_white=lambda c: c != "#"):
     return out
 
 
+def _part_cuts(lights):
+    """{clue index: leader lengths} a count of several parts ("5;4-8") can be cut at."""
+    import itertools
+    from file_penguin_puzzle import enumeration_parts
+    return {n: set(itertools.accumulate(count for count, _ in enumeration_parts(light["clue"]["enumeration"])[:-1]))
+            for n, light in enumerate(lights) if light["clue"].get("enumeration")}
+
+
 def fit_jigsaw(record, answers):
     """(entries, part by entry id, problems) for a jigsaw: the grid its answers
     (`answers["unplaced"]`, letters, in the printed order) interlock in
@@ -645,6 +653,10 @@ def fit_jigsaw(record, answers):
     rows = record.get("grid")
     if rows:
         placed, why = jigsaw_fit.fit_grid(given, rows, max_nodes=JIGSAW_BUDGET)
+        # More lights than answers and no way to fill them whole: some count of several parts
+        # takes a light a part ("6 and 6" over two sixes), though one light could hold it all.
+        if len(jigsaw_fit.slots(rows)) > len(given) and (why or len({p[0] for p in placed}) < len(given)):
+            placed, why = jigsaw_fit.fit_grid(given, rows, max_nodes=JIGSAW_BUDGET, cuts=_part_cuts(lights))
         if why:
             return None, None, [f"the answers do not fit the printed grid one way: {why}"]
         off = [w for n, w in enumerate(given) if n not in {p[0] for p in placed}]
