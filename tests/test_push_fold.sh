@@ -17,6 +17,9 @@ unset HOUSEHOLD_LIVE_CHECKOUT GITHUB_ACTIONS GITHUB_STEP_SUMMARY CI_WAIT PUSH_SK
 mkdir -p "$HOME"
 git config --global user.email t@example.com; git config --global user.name t
 git config --global init.defaultBranch master; git config --global advice.detachedHead false
+# Git's own upkeep, started in the background by a commit, fetch or push, prunes a worktree's record while `worktree add`
+# is still writing it ("could not open '.git/worktrees/a/locked'").
+git config --global maintenance.auto false
 
 # push_checked asks its first checks of the repository its tools are in, so it runs from a folder without them.
 mkdir "$tmp/tools"
