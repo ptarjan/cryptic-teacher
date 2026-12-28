@@ -61,7 +61,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -352,15 +353,32 @@
    },
    "length": 7,
    "clue": {
-    "text": "Prisoner with unpublished sweeps company information.?",
+    "text": "Prisoner with unpublished company information?",
     "enumeration": "7"
    },
    "solution": "INSIDER",
-   "annotationWithheld": {
-    "why": "Held as 'Prisoner with unpublished sweeps company information.?': the word 'sweeps' is stray text run in from another column, and no page image exists to confirm the printed clue.",
-    "clue": "Prisoner with unpublished sweeps company information.?",
-    "answer": "INSIDER",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prisoner",
+      "at": 0,
+      "meaning": "a convict is on the inner side of the prison walls"
+     },
+     {
+      "text": "with unpublished company information",
+      "at": 9,
+      "meaning": "describes someone who knows a firm's secrets, as in illegal share dealing"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The surface is one convict, perhaps jailed for share dealing; the two halves are separate senses of one word.",
+     "definitionFit": "A convict lives within prison walls, and a person privy to a firm's secrets may trade on them illegally."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Prisoner"
+    }
    }
   },
   {
@@ -508,15 +526,50 @@
    },
    "length": 6,
    "clue": {
-    "text": "Watched the calories fade derby away on Edward",
+    "text": "Watched the calories fade away on Edward",
     "enumeration": "6"
    },
    "solution": "DIETED",
-   "annotationWithheld": {
-    "why": "Held as 'Watched the calories fade derby away on Edward': the word 'derby' is stray text run in from another column, and no page image exists to confirm the printed clue.",
-    "clue": "Watched the calories fade derby away on Edward",
-    "answer": "DIETED",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Watched the calories",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 31,
+       "note": "on means resting on top of, and this answer is written downwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fade away",
+       "at": 21,
+       "gives": "DIE",
+       "note": "to die is to fade away, as a sound or a light does"
+      },
+      {
+       "words": "Edward",
+       "at": 34,
+       "gives": "TED",
+       "note": "Ted is a short form of Edward"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone counting every mouthful saw the pounds drop off Edward.",
+     "walkthrough": "'Fade away' continues the slimming story, but it is a separate piece of the wordplay.",
+     "definitionFit": "Counting calories is what a person does when trying to lose weight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Watched"
+    }
    }
   },
   {
@@ -881,15 +934,71 @@
    },
    "length": 8,
    "clue": {
-    "text": "Bloomer arrived before a misfortune turned up field",
+    "text": "Bloomer arrived before a misfortune turned up",
     "enumeration": "8"
    },
    "solution": "CAMELLIA",
-   "annotationWithheld": {
-    "why": "Held as 'Bloomer arrived before a misfortune turned up field': the word 'field' is stray text run in from another column, and no page image exists to confirm the printed clue.",
-    "clue": "Bloomer arrived before a misfortune turned up field",
-    "answer": "CAMELLIA",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bloomer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 16,
+       "note": "before puts one piece in front of the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "arrived",
+       "at": 8,
+       "gives": "CAME",
+       "note": "came means arrived"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turned up",
+         "at": 36,
+         "note": "turned up means sent upwards, so in a down answer the letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "a",
+           "at": 23
+          },
+          {
+           "words": "misfortune",
+           "at": 25,
+           "gives": "ILL",
+           "note": "an ill is a trouble or misfortune, as in 'the ills of the world'"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who makes blunders turned up just ahead of a disaster.",
+     "walkthrough": "'Bloomer' suggests a blunder; in crosswords it is often simply something that blooms.",
+     "definitionFit": "It is an evergreen shrub with showy, rose-like flowers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bloomer"
+    }
    }
   },
   {

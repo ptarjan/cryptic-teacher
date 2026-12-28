@@ -58,7 +58,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -504,15 +505,61 @@
    },
    "length": 8,
    "clue": {
-    "text": "Strangely they drone end in lamentation",
+    "text": "Strangely they drone endlessly in lamentation",
     "enumeration": "8"
    },
    "solution": "THRENODY",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Strangely they drone end in lamentation'. The anagram fodder 'they drone' has one E more than the answer, no word removes it, and 'end' has no job; it is probably a misread or cut word and no page image exists.",
-    "clue": "Strangely they drone end in lamentation",
-    "answer": "THRENODY",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lamentation",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Strangely",
+       "at": 0,
+       "note": "strangely means in an odd way, so the letters fall in an unusual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "they",
+       "at": 10
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endlessly",
+         "at": 21,
+         "note": "endlessly means without an end, so the last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "drone",
+         "at": 15
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mourners keep up a weird, monotonous wailing that never stops.",
+     "walkthrough": "'Endlessly' seems to say the droning goes on for ever; it is an instruction to cut something short.",
+     "definitionFit": "This is a song or poem of mourning for the dead, a dirge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "endlessly"
+    }
    }
   },
   {

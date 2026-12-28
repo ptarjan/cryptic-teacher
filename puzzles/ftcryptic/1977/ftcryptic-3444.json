@@ -53,7 +53,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1080,15 +1081,43 @@
    },
    "length": 6,
    "clue": {
-    "text": "Friend permitted to go to bed terms.",
+    "text": "Friend permitted to go to bed",
     "enumeration": "6"
    },
    "solution": "PALLET",
-   "annotationWithheld": {
-    "why": "Held as 'Friend permitted to go to bed terms.': the clue is PAL + LET with 'bed' as definition, but the word 'terms' is stray text run in from elsewhere on the page and no page image exists to confirm the printed line.",
-    "clue": "Friend permitted to go to bed terms.",
-    "answer": "PALLET",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bed",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Friend",
+       "at": 0,
+       "gives": "PAL",
+       "note": "a pal is an informal word for a friend"
+      },
+      {
+       "words": "permitted to go",
+       "at": 7,
+       "gives": "LET",
+       "note": "let means allowed to pass, as in 'they let me in'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A guest is allowed to turn in for the night.",
+     "walkthrough": "'Go to bed' reads as one phrase, but the last word stands alone as the definition.",
+     "definitionFit": "A straw mattress or a crude makeshift place to sleep has this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "go"
+    }
    }
   },
   {
