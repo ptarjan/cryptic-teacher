@@ -101,11 +101,13 @@ cloud_starved() {
 
 # Ask beside the pool whose the queue's puzzles are.
 cloud_ask() {
-  local f
+  local f most=()
   rm -f "$CLOUD_DIR"/home-*   # what one left whose burn was re-execed
   f="$CLOUD_DIR/home-${EPOCHREALTIME/[.,]/}"
   printf '%s\n' "${queue[@]:$at}" >"$f.in"
-  ( whole_set_turn "whose the queue's puzzles are" 600
+  # With no answer yet nothing starts here, so the first goes ahead without the turn in the end. A later one waits.
+  [ -n "$CLOUD_GATE" ] || most=(600)
+  ( whole_set_turn "whose the queue's puzzles are" ${most[@]+"${most[@]}"}
     CT_BURN_RUNS="$RUNS" tools/low_cpu.sh python3 tools/cloud_burn.py home <"$f.in" >"$f.out"
     echo "$?" >"$f.rc" ) 9>&- &
   CLOUD_ASK_PID=$! CLOUD_ASKING=$f

@@ -1520,9 +1520,8 @@ POOL_PLAN_SECS="${POOL_PLAN_SECS:-1800}"
 POOL_PLAN_POLL="${POOL_PLAN_POLL:-1}"
 # The longest it waits for the host's turn at a pass over the set (whole_set_turn), which is not counted in
 # POOL_PLAN_SECS; past it the queue keeps its order and the plan is due again at the next checkpoint. At a start, with
-# no width read and so nothing launched meanwhile, a minute.
+# no width read and so nothing launched meanwhile, a minute. It never goes ahead beside another pass: the two are over 1.5 GB.
 POOL_PLAN_QUEUE_SECS="${POOL_PLAN_QUEUE_SECS:-600}"
-POOL_PLAN_TURN_SECS="${POOL_PLAN_TURN_SECS:-120}"  # how long it waits for the turn before it goes ahead without
 # Seconds since the planner began, or since it was asked while it waits for its turn (f, t0: pool_replan's own).
 pool_plan_age() {
   local from=$t0
@@ -1543,8 +1542,7 @@ pool_replan() {
   : >"$f.new"
   t0=${EPOCHREALTIME/[.,]/}
   (
-    # New puzzles stand still for it, so it goes ahead after two minutes, as the start's own reading of the backlog does.
-    whole_set_turn "the burn's re-plan" "$POOL_PLAN_TURN_SECS"
+    whole_set_turn "the burn's re-plan"
     t0=${EPOCHREALTIME/[.,]/}
     echo "$t0" >"$f.began.tmp" && mv "$f.began.tmp" "$f.began"
     # The planner's soft deadline (tools/budget.py), well inside the kill: a

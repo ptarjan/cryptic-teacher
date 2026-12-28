@@ -359,7 +359,7 @@ class Choice(Case):
              mock.patch.object(corroborate, "needs_posts", lambda pid: said["posts"]), \
              mock.patch.object(post_index, "entries", lambda posts: {}), \
              mock.patch.object(annotate_check, "no_page_image", lambda p: said["no_image"]), \
-             mock.patch.object(cb, "untouched", (lambda p: False) if said["no_image"] else cb.untouched), \
+             mock.patch.object(cb, "page_unasked", (lambda p: False) if said["no_image"] else cb.page_unasked), \
              mock.patch.dict(os.environ, {"CT_MAIN_CHECKOUT": str(self.dir)}):
             return cb.home_only("times-1")
 
@@ -591,6 +591,22 @@ class Home(Case):
         self.batches(100, None)
         cb.log("freed", "batch-1", "times-1", why="its run was cut off")
         self.assertIn("batch-1", cb.not_taking())
+
+
+class Page(unittest.TestCase):
+    def test_a_puzzle_is_the_clouds_until_a_clue_asks_for_its_page(self):
+        import puzzle_io
+
+        def puzzle(**second):
+            return {"id": "times-1", "entries": [
+                {"number": n, "direction": "across", "length": 5, "clue": {"text": text, "enumeration": "5"}, **more} for n, text, more in (
+                    (1, "Bird seen at sea on Tuesday", {"annotation": {}}), (2, "Tree that some of us hear about", second))]}
+
+        def held(why, **more):
+            return {puzzle_io.WITHHELD: {"why": why, "clue": "Tree", **more}}
+        for want, second in ((True, {}), (True, held("no wordplay gives the K")), (True, held("no answer yet", recheck="its solve is still to come")),
+                             (False, held("the clue is cut short")), (False, held("no wordplay", recheck=puzzle_io.RECHECK_SCAN))):
+            self.assertEqual(cb.page_unasked(puzzle(**second)), want, second)
 
 
 class Sending(Case):

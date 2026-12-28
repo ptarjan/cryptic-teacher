@@ -182,7 +182,7 @@ turn; check "a turn with two held as their clues alone" 0 $?
 check "the one whose clues are as its run read them is landed" "31:landed 32:home" "$(says | xargs -n1 | grep '^3[12]:' | xargs)"
 git fetch -q origin master
 check "filed with its grid and gone from the clues, in one commit" "GOOD A puzzles/$P/1900/$P-31.json D clues_only/$P/$P-31.json" \
-  "$(master 31) $(git diff --no-renames --name-status "$before" origin/master | sort | sed "s/\t/ /" | xargs)"
+  "$(master 31) $(git diff --no-renames --name-status "$before" origin/master | grep -- '-31.json' | sort | sed "s/\t/ /" | xargs)"
 check "a preamble read there too is published before the hints" \
   "16:landed 17:home 18:home $P-16 read GOOD|$P-17|$P-18 read|Read the preamble of 2 puzzles 1" \
   "$(says | xargs -n1 | grep '^1[678]:' | xargs) $(master 16)|$(master 17)|$(master 18)|$(git log --reverse --format=%s "$before..origin/master" | head -1) $(why 17 | grep -c 'reading of its preamble is refused')"

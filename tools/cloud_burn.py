@@ -316,17 +316,24 @@ def _give_back(batch, pids, why):
 UNREAD_PREAMBLE = "its preamble is to be read a second time, which a run that withdrew here asked for"
 
 
-def untouched(puzzle):
-    """Whether `puzzle`, which has a page image, has nothing yet that asks for a look at it: no clue is hinted, withheld,
-    blank or set aside as misread, and none looks cut short or garbled. A few clues left of a puzzle are mostly
-    the ones its page must settle. A clue the run withholds for its text all the same is due again at home (due_again)."""
+def page_unasked(puzzle):
+    """Whether `puzzle`, which has a page image, has nothing yet that asks for a look at it: no clue is withheld for its
+    text or until its page is read, blank or set aside as misread, and none looks cut short or garbled. One hinted in
+    part is mostly a solve sent back for an answer. A clue the run withholds for its text all the same is due again at
+    home (due_again)."""
     import clue_cutoff
     import groups
     import provenance
     import puzzle_io
+    import withheld_scan_list
+
+    def asks(item):
+        held = item.get(puzzle_io.WITHHELD)
+        return bool(held) and (not isinstance(held, dict) or held.get(puzzle_io.RECHECK) == puzzle_io.RECHECK_SCAN or withheld_scan_list.blames_text(
+            str(held.get("why") or ""), (item.get("clue") or {}).get("text") or ""))
     entries = puzzle.get("entries") or []
     items = [*entries, *(item for *_, item in groups.also_clues(entries))]
-    return (bool(entries) and not any(e.get("annotation") or e.get(puzzle_io.WITHHELD) for e in items)
+    return (bool(entries) and not any(map(asks, items))
             and len(puzzle_io.clued(entries)) == len(entries)
             and not provenance.set_aside(puzzle) and not clue_cutoff.suspects(puzzle))
 
@@ -358,7 +365,7 @@ def home_only(pid):
         return "an earlier run's fill is kept at home"
     if corroborate.may_have_post(pid):
         return "its answers are compared with a blog post cached at home, or the posts' index does not read"
-    if not untouched(puzzle) and not annotate_check.no_page_image(puzzle):   # the image is looked for on the share: last
+    if not page_unasked(puzzle) and not annotate_check.no_page_image(puzzle):   # the image is looked for on the share: last
         return "it has a page image to read"
     return None
 
@@ -368,7 +375,7 @@ def has_page_image(pid):
     import annotate_check
     import puzzle_paths
     from puzzle_io import read_puzzle_file
-    path = puzzle_paths.find(pid)   # one held as its clues alone is lent only without (untouched)
+    path = puzzle_paths.find(pid)   # one held as its clues alone is lent only without (page_unasked)
     return path is not None and not annotate_check.no_page_image(read_puzzle_file(path))
 
 
@@ -434,7 +441,7 @@ def bagger(runs, queue):
 
 
 #: Raised when home_only's answer changes for a puzzle: what was remembered under another rule is asked again.
-RULE = 7
+RULE = 8
 
 
 class Whose:

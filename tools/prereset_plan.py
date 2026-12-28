@@ -2009,7 +2009,7 @@ def replan(prefix, pinned):
         those it worked, the rest of which it waited for the machine."""
         began, worked = time.time(), time.process_time()
         yield
-        stages.append(f"{name} {time.time() - began:.0f}s ({time.process_time() - worked:.0f}s work)")
+        stages.append(f"{name} {time.time() - began:.0f}s ({time.process_time() - worked:.0f}s work, {_peak_mb()} MB by then)")
         print(f"re-plan stage: {stages[-1]}", file=sys.stderr, flush=True)
 
     def attempt(what, fn, empty, share):
