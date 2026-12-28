@@ -10584,7 +10584,7 @@ REREAD_REFUSED = {"not-a-grid": "2026-10-19T02:29:00+00:00", "no-reading-parses"
                   # 12-04: JOINED_ROWS' window check used `strip` before it was set (NameError, under-grid Times pages).
                   # 12-17: ASK_NUMBERS' local `counted` hid the function the four-column branch calls (UnboundLocalError).
                   # 12-27: count_evidence.numbered took loose_lists' two groups for one list (ValueError: too many values).
-                  "crashed": "2026-12-28T23:00:00+00:00"}
+                  "crashed": "2026-12-28T02:38:00+00:00"}
 
 #: {writeFailed message, a puzzle's number as N: ISO time}: an edition a puzzle of which failed to
 #: write with that message and was read before that time is read again
