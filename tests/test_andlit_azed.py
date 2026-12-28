@@ -503,6 +503,21 @@ check("a special this reader cannot build is told apart from a fault it can mend
           # andlit leaves its newest kinds blank: instructions make those a special, none does not.
           ("‘Right & Left’", plain, 7), ("‘Playfair’", plain, 0), ("", dict(plain, preamble="Clues are in alphabetical order."), 0), ("", plain, 0),
           ("‘Idle Thoughts’", sets, 0), ("Plain", plain, 18),("‘Playfair’", dict(plain, lines={"across": ["1 A clue"], "down": []}), 1))]))
+check("a special whose clue list clues under half its lights is a form, one short of a few clues is not",
+      "['form', None, None]",
+      str([andlit_azed.unbuildable(k, dict(plain, lines={"across": ["PL 1 A clue"], "down": []}), n, 36) for k, n in (
+          ("‘Dnka’", 3), ("‘Dnka’", 31), ("Plain", 3))]))
+_couplets = {(n, "across"): f"Line {n}" + (" (4, 5)" if n % 2 == 0 else "") for n in range(1, 15)}
+_couplets |= {(12, "across"): "Line 12 (4 (2 words), 5)", (14, "across"): "Line 14 (4, 2)"}
+_sizes = {(n, "across"): "x" * (4 + (n % 2 == 0)) for n in range(1, 15)}
+check("couplets whose printed counts are off join as the rest of the list does, a lone one does not",
+      "['Line 11 Line 12 (4 (2 words), 5)', 'Line 13 Line 14 (4, 2)', 'Line 13']",
+      str([andlit_azed.review_clues(_couplets, _sizes)[(n, "across")] for n in (11, 13)] + [andlit_azed.review_clues(
+          {k: c for k, c in _couplets.items() if k[0] > 10}, _sizes)[(13, "across")]]))
+check("a pair's counts are read past the words one of them names",
+      "['8,5', '4,5', None]",
+      str([andlit_azed.entry_of((6, "down"), t, {})["enumeration"] for t in (
+          "as we raid (8 (2 words), 5)", "with a sigh (4, 5)", "the one before (2 words)")]))
 
 check("cell numbers glued across three cells are split",
       "{(0, 0): 3, (0, 1): 4, (0, 2): 5}",

@@ -1066,6 +1066,12 @@ def clue_sequence(lines, way, wanted):
     return {(wanted[i], way): t for i, (_n, t) in enumerate(clues)}
 
 
+#: Reviews (or couplets) of one size whose counts fit their lights before one whose count does not is taken for another.
+REVIEWS = 5
+#: A pair's counts, one with its words in brackets of their own (2202's "(8 (2 words), 5)").
+NESTED_COUNT = re.compile(r"\((?=.*\(\d words?\))(\d{1,2}(?:\s*\(\d words?\))?(?:,\s*\d{1,2}(?:\s*\(\d words?\))?)*)\)\s*$")
+
+
 def review_clues(clues, lights):
     """`clues` with each mini-review's text whole on every light it clues. A
     "Summer Reading" special (No 2,350) prints one continuous review for three
@@ -1075,27 +1081,39 @@ def review_clues(clues, lights):
     on a count of n >= 2 numbers that equal the lengths of its light and the
     n-1 lights before it in the direction, each of those clued with no count,
     is such a review's end: the n texts are joined and each light carries all
-    of it. Nothing else changes."""
-    out = dict(clues)
+    of it. In a list that has REVIEWS of n such, the rest of n are joined
+    though a printed number is not its light's (2202's couplets: "(8, 2)" for
+    lights of 8 and 4), the count kept as printed. Nothing else changes."""
+    out, exact, loose = dict(clues), collections.Counter(), []
+
+    def join(group):
+        text = ""
+        for k in group:
+            gap = "" if text.endswith("-") and not text.endswith(" -") else " "
+            text = f"{text}{gap}{clues[k]}" if text else clues[k]
+        # The joined text skips the importer's clue tidying: quotes and
+        # dashes are stored straight and house.
+        text = dashes.normal(quotes.straight(text))
+        out.update({k: text for k in group})
+
     for way in ("across", "down"):
         keys = sorted(k for k in clues if k[1] == way)
         for i, key in enumerate(keys):
-            count = ENUM_END.search(clues[key])
-            nums = re.findall(r"\d+", count.group(1)) if count else []
+            count = ENUM_END.search(clues[key]) or NESTED_COUNT.search(clues[key])
+            nums = re.findall(r"\d+", re.sub(r"\(\d words?\)", "", count.group(1))) if count else []
             if len(nums) < 2 or len(nums) > i + 1 or "," not in count.group(1):
                 continue
             group = keys[i - len(nums) + 1:i + 1]
-            if [len(lights[k]) for k in group] != [int(n) for n in nums] \
-                    or any(ENUM_END.search(clues[k]) for k in group[:-1]):
+            if any(ENUM_END.search(clues[k]) for k in group[:-1]):
                 continue
-            text = ""
-            for k in group:
-                gap = "" if text.endswith("-") and not text.endswith(" -") else " "
-                text = f"{text}{gap}{clues[k]}" if text else clues[k]
-            # The joined text skips the importer's clue tidying: quotes and
-            # dashes are stored straight and house.
-            text = dashes.normal(quotes.straight(text))
-            out.update({k: text for k in group})
+            if [len(lights[k]) for k in group] == [int(n) for n in nums]:
+                exact[len(nums)] += 1
+                join(group)
+            else:
+                loose.append(group)
+    for group in loose:
+        if exact[len(group)] >= REVIEWS:
+            join(group)
     return out
 
 
@@ -1140,11 +1158,11 @@ def entry_of(key, text, answers):
         text = f"{text[:m.start()].rstrip()} ({m.group(1)}, {azed_puzzles.SPELT[int(m.group(2))]} words)"
         enum = m.group(1)
     else:
-        e = ENUM_END.search(text)
+        e = ENUM_END.search(text) or NESTED_COUNT.search(text)
         enum = re.sub(r"\s", "", e.group(1)) if e else None
         if e and not re.fullmatch(r"\d+(?:[,\-]\d+)*", enum):
             # "(10, words)", "(5, 2 words, abbrevia-tion)": the total is the count.
-            enum = noted.group(1) if noted else None
+            enum = noted.group(1) if noted else re.sub(r"\(\d+words?\)", "", enum) if NESTED_COUNT.search(text) else None
     return {"number": key[0], "direction": key[1], "answer": answers.get(key),
             "clue": text, "enumeration": enum}
 
@@ -1545,16 +1563,18 @@ JOINT_CLUES = 5
 ANOTHER_DIAGRAM = 5
 
 
-def unbuildable(kind, copy, read):
-    """"form" or "no-clue-list" when a copy whose numbering or clue list does
-    not fit its grid is a special this reader does not build, else None.
-    `read`: how many of the grid's lights have a clue."""
+def unbuildable(kind, copy, read, lights=0):
+    """"form" or "no-clue-list" when a copy whose diagram, numbering or clue list does
+    not fit is a special this reader does not build, else None.
+    `read`: how many of the grid's `lights` have a clue. A special whose printed clue list clues under half of them
+    does not number a clue to a light: 2064's are "PL 1", "RL 17,18", 2000's grid stands in a ring of squares of its own."""
     if not special(kind, copy):
         return None
     lines = copy.get("lines") or {}
     if FORMS.search(kind) or not kind \
             or sum(bool(JOINT_CLUE.match(t)) for way in lines.values() for t in way) >= JOINT_CLUES \
-            or ("lines" in copy and not copy["printed"] and not read):
+            or ("lines" in copy and not copy["printed"] and not read) \
+            or any(lines.values()) and 2 * read < lights:
         return "form"
     if lines and not any(lines.values()):
         return "no-clue-list"
@@ -1594,7 +1614,7 @@ def assemble(number, copy, url, date, post, kind=""):
         return None, "other-puzzle", f"it says No {copy['number']}"
     grid = copy["grid"]
     if not grid:
-        return None, "grid-unread", ""
+        return None, "form" if FORMS.search(kind) else "grid-unread", ""
     # The paper's own slips in the diagram (source_rows.DIAGRAM_BAR_WRONG); every other bar stands as printed.
     grid = mended_bars(series_meta.puzzle_id(SERIES, number), grid)
     if grid is None:
@@ -1634,7 +1654,7 @@ def assemble(number, copy, url, date, post, kind=""):
     if any(LEFT_OUT in t for k, t in clues.items() if k not in wordless):
         return None, "clues-differ", "a left-out clue's place was read as another light's"
     if set(clues) != set(lights):
-        why = unbuildable(kind, copy, len(set(clues) & set(lights)))
+        why = unbuildable(kind, copy, len(set(clues) & set(lights)), len(lights))
         return None, why or "clues-differ", f"unread {sorted(set(lights) - set(clues))[:3]}"
     # Only the clues are mandatory (grid and answers are derived): a special
     # files like any puzzle, its preamble carried, its post's answers written
