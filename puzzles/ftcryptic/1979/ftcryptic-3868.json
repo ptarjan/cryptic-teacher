@@ -61,7 +61,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1290,15 +1291,59 @@
    },
    "length": 7,
    "clue": {
-    "text": "Fish to cook but not coin completely",
+    "text": "Fish to cook but not completely",
     "enumeration": "7"
    },
    "solution": "PARBOIL",
-   "annotationWithheld": {
-    "why": "Clue held as 'Fish to cook but not coin completely': 'coin' has no job and is probably a stray 'com-' from a line break, but no page image or reprint was found to confirm it.",
-    "clue": "Fish to cook but not coin completely",
-    "answer": "PARBOIL",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fish to cook but not completely",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "but not completely",
+         "at": 13,
+         "note": "not completely means only in part, so a word is left short of its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Fish",
+         "at": 0,
+         "gives": "PARR",
+         "note": "a parr is a young salmon"
+        },
+        {
+         "gives": "R"
+        }
+       ]
+      },
+      {
+       "words": "to cook",
+       "at": 5,
+       "gives": "BOIL",
+       "note": "to boil is to cook in hot water"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A kitchen instruction for fish that should come off the heat early.",
+     "walkthrough": "The whole clue also describes the answer, so 'but not completely' both trims a word and describes the cooking.",
+     "definitionFit": "It means to heat food in water until only partly done, as a cook might treat a piece of fish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fish"
+    }
    }
   },
   {

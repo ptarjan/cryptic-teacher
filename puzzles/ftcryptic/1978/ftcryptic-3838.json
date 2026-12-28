@@ -59,11 +59,22 @@
     "answer": "RINGTHECHANGES",
     "sure": 99,
     "flag": false
+   },
+   "9-down": {
+    "answer": "GRAVES",
+    "sure": 97,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "SCOOTER",
+    "sure": 94,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -482,15 +493,32 @@
    },
    "length": 6,
    "clue": {
-    "text": "Wine for those going to Bury best once",
+    "text": "Wine for those going to Bury",
     "enumeration": "6"
    },
    "solution": "GRAVES",
-   "annotationWithheld": {
-    "why": "Held as 'Wine for those going to Bury best once': the stray words 'best once' have run in from another column, and no page image exists to read the clue from",
-    "clue": "Wine for those going to Bury best once",
-    "answer": "GRAVES",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wine",
+      "at": 0,
+      "meaning": "a Bordeaux from a district south of the city"
+     },
+     {
+      "text": "for those going to Bury",
+      "at": 5,
+      "meaning": "ignore the capital letter: people about to bury someone need these dug"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Bury is a town in northern England, but its capital letter disguises an ordinary verb.",
+     "definitionFit": "One is a French wine from the Bordeaux region; the other is the plots needed by people holding a burial."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Bury"
+    }
    }
   },
   {
@@ -1015,15 +1043,31 @@
    },
    "length": 7,
    "clue": {
-    "text": "Person making off with bike fences in",
+    "text": "Person making off with bike",
     "enumeration": "7"
    },
    "solution": "SCOOTER",
-   "annotationWithheld": {
-    "why": "Held as 'Person making off with bike fences in': the stray words 'fences in' have run in from another column, and no page image exists to read the clue from",
-    "clue": "Person making off with bike fences in",
-    "answer": "SCOOTER",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Person making off",
+      "at": 0,
+      "meaning": "someone who scoots, that is, dashes away"
+     },
+     {
+      "text": "bike",
+      "at": 23,
+      "meaning": "a light motorcycle with small wheels, such as a Vespa"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as a theft in progress, but 'with' only joins two separate meanings.",
+     "definitionFit": "To scoot is to run away, so one who does so earns the name; it is also a small-wheeled motorcycle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "with"
+    }
    }
   },
   {
@@ -1082,15 +1126,48 @@
    },
    "length": 6,
    "clue": {
-    "text": "Starving suspended on rail-five way",
+    "text": "Starving suspended on railway",
     "enumeration": "6"
    },
    "solution": "HUNGRY",
-   "annotationWithheld": {
-    "why": "Held as 'Starving suspended on rail-five way': the stray word 'five' has run into the middle of 'railway', and no page image exists to read the clue from",
-    "clue": "Starving suspended on rail-five way",
-    "answer": "HUNGRY",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Starving",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 19,
+       "note": "in a down answer, a piece that is on another sits directly above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "suspended",
+       "at": 9,
+       "gives": "HUNG",
+       "note": "hung means dangled from above"
+      },
+      {
+       "words": "railway",
+       "at": 22,
+       "gives": "RY"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone short of food is dangling above the train tracks.",
+     "definitionFit": "Someone starving badly wants food; the clue uses the exaggerated everyday sense of being ready for a meal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "suspended"
+    }
    }
   },
   {
@@ -1310,15 +1387,42 @@
    },
    "length": 5,
    "clue": {
-    "text": "Turkish commander elected SPAIN — not for the first time",
+    "text": "Turkish commander elected — not for the first time",
     "enumeration": "5"
    },
    "solution": "AGAIN",
-   "annotationWithheld": {
-    "why": "Held as 'Turkish commander elected SPAIN - not for the first time': the stray word 'SPAIN' has run in from another column, and no page image exists to read the clue from",
-    "clue": "Turkish commander elected SPAIN — not for the first time",
-    "answer": "AGAIN",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not for the first time",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Turkish commander",
+       "at": 0,
+       "gives": "AGA",
+       "note": "an aga was a military commander or chief in the Ottoman Empire"
+      },
+      {
+       "words": "elected",
+       "at": 18,
+       "gives": "IN",
+       "note": "a party that has won the vote is in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Ottoman general wins yet another vote.",
+     "definitionFit": "Something that happens once more has happened before."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "elected"
+    }
    }
   },
   {
