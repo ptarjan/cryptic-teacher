@@ -16,8 +16,61 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-28",
+  "check": "28 entries, 52 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "SENTENCE",
+    "sure": 98,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "MATERIAL",
+    "sure": 97,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "CHANGE",
+    "sure": 96,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "BIRTHPLACE",
+    "sure": 99,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "MARIONETTE",
+    "sure": 99,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "HANDMAID",
+    "sure": 96,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "SADDLE",
+    "sure": 96,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "AGENCY",
+    "sure": 97,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "CARDIGAN",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +83,30 @@
    "clue": {
     "text": "Just a few words could mean prison!",
     "enumeration": "8"
+   },
+   "solution": "SENTENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just a few words",
+      "at": 0,
+      "meaning": "the grammatical sense: a short string of words with a verb, ending in a full stop"
+     },
+     {
+      "text": "could mean prison",
+      "at": 17,
+      "meaning": "the courtroom sense: the punishment a judge hands down, which may be time in jail"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The surface suggests a rash remark landing someone in jail. Grammar supplies one meaning and the criminal court the other.",
+     "definitionFit": "In grammar it is a unit of speech with a verb; in court it is the punishment a judge announces, often jail."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "words"
+    }
    }
   },
   {
@@ -43,6 +120,59 @@
    "clue": {
     "text": "A proposal about the fringe in the South-east",
     "enumeration": "6"
+   },
+   "solution": "SCHEME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A proposal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 28,
+       "note": "in means inside, so some pieces sit within another one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the South-east",
+       "at": 31,
+       "gives": "SE",
+       "note": "SE is the abbreviation for south-east"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "about",
+         "at": 11,
+         "gives": "C",
+         "note": "C is the abbreviation for circa, Latin for about, used with dates"
+        },
+        {
+         "words": "the fringe",
+         "at": 17,
+         "gives": "HEM",
+         "note": "the fringe of a garment is its edge, where the cloth is turned up and sewn"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has put forward a plan for the outskirts of the London region.",
+     "walkthrough": "'About' reads as 'concerning', as in a proposal about something, but it is the 'about' found with uncertain dates.",
+     "definitionFit": "A proposal is a plan put forward for others to consider, such as one for a new road."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -56,6 +186,36 @@
    "clue": {
     "text": "Music — and there are no catches in this clue!",
     "enumeration": "6"
+   },
+   "solution": "NONETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Music",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "NO NETS",
+     "parts": [
+      {
+       "words": "there are no catches in this clue",
+       "at": 12,
+       "note": "nets are things that catch fish or butterflies, so a place with no catches has none of them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The setter promises a musical clue that plays entirely fair.",
+     "walkthrough": "The clue swears it has no tricks, which is itself the trick: 'catches' are the things that do the catching. A catch is also a kind of comic song, which suits 'Music'.",
+     "definitionFit": "These are pieces written for nine players, a kind of chamber music."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "catches"
+    }
    }
   },
   {
@@ -69,6 +229,58 @@
    "clue": {
     "text": "Make certain new nurse is given a key",
     "enumeration": "6"
+   },
+   "solution": "ENSURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make certain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "is given",
+       "at": 23,
+       "note": "to be given something is to receive an extra item, so another piece is added on"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new",
+         "at": 13,
+         "note": "new can mean changed from what it was, so the letters take on a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nurse",
+         "at": 17
+        }
+       ]
+      },
+      {
+       "words": "a key",
+       "at": 32,
+       "gives": "E",
+       "note": "E is one of the keys in music, as in a concerto in E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Staff must check that a recruit on the ward can unlock the doors.",
+     "walkthrough": "The key is a musical one, not one for a door.",
+     "definitionFit": "If you make certain that something happens, you guarantee it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "key"
+    }
    }
   },
   {
@@ -82,6 +294,44 @@
    "clue": {
     "text": "Go carefully through a list that may be opposed",
     "enumeration": "10"
+   },
+   "solution": "COMBATABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that may be opposed",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Go carefully through",
+       "at": 0,
+       "gives": "COMB",
+       "note": "police who search every inch of an area do this to it"
+      },
+      {
+       "words": "a",
+       "at": 21
+      },
+      {
+       "words": "list",
+       "at": 23,
+       "gives": "TABLE",
+       "note": "information set out in rows and columns, such as multiplication facts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone checks every item on a document that might meet with objections.",
+     "definitionFit": "Something of this kind can be fought against, so opposition to it is possible."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "list"
+    }
    }
   },
   {
@@ -95,6 +345,57 @@
    "clue": {
     "text": "Check point soldiers sit around",
     "enumeration": "6"
+   },
+   "solution": "RESIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Check",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "soldiers",
+       "at": 12,
+       "gives": "RE",
+       "note": "RE is the abbreviation for the Royal Engineers, a corps of the British Army"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "around",
+         "at": 25,
+         "note": "around means on both sides of something, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sit",
+         "at": 21
+        },
+        {
+         "words": "point",
+         "at": 6,
+         "gives": "S",
+         "note": "S is the abbreviation for south, a point of the compass"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Troops are lounging about at a guarded border crossing.",
+     "walkthrough": "'Check point' looks like a guarded barrier; split it, and only its first word is the definition. The 'point' is on a compass.",
+     "definitionFit": "To check an advance is to oppose it or hold it back."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
    }
   },
   {
@@ -108,6 +409,41 @@
    "clue": {
     "text": "The trumpeter from Nepal — the composer",
     "enumeration": "8"
+   },
+   "solution": "ELEPHANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The trumpeter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "composer",
+       "at": 31,
+       "note": "a composer puts things together, so these letters are to be put together in a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nepal — the",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brass player from the Himalayas also writes music.",
+     "walkthrough": "The musical 'composer' makes 'trumpeter' look like a brass player, but this one is an animal that trumpets through its trunk.",
+     "definitionFit": "The loud call this animal makes through its trunk is known as trumpeting."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "trumpeter"
+    }
    }
   },
   {
@@ -121,6 +457,48 @@
    "clue": {
     "text": "A rogue will take one when there's exemption from penalty",
     "enumeration": "8"
+   },
+   "solution": "IMPUNITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "exemption from penalty",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "will take",
+       "at": 8,
+       "note": "to take something is to add it to what you have, so another piece is joined on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A rogue",
+       "at": 0,
+       "gives": "IMP",
+       "note": "a mischievous child can be called a little rogue or a little devil"
+      },
+      {
+       "words": "one",
+       "at": 18,
+       "gives": "UNITY",
+       "note": "mathematicians use this word for the number one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scoundrel helps himself whenever he knows he will not be punished.",
+     "walkthrough": "'One' looks like 'an exemption', the thing the rogue takes; it is the number.",
+     "definitionFit": "Someone who acts with this gets away with it, free from any punishment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
    }
   },
   {
@@ -134,6 +512,59 @@
    "clue": {
     "text": "Edward, being outside the limit, with some hesitation submitted",
     "enumeration": "8"
+   },
+   "solution": "TENDERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "submitted",
+      "at": 54
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "being outside",
+       "at": 8,
+       "note": "being outside means enclosing, so one piece has the others within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Edward",
+       "at": 0,
+       "gives": "TED",
+       "note": "a familiar short form of Edward"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "the limit",
+         "at": 22,
+         "gives": "END",
+         "note": "the limit is the furthest point, where something stops"
+        },
+        {
+         "words": "some hesitation",
+         "at": 38,
+         "gives": "ER",
+         "note": "a sound people make when they pause for thought"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man who has overstepped the mark reluctantly gives in.",
+     "walkthrough": "'Submitted' looks like 'gave in'; the sense needed is 'handed in', as with a bid or a resignation.",
+     "definitionFit": "A bid or a resignation that has been formally offered has been submitted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "submitted"
+    }
    }
   },
   {
@@ -147,6 +578,40 @@
    "clue": {
     "text": "Stately homes — and crumbling",
     "enumeration": "8"
+   },
+   "solution": "HANDSOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stately",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "crumbling",
+       "at": 20,
+       "note": "crumbling means falling to pieces, so the letters break up and settle in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "homes — and",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Grand old country houses are falling into ruin.",
+     "walkthrough": "'Stately homes' is the British phrase for aristocrats' country mansions, so it is hard to split, but the definition is only its first word.",
+     "definitionFit": "Both can describe something impressive and fine in appearance, such as a grand building."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "homes"
+    }
    }
   },
   {
@@ -160,6 +625,53 @@
    "clue": {
     "text": "Start again, and write about love first",
     "enumeration": "6"
+   },
+   "solution": "REOPEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Start again",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "first",
+       "at": 34,
+       "note": "first says that what stands beside it goes at the front, ahead of the other piece"
+      }
+     ],
+     "parts": [
+      {
+       "words": "about",
+       "at": 23,
+       "gives": "RE",
+       "note": "re means about or concerning, as at the head of a business letter"
+      },
+      {
+       "words": "love",
+       "at": 29,
+       "gives": "O",
+       "note": "love is a score of nil in tennis, and nil looks like the letter O"
+      },
+      {
+       "words": "write",
+       "at": 17,
+       "gives": "PEN",
+       "note": "to pen a letter is to write it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An author beginning afresh is told to tackle romance before anything else.",
+     "definitionFit": "A shop, a debate or a court case that starts again after a break is doing this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "love"
+    }
    }
   },
   {
@@ -173,6 +685,29 @@
    "clue": {
     "text": "Weighty stuff",
     "enumeration": "8"
+   },
+   "solution": "MATERIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Weighty",
+      "at": 0,
+      "meaning": "important or relevant, as lawyers say of evidence that could affect a verdict"
+     },
+     {
+      "text": "stuff",
+      "at": 8,
+      "meaning": "matter or substance, or the cloth a tailor works with"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two words read as one phrase for something serious; separate them, an adjective and then a noun.",
+     "definitionFit": "Evidence that matters to a case is described this way, and so is any substance or fabric."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stuff"
+    }
    }
   },
   {
@@ -186,6 +721,33 @@
    "clue": {
     "text": "Trade involving coins",
     "enumeration": "6"
+   },
+   "solution": "CHANGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trade involving coins",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Trade involving coins",
+       "at": 0,
+       "note": "trade can be a simple swap, and coins are what come back over a shop counter when you hand over a note"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a numismatist's business. Think instead of swapping one thing for another, and of the loose money in a pocket.",
+     "definitionFit": "To trade is to swap or exchange, and the same word names the small coins in your pocket."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Trade"
+    }
    }
   },
   {
@@ -199,6 +761,34 @@
    "clue": {
     "text": "Where one first saw the light",
     "enumeration": "10"
+   },
+   "solution": "BIRTHPLACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where one first saw the light",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where one first saw the light",
+       "at": 0,
+       "note": "'saw the light' usually means came to understand or was converted; here it is a baby opening its eyes on the world"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like the scene of a religious conversion, but the light is ordinary daylight, seen for the first time.",
+     "definitionFit": "To see the light of day is to come into the world, so this is the town or house where that happened."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "light"
+    }
    }
   },
   {
@@ -212,6 +802,34 @@
    "clue": {
     "text": "Figure there are always strings attached",
     "enumeration": "10"
+   },
+   "solution": "MARIONETTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Figure there are always strings attached",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Figure there are always strings attached",
+       "at": 0,
+       "note": "'strings attached' usually means hidden conditions; take the strings as real ones, tied to a figure shaped like a person"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Figure' looks like a verb meaning 'suppose', and the strings like conditions on a deal. The figure is a small jointed one and the strings are literal.",
+     "definitionFit": "This is a puppet, a small figure worked from above by strings tied to its limbs."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Figure"
+    }
    }
   },
   {
@@ -225,6 +843,34 @@
    "clue": {
     "text": "The manicurist?",
     "enumeration": "8"
+   },
+   "solution": "HANDMAID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The manicurist?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The manicurist?",
+       "at": 0,
+       "note": "a manicurist looks after fingers and nails; imagine an old-fashioned female servant with only that part of the body to attend to"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The question mark warns of a pun. The usual word means a female servant, with no link to nails; the clue takes its first half literally.",
+     "definitionFit": "The word means a female servant, and its two halves could describe a woman who tends your fingers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "manicurist"
+    }
    }
   },
   {
@@ -238,6 +884,41 @@
    "clue": {
     "text": "No seamen make such bloomers",
     "enumeration": "8"
+   },
+   "solution": "ANEMONES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "such bloomers",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "make",
+       "at": 10,
+       "note": "to make something is to build it from materials, so these letters are the materials for a new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "No seamen",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sailors never commit blunders of this kind.",
+     "walkthrough": "'Bloomers' looks like blunders, or baggy old-fashioned knickers; here they are things that bloom.",
+     "definitionFit": "These are flowers of the buttercup family, and flowers are things that bloom."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bloomers"
+    }
    }
   },
   {
@@ -251,6 +932,48 @@
    "clue": {
     "text": "Object about writer's material as just speculation",
     "enumeration": "8"
+   },
+   "solution": "THINKING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "just speculation",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 7,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Object",
+       "at": 0,
+       "gives": "THING",
+       "note": "any item you can see or touch"
+      },
+      {
+       "words": "writer's material",
+       "at": 13,
+       "gives": "INK",
+       "note": "the fluid that fills a pen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone protests that an author's work is mere guesswork.",
+     "walkthrough": "'Object about' reads as 'complain about', but 'Object' is a noun, stressed on its first syllable.",
+     "definitionFit": "To speculate is to turn ideas over in the mind, so speculation is mental activity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Object"
+    }
    }
   },
   {
@@ -264,6 +987,40 @@
    "clue": {
     "text": "Rub out a thin line, a mistake having been made",
     "enumeration": "10"
+   },
+   "solution": "ANNIHILATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rub out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "mistake having been made",
+       "at": 23,
+       "note": "if a mistake has been made then something has gone wrong, so the letters come out in the wrong order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a thin line, a",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone drawing slips up and reaches for the eraser.",
+     "walkthrough": "The second 'a' looks as if it belongs to 'mistake', but its letter is needed with the 'thin line'.",
+     "definitionFit": "Rubbing something out can mean wiping it from existence, destroying it completely."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rub"
+    }
    }
   },
   {
@@ -277,6 +1034,34 @@
    "clue": {
     "text": "A back seat",
     "enumeration": "6"
+   },
+   "solution": "SADDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A back seat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A back seat",
+       "at": 0,
+       "note": "not the rear of a car: the back belongs to an animal, and the seat is strapped on to it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Back' looks like an adjective meaning 'rear', as in a car. Read it as a noun, part of a horse.",
+     "definitionFit": "It is a leather seat for a rider, fastened on a horse's back."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -290,6 +1075,62 @@
    "clue": {
     "text": "Many, if retired, pick up but show signs of nerves",
     "enumeration": "6"
+   },
+   "solution": "FIDGET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "show signs of nerves",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "retired",
+         "at": 9,
+         "note": "to retire is to withdraw or go back, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "Many",
+           "at": 0,
+           "gives": "D",
+           "note": "D is the Roman numeral for 500, a large number"
+          },
+          {
+           "words": "if",
+           "at": 6
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "pick up",
+       "at": 18,
+       "gives": "GET",
+       "note": "to pick up some milk on the way home is to fetch it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Plenty of pensioners regain their health but still seem anxious.",
+     "walkthrough": "'Many' is usually C, D or M in crosswords, from the Roman numerals for 100, 500 and 1000.",
+     "definitionFit": "Nervous people cannot keep still, and make small restless movements."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "retired"
+    }
    }
   },
   {
@@ -303,6 +1144,29 @@
    "clue": {
     "text": "Means business",
     "enumeration": "6"
+   },
+   "solution": "AGENCY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Means",
+      "at": 0,
+      "meaning": "the method or instrument by which something is done, as in 'by means of'"
+     },
+     {
+      "text": "business",
+      "at": 6,
+      "meaning": "a firm that acts for clients, such as one that arranges travel or finds staff"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Means business' is an idiom for being in earnest, and it looks like a verb with its object. Here 'Means' is a noun.",
+     "definitionFit": "It can be the instrument through which a result comes about, or a firm acting on behalf of clients."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Means"
+    }
    }
   },
   {
@@ -316,6 +1180,60 @@
    "clue": {
     "text": "Minister about to call back to present an ultimatum",
     "enumeration": "6"
+   },
+   "solution": "DEMAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "present an ultimatum",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 9,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Minister",
+       "at": 0,
+       "gives": "DD",
+       "note": "DD is the abbreviation for Doctor of Divinity, a degree held by some clergy"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 23,
+         "note": "back tells you to read something in the opposite direction, from its end to its start"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to call",
+         "at": 15,
+         "gives": "NAME",
+         "note": "to call a child Tom is to give it that name"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician is on the point of phoning again to lay down final terms.",
+     "walkthrough": "'About to' reads as 'on the point of', and 'Minister' as a politician; the minister is a clergyman with a theology degree.",
+     "definitionFit": "Someone who presents an ultimatum insists on getting what they want."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -329,6 +1247,48 @@
    "clue": {
     "text": "Carol holds the crown for discourse",
     "enumeration": "8"
+   },
+   "solution": "SPEAKING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "discourse",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holds",
+       "at": 6,
+       "note": "to hold something is to have it in your grasp, so one piece is wrapped round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Carol",
+       "at": 0,
+       "gives": "SING",
+       "note": "to carol is to perform songs joyfully, as at Christmas"
+      },
+      {
+       "words": "the crown",
+       "at": 12,
+       "gives": "PEAK",
+       "note": "the crown of a hill is its summit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman named Carol keeps the royal headgear ready to make a speech.",
+     "walkthrough": "The capital at the start makes 'Carol' look like a woman's name; it is a verb here. The crown is the top of a hill, not a royal one.",
+     "definitionFit": "Discourse is talk, the act of putting thoughts into spoken words."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Carol"
+    }
    }
   },
   {
@@ -342,6 +1302,46 @@
    "clue": {
     "text": "Free to follow a relative",
     "enumeration": "6"
+   },
+   "solution": "AUNTIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "relative",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to follow",
+       "at": 5,
+       "note": "to follow is to come behind, so one piece is placed later than the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 15
+      },
+      {
+       "words": "Free",
+       "at": 0,
+       "gives": "UNTIE",
+       "note": "to free someone who is bound is to undo the ropes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is at liberty to trail a member of the family.",
+     "walkthrough": "'Free to follow' reads as 'at liberty to follow', but 'Free' is a verb here.",
+     "definitionFit": "She is a parent's sister, so a member of the family."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Free"
+    }
    }
   },
   {
@@ -355,6 +1355,29 @@
    "clue": {
     "text": "Knitwear for town",
     "enumeration": "8"
+   },
+   "solution": "CARDIGAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Knitwear",
+      "at": 0,
+      "meaning": "a woollen garment that buttons down the front, named after a British earl of the Crimean War"
+     },
+     {
+      "text": "town",
+      "at": 13,
+      "meaning": "a place in Ceredigion, west Wales, on the River Teifi"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue seems to offer smart clothes for a trip to the city. The town is a real one in west Wales, and the garment is named after an earl who took his title from it.",
+     "definitionFit": "It is a knitted jacket that buttons up the front, and also a town in west Wales."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "town"
+    }
    }
   },
   {
@@ -368,6 +1391,41 @@
    "clue": {
     "text": "1 down may well be signed",
     "enumeration": "6"
+   },
+   "solution": "DESIGN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "1 down",
+      "at": 0,
+      "note": "this points to the answer at 1 down, which has the same meaning as this one"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may well be",
+       "at": 7,
+       "note": "may well be says these letters could turn out as something else, so they are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "signed",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The answer at another number has probably had an autograph put on it.",
+     "walkthrough": "The definition is the answer to another clue, so solve 1 down before this one.",
+     "definitionFit": "Each can mean a plan or intention, so the answer at 1 down serves as a synonym."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "signed"
+    }
    }
   },
   {
@@ -381,6 +1439,48 @@
    "clue": {
     "text": "Bank having taken in little money of late",
     "enumeration": "8"
+   },
+   "solution": "RECENTLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of late",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "having taken in",
+       "at": 5,
+       "note": "having taken something in means it is now inside, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bank",
+       "at": 0,
+       "gives": "RELY",
+       "note": "to bank on someone is to depend on them"
+      },
+      {
+       "words": "little money",
+       "at": 21,
+       "gives": "CENT",
+       "note": "a coin of small value, a hundredth of a dollar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A high-street lender has had poor deposits these past few weeks.",
+     "walkthrough": "'Bank' wants to be a financial institution, with 'money' close by; it is the verb in 'bank on'.",
+     "definitionFit": "Both phrases describe something that happened not long ago."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bank"
+    }
    }
   }
  ]
