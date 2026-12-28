@@ -15,8 +15,66 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-28",
+  "check": "28 entries, 58 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "COUNTINGHOUSE",
+    "sure": 98,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "BLOTTINGPAPER",
+    "sure": 98,
+    "flag": false
+   },
+   "9-down": {
+    "answer": "UNDERSENTENCE",
+    "sure": 97,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "LIPREADER",
+    "sure": 98,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "INSTINCT",
+    "sure": 97,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "SHORTRUN",
+    "sure": 97,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "FIERCE",
+    "sure": 99,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "PUNCH",
+    "sure": 98,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "TENSE",
+    "sure": 98,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "THUNDERSTRUCK",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -35,6 +93,31 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "COUNTINGHOUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where the nursery king was",
+      "at": 0,
+      "meaning": "in 'Sing a Song of Sixpence' the king sits in this room with his money"
+     },
+     {
+      "text": "doing the job of a parliamentary teller",
+      "at": 27,
+      "meaning": "a teller in the British Commons tallies the votes of the members, so the chamber itself is being numbered"
+     }
+    ],
+    "explanation": {
+     "surface": "A king from a nursery has been put to work recording votes in Parliament.",
+     "walkthrough": "A teller here is not a bank clerk but one of the MPs who tally votes at Westminster.",
+     "definitionFit": "The rhyme puts the king in the room where the accounts are kept; tellers add up the votes of the Commons."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "teller"
+    }
    }
   },
   {
@@ -48,6 +131,58 @@
    "clue": {
     "text": "Tyrant gets to bear heavily on the ragged poor outside",
     "enumeration": "9"
+   },
+   "solution": "OPPRESSOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tyrant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 47,
+       "note": "outside puts one set of letters around another piece"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "ragged",
+         "at": 35,
+         "note": "ragged means torn and untidy, so the letters lose their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "poor",
+         "at": 42
+        }
+       ]
+      },
+      {
+       "words": "to bear heavily on",
+       "at": 12,
+       "gives": "PRESS",
+       "note": "to press is to push down with weight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A despot is given the chance to lean on destitute people out in the street.",
+     "walkthrough": "'the ragged poor' reads as people in rags, but 'poor' is only a set of letters.",
+     "definitionFit": "A tyrant is a ruler who keeps people down by cruelty and force."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ragged"
+    }
    }
   },
   {
@@ -61,6 +196,51 @@
    "clue": {
     "text": "Is obliged to point to new seed",
     "enumeration": "5"
+   },
+   "solution": "NEEDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is obliged to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "point",
+       "at": 14,
+       "gives": "N",
+       "note": "N is north, a point of the compass"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new",
+         "at": 23,
+         "note": "new suggests a fresh arrangement of the letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "seed",
+         "at": 27
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener has a duty to draw attention to a fresh variety of plant.",
+     "walkthrough": "'point' looks like a verb, but it is a noun: one of the points on a compass.",
+     "definitionFit": "Someone who is obliged to do a thing must do it: it is a necessity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
    }
   },
   {
@@ -74,6 +254,39 @@
    "clue": {
     "text": "Secondary in address",
     "enumeration": "8"
+   },
+   "solution": "INDIRECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Secondary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 10
+      },
+      {
+       "words": "address",
+       "at": 13,
+       "gives": "DIRECT",
+       "note": "to address a letter or remark to someone is to aim it at them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is of lesser importance in a speech.",
+     "walkthrough": "'address' looks like a speech or a place to live; it is a verb here.",
+     "definitionFit": "A secondary effect is one that comes about by a roundabout route, not straight from the cause."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "address"
+    }
    }
   },
   {
@@ -87,6 +300,41 @@
    "clue": {
     "text": "Language with a rudimentary beginning and an ending",
     "enumeration": "6"
+   },
+   "solution": "GERMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Language",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a rudimentary beginning",
+       "at": 14,
+       "gives": "GERM",
+       "note": "a germ is the first seed of something, as in the germ of an idea"
+      },
+      {
+       "words": "an ending",
+       "at": 42,
+       "gives": "AN",
+       "note": "the suffix -an ends many words for peoples and places, such as Roman and Tibetan"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A primitive tongue has a crude start and a finish.",
+     "walkthrough": "'an ending' does its job twice over: the word 'an' is also a common suffix, and it ends the answer.",
+     "definitionFit": "It is a major European tongue, spoken in Berlin and Vienna."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ending"
+    }
    }
   },
   {
@@ -100,6 +348,48 @@
    "clue": {
     "text": "Workman not at home at first with this canoe",
     "enumeration": "9"
+   },
+   "solution": "OUTRIGGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this canoe",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at first",
+       "at": 20,
+       "note": "at first says that this piece comes at the start"
+      }
+     ],
+     "parts": [
+      {
+       "words": "not at home",
+       "at": 8,
+       "gives": "OUT",
+       "note": "someone not at home is out"
+      },
+      {
+       "words": "Workman",
+       "at": 0,
+       "gives": "RIGGER",
+       "note": "a rigger is a worker who fits ropes on ships or works on an oil rig"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A labourer is uneasy to begin with in a small boat.",
+     "walkthrough": "'not at home' suggests feeling awkward in the boat; it simply means away from the house.",
+     "definitionFit": "The name covers both a float fixed beside a boat to steady it and a boat fitted with one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "home"
+    }
    }
   },
   {
@@ -113,6 +403,40 @@
    "clue": {
     "text": "Ayr is in this country",
     "enumeration": "5"
+   },
+   "solution": "SYRIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this country",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in says the letters are all to be found within the name wanted, though not in the same order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ayr is",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone points out which country the Scottish town of Ayr belongs to.",
+     "walkthrough": "Ayr is a town in Scotland, so 'this country' wants to be Scotland; it has too many letters. The signal for the mixing is a light one.",
+     "definitionFit": "It is a state in the Middle East, whose capital is Damascus."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "country"
+    }
    }
   },
   {
@@ -132,6 +456,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BLOTTINGPAPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may lead to very dry letter-writing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It may lead to very dry letter-writing",
+       "at": 0,
+       "note": "'dry' is about wet ink and not a dull or ironic style"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is making a person's correspondence dull or ironic.",
+     "walkthrough": "'dry' suggests a style of prose; take it literally and think of a page fresh from a fountain pen.",
+     "definitionFit": "It is the absorbent sheet pressed on a letter to soak up wet ink."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dry"
+    }
    }
   },
   {
@@ -151,6 +504,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "UNDERSENTENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Condemned to punishment",
+      "at": 0,
+      "meaning": "a convicted person who has been told the penalty is in this position"
+     },
+     {
+      "text": "no overstatement",
+      "at": 32,
+      "meaning": "swap 'over' for its opposite, and 'statement' for a grammatical unit that makes one"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone insists that they are not exaggerating a prisoner's fate.",
+     "walkthrough": "The second half is a pun: the opposite of 'over' is put with a word for a grammatical statement.",
+     "definitionFit": "A convict awaiting or serving a penalty is in this state; its two words also play against 'over' and 'statement'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "overstatement"
+    }
    }
   },
   {
@@ -170,6 +548,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "LIPREADER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For him, actions speak louder than the sound of words",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "For him, actions speak louder than the sound of words",
+       "at": 0,
+       "note": "the proverb is taken literally: speech reaches this person by movements that are seen, not by noise"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man believes in deeds and has little time for talk.",
+     "walkthrough": "The proverb 'actions speak louder than words' is about deeds; here the actions are those of a mouth.",
+     "definitionFit": "A deaf person may follow speech by watching the movements of the speaker's mouth."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "actions"
+    }
    }
   },
   {
@@ -183,6 +590,48 @@
    "clue": {
     "text": "Short walk around one Italian city",
     "enumeration": "5"
+   },
+   "solution": "TURIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Italian city",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 11,
+       "note": "around puts one piece on both sides of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Short walk",
+       "at": 0,
+       "gives": "TURN",
+       "note": "a turn is a stroll, as in taking a turn round the garden"
+      },
+      {
+       "words": "one",
+       "at": 18,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tourist takes a stroll through a place in Italy.",
+     "walkthrough": "'one' seems to belong with 'Italian city', but it is a numeral in the wordplay.",
+     "definitionFit": "It is the capital of Piedmont in northern Italy, home of Fiat and Juventus."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "around"
+    }
    }
   },
   {
@@ -196,6 +645,42 @@
    "clue": {
     "text": "Old actor's natural growth",
     "enumeration": "5"
+   },
+   "solution": "TREES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "natural growth",
+      "at": 12,
+      "note": "growth is used here as a collective word, so it can stand for a plural"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Old actor",
+       "at": 0,
+       "gives": "TREE",
+       "note": "Sir Herbert Beerbohm Tree was a leading English actor-manager who died in 1917"
+      },
+      {
+       "words": "'s",
+       "at": 9,
+       "gives": "S",
+       "note": "the possessive ending supplies its own letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly performer has something sprouting on him.",
+     "walkthrough": "The actor is Herbert Beerbohm Tree, a star of the London stage around 1900.",
+     "definitionFit": "Oaks and elms are the natural growth of a wood."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "growth"
+    }
    }
   },
   {
@@ -209,6 +694,44 @@
    "clue": {
     "text": "Arena takes time perhaps to revive",
     "enumeration": "9"
+   },
+   "solution": "REANIMATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to revive",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 17,
+       "note": "perhaps suggests another possible arrangement of the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Arena",
+       "at": 0
+      },
+      {
+       "words": "time",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sports stadium may be slow to recover its former popularity.",
+     "walkthrough": "'time' is often just T in crosswords; here the whole word is used.",
+     "definitionFit": "To revive something is to bring it back to life."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "takes"
+    }
    }
   },
   {
@@ -222,6 +745,35 @@
    "clue": {
     "text": "We have reason not to depend on such brutish intuition",
     "enumeration": "8"
+   },
+   "solution": "INSTINCT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "We have reason not to depend on such brutish intuition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "We have reason not to depend on such brutish intuition",
+       "at": 0,
+       "note": "'have reason' means possess the power of thought, which humans have and animals are said to lack"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People are justified in distrusting a crude hunch.",
+     "walkthrough": "'We have reason not to' reads as 'we have good cause not to'; pause after 'reason', and it is the human mind that saves us from needing this.",
+     "definitionFit": "It is the inborn impulse that guides animals, where people can think things out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "reason"
+    }
    }
   },
   {
@@ -235,6 +787,40 @@
    "clue": {
     "text": "Something put between and into reins perhaps",
     "enumeration": "9"
+   },
+   "solution": "INSERTION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something put between",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 37,
+       "note": "perhaps suggests another possible arrangement of the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "into reins",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An object is placed in the middle of a horse's harness and among its straps.",
+     "walkthrough": "'between and into reins' reads as one phrase; the definition stops after 'between'.",
+     "definitionFit": "A thing placed between others, such as an extra passage in a text, has been put in."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reins"
+    }
    }
   },
   {
@@ -248,6 +834,45 @@
    "clue": {
     "text": "A barrier's made from stones",
     "enumeration": "6"
+   },
+   "solution": "AGATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stones",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "barrier",
+       "at": 2,
+       "gives": "GATE",
+       "note": "a gate is a barrier that opens and shuts"
+      },
+      {
+       "words": "'s",
+       "at": 9,
+       "gives": "S",
+       "note": "the 's supplies its own letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has built a wall out of rocks.",
+     "walkthrough": "'made from stones' suggests a dry-stone wall; the stones are the semi-precious kind.",
+     "definitionFit": "They are banded semi-precious stones, a variety of chalcedony used in jewellery."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stones"
+    }
    }
   },
   {
@@ -261,6 +886,44 @@
    "clue": {
     "text": "Thin and erect, oddly mournful in tone",
     "enumeration": "9"
+   },
+   "solution": "THRENETIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mournful in tone",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "oddly",
+       "at": 16,
+       "note": "oddly means strangely, so the letters fall in an unusual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Thin",
+       "at": 0
+      },
+      {
+       "words": "erect",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gaunt, upright figure speaks in a strangely sad voice.",
+     "walkthrough": "'oddly' can also mean taking every other letter; here all the letters are used.",
+     "definitionFit": "A threnody is a song of lament, and this is the adjective for that style."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "oddly"
+    }
    }
   },
   {
@@ -274,6 +937,53 @@
    "clue": {
     "text": "With luck, novices enter important parts of churches",
     "enumeration": "8"
+   },
+   "solution": "CHANCELS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "important parts of churches",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "With",
+       "at": 0,
+       "note": "with puts one piece beside another"
+      },
+      {
+       "text": "enter",
+       "at": 19,
+       "note": "enter says that the next piece now comes in"
+      }
+     ],
+     "parts": [
+      {
+       "words": "luck",
+       "at": 5,
+       "gives": "CHANCE",
+       "note": "chance is luck or fortune"
+      },
+      {
+       "words": "novices",
+       "at": 11,
+       "gives": "LS",
+       "note": "L is a learner, from the L-plate on a British learner driver's car, and the word is plural"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Trainee nuns or monks may be fortunate enough to get into the holiest areas.",
+     "walkthrough": "'novices' suggests trainee monks or nuns, but these are learner drivers.",
+     "definitionFit": "They are the areas round the altar, used by the clergy and choir."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "novices"
+    }
    }
   },
   {
@@ -287,6 +997,39 @@
    "clue": {
     "text": "His rag turns out to be crudely colourful",
     "enumeration": "6"
+   },
+   "solution": "GARISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "crudely colourful",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "turns out",
+       "at": 8,
+       "note": "turns out suggests the letters end up in another arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "His rag",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man's old cloth proves to be dyed in loud shades.",
+     "definitionFit": "Something too bright and showy, like a loud tie, is colourful without taste."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
    }
   },
   {
@@ -306,6 +1049,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SHORTRUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brief excursion",
+      "at": 0,
+      "meaning": "a quick outing, perhaps in the car"
+     },
+     {
+      "text": "doesn't count at Lord's",
+      "at": 16,
+      "meaning": "in cricket the umpire disallows one of these when the batsman turns without reaching the crease"
+     }
+    ],
+    "explanation": {
+     "surface": "A quick trip is thought unimportant by a nobleman's household.",
+     "walkthrough": "Lord's is a London cricket ground, so the second half needs a cricket term.",
+     "definitionFit": "A quick outing in the car is one sense; at cricket, a batsman who turns before the crease has it struck off the score."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "count"
+    }
    }
   },
   {
@@ -319,6 +1087,33 @@
    "clue": {
     "text": "\"In that —— light which beats upon a throne\" (Tennyson)",
     "enumeration": "6"
+   },
+   "solution": "FIERCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"In that —— light which beats upon a throne\" (Tennyson)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"In that —— light which beats upon a throne\" (Tennyson)",
+       "at": 0,
+       "note": "a quotation to complete, from the dedication of Tennyson's 'Idylls of the King'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet describes the glare of attention that falls on a monarch.",
+     "walkthrough": "There is no wordplay: this is a line of Tennyson's with one word missing, about how closely royalty is watched.",
+     "definitionFit": "Tennyson's missing adjective describes a harsh, intense glare."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -332,6 +1127,57 @@
    "clue": {
     "text": "As a somebody I'm included in the malicious remark",
     "enumeration": "9"
+   },
+   "solution": "ASPERSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the malicious remark",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "As",
+       "at": 0
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "included in",
+         "at": 18,
+         "note": "included in puts one piece within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a somebody",
+         "at": 3,
+         "gives": "PERSON",
+         "note": "a somebody is taken simply as a human being"
+        },
+        {
+         "words": "I'm",
+         "at": 14,
+         "gives": "I",
+         "note": "the speaker's I is used; the 'm is only the verb"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A self-important figure finds that a spiteful comment refers to them.",
+     "walkthrough": "'a somebody' usually means someone important; here it is any human being.",
+     "definitionFit": "It is a slur on someone's character, usually said to be cast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "somebody"
+    }
    }
   },
   {
@@ -345,6 +1191,31 @@
    "clue": {
     "text": "This drink is sure to be a hit",
     "enumeration": "5"
+   },
+   "solution": "PUNCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This drink",
+      "at": 0,
+      "meaning": "a party mixture of wine or spirits with fruit juice, served from a bowl"
+     },
+     {
+      "text": "a hit",
+      "at": 25,
+      "meaning": "a blow with the fist"
+     }
+    ],
+    "explanation": {
+     "surface": "A new beverage is bound to be popular.",
+     "walkthrough": "'a hit' suggests a popular success; it is a blow.",
+     "definitionFit": "One is a mixed party drink ladled from a bowl; the other is a blow with the fist."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hit"
+    }
    }
   },
   {
@@ -358,6 +1229,30 @@
    "clue": {
     "text": "Under emotional strain in the past quite possibly",
     "enumeration": "5"
+   },
+   "solution": "TENSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Under emotional strain",
+      "at": 0,
+      "meaning": "feeling nervous and unable to relax"
+     },
+     {
+      "text": "the past quite possibly",
+      "at": 26,
+      "meaning": "in grammar the past is one example of this, and the present and future are others"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone may well have been anxious long ago.",
+     "walkthrough": "'the past' is a term from grammar, and 'quite possibly' marks it as only one example.",
+     "definitionFit": "A nervous person is strained and on edge; in grammar, the past is one of the forms a verb can take."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "past"
+    }
    }
   },
   {
@@ -371,6 +1266,62 @@
    "clue": {
     "text": "Mincemeat regarded initially as more insipid",
     "enumeration": "5"
+   },
+   "solution": "TAMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "more insipid",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Mince",
+         "at": 0,
+         "note": "to mince is to chop up, so the letters are cut up and mixed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "meat",
+         "at": 5
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 19,
+         "note": "initially asks for the opening letter only"
+        }
+       ],
+       "parts": [
+        {
+         "words": "regarded",
+         "at": 10
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "At first a diner thinks a pie filling has less flavour.",
+     "walkthrough": "'Mincemeat' has to be split into two words, an instruction and what it acts on.",
+     "definitionFit": "Something bland and unexciting lacks spirit, and the comparative matches 'more'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Mincemeat"
+    }
    }
   },
   {
@@ -384,6 +1335,40 @@
    "clue": {
     "text": "What a rotten nuisance to reveal that listless feeling!",
     "enumeration": "5"
+   },
+   "solution": "ENNUI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that listless feeling",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "to reveal",
+       "at": 23,
+       "note": "to reveal is to show what lies within, so look inside the words themselves"
+      }
+     ],
+     "parts": [
+      {
+       "words": "What a rotten nuisance",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is annoyed at having to admit to being weary.",
+     "walkthrough": "The exclamation sounds like a complaint; only its letters matter.",
+     "definitionFit": "It is a French word for boredom and weariness with life."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reveal"
+    }
    }
   },
   {
@@ -397,6 +1382,40 @@
    "clue": {
     "text": "Painfully stiff ham — cure it anyway!",
     "enumeration": "9"
+   },
+   "solution": "RHEUMATIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Painfully stiff",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anyway",
+       "at": 30,
+       "note": "anyway is taken as 'in any way', so the letters may go in any order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ham — cure it",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone insists on curing a joint of pork that has gone hard.",
+     "walkthrough": "'cure' suggests bacon and salt, or medicine for the stiffness; it is only letters.",
+     "definitionFit": "It describes joints that ache and will not bend easily because of inflammation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cure"
+    }
    }
   },
   {
@@ -410,6 +1429,31 @@
    "clue": {
     "text": "Absolutely astonished, but showing a lightning reaction?",
     "enumeration": "13"
+   },
+   "solution": "THUNDERSTRUCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Absolutely astonished",
+      "at": 0,
+      "meaning": "too amazed to speak or move"
+     },
+     {
+      "text": "showing a lightning reaction",
+      "at": 27,
+      "meaning": "taken literally, showing the effect of being hit in a storm"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is amazed, yet still responds with great speed.",
+     "walkthrough": "'a lightning reaction' normally means a very fast one; here it is what a bolt from the sky does to you.",
+     "definitionFit": "Someone amazed is as if hit by a bolt from the sky, and the second half takes that image literally."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lightning"
+    }
    }
   }
  ]
