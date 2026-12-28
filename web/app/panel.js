@@ -80,7 +80,7 @@ import { panelView, settleAsk } from "./panelview.js";
         ${canCheck() ? "You can reveal the answer below." : ""}</p></div>`
         : silence === "unsourced"
         ? `<div class="hint-step"><p class="muted">The paper printed a clue here, but no copy we have found has
-        its words, so we have neither the clue nor its answer. The clues that cross it are all here.</p></div>`
+        its words, so we have neither the clue nor its answer. You can still check and reveal every other clue.</p></div>`
         : silence === "missing"
         ? `<div class="hint-step"><p class="muted">The paper printed this clue blank —
         the space was empty in every copy, not just yours. ${e.clue.missingNote

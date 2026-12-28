@@ -3,7 +3,7 @@ import { $, isTouchPrimary } from "./dom.js";
 import { esc, puzzleDate } from "./text.js";
 import { beacon } from "./count.js";
 import { store } from "./store.js";
-import { entryId, fitsGrid, offGridEntries, squareOf } from "./entry.js";
+import { entryId, fitsGrid, offGridEntries, squareOf, unheld } from "./entry.js";
 import { BY_ID, DATE_NUMBERED, displayNumber, INDEX, isDateNumbered } from "./ids.js";
 import { listFull, loadAllNow, loadAllSoon, loadForQuery, loadPuzzle, loadStartedPuzzles } from "./index.js";
 import { savedProgress } from "./progress.js";
@@ -29,6 +29,7 @@ import { isOffline, offlineFiles, offlineHas, offlineList, offlineRefresh, probe
   //
   // The `!filled` test comes first because solutions are fetched only for puzzles with letters saved
   // (loadStartedPuzzles). Filled but wrong reads as unfinished: saying so is the check buttons' job.
+  const ANY = "?";
   export function pickerStatus(p) {
     const id = p.reprintOf || p.id;
     const prog = savedProgress()[id];
@@ -36,9 +37,12 @@ import { isOffline, offlineFiles, offlineHas, offlineList, offlineRefresh, probe
     const letters = (prog && (!puz || fitsGrid(prog, puz)) && prog.letters) || {};
     const filled = Object.keys(letters).filter((k) => !k.endsWith("-offgrid")).length;
     if (!filled || !puz) return { filled, total: 0, done: false };
-    const want = {};   // "x,y" -> the letter that belongs there
+    const want = {};   // "x,y" -> the letter that belongs there, ANY where only an unheld light covers it
     puz.entries.forEach((e) => {
-      for (let i = 0; i < e.length; i++) want[squareOf(e, i)] = e.solution ? e.solution[i] : null;
+      for (let i = 0; i < e.length; i++) {
+        const k = squareOf(e, i);
+        want[k] = unheld(e) ? want[k] || ANY : e.solution ? e.solution[i] : null;
+      }
     });
     // Squares only an unclued light covers are in the grid too. Printed ones are given and never saved.
     (puz.unclued || []).forEach((u) => u.cells.forEach(({ x, y }, i) => {
@@ -49,7 +53,7 @@ import { isOffline, offlineFiles, offlineHas, offlineList, offlineRefresh, probe
     const squares = Object.keys(want);
     // letters[k] is "A" or "A!": a revealed letter still counts as done.
     const done = squares.length > 0 && !onPaper(id)
-      && squares.every((k) => want[k] && letters[k] && letters[k][0] === want[k])
+      && squares.every((k) => want[k] && letters[k] && (want[k] === ANY || letters[k][0] === want[k]))
       // An off-grid clue's whole answer is one value, under its entry id.
       && offGridEntries(puz).every((e) => e.solution && (letters[entryId(e)] || "").replace("!", "") === e.solution);
     return { filled, total: squares.length, done };

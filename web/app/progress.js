@@ -6,7 +6,7 @@ import { IDLE_MS, timingStarted } from "./clock.js";
 import { entryId, fitsGrid, gridPrint } from "./entry.js";
 import { syncPushSoon } from "./sync.js";
 import { applyPrinted, forEachCell } from "./model.js";
-import { isEntrySolved } from "./check.js";
+import { gridDone } from "./check.js";
 
   // store.set clears the cache for this tab's writes; another tab of the site writes the same localStorage, and
   // only the storage event says so. key is null when a tab cleared the whole store.
@@ -77,7 +77,7 @@ import { isEntrySolved } from "./check.js";
     if (!S.timing.startedAt) S.timing.startedAt = now;
     if (gap > 0 && gap <= IDLE_MS) S.timing.activeMs = (S.timing.activeMs || 0) + gap;
     S.timing.lastAt = now;
-    if (!S.timing.solvedAt && S.entries.length && S.entries.every(isEntrySolved)) {
+    if (!S.timing.solvedAt && S.entries.length && gridDone()) {
       S.timing.solvedAt = now;
       S.timing.solvedMs = S.timing.activeMs || 0;
     }

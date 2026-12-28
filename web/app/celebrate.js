@@ -7,7 +7,7 @@ import { annOf, entryId, entryKey } from "./entry.js";
 import { voteRowHTML, voteTarget, wireVotes } from "./votes.js";
 import { uncluedSolved } from "./model.js";
 import { scrollToHintPanel } from "./select.js";
-import { isEntrySolved } from "./check.js";
+import { gridDone } from "./check.js";
 import { DEVICE_RULES, learnHref, TYPES } from "./steps.js";
 import { clueLetters, hintTotal } from "./ledger.js";
 import { cleanSolve, hintsCharged } from "./score.js";
@@ -16,7 +16,7 @@ import { offlineAuto } from "./offline.js";
 
   // Fires on the TRANSITION only, in the session that earned it: reopening a finished puzzle sets off nothing.
   export function checkComplete() {
-    const complete = S.entries.length > 0 && S.entries.every(isEntrySolved) && uncluedSolved();
+    const complete = S.entries.length > 0 && gridDone() && uncluedSolved();
     const earned = S.wasComplete === false && complete;
     S.wasComplete = complete;
     if (earned) {

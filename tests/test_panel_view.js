@@ -78,4 +78,29 @@ main(async () => {
   check(await silence({ clue: { text: "", missing: true, redacted: true } }) === "redacted", "and so does one redacted by the puzzle");
   const unheld = await view({ text: "", answer: "", clue: { text: "", missing: true, unsourced: true } });
   check(unheld.silence === "unsourced" && !unheld.offerFill, "a printed clue we do not hold says so and offers no answer");
+
+  // A 3x3 ring whose bottom light is unheld: the other three check and reveal, its middle square says nothing.
+  const { canCheck, checkCells, fillAnswer, gridDone, revealLetter } = await app("check"), { letterOffered } = await app("ledger");
+  const light = (number, direction, x, y, solution, clue) => ({ number, direction, position: { x, y }, length: 3, solution, clue: clue || { text: "Planted" } });
+  const lights = [light(1, "across", 0, 0, "CAT"), light(1, "down", 0, 0, "COD"), light(2, "down", 2, 0, "TEN"),
+                  light(3, "across", 0, 2, undefined, { text: "", missing: true, unsourced: true })];
+  const { buildModel } = await app("model");
+  Object.assign(S, { P: { id: "test-2", entries: lights, dimensions: { rows: 3, cols: 3 } }, pick: null });
+  buildModel();
+  const at = (x, y) => S.cells[y][x], type = (x, y, letter) => { at(x, y).letter = letter; };
+  const go = (x, y, dir) => Object.assign(S.cur, { x, y, dir });
+  check(canCheck(), "one unheld clue leaves the rest of the grid checkable");
+  type(0, 0, "C"); type(1, 0, "X"); type(1, 2, "Q");
+  go(1, 0, "across");
+  checkCells([at(0, 0), at(1, 0), at(1, 2)], "grid");
+  check(at(1, 0).wrong && !at(0, 0).wrong && !at(1, 2).wrong, "a wrong letter is marked, and the unheld light's own square is not");
+  go(1, 2, "across");
+  revealLetter(); fillAnswer();
+  check(!letterOffered(S.byId["3-across"]) && at(1, 2).letter === "Q", "the unheld light reveals nothing");
+  go(1, 0, "across");
+  fillAnswer();
+  check(at(1, 0).letter === "A", "another clue still reveals its answer");
+  check(!gridDone(), "the grid is not done with squares blank");
+  [[0, 1, "O"], [0, 2, "D"], [2, 1, "E"], [2, 2, "N"]].forEach((c) => type(...c));
+  check(gridDone(), "and is once every held clue is right and the unheld light is filled");
 });

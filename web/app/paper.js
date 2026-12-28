@@ -4,7 +4,7 @@ import { solvedWith } from "./hints.js";
 import { entryId, hasSolutions } from "./entry.js";
 import { savedProgress, saveState } from "./progress.js";
 import { forEachCell, uncluedSolved } from "./model.js";
-import { announceVerdict, checkCells, checkSolvedEntries, isEntrySolved, lettersRight } from "./check.js";
+import { announceVerdict, checkCells, checkSolvedEntries, gridDone, isEntrySolved, lettersRight } from "./check.js";
 import { noteMilestone } from "./stats.js";
 import { refreshAll } from "./open.js";
 
@@ -38,7 +38,7 @@ import { refreshAll } from "./open.js";
     writePaper(paper.on, open);
   };
   // Whether there is anything to hide: a grid with answers to check against, and not already finished.
-  export const paperable = () => hasSolutions() && !S.entries.every(lettersRight);
+  export const paperable = () => hasSolutions() && !gridDone(lettersRight);
   // The id of the puzzle whose grid was verified and found not right, so the verdict is never carried to another
   // puzzle. While it is set, score.js shows the second button, "Show what's wrong" (endPaper).
   let paperVerdict = null;
@@ -46,7 +46,7 @@ import { refreshAll } from "./open.js";
   // "Is it right?": a grid that is all right ends paper mode. Anything else gets a verdict that marks nothing and
   // counts no wrong letters, and the puzzle stays on paper.
   export function verifyPaper() {
-    if (S.entries.every(lettersRight) && uncluedSolved()) { endPaper(); return; }
+    if (gridDone(lettersRight) && uncluedSolved()) { endPaper(); return; }
     let blank = 0;
     forEachCell((c) => { if (!c.letter) blank++; });
     paperVerdict = S.P.id;

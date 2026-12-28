@@ -142,4 +142,8 @@ import { wholeWord } from "./blocks.js";
     const sq = lightSquares(puz);
     return Object.keys(Object.assign({}, save.letters, save.letterAt)).every((k) => sq[k] || k.endsWith("-offgrid"));
   }
-  export const hasSolutions = () => S.entries.every((e) => e.solution);
+  // A light whose clue was printed but is not held (clue.unsourced), so its answer is not either. Nothing checks,
+  // reveals or marks it; its crossing squares are checked by the clues that cross it.
+  export const unheld = (e) => !e.solution && !!(e.clue && e.clue.unsourced);
+  // Whether there is an answer to check every other light against.
+  export const hasSolutions = () => S.entries.every((e) => e.solution || unheld(e)) && S.entries.some((e) => e.solution);

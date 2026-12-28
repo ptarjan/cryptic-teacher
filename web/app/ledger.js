@@ -177,6 +177,7 @@ import { hintsCharged } from "./score.js";
   // The squares of an entry still wrong or empty, and those Reveal letter may take: not fixed, never the only one.
   const blankSquares = (e) => Array.from({ length: e.length }, (_, i) => i).filter((i) => squareWrong(e, i));
   export function letterTargets(e) {
+    if (!e.solution) return [];
     const blank = blankSquares(e);
     return blank.length < 2 ? [] : blank.filter((i) => !squareFixed(e, i));
   }

@@ -3,7 +3,7 @@ import { S } from "./state.js";
 import { $, afterMotion, reduceMotion } from "./dom.js";
 import { beacon } from "./count.js";
 import { solvedWith } from "./hints.js";
-import { entryId, entryKey, hasSolutions, holderOf, squareOf } from "./entry.js";
+import { entryId, entryKey, hasSolutions, holderOf, squareOf, unheld } from "./entry.js";
 import { saveState } from "./progress.js";
 import { nuxAdvance } from "./newcomer.js";
 import { paperHides } from "./paper.js";
@@ -28,7 +28,7 @@ import { refreshAll } from "./open.js";
     if (filled) S.eventsSent.add("letter");
     if (total && filled * 2 >= total) S.eventsSent.add("half");
     if (S.entries.some(isEntrySolved)) S.eventsSent.add("entry");
-    if (S.entries.length && S.entries.every(isEntrySolved)) S.eventsSent.add("done");
+    if (S.entries.length && gridDone()) S.eventsSent.add("done");
   }
 
   // Called from refreshAll, because not every letter arrives by typing.
@@ -48,7 +48,8 @@ import { refreshAll } from "./open.js";
     if (!canCheck()) return;
     beacon("check");
     let wrong = 0, right = 0, blank = 0;
-    list = list.filter((c) => !c.printed);
+    // A square with no answer held has nothing to be checked against (unheld).
+    list = list.filter((c) => !c.printed && c.sol);
     list.forEach((c) => {
       if (!c.letter) { blank++; return; }
       if (c.letter !== c.sol) { c.wrong = true; wrong++; } else right++;
@@ -195,7 +196,7 @@ import { refreshAll } from "./open.js";
   // Write the whole answer into the grid, charging exactly what revealPlan priced (the label on the button).
   export function fillAnswer() {
     const e = currentEntry();
-    if (!e || !canCheck()) return;
+    if (!e || !e.solution || !canCheck()) return;
     focusHint(ANSWER_RUNG);
     const plan = revealPlan(e);
     // Free once the Solution is up (fillCosts): the ledger records it as given. When the plan is by letters, the
@@ -222,6 +223,10 @@ import { refreshAll } from "./open.js";
     return true;
   }
   export function isEntrySolved(e) { return !paperHides() && lettersRight(e); }
+  // Whether every light passes `right`; one whose answer we do not hold passes once it is filled, as an unclued
+  // light's squares do (uncluedSolved).
+  export const gridDone = (right = isEntrySolved) =>
+    S.entries.every((e) => (unheld(e) ? entryCells(e).every((c) => c.letter) : right(e)));
 
   // The whole of a linked group, not one leg: a linked clue's hints cover all its entries, so solving the first
   // must not hand over the rest.
