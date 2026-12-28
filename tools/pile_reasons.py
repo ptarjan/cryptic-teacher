@@ -196,7 +196,8 @@ def settle(state, now, names, found, moving):
             continue
         size = max(len(kinds) + since, 0)
         if size != pile["n"]:
-            state.setdefault("moves", []).append([now, name, size - pile["n"]])
+            # Of the time it was counted: the next check, by a later count, does not add it again.
+            state.setdefault("moves", []).append([at, name, size - pile["n"]])
         ends = max(pile.get("until") or 0, now + OLD + HOUR)
         pile.update(n=size, sized=size, why=sentence(kinds, now), checked=now, estimated=ends != pile.get("until") or bool(pile.get("estimated")), until=ends)
         pile.pop("found", None)

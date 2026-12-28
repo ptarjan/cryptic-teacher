@@ -52,6 +52,8 @@ pr.settle(state, T + 10, [name], (found, T), lambda n: True)
 pile = state["piles"][name]
 assert (pile["n"], pile["sized"], pile["checked"]) == (7, 7, T + 10) and pile["until"] > T + 10 and pile["estimated"], pile
 assert "1 in the hint writer's queue" in pile["why"] and "open" not in pile
+pr.settle(state, T + 20, [name], (found, T), lambda n: True)
+assert pile["n"] == 7 and state["moves"][1:] == [[T, name, -2]], "a size put right is not added again by the next check"
 # No such reason while the worker, or this pile, stands still.
 for state, moving in ((piles(), False), (piles(done=T - pr.STILL), True)):
     pr.settle(state, T + 10, [name], (found, T), lambda n, moving=moving: moving)
