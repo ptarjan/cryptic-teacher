@@ -15,8 +15,51 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-28",
+  "check": "32 entries, 60 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "COLLECT",
+    "sure": 98,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "MANUAL",
+    "sure": 98,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "STRAND",
+    "sure": 97,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "LASTMATCH",
+    "sure": 96,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "SPOONER",
+    "sure": 98,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "RELATED",
+    "sure": 98,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "STILL",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +72,53 @@
    "clue": {
     "text": "Dramatist in conflict about method of payment",
     "enumeration": "6"
+   },
+   "solution": "COWARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dramatist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in tells you that one piece sits within another"
+      },
+      {
+       "text": "about",
+       "at": 22,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "method of payment",
+       "at": 28,
+       "gives": "COD",
+       "note": "COD is the abbreviation for cash on delivery"
+      },
+      {
+       "words": "conflict",
+       "at": 13,
+       "gives": "WAR",
+       "note": "a war is an armed conflict"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A playwright is having a row over whether to be paid by cash or cheque.",
+     "walkthrough": "'About' looks like 'concerning', as in a quarrel over money, but it means 'around' here.",
+     "definitionFit": "Noël Coward was the English playwright who wrote Private Lives and Blithe Spirit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -42,6 +132,29 @@
    "clue": {
     "text": "Gather for prayer",
     "enumeration": "7"
+   },
+   "solution": "COLLECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gather",
+      "at": 0,
+      "meaning": "to bring things together, as with stamps or rent"
+     },
+     {
+      "text": "prayer",
+      "at": 11,
+      "meaning": "a short prayer in the Anglican and Roman Catholic services, assigned to a particular day"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two senses are stressed differently: the verb on its second syllable, the church noun on its first.",
+     "definitionFit": "To bring things together, and a short prayer set for the day in church."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Gather"
+    }
    }
   },
   {
@@ -55,6 +168,58 @@
    "clue": {
     "text": "Desert one in awful stew",
     "enumeration": "5"
+   },
+   "solution": "WASTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Desert",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "in tells you that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "awful",
+         "at": 14,
+         "note": "awful means in a bad state, so the letters are badly arranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "stew",
+         "at": 20
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 7,
+       "gives": "A",
+       "note": "a can stand for one, as in 'a hundred'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Abandon somebody who is in a terrible state of anxiety.",
+     "walkthrough": "'Desert' looks like the verb 'abandon', but it is the noun for barren land.",
+     "definitionFit": "A barren, uninhabited stretch of land is a desert."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Desert"
+    }
    }
   },
   {
@@ -68,6 +233,40 @@
    "clue": {
     "text": "Relinquishment of claim about embassy",
     "enumeration": "9"
+   },
+   "solution": "REMISSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Relinquishment of claim",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 24,
+       "gives": "RE",
+       "note": "re means about or concerning, as at the head of a business letter"
+      },
+      {
+       "words": "embassy",
+       "at": 30,
+       "gives": "MISSION",
+       "note": "a mission is a body of diplomats sent abroad, or its building"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Diplomats give up their rights to a disputed building.",
+     "definitionFit": "To remit a debt or penalty is to give up the right to demand it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -81,6 +280,46 @@
    "clue": {
     "text": "Verbal mix-up making a horse crash into something",
     "enumeration": "7"
+   },
+   "solution": "ANAGRAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Verbal mix-up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 21
+      },
+      {
+       "words": "horse",
+       "at": 23,
+       "gives": "NAG",
+       "note": "nag is an informal word for a horse, often an old one"
+      },
+      {
+       "words": "crash into something",
+       "at": 29,
+       "gives": "RAM",
+       "note": "to ram is to drive hard into an obstacle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's garbled instructions send a horse careering into an obstacle.",
+     "walkthrough": "'Mix-up' and 'crash' both look like signals to shuffle letters, yet nothing is shuffled: the mix-up is the definition.",
+     "definitionFit": "Rearranging the letters of a word or phrase gives a mix-up made of words."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "crash"
+    }
    }
   },
   {
@@ -94,6 +333,51 @@
    "clue": {
     "text": "What unusual skill comes across …",
     "enumeration": "7"
+   },
+   "solution": "ATHWART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "across",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unusual",
+         "at": 5,
+         "note": "unusual means out of the ordinary, so the letters are not in their ordinary order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "What",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "skill",
+       "at": 13,
+       "gives": "ART",
+       "note": "an art is a skill, as in the art of conversation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders which rare talent makes an impression.",
+     "walkthrough": "'Comes across' reads as one phrase, but only its second half is the definition. The dots just run on to the next clue.",
+     "definitionFit": "The word means from one side to the other, especially across the line of a ship."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "across"
+    }
    }
   },
   {
@@ -107,6 +391,41 @@
    "clue": {
     "text": "… from man getting cup out of wood",
     "enumeration": "5"
+   },
+   "solution": "ALMUG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wood",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "man",
+       "at": 7,
+       "gives": "AL",
+       "note": "Al is a man's name, short for Alan or Albert"
+      },
+      {
+       "words": "cup",
+       "at": 19,
+       "gives": "MUG",
+       "note": "a mug is a large straight-sided cup"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A craftsman supplies someone with a carved wooden drinking vessel.",
+     "walkthrough": "This is a rare word, so trust the pieces: 'out of wood' only looks like what the cup is made of.",
+     "definitionFit": "It is a biblical tree whose timber was brought to Solomon for the Temple."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wood"
+    }
    }
   },
   {
@@ -120,6 +439,41 @@
    "clue": {
     "text": "Soldier yielding through trade decline",
     "enumeration": "9"
+   },
+   "solution": "RECESSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "trade decline",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Soldier",
+       "at": 0,
+       "gives": "RE",
+       "note": "RE stands for Royal Engineers, a corps of the British Army"
+      },
+      {
+       "words": "yielding",
+       "at": 8,
+       "gives": "CESSION",
+       "note": "cession is the giving up of land or rights"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A military man gives in because business is bad.",
+     "walkthrough": "'Yielding' looks like a description of the soldier, but it is a noun: the act of giving something up.",
+     "definitionFit": "A period when an economy shrinks brings a fall in trade."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "yielding"
+    }
    }
   },
   {
@@ -133,6 +487,30 @@
    "clue": {
     "text": "Handy type of book",
     "enumeration": "6"
+   },
+   "solution": "MANUAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Handy",
+      "at": 0,
+      "meaning": "of the hand, or worked by hand"
+     },
+     {
+      "text": "type of book",
+      "at": 6,
+      "meaning": "a book of instructions, such as comes with a car"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Handy' normally means useful, but here it is taken literally, as 'to do with the hand'.",
+     "definitionFit": "One sense is the adjective for things done by hand; the other is a book of instructions."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Handy"
+    }
    }
   },
   {
@@ -146,6 +524,29 @@
    "clue": {
     "text": "Yarn of the seashore",
     "enumeration": "6"
+   },
+   "solution": "STRAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Yarn",
+      "at": 0,
+      "meaning": "a single thread, such as is twisted with others to make rope or wool"
+     },
+     {
+      "text": "seashore",
+      "at": 12,
+      "meaning": "a poetic word for a beach or the edge of the sea"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Yarn' suggests a sailor's tale, but it is the thread.",
+     "definitionFit": "Both are nouns: a length of thread, and an old or poetic word for the shore."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Yarn"
+    }
    }
   },
   {
@@ -165,6 +566,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LASTMATCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where outcome of strike may be no light matter?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where outcome of strike may be no light matter?",
+       "at": 0,
+       "note": "strike suggests workers walking out, but think of a smoker or camper with an almost empty box, for whom a failure to light is serious"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An industrial dispute could end with grave consequences.",
+     "walkthrough": "'No light matter' means a serious affair, and also a failure to produce any flame.",
+     "definitionFit": "When only one is left in the box, striking it without getting a flame is a serious business."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "strike"
+    }
    }
   },
   {
@@ -178,6 +608,44 @@
    "clue": {
     "text": "Company man going out to French town",
     "enumeration": "5"
+   },
+   "solution": "MACON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "French town",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "going out",
+       "at": 12,
+       "note": "going out suggests leaving the usual position, so the letters are moved about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Company",
+       "at": 0,
+       "gives": "CO"
+      },
+      {
+       "words": "man",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A business employee sets off on a trip to a place in France.",
+     "definitionFit": "It is a town on the Saône in Burgundy, known for its wine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "going"
+    }
    }
   },
   {
@@ -191,6 +659,41 @@
    "clue": {
     "text": "Night before Poles say \"Quits\"",
     "enumeration": "5"
+   },
+   "solution": "EVENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quits",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Night before",
+       "at": 0,
+       "gives": "EVE",
+       "note": "an eve is the night or day before an event"
+      },
+      {
+       "words": "Poles",
+       "at": 13,
+       "gives": "NS",
+       "note": "N and S are the abbreviations for the north and south poles"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "On the previous evening, people from Poland announce that they are giving up.",
+     "walkthrough": "'Quits' looks like a verb for giving up, but it is the adjective in 'call it quits'; the Poles are on the globe, not from Warsaw.",
+     "definitionFit": "People who are quits owe each other nothing, so the score between them is level."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Poles"
+    }
    }
   },
   {
@@ -204,6 +707,50 @@
    "clue": {
     "text": "Fresh angle about Asia's insensibility to pain",
     "enumeration": "9"
+   },
+   "solution": "ANALGESIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "insensibility to pain",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Fresh",
+       "at": 0,
+       "note": "fresh means new, so the letters are to be put in a new order"
+      },
+      {
+       "text": "about",
+       "at": 12,
+       "note": "about can mean moving here and there, which supports the rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "words": "angle",
+       "at": 6
+      },
+      {
+       "words": "Asia's",
+       "at": 18,
+       "gives": "ASIA",
+       "note": "the possessive ending is dropped, leaving the continent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A journalist finds a new slant on a continent's stoical attitude to suffering.",
+     "definitionFit": "This is the medical term for being unable to feel pain, as when painkillers work."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "angle"
+    }
    }
   },
   {
@@ -217,6 +764,48 @@
    "clue": {
     "text": "Drew everyone in as agreed",
     "enumeration": "7"
+   },
+   "solution": "TALLIED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "agreed",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "in tells you that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Drew",
+       "at": 0,
+       "gives": "TIED",
+       "note": "to draw a match is to tie it, so drew means tied"
+      },
+      {
+       "words": "everyone",
+       "at": 5,
+       "gives": "ALL",
+       "note": "everyone means all the people"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody attracted the whole crowd, just as had been arranged.",
+     "walkthrough": "'Drew' suggests attracting a crowd or sketching, but here it means finishing a match level.",
+     "definitionFit": "Two accounts or stories that matched each other were in agreement."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Drew"
+    }
    }
   },
   {
@@ -236,6 +825,42 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "LAMBSWOOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drink",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Writer's",
+       "at": 0,
+       "gives": "LAMBS",
+       "note": "Charles Lamb was the English essayist who wrote as Elia"
+      },
+      {
+       "words": "material",
+       "at": 9,
+       "gives": "WOOL",
+       "note": "wool is a material for clothes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An author finds something to write about after a few glasses.",
+     "walkthrough": "'Writer's material' suggests ideas or paper, but it splits into an essayist and a fabric.",
+     "definitionFit": "This is an old English drink of hot spiced ale with the pulp of roasted apples."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "material"
+    }
    }
   },
   {
@@ -249,6 +874,53 @@
    "clue": {
     "text": "Alarm-bell over bed a moral offence",
     "enumeration": "6"
+   },
+   "solution": "TOCSIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Alarm-bell",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "over",
+         "at": 11,
+         "note": "over can mean turned over, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bed",
+         "at": 16,
+         "gives": "COT",
+         "note": "a cot is a small bed"
+        }
+       ]
+      },
+      {
+       "words": "a moral offence",
+       "at": 20,
+       "gives": "SIN",
+       "note": "a sin is an offence against moral or religious law"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone objects on ethical grounds to a warning bell hung above where they sleep.",
+     "walkthrough": "The answer sounds just like 'toxin', and the two are often confused; this one is the bell.",
+     "definitionFit": "This old word means a bell rung as a warning, or the warning signal itself."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
    }
   },
   {
@@ -262,6 +934,50 @@
    "clue": {
     "text": "Work with maker of barrels (tea variety)",
     "enumeration": "9"
+   },
+   "solution": "COOPERATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Work with",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "maker of barrels",
+       "at": 10,
+       "gives": "COOPER",
+       "note": "a cooper makes and repairs barrels and casks"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "variety",
+         "at": 32,
+         "note": "variety suggests a different form, so the letters are given a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tea",
+         "at": 28
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Have a job alongside a craftsman who makes casks for a kind of tea.",
+     "definitionFit": "People who work with each other towards a shared end are doing this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "variety"
+    }
    }
   },
   {
@@ -275,6 +991,36 @@
    "clue": {
     "text": "Afternoon starts to afford compensation, it seems",
     "enumeration": "6"
+   },
+   "solution": "AMENDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "compensation, it seems",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "AM ENDS",
+     "parts": [
+      {
+       "words": "Afternoon starts",
+       "at": 0,
+       "note": "when the afternoon begins, the morning is over, so say that in two short words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "After lunch, it appears, the payouts begin.",
+     "walkthrough": "'Starts' looks like a signal to take first letters, but the whole phrase describes what happens at noon.",
+     "definitionFit": "To make up for a wrong is to give the injured person something in compensation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "starts"
+    }
    }
   },
   {
@@ -288,6 +1034,43 @@
    "clue": {
     "text": "Supporters of elves, going back a bit",
     "enumeration": "7"
+   },
+   "solution": "SNAFFLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bit",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "going back",
+       "at": 21,
+       "note": "going back means travelling in the other direction, so the letters run from last to first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Supporters of elves",
+       "at": 0,
+       "gives": "ELFFANS",
+       "note": "a fan is a supporter, so say briefly who would cheer for one of these little people"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Those who back the little people are retreating slightly.",
+     "walkthrough": "'A bit' looks like 'slightly', but it is the metal mouthpiece on a horse's bridle.",
+     "definitionFit": "This is a simple jointed mouthpiece for a horse, and so a kind of bit."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bit"
+    }
    }
   },
   {
@@ -301,6 +1084,31 @@
    "clue": {
     "text": "Mawkish lover often guilty of metathesis",
     "enumeration": "7"
+   },
+   "solution": "SPOONER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mawkish lover",
+      "at": 0,
+      "meaning": "to spoon is an old slang word for kissing and cuddling sentimentally"
+     },
+     {
+      "text": "often guilty of metathesis",
+      "at": 14,
+      "meaning": "metathesis is the swapping of sounds, the habit of a famous Oxford clergyman"
+     }
+    ],
+    "explanation": {
+     "surface": "A soppy sweetheart keeps getting their sounds in a muddle.",
+     "walkthrough": "The Reverend William Spooner of New College, Oxford, gave his name to slips such as 'a well-boiled icicle' for 'a well-oiled bicycle'.",
+     "definitionFit": "One who cuddles sentimentally is a soppy lover, and the Oxford clergyman was notorious for swapping the initial sounds of words."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lover"
+    }
    }
   },
   {
@@ -314,6 +1122,47 @@
    "clue": {
     "text": "Do wrong to get bashful about wine",
     "enumeration": "6"
+   },
+   "solution": "SHERRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wine",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 24,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bashful",
+       "at": 16,
+       "gives": "SHY",
+       "note": "bashful means shy"
+      },
+      {
+       "words": "Do wrong",
+       "at": 0,
+       "gives": "ERR",
+       "note": "to err is to do wrong or make a mistake"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is a mistake to be coy when the bottle comes round.",
+     "definitionFit": "It is a fortified wine from the Jerez region of southern Spain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -327,6 +1176,29 @@
    "clue": {
     "text": "Allied by marriage, so it is told",
     "enumeration": "7"
+   },
+   "solution": "RELATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Allied by marriage",
+      "at": 0,
+      "meaning": "connected as family, for example as in-laws"
+     },
+     {
+      "text": "so it is told",
+      "at": 20,
+      "meaning": "to relate a story is to tell it, so this is the past participle"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The comma marks the cut: the second half looks like 'so people say', but it is about telling a story.",
+     "definitionFit": "In-laws are connected by marriage, and a story that is told has been narrated."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "told"
+    }
    }
   },
   {
@@ -340,6 +1212,39 @@
    "clue": {
     "text": "Said \"No\" perhaps to beautiful youth",
     "enumeration": "6"
+   },
+   "solution": "ADONIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "beautiful youth",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 10,
+       "note": "perhaps suggests other possibilities, so the letters may be arranged another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Said \"No\"",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone may have turned down a good-looking young admirer.",
+     "definitionFit": "In Greek myth he was the handsome young man loved by Aphrodite."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "perhaps"
+    }
    }
   },
   {
@@ -353,6 +1258,51 @@
    "clue": {
     "text": "Profane sort of seedbox",
     "enumeration": "9"
+   },
+   "solution": "DESECRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Profane",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "sort of",
+         "at": 8,
+         "note": "sort of suggests a variation, so the letters appear in a different arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "seed",
+         "at": 16
+        }
+       ]
+      },
+      {
+       "words": "box",
+       "at": 20,
+       "gives": "CRATE",
+       "note": "a crate is a large box for transporting goods"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener has a rather blasphemous container for raising seedlings.",
+     "walkthrough": "'Seedbox' has to be split into its two halves, which are treated separately. 'Profane' looks like an adjective, but it is a verb.",
+     "definitionFit": "To treat a holy place with contempt is to profane it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Profane"
+    }
    }
   },
   {
@@ -366,6 +1316,39 @@
    "clue": {
     "text": "Claw stuck in stretch elastic",
     "enumeration": "5"
+   },
+   "solution": "CHELA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Claw",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "stuck in",
+       "at": 5,
+       "note": "stuck in means lodged inside, so look within the words themselves"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stretch elastic",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An animal's talon is caught in some stretchy material.",
+     "definitionFit": "This is the zoological name for the pincer of a crab, lobster or scorpion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stretch"
+    }
    }
   },
   {
@@ -379,6 +1362,58 @@
    "clue": {
     "text": "Support the Spanish about sea-change",
     "enumeration": "5"
+   },
+   "solution": "EASEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Support",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 20,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Spanish",
+       "at": 8,
+       "gives": "EL",
+       "note": "el is a Spanish word for 'the'"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "change",
+         "at": 30,
+         "note": "change tells you to alter the order of the letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sea",
+         "at": 26
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Back Spain's people in their attitude to a radical transformation.",
+     "walkthrough": "'Sea-change' is one expression on the surface, but the hyphen has to be ignored to see a word and an instruction.",
+     "definitionFit": "An artist's canvas is supported by this stand."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sea-change"
+    }
    }
   },
   {
@@ -392,6 +1427,29 @@
    "clue": {
     "text": "Inactive whisky-producer",
     "enumeration": "5"
+   },
+   "solution": "STILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inactive",
+      "at": 0,
+      "meaning": "not moving, as calm water is"
+     },
+     {
+      "text": "whisky-producer",
+      "at": 9,
+      "meaning": "the apparatus in which spirits are distilled"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The producer is a piece of equipment, not a person or a company.",
+     "definitionFit": "One sense is motionless; the other is the vessel in which whisky is distilled."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "whisky-producer"
+    }
    }
   },
   {
@@ -405,6 +1463,50 @@
    "clue": {
     "text": "Catcher soon alters direction",
     "enumeration": "5"
+   },
+   "solution": "NOOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Catcher",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "alters",
+         "at": 13,
+         "note": "alters means changes, so the letters are put in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "soon",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "direction",
+       "at": 20,
+       "gives": "E",
+       "note": "E is the abbreviation for east, a compass direction"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fielder is about to run a different way.",
+     "definitionFit": "A loop with a running knot catches animals, or people, by tightening round them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Catcher"
+    }
    }
   },
   {
@@ -418,6 +1520,45 @@
    "clue": {
     "text": "To make a table he sticks rigidly to rules",
     "enumeration": "9"
+   },
+   "solution": "FORMALIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he sticks rigidly to rules",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "To make",
+       "at": 0,
+       "gives": "FORM",
+       "note": "to form something is to make it"
+      },
+      {
+       "words": "a",
+       "at": 8
+      },
+      {
+       "words": "table",
+       "at": 10,
+       "gives": "LIST",
+       "note": "a table can be a set of items written out in order, as in a table of contents"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A carpenter follows the instructions to the letter when building furniture.",
+     "walkthrough": "'Table' suggests furniture, but it is the kind that is written down.",
+     "definitionFit": "Someone who insists on the outward rules and prescribed procedure sticks rigidly to them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "table"
+    }
    }
   },
   {
@@ -431,6 +1572,51 @@
    "clue": {
     "text": "Compensation for preserving ship when salt gave out",
     "enumeration": "7"
+   },
+   "solution": "SALVAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Compensation for preserving ship",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "salt",
+       "at": 38,
+       "gives": "SAL",
+       "note": "sal is the Latin word for salt, used in old chemical names such as sal volatile"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 48,
+         "note": "out can mean not in the proper position, so the letters are disordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gave",
+         "at": 43
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crew is paid for saving the vessel after its supply of salt ran out.",
+     "walkthrough": "'Salt' could be a sailor, given the ship, but it is the mineral under its old chemists' name.",
+     "definitionFit": "In maritime law this is the payment due to those who save a ship or its cargo from loss."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gave"
+    }
    }
   },
   {
@@ -444,6 +1630,47 @@
    "clue": {
     "text": "Cured by drink he had swallowed?",
     "enumeration": "6"
+   },
+   "solution": "HEALED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cured",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "swallowed",
+       "at": 22,
+       "note": "swallowed means taken in, so one piece is contained by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "he had",
+       "at": 15,
+       "gives": "HED",
+       "note": "he had is shortened to he'd"
+      },
+      {
+       "words": "drink",
+       "at": 9,
+       "gives": "ALE",
+       "note": "ale is a kind of beer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man recovered from his illness thanks to a drink he took.",
+     "definitionFit": "A patient or wound that has been made well again is cured."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "swallowed"
+    }
    }
   }
  ]
