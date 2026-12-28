@@ -52,7 +52,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1261,15 +1262,53 @@
    },
    "length": 5,
    "clue": {
-    "text": "Salesman to come up transplant for transplant",
+    "text": "Salesman to come up for transplant",
     "enumeration": "5"
    },
    "solution": "REPOT",
-   "annotationWithheld": {
-    "why": "Held as 'Salesman to come up transplant for transplant': REP + TO reversed, defined by 'transplant', but the first 'transplant' is a stray word with no job, and no page image can be read.",
-    "clue": "Salesman to come up transplant for transplant",
-    "answer": "REPOT",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "transplant",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Salesman",
+       "at": 0,
+       "gives": "REP",
+       "note": "rep is short for a sales representative"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "come up",
+         "at": 12,
+         "note": "in a down clue, coming up means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sales representative is to travel up for an operation.",
+     "walkthrough": "'transplant' suggests surgery, but this one is done in the garden.",
+     "definitionFit": "A gardener who moves a plant into a fresh container does this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "transplant"
+    }
    }
   },
   {

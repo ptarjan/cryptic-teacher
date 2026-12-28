@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -443,15 +444,43 @@
    },
    "length": 8,
    "clue": {
-    "text": "Cloth worker looking police station",
+    "text": "Cloth worker looking after police station",
     "enumeration": "8"
    },
    "solution": "SERGEANT",
-   "annotationWithheld": {
-    "why": "Held as 'Cloth worker looking police station': SERGE + ANT is clear, but 'looking police station' has lost or garbled a word (perhaps 'looking after'), and no page image can be read.",
-    "clue": "Cloth worker looking police station",
-    "answer": "SERGEANT",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "looking after police station",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Cloth",
+       "at": 0,
+       "gives": "SERGE",
+       "note": "serge is a strong woollen fabric, long used for uniforms"
+      },
+      {
+       "words": "worker",
+       "at": 6,
+       "gives": "ANT",
+       "note": "an ant is a worker insect"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A textile worker is minding the local police station.",
+     "walkthrough": "'Cloth worker' reads as one person in the textile trade; split it into a fabric and an insect.",
+     "definitionFit": "The officer in charge of the desk at a British police station traditionally holds this rank."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "worker"
+    }
    }
   },
   {

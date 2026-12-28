@@ -57,7 +57,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -344,15 +345,50 @@
    },
    "length": 5,
    "clue": {
-    "text": "Take off lets good man rest how good he is, in peace",
+    "text": "Take off lets good man rest in peace",
     "enumeration": "5"
    },
    "solution": "STRIP",
-   "annotationWithheld": {
-    "why": "Held as 'Take off lets good man rest how good he is, in peace': ST + RIP is clear, but 'how good he is,' is stray text run into the middle of the clue and no scan exists to read it off.",
-    "clue": "Take off lets good man rest how good he is, in peace",
-    "answer": "STRIP",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Take off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "lets",
+       "at": 9,
+       "note": "lets means allows, so the first piece makes room for the next one to come after it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "good man",
+       "at": 14,
+       "gives": "ST",
+       "note": "St is the abbreviation for saint, a good man"
+      },
+      {
+       "words": "rest in peace",
+       "at": 23,
+       "gives": "RIP",
+       "note": "RIP is the abbreviation seen on gravestones for rest in peace"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A departure allows a virtuous man to lie undisturbed.",
+     "walkthrough": "'Take off' suggests a plane leaving; here it is what you do with clothes.",
+     "definitionFit": "To remove clothes, or a layer such as paint, is to do this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "off"
+    }
    }
   },
   {

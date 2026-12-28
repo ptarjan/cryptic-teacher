@@ -62,7 +62,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -773,15 +774,51 @@
    },
    "length": 6,
    "clue": {
-    "text": "Music combined with hire in test paper",
+    "text": "Music combined with literature in test paper",
     "enumeration": "6"
    },
    "solution": "LITMUS",
-   "annotationWithheld": {
-    "why": "Held as 'Music combined with hire in test paper': MUS is music, but 'hire' cannot give LIT; the word is misread and no scan exists to show what was printed.",
-    "clue": "Music combined with hire in test paper",
-    "answer": "LITMUS",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "test paper",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "combined with",
+       "at": 6,
+       "note": "combined with means the two pieces are joined together, in either order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "literature",
+       "at": 20,
+       "gives": "LIT",
+       "note": "lit is short for literature, as in Eng lit"
+      },
+      {
+       "words": "Music",
+       "at": 0,
+       "gives": "MUS",
+       "note": "mus is an abbreviation for music, as in the degree BMus"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An exam covers two arts subjects, music and literature.",
+     "walkthrough": "'test paper' looks like an exam; it belongs in the chemistry laboratory.",
+     "definitionFit": "Paper treated with this dye turns red in acid and blue in alkali, so chemists test with it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "paper"
+    }
    }
   },
   {
