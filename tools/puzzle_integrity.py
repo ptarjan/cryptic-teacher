@@ -580,6 +580,11 @@ def check_shape(puzzle, today, flags):
                 flags.append(("SHAPE", pid, f"{eid}: clue.redacted goes with clue.missing and no text"))
             if not re.search(r"(?i)redact", puzzle.get("preamble") or ""):
                 flags.append(("SHAPE", pid, f"{eid}: clue.redacted needs a preamble that says the clues are redacted"))
+        if e["clue"].get("unsourced") and (not missing or e["clue"].get("text") or e["clue"].get("redacted")
+                                           or e.get("solution")):
+            # Strict: a printed clue we do not hold has no words here, and no answer of ours in their place.
+            flags.append(("SHAPE", pid, f"{eid}: clue.unsourced goes with clue.missing, no text, no clue.redacted "
+                                       f"and no solution"))
         if not missing and not has_words(clue):
             flags.append(("SHAPE", pid, f"{eid}: clue is blank"))
         # Text that is only a count ("(8)") is an empty clue that looks filled

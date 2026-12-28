@@ -1505,8 +1505,9 @@ def requested(rows, path=None):
 def cold_start_row(row, solve_blocked=()):
     """Whether the burn's run for this index row would begin with a cold solve: the puzzle lacks answers.
     A model's partial solve whose retry the solve ledger holds out is hinted round its blank lights, not
-    solved again (unsolved()), so it is no cold start."""
-    if row.get("hasSolutions"):
+    solved again (unsolved()), so it is no cold start. Nor is one whose only blank lights are clues we do not
+    hold (`unsourced`)."""
+    if row.get("hasSolutions") or row.get("unsourced"):
         return False
     return not (row.get("modelPartial") and row["id"] in set(solve_blocked))
 

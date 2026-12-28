@@ -678,6 +678,13 @@ tree.
     printed, never filled in: it can be the setter's joke (cryptic-30098
     12-across is `{"missing": true, …}` because the answer is NOONDAY and the
     clue number is 12).
+  - `unsourced: true`, beside `missing`: the paper printed a clue here and no
+    copy we hold has its words. The entry has no `solution` either; nothing is
+    guessed. It is set by hand only (`_unsourced` in
+    `tools/data/blog_answers.json`), and a wordless light nobody marked is
+    refused. The site says we do not have the clue, the puzzle counts as not
+    fully answered, and it is hinted round the light. Typing the words in later
+    drops the mark.
 - **An absent key means empty.** An un-annotated entry has no `annotation` key
   at all. The app then badges the puzzle `hints via <blog>` and builds a short
   ladder from what a solving blog's write-up marks on that clue

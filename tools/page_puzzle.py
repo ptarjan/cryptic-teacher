@@ -143,6 +143,9 @@ def no_explanation(e):
     # writes one, having no words to read.
     if e["clue"].get("redacted"):
         return '<p class="muted">This clue is redacted by the puzzle\'s own device, so there is no wordplay to explain.</p>'
+    if e["clue"].get("unsourced"):
+        return ('<p class="muted">The paper printed a clue here, but no copy we have found has its words, '
+                'so we have neither the clue nor its answer.</p>')
     if e["clue"].get("missing"):
         why = (esc(e["clue"]["missingNote"]) if "missingNote" in e["clue"]
                else "With no clue, there is no wordplay to explain.")

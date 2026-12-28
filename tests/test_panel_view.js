@@ -76,4 +76,6 @@ main(async () => {
   check(await silence({}) === "unexplained", "a clue with no hints of ours says so");
   check(await silence({ clue: { text: "", missing: true } }) === "missing", "one the paper printed blank says that instead");
   check(await silence({ clue: { text: "", missing: true, redacted: true } }) === "redacted", "and so does one redacted by the puzzle");
+  const unheld = await view({ text: "x y", clue: { text: "", missing: true, unsourced: true } });
+  check(unheld.silence === "unsourced" && !unheld.offerFill, "a printed clue we do not hold says so and offers no answer");
 });

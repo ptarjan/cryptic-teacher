@@ -246,6 +246,7 @@ def merged(original, reprint):
                     clue[k] = r["clue"][k]
                     if k == "text":
                         clue.pop("missing", None)
+                        clue.pop("unsourced", None)
             e = {**e, "clue": clue}
             if not e.get("solution") and r.get("solution"):
                 e["solution"] = r["solution"]

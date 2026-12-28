@@ -119,6 +119,10 @@ def index_row(path):
         # once more for those lights (cold_solvable; the solve ledger stops a second try on the same
         # inputs), and the puzzle is hinted round them either way (prereset_plan.backlog).
         **({"modelPartial": True} if not solved and provenance.model_partial(p) else {}),
+        # Written only where every blank light is one whose printed clue we do not hold (clue.unsourced):
+        # there is nothing to solve, so the hint queue takes the puzzle as it stands (cold_start_row).
+        **({"unsourced": len(blank)} if not solved and (blank := [e for e in p["entries"] if not e.get("solution")])
+           and all(e["clue"].get("unsourced") for e in blank) else {}),
         # Written only where the puzzle needs a preamble it does not hold
         # (puzzle_integrity.awaits_preamble): the annotation pickers leave it out.
         **({"awaitsPreamble": True} if puzzle_integrity.awaits_preamble(p) else {}),

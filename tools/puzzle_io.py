@@ -222,7 +222,7 @@ def separator_list(locations):
 
 
 #: The keys of an entry's `clue`, in the order every writer spells them.
-CLUE_KEYS = ("text", "enumeration", "separators", "italics", "missing", "redacted", "missingNote", "pairedCount",
+CLUE_KEYS = ("text", "enumeration", "separators", "italics", "missing", "redacted", "unsourced", "missingNote", "pairedCount",
              "printedTwice", "printedRepeat")
 
 #: An enumeration separators() can read: counts joined by "," "-" or "'".
@@ -455,9 +455,10 @@ def blank_lights_asked_again(puzzle):
     meets the same wall and withdraws the hints of every other clue; the puzzle is hinted round
     it. withheld_recorded is the one test of a withheld clue (a `recheck` mark is still one: the
     solve is not the thing asked for again). Nor is a light set aside for a misread scan answer
-    (provenance.set_aside): no fill puts a word there, only its hint does. Here, not in the planner: a
+    (provenance.set_aside): no fill puts a word there, only its hint does. Nor is a light whose printed clue
+    we do not hold (clue.unsourced): its answer waits for the clue. Here, not in the planner: a
     puzzle's write asks it (recheck_for_preamble), and the planner's imports must not come with every write."""
-    blank = [e for e in puzzle["entries"] if not e.get("solution")]
+    blank = [e for e in puzzle["entries"] if not e.get("solution") and not e["clue"].get("unsourced")]
     if blank and provenance.model_partial(puzzle) and all(
             withheld_recorded(e) or entry_id(e) in provenance.set_aside(puzzle) for e in blank):
         return False

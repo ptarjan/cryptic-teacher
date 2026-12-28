@@ -251,12 +251,13 @@ def has_unclued(puzzle):
     """Unclued lights, or answers the paper printed a count for and no words.
     A count with no words for a few answers is the setter's choice. Most of a
     puzzle's clues blank is a feed that lost them (cryptic-22917 prints its
-    clues in a PDF), which says nothing about the puzzle."""
+    clues in a PDF), which says nothing about the puzzle, and nor does a clue
+    printed but not held (`unsourced`)."""
     if "unclued" in puzzle:
         return True
     cont = continuations(puzzle["entries"])
     answers = [e for e in puzzle["entries"] if entry_id(e) not in cont]
-    blank = [e for e in answers if e["clue"].get("missing")]
+    blank = [e for e in answers if e["clue"].get("missing") and not e["clue"].get("unsourced")]
     return (any("enumeration" in e["clue"] for e in blank)
             and 2 * len(blank) < len(answers))
 

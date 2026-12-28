@@ -908,6 +908,10 @@
      "description": "Beside `missing` only: the clue's words are blanked by the puzzle's own device, not left out by the paper (Genius 265's D-notice, whose wholly redacted clue prints only commas and its count). `text` is absent, `enumeration` may stay. The puzzle needs a `preamble`, which says the clues are redacted (tools/puzzle_integrity.py check_redacted). It takes a null annotation like any wordless clue. A clue with words may hold a redacted word in its `text` as a run of `$`, one mark a letter (genius_puzzles.REDACTION), only in a puzzle whose `preamble` says the clues are redacted (puzzle_integrity: redaction marks); a block's `clueFragment` or a wordplay leaf's `words` may be exactly one such run, its `gives` the word it hides with as many letters as the run has marks (validate_annotations.redacted_span_errors), and the site draws the run as a black block and reads 'the redacted word X'.",
      "const": true
     },
+    "unsourced": {
+     "description": "Beside `missing` only: the paper printed a clue here, but no copy we hold has its words (a blogger skipped it), so `text` is absent and so is the entry's `solution`: nothing is guessed. Set by hand only, through tools/data/blog_answers.json's `_unsourced`; a light with no words that nobody marked is refused. The puzzle counts as not fully answered, the hint writer passes over this light alone, and no solve is asked for it. Typing the words in drops the mark (source_rows.mend_found_words).",
+     "const": true
+    },
     "missingNote": {
      "description": "A person's note on why the blank clue still gives its answer. Only with `missing`.",
      "type": "string",

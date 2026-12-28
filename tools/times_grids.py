@@ -526,8 +526,17 @@ LEXICON = Path(__file__).resolve().parent / "data" / "lexicon.tsv"
 ANSWERS = Path(__file__).resolve().parent / "data" / "blog_answers.json"
 
 
+#: What a hand-kept row of ANSWERS says of a post besides its answers:
+#: `_renumber`, {"<number> <direction>": the number it should carry}, for a
+#: light the blogger misnumbered; `_unsourced`, ["<number> <direction>"], the
+#: lights whose clue the paper printed and the post skips; `_grid`, its grid as
+#: worked out by hand, taken in place of a search and still held to every answer.
+HAND_KEYS = ("_renumber", "_unsourced", "_grid")
+
+
 def settled_answers(blog="timesforthetimes"):
-    """{post_id: {(number, direction): answer}} from ANSWERS, for one blog."""
+    """{post_id: {(number, direction): answer}} from ANSWERS, for one blog,
+    with a post's HAND_KEYS under their own names."""
     raw = json.loads(ANSWERS.read_text(encoding="utf-8")) if ANSWERS.exists() else {}
     out = {}
     for pid, lights in raw.get(blog, {}).items():
@@ -535,11 +544,26 @@ def settled_answers(blog="timesforthetimes"):
             continue
         out[int(pid) if pid.isdigit() else pid] = {(int(k.split()[0]), k.split()[1]): v["answer"]
                          for k, v in lights.items() if not k.startswith("_")}
+        out[int(pid) if pid.isdigit() else pid].update(
+            {k: lights[k] for k in HAND_KEYS if k in lights})
     return out
 
 
+def move_numbers(entries, moves):
+    """`entries` with each light `moves` names ({"1 across": 5}) under its
+    right number, but where the post has a light of that number already."""
+    have = {(e["number"], e["direction"]) for e in entries}
+
+    def moved(e):
+        to = moves.get(f"{e['number']} {e['direction']}")
+        return dict(e, number=to) if to and (to, e["direction"]) not in have else e
+    return [moved(e) for e in entries]
+
+
 def amend(rec, settled):
-    """(rec with its settled answers in, the corrections that makes)."""
+    """(rec with its settled answers in, the corrections that makes). A light
+    marked `_unsourced` joins it with no clue and no answer, unless the post
+    now has it."""
     fix = settled.get(rec["post_id"])
     if not fix:
         return rec, []
@@ -551,7 +575,17 @@ def amend(rec, settled):
                          "blogged": e["answer"], "answer": fix[k]})
             e = dict(e, answer=fix[k])
         entries.append(e)
-    return dict(rec, entries=entries), made
+    rec = dict(rec, entries=entries)
+    if moves := fix.get("_renumber"):
+        rec = dict(rec, entries=move_numbers(entries, moves), renumbered=moves)
+    have = {(e["number"], e["direction"]) for e in rec["entries"]}
+    lost = [(int(n), d) for n, d in (k.split() for k in fix.get("_unsourced", ()))]
+    rec["entries"] = rec["entries"] + [
+        {"number": n, "direction": d, "answer": "", "clue": "", "enumeration": None, "unsourced": True}
+        for n, d in lost if (n, d) not in have]
+    if "_grid" in fix:
+        rec["hand_grid"] = fix["_grid"]
+    return rec, made
 
 
 def blog_key(where):
@@ -633,8 +667,8 @@ def retolerate(where=None, series=None, max_nodes=1_000_000, write=True, log=sys
     out = out_path.open("a", encoding="utf-8") if write else None
     alog = attempts.open("a", encoding="utf-8") if write else None
     for rec in due:
-        lit = light_key(rec)
         rec, made = amend(rec, settled)
+        lit = light_key(rec)
         budget = Budget(PUZZLE_SEARCHES * max_nodes, f"post {rec['post_id']}", log=None)
         t = time.monotonic()
         grid, why = tolerant(rec, size(rec), budget, max_nodes)
@@ -900,7 +934,8 @@ MISSPELT = {
 def answers(rec, row):
     """This puzzle's entries with the grid row's corrections applied: the
     answers to publish, which are not always the blog's, and the clues the grid
-    numbered (`placed`, place_orphans)."""
+    numbered (`placed`, place_orphans) or a person named (amend)."""
+    rec = dict(rec, entries=move_numbers(rec["entries"], row.get("renumbered") or {}))
     fix = {(n, d): a for (post, n, d), a in MISSPELT.items() if post == rec["post_id"]}
     fix.update({(c["number"], c["direction"]): c["answer"] for c in row.get("corrections", ())})
     # A record that has been through here already holds its placed clues.
@@ -1514,8 +1549,8 @@ def solved_already(out=None):
 def light_key(rec):
     """A digest of what the search reads off a record: each light's number,
     direction, answer, count and heading, and the linked answers left unsplit.
-    An attempt stores it, so a parser fix that changes a puzzle's lights makes
-    that puzzle due again, and a fix that changes nothing in it does not."""
+    An attempt stores it, so a parser fix or a hand row of ANSWERS that changes
+    a puzzle's lights makes that puzzle due again, and a fix that changes nothing in it does not."""
     lights = sorted((e["number"], e["direction"], e["answer"], e.get("enumeration") or "",
                      e.get("heading") or "") for e in rec["entries"])
     unsplit = [(g["lights"], g.get("answer") or g.get("answer_printed"), g.get("enumeration"))
@@ -1613,6 +1648,9 @@ def row(rec, grid, how, fixes, placed=()):
          "how": how}
     if fixes:
         r["corrections"] = fixes
+    if rec.get("renumbered"):
+        r["renumbered"] = rec["renumbered"]
+    placed = [*placed, *(e for e in rec["entries"] if e.get("unsourced"))]
     if placed:
         r["placed"] = placed
     return r
@@ -1660,7 +1698,7 @@ def resettle():
             for pid, why in refused.items():
                 log.write(json.dumps({"post_id": pid, "how": why,
                                       "max_nodes": DEFAULT_MAX_NODES,
-                                      **({"lights": light_key(every[pid])}
+                                      **({"lights": light_key(amend(every[pid], settled)[0])}
                                          if pid in every else {})}) + "\n")
     return {"kept": len(kept), "fixed": fixed, "refused": refused}
 
@@ -1702,7 +1740,7 @@ def run(limit_puzzles=None, series=None, write=True, seed=None,
         random.Random(seed).shuffle(recs)
     done = set() if (fresh or not write) else (
         solved_already(out_path)
-        | attempted(attempts, retry, {r["post_id"]: light_key(r) for r in recs}))
+        | attempted(attempts, retry, {r["post_id"]: light_key(amend(r, settled)[0]) for r in recs}))
     if done:
         recs = [r for r in recs if r["post_id"] not in done]
         print(f"resuming: {len(done)} puzzle(s) already tried, per {attempts.name}")
@@ -1751,6 +1789,8 @@ def run(limit_puzzles=None, series=None, write=True, seed=None,
             out.flush()   # hours per run; a killed one keeps what it solved
 
     def solving(rec):
+        if rec.get("hand_grid"):
+            return [tuple(rec["hand_grid"])], "unique by hand"
         t = time.monotonic()
         grids, why = solver(rec, max_nodes=max_nodes)
         print(f"  post {rec['post_id']} {why}, {time.monotonic() - t:.1f}s",
@@ -1782,8 +1822,8 @@ def run(limit_puzzles=None, series=None, write=True, seed=None,
                     break
                 i, rec = nxt
                 tried = i
-                lit = light_key(rec)
                 rec, made = amend(rec, settled)
+                lit = light_key(rec)
                 print(f"[{i}/{len(recs)}] post {rec['post_id']} {rec['series']} "
                       f"{rec.get('number')}: {len(rec['entries'])} lights",
                       file=sys.stderr, flush=True)

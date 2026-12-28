@@ -78,6 +78,9 @@ import { panelView, settleAsk } from "./panelview.js";
         ? `<div class="hint-step"><p class="muted">This clue is redacted by the puzzle’s own device
         (see the preamble), so there is no wordplay to explain.
         ${canCheck() ? "You can reveal the answer below." : ""}</p></div>`
+        : silence === "unsourced"
+        ? `<div class="hint-step"><p class="muted">The paper printed a clue here, but no copy we have found has
+        its words, so we have neither the clue nor its answer. The clues that cross it are all here.</p></div>`
         : silence === "missing"
         ? `<div class="hint-step"><p class="muted">The paper printed this clue blank —
         the space was empty in every copy, not just yours. ${e.clue.missingNote

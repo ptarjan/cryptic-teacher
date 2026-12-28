@@ -402,7 +402,9 @@ def build(rec, row, series, date, setter, typed=None, pairs=False, loose_counts=
     by_key = {(e["number"], e["direction"]): e for e in entries}
     if set(by_key) != set(lights) or len(by_key) != len(entries):
         return None, CAUSES["lights-mismatch"]
-    if not all(has_words(enumeration.split(e.get("clue"))[0]) for e in entries):
+    # Only a light a person marked (times_grids.amend) files without its words.
+    unsourced = {entry_id(e) for e in entries if e.get("unsourced")}
+    if not all(has_words(enumeration.split(e.get("clue"))[0]) for e in entries if entry_id(e) not in unsourced):
         return None, CAUSES["no-clue"]
 
     out = []
@@ -451,7 +453,7 @@ def build(rec, row, series, date, setter, typed=None, pairs=False, loose_counts=
                 return None, CAUSES["word-breaks-misfit"]
             continue
         if not enum:
-            if group[0] == entry_id(e) and not (loose_counts and len(group) == 1):
+            if group[0] == entry_id(e) and entry_id(e) not in unsourced and not (loose_counts and len(group) == 1):
                 return None, CAUSES["no-enumeration"]
             continue
         count = sum(n for n, _ in enumeration_parts(enum))
@@ -489,7 +491,8 @@ def build(rec, row, series, date, setter, typed=None, pairs=False, loose_counts=
         # `pairs`: the source prints two counts by design (the Genius's
         # "(4,3) (7)"), so both are kept, not the first cut as an echo.
         e["clue"] = enumeration.clue(e["clue"], separators=seps,
-                                     pairedCount=pairs and enumeration.echoed(e["clue"]))
+                                     pairedCount=pairs and enumeration.echoed(e["clue"]),
+                                     missing=entry_id(e) in unsourced, unsourced=entry_id(e) in unsourced)
         # A post can garble a clue (toughie-347's 27-across has another
         # line spliced into it): SOURCE_CLUE_WRONG prints it, as for every
         # other converter.
@@ -524,6 +527,9 @@ def build(rec, row, series, date, setter, typed=None, pairs=False, loose_counts=
     if recounted:
         check += (f"; the grid proves the blog's enumeration wrong at "
                   f"{', '.join(recounted)}, recounted from the answer here")
+    left = [entry_id(e) for e in out if entry_id(e) in unsourced]
+    if left:
+        check += f"; the blog skips {', '.join(left)}, so neither its clue nor its answer is here"
     pub, kind = series_meta.publisher(series), series_meta.kind(series).lower()
     lead = pub if kind == pub.lower() else f"{pub} {kind}"   # not "Listener listener"
     return {
@@ -540,7 +546,8 @@ def build(rec, row, series, date, setter, typed=None, pairs=False, loose_counts=
         "solutions": ({"origin": "unsolved"} if unsolved else
                       {"blog": blog_name(series, rec["link"]),
                        "url": rec["link"],
-                       "date": rec["date"], "check": check}),
+                       "date": rec["date"], "check": check,
+                       **({"partial": left} if left else {})}),
         "entries": out,
     }, None
 
