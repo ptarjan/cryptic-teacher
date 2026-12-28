@@ -177,7 +177,7 @@ class Ledger(t.Origin):
             return self.git("rev-parse", "HEAD").strip()
         base = commit()
         self.offered("batch-a", "times-1")
-        self.push("batch-a", {"times-1": t.result(base=base)})
+        self.push("batch-a", {"times-1": t.result(base=base.encode())})
         self.says("times-1", "landed")
         cb.poll()
         commit(preambleGrants=[])
