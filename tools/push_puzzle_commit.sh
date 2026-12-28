@@ -68,6 +68,8 @@ export GIT_COMMITTER_EMAIL="${GIT_COMMITTER_EMAIL:-github@paulisageek.com}"
 here="$(cd "$(dirname "$0")" && pwd)"
 common=$(git rev-parse --path-format=absolute --git-common-dir) || exit 1
 BATCH_REF=refs/push-batch/tip
+# The oldest master commit a commit of the waiting batch was made on (made_on).
+BATCH_FROM=refs/push-batch/from
 BATCH_SECS=${PUSH_BATCH_SECS:-$(git config --get ct.pushBatchSecs || echo 600)}
 stamp="$common/push_batch.last"
 
@@ -80,7 +82,7 @@ take_lock() {
   python3 -c 'import fcntl; fcntl.flock(9, fcntl.LOCK_EX)'
   # BATCH_REF is written only under fd 9, which a running git child holds too. So git's own lock file on
   # it is a killed git's here (12-17: a container restart left one, and no later commit could join the batch).
-  rm -f "$common/$BATCH_REF.lock"
+  rm -f "$common/$BATCH_REF.lock" "$common/$BATCH_FROM.lock"
 }
 
 # window_left: seconds until the next push may go (<= 0: now).
@@ -222,25 +224,45 @@ schedule_flush() {
     "${run[@]}" bash "$here/push_puzzle_commit.sh" --flush >>"$common/push_batch.log" 2>&1 </dev/null & )
 }
 
-# check_rows <sha> <base>: the puzzles and correction rows <base>..<sha> answers
-# for, checked (tools/push_checks.py --hold) before it is pushed.
-# Sets PUSH_SHA to what to push and ROW_REPORT to what was held out of it or
-# going out wrong. Never fails: an unchecked push beats a stalled burn or filer.
-check_rows() {
+# made_on [<rev>]: the older of <rev> and BATCH_FROM, the master commits a push's commits were made on. A replayed
+# commit's parent no longer says it, and what master has filed since is what tools/push_fold.py compares it with.
+made_on() {
+  local from
+  from=$(git rev-parse -q --verify "$BATCH_FROM") || { echo "${1:-}"; return 0; }
+  if [ -n "${1:-}" ] && [ "$(git log -1 --format=%ct "$1")" -lt "$(git log -1 --format=%ct "$from")" ]; then echo "$1"; else echo "$from"; fi
+}
+
+# drop_batch: the batch is out, or empty.
+drop_batch() {
+  git update-ref -d "$BATCH_REF" 2>/dev/null
+  git update-ref -d "$BATCH_FROM" 2>/dev/null
+}
+
+# ask <a check of tools/> <its args>: PUSH_SHA becomes the commit it answers with, ROW_REPORT gains what it held out.
+ask() {
   local out rc run=()
-  PUSH_SHA="$1" ROW_REPORT=""
-  [ -f "$here/push_checks.py" ] || return 0
-  git diff-tree -r --quiet "$2" "$1" -- puzzles tools/data && return 0
   command -v timeout >/dev/null 2>&1 && run=(timeout "${CT_ROWS_TIMEOUT:-120}")
   out=$(GIT_AUTHOR_NAME="${GIT_AUTHOR_NAME:-$GIT_COMMITTER_NAME}" \
         GIT_AUTHOR_EMAIL="${GIT_AUTHOR_EMAIL:-$GIT_COMMITTER_EMAIL}" \
-        "${run[@]}" python3 "$here/push_checks.py" --hold "$2" "$1"); rc=$?
+        "${run[@]}" python3 "$here/$1" "${@:2}"); rc=$?
   if [ "$rc" != 0 ] || ! git rev-parse -q --verify "$(head -n 1 <<<"$out")^{commit}" >/dev/null; then
-    echo "push_puzzle_commit: push_checks.py --hold $(how_it_ended "$rc"); pushing it unchecked" >&2
+    echo "push_puzzle_commit: $1 $(how_it_ended "$rc"); pushing it unchecked" >&2
     return 0
   fi
   PUSH_SHA=$(head -n 1 <<<"$out")
-  ROW_REPORT=$(sed 1d <<<"$out")
+  ROW_REPORT=$(printf '%s\n%s\n' "$ROW_REPORT" "$(sed 1d <<<"$out")" | sed '/^$/d')
+}
+
+# check_rows <sha> <base> [<since>]: the puzzles and correction rows <base>..<sha> answers
+# for, folded with the copies of them pushed after <since> (tools/push_fold.py) and
+# checked (tools/push_checks.py --hold) before it is pushed.
+# Sets PUSH_SHA to what to push and ROW_REPORT to what was held out of it or
+# going out wrong. Never fails: an unchecked push beats a stalled burn or filer.
+check_rows() {
+  PUSH_SHA="$1" ROW_REPORT=""
+  git diff-tree -r --quiet "$2" "$1" -- puzzles tools/data && return 0
+  [ ! -f "$here/push_fold.py" ] || ask push_fold.py "$2" "$1" "${3:-$2}"
+  [ ! -f "$here/push_checks.py" ] || ask push_checks.py --hold "$2" "$PUSH_SHA"
 }
 
 # report_rows <sha>: once the push is out, say what check_rows found. What was held
@@ -260,25 +282,27 @@ and $((count - 10)) more, in the pusher's log"
 $shown" ) >&2 9>&- || true
 }
 
-# publish <sha> <base>: push <sha> if the window is open, else hold it as the
+# publish <sha> <base> [<the master commit its newest commit was made on>]: push <sha> if the window is open, else hold it as the
 # batch. 0: pushed or held; 2: lost a race, fetch and rebuild; 1: failed.
 publish() {
-  local sha="$1" base="$2" out left with=()
+  local sha="$1" base="$2" since out left with=()
+  since=$(made_on "${3:-}")
   if [ -n "${PUSH_WITH:-}" ]; then
     local new branch old
     read -r new branch old <<<"$PUSH_WITH"
     [ "$sha" != "$base" ] || return 1
     with=(--atomic "--force-with-lease=refs/heads/$branch:$old" "$new:refs/heads/$branch")
-  elif [ "$sha" = "$base" ]; then git update-ref -d "$BATCH_REF" 2>/dev/null; return 0; fi
+  elif [ "$sha" = "$base" ]; then drop_batch; return 0; fi
   left=$(window_left)
   if [ "$left" -gt 0 ]; then
+    [ -z "$since" ] || git update-ref "$BATCH_FROM" "$since" || return 1
     git update-ref "$BATCH_REF" "$sha" || return 1
     echo "push_puzzle_commit: batched $(git rev-list --count "$base..$sha") commit(s); pushing in ${left}s" >&2
     schedule_flush
     return 0
   fi
   local rc
-  check_rows "$sha" "$base"
+  check_rows "$sha" "$base" "$since"
   if [ -n "${PUSH_WITH:-}" ] && [ -n "$ROW_REPORT" ]; then
     printf 'push_puzzle_commit: not pushed, puzzles or correction rows that would turn CI red:\n%s\n' "$ROW_REPORT" >&2
     return 1
@@ -286,7 +310,7 @@ publish() {
   out=$(net_git push -q --no-verify "${with[@]:0:2}" origin "$PUSH_SHA:refs/heads/master" "${with[@]:2}" 2>&1); rc=$?
   if [ "$rc" = 0 ]; then
     date +%s >"$stamp"
-    git update-ref -d "$BATCH_REF" 2>/dev/null
+    drop_batch
     report_rows "$sha"
     return 0
   fi
@@ -566,7 +590,7 @@ for attempt in 1 2 3 4 5 6 7 8 9 10; do
   else
     sha=$(make_commit "$tree" "$onto" "$commit") || exit 1
   fi
-  publish "$sha" "$base"; rc=$?
+  publish "$sha" "$base" "$(git merge-base "$parent" "$base")"; rc=$?
   [ $rc = 0 ] && exit "$final"
   [ $rc = 1 ] && exit 1
   echo "push_puzzle_commit: attempt $attempt lost the race" >&2

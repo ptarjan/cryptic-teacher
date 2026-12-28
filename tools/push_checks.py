@@ -51,7 +51,6 @@ import os
 import re
 import subprocess
 import sys
-import tempfile
 from pathlib import Path
 
 import gitio
@@ -476,23 +475,36 @@ def annotation_problems(base, changed, head=None):
     return out
 
 
+def tree_with(tree, files):
+    """The id of the git tree `tree` (None: an empty one) with each {path in it: bytes} of `files` written, or removed
+    where None; None when that leaves nothing. Only the folders on the way are read and written: an index of the whole
+    repository is tens of MB, written again for each file."""
+    entries = {}
+    for line in git("ls-tree", "-z", tree).split(b"\0")[:-1] if tree else ():
+        meta, name = line.split(b"\t", 1)
+        entries[name] = meta
+    inside = collections.defaultdict(dict)
+    for path, data in files.items():
+        name, _, rest = path.partition("/")
+        if rest:
+            inside[name.encode()][rest] = data
+        elif data is None:
+            entries.pop(name.encode(), None)
+        else:
+            entries[name.encode()] = b"100644 blob " + git("hash-object", "-w", "--stdin", input=data).strip()
+    for name, below in inside.items():
+        held = entries.pop(name, b"")
+        if made := tree_with(held.split()[2].decode() if held.startswith(b"040000 ") else None, below):
+            entries[name] = b"040000 tree " + made.encode()
+    if not entries:
+        return None
+    return git("mktree", "-z", input=b"".join(meta + b"\t" + name + b"\0" for name, meta in entries.items())).decode().strip()
+
+
 def commit_files(tip, files, message):
     """A commit on `tip` with each {path: bytes} of `files` written, or removed where None."""
-    import legacy_table
-
-    def run(*args, **how):
-        return legacy_table.git("-C", str(REPO), *args, **how).strip()
-
-    with tempfile.TemporaryDirectory() as scratch:
-        env = {"GIT_INDEX_FILE": f"{scratch}/index"}
-        run("read-tree", tip, env=env)
-        for path, data in files.items():
-            if data is None:
-                run("update-index", "--force-remove", "--", path, env=env)
-            else:
-                sha = run("hash-object", "-w", "--stdin", input=data.decode("utf-8"))
-                run("update-index", "--add", "--cacheinfo", f"100644,{sha},{path}", env=env)
-        return run("commit-tree", run("write-tree", env=env), "-p", tip, "-m", message)
+    tree = tree_with(git("rev-parse", f"{tip}^{{tree}}", text=True).strip(), files)
+    return git("commit-tree", tree, "-p", tip, "-m", message, text=True).strip()
 
 
 def restamped(tip, changed):
@@ -514,6 +526,14 @@ def restamped(tip, changed):
     return out
 
 
+def as_base_has(base, changed, pids):
+    """{path: its bytes at `base`, None where it is not there} of the `changed` files of the puzzles `pids`."""
+    # A new puzzle's clues-only file, which its commit deletes, comes back with it held: else it is in neither.
+    paths = [p for p in changed if p.startswith(("puzzles/", "clues_only/")) and Path(p).stem in pids]
+    was = blobs(base, paths)
+    return {p: was.get(p) for p in paths}
+
+
 def hold_puzzles(base, tip, changed):
     """(the commit to push for `tip`, what was held out of it): stale stamps cleared, and each puzzle that
     would still turn CI red (schema, validator, date order) put back as `base` has it (or left off, when new)."""
@@ -524,10 +544,7 @@ def hold_puzzles(base, tip, changed):
              + date_problems(base, changed, push))
     if lines:
         stems = {Path(line.split(": ", 1)[0]).stem for line in lines}
-        # A new puzzle's clues-only file, which its commit deletes, comes back with it held: else it is in neither.
-        paths = [p for p in changed if p.startswith(("puzzles/", "clues_only/")) and Path(p).stem in stems]
-        was = blobs(base, paths)
-        push = commit_files(push, {p: was.get(p) for p in paths},
+        push = commit_files(push, as_base_has(base, changed, stems),
                             f"Hold {len(stems)} puzzle(s) that would turn CI red\n\n" + "\n".join(lines))
     return push, lines
 

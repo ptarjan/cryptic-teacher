@@ -121,7 +121,7 @@ Every long job (the full OCR pass, the book reads, the daily run, the
 pre-reset burn) can be stopped, OOM-killed or rebooted at any moment, and what
 it filed before then must still reach `origin/master`. A scan filer marks a
 source read in its ledger outside the repo, so a puzzle filed off it but never
-committed is never filed again. Three mechanisms, one shared helper
+committed is never filed again. These mechanisms, one shared helper
 (`tools/durable.sh`):
 
 - **Commit as it goes.** While a job files, what it filed is committed and
@@ -134,6 +134,12 @@ committed is never filed again. Three mechanisms, one shared helper
   hold, are left off `origin/master` by a commit on top and kept at
   `refs/push-held/<commit>`; a row the push broke by changing its puzzle is
   pushed and named in an alert.
+- **Two trees filing one puzzle meet at the push.** A Canberra Times reprint
+  and its Guardian original filed in two trees never conflict. Both push
+  scripts ask `tools/push_fold.py` to compare the puzzles a push files with
+  those pushed since it was made: the reprint is folded into its original in a
+  commit on top. A pair sharing its clues that cannot be folded has the pushed
+  one left off, as above, with both ids and the reason in the alert.
 - **Commit on stop.** SIGTERM, SIGINT or SIGHUP ends the job's child, commits
   and pushes, then exits; `tools/corpus_queue.py stop` sends the pass TERM and
   waits up to `STOP_GRACE` seconds before it kills anything.

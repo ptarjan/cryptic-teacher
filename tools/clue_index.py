@@ -579,6 +579,52 @@ class _Memory(StoredClueIndex):
         self.mine, self.fallback = {}, idx
 
 
+class _Few(StoredClueIndex):
+    """A StoredClueIndex of a few contents (of_blobs): never the corpus, so a store that fails is read round too."""
+
+    def __init__(self, conn, files, fresh, whole):
+        super().__init__(conn, files, list(files), fresh)
+        self.whole = whole
+
+    def _memory(self):
+        self.fallback = self.whole()
+        return self.fallback
+
+
+def of_blobs(files, read, store_dir=None):
+    """The index of `files` ({puzzle path: git blob sha}) alone, whatever the disk holds: a push's files and those
+    pushed meanwhile (tools/push_fold.py). What the store lacks is asked of `read` (shas -> their bytes), a part at a
+    time, and not stored."""
+    def parsed(shas):
+        return {sha: _parse(data) for part in _chunks(sorted(shas), PART)
+                for sha, data in zip(part, read(part)) if data is not None}
+
+    def whole():
+        held, idx = parsed(set(files.values())), ClueIndex()
+        for name, sha in files.items():
+            pid, keys = held.get(sha, (None, None))
+            if keys is not None:
+                idx.add_keys(pid or Path(name).stem, keys)
+        return idx
+
+    path = _store_path(STORE_DIR if store_dir is None else store_dir)
+    if len(files) <= PART or not path.exists():   # a part is read off git sooner than the store's list of contents
+        return whole()
+    try:
+        conn, want = _connect(path), sorted({bytes.fromhex(sha) for sha in files.values()})
+        conn.execute("BEGIN")   # the store as it is now, for every lookup (_held)
+        have = {blob for blob, in conn.execute("SELECT blob FROM rows")} & set(want)
+        fresh = {blob.hex(): (pid, set(json.loads(keys)) if n >= 0 else None) for part in _chunks(want, 500)
+                 for blob, pid, n, keys in conn.execute(
+                     f"SELECT blob, pid, nkeys, keys FROM fresh WHERE blob IN ({_marks(part)})", part)
+                 if blob not in have}
+    except sqlite3.Error as err:
+        print(f"clue index store: {err!r}; reading {len(files)} files instead", file=sys.stderr)
+        return whole()
+    fresh.update(parsed({files[n] for n in _lacking(files, files, have, fresh)}))
+    return _Few(conn, files, fresh, whole)
+
+
 STORE_DIR = Path.home() / ".cache" / "cryptic-teacher"
 
 

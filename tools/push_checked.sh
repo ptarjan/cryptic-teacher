@@ -24,6 +24,10 @@
 # whole, the rest rebased and pushed. Each one left out is named, with its files, in a
 # ::warning::. No conflict is resolved by taking a file from one side.
 #
+# A puzzle these commits file that copies one pushed since they were made (a Canberra Times reprint and its Guardian
+# original, each filed in its own tree) is folded into it in a commit on top, or, where it cannot be, left off master
+# with an alert naming both (tools/push_fold.py). The rest goes out.
+#
 # The last stdout line is always exactly `PUSHED <short-sha>` (exit 0) or
 # `FAILED <reason>` (non-zero exit).
 #
@@ -118,6 +122,38 @@ rebase_skipping() {
   fail 3 "rebase failed"
 }
 
+# fold_met <base>: the unpushed commits on <base>, with the puzzles that copy one pushed since they were made ($since)
+# folded, or held out and named in $held (tools/push_fold.py, as the puzzle filers' push asks it). $unfolded is what HEAD
+# was: another try starts from there. A check that fails leaves the commits as they are.
+held="" unfolded=""
+fold_met() {
+  local out sha
+  held="" unfolded=""
+  [ -f "$here/push_fold.py" ] && [ -n "$since" ] || return 0
+  git diff --quiet "$1" HEAD -- puzzles && return 0
+  if ! out=$(python3 "$here/push_fold.py" "$1" HEAD "$since"); then
+    echo "push_fold.py failed; pushing without it" >&2; return 0
+  fi
+  sha=$(head -n 1 <<<"$out")
+  [ "$sha" != "$(git rev-parse HEAD)" ] || return 0
+  unfolded=$(git rev-parse HEAD)
+  git merge -q --ff-only "$sha" >&2 || fail 3 "the fold $sha does not go onto this tree"
+  held=$(sed 1d <<<"$out")
+}
+
+# tell_held: once pushed, name each puzzle held out.
+tell_held() {
+  [ -n "$held" ] || return 0
+  local kept="refs/push-held/$unfolded"
+  git update-ref "$kept" "$unfolded"
+  sed 's/^/::warning::push_checked: /' <<<"$held" >&2
+  ( . "$here/alert.sh" && ALERT_KEY="push-rows $held" alert "push_checked: puzzles that copy another filed meanwhile were left off master; they are in $kept, and the rest went out.
+$held" ) >&2 || true
+}
+
+since=$(git merge-base HEAD origin/master 2>/dev/null)
+# Commits on master's tip may have been made before it moved there (their tree was rebased by hand).
+[ "$since" != "$(git rev-parse origin/master)" ] || fold_met "$since"
 tries="${PUSH_TRIES:-3}"
 n=0
 while :; do
@@ -131,12 +167,16 @@ while :; do
   # fetch + rebase FETCH_HEAD, not pull: pull --rebase fails in a detached lease tree
   # ("no candidate for rebasing").
   git fetch -q origin master >&2 || { echo "fetch failed; trying again" >&2; continue; }
+  onto=$(git rev-parse FETCH_HEAD)
+  [ -z "$unfolded" ] || git reset -q --keep "$unfolded" >&2 || fail 3 "could not go back to $unfolded"
   if [ "${PUSH_SKIP_CONFLICTS:-}" = 1 ]; then
-    rebase_skipping FETCH_HEAD
+    rebase_skipping "$onto"
   else
-    git rebase -q FETCH_HEAD >&2 || abort_rebase
+    git rebase -q "$onto" >&2 || abort_rebase
   fi
+  fold_met "$onto"
 done
+tell_held
 
 # Opt-in only, so burn and other automated callers never block: --wait or CI_WAIT=1.
 if [ "$wait_ci" = 1 ]; then

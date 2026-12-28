@@ -810,7 +810,7 @@ def fold_held_reprint(rid, path, dest):
     tools/fold_reprints.py does: the original takes what the reprint holds and it lacks (reprints.merged:
     answers, counts, annotated clues and their credits), the reprint's file goes, and its table rows move to
     the original (reprint_rows.rekey). A fold that would lose something leaves both files, saying why, for
-    the nightly pass."""
+    the nightly pass; that reason is returned, None once folded."""
     import reprint_rows
     import shape_queue
     reprint = read_puzzle_file(path)
@@ -818,7 +818,7 @@ def fold_held_reprint(rid, path, dest):
     why = reprints.lost(reprint, original)
     if why := (f"it would lose {', '.join(why)}" if why else reprint_rows.clash(rid, original["id"], original)):
         print(f"{rid}: not folded into {original['id']}: {why}", file=sys.stderr)
-        return
+        return why
     # The reprint goes first: its clues are the original's.
     path.unlink()
     puzzle_paths.shim_path(path).unlink(missing_ok=True)
@@ -826,6 +826,7 @@ def fold_held_reprint(rid, path, dest):
     write_puzzle_file(dest, original)
     reprint_rows.rekey({rid: original["id"]})
     shape_queue.drop_puzzle(rid)
+    return None
 
 
 def check_not_copy(puzzle, record=True):

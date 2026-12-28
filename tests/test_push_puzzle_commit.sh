@@ -19,10 +19,10 @@ rounds="${ROUNDS:-25}"
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 # The puzzles here are stubs the validator refuses, so the script runs without push_checks.py, which would hold
-# them back; tests/test_push_puzzle_holds.sh is the test of what it holds.
+# them back, and push_fold.py, whose start is most of a round; tests/test_push_puzzle_holds.sh is the test of what it holds.
 mkdir "$tmp/tools"
 ln -s "$here"/* "$tmp/tools/"
-rm "$tmp/tools/push_checks.py"
+rm "$tmp/tools/push_checks.py" "$tmp/tools/push_fold.py"
 push="$tmp/tools/push_puzzle_commit.sh"
 
 g() { git -c user.name=t -c user.email=t@t -c advice.detachedHead=false "$@"; }
