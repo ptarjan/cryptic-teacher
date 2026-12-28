@@ -51,7 +51,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -958,14 +959,64 @@
    },
    "length": 9,
    "clue": {
-    "text": "Invest most of alliance in"
+    "text": "Invest most of alliance in drink"
    },
    "solution": "BELEAGUER",
-   "annotationWithheld": {
-    "why": "Held as 'Invest most of alliance in', cut short with no count: the wordplay is LEAGU(e) in BEER, the word giving BEER is missing, and no page image exists to supply it.",
-    "clue": "Invest most of alliance in",
-    "answer": "BELEAGUER",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Invest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 24,
+       "note": "in places one piece inside another, splitting the outer one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "drink",
+       "at": 27,
+       "gives": "BEER",
+       "note": "beer is a common alcoholic drink"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "most of",
+         "at": 7,
+         "note": "most of a word means nearly all of it, so its final letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "alliance",
+         "at": 15,
+         "gives": "LEAGUE",
+         "note": "a league is an alliance of states or clubs"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A financial tip: put the bulk of the partnership's money into the drinks trade.",
+     "walkthrough": "'Invest' has nothing to do with money here: its old military sense is to surround a fortress with troops.",
+     "definitionFit": "To invest a town, in the military sense, is to lay siege to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Invest"
+    }
    }
   },
   {

@@ -62,7 +62,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -222,15 +223,64 @@
    },
    "length": 8,
    "clue": {
-    "text": "Drug involves girl in basic changes (S) ably miss",
+    "text": "Drug involves girl in basic changes",
     "enumeration": "8"
    },
    "solution": "CANNABIS",
-   "annotationWithheld": {
-    "why": "Held as 'Drug involves girl in basic changes (S) ably miss (8)': ANN in an anagram of BASIC gives CANNABIS, but the stray words '(S) ably miss' ran in from elsewhere; no page image exists and a search found no other print.",
-    "clue": "Drug involves girl in basic changes (S) ably miss",
-    "answer": "CANNABIS",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drug",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "involves",
+       "at": 5,
+       "note": "involves can mean takes in or includes, so one piece holds another"
+      },
+      {
+       "text": "in",
+       "at": 19,
+       "note": "in puts one piece within the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "changes",
+         "at": 28,
+         "note": "changes tells you that letters are altered in their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "basic",
+         "at": 22
+        }
+       ]
+      },
+      {
+       "words": "girl",
+       "at": 14,
+       "gives": "ANN",
+       "note": "Ann is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Narcotics bring fundamental upheaval to a young woman's life.",
+     "definitionFit": "Known also as marijuana or hashish, it is a narcotic."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "basic"
+    }
    }
   },
   {

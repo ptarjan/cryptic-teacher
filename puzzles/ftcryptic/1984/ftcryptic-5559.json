@@ -68,7 +68,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -751,11 +752,33 @@
     "enumeration": "6"
    },
    "solution": "ADDUCE",
-   "annotationWithheld": {
-    "why": "Held as 'To make red reduce, cite an instance': 'cite an instance' defines the answer, but nothing in 'To make red reduce' builds it, so a word looks misprinted, and no page image exists to check.",
-    "clue": "To make red reduce, cite an instance",
-    "answer": "ADDUCE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cite an instance",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "ADD U CE",
+     "parts": [
+      {
+       "words": "To make red reduce",
+       "at": 0,
+       "note": "red becomes reduce when three more letters are joined to its end, and the instruction to do that is what you want"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice on toning down a colour, with a request for an example.",
+     "walkthrough": "The clue shows the result, 'reduce', and leaves you to give the instruction that turns 'red' into it.",
+     "definitionFit": "To bring forward an example as evidence in an argument is to cite it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "red"
+    }
    }
   },
   {

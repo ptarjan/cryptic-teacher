@@ -53,7 +53,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -303,16 +304,64 @@
    },
    "length": 4,
    "clue": {
-    "text": "She's written two are been sent back",
+    "text": "She's written two articles — one's been sent back",
     "enumeration": "4",
     "countFrom": "grid"
    },
    "solution": "ANNA",
-   "annotationWithheld": {
-    "why": "Held as 'She's written two are been sent back': the OCR is garbled; ANNA reads the same backwards, but the words that give it cannot be restored, and no page image exists.",
-    "clue": "She's written two are been sent back",
-    "answer": "ANNA",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "written",
+       "at": 6,
+       "note": "written means set down, so the pieces are put on the page side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "two articles",
+       "at": 14,
+       "gives": "AN",
+       "note": "an is the indefinite article, here for the first of the pair"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "one's been sent back",
+         "at": 29,
+         "note": "something sent back returns the way it came, so one of the pair is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "two articles",
+         "at": 14,
+         "gives": "AN",
+         "note": "the second article is the same word, an"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A journalist has submitted a couple of pieces and had one rejected.",
+     "walkthrough": "The articles sound like journalism, but they are the grammatical kind.",
+     "definitionFit": "It is a woman's first name, so 'she' can stand for its bearer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "articles"
+    }
    }
   },
   {
@@ -709,15 +758,55 @@
    },
    "length": 6,
    "clue": {
-    "text": "Being over-fed aim torus up home",
+    "text": "Being over-fed, aim to put up some resistance",
     "enumeration": "6"
    },
    "solution": "DEFEND",
-   "annotationWithheld": {
-    "why": "Held as 'Being over-fed aim torus up home': FED turned over plus END (aim) gives DEFEND, but the definition 'torus up home' is garbled, and no page image exists to restore it.",
-    "clue": "Being over-fed aim torus up home",
-    "answer": "DEFEND",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "put up some resistance",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "over",
+         "at": 6,
+         "note": "over can mean turned over, so the letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fed",
+         "at": 11,
+         "gives": "FED",
+         "note": "the word is used as it stands"
+        }
+       ]
+      },
+      {
+       "words": "aim",
+       "at": 16,
+       "gives": "END",
+       "note": "an end is an aim or purpose, as in 'means to an end'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who has eaten too much should try to refuse further helpings.",
+     "walkthrough": "'over-fed' reads as one word for stuffed; cut it at the hyphen and its first half is an instruction.",
+     "definitionFit": "Putting up resistance is what someone does when protecting a position against attack."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over-fed"
+    }
    }
   },
   {
