@@ -15,8 +15,44 @@
   "gridOrigin": "reconstructed"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-28",
+  "check": "26 entries, 45 crossings, 0 conflicts, agrees with the 21 answers the paper printed",
+  "printed": {
+   "1-down": "DISASTER",
+   "2-down": "MOMENT",
+   "5-across": "SPIGOT",
+   "5-down": "SHAVER",
+   "6-across": "METEOR",
+   "7-down": "ROMANS",
+   "8-down": "ASSASSINATE",
+   "9-across": "GARAGE",
+   "10-across": "SIDEARMS",
+   "14-down": "PEMBROKE",
+   "15-down": "ORCADIAN",
+   "16-down": "SHRANK",
+   "17-down": "CREWEL",
+   "18-across": "PHENOMENAL",
+   "19-down": "NELSON",
+   "20-down": "LUGGER",
+   "21-across": "CARE",
+   "22-across": "BALLARAT",
+   "23-across": "GODOWN",
+   "24-across": "KNOCKS",
+   "25-across": "RECALL"
+  },
+  "looked": {
+   "12-across": {
+    "answer": "TRAVELLING",
+    "sure": 88,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +66,61 @@
     "text": "Calamity upset Sid — burst into tears",
     "enumeration": "8"
    },
-   "solution": "DISASTER"
+   "solution": "DISASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Calamity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 9,
+         "note": "upset means overturned, so in a down entry what it points at reads from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sid",
+         "at": 15
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "burst into",
+         "at": 21,
+         "note": "something that has burst is broken apart, so its letters fly into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tears",
+         "at": 32
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bad news leaves poor Sid weeping.",
+     "walkthrough": "'Burst into tears' reads as one everyday phrase; cut it before 'tears' and it becomes an instruction.",
+     "definitionFit": "Both words name a sudden event that brings great ruin or loss."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tears"
+    }
+   }
   },
   {
    "number": 2,
@@ -44,7 +134,35 @@
     "text": "Secondary importance?",
     "enumeration": "6"
    },
-   "solution": "MOMENT"
+   "solution": "MOMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Secondary importance?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Secondary importance?",
+       "at": 0,
+       "note": "secondary is read as having to do with seconds, the units of time, so a word for a very short time that also means weight or significance is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something matters less than the main issue.",
+     "walkthrough": "'Secondary' looks like 'less important', but it points to the seconds on a clock.",
+     "definitionFit": "The word means significance, as in 'matters of great' something, and also a brief spell of time, about a second."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Secondary"
+    }
+   }
   },
   {
    "number": 3,
@@ -63,6 +181,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "DEADBEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "exhausted",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Late",
+       "at": 0,
+       "gives": "DEAD",
+       "note": "late describes someone who is no longer alive"
+      },
+      {
+       "words": "round",
+       "at": 13,
+       "gives": "BEAT",
+       "note": "a round is a regular route, like the one a police officer walks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tired person is slow in finishing a circuit.",
+     "walkthrough": "'Late' suggests poor timekeeping, but it is the late of 'the late Mr Smith'.",
+     "definitionFit": "Each describes someone completely worn out, with no energy left."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Late"
+    }
    }
   },
   {
@@ -76,6 +229,39 @@
    "clue": {
     "text": "Sell a litre of cocktail?",
     "enumeration": "6"
+   },
+   "solution": "RETAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sell",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "of cocktail",
+       "at": 13,
+       "note": "a cocktail is a mixture, so the letters are mixed together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a litre",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bartender wonders about offering mixed drinks in very large measures.",
+     "definitionFit": "To do this is to offer goods to the public in a shop, in return for money."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cocktail"
+    }
    }
   },
   {
@@ -90,7 +276,51 @@
     "text": "The odd sip obtained — out of the cask?",
     "enumeration": "6"
    },
-   "solution": "SPIGOT"
+   "solution": "SPIGOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "out of the cask?",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "The odd",
+         "at": 0,
+         "note": "odd means strange or irregular, so the letters are put in an unusual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sip",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "obtained",
+       "at": 12,
+       "gives": "GOT",
+       "note": "obtained means acquired or came to have"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone sneaks an occasional drink straight from the barrel.",
+     "walkthrough": "The definition is loose: it points to the fitting by which the drink comes out, and the whole clue helps to paint it.",
+     "definitionFit": "This is the tap or peg fitted to a barrel, through which the liquor is drawn."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "odd"
+    }
+   }
   },
   {
    "number": 5,
@@ -104,7 +334,31 @@
     "text": "Youngster in early feature film, perhaps",
     "enumeration": "6"
    },
-   "solution": "SHAVER"
+   "solution": "SHAVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Youngster",
+      "at": 0,
+      "meaning": "an old informal word for a lad, usually heard as 'young' somebody"
+     },
+     {
+      "text": "in early feature film, perhaps",
+      "at": 10,
+      "meaning": "features are the face, and the film is the lather that covers a man's at the bathroom mirror early in the day"
+     }
+    ],
+    "explanation": {
+     "surface": "A child actor appears in a silent movie.",
+     "walkthrough": "The cinema is a false trail: 'feature' is part of a face and 'film' is a thin coating.",
+     "definitionFit": "An informal term for a lad also describes a man at the mirror in the morning, his face coated with foam."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "film"
+    }
+   }
   },
   {
    "number": 6,
@@ -118,7 +372,40 @@
     "text": "Space traveller from remote parts",
     "enumeration": "6"
    },
-   "solution": "METEOR"
+   "solution": "METEOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Space traveller",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "parts",
+       "at": 28,
+       "note": "to part is to separate, so the letters come apart and settle in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "remote",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An astronaut arrives from a distant region.",
+     "walkthrough": "'Remote parts' sounds like a faraway place; the traveller is a lump of rock, not a person.",
+     "definitionFit": "It is a small body of rock or metal that journeys through the solar system."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "parts"
+    }
+   }
   },
   {
    "number": 7,
@@ -132,7 +419,40 @@
     "text": "Citizens on Mars, possibly?",
     "enumeration": "6"
    },
-   "solution": "ROMANS"
+   "solution": "ROMANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Citizens",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possibly",
+       "at": 18,
+       "note": "possibly suggests other arrangements could be made from the same letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "on Mars",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There may be a population living on the red planet.",
+     "walkthrough": "No Martians are needed: these are people of an ancient capital, and Mars was one of their gods.",
+     "definitionFit": "Inhabitants of Italy's capital, whose ancient forebears prized the legal status of 'civis'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mars"
+    }
+   }
   },
   {
    "number": 8,
@@ -146,7 +466,63 @@
     "text": "Kill animals in tea-break?",
     "enumeration": "11"
    },
-   "solution": "ASSASSINATE"
+   "solution": "ASSASSINATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kill",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "animals",
+       "at": 5,
+       "gives": "ASS",
+       "note": "a donkey, and the plural asks for two of them"
+      },
+      {
+       "words": "animals",
+       "at": 5,
+       "gives": "ASS",
+       "note": "a donkey, and the plural asks for two of them"
+      },
+      {
+       "words": "in",
+       "at": 13,
+       "gives": "IN"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "break",
+         "at": 20,
+         "note": "to break something is to smash it up, so the letters are disturbed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tea",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Workers slaughter livestock while they should be having a cuppa.",
+     "walkthrough": "'Tea-break' is a British worker's short rest; split at the hyphen, it is an instruction. The plural 'animals' gives the same beast twice.",
+     "definitionFit": "Both mean to murder, the longer word usually being kept for a prominent victim."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "tea-break"
+    }
+   }
   },
   {
    "number": 9,
@@ -160,7 +536,35 @@
     "text": "Where the low-spirited traveller might stop?",
     "enumeration": "6"
    },
-   "solution": "GARAGE"
+   "solution": "GARAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where the low-spirited traveller might stop?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where the low-spirited traveller might stop?",
+       "at": 0,
+       "note": "the spirit that is running low is motor spirit, an old name for petrol, so the traveller is a driver with a nearly empty tank"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gloomy wanderer looks for somewhere to rest.",
+     "walkthrough": "An inn for a sad traveller is the false trail: the spirit is fuel, not mood.",
+     "definitionFit": "A motorist running short of petrol pulls in at such a place to fill the tank."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "low-spirited"
+    }
+   }
   },
   {
    "number": 10,
@@ -174,7 +578,58 @@
     "text": "Miss Turner carries expensive weapons",
     "enumeration": "8"
    },
-   "solution": "SIDEARMS"
+   "solution": "SIDEARMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "weapons",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "carries",
+       "at": 12,
+       "note": "to carry something is to hold it, so one piece has another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Turner",
+         "at": 5,
+         "note": "a turner is something that turns, so the letters are turned about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Miss",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "expensive",
+       "at": 20,
+       "gives": "DEAR",
+       "note": "costing a lot of money, in common British use"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lady named Turner goes about with a costly set of guns.",
+     "walkthrough": "'Miss Turner' looks like a person's name, but her surname is an instruction about her title.",
+     "definitionFit": "These are pistols, swords or bayonets worn at the hip."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Turner"
+    }
+   }
   },
   {
    "number": 11,
@@ -187,6 +642,41 @@
    "clue": {
     "text": "Native of the foreign race",
     "enumeration": "4"
+   },
+   "solution": "LETT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Native",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the foreign",
+       "at": 10,
+       "gives": "LE",
+       "note": "a foreign word for 'the', here the French one"
+      },
+      {
+       "words": "race",
+       "at": 22,
+       "gives": "TT",
+       "note": "TT is the Tourist Trophy, the motorcycle race held on the Isle of Man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone belongs to an overseas people.",
+     "walkthrough": "'Foreign race' looks like a nation, but the words split: 'foreign' goes with 'the', and the race is run on motorcycles.",
+     "definitionFit": "It names a person belonging to a Baltic people, from the country whose capital is Riga."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "race"
+    }
    }
   },
   {
@@ -200,6 +690,35 @@
    "clue": {
     "text": "Going to take orders?",
     "enumeration": "10"
+   },
+   "solution": "TRAVELLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Going to take orders?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Going to take orders?",
+       "at": 0,
+       "note": "the orders are for goods, taken by a sales representative who goes from customer to customer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is about to become a priest.",
+     "walkthrough": "'Take orders' suggests entering the Church, or being bossed about; here it is what a firm's roving salesman does.",
+     "definitionFit": "A commercial rep is on the road from town to town, collecting customers' orders."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "orders"
+    }
    }
   },
   {
@@ -213,6 +732,41 @@
    "clue": {
     "text": "Scheme put forward for getting appointment",
     "enumeration": "11"
+   },
+   "solution": "PROPOSITION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scheme put forward",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "for",
+       "at": 19,
+       "gives": "PRO",
+       "note": "pro means in favour of"
+      },
+      {
+       "words": "appointment",
+       "at": 31,
+       "gives": "POSITION",
+       "note": "an appointment can be a job or post that someone holds"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has a plan to land a job.",
+     "walkthrough": "'For' looks like a mere joining word, but it supplies letters.",
+     "definitionFit": "Each is a plan or suggestion offered for others to consider."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "for"
+    }
    }
   },
   {
@@ -227,7 +781,30 @@
     "text": "Port for students in Oxford or Cambridge?",
     "enumeration": "8"
    },
-   "solution": "PEMBROKE"
+   "solution": "PEMBROKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Port",
+      "at": 0,
+      "meaning": "a harbour town in south-west Wales"
+     },
+     {
+      "text": "for students in Oxford or Cambridge?",
+      "at": 5,
+      "meaning": "both universities have a college with this name"
+     }
+    ],
+    "explanation": {
+     "surface": "Undergraduates are served fortified wine after dinner.",
+     "walkthrough": "'Port' suggests the wine passed round at college dinners, but it is a harbour.",
+     "definitionFit": "It is a harbour town in Wales, and also a college at each of the two old English universities."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Port"
+    }
+   }
   },
   {
    "number": 15,
@@ -241,7 +818,40 @@
     "text": "Radio can broadcast from a northern isle",
     "enumeration": "8"
    },
-   "solution": "ARCADIAN"
+   "solution": "ORCADIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "from a northern isle",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "broadcast",
+       "at": 10,
+       "note": "to broadcast originally meant to scatter seed, so the letters are scattered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Radio can",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wireless station transmits from a remote Scottish island.",
+     "walkthrough": "The paper's solution printed ARCADIAN, but the letters of 'Radio can' include an O and only two As.",
+     "definitionFit": "It describes someone or something belonging to Orkney, the islands off the north coast of Scotland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "can"
+    }
+   }
   },
   {
    "number": 16,
@@ -255,7 +865,48 @@
     "text": "Declined to include time contract, and withdrew",
     "enumeration": "6"
    },
-   "solution": "SHRANK"
+   "solution": "SHRANK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "withdrew",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to include",
+       "at": 9,
+       "note": "to include something is to have it within, so one piece takes in another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Declined",
+       "at": 0,
+       "gives": "SANK",
+       "note": "declined here means went down or dropped lower"
+      },
+      {
+       "words": "time contract",
+       "at": 20,
+       "gives": "HR",
+       "note": "HR is hour contracted, that is, abbreviated"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A party to a deal refuses to add a deadline and pulls out.",
+     "walkthrough": "The business talk misleads: 'declined' is not refused, and 'contract' is what happens to the unit of time.",
+     "definitionFit": "Both describe someone who drew back, as in fear."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "contract"
+    }
+   }
   },
   {
    "number": 17,
@@ -269,7 +920,43 @@
     "text": "Yarn heard from savage?",
     "enumeration": "6"
    },
-   "solution": "CREWEL"
+   "solution": "CREWEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Yarn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "CREWEL",
+     "indicators": [
+      {
+       "text": "heard from",
+       "at": 5,
+       "note": "heard means a word is taken by ear, not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "savage",
+       "at": 16,
+       "gives": "CRUEL",
+       "note": "savage means brutal, or happy to cause pain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wild man tells a tale.",
+     "walkthrough": "'Yarn' wants to be a story; it is the thread.",
+     "definitionFit": "This is a fine worsted thread used for embroidery."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Yarn"
+    }
+   }
   },
   {
    "number": 18,
@@ -283,7 +970,12 @@
     "text": "Gives Anne Hope $1000 for make-up — that's very extraordinary",
     "enumeration": "10"
    },
-   "solution": "PHENOMENAL"
+   "solution": "PHENOMENAL",
+   "annotationWithheld": {
+    "why": "Clue as held: \"Gives Anne Hope SlOOO for make-up — that's very extraordinary\". The OCR text may be misread or garbled and no page image exists to read it off, so it cannot be checked; the run's reading would need \"Gives Anne Hope £1000 for make-up — that's very extraordinary\" (OCR misread: the feed reads '$1000' where the wordplay needs '£1000', the pound sign giving L), which is more than a misread and has no scan behind it.",
+    "clue": "Gives Anne Hope $1000 for make-up — that's very extraordinary",
+    "answer": "PHENOMENAL"
+   }
   },
   {
    "number": 19,
@@ -297,7 +989,58 @@
     "text": "Admiral has filleted sole in quarters",
     "enumeration": "6"
    },
-   "solution": "NELSON"
+   "solution": "NELSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Admiral",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 26,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "quarters",
+       "at": 29,
+       "gives": "NN",
+       "note": "quarters are compass points, and here both are north"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "filleted",
+         "at": 12,
+         "note": "a filleted fish has been cut up, so the letters are cut apart and rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sole",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A naval commander dines on boned fish in his cabin.",
+     "walkthrough": "'Quarters' suggests an officer's lodgings, but they are points of the compass.",
+     "definitionFit": "He was the British naval commander who won the Battle of Trafalgar in 1805."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quarters"
+    }
+   }
   },
   {
    "number": 20,
@@ -311,7 +1054,35 @@
     "text": "Suitable boat to draw?",
     "enumeration": "6"
    },
-   "solution": "LUGGER"
+   "solution": "LUGGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suitable boat to draw?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Suitable boat to draw?",
+       "at": 0,
+       "note": "the vessel's name also sounds like a description of someone who drags or pulls heavy things, which is one sense of draw"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist picks out a vessel to sketch.",
+     "walkthrough": "'Draw' suggests a pencil, but it means pull, as a horse draws a cart.",
+     "definitionFit": "It is a small sailing vessel whose name also suggests one who hauls, or draws, a load."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "draw"
+    }
+   }
   },
   {
    "number": 21,
@@ -325,7 +1096,39 @@
     "text": "Anxiety shown in America recently?",
     "enumeration": "4"
    },
-   "solution": "CARE"
+   "solution": "CARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Anxiety",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "shown in",
+       "at": 8,
+       "note": "shown in means the letters can be seen within the printed words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "America recently",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The United States has lately been worried.",
+     "definitionFit": "Both can mean a worry or a troubled state of mind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shown"
+    }
+   }
   },
   {
    "number": 22,
@@ -339,7 +1142,46 @@
     "text": "Something round a desert in Australia",
     "enumeration": "8"
    },
-   "solution": "BALLARAT"
+   "solution": "BALLARAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Australia",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Something round",
+       "at": 0,
+       "gives": "BALL",
+       "note": "a ball is a spherical object"
+      },
+      {
+       "words": "a",
+       "at": 16,
+       "gives": "A"
+      },
+      {
+       "words": "desert",
+       "at": 18,
+       "gives": "RAT",
+       "note": "to rat is to abandon one's side or one's friends"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unnamed feature circles a dry region of the outback.",
+     "walkthrough": "'Desert' wants to be sand, but it is the verb. The definition says only where the place is.",
+     "definitionFit": "This is a city in Victoria, famous for its gold rush."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "desert"
+    }
+   }
   },
   {
    "number": 23,
@@ -353,7 +1195,51 @@
     "text": "Eastern warehouse provides unusually good quarters",
     "enumeration": "6"
    },
-   "solution": "GODOWN"
+   "solution": "GODOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eastern warehouse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unusually",
+         "at": 27,
+         "note": "unusually means not in the normal way, so the letters take a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "good",
+         "at": 37
+        }
+       ]
+      },
+      {
+       "words": "quarters",
+       "at": 42,
+       "gives": "WN",
+       "note": "quarters are compass points, here west and north"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A depot in the Orient offers surprisingly comfortable lodgings.",
+     "walkthrough": "'Good quarters' sounds like pleasant rooms, but the two words do separate jobs.",
+     "definitionFit": "It is the term used in India and East Asia for a storehouse, especially at a dock."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quarters"
+    }
+   }
   },
   {
    "number": 24,
@@ -367,7 +1253,43 @@
     "text": "Strikes old reformer as sound",
     "enumeration": "6"
    },
-   "solution": "KNOCKS"
+   "solution": "KNOCKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strikes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "KNOCKS",
+     "indicators": [
+      {
+       "text": "as sound",
+       "at": 21,
+       "note": "as sound means the word is taken as a noise, not as it is written"
+      }
+     ],
+     "parts": [
+      {
+       "words": "old reformer",
+       "at": 8,
+       "gives": "KNOX",
+       "note": "John Knox led the Protestant Reformation in Scotland in the sixteenth century"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Industrial action is judged sensible by a veteran campaigner.",
+     "walkthrough": "'Strikes' suggests workers downing tools, and 'sound' suggests sensible; neither sense is wanted.",
+     "definitionFit": "Both mean hits or raps, as on a door."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 25,
@@ -381,7 +1303,53 @@
     "text": "Bring back roughly 21 pounds",
     "enumeration": "6"
    },
-   "solution": "RECALL"
+   "solution": "RECALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bring back",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "roughly",
+         "at": 11,
+         "note": "roughly means in a disorderly way, so the letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "21",
+         "at": 19,
+         "gives": "CARE",
+         "note": "the number sends you to the entry at 21 across, whose solution is used here"
+        }
+       ]
+      },
+      {
+       "words": "pounds",
+       "at": 22,
+       "gives": "LL",
+       "note": "L stands for a pound, from the Latin libra, and the plural asks for two"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shopper is asked to return a modest sum of money.",
+     "walkthrough": "'21 pounds' looks like an amount, but the number is a cross-reference to another light in the grid.",
+     "definitionFit": "Each can mean to summon someone to return, or to call a memory to mind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "21"
+    }
+   }
   }
  ]
 }
