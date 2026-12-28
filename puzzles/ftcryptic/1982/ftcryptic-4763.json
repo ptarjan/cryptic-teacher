@@ -61,7 +61,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -269,10 +270,9 @@
    },
    "solution": "IMPROVER",
    "annotationWithheld": {
-    "why": "Held as 'Mischief scout does to better maker': IMP (mischief) + ROVER (scout) with 'better maker' as definition, but 'does to' has no job and is probably misread; no page image exists to check it.",
+    "why": "The page scan confirms the print is 'Mischief scout does to better maker (8)'. IMP + ROVER with 'better maker' as the definition leaves 'does to' with no job in the clue.",
     "clue": "Mischief scout does to better maker",
-    "answer": "IMPROVER",
-    "recheck": "the page scan is now shown"
+    "answer": "IMPROVER"
    }
   },
   {
@@ -1104,15 +1104,49 @@
    },
    "length": 4,
    "clue": {
-    "text": "Wait upon becoming Ed",
+    "text": "Wait upon becoming XD",
     "enumeration": "4"
    },
    "solution": "TEND",
-   "annotationWithheld": {
-    "why": "Held as 'Wait upon becoming Ed': 'Wait upon' defines TEND, but 'becoming Ed' gives none of the letters by any reading; probably garbled, and no page image exists to check it.",
-    "clue": "Wait upon becoming Ed",
-    "answer": "TEND",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wait upon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "becoming",
+       "at": 10,
+       "note": "becoming means turning into, so one part of what is printed changes into something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "XD",
+       "at": 19,
+       "note": "the X is the Roman numeral, to be written out as a number, and the other letter stays as it is"
+      },
+      {
+       "gives": "X"
+      },
+      {
+       "gives": "TEN"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An investor holds on until a share goes ex dividend.",
+     "walkthrough": "In the share pages XD means 'ex dividend', which is how a Financial Times reader would first take it. Here the X is a Roman numeral.",
+     "definitionFit": "To wait upon people is to look after or serve them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "XD"
+    }
    }
   },
   {

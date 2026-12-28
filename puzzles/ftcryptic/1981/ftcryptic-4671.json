@@ -53,7 +53,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1401,7 +1402,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Initial error cup",
+    "text": "Initial error made by a fielder",
     "enumeration": "5,4",
     "separators": [
      {
@@ -1411,11 +1412,39 @@
     ]
    },
    "solution": "FIRSTSLIP",
-   "annotationWithheld": {
-    "why": "Held as 'Initial error cup' (5,4): FIRST + SLIP comes from 'Initial error', but 'cup' does not define FIRST SLIP, a cricket fielding position; the definition looks misread or cut short and no page image exists.",
-    "clue": "Initial error cup",
-    "answer": "FIRSTSLIP",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a fielder",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Initial",
+       "at": 0,
+       "gives": "FIRST",
+       "note": "initial means coming at the beginning"
+      },
+      {
+       "words": "error",
+       "at": 8,
+       "gives": "SLIP",
+       "note": "a slip is a small mistake"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricketer drops an early catch.",
+     "walkthrough": "Slips are cricketers who stand close behind the batsman, beside the wicketkeeper, to catch balls off the edge of the bat.",
+     "definitionFit": "In cricket this player stands nearest the wicketkeeper, waiting for catches off the edge of the bat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "error"
+    }
    }
   },
   {

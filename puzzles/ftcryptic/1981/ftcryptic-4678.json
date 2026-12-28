@@ -58,7 +58,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1186,15 +1187,56 @@
    },
    "length": 7,
    "clue": {
-    "text": "Fix a label to article going For Share \u0000across the columns to America containing a gadfly",
+    "text": "Fix a label to article going to America containing a gadfly",
     "enumeration": "7"
    },
    "solution": "TABANUS",
-   "annotationWithheld": {
-    "why": "Held as 'Fix a label to article going For Share across the columns to America containing a gadfly': the OCR ran page furniture ('For Share across the columns') into the clue; TAB + AN + US is the wordplay, but no page image exists to show the printed wording.",
-    "clue": "Fix a label to article going For Share \u0000across the columns to America containing a gadfly",
-    "answer": "TABANUS",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "containing a gadfly",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "going to",
+       "at": 23,
+       "note": "going to means travelling as far as, so one piece leads on to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fix a label to",
+       "at": 0,
+       "gives": "TAB",
+       "note": "to tab something is to put a small label on it"
+      },
+      {
+       "words": "article",
+       "at": 15,
+       "gives": "AN",
+       "note": "an is the indefinite article used before a vowel"
+      },
+      {
+       "words": "America",
+       "at": 32,
+       "gives": "US",
+       "note": "US is the abbreviation for the United States"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A parcel with an insect inside is labelled for posting across the Atlantic.",
+     "walkthrough": "'Article' suggests an object to be posted, but it is the part of speech.",
+     "definitionFit": "It is the zoological genus of large biting horseflies, so gadflies are among its members."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
    }
   },
   {

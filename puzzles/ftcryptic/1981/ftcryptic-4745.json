@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -860,11 +861,44 @@
     "enumeration": "6"
    },
    "solution": "EVOLVE",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Exhibit revolver vicar dropped'. Taking an R from each end of 'revolver' leaves the answer, but 'vicar' does not give RR (Right Reverend is a bishop's style), so the word is probably an OCR misread; no scan or web page shows the printed clue.",
-    "clue": "Exhibit revolver vicar dropped",
-    "answer": "EVOLVE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exhibit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "dropped",
+       "at": 23,
+       "note": "dropped means let fall, so some letters are left out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "revolver",
+       "at": 8
+      },
+      {
+       "words": "vicar",
+       "at": 17,
+       "gives": "RR",
+       "note": "RR stands for Right Reverend, a clergyman's title"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman let fall a gun that is now evidence in court.",
+     "walkthrough": "Strictly, Right Reverend is the style of a bishop, so the setter is loose in giving it to a vicar.",
+     "definitionFit": "In an older sense the verb means to unfold or disclose, and so to bring something into view."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Exhibit"
+    }
    }
   },
   {

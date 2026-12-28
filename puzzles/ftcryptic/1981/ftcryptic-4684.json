@@ -48,7 +48,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1384,15 +1385,48 @@
    },
    "length": 6,
    "clue": {
-    "text": "Seg maybe started by 9",
+    "text": "9 eg maybe started by 9",
     "enumeration": "6"
    },
    "solution": "ENGINE",
-   "annotationWithheld": {
-    "why": "Held as 'Seg maybe started by 9': the first word 'Seg' is an OCR misreading, no page image exists to say what was printed, and only 'started by 9' (IGNITION) can be read.",
-    "clue": "Seg maybe started by 9",
-    "answer": "ENGINE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "started by 9",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "maybe",
+       "at": 5,
+       "note": "maybe suggests other possibilities, so the letters may be put in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "9",
+       "at": 0,
+       "gives": "NINE",
+       "note": "the figure is to be written out as a word"
+      },
+      {
+       "words": "eg",
+       "at": 2
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something, possibly number nine, was begun by number nine.",
+     "walkthrough": "The two 9s do different work: the first is a plain number to spell out, the second points to the answer at 9 Across.",
+     "definitionFit": "A car's motor is set going by the system named at 9 Across, when the driver turns the key."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "9"
+    }
    }
   },
   {

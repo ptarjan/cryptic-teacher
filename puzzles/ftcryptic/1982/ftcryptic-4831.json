@@ -50,7 +50,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -313,11 +314,39 @@
     "enumeration": "6"
    },
    "solution": "DEMEAN",
-   "annotationWithheld": {
-    "why": "Held as 'Lower the 15 average?': lower defines the answer and average gives MEAN, but 'the 15' gives no DE and looks misread; no page image exists and a web search found no copy of the clue.",
-    "clue": "Lower the 15 average?",
-    "answer": "DEMEAN",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the 15",
+       "at": 6,
+       "gives": "DE",
+       "note": "15 Down is a racetrack in a Stephen Foster song, whose dialect sings 'the' as DE"
+      },
+      {
+       "words": "average",
+       "at": 13,
+       "gives": "MEAN",
+       "note": "the mean is the arithmetical average"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked to bring down the average of fifteen things.",
+     "walkthrough": "The number is a cross-reference to 15 Down, not a quantity. The song's opening line puts its dialect 'the' straight in front of that place name.",
+     "definitionFit": "To lower yourself or someone else is to reduce their dignity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "15"
+    }
    }
   },
   {
