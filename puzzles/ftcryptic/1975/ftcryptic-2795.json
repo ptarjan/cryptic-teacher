@@ -57,7 +57,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -365,15 +366,49 @@
    },
    "length": 8,
    "clue": {
-    "text": "Proportion seen in dingy cox continuances",
+    "text": "Proportion seen in dingy continuance",
     "enumeration": "8"
    },
    "solution": "DURATION",
-   "annotationWithheld": {
-    "why": "Held as 'Proportion seen in dingy cox continuances': RATIO goes in DUN, but 'cox' is a garbled word and 'continuances' does not match the singular answer; no page image exists to read them.",
-    "clue": "Proportion seen in dingy cox continuances",
-    "answer": "DURATION",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "continuance",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "seen in",
+       "at": 11,
+       "note": "something seen in another thing is inside it, so one piece sits within the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dingy",
+       "at": 19,
+       "gives": "DUN",
+       "note": "dun is a dull greyish brown, so it can mean dingy"
+      },
+      {
+       "words": "Proportion",
+       "at": 0,
+       "gives": "RATIO",
+       "note": "a ratio is the proportion of one quantity to another"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something of a certain size is glimpsed carrying on in the gloom.",
+     "definitionFit": "Both words name the length of time for which something goes on."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dingy"
+    }
    }
   },
   {

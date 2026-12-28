@@ -50,7 +50,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -346,7 +347,7 @@
    },
    "length": 8,
    "clue": {
-    "text": "The entire ship's crew' is quite bewildered… 3. 2, 3r.",
+    "text": "The entire ship's crew is quite bewildered …",
     "enumeration": "3,2,3",
     "separators": [
      {
@@ -360,11 +361,28 @@
     ]
    },
    "solution": "ALLATSEA",
-   "annotationWithheld": {
-    "why": "Clue as held: \"The entire ship's crew' is quite bewildered… 3. 2, 3r.\". The OCR text may be misread or garbled and no page image exists to read it off, so it cannot be checked; the run's reading would need \"The entire ship's crew is quite bewildered…\" (OCR misread: the feed runs a garbled copy of the letter count (3,2,3) into the end of the clue and adds a stray quote mark), which is more than a misread and has no scan behind it.",
-    "clue": "The entire ship's crew' is quite bewildered… 3. 2, 3r.",
-    "answer": "ALLATSEA",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The entire ship's crew",
+      "at": 0,
+      "meaning": "during a voyage every one of the sailors is away from land"
+     },
+     {
+      "text": "quite bewildered",
+      "at": 26,
+      "meaning": "confused and with no idea what to do"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue pretends that a whole crew is confused; the crew is just out on the water, taken literally.",
+     "definitionFit": "Someone totally confused is said to be this, and so, literally, is every sailor aboard a ship on a voyage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bewildered"
+    }
    }
   },
   {

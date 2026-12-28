@@ -57,7 +57,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -602,15 +603,66 @@
    },
    "length": 8,
    "clue": {
-    "text": "Have telling effect on noter motorway illuminated before tea-break",
+    "text": "Have telling effect on motorway illuminated before tea-break",
     "enumeration": "8"
    },
    "solution": "MILITATE",
-   "annotationWithheld": {
-    "why": "Held as 'Have telling effect on noter motorway illuminated before tea-break': 'noter' is a garbled or stray word with no job (the rest is MI + LIT + an anagram of TEA), and no page image exists to read it.",
-    "clue": "Have telling effect on noter motorway illuminated before tea-break",
-    "answer": "MILITATE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Have telling effect on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 44,
+       "note": "before puts what comes earlier in the clue ahead of what comes later"
+      }
+     ],
+     "parts": [
+      {
+       "words": "motorway",
+       "at": 23,
+       "gives": "MI",
+       "note": "the M1 is the motorway from London to Leeds, its figure one written as a letter I"
+      },
+      {
+       "words": "illuminated",
+       "at": 32,
+       "gives": "LIT",
+       "note": "illuminated means lit, as a lamp is"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "break",
+         "at": 55,
+         "note": "a break smashes something up, so the letters are thrown into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tea",
+         "at": 51
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bright lights on a main road affect drivers before they stop at the services.",
+     "walkthrough": "'Tea-break' looks like a rest from work; split at the hyphen, it is a word and an instruction.",
+     "definitionFit": "A fact that weighs strongly in a decision, usually against something, is said to do this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "break"
+    }
    }
   },
   {
