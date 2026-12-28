@@ -15,8 +15,121 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-28",
+  "check": "36 entries, 64 crossings, 0 conflicts",
+  "looked": {
+   "2-down": {
+    "answer": "CHARGER",
+    "sure": 99,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "TEMPEST",
+    "sure": 99,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "CUTIN",
+    "sure": 98,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "YARMOUTH",
+    "sure": 99,
+    "flag": false
+   },
+   "9-down": {
+    "answer": "HAMPER",
+    "sure": 99,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "CLANG",
+    "sure": 95,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "ARBITER",
+    "sure": 97,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "HIP",
+    "sure": 97,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "NIGHT",
+    "sure": 99,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "NUMBERS",
+    "sure": 99,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "BAH",
+    "sure": 96,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "SAFETY",
+    "sure": 99,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "VOLUME",
+    "sure": 98,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "VOYAGER",
+    "sure": 98,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "MAMMOTH",
+    "sure": 99,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "CAPERS",
+    "sure": 96,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "UNTHRIFTY",
+    "sure": 99,
+    "flag": false
+   },
+   "27-down": {
+    "answer": "TESTY",
+    "sure": 95,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "PAMPA",
+    "sure": 98,
+    "flag": false
+   },
+   "33-across": {
+    "answer": "SMYRNA",
+    "sure": 99,
+    "flag": false
+   },
+   "34-across": {
+    "answer": "BREECHES",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +142,67 @@
    "clue": {
     "text": "Half a dozen get in in a big town, well, the neighbourhood anyhow",
     "enumeration": "8"
+   },
+   "solution": "VICINITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "well, the neighbourhood anyhow",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "get",
+       "at": 13,
+       "note": "get here means acquire, so the opening piece picks up what comes next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Half a dozen",
+       "at": 0,
+       "gives": "VI",
+       "note": "half a dozen is six, written VI in Roman numerals"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 20,
+         "pick": 2,
+         "note": "in means inside, so one piece sits within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a big town",
+         "at": 23,
+         "gives": "CITY",
+         "note": "a city is a large town"
+        },
+        {
+         "words": "in",
+         "at": 17,
+         "gives": "IN",
+         "note": "this first 'in' is used as its own two letters"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Six people manage to get into a large town, or at least somewhere near it.",
+     "walkthrough": "The repeated 'in' looks like a printing slip, but the two do different jobs: one is letters and the other an instruction.",
+     "definitionFit": "The area round about a place is what both expressions describe; 'well' and 'anyhow' are the setter's chatty hedging."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "get"
+    }
    }
   },
   {
@@ -42,6 +216,47 @@
    "clue": {
     "text": "One container in a larger one, empty, of course",
     "enumeration": "6"
+   },
+   "solution": "VACANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "empty, of course",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "in means inside, so one piece is put within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a larger one",
+       "at": 17,
+       "gives": "VAT",
+       "note": "'one' stands for container here, and a vat is a very big one"
+      },
+      {
+       "words": "One container",
+       "at": 0,
+       "gives": "CAN",
+       "note": "a can is a metal container for food or drink"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A box has been placed inside a bigger box, and there is naturally nothing in it.",
+     "walkthrough": "'Of course' is only the setter's conversational aside.",
+     "definitionFit": "A place with nothing or nobody in it is unoccupied."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -55,6 +270,29 @@
    "clue": {
     "text": "It is either a horse or a dish",
     "enumeration": "7"
+   },
+   "solution": "CHARGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a horse",
+      "at": 13,
+      "meaning": "a mount ridden by a knight or cavalry officer into battle"
+     },
+     {
+      "text": "a dish",
+      "at": 24,
+      "meaning": "a large flat plate for serving a joint of meat"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The dish is the old-fashioned half: a large platter, like the one on which Salome received John the Baptist's head.",
+     "definitionFit": "One sense is a cavalry mount, the other a large platter for carrying meat to the table."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dish"
+    }
    }
   },
   {
@@ -68,6 +306,12 @@
    "clue": {
     "text": "\"The margin\" (anag.)",
     "enumeration": "9"
+   },
+   "solution": "NIGHTMARE",
+   "annotationWithheld": {
+    "why": "\"The margin\" (anag.): the clue prints only the anagram fodder and its label, and no word defines NIGHTMARE",
+    "clue": "\"The margin\" (anag.)",
+    "answer": "NIGHTMARE"
    }
   },
   {
@@ -81,6 +325,34 @@
    "clue": {
     "text": "The play that deservedly received a storm of applause",
     "enumeration": "7"
+   },
+   "solution": "TEMPEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The play that deservedly received a storm of applause",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The play that deservedly received a storm of applause",
+       "at": 0,
+       "note": "'storm' is the hint: the play is a Shakespeare one whose title means violent weather"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The applause is a 'storm' because of the play's title, which is why it is deserved.",
+     "definitionFit": "Shakespeare's late play about Prospero has a title meaning a violent storm."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "storm"
+    }
    }
   },
   {
@@ -94,6 +366,36 @@
    "clue": {
     "text": "The clamour that might follow an appeal in the field",
     "enumeration": "6"
+   },
+   "solution": "OUTCRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The clamour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "OUT CRY",
+     "parts": [
+      {
+       "words": "might follow an appeal in the field",
+       "at": 17,
+       "note": "in cricket the fielders appeal to the umpire, and a shout that the batsman must go may come next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Noisy protest breaks out after a request for help is made.",
+     "walkthrough": "The appeal belongs to cricket, where fielders ask the umpire to dismiss a batsman, rather than to charity or the law courts.",
+     "definitionFit": "Both words describe a loud public uproar, often one of protest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "appeal"
+    }
    }
   },
   {
@@ -107,6 +409,54 @@
    "clue": {
     "text": "It would make a county in the North land",
     "enumeration": "5"
+   },
+   "solution": "UMBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It would make a county in the North land",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "would make",
+       "at": 3,
+       "note": "the answer would complete the longer word, so work back by taking the other letters away"
+      },
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in shows that the missing letters stand inside the words they complete"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a county",
+       "at": 14,
+       "gives": "NORTHUMBERLAND",
+       "note": "the most northerly county of England, on the Scottish border"
+      },
+      {
+       "words": "the North land",
+       "at": 26,
+       "gives": "NORTHLAND",
+       "note": "these two words are used as written, without 'the'"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Something could be turned into a new shire somewhere up north.",
+     "walkthrough": "Take the clue literally: it says what the answer does when placed between 'North' and 'land'. The answer is itself a brown earth pigment.",
+     "definitionFit": "Set between the two final words, this brown pigment completes the name of England's northernmost shire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "land"
+    }
    }
   },
   {
@@ -126,6 +476,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CUTIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is better to do this at a bridge table than when driving a car",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is better to do this at a bridge table than when driving a car",
+       "at": 0,
+       "note": "one action is a normal way to join a card game, but dangerous among traffic"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "At bridge, a newcomer draws a card from the pack to join a table. On the road, the same words mean swerving in front of another car.",
+     "definitionFit": "Card players join a game this way by drawing from the pack; motorists who do it swerve dangerously in front of others."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bridge"
+    }
    }
   },
   {
@@ -139,6 +517,32 @@
    "clue": {
     "text": "It's bigger in E. Anglia than in the I.O.W.",
     "enumeration": "8"
+   },
+   "solution": "YARMOUTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's bigger in E. Anglia than in the I.O.W.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's bigger in E. Anglia than in the I.O.W.",
+       "at": 0,
+       "note": "two English seaside places share a name, one in Norfolk and a much smaller one on the Isle of Wight"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "I.O.W. is the Isle of Wight, off England's south coast. The East Anglian namesake is a Norfolk resort with 'Great' in its full name.",
+     "definitionFit": "The Norfolk resort is a large town, while its namesake on the Isle of Wight is a tiny port."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -152,6 +556,34 @@
    "clue": {
     "text": "It's no hindrance but a help at a picnic",
     "enumeration": "6"
+   },
+   "solution": "HAMPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's no hindrance but a help at a picnic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's no hindrance but a help at a picnic",
+       "at": 0,
+       "note": "as a verb the word means to get in the way, but as a noun it is something useful for carrying food"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'No hindrance' plays on the verb, which means to impede; the picnic calls for the noun.",
+     "definitionFit": "The noun is a large wicker basket for food, whereas the verb means to obstruct."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hindrance"
+    }
    }
   },
   {
@@ -165,6 +597,32 @@
    "clue": {
     "text": "Sound of cymbals perhaps",
     "enumeration": "5"
+   },
+   "solution": "CLANG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sound of cymbals perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sound of cymbals perhaps",
+       "at": 0,
+       "note": "a straightforward description of the loud ringing noise of metal striking metal"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Perhaps' marks the cymbals as only one example of what might make this noise.",
+     "definitionFit": "It is a loud, resonant metallic noise, such as two brass plates make when struck together."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -178,6 +636,31 @@
    "clue": {
     "text": "He often settles a case out of court",
     "enumeration": "7"
+   },
+   "solution": "ARBITER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He often settles a case out of court",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He often settles a case out of court",
+       "at": 0,
+       "note": "a person to whom two sides take their dispute instead of going before a judge"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Disputing parties agree to accept this person's ruling, which spares them a lawsuit."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -191,6 +674,28 @@
    "clue": {
     "text": "Bone or fruit",
     "enumeration": "3"
+   },
+   "solution": "HIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bone",
+      "at": 0,
+      "meaning": "a part of the skeleton at the top of the leg"
+     },
+     {
+      "text": "fruit",
+      "at": 8,
+      "meaning": "the red berry left on a rose bush after flowering"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The fruit is the less familiar half: the red seed-case of a rose, often made into syrup.",
+     "definitionFit": "One sense is the pelvic joint of the body, the other the berry of a wild rose."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -204,6 +709,33 @@
    "clue": {
     "text": "\"Thou know'st the mask of —— is on my face,\" said Juliet",
     "enumeration": "5"
+   },
+   "solution": "NIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Thou know'st the mask of —— is on my face,\" said Juliet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Thou know'st the mask of —— is on my face,\" said Juliet",
+       "at": 0,
+       "note": "a quotation to complete, from the balcony scene of Shakespeare's Romeo and Juliet"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Juliet goes on to say that otherwise a maiden blush would colour her cheek: Romeo cannot see it because of the hour.",
+     "definitionFit": "This is the missing word in Shakespeare's line: darkness hides Juliet's blushes from Romeo."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mask"
+    }
    }
   },
   {
@@ -217,6 +749,12 @@
    "clue": {
     "text": "\"Ten operas\" (anag.)",
     "enumeration": "9"
+   },
+   "solution": "ESPERANTO",
+   "annotationWithheld": {
+    "why": "\"Ten operas\" (anag.): the clue prints only the anagram fodder and its label, and no word defines ESPERANTO",
+    "clue": "\"Ten operas\" (anag.)",
+    "answer": "ESPERANTO"
    }
   },
   {
@@ -230,6 +768,39 @@
    "clue": {
     "text": "The curve in the archer's bow",
     "enumeration": "3"
+   },
+   "solution": "ARC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The curve",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in means that the letters lie within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the archer's bow",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bowman's weapon is bent into its familiar shape.",
+     "walkthrough": "The whole clue also makes literal sense, since a drawn bow has just this shape.",
+     "definitionFit": "It is a section of the circumference of a circle."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -243,6 +814,42 @@
    "clue": {
     "text": "Go wrong, little worker, and be wrong",
     "enumeration": "6"
+   },
+   "solution": "ERRANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "be wrong",
+      "at": 29,
+      "note": "the answer is an adjective, so it matches 'wrong' as used after 'be'"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Go wrong",
+       "at": 0,
+       "gives": "ERR",
+       "note": "to err is to make a mistake"
+      },
+      {
+       "words": "little worker",
+       "at": 10,
+       "gives": "ANT",
+       "note": "an ant is a small insect known for its industry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A junior employee is urged to make mistakes and to be mistaken.",
+     "walkthrough": "The 'little worker' is an insect, a crossword regular.",
+     "definitionFit": "Someone who strays from the proper course or standard is at fault."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "worker"
+    }
    }
   },
   {
@@ -256,6 +863,41 @@
    "clue": {
     "text": "Bit of a machine that makes a chatter when out of order",
     "enumeration": "7"
+   },
+   "solution": "RATCHET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bit of a machine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "when out of order",
+       "at": 38,
+       "note": "something out of order has lost its proper arrangement, so the letters need rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "words": "chatter",
+       "at": 30
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A faulty component rattles noisily whenever it breaks down.",
+     "walkthrough": "'Out of order' suggests a breakdown, but the disorder is in the spelling.",
+     "definitionFit": "It is a toothed wheel or bar with a catch, letting a mechanism move one way only."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "order"
+    }
    }
   },
   {
@@ -269,6 +911,12 @@
    "clue": {
     "text": "Where Helen got mixed up with a poet",
     "enumeration": "9"
+   },
+   "solution": "TELEPHONE",
+   "annotationWithheld": {
+    "why": "Where Helen got mixed up with a poet: 'Helen' and 'poet' are the anagram fodder and 'got mixed up' the indicator, and no word is left to define TELEPHONE",
+    "clue": "Where Helen got mixed up with a poet",
+    "answer": "TELEPHONE"
    }
   },
   {
@@ -282,6 +930,41 @@
    "clue": {
     "text": "It is in those who give the verdict to give the damages",
     "enumeration": "8"
+   },
+   "solution": "INJURIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the damages",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 6,
+       "gives": "IN",
+       "note": "this word is used as its own two letters"
+      },
+      {
+       "words": "those who give the verdict",
+       "at": 9,
+       "gives": "JURIES",
+       "note": "juries decide whether the accused is guilty or not"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The power to award compensation lies with the members of a court panel.",
+     "walkthrough": "'Damages' suggests money awarded by a court, but here it means harm done.",
+     "definitionFit": "Physical harm suffered by the body is damage, and the plural covers several cases of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "damages"
+    }
    }
   },
   {
@@ -295,6 +978,34 @@
    "clue": {
     "text": "Yet only one book of the Bible",
     "enumeration": "7"
+   },
+   "solution": "NUMBERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Yet only one book of the Bible",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Yet only one book of the Bible",
+       "at": 0,
+       "note": "the title is a plural that suggests many, and yet it belongs to a single book"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Yet only one' plays on the title, which sounds like a quantity of books. It is the fourth in the Old Testament.",
+     "definitionFit": "The fourth part of the Old Testament has a plural title suggesting a great many, though it is a single work."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "only"
+    }
    }
   },
   {
@@ -308,6 +1019,32 @@
    "clue": {
     "text": "An exclamation of disgust",
     "enumeration": "3"
+   },
+   "solution": "BAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An exclamation of disgust",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An exclamation of disgust",
+       "at": 0,
+       "note": "a plain definition: a short word uttered in contempt or annoyance"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Scrooge says it before 'Humbug!' in Dickens's A Christmas Carol.",
+     "definitionFit": "Scrooge utters this contemptuous interjection just before 'Humbug!'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -321,6 +1058,34 @@
    "clue": {
     "text": "It should come first on the roads",
     "enumeration": "6"
+   },
+   "solution": "SAFETY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It should come first on the roads",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It should come first on the roads",
+       "at": 0,
+       "note": "a well-known British slogan about avoiding accidents puts this before the word 'first'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue plays on a familiar British slogan in which this word is followed by 'first'. No race is involved.",
+     "definitionFit": "Avoiding accidents ought to be every driver's priority, as the slogan ending in 'first' says."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "first"
+    }
    }
   },
   {
@@ -334,6 +1099,34 @@
    "clue": {
     "text": "Is this the maximum amount that can be put into a book?",
     "enumeration": "6"
+   },
+   "solution": "VOLUME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is this the maximum amount that can be put into a book?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Is this the maximum amount that can be put into a book?",
+       "at": 0,
+       "note": "one word serves both for how much something can hold and for a bound set of pages"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The question joins two senses of one word: the capacity of a container, and a book itself.",
+     "definitionFit": "The word means both cubic capacity, the most a thing will hold, and a bound publication."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "amount"
+    }
    }
   },
   {
@@ -347,6 +1140,31 @@
    "clue": {
     "text": "He travels by water",
     "enumeration": "7"
+   },
+   "solution": "VOYAGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He travels by water",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He travels by water",
+       "at": 0,
+       "note": "a plain definition: a person making a long journey by ship"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "Such a person makes a long journey, especially by sea."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -360,6 +1178,34 @@
    "clue": {
     "text": "Did this animal fly with its tail?",
     "enumeration": "7"
+   },
+   "solution": "MAMMOTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Did this animal fly with its tail?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Did this animal fly with its tail?",
+       "at": 0,
+       "note": "the tail is the end of the animal's name, whose last four letters spell a winged insect"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Did' is in the past because the animal is extinct. Its 'tail' is the last part of the word, not of the body.",
+     "definitionFit": "This extinct hairy elephant has a name that ends in the name of a flying insect."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tail"
+    }
    }
   },
   {
@@ -373,6 +1219,34 @@
    "clue": {
     "text": "What cook doesn't allow the maids to cut in the kitchen!",
     "enumeration": "6"
+   },
+   "solution": "CAPERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What cook doesn't allow the maids to cut in the kitchen!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What cook doesn't allow the maids to cut in the kitchen!",
+       "at": 0,
+       "note": "with 'cut', the word makes a phrase for skipping about playfully; it is also a pickled ingredient"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "To 'cut' these is to dance or frolic about, so the cook is forbidding high spirits, not knife work.",
+     "definitionFit": "They are playful leaps, which one is said to 'cut', and also pickled flower buds used in sauces."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cut"
+    }
    }
   },
   {
@@ -386,6 +1260,32 @@
    "clue": {
     "text": "Prodigal",
     "enumeration": "9"
+   },
+   "solution": "UNTHRIFTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prodigal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Prodigal",
+       "at": 0,
+       "note": "a plain definition: recklessly wasteful with money"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The Bible's Prodigal Son can suggest someone who returns home, but the word really means wasteful.",
+     "definitionFit": "Both adjectives describe a person who spends wastefully and does not save."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -399,6 +1299,31 @@
    "clue": {
     "text": "Quick to anger",
     "enumeration": "5"
+   },
+   "solution": "TESTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quick to anger",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Quick to anger",
+       "at": 0,
+       "note": "a plain definition: easily annoyed and short-tempered"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "An irritable, short-tempered person loses patience easily."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -412,6 +1337,41 @@
    "clue": {
     "text": "Anger would upset her",
     "enumeration": "5"
+   },
+   "solution": "REGAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "her",
+      "at": 18,
+      "note": "a woman to be named, here a character in Shakespeare"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "would upset",
+       "at": 6,
+       "note": "to upset something is to disturb it, so its letters are thrown into a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Anger",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "She is a woman who cannot bear crossness in others.",
+     "walkthrough": "'Her' says only that a woman's name is wanted; she is one of the two cruel daughters in Shakespeare's King Lear.",
+     "definitionFit": "The pronoun stands for a woman, here King Lear's second daughter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
    }
   },
   {
@@ -425,6 +1385,32 @@
    "clue": {
     "text": "S. American prairie",
     "enumeration": "5"
+   },
+   "solution": "PAMPA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "S. American prairie",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "S. American prairie",
+       "at": 0,
+       "note": "a plain definition: the grassy plain found in Argentina and its neighbours"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The word is more often met in the plural.",
+     "definitionFit": "It is the name for the vast treeless grassland of Argentina and Uruguay."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -438,6 +1424,42 @@
    "clue": {
     "text": "All that was left of the rasher that fell in the fire",
     "enumeration": "3"
+   },
+   "solution": "ASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "All that was left of the rasher that fell in the fire",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "left of",
+       "at": 13,
+       "note": "what is left of something is a part that remains, so only some of the letters survive"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the rasher",
+       "at": 21
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A slice of bacon drops into the flames and is burnt to nothing.",
+     "walkthrough": "The whole clue is both the wordplay and a literal description. A rasher is a British word for a slice of bacon.",
+     "definitionFit": "Burning reduces bacon to a grey powdery residue."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "left"
+    }
    }
   },
   {
@@ -451,6 +1473,12 @@
    "clue": {
     "text": "This gin is well mixed",
     "enumeration": "7"
+   },
+   "solution": "INSIGHT",
+   "annotationWithheld": {
+    "why": "This gin is well mixed: 'This gin' is the anagram fodder and 'is well mixed' the indicator, so no word is left to define INSIGHT",
+    "clue": "This gin is well mixed",
+    "answer": "INSIGHT"
    }
   },
   {
@@ -464,6 +1492,36 @@
    "clue": {
     "text": "Suggestion of a medical prescription for some sea air",
     "enumeration": "5"
+   },
+   "solution": "OZONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "some sea air",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "OZ ONE",
+     "parts": [
+      {
+       "words": "Suggestion of a medical prescription",
+       "at": 0,
+       "note": "a chemist's label might give a quantity as the short form of ounce followed by a single unit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A doctor hints that the patient should take a trip to the coast.",
+     "walkthrough": "Prescriptions once gave quantities in ounces. Bracing seaside air was popularly credited with containing this gas.",
+     "definitionFit": "The name of this form of oxygen was popularly used for fresh, invigorating air at the coast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "prescription"
+    }
    }
   },
   {
@@ -477,6 +1535,32 @@
    "clue": {
     "text": "Port of the Levant",
     "enumeration": "6"
+   },
+   "solution": "SMYRNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Port of the Levant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Port of the Levant",
+       "at": 0,
+       "note": "a plain definition: a harbour city of the eastern Mediterranean, given its older name"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The Levant is the old name for the lands of the eastern Mediterranean. The city is now called Izmir, in Turkey.",
+     "definitionFit": "It is the historic name of Izmir, the harbour city on Turkey's Aegean coast."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -490,6 +1574,32 @@
    "clue": {
     "text": "Garment that gave its name to an early edition of the Bible",
     "enumeration": "8"
+   },
+   "solution": "BREECHES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Garment that gave its name to an early edition of the Bible",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Garment that gave its name to an early edition of the Bible",
+       "at": 0,
+       "note": "the Geneva Bible of 1560 is nicknamed after the clothing it says Adam and Eve made from fig leaves"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The edition is the Geneva Bible of 1560, in which Adam and Eve sew fig leaves into this garment where other versions have aprons.",
+     "definitionFit": "These are short trousers, and the Geneva Bible is nicknamed after them for its wording of Genesis 3:7."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   }
  ]
