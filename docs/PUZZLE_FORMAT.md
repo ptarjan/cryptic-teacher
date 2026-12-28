@@ -65,7 +65,7 @@ comparison of an answer or entry keeps them (`source_rows.held_letters`; the wor
 the app takes digit keys. It needs a solution with a digit; a preamble alone never waives the letters-only rule,
 so an OCR l/1 slip is still refused (`source_rows.digits_waived`, `puzzle_integrity.check_digits`). A
 numerical (`numeric: true`, every answer a number) is a different thing: it is never queued for hints
-(`prereset_plan.backlog`, `clue_bag.pickable_ids`, `annotate_check.shape_due` and `hintless_overdue` all drop it), as wordplay reads answers as A-Z only.
+(`prereset_plan.backlog`, `clue_bag.pickable_ids`, `annotate_check.shape_due` and `hintless_overdue` all drop it), as wordplay reads answers as A-Z only. A Listener whose answers are all numbers is refused without the flag (`puzzle_integrity.check_numeric`).
 
 A puzzle whose printed grid is itself lopsided (not half-turn symmetric), confirmed from the page, files
 `asymmetric: true`: `tools/grid_halfturn.py` does not hold it, `tools/failed_inputs.py` releases a record held on

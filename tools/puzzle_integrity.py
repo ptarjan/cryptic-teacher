@@ -1571,6 +1571,15 @@ def check_asymmetric(puzzle, flags):
         flags.append(("SHAPE", pid, "asymmetric: true but the grid is half-turn symmetric: drop the flag"))
 
 
+def check_numeric(puzzle, flags):
+    """A Listener whose answers are all figures is a numerical: without
+    `numeric: true` it is queued for hints, which read answers as A-Z only."""
+    answers = [e["solution"] for e in puzzle.get("entries") or [] if e.get("solution")]
+    if (series_meta.of(puzzle) == "listener" and answers and puzzle.get("numeric") is not True
+            and all(re.fullmatch(r"[0-9]+", a) for a in answers)):
+        flags.append(("SHAPE", puzzle.get("id"), "every answer is a number: file numeric: true"))
+
+
 def check_symbols(puzzle, flags):
     """check_digits for `symbols: true`, the waiver for printed keyboard symbols."""
     if "symbols" not in puzzle:
@@ -1647,6 +1656,7 @@ def check_puzzle(puzzle, today, flags):
     check_puzzle_text(puzzle, flags)
     check_preamble(puzzle, flags)
     check_digits(puzzle, flags)
+    check_numeric(puzzle, flags)
     check_symbols(puzzle, flags)
     check_asymmetric(puzzle, flags)
     check_theme_clue(puzzle, flags)

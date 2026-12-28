@@ -89,6 +89,11 @@ same("numerical solutions are still grid answers",
 schema = json.load(open("tools/data/puzzle.schema.json"))
 same("schema declares digits", schema["properties"]["digits"]["const"], True)
 
+for extra, want in (({}, 1), ({"numeric": True}, 0)):
+    flags = []
+    puzzle_integrity.check_numeric({"id": "listener-99999", "entries": [{"solution": "72"}], **extra}, flags)
+    same(f"a Listener of numbers needs numeric: true {extra}", len(flags), want)
+
 # The app takes digits only under the same condition
 APP_RULE = """
 const src = require("./tools/app_src.js").read(".");
