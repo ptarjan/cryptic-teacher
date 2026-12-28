@@ -126,7 +126,8 @@ def write_share(conn, prefix, out, shims=None):
     all. `shims`: {shim name: its hash before the rows were made} of the part; the text of each that is another now goes too."""
     import puzzle_paths
     import row_cache
-    tmp = out.with_name(f".{out.name}")
+    # Two scripts of one job can make the same part at once: each writes its own file, and the last one whole stands.
+    tmp = out.with_name(f".{out.name}.{os.getpid()}")
     tmp.unlink(missing_ok=True)
     with sqlite3.connect(tmp) as share:
         share.execute(row_cache.ROWS_TABLE)

@@ -14,6 +14,7 @@ import sqlite3
 import sys
 import tempfile
 from pathlib import Path
+from types import SimpleNamespace
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
@@ -116,6 +117,29 @@ for k in jobs:
     check(f"with no part from another, {row_share.JOBS[k]} makes all", run(f"maker-{k}", row_share.JOBS[k]), sorted(every))
     row_share.write_share = real
     shares[k] = tmp / f"share-{k}"
+
+
+def both(conn, prefix, out, shims=None):
+    """The part, written while another process of the job writes the same one from start to end."""
+    rows = conn.execute("SELECT key, val, deps, used FROM rows WHERE key >= ? AND key < ?", (prefix + ":", prefix + ";")).fetchall()
+
+    def midway():
+        yield rows[0]
+        if not (pid := os.fork()):
+            code = 1
+            try:
+                real(SimpleNamespace(execute=lambda *a: rows), prefix, out, shims)
+                code = 0
+            finally:
+                os._exit(code)
+        check("another process writes the part whole", os.waitpid(pid, 0)[1], 0)
+        yield from rows[1:]
+    real(SimpleNamespace(execute=lambda *a: midway()), prefix, out, shims)
+
+
+real, row_share.write_share = row_share.write_share, both
+check("two scripts of a job may write its part at once", run("both", row_share.JOBS[OWN]), sorted(every))
+row_share.write_share = real
 
 others = {k: s for k, s in shares.items() if k != OWN}
 check("a job makes its own part and takes the rest", run("one", row_share.JOBS[OWN], others), sorted(of(OWN)))
