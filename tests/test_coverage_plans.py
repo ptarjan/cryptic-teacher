@@ -96,7 +96,9 @@ led = coverage.Ledger("tls", "numbers")
 led.exists, led.filed = {1, 2, 3}, {3}
 led.claim(1, "gale", "blank-clues")
 led.dates = {1: {"1990-01-05"}}
-assert coverage.piles_by_key({"tls": led}) == {"tls": {"reread": [1, "1990-01-05"]}}
+aliases = {}
+assert coverage.piles_by_key({"tls": led}, aliases=aliases) == {"tls": {"reread": [1]}}, "counted once"
+assert aliases == {"tls": {"reread": ["1990-01-05"]}}, "and found by its date"
 # The same walk gives a row a puzzle of the target, with its estimated date.
 led.estimate = lambda n: 726473  # 1990-01-06
 rows = []

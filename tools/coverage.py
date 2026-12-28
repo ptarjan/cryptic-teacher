@@ -1615,9 +1615,10 @@ def moved(nights):
     return coverage_plans.last_fell([(day, pile_counts(ledger)) for day, ledger in nights])
 
 
-def piles_by_key(ledgers, items=None):
-    """{series: {coverage_plans key: [print date or number]}} of the target's missing puzzles: which pile each is in,
-    for tools/pile_track.py. A numbered series' puzzle is under its number and, where a page's date is known, that too.
+def piles_by_key(ledgers, items=None, aliases=None):
+    """{series: {coverage_plans key: [print date or number]}} of the target's missing puzzles, each once: which pile
+    each is in, for tools/pile_track.py. `aliases`, a dict, gets the other names of those puzzles, {series: {key:
+    [print date]}}: a numbered series' page dates, kept apart so that a puzzle is never counted again under its date.
     `items`, a list, also gets one row a puzzle from the same walk: [series, number or print date, pile,
     "source/cause", the print dates of its pages, the estimated print date or None]."""
     out = {}
@@ -1628,7 +1629,9 @@ def piles_by_key(ledgers, items=None):
             if coverage_plans.outside(*bucket):
                 continue
             pile, dates = coverage_plans.plan_key(*bucket), sorted(led.dates.get(key, ()))
-            piles[pile] += [key, *dates]
+            piles[pile].append(key)
+            if aliases is not None and dates:
+                aliases.setdefault(s, {}).setdefault(pile, []).extend(dates)
             if items is not None:
                 day = led.estimate(key) if led.estimate and isinstance(key, int) else None
                 items.append([s, key, pile, "/".join(bucket), dates,
@@ -1641,8 +1644,9 @@ def piles_by_key(ledgers, items=None):
 def write_piles(ledgers):
     """Save piles_by_key() for the pile tracker (piles.json) and its row a puzzle (missing.json)."""
     at, items = datetime.datetime.now().astimezone().isoformat(timespec="seconds"), []
-    keys = piles_by_key(ledgers, items)
-    for name, held in (("piles", {"keys": keys}), ("missing", {"items": items})):
+    aliases = {}
+    keys = piles_by_key(ledgers, items, aliases)
+    for name, held in (("piles", {"keys": keys, "dates": aliases}), ("missing", {"items": items})):
         tmp = STATE / f"{name}.tmp"
         tmp.write_text(json.dumps({"at": at, **held}, separators=(",", ":")))
         tmp.replace(STATE / f"{name}.json")

@@ -379,7 +379,10 @@ def index(state):
     held = load(PILES, {})
     if state.get("map_at") != held.get("at"):
         state["map_at"], state["moved"] = held.get("at"), {}
-    out = {s: {str(k): pile for pile, keys in piles.items() for k in keys} for s, piles in held.get("keys", {}).items()}
+    out = {}
+    for part in ("keys", "dates"):  # each puzzle under its own key, and under its page's date
+        for s, piles in held.get(part, {}).items():
+            out.setdefault(s, {}).update({str(k): pile for pile, keys in piles.items() for k in keys})
     for name, pile in state.setdefault("moved", {}).items():
         s, key = name.split("/", 1)
         out.setdefault(s, {})[key] = pile
