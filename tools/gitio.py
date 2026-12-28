@@ -10,7 +10,9 @@ A git that cannot be started, and a timeout, raise from all of them.
 """
 import functools
 import io
+import itertools
 import os
+import struct
 import subprocess
 import time
 from pathlib import Path
@@ -29,6 +31,41 @@ def run(*args, repo=None, **how):
 def out(*args, check=True, **how):
     done = run(*args, check=check, **how)
     return done.stdout if done.returncode == 0 else None
+
+
+def loose_packs(objects):
+    """The packs of the folder `objects` (a clone's .git/objects) that its multi-pack-index does not cover, so that
+    git looks in each of them for every object."""
+    held, index = {p.stem for p in (objects / "pack").glob("pack-*.idx")}, objects / "pack" / "multi-pack-index"
+    try:
+        with open(index, "rb") as f:
+            head = f.read(12)   # MIDX, a byte each for the version, the hash, the chunks and the bases; the packs' number
+            if head[:4] != b"MIDX":
+                return held
+            table = [struct.unpack(">4sQ", f.read(12)) for _ in range(head[6] + 1)]
+            at, end = next((a, b) for (name, a), (_, b) in itertools.pairwise(table) if name == b"PNAM")
+            f.seek(at)
+            return held - {name.decode().rpartition(".")[0] for name in f.read(end - at).split(b"\0") if name}
+    except (OSError, struct.error, StopIteration):   # none, or none that reads
+        return held
+
+
+def index_packs(repo, most=40, timeout=300):
+    """Have one index cover all packs of `repo` once more than `most` lie outside it. Nothing is repacked. Returns what
+    went wrong, "" when nothing did."""
+    try:
+        if len(loose_packs(Path(repo) / ".git" / "objects")) <= most:
+            return ""
+        with subprocess.Popen(["git", "-C", str(repo), "multi-pack-index", "write", "--no-progress"], text=True,
+                              stdout=subprocess.DEVNULL, stderr=subprocess.PIPE) as git:
+            try:
+                said = git.communicate(timeout=timeout)[1]
+            except subprocess.TimeoutExpired:
+                git.terminate()   # not killed: git takes its lock file away as it goes
+                return f"not done in {timeout} s"
+        return "" if git.returncode == 0 else said.strip() or f"git ended with {git.returncode}"
+    except OSError as e:
+        return str(e)
 
 
 def blobs(specs, repo=None, **how):

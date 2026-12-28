@@ -153,7 +153,13 @@ costs that wait and nothing else.
 **When master moved first.** A session reads `master`, which can be ahead of home's tree. Before home lands a result it
 looks at each puzzle on `master` as the last poll fetched it: one whose answers, or hints, are there already is settled
 with no check, no failure record and no second run (`cloud_burn.py there`). A ledger that cannot be read or written
-settles nothing: the runner's results wait for a later poll, and the log says what git said.
+settles nothing: the runner's results wait for a later poll, and the log says what git said. A batch the ledger lacks
+because its offer did not get through is offered again at each poll once its session has pushed.
+
+**A push that times out.** Every small push from home (kept work, offers, the ledger, deleted branches) goes through
+`cloud_burn.py push`, which tries again after each of `PUSH_WAITS` seconds and says so only when the last try fails too.
+Before the poll pushes, it has one index cover the clone's packs when more than 40 lie outside it
+(`gitio.py index_packs`): git looks for an object in every pack that has no such index. It repacks nothing.
 
 **What home does after.** It reads the ledger at every poll, writes the landed rows, clears the puzzle's failures, asks
 for the scan of a misread clue again, and keeps the puzzle leased until its own tree has the published file.

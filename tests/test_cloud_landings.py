@@ -253,10 +253,54 @@ class Ledger(t.Origin):
         self.offered("batch-a", "times-1")
         cl.forget(["batch-a"])
         self.push("batch-a", {"times-1": t.result(base=self.base)})
-        cb.poll()
+        with self.broken("push", "fatal: the remote hung up\n"):
+            self.assertIn("could not be offered", self.polled())
         self.assertEqual(self.home(), [])
         cb.poll(now=time.time() + cl.WAIT_S + 60)
         self.assertEqual(self.home(), ["times-1"])
+
+    def test_an_offer_that_did_not_get_through_is_made_again_at_the_next_poll(self):
+        with self.broken("push", "fatal: the remote hung up\n"), contextlib.redirect_stdout(io.StringIO()):
+            self.offered("batch-a", "times-1", "times-2")
+        self.assertEqual((cl.read()[0], self.started), ({}, []))
+        self.polled()
+        self.assertEqual(cl.read()[0], {})   # its session has pushed nothing yet
+        self.push("batch-a", {"times-1": t.result(base=self.base)})
+        self.polled()
+        self.assertEqual([j["ids"] for j in cl.read()[0]["batch-a"]["jobs"]], [["times-1"], ["times-2"]])
+        self.assertEqual((self.home(), self.started), ([], [1]))
+        with self.runner():
+            self.assertEqual(cl.claim(5), ["times-1"])
+
+    def test_a_push_that_times_out_is_made_again_within_a_bound(self):
+        real, tries, waits = cb.git, [], []
+
+        def slow(fails, arrives=False):
+            def git(*args, **kw):
+                if args[0] != "push":
+                    return real(*args, **kw)
+                tries.append(args)
+                if len(tries) > fails:
+                    return real(*args, **kw)
+                if arrives:
+                    real(*args, **kw)
+                raise subprocess.TimeoutExpired("git push", 300)
+            tries.clear()
+            waits.clear()
+            return mock.patch.object(cb, "git", git)
+        said = io.StringIO()
+        with mock.patch.object(cb.time, "sleep", waits.append), contextlib.redirect_stdout(said):
+            with slow(len(cb.PUSH_WAITS)):
+                self.offered("batch-a", "times-1")
+            self.assertEqual((waits, said.getvalue()), (list(cb.PUSH_WAITS), ""))
+            with slow(1, arrives=True):   # it had got there, and is not written twice
+                self.offered("batch-b", "times-2")
+            self.assertEqual((sorted(cl.read()[0]), said.getvalue()), (["batch-a", "batch-b"], ""))
+            with slow(99):
+                self.offered("batch-c", "times-3")
+            self.assertEqual(len(tries), len(cb.PUSH_WAITS) + 1)
+        self.assertIn("batch-c could not be offered", said.getvalue())
+        self.assertNotIn("batch-c", cl.read()[0])
 
     def test_of_two_at_once_one_stands(self):
         self.offered("batch-a", "times-1")

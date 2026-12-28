@@ -8,6 +8,7 @@ import ast
 import io
 import os
 import subprocess
+import tempfile
 from pathlib import Path
 
 import _calls
@@ -206,6 +207,28 @@ def test_gh(monkeypatch):
     out = io.StringIO()
     gitio.gh(["x"], (0,), stdout=out)
     assert out.getvalue() == "part", "a new try starts the file afresh"
+
+
+def test_packs_are_indexed_together_past_the_limit():
+    with tempfile.TemporaryDirectory() as name:
+        repo = Path(name)
+        objects = repo / ".git" / "objects"
+        me = ("-c", "user.name=x", "-c", "user.email=x@example.com", "-c", "commit.gpgsign=false")
+
+        def packs(n):
+            for _ in range(n):
+                gitio.out(*me, "commit", "-q", "--allow-empty", "-m", f"commit {len(list(objects.glob('pack/*.pack')))}", repo=repo)
+                gitio.out("repack", "-q", "-d", repo=repo)
+        gitio.out("init", "-q", str(repo))
+        packs(3)
+        assert len(gitio.loose_packs(objects)) == 3
+        assert gitio.index_packs(repo, most=3) == "" and not (objects / "pack" / "multi-pack-index").exists()
+        assert gitio.index_packs(repo, most=2) == "" and not gitio.loose_packs(objects)
+        packs(1)
+        assert len(gitio.loose_packs(objects)) == 1 and len(list(objects.glob("pack/*.pack"))) == 4, "nothing is repacked"
+        (objects / "pack" / "multi-pack-index.lock").touch()
+        assert "lock" in gitio.index_packs(repo, most=0), "a failure is said, not raised"
+    assert gitio.index_packs(repo) == "", "no clone there"
 
 
 def test_no_caller_clashes_with_gitio_output():

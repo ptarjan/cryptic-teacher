@@ -128,6 +128,8 @@ HOME_S = 60
 SLOW, JUDGED, FIRSTS = 3, 50, 5
 #: A closed batch's branch is deleted after this: the session's report has been read by then.
 KEEP_BRANCH_S = 6 * 3600
+#: The seconds between the tries of a push that times out (push).
+PUSH_WAITS = (10, 30)
 #: What reading a puzzle, or a stranger's annotations of one, ends with when it cannot be done.
 UNREAD = (SystemExit, OSError, ValueError, LookupError, TypeError, AttributeError, subprocess.CalledProcessError)
 #: Where the burn keeps the note a stopped conversation is resumed with (ct-prereset-<id>.resume).
@@ -840,7 +842,7 @@ def push_kept(batch, ids):
     tree = gitio.out("mktree", repo=REPO, input="".join(rows), timeout=300).strip()
     commit = git("-c", "user.name=Hint batch", "-c", "user.email=noreply@anthropic.com", "-c", "commit.gpgsign=false",
                  "commit-tree", tree, "-m", f"Kept for hint batch {batch}").strip()
-    git("push", "-q", "--no-verify", "origin", f"+{commit}:refs/heads/{KEPT}{batch}")
+    push(f"+{commit}:refs/heads/{KEPT}{batch}")
     return True
 
 
@@ -859,7 +861,12 @@ def wait_for_kept(batch, ids, why):
 
 def drop_kept(batch):
     """Delete the branch push_kept made for `batch`, whose session no longer needs it. Home has the files."""
-    gitio.run("push", "-q", "--no-verify", "origin", f":refs/heads/{KEPT}{batch}", repo=REPO, timeout=300)
+    try:
+        push(f":refs/heads/{KEPT}{batch}")
+    except subprocess.CalledProcessError:   # there is none
+        pass
+    except subprocess.TimeoutExpired as e:
+        print(f"cloud: batch {batch}: the branch of its kept work could not be deleted: {e}")
 
 
 def send(batch, ids, run=subprocess.run):
@@ -933,6 +940,19 @@ def send(batch, ids, run=subprocess.run):
 
 def git(*args, text=True):
     return gitio.out(*args, repo=REPO, text=text, timeout=300)
+
+
+def push(ref, *options):
+    """Push `ref` to origin: every small push of the cloud lane from home. One that times out is made again after each
+    of PUSH_WAITS seconds, and only the last timeout is raised; what git refuses is raised at once."""
+    for wait in (*PUSH_WAITS, None):
+        try:
+            return git("push", "-q", "--no-verify", *options, "origin", ref)
+        except subprocess.TimeoutExpired:
+            if wait is None:
+                raise
+            time.sleep(wait)
+    raise AssertionError("not reached")
 
 
 def have(commit):
@@ -1409,6 +1429,15 @@ def poll(now=None):
         heads[ref.removeprefix("refs/heads/" + BRANCH)] = sha
     if master := heads.pop("refs/heads/master", None):
         note_master(master)
+    if ledger is not None and cloud_landings.at_cloud():
+        for batch, rec in recs.items():
+            # Sent as the runner's to land, but the offer did not get through: made again before home would land any.
+            if rec.get("land") and not rec.get("closed") and heads.get(batch) and batch not in ledger and now < rec["until"]:
+                jobs = [j for j in jobs_of(rec) if not set(j["ids"]) & set(rec.get("got", ()))]
+                written = cloud_landings.offer(batch, jobs, rec["until"])
+                if written is None:
+                    break   # the next poll tries them all: each has waited out its tries
+                ledger = written
     for batch, rec in recs.items():
         sha, ref = heads.get(batch), REF + batch
         if rec.get("closed") and not rec.get("again"):   # again: some of it is the runner's once more (cloud_landings.offer_again)
@@ -1425,7 +1454,11 @@ def poll(now=None):
                     except (OSError, subprocess.CalledProcessError) as e:
                         print(f"cloud: batch {batch}: what it left is not kept yet, so its branch stays: {e}")
                         continue
-                    git("push", "-q", "origin", f":refs/heads/{BRANCH}{batch}")
+                    try:
+                        push(f":refs/heads/{BRANCH}{batch}")
+                    except subprocess.TimeoutExpired as e:
+                        print(f"cloud: batch {batch}: its branch could not be deleted yet: {e}")
+                        continue
                 if rec.get("kept"):
                     drop_kept(batch)
                 gitio.run("update-ref", "-d", ref, repo=REPO)
@@ -1782,6 +1815,9 @@ def main(argv):
             except BlockingIOError:
                 return 0
             at, ok = time.time(), False
+            why = gitio.index_packs(gitio.live_checkout(REPO))   # before the pushes, which look for objects in every pack
+            if why:
+                print(f"cloud: the clone's packs could not be indexed together: {why}", flush=True)
             try:
                 poll()
                 ok = True

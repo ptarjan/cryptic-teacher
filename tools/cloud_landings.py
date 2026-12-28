@@ -123,8 +123,8 @@ def change(edit):
         if json.dumps(ledger, sort_keys=True) == before:
             return ledger
         try:
-            cb.git("push", "-q", "--no-verify", f"--force-with-lease=refs/heads/{BRANCH}:{was}", "origin",
-                   f"{commit(ledger)}:refs/heads/{BRANCH}")
+            # One that timed out may have got there: the next try is then refused, and a fresh look finds it written.
+            cb.push(f"{commit(ledger)}:refs/heads/{BRANCH}", f"--force-with-lease=refs/heads/{BRANCH}:{was}")
             return ledger
         except subprocess.CalledProcessError as e:
             if turn == TRIES - 1 or not any(w in e.stderr for w in ("stale info", "rejected", "cannot lock ref")):
@@ -151,13 +151,15 @@ def start_workflow():
 
 
 def offer(batch, jobs, until):
-    """A batch sent is the runner's to land. A failure is only said: nothing lands there then, and home's wait ends."""
+    """A batch sent is the runner's to land. Returns the ledger, or None after saying why it could not be written: the
+    poll offers the batch again (cloud_burn.poll), until home has waited WAIT_S for the runner."""
     try:
-        change(lambda ledger: ledger.setdefault(batch, {"jobs": jobs, "until": int(until) - MARGIN_S, "done": {}}))
+        ledger = change(lambda ledger: ledger.setdefault(batch, {"jobs": jobs, "until": int(until) - MARGIN_S, "done": {}}))
     except UNSAID as e:
         unsaid(f"batch {batch} could not be offered to the landing workflow", e)
-        return
+        return None
     start_workflow()
+    return ledger
 
 
 def offer_again(most, now=None):
