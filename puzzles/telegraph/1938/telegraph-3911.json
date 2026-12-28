@@ -15,8 +15,61 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-28",
+  "check": "34 entries, 68 crossings, 0 conflicts, agrees with the 28 answers the paper printed",
+  "printed": {
+   "1-down": "FALLOUT",
+   "2-down": "PARAGON",
+   "3-down": "CONSORT",
+   "5-across": "DELUDE",
+   "5-down": "DROUGHT",
+   "6-down": "LETDOWN",
+   "7-down": "DRAGGLE",
+   "8-across": "MACAROON",
+   "9-across": "OUTLAW",
+   "10-across": "ALLATSEA",
+   "11-across": "GROGGY",
+   "12-across": "OUTOFREACH",
+   "13-down": "TERN",
+   "14-down": "FEAR",
+   "15-across": "TENET",
+   "16-across": "TINDER",
+   "17-down": "ISIS",
+   "18-down": "DOOR",
+   "19-across": "CANARD",
+   "21-down": "AMATEUR",
+   "22-down": "DOITNOW",
+   "23-down": "STOPGAP",
+   "25-down": "SPANNER",
+   "26-down": "NEMESIS",
+   "27-across": "ONTHESPREE",
+   "29-across": "PATENTEE",
+   "30-across": "CAVERN",
+   "31-across": "ACADEMIC"
+  },
+  "looked": {
+   "20-down": {
+    "answer": "ALABAMA",
+    "sure": 98,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "HAWAII",
+    "sure": 93,
+    "flag": false
+   },
+   "32-across": {
+    "answer": "BARROW",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -36,7 +89,29 @@
      }
     ]
    },
-   "solution": "FALLOUT"
+   "solution": "FALLOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Military order",
+      "at": 0,
+      "meaning": "a drill command telling soldiers to leave their places in the ranks"
+     },
+     {
+      "text": "to disagree",
+      "at": 15,
+      "meaning": "to quarrel and stop being friends"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Read straight through, it is an instruction to argue. Cut it after 'order' and each half gives the same phrase.",
+     "definitionFit": "Soldiers hear it when they are dismissed from the ranks, and friends do it when they quarrel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
+   }
   },
   {
    "number": 2,
@@ -50,7 +125,40 @@
     "text": "An excellent person, or pagan reformed",
     "enumeration": "7"
    },
-   "solution": "PARAGON"
+   "solution": "PARAGON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An excellent person",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "reformed",
+       "at": 30,
+       "note": "reformed means formed again, so the letters are put into a new shape"
+      }
+     ],
+     "parts": [
+      {
+       "words": "or pagan",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is either a model citizen or a heathen who has mended their ways.",
+     "walkthrough": "'Or' looks like a mere joining word between two descriptions, but its letters are needed.",
+     "definitionFit": "A model of virtue or perfection is someone of outstanding quality."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reformed"
+    }
+   }
   },
   {
    "number": 3,
@@ -64,7 +172,12 @@
     "text": "A companion is finally kind",
     "enumeration": "7"
    },
-   "solution": "CONSORT"
+   "solution": "CONSORT",
+   "annotationWithheld": {
+    "why": "'A companion is finally kind': 'A companion' defines CONSORT and 'finally kind' gives the closing SORT, but no clue word gives the opening CON",
+    "clue": "A companion is finally kind",
+    "answer": "CONSORT"
+   }
   },
   {
    "number": 4,
@@ -77,6 +190,45 @@
    "clue": {
     "text": "Islands, also a human",
     "enumeration": "7"
+   },
+   "solution": "ANDAMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Islands",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "also",
+       "at": 9,
+       "gives": "AND",
+       "note": "also means and, in addition"
+      },
+      {
+       "words": "a",
+       "at": 14
+      },
+      {
+       "words": "human",
+       "at": 16,
+       "gives": "MAN",
+       "note": "a human is a man, in the old general sense"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some islands are at the same time a person.",
+     "walkthrough": "The islands lie in the Bay of Bengal, and are usually named together with the Nicobars.",
+     "definitionFit": "This is the name of an archipelago in the Bay of Bengal, between India and Burma."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "human"
+    }
    }
   },
   {
@@ -91,7 +243,12 @@
     "text": "Deceive with more than dodge",
     "enumeration": "6"
    },
-   "solution": "DELUDE"
+   "solution": "DELUDE",
+   "annotationWithheld": {
+    "why": "'Deceive with more than dodge': 'Deceive' defines DELUDE and 'dodge' gives ELUDE, but no clue word gives the opening D; 'more than' only says something is added",
+    "clue": "Deceive with more than dodge",
+    "answer": "DELUDE"
+   }
   },
   {
    "number": 5,
@@ -105,7 +262,33 @@
     "text": "Farmers will tell you it's anything but easy going in this",
     "enumeration": "7"
    },
-   "solution": "DROUGHT"
+   "solution": "DROUGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Farmers will tell you it's anything but easy going in this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Farmers will tell you it's anything but easy going in this",
+       "at": 0,
+       "note": "ask what weather makes life hardest for someone growing crops"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Anything but easy' also hints at 'rough', which can be seen in the middle of the answer.",
+     "definitionFit": "A long spell without rain makes life hard for anyone raising crops or livestock."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "going"
+    }
+   }
   },
   {
    "number": 6,
@@ -125,7 +308,33 @@
      }
     ]
    },
-   "solution": "LETDOWN"
+   "solution": "LETDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lower",
+       "at": 0,
+       "note": "read it as a verb: to bring something to a smaller height, as with a rope or a hem"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Lower' could be an adjective, 'further down', or even the noise of a cow. Here it is a verb.",
+     "definitionFit": "To drop something gently on a rope, or to lengthen a hem, is to do this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Lower"
+    }
+   }
   },
   {
    "number": 7,
@@ -139,7 +348,12 @@
     "text": "This can be made from egg and lard",
     "enumeration": "7"
    },
-   "solution": "DRAGGLE"
+   "solution": "DRAGGLE",
+   "annotationWithheld": {
+    "why": "'This can be made from egg and lard': DRAGGLE is an anagram of 'egg' and 'lard', but no word in the clue defines it",
+    "clue": "This can be made from egg and lard",
+    "answer": "DRAGGLE"
+   }
   },
   {
    "number": 8,
@@ -153,7 +367,34 @@
     "text": "Scottish biscuit?",
     "enumeration": "8"
    },
-   "solution": "MACAROON"
+   "solution": "MACAROON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scottish biscuit?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Scottish biscuit?",
+       "at": 0,
+       "note": "the treat is Scottish only in how its name begins, with the start of many a Highland surname"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Mac' is Gaelic for 'son of' and a nickname for a Scot. Nothing else about the biscuit is Scottish, which is why the clue ends in a question mark.",
+     "definitionFit": "This almond or coconut sweetmeat opens with the 'Mac' of so many Scots surnames."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Scottish"
+    }
+   }
   },
   {
    "number": 9,
@@ -167,7 +408,34 @@
     "text": "What one would like to make many an in-law!",
     "enumeration": "6"
    },
-   "solution": "OUTLAW"
+   "solution": "OUTLAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What one would like to make many an in-law!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What one would like to make many an in-law!",
+       "at": 0,
+       "note": "swap the little word at the front of 'in-law' for its opposite, and the tiresome relative is banished"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It is the old mother-in-law grumble: the relative would be better banished, and the two words differ only in how they start.",
+     "definitionFit": "A person banished from society is what the weary spouse wishes a relative by marriage could become."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "in-law"
+    }
+   }
   },
   {
    "number": 10,
@@ -191,7 +459,41 @@
      }
     ]
    },
-   "solution": "ALLATSEA"
+   "solution": "ALLATSEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quite astray",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Quite",
+       "at": 0,
+       "gives": "ALL",
+       "note": "quite here means completely, wholly"
+      },
+      {
+       "words": "astray",
+       "at": 6,
+       "gives": "ATSEA",
+       "note": "astray means lost or bewildered, like a ship that has missed its course"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "walkthrough": "The two words define the phrase as a whole and also supply its parts in order.",
+     "definitionFit": "Someone completely lost or bewildered is described by this nautical idiom."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Quite"
+    }
+   }
   },
   {
    "number": 11,
@@ -205,7 +507,34 @@
     "text": "Having spliced the main brace too well?",
     "enumeration": "6"
    },
-   "solution": "GROGGY"
+   "solution": "GROGGY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Having spliced the main brace too well?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Having spliced the main brace too well?",
+       "at": 0,
+       "note": "splicing the main brace is naval slang for serving out an extra tot of rum, so this sailor has overdone the drinking"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like expert rope work. In the Royal Navy 'splice the main brace' is the order for an extra issue of rum, and rum and water is grog.",
+     "definitionFit": "A sailor who has drunk too much of the rum ration is unsteady on their feet."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spliced"
+    }
+   }
   },
   {
    "number": 12,
@@ -216,7 +545,7 @@
    },
    "length": 10,
    "clue": {
-    "text": "Unattain a b le",
+    "text": "Unattainable",
     "enumeration": "3,2,5",
     "separators": [
      {
@@ -229,7 +558,32 @@
      }
     ]
    },
-   "solution": "OUTOFREACH"
+   "solution": "OUTOFREACH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unattainable",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Unattainable",
+       "at": 0,
+       "note": "something unattainable is too far off to be grasped or achieved"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a plain definition with no letter-play; the word lengths and the crossings do the rest.",
+     "definitionFit": "Something that cannot be got at lies beyond the stretch of one's arm."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 13,
@@ -243,7 +597,42 @@
     "text": "A bird torn in pieces",
     "enumeration": "4"
    },
-   "solution": "TERN"
+   "solution": "TERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in pieces",
+       "at": 12,
+       "note": "something in pieces has come apart, so the letters are broken up and reassembled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "torn",
+       "at": 7,
+       "gives": "RENT",
+       "note": "rent, the past participle of rend, means torn"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some poor feathered creature has been ripped apart.",
+     "walkthrough": "'Torn' is only one letter away from the answer, which tempts you to alter it directly; a synonym is needed first.",
+     "definitionFit": "This is a slender seabird with a forked tail, related to the gulls."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "torn"
+    }
+   }
   },
   {
    "number": 14,
@@ -257,7 +646,12 @@
     "text": "This with the inside is proverbially light",
     "enumeration": "4"
    },
-   "solution": "FEAR"
+   "solution": "FEAR",
+   "annotationWithheld": {
+    "why": "'This with the inside is proverbially light': putting 'the' inside the answer makes FEATHER, but no word in the clue defines FEAR",
+    "clue": "This with the inside is proverbially light",
+    "answer": "FEAR"
+   }
   },
   {
    "number": 15,
@@ -271,7 +665,12 @@
     "text": "Withoutthe vowels it might explode",
     "enumeration": "5"
    },
-   "solution": "TENET"
+   "solution": "TENET",
+   "annotationWithheld": {
+    "why": "'Without the vowels it might explode': taking the vowels out of the answer leaves TNT, but no word in the clue defines TENET",
+    "clue": "Withoutthe vowels it might explode",
+    "answer": "TENET"
+   }
   },
   {
    "number": 16,
@@ -285,7 +684,34 @@
     "text": "It was useful in the matchless old days",
     "enumeration": "6"
    },
-   "solution": "TINDER"
+   "solution": "TINDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It was useful in the matchless old days",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It was useful in the matchless old days",
+       "at": 0,
+       "note": "matchless here means having no matches to strike, so think how a fire was started then"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Matchless' suggests days beyond compare. Taken literally, they are the days before matches, when a spark from flint and steel had to catch on something dry.",
+     "definitionFit": "This dry, flammable material caught the spark from flint and steel before matches were invented."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "matchless"
+    }
+   }
   },
   {
    "number": 17,
@@ -299,7 +725,12 @@
     "text": "Exists in duplicate",
     "enumeration": "4"
    },
-   "solution": "ISIS"
+   "solution": "ISIS",
+   "annotationWithheld": {
+    "why": "'Exists in duplicate': 'Exists' gives IS, written twice for ISIS, but no word in the clue defines the river or the goddess",
+    "clue": "Exists in duplicate",
+    "answer": "ISIS"
+   }
   },
   {
    "number": 18,
@@ -313,7 +744,12 @@
     "text": "This die is desperate advice",
     "enumeration": "4"
    },
-   "solution": "DOOR"
+   "solution": "DOOR",
+   "annotationWithheld": {
+    "why": "'This die is desperate advice': the answer followed by 'die' makes DO OR DIE, but no word in the clue defines DOOR",
+    "clue": "This die is desperate advice",
+    "answer": "DOOR"
+   }
   },
   {
    "number": 19,
@@ -327,7 +763,39 @@
     "text": "American ardour gave us this rumour",
     "enumeration": "6"
    },
-   "solution": "CANARD"
+   "solution": "CANARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this rumour",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "gave us",
+       "at": 16,
+       "note": "gave us means handed over from within itself, so the words supply a run of their own letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "American ardour",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Enthusiasm in the United States has started a piece of gossip.",
+     "definitionFit": "A false report or unfounded story is known by this word, French for duck."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gave"
+    }
+   }
   },
   {
    "number": 20,
@@ -340,6 +808,32 @@
    "clue": {
     "text": "A ship that nearly embroiled us with the US.A.",
     "enumeration": "7"
+   },
+   "solution": "ALABAMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A ship that nearly embroiled us with the US.A.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A ship that nearly embroiled us with the US.A.",
+       "at": 0,
+       "note": "'us' is Britain: recall a warship built on Merseyside for the South in the American Civil War"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a history question more than a trick. The Confederate raider was built at Birkenhead, and Washington demanded damages from Britain for the ships it sank.",
+     "definitionFit": "This British-built Confederate raider caused a serious dispute between London and Washington."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -354,7 +848,34 @@
     "text": "Lords' gentleman",
     "enumeration": "7"
    },
-   "solution": "AMATEUR"
+   "solution": "AMATEUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lords' gentleman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Lords' gentleman",
+       "at": 0,
+       "note": "Lord's is the London cricket ground, where unpaid players were once called Gentlemen and the paid ones Players"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a peer's manservant. Lord's is the London cricket ground that staged Gentlemen v Players, a yearly match between unpaid and professional cricketers.",
+     "definitionFit": "In the old cricket fixture against the Players, a Gentleman was one who played without pay."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "gentleman"
+    }
+   }
   },
   {
    "number": 22,
@@ -378,7 +899,33 @@
      }
     ]
    },
-   "solution": "DOITNOW"
+   "solution": "DOITNOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Procrastinator's please note",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Procrastinator's please note",
+       "at": 0,
+       "note": "think of the motto you would pin up for someone who always puts things off"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is the heading of a notice, and the answer is what the notice says. It was a familiar office-wall slogan.",
+     "definitionFit": "This brisk slogan is the advice that anyone given to delay ought to heed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "note"
+    }
+   }
   },
   {
    "number": 23,
@@ -392,7 +939,34 @@
     "text": "A dentist's locum?",
     "enumeration": "7"
    },
-   "solution": "STOPGAP"
+   "solution": "STOPGAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A dentist's locum?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A dentist's locum?",
+       "at": 0,
+       "note": "a locum is a temporary stand-in, and a dentist's work is filling the spaces in teeth"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A locum is someone who covers for an absent doctor or dentist. The word for such a stand-in also describes what a dentist does to a cavity.",
+     "definitionFit": "A temporary substitute is what a locum is, and filling holes is a dentist's trade."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "locum"
+    }
+   }
   },
   {
    "number": 24,
@@ -405,6 +979,44 @@
    "clue": {
     "text": "Animal a Cockney might mistake for a utensil",
     "enumeration": "5"
+   },
+   "solution": "BISON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Animal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "BISON",
+     "indicators": [
+      {
+       "text": "a Cockney might mistake for",
+       "at": 7,
+       "note": "a London East Ender's vowels can make one word come out sounding like another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a utensil",
+       "at": 35,
+       "gives": "BASIN",
+       "note": "a basin is a bowl used in the kitchen or for washing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An East Ender confuses some beast with a piece of kitchenware.",
+     "walkthrough": "A Cockney is a working-class Londoner, whose long 'ay' comes out nearer to 'eye'.",
+     "definitionFit": "This is a large, shaggy wild ox of North America and Europe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "mistake"
+    }
    }
   },
   {
@@ -417,6 +1029,41 @@
    "length": 7,
    "clue": {
     "text": "Without doubt the most desirable method (two words — 4, 3)"
+   },
+   "solution": "BESTWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Without doubt the most desirable method",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Without doubt the most desirable",
+       "at": 0,
+       "gives": "BEST",
+       "note": "the most desirable of all is the best"
+      },
+      {
+       "words": "method",
+       "at": 33,
+       "gives": "WAY",
+       "note": "a method is a way of doing something"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone is recommending the ideal procedure.",
+     "walkthrough": "The clue is a straight description, and its two parts also give the two words in order.",
+     "definitionFit": "The ideal procedure is the one that no other approach can beat."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -431,7 +1078,34 @@
     "text": "It serves its turn in the garage",
     "enumeration": "7"
    },
-   "solution": "SPANNER"
+   "solution": "SPANNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It serves its turn in the garage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It serves its turn in the garage",
+       "at": 0,
+       "note": "take 'turn' literally: something in a mechanic's workshop that makes things go round"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "To serve one's turn is to be good enough for the purpose, but here the turning is real. Americans call this tool a wrench.",
+     "definitionFit": "A mechanic uses this tool to twist nuts and bolts."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 26,
@@ -445,7 +1119,12 @@
     "text": "It can be made to seem sin",
     "enumeration": "7"
    },
-   "solution": "NEMESIS"
+   "solution": "NEMESIS",
+   "annotationWithheld": {
+    "why": "'It can be made to seem sin': NEMESIS is an anagram of 'seem sin', but no word in the clue defines it",
+    "clue": "It can be made to seem sin",
+    "answer": "NEMESIS"
+   }
   },
   {
    "number": 27,
@@ -469,7 +1148,30 @@
      }
     ]
    },
-   "solution": "ONTHESPREE"
+   "solution": "ONTHESPREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As gay",
+      "at": 0,
+      "meaning": "gay in the older sense of merry, out enjoying a bout of drinking and revelry"
+     },
+     {
+      "text": "as Berlin",
+      "at": 7,
+      "meaning": "the German capital stands on a river, and this says which"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The Spree is the river that runs through Berlin, and a spree is also a lively outing.",
+     "definitionFit": "A merry reveller is out having a fling, and the German capital lies beside the river of that name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "gay"
+    }
+   }
   },
   {
    "number": 28,
@@ -482,6 +1184,33 @@
    "clue": {
     "text": "A home of song and surf",
     "enumeration": "6"
+   },
+   "solution": "HAWAII",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A home of song and surf",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A home of song and surf",
+       "at": 0,
+       "note": "think of a place famous for its ukulele tunes and for riding the waves"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a gentle description rather than a trick: the islands were known in the 1930s for steel-guitar music and surfboards.",
+     "definitionFit": "These Pacific islands are famous for their ukulele music and for riding the breakers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "home"
+    }
    }
   },
   {
@@ -496,7 +1225,34 @@
     "text": "He has had a valuable idea, evidently",
     "enumeration": "8"
    },
-   "solution": "PATENTEE"
+   "solution": "PATENTEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He has had a valuable idea, evidently",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He has had a valuable idea, evidently",
+       "at": 0,
+       "note": "the idea is an invention worth protecting by law, and 'evidently' hints at another word for obvious"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Evidently' does double duty: 'patent' can mean obvious as well as the legal protection for an invention.",
+     "definitionFit": "An inventor granted sole rights must have come up with something worth protecting."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "evidently"
+    }
+   }
   },
   {
    "number": 30,
@@ -510,7 +1266,41 @@
     "text": "Beware of the sailors in the smugglers' lair",
     "enumeration": "6"
    },
-   "solution": "CAVERN"
+   "solution": "CAVERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the smugglers' lair",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Beware",
+       "at": 0,
+       "gives": "CAVE",
+       "note": "cave is Latin for beware, once a British schoolboy's warning that a teacher was coming"
+      },
+      {
+       "words": "the sailors",
+       "at": 10,
+       "gives": "RN",
+       "note": "RN stands for the Royal Navy, Britain's seamen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Watch out for the seamen lurking in a contraband gang's den.",
+     "walkthrough": "'Cave', from Latin and said 'KAY-vee', was British school slang for 'look out!'.",
+     "definitionFit": "A large underground hollow by the sea is where contraband runners traditionally hid their goods."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Beware"
+    }
+   }
   },
   {
    "number": 31,
@@ -524,7 +1314,12 @@
     "text": "A cad makes a theoretical start",
     "enumeration": "8"
    },
-   "solution": "ACADEMIC"
+   "solution": "ACADEMIC",
+   "annotationWithheld": {
+    "why": "'A cad makes a theoretical start': 'A cad' gives the first four letters, ACAD, but no clue word gives the remaining EMIC",
+    "clue": "A cad makes a theoretical start",
+    "answer": "ACADEMIC"
+   }
   },
   {
    "number": 32,
@@ -535,8 +1330,32 @@
    },
    "length": 6,
    "clue": {
-    "text": "A vehicle of grave signify canoe",
+    "text": "A vehicle of grave significance",
     "enumeration": "6"
+   },
+   "solution": "BARROW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A vehicle",
+      "at": 0,
+      "meaning": "a simple cart pushed by hand, as used by a gardener or a street trader"
+     },
+     {
+      "text": "of grave significance",
+      "at": 10,
+      "meaning": "grave is the noun here: an ancient mound of earth raised over the dead"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Grave' looks like 'serious', but it is a burial place: prehistoric chiefs were laid under such mounds.",
+     "definitionFit": "The word names both a hand-pushed cart and a prehistoric burial mound."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "grave"
+    }
    }
   }
  ]
