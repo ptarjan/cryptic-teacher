@@ -47,6 +47,8 @@ import sys
 import time
 from pathlib import Path
 
+from json_merge import write_atomic
+
 SHARED = "puzzles"
 #: In a tree's git dir: its mtime is when its files were last linked. It holds the commit they were linked at
 #: and, NUL-separated, the puzzles that could not be shared then: the next refresh looks only at those and at
@@ -281,9 +283,7 @@ def head_of(tree):
 
 
 def mark(stamp, commit, owed):
-    part = stamp.with_name(f"{stamp.name}.{os.getpid()}.part")
-    part.write_bytes(b"\0".join([commit, *(os.fsencode(n) for n in sorted(owed))]))
-    os.replace(part, stamp)
+    write_atomic(stamp, b"\0".join([commit, *(os.fsencode(n) for n in sorted(owed))]), sync=False)
 
 
 def drifted(tree, stamp, head):
