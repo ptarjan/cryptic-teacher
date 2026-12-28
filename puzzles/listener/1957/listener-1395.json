@@ -33,8 +33,96 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-28",
+  "check": "48 entries, 116 crossings, 0 conflicts",
+  "looked": {
+   "13-across": {
+    "answer": "ORCUS",
+    "sure": 96,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "ADAMIC",
+    "sure": 95,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "BRAWLS",
+    "sure": 96,
+    "flag": false
+   },
+   "31-across": {
+    "answer": "CAEN",
+    "sure": 98,
+    "flag": false
+   },
+   "40-across": {
+    "answer": "EXEDRA",
+    "sure": 95,
+    "flag": false
+   },
+   "1-down": {
+    "answer": "SQUAIL",
+    "sure": 94,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "ZOIC",
+    "sure": 96,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "YESMAN",
+    "sure": 94,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "SHOUGH",
+    "sure": 94,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "LAIC",
+    "sure": 93,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "SORN",
+    "sure": 93,
+    "flag": false
+   },
+   "26-down": {
+    "answer": "BELGAE",
+    "sure": 97,
+    "flag": false
+   },
+   "27-down": {
+    "answer": "WILD",
+    "sure": 92,
+    "flag": false
+   },
+   "28-down": {
+    "answer": "STAFFA",
+    "sure": 95,
+    "flag": false
+   },
+   "30-down": {
+    "answer": "FICHU",
+    "sure": 95,
+    "flag": false
+   },
+   "32-down": {
+    "answer": "GREBE",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -47,6 +135,58 @@
    "clue": {
     "text": "Laze about in a steam yacht? That's flimsy",
     "enumeration": "6"
+   },
+   "solution": "SLEAZY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flimsy",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "in puts one set of letters between the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a steam yacht",
+       "at": 14,
+       "gives": "SY",
+       "note": "SY is the prefix on the name of a steam yacht, as SS is on a steamship"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 5,
+         "note": "about can mean here and there, so the letters it goes with are thrown around"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Laze",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An idle holiday on a steam-powered yacht is dismissed as a poor excuse.",
+     "walkthrough": "'Laze about' reads as one lazy act; the second word is an instruction for the first.",
+     "definitionFit": "Thin, badly made cloth or work is described this way, and so is a feeble excuse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -60,6 +200,49 @@
    "clue": {
     "text": "Has he a swinging carriage? Yes, in the South Western Railway",
     "enumeration": "6"
+   },
+   "solution": "SWAYER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Has he a swinging carriage?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 33,
+       "note": "in tells you to place one piece between the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the South Western Railway",
+       "at": 36,
+       "gives": "SWR",
+       "note": "SWR are the initials of the South Western Railway, a former line out of London"
+      },
+      {
+       "words": "Yes",
+       "at": 28,
+       "gives": "AYE",
+       "note": "aye is an old and nautical word for yes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether a railwayman has a swaying coach to travel in.",
+     "walkthrough": "'Carriage' is the way a person holds the body, not a railway coach.",
+     "definitionFit": "A person whose bearing or gait rocks from side to side moves with a swing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "carriage"
+    }
    }
   },
   {
@@ -73,6 +256,43 @@
    "clue": {
     "text": "Military power presumably less mighty than penmanship",
     "enumeration": "10"
+   },
+   "solution": "AGROEHOSUI",
+   "alteration": {
+    "from": "SWORDCRAFT",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Military power presumably less mighty than penmanship",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Military power presumably less mighty than penmanship",
+       "at": 0,
+       "note": "recalls the proverb that the pen is mightier than a certain weapon, so the skill wanted is with that weapon"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An army is judged weaker than good handwriting.",
+     "walkthrough": "The proverb is 'the pen is mightier than the sword'; 'penmanship' asks for the matching skill with the other weapon.",
+     "definitionFit": "Skill with blades is an old word for military might, and proverbially the pen beats it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "penmanship"
+    }
    }
   },
   {
@@ -86,6 +306,40 @@
    "clue": {
     "text": "Men of wool, these mystics I fuss about",
     "enumeration": "5"
+   },
+   "solution": "SUFIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Men of wool, these mystics",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 34,
+       "note": "about can mean in all directions, so the letters beside it are scattered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I fuss",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "I am making a great to-do over some woolly-minded mystics.",
+     "walkthrough": "The mystics' name is usually traced to the Arabic for wool, after the woollen robes they wore, which is why they are 'men of wool'.",
+     "definitionFit": "These are Muslim mystics, named from the Arabic word for the wool of their robes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "wool"
+    }
    }
   },
   {
@@ -99,6 +353,35 @@
    "clue": {
     "text": "What the Hades! Dis is it",
     "enumeration": "5"
+   },
+   "solution": "ORCUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What the Hades! Dis is it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What the Hades! Dis is it",
+       "at": 0,
+       "note": "Hades and Dis are both names of the underworld and its god, and another Roman name for them is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone swears mildly, then announces in dialect that the moment has come.",
+     "walkthrough": "'Dis' looks like a comic spelling of 'this', but it is the Roman god of the dead, whose name also stood for his realm.",
+     "definitionFit": "This was a Roman name for the god of the underworld and for the place, equivalent to Dis and Hades."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Dis"
+    }
    }
   },
   {
@@ -112,6 +395,38 @@
    "clue": {
     "text": "Hack away the lance-corporal's stripe",
     "enumeration": "5"
+   },
+   "solution": "AMSAC",
+   "alteration": {
+    "from": "SLASH",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hack away",
+      "at": 0,
+      "meaning": "to cut violently with sweeping strokes"
+     },
+     {
+      "text": "the lance-corporal's stripe",
+      "at": 10,
+      "meaning": "a mark of rank worn slantwise on the sleeve of a non-commissioned officer"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody is told to cut the badge of rank off a junior soldier's sleeve.",
+     "walkthrough": "It reads as one order, a demotion; divide it after 'away'. A lance-corporal is the lowest British non-commissioned rank and wears one stripe.",
+     "definitionFit": "Cutting with sweeping blows is one sense; a stripe on a non-commissioned officer's sleeve is the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hack"
+    }
    }
   },
   {
@@ -125,6 +440,65 @@
    "clue": {
     "text": "Hawk ran the Good Companions; ran in the Tourist Trophy, too",
     "enumeration": "5"
+   },
+   "solution": "IOSBI",
+   "alteration": {
+    "from": "TRANT",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hawk",
+      "at": 0,
+      "meaning": "to go about selling goods, in old dialect"
+     },
+     {
+      "text": "ran the Good Companions",
+      "at": 5,
+      "meaning": "Miss T. manages the concert party in J. B. Priestley's novel The Good Companions"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 34,
+       "note": "in places one word between the letters of another"
+      },
+      {
+       "text": "too",
+       "at": 57,
+       "note": "too means as well, so this construction is offered in addition to what went before"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tourist Trophy",
+       "at": 41,
+       "gives": "TT",
+       "note": "TT is the Tourist Trophy, the Isle of Man motorcycle races"
+      },
+      {
+       "words": "ran",
+       "at": 30
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird of prey led a theatrical troupe and then entered a motorcycle race.",
+     "walkthrough": "'Hawk' is a verb, not a bird. A second definition points to the lady who runs the travelling players in Priestley's novel.",
+     "definitionFit": "An old dialect verb for peddling goods, and the surname of the spinster who manages the troupe in Priestley's novel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hawk"
+    }
    }
   },
   {
@@ -138,6 +512,39 @@
    "clue": {
     "text": "Weary? Take a tube — Inner or Outer Circle",
     "enumeration": "4"
+   },
+   "solution": "ITOD",
+   "alteration": {
+    "from": "TIRE",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Weary?",
+      "at": 0,
+      "meaning": "to grow or make fatigued"
+     },
+     {
+      "text": "Take a tube — Inner or Outer Circle",
+      "at": 7,
+      "meaning": "the rubber ring round a wheel, made of an inner tube and an outer cover"
+     }
+    ],
+    "explanation": {
+     "surface": "A tired Londoner is advised to go by Underground on the Circle line.",
+     "walkthrough": "The Tube is the London Underground and the Circle one of its lines, but these circles are rubber and go round a wheel.",
+     "definitionFit": "To weary is to exhaust; the other sense is a wheel's rubber ring, in the spelling now chiefly American."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tube"
+    }
    }
   },
   {
@@ -151,6 +558,46 @@
    "clue": {
     "text": "Slag-heap delays the prisoners",
     "enumeration": "4"
+   },
+   "solution": "LAGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "delays",
+      "at": 10,
+      "meaning": "falls behind, or is slow to follow"
+     },
+     {
+      "text": "prisoners",
+      "at": 21,
+      "meaning": "British slang for convicts"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "heap",
+       "at": 5,
+       "note": "a heap is a disorderly pile, so the letters beside it lie in any order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Slag",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mound of mining waste holds up a party of convicts.",
+     "walkthrough": "'Delays' looks like the verb of the sentence; it is a second definition standing between the wordplay and the prisoners.",
+     "definitionFit": "Falling behind is one sense; the other is British slang for convicts, especially those often in jail."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "delays"
+    }
    }
   },
   {
@@ -164,6 +611,50 @@
    "clue": {
     "text": "Up. Starting for Indo-China? Brush up your French quickly",
     "enumeration": "4"
+   },
+   "solution": "TEIV",
+   "alteration": {
+    "from": "VIET",
+    "steps": [
+     {
+      "op": "reversal"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Up. Starting for Indo-China?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Brush up",
+       "at": 29,
+       "note": "to brush up is to tidy or refresh, so the letters are put into a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "your French quickly",
+       "at": 38,
+       "gives": "VITE",
+       "note": "the French word for quickly is vite"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller off to South-East Asia is told to revise a language in a hurry.",
+     "walkthrough": "'Up.' is the instruction to write the answer backwards. What is left names the opening of a country, 'starting' its name.",
+     "definitionFit": "It is the opening of the name of a country, once part of French Indo-China, that ends in -nam."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "quickly"
+    }
    }
   },
   {
@@ -177,6 +668,56 @@
    "clue": {
     "text": "That stupid fellow from the upturned land around Ur",
     "enumeration": "6"
+   },
+   "solution": "LURDAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "That stupid fellow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 42,
+       "note": "around says one piece goes on both sides of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "upturned",
+         "at": 28,
+         "note": "upturned means tipped over, so the letters are spilled into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "land",
+         "at": 37
+        }
+       ]
+      },
+      {
+       "words": "Ur",
+       "at": 49
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dim-witted man comes from the ploughed country near an ancient city.",
+     "walkthrough": "'Upturned' suggests a plain reversal, but that gives the wrong letters; the word is thoroughly tumbled instead.",
+     "definitionFit": "An archaic word for a dull, heavy, lazy person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upturned"
+    }
    }
   },
   {
@@ -190,6 +731,42 @@
    "clue": {
     "text": "'A horse, a horse!' shouted Richard, and possibly got this instead",
     "enumeration": "6"
+   },
+   "solution": "HOARSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "'A horse, a horse!' shouted Richard, and possibly got this instead",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possibly got this instead",
+       "at": 41,
+       "note": "possibly signals that another arrangement of the letters may turn up in place of the one printed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A horse",
+       "at": 1
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Richard III, unhorsed at Bosworth, yells for a mount and gets something else.",
+     "walkthrough": "The line is Shakespeare's Richard III: 'A horse! a horse! my kingdom for a horse!' The whole clue also describes what shouting would do to him.",
+     "definitionFit": "A man bellowing across a battlefield would soon have a rough, croaking voice."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "instead"
+    }
    }
   },
   {
@@ -206,6 +783,32 @@
     "asPrinted": [
      "naturalibus?"
     ]
+   },
+   "solution": "ADAMIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In puris naturalibus?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In puris naturalibus?",
+       "at": 0,
+       "note": "a Latin tag meaning in a state of nature, stark naked, like the first man in Eden"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The question mark points at one particular person who went about in a state of nature: the first man, before the fig leaf.",
+     "definitionFit": "The Latin tag means stark naked, as the first man was in the Garden of Eden."
+    },
+    "features": {
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -219,6 +822,31 @@
    "clue": {
     "text": "Row upon row of old French dance tunes",
     "enumeration": "6"
+   },
+   "solution": "BRAWLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Row upon row",
+      "at": 0,
+      "meaning": "one noisy quarrel after another, so a plural"
+     },
+     {
+      "text": "old French dance tunes",
+      "at": 16,
+      "meaning": "music for a lively old dance, called branle in France"
+     }
+    ],
+    "explanation": {
+     "surface": "Shelves are lined with antique dance music from France.",
+     "walkthrough": "'Row' rhymes with 'cow' here: a quarrel, not a line. The first half needs that change of sound to give a plural.",
+     "definitionFit": "Noisy fights are rows; the same word names old dances of French origin and their music."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Row"
+    }
    }
   },
   {
@@ -232,6 +860,40 @@
    "clue": {
     "text": "Dutch craft evident from the kick-off",
     "enumeration": "4"
+   },
+   "solution": "KOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dutch craft",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "evident from",
+       "at": 12,
+       "note": "evident from says the wanted word can be seen within the text that follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the kick-off",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Skill from the Netherlands shows as soon as the football match begins.",
+     "walkthrough": "'Craft' is a boat, not a skill.",
+     "definitionFit": "A small two-masted sailing vessel once used by the Dutch."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "craft"
+    }
    }
   },
   {
@@ -245,6 +907,30 @@
    "clue": {
     "text": "Scene of the Conqueror's inhumation and the limestone's excavation",
     "enumeration": "4"
+   },
+   "solution": "CAEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scene of the Conqueror's inhumation",
+      "at": 0,
+      "meaning": "the town in Normandy where William I was buried"
+     },
+     {
+      "text": "the limestone's excavation",
+      "at": 40,
+      "meaning": "the place where a famous pale building stone was quarried"
+     }
+    ],
+    "explanation": {
+     "surface": "The place where William was buried is also where stone was dug.",
+     "walkthrough": "'Inhumation' and 'excavation' are opposites, putting into the ground and taking out, yet both happened at one place.",
+     "definitionFit": "William the Conqueror was buried in this Normandy town, whose quarries supplied stone for many English churches."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "excavation"
+    }
    }
   },
   {
@@ -258,6 +944,40 @@
    "clue": {
     "text": "Completely surrounded, but full of grit",
     "enumeration": "4"
+   },
+   "solution": "GIRT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Completely surrounded",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "but full of",
+       "at": 23,
+       "note": "full of says these letters make up the whole content, with no promise about their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "grit",
+       "at": 35
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trapped force is hemmed in on all sides yet shows plenty of courage.",
+     "walkthrough": "'Full of grit' looks like courage; the word itself supplies the letters.",
+     "definitionFit": "A poetic word for encircled, as in 'sea-...' of an island nation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "grit"
+    }
    }
   },
   {
@@ -271,6 +991,38 @@
    "clue": {
     "text": "A blast or two for Dickens' head-boy",
     "enumeration": "5"
+   },
+   "solution": "IRRIA",
+   "alteration": {
+    "from": "TOOTS",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A blast or two",
+      "at": 0,
+      "meaning": "short sounds on a horn or whistle"
+     },
+     {
+      "text": "Dickens' head-boy",
+      "at": 19,
+      "meaning": "the senior pupil at Dr Blimber's school in Dombey and Son"
+     }
+    ],
+    "explanation": {
+     "surface": "The senior pupil at a Dickensian school is in for a telling-off.",
+     "walkthrough": "The boy is the amiable, addled head of Dr Blimber's academy in 'Dombey and Son'.",
+     "definitionFit": "They are short blows on a horn, and the surname of the eldest pupil in Dombey and Son."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "blast"
+    }
    }
   },
   {
@@ -284,6 +1036,66 @@
    "clue": {
     "text": "Home, abroad, it's just the same if you get the whole lot back",
     "enumeration": "5"
+   },
+   "solution": "ERLFA",
+   "alteration": {
+    "from": "DOMUS",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Home, abroad",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "just the same",
+       "at": 19,
+       "gives": "DO",
+       "note": "do is the abbreviation of ditto, the same"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "if you get",
+         "at": 33,
+         "note": "if you get introduces the condition that applies to the next piece"
+        },
+        {
+         "text": "back",
+         "at": 58,
+         "note": "back says that a piece is to be read from its end to its start"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the whole lot",
+         "at": 44,
+         "gives": "SUM",
+         "note": "the sum is the total, the whole amount"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Travelling makes no difference to home life provided no luggage goes missing.",
+     "walkthrough": "'Abroad' asks for a foreign word, here a Latin one.",
+     "definitionFit": "It is the Latin word for a house or home."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "abroad"
+    }
    }
   },
   {
@@ -297,6 +1109,50 @@
    "clue": {
     "text": "Indian is there in disarray for all to see",
     "enumeration": "5"
+   },
+   "solution": "FBCTE",
+   "alteration": {
+    "from": "UNHID",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for all to see",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is there in disarray",
+       "at": 7,
+       "note": "in disarray means in confusion, so the letters lose their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Indian",
+       "at": 0,
+       "gives": "HINDU",
+       "note": "a Hindu is a follower of the main religion of India, loosely used for an Indian"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dishevelled Indian stands in full public view.",
+     "walkthrough": "'There' in the clue may tempt you to use its letters; only the Indian's are needed.",
+     "definitionFit": "Something no longer concealed is open to everybody's view."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "there"
+    }
    }
   },
   {
@@ -310,6 +1166,56 @@
    "clue": {
     "text": "Extend the scope of Latin that is found in Cobbett's town",
     "enumeration": "5"
+   },
+   "solution": "GTEDB",
+   "alteration": {
+    "from": "WIDEN",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Extend the scope of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is found in",
+       "at": 31,
+       "note": "is found in says one piece lies within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cobbett's town",
+       "at": 43,
+       "gives": "WEN",
+       "note": "William Cobbett called London the Great Wen, a wen being a swelling"
+      },
+      {
+       "words": "Latin that",
+       "at": 20,
+       "gives": "ID",
+       "note": "id is the Latin for that or it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A town with literary links should teach more of its ancient language.",
+     "walkthrough": "Cobbett's own town was Farnham, but the one meant is London, which he abused in 'Rural Rides' as 'the Great Wen'.",
+     "definitionFit": "To give something a greater range is to broaden it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "town"
+    }
    }
   },
   {
@@ -323,6 +1229,94 @@
    "clue": {
     "text": "Not a profane epithet, please! Can't letters follow the emergency message about the smashed car?",
     "enumeration": "10"
+   },
+   "solution": "ASHORASBHI",
+   "alteration": {
+    "from": "SACROSANCT",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a profane epithet, please!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follow",
+       "at": 45,
+       "note": "follow says that this part comes after the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 74,
+         "note": "about can mean surrounding, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the emergency message",
+         "at": 52,
+         "gives": "SOS",
+         "note": "SOS is the Morse distress call"
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "smashed",
+           "at": 84,
+           "note": "smashed means broken up, so the letters are in pieces"
+          }
+         ],
+         "parts": [
+          {
+           "words": "car",
+           "at": 92
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "letters",
+         "at": 37,
+         "note": "letters says the word is to be treated as loose letters, not as a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Can't",
+         "at": 31
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A caller about a road crash is begged not to swear, and asks whether post may follow.",
+     "walkthrough": "'Can't letters follow' looks like a question; 'Can't' is just a supply of letters.",
+     "definitionFit": "The adjective means most holy, the very opposite of profane."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "letters"
+    }
    }
   },
   {
@@ -336,6 +1330,51 @@
    "clue": {
     "text": "Question: what happens to the family doctor upon reorganisation?",
     "enumeration": "6"
+   },
+   "solution": "OPPUGN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Question",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "what happens to",
+       "at": 10,
+       "note": "what happens to announces that the words after it undergo some change"
+      },
+      {
+       "text": "reorganisation",
+       "at": 49,
+       "note": "reorganisation means putting into a new structure, so the letters are given a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the family doctor",
+       "at": 26,
+       "gives": "GP",
+       "note": "a GP is a general practitioner, the British family doctor"
+      },
+      {
+       "words": "upon",
+       "at": 44
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders how the local doctor will fare when the health service is reformed.",
+     "walkthrough": "'Upon' looks like a joining word, but it is part of the raw material. 'Question' is a verb, not a label.",
+     "definitionFit": "To call something into doubt or argue against it is to dispute it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Question"
+    }
    }
   },
   {
@@ -349,6 +1388,33 @@
    "clue": {
     "text": "Sitting-out place: the Greeks had a word for it",
     "enumeration": "6"
+   },
+   "solution": "EXEDRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sitting-out place: the Greeks had a word for it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sitting-out place: the Greeks had a word for it",
+       "at": 0,
+       "note": "a recess with seats, often outdoors, whose name comes from the Greek for out and seat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A quiet corner for people not dancing had a name in ancient Greece.",
+     "walkthrough": "'The Greeks had a word for it' was a stock phrase from a 1930 play title. Here it is literal: the Greek parts mean 'out' and 'seat'.",
+     "definitionFit": "This was a portico or recess with benches where Greeks sat to talk, its name built on their word for a seat."
+    },
+    "features": {
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -362,6 +1428,29 @@
    "clue": {
     "text": "How to pick the apples without a ladder; it's not unlike tiddlywinks",
     "enumeration": "6"
+   },
+   "solution": "SQUAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "How to pick the apples without a ladder",
+      "at": 0,
+      "meaning": "to throw sticks up at a tree to knock the fruit down"
+     },
+     {
+      "text": "it's not unlike tiddlywinks",
+      "at": 41,
+      "meaning": "a counter or disc in a parlour game where discs are flicked along a table"
+     }
+    ],
+    "explanation": {
+     "surface": "Fruit picking without equipment is compared to a children's game.",
+     "walkthrough": "The dialect verb means to throw a stick, as at fruit in a tree. Tiddlywinks is a game of flicking small discs.",
+     "definitionFit": "To throw a stick at a tree is one sense; the other belongs to a game of propelling discs across a board."
+    },
+    "features": {
+     "aptDefinition": true
+    }
    }
   },
   {
@@ -375,6 +1464,37 @@
    "clue": {
     "text": "Swoop down on the pickled pig's ear",
     "enumeration": "5"
+   },
+   "solution": "ARFAD",
+   "alteration": {
+    "from": "SOUSE",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swoop down on",
+      "at": 0,
+      "meaning": "to pounce, as a hawk does on its prey"
+     },
+     {
+      "text": "the pickled pig's ear",
+      "at": 14,
+      "meaning": "a dish of pork, especially feet and ears, steeped in brine or vinegar"
+     }
+    ],
+    "explanation": {
+     "surface": "A greedy diner pounces on a delicacy.",
+     "walkthrough": "Divide the clue after 'on': the word is a falconer's verb and also a dish.",
+     "definitionFit": "A hawk's sudden plunge on its prey and pickled pig meat share this word."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -388,6 +1508,35 @@
    "clue": {
     "text": "There are signs of life in these rocks",
     "enumeration": "4"
+   },
+   "solution": "ZOIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There are signs of life in these rocks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There are signs of life in these rocks",
+       "at": 0,
+       "note": "the signs of life are fossils, and a geologist's adjective for strata that contain them is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has survived among the boulders, or so it appears.",
+     "walkthrough": "The signs of life are millions of years old: fossils.",
+     "definitionFit": "Geologists apply this adjective, from the Greek for animal, to rocks containing fossils."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "life"
+    }
    }
   },
   {
@@ -401,6 +1550,35 @@
    "clue": {
     "text": "Clearly a foreigner in No Man's Land",
     "enumeration": "6"
+   },
+   "solution": "YESMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Clearly a foreigner in No Man's Land",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Clearly a foreigner in No Man's Land",
+       "at": 0,
+       "note": "in a land where every man says no, the stranger is the one who always agrees"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody spotted between the trenches is plainly not one of ours.",
+     "walkthrough": "Read 'No Man' as a man who says no. Whoever is foreign to that land must be his opposite.",
+     "definitionFit": "One who always agrees with the boss would be out of place among men who say no."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "No"
+    }
    }
   },
   {
@@ -414,6 +1592,35 @@
    "clue": {
     "text": "Hero of a shaggy dog story?",
     "enumeration": "6"
+   },
+   "solution": "SHOUGH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hero of a shaggy dog story?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hero of a shaggy dog story?",
+       "at": 0,
+       "note": "taken literally, the story is about a dog with a rough coat, and an old name for one is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A long rambling joke has a leading character.",
+     "walkthrough": "A shaggy dog story is a long joke with a feeble ending. Take 'shaggy dog' literally; the old word is in Macbeth's list of dogs.",
+     "definitionFit": "An archaic word for a rough-coated lapdog, a natural lead for a tale about a shaggy dog."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shaggy"
+    }
    }
   },
   {
@@ -427,6 +1634,40 @@
    "clue": {
     "text": "Artificially contrived 25",
     "enumeration": "4"
+   },
+   "solution": "WORI",
+   "alteration": {
+    "from": "GROT",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Artificially contrived 25",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Artificially contrived 25",
+       "at": 0,
+       "note": "25 stands for the answer to that clue, and a man-made ornamental one, as in a landscaped garden, is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The number sends you to 25 Down. Landowners had decorative versions built in their gardens.",
+     "definitionFit": "It is a poetic short word for the picturesque rocky retreat built in landscaped gardens."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -440,6 +1681,39 @@
    "clue": {
     "text": "A share of the reckoning, of course",
     "enumeration": "5"
+   },
+   "solution": "ASCOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "course",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "share of the reckoning",
+       "at": 2,
+       "gives": "SCOT",
+       "note": "a scot is a payment or a share of a tavern bill, as in scot-free"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everyone at the table must naturally pay part of the bill.",
+     "walkthrough": "'Of course' looks like 'naturally', but the course is for horses, in Berkshire.",
+     "definitionFit": "It is the English racecourse famous for its royal meeting in June."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "course"
+    }
    }
   },
   {
@@ -453,6 +1727,42 @@
    "clue": {
     "text": "Go through again what might be even worse in retrospect",
     "enumeration": "6"
+   },
+   "solution": "RELIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go through again",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "in retrospect",
+       "at": 42,
+       "note": "in retrospect means looking back, so what it applies to is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "what might be even worse",
+       "at": 17,
+       "gives": "EVILER",
+       "note": "eviler is a comparative meaning more wicked, hence worse"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Repeating an ordeal could seem more dreadful when remembered later.",
+     "walkthrough": "'In retrospect' sounds like a comment on memory; it is an order about direction.",
+     "definitionFit": "To experience something a second time, as in memory, is to go through it again."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "retrospect"
+    }
    }
   },
   {
@@ -466,6 +1776,43 @@
    "clue": {
     "text": "If you can't bear salt, you are certainly not this",
     "enumeration": "10"
+   },
+   "solution": "ASMTUDORFA",
+   "alteration": {
+    "from": "SALIFEROUS",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If you can't bear salt, you are certainly not this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "If you can't bear salt, you are certainly not this",
+       "at": 0,
+       "note": "bear can mean carry or yield as well as tolerate, and a term for strata that yield salt is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person who dislikes salty food is told what they are not.",
+     "walkthrough": "'Bear' looks like 'tolerate'; the word wanted is built from the Latin for 'salt' and 'carry'.",
+     "definitionFit": "The word means yielding or containing salt, so whatever cannot carry salt is not that."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bear"
+    }
    }
   },
   {
@@ -479,6 +1826,20 @@
    "clue": {
     "text": "Equivalent to man-taunt",
     "enumeration": "10"
+   },
+   "solution": "ISBISLRFBI",
+   "alteration": {
+    "from": "TANTAMOUNT",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotationWithheld": {
+    "why": "Equivalent to man-taunt: the answer is an anagram of 'to man-taunt' and means 'Equivalent', but the only word that could signal the anagram is 'Equivalent', which is already the definition",
+    "clue": "Equivalent to man-taunt",
+    "answer": "ISBISLRFBI"
    }
   },
   {
@@ -492,6 +1853,43 @@
    "clue": {
     "text": "It has an Egyptian flavour, you bet, but draw the soda off first",
     "enumeration": "4"
+   },
+   "solution": "USOR",
+   "alteration": {
+    "from": "FARO",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It has an Egyptian flavour, you bet, but draw the soda off first",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It has an Egyptian flavour, you bet, but draw the soda off first",
+       "at": 0,
+       "note": "you bet is literal, for this is a gambling card game; the soda is the exposed top card, set aside before play, and the name recalls Egypt's kings"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drink from Egypt needs its fizzy water poured away before tasting.",
+     "walkthrough": "In this game the first card in the dealing box is called the 'soda' and does not count. The name is said to come from a king of Egypt pictured on the cards.",
+     "definitionFit": "It is a gambling card game named after Egypt's rulers, in which the first card, the soda, is discarded."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "soda"
+    }
    }
   },
   {
@@ -505,6 +1903,42 @@
    "clue": {
     "text": "Disorderly device for the employer",
     "enumeration": "4"
+   },
+   "solution": "USER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "employer",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Disorderly",
+       "at": 0,
+       "note": "disorderly means out of order, so the letters are jumbled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "device",
+       "at": 11,
+       "gives": "RUSE",
+       "note": "a ruse is a trick or stratagem, one sense of device"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The boss has a gadget that keeps misbehaving.",
+     "walkthrough": "The employer need not have staff: anybody who employs a tool or method qualifies.",
+     "definitionFit": "Anyone who makes use of a thing employs it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "employer"
+    }
    }
   },
   {
@@ -518,6 +1952,33 @@
    "clue": {
     "text": "Unprofessional",
     "enumeration": "4"
+   },
+   "solution": "LAIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unprofessional",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Unprofessional",
+       "at": 0,
+       "note": "not belonging to a profession, especially not one of the clergy"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Nothing here is about bad conduct: it means outside a profession, as churchgoers are to the clergy.",
+     "definitionFit": "Someone not ordained, or not trained in a profession, is described by this adjective."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Unprofessional"
+    }
    }
   },
   {
@@ -531,6 +1992,32 @@
    "clue": {
     "text": "Gate-crash (in 28?)",
     "enumeration": "4"
+   },
+   "solution": "SORN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gate-crash (in 28?)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Gate-crash (in 28?)",
+       "at": 0,
+       "note": "28 stands for the answer at that number, a place in Scotland, so a Scots verb for imposing oneself on a host is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The number in brackets sends you to 28 Down, and the place there hints that the verb is Scots.",
+     "definitionFit": "A Scots verb for forcing oneself on others for bed and board, much like arriving uninvited."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -544,6 +2031,41 @@
    "clue": {
     "text": "Heart of oak! 'I'm boss!' That's the attitude!",
     "enumeration": "6"
+   },
+   "solution": "AKIMBO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "That's the attitude!",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Heart of",
+       "at": 0,
+       "note": "the heart of something is its inner part, so look inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "oak! 'I'm boss",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stout-hearted fellow declares he is in charge and earns applause.",
+     "walkthrough": "'Attitude' is a pose of the body, not a state of mind. 'Heart of Oak' is the Royal Navy's march.",
+     "definitionFit": "Standing with hands on hips and elbows out is a posture, an attitude in the physical sense."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "attitude"
+    }
    }
   },
   {
@@ -557,6 +2079,41 @@
    "clue": {
     "text": "Up. Just plain commonsense",
     "enumeration": "4"
+   },
+   "solution": "AFRB",
+   "alteration": {
+    "from": "NOUS",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Up. Just plain commonsense",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Up. Just plain commonsense",
+       "at": 0,
+       "note": "a direct description of practical intelligence, for which English borrowed a Greek word; Up is an instruction for the entry"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Up.' tells you to write the answer from the bottom. The rest is a direct definition of a word borrowed from Greek.",
+     "definitionFit": "A colloquial word, from the Greek for mind, for practical intelligence or gumption."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Up"
+    }
    }
   },
   {
@@ -570,6 +2127,41 @@
    "clue": {
     "text": "Look out, the Navy's in a hole",
     "enumeration": "6"
+   },
+   "solution": "CAVERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hole",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Look out",
+       "at": 0,
+       "gives": "CAVE",
+       "note": "cave is Latin for beware, once a schoolboy's warning cry"
+      },
+      {
+       "words": "the Navy's",
+       "at": 10,
+       "gives": "RN",
+       "note": "RN is the Royal Navy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody warns that the fleet is in serious trouble.",
+     "walkthrough": "'Look out' was, in British schoolboy slang, a Latin word meaning 'beware', shouted when a teacher was coming.",
+     "definitionFit": "A large underground hollow is a hole in the earth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hole"
+    }
    }
   },
   {
@@ -583,6 +2175,33 @@
    "clue": {
     "text": "The least civilised of Caesar's Gauls",
     "enumeration": "6"
+   },
+   "solution": "BELGAE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The least civilised of Caesar's Gauls",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The least civilised of Caesar's Gauls",
+       "at": 0,
+       "note": "in the opening of his Gallic War, Caesar names three peoples and says one was bravest for being furthest from civilisation"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Of all the tribesmen the general met, these had the worst manners.",
+     "walkthrough": "Caesar begins 'All Gaul is divided into three parts' and says one people were the bravest, being furthest from the refinement of the Roman Province.",
+     "definitionFit": "Caesar says this northern people lived furthest from the culture and refinement of the Roman Province."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -596,6 +2215,29 @@
    "clue": {
     "text": "Angry Scottish evangelical",
     "enumeration": "4"
+   },
+   "solution": "WILD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Angry",
+      "at": 0,
+      "meaning": "furious, beside oneself with rage"
+     },
+     {
+      "text": "Scottish evangelical",
+      "at": 6,
+      "meaning": "belonging to the strict party in the Church of Scotland, as opposed to the moderates"
+     }
+    ],
+    "explanation": {
+     "surface": "A preacher from north of the border is in a rage.",
+     "walkthrough": "The second sense is Scottish church history: the word was a nickname for the strict party, against the 'moderates'.",
+     "definitionFit": "Somebody furious may be so described, and so were the strict evangelical party in the Church of Scotland."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -609,6 +2251,35 @@
    "clue": {
     "text": "It prompted an occasional overture",
     "enumeration": "6"
+   },
+   "solution": "STAFFA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It prompted an occasional overture",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It prompted an occasional overture",
+       "at": 0,
+       "note": "the overture is Mendelssohn's Hebrides, or Fingal's Cave, and what inspired it is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something now and then led a person to make a friendly approach.",
+     "walkthrough": "'Occasional' means written for an occasion. Mendelssohn's overture was inspired by his 1829 visit to Fingal's Cave.",
+     "definitionFit": "This Hebridean island holds Fingal's Cave, which inspired Mendelssohn's overture."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "overture"
+    }
    }
   },
   {
@@ -622,6 +2293,35 @@
    "clue": {
     "text": "The Three-Cornered Cape (by a French composer?)",
     "enumeration": "5"
+   },
+   "solution": "FICHU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Three-Cornered Cape (by a French composer?)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The Three-Cornered Cape (by a French composer?)",
+       "at": 0,
+       "note": "alters the title of Falla's ballet The Three-Cornered Hat; a triangular garment for the shoulders, with a French name, is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A little-known French stage work seems to be about a pointed cloak.",
+     "walkthrough": "'The Three-Cornered Hat' is a ballet by the Spaniard Falla. A cape in place of the hat, and France in place of Spain, points to a garment.",
+     "definitionFit": "It is a woman's triangular shawl for the neck and shoulders, with a French name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "composer"
+    }
    }
   },
   {
@@ -635,6 +2335,35 @@
    "clue": {
     "text": "Don't forget the diver! Wot, no tail?",
     "enumeration": "5"
+   },
+   "solution": "GREBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Don't forget the diver! Wot, no tail?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Don't forget the diver! Wot, no tail?",
+       "at": 0,
+       "note": "the diver is a water bird, and a kind noted for having almost no tail is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A begging catchphrase is followed by a wartime graffito about a missing tail.",
+     "walkthrough": "'Don't forget the diver' was a catchphrase in the British radio comedy ITMA, and 'Wot, no ...?' the wartime graffito of Mr Chad. The diver has feathers.",
+     "definitionFit": "It is a diving water bird that seems to have no tail."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "diver"
+    }
    }
   },
   {
@@ -648,6 +2377,49 @@
    "clue": {
     "text": "Up. Swedish river plays the giddy goat",
     "enumeration": "4"
+   },
+   "solution": "ATOG",
+   "alteration": {
+    "from": "GOTA",
+    "steps": [
+     {
+      "op": "reversal"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Up. Swedish river",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "plays the giddy",
+       "at": 18,
+       "note": "to play the giddy something is to fool about, so the letters caper into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "goat",
+       "at": 34
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A river in Sweden is behaving foolishly.",
+     "walkthrough": "'Up.' is the instruction to write the answer from the bottom. 'Playing the giddy goat' is British for acting the fool.",
+     "definitionFit": "The river flows from Lake Vanern to the sea at Gothenburg."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "giddy"
+    }
    }
   },
   {
@@ -661,6 +2433,68 @@
    "clue": {
     "text": "Help, come back, before the last letter arrives for the Mexican president",
     "enumeration": "4"
+   },
+   "solution": "ETSX",
+   "alteration": {
+    "from": "DIAZ",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mexican president",
+      "at": 56
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 17,
+       "note": "before says that one part is placed ahead of the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "come back",
+         "at": 6,
+         "note": "come back says that a piece is written in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Help",
+         "at": 0,
+         "gives": "AID",
+         "note": "aid is another word for help"
+        }
+       ]
+      },
+      {
+       "words": "the last letter",
+       "at": 24,
+       "gives": "Z",
+       "note": "Z is the last letter of the alphabet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plea begs someone to return before the final post reaches a head of state.",
+     "walkthrough": "'The last letter' looks like something in the post; it belongs to the alphabet.",
+     "definitionFit": "Porfirio, who held this office for some thirty years until 1911, had this surname."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "letter"
+    }
    }
   }
  ]
