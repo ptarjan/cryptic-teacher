@@ -428,9 +428,9 @@ def key_verdict(n, new, found, store=STORE, like=None):
     def blocks(entries):
         return {(e["number"], e["direction"], e["length"]) for e in entries}
     cands = {}
-    for m in sorted(wanted):
+    for m in sorted(w for w in wanted if w > 0):  # puzzle_path refuses 0 and below
         path = puzzle_path(SERIES, m)
-        other = read_puzzle_file(path) if m > 0 and path.exists() else None
+        other = read_puzzle_file(path) if path.exists() else None
         if other and blocks(other["entries"]) == blocks((like or new)["entries"]):
             cands[f"{SERIES}-{m}"] = other["entries"]
     return key_fit.judge(new["entries"], cands, require_proof=True)
@@ -1551,6 +1551,56 @@ def lending(read, *args):
         gl.al.NAMES_ALIKE = names
 
 
+def page_grid(img, gpath):
+    """(box, grid, None) of the puzzle's grid on the page picture `img`, or (None, None, why). `gpath`: where each patch
+    tried is written for the grid reader."""
+    import trove_grid
+    boxes = jr.grid_boxes(img, TLS_GRID_SHARE)
+    if not boxes:
+        # The page's ink patches the lists' gutter-shaped test passes may all be small (1992-05-01's real grid
+        # is the largest square of ink, its "grid" patch the little solution of the last puzzle beside it).
+        boxes = jr.extra_boxes(img, [], TLS_GRID_SHARE)
+    if not boxes:
+        return None, None, "no grid on the page"
+    gpath.parent.mkdir(parents=True, exist_ok=True)
+
+    def reader(box, pad):
+        crop = img.crop((max(0, box[0] - pad), max(0, box[1] - pad), min(img.width, box[2] + pad),
+                         min(img.height, box[3] + pad)))
+        crop.save(gpath)
+        g, why = trove_grid.read_grid(gpath)
+        if not g and (why or "").startswith("the white cells span"):
+            # A frame rule the scan has faint on a side lets that edge row's cells run out into the margin
+            # (1366's bottom row: 14 rows read, the 15th lost): the patch's edge drawn in, the grid read again.
+            # (1405's bottom rule stands a few pixels under its last row's cells, so a thin rule drawn on the
+            # patch's edge leaves a corridor between them: thicker rules are tried after.)
+            for width in FRAME_RULES:
+                framed = framed_crop(crop, (min(pad, box[0]), min(pad, box[1]), min(pad, box[0]) + box[2] - box[0],
+                                            min(pad, box[1]) + box[3] - box[1]), width)
+                framed.save(gpath)
+                again, _ = trove_grid.read_grid(gpath)
+                if again:
+                    return again, None
+        return g, why
+
+    box, g, why = pick_grid(boxes, reader)
+    if g:
+        # The patch found may be the last puzzle's little solution grid (1428's) with the puzzle's own grid, the
+        # larger, among the patches only the wider search finds: that one is read if it is twice the area.
+        area = (box[2] - box[0]) * (box[3] - box[1])
+        larger = [b for b in jr.extra_boxes(img, boxes, TLS_GRID_SHARE) if (b[2] - b[0]) * (b[3] - b[1]) >= 2 * area]
+        if larger:
+            box2, g2, _ = pick_grid(larger, reader)
+            if g2:
+                box, g = box2, g2
+    if not g:
+        box, g, again = pick_grid(jr.extra_boxes(img, boxes, TLS_GRID_SHARE), reader)
+        why = again or why
+    if not g:
+        return None, None, f"grid unread: {why}"
+    return box, g, None
+
+
 def read_page(path, store=STORE, asker=None, known=None):
     """read_page_raw with each clue ended at its own count (tail_cutting), the lights cut and their words in the
     verdict's "tailCut"."""
@@ -1608,51 +1658,9 @@ def read_page_raw(path, store=STORE, asker=None, known=None):
             verdict["refused"] = f"the page prints No {seen}, the anchors give No {n}"
             return verdict, None
     verdict.update(number=n, numberFrom=how, date=day.isoformat())
-    boxes = jr.grid_boxes(img, TLS_GRID_SHARE)
-    if not boxes:
-        # The page's ink patches the lists' gutter-shaped test passes may all be small (1992-05-01's real grid
-        # is the largest square of ink, its "grid" patch the little solution of the last puzzle beside it).
-        boxes = jr.extra_boxes(img, [], TLS_GRID_SHARE)
-    if not boxes:
-        verdict["refused"] = "no grid on the page"
-        return verdict, None
-    gpath = Path(store) / "grids" / f"{path.stem}.png"
-    gpath.parent.mkdir(parents=True, exist_ok=True)
-
-    def reader(box, pad):
-        crop = img.crop((max(0, box[0] - pad), max(0, box[1] - pad), min(img.width, box[2] + pad),
-                         min(img.height, box[3] + pad)))
-        crop.save(gpath)
-        g, why = trove_grid.read_grid(gpath)
-        if not g and (why or "").startswith("the white cells span"):
-            # A frame rule the scan has faint on a side lets that edge row's cells run out into the margin
-            # (1366's bottom row: 14 rows read, the 15th lost): the patch's edge drawn in, the grid read again.
-            # (1405's bottom rule stands a few pixels under its last row's cells, so a thin rule drawn on the
-            # patch's edge leaves a corridor between them: thicker rules are tried after.)
-            for width in FRAME_RULES:
-                framed = framed_crop(crop, (min(pad, box[0]), min(pad, box[1]), min(pad, box[0]) + box[2] - box[0],
-                                            min(pad, box[1]) + box[3] - box[1]), width)
-                framed.save(gpath)
-                again, _ = trove_grid.read_grid(gpath)
-                if again:
-                    return again, None
-        return g, why
-
-    box, g, why = pick_grid(boxes, reader)
-    if g:
-        # The patch found may be the last puzzle's little solution grid (1428's) with the puzzle's own grid, the
-        # larger, among the patches only the wider search finds: that one is read if it is twice the area.
-        area = (box[2] - box[0]) * (box[3] - box[1])
-        larger = [b for b in jr.extra_boxes(img, boxes, TLS_GRID_SHARE) if (b[2] - b[0]) * (b[3] - b[1]) >= 2 * area]
-        if larger:
-            box2, g2, _ = pick_grid(larger, reader)
-            if g2:
-                box, g = box2, g2
+    box, g, why = page_grid(img, gpath)
     if not g:
-        box, g, again = pick_grid(jr.extra_boxes(img, boxes, TLS_GRID_SHARE), reader)
-        why = again or why
-    if not g:
-        verdict["refused"] = f"grid unread: {why}"
+        verdict["refused"] = why
         return verdict, None
     lengths = {f"{k[0]}-{k[1]}": len(cells) for k, cells in aj.rg.light_cells(g).items()}
     old, old_titles, old_cuts = gl.TITLE_WORD, gl.times_titles, gl.times_cuts

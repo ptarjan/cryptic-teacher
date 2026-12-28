@@ -2581,9 +2581,23 @@ def typed_printed(text):
 
 def refers(text, enum, cells, lid, numbers):
     """Whether `text` ends in a bracketed number naming another clue of the grid, beside a count that fills `cells`."""
-    last = re.search(r"\((\d{1,2})\)\.?$", text)
+    last = re.search(r"\((\d{1,2})\)[.?!]*$", text)  # "... in 17 22 (19)?" (4)
     return bool(last and enum and sum(enumeration.counts(enum)) == cells != int(last[1])
                 and int(last[1]) in numbers - {int(lid.split("-")[0])})
+
+
+def typed_pointers(typed):
+    """{light id: (text, count)} of `typed` with a pointer the print set oddly read as one: "See (15)", where 15 heads
+    another clue, is "See 15" and no count; a stray bracket after "See 16 down" is no part of it."""
+    numbers = {lid.split("-")[0] for lid in typed}
+    out = {}
+    for lid, (text, enum) in typed.items():
+        if text.strip().lower() == "see" and enum in numbers - {lid.split("-")[0]}:
+            text, enum = f"See {enum}", ""
+        else:
+            text = re.sub(r"^([Ss]ee \d{1,2}(?: (?:across|down))?)\)\.?$", r"\1", text)
+        out[lid] = (text, enum)
+    return out
 
 
 def typed_vote(laid, grid, alike):
@@ -2672,6 +2686,7 @@ def consider(d, taken, typed=None, drawn=None):
     repairs, moved = [], None
     printed = {}  # {light: count} the page prints wrong, by its printed_count_wrong row
     if typed is not None:
+        typed = (typed_pointers(typed[0]), typed[1])
         pid = series_meta.puzzle_id(SERIES, int(day.strftime("%y%m%d")))
         read = dict(typed[0])
         for lid, (text, enum) in typed[0].items():

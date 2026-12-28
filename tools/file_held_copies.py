@@ -211,9 +211,10 @@ def worded_total(text):
     return int(m.group(1)) if (m := HYPHEN_COUNT.search(text or "") or EITHER_COUNT.search(text or "")) else None
 
 
-def misfit(lengths, clues, countless=False, pid=None):
+def misfit(lengths, clues, countless=False, pid=None, uncounted=()):
     """The gate typed clues ({light: (text, count)}) fail on a grid's lights ({light: length}), or None. `countless`: the
-    paper prints no counts, so a clue without one is whole (count_of)."""
+    paper prints no counts, so a clue without one is whole (count_of). `uncounted`: the lights whose line the page prints
+    with none, in a paper that counts the others."""
     missing, extra = sorted(set(lengths) - set(clues)), sorted(set(clues) - set(lengths))
     if missing or extra:
         return f"gate: numbers differ from the grid's: missing {missing}, extra {extra}"
@@ -225,7 +226,7 @@ def misfit(lengths, clues, countless=False, pid=None):
         if count:
             return count_fits(pid, light, count, lengths[light])
         total = worded_total(text)
-        return countless if total is None else total == lengths[light]
+        return countless or light in uncounted if total is None else total == lengths[light]
     wrong = sorted(k for k, (text, count) in clues.items() if not whole(k, text, count))
     if wrong:
         return f"gate: the count does not fit the light in {wrong}"
@@ -274,8 +275,10 @@ def label_links(copy_, clues):
     direction's, else the one typed "See 1", else the untyped one, the leader's direction first; a light may be named by
     two labels, its line then pointing at both ("See 7 and 8", points_at); a label naming a light
     with a clue of its own is one only where the label says its direction (the print's "8 & 22 across" beside a "22 & 23"
-    of its own): it keeps that clue and is named in the leader's `selfClued`. A label naming no such light stays as
-    typed."""
+    of its own): it keeps that clue and is named in the leader's `selfClued`. So does a bare number only one light has
+    ("3 & 8" with no 8 across), where the typed count fills the label's lights exactly and that light's own clue heads no
+    link of its own ("& 22" beside a "22 & 23" must say "22 across"). A label naming no such light stays as typed."""
+    cells = {light_of(e): e.get("length") or 0 for e in copy_["entries"]}
     ids = {light_of(e) for e in copy_["entries"]}
     out, groups, own = dict(clues), {}, {}
     for leader, (text, count) in clues.items():
@@ -284,15 +287,19 @@ def label_links(copy_, clues):
         number, direction = leader.split("-")
         other = "down" if direction == "across" else "across"
         pointer = lambda k: points_at(out[k][0], number, direction) or points_at(out[k][0], number, other)
-        group = [leader]
+        group, unsaid = [leader], False
         for n, said in label[0]:
             ways = [said] if said else [direction, other]
             named = [k for way in ways if (k := f"{int(n)}-{way}") in ids and k not in group]
             free = [k for k in named if k not in clues or pointer(k)]
             if not free and not (said and named):
-                break
+                if len(named) != 1 or (named[0] in clues and label_of(named[0], clues[named[0]][0])):
+                    break
+                unsaid = True
             group.append(next((k for k in free if k in clues), (free or named)[0]))
         else:
+            if unsaid and sum(map(int, re.findall(r"\d+", count or ""))) != sum(cells[k] for k in group):
+                continue
             out[leader] = (text[label[1]:], count)
             for tail in group[1:]:
                 out.setdefault(tail, (f"See {number}", None))
@@ -396,15 +403,17 @@ def mostly_countless(clues):
     return all(not count or re.search(r"\d\D+\d", count) for _, count in clues.values())
 
 
-def typed_copy(fa, copy_, clues, alike=(), like=None, unprinted=(), groups=None):
+def typed_copy(fa, copy_, clues, alike=(), like=None, unprinted=(), groups=None, uncounted=()):
     """(the copy with the typed clues in place of the machine's, None), or (None, the gate they fail). `alike`: the lights
     two readers typed letter for letter alike, whose odd tokens are the print's (odd_alike). `like`: the puzzle whose clues
     show whether the paper prints counts, for a copy with none read (default: the copy). `unprinted`: lights the page prints
     no clue for, filed {"missing": true}; one the list prints as its number and count alone keeps the count, which fills
-    its light or its group as any clue's does. `groups`: {leader: its group} the list's own labels say (label_groups)."""
+    its light or its group as any clue's does. `groups`: {leader: its group} the list's own labels say (label_groups).
+    `uncounted`: lights whose line the page prints with no count (misfit)."""
     import puzzle_io
     import quick_set_held
     lengths = {light_of(e): e.get("length") for e in copy_["entries"]}
+    typed_lights = set(clues)
     clues, copy_ = label_links(copy_, clues)
     # a list typed without a count is a paper's that prints none, where most of the copy's own clues lack one too. Some such
     # papers count the answer of several words alone, "(3-4)" (The Nation, 1943-46): a count of one part is of another kind
@@ -432,6 +441,11 @@ def typed_copy(fa, copy_, clues, alike=(), like=None, unprinted=(), groups=None)
         number, way = leader.split("-")
         said.update({k: f"See {number}" + ("" if k.endswith(way) else f" {way}")
                      for k in group[1:] if k in kept and k not in said})
+    for leader, group in tails.items():
+        # a pointer label_links wrote for a line the list has none of says its head's direction where the tail's differs
+        number, way = leader.split("-")
+        said.update({k: f"See {number} {way}" for k in group[1:]
+                     if k not in typed_lights and said.get(k) == f"See {number}" and not k.endswith(way)})
     if left := sorted(k for k, (text, _) in clues.items() if file_typed_pages.labelled(k, text)):
         return None, f"held: a head's label is not linked in {left}"
     cells = dict(lengths)
@@ -440,7 +454,7 @@ def typed_copy(fa, copy_, clues, alike=(), like=None, unprinted=(), groups=None)
         bare[k] = {**bare[k], "enumeration": str(lengths[k])}
         clues[k] = (clues[k][0], str(lengths[k]))
     clues = {k: v for k, v in clues.items() if k not in kept}
-    if why := misfit(lengths, clues, countless, copy_.get("id")):
+    if why := misfit(lengths, clues, countless, copy_.get("id"), uncounted):
         return None, why
     puzzle = copy.deepcopy(copy_)
     for e in puzzle["entries"]:

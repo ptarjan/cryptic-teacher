@@ -206,3 +206,7 @@ with _tf.TemporaryDirectory() as _d:
     assert [(a, b.isoformat(), c) for a, b, c in _rows] == [tuple(r) for r in _kept]
     assert _json.loads((_pl.Path(_d) / t.CITES).read_text()) == _kept
 print("ok")
+
+# Puzzle 3's neighbours run below No 1: the key check asks for no puzzle numbered 0 or -2
+with tempfile.TemporaryDirectory() as empty:
+    t.key_verdict(3, {"entries": [_ent(1, "across", 0, 0, 3, solution="CAT")]}, {}, store=empty)

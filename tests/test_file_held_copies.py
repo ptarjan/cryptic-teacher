@@ -219,6 +219,16 @@ def test_a_tail_of_the_other_direction_points_back_at_its_heads():
     assert not why and puzzle["entries"][1]["clue"] == {"text": "See 1 across"}
 
 
+def test_a_bare_number_of_one_light_with_its_own_clue_links_where_the_count_fills_both():
+    copy_ = {"entries": [{"number": n, "direction": "down", "length": 5} for n in (3, 8)]}
+    clues = {"3-down": ("(3, 8) Meet place for the races.", "5,5"), "8-down": ("Oddly enough they go up", "5")}
+    out, got = held.label_links(copy_, clues)
+    assert got["entries"][0]["group"] == ["3-down", "8-down"] and got["entries"][0]["selfClued"] == ["8-down"]
+    assert out["3-down"][0].strip() == "Meet place for the races." and out["8-down"] == clues["8-down"]
+    out, got = held.label_links(copy_, {**clues, "3-down": ("(3, 8) Meet place for the races.", "5")})
+    assert "group" not in got["entries"][0] and out["3-down"][0].startswith("(3, 8)")
+
+
 def test_a_typed_clue_that_loses_a_number_or_word_is_named():
     typed = {"27-across": "Cheat to get double 7", "1-across": "(1, 5) The sun", "2-down": "Pot-herb of to-day"}
     filed = {"27-across": "Cheat to get double", "1-across": "The sun", "2-down": "Potherb of today"}
@@ -229,6 +239,7 @@ def test_a_number_that_is_a_lights_is_not_cut_as_the_total_of_a_count():
     import clue_repair
     assert clue_repair.trailing_count("Cheat to get double 7", "3-4", {7, 27}) == "Cheat to get double 7"
     assert clue_repair.trailing_count("Cheat to get twice 7.", "3-4", {27}) == "Cheat to get twice"
+    assert clue_repair.trailing_count("He might supervise a 6.", "6", {6, 22}) == "He might supervise a 6."
 
 
 def test_a_heads_label_links_tails_typed_as_see_and_a_label_left_over_is_refused():

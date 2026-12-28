@@ -2052,7 +2052,10 @@ PRINTED_TWICE = {"book-10093": ({"1-across", "25-across"},), "listener-778": ({"
                  "cryptic-20737": ({"1-across", "10-across"},),
                  # "Guy?" at (8,7) and at (4,1,7,3); "He's captivated by girl..." (9) twice: both seen on the page's crop
                  "independent-3760": ({"10-across", "26-across"},),
-                 "independent-7369": ({"13-across", "21-across"},)}
+                 "independent-7369": ({"13-across", "21-across"},),
+                 # unclued lights, each printed "Themeword" (48) or "See across clues" (734): seen on the pages
+                 "beelzebub-48": ({"8-across", "26-across", "29-across", "35-across", "38-across"},),
+                 "beelzebub-734": ({"10-down", "11-down", "26-down"},)}
 
 
 def check_duplicated_clues(puzzle, flags):

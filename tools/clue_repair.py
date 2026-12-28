@@ -449,6 +449,9 @@ def trailing_count(text, enum, lights=None):
     before = re.findall(r"[A-Za-z]+", text[:m.start()])
     if before and before[-1].lower() in REFERS:
         return text
+    # "supervise a 6": a light's number after an article names that light
+    if before and before[-1].lower() in ("a", "an") and lights is not None and figures.isdigit() and int(figures) in lights:
+        return text
     return text[:m.start()].rstrip()
 
 

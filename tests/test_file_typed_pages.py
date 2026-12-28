@@ -4,6 +4,7 @@ import _path  # puts tools/ on sys.path
 import copy
 import datetime
 import json
+import re
 import tempfile
 from pathlib import Path
 from types import SimpleNamespace
@@ -57,6 +58,49 @@ def test_a_closer_look_settles_a_clue_on_the_reading_it_shares():
     assert settled(bare, bare, looks={"look": {"2-down": LIST["2-down"]}})[3]
     assert not settled(bare, bare, looks={"look": {"2-down": LIST["2-down"]}, "eye": {"2-down": LIST["2-down"]}})[3]
     assert settled(LIST, second, looks={"look": {"2-down": LIST["2-down"]}, "eye": {"2-down": ("An ice day", "4")}})[3]
+
+
+def test_a_look_settles_two_readings_our_lines_both_spell():
+    second = {**LIST, "2-down": ("An ice day", "4")}
+    both = lambda text: True
+    assert settled(LIST, second, prints=both)[3]
+    clues, by, _, lines = settled(LIST, second, prints=both, looks={"look": {"2-down": ("An ice day", "4")}})
+    assert not lines and clues["2-down"] == ("An ice day", "4") and by["2-down"] == ["m1", "look"]
+    assert settled(LIST, second, prints=both, looks={"look": {"2-down": ("A nine day", "4")}})[3]
+
+
+def test_a_look_backs_a_reading_where_every_reader_labelled_the_clue():
+    head, more = "(3, 16A) 22 across, 2 down?", "(3, 16A, 22A) down?"
+    a, b = {"3-down": (head, "4")}, {"3-down": (more, "4")}
+    clues, _, _, lines = settled(a, b, looks={"look": {"3-down": (head, "4")}})
+    assert not lines and clues["3-down"] == (head, "4")
+    # the look's label is part of what it read
+    assert settled(a, b, looks={"look": {"3-down": ("(3, 16A, 2D) 22 across, 2 down?", "4")}})[3]
+
+
+def test_a_look_settles_two_counts_that_ours_without_a_count_both_agrees_with():
+    a, b = {"2-down": ("Holding a mirror up to nature", "97")}, {"2-down": ("Holding a mirror up to nature", "7")}
+    own = {"2-down": ("Holding a mirror up to nature", None)}
+    assert settled(a, b, own=own)[3]
+    clues, _, _, lines = settled(a, b, own=own, looks={"look": b})
+    assert not lines and clues == b
+
+
+def test_a_look_settles_the_count_of_a_clue_both_readers_labelled():
+    a = {"1-across": ("(1, 16) Titled enthusiast", "4,10'1,3")}
+    b = {"1-across": ("(1, 16) Titled enthusiast", "4,10,1,3")}
+    own = {"1-across": ("Titled enthusiast", None)}
+    clues, _, _, lines = settled(a, b, own=own, looks={"look": a})
+    assert not lines and clues == a
+
+
+def test_a_second_bracket_naming_two_clues_is_marked_as_the_clue_s_own_words():
+    said = {"enumeration": "3,4", "text": 'A quotation (26, 28)'}
+    puzzle = {"entries": [{"number": 12, "direction": "across", "length": 7, "clue": said},
+                          {"number": 26, "direction": "across", "length": 5, "clue": {}},
+                          {"number": 28, "direction": "across", "length": 5, "clue": {}}]}
+    typed.paired_brackets(puzzle, {"12-across": ["a", "b"]})
+    assert said["pairedCount"] is True
 
 
 def test_a_look_sets_a_linked_clues_label_under_its_head_or_its_tail():
@@ -1268,6 +1312,12 @@ def test_a_jumbo_takes_the_cryptic_clues_and_none_of_the_concise_s():
     assert first in made(cryptic, theirs=[first])[1]
 
 
+def test_a_jumbo_looked_at_keeps_the_number_it_prints_over_a_dated_count():
+    assert typed.looked_number(219, "dated count", 220, 220, True) == (220, "prize text")
+    for printed, looked in ((220, False), (219, True), (None, True)):
+        assert typed.looked_number(219, "dated count", 220, printed, looked) == (219, "dated count")
+
+
 def filed_jumbo(number):
     """(made(grid, clues), its grid, its clues as typed) of a Jumbo we filed off its picture, with no grid typed."""
     import file_archive_org_puzzles as fa
@@ -1630,6 +1680,77 @@ def test_a_count_two_readers_typed_is_never_rewritten_to_fit_its_light():
     assert ftp.counts_changed(ftp.as_printed_counts(puzzle("7"), {"21-down": "6"}), typed_) is None
     assert ftp.counts_changed(puzzle("5,2"), {"21-down": ("", "5.2")}) is None
     assert ftp.counts_changed(puzzle("7"), {"21-down": ("Almost replete toff is radiant", None)}) is None
+
+
+def test_a_line_the_page_prints_with_no_count_stands_only_where_it_is_named():
+    table = {"beelzebub-48": {"8-across": "Themeword", "1-down": "Themeword"}}
+    clues = {"8-across": ("Themeword", None), "1-down": ("Themeword", "6"), "10-across": ("Lost its count", None)}
+    uncounted = typed.uncounted_of("beelzebub-48", clues, table)
+    assert uncounted == {"8-across"}  # one typed with a count is held to it
+    lengths = {"8-across": 5, "1-down": 6, "10-across": 4}
+    assert "['10-across']" in held.misfit(lengths, clues, uncounted=uncounted)
+    assert held.misfit(lengths, {**clues, "10-across": ("Kept its count", "4")}, uncounted=uncounted) is None
+
+
+def test_a_tls_page_takes_number_and_date_from_its_citation_and_a_stand_in_is_never_opened():
+    rows, opened, built = ["...", ".#.", "..."], [], []
+
+    def images(path):
+        opened.append(path.name)
+        return [("img", "cite")]
+
+    def build(number, day, grid, *args, **kw):
+        built.append((number, day, grid, kw))
+        return {"date": day.isoformat()}
+    cited = [(120, datetime.date(1994, 1, 14))]
+    gts = SimpleNamespace(gi=SimpleNamespace(images=images), cite_of=lambda cite: cited[0],
+                          page_grid=lambda img, gpath: ((0, 0, 1, 1), None, "grid unread"),
+                          jr=SimpleNamespace(DOC_ID=re.compile(r"EX\d+")))
+    fa = SimpleNamespace(build=build)
+    with tempfile.TemporaryDirectory() as tmp:
+        stand_in = Path(tmp) / "GALE_EX2.pdf"
+        stand_in.symlink_to(Path(tmp) / ".not-copied")
+        (Path(tmp) / ".not-copied").write_text("")
+        copy_, why = typed.tls_copy(gts, fa, stand_in, 120, "", {"a": rows})
+        assert copy_ is None and "not copied" in why and not opened
+        pdf = Path(tmp) / "GALE_EX1.pdf"
+        for number, day in ((121, ""), (120, "1994-01-21")):
+            copy_, why = typed.tls_copy(gts, fa, pdf, number, day, {"a": rows})
+            assert copy_ is None and why.startswith("gate: number and date disagree"), why
+        # with no grid of our own, one typing is not enough
+        copy_, why = typed.tls_copy(gts, fa, pdf, 120, "1994-01-14", {"a": rows})
+        assert copy_ is None and "not two typed" in why and "grid unread" in why
+        cited[0] = (None, cited[0][1])
+        assert "citation" in typed.tls_copy(gts, fa, pdf, 120, "", {"a": rows})[1]
+        cited[0] = (120, datetime.date(1994, 1, 14))
+        gts.page_grid = lambda img, gpath: ((0, 0, 1, 1), rows, None)
+        copy_, why = typed.tls_copy(gts, fa, pdf, 120, "1994-01-14", {"a": rows})
+        assert not why and copy_["date"] == "1994-01-14" and built[0][:3] == (120, datetime.date(1994, 1, 14), rows)
+        assert built[0][3]["url"] == "https://link.gale.com/apps/doc/EX1/TLSH?sid=bookmark-TLSH"
+
+
+def test_a_pointer_set_oddly_and_a_theme_number_before_a_stop_are_read():
+    import file_trove_puzzles as ftp
+    got = ftp.typed_pointers({"15-across": ("(15, 19) Beat an invitation", "8"), "19-across": ("See", "15"),
+                              "23-down": ("See 16 down).", ""), "2-down": ("See", "2")})
+    assert got["19-across"] == ("See 15", "") and got["23-down"] == ("See 16 down", "")
+    assert got["2-down"] == ("See", "2")
+    assert ftp.refers("Eloper in 17 22 (19)?", "4", 4, "15-across", {15, 19})
+    assert not ftp.refers("Eloper in 17 22 (19)?", "4", 5, "15-across", {15, 19})
+
+
+def test_a_look_decides_between_two_readings_our_page_spells_and_labels_a_bare_tail():
+    a, b = {"17-down": ("Thou shoulds't be", "6")}, {"17-down": ("Thou shouldst be", "6")}
+    clues, _, _, lines = settled(a, b, prints=lambda text: True, looks={"c": a})
+    assert not lines and clues["17-down"] == ("Thou shoulds't be", "6")
+    bare, held_ = {"19-across": ("7 Comments on Byron", "9")}, {"19-across": ("(19, 7D) Comments on Byron", "9")}
+    clues, _, _, lines = settled(held_, bare, prints=lambda text: text.startswith("7"), looks={"c": held_})
+    assert clues["19-across"] == ("(19, 7D) Comments on Byron", "9")
+    one, i = {"5-down": ("(5, 1D) This evil-1 young", "9")}, {"5-down": ("(5, 1D) This evil-I young", "9")}
+    clues, _, _, lines = settled(i, one, looks={"c": one})
+    assert not lines and clues == one
+    assert typed.untailed("1 down. Musical", [18, 1]) == "Musical"
+    assert typed.untailed("12 Musical", [18, 1]) == "12 Musical"
 
 
 if __name__ == "__main__":
