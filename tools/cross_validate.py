@@ -115,6 +115,7 @@ import html
 import http.client
 import json
 import re
+import subprocess
 import sys
 import threading
 import time
@@ -128,6 +129,7 @@ from pathlib import Path
 import groups
 from groups import cells
 import downloads
+import gitio
 import http_fetch
 import json_merge
 import media_manifest
@@ -2046,6 +2048,8 @@ def selected(disk, limit, only, new, start, model, also):
 #: The branch and file a runner leaves home's part in (tools/branch_file.py), and the age past which it has stopped.
 BRANCH, LEFT = "cross-check", "home.json"
 LEFT_OLD_S = 12 * 3600
+#: Past this age home starts the run itself: GitHub drops the workflow's scheduled slots.
+WORKFLOW, START_S = "cross-check.yml", 5 * 3600
 
 
 def runner_split(todo, disk, adapters):
@@ -2074,14 +2078,32 @@ def write_left(path, left, disk):
         "files": sorted(str(p.relative_to(root)) for p in files)}), encoding="utf-8")
 
 
+def start_cross_check():
+    """Start the workflow, unless a run of it is queued or running. A failure is only said: the list's age
+    (LEFT_OLD_S) is what fails the unit."""
+    root = Path(__file__).resolve().parent.parent
+    try:
+        got = gitio.gh(["run", "list", "--workflow", WORKFLOW, "--limit", "10", "--json", "status"], cwd=root, timeout=60)
+        if got.returncode:
+            raise OSError(got.stderr.strip()[-200:])
+        if any(run["status"] != "completed" for run in json.loads(got.stdout)):
+            return
+        why = gitio.start_workflow(WORKFLOW, root)
+    except (OSError, subprocess.TimeoutExpired, ValueError) as e:
+        why = str(e)[-200:]
+    print(f"the cross-check on GitHub did not start: {why}" if why else "started the cross-check on GitHub")
+
+
 def home_part(also=()):
     """The ids a runner left home, whose files (with those of `also`) now stand for the listing. A list that is not
-    there, is empty or is old ends the run: the walk is not done anywhere then."""
+    there, is empty or is old ends the run: the walk is not done anywhere then. One past START_S starts the next."""
     global _GIVEN, _TWINS
     import branch_file
     import puzzle_paths
     left = json.loads(branch_file.fetch(BRANCH, LEFT, downloads.LOCAL_SQLITE / LEFT))
     hours = (time.time() - left["at"]) / 3600
+    if hours * 3600 > START_S:
+        start_cross_check()
     if hours * 3600 > LEFT_OLD_S or not left["ids"]:
         raise SystemExit(f"the cross-check on GitHub (.github/workflows/cross-check.yml) last left home "
                          f"{len(left['ids'])} puzzles, {hours:.0f} hours ago: it has stopped")

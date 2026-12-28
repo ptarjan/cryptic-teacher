@@ -118,3 +118,13 @@ def gh(args, retries=(), transient=None, **how):
                 if not transient.search(err if isinstance(err, str) else (err or b"").decode("utf-8", "replace")):
                     return done
         time.sleep(retries[n])
+
+
+def start_workflow(workflow, cwd):
+    """Have GitHub run `workflow` on master: "" when it was asked, else why not. One that runs already goes on; in a
+    concurrency group the one started waits for it to end."""
+    try:
+        got = gh(["workflow", "run", workflow, "--ref", "master"], cwd=cwd, timeout=60)
+    except (OSError, subprocess.TimeoutExpired) as e:
+        return str(e)[-200:]
+    return "" if got.returncode == 0 else got.stderr.strip()[-200:] or f"gh exited {got.returncode}"

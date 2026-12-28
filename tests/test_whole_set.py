@@ -236,13 +236,36 @@ with whole_set.turn('child'): Path({str(began)!r}).touch()"""]
     import branch_file
     cv.held_paths = lambda series: {p.stem: p for p in cv._GIVEN}
     branch_file.fetch = lambda *a: json.dumps(left)
+    import gitio
+    asked_gh, runs, down = [], [], []
+
+    def gh(args, **how):
+        asked_gh.append(args[:2])
+        return subprocess.CompletedProcess(args, int(bool(down) and args[:2] == down[0]), json.dumps(runs), "no")
+    gitio.gh = gh
     out = walk(home=True)
+    check("a fresh list starts nothing", asked_gh, [])
     check("home compares those alone, with every source", ("visited 1;" in out, asked[-2:], read),
           (True, [["x-4"], ["x-4"]], ["x-4"]))
     left["ids"] = []
     check("an empty list fails the unit", "it has stopped" in walk(home=True), True)
-    left["ids"], left["at"] = ["x-4"], left["at"] - cv.LEFT_OLD_S - 60
-    check("and so does an old one", "it has stopped" in walk(home=True), True)
+    left["ids"], left["at"] = ["x-4"], time.time() - cv.START_S - 60
+    look, run = ["run", "list"], ["workflow", "run"]
+    for name, have, broken, want in (
+            ("an ageing list with no run live starts one", [{"status": "completed"}], None, [look, run]),
+            ("not while one is queued", [{"status": "queued"}, {"status": "completed"}], None, [look]),
+            ("nor while one runs", [{"status": "in_progress"}], None, [look]),
+            ("nor when the runs cannot be listed", [], look, [look]),
+            ("a start refused does not fail the unit", [], run, [look, run])):
+        asked_gh.clear()
+        runs[:], down[:] = have, [broken] if broken else []
+        out = walk(home=True)
+        check(name, (asked_gh, "visited 1;" in out), (want, True))
+    asked_gh.clear()
+    runs[:], down[:] = [], []
+    left["at"] = time.time() - cv.LEFT_OLD_S - 60
+    check("and so does an old one, which starts a run", ("it has stopped" in walk(home=True), asked_gh),
+          (True, [look, run]))
     cv._GIVEN = cv._TWINS = None
 
     # A blog's records: those asked about, or every one.

@@ -144,14 +144,10 @@ def settle(ledger, batch, lead, what, why="", reread=None):
 
 def start_workflow():
     """Have the workflow run. One that runs already goes on, and the one started waits for it to end."""
-    try:
-        got = gitio.gh(["workflow", "run", WORKFLOW, "--ref", "master"], cwd=cb.REPO, timeout=60)
-        said = "" if got.returncode == 0 else got.stderr.strip()
-    except (OSError, subprocess.TimeoutExpired) as e:
-        said = str(e)
-    if said:
-        print(f"cloud: the landing workflow did not start: {said[-200:]}")
-    return not said
+    why = gitio.start_workflow(WORKFLOW, cb.REPO)
+    if why:
+        print(f"cloud: the landing workflow did not start: {why}")
+    return not why
 
 
 def offer(batch, jobs, until):
