@@ -8,7 +8,7 @@
 
 Some jobs load most of the set, hundreds of MB each: the burn's re-plan, backlog and list of held puzzles
 (prereset_backfill.sh), what it asks of whose the queue is (cloud_lane.sh; its pick reads less and does not wait), the Gale downloader's
-plan (gale_fetch.py), the cross-check (cross_validate.py all), the search for reprints (carry_reprint_answers.py) and an index made off the
+plan (gale_fetch.py), the cross-check (cross_validate.py all) and an index made off the
 deploy's (index_build.py). Side by side on 2026-12-27 they left 313 MB of 15 GB free, every task stalled a third of the
 time.
 

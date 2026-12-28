@@ -11,6 +11,8 @@
 name: Cross-check
 
 on:
+  schedule:
+    - cron: "23 1-23/3 * * *"
   workflow_dispatch:
     inputs:
       push:
@@ -38,6 +40,8 @@ defaults:
 
 jobs:
   copies:
+    # By hand until its result is seen to be home's (daily_update.sh unit_solutions still makes this pass).
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:

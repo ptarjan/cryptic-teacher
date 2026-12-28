@@ -498,14 +498,13 @@ solutions_step() {
 # (apply_blog_answers.py) need only the network, the tracked puzzles and the posts CI fetches, so
 # they run in GitHub Actions (.github/workflows/daily-units.yml `solutions`), whose job summary
 # carries their grades; the tick notes the keys and answers they land (daily_units.py keyed --scan).
+# So does the search for a solved other print of a puzzle with no answers (cross-check.yml `reprints`).
 # The vote over every copy stays here: the FT's PDFs, archive.org's scans and georgeho's table are on
 # the media disk alone, and a vote needs all of a puzzle's copies in one place. It takes the puzzles
 # CI answered from a write-up along, as unit_commit does those a unit here changes.
 unit_solutions() {
   local refreshed graded written
   with_deadline
-  # A puzzle with no answers beside its solved other print (a book's of a newspaper's) takes them.
-  solutions_step carry_reprint_answers.py --unsolved --write
   written=$(python3 tools/daily_units.py keyed --written-up)
   refreshed=$( { solutions_step cross_validate.py all --model --apply ${written:+--also $written}; } 2>&1 | tee /dev/stderr)
   # A step that never began (the media disk is not there): quiet, retried next tick.

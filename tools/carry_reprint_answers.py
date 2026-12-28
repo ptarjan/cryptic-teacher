@@ -5,7 +5,7 @@
     python3 tools/carry_reprint_answers.py --write    # write it
     python3 tools/carry_reprint_answers.py book-43065 # only the pairs naming these ids
     python3 tools/carry_reprint_answers.py --unsolved --write  # every unsolved puzzle whose other print, a book's or
-                                                      # a newspaper's, is found by its clues (the nightly's solutions unit)
+                                                      # a newspaper's, is found by its clues (.github/workflows/cross-check.yml)
 
 Every pair of clue_index.REPRINTS whose two files are held, and which
 reprints.mismatch() finds one grid with agreeing answers, is looked at: where
@@ -26,7 +26,6 @@ Two newspaper files alike are a rerun, or one filed under a wrong number: a
 person says which, in a REPRINTS row.
 """
 import argparse
-import contextlib
 import json
 import sys
 from pathlib import Path
@@ -36,7 +35,6 @@ import provenance
 import puzzle_integrity
 import puzzle_paths
 import reprints
-import whole_set
 from puzzle_write import grade_model_fill, is_book, write_puzzle_file
 from puzzle_io import read_puzzle_file
 
@@ -156,8 +154,7 @@ def main(argv=None):
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--unsolved", action="store_true", help="the pairs found by clues (above), of these ids or all")
     a = ap.parse_args(argv)
-    with contextlib.nullcontext() if a.ids or not a.unsolved else whole_set.turn("the search for reprints", put_off=True):
-        prints = found_pairs(a.ids or unsolved_ids()) if a.unsolved else ()
+    prints = found_pairs(a.ids or unsolved_ids()) if a.unsolved else ()
     if a.unsolved and not prints:
         print("no unsolved puzzle has another print held")
         return 0
