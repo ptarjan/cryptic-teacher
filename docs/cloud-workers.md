@@ -112,16 +112,25 @@ picks, the indicators no hint links yet), and each puzzle's line which held puzz
 and whether a reread may change an answer. A puzzle new in it joins the queue at the next plan, a quarter of an hour
 at most; one that has nothing left to do leaves. A puzzle changed here and not on `master` yet is judged here.
 
-**What home starts meanwhile.** While the cloud takes work, the burn starts at home only what is home's: the
-puzzles above that must stay, those its launch checks refuse, those the cloud had and did not land, conversations
-begun at home, and hand requests (which a batch may take too: whichever has a place first). The rest of the
-Annotate queue waits for the cloud, bags too; the pool's line says "N queued (M for home)". The backfills and the
-second look are home's as before. Home takes everything again by itself when the setting is 0 or the record says the
-cloud takes no work: a batch would not start, the newest batch old enough to judge (three times the slowest first
-result of the last fifty) brought nothing back, or the branches cannot be read. The status line then ends "home takes
-everything: WHY". The next session that starts, or the next result that comes home, hands the work back. The rule
-is `tools/cloud_burn.py`'s (`Whose`, `not_taking`); an idle home with nothing of its own is no fault to the burn's
-alarm or the daily review, and an idle cloud with puzzles waiting is.
+**What home starts meanwhile.** While batches are set, the burn starts a run at home only on a puzzle the cloud cannot do:
+something it needs is stored only at home. Those are a page image that must be read, a cached blog post its answers are
+compared with (or an index of them that does not read), a second reading of its preamble, a clue list whose grid is made
+from a page here, and a conversation whose session is on this machine. A puzzle the launch checks refuse is brought to home
+too, for the record; if they let it by after all it is the cloud's (`cloud_lane.sh cloud_only`). All else waits for a batch, bags
+and hand requests too, the requests first. The pool's line says "N queued (M for home)", and once an hour the log says why:
+"cloud: M of N ready puzzles are home's; 290: it has a page image to read; ...". `cloud_burn.py count` says the same of a
+queue on stdin.
+
+What fails is tried again in the cloud, not at home. A session that would not start waits 5 minutes for the next, then
+10, 20 and 30. A result that did not land, a run cut off and a batch that fell silent go in a later batch. A puzzle sent three times in
+a week with nothing landed rests a day after each further try, off the queue. Fewer puzzles than make a batch wait a quarter of an hour
+for more, then go as a small one. Hints written in the cloud that do not validate at home get no fix run here: the failing clues are dropped and are due
+again. The status line then says "the cloud takes no work: WHY", and the burn's alarm rings for an idle cloud with puzzles
+waiting; home takes everything only when the setting is 0.
+
+The runs home may start and has no puzzle for are made up for in the cloud: one batch more for each six of them, or part of
+six, beside the setting (`cloud_lane.sh cloud_width`, the file `extra` of the state folder). It is the planner's width that
+is moved, so the quota is spent at the same pace. The field and blog backfills and the second look are home's as before: a batch has no job for them.
 
 ## Who lands
 

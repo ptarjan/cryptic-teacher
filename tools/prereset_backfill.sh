@@ -1089,6 +1089,8 @@ pool_launch() {
     pool_refuse "$id" quickset && return 1
   # A finished fill the media disk's absence kept (worker_apply's 4) is applied now, before any model call.
   pool_fill_kept "$id" && return 1
+  # The owner's rule: a run starts here only on what the cloud cannot do (docs/cloud-workers.md).
+  cloud_only "$id" && { echo "  [$id] skipped: the cloud can do it, so a batch takes it"; return 1; }
   # Memory pressure gate: while the machine is refaulting file cache (PSI some
   # avg10 above 1) a new run only deepens it, so hold the launch. Bounded, so
   # a stuck reading cannot stall the burn: worker count is untouched, launches
@@ -2140,15 +2142,17 @@ footprint_hold() {
 # In the words of the nap at width 0, which the lane's status reads (tools/burn_log.py).
 pool_say_closed() { echo "--- paused: outside this machine's hours, hand requests aside; the cloud lane goes on ---"; }
 # Whether a hand request may start here now, outside the machine's hours: the first queued one is brought to
-# queue[at]. The list is the planner's (prereset_plan.REQUESTS); what of it is done is not in the queue.
+# queue[at]. While batches are set, one the cloud can do goes with the cloud lane, which has no hours. The list is the planner's (prereset_plan.REQUESTS); what of it is done is not in the queue.
 hand_next() {
   local id i
   local -A asked=()
   [ "$WAVE_WHAT" = Annotate ] && [ "${WIDE_PACE:-0}" -gt 0 ] || return 1
+  cloud_want
   while read -r id; do asked[$id]=1; done < <(grep -oE '"[^" ]+"' "${BURN_REQUESTS:-tools/data/burn_requests.json}" 2>/dev/null | tr -d '"')
   for (( i = at; i < ${#queue[@]}; i++ )); do
     id=${queue[$i]}
     [ -n "${asked[$id]:-}" ] && [ ! -e "$CLOUD_DIR/lease/$id" ] || continue
+    [ "${CLOUD_WANT:-0}" = 0 ] || [ -n "${CLOUD_HOME[$id]:-}" ] || continue
     [ "$i" = "$at" ] || queue=("${queue[@]:0:$at}" "$id" "${queue[@]:$at:$((i - at))}" "${queue[@]:$((i + 1))}")
     return 0
   done

@@ -99,14 +99,14 @@ class Case(unittest.TestCase):
              mock.patch.object(clue_bag, "tail_due", lambda pid, row, runs, resume: tails[pid]):
             return cb.pick(batch, size, queue, now=now)
 
-    def home(self, queue, only=(), asked=(), looks=None):
+    def home(self, queue, only=(), looks=None):
         """What home may start, with the cloud's setting on and the puzzles' files stubbed."""
         def home_only(pid):
             if looks is not None:
                 looks.append(pid)
             return "home" if pid in only else None
         cb.main(["batches", "2", "4"])
-        with mock.patch.object(cb, "home_only", home_only), mock.patch.object(prereset_plan, "requested", lambda rows: list(asked)):
+        with mock.patch.object(cb, "home_only", home_only):
             return cb.home(queue)
 
     def lend(self, batch, *ids, until=None, jobs=None):
@@ -274,7 +274,7 @@ class Choice(Case):
         queue = [f"times-{n}" for n in range(4)]
         self.assertEqual(self.pick("batch-a", 3, queue, ahead={"times-1"}), ["times-0", "times-2", "times-3"])
         self.assertFalse(cb.leased("times-1"))
-        self.assertEqual(self.home(["times-1"])[2], [])   # still the cloud's, not home's
+        self.assertEqual(self.home(["times-1"])[2], {})   # still the cloud's, not home's
         self.assertEqual(self.pick("batch-b", 1, ["times-1"]), ["times-1"])
 
     def test_too_few_are_not_worth_a_session(self):
@@ -282,9 +282,18 @@ class Choice(Case):
         self.assertFalse(cb.leased("times-1"))
         self.assertEqual(self.pick("batch-a", 2, ["times-1", "times-2"]), ["times-1", "times-2"])
 
-    def test_a_puzzle_is_sent_once(self):
-        cb.log("sent", "batch-a", "times-1")
-        self.assertEqual(self.pick("batch-b", 1, ["times-1", "times-2"]), ["times-2"])
+    def test_a_puzzle_that_did_not_land_goes_again_and_rests_after_some_times(self):
+        now, sent = time.time(), lambda *at: [cb.log("sent", "batch-a", "times-1") for _ in at]
+        sent(1)
+        cb.log("not-landed", "batch-a", "times-1")
+        self.assertEqual(self.pick("batch-b", 1, ["times-1", "times-2"]), ["times-1"])
+        cb.main(["free", "batch-b", "times-1"])
+        sent(2, 3)
+        self.assertEqual(self.pick("batch-c", 1, ["times-1", "times-2"]), ["times-2"])
+        self.assertEqual(self.home(["times-1", "times-3"]), ("own", 0, {"times-1": cb.RESTING}))
+        self.assertEqual(self.pick("batch-d", 1, ["times-1"], now=now + cb.REST_DAY_S + 60), ["times-1"])
+        cb.log("landed", "batch-a", "times-1")   # and is due again
+        self.assertEqual(self.home(["times-1"])[2], {})
 
     def test_a_bag_is_leased_whole_in_the_queues_order(self):
         tails = {f"times-{n}": 9 for n in range(2, 8)} | {"times-8": 25}
@@ -361,13 +370,23 @@ class Choice(Case):
         with mock.patch.object(cb, "LOOK", 6):
             self.assertEqual(self.pick("batch-b", 5, queue, refused=set(queue[:12])), queue[25:30])
 
-    def test_too_few_for_a_batch_are_homes_too(self):
-        self.pick("batch-a", 20, ["times-1", "times-2", "times-3"], home={"times-3"})
-        self.assertEqual(cb.Whose().known("times-1"), cb.TOO_FEW)
-        self.assertEqual(self.home(["times-1", "times-2", "times-4"]), ("own", 0, ["times-1", "times-2"]))
+    def test_too_few_for_a_batch_go_as_a_small_one_once_they_have_waited(self):
+        few, mark = ["times-1", "times-2", "times-3"], cb.root() / "few"
+        self.assertEqual(self.pick("batch-a", 20, few, home={"times-3"}), [])
+        self.assertEqual(self.home([*few, "times-4"], only={"times-3"}), ("own", 0, {"times-3": "home"}))
+        self.assertEqual(self.pick("batch-a", 20, few), [])
+        mark.write_text(f"{time.time() - cb.FEW_S - 1}\n")
         with mock.patch.object(cb, "LOOK", 2):   # a pick that did not see the whole queue does not know
-            self.pick("batch-b", 20, ["times-5", "times-6", "times-7"])
-        self.assertEqual(cb.Whose().known("times-5"), "")
+            self.assertEqual(self.pick("batch-b", 20, ["times-5", "times-6", "times-7"]), [])
+        self.assertEqual(self.pick("batch-c", 20, few), ["times-1", "times-2"])
+        self.assertFalse(mark.exists())
+        self.assertEqual(self.pick("batch-d", 20, ["times-8"]), [])   # the next few wait their time
+        self.pick("batch-e", 20, [f"times-{n}" for n in range(10, 20)])
+        self.assertFalse(mark.exists())
+
+    def test_what_an_older_burn_left_for_home_as_too_few_is_the_clouds(self):
+        (cb.root() / "home_only.json").write_text(json.dumps({"times-1": [int(time.time() + 999), cb.TOO_FEW, cb.RULE]}))
+        self.assertEqual(self.home(["times-1"])[2], {})
 
     def test_nothing_due_is_refused_as_at_the_launch(self):
         lines = [("times-1", "path", "p"), ("times-2", "quickset", "why"), ("times-3", "path", "p")]
@@ -568,7 +587,7 @@ class Home(Case):
         queue = [f"times-{n}" for n in range(9)]
         (self.dir / "runs").mkdir()
         (self.dir / "runs" / "times-3.sid").touch()
-        cb.log("sent", "batch-z", "times-4")   # it came back undone
+        cb.log("sent", "batch-z", "times-4")   # it came back undone: the cloud's again
         cb.log("not-landed", "batch-z", "times-4")
         cb.log("sent", "batch-z", "times-5")   # landed, and a clue of it is due again: any batch's
         cb.log("landed", "batch-z", "times-5")
@@ -577,18 +596,49 @@ class Home(Case):
         looks = []
         with mock.patch.dict(os.environ, {"CT_BURN_RUNS": str(self.dir / "runs")}):
             for _ in range(2):
-                got = self.home(queue, only={"times-1"}, asked=["times-7", "azed-1"], looks=looks)
-                self.assertEqual(got, ("own", 0, ["times-1", "times-3", "times-4", "times-7"]))
-            self.assertEqual(sorted(looks), ["times-0", "times-1", "times-2", "times-5", "times-6", "times-8"], "each read once")
+                got = self.home(queue, only={"times-1"}, looks=looks)
+                self.assertEqual(got, ("own", 0, {"times-1": "home", "times-3": cb.BEGUN}))
+            self.assertEqual(sorted(looks), [p for p in queue if p != "times-3"], "each read once")
             # The count is by the same rule, and a pick takes what it calls the cloud's.
-            with mock.patch.object(cb, "home_only", lambda pid: None):   # asked of the one not read yet
-                self.assertEqual(cb.count(queue)[""], 6)
-            self.assertEqual(self.pick("batch-a", 9, queue, home={"times-1"}), [f"times-{n}" for n in (0, 2, 5, 6, 7, 8)])
+            self.assertEqual(cb.count(queue), {"": 7, "home": 1, cb.BEGUN: 1})
+            self.assertEqual(self.pick("batch-a", 9, queue, home={"times-1"}), [f"times-{n}" for n in (0, 2, 4, 5, 6, 7, 8)])
+
+    def test_home_hears_why_and_the_log_once_an_hour(self):
+        cb.main(["batches", "2", "4"])
+        whose = cb.Whose()
+        whose.note(["times-1", "times-2"], "it has a page image to read", 99)
+        whose.note(["times-3"], cb.REFUSES, 99)
+        whose.note(["times-4"], "", 99)
+        whose.save()
+        for want in ("cloud: 3 of 4 ready puzzles are home's; 2: it has a page image to read; 1: " + cb.REFUSES, ""):
+            self.said.truncate(0), self.said.seek(0)
+            with mock.patch.object(sys, "stdin", io.StringIO("times-1 times-2 times-3 times-4")), mock.patch.object(cb, "use_facts"), \
+                 mock.patch.object(cb, "whole", lambda ids: {"times-2"} & set(ids)), contextlib.redirect_stderr(io.StringIO()) as err:
+                cb.main(["home"])
+            self.assertEqual(self.said.getvalue().splitlines(), ["own 0", "times-1", "times-2 whole", "times-3 refused"])
+            self.assertEqual(err.getvalue().strip(), want)
+
+    def test_the_status_counts_the_batches_that_make_up_for_home(self):
+        cb.main(["batches", "2"])
+        (cb.root() / "extra").write_text("3\n")
+        self.assertEqual((cb.wanted(), cb.status()), (5, "0 of 5 batches out, 0 puzzles there, 0 back/h, 0 landed/h"))
+        cb.main(["batches", "0"])
+        self.assertEqual(cb.wanted(), 0)
+
+    def test_a_session_that_would_not_start_is_tried_again_and_ever_later(self):
+        now = time.time()
+        for n, wait in enumerate((cb.RETRY_S, 2 * cb.RETRY_S, 4 * cb.RETRY_S, cb.REST_S, cb.REST_S)):
+            for pid in ("times-1", "times-2"):   # one batch, whatever it held
+                cb.log("freed", f"batch-{n}", pid, why="not sent")
+            self.assertTrue(cb.resting(now + wait - 5), n)
+            self.assertFalse(cb.resting(now + wait + 5), n)
+        cb.log("sent", "batch-9", "times-1")
+        self.assertFalse(cb.resting(now))
 
     def test_what_there_was_no_time_to_read_is_told(self):
         with mock.patch.object(cb, "HOME_S", -1):
-            self.assertEqual(self.home(["times-1", "times-2"], only={"times-2"}, asked=["times-1"]), ("own", 1, ["times-1"]))
-        self.assertEqual(self.home(["times-1", "times-2"], only={"times-2"}), ("own", 0, ["times-2"]))
+            self.assertEqual(self.home(["times-1", "times-2"], only={"times-2"}), ("own", 2, {}))
+        self.assertEqual(self.home(["times-1", "times-2"], only={"times-2"}), ("own", 0, {"times-2": "home"}))
 
     def batches(self, *took, now=100_000):
         """A log of batches sent a minute apart, each first back after so many seconds (None: nothing yet)."""
@@ -598,22 +648,23 @@ class Home(Case):
                     with mock.patch.object(time, "time", lambda at=at: at):
                         cb.log(what, f"batch-{n}", f"times-{n}")
 
-    def test_the_setting_and_a_refused_start_give_home_everything(self):
+    def test_the_setting_alone_gives_home_everything(self):
         self.assertIn("setting", cb.not_taking())
+        self.assertEqual(cb.home(["times-1"])[0], "all")
         cb.main(["batches", "2"])
         self.assertEqual(cb.not_taking(), "")   # nothing on record against it
         self.assertEqual(cb.home([])[0], "own")
         cb.log("sent", "batch-a", "times-1")
         cb.log("freed", "batch-b", "times-2", why="not sent")
         self.assertIn("not start", cb.not_taking())
-        self.assertEqual(cb.home(["times-1"])[0], "all")
-        self.assertIn("home takes everything", cb.status())
+        self.assertEqual(self.home(["times-1"]), ("own", 0, {}))   # said, and what waits for the cloud goes on waiting
+        self.assertIn("the cloud takes no work: the last", cb.status())
         cb.log("sent", "batch-c", "times-3")
         self.assertEqual(cb.not_taking(), "")
         cb.main(["pick-failed", "batch-d"])
         self.assertIn("not start", cb.not_taking())
 
-    def test_a_batch_that_brings_nothing_gives_home_everything_until_one_does(self):
+    def test_a_batch_that_brings_nothing_is_said_until_one_does(self):
         cb.main(["batches", "2"])
         self.batches(100, 200, 100, 100, 100, None)   # the last sent at 100300; three times 200 s is its limit
         cb.note_poll(True, 100_300 + 600)
@@ -1046,18 +1097,17 @@ class Poll(Origin):
         self.assertEqual(self.freed(), ["times-2"])
         self.assertTrue(cb.batches()["batch-a"]["closed"])
 
-    def test_what_a_limit_left_undone_is_the_clouds_again_for_some_times(self):
-        for n in range(cb.UNDONE_MOST + 1):
+    def test_what_a_limit_left_undone_is_the_clouds_again(self):
+        for n in range(cb.TRIES + 1):
             for p in ("times-1", "times-2"):
                 cb.log("sent", f"batch-{n}", p)
-            self.assertIn("did not land", cb.Whose().known("times-1"))   # out, or refused
             with cb.locked():
                 for p, why in (("times-1", cb.CUT_OFF), ("times-2", "refused: a link")):
                     self.assertTrue(cb._take(p, f"batch-{n}", time.time() + 999))
                     cb._give_back(f"batch-{n}", [p], why)
-            self.assertIn("did not land", cb.Whose().known("times-2"))
-            self.assertEqual(cb.Whose().known("times-1") is None, n < cb.UNDONE_MOST)
-        self.assertEqual((cb.root() / "again").read_text().split(), ["times-1"] * cb.UNDONE_MOST)
+            self.assertEqual([cb.Whose().known(p) for p in ("times-1", "times-2")], [None, None])
+            self.assertEqual(cb.Whose().resting("times-1"), n + 1 >= cb.TRIES)
+        self.assertEqual((cb.root() / "again").read_text().split(), ["times-1", "times-2"] * (cb.TRIES + 1))
 
     def test_a_dead_batch_gives_its_puzzles_back_and_a_late_result_is_left(self):
         self.lend("batch-a", "times-1", "times-2", until=time.time() - 1)

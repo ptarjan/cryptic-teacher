@@ -1827,6 +1827,13 @@ worker_which() {   # fact tool: the entries the tool names
 # run the limit cuts off may have landed its edit.
 worker_fix() {
   local fix file fix_rc=0 why
+  if declare -F no_fix_here >/dev/null && no_fix_here "$id" "$sidfile"; then
+    echo "  [$id] did not validate, and its conversation is in the cloud: no run mends it here"
+    WORKER_FACTS[fixed]=1 WORKER_FACTS[fix_rc]=0 WORKER_FACTS[second]=failed
+    worker_fact_log log2 "$vlog"
+    judged=alert
+    return
+  fi
   echo "  [$id] did not validate — handing the errors back rather than discarding the puzzle"
   file=$(python3 tools/puzzle_paths.py "$id")
   fix=$(printf '%s\n\n%s\n\n%s\n' "$file does not validate:" "$(worker_validate_errors "$vlog")" \

@@ -771,7 +771,7 @@ gated_pool() (
     turns=$((turns + 1))
     [ "$turns" != 2 ] || { CLOUD_GATE=1 CLOUD_HOME=(["pooltest-$$-c2"]=1 ["pooltest-$$-c5"]=1); echo known >>"$EVENTS"; }
     [ "$(grep -c "^ok pooltest-$$-c[25]$" "$EVENTS")" -lt 2 ] || over=$((over + 1))
-    [ "$over" != 3 ] || { CLOUD_GATE=0; echo all >>"$EVENTS"; }
+    [ "$over" != 3 ] || { echo 0 >"$CLOUD_DIR/batches"; echo all >>"$EVENTS"; }
   }
   : >"$EVENTS"
   queue=(); for i in 1 2 3 4 5 6; do queue+=("pooltest-$$-c$i"); done

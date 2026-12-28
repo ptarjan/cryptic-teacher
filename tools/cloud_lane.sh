@@ -12,9 +12,10 @@
 # the fill (pool_apply_fill), or the hints on answers already held (cloud_burn.py hints), so pool_reap commits
 # it, or records its failure, through the lines a local run goes through (worker_finish, worker_finish_bag).
 #
-# While the cloud takes work, a run starts here only on a puzzle that is home's (cloud_next, asked before every
-# launch). Which those are, and when home takes everything, tools/cloud_burn.py says for the whole queue in one
-# python start beside the pool (cloud_ask); the queue keeps every puzzle, home's moved to the front of it.
+# While batches are set, a run starts here only on a puzzle that is home's (cloud_next, asked before every launch, and
+# cloud_only at it). Which those are tools/cloud_burn.py says for the whole queue in one python start beside the pool
+# (cloud_ask); the queue keeps every puzzle, home's moved to the front of it. What fails in the cloud, or on the way
+# there or back, is the cloud's again. The runs home has no puzzle for are made up for in batches (cloud_width).
 #
 # With `cloud_burn.py land cloud` a GitHub runner checks and publishes the results first (tools/cloud_publish.sh),
 # and only those it leaves come through cloud_land.
@@ -35,17 +36,38 @@ CLOUD_POLL_US=0 CLOUD_PICK_US=0 CLOUD_SAY_US=0 CLOUD_ASK_US=0
 CLOUD_POLL_PID=""
 CLOUD_FILLING="" CLOUD_FILL_PID=""   # what picks and sends beside the pool, a re-exec of its shell included
 declare -A CLOUD_SKIPPED=()   # ids the launch passed over because they were lent out, since the last pick
-CLOUD_GATE=""                 # 1: only home's puzzles start here; 0: any does; "": not known yet
+CLOUD_GATE=""                 # 1: it is known which puzzles are home's; "" (0 from an older shell): not yet
 CLOUD_ASKING="" CLOUD_ASK_PID=""   # the files' prefix of the answer being worked out, and who does
 CLOUD_SAID=""                 # what the log last said of it
-declare -A CLOUD_HOME=()      # the queue's puzzles that are home's, by the last answer
-declare -A CLOUD_BACK=()      # those the cloud has had, in this shell's time: home's too when they are queued again
+declare -A CLOUD_HOME=()      # the queue's puzzles that are home's, by the last answer, each with cloud_burn.py KINDS' word
+declare -A CLOUD_BACK=()      # not used: an older shell's, which a re-exec may hand over or take back
+CLOUD_RUN_WIDTH=""            # the runs a batch has at once (cloud_burn.py RUN_WIDTH)
 
-# How many batches the setting wants out, into CLOUD_WANT.
+# How many batches are to be out, into CLOUD_WANT: the setting's, and with it those of cloud_width.
 cloud_want() {
+  local more=0
   CLOUD_WANT=0
   [ ! -s "$CLOUD_DIR/batches" ] || read -r CLOUD_WANT _ <"$CLOUD_DIR/batches"
   case "$CLOUD_WANT" in ''|*[!0-9]*) CLOUD_WANT=0 ;; esac
+  [ "$CLOUD_WANT" -gt 0 ] && [ -s "$CLOUD_DIR/extra" ] || return 0
+  read -r more <"$CLOUD_DIR/extra"
+  case "$more" in ''|*[!0-9]*) ;; *) CLOUD_WANT=$((CLOUD_WANT + more)) ;; esac
+}
+
+# The runs the planner allows here (`wide`) that have no puzzle of home's to run on, as batches more in the cloud: the
+# quota is the same wherever they are. In the file `extra`, which the filler and cloud_burn.py's status read too.
+cloud_width() {
+  local id free=$((${wide:-0} - $(pool_live))) more=0 was=0
+  [ ! -s "$CLOUD_DIR/extra" ] || read -r was <"$CLOUD_DIR/extra"
+  if [ "$CLOUD_GATE" = 1 ] && [ "$free" -gt 0 ] && cloud_open; then
+    for id in "${queue[@]:$at}"; do
+      case "${CLOUD_HOME[$id]:-}" in 1|whole) free=$((free - 1)) ;; esac
+      [ "$free" -gt 0 ] || break
+    done
+    [ -n "$CLOUD_RUN_WIDTH" ] || CLOUD_RUN_WIDTH=$(python3 tools/cloud_burn.py width)
+    [ "$free" -le 0 ] || more=$(((free + CLOUD_RUN_WIDTH - 1) / CLOUD_RUN_WIDTH))
+  fi
+  [ "$more" = "$was" ] || { echo "$more" >"$CLOUD_DIR/.extra" && mv "$CLOUD_DIR/.extra" "$CLOUD_DIR/extra"; }
 }
 
 # Whether the lane may send new work: the setting wants batches out, and the quota allows runs. The width here may be 0
@@ -58,7 +80,7 @@ cloud_open() {
 }
 
 # Whether queue[at] is there and may start here: 0, and 1 when all that is queued waits for the cloud (or nothing
-# is), 2 while that is not known. Home's puzzles are brought to the front when queue[at] is none, or takes a session
+# is), 2 while that is not known. With the setting at 0 any may. Home's puzzles are brought to the front when queue[at] is none, or takes a session
 # to itself: those that share one first, then the whole ones (CLOUD_HOME's "whole"), each in the order they stand. A
 # conversation begun here, or a finished fill, goes on here whoever could take its puzzle.
 cloud_next() {
@@ -67,9 +89,9 @@ cloud_next() {
   [ "$at" -lt "${#queue[@]}" ] || return 1
   [ "$DRY_RUN" != 1 ] && [ "$WAVE_WHAT" = Annotate ] || return 0
   cloud_want
-  [ "$CLOUD_WANT" -gt 0 ] && [ "$CLOUD_GATE" != 0 ] || return 0
+  [ "$CLOUD_WANT" -gt 0 ] || return 0
   id="${queue[$at]}"
-  [ -z "${CLOUD_HOME[$id]:-}${CLOUD_BACK[$id]:-}" ] || [ "${CLOUD_HOME[$id]:-}" = whole ] || return 0
+  [ -z "${CLOUD_HOME[$id]:-}" ] || [ "${CLOUD_HOME[$id]:-}" = whole ] || return 0
   for f in "$RUNS"/*.sid "$RUNS"/*.fill /tmp/ct-prereset-*.resume; do
     [ -s "$f" ] || continue
     f="${f##*/}" f="${f#ct-prereset-}"
@@ -78,21 +100,43 @@ cloud_next() {
   [ -z "${begun[$id]:-}" ] || return 0
   for id in "${queue[@]:$at}"; do
     if [ -z "${begun[$id]:-}" ] && [ "${CLOUD_HOME[$id]:-}" = whole ]; then whole+=("$id")
-    elif [ -n "${CLOUD_HOME[$id]:-}${CLOUD_BACK[$id]:-}${begun[$id]:-}" ]; then mine+=("$id"); else rest+=("$id"); fi
+    elif [ -n "${CLOUD_HOME[$id]:-}${begun[$id]:-}" ]; then mine+=("$id"); else rest+=("$id"); fi
   done
   mine+=(${whole[@]+"${whole[@]}"})
   if [ ${#mine[@]} -eq 0 ]; then
-    [ -n "$CLOUD_GATE" ] || return 2
+    [ "$CLOUD_GATE" = 1 ] || return 2
     return 1
   fi
   queue=("${queue[@]:0:$at}" "${mine[@]}" ${rest[@]+"${rest[@]}"})
+}
+
+# At the launch of puzzle $1: whether the cloud can do it after all, so that no run starts here. One that was brought here
+# for the launch's checks to refuse (KINDS' "refused") and that they let by; and one whose conversation is not on this
+# machine (the cloud's own, one a day old, or one deleted). What that left is kept for the cloud's next run on it.
+cloud_only() {   # id
+  local sid="$RUNS/$1.sid"
+  [ "$DRY_RUN" != 1 ] && [ "$WAVE_WHAT" = Annotate ] || return 1
+  cloud_want
+  [ "$CLOUD_WANT" -gt 0 ] || return 1
+  case "${CLOUD_HOME[$1]:-}" in 1|whole) return 1 ;; esac
+  if [ -s "$sid" ] && ! worker_stale "$sid" && session_exists "$(worker_sid "$sid")"; then return 1; fi
+  worker_forget "$sid"
+  rm -f "/tmp/ct-prereset-$1.resume"
+  unset "CLOUD_HOME[$1]"
+}
+
+# Whether the hints of $1 that do not validate get no run here to mend them (puzzle_worker.sh worker_fix): they were
+# written in the cloud, so it would start from nothing. Its failing clues are dropped, and are due again.
+no_fix_here() {   # id sidfile
+  cloud_want
+  [ "$CLOUD_WANT" -gt 0 ] && [ -s "$2" ] && ! session_exists "$(worker_sid "$2")"
 }
 
 # Of the queue, what home may start, for the pool's line: " (N for home)" while the rest waits for the cloud.
 cloud_share() {
   local id n=0
   [ "$CLOUD_GATE" = 1 ] && [ "$WAVE_WHAT" = Annotate ] || return 0
-  for id in "${queue[@]:$at}"; do [ -z "${CLOUD_HOME[$id]:-}${CLOUD_BACK[$id]:-}" ] || n=$((n + 1)); done
+  for id in "${queue[@]:$at}"; do [ -z "${CLOUD_HOME[$id]:-}" ] || n=$((n + 1)); done
   echo " ($n for home)"
 }
 
@@ -101,7 +145,7 @@ cloud_share() {
 cloud_starved() {
   local id
   [ "$CLOUD_GATE" = 1 ] && cloud_open || return 1
-  for id in "${queue[@]:$at}"; do [ -n "${CLOUD_HOME[$id]:-}${CLOUD_BACK[$id]:-}" ] || return 1; done
+  for id in "${queue[@]:$at}"; do [ -n "${CLOUD_HOME[$id]:-}" ] || return 1; done
 }
 
 # Ask beside the pool whose the queue's puzzles are.
@@ -119,22 +163,27 @@ cloud_ask() {
   CLOUD_ASK_PID=$! CLOUD_ASKING=$f
 }
 
-# Its answer: what may start here from now on. One that failed keeps nothing from starting.
+# Its answer: what may start here from now on. One that failed changes nothing, and is asked again in its time.
+# What rests (cloud_burn.py RESTING) leaves the queue: it would keep the pool from the work behind it for a day.
 cloud_answered() {
-  local f="$CLOUD_ASKING" id kind what="" word="" say
+  local f="$CLOUD_ASKING" id kind what="" word="" say rest=()
   [ -n "$f" ] || return 0
   if ! kill -0 "$CLOUD_ASK_PID" 2>/dev/null; then [ -s "$f.rc" ] || echo killed >"$f.rc"; fi
   [ -s "$f.rc" ] || return 0
   CLOUD_ASKING=""
-  CLOUD_HOME=()
   if [ "$(<"$f.rc")" = 0 ] && read -r what word <"$f.out" && [ "$what" = own ]; then
-    CLOUD_GATE=1
+    CLOUD_GATE=1 CLOUD_HOME=()
     while read -r id kind; do CLOUD_HOME[$id]=${kind:-1}; done < <(tail -n +2 "$f.out")
     [ "$word" = 0 ] || CLOUD_ASK_US=0   # it had no time to read them all: asked again at once
     say="only what the cloud cannot take starts here"
+    if grep -q ' resting$' "$f.out"; then
+      for id in "${queue[@]:$at}"; do [ "${CLOUD_HOME[$id]:-}" = resting ] || rest+=("$id"); done
+      queue=("${queue[@]:0:$at}" ${rest[@]+"${rest[@]}"})
+    fi
+  elif [ "$what" = all ]; then
+    say="home takes everything: $word"
   else
-    CLOUD_GATE=0
-    say="home takes everything: ${word:-it could not be told whose the puzzles are}"
+    say="it could not be told whose the puzzles are: as last told"
   fi
   rm -f "$f".{in,out,rc}
   [ "$say" = "$CLOUD_SAID" ] || echo "--- $say$(cloud_share) ---"
@@ -146,9 +195,10 @@ cloud_ids() { [ ! -d "$CLOUD_DIR/lease" ] || ls "$CLOUD_DIR/lease"; }
 
 # stdin without the ids lent out, and without those that wait for the cloud: what a bag may take (pool_bag).
 cloud_unleased() {
+  local id
   if [ -d "$CLOUD_DIR/lease" ]; then grep -vxFf <(cloud_ids) || true; else cat; fi |
-    if [ "$CLOUD_GATE" = 1 ] && [ "$WAVE_WHAT" = Annotate ]; then
-      grep -xFf <(printf '%s\n' "${!CLOUD_HOME[@]}" "${!CLOUD_BACK[@]}" | grep .) || true
+    if cloud_want; [ "$CLOUD_WANT" -gt 0 ] && [ "$WAVE_WHAT" = Annotate ]; then
+      grep -xFf <(for id in "${!CLOUD_HOME[@]}"; do case "${CLOUD_HOME[$id]}" in 1|whole) echo "$id" ;; esac; done) || true
     else cat; fi
 }
 
@@ -193,7 +243,6 @@ cloud_settle() {   # the id the result came under, the pid of the shell that lan
   done < <(tail -n +2 "$CLOUD_DIR/in/$1/landing")
   # A list a stop cut short names none: that result is landed again too.
   [ "$2" = "$$" ] && [ $((${#landed[@]} + ${#rest[@]})) -gt 0 ] || rm -f "$CLOUD_DIR/in/$1/landing"
-  for id in ${landed[@]+"${landed[@]}"}; do unset "CLOUD_BACK[$id]"; done
   [ ${#landed[@]} -eq 0 ] || python3 tools/cloud_burn.py settle landed "${landed[@]}"
   [ ${#rest[@]} -gt 0 ] || return 0
   if [ "$2" = "$$" ]; then
@@ -319,7 +368,6 @@ cloud_land() {   # the id the result came under
   [ -s "$in/ids" ] || echo "$1" >"$in/ids"
   mapfile -t ids <"$in/ids"
   kind=$(cat "$in/kind" 2>/dev/null || echo solve)
-  for id in "${ids[@]}"; do CLOUD_BACK[$id]=1; done
   # What master has answered or hinted already is settled here: not landed, not judged, not queued again.
   # But a solve whose puzzle another source answered has its hints landed (cloud_burn.mend): it is a bag from here
   # on, or waits for this tree to have those answers.
@@ -359,7 +407,6 @@ cloud_land() {   # the id the result came under
   if [ ${#moved[@]} -gt 0 ]; then
     echo "  [${moved[*]}] changed while the cloud had it: that result is dropped, the puzzle is queued again"
     python3 tools/cloud_burn.py settle moved "${moved[@]}"
-    for id in "${moved[@]}"; do unset "CLOUD_BACK[$id]"; done   # the cloud's again: its run did not fail
     queue=("${queue[@]:0:$at}" "${moved[@]}" "${queue[@]:$at}")
     [ ${#keep[@]} -gt 0 ] || return 0
   fi
@@ -377,26 +424,21 @@ cloud_land() {   # the id the result came under
   esac
 }
 
-# The ids a batch gave back go to the front of the queue, unless it has them already. They are home's now, but for those
-# in `again`, which a usage limit or a session that stopped left undone (cloud_burn.py UNDONE): the next batch takes them.
+# The ids a batch gave back go to the front of the queue, unless it has them already: the next batch takes them.
 cloud_requeue() {
   local id back=() ids=()
-  local -A have=() again=()
+  local -A have=()
   [ -s "$CLOUD_DIR/freed" ] || return 0
   ( flock 7 && mv "$CLOUD_DIR/freed" "$CLOUD_DIR/.freed" ) 7>>"$CLOUD_DIR/lock" || return 0
   mapfile -t ids <"$CLOUD_DIR/.freed"
-  if [ -s "$CLOUD_DIR/again" ] && ( flock 7 && mv "$CLOUD_DIR/again" "$CLOUD_DIR/.again" ) 7>>"$CLOUD_DIR/lock"; then
-    while read -r id; do again[$id]=1; done <"$CLOUD_DIR/.again"
-  fi
-  rm -f "$CLOUD_DIR/.freed" "$CLOUD_DIR/.again"
+  rm -f "$CLOUD_DIR/.freed" "$CLOUD_DIR/again"   # the second is for a shell on older code
   for id in "${queue[@]:$at}" ${POOL_RUNS[@]+"${POOL_RUNS[@]}"}; do have[$id]=1; done
   for id in "${ids[@]}"; do
     [ -n "$id" ] && [ -z "${have[$id]:-}" ] && [ ! -e "$CLOUD_DIR/lease/$id" ] || continue
     have[$id]=1
     back+=("$id")
-    [ -n "${again[$id]:-}" ] || CLOUD_BACK[$id]=1
   done
-  CLOUD_ASK_US=0   # a batch that did not start or came back short may say the cloud takes no work
+  CLOUD_ASK_US=0   # one may have been sent often enough to rest
   [ ${#back[@]} -gt 0 ] || return 0
   queue=("${queue[@]:0:$at}" "${back[@]}" "${queue[@]:$at}")
   echo "  ${#back[@]} puzzles the cloud gave back are next in the queue"
@@ -517,7 +559,7 @@ cloud_picked() {
   for id in "${!CLOUD_SKIPPED[@]}"; do [ -e "$CLOUD_DIR/lease/$id" ] || rest+=("$id"); done
   CLOUD_SKIPPED=()
   queue=("${queue[@]:0:$at}" ${rest[@]+"${rest[@]}"} "${queue[@]:$at}")
-  [ "$CLOUD_PICK_US" = 0 ] || CLOUD_ASK_US=0   # it may have found too few for a batch: home's now
+  [ "$CLOUD_PICK_US" = 0 ] || CLOUD_ASK_US=0   # what it found the launch checks to refuse is home's to put on record
 }
 
 # One turn of the lane. $1 is 1 when the pool is stopping: what has ended is settled, nothing new starts.
@@ -571,6 +613,7 @@ cloud_tick() {   # stop
     line=$(python3 tools/cloud_burn.py status)
     [ -z "$line" ] || echo "--- cloud: $line ---"
   fi
+  cloud_width
   # A new batch: under the setting, with none being picked, and only while the quota allows runs.
   cloud_open && [ -z "$CLOUD_FILLING" ] &&
     [ $((now - CLOUD_PICK_US)) -ge $((CLOUD_PICK_SECS * 1000000)) ] || return 0

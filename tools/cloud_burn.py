@@ -22,13 +22,17 @@ what is out still comes home.
     python3 tools/cloud_burn.py land-again MOST      # that many results waiting here are the runner's again (offer_again)
 
 WHOSE A PUZZLE IS is decided here and nowhere else (class Whose): a pick, the burn's launch gate and `count` all ask
-it. While the cloud takes work, home starts only what is home's: what a cloud run cannot do (home_only), what the
-burn's launch checks refuse (home puts that on record), what the cloud had and did not land, and a conversation
-begun at home. A hand request starts at whichever side has a place first. Everything else waits for a batch.
+it. With batches set, home starts a run only on what a cloud run cannot do: something it needs is stored only at home
+(home_only), its conversation among that. What the burn's launch checks refuse goes to home too, for the record and
+not for a run. Everything else waits for a batch, hand requests first, and what fails on the way is tried again in the
+cloud: a session that would not start (rest), a push, a run cut off, a result that did not land. A puzzle sent TRIES
+times in a week with nothing landed rests a day between tries (Whose.resting).
 
-WHEN HOME TAKES EVERYTHING (not_taking): the setting is 0, or the record says the cloud takes no work: the last
-batch asked for would not start, the newest one old enough to judge brought nothing back, or its branches cannot
-be read. The next session that starts, or the next result that comes home, hands the work back.
+HOME TAKES EVERYTHING only while the setting is 0. That the cloud takes no work (not_taking) is said in the status, and
+the burn's alarm rings for an idle cloud with puzzles waiting.
+
+THE CLOUD'S WIDTH is the setting and, beside it, the batches that make up for the runs home has no puzzle of its own
+for: the file `extra`, written by cloud_lane.sh cloud_width (wanted).
 
 THE SESSION'S MODEL is a file beside it, `session`: "MODEL [once]", the model of a batch's own session, which only
 starts the runs, waits and reports (the runs name theirs). With `once` the next batch sent has it and the file is
@@ -55,7 +59,7 @@ left on its branch. One taken is landed only when the puzzle's file is still as 
     cloud_burn.py readings DIR ID...      # file the preamble readings of the result in DIR (file_readings); print the ids
     cloud_burn.py read-since BASE ID      # exit 0 when a preamble reading is all that changed on ID since BASE
     cloud_burn.py there KIND BASE ID...   # of a result's puzzles, settle and print those master has already (there)
-    ids | cloud_burn.py home              # of a queue, what home may start: "all WHY", or "own UNREAD" and the ids
+    ids | cloud_burn.py home              # of a queue, what is home's: "all WHY", or "own UNREAD" and the ids (KINDS)
     ids | cloud_burn.py count             # of a queue, how many the cloud can do, and how many stay home for what
     cloud_burn.py leased ID               # exit 0 while ID is lent out, 3 when it is free (an ended lease is removed)
     cloud_burn.py status                  # the width log's words; nothing when no batch was out lately
@@ -105,22 +109,23 @@ LOOK, LOOK_S, LONGEST_S = 900, 240, 600
 PICK_MOST = 5
 #: Ids of the queue ahead a pick asks the cold hold about at a time.
 COLD_ASK = 300
-#: Fewer puzzles than this are not worth a session, unless the setting asks for so few.
-LEAST = 5
-#: A puzzle goes to the cloud once in this long: one that came back undone is the home burn's.
-ONCE_S = 7 * 86400
-#: But one that a limit or a session that stopped left undone, which says nothing of the puzzle, may go so many times
-#: more. These are the reasons _give_back is given for those.
+#: Fewer puzzles than this wait for more, unless the setting asks for so few; but no longer than FEW_S.
+LEAST, FEW_S = 5, 900
+#: A puzzle sent this many times in WEEK_S with nothing landed goes once in REST_DAY_S from then on. (What failed for a
+#: reason of its own is kept out of the queue by the failure ledger, as after a run at home.)
+TRIES, WEEK_S, REST_DAY_S = 3, 7 * 86400, 86400
+#: The reasons _give_back is given.
 CUT_OFF, UNREPORTED, SILENT, TIME_UP = ("its run was cut off", "not in the batch's report", "its session fell silent", "its lease ended")
-UNDONE, UNDONE_MOST = (CUT_OFF, UNREPORTED, SILENT, TIME_UP), 3
 #: A batch whose branch has not moved for this long has stopped: its session ended (a usage limit) and reported nothing.
 SILENT_S = 3600
-#: Nothing is picked for this long after a session that would not start.
-REST_S = 1800
+#: Nothing is picked for this long after a session that would not start, twice as long after the next, to REST_S.
+RETRY_S, REST_S = 300, 1800
 #: Whose a puzzle is is not asked again for this long; nor one the launch checks refused, for this.
 MEMO_S, REFUSED_S = 86400, 3600
-#: Why home may start a puzzle a pick could still take: no batch is filled with so few (LEAST).
-TOO_FEW = "too few are left for a batch"
+#: Reasons why a puzzle is home's that are no need of a run here: they are asked again at its launch (cloud_lane.sh
+#: cloud_only). TOO_FEW is an older one, still in home_only.json: such a puzzle is the cloud's.
+REFUSES, NO_COLD = "the burn's own launch checks refuse it", "no cold solve of it is started now"
+BEGUN, TOO_FEW = "its conversation is at home", "too few are left for a batch"
 #: Seconds one answer to the launch gate may read puzzles for. What it did not reach is the cloud's until the next.
 HOME_S = 60
 #: A batch has brought nothing when SLOW times the slowest first result of the last JUDGED batches is past (12-24: 3
@@ -154,6 +159,15 @@ def setting():
         return max(0, words[0]), max(1, words[1] if len(words) > 1 else DEFAULT_SIZE)
     except (OSError, ValueError, IndexError):
         return 0, DEFAULT_SIZE
+
+
+def wanted():
+    """How many batches are to be out: the setting's, and those that take up what home gives up (`extra`)."""
+    n = setting()[0]
+    try:
+        return n and n + max(0, int((root() / "extra").read_text()))
+    except (OSError, ValueError):
+        return n
 
 
 def session_model():
@@ -293,21 +307,12 @@ def log_rows():
     return out
 
 
-def undone(rows=None, now=None):
-    """{puzzle: how many times in ONCE_S a batch gave it back without a word on it}."""
-    now = now or time.time()
-    return collections.Counter(r["id"] for r in (log_rows() if rows is None else rows)
-                               if r["event"] == "freed" and r.get("why") in UNDONE and now - r["at"] < ONCE_S)
-
-
 def _give_back(batch, pids, why):
     """Free `pids` of `batch` and name them for the burn's queue (cloud_lane.sh cloud_requeue). Under the lock."""
     freed = [p for p in pids if _drop(p, batch)]
     if freed:
-        if why in UNDONE:   # named beside them, as the lane's own word that they are the cloud's again (cloud_requeue)
-            sent = undone()
-            with open(root() / "again", "a") as f:
-                f.writelines(p + "\n" for p in freed if sent[p] < UNDONE_MOST)
+        with open(root() / "again", "a") as f:   # for a burn on older code: they are the cloud's again
+            f.writelines(p + "\n" for p in freed)
         with open(root() / "freed", "a") as f:
             f.writelines(p + "\n" for p in freed)
         for p in freed:
@@ -520,31 +525,32 @@ class Whose:
     def __init__(self, now=None):
         self.now = now or time.time()
         self.runs = Path(os.environ.get("CT_BURN_RUNS") or os.devnull)
-        self.memo, self.new, last = self._read(), {}, {}
-        rows = log_rows()
-        times = undone(rows, self.now)
-        for r in rows:
-            # "moved": the puzzle was changed at home meanwhile (its printed answers typed in, 12-26), which says
-            # nothing against the cloud's next run on it.
-            if r["event"] in ("sent", "landed", "moved") and self.now - r["at"] < ONCE_S:
-                last[r["id"]] = r["event"]
-            elif r["event"] == "freed" and r.get("why") in UNDONE and times[r["id"]] <= UNDONE_MOST:
-                last.pop(r["id"], None)
-        self.sent = {pid for pid, event in last.items() if event == "sent"}
+        self.memo, self.new = self._read(), {}
+        self.tries = {}   # {id: [how often it was sent since it last landed or changed, when last]}
+        for r in log_rows():
+            if self.now - r["at"] < WEEK_S:
+                if r["event"] == "sent":
+                    n, _ = self.tries.get(r["id"], (0, 0))
+                    self.tries[r["id"]] = n + 1, r["at"]
+                elif r["event"] in ("landed", "moved"):
+                    self.tries.pop(r["id"], None)
+
+    def resting(self, pid):
+        """Whether the cloud has had `pid` so often for nothing that it is not sent again today."""
+        n, last = self.tries.get(pid, (0, 0))
+        return n >= TRIES and self.now - last < REST_DAY_S
 
     def _read(self):
         try:
-            return {k: v for k, v in json.loads((root() / "home_only.json").read_text()).items() if v[0] > self.now and v[2:] == [RULE]}
+            return {k: v for k, v in json.loads((root() / "home_only.json").read_text()).items() if v[0] > self.now and v[2:] == [RULE] and v[1] != TOO_FEW}
         except (OSError, ValueError):
             return {}
 
     def known(self, pid):
         """Why `pid` is home's, "" when it is the cloud's, None when its file must be read to tell."""
-        if pid in self.sent:
-            return "the cloud had it, and it did not land"
         # A run at home that was stopped has its record here, and its conversation is resumed there.
         if (self.runs / f"{pid}.sid").exists() or (RESUME_DIR / f"ct-prereset-{pid}.resume").exists():
-            return "its conversation is at home"
+            return BEGUN
         return self.memo[pid][1] if pid in self.memo else None
 
     def ask(self, pid):
@@ -566,12 +572,43 @@ class Whose:
                 _replace(root() / "home_only.json", json.dumps({**self._read(), **self.new}))
 
 
+def resting(now):
+    """Whether the next session waits: the last ones asked for would not start (RETRY_S)."""
+    failed, at = [], 0
+    for r in log_rows():
+        if r["event"] == "sent":
+            failed = []
+        elif r["event"] == "freed" and r.get("why") == "not sent":
+            at = r["at"]
+            if r["batch"] not in failed:
+                failed.append(r["batch"])
+    return bool(failed) and now - at < min(REST_S, RETRY_S * 2 ** (len(failed) - 1))
+
+
+def waited(few):
+    """Whether what is too few for a batch has waited FEW_S for more, by the mark in the file `few`; not `few`: there
+    are enough, or none."""
+    mark = root() / "few"
+    if not few:
+        mark.unlink(missing_ok=True)
+        return True
+    try:
+        since = float(mark.read_text())
+    except (OSError, ValueError):
+        since = time.time()
+        _replace(mark, f"{since}\n")
+    if time.time() - since < FEW_S:
+        return False
+    mark.unlink()
+    return True
+
+
 def pick(batch, size, queue, now=None):
     """Lease to `batch` the first jobs of `queue`, in its order, that the cloud can do, to `size` puzzles.
     Returns their ids; the batch's record says which are one bag. A bag that waits for more tails is not
     leased: its puzzles stay in the burn's queue."""
     now = now or time.time()
-    if any(r.get("why") == "not sent" and now - r["at"] < REST_S for r in log_rows()):
+    if resting(now):
         return []
     whose = Whose(now)
     until, spent = now + 2 * UNSENT_S, 0.0
@@ -590,7 +627,7 @@ def pick(batch, size, queue, now=None):
             return True
         if FACTS is not None and not fact(pid):
             return False   # master changed it since, or the runner did not judge it: the next facts tell
-        if whose.known(pid) not in (None, "", TOO_FEW) or leased(pid, now):
+        if whose.known(pid) or whose.resting(pid) or leased(pid, now):
             return False
         # Out of time with less than half a batch it reads on, to LONGEST_S: with too few all it read would go for
         # nothing, and a small batch fills a place of the setting as a whole one does (2026-12-27: five in place of 40).
@@ -624,11 +661,11 @@ def pick(batch, size, queue, now=None):
             if solve:
                 if pid not in judged:
                     ask = [p for p in queue[at - 1:] if p not in judged
-                           and whose.known(p) in (None, "", TOO_FEW)][:COLD_ASK]
+                           and not whose.known(p)][:COLD_ASK]
                     cold |= cold_held(ask)
                     judged.update(ask)
                 if pid in cold:
-                    whose.note([pid], "no cold solve of it is started now", REFUSED_S)
+                    whose.note([pid], NO_COLD, REFUSED_S)
                     continue
             if bag is None:
                 bag = bagger(whose.runs, queue)
@@ -648,7 +685,7 @@ def pick(batch, size, queue, now=None):
         # Asked with the leases standing (the module's docstring: the nightly's lock). What it refuses is
         # made up from further down the queue, and not asked again at once: the same ids stand first next time.
         bad = refused_at_home(new)
-        whose.note(bad, "the burn's own launch checks refuse it", REFUSED_S)
+        whose.note(bad, REFUSES, REFUSED_S)
         with locked():
             # Still in the burn's queue, so not named in freed: cloud_lane.sh takes out only what is printed here.
             for p in bad:
@@ -664,12 +701,13 @@ def pick(batch, size, queue, now=None):
         print(f"cloud: pick {batch} goes by the runner's facts, which {sum(1 for p in queue if not fact(p))} of {len(queue)} "
               f"queued do not have; {len(keep)} picked in {time.monotonic() - begun:.0f}s, {spent:.0f}s of it reading {looked} at home",
               file=sys.stderr)
-    if len(keep) < min(LEAST, size) and not cut:
-        whose.note(keep, TOO_FEW, REFUSED_S)   # else nobody would start them
+    few = len(keep) < min(LEAST, size)
+    if not cut or not few:   # one cut short does not know how many there are
+        few = not waited(few and bool(keep)) or not keep
     whose.save()
     until = time.time() + UNSENT_S
     with locked():
-        if len(keep) < min(LEAST, size):
+        if few:
             for p in keep:
                 _drop(p, batch)
             _batch_path(batch).unlink(missing_ok=True)
@@ -705,6 +743,9 @@ def pick_many(batch, most, size, queue):
     return out
 
 
+RESTING = f"sent {TRIES} times or more this week with nothing landed: the cloud's again a day after the last"
+
+
 def count(queue):
     """{why: how many} of the ids of `queue`, "" for the cloud's. Reads what is not remembered, changes nothing."""
     whose, out = Whose(), {}
@@ -712,8 +753,20 @@ def count(queue):
         why = whose.known(pid)
         if why is None:
             why = whose.ask(pid)
+        why = why or (RESTING if whose.resting(pid) else "")
         out[why] = out.get(why, 0) + 1
     return out
+
+
+def said_why(own, queued, unread):
+    """The log's line of what is home's of the queue and why, once an hour; "" between."""
+    mark = root() / "home-why"
+    if mark.exists() and time.time() - mark.stat().st_mtime < 3600:
+        return ""
+    whys = collections.Counter(w for w in own.values() if w != RESTING)
+    _replace(mark, "")
+    return (f"cloud: {sum(whys.values())} of {queued} ready puzzles are home's" + (f", {unread} not read yet" if unread else "")
+            + "".join(f"; {n}: {why}" for why, n in whys.most_common()))
 
 
 def whole(ids):
@@ -729,7 +782,8 @@ def whole(ids):
 
 
 def not_taking(now=None):
-    """Why home takes everything, by what is on record of the cloud, or "" while the cloud takes work."""
+    """Why the cloud takes no work, by what is on record of it, or "" while it does. Said, and no more: what waits for the
+    cloud goes on waiting, and is tried again."""
     if not setting()[0]:
         return "the cloud's setting is 0"
     refused, sent, first, there = False, {}, {}, {}
@@ -767,24 +821,27 @@ def not_taking(now=None):
 
 
 def home(queue, now=None):
-    """What home may start of `queue`: ("all", why, []) for everything, or ("own", how many are not read yet, ids)."""
-    why = not_taking()
-    if why:
-        return "all", why, []
-    import prereset_plan
-    asked, whose = set(prereset_plan.requested([])), Whose(now)
-    end, own, unread = time.monotonic() + HOME_S, [], 0
+    """What home may start of `queue`: ("all", why, {}) for everything, or ("own", how many are not read yet, {id: why})."""
+    if not setting()[0]:
+        return "all", "the cloud's setting is 0", {}
+    whose = Whose(now)
+    end, own, unread = time.monotonic() + HOME_S, {}, 0
     for pid in dict.fromkeys(queue):
-        why = "asked for by hand" if pid in asked else whose.known(pid)
+        why = whose.known(pid)
         if why is None:
             if time.monotonic() > end:
                 unread += 1
                 continue
             why = whose.ask(pid)
-        if why:
-            own.append(pid)
+        if why or whose.resting(pid):
+            own[pid] = why or RESTING
     whose.save()
     return "own", unread, own
+
+
+#: The word beside an id that is home's (cloud_lane.sh cloud_answered). One with no such reason that takes a session to
+#: itself is "whole". What rests leaves the burn's queue: a burn on older code starts it here, as it did.
+KINDS = {REFUSES: "refused", NO_COLD: "refused", BEGUN: "begun", RESTING: "resting"}
 
 
 # --- sending --------------------------------------------------------------------
@@ -1738,7 +1795,7 @@ def apply_hints(folder, pids):
 def status(now=None):
     """The width log's words on the cloud, "" when nothing was out in the last hour."""
     now = now or time.time()
-    want, _ = setting()
+    want = wanted()
     out = {b: r for b, r in batches().items() if not r.get("closed")}
     last = [r["event"] for r in log_rows() if now - r["at"] < 3600]
     if not (want or out or last):
@@ -1750,7 +1807,7 @@ def status(now=None):
                                                           ("freed", "given back")) if k in last]
     why = want and not_taking()
     if why:
-        bits.append(f"home takes everything: {why}")
+        bits.append(f"the cloud takes no work: {why}")
     return ", ".join(bits)
 
 
@@ -1827,6 +1884,11 @@ def main(argv):
         with locked():
             for p in args[1:]:
                 _drop(p, args[0])
+            # One never sent and now empty holds no place of the setting: its record goes.
+            rec = batches().get(args[0])
+            if rec and not any(holds(p, args[0]) for p in rec["ids"]) and not any(
+                    r["event"] == "sent" and r["batch"] == args[0] for r in log_rows()):
+                _batch_path(args[0]).unlink(missing_ok=True)
     elif cmd == "settle" and len(args) >= 2:
         settle(args[0], args[1:])
     elif cmd == "hints" and len(args) >= 2:
@@ -1851,11 +1913,13 @@ def main(argv):
     elif cmd == "home" and not args:
         queue = sys.stdin.read().split()
         use_facts(queue)
-        what, word, ids = home(queue)
+        what, word, own = home(queue)
         print(what, word)
-        alone = whole(ids)
-        for pid in ids:
-            print(pid, *(["whole"] if pid in alone else []))
+        alone = whole([p for p, why in own.items() if why not in KINDS])
+        for pid, why in own.items():
+            print(pid, *([KINDS[why]] if why in KINDS else ["whole"] if pid in alone else []))
+        if what == "own" and (line := said_why(own, len(queue), word)):
+            print(line, file=sys.stderr)
     elif cmd == "count" and not args:
         for why, n in sorted(count(sys.stdin.read().split()).items(), key=lambda r: -r[1]):
             print(f"{n}\t{why or 'can go to the cloud'}")

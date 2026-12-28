@@ -32,6 +32,7 @@ worker_reopen() { note "REOPEN $1 ${*:3}"; [ -n "$REOPEN_OK" ]; }
 worker_look_reopen() { note "LOOK-REOPEN $*"; [ -n "$LOOK_OK" ]; }
 worker_withdrawn() { [ -n "$WITHDRAWN" ] && echo "$WITHDRAWN"; }
 session_exists() { [ -n "$SESSION" ]; }
+no_fix_here() { [ -n "$CLOUDS" ]; }   # tools/cloud_lane.sh
 worker_annotate() { note "FIXRUN"; echo "$FIX_SAID" >"$2"; WITHDRAWN="$FIX_WITHDREW"; return "$FIX_RC"; }
 git() {
   case "$*" in
@@ -72,7 +73,7 @@ BLANK=$'zz-1: 3/4 annotated — FAIL\n  ERROR: 5D: no annotation. Every clue'
 finish() {   # NAME=value... -> its status, what it said and every step it took
   (
     LOOK1=ok LOOK2=ok LOOK3=ok WANTS1="" WANTS2="" WITHDRAWN="" FIX_WITHDREW="" FIX_SAID="" FIX_RC=0 CHANGED=1
-    AWAY="" REOPEN="" REOPEN_OK="" DROPS="" DEPLOYS=1 JUDGE=alert LOOK="" LOOK_OK="" ROWS=0 BLOG_KEPT=0 SESSION=""
+    AWAY="" REOPEN="" REOPEN_OK="" DROPS="" DEPLOYS=1 JUDGE=alert LOOK="" LOOK_OK="" ROWS=0 BLOG_KEPT=0 SESSION="" CLOUDS=""
     SAID="all CONFIDENT" WHAT=Annotate COMMIT_RC=0 WORKER_KEEP_CUTOFF_FIX="" WORKER_TURN_LIMIT="" WORKER_RETURNED=""
     [ $# -eq 0 ] || local -- "$@"
     : >"$calls"; echo 0 >"$d/looks"; echo '{}' >"$d/p.json"; echo "$SAID" >"$d/log"; echo sid >"$d/zz-1.sid"
@@ -156,6 +157,9 @@ way "blanks the deploy refuses" "fix park" \
 way "the failing clues dropped" "fix ship-partial" \
   "drops=5-down; first=failed; fix_rc=0; fixed=1; judge=retry" \
   "0; FIXRUN; JUDGE less its clues; COMMIT Annotate p retry   ERROR: 5D: block gives II" LOOK1="$BAD" LOOK2="$BAD" LOOK3="$BLANK" DROPS=5-down JUDGE=retry
+way "hints from the cloud: no run mends them here" "fix ship-partial" \
+  "drops=5-down; first=failed; fix_rc=0; fixed=1; judge=retry" \
+  "0; JUDGE less its clues; COMMIT Annotate p retry   ERROR: 5D: block gives II" LOOK1="$BAD" LOOK2="$BLANK" DROPS=5-down JUDGE=retry CLOUDS=1
 way "dropped, still failing" "fix park" \
   "drops=5-down" \
   "1; FIXRUN; JUDGE; ALERT Annotate was discarded; RECORD ERROR: 5D: block gives II; DISCARD" LOOK1="$BAD" LOOK2="$BAD" LOOK3="$BAD" DROPS=5-down

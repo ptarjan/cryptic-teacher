@@ -9,7 +9,8 @@
 #   - one master has answered already is settled with no check, no record and no second run;
 #   - a bag is landed as one bagged run, without the puzzle of it that changed meanwhile;
 #   - a puzzle given back is next in the queue, once;
-#   - while the cloud takes work only home's puzzles start here, and every one when it does not;
+#   - with batches set only home's puzzles start here, whatever becomes of the cloud's, and every one with none;
+#   - the runs home has no puzzle for are made up for in batches;
 #   - what a GitHub runner published (tools/cloud_landings.py) is settled in the ledgers here.
 #
 #     bash tests/test_cloud_lane.sh
@@ -87,6 +88,8 @@ declare -A POOL_RUNS=() POOL_SOLVING=() POOL_CLOUD=()
 queue=(done "$P-1" "$P-2" "$P-3" "$P-4")
 burn_model() { echo opus; }
 pool_mark() { :; }
+pool_live() { echo "${LIVE:-0}"; }
+session_exists() { [ "$1" = here ]; }   # tools/claude_session.sh
 discard_puzzle() { echo "discard $1" >>"$d/calls"; }
 pool_forget() { :; }
 pool_apply_fill() { echo "applied $1 by $(cat "$RUNS/$1.by") $(cat "$RUNS/$1.fill") $(cat "tools/_ann_$1.json")" >>"$d/calls"; return "$(cat "$d/apply-rc")"; }
@@ -150,7 +153,9 @@ queue=(done "$P-1" "$P-2" "$P-4") at=2
 cloud_tick 0
 check "the queue keeps the rest" "$P-4" "${queue[*]:$at}"
 check "after a batch was sent the next pick need not wait" 0 "$CLOUD_PICK_US"
+CLOUD_HOME=(["$P-2"]=1 ["$P-4"]=1)
 check "a bag does not take it" "$P-4" "$(printf '%s\n' "$P-2" "$P-4" | cloud_unleased)"
+CLOUD_HOME=()
 check "a re-plan is told of it" "$P-2" "$(cloud_ids)"
 cloud_tick 0
 check "no second batch over the setting" "" "$CLOUD_FILLING"
@@ -363,7 +368,7 @@ printf '%s\n' "$P-1" "$P-3" "$P-3" "$P-99" >"$CLOUD_DIR/freed"
 echo "$P-99" >"$CLOUD_DIR/again"
 cloud_tick 0 >/dev/null
 check "given back means next, once, and not when still queued" "$P-3 $P-99 $P-4 $P-1" "${queue[*]:$at}"
-check "it is home's, but not when a limit left it undone" "1 no" "${CLOUD_BACK[$P-3]:-no} ${CLOUD_BACK[$P-99]:-no}"
+check "it is the cloud's again, whatever sent it back" "no no" "${CLOUD_HOME[$P-3]:-no} ${CLOUD_HOME[$P-99]:-no}"
 queue=(done "$P-3" "$P-4" "$P-1")
 
 # --- a pick that was killed ----------------------------------------------------------
@@ -382,7 +387,7 @@ kill "$CLOUD_FILL_PID"; wait "$CLOUD_FILL_PID" 2>/dev/null
 
 # --- whose a puzzle is ----------------------------------------------------------------
 cloud_ask() { real_cloud_ask; }
-CLOUD_BACK=() wide=0   # no pick beside it: the pool may start no run
+wide=0   # no pick beside it: the pool may start no run
 heard() {   # one a turn began is over: it reads the record, so before the record changes
   if [ -n "$CLOUD_ASKING" ]; then wait "$CLOUD_ASK_PID"; cloud_answered >/dev/null; fi
 }
@@ -421,20 +426,56 @@ echo "0123 solve" >"$RUNS/$P-34.sid"
 check "a conversation begun here goes on here" "0 $P-34 $P-31 $P-32" "$(next)"
 rm -f "$RUNS/$P-34.sid"
 echo "$P-1" >"$CLOUD_DIR/freed"; cloud_tick 0 >/dev/null
-check "one the cloud gave back starts here" "0 $P-1 $P-31 $P-32 $P-34" "$(next)"
+check "one the cloud gave back waits for it" "1 $P-1 $P-31 $P-32 $P-34" "$(next)"
 check "and it is asked again whose they are" yes "${CLOUD_ASKING:+yes}"
 heard
 queue=(done "$P-31" "$P-32") at=1
 command python3 "$d/cloud_burn.py" pick-failed batch-x
 answer
-check "a cloud that starts no batch leaves home everything" "0 $P-31 $P-32" "$(next)"
-check "and the log says why" "--- home takes everything: the last cloud batch asked for would not start ---" "$said"
+check "a cloud that starts no batch leaves home nothing more" "1 $P-31 $P-32" "$(next)"
 echo '{"at": 1, "event": "sent", "batch": "batch-y", "id": "x-1"}' >>"$CLOUD_DIR/log.jsonl"
-answer; check "one that starts takes them back" "1 $P-31 $P-32" "$(next)"
+CLOUD_HOME[$P-32]=1
 : >"$d/home-fails"; answer
-check "an answer that fails keeps nothing from starting" "0 $P-31 $P-32" "$(next)"
-rm -f "$d/home-fails"; answer; echo 0 >"$CLOUD_DIR/batches"
-check "nor does a setting put back to 0" "0 $P-31 $P-32" "$(next)"
+check "an answer that fails leaves what was known" "0 $P-32 $P-31" "$(next)"
+check "and is said" "--- it could not be told whose the puzzles are: as last told (1 for home) ---" "$said"
+rm -f "$d/home-fails"; answer
+queue=(done "$P-31" "$P-32") at=1
+( CLOUD_GATE=0 CLOUD_HOME=(); check "an older shell's word that home takes everything is none" "2 $P-31 $P-32" "$(next)"; [ "$fails" -eq 0 ] ) || fails=$((fails + 1))
+
+# --- the launch's own look ---
+only() { cloud_only "$1"; echo "$? $(ls "$RUNS" | grep -c "^$1[.]")"; }
+CLOUD_HOME=(["$P-31"]=1 ["$P-32"]=refused ["$P-33"]=begun ["$P-34"]=begun)
+echo "here solve" >"$RUNS/$P-33.sid"; echo "0123 solve" >"$RUNS/$P-34.sid"
+check "at its launch home's own starts" "1 0" "$(only "$P-31")"
+check "one that was here to be refused does not" "0 0" "$(only "$P-32")"
+check "a conversation here goes on" "1 1" "$(only "$P-33")"
+check "one that was the cloud's does not, and its record goes" "0 0" "$(only "$P-34")"
+check "a bag takes none of those here to be refused" "$P-31" "$(printf '%s\n' "$P-31" "$P-32" | cloud_unleased)"
+rm -f "$RUNS/$P-33.sid"
+echo "0123 solve" >"$d/s"
+no_fix_here x "$d/s"; check "no run here mends hints written in the cloud" 0 "$?"
+echo "here solve" >"$d/s"; no_fix_here x "$d/s"; check "one written here is mended here" 1 "$?"
+
+# --- what rests ---
+CLOUD_ASKING="$d/ask" CLOUD_ASK_PID=1 queue=(done "$P-31" "$P-32" "$P-33") at=1
+printf '%s\n' "own 0" "$P-32 resting" "$P-33" >"$d/ask.out"; echo 0 >"$d/ask.rc"
+cloud_answered >/dev/null
+check "one that rests leaves the queue" "$P-31 $P-33" "${queue[*]:$at}"
+
+# --- the cloud's width ---
+extra() { cloud_width; cat "$CLOUD_DIR/extra"; }
+CLOUD_GATE=1 CLOUD_HOME=(["$P-33"]=1 ["$P-32"]=refused) queue=(done "$P-31" "$P-32" "$P-33") at=1
+check "runs home has no puzzle for are batches more" "3" "$(wide=14 LIVE=0 extra)"   # 13 runs, 6 to a batch
+cloud_want; check "which the lane counts" 4 "$CLOUD_WANT"
+check "less those it runs" "2" "$(wide=14 LIVE=1 extra)"
+check "none when it is full" "0" "$(wide=4 LIVE=3 extra)"
+check "nor when this machine allows none" "0" "$(wide=0 WIDE_PACE=9 extra)"
+check "nor before it is known what is home's" "0" "$(wide=14 CLOUD_GATE="" extra)"
+echo 0 >"$CLOUD_DIR/batches"; echo 3 >"$CLOUD_DIR/extra"
+cloud_want; check "nor with the setting at 0" 0 "$CLOUD_WANT"
+queue=(done "$P-31" "$P-32") at=1
+check "then any puzzle starts here" "0 $P-31 $P-32" "$(next)"
+cloud_only "$P-32"; check "at its launch too" 1 "$?"
 wide=1
 # --- published by a runner -----------------------------------------------------------
 worker_settle_clean() { echo "settled $*" >>"$d/calls"; }
