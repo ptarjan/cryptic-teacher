@@ -3,7 +3,7 @@
 # cloud, and opens no puzzle file for it.
 #
 # A run goes on for hours, as its checkout and its index are most of the work: each time master has moved it judges
-# again. The next one, started by the clock, waits for it to end.
+# again, and every half hour when it has not, as home goes by no old answers (burn_facts.OLD_S). The next one, started by the clock, waits for it to end.
 name: Judge the burn's puzzles
 
 on:
@@ -67,14 +67,14 @@ jobs:
           OCR_REMOTE: ""
         run: |
           python3 tools/build_annotate_prompt.py
-          last="" failed=0
+          last="" made=0 failed=0
           while [ "$SECONDS" -lt 18000 ]; do
             if git fetch -q --no-tags --depth=1 origin +refs/heads/master:refs/remotes/origin/master &&
-               [ "$(git rev-parse origin/master)" != "$last" ]; then
+               { [ "$(git rev-parse origin/master)" != "$last" ] || [ $((SECONDS - made)) -ge 1800 ]; }; then
               git reset -q --hard origin/master
               if python3 tools/burn_facts.py make "$RUNNER_TEMP/facts.jsonl.gz" &&
                  python3 tools/burn_facts.py publish "$RUNNER_TEMP/facts.jsonl.gz"; then
-                last=$(git rev-parse HEAD) failed=0
+                last=$(git rev-parse HEAD) made=$SECONDS failed=0
               else
                 failed=$((failed + 1))
                 [ "$failed" -lt 3 ] || exit 1
