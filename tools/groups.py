@@ -81,8 +81,11 @@ def head_label(text):
     m = _HEAD.match(text or "")
     if not m:
         return []
-    return [(int(n), {"a": "across", "d": "down"}.get(way[:1].lower()))
-            for n, way in re.findall(r"(\d+)[\s(.]*([A-Za-z]*)", m.group(1)) ]
+    out = []
+    for token in re.findall(_LIGHT, m.group(1), re.IGNORECASE):
+        n, way = re.match(r"(\d+)\W*([A-Za-z]*)", token).groups()
+        out.append((int(n), {"a": "across", "d": "down"}.get(way[:1].lower())))
+    return out
 
 
 def head_names(lead, others):

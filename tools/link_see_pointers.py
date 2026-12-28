@@ -215,7 +215,9 @@ def proposals(puzzle, breaks=None, mixed=None, lexicon=None, allow=()):
         if len(found) == 1:
             (perm, (kind, enum)), = found.items()
             if lid in named and kind not in ("count", "head"):
-                continue
+                if not groups.head_names(lead, [q for i in perm for q in ptrs if entry_id(q) == i]):
+                    continue
+                kind, enum = "head", None   # the head names them; the answers' phrase is not what proved it
             chosen[lid] = (lead, perm, kind, enum)
     # a pointer both of two same-numbered lights could take is theirs only if one leader is proved
     claims = {}

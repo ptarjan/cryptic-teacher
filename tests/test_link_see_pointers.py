@@ -75,6 +75,14 @@ lead, tail = puzzle["entries"]
 check("a clue opening 'With 66 across' takes the light, its count and the unknown answer left as they are",
       lead.get("group") == ["22-down", "66-across"] and lead["clue"]["enumeration"] == "6" and "solution" not in tail
       and "annotationWithheld" not in lead and "annotationWithheld" not in tail)
+puzzle = pair("and 66: fairy tale suitor")
+puzzle[1]["solution"] = "CHARMING"
+got = plans(puzzle, {"PRINCECHARMING": "6,8"}, frozenset())
+check("a head links a pair whose answers also make a held phrase, the leader naming the light",
+      [(p["group"], p["kind"]) for p in got] == [(["22-down", "66-across"], "head")])
+check("a head's direction is its own word, never the word after the number",
+      L.groups.head_label("With 37 and 38 ac. It") == [(37, None), (38, "across")]
+      and L.groups.head_label("With 24 a tolerant creed") == [(24, None)])
 check("a clue's own reference to another light is not a head", not plans(pair("He split a philtre with 66"), {}, frozenset()))
 check("a head naming a light that does not point back links nothing",
       not plans(pair("With 66 across and 15 down, pantomime"), {}, frozenset()))
