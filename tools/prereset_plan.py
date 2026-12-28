@@ -964,7 +964,9 @@ def read_changed(joined, index_path=None, state_path=None, row_of=None, read=Non
     the queue, or files are left to read, which makes the next re-plan due sooner. row_of and read (rejudged's) are for the tests.
 
     `joining`, with `queued` (a file of the ids the burn has already): the changed puzzles the burn's queue takes, for
-    it to put there at once (joining_ids)."""
+    it to put there at once (joining_ids). Each is judged once, by this pass or, when that was stopped, the next, off
+    the list JOINING_due: one the backlog leaves out is the whole re-plan's to look at again. So a pass that finds
+    nothing new reads no backlog (640 MB, twice in ten minutes, 2026-12-27)."""
     index_path = Path(INDEX if index_path is None else index_path)
     state = Path(state_path) if state_path else plan_state_path(index_path)
     import index_store
@@ -981,16 +983,21 @@ def read_changed(joined, index_path=None, state_path=None, row_of=None, read=Non
             keep_rows(state, moved)
             rows = list(now.values())
     new = [r["id"] for r in rows if may_queue(r) and r["id"] not in unread and not may_queue(before.get(r["id"]))]
-    if new or unread:   # some left: the next plan starts the next look
+    if unread or (new and not joining):   # some left: the next plan starts the next look
         Path(joined).touch()
     print(f"changed puzzles: {len(unread)} still to read, {len(new)} may join the queue; peak {_peak_mb()} MB", file=sys.stderr)
     if joining:
         os.environ.pop("CT_DEADLINE", None)   # that was the reading's: what is read is of no use until it joins
         have = frozenset(Path(queued).read_text(encoding="utf-8").split())
-        changed = {r["id"] for r in rows_on_record([], index_path, state) if may_queue(r)} - unread - have
+        owed = Path(f"{joining}_due")
+        due = set(new) | (set(owed.read_text(encoding="utf-8").split()) if owed.exists() else set())
+        json_merge.write_atomic(owed, "".join(f"{i}\n" for i in sorted(due)), sync=False)
+        changed = {r["id"] for r in rows if r["id"] in due and may_queue(r)} - unread - have
         ids = joining_ids(rows, changed, have) if changed else []
         if ids:
-            json_merge.write_atomic(Path(joining), "".join(f"{i}\n" for i in ids), sync=False)
+            waits = Path(joining).read_text(encoding="utf-8").split() if Path(joining).exists() else []
+            json_merge.write_atomic(Path(joining), "".join(f"{i}\n" for i in dict.fromkeys([*waits, *ids])), sync=False)
+        json_merge.write_atomic(owed, "".join(f"{i}\n" for i in sorted(due & unread)), sync=False)
         print(f"changed puzzles: {len(ids)} of the {len(changed)} not queued join it now; peak {_peak_mb()} MB", file=sys.stderr)
     return 0
 

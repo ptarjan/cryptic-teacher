@@ -273,9 +273,10 @@ def read_changed_self_test():
                 return ["quiptic-4", "quiptic-9"], []
             queued, joining = d / "queued", d / "joining"
 
-            def joins(have):
+            def joins(have, due="quiptic-4\n"):
                 queued.write_text(have)
                 joining.unlink(missing_ok=True)
+                (d / "joining_due").write_text(due)
                 with contextlib.redirect_stderr(io.StringIO()):
                     pp.read_changed(joined, index, state, row_of, lambda ids: {}, queued, joining)
                 return joining.read_text().split() if joining.exists() else None
@@ -286,6 +287,8 @@ def read_changed_self_test():
                     print(f"FAIL read_changed joins {got}, the backlog asked {asked}", file=sys.stderr)
                 if wrong(joins("quiptic-4\n") is not None or len(asked) != 1):
                     print("FAIL read_changed: one the queue has was asked about, or joined again", file=sys.stderr)
+                if wrong(joins("quiptic-9\n", due="") is not None or len(asked) != 1 or (d / "joining_due").read_text()):
+                    print("FAIL read_changed: one judged before was judged again with nothing new", file=sys.stderr)
             finally:
                 pp.plan_backlog, failed_inputs.skipped_all, failed_inputs.load = real
         finally:

@@ -626,7 +626,8 @@ check "the plan after one that was cut has its time: only a whole one brings new
 # The changed puzzles are read beside the pool by a process that is no child of it, one at a time: no reload waits for it
 # or stops it.
 changed_read() {
-  rm -f "$RUNS/.rows_joined" "$tree/read-on"
+  local POOL_READ_GAP=900
+  rm -f "$RUNS/.rows_joined" "$RUNS/.rows_read" "$tree/read-on"
   : >"$EVENTS"
   real_pool_read_changed
   until grep -q '^read-changed' "$EVENTS" || ! in_time; do sleep 0.05; done

@@ -1655,13 +1655,17 @@ pool_replan() {
 # The puzzles changed since the last look are read for the next plan by a process of its own, no child of this shell: a
 # reload neither waits for it nor stops it (prereset_plan.read_changed). One at a time, in the host's turn. Those of
 # them that the queue takes it names in $RUNS/.joining (pool_join).
+POOL_READ_GAP="${POOL_READ_GAP:-900}"
 pool_read_changed() {
   [ "$DRY_RUN" != 1 ] || return 0
   pool_has >"$RUNS/.rows_queued"
   ( ( exec 8>"$RUNS/.rows.lock" && flock -n 8 || exit 0
+      # Not within a quarter of an hour of the last one's end, however soon a reload plans again: 300 MB each.
+      sleep $(( $(stat -c %Y "$RUNS/.rows_read" 2>/dev/null || echo 0) + POOL_READ_GAP - $(date +%s) )) 2>/dev/null
       whole_set_turn "the burn's changed puzzles"
       export CT_ROW_TIMES=1 CT_DEADLINE=$(( $(date +%s) + POOL_PLAN_SECS * 7 / 10 ))
-      timeout -k 5 $((POOL_PLAN_SECS * 3)) python3 tools/prereset_plan.py --read-changed "$RUNS/.rows_joined" "$RUNS/.rows_queued" "$RUNS/.joining" ) 9>&- & )
+      timeout -k 5 $((POOL_PLAN_SECS * 3)) python3 tools/prereset_plan.py --read-changed "$RUNS/.rows_joined" "$RUNS/.rows_queued" "$RUNS/.joining"
+      : >"$RUNS/.rows_read" ) 9>&- & )
 }
 # The ids this pool has: queued, running, in a bag, lent out, or waiting for more tails.
 pool_has() {
