@@ -145,13 +145,14 @@ class Facts(unittest.TestCase):
 
     def test_a_puzzle_with_nothing_left_leaves_the_queue(self):
         held = self.at_hand({"times-1": judged("times-1")}, unread=["times-2"])
-        at = {f"times-{n}": burn_facts.REPO / "puzzles" / f"times-{n}.json" for n in (3, 4, 5)}
-        blobs = {"HEAD:puzzles/times-4.json": "b2"}
+        at = {f"times-{n}": burn_facts.REPO / "puzzles" / f"times-{n}.json" for n in (3, 4, 5, 8)}
+        blobs = {"HEAD:puzzles/times-4.json": "b2", "HEAD:puzzles/times-8.json": None}
         with mock.patch.object(burn_facts, "_blobs", lambda names: [blobs.get(n, "b1") for n in names]), \
              mock.patch.object(cb, "unpushed", lambda: {"times-5"}), mock.patch.object(puzzle_paths, "find_listed", at.get), \
-             mock.patch("clues_only.find", lambda pid: None), mock.patch("renamed_ids.read", lambda path: {"times-6": "guardian-6"}):
-            # times-6 is renamed; times-7 has no file here and no new id, as while the tree moves
-            self.assertEqual(held.finished([f"times-{n}" for n in range(1, 8)]), {"times-3", "times-6"})
+             mock.patch("clues_only.find", lambda pid: None), mock.patch("renamed_ids.read", lambda path: {"times-6": "guardian-6", "times-8": "guardian-8"}):
+            # times-6 is renamed, and times-8, whose old file only the tree still has; times-7 has no file here and no
+            # new id, as while the tree moves
+            self.assertEqual(held.finished([f"times-{n}" for n in range(1, 9)]), {"times-3", "times-6", "times-8"})
 
     def test_the_cover_is_the_one_made_off_the_files(self):
         import indicator_cover

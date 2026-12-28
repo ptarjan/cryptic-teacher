@@ -2125,13 +2125,18 @@ def replan(prefix, pinned):
 
 
 def renamed_away(ids):
-    """Those of `ids` that tools/data/renamed_ids.json gives another id, with no file under the old one: they cannot be
-    solved, and as rows they made the renamed puzzle a copy of itself (12-27: seven Guardians, queued as canberra-8207..)."""
+    """Those of `ids` that tools/data/renamed_ids.json gives another id, with no file under the old one in HEAD: they cannot
+    be solved, and as rows they made the renamed puzzle a copy of itself (12-27: seven Guardians, queued as canberra-8207..).
+    HEAD is asked, not the tree: the burn's still had the old files, which its move to master had left behind."""
+    import burn_facts
     import clues_only
     import puzzle_paths
     import renamed_ids
     now = renamed_ids.read(REPO / "tools" / "data" / "renamed_ids.json")
-    return {i for i in ids if i in now and not puzzle_paths.find_listed(i) and not clues_only.find(i)}
+    ids = [i for i in ids if i in now]
+    names = {i: Path(p).resolve().relative_to(REPO) for i in ids if (p := puzzle_paths.find_listed(i) or clues_only.find(i))}
+    held = {i for i, blob in zip(names, burn_facts._blobs([f"HEAD:{n}" for n in names.values()]), strict=True) if blob}
+    return set(ids) - held
 
 
 def order_early(given, pinned, rows, tagged, tried, judged=None):

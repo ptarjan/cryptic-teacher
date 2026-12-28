@@ -296,7 +296,7 @@ class Judged:
         paths = {i: puzzle_paths.find_listed(i) or clues_only.find(i) for i in ids}
         names = {i: Path(p).resolve().relative_to(REPO) for i, p in paths.items() if p}
         was, now = (_blobs([f"{rev}:{n}" for n in names.values()]) for rev in (self.commit, "HEAD"))
-        return {i for i, a, b in zip(names, was, now, strict=True) if a and a == b} | prereset_plan.renamed_away(set(ids) - names.keys())
+        return {i for i, a, b in zip(names, was, now, strict=True) if a and a == b} | prereset_plan.renamed_away(ids)
 
 
 def _blobs(names):

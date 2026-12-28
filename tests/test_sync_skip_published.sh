@@ -64,6 +64,15 @@ check "the run keeps its untracked file" '[ "$(cat puzzles/x/1/n.json)" = inflig
 check "no unknown-option error" '! grep -qi "unknown option" "$t/out"'
 git checkout -q -- puzzles/x/1/n.json; sync_tree
 
+# A puzzle origin renamed, while the move goes around a run's file: the old file leaves the tree.
+cd "$t/m"; g pull -q origin master 2>/dev/null; seq 40 > puzzles/x/1/old.json; g add -A; g commit -qm addold; g push -q origin HEAD:master
+cd "$t/b"; g fetch -q; sync_tree
+cd "$t/m"; g mv puzzles/x/1/old.json puzzles/x/1/new.json; echo theirs2 > puzzles/x/1/n.json; g commit -qam rename; g push -q origin HEAD:master
+cd "$t/b"; echo inflight-2 > puzzles/x/1/n.json; g fetch -q; sync_tree >"$t/out" 2>&1
+check "a renamed puzzle's old file does not stay behind" \
+  '[ "$(git rev-parse HEAD)" = "$(git rev-parse origin/master)" ] && grep -q "puzzles/x/1/n.json" "$t/out" && [ -e puzzles/x/1/new.json ] && [ ! -e puzzles/x/1/old.json ]'
+git checkout -q -- puzzles/x/1/n.json; sync_tree
+
 # An unpublished commit that conflicts stops publishing and keeps HEAD.
 echo other > puzzles/x/1/p.json; printf 'mine\n' > tools/t.py; g commit -qam burn2
 cd "$t/m"; g pull -q origin master 2>/dev/null; echo theirs > puzzles/x/1/p.json; printf 'theirs\n' > tools/t.py

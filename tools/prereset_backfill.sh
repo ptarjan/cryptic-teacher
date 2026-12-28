@@ -2566,14 +2566,16 @@ sync_tree_around_dirty() {
   tmp=$(mktemp -d) || return 1
   changed=$tmp/changed dirty=$tmp/dirty hold=$tmp/hold gone=$tmp/gone keep=$tmp/keep
   local onto=${SYNC_ONTO:-origin/master}
-  git diff --name-only HEAD "$onto" | sort >"$changed"
+  # A renamed file is two paths here: by default git names the new one alone, and the old one stayed on disk, where the
+  # burn went on queueing it (2026-12-27: seven Guardians under their Canberra ids).
+  git diff --name-only --no-renames HEAD "$onto" | sort >"$changed"
   # Only paths origin changed can collide, so the untracked walk is limited to
   # them (the whole-tree `ls-files --others` read the entire checkout per sync).
   { git --no-optional-locks diff --name-only HEAD
     [ -s "$changed" ] && tr '\n' '\0' <"$changed" | xargs -0 git --no-optional-locks --literal-pathspecs ls-files --others --exclude-standard --
   } | sort -u >"$dirty"
   comm -12 "$changed" "$dirty" >"$hold"
-  git diff --name-only --diff-filter=D HEAD "$onto" | sort | comm -23 - "$hold" >"$gone"
+  git diff --name-only --no-renames --diff-filter=D HEAD "$onto" | sort | comm -23 - "$hold" >"$gone"
   comm -23 "$changed" "$hold" | comm -23 - "$gone" >"$keep"
   if git reset -q --soft "$onto" &&
     { [ ! -s "$changed" ] || git reset -q "$onto" --pathspec-from-file="$changed"; } &&
