@@ -1227,9 +1227,11 @@ def release_landed():
     for base in set(waits.values()):
         with contextlib.suppress(subprocess.CalledProcessError):
             here[base] = {Path(p).stem for p in git("diff", "--name-only", "--no-renames", base, "HEAD", "--", "puzzles").split()}
+    # Git is asked before the lock is taken: it is two reads a puzzle, and with 200 waiting a pick stood at the lock for minutes.
+    came = {(p, base) for p, base in waits.items() if p in here.get(base, ()) and not read_since(base, p)}
     with locked():
         waits = _landed_waits()
-        for pid in [p for p, base in waits.items() if (p in here.get(base, ()) and not read_since(base, p)) or not holds(p, LANDED)]:
+        for pid in [p for p, base in waits.items() if (p, base) in came or not holds(p, LANDED)]:
             _drop(pid, LANDED)
             del waits[pid]
         _replace(root() / "landed.json", json.dumps(waits))

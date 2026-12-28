@@ -23,6 +23,7 @@
 CLOUD_DIR="${CT_CLOUD_DIR:-${CT_WORKTREE_ROOT:-$HOME/.cryptic-teacher}/cloud}"
 CLOUD_POLL_SECS="${CLOUD_POLL_SECS:-60}"     # how often the batches' branches are looked at
 CLOUD_PICK_SECS="${CLOUD_PICK_SECS:-300}"    # the least time to the next pick after one that sent nothing
+CLOUD_FILL_SECS="${CLOUD_FILL_SECS:-1800}"   # how long one filler goes on before the next takes over; past twice that it is not waited for
 CLOUD_SAY_SECS="${CLOUD_SAY_SECS:-300}"      # how often the line for the width log is printed
 CLOUD_LAND_MAX="${CLOUD_LAND_MAX:-1}"        # results applied at once, within the burn's one limit on check chains (POOL_LANES)
 CLOUD_HOLD_MAX="${CLOUD_HOLD_MAX:-24}"       # results the pool holds in all: applied, or waiting for a lane
@@ -107,7 +108,8 @@ cloud_ask() {
   printf '%s\n' "${queue[@]:$at}" >"$f.in"
   # With no answer yet nothing starts here, so the first goes ahead without the turn in the end. A later one waits.
   [ -n "$CLOUD_GATE" ] || most=(600)
-  ( whole_set_turn "whose the queue's puzzles are" ${most[@]+"${most[@]}"}
+  # By the runner's facts it reads a few files, and waits for nobody.
+  ( python3 tools/burn_facts.py fresh || whole_set_turn "whose the queue's puzzles are" ${most[@]+"${most[@]}"}
     CT_BURN_RUNS="$RUNS" tools/low_cpu.sh python3 tools/cloud_burn.py home <"$f.in" >"$f.out"
     echo "$?" >"$f.rc" ) 9>&- &
   CLOUD_ASK_PID=$! CLOUD_ASKING=$f
@@ -420,7 +422,9 @@ cloud_begun() {
 # Fill the setting beside the pool: pick a batch and send it, till enough are out, one finds too few or one does not
 # start. The pool's shell only starts this and hears of it (cloud_picked). It can stand still for minutes, in a
 # reload's sync above all, and what waited for it then was not sent (2026-12-27: no batch in 90 minutes). A re-exec of
-# the shell leaves this at work. It ends after the batch at hand when the pool takes its `go` file away or is gone.
+# the shell leaves this at work, on the code and the queue it began with, so it starts no pick after CLOUD_FILL_SECS:
+# one went on for over two hours, a batch at a time, after the lane had learnt to fill five in one pick (2026-12-27).
+# It ends after the batch at hand when the pool takes its `go` file away or is gone.
 # The host's turn (whole_set_turn) is not asked for: a pick reads a few hundred puzzles, and ones over the whole
 # set held it up for nine minutes. The queue it is given is the one past the launches now due (none of what waits for
 # the cloud is): all of it, as the pick skips for nothing what an earlier one ruled out.
@@ -438,7 +442,7 @@ cloud_pick() {
 }
 
 cloud_fill() {   # name file-prefix model: each batch's ids are in FILE.sent-BATCH once it is out
-  local batch="$1" f="$2" n=0 back ids=() names=()
+  local batch="$1" f="$2" n=0 back ids=() names=() last=$((SECONDS + CLOUD_FILL_SECS))
   # The pool reads the disk only when nobody else does, which on a busy host is minutes for a second's work. This little is not left so.
   ! command -v ionice >/dev/null 2>&1 || ionice -c2 -n7 -p "$BASHPID" 2>/dev/null
   while [ -e "$f.go" ] && kill -0 $$ 2>/dev/null && cloud_want && [ "$(cloud_out)" -lt "$CLOUD_WANT" ]; do
@@ -464,7 +468,7 @@ cloud_fill() {   # name file-prefix model: each batch's ids are in FILE.sent-BAT
         printf '%s\n' "${ids[@]}" >"$f.new" && mv "$f.new" "$f.sent-$batch"
       else n=0; fi
     done
-    [ "$n" != 0 ] || return
+    [ "$n" != 0 ] && [ "$SECONDS" -lt "$last" ] || return
   done
 }
 
@@ -488,6 +492,11 @@ cloud_picked() {
     for id in "${queue[@]:$at}"; do [ -n "${mine[$id]:-}" ] || rest+=("$id"); done
     queue=("${queue[@]:0:$at}" ${rest[@]+"${rest[@]}"})
     for id in "${!mine[@]}"; do unset "CLOUD_SKIPPED[$id]"; done
+  fi
+  # One far past its time is on old code, or hangs. It finds its `go` gone and sends nothing more; what it had leased runs out.
+  if [ "$ended" = 0 ] && [ $(($(date +%s) - $(stat -c %Y "$CLOUD_DIR/pick-$name.in" 2>/dev/null || date +%s))) -gt $((2 * CLOUD_FILL_SECS)) ]; then
+    echo "cloud: the filler $name is at work for over $((2 * CLOUD_FILL_SECS / 60)) min: a new one takes over"
+    ended=1
   fi
   [ "$ended" = 1 ] || return 0
   CLOUD_FILLING=""

@@ -367,7 +367,11 @@ mkfifo "$d/up"
 bash -c 'echo up >"$1"; exec sleep 60' _ "$d/up" & CLOUD_FILL_PID=$! CLOUD_FILLING=batch-k
 read -r _ <"$d/up"
 cloud_picked; check "one at work is" batch-k "$CLOUD_FILLING"
-kill "$CLOUD_FILL_PID"; wait "$CLOUD_FILL_PID" 2>/dev/null; CLOUD_FILLING=""
+# One of another code or another day's queue is told to end, and not waited for.
+: >"$CLOUD_DIR/pick-batch-k.go"
+touch -d "@$(($(date +%s) - 2 * CLOUD_FILL_SECS - 60))" "$CLOUD_DIR/pick-batch-k.in"
+cloud_picked >/dev/null; check "one far past its time is not" "" "$CLOUD_FILLING$(ls "$CLOUD_DIR" | grep '^pick-')"
+kill "$CLOUD_FILL_PID"; wait "$CLOUD_FILL_PID" 2>/dev/null
 
 # --- whose a puzzle is ----------------------------------------------------------------
 cloud_ask() { real_cloud_ask; }
