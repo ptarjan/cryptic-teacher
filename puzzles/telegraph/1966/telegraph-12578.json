@@ -15,8 +15,75 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-28",
+  "check": "32 entries, 52 crossings, 0 conflicts, agrees with the 19 answers the paper printed",
+  "printed": {
+   "1-down": "CAMERA",
+   "4-across": "CHEQUE",
+   "5-down": "HATE",
+   "6-down": "QUARREL",
+   "7-down": "ELEVEN",
+   "11-across": "NOTRACE",
+   "12-across": "ROOM",
+   "13-across": "AGREE",
+   "14-across": "FREE",
+   "16-down": "DIVAN",
+   "17-across": "INEXHAUSTIBLE",
+   "19-down": "EARRING",
+   "21-down": "CORRIB",
+   "22-down": "LONDON",
+   "23-across": "OURS",
+   "24-across": "STATE",
+   "26-down": "MEAN",
+   "27-down": "IGOR",
+   "28-across": "RAIDERS"
+  },
+  "setAside": {
+   "25-across": "DODO"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "CARTON",
+    "sure": 97,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "RUNDOWN",
+    "sure": 95,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "ANAGRAMMATIST",
+    "sure": 99,
+    "flag": false
+   },
+   "9-down": {
+    "answer": "UNDERSEDATION",
+    "sure": 98,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "REFORMEDRAKES",
+    "sure": 98,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "ONGUARD",
+    "sure": 96,
+    "flag": false
+   },
+   "30-across": {
+    "answer": "BEGONE",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +96,31 @@
    "clue": {
     "text": "Hardly a strong case for a self-sacrificing Dickens hero",
     "enumeration": "6"
+   },
+   "solution": "CARTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hardly a strong case",
+      "at": 0,
+      "meaning": "a case here is a container, and a cardboard one is flimsy"
+     },
+     {
+      "text": "a self-sacrificing Dickens hero",
+      "at": 25,
+      "meaning": "Sydney, in A Tale of Two Cities, goes to the guillotine in another man's place"
+     }
+    ],
+    "explanation": {
+     "surface": "A lawyer doubts that Dickens's noble hero can be defended.",
+     "walkthrough": "'Case' suggests a legal argument, but it is a box, and one made of cardboard is never strong.",
+     "definitionFit": "One is a light cardboard box; the other is the surname of Sydney, who dies for a friend in A Tale of Two Cities."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "case"
+    }
    }
   },
   {
@@ -43,7 +135,41 @@
     "text": "A cream unusually popular with holiday-makers",
     "enumeration": "6"
    },
-   "solution": "CAMERA"
+   "solution": "CAMERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "popular with holiday-makers",
+      "at": 18,
+      "note": "this describes the thing instead of naming it: an object that tourists like to carry"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "unusually",
+       "at": 8,
+       "note": "unusually means in an uncommon way, so the letters appear in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A cream",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ointment, perhaps for sunburn, sells well at the seaside.",
+     "walkthrough": "The definition describes the object by who likes it, and never says what kind of thing it is.",
+     "definitionFit": "Tourists like to take one with them for their snapshots."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cream"
+    }
+   }
   },
   {
    "number": 2,
@@ -62,6 +188,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "RUNDOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Speak scathingly of",
+      "at": 0,
+      "meaning": "to criticise or belittle someone or something"
+     },
+     {
+      "text": "what the trains that come from 22 do",
+      "at": 20,
+      "meaning": "22 is the answer at 22 down, and British railways call the direction away from that city 'down'"
+     }
+    ],
+    "explanation": {
+     "surface": "A passenger complains bitterly about a railway service.",
+     "walkthrough": "On British railways 'up' trains head for the capital and 'down' trains leave it, whatever the map says.",
+     "definitionFit": "To disparage someone is one sense; the other is how British services travel when they leave the capital."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "trains"
+    }
    }
   },
   {
@@ -75,6 +226,62 @@
    "clue": {
     "text": "Greek character initially embraced by Old English artist",
     "enumeration": "4"
+   },
+   "solution": "OPIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "artist",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embraced by",
+       "at": 26,
+       "note": "embraced by means held within, so one piece has another around it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 16,
+         "note": "initially means at the start, so only opening letters are used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Old",
+         "at": 38
+        },
+        {
+         "words": "English",
+         "at": 42
+        }
+       ]
+      },
+      {
+       "words": "Greek character",
+       "at": 0,
+       "gives": "PI",
+       "note": "pi is a letter of the Greek alphabet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man from Athens was at first hugged by a painter from ancient England.",
+     "walkthrough": "'Character' suggests a person, but it is a letter of the alphabet. 'Initially' belongs with 'Old English', not with 'embraced'.",
+     "definitionFit": "John, a Cornish portrait and history painter who lived from 1761 to 1807, bore this surname."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "character"
+    }
    }
   },
   {
@@ -89,7 +296,35 @@
     "text": "It's a poor artist who can't draw one!",
     "enumeration": "6"
    },
-   "solution": "CHEQUE"
+   "solution": "CHEQUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's a poor artist who can't draw one!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's a poor artist who can't draw one!",
+       "at": 0,
+       "note": "drawing can be done on a bank account as well as on paper, and poor can mean short of money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter so bad that the simplest sketch is beyond them.",
+     "walkthrough": "'Poor' looks like a verdict on talent, but it is about money: someone with nothing in the bank has nothing to draw on.",
+     "definitionFit": "You draw this written order on your bank account, which a penniless person is unable to do."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "draw"
+    }
+   }
   },
   {
    "number": 5,
@@ -103,7 +338,44 @@
     "text": "It's certainly not love he clutches at!",
     "enumeration": "4"
    },
-   "solution": "HATE"
+   "solution": "HATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's certainly not love",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "clutches",
+       "at": 27,
+       "note": "clutches means grips, so one piece holds another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "he",
+       "at": 24
+      },
+      {
+       "words": "at",
+       "at": 36
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A desperate man is grabbing at something other than romance.",
+     "walkthrough": "'Clutches at' looks like one phrase; split it, and 'at' is the thing being clutched.",
+     "definitionFit": "Extreme loathing is the opposite of love."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "at"
+    }
+   }
   },
   {
    "number": 6,
@@ -117,7 +389,34 @@
     "text": "Fall out",
     "enumeration": "7"
    },
-   "solution": "QUARREL"
+   "solution": "QUARREL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fall out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fall out",
+       "at": 0,
+       "note": "the two words form one everyday phrase about friends who stop getting on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something or someone tumbles from a window.",
+     "walkthrough": "It might suggest a tumble, soldiers leaving the ranks or nuclear dust, but it is the everyday phrase for a disagreement.",
+     "definitionFit": "Friends who fall out have a row and stop speaking to each other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fall"
+    }
+   }
   },
   {
    "number": 7,
@@ -131,7 +430,47 @@
     "text": "Team level holding the French",
     "enumeration": "6"
    },
-   "solution": "ELEVEN"
+   "solution": "ELEVEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Team",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holding",
+       "at": 11,
+       "note": "holding means containing, so one piece has another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "level",
+       "at": 5,
+       "gives": "EVEN",
+       "note": "level means even, as with a surface or a score"
+      },
+      {
+       "words": "the French",
+       "at": 19,
+       "gives": "LE",
+       "note": "le is a French word for 'the'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One side draws with France in an international match.",
+     "definitionFit": "A cricket or football side is often called by the number of its players."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "level"
+    }
+   }
   },
   {
    "number": 8,
@@ -144,6 +483,35 @@
    "clue": {
     "text": "Whether compiler or solver, he is skilful in making verbal representations!",
     "enumeration": "13"
+   },
+   "solution": "ANAGRAMMATIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whether compiler or solver, he is skilful in making verbal representations!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Whether compiler or solver, he is skilful in making verbal representations!",
+       "at": 0,
+       "note": "to re-present words is to present them again, with their letters in a new order"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man at either end of the crossword has a gift for eloquent argument.",
+     "walkthrough": "Read 'representations' as 're-presentations': the same letters presented again as other words, a skill for both setter and solver.",
+     "definitionFit": "Someone expert at rearranging the letters of words needs that skill both to set crosswords and to solve them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "representations"
+    }
    }
   },
   {
@@ -163,6 +531,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "UNDERSEDATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Patiently kept calm?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Patiently kept calm?",
+       "at": 0,
+       "note": "take the first word as 'in the manner of a patient', someone in a hospital bed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone stayed serene without complaint through a long wait.",
+     "walkthrough": "'Patiently' looks like 'without complaint', but it means 'as a patient', and the calm comes from drugs.",
+     "definitionFit": "A hospital patient may be given tranquillising drugs and held in that quiet condition."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Patiently"
+    }
    }
   },
   {
@@ -176,6 +573,40 @@
    "clue": {
     "text": "Type of residence no man is disposed to create",
     "enumeration": "7"
+   },
+   "solution": "MANSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Type of residence",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disposed to create",
+       "at": 28,
+       "note": "disposed can mean arranged, so letters are set out in a new order to create something"
+      }
+     ],
+     "parts": [
+      {
+       "words": "no man is",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody feels inclined to build a certain kind of home.",
+     "walkthrough": "'Disposed' reads as 'inclined', but here it has its older sense of 'arranged'.",
+     "definitionFit": "It is a large and stately house, one kind of home."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disposed"
+    }
    }
   },
   {
@@ -196,7 +627,53 @@
      }
     ]
    },
-   "solution": "NOTRACE"
+   "solution": "NOTRACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "can't be found anywhere, apparently!",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returns",
+         "at": 9,
+         "note": "returns means comes back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "1 across",
+         "at": 0,
+         "gives": "CARTON",
+         "note": "this stands for the answer to the clue at 1 across"
+        }
+       ]
+      },
+      {
+       "words": "East",
+       "at": 17,
+       "gives": "E",
+       "note": "E is the abbreviation for East, as on a compass"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone travels back to the East and promptly vanishes.",
+     "walkthrough": "The number is a cross-reference: solve that clue first and use its answer here.",
+     "definitionFit": "If a search turns up not even a sign of something, it seems to have vanished completely."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "returns"
+    }
+   }
   },
   {
    "number": 12,
@@ -210,7 +687,48 @@
     "text": "Two ducks in commonly a jolly part of the house",
     "enumeration": "4"
    },
-   "solution": "ROOM"
+   "solution": "ROOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part of the house",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in shows that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "commonly a jolly",
+       "at": 13,
+       "gives": "RM",
+       "note": "jolly is old slang for a Royal Marine, abbreviated to RM"
+      },
+      {
+       "words": "Two ducks",
+       "at": 0,
+       "gives": "OO",
+       "note": "a duck is a cricket score of nought, written O, and there are two of them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pair of birds has got into the cheerful end of the home.",
+     "walkthrough": "'Jolly' looks like an adjective, but in naval slang a jolly is a Royal Marine, a British sea-going soldier; 'commonly' points to the slang.",
+     "definitionFit": "A kitchen or a bedroom, for instance, is one section of a home."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "jolly"
+    }
+   }
   },
   {
    "number": 13,
@@ -224,7 +742,47 @@
     "text": "In a long time Engineers show no difference",
     "enumeration": "5"
    },
-   "solution": "AGREE"
+   "solution": "AGREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "show no difference",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "In shows that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a long time",
+       "at": 3,
+       "gives": "AGE",
+       "note": "an age is a long stretch of time"
+      },
+      {
+       "words": "Engineers",
+       "at": 15,
+       "gives": "RE",
+       "note": "RE is the abbreviation for the Royal Engineers, a corps of the British Army"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Army technicians have not changed at all over many years.",
+     "definitionFit": "When two accounts match, nothing separates them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Engineers"
+    }
+   }
   },
   {
    "number": 14,
@@ -238,7 +796,30 @@
     "text": "Under no obligation to deliver",
     "enumeration": "4"
    },
-   "solution": "FREE"
+   "solution": "FREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Under no obligation",
+      "at": 0,
+      "meaning": "not tied by any duty or promise"
+     },
+     {
+      "text": "to deliver",
+      "at": 20,
+      "meaning": "to rescue or release, as in 'deliver us from evil'"
+     }
+    ],
+    "explanation": {
+     "surface": "A trader need not bring the goods to your door.",
+     "walkthrough": "'Deliver' suggests a parcel, but it has its older sense of setting someone loose.",
+     "definitionFit": "A person with no ties is at liberty, and to deliver captives is to liberate them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "deliver"
+    }
+   }
   },
   {
    "number": 15,
@@ -251,6 +832,51 @@
    "clue": {
     "text": "A fiery old revolutionary, I take 7 down on",
     "enumeration": "5"
+   },
+   "solution": "IXION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A fiery old revolutionary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "take",
+       "at": 29,
+       "note": "take means acquire, so one piece picks up the next beside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I",
+       "at": 27
+      },
+      {
+       "words": "7 down",
+       "at": 34,
+       "gives": "XI",
+       "note": "the answer at 7 down is a number, written here in Roman numerals"
+      },
+      {
+       "words": "on",
+       "at": 41
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ageing hothead rebel says he will fight a whole team.",
+     "walkthrough": "The revolutionary is no rebel: in Greek myth Zeus bound him to a burning wheel that turns for ever.",
+     "definitionFit": "In Greek myth he was fastened to a blazing wheel that spins for ever, so he makes endless revolutions in flames."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "revolutionary"
+    }
    }
   },
   {
@@ -265,7 +891,59 @@
     "text": "Kind of bed I'd put up on a goods vehicle",
     "enumeration": "5"
    },
-   "solution": "DIVAN"
+   "solution": "DIVAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kind of bed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 23,
+       "note": "in a down entry, on means that one piece sits on top of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "put up",
+         "at": 16,
+         "note": "put up means raised, so in a down entry the letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I'd",
+         "at": 12,
+         "gives": "ID",
+         "note": "the letters of the word, without its apostrophe"
+        }
+       ]
+      },
+      {
+       "words": "a goods vehicle",
+       "at": 26,
+       "gives": "VAN",
+       "note": "a van is a vehicle for carrying goods"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone offers a makeshift berth in the back of a lorry.",
+     "definitionFit": "It is a low bed, or a couch used as one, with no headboard or footboard."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "put"
+    }
+   }
   },
   {
    "number": 17,
@@ -279,7 +957,34 @@
     "text": "Tireless maybe, yet always capable of yielding?",
     "enumeration": "13"
    },
-   "solution": "INEXHAUSTIBLE"
+   "solution": "INEXHAUSTIBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tireless maybe, yet always capable of yielding?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tireless maybe, yet always capable of yielding?",
+       "at": 0,
+       "note": "yielding can mean producing a supply as well as giving way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone with endless energy may still surrender in the end.",
+     "walkthrough": "'Yielding' suggests giving in, which clashes with 'tireless'; read it as producing, like a mine or a well, and the two agree.",
+     "definitionFit": "A person who never flags cannot be worn out, and a supply that never runs dry goes on producing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "yielding"
+    }
+   }
   },
   {
    "number": 18,
@@ -298,6 +1003,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "REFORMEDRAKES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some say they make good husbands",
+      "at": 0,
+      "meaning": "an old saying holds that a dissolute man who has mended his ways is the best man to marry"
+     },
+     {
+      "text": "better gardening implements",
+      "at": 38,
+      "meaning": "tools for gathering leaves that have been improved"
+     }
+    ],
+    "explanation": {
+     "surface": "Certain men are praised as spouses and praised still more as garden tools.",
+     "walkthrough": "The saying is about libertines who have given up their wild ways; the second half takes the same words as improved garden tools.",
+     "definitionFit": "Proverb has it that a libertine who has changed his ways is the best man to wed; the same words could describe improved leaf-gatherers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "implements"
+    }
    }
   },
   {
@@ -312,7 +1042,46 @@
     "text": "Making mistakes about a piece of jewellery",
     "enumeration": "7"
    },
-   "solution": "EARRING"
+   "solution": "EARRING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "piece of jewellery",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 16,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Making mistakes",
+       "at": 0,
+       "gives": "ERRING",
+       "note": "to err is to make a mistake"
+      },
+      {
+       "words": "a",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A valuer keeps getting a brooch or a necklace wrong.",
+     "walkthrough": "'About' reads as 'concerning', and 'a' seems to belong to the jewellery; it is a separate piece.",
+     "definitionFit": "It is an ornament worn on the lobe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 20,
@@ -325,6 +1094,42 @@
    "clue": {
     "text": "Put into stock, or little England afloat!",
     "enumeration": "7"
+   },
+   "solution": "ENGRAFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put into stock",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "little England",
+       "at": 19,
+       "gives": "ENG",
+       "note": "little signals a shortened form, and Eng. is short for England"
+      },
+      {
+       "words": "afloat",
+       "at": 34,
+       "gives": "RAFT",
+       "note": "afloat stands for a simple craft that keeps something on the water"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trader lays in goods, or a small island nation drifts out to sea.",
+     "walkthrough": "'Stock' suggests a shop's goods, but in gardening it is the rooted stem that receives a cutting. The other half imagines a tiny country on a simple craft.",
+     "definitionFit": "Gardeners insert a shoot from one plant into the stock, the rooted stem of another, so that the two grow together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "stock"
+    }
    }
   },
   {
@@ -339,7 +1144,51 @@
     "text": "A key for the student outside or inside an Irish lough",
     "enumeration": "6"
    },
-   "solution": "CORRIE"
+   "solution": "CORRIB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an Irish lough",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 22,
+       "note": "outside says that one piece forms the outer part, with another within it"
+      },
+      {
+       "text": "inside",
+       "at": 33,
+       "note": "inside says that one piece is the inner part, with another around it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A key for the student",
+       "at": 0,
+       "gives": "CRIB",
+       "note": "a crib is a translation or set of answers that a student uses, often to cheat"
+      },
+      {
+       "words": "or",
+       "at": 30
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scholar's door key has been lost somewhere near a lake in Ireland.",
+     "walkthrough": "'Outside or inside' looks like a choice, but 'or' is itself a piece: the key is outside and 'or' is inside.",
+     "definitionFit": "It is a large lake in the west of Ireland, mostly in County Galway."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "or"
+    }
+   }
   },
   {
    "number": 22,
@@ -353,7 +1202,30 @@
     "text": "A capital author of adventure stories",
     "enumeration": "6"
    },
-   "solution": "LONDON"
+   "solution": "LONDON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A capital",
+      "at": 0,
+      "meaning": "a city that is the seat of a national government"
+     },
+     {
+      "text": "author of adventure stories",
+      "at": 10,
+      "meaning": "Jack, the American who wrote The Call of the Wild and White Fang"
+     }
+    ],
+    "explanation": {
+     "surface": "A first-rate writer turns out thrilling yarns.",
+     "walkthrough": "'Capital' looks like an adjective meaning 'excellent', but it is a noun here, a city.",
+     "definitionFit": "One is the chief city of the United Kingdom; the other is the surname of Jack, who wrote The Call of the Wild."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
+   }
   },
   {
    "number": 23,
@@ -367,7 +1239,33 @@
     "text": "\"Little we see in Nature that is ——\" (Wordsworth)",
     "enumeration": "4"
    },
-   "solution": "OURS"
+   "solution": "OURS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Little we see in Nature that is ——\" (Wordsworth)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Little we see in Nature that is ——\" (Wordsworth)",
+       "at": 0,
+       "note": "a quotation with one word left out, from the sonnet 'The World Is Too Much with Us'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The poet laments how far people have drifted from the natural world.",
+     "walkthrough": "This is a straight quotation to complete, a common kind of clue in older crosswords. The line before it is 'Getting and spending, we lay waste our powers'.",
+     "definitionFit": "The missing word is a possessive meaning 'belonging to us', and it rhymes with 'powers' in the poem."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 24,
@@ -381,7 +1279,30 @@
     "text": "Express condition",
     "enumeration": "5"
    },
-   "solution": "STATE"
+   "solution": "STATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Express",
+      "at": 0,
+      "meaning": "a verb here: to put into words"
+     },
+     {
+      "text": "condition",
+      "at": 8,
+      "meaning": "the way something is at a given time, as in 'a poor condition'"
+     }
+    ],
+    "explanation": {
+     "surface": "The shape that a fast train is in.",
+     "walkthrough": "'Express' looks like an adjective or a train, but it is a verb.",
+     "definitionFit": "To express a view is to declare it, and the condition of a thing is the shape it is in."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Express"
+    }
+   }
   },
   {
    "number": 25,
@@ -395,7 +1316,60 @@
     "text": "I go round after a discount, possibly",
     "enumeration": "4"
    },
-   "solution": "DODO"
+   "solution": "AGIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "discount, possibly",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 11,
+       "note": "after says that one piece follows another in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 17
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "round",
+         "at": 5,
+         "note": "round means surrounding, so one piece goes about another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "go",
+         "at": 2
+        },
+        {
+         "words": "I",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bargain hunter makes the tour of the shops once prices are cut.",
+     "walkthrough": "'I go round' looks like one person's stroll; put a pause after 'I' and it is 'go' that does the surrounding.",
+     "definitionFit": "It is a money-changer's term for the percentage charged or allowed when one currency is exchanged for another."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 26,
@@ -409,7 +1383,30 @@
     "text": "Near average?",
     "enumeration": "4"
    },
-   "solution": "MEAN"
+   "solution": "MEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Near",
+      "at": 0,
+      "meaning": "an old sense of near is stingy or tight with money"
+     },
+     {
+      "text": "average?",
+      "at": 5,
+      "meaning": "the figure found by adding up quantities and dividing by how many there are"
+     }
+    ],
+    "explanation": {
+     "surface": "Something is close to the usual standard.",
+     "walkthrough": "'Near' has a dated meaning of 'miserly', which has nothing to do with distance.",
+     "definitionFit": "A miserly person was once called near, and the arithmetical average goes by the same word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Near"
+    }
+   }
   },
   {
    "number": 27,
@@ -423,7 +1420,56 @@
     "text": "Operatic prince who has one attempt a little right",
     "enumeration": "4"
    },
-   "solution": "DOOR"
+   "solution": "IGOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Operatic prince",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one",
+       "at": 24,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "attempt",
+       "at": 28,
+       "gives": "GO",
+       "note": "a go is a try at something"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "a little",
+         "at": 36,
+         "note": "a little means only a small part, so just the opening letter is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "right",
+         "at": 45
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A royal singer gets a single try and does not do too badly.",
+     "definitionFit": "He is the hero and title character of an opera by the Russian composer Borodin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
+   }
   },
   {
    "number": 28,
@@ -437,7 +1483,35 @@
     "text": "They make joint in roads!",
     "enumeration": "7"
    },
-   "solution": "RAIDERS"
+   "solution": "RAIDERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They make joint in roads!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They make joint in roads!",
+       "at": 0,
+       "note": "close the gap between the last two words, and they become a word for hostile advances"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A road gang seals the seam between two stretches of tarmac.",
+     "walkthrough": "It looks like highway repairs, but joining 'in' to 'roads' gives a word for incursions, made jointly by a band.",
+     "definitionFit": "People who attack in a band make inroads together into someone else's territory."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "roads"
+    }
+   }
   },
   {
    "number": 29,
@@ -456,6 +1530,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ONGUARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prepared to challenge all comers",
+      "at": 0,
+      "meaning": "watchful and ready to meet anyone who approaches"
+     },
+     {
+      "text": "like a soldier?",
+      "at": 33,
+      "meaning": "as a sentry is when posted at the gate"
+     }
+    ],
+    "explanation": {
+     "surface": "A bold fighter will take on anyone, just as a trooper would.",
+     "walkthrough": "A sentry's 'challenge' is the call 'Who goes there?', not an invitation to a fight.",
+     "definitionFit": "Someone alert is ready for whoever turns up, and a sentry on duty is in exactly that position."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "challenge"
+    }
    }
   },
   {
@@ -469,6 +1567,34 @@
    "clue": {
     "text": "An order to get away",
     "enumeration": "6"
+   },
+   "solution": "BEGONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An order to get away",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An order to get away",
+       "at": 0,
+       "note": "the order is a command telling someone to leave"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is planning an escape and has been given instructions to flee.",
+     "walkthrough": "There is no separate wordplay: the clue describes an old-fashioned command that sends a person packing.",
+     "definitionFit": "It is an archaic or theatrical way of telling someone to clear off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "order"
+    }
    }
   },
   {
@@ -482,6 +1608,40 @@
    "clue": {
     "text": "A Frenchman picked out in sombre tones",
     "enumeration": "6"
+   },
+   "solution": "BRETON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A Frenchman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "picked out in",
+       "at": 12,
+       "note": "picked out in means selected from within, so a run of letters is taken from inside the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sombre tones",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A portrait of a Parisian is painted in gloomy colours.",
+     "walkthrough": "'Picked out' suggests a painter's highlighting, but here it means selected.",
+     "definitionFit": "He comes from Brittany, the region in the north-west of France."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "picked"
+    }
    }
   }
  ]
