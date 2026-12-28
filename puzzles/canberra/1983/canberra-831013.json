@@ -15,8 +15,44 @@
   "gridOrigin": "reconstructed"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-28",
+  "check": "27 entries, 52 crossings, 0 conflicts",
+  "reopened": {
+   "8-down": "INTHELIGHT"
+  },
+  "looked": {
+   "2-down": {
+    "answer": "TREE",
+    "sure": 95,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "INTHELIGHT",
+    "sure": 70,
+    "flag": true
+   },
+   "9-across": {
+    "answer": "DEERPARK",
+    "sure": 96,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "FIELDING",
+    "sure": 98,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "MANOFLETTERS",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -40,11 +76,46 @@
      }
     ]
    },
+   "solution": "ATTHIS",
    "group": [
     "1-across",
     "5-across",
     "13-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Memo: It … it … it's then, man (anag)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag",
+       "at": 32,
+       "note": "anag is the usual short form of anagram, a plain instruction to rearrange"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Memo: It … it … it's then, man",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Somebody stammers out a note to a friend about when a thing is to happen.",
+     "walkthrough": "The clue labels its own device, so the work is all in finding a five-word phrase from eighteen letters.",
+     "definitionFit": "The stuttered note is fixing when something happens, and the phrase is a long-winded way of naming that very instant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Memo"
+    }
+   }
   },
   {
    "number": 2,
@@ -57,6 +128,30 @@
    "clue": {
     "text": "Actor in Arden?",
     "enumeration": "4"
+   },
+   "solution": "TREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Actor",
+      "at": 0,
+      "meaning": "Sir Herbert Beerbohm, the actor-manager who founded RADA, had this as his stage surname"
+     },
+     {
+      "text": "in Arden?",
+      "at": 6,
+      "meaning": "Arden is the forest in As You Like It, so think what stands there"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Sir Herbert Beerbohm Tree was a leading London actor-manager around 1900. Arden is the forest where Shakespeare set As You Like It.",
+     "definitionFit": "One sense is the Edwardian actor-manager Sir Herbert Beerbohm; the other is any oak growing in Shakespeare's forest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Actor"
+    }
    }
   },
   {
@@ -70,6 +165,48 @@
    "clue": {
     "text": "Juno is over-pure referring to Hercules",
     "enumeration": "9"
+   },
+   "solution": "HERACLEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "referring to Hercules",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 8,
+       "note": "in a down clue, over puts one piece above the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Juno",
+       "at": 0,
+       "gives": "HERA",
+       "note": "Juno is the Roman name for the Greek queen of the gods"
+      },
+      {
+       "words": "pure",
+       "at": 13,
+       "gives": "CLEAN",
+       "note": "pure means free from dirt or impurity"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The queen of the gods is too prim when she talks about Hercules.",
+     "walkthrough": "'over-pure' looks like 'excessively pure'; split it at the hyphen. The adjective uses the Greek form of the hero's name.",
+     "definitionFit": "It is the adjective from Heracles, the Greek name of the hero the Romans called Hercules."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    }
    }
   },
   {
@@ -81,8 +218,42 @@
    },
    "length": 6,
    "clue": {
-    "text": "Sanding among the rest at Ushant",
+    "text": "Standing among the rest at Ushant",
     "enumeration": "6"
+   },
+   "solution": "STATUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Standing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 9,
+       "note": "among means in the midst of, so the answer lies within the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the rest at Ushant",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is on their feet in a crowd on an island off Brittany.",
+     "walkthrough": "'Standing' looks like being on one's feet, but it is the noun. Ushant is an island off Brittany.",
+     "definitionFit": "Both mean a person's rank or position in the eyes of others."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Standing"
+    }
    }
   },
   {
@@ -105,7 +276,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "MOMENTIN"
   },
   {
    "number": 5,
@@ -136,6 +308,48 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "MAKETHEBESTOFIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prove supremely adaptable",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "ensure that",
+       "at": 30,
+       "gives": "MAKE",
+       "note": "to ensure that something happens is to cause or force it"
+      },
+      {
+       "words": "Hercules' birthplace",
+       "at": 42,
+       "gives": "THEBES",
+       "note": "the Greek city of seven gates where the hero was born"
+      },
+      {
+       "words": "applies",
+       "at": 63,
+       "gives": "TOFIT",
+       "note": "a rule that applies is one that suits the case; after a word for forcing, the verb takes its infinitive, two words here"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A candidate must be flexible and must also see that the hero's home town counts.",
+     "walkthrough": "Hercules was born in Thebes. Once the city is in place, only the word breaks need moving.",
+     "definitionFit": "Someone who does this accepts poor circumstances and adapts to get what good they can from them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "applies"
+    }
    }
   },
   {
@@ -155,6 +369,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "MARYROSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "play",
+      "at": 6
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Girls",
+       "at": 0,
+       "gives": "MARY",
+       "note": "the plural asks for more than one girl's name, and this is the first"
+      },
+      {
+       "words": "Girls",
+       "at": 0,
+       "gives": "ROSE",
+       "note": "a second girl's name, also a flower"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some young girls are having fun together.",
+     "walkthrough": "'play' looks like a verb, but it is a stage work: J. M. Barrie's 1920 drama about a girl who vanishes on an island.",
+     "definitionFit": "It is a 1920 stage drama by J. M. Barrie, the author of Peter Pan."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "play"
+    }
    }
   },
   {
@@ -168,6 +417,40 @@
    "clue": {
     "text": "… opera role in Roman production",
     "enumeration": "5"
+   },
+   "solution": "NORMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "opera role",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "production",
+       "at": 22,
+       "note": "a production is something made, so new material is made out of these letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Roman",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A singer has a part in a show staged in Rome.",
+     "walkthrough": "The part is the Druid priestess in Bellini's opera, which is set in Gaul under Roman rule.",
+     "definitionFit": "She is the Druid priestess in Bellini's opera, a famous part for a soprano."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "production"
+    }
    }
   },
   {
@@ -210,6 +493,35 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "DEERPARK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inter alia does range here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Inter alia does range here",
+       "at": 0,
+       "note": "does can be a plural noun, female animals, and to range is to roam; inter alia adds that stags and fawns are there too"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A certain range, among other things, is offered in this place.",
+     "walkthrough": "'does' looks like a verb, but it rhymes with 'toes': these are the females of the herd.",
+     "definitionFit": "An enclosed estate where a herd roams has does wandering in it, among other animals."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "does"
+    }
    }
   },
   {
@@ -223,6 +535,40 @@
    "clue": {
     "text": "… while I tarry for a change, an unusual occurrence",
     "enumeration": "6"
+   },
+   "solution": "RARITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an unusual occurrence",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for a change",
+       "at": 16,
+       "note": "for a change suggests things being altered, so the letters take a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I tarry",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone lingers, which is not at all their habit.",
+     "walkthrough": "'for a change' reads as 'just this once' on the surface, but it is an instruction.",
+     "definitionFit": "Something that seldom happens is scarce, and this noun names such an event."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "change"
+    }
    }
   },
   {
@@ -236,6 +582,36 @@
    "clue": {
     "text": "Plate glass shop fittings obtained in the bedding department",
     "enumeration": "12"
+   },
+   "solution": "COUNTERPANES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "obtained in the bedding department",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "COUNTER PANES",
+     "parts": [
+      {
+       "words": "Plate glass shop fittings",
+       "at": 0,
+       "note": "sheets of glass set into the place where a shopkeeper serves customers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A store sells its display glass from an unlikely department.",
+     "walkthrough": "Ignore the shop windows: the glass belongs to the serving surface indoors, and the two words then run together.",
+     "definitionFit": "These are bedspreads, which a store sells alongside its sheets and blankets."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Plate"
+    }
    }
   },
   {
@@ -255,6 +631,46 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "MILESAPART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "far away",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Roman soldier",
+       "at": 0,
+       "gives": "MILES",
+       "note": "the Latin word for a soldier, as in military"
+      },
+      {
+       "words": "a",
+       "at": 14,
+       "gives": "A"
+      },
+      {
+       "words": "bit",
+       "at": 16,
+       "gives": "PART",
+       "note": "a bit is a piece or portion of something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A legionary is posted at some distance from home.",
+     "walkthrough": "'a bit far away' reads as one phrase, but the definition starts only at 'far'. The soldier is the Latin word.",
+     "definitionFit": "Two things a great distance from each other are widely separated."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bit"
+    }
    }
   },
   {
@@ -267,7 +683,8 @@
    "length": 4,
    "clue": {
     "text": "See 1"
-   }
+   },
+   "solution": "TIME"
   },
   {
    "number": 14,
@@ -280,6 +697,12 @@
    "clue": {
     "text": "Transported ices with tact",
     "enumeration": "8"
+   },
+   "solution": "ECSTATIC",
+   "annotationWithheld": {
+    "why": "'Transported ices with tact': 'Transported' is the only definition (ECSTATIC) and also the only possible signal for the anagram of ICES + TACT, so one word does two jobs",
+    "clue": "Transported ices with tact",
+    "answer": "ECSTATIC"
    }
   },
   {
@@ -299,6 +722,45 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ADAMSWINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "water",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "turbulent",
+       "at": 11,
+       "note": "turbulent means violently stirred up, so the letters are thrown about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Maiden",
+       "at": 0
+      },
+      {
+       "words": "saw",
+       "at": 7
+      }
+     ]
+    },
+    "spelling": "ADAM'S WINE",
+    "explanation": {
+     "surface": "A girl looked out at a rough sea.",
+     "walkthrough": "'turbulent water' looks like one phrase, but only 'water' is the definition. The answer is an old humorous name for it.",
+     "definitionFit": "It is an old humorous name for plain drinking water, the only drink the first man had in Eden."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turbulent"
+    }
    }
   },
   {
@@ -312,6 +774,31 @@
    "clue": {
     "text": "Novelist engaged in getting the other side out",
     "enumeration": "8"
+   },
+   "solution": "FIELDING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Novelist",
+      "at": 0,
+      "meaning": "Henry, the eighteenth-century author of Tom Jones"
+     },
+     {
+      "text": "engaged in getting the other side out",
+      "at": 9,
+      "meaning": "in cricket, the team that is not batting tries to dismiss the batsmen"
+     }
+    ],
+    "explanation": {
+     "surface": "A writer is busy helping the opposition to leave.",
+     "walkthrough": "The 'other side' is the opposing cricket team, whose batsmen have to be dismissed.",
+     "definitionFit": "One sense is Henry, who wrote Tom Jones; the other is what a cricket team does while its opponents bat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "side"
+    }
    }
   },
   {
@@ -325,6 +812,36 @@
    "clue": {
     "text": "No occasion for generosity just now",
     "enumeration": "8"
+   },
+   "solution": "MEANTIME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "just now",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "MEAN TIME",
+     "parts": [
+      {
+       "words": "No occasion for generosity",
+       "at": 0,
+       "note": "an occasion is a period, and one with no generosity in it is stingy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone says that this is not the moment to be giving things away.",
+     "walkthrough": "Take 'No occasion for generosity' as a description of a stingy period, then close up the gap.",
+     "definitionFit": "Both refer to the present interval, the period while something else is awaited."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "occasion"
+    }
    }
   },
   {
@@ -338,6 +855,41 @@
    "clue": {
     "text": "One to your old town in Kildare",
     "enumeration": "4"
+   },
+   "solution": "ATHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "town in Kildare",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "A",
+       "note": "one can be the indefinite article, as in one day"
+      },
+      {
+       "words": "your old",
+       "at": 7,
+       "gives": "THY",
+       "note": "an old word for your, as used in the Bible"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drink is raised to somebody's former home in Ireland.",
+     "walkthrough": "'old' does not describe the town: it asks for an archaic form of 'your'. Kildare is a county in Ireland, south-west of Dublin.",
+     "definitionFit": "It is a market settlement on the River Barrow in that Irish county."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "old"
+    }
    }
   },
   {
@@ -351,6 +903,48 @@
    "clue": {
     "text": "Make off, wet around a London district",
     "enumeration": "6"
+   },
+   "solution": "DECAMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 14,
+       "note": "around says that one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wet",
+       "at": 10,
+       "gives": "DAMP",
+       "note": "wet here means slightly moist"
+      },
+      {
+       "words": "a London district",
+       "at": 21,
+       "gives": "EC",
+       "note": "the postal district of the City of London, short for East Central"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone flees through the rain in a part of London.",
+     "walkthrough": "The district is a postcode area: EC, East Central, covers the City, London's financial quarter.",
+     "definitionFit": "Both mean to leave suddenly or secretly, often to escape something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "district"
+    }
    }
   },
   {
@@ -374,6 +968,33 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "MANOFLETTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crossword compiler?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Crossword compiler?",
+       "at": 0,
+       "note": "a compiler fills a grid one character at a time, so think of a literary title that could be taken as a job with the alphabet"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The phrase normally means a scholar or author; the question mark asks you to take it at face value.",
+     "definitionFit": "The phrase usually means a literary scholar, but someone who sets grids deals in the alphabet too."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -387,6 +1008,64 @@
    "clue": {
     "text": "Ring up a radio enthusiast in Nebraska",
     "enumeration": "5"
+   },
+   "solution": "OMAHA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Nebraska",
+      "at": 27,
+      "note": "the definition asks for a place in that American state"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Ring",
+       "at": 0,
+       "gives": "O",
+       "note": "a ring is a circle, the shape of a letter"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 5,
+         "note": "in a down clue, up means the letters are written from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "a",
+           "at": 8,
+           "gives": "A"
+          },
+          {
+           "words": "radio enthusiast",
+           "at": 10,
+           "gives": "HAM",
+           "note": "an amateur radio operator is informally known by this word"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone telephones an amateur broadcaster in the American Midwest.",
+     "walkthrough": "'Ring up' looks like telephoning, but 'Ring' and 'up' are separate instructions.",
+     "definitionFit": "It is the largest city in that American state, on the Missouri River."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ring"
+    }
    }
   },
   {
@@ -400,6 +1079,61 @@
    "clue": {
     "text": "Secret police go back up in retreat",
     "enumeration": "4"
+   },
+   "solution": "OGPU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Secret police",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 17,
+         "note": "back means in the opposite direction, so the letters are turned round"
+        }
+       ],
+       "parts": [
+        {
+         "words": "go",
+         "at": 14
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "in retreat",
+         "at": 25,
+         "note": "a retreat is a movement backwards, so the letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "up",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Undercover officers withdraw once more to where they came from.",
+     "walkthrough": "Two separate signals each turn one short word. The organisation was the Soviet security service of the 1920s and early 1930s.",
+     "definitionFit": "These initials belonged to the Soviet state security service from 1923 to 1934, a forerunner of the KGB."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "retreat"
+    }
    }
   },
   {
@@ -413,6 +1147,39 @@
    "clue": {
     "text": "Expedition from lands afar, indeed …",
     "enumeration": "6"
+   },
+   "solution": "SAFARI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Expedition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 11,
+       "note": "from shows that the answer is taken out of the words it introduces"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lands afar, indeed",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Travellers have come home from a very distant country.",
+     "definitionFit": "It is a journey, typically one across Africa to see or hunt wild animals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "from"
+    }
    }
   },
   {
@@ -426,6 +1193,49 @@
    "clue": {
     "text": "… blazing away at nothing? No, a bird",
     "enumeration": "8"
+   },
+   "solution": "FLAMINGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bird",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 15,
+       "note": "at places one piece right up against the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "blazing away",
+       "at": 2,
+       "gives": "FLAMING",
+       "note": "a fire that is blazing away is burning with bright tongues of fire"
+      },
+      {
+       "words": "nothing",
+       "at": 18,
+       "gives": "O",
+       "note": "nothing is zero, written as a round figure"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gunman seems to be firing into empty air, but there is a target after all.",
+     "walkthrough": "'blazing away' suggests gunfire on the surface; it is fire of the ordinary kind.",
+     "definitionFit": "It is a tall pink wader with long legs and a bent bill."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "blazing"
+    }
    }
   },
   {
@@ -439,6 +1249,58 @@
    "clue": {
     "text": "Direct overthrow of art in views",
     "enumeration": "8"
+   },
+   "solution": "STRAIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Direct",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 24,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "views",
+       "at": 27,
+       "gives": "SIGHT",
+       "note": "views are things seen, or what the eye takes in"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "overthrow of",
+         "at": 7,
+         "note": "an overthrow turns something upside down, so the letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "art",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's opinions amount to an open attack on painting and sculpture.",
+     "walkthrough": "'Direct' looks like an adjective for the 'overthrow', but it stands alone at the front as the definition.",
+     "definitionFit": "A direct route is one with no bends or detours."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "views"
+    }
    }
   },
   {
@@ -450,8 +1312,50 @@
    },
    "length": 6,
    "clue": {
-    "text": "Network to be added to form within",
+    "text": "Network to be added to from within",
     "enumeration": "6"
+   },
+   "solution": "PLEXUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Network",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "within",
+       "at": 28,
+       "note": "within says that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to be added",
+       "at": 8,
+       "gives": "PLUS",
+       "note": "the arithmetic word for the sign that shows a number is to be added"
+      },
+      {
+       "words": "from",
+       "at": 23,
+       "gives": "EX",
+       "note": "a Latin word for from or out of, as in a price quoted from the works"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A web of connections is to grow by recruiting its own members.",
+     "walkthrough": "The newspaper text has 'form', but the wordplay needs 'from', which is a Latin preposition here.",
+     "definitionFit": "In anatomy it is a web of nerves or blood vessels, such as the solar one behind the stomach."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "added"
+    }
    }
   }
  ]
