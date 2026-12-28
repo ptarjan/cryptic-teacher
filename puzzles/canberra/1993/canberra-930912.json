@@ -16,8 +16,41 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-28",
+  "check": "28 entries, 48 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "COMPOUND",
+    "sure": 97,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "ENTRANCE",
+    "sure": 96,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "SEEING",
+    "sure": 95,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "BANK",
+    "sure": 94,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "BEAM",
+    "sure": 94,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +63,29 @@
    "clue": {
     "text": "Enclosure is not at all simple",
     "enumeration": "8"
+   },
+   "solution": "COMPOUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Enclosure",
+      "at": 0,
+      "meaning": "a fenced or walled area, such as one holding buildings or prisoners"
+     },
+     {
+      "text": "not at all simple",
+      "at": 13,
+      "meaning": "made up of several parts, as some words, fractures and substances are"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as a complaint about how complicated an enclosure is; split it at 'is' and each half means the same word.",
+     "definitionFit": "A walled area round buildings, and an adjective for something with several parts, like a fracture or a word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "simple"
+    }
    }
   },
   {
@@ -43,6 +99,40 @@
    "clue": {
     "text": "The city won't adapt",
     "enumeration": "4"
+   },
+   "solution": "TOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The city",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "adapt",
+       "at": 15,
+       "note": "to adapt is to change to suit new conditions, so letters take up a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "won't",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stubborn city refuses to move with the times.",
+     "walkthrough": "The refusal in 'won't adapt' is only surface: take 'won't' as four letters and 'adapt' as an instruction.",
+     "definitionFit": "An urban place can loosely be called either, and Londoners speak of going up to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "won't"
+    }
    }
   },
   {
@@ -56,6 +146,42 @@
    "clue": {
     "text": "Some wiseacre checking the place for small children",
     "enumeration": "6"
+   },
+   "solution": "CRECHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the place for small children",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "Some says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wiseacre checking",
+       "at": 5,
+       "gives": "CRECHE",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A know-all inspects a nursery or playground.",
+     "walkthrough": "A wiseacre is a know-all, and here the word is present only for its spelling.",
+     "definitionFit": "It is a day nursery, where toddlers are looked after while parents work."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Some"
+    }
    }
   },
   {
@@ -69,6 +195,29 @@
    "clue": {
     "text": "Going for charm",
     "enumeration": "8"
+   },
+   "solution": "ENTRANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Going",
+      "at": 0,
+      "meaning": "movement from one place to another, here the act of passing inside"
+     },
+     {
+      "text": "charm",
+      "at": 10,
+      "meaning": "to delight or put under a spell"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Going' is a loose definition: the noun means going in, and the clue leaves the 'in' for the solver to supply. The stress moves between the two senses.",
+     "definitionFit": "One sense is the act of going in, a noun; the other is a verb, to bewitch or fill with delight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Going"
+    }
    }
   },
   {
@@ -82,6 +231,64 @@
    "clue": {
     "text": "Serving man and medico in council — that's right",
     "enumeration": "10"
+   },
+   "solution": "BOMBARDIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Serving man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 23,
+         "note": "in places one piece within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "council",
+         "at": 26,
+         "gives": "BOARD",
+         "note": "a council is a board, a group that meets to manage something"
+        },
+        {
+         "words": "medico",
+         "at": 16,
+         "gives": "MB",
+         "note": "MB is Bachelor of Medicine, a British doctor's degree, used for a doctor"
+        }
+       ]
+      },
+      {
+       "words": "that's",
+       "at": 36,
+       "gives": "IE",
+       "note": "i.e., short for the Latin id est, means that is"
+      },
+      {
+       "words": "right",
+       "at": 43,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A servant and a doctor both sit on the local council, and quite properly.",
+     "walkthrough": "'Serving man' suggests a butler or waiter; he is serving in the army.",
+     "definitionFit": "He serves in the Royal Artillery, where this is a rank equal to corporal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Serving"
+    }
    }
   },
   {
@@ -95,6 +302,60 @@
    "clue": {
     "text": "Herb's made a point twice in test",
     "enumeration": "6"
+   },
+   "solution": "FENNEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Herb's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 26,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "test",
+       "at": 29,
+       "gives": "FEEL",
+       "note": "to test something by touch is to feel it"
+      },
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "twice",
+         "at": 20,
+         "note": "twice means the same thing is used two times over"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a point",
+         "at": 12,
+         "gives": "N",
+         "note": "N is north, a point of the compass"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Herb scores a point on two occasions in an exam.",
+     "walkthrough": "Herb looks like a man's name, since it opens the clue with a capital; it is a plant.",
+     "definitionFit": "This plant, tasting of aniseed, is used in cooking for its leaves, seeds and bulb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Herb's"
+    }
    }
   },
   {
@@ -108,6 +369,41 @@
    "clue": {
     "text": "The company scowled and appeared embarrassed",
     "enumeration": "8"
+   },
+   "solution": "COLOURED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "appeared embarrassed",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The company",
+       "at": 0,
+       "gives": "CO",
+       "note": "Co is the abbreviation for company"
+      },
+      {
+       "words": "scowled",
+       "at": 12,
+       "gives": "LOURED",
+       "note": "to lour, also spelt lower, is to scowl or look threatening"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everyone present frowned and looked awkward.",
+     "walkthrough": "'The company' suggests a group of guests; it is a business, abbreviated.",
+     "definitionFit": "To go red in the face, or blush, is a sign of embarrassment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "company"
+    }
    }
   },
   {
@@ -121,6 +417,60 @@
    "clue": {
     "text": "Act about quite a number climbing in the motor",
     "enumeration": "6"
+   },
+   "solution": "DYNAMO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the motor",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 4,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Act",
+       "at": 0,
+       "gives": "DO",
+       "note": "to act is to do something"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "climbing",
+         "at": 25,
+         "note": "climbing means going upwards, so in a down clue the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "quite a number",
+         "at": 10,
+         "gives": "MANY",
+         "note": "quite a number of things is many of them"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People are told to do something about a crowd clambering into the car.",
+     "walkthrough": "'Act about' reads as 'take action over'; separate them, because 'about' tells you how the pieces fit.",
+     "definitionFit": "It is an electrical machine; strictly a generator, though the same machine run in reverse works as a motor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -134,6 +484,48 @@
    "clue": {
     "text": "Votes against holding really large bonds",
     "enumeration": "6"
+   },
+   "solution": "NOOSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bonds",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holding",
+       "at": 14,
+       "note": "holding means having something in one's grasp, so one piece contains another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Votes against",
+       "at": 0,
+       "gives": "NOES",
+       "note": "in a division, votes against a motion are the noes"
+      },
+      {
+       "words": "really large",
+       "at": 22,
+       "gives": "OS",
+       "note": "OS is outsize, the clothing label for very large"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shareholders vote not to keep some very big investments.",
+     "walkthrough": "Bonds here are not investments but things that tie or hold fast.",
+     "definitionFit": "They are loops of rope that tighten to bind or snare whatever is caught in them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bonds"
+    }
    }
   },
   {
@@ -147,6 +539,46 @@
    "clue": {
     "text": "Turned soft in the sun",
     "enumeration": "4"
+   },
+   "solution": "SPUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Turned",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sun",
+       "at": 19
+      },
+      {
+       "words": "soft",
+       "at": 7,
+       "gives": "P",
+       "note": "P is piano, the musical instruction to play softly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something like butter or chocolate melts on a hot day.",
+     "walkthrough": "'Turned soft' reads as one idea, melted; the definition stops after the first word.",
+     "definitionFit": "Something that whirled or rotated went round and round."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Turned"
+    }
    }
   },
   {
@@ -160,6 +592,59 @@
    "clue": {
     "text": "Look over returning craft set for smuggling",
     "enumeration": "10"
+   },
+   "solution": "CONTRABAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for smuggling",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Look over",
+       "at": 0,
+       "gives": "CON",
+       "note": "to con is an old word for studying or examining closely"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returning",
+         "at": 10,
+         "note": "returning means going back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "craft",
+         "at": 20,
+         "gives": "ART",
+         "note": "craft is skill or art"
+        }
+       ]
+      },
+      {
+       "words": "set",
+       "at": 26,
+       "gives": "BAND",
+       "note": "a set of people is a band, or group"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boat coming back, fitted out to carry illicit goods, should be inspected.",
+     "walkthrough": "'Craft' looks like a boat ready for a run; it is a skill. 'Set' belongs with the wordplay, not with 'for smuggling'.",
+     "definitionFit": "It describes goods whose import is banned, so they are carried across borders in secret."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "craft"
+    }
    }
   },
   {
@@ -173,6 +658,48 @@
    "clue": {
     "text": "A wrinkle for the politician in control",
     "enumeration": "6"
+   },
+   "solution": "RUMPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A wrinkle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 29,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "control",
+       "at": 32,
+       "gives": "RULE",
+       "note": "to control a country is to rule it"
+      },
+      {
+       "words": "politician",
+       "at": 18,
+       "gives": "MP",
+       "note": "MP is a Member of Parliament"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A minister in power faces an unexpected snag.",
+     "walkthrough": "'In control' reads as 'in charge', but the two words do separate jobs.",
+     "definitionFit": "As a noun it is a crease or untidy fold in cloth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wrinkle"
+    }
    }
   },
   {
@@ -186,6 +713,65 @@
    "clue": {
     "text": "Beasts burying gold cup among the trees",
     "enumeration": "10"
+   },
+   "solution": "PORCUPINES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beasts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "burying",
+       "at": 7,
+       "note": "burying means putting something out of sight within, so one piece holds others"
+      },
+      {
+       "text": "among",
+       "at": 24,
+       "note": "among means in the midst of, so pieces go within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the trees",
+       "at": 30,
+       "gives": "PINES",
+       "note": "pines are evergreen trees"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "gold",
+         "at": 15,
+         "gives": "OR",
+         "note": "or is the heraldic word for gold"
+        },
+        {
+         "words": "cup",
+         "at": 20,
+         "gives": "CUP",
+         "note": "the word is used as it stands"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Animals hide a golden trophy in a wood.",
+     "walkthrough": "'Gold cup' suggests one trophy, or the famous race at Cheltenham in England; take it as two separate words.",
+     "definitionFit": "They are animals: large rodents covered in sharp quills."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "gold"
+    }
    }
   },
   {
@@ -199,6 +785,35 @@
    "clue": {
     "text": "Getting someone to exercise an animal",
     "enumeration": "8"
+   },
+   "solution": "MANDRILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an animal",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "MAN DRILL",
+     "parts": [
+      {
+       "words": "Getting someone to exercise",
+       "at": 0,
+       "note": "a sergeant putting a soldier through his paces is giving one person this kind of training"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pet owner persuades somebody else to walk the dog.",
+     "walkthrough": "'Someone to exercise an animal' reads as a dog walker; break off before 'an animal', and the someone is the one being exercised.",
+     "definitionFit": "It is a large West African monkey with a brightly coloured face and rump."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "exercise"
+    }
    }
   },
   {
@@ -212,6 +827,41 @@
    "clue": {
     "text": "A girl's make-up redone",
     "enumeration": "6"
+   },
+   "solution": "DOREEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A girl's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "make-up",
+       "at": 9,
+       "note": "make-up can mean how something is put together, so the same letters are assembled another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "redone",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman has her lipstick and mascara applied again.",
+     "walkthrough": "'Redone' looks like the anagram signal, but it is the letters to be used; 'make-up' is composition, not cosmetics.",
+     "definitionFit": "This is a female first name, popular in the early twentieth century."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "make-up"
+    }
    }
   },
   {
@@ -225,6 +875,41 @@
    "clue": {
     "text": "Not now working in the theatre — it's so demanding",
     "enumeration": "8"
+   },
+   "solution": "EXACTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "so demanding",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Not now",
+       "at": 0,
+       "gives": "EX",
+       "note": "ex means former, someone who was but is not now"
+      },
+      {
+       "words": "working in the theatre",
+       "at": 8,
+       "gives": "ACTING",
+       "note": "an actor works in the theatre by acting"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An exhausted surgeon or actor has given up the stage because it is such hard work.",
+     "walkthrough": "The natural pause comes after 'working', giving an actor out of a job; pause after 'now' instead.",
+     "definitionFit": "A task or boss like this calls for great care and effort."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Not"
+    }
    }
   },
   {
@@ -238,6 +923,28 @@
    "clue": {
     "text": "Observing — and understanding",
     "enumeration": "6"
+   },
+   "solution": "SEEING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Observing",
+      "at": 0,
+      "meaning": "using the eyes to watch or notice"
+     },
+     {
+      "text": "understanding",
+      "at": 16,
+      "meaning": "grasping a point, as in the reply 'I see'"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The same everyday verb covers both what the eyes do and what the mind does.",
+     "definitionFit": "The verb covers noticing with the eyes and also grasping a meaning, as when someone says 'I see'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -257,6 +964,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GREENTEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a drink",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "mixing",
+       "at": 9,
+       "note": "mixing means stirring things together, so the letters are blended into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Teenager",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An adolescent is at the bar making a cocktail.",
+     "walkthrough": "The drink sounds alcoholic, given the mixing; it is much milder.",
+     "definitionFit": "It is a hot infusion of unfermented leaves, popular in China and Japan."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mixing"
+    }
    }
   },
   {
@@ -270,6 +1011,45 @@
    "clue": {
     "text": "The ambassador offering support with a note",
     "enumeration": "6"
+   },
+   "solution": "LEGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The ambassador",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "support",
+       "at": 24,
+       "gives": "LEG",
+       "note": "a leg supports a table, chair or body"
+      },
+      {
+       "words": "a",
+       "at": 37
+      },
+      {
+       "words": "note",
+       "at": 39,
+       "gives": "TE",
+       "note": "te is a note in the sol-fa scale, also spelt ti"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diplomat sends a kind letter of encouragement.",
+     "walkthrough": "The support is a physical one, and the note is sung rather than written.",
+     "definitionFit": "It is an envoy, especially one who represents the Pope."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
    }
   },
   {
@@ -283,6 +1063,41 @@
    "clue": {
     "text": "The bill a minister found spot-on",
     "enumeration": "8"
+   },
+   "solution": "ACCURATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "spot-on",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The bill",
+       "at": 0,
+       "gives": "AC",
+       "note": "ac is short for account, a bill to be paid"
+      },
+      {
+       "words": "a minister",
+       "at": 9,
+       "gives": "CURATE",
+       "note": "a curate is a clergyman who assists a parish priest"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician comes across a piece of legislation that is exactly right.",
+     "walkthrough": "With 'bill' beside it, 'minister' suggests Parliament; this one is in the church, and the bill is an account.",
+     "definitionFit": "Both mean exactly right, with no error."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "minister"
+    }
    }
   },
   {
@@ -296,6 +1111,36 @@
    "clue": {
     "text": "Continue to do the cleaning for the ferryman",
     "enumeration": "6"
+   },
+   "solution": "CHARON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the ferryman",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "CHAR ON",
+     "parts": [
+      {
+       "words": "Continue to do the cleaning",
+       "at": 0,
+       "note": "to char is to work as a cleaner, a British usage, and 'on' after a verb means keep going"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to keep scrubbing on behalf of a boatman.",
+     "walkthrough": "To char is a British word for doing domestic cleaning as a job. The ferryman comes from Greek myth.",
+     "definitionFit": "In Greek myth he rowed the dead across the river Styx to the underworld."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ferryman"
+    }
    }
   },
   {
@@ -309,6 +1154,48 @@
    "clue": {
     "text": "Shows concern about a few graves",
     "enumeration": "6"
+   },
+   "solution": "CARVES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "graves",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 14,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Shows concern",
+       "at": 0,
+       "gives": "CARES",
+       "note": "someone who shows concern cares"
+      },
+      {
+       "words": "a few",
+       "at": 20,
+       "gives": "V",
+       "note": "V is the Roman numeral for five, taken here as a small number"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone worries over the state of several burial plots.",
+     "walkthrough": "'Graves' looks like a plural noun, but it is a verb. 'A few' for the numeral five is loose.",
+     "definitionFit": "To grave is an old verb meaning to engrave or cut into a surface."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "graves"
+    }
    }
   },
   {
@@ -322,6 +1209,41 @@
    "clue": {
     "text": "Fold, though allowed credit still",
     "enumeration": "6"
+   },
+   "solution": "CREASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fold",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "allowed credit",
+       "at": 13,
+       "gives": "CR",
+       "note": "CR is the bookkeeping abbreviation for credit, an amount allowed to an account"
+      },
+      {
+       "words": "still",
+       "at": 28,
+       "gives": "EASE",
+       "note": "to still something, such as a fear, is to calm or ease it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A business collapses even though the bank went on lending to it.",
+     "walkthrough": "'Fold' suggests a firm going bust, and 'still' looks like 'even now'; the second is a verb meaning to calm.",
+     "definitionFit": "Each is a line or ridge made by doubling over paper or cloth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fold"
+    }
    }
   },
   {
@@ -335,6 +1257,51 @@
    "clue": {
     "text": "Judge arranging a grim test — a reconstruction",
     "enumeration": "10"
+   },
+   "solution": "MAGISTRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Judge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "arranging",
+       "at": 6,
+       "note": "arranging means putting into order, so the letters are set out afresh"
+      },
+      {
+       "text": "reconstruction",
+       "at": 32,
+       "note": "a reconstruction is something built again from the same parts, here the same letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a grim test",
+       "at": 16,
+       "note": "these words supply nine of the letters"
+      },
+      {
+       "words": "a",
+       "at": 30,
+       "note": "the word supplies one more letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A judge orders a crime to be re-enacted, a gruesome business.",
+     "walkthrough": "Both 'arranging' and 'reconstruction' signal the same shuffle; the second 'a' is one of the letters.",
+     "definitionFit": "This official presides over a lower court and tries minor cases."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "arranging"
+    }
    }
   },
   {
@@ -348,6 +1315,29 @@
    "clue": {
     "text": "Financial institution responsible for a row",
     "enumeration": "4"
+   },
+   "solution": "BANK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Financial institution",
+      "at": 0,
+      "meaning": "a business that holds deposits and lends money"
+     },
+     {
+      "text": "a row",
+      "at": 38,
+      "meaning": "a set of similar things in a line, such as switches or oars"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Row' looks like a quarrel; it is a line of things, such as switches or lifts.",
+     "definitionFit": "One sense is a business that looks after money; the other is a line of similar things, such as switches."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "row"
+    }
    }
   },
   {
@@ -361,6 +1351,29 @@
    "clue": {
     "text": "Broadcast raising a smile",
     "enumeration": "4"
+   },
+   "solution": "BEAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Broadcast",
+      "at": 0,
+      "meaning": "to send out a radio or television signal"
+     },
+     {
+      "text": "raising a smile",
+      "at": 10,
+      "meaning": "the clue gives the action as 'raising'; the word wanted is the plain verb or the happy look itself"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Raising a smile' would normally mean amusing someone; here the smile is on your own face.",
+     "definitionFit": "One sense is to transmit a signal; the other is to grin broadly, or the grin itself."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "raising"
+    }
    }
   },
   {
@@ -374,6 +1387,56 @@
    "clue": {
     "text": "Only heartless guys are pompous",
     "enumeration": "6"
+   },
+   "solution": "SOLEMN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pompous",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Only",
+       "at": 0,
+       "gives": "SOLE",
+       "note": "sole means only, as in the sole survivor"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "heartless",
+         "at": 5,
+         "note": "heartless means lacking a heart, so the centre is taken out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "guys",
+         "at": 15,
+         "gives": "MEN",
+         "note": "guys are men"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cruel men are the only ones who are self-important.",
+     "walkthrough": "'Heartless' looks like a comment on character; treat it as an instruction about spelling.",
+     "definitionFit": "Someone like this is excessively grave and self-important in manner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heartless"
+    }
    }
   },
   {
@@ -387,6 +1450,58 @@
    "clue": {
     "text": "Nears ruin in the finish — gets trapped",
     "enumeration": "8"
+   },
+   "solution": "ENSNARED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "trapped",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the finish",
+       "at": 14,
+       "gives": "END",
+       "note": "the finish of something is its end"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "ruin",
+         "at": 6,
+         "note": "to ruin is to wreck, so the letters are broken up and left in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Nears",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person close to financial collapse is finally cornered.",
+     "walkthrough": "'Nears ruin' reads as approaching disaster; treat 'ruin' as acting on the word beside it.",
+     "definitionFit": "Both mean caught, as an animal is in a net or noose."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ruin"
+    }
    }
   }
  ]
