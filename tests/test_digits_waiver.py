@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-# Does a setter's preamble waive the letters-only rule for a themed puzzle with
-# digits in its grid, and only then?
+# Does `digits: true` waive the letters-only rule for a puzzle with digits in
+# its grid, and only then?
 #
 #     python3 tests/test_digits_waiver.py
 #
-# `digits: true` + a preamble lets solutions hold 0-9 beside A-Z everywhere the
-# letters-only rule is enforced: the fetcher's is_grid_answer, the integrity
-# check, apply_solution.normalise, and the app's squares. Without the preamble
-# the flag waives nothing; without the flag a stray digit (an OCR l/1) is still
-# refused; a numerical (listener-111) is unchanged.
+# `digits: true` lets solutions hold 0-9 beside A-Z everywhere the letters-only
+# rule is enforced: the fetcher's is_grid_answer, the integrity check,
+# apply_solution.normalise, and the app's squares, with or without a preamble.
+# Without the flag a stray digit (an OCR l/1) is still refused; a numerical
+# (listener-111) is unchanged.
 import copy
 import json
 import os
@@ -52,9 +52,8 @@ def shape_flags(p):
 
 # The fetcher's rule
 same("flag + preamble: digits allowed", source_rows.is_grid_answer("1ST", with_(digits=True, preamble=PRE)), True)
-same("flag without preamble: refused", source_rows.is_grid_answer("1ST", with_(digits=True)), False)
+same("flag without preamble: digits allowed", source_rows.is_grid_answer("1ST", with_(digits=True)), True)
 same("preamble without flag: refused", source_rows.is_grid_answer("1ST", with_(preamble=PRE)), False)
-same("blank preamble does not waive", source_rows.is_grid_answer("1ST", with_(digits=True, preamble="  ")), False)
 same("waiver still refuses punctuation", source_rows.is_grid_answer("1-ST", with_(digits=True, preamble=PRE)), False)
 same("plain puzzle: letters", source_rows.is_grid_answer("FIRST", BASE), True)
 same("numerical unchanged", source_rows.is_grid_answer("1048576", with_(numeric=True)), True)
@@ -66,7 +65,7 @@ same("waived puzzle: no digits flag, no bare-letters flag", (flags, bare), ([], 
 flags, bare = shape_flags(with_(preamble=PRE))
 same("unflagged digit solution is flagged, naming the flag", len(bare) == 1 and "digits: true" in bare[0][2], True)
 flags, _ = shape_flags(with_(digits=True))
-same("flag with no preamble is flagged", len(flags) == 1 and "no preamble" in flags[0][2], True)
+same("flag with no preamble passes", flags, [])
 stale = with_(digits=True, preamble=PRE, entries=[entry(1, "FIRST", 0, 0)], dimensions={"cols": 5, "rows": 1})
 flags, _ = shape_flags(stale)
 same("flag with no digit solution is stale", len(flags) == 1 and "drop the flag" in flags[0][2], True)
@@ -99,9 +98,9 @@ const hasDigits = new Function("S", line + " return hasDigits;")(S);
 const open = [null, {}, { digits: true }, { preamble: "x" }, { digits: "yes", preamble: "x" }, { digits: true, preamble: "x" }];
 console.log(JSON.stringify(open.map((p) => { S.P = p; return hasDigits(); })));
 """
-same("the app's hasDigits needs the flag and preamble",
+same("the app's hasDigits needs the flag",
      json.loads(subprocess.run(["node", "-e", APP_RULE], capture_output=True, check=True, text=True).stdout),
-     [False, False, False, False, False, True])
+     [False, False, True, False, False, True])
 same("answer box uses squareChars", "squareChars(box.value)" in open("web/app/clues.js").read(), True)
 
 print("FAILED" if fails else "all ok")

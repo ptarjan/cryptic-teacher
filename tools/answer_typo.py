@@ -61,7 +61,7 @@ def crossing_letters(puzzle, eid, fixes, without=()):
     correction in `fixes`, else its answer in `puzzle`."""
     grid = {}
     for e in puzzle["entries"]:
-        word = fixes.get(entry_id(e)) or letters(e.get("solution"))
+        word = fixes.get(entry_id(e)) or source_rows.held_letters(puzzle, e.get("solution"), letters)
         if entry_id(e) != eid and entry_id(e) not in without and len(word) == e.get("length"):
             for cell, ch in zip(corroborate.cells(e), word, strict=True):
                 grid.setdefault(cell, []).append((entry_id(e), ch))
@@ -205,13 +205,13 @@ def blind_typos(puzzle, wrong, held=None, data=None):
     for eid, mine, theirs in wrong:
         entry = by_id[eid]
         ann = entry.get("annotation") or (was.get(eid) or {}).get("annotation")
-        ours = letters(mine)
-        theirs_letters = letters(theirs)
+        ours = source_rows.held_letters(puzzle, mine, letters)
+        theirs_letters = source_rows.held_letters(puzzle, theirs, letters)
         lead, proven = entry, False
         if ann:
             proven = exact_wordplay_builds(puzzle, entry, ann, ours, theirs_letters)
         else:
-            guesses = {i: letters(m) for i, m, _ in wrong}
+            guesses = {i: source_rows.held_letters(puzzle, m, letters) for i, m, _ in wrong}
             as_held = {**puzzle, "entries": [
                 {**e, "solution": guesses.get(i, e.get("solution")),
                  "annotation": e.get("annotation") or (was.get(i) or {}).get("annotation")}

@@ -427,6 +427,7 @@ def ordered(puzzle, ids):
 def apply(puzzle, plans):
     """Write `plans` (proposals) into `puzzle`; return the leaders whose existing hint is to be redone."""
     import puzzle_io
+    from source_rows import held_letters
     by_id = {entry_id(e): e for e in puzzle["entries"]}
     redo = []
     for plan in plans:
@@ -453,7 +454,7 @@ def apply(puzzle, plans):
         for i in ids[1:]:
             by_id[i].pop("annotation", None)    # a continuation carries none: its "See N" was read as a clue
         said = (lead.get("annotation") or {}).get("answer") or (lead.get("annotation") or {}).get("spelling")
-        if said and _letters(said) != "".join(by_id[i].get("solution") or "" for i in ids):
+        if said and held_letters(puzzle, said, _letters) != "".join(by_id[i].get("solution") or "" for i in ids):
             lead.pop("annotation")              # parsed for half the answer and says so: it cannot stand on the group
         if plan["queue"]:
             redo.append(ids[0])

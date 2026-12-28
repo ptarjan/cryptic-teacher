@@ -64,7 +64,7 @@ from pathlib import Path
 
 from fetch_puzzle import resolve_puzzle
 from puzzle_write import write_puzzle_file
-from source_rows import SYMBOL_NAMES, digits_stated, digits_waived, symbols_stated, symbols_waived
+from source_rows import SYMBOL_NAMES, digits_stated, digits_waived, held_letters, symbols_stated, symbols_waived
 from index_build import reindex
 from puzzle_io import WITHHELD, withheld_note, read_puzzle_file, withheld_recorded
 from grid_fill import MIN_CHECKED_RATIO  # the authoring rulebook's floor
@@ -307,9 +307,9 @@ def check_printed(puzzle, fill, typos=()):
     held = {**{entry_id(e): e["solution"] for e in puzzle.get("entries") or [] if entry_id(e) in credit},
             **printed}
     return [f"{eid}: {f'the write-up ({credit[eid]}) gave' if eid in credit else 'the paper printed'} {answer}, "
-            f"the fill has {normalise(fill.get(eid, '')) or 'nothing'}"
+            f"the fill has {held_letters(puzzle, fill.get(eid, ''), normalise) or 'nothing'}"
             for eid, answer in held.items()
-            if eid not in typos and normalise(fill.get(eid, "")) != normalise(answer)]
+            if eid not in typos and held_letters(puzzle, fill.get(eid, ""), normalise) != held_letters(puzzle, answer, normalise)]
 
 
 def blog_served(filled, eid, fixed, sources=None):
@@ -381,12 +381,12 @@ def answer_typos(puzzle, raw, fill, sources=None, aside=None):
         elif not (isinstance(v, list) and len(v) == 2 and all(isinstance(x, str) and x.strip() for x in v)):
             problems.append(f'{eid}: answerTypo must be ["<letters the wordplay builds>", "<evidence>"]')
         else:
-            fixes[eid] = answer_typo.letters(v[0])
+            fixes[eid] = held_letters(puzzle, v[0], answer_typo.letters)
     # A light the paper printed keeps its held letters; any other light's held letters are an
     # earlier model fill (times-2425 1-down TWOFRANC), so the new fill's letters judge the crossings.
     filled = {**puzzle, "entries": [
         {**e, "solution": (e.get("solution") if entry_id(e) in printed else None)
-         or normalise(fill.get(entry_id(e), "")) or e.get("solution")}
+         or held_letters(puzzle, fill.get(entry_id(e), ""), normalise) or e.get("solution")}
         for e in puzzle["entries"]]}
     # An answer a person read or stood behind, or a write-up gave, is not the scan's reading: never set aside.
     typed = {*provenance.hand_lights(puzzle), *provenance.restored_lights(puzzle),
@@ -395,12 +395,12 @@ def answer_typos(puzzle, raw, fill, sources=None, aside=None):
     for eid, fixed in fixes.items():
         if eid in (aside or ()):
             continue
-        if normalise(fill.get(eid, "")) != fixed:
-            problems.append(f"{eid}: the answer {normalise(fill.get(eid, '')) or 'nothing'} is not its "
+        if held_letters(puzzle, fill.get(eid, ""), normalise) != fixed:
+            problems.append(f"{eid}: the answer {held_letters(puzzle, fill.get(eid, ''), normalise) or 'nothing'} is not its "
                             f"answerTypo's {fixed}: the fill gives the corrected letters")
             continue
         key = f"{puzzle['id']}/{eid}"
-        served = (rows[key][0] if key in rows else answer_typo.letters(printed.get(eid))
+        served = (rows[key][0] if key in rows else held_letters(puzzle, printed.get(eid), answer_typo.letters)
                   or blog_served(filled, eid, fixed, sources))
         if served == fixed:   # printed as claimed (a re-solve repeating it): only a write-up's typo is left to file
             served = blog_served(filled, eid, fixed, sources)
@@ -473,7 +473,7 @@ def foreign_grid(puzzle, raw):
     for eid in replaced:
         claim = raw[eid].get("answerTypo") if isinstance(raw[eid], dict) else None
         if not (isinstance(claim, list) and claim and isinstance(claim[0], str)
-                and answer_typo.letters(claim[0]) == given[eid]) or by_id[eid].get("annotation"):
+                and held_letters(puzzle, claim[0], answer_typo.letters) == given[eid]) or by_id[eid].get("annotation"):
             return {}
     return replaced
 
@@ -512,10 +512,10 @@ def check_filed(puzzle, fill):
     if not provenance.model_partial(puzzle):
         return []
     return [f"{entry_id(e)}: the earlier solve filed {e['solution']}, the fill has "
-            f"{normalise(fill.get(entry_id(e), '')) or 'nothing'}: a retry fills the blank lights only"
+            f"{held_letters(puzzle, fill.get(entry_id(e), ''), normalise) or 'nothing'}: a retry fills the blank lights only"
             for e in puzzle["entries"]
             if (e.get("solution") or "").strip()
-            and normalise(fill.get(entry_id(e), "")) != normalise(e["solution"])]
+            and held_letters(puzzle, fill.get(entry_id(e), ""), normalise) != held_letters(puzzle, e["solution"], normalise)]
 
 
 def check_writeup(puzzle):
@@ -819,7 +819,7 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
             held = {i: [m.start() for m in re.finditer(re.escape(d), t)] for i, t in printed.items() if d in t}
             homes[eid] = {i for i, spots in held.items()
                           if definition_anywhere(puzzle, eid)
-                          or _at_an_end(printed[i], d, spots, normalise((answers or {}).get(eid) or ""))}
+                          or _at_an_end(printed[i], d, spots, held_letters(puzzle, (answers or {}).get(eid) or "", normalise))}
             if not homes[eid]:
                 del homes[eid]
                 problems.append(f"{eid}: the definition {definitions[eid]!r} is not "
@@ -843,7 +843,7 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
                     f"{eid}: the preamble says each clue holds a ONE-word definition of its own "
                     f"entry, but {definitions[eid]!r} is more than one word: give that one word, "
                     "verbatim from the clue, wherever it sits in it")
-        elif _at_an_end(text, d, spots, normalise((answers or {}).get(eid) or "")):
+        elif _at_an_end(text, d, spots, held_letters(puzzle, (answers or {}).get(eid) or "", normalise)):
             pass
         elif definition_anywhere(puzzle, eid):
             # the preamble puts the definition anywhere in the clue; it was found verbatim above
@@ -878,7 +878,7 @@ def check_hidden(puzzle, fill, defs, cells, rejects=None, skip=()):
     problems, lexicon = [], None
     for entry in puzzle["entries"]:
         eid = entry_id(entry)
-        answer, d = normalise(fill.get(eid) or ""), _fold(defs.get(eid) or "")
+        answer, d = held_letters(puzzle, fill.get(eid) or "", normalise), _fold(defs.get(eid) or "")
         text = _fold(LINKED_PREFIX.sub("", entry["clue"].get("text", "")))
         size, at = len(answer), text.find(d) if d else -1
         if eid in skip or size < 4 or size != entry["length"] or at < 0:
@@ -898,7 +898,7 @@ def check_hidden(puzzle, fill, defs, cells, rejects=None, skip=()):
                 # Starting mid-word and running past a word's end: whole words are not hidden.
                 if (word == answer or k in starts or not any(k < b < k + size for b in starts)
                         or any(c and a != b for a, b, c in zip(word, answer, checked))
-                        or word in {normalise(w) for w in re.split(r"[,/]", str((rejects or {}).get(eid) or ""))}):
+                        or word in {held_letters(puzzle, w, normalise) for w in re.split(r"[,/]", str((rejects or {}).get(eid) or ""))}):
                     continue
                 if lexicon is None:
                     path = Path(__file__).resolve().parent / "data" / "lexicon.tsv"
@@ -930,7 +930,7 @@ def check_replaced(puzzle, fill, defs, cells, rejects=None, skip=()):
     problems, lexicon = [], None
     for entry in puzzle["entries"]:
         eid = entry_id(entry)
-        answer, d = normalise(fill.get(eid) or ""), _fold(defs.get(eid) or "")
+        answer, d = held_letters(puzzle, fill.get(eid) or "", normalise), _fold(defs.get(eid) or "")
         text = _fold(LINKED_PREFIX.sub("", entry["clue"].get("text", "")))
         # The definition's own words are not B.
         rest = text.replace(d, " ", 1) if d else text
@@ -941,7 +941,7 @@ def check_replaced(puzzle, fill, defs, cells, rejects=None, skip=()):
                if w not in ("a", "the", "of", "in", "first")}
         x, y = entry["position"]["x"], entry["position"]["y"]
         across = entry["direction"] == "across"
-        kept = {normalise(w) for w in re.split(r"[,/]", str((rejects or {}).get(eid) or ""))}
+        kept = {held_letters(puzzle, w, normalise) for w in re.split(r"[,/]", str((rejects or {}).get(eid) or ""))}
         rivals = []
         for i, letter in enumerate(answer):
             into = ("ABCDEFGHIJKLMNOPQRSTUVWXYZ" if letter in out
@@ -988,7 +988,7 @@ def check_anagram(puzzle, fill, defs, cells, rejects=None, skip=()):
     problems, by_letters = [], None
     for entry in puzzle["entries"]:
         eid, clue = entry_id(entry), entry["clue"]
-        answer, d = normalise(fill.get(eid) or ""), _fold(defs.get(eid) or "")
+        answer, d = held_letters(puzzle, fill.get(eid) or "", normalise), _fold(defs.get(eid) or "")
         text = _fold(LINKED_PREFIX.sub("", clue.get("text", "")))
         if (eid in skip or len(answer) < 6 or len(answer) != entry["length"] or not d or d not in text
                 or str(clue.get("enumeration") or "").strip() != str(len(answer))):
@@ -1004,7 +1004,7 @@ def check_anagram(puzzle, fill, defs, cells, rejects=None, skip=()):
         x, y = entry["position"]["x"], entry["position"]["y"]
         across = entry["direction"] == "across"
         checked = [len(cells.get((x + i, y) if across else (x, y + i), ())) > 1 for i in range(len(answer))]
-        kept = {normalise(w) for w in re.split(r"[,/]", str((rejects or {}).get(eid) or ""))}
+        kept = {held_letters(puzzle, w, normalise) for w in re.split(r"[,/]", str((rejects or {}).get(eid) or ""))}
         rivals = set()
         for k in range(3, len(answer) - 2):
             a, b = answer[:k], answer[k:]
@@ -1056,7 +1056,7 @@ def check_charade(puzzle, fill, defs, cells, rejects=None, skip=()):
     problems, blocks = [], None
     for entry in puzzle["entries"]:
         eid, clue = entry_id(entry), entry["clue"]
-        answer, d = normalise(fill.get(eid) or ""), _fold(defs.get(eid) or "")
+        answer, d = held_letters(puzzle, fill.get(eid) or "", normalise), _fold(defs.get(eid) or "")
         text = _fold(LINKED_PREFIX.sub("", clue.get("text", "")))
         size = len(answer)
         # Under six letters, chance spellings are most of what it finds.
@@ -1080,7 +1080,7 @@ def check_charade(puzzle, fill, defs, cells, rejects=None, skip=()):
         rivals = _charades([o[:3] for o in options if o[3] >= CHARADE_CLUES], answer, checked, 1)
         if not rivals or _charades([o[:3] for o in options], answer, checked, 0):
             continue
-        kept = {normalise(w) for w in re.split(r"[,/]", str((rejects or {}).get(eid) or ""))}
+        kept = {held_letters(puzzle, w, normalise) for w in re.split(r"[,/]", str((rejects or {}).get(eid) or ""))}
         ends = [sum(breaks[:n + 1]) for n in range(len(breaks))]
         rivals = sorted(w for w in rivals - kept
                         if all(w[e - n:e] in wordplay._lexicon_words() for n, e in zip(breaks, ends)))
@@ -1102,7 +1102,7 @@ def check_cut(puzzle, fill, froms, cells, rejects=None):
     problems = []
     for entry in puzzle["entries"]:
         eid = entry_id(entry)
-        answer, whole = normalise(fill.get(eid) or ""), normalise(dict(froms).get(eid) or "")
+        answer, whole = held_letters(puzzle, fill.get(eid) or "", normalise), held_letters(puzzle, dict(froms).get(eid) or "", normalise)
         size, gone = len(answer), len(whole) - len(answer)
         if gone < 2 or not size or size != entry["length"]:
             continue
@@ -1113,7 +1113,7 @@ def check_cut(puzzle, fill, froms, cells, rejects=None):
         x, y = entry["position"]["x"], entry["position"]["y"]
         across = entry["direction"] == "across"
         checked = [len(cells.get((x + i, y) if across else (x, y + i), ())) > 1 for i in range(size)]
-        kept = {normalise(w) for w in re.split(r"[,/]", str((rejects or {}).get(eid) or ""))}
+        kept = {held_letters(puzzle, w, normalise) for w in re.split(r"[,/]", str((rejects or {}).get(eid) or ""))}
         rivals = sorted(w for w in cuts - kept if w in wordplay._lexicon_words()
                         and not any(c and a != b for a, b, c in zip(w, answer, checked)))
         if rivals:
@@ -1277,7 +1277,7 @@ def promote_clues_only(record, fill):
         return None, None, [(f"{record['id']} is held clues-only: the fill is "
                              '{"across": [...], "down": [...]}, one answer per clue '
                              "in the order the file lists them")]
-    answers = {d: [normalise(v.get("answer") if isinstance(v, dict) else v)
+    answers = {d: [held_letters(record, v.get("answer") if isinstance(v, dict) else v, normalise)
                    for v in fill[d]] for d in clues_only.DIRECTIONS}
     puzzle, problems = clues_only.promote(record, answers)
     if problems:
@@ -1291,8 +1291,8 @@ def promote_clues_only(record, fill):
         # "from": the entry carries it as alteration.from, as an altered
         # Genius filed from its post does (genius_puzzles.assemble_altered).
         for e, v in zip(lights, fill[direction]):
-            frm = normalise(v["from"]) if isinstance(v, dict) and v.get("from") else None
-            entered = normalise(v.get("answer") if isinstance(v, dict) else v)
+            frm = held_letters(record, v["from"], normalise) if isinstance(v, dict) and v.get("from") else None
+            entered = held_letters(record, v.get("answer") if isinstance(v, dict) else v, normalise)
             if frm and frm != entered:
                 # Imported here: puzzle_integrity imports this module.
                 import genius_puzzles
@@ -1318,7 +1318,7 @@ def promote_jigsaw(record, fill):
                              '{"unplaced": [...]}, one answer per clue in the order '
                              "the file lists them")]
     given = fill["unplaced"]
-    answers = {"unplaced": [normalise(v.get("answer") if isinstance(v, dict) else v)
+    answers = {"unplaced": [held_letters(record, v.get("answer") if isinstance(v, dict) else v, normalise)
                             for v in given]}
     puzzle, problems = clues_only.promote(record, answers)
     if problems:
@@ -1349,9 +1349,9 @@ def promote_jigsaw(record, fill):
             by_id[eid] = {"answer": letters}
     for e in puzzle["entries"]:
         v = by_id.get(entry_id(e))
-        frm = normalise(v["from"]) if isinstance(v, dict) and v.get("from") else None
+        frm = held_letters(record, v["from"], normalise) if isinstance(v, dict) and v.get("from") else None
         if frm:
-            entered = normalise(v["answer"])
+            entered = held_letters(record, v["answer"], normalise)
             steps = genius_puzzles.steps_for(frm, entered, puzzle_integrity.fill_ops(puzzle, entry_id(e)))
             if not steps:
                 return None, None, [f"{entry_id(e)}: no alteration turns {frm} into {entered}"]
@@ -1487,8 +1487,6 @@ def main():
         puzzle = read_puzzle_file(path)
     # An entry the preamble alters (Letters Latent) gives its full answer as
     # "from", as promote_clues_only reads it.
-    froms = {eid: normalise(v["from"]) for eid, v in fill.items()
-             if isinstance(v, dict) and v.get("from")}
     # A held set that is another puzzle's grid comes off before anything is judged against it: it is
     # no misprint to file, and the fill is then a model's solve of an unsolved puzzle.
     foreign = {} if waiting is not None else foreign_grid(puzzle, fill)
@@ -1505,6 +1503,7 @@ def main():
     uncompounded = {eid: v["notCompound"] for eid, v in fill.items() if isinstance(v, dict) and v.get("notCompound")}
     uncharaded = {eid: v["notCharade"] for eid, v in fill.items() if isinstance(v, dict) and v.get("notCharade")}
     uncut = {eid: v["notCut"] for eid, v in fill.items() if isinstance(v, dict) and v.get("notCut")}
+    given_froms = {eid: v["from"] for eid, v in fill.items() if isinstance(v, dict) and v.get("from")}
     fill, defs = split_fill(fill)
     # A preamble that says squares hold figures lets the fill's digits stand: the puzzle files `digits: true`
     # (the flag a run may not hand-edit), so the checks below read the grid with digits.
@@ -1513,6 +1512,7 @@ def main():
     # The same for printed symbols (`symbols: true`, source_rows.SYMBOLS_STATED).
     if symbols_stated(puzzle) and any(c in SYMBOL_NAMES for v in fill.values() for c in str(v)):
         puzzle["symbols"] = True
+    froms = {eid: held_letters(puzzle, frm, normalise) for eid, frm in given_froms.items()}
 
     deferred = [] if waiting is not None else None
     cells, crossings, rest, refused, middle, typos = fill_problems(

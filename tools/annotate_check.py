@@ -1254,7 +1254,7 @@ def file_printed_rows(draft, page_get=None):
         raise Stopped(f"{', '.join(unknown)}: not an entry of {puzzle['id']}, so nothing to file")
     answer_rows = sharded_table.of_puzzle("source_answer_wrong", puzzle.get("id"), draft.data)
     printed = provenance.printed_answers(puzzle)
-    fixes = {eid: letters(v[0]) for field, eid, v in wants if field == "answerTypo"}
+    fixes = {eid: source_rows.held_letters(puzzle, v[0], letters) for field, eid, v in wants if field == "answerTypo"}
     # A misprint crossing a wrong model answer is judged beside that answer's own correction
     # (`answer`, in the same file), which apply checks against the whole grid: judged against the
     # old answer, each correction waited for the other and both clues shipped wrong
@@ -1273,7 +1273,7 @@ def file_printed_rows(draft, page_get=None):
         elif field == "answerTypo":
             key = f"{puzzle['id']}/{eid}"
             served[eid] = (answer_rows[key][0] if key in answer_rows
-                           else letters(printed.get(eid)))
+                           else source_rows.held_letters(puzzle, printed.get(eid), letters))
             problems = answer_typo.judge(puzzle, eid, v, served[eid], crossing_fixes)
         elif field == "printedClue":
             shown = draft.shown(eid)

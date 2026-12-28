@@ -93,4 +93,10 @@ STANDS = {
     # puzzles of all 27 papers: identical trees, letters and refusals. So no read or join changes.
     "baf6a4f910513b9c": "5b0b56b6bee1920d",  # the readKey: laptop_ocr.read_key, warm_first
     "4fa46d3f6036ba96": "6833f0c474f8f20e",  # file_gale_listener's join_key
+    # A puzzle filing `digits: true` keeps its figures wherever an answer or entry is compared
+    # (source_rows.held_letters), with or without a preamble, and a stated 6x6 Playfair implies the flag. Every
+    # changed comparison is the old one unless the puzzle holds the flag, which no scanned page's does before a
+    # solve files it (tests/test_digit_fills.py), so no read or join changes.
+    "db0cf30fc13cc853": "3e42edf2176a5f12",  # the readKey: laptop_ocr.read_key, warm_first
+    "4325bd99f22fcd9b": "ce97dbce78e42200",  # file_gale_listener's join_key
 }

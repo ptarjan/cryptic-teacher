@@ -15,10 +15,10 @@ import { S } from "./state.js";
     (run) => `<span class="redacted" role="img" aria-label="redacted word, ${run.length} letters">${run}</span>`);
   export const letterOf = (s) => (s || "").toUpperCase().replace(/[^A-Z]/g, "");
   // What a square of the open puzzle takes: A-Z; only 0-9 in a numerical puzzle (`numeric: true`); both where the
-  // setter's preamble explains digits (`digits: true`). Anything else is refused, so a stray key is never a wrong
+  // puzzle files `digits: true`. Anything else is refused, so a stray key is never a wrong
   // square.
   const isNumeric = () => !!(S.P && S.P.numeric);
-  export const hasDigits = () => !!(S.P && S.P.digits === true && S.P.preamble);
+  export const hasDigits = () => !!(S.P && S.P.digits === true);
   // `symbols: true`, the same for printed keyboard symbols ("RE#ED"): the characters of SYMBOL_NAMES in
   // tools/source_rows.py.
   export const hasSymbols = () => !!(S.P && S.P.symbols === true && S.P.preamble);

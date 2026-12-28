@@ -20,6 +20,7 @@ import provenance  # where each puzzle came from; see tools/provenance.py
 import quotes
 import series as series_meta  # what each series IS; see tools/series.py
 import sharded_table
+import validate_base
 from groups import entry_id
 from puzzle_io import CLUE_KEYS, clue_words, has_words, is_continuation, quoted, read_puzzle_file, separators
 from puzzle_paths import puzzle_files, puzzle_path
@@ -184,17 +185,16 @@ NOT_LETTER_OR_DIGIT = re.compile(r"[^A-Z0-9]")
 
 
 def digits_waived(puzzle):
-    """Does this themed puzzle's setter preamble waive the letters-only rule?
+    """Does this puzzle's own data waive the letters-only rule for digits?
 
     A puzzle with `digits: true` has squares that hold a digit beside the
-    letters ("1", a numeral), and the preamble it keeps verbatim is what
-    explains them. The waiver needs both: a flag with no preamble waives
-    nothing (puzzle_integrity.check_digits flags it), and a preamble alone
-    never does, because a stray digit in a fetched solution is far more often
-    an OCR slip (l/1, O/0) than a theme. One rule, read here by the fetcher,
-    the integrity check, apply_solution and the annotation grid."""
-    p = puzzle or {}
-    return p.get("digits") is True and bool((p.get("preamble") or "").strip())
+    letters ("1", a numeral): a themed one whose preamble explains them, or
+    one whose clues' answers are spelt with figures and prints no preamble
+    (127HOURS). Only the flag waives: a preamble alone never does, because a
+    stray digit in a fetched solution is far more often an OCR slip (l/1, O/0)
+    than a theme. One rule, read here by the fetcher, the integrity check,
+    apply_solution and the annotation grid."""
+    return (puzzle or {}).get("digits") is True
 
 
 #: A preamble that says squares hold figures ("the missing letters must be entered figuratively", Genius 204;
@@ -202,7 +202,9 @@ def digits_waived(puzzle):
 DIGITS_STATED = re.compile(
     r"(?i)\b(?:entered|entering|enter|written|put|filled|inserted)\s+(?:figuratively|as\s+(?:figures|digits|numerals))\b"
     r"|\b(?:squares?|cells?|entries|answers|solutions)\s+(?:contain|hold|have|take)\s+(?:digits?|numerals?|figures?)\b"
-    r"|\bfigures\s+must\s+be\s+substituted\s+for\b")
+    r"|\bfigures\s+must\s+be\s+substituted\s+for\b"
+    # A 6x6 Playfair square holds 36 characters: the 26 letters and the ten digits.
+    r"|\bPlayfair\b[^\n]{0,200}?\b6\s*(?:[x\u00d7]|by)\s*6\b")
 
 
 def digits_stated(puzzle):
@@ -285,6 +287,14 @@ def is_grid_answer(solution, puzzle=None):
     A-Z and 0-9 where the setter's preamble explains digits (`digits: true`,
     digits_waived)."""
     return not grid_alphabet(puzzle).search(solution or "")
+
+
+def held_letters(puzzle, text, plain=validate_base.letters):
+    """An answer's characters as `puzzle` compares them: `plain(text)`, the caller's own letters-only
+    reading, except in a puzzle that waives digits, whose figures are kept beside the letters (127HOURS)."""
+    if not digits_waived(puzzle):
+        return plain(text)
+    return grid_alphabet(puzzle).sub("", unicodedata.normalize("NFD", str(text or "")).upper())
 
 
 def bare_letters(solution):

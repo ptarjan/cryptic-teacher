@@ -49,7 +49,7 @@ and no others: a run of two cells the page leaves unnumbered (the 1930s Listener
 (`{x, y, direction}` of its first cell), which the numbering check takes for no light (`reconstruct_grid.grid_of`). `puzzle_integrity.unnumbered_fault`
 refuses a listed run that is not whole there, is an entry's, or is on a grid with no bars.
 
-An `alteration` step `replacement` puts a whole other word in the clue's word's place (Genius 105's other partner of a pairing, 212's switched word); `check_alterations` accepts it only where the preamble, printed or reported (`preambleReport`), says so (`puzzle_integrity.replaces_word`). A linked answer with an altered light is counted light by light: the altered one by its `alteration.from`, the rest by their cells. An `alteration` step `numeral` writes each Roman numeral in the word as its value, in figures, and O as 0 (Listener 1313: SMILING as S10001501NG): a run of IVXLCDM may be cut into any consecutive well-formed numerals. It stands only on an entry the puzzle's `preambleGrants` gives `numeralsAsFigures` (`puzzle_integrity.states_numerals`); the preamble's wording alone grants nothing. `apply_solution` files `digits: true` itself when the preamble says figures are entered (`source_rows.digits_stated`) and the fill holds a digit.
+An `alteration` step `replacement` puts a whole other word in the clue's word's place (Genius 105's other partner of a pairing, 212's switched word); `check_alterations` accepts it only where the preamble, printed or reported (`preambleReport`), says so (`puzzle_integrity.replaces_word`). A linked answer with an altered light is counted light by light: the altered one by its `alteration.from`, the rest by their cells. An `alteration` step `numeral` writes each Roman numeral in the word as its value, in figures, and O as 0 (Listener 1313: SMILING as S10001501NG): a run of IVXLCDM may be cut into any consecutive well-formed numerals. It stands only on an entry the puzzle's `preambleGrants` gives `numeralsAsFigures` (`puzzle_integrity.states_numerals`); the preamble's wording alone grants nothing. `apply_solution` files `digits: true` itself when the preamble says figures are entered or states a 6x6 Playfair square (`source_rows.digits_stated`) and the fill holds a digit.
 
 A themed puzzle whose preamble says squares hold printed keyboard symbols files `symbols: true`, the same
 waiver for the characters of `source_rows.SYMBOL_NAMES` (not any character). `apply_solution` sets it itself
@@ -59,9 +59,10 @@ symbol stands for.
 
 Where the preamble says the printed counts are deliberately not the lights' (TLS 1626's "Apparent mistakes in the puzzle are hints", "some enumerations are wrong"), each count is filed as printed and no length check holds it to the grid (`source_rows.counts_waived`); without such words a mismatch is a misread and is refused.
 
-A themed puzzle whose setter's preamble explains digits or numerals in the grid files `digits: true`
-(the preamble waiver): solutions may then hold 0-9 beside A-Z, and the app takes digit keys. It needs the
-preamble, kept verbatim, and a solution with a digit; a preamble alone never waives the letters-only rule,
+A puzzle whose grid holds digits files `digits: true`: a themed one whose preamble explains them, or one with
+no preamble whose answers are spelt with figures (127HOURS). Solutions may then hold 0-9 beside A-Z, every
+comparison of an answer or entry keeps them (`source_rows.held_letters`; the wordplay itself stays A-Z), and
+the app takes digit keys. It needs a solution with a digit; a preamble alone never waives the letters-only rule,
 so an OCR l/1 slip is still refused (`source_rows.digits_waived`, `puzzle_integrity.check_digits`). A
 numerical (`numeric: true`, every answer a number) is a different thing: it is never queued for hints
 (`prereset_plan.backlog`, `clue_bag.pickable_ids`, `annotate_check.shape_due` and `hintless_overdue` all drop it), as wordplay reads answers as A-Z only.

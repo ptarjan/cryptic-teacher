@@ -229,7 +229,7 @@ from apply_solution import (
     off_board,
 )
 from group_repair import PER_LIGHT_ENUMERATION, group_orders, prints_own_count
-from source_rows import PRINTED_COUNT_WRONG, count_lights, clue_rivals, corrected_clue, duplicated_clues, printed_count_wrong, is_grid_answer, digits_waived, symbols_waived, counts_waived, grid_alphabet, SYMBOL_NAMES, source_clue
+from source_rows import PRINTED_COUNT_WRONG, count_lights, clue_rivals, corrected_clue, duplicated_clues, printed_count_wrong, is_grid_answer, digits_waived, held_letters, symbols_waived, counts_waived, grid_alphabet, SYMBOL_NAMES, source_clue
 from source_rows import SOURCE_ANSWER_WRONG
 from puzzle_io import clued, has_words, is_continuation
 from puzzle_io import read_puzzle_file as read_puzzle_file, read_puzzle_view as read_puzzle_view  # re-exported
@@ -664,8 +664,8 @@ def check_shape(puzzle, today, flags):
                           + ("digits" if puzzle.get("numeric") is True
                              else "letters or the printed symbols" if symbols_waived(puzzle)
                              else "letters or digits" if digits_waived(puzzle)
-                             else "letters (a themed puzzle whose preamble explains "
-                                  "its digits files `digits: true`, its symbols `symbols: true`)")))
+                             else "letters (a puzzle whose grid holds digits files "
+                                  "`digits: true`, a themed one with symbols `symbols: true`)")))
             continue
         checkable.append(e)
     return checkable
@@ -788,7 +788,7 @@ def check_length(puzzle, checkable, flags):
         # BRIAN, then BLESSED). Only a group with an altered light is read so; any other is
         # held to the cells as before.
         if any(by_id.get(gid, {}).get("alteration") for gid in group):
-            counted = sum(len(_alpha(by_id[gid]["alteration"].get("from"))) if by_id[gid].get("alteration")
+            counted = sum(len(held_letters(puzzle, by_id[gid]["alteration"].get("from"))) if by_id[gid].get("alteration")
                           else len(normalise(by_id[gid]["solution"], digits=digits_waived(puzzle),
                                              symbols=symbols_waived(puzzle)))
                           for gid in group)
@@ -1324,7 +1324,7 @@ def check_alterations(puzzle, flags):
         if alt.get("builds") == "entered" and not definitions.wordplay_builds_entry(puzzle, where):
             flags.append(("ALTERED", pid, (f"{where}: `builds: entered`, but the preamble, as read in "
                           f"preambleGrants, does not say this clue's wordplay builds the form entered")))
-        word = _alpha(alt.get("from"))
+        word = held_letters(puzzle, alt.get("from"))
         steps = alt.get("steps") or []
         for n, step in enumerate(steps, 1):
             last = n == len(steps)
@@ -1337,7 +1337,7 @@ def check_alterations(puzzle, flags):
                 break
             after = e["solution"] if last else step["gives"]
             keep = symbols_waived(puzzle) or step.get("op") == "numeral"
-            after = grid_alphabet(puzzle).sub("", str(after).upper()) if keep else _alpha(after)
+            after = grid_alphabet(puzzle).sub("", str(after).upper()) if keep else held_letters(puzzle, after)
             op = ALTERATION_OPS.get(step.get("op"))
             if step.get("op") == "replacement" and not replaces_word(puzzle):
                 flags.append(("ALTERED", pid, (f"{where}: step {n} is a `replacement`, but the preamble does "
@@ -1386,7 +1386,7 @@ def check_wordplay_sources(puzzle, flags):
         used[src] = i
         within = (swap or {}).get("within")
         if src in ids and within in ("initial", "length"):
-            a, b = _alpha(e.get("solution")), _alpha(ids[src].get("solution"))
+            a, b = held_letters(puzzle, e.get("solution")), held_letters(puzzle, ids[src].get("solution"))
             if a and b and ((within == "initial" and a[0] != b[0]) or (within == "length" and len(a) != len(b))):
                 flags.append(("SWAPPED", pid, f"{i}: wordplaySource {src} is not in the same {within} group "
                               f"(wordplaySwap.within)"))
@@ -1436,7 +1436,7 @@ def check_definition_sources(puzzle, flags):
         used[src] = i
         within = (swap or {}).get("within")
         if src in ids and within in ("initial", "length"):
-            a, b = _alpha(e.get("solution")), _alpha(ids[src].get("solution"))
+            a, b = held_letters(puzzle, e.get("solution")), held_letters(puzzle, ids[src].get("solution"))
             if a and b and ((within == "initial" and a[0] != b[0]) or (within == "length" and len(a) != len(b))):
                 flags.append(("SWAPPED", pid, f"{i}: definitionSource {src} is not in the same {within} group "
                               f"(definitionSwap.within)"))
@@ -1533,10 +1533,9 @@ def check_preamble(puzzle, flags):
 
 
 def check_digits(puzzle, flags):
-    """`digits: true` is the preamble waiver: squares may hold a digit
-    because the setter's preamble says so. It is a bool, needs the preamble
-    (kept verbatim; the flag stands on it), is not a numerical's (those are
-    all digits already), and is stale when no solution holds a digit."""
+    """`digits: true` is the digits waiver: squares may hold a digit. It is
+    a bool, is not a numerical's (those are all digits already), and is stale
+    when no solution holds a digit."""
     if "digits" not in puzzle:
         return
     pid = puzzle.get("id")
@@ -1544,9 +1543,6 @@ def check_digits(puzzle, flags):
         flags.append(("SHAPE", pid, f"digits is true or absent, never {puzzle['digits']!r}"))
     elif puzzle.get("numeric") is True:
         flags.append(("SHAPE", pid, "digits beside numeric: a numerical's squares are all digits already"))
-    elif not (puzzle.get("preamble") or "").strip():
-        flags.append(("SHAPE", pid, "digits: true with no preamble to explain them: file "
-                      "the setter's preamble verbatim, or drop the flag"))
     elif not any(re.search(r"[0-9]", e.get("solution") or "") for e in puzzle.get("entries") or []):
         flags.append(("SHAPE", pid, "digits: true but no solution holds a digit: drop the flag"))
 

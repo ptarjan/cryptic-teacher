@@ -82,7 +82,7 @@ from validate_annotations import committed_entries
 from validate_committed import committed_clue_row
 from fetch_puzzle import resolve_puzzle
 from puzzle_write import write_puzzle_file
-from source_rows import corrected_clue, reconstructed_clue, source_clue
+from source_rows import corrected_clue, held_letters, reconstructed_clue, source_clue
 from puzzle_io import RECHECK, WITHHELD, withheld_note, read_puzzle_file, withheld_recorded
 
 yield_cpu.yield_autogroup()  # idempotent; the import already did it
@@ -332,7 +332,7 @@ def model_corrections(puzzle, annotations):
         lights = [by_id.get(i) for i in by_id[eid].get("group") or [eid]]
         if not all(lights) or any(l.get("alteration") for l in lights):
             continue
-        want, have = letters(ann.get("answer")), "".join(l["solution"] for l in lights)
+        want, have = held_letters(puzzle, ann.get("answer"), letters), "".join(l["solution"] for l in lights)
         if not want or want == have or len(want) != len(have):
             continue                     # a wrong length is the validator's to name
         at = 0

@@ -362,9 +362,10 @@ def answer_marks(entry, puzzle=None):
 
 
 def _symbols(*solutions):
-    """The printed symbols those solutions hold in squares of their own (`symbols: true`, fetch_puzzle
-    SYMBOL_NAMES): counted as squares, and never a word break. Empty for any answer of letters."""
-    return {c for s in solutions for c in str(s or "") if not c.isalnum() and not c.isspace()}
+    """The printed symbols and figures those solutions hold in squares of their own (`symbols: true`,
+    fetch_puzzle SYMBOL_NAMES; `digits: true`): counted as squares, and never a word break. Empty for any answer
+    of letters."""
+    return {c for s in solutions for c in str(s or "") if not c.isalpha() and not c.isspace()}
 
 
 def spaced(text, entry, puzzle=None):
