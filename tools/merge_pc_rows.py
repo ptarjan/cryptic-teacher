@@ -24,6 +24,7 @@ from pathlib import Path
 
 import dir_cache
 import downloads
+import json_merge
 import media_manifest
 import scan_queue
 
@@ -229,9 +230,7 @@ def _checked(path):
 def set_aside(path, bad):
     """Keep `path`'s lines that are no ledger row, byte for byte, in <name>.bad beside it; returns that file."""
     aside = path.with_name(path.name + ".bad")
-    tmp = path.with_name(f".{aside.name}.{os.getpid()}.tmp")
-    tmp.write_bytes(b"".join(line for _, _, line in bad))
-    os.replace(tmp, aside)
+    json_merge.write_atomic(aside, b"".join(line for _, _, line in bad))
     return aside
 
 
