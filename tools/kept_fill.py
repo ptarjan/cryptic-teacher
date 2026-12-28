@@ -19,6 +19,7 @@ from pathlib import Path
 
 import clues_only
 import enumeration
+import json_merge
 import puzzle_paths
 
 
@@ -38,9 +39,7 @@ def keep(home, pid, suffix, data):
     if target.is_file() and suffix.endswith(".json") and entries(target.read_bytes()) > entries(data):
         return
     target.parent.mkdir(parents=True, exist_ok=True)
-    part = target.parent / f".{target.name}.part"
-    part.write_bytes(data)
-    part.replace(target)
+    json_merge.write_atomic(target, data)
 
 
 def digest(puzzle):
