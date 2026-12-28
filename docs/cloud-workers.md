@@ -51,7 +51,8 @@ leases that keep two machines off one puzzle are described in `tools/cloud_burn.
 deleted some hours after its report. Who applies a result, home or a GitHub runner, is a setting: "Who lands", below.
 
 **What it cost.** `poll` writes the report's `Cloud-Usage` totals to the state folder's `log.jsonl`, which
-outlives the branch. The daily review prices them beside home's sessions (`tools/burn_cloud.py`).
+outlives the branch. The daily review prices them beside home's sessions (`tools/burn_cloud.py`), and says what a clue cost against the
+same kinds of puzzle in the week before (`like_for_like`).
 
 ## Running batches
 

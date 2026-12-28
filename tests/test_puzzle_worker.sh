@@ -324,7 +324,7 @@ check "a run of one puzzle ends at its clean check" \
   "$(grep -A1 -x -- --settings <<<"$keyed" | tail -1)" "tools/annotate_run_settings.json"
 check "and has the file it Writes checked for it: the launcher names its puzzle" "$keyed_auto" "times-1"
 prefix_args guardian-2 "$stub/fill2" >/dev/null
-check "a cold solve is not: its puzzle has no answers to check against" "$(cat "$stub/prefix.auto")" ""
+check "and so has a cold solve: its answers are applied before it writes the hints" "$(cat "$stub/prefix.auto")" "guardian-2"
 printf 'times-1\ntimes-2\n' >"$stub/sid-times-1.bag"
 check "a bag does not: it has a next puzzle" "$(prefix_args times-1 "" | grep -cx -- --settings)" "0"
 check "and its file is no puzzle's" "$(cat "$stub/prefix.auto")" ""

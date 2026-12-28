@@ -101,6 +101,68 @@ def money(all_batches, start, end):
             "silent_puzzles": sum(len(b["puzzles"]) for b in silent)}
 
 
+#: like_for_like: the days a kind's usual price is taken from, the clues it needs in them, the clues under which a
+#: puzzle is a redo of a few hints, and the numbers of one paper that are of one era.
+BASE_S, KIND_CLUES, FEW, ERA = 7 * 86400, 200, 10, 2000
+
+
+def kind_of(pid, clues):
+    """What a puzzle's price per clue goes by: its paper, its era there, and whether it was a redo of a few hints."""
+    series, _, number = pid.rpartition("-")
+    if clues < FEW:
+        return f"{series}:few"
+    return f"{series}:{int(number) // ERA}" if number.isdigit() and int(number) < 100000 else series
+
+
+def _mixes(all_batches, start, end):
+    """[({kind: clues}, usd)] of the window's priced batches that brought hints."""
+    out = []
+    for b in window(all_batches, start, end)[0]:
+        mix = {}
+        for pid, p in b["puzzles"].items():
+            if p["outcome"] in DELIVERED and p["clues"]:
+                kind = kind_of(pid, p["clues"])
+                mix[kind] = mix.get(kind, 0) + p["clues"]
+        if mix and b["usd"] is not None:
+            out.append((mix, b["usd"]))
+    return out
+
+
+def _rates(mixes, rounds=60):
+    """{kind: $/clue} for the kinds with KIND_CLUES clues. A batch says only what it cost in all, so its dollars are
+    shared among its kinds by their rates so far, until the rates agree with every batch."""
+    clues = {}
+    for mix, _ in mixes:
+        for kind, n in mix.items():
+            clues[kind] = clues.get(kind, 0) + n
+    rates = dict.fromkeys(clues, 1.0)
+    for _ in range(rounds):
+        spent = dict.fromkeys(clues, 0.0)
+        for mix, usd in mixes:
+            whole = sum(n * rates[k] for k, n in mix.items())
+            for kind, n in mix.items():
+                spent[kind] += usd * n * rates[kind] / whole if whole else 0
+        rates = {k: spent[k] / clues[k] for k in clues}
+    return {k: r for k, r in rates.items() if clues[k] >= KIND_CLUES}
+
+
+def like_for_like(all_batches, start, end):
+    """{"ratio", "clues"}: what the window's cloud hints cost over what the same kinds of puzzle (kind_of) cost in the
+    BASE_S before it, so that another mix of papers moves nothing and a slow rise adds up; None with nothing to compare.
+    `clues` is how many it speaks for: a batch mostly of kinds with no usual price yet is left out."""
+    rates = _rates(_mixes(all_batches, start - BASE_S, start))
+    usd = usual = clues = 0
+    for mix, cost in _mixes(all_batches, start, end):
+        known = {k: n for k, n in mix.items() if k in rates}
+        n = sum(known.values())
+        if n < 0.8 * sum(mix.values()):
+            continue
+        usd += cost * n / sum(mix.values())
+        usual += sum(m * rates[k] for k, m in known.items())
+        clues += n
+    return {"ratio": round(usd / usual, 3), "clues": clues} if usual else None
+
+
 def classified(all_batches, start, end):
     """[(class, usd)], one a puzzle sent, as burn_nothing.summarise takes them: each puzzle's share of its batch."""
     out = []

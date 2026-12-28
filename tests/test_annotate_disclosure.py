@@ -744,6 +744,10 @@ try:
     hooked.write_text(_json.dumps({**whole, "2-down": None}))
     same("hook: a file with a clue still null is the run in progress", (AC.hook(event(), mine), ran), ("", []))
     hooked.write_text(_json.dumps(whole))
+    solved = wrong.read_text()
+    wrong.write_text(solved.replace('"ABCD"', "null"))
+    same("hook: a cold solve's file is not checked before its answers are applied", (AC.hook(event(), mine), ran), ("", []))
+    wrong.write_text(solved)
     got = _json.loads(AC.hook(event(), mine))
     same("hook: a whole file is checked, by the command the prompt names",
          (ran, got["hookSpecificOutput"]["hookEventName"], "continue" in got), ([["cyclops-99994"]], "PostToolUse", False))

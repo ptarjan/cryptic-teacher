@@ -53,7 +53,8 @@ as unlogged hours rather than as width.
 
 The wake (wake.sh -q, no inference unless the room is already running) fires when the new
 row, against the previous ok row, shows: a new top item in `ranked`, $/clue up more than
-COST_RISE (together, home or cloud), width-1 hours over WIDTH1_MAX, or status error/no-work; and EVERY day there is a
+COST_RISE (together, home or cloud; or the cloud's over what the same kinds of puzzle cost in the week before,
+burn_cloud.like_for_like, which a change of mix does not move), width-1 hours over WIDTH1_MAX, or status error/no-work; and EVERY day there is a
 waste item not already in hand. That is the top of `waste` whose key is not marked in the
 items file (BURN_WASTE_ITEMS, default ~/.cache/cryptic-burn-waste-items.json, seeded from
 tools/data/burn_waste_seed.json), so steady waste is raised once, not daily, and an item marked
@@ -297,9 +298,11 @@ def money(start, end):
     usd = sum(r["cost"] for r in priced)
     pp, pc = (sum(r.get(k) or 0 for r in priced) for k in ("puzzles", "clues"))
     home = side(p, c, usd if len(priced) == len(rows) else None, usd, pp, pc)
-    got = burn_cloud.money(burn_cloud.load(), start.timestamp(), end.timestamp())
+    batches = burn_cloud.load()
+    got = burn_cloud.money(batches, start.timestamp(), end.timestamp())
     cloud = dict(side(*(got[k] for k in ("puzzles", "clues", "usd", "priced_usd", "priced_puzzles", "priced_clues"))),
-                 **{k: got[k] for k in ("batches", "silent_batches", "silent_puzzles", "lost")})
+                 **{k: got[k] for k in ("batches", "silent_batches", "silent_puzzles", "lost")},
+                 like=burn_cloud.like_for_like(batches, start.timestamp(), end.timestamp()))
     known = home["usd"] is not None and got["usd"] is not None
     both = side(p + got["puzzles"], c + got["clues"], usd + got["priced_usd"] if known else None,
                 usd + got["priced_usd"], pp + got["priced_puzzles"], pc + got["priced_clues"])
@@ -484,8 +487,10 @@ def sides_text(row):
         usd, each, clue = s["usd"], s["usd_per_puzzle"], s["usd_per_clue"]
         return (f"{name} {s['puzzles']} puzzles {'cost unknown' if usd is None else f'${usd:.2f}'} "
                 f"({'?' if each is None else f'${each:.3f}'}/puzzle, {'?' if clue is None else f'${clue:.4f}'}/clue)")
-    silent = row["cloud"]
+    silent, like = row["cloud"], row["cloud"].get("like")
     return (f" Of which {one('home')}; {one('cloud')}."
+            + (f" Like for like (paper, era, whole or redo) the cloud's clues cost {like['ratio']:.2f} times the week "
+               "before's." if like else "")
             + (f" {silent['silent_batches']} cloud batches ({silent['silent_puzzles']} puzzles) left no usage and are "
                "not in these numbers." if silent["silent_batches"] else ""))
 
@@ -502,6 +507,10 @@ def trips(row, prev):
         was, now = old.get("usd_per_clue"), new.get("usd_per_clue")
         if was and now and now > was * (1 + COST_RISE):
             out.append(f"{name}$/clue {was:.4f} -> {now:.4f} (+{now / was - 1:.0%})")
+    # The day before may have had other papers, and three rises of a tenth pass it one by one.
+    like = (row.get("cloud") or {}).get("like")
+    if like and like["ratio"] > 1 + COST_RISE:
+        out.append(f"cloud $/clue is {like['ratio'] - 1:.0%} over the same kinds of puzzle in the week before")
     if (row.get("width1_hours") or 0) > WIDTH1_MAX:
         out.append(f"{row['width1_hours']:.1f}h at width 1 (limit {WIDTH1_MAX:g}h)")
     return out

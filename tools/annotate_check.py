@@ -2039,7 +2039,7 @@ HOOK_LIMIT = 9500
 
 
 def hook(raw, env=None):
-    """The PostToolUse hook of a fresh run of one keyed puzzle (tools/annotate_run_settings.json):
+    """The PostToolUse hook of a fresh run of one puzzle (tools/annotate_run_settings.json):
     the JSON to print when the run has just Written its `tools/_ann_<ID>.json` whole, else "".
 
     The run used to Write the file, end its turn, and run this check in the next one: a turn
@@ -2048,9 +2048,10 @@ def hook(raw, env=None):
     run would have spent on it. Nothing is loosened: it is `main([ID])` itself, and a run that
     ends without a clean report is judged by the harness as before. A file with a clue still
     null is the run in progress and is not checked; one that does not parse is (the check
-    mends what it can). The launcher names the puzzle in CT_AUTO_CHECK, so a bag, a cold solve
-    (its puzzle has no answers yet) and a resumed run are never checked behind their back. A clean
-    report ends the run, as the Bash hook does for a check the run typed itself."""
+    mends what it can), and so is a cold solve's once its answers are applied: a puzzle still
+    without any has nothing to check hints against. The launcher names the puzzle in CT_AUTO_CHECK,
+    so a bag and a resumed run are never checked behind their back. A clean report ends the run, as
+    the Bash hook does for a check the run typed itself."""
     env = os.environ if env is None else env
     try:
         event = json.loads(raw)
@@ -2076,6 +2077,11 @@ def hook(raw, env=None):
     except OSError:
         return ""
     if parses and not all_written(path, pending):
+        return ""
+    try:
+        if not any(e.get("solution") for e in read_puzzle_file(path)["entries"]):
+            return ""
+    except (OSError, ValueError, KeyError):
         return ""
     if event.get("session_id"):
         os.environ["CLAUDE_CODE_SESSION_ID"] = event["session_id"]   # who wrote the hints

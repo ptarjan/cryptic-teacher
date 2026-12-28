@@ -369,8 +369,9 @@ worker_annotate() {   # id log sidfile task [note] [fill]
     # conversation may have been sent back for something that check does not see.
     [ "$bag" != "$id" ] || ends=(--settings "$(dirname "${BASH_SOURCE[0]}")/annotate_run_settings.json")
     # The same settings check the file the run Writes, for a keyed puzzle (annotate_check.hook):
-    # the run's turn for the check is gone. A cold solve has no answers to check against yet.
-    [ "$bag" != "$id" ] || [ -n "$fill" ] || auto=$id
+    # the run's turn for the check is gone. A cold solve too: its answers are applied before it
+    # writes the hints, and the hook leaves a puzzle still without them alone.
+    [ "$bag" != "$id" ] || auto=$id
     kind=""
     # The blog post is fetched by code, so a stuck run reads it instead of searching
     # (tools/blog_prefetch.py: one lookup, short timeout, a miss is remembered, never fails).

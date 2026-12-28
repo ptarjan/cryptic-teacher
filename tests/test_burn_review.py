@@ -77,7 +77,28 @@ check(B.trips(dict(ok), dict(ok)), [], "an unchanged day is quiet")
 check(len(B.trips(dict(ok, top_key="rule:a"), ok)), 1, "a new top item trips")
 check(len(B.trips(dict(ok, usd_per_clue=0.0126), ok)), 1, "$/clue up over 25% trips")
 check(B.trips(dict(ok, usd_per_clue=0.0124), ok), [], "$/clue up 24% does not")
+check(len(B.trips(dict(ok, cloud={"like": {"ratio": 1.26, "clues": 9}}), ok)), 1, "the same kinds of puzzle 26% dearer trips")
+check(B.trips(dict(ok, cloud={"like": {"ratio": 1.24, "clues": 9}}), ok), [], "24% dearer does not")
 check(len(B.trips(dict(ok, width1_hours=6.5), ok)), 1, "over 6h at width 1 trips")
+
+# Like for like: papers a at 1c and b at 3c a clue, in mixed batches.
+import burn_cloud as BC
+DAY = 86400
+
+
+def sent(at, dear=1.0, **clues):
+    return {"sent": at, "at": at, "usage": [1], "usd": dear * (clues.get("a", 0) * 0.01 + clues.get("b", 0) * 0.03),
+            "puzzles": {f"{k}-1": {"outcome": "landed", "clues": n, "at": at} for k, n in clues.items()}}
+
+
+def like(batch):
+    return BC.like_for_like({**week, "new": batch}, 7 * DAY, 8 * DAY)
+
+
+week = {str(d): sent(d * DAY, a=900 if d % 2 else 300, b=300 if d % 2 else 900) for d in range(1, 7)}
+check(like(sent(7 * DAY, a=30, b=900))["ratio"], 1.0, "a day of the dear paper is no rise")
+check(like(sent(7 * DAY, dear=1.3, a=900, b=30))["ratio"], 1.3, "a dearer day of the cheap paper is")
+check(like(sent(7 * DAY, c=900)), None, "a paper with no usual price says nothing")
 check(len(B.trips({"status": "no-work"}, ok)), 1, "no-work trips")
 check(len(B.trips({"status": "error", "error": "boom"}, None)), 1, "error trips with no previous row")
 check(B.trips(dict(ok, top_key="rule:a"), None), [], "the first row has nothing to diff against")
