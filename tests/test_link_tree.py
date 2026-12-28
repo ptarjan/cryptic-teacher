@@ -107,6 +107,16 @@ with tempfile.TemporaryDirectory() as t:
     due = index_later()
     check("a refresh shares what drifted", (link_tree.refresh(main, tree, now=due), shared(tree), held(tree), dirty(tree)),
           (1, 20, two, ""))
+    check("nothing changed since: nothing is looked at again", (link_tree.refresh(main, tree, now=index_later()), shared(tree)), (0, 20))
+
+    # The main checkout behind the tree: the puzzle is owed, and shared once it has followed.
+    write_atomic(tree / "puzzles/times/2001/times-4.json", "ahead\n")
+    git(tree, "commit", "-qam", "ahead")
+    two = held(tree)
+    check("a puzzle the main checkout lacks stays the tree's own", (link_tree.refresh(main, tree, now=index_later()), shared(tree)), (0, 19))
+    git(main, "merge", "-q", "--ff-only", git(tree, "rev-parse", "HEAD"))
+    check("and is shared at a later refresh", (link_tree.refresh(main, tree, now=index_later()), shared(tree), held(tree), dirty(tree)),
+          (1, 20, two, ""))
 
     # The main checkout moves on between the copy of its index and the links.
     was, moved = link_tree.copy_index, added("moved")

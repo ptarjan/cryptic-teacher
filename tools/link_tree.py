@@ -48,7 +48,9 @@ import time
 from pathlib import Path
 
 SHARED = "puzzles"
-#: In a tree's git dir: when its files were last linked.
+#: In a tree's git dir: its mtime is when its files were last linked. It holds the commit they were linked at
+#: and, NUL-separated, the puzzles that could not be shared then: the next refresh looks only at those and at
+#: what that commit and HEAD differ in. Empty, it looks at every puzzle.
 STAMP = "ct-linked"
 #: Every commit leaves the puzzles it changed twice on the disk, the main
 #: checkout's and the tree's (10,000 a day), so a reused tree is linked again
@@ -243,7 +245,7 @@ def fill(main, tree):
         # Nothing else is in the tree yet, so in the next second the index is newer than all it lists.
         time.sleep(1.01 - time.time() % 1)
         os.utime(git_path(tree, "--git-path", "index"))
-        (git_path(tree, "--absolute-git-dir") / STAMP).touch()
+        mark(git_path(tree, "--absolute-git-dir") / STAMP, head_of(tree), ())
     except BaseException:
         undo(tree)
         raise
@@ -256,16 +258,46 @@ ENTRY = re.compile(rb"(100\d{3}) ([0-9a-f]+) 0\t([^\0]+)\0  ctime: \d+:\d+\n  mt
                    rb"  dev: \d+\tino: (\d+)\n  uid: \d+\tgid: \d+\n  size: (\d+)\tflags: [0-9a-f]+\n")
 
 
-def settled(main):
-    """{path: (mode, blob, mtime ns, inode, size)} of the main checkout's
-    puzzles as git last found them, without those as new as the index itself."""
-    index = os.stat(git_path(main, "--git-path", "index")).st_mtime_ns
+def settled(tree, names):
+    """{path: (mode, blob, mtime ns, inode, size)} of the checkout's puzzles
+    in `names` as git last found them, without those as new as the index itself."""
+    index = os.stat(git_path(tree, "--git-path", "index")).st_mtime_ns
     out = {}
-    for mode, blob, name, sec, ns, ino, size in ENTRY.findall(git(main, "ls-files", "-z", "-s", "--debug", "--", SHARED)):
+    for m in ENTRY.finditer(git(tree, "ls-files", "-z", "-s", "--debug", "--", SHARED)):
+        mode, blob, name, sec, ns, ino, size = m.groups()
         at = int(sec) * 10 ** 9 + int(ns)
-        if at < index:
-            out[os.fsdecode(name)] = (mode, blob, at, int(ino), int(size))
+        if at < index and (name := os.fsdecode(name)) in names:
+            out[name] = (mode, blob, at, int(ino), int(size))
     return out
+
+
+def seen_as(st):
+    """A file's stat as `settled` holds it."""
+    return (st.st_mtime_ns, st.st_ino & 0xFFFFFFFF, st.st_size)
+
+
+def head_of(tree):
+    return git(tree, "rev-parse", "HEAD").strip()
+
+
+def mark(stamp, commit, owed):
+    part = stamp.with_name(f"{stamp.name}.{os.getpid()}.part")
+    part.write_bytes(b"\0".join([commit, *(os.fsencode(n) for n in sorted(owed))]))
+    os.replace(part, stamp)
+
+
+def drifted(tree, stamp, head):
+    """The puzzles that may be in two files since the tree was last linked, or
+    None when that is not known and every puzzle may be."""
+    try:
+        base, *owed = stamp.read_bytes().split(b"\0")
+    except OSError:
+        return None
+    if not base or git(tree, "cat-file", "-t", os.fsdecode(base), check=False).strip() != b"commit":
+        return None
+    changed = git(tree, "diff-tree", "-r", "-z", "--name-only", "--no-renames", os.fsdecode(base), os.fsdecode(head),
+                  "--", SHARED).split(b"\0")
+    return {os.fsdecode(n) for n in [*changed, *owed] if n}
 
 
 def refresh(main, tree, now=None):
@@ -282,47 +314,60 @@ def refresh(main, tree, now=None):
     if git(tree, "config", "--type=bool", "--get", "core.sparseCheckout", check=False).strip() == b"true":
         return 0
     protected(tree)
+    head = head_of(tree)
+    names = drifted(tree, stamp, head)
+    if names is not None and not names:
+        mark(stamp, head, ())
+        return 0
     whole(main)
     ignore_ctime(main)
-    edited = {os.fsdecode(n) for n in git(tree, "diff-files", "--name-only", "-z", "--", SHARED).split(b"\0") if n}
-    done = []
+    done, owed = [], set()
     with main_still(main, 0) as held:
         if not held:
             return 0   # the next run's
         # Before the work, not after: it takes minutes on a busy disk, a job killed in it would do it over at
         # every start, and what is left unshared costs only space until the next day's.
         stamp.touch()
-        theirs = settled(main)
-        for name, entry in tracked(tree).items():
-            mode, blob, *seen = theirs.get(name, (None, None))
-            if (mode, blob) != entry or name in edited:
-                continue
+        entries = tracked(tree)
+        names = set(entries) if names is None else names & entries.keys()
+        theirs, ours = settled(main, names), settled(tree, names)
+        for name in names:
             src, dst = f"{main}/{name}", f"{tree}/{name}"
             try:
                 st, own = os.lstat(src), os.lstat(dst)
             except OSError:
+                owed.add(name)
                 continue
             if st.st_ino == own.st_ino:
+                continue
+            mode, blob, *seen = theirs.get(name, (None, None))
+            # behind or ahead in the main checkout, or a file the tree has written since git last looked
+            if (mode, blob) != entries[name] or seen_as(own) != ours.get(name, ())[2:]:
+                owed.add(name)
                 continue
             folder, _, base = dst.rpartition("/")
             part = f"{folder}/.{base}.{os.getpid()}.part"
             try:
                 st = share(src, part)
                 # what git found under this name, not one put there since
-                if st and [st.st_mtime_ns, st.st_ino & 0xFFFFFFFF, st.st_size] == seen:
+                if st and seen_as(st) == tuple(seen):
                     os.replace(part, dst)
                     done.append(name)
+                else:
+                    owed.add(name)
             finally:
                 with contextlib.suppress(FileNotFoundError):
                     os.unlink(part)
     if done:
         # git reads each of them now, so a wrong one is found here and written out again.
-        git(tree, "update-index", "-q", "--refresh", check=False)
-        wrong = {os.fsdecode(n) for n in git(tree, "diff-files", "--name-only", "-z", "--", SHARED).split(b"\0") if n}
-        if wrong := wrong & set(done):
-            git(tree, "checkout-index", "-f", "-u", "-z", "--stdin", data=b"".join(os.fsencode(n) + b"\0" for n in sorted(wrong)))
+        git(tree, "update-index", "-z", "--stdin", data=b"".join(os.fsencode(n) + b"\0" for n in done))
+        now_held = tracked(tree)
+        if wrong := [n for n in done if now_held.get(n) != entries[n]]:
+            git(tree, "checkout", "-q", "HEAD", "--pathspec-from-file=-", "--pathspec-file-nul",
+                data=b"".join(os.fsencode(n) + b"\0" for n in wrong))
             print(f"link_tree: {len(wrong)} puzzle(s) were not what the main checkout's index said; written out", file=sys.stderr)
-        done = [n for n in done if n not in wrong]
+            done = [n for n in done if n not in set(wrong)]
+    mark(stamp, head, owed)
     return len(done)
 
 
