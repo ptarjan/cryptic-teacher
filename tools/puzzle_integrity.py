@@ -1270,8 +1270,15 @@ def _numbered(before, after):
     return fits(0, 0)
 
 
-#: Each op of an entry's alteration: does it turn `before` into `after`? Both A-Z (but for `symbol` and
-#: `numeral`, whose `after` holds the symbols or digits of a puzzle that waives them).
+def _letter_values(before, after):
+    """`after` is one digit for each letter of `before`, a letter always the same digit (Listener 834: A=1, B=2 ...
+    E=5, F=1: YUFTS as 51154). check_alterations holds the letters to one digit each across the whole puzzle."""
+    return before.isalpha() and after.isdigit() and len(before) == len(after) \
+        and len(set(zip(before, after))) == len(set(before))
+
+
+#: Each op of an entry's alteration: does it turn `before` into `after`? Both A-Z (but for `symbol`,
+#: `numeral` and `letterValue`, whose `after` holds the symbols or digits of a puzzle that waives them).
 #: The one list of ops: the schema's alterationOp enum is checked against it
 #: (puzzle_schema.py). An alteration maps letters to letters, one per cell, so a
 #: puzzle with multi-letter cells, numerical entries, or a grid altered after
@@ -1281,6 +1288,8 @@ ALTERATION_OPS = {
     "symbol": _symbolised,
     # Roman numerals written as figures: only under the numeralsAsFigures grant (states_numerals).
     "numeral": _numbered,
+    # Every letter written as its digit: only under the lettersAsDigits grant.
+    "letterValue": _letter_values,
     "reversal": lambda before, after: before[::-1] == after != before,
     "anagram": lambda before, after: sorted(before) == sorted(after) and before != after,
     "move": _moved,
@@ -1303,28 +1312,34 @@ REPLACED_WORD = re.compile(r"(?is)\bis\s+the\s+other\s+partner\b|\bswitched\s+to
                            r"|\bentered\s+by\s+(?:its|their)\s+English\s+names?\b")
 
 
-def replaces_word(puzzle):
-    """Whether the puzzle's special instructions, printed or reported (preamble_grants.stated), say answers
-    are replaced by another whole word before entry (REPLACED_WORD): the one case a `replacement`
-    alteration step stands."""
-    return bool(REPLACED_WORD.search(preamble_grants.stated(puzzle or {})))
+def replaces_word(puzzle, eid):
+    """Whether entry `eid` may be another whole word than the answer clued, the one case a `replacement`
+    alteration step stands: the puzzle's special instructions say so, in words known to (REPLACED_WORD, printed
+    or reported) or as read (preambleGrants gives the entry replacedWord)."""
+    return bool(REPLACED_WORD.search(preamble_grants.stated(puzzle or {}))) \
+        or preamble_grants.allows(puzzle, preamble_grants.REPLACED_WORD, eid)
 
 
-def states_numerals(puzzle, eid):
-    """Whether the puzzle's preambleGrants gives entry `eid` numeralsAsFigures: the one case a `numeral`
-    alteration step stands. The preamble's wording alone grants nothing."""
-    return preamble_grants.allows(puzzle, preamble_grants.NUMERALS_AS_FIGURES, eid)
+#: The ops that write digits: they stand only where preambleGrants gives the entry the op's grant
+#: (preamble_grants.STEP_GRANTS). The preamble's wording alone grants nothing.
+DIGIT_OPS = ("numeral", "letterValue")
+
+
+def states_digit_op(puzzle, op, eid):
+    """Whether the puzzle's preambleGrants lets entry `eid` take the digit-writing step `op`."""
+    return preamble_grants.allows(puzzle, preamble_grants.STEP_GRANTS[op], eid)
 
 
 def fill_ops(puzzle, eid):
-    """The ops a fill's step for entry `eid` may be read as (genius_puzzles.steps_for): every op, `numeral`
-    only where the puzzle grants it."""
-    return set(ALTERATION_OPS) - (set() if states_numerals(puzzle, eid) else {"numeral"})
+    """The ops a fill's step for entry `eid` may be read as (genius_puzzles.steps_for): every op, one
+    writing digits only where the puzzle grants it."""
+    return {op for op in ALTERATION_OPS if op not in DIGIT_OPS or states_digit_op(puzzle, op, eid)}
 
 
 def check_alterations(puzzle, flags):
     """Each entry's `alteration` turns its `from` into its `solution`, step by step."""
     pid = puzzle.get("id")
+    values = {}   # letter -> the digit the first letterValue step met gives it
     for e in puzzle.get("entries") or []:
         alt = e.get("alteration")
         if not isinstance(alt, dict):
@@ -1351,21 +1366,26 @@ def check_alterations(puzzle, flags):
                               f"`gives`")))
                 break
             after = e["solution"] if last else step["gives"]
-            keep = symbols_waived(puzzle) or step.get("op") == "numeral"
+            keep = symbols_waived(puzzle) or step.get("op") in DIGIT_OPS
             after = grid_alphabet(puzzle).sub("", str(after).upper()) if keep else held_letters(puzzle, after, _alpha)
             op = ALTERATION_OPS.get(step.get("op"))
-            if step.get("op") == "replacement" and not replaces_word(puzzle):
+            if step.get("op") == "replacement" and not replaces_word(puzzle, where):
                 flags.append(("ALTERED", pid, (f"{where}: step {n} is a `replacement`, but the preamble does "
                               f"not say the answer is replaced by another word")))
                 break
-            if step.get("op") == "numeral" and not states_numerals(puzzle, where):
-                flags.append(("ALTERED", pid, (f"{where}: step {n} is a `numeral`, but the puzzle's preambleGrants "
-                              f"does not give this entry numeralsAsFigures")))
+            if step.get("op") in DIGIT_OPS and not states_digit_op(puzzle, step["op"], where):
+                flags.append(("ALTERED", pid, (f"{where}: step {n} is a `{step['op']}`, but the puzzle's preambleGrants "
+                              f"does not give this entry {preamble_grants.STEP_GRANTS[step['op']]}")))
                 break
             if op is None or not op(word, after):
                 flags.append(("ALTERED", pid, (f"{where}: step {n} {step.get('op')!r} does "
                               f"not turn {word} into {after}")))
                 break
+            if step["op"] == "letterValue":
+                off = sorted({f"{a}={d}, elsewhere {values[a]}" for a, d in zip(word, after) if values.setdefault(a, d) != d})
+                if off:
+                    flags.append(("ALTERED", pid, f"{where}: one letter is one digit throughout, not {'; '.join(off)}"))
+                    break
             word = after
 
 
@@ -1576,8 +1596,12 @@ def check_asymmetric(puzzle, flags):
 
 def check_numeric(puzzle, flags):
     """A Listener whose answers are all figures is a numerical: without
-    `numeric: true` it is queued for hints, which read answers as A-Z only."""
-    answers = [e["solution"] for e in puzzle.get("entries") or [] if e.get("solution")]
+    `numeric: true` it is queued for hints, which read answers as A-Z only. Words entered as figures
+    (listener-834: each letter by its number, `letterValue`) are not a numerical: the clues give words."""
+    entries = [e for e in puzzle.get("entries") or [] if e.get("solution")]
+    if any(step.get("op") in DIGIT_OPS for e in entries for step in (e.get("alteration") or {}).get("steps") or []):
+        return
+    answers = [e["solution"] for e in entries]
     if (series_meta.of(puzzle) == "listener" and answers and puzzle.get("numeric") is not True
             and all(re.fullmatch(r"[0-9]+", a) for a in answers)):
         flags.append(("SHAPE", puzzle.get("id"), "every answer is a number: file numeric: true"))

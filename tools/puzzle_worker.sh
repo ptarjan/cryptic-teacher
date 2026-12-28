@@ -595,7 +595,7 @@ worker_apply() {   # id fill log verdict sidfile [notefile]
         # blank line) are what stopped the write; the tail is the validator's
         # advisory preview, which alone made cryptic-21452's alert read as if
         # warnings had refused it.
-        alert "$WORKER_JOB solved $id but could not put its hints back on the fill, so nothing it wrote ships:"$'\n'"\`\`\`"$'\n'"$( { worker_refusal_lines "$verdict"; grep -v '^[[:space:]]*$' "$verdict" | tail -2; } | cut -c1-200)"$'\n'"\`\`\`"
+        alert "$WORKER_JOB solved $id but could not put its hints back on the fill, so none of it is filed; $(worker_kept_words "$id"):"$'\n'"\`\`\`"$'\n'"$( { worker_refusal_lines "$verdict"; grep -v '^[[:space:]]*$' "$verdict" | tail -2; } | cut -c1-200)"$'\n'"\`\`\`"
         if [ "$WORKER_VERDICT" = refuse-hints ]; then
           error=$(grep -E '^  ERROR' "$verdict" | head -1)
           python3 tools/failed_inputs.py record annotate "$id" --judged --reason "$error" || true
@@ -1451,6 +1451,10 @@ worker_keep_fill() {   # id fill
 worker_kept_fill() {   # id
   [ -e "${CT_MAIN_CHECKOUT:-.}/.failed_fills/$1.reuse" ] && python3 tools/kept_fill.py ok "$1"
 }
+# What became of a refused run's work on $1, for its log line: tools/burn_log.py reads these words (KEPT_WORDS).
+worker_kept_words() {   # id
+  if worker_kept_fill "$1"; then echo "kept for the next run"; else echo "nothing of it kept"; fi
+}
 # Mark the kept fill of puzzle $1 for that, $2 the run's fill file.
 worker_mark_fill() {   # id fill
   python3 tools/kept_fill.py mark "$1" "${2%.fill}.clues" || true
@@ -1483,7 +1487,7 @@ worker_withdraw() {   # id why [fill]
       # No reading was had, so nothing was judged: not parked. The ask is kept, and read before its next run.
       python3 tools/failed_inputs.py clear annotate "$1" || true
       echo "  [$1] its preamble could not be read again yet: it is queued, and read before its next run$kept — $2" ;;
-    *) echo "  [$1] the run withdrew its own work, so nothing it wrote ships — $2" ;;
+    *) echo "  [$1] the run withdrew its own work, $(worker_kept_words "$1") — $2" ;;
   esac
 }
 

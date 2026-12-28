@@ -91,8 +91,9 @@ check(bare(run(["  [azed-2581] bag of 3 puzzles: wordplay.anaLoneEdge — with: 
       ["▶ bag of 3 puzzles: re-shape anagram of a lone edge letter"], "a resumed bag, its clue count not known")
 check(bare(run(["committed Re-check against its blog: times-25738"])),
       ["✓ Times 25738 re-checked against its blog"], "blog re-check commit")
-check(bare(run(["  [everyman-3470] the run withdrew its own work, so nothing it wrote ships — 1-down MUNTJAC has no clean parse"])),
-      ["✗ Everyman 3470 gave up: 1-down MUNTJAC has no clean parse — skipped until the puzzle changes",
+check(bare(run(["  [everyman-3470] the run withdrew its own work, kept for the next run — 1-down MUNTJAC has no clean parse"])),
+      ["✗ Everyman 3470 not filed: 1-down MUNTJAC has no clean parse — its work is kept and the next run starts from it, "
+       "once the puzzle or our check changes",
        "⚠️ everyman-3470 withdrew its own work; triage it with `failed_inputs.py triage annotate`"],
       "a withdrawal keeps its reason in one line, then wakes the room to triage it (b4596de9b92)")
 check(bare(run(["  [a-1] transient failure — its conversation is kept to resume at the next start"])),
@@ -278,7 +279,7 @@ check(B.card_progress(PLAN + POOL),
 check(B.card_progress(PLAN + POOL + ["Annotate independent-1 produced no change\n"]), {"done": 1, "total": 3,
       "note": "Writing hints for Independent and FT · 55 puzzles an hour"}, "card: a no-change run ends a puzzle")
 check(B.card_progress(PLAN + POOL + ["committed Annotate independent-1\n", "committed Annotate independent-1\n",
-                                     "  [independent-2] the run withdrew its own work, so nothing it wrote ships — x\n"])["done"],
+                                     "  [independent-2] the run withdrew its own work, nothing of it kept — x\n"])["done"],
       2, "card: a puzzle counts once however many lines end it")
 check(B.card_progress(PLAN + POOL + ["committed Annotate independent-1\n", "committed Annotate independent-2\n",
                                      "committed Backfill x for 4 puzzles\n"])["done"], 6,
@@ -306,7 +307,7 @@ check(B.named("independent-1337 and ftcryptic-7805 and zzz-9"), "Independent 133
 
 
 def wdr(pid, t, why="1-down has no clean parse"):
-    return wd.feed(f"  [{pid}] the run withdrew its own work, so nothing it wrote ships — {why}", T + t)
+    return wd.feed(f"  [{pid}] the run withdrew its own work, kept for the next run — {why}", T + t)
 wdr("sundaytimes-3479", 0, "held printed answer ABC is wrong")
 check(len(sent_w), 1, "a lone withdrawal still wakes")
 for i in range(1, 4):

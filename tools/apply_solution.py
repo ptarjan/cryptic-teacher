@@ -1606,8 +1606,10 @@ def main():
             import genius_puzzles
             import puzzle_integrity
             builds = definitions.wordplay_builds_entry(puzzle, entry_id(entry))
-            steps = genius_puzzles.steps_for(frm, new, puzzle_integrity.fill_ops(puzzle, entry_id(entry)), replace=builds,
-                                             whole=puzzle_integrity.replaces_word(puzzle))
+            part = preamble_grants.allows(puzzle, preamble_grants.REPLACED_PART, entry_id(entry))
+            steps = genius_puzzles.steps_for(frm, new, puzzle_integrity.fill_ops(puzzle, entry_id(entry)),
+                                             replace=builds or part,
+                                             whole=puzzle_integrity.replaces_word(puzzle, entry_id(entry)))
             if not steps:
                 raise SystemExit(f"{entry_id(entry)}: no alteration turns {frm} into {new}")
             entry["alteration"] = {"from": frm, "steps": steps,

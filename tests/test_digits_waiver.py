@@ -93,6 +93,10 @@ for extra, want in (({}, 1), ({"numeric": True}, 0)):
     flags = []
     puzzle_integrity.check_numeric({"id": "listener-99999", "entries": [{"solution": "72"}], **extra}, flags)
     same(f"a Listener of numbers needs numeric: true {extra}", len(flags), want)
+flags = []
+puzzle_integrity.check_numeric({"id": "listener-99999", "entries": [
+    {"solution": "511", "alteration": {"from": "YAK", "steps": [{"op": "letterValue"}]}}]}, flags)
+same("but not one whose words are entered as figures", flags, [])
 
 # The app takes digits only under the same condition
 APP_RULE = """

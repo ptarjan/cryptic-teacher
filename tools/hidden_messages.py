@@ -324,11 +324,15 @@ DEVICE_PATTERNS = {
              r"|\bletter\s+has\s+(somehow\s+)?moved\b"),
     "added": r"\b(?:each|every)\s+clues?\s+requires?\s+the\s+addition\b[^.]{0,40}\bletter\b",
 }
+#: "read in order", "in clue order"; not the purpose clause of "In order to prevent solvers completing the
+#: puzzle" (listener-2467), unless a verb of reading comes before it ("taken in order to form a phrase").
+IN_ORDER = (r"(?:\bin\s+clue\s+order\b|\bin\s+order\b(?!\s+(?:to|that)\b)"
+            r"|\b(?:read|taken|written|arranged|listed|placed)\s+in\s+order\b)")
 #: The letters are read together: "in clue order", "these letters", "the
 #: omissions". Without it a device word only discards letters ("answers lose a
 #: letter before entry").
 READ_TOGETHER = re.compile(
-    r"\bin\s+(clue\s+)?order\b|\bclue\s+by\s+clue\b"
+    IN_ORDER + r"|\bclue\s+by\s+clue\b"
     r"|\b(these|such|the|discarded|extra|superfluous|additional|omitted|surplus)\s+"
     r"((\d+|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|"
     r"sixteen|seventeen|eighteen|nineteen|twenty)\s+)?(letters|omissions)\b"
@@ -353,7 +357,7 @@ def names_device(preamble):
 #: Words that say the letters are read together, as against READ_TOGETHER's "these six letters", which
 #: only refers back to letters the preamble has just named (genius-211: "more recent versions of each of
 #: these six letters are lacking from their wordplay"; the blog: no final message).
-SAYS_SPELLED = re.compile(r"\bin\s+(clue\s+)?order\b|\bclue\s+by\s+clue\b|\bfirst\s+letters\b"
+SAYS_SPELLED = re.compile(IN_ORDER + r"|\bclue\s+by\s+clue\b|\bfirst\s+letters\b"
                           r"|\bthese\s+(spell|form|give|generate|indicate|suggest|can)\b"
                           r"|\b(spell|spells|spelt|spelled)\b|\bsuperfluous\s+material\b", re.I)
 

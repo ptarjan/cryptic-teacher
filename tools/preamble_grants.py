@@ -41,6 +41,18 @@ NUMERALS_AS_FIGURES = "numeralsAsFigures"
 #: this order" (Listener 1246): a covered clue's definition may sit in the middle of it.
 DEFINITION_ANYWHERE = "definitionAnywhere"
 
+#: "Which are to be replaced in the diagram by other words" (Listener 1597), "entered as the other member of the
+#: partnership": a covered entry may be another whole word than the answer clued, a `replacement` step.
+REPLACED_WORD = "replacedWord"
+#: "These lights are to be completed with the remainder of other abbreviations" (Listener 2814): part of a covered
+#: answer gives way to other letters, a `deletion` then an `insertion`.
+REPLACED_PART = "replacedPart"
+#: "Into the diagram should be entered the numerical equivalents of the letters" (Listener 834): a covered entry is
+#: one digit for each letter of its answer, a `letterValue` step.
+LETTERS_AS_DIGITS = "lettersAsDigits"
+#: {alteration op: the one grant that lets a covered entry take it}.
+STEP_GRANTS = {"numeral": NUMERALS_AS_FIGURES, "letterValue": LETTERS_AS_DIGITS, "replacement": REPLACED_WORD}
+
 GROUPS = ("across", "down")
 
 #: Preambles that say clues were run together (cryptic-21783: "clues to the pairs of across answers have been run together"):
@@ -221,8 +233,8 @@ def used(puzzle, entry):
         out.add(BUILDS_ENTRY)
     if entry.get("wordplaySource") and entry.get("wordplaySource") == entry.get("definitionSource"):
         out.add(CLUE_ELSEWHERE)
-    if any(step.get("op") == "numeral" for step in (entry.get("alteration") or {}).get("steps") or []):
-        out.add(NUMERALS_AS_FIGURES)
+    out |= {STEP_GRANTS[step["op"]] for step in (entry.get("alteration") or {}).get("steps") or []
+            if step.get("op") in STEP_GRANTS}
     clue = (entry.get("clue") or {}).get("text") or ""
     if any(re.search(r"\w", clue[:d["at"]]) and re.search(r"\w", clue[d["at"] + len(d["text"]):])
            for d in ann.get("definitions") or [] if "at" in d):

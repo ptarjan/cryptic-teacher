@@ -23,11 +23,11 @@ same("its words state digits", source_rows.digits_stated({"preamble": PRE}), Tru
 GRANT = {"grants": ["numeralsAsFigures"],
          "words": "figures must be substituted for any of the following Roman numerals"}
 GRANTED = {"preamble": PRE, "preambleGrants": [GRANT]}
-same("the grant states the numeral step", pi.states_numerals(GRANTED, "1-across"), True)
+same("the grant states the numeral step", pi.states_digit_op(GRANTED, "numeral", "1-across"), True)
 for what, held_by in (("the preamble's words alone", {"preamble": PRE}),
                       ("an empty reading", {"preamble": PRE, "preambleGrants": []}),
                       ("a grant of other entries", {"preamble": PRE, "preambleGrants": [{**GRANT, "clues": ["down"]}]})):
-    same(f"{what} states no numeral step", pi.states_numerals(held_by, "1-across"), False)
+    same(f"{what} states no numeral step", pi.states_digit_op(held_by, "numeral", "1-across"), False)
 
 for word, entry in (("IXION", "910N"), ("SILICIOUS", "S15011010US"), ("MIX", "100110"), ("OD", "0500"),
                     ("SMILING", "S10001501NG"), ("ALIVE", "A54E"), ("ALIVE", "A504E"), ("ALIVE", "A515E"),
@@ -81,6 +81,37 @@ next(e for e in spoilt["entries"] if "alteration" in e)["alteration"]["from"] +=
 out = []
 pi.check_alterations(spoilt, out)
 same("and a word its entry does not spell is flagged", [f[0] for f in out], ["ALTERED"])
+
+# Letters entered as their digits (Listener 834) and whole words replaced (Listener 1597), each only under its grant.
+
+
+def altered(pairs, op, grants):
+    """The flags of a puzzle whose across entries turn each `from` into its entry by one `op` step."""
+    p = {"id": "x-1", "digits": True, "preamble": "Into the diagram go other things.", "preambleGrants": grants,
+         "entries": [{"number": n, "direction": "across", "length": len(entered), "solution": entered,
+                      "position": {"x": 0, "y": n}, "alteration": {"from": word, "steps": [{"op": op}]}}
+                     for n, (word, entered) in enumerate(pairs, 1)]}
+    out = []
+    pi.check_alterations(p, out)
+    return [f[2].split(":")[0] for f in out]
+
+
+AS_DIGITS = [{"grants": ["lettersAsDigits"], "words": "go other things"}]
+OTHER_WORD = [{"grants": ["replacedWord"], "clues": ["1-across"], "words": "go other things"}]
+same("letters stand as their digits", altered([("YUFTS", "51154")], "letterValue", AS_DIGITS), [])
+same("not without the grant", altered([("YUFTS", "51154")], "letterValue", []), ["1-across"])
+same("nor with one letter as two digits", altered([("SASS", "4141")], "letterValue", AS_DIGITS), ["1-across"])
+same("nor so between two entries", altered([("YUFTS", "51154"), ("FAT", "215")], "letterValue", AS_DIGITS), ["2-across"])
+same("a word is replaced where the grant covers it, and there only",
+     altered([("DEPART", "ARRIVE"), ("STING", "NETTLE")], "replacement", OTHER_WORD), ["2-across"])
+steps = genius_puzzles.steps_for
+every = set(pi.ALTERATION_OPS)
+same("two words of one length are a replacement", steps("DEPART", "ARRIVE", every, whole=True), [{"op": "replacement"}])
+same("a letter changed is a substitution", steps("SURF", "SERF", every, whole=True), [{"op": "substitution"}])
+same("a part kept shows the part replaced", steps("BRIG", "RIUMBR", every, replace=True),
+     [{"op": "deletion", "gives": "BR"}, {"op": "insertion"}])
+same("a fill is offered letterValue only under the grant",
+     ["letterValue" in pi.fill_ops({"preambleGrants": g}, "1-across") for g in (AS_DIGITS, [])], [True, False])
 
 if fails:
     print(f"{len(fails)} failed")

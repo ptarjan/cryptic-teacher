@@ -225,7 +225,7 @@ import { esc, escClue, LIST_SEP } from "./text.js";
 
   // An alteration step's op as the solver reads it: its own name (alterationOp in tools/data/puzzle.schema.json),
   // but for one whose name alone says nothing.
-  export const alterationWords = (op) => (op === "numeral" ? "Roman numerals written as figures" : op);
+  export const alterationWords = (op) => ({ numeral: "Roman numerals written as figures", letterValue: "each letter written as its digit" }[op] || op);
 
   // "Entered as SAPIR: RIPAS → reversal → SAPIR": the one place the walkthrough shows the entered form.
   export function enteredHTML(ann) {

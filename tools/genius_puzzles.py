@@ -1946,16 +1946,22 @@ def replacement_steps(before, after):
 def steps_for(before, after, allowed, replace=False, whole=False):
     """The one alteration step of an op the preamble allows that turns
     `before` into `after`, or None. With `replace` (the preamble says the
-    wordplay builds the entry, preamble_grants BUILDS_ENTRY) and deletion and
-    insertion both allowed, a replaced run of letters is a deletion then an
-    insertion when no single step fits."""
+    wordplay builds the entry, preamble_grants BUILDS_ENTRY, or puts other letters
+    for part of the answer, REPLACED_PART) and deletion and insertion both
+    allowed, a replaced run of letters is a deletion then an insertion when no
+    single step fits."""
     ops = puzzle_integrity.ALTERATION_OPS
-    for op in ("symbol", "numeral", "reversal", "move", "anagram", "deletion", "insertion", "substitution"):
+    # Two words of one length sharing few places are two words, not a word with letters changed (DEPART, ARRIVE).
+    if whole and len(before) == len(after) and 2 * sum(a == b for a, b in zip(before, after)) < len(before) \
+            and sorted(before) != sorted(after) and ops["replacement"](before, after):
+        return [{"op": "replacement"}]
+    for op in ("symbol", "numeral", "letterValue", "reversal", "move", "anagram", "deletion", "insertion", "substitution"):
         if op in allowed and ops[op](before, after):
             return [{"op": op}]
     if replace and {"deletion", "insertion"} <= set(allowed):
         steps = replacement_steps(before, after)
-        if steps:
+        # Where the preamble allows either, a letter or two in common is chance, not a part kept.
+        if steps and not (whole and 2 * len(steps[0]["gives"]) < len(before)):
             return steps
     # `whole`: the preamble puts another whole word in the answer's place (puzzle_integrity.replaces_word),
     # the last resort when no letters relate the two.

@@ -9,7 +9,7 @@ filter reads that same stream and writes only what Paul reads, one line each,
 every line starting with the Alberta time (HH:MM):
 
     09:41 ✓ azed-2702 wrote hints
-    09:42 ✗ everyman-3470 gave up: 1-down MUNTJAC has no clean parse — skipped until the puzzle changes
+    09:42 ✗ everyman-3470 not filed: 1-down MUNTJAC has no clean parse — its work is kept and the next run starts from it, once the puzzle or our check changes
     09:45 ── 93 puzzles finished in the last hour · 25 ready to do · 98% of the week's quota used
     09:50 ⚠️ push failed: ...
 
@@ -92,6 +92,8 @@ PARKED_BURST = 20          # puzzles of one failure class parked in an hour: a b
 LOG_ONLY_PARKS = ("solving",)
 PARKED = re.compile(r"^  \[" + PUZZLE + r"\] not (annotating|solving): (.*)$")
 WAKE_ROOM = os.environ.get("BURN_WAKE_ROOM", "cryptic-crosswords")
+#: What puzzle_worker.sh worker_kept_words says became of a refused run's work.
+KEPT_WORDS = r"(kept for the next run|nothing of it kept)"
 GAVE_UP = re.compile(r"^  \[" + PUZZLE + r"\] (.*(?:solve rejected|rejected|(?<!rather than )discard|held|gave up|cannot be|could not be).*)$")
 KINDS = (  # commit-message prefix -> what was done
     (re.compile(r"^Annotate\b"), "wrote hints"),
@@ -900,14 +902,15 @@ class Log:
         m = PARKED.match(line)
         if m:
             return self.park(now, m.group(1), m.group(2), m.group(3))
-        m = re.match(r"^  \[" + PUZZLE + r"\] the run withdrew its own work, so nothing it wrote ships — (.*)$", line)
+        m = re.match(r"^  \[" + PUZZLE + r"\] the run withdrew its own work, " + KEPT_WORDS + " — (.*)$", line)
         if m:
             # Nobody read these reasons and the same puzzles were bought again and withdrawn
             # again (11-03: ~50 retries), so withdrawals wake the room to triage them, once an hour, every one listed
             # (`failed_inputs.py triage annotate`; the record is held until it is cleared).
-            self.wd_pending.append((m.group(1), m.group(2)[:100]))
+            self.wd_pending.append((m.group(1), m.group(3)[:100]))
+            kept = "its work is kept and the next run starts from it" if m.group(2) == "kept for the next run" else "skipped"
             woke = self.flush_withdrawals(now)
-            return [self.out(now, "✗", f"{m.group(1)} gave up: {clip(m.group(2))} — skipped until the puzzle changes")] + \
+            return [self.out(now, "✗", f"{m.group(1)} not filed: {clip(m.group(3))} — {kept}, once the puzzle or our check changes")] + \
                 (woke or self.warn(now, "withdrawal", f"{m.group(1)} withdrew its own work; triage it with "
                                    f"`failed_inputs.py triage annotate`", [], wake=False)) + \
                 self.finished(now, False, m.group(1), "annotate")

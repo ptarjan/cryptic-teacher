@@ -770,7 +770,7 @@ solve_applied() {
          rm -f "$verdict"
          worker_forget "$RUNS/$id.sid"
          return 1 ;;
-      *) echo "  [$id] solve rejected, nothing it wrote ships: $(worker_verdict_line "$verdict" | cut -c1-200)"
+      *) echo "  [$id] solve rejected, $(worker_kept_words "$id"): $(worker_verdict_line "$verdict" | cut -c1-200)"
          rm -f "$verdict"
          worker_forget "$RUNS/$id.sid"
          return 1 ;;
