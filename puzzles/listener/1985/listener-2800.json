@@ -78,8 +78,26 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-28",
+  "check": "38 entries, 90 crossings, 0 conflicts",
+  "looked": {
+   "8-down": {
+    "answer": "MILL",
+    "sure": 90,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "ATTORN",
+    "sure": 88,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -92,6 +110,43 @@
    "clue": {
     "text": "Bedspread",
     "enumeration": "5"
+   },
+   "solution": "COTED",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bed",
+       "at": 0,
+       "gives": "COT",
+       "note": "a cot is a small bed"
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "spread",
+         "at": 3,
+         "gives": "TED",
+         "note": "to ted hay is to scatter it so that it dries"
+        },
+        {
+         "gives": "T"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The printed word splits into two clues, one for each half, and the two short words share a single middle letter.",
+     "definitionFit": "Passed by or outstripped: an old Shakespearean verb, one of the odd-length entries made from two overlapping words."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -105,6 +160,43 @@
    "clue": {
     "text": "Afterlife",
     "enumeration": "7"
+   },
+   "solution": "PASTIME",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "After",
+       "at": 0,
+       "gives": "PAST",
+       "note": "after an hour is beyond it, as in half after three"
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "life",
+         "at": 5,
+         "gives": "TIME",
+         "note": "a person's life is their span of years"
+        },
+        {
+         "gives": "T"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Each half of the printed word clues a four-letter word, and the two share the middle letter.",
+     "definitionFit": "A hobby or recreation, one of the odd-length entries made from two overlapping words."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -118,6 +210,41 @@
    "clue": {
     "text": "Best part of wood, burnt down, recovered here, tree doctor worked out",
     "enumeration": "8"
+   },
+   "solution": "ASHLEACH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Best part of wood, burnt down, recovered here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "tree",
+       "at": 47,
+       "gives": "ASH",
+       "note": "the ash is a common timber tree"
+      },
+      {
+       "words": "doctor worked out",
+       "at": 52,
+       "gives": "LEACH",
+       "note": "a leech is an old word for a physician, here in a rarer spelling with A; 'worked out' only says that the word has to be solved"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Good timber has been lost to fire, and a tree surgeon has diagnosed the case.",
+     "walkthrough": "'Tree doctor' looks like one person, a tree surgeon; it is two separate words. 'Worked out' looks like an anagram signal, but nothing is rearranged.",
+     "definitionFit": "It is a hopper in which wood ashes are washed so that the valuable potash can be drawn off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "doctor"
+    }
    }
   },
   {
@@ -131,6 +258,59 @@
    "clue": {
     "text": "Community's leader is first in eminence",
     "enumeration": "4"
+   },
+   "solution": "EMIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Community's leader is first in eminence",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "'s leader is",
+       "at": 9,
+       "note": "what leads something stands at its front, so the other piece goes ahead"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first in",
+         "at": 22,
+         "note": "first in a word points to its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "eminence",
+         "at": 31
+        }
+       ]
+      },
+      {
+       "words": "Community",
+       "at": 0,
+       "gives": "MIR",
+       "note": "a mir was a Russian peasant commune"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "The head of a community outranks everyone else in it.",
+     "walkthrough": "The whole clue is the wordplay and, read again, describes the answer. The commune is a Russian one.",
+     "definitionFit": "A Muslim ruler or chieftain is the most eminent person in the community he leads."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leader"
+    }
    }
   },
   {
@@ -144,6 +324,40 @@
    "clue": {
     "text": "Bloody involvement in preparation for a revolution",
     "enumeration": "4"
+   },
+   "solution": "RARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bloody",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "involvement in",
+       "at": 7,
+       "note": "to be involved in something is to be wrapped up inside it, so look within the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "preparation for a revolution",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Violence breaks out while people are getting ready to overthrow the regime.",
+     "walkthrough": "'Bloody' suggests violence, but here it belongs on a menu.",
+     "definitionFit": "A steak cooked so briefly that it is still red and juicy inside is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bloody"
+    }
    }
   },
   {
@@ -157,6 +371,60 @@
    "clue": {
     "text": "Farm cart just misses Hodge's head",
     "enumeration": "4"
+   },
+   "solution": "WAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Farm cart",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "just misses",
+       "at": 10,
+       "note": "to miss something is to be without it, so a part is left out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hodge's",
+       "at": 22,
+       "gives": "SWAIN",
+       "note": "Hodge is a traditional name for an English farm labourer, and a swain is a country fellow"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 30,
+         "note": "the head of a word is where it starts, so only its opening letter is meant"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Hodge's",
+         "at": 22,
+         "gives": "SWAIN",
+         "note": "Hodge is a traditional name for an English farm labourer, and a swain is a country fellow"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farm labourer has a narrow escape from a passing vehicle.",
+     "walkthrough": "Hodge is the stock name for an English rustic, so any word for a country fellow may be wanted.",
+     "definitionFit": "It is an old word for an open wagon used for hay and other farm loads."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -170,6 +438,43 @@
    "clue": {
     "text": "Right-angles",
     "enumeration": "11"
+   },
+   "solution": "PATENTROLLS",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Right",
+       "at": 0,
+       "gives": "PATENT",
+       "note": "a patent is an inventor's exclusive right"
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "angles",
+         "at": 6,
+         "gives": "TROLLS",
+         "note": "to troll is to fish by trailing a line, so someone who angles does this"
+        },
+        {
+         "gives": "T"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Each half of the printed word clues a six-letter word, and the two share the middle letter. The second half is a verb: it is about fishing, not geometry.",
+     "definitionFit": "The registers in which grants of patents are recorded, one of the odd-length entries made from two overlapping words."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -183,6 +488,43 @@
    "clue": {
     "text": "Joe sounds a likely sponsor",
     "enumeration": "4"
+   },
+   "solution": "DONA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Joe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "DONA",
+     "indicators": [
+      {
+       "text": "sounds",
+       "at": 4,
+       "note": "sounds means the word is taken by ear, not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a likely sponsor",
+       "at": 11,
+       "gives": "DONOR",
+       "note": "someone who gives money to a cause is a donor"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone called Joe seems to be a promising source of funding.",
+     "walkthrough": "'Joe' looks like a man's name, but it is a form of 'jo', a Scots word for a sweetheart.",
+     "definitionFit": "Both are slang or dialect words for a sweetheart; 'joe' is a variant of the Scots 'jo'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Joe"
+    }
    }
   },
   {
@@ -196,6 +538,66 @@
    "clue": {
     "text": "Brother's wife has property and lives on corrupt returns",
     "enumeration": "10"
+   },
+   "solution": "GOODSISTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brother's wife",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 38,
+       "note": "on sets one piece against the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "property",
+       "at": 19,
+       "gives": "GOODS",
+       "note": "a person's goods are their possessions"
+      },
+      {
+       "words": "lives",
+       "at": 32,
+       "gives": "IS",
+       "note": "whoever lives, is"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returns",
+         "at": 49,
+         "note": "something that returns comes back, so the word it governs is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "corrupt",
+         "at": 41,
+         "gives": "RET",
+         "note": "to ret is to rot or spoil by soaking, as is done with flax"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A well-off sister-in-law gets her income from dishonest profits.",
+     "walkthrough": "'Corrupt returns' looks like crooked profits; 'corrupt' is a verb here, and 'returns' an instruction. The answer is a Scots term.",
+     "definitionFit": "In Scots this is a term for a sister-in-law, and a brother's wife is one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "returns"
+    }
    }
   },
   {
@@ -209,6 +611,40 @@
    "clue": {
     "text": "Playing a harp 'piano' produces progression in music",
     "enumeration": "10"
+   },
+   "solution": "PARAPHONIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "progression in music",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Playing",
+       "at": 0,
+       "note": "playing suggests lively movement, so the letters are moved about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a harp 'piano'",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A harpist performing softly creates a sequence of chords.",
+     "walkthrough": "'Piano' looks as if it should supply P for 'softly'; here every letter of it is used.",
+     "definitionFit": "It is a technical term for a melodic progression by consecutive fifths and fourths."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Playing"
+    }
    }
   },
   {
@@ -222,6 +658,52 @@
    "clue": {
     "text": "Frugal feeding time appears black for a consumer without work",
     "enumeration": "4"
+   },
+   "solution": "DIEB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a consumer without work",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "appears",
+       "at": 20,
+       "note": "one thing appears as another, so a letter is exchanged for a different one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Frugal feeding",
+       "at": 0,
+       "gives": "DIET",
+       "note": "a restricted regime of eating is a diet"
+      },
+      {
+       "gives": "T"
+      },
+      {
+       "words": "black",
+       "at": 28,
+       "gives": "B",
+       "note": "B is the abbreviation for black, as on pencils"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who has lost their job faces a bleak spell of meagre meals.",
+     "walkthrough": "The 'consumer without work' is no jobless shopper; it is an animal that eats what others have killed.",
+     "definitionFit": "It is a North African jackal, a scavenger that eats without the labour of making the kill."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "consumer"
+    }
    }
   },
   {
@@ -235,6 +717,43 @@
    "clue": {
     "text": "Overcast",
     "enumeration": "11"
+   },
+   "solution": "CONTRACTORS",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Over",
+       "at": 0,
+       "gives": "CONTRA",
+       "note": "contra means against, as in over against"
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "cast",
+         "at": 4,
+         "gives": "ACTORS",
+         "note": "the cast of a play is its performers"
+        },
+        {
+         "gives": "A"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Each half of the printed word clues a six-letter word, and the two share the middle letter.",
+     "definitionFit": "People or firms who agree to do work for a fixed price, one of the odd-length entries made from two overlapping words."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -248,6 +767,59 @@
    "clue": {
     "text": "To backward as well as normal roses give this essential product",
     "enumeration": "4"
+   },
+   "solution": "OTTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "roses give this essential product",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "as well as normal",
+       "at": 12,
+       "note": "as well as normal means the same word is also used the ordinary way round"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backward",
+         "at": 3,
+         "note": "backward means in the opposite direction, so what it governs is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "To",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "To",
+       "at": 0,
+       "gives": "TO",
+       "note": "the word is used a second time, just as printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Both backward and ordinary roses yield something vital.",
+     "walkthrough": "'Essential' does not mean necessary here; it means 'being an essence', a perfume oil.",
+     "definitionFit": "It is a fragrant essential oil distilled from rose petals, also called attar."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "essential"
+    }
    }
   },
   {
@@ -261,6 +833,12 @@
    "clue": {
     "text": "Take off Ted, be on your way!",
     "enumeration": "4"
+   },
+   "solution": "TATA",
+   "annotationWithheld": {
+    "why": "Take off Ted, be on your way! 'be on your way!' defines the crossing-fixed ?ATA as TATA, but no sound account was found of how 'Take off Ted' gives the letters.",
+    "clue": "Take off Ted, be on your way!",
+    "answer": "TATA"
    }
   },
   {
@@ -274,6 +852,45 @@
    "clue": {
     "text": "Not commonly found second from last",
     "enumeration": "4"
+   },
+   "solution": "REAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "last",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "move",
+     "indicators": [
+      {
+       "text": "second",
+       "at": 19,
+       "note": "to second an employee is to transfer them to another post, so a letter is transferred"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Not commonly found",
+       "at": 0,
+       "gives": "RARE",
+       "note": "something seldom met with is rare"
+      },
+      {
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unusual object turns up one place before the end of the line.",
+     "walkthrough": "'Second from last' looks like one phrase meaning penultimate; split it, and stress 'second' on its other syllable, as when staff are moved to a new post.",
+     "definitionFit": "As an adjective it means at the back, like the final rank of a column of soldiers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "second"
+    }
    }
   },
   {
@@ -287,6 +904,48 @@
    "clue": {
     "text": "Decorator's due to come before magistrate",
     "enumeration": "8"
+   },
+   "solution": "JUSTICER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "magistrate",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to come before",
+       "at": 16,
+       "note": "to come before means to be placed ahead in the order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "due",
+       "at": 12,
+       "gives": "JUST",
+       "note": "a due reward is a just one"
+      },
+      {
+       "words": "Decorator's",
+       "at": 0,
+       "gives": "ICER",
+       "note": "one who decorates cakes is an icer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter and paperhanger is about to appear in court.",
+     "walkthrough": "'Come before' suggests appearing in court; it only fixes the order. The decorator works on cakes, not walls.",
+     "definitionFit": "It is an old word for a judge or other person who administers the law."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Decorator's"
+    }
    }
   },
   {
@@ -300,6 +959,43 @@
    "clue": {
     "text": "Long-house",
     "enumeration": "7"
+   },
+   "solution": "EARNEST",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Long",
+       "at": 0,
+       "gives": "EARN",
+       "note": "earn is an old spelling of yearn, to long"
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "house",
+         "at": 5,
+         "gives": "NEST",
+         "note": "a nest is a home, for a bird or snugly for a person"
+        },
+        {
+         "gives": "N"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Each half of the printed word clues a four-letter word, and the two share the middle letter. 'Long' is a verb here.",
+     "definitionFit": "Serious and sincere, one of the odd-length entries made from two overlapping words."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -313,6 +1009,43 @@
    "clue": {
     "text": "Flower-delice",
     "enumeration": "5"
+   },
+   "solution": "EXEAT",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Flower",
+       "at": 0,
+       "gives": "EXE",
+       "note": "a flower is something that flows: the Exe is a river in Devon, in south-west England"
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "delice",
+         "at": 7,
+         "gives": "EAT",
+         "note": "a delice is an old word for a delicacy, and an eat is an item of food"
+        },
+        {
+         "gives": "E"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Each half of the printed word clues a three-letter word, and the two share the middle letter. The 'flower' flows.",
+     "definitionFit": "Formal leave of absence from a school or college, one of the odd-length entries made from two overlapping words."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -326,6 +1059,43 @@
    "clue": {
     "text": "Autovac",
     "enumeration": "5"
+   },
+   "solution": "CARED",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Auto",
+       "at": 0,
+       "gives": "CAR",
+       "note": "auto is short for automobile"
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "vac",
+         "at": 4,
+         "gives": "RED",
+         "note": "to vac is to clean with a vacuum, and red is a Scots verb meaning to tidy or clear up"
+        },
+        {
+         "gives": "R"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Each half of the printed word clues a three-letter word, and the two share the middle letter.",
+     "definitionFit": "Felt concern or looked after someone, one of the odd-length entries made from two overlapping words."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -339,6 +1109,51 @@
    "clue": {
     "text": "Half of them called the Scots rabble",
     "enumeration": "6"
+   },
+   "solution": "THRANG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the Scots rabble",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Half of",
+         "at": 0,
+         "note": "half of a word is one side of it, two letters out of four"
+        }
+       ],
+       "parts": [
+        {
+         "words": "them",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "called",
+       "at": 13,
+       "gives": "RANG",
+       "note": "someone who telephoned rang"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some of the group insulted the people of Scotland.",
+     "walkthrough": "'Called' suggests name-calling, but it is a telephone call, and 'the Scots' belongs with 'rabble': the word wanted is Scots.",
+     "definitionFit": "It is the Scots form of throng, a crowd or mob."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "called"
+    }
    }
   },
   {
@@ -352,6 +1167,43 @@
    "clue": {
     "text": "Floorwalker",
     "enumeration": "9"
+   },
+   "solution": "DEVELOPER",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Floor",
+       "at": 0,
+       "gives": "DEVEL",
+       "note": "devel is a Scots verb meaning to stun or fell with a hard blow"
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "walker",
+         "at": 5,
+         "gives": "LOPER",
+         "note": "a loper is one who goes along with long strides"
+        },
+        {
+         "gives": "L"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Each half of the printed word clues a five-letter word, and the two share the middle letter. 'Floor' is a verb here, to knock down.",
+     "definitionFit": "Someone who builds on land, or a chemical that brings out a photograph, one of the odd-length entries made from two overlapping words."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -365,6 +1217,42 @@
    "clue": {
     "text": "Given to hock, Prince's kept under cover",
     "enumeration": "6"
+   },
+   "solution": "PAWNED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Given to hock",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Prince's",
+       "at": 15,
+       "gives": "P",
+       "note": "P is the abbreviation for prince"
+      },
+      {
+       "words": "kept under cover",
+       "at": 24,
+       "gives": "AWNED",
+       "note": "to awn is to shelter with an awning"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A royal who is fond of German wine has the habit hushed up.",
+     "walkthrough": "'Given to hock' looks like a fondness for white wine; hock here is the pawnbroker's shop.",
+     "definitionFit": "Goods in hock have been left with a lender as security for a loan."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hock"
+    }
    }
   },
   {
@@ -378,6 +1266,40 @@
    "clue": {
     "text": "Bought provisions etc. as a messing order",
     "enumeration": "6"
+   },
+   "solution": "ACATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bought provisions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "messing order",
+       "at": 28,
+       "note": "messing the order of something disturbs its sequence, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "etc. as a",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Food was purchased to fill a request from the regimental dining hall.",
+     "walkthrough": "'Bought' describes the provisions; it is not a verb. The mess suggested by 'messing' is a military dining room.",
+     "definitionFit": "It is an old word for purchased food, as opposed to what was produced at home, and is related to 'cates'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "messing"
+    }
    }
   },
   {
@@ -391,6 +1313,48 @@
    "clue": {
     "text": "General runs State with large numbers to suppress it",
     "enumeration": "6"
+   },
+   "solution": "TENORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "General runs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to suppress it",
+       "at": 38,
+       "note": "to suppress something is to hold it in, so one piece is kept inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "large numbers",
+       "at": 24,
+       "gives": "TENS",
+       "note": "people counted in tens are many, as in tens of thousands"
+      },
+      {
+       "words": "State",
+       "at": 13,
+       "gives": "OR",
+       "note": "OR is the postal abbreviation for the US state of Oregon"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A military dictator uses a huge force to keep the country down.",
+     "walkthrough": "'General' looks like a military ruler and 'runs' like a verb; they are an adjective and a plural noun.",
+     "definitionFit": "The tenor of a speech or a life is its general course or drift, and these are several of them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "General"
+    }
    }
   },
   {
@@ -404,6 +1368,43 @@
    "clue": {
     "text": "Hobjob",
     "enumeration": "5"
+   },
+   "solution": "IMPLY",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Hob",
+       "at": 0,
+       "gives": "IMP",
+       "note": "a hob is a mischievous sprite or elf"
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "job",
+         "at": 3,
+         "gives": "PLY",
+         "note": "to ply is to work steadily at a trade"
+        },
+        {
+         "gives": "P"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Each half of the printed word clues a three-letter word, and the two share the middle letter.",
+     "definitionFit": "To suggest without saying outright, one of the odd-length entries made from two overlapping words."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -417,6 +1418,35 @@
    "clue": {
     "text": "Pinch from box (ie snuffbox)",
     "enumeration": "4"
+   },
+   "solution": "MILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pinch from",
+      "at": 0,
+      "meaning": "to pinch from someone is to rob them, an old slang sense"
+     },
+     {
+      "text": "box",
+      "at": 11,
+      "meaning": "to box is to fight with the fists, another slang sense"
+     },
+     {
+      "text": "snuffbox",
+      "at": 19,
+      "meaning": "in Scotland this can be a container for powdered tobacco, also spelt with a U"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone helps themselves to a little powdered tobacco from its container.",
+     "walkthrough": "'Pinch' and 'box' look like a pinch of snuff and its container, but they are two verbs, stealing and fighting.",
+     "definitionFit": "As slang verbs it means to rob and to fight with fists, and as a Scots noun it is a container for snuff."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pinch"
+    }
    }
   },
   {
@@ -430,6 +1460,12 @@
    "clue": {
     "text": "Date-shell",
     "enumeration": "7"
+   },
+   "solution": "ERASURE",
+   "annotationWithheld": {
+    "why": "Date-shell: the crossings and the overlap device give ERASURE from ERAS and SURE, but the halves 'Date' and 'shell' do not clue ERAS and SURE in any sense found.",
+    "clue": "Date-shell",
+    "answer": "ERASURE"
    }
   },
   {
@@ -443,6 +1479,63 @@
    "clue": {
     "text": "Adult group of proverbial drinkers, nearly everyone legless, it can be assumed",
     "enumeration": "6"
+   },
+   "solution": "APODAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "legless, it can be assumed",
+      "at": 52
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Adult",
+       "at": 0,
+       "gives": "A",
+       "note": "A is the abbreviation for adult, as in the old film certificate"
+      },
+      {
+       "words": "group of proverbial drinkers",
+       "at": 6,
+       "gives": "POD",
+       "note": "people proverbially drink like a fish, and a pod is a school of fish or whales"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "nearly",
+         "at": 36,
+         "note": "nearly means not quite complete, so the last letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "everyone",
+         "at": 43,
+         "gives": "ALL",
+         "note": "everyone is all the people"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A party of hardened boozers has probably ended up too drunk to stand.",
+     "walkthrough": "'Legless' suggests the British slang for very drunk; here it is literal, and the proverbial drinkers are fish.",
+     "definitionFit": "It is a zoological term for creatures without feet, such as snakes and eels, which can be taken to have no legs."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "legless"
+    }
    }
   },
   {
@@ -456,6 +1549,12 @@
    "clue": {
     "text": "Stagnation",
     "enumeration": "9"
+   },
+   "solution": "REINSTATE",
+   "annotationWithheld": {
+    "why": "Stagnation: the crossings and the overlap device give REINSTATE from REINS and STATE (nation), but 'Stag' does not clue the plural REINS in any sense found.",
+    "clue": "Stagnation",
+    "answer": "REINSTATE"
    }
   },
   {
@@ -469,6 +1568,48 @@
    "clue": {
     "text": "Most young people and I have set out to take birds' eggs",
     "enumeration": "6"
+   },
+   "solution": "NEWEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Most young",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "have set out",
+       "at": 24,
+       "note": "set out here means set on the outside, so one piece surrounds the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to take birds' eggs",
+       "at": 37,
+       "gives": "NEST",
+       "note": "to nest can mean to go looking for nests to rob"
+      },
+      {
+       "words": "people and I",
+       "at": 11,
+       "gives": "WE",
+       "note": "other people and I together are we"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gang of youths has gone off with the speaker to raid nests.",
+     "walkthrough": "'Most young people' looks like one phrase; cut it after 'young'. 'Set out' is a position, not a departure.",
+     "definitionFit": "Young can mean recently begun, so the most young is the most recent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
    }
   },
   {
@@ -482,6 +1623,43 @@
    "clue": {
     "text": "Grandfather",
     "enumeration": "7"
+   },
+   "solution": "EPICURE",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Grand",
+       "at": 0,
+       "gives": "EPIC",
+       "note": "something epic is on a grand scale"
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "father",
+         "at": 5,
+         "gives": "CURE",
+         "note": "a curé is a French parish priest, addressed as Father"
+        },
+        {
+         "gives": "C"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Each half of the printed word clues a four-letter word, and the two share the middle letter. The 'father' is a priest.",
+     "definitionFit": "A person of refined taste in food and drink, one of the odd-length entries made from two overlapping words."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -495,6 +1673,35 @@
    "clue": {
     "text": "Transfer us to another house, leaving after once exchanging letters",
     "enumeration": "6"
+   },
+   "solution": "ATTORN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Transfer us to another house, leaving after once exchanging letters",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Transfer us to another house, leaving after once exchanging letters",
+       "at": 0,
+       "note": "the letters exchanged are not mail: a letter is someone who lets property, so the tenants change landlords"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People moving home depart after a single round of correspondence.",
+     "walkthrough": "'Letters' suggests either post or an alphabet trick; they are landlords, people who let houses.",
+     "definitionFit": "In law it is to transfer one's homage or tenancy from one landlord to a new one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "letters"
+    }
    }
   },
   {
@@ -508,6 +1715,59 @@
    "clue": {
     "text": "Shut out? Put in the first light, it'll give you a break",
     "enumeration": "6"
+   },
+   "solution": "HIATUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it'll give you a break",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Put in",
+       "at": 10,
+       "note": "put in means inserted, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 5,
+         "note": "out can mean dislocated or wrong, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Shut",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "the first light",
+       "at": 17,
+       "gives": "IA",
+       "note": "a light is a crossword entry, and the first is 1A, one across, with the figure written as a Roman numeral"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone locked outside is let in at dawn and can finally rest.",
+     "walkthrough": "'First light' looks like dawn, but a light is also an entry in a crossword grid.",
+     "definitionFit": "It is a gap or interruption, such as a pause in a series of events."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "light"
+    }
    }
   },
   {
@@ -521,6 +1781,48 @@
    "clue": {
     "text": "Once improperly set about company's overheads",
     "enumeration": "6"
+   },
+   "solution": "ONCOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "overheads",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "set about",
+       "at": 16,
+       "note": "set about means placed around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Once improperly",
+       "at": 0,
+       "gives": "ONST",
+       "note": "onst is an uneducated or dialect form of once"
+      },
+      {
+       "words": "company's",
+       "at": 26,
+       "gives": "CO",
+       "note": "Co is the abbreviation for company"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A firm's running expenses were at one time tackled in the wrong way.",
+     "walkthrough": "'Improperly' looks like an anagram signal; it describes a slipshod way of saying 'once'.",
+     "definitionFit": "In business it is the total of indirect expenses such as rent and lighting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "improperly"
+    }
    }
   },
   {
@@ -534,6 +1836,49 @@
    "clue": {
     "text": "Champion with superior knowledge of terrain shows sloth on fixed course (2 words)",
     "enumeration": "6"
+   },
+   "solution": "AIRACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Champion with superior knowledge of terrain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 56,
+       "note": "on sets one piece against the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sloth",
+       "at": 50,
+       "gives": "AI",
+       "note": "an ai is a three-toed sloth of South America"
+      },
+      {
+       "words": "fixed course",
+       "at": 59,
+       "gives": "RACE",
+       "note": "a race can be a set track or channel along which something runs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An expert on the local ground lazily sticks to one route.",
+     "walkthrough": "'Superior' is literal: this champion sees the terrain from above. The sloth is an animal, not laziness.",
+     "definitionFit": "A crack fighter pilot is a champion who knows the ground from a higher position."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "superior"
+    }
    }
   },
   {
@@ -547,6 +1892,43 @@
    "clue": {
     "text": "Acorn",
     "enumeration": "5"
+   },
+   "solution": "ANEAR",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "ANE",
+       "note": "ane is the Scots word for one or a"
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "corn",
+         "at": 1,
+         "gives": "EAR",
+         "note": "corn grows as an ear"
+        },
+        {
+         "gives": "E"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The printed word is cut after its first letter, and the two short words it clues share the middle letter.",
+     "definitionFit": "An old or poetic word for nearly or close to, one of the odd-length entries made from two overlapping words."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -560,6 +1942,43 @@
    "clue": {
     "text": "Snake-charming",
     "enumeration": "5"
+   },
+   "solution": "BOART",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Snake",
+       "at": 0,
+       "gives": "BOA",
+       "note": "a boa is a large constricting snake"
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "charming",
+         "at": 6,
+         "gives": "ART",
+         "note": "charming is magic, and art can mean magic, as in the black art"
+        },
+        {
+         "gives": "A"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Each half of the printed word clues a three-letter word, and the two share the middle letter.",
+     "definitionFit": "Coarse or fragmentary diamond used for industrial cutting, one of the odd-length entries made from two overlapping words."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -573,6 +1992,54 @@
    "clue": {
     "text": "Olive. (Looks easy answer for beginners)",
     "enumeration": "4"
+   },
+   "solution": "OLEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Olive. (Looks easy answer for beginners)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "for beginners",
+       "at": 26,
+       "note": "beginners are those that start, so take the letter that starts each word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Olive",
+       "at": 0
+      },
+      {
+       "words": "Looks",
+       "at": 8
+      },
+      {
+       "words": "easy",
+       "at": 14
+      },
+      {
+       "words": "answer",
+       "at": 19
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "The setter remarks that this one should suit novice solvers.",
+     "walkthrough": "The bracketed remark looks like a comment to the solver, but it is part of the wordplay, and 'Olive' both defines the answer and starts it.",
+     "definitionFit": "It is the botanical genus to which the olive tree belongs, and the clue really is easy for novices."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "beginners"
+    }
    }
   }
  ]

@@ -44,8 +44,41 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-28",
+  "check": "64 entries, 139 crossings, 0 conflicts",
+  "looked": {
+   "11-across": {
+    "answer": "MAC",
+    "sure": 95,
+    "flag": false
+   },
+   "38-across": {
+    "answer": "KEY",
+    "sure": 98,
+    "flag": false
+   },
+   "39-across": {
+    "answer": "OHM",
+    "sure": 99,
+    "flag": false
+   },
+   "9-down": {
+    "answer": "LION",
+    "sure": 97,
+    "flag": false
+   },
+   "30-down": {
+    "answer": "OLDAGE",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -58,6 +91,36 @@
    "clue": {
     "text": "Thus many began to hesitate ere joining clique in W. Country",
     "enumeration": "8"
+   },
+   "solution": "MANGABEY",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "Thus many began to hesitate ere joining clique in W. Country",
+         "at": 0,
+         "gives": "MANYBEGA",
+         "note": "as the preamble says, one run of the clue's letters is the jumble and the rest is padding: here it is the eight letters from the start of 'many'"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Latecomers dither before signing up with a West Country set.",
+     "walkthrough": "The rest of the sentence is padding: the preamble hides a jumble somewhere in it, starting where a word starts.",
+     "definitionFit": "A mangabey is a long-tailed West African monkey, one of the family that the puzzle's title points to."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -71,6 +134,58 @@
    "clue": {
     "text": "Having enough means having a feast without first begging",
     "enumeration": "4"
+   },
+   "solution": "ABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Having enough means",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 35,
+       "note": "without in its old sense of outside, so one piece stands round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a feast",
+       "at": 27,
+       "gives": "ALE",
+       "note": "an ale was once a festival at which ale was drunk, as in church-ale"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first",
+         "at": 43,
+         "note": "first asks for the opening letter only"
+        }
+       ],
+       "parts": [
+        {
+         "words": "begging",
+         "at": 49
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person of adequate wealth dines well with no need to beg beforehand.",
+     "walkthrough": "'Without' looks like 'lacking', but here it has the old sense 'outside', as in 'without the city wall'.",
+     "definitionFit": "Somebody with sufficient resources to do a thing is able to do it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   },
   {
@@ -84,6 +199,30 @@
    "clue": {
     "text": "Cloth patented by chemist and his son",
     "enumeration": "3"
+   },
+   "solution": "MAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cloth patented by chemist",
+      "at": 0,
+      "meaning": "the rubberised waterproof fabric patented by the Scottish chemist Charles Macintosh, in its short form"
+     },
+     {
+      "text": "his son",
+      "at": 30,
+      "meaning": "the Gaelic word for son, seen at the front of many Scottish surnames"
+     }
+    ],
+    "explanation": {
+     "surface": "A chemist and his boy hold the patent on a fabric.",
+     "walkthrough": "The chemist is Charles Macintosh, whose own surname opens with the word for 'son'.",
+     "definitionFit": "It is short for Macintosh's waterproof material, and also the 'son of' prefix in Scottish surnames."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "son"
+    }
    }
   },
   {
@@ -97,6 +236,48 @@
    "clue": {
     "text": "A penny to a farthing it's shaggy in Shakespeare!",
     "enumeration": "4"
+   },
+   "solution": "RAGD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shaggy in Shakespeare",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 8,
+       "note": "one thing is put to another, so the first-named is added on at the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a farthing",
+       "at": 11,
+       "gives": "RAG",
+       "note": "rag is old slang for a farthing, a quarter of an old British penny"
+      },
+      {
+       "words": "A penny",
+       "at": 0,
+       "gives": "D",
+       "note": "D is the abbreviation for an old penny, from the Latin denarius"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone bets at four to one that a Shakespearean character is hairy.",
+     "walkthrough": "'A penny to a farthing' sounds like betting odds, but it is two old British coins side by side.",
+     "definitionFit": "It is a Shakespearean form of 'ragged', used of a rough, unkempt coat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "penny"
+    }
    }
   },
   {
@@ -110,6 +291,50 @@
    "clue": {
     "text": "Makes a profit in partnership at some future time",
     "enumeration": "5"
+   },
+   "solution": "AGAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "at some future time",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Makes",
+       "at": 0,
+       "note": "makes tells you to build a word from what is named"
+      },
+      {
+       "text": "in partnership",
+       "at": 15,
+       "note": "partners join up, so the neighbouring pieces run together as one word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 6
+      },
+      {
+       "words": "profit",
+       "at": 8,
+       "gives": "GAIN",
+       "note": "a gain is a profit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A joint business will be in the black one day.",
+     "definitionFit": "To do something at a later date, once more, is to do it again."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "partnership"
+    }
    }
   },
   {
@@ -123,6 +348,60 @@
    "clue": {
     "text": "The old traitor is back in office on the council",
     "enumeration": "7"
+   },
+   "solution": "NITHING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The old traitor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 34,
+       "note": "one piece is set on to the next, joining it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 19,
+         "note": "back tells you to read a piece from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "in office",
+         "at": 24,
+         "gives": "IN",
+         "note": "a party that is in office is said to be in"
+        }
+       ]
+      },
+      {
+       "words": "the council",
+       "at": 37,
+       "gives": "THING",
+       "note": "a thing was a Scandinavian parliament or public assembly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A former turncoat regains his seat among the councillors.",
+     "walkthrough": "The council is the Norse assembly, a word still seen in Iceland's Althing.",
+     "definitionFit": "A nithing is an archaic word for an infamous coward or betrayer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "council"
+    }
    }
   },
   {
@@ -136,6 +415,36 @@
    "clue": {
     "text": "Once caused to gamble without money to back it",
     "enumeration": "5"
+   },
+   "solution": "MAGOT",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "Once caused to gamble without money to back it",
+         "at": 0,
+         "gives": "TOGAM",
+         "note": "as the preamble says, one run of the clue's letters is the jumble and the rest is padding: here it is the five letters from the start of the first 'to'"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Someone was once driven to bet with no funds behind the stake.",
+     "walkthrough": "Only the letters matter here: the preamble hides a jumble somewhere in the sentence, starting where a word starts.",
+     "definitionFit": "The magot is the Barbary ape, the tailless macaque of Gibraltar and North Africa, related to the puzzle's title."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -149,6 +458,41 @@
    "clue": {
     "text": "Post comes in at last — and about time too!",
     "enumeration": "5"
+   },
+   "solution": "STAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Post",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "comes in",
+       "at": 5,
+       "note": "comes in says the word sits inside the printed words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "at last — and about time too",
+       "at": 14,
+       "note": "the word runs across the dash here"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The long-awaited mail finally arrives.",
+     "walkthrough": "'Post' wants to be the mail; here it is the place where a person is stationed. The dash is there only to disguise the join.",
+     "definitionFit": "Each is the position a guard or official takes up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Post"
+    }
    }
   },
   {
@@ -162,6 +506,44 @@
    "clue": {
     "text": "Namely, and to wit, a recipe for parrot-wrasse",
     "enumeration": "4"
+   },
+   "solution": "SCAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "parrot-wrasse",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Namely, and to wit",
+       "at": 0,
+       "gives": "SC",
+       "note": "sc. is the abbreviation for scilicet, which means both 'namely' and 'to wit'"
+      },
+      {
+       "words": "a",
+       "at": 20
+      },
+      {
+       "words": "recipe",
+       "at": 22,
+       "gives": "R",
+       "note": "R stands for the Latin recipe, 'take', at the head of a prescription"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cook announces instructions for preparing a colourful fish.",
+     "definitionFit": "The scar, or scarus, is a brightly coloured fish with a beak-like mouth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "recipe"
+    }
    }
   },
   {
@@ -175,6 +557,40 @@
    "clue": {
     "text": "Here's one for the Scots and English!",
     "enumeration": "3"
+   },
+   "solution": "ANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one for the Scots",
+      "at": 7
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "and",
+       "at": 25,
+       "gives": "AN",
+       "note": "an, or an', is an old and dialect form of 'and'"
+      },
+      {
+       "words": "English",
+       "at": 29,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A toast is raised to two neighbouring nations.",
+     "walkthrough": "'Here's one for' sounds like a toast or a joke, but 'one' is simply the number.",
+     "definitionFit": "It is the Scottish form of the number 1."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
    }
   },
   {
@@ -188,6 +604,47 @@
    "clue": {
     "text": "A parting gift for boy bereaved has disappeared",
     "enumeration": "3"
+   },
+   "solution": "FOY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A parting gift",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "has disappeared",
+       "at": 32,
+       "note": "something that has disappeared is no longer there, so letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "for boy",
+       "at": 15,
+       "note": "these printed words are the letters to start from"
+      },
+      {
+       "words": "bereaved",
+       "at": 23,
+       "gives": "ORB",
+       "note": "orb is an obsolete adjective meaning bereft, especially of children"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The present meant for an orphaned lad at his farewell has gone missing.",
+     "walkthrough": "'Bereaved' looks as if it describes the boy, but it is a separate word: an old adjective related to 'orphan'.",
+     "definitionFit": "A foy is a Scots and dialect word for a farewell present or feast given by or to someone setting out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bereaved"
+    }
    }
   },
   {
@@ -201,6 +658,37 @@
    "clue": {
     "text": "By and large, the French may be disturbed about a kiss",
     "enumeration": "4"
+   },
+   "solution": "SAKI",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "By and large, the French may be disturbed about a kiss",
+         "at": 0,
+         "gives": "AKIS",
+         "note": "as the preamble says, one run of the clue's letters is the jumble and the rest is padding: here it is the four letters from the start of 'a' in 'a kiss'"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "The French nation is said to be easily upset by a peck on the cheek.",
+     "walkthrough": "'Disturbed' looks like a signal and 'the French' like LE or LA, but in this clue only the preamble's jumble counts.",
+     "definitionFit": "A saki is a bushy-tailed South American monkey, one of the family that the title points to."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
    }
   },
   {
@@ -214,6 +702,41 @@
    "clue": {
     "text": "Is a millstone fitting as part punishment for indolent miller?",
     "enumeration": "4"
+   },
+   "solution": "RIND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a millstone fitting",
+      "at": 3
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "as part",
+       "at": 23,
+       "note": "as part says that only some of the printed letters that follow are needed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "punishment for indolent miller",
+       "at": 31,
+       "note": "the word runs across a join between two of these words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Should a lazy miller be made to wear a heavy stone round the neck?",
+     "walkthrough": "'Fitting' reads as 'suitable', but it is a noun: a piece of the mill's equipment.",
+     "definitionFit": "A rind, or rynd, is the iron piece that supports an upper millstone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fitting"
+    }
    }
   },
   {
@@ -227,6 +750,59 @@
    "clue": {
     "text": "Vulgar old concubine has no place for 24 down",
     "enumeration": "4"
+   },
+   "solution": "MARM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vulgar old concubine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "has",
+       "at": 21,
+       "note": "the word wanted has these extra letters when it becomes the longer word, so they are taken off it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "24 down",
+       "at": 38,
+       "gives": "MARMOSET",
+       "note": "the answer to 24 down is the longer word to start from"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "no",
+         "at": 25,
+         "gives": "O",
+         "note": "O stands for zero, or none"
+        },
+        {
+         "words": "place",
+         "at": 28,
+         "gives": "SET",
+         "note": "to set something is to place it"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A coarse former mistress is given no room for a neighbour.",
+     "walkthrough": "Read it as: this word has 'no place' added to make 24 down.",
+     "definitionFit": "Marm is an uneducated form of 'ma'am', an old title for a mistress."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "place"
+    }
    }
   },
   {
@@ -240,6 +816,60 @@
    "clue": {
     "text": "Merry old gendarme at heart turns yellow",
     "enumeration": "6"
+   },
+   "solution": "FROLIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Merry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "at heart",
+       "at": 19,
+       "note": "at heart means at the centre, so one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "old gendarme",
+       "at": 6,
+       "gives": "FLIC",
+       "note": "flic is French slang for a police officer"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns",
+         "at": 28,
+         "note": "a word that turns is read in the other direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "yellow",
+         "at": 34,
+         "gives": "OR",
+         "note": "or is the heraldic word for gold or yellow"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A jolly French policeman proves to be a coward underneath.",
+     "walkthrough": "'Turns yellow' looks like losing courage, but 'turns' acts on the colour.",
+     "definitionFit": "Frolic was once an adjective meaning full of fun, like 'frolicsome'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "yellow"
+    }
    }
   },
   {
@@ -253,6 +883,44 @@
    "clue": {
     "text": "Are connected to a theatre floor",
     "enumeration": "4"
+   },
+   "solution": "AREA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "theatre floor",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "connected to",
+       "at": 4,
+       "note": "connected to says that the neighbouring words are joined up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Are",
+       "at": 0,
+       "note": "this word is used exactly as printed"
+      },
+      {
+       "words": "a",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain things are fixed to the boards of a playhouse.",
+     "definitionFit": "In North American usage it can mean the main ground-level seating of a theatre."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "connected"
+    }
    }
   },
   {
@@ -266,6 +934,39 @@
    "clue": {
     "text": "Fish 'n' razor-fish!",
     "enumeration": "5"
+   },
+   "solution": "SOLEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "razor-fish",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fish",
+       "at": 0,
+       "gives": "SOLE",
+       "note": "a sole is a flatfish"
+      },
+      {
+       "words": "'n'",
+       "at": 5,
+       "gives": "N",
+       "note": "'n' stands for 'and', and gives just its letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fishmonger calls out two of the wares on sale.",
+     "definitionFit": "Solen is the genus of the razor-shell, a burrowing bivalve mollusc."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -279,6 +980,47 @@
    "clue": {
     "text": "Place where I lost a foreign coin",
     "enumeration": "4"
+   },
+   "solution": "LIEU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Place",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "lost",
+       "at": 14,
+       "note": "the coin is what remains once the letter is lost, so here that letter is put back in"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a foreign coin",
+       "at": 19,
+       "gives": "LEU",
+       "note": "the leu is the currency unit of Romania"
+      },
+      {
+       "words": "I",
+       "at": 12,
+       "note": "the letter itself, as printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller recalls the spot where some holiday change went missing.",
+     "walkthrough": "Work backwards: a word for 'place' that has lost its I leaves a coin.",
+     "definitionFit": "It is the French word for a location, used in English in the phrase 'in lieu of'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "I"
+    }
    }
   },
   {
@@ -292,6 +1034,60 @@
    "clue": {
     "text": "Stand back! Lizard in New Mexico is injurious",
     "enumeration": "6"
+   },
+   "solution": "MALIGN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "injurious",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Stand back",
+       "at": 0,
+       "note": "stand back orders a word to face the other way, so it is read from its end"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 19,
+         "note": "in puts one piece inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "New Mexico",
+         "at": 22,
+         "gives": "NM",
+         "note": "NM is the postal abbreviation for New Mexico"
+        },
+        {
+         "words": "Lizard",
+         "at": 12,
+         "gives": "GILA",
+         "note": "the gila, or Gila monster, is a venomous lizard of the American south-west"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Keep your distance from a dangerous reptile in the American south-west.",
+     "walkthrough": "The whole assembled string turns round, not just the reptile.",
+     "definitionFit": "Something that has a harmful influence is malign."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stand"
+    }
    }
   },
   {
@@ -308,6 +1104,45 @@
     "asPrinted": [
      "acolyths"
     ]
+   },
+   "solution": "ACTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "short prayers",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Unholy",
+       "at": 0,
+       "note": "read it as un-holy: the letters of 'holy' are to be removed, though they do not stand in that order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "acolyths",
+       "at": 7,
+       "note": "an old spelling of acolytes, used here for its letters"
+      },
+      {
+       "gives": "OLYH"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wicked altar servers cannot be bothered with long devotions.",
+     "walkthrough": "The odd spelling 'acolyths' is needed for its H. The letters of 'holy' come out in a different order from the one they are spelt in.",
+     "definitionFit": "An act of contrition or an act of faith is a brief devotional formula in the Catholic Church."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Unholy"
+    }
    }
   },
   {
@@ -321,6 +1156,48 @@
    "clue": {
     "text": "Horsefly about to settle on a turf-swindler",
     "enumeration": "4"
+   },
+   "solution": "CLEG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Horsefly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to settle on",
+       "at": 15,
+       "note": "to settle on something is to come to rest against it, so one piece joins the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "about",
+       "at": 9,
+       "gives": "C",
+       "note": "C is the abbreviation for circa, meaning about"
+      },
+      {
+       "words": "a turf-swindler",
+       "at": 28,
+       "gives": "LEG",
+       "note": "leg is short for blackleg, a racecourse cheat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An insect is on the point of landing on a racecourse cheat.",
+     "walkthrough": "The turf is horse racing, where a blackleg was a dishonest bookmaker.",
+     "definitionFit": "A cleg is a biting insect, also called a gadfly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -334,6 +1211,36 @@
    "clue": {
     "text": "Spurious documents scattered about in tribute to dictator",
     "enumeration": "4"
+   },
+   "solution": "DOUC",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "Spurious documents scattered about in tribute to dictator",
+         "at": 0,
+         "gives": "DOCU",
+         "note": "as the preamble says, one run of the clue's letters is the jumble and the rest is padding: here it is the first four letters of 'documents'"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Forged papers are strewn around in honour of a tyrant.",
+     "walkthrough": "'Spurious' and 'scattered' look like signals, but only the preamble's jumble counts.",
+     "definitionFit": "The douc is a colourful leaf-eating monkey of south-east Asia, one of the family that the title points to."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -347,6 +1254,30 @@
    "clue": {
     "text": "The preparation of a surface to take plaster is essential",
     "enumeration": "3"
+   },
+   "solution": "KEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The preparation of a surface to take plaster",
+      "at": 0,
+      "meaning": "roughening a wall so that plaster will grip it"
+     },
+     {
+      "text": "essential",
+      "at": 48,
+      "meaning": "of crucial importance, as in an essential worker or a vital point"
+     }
+    ],
+    "explanation": {
+     "surface": "A decorator insists that a wall be made ready before work starts.",
+     "walkthrough": "The first half is a builder's term that few solvers will know, so the second half is the way in.",
+     "definitionFit": "It is the roughness that lets plaster grip a wall, and an adjective for something crucial."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "essential"
+    }
    }
   },
   {
@@ -360,6 +1291,31 @@
    "clue": {
     "text": "German electrician who found fame in the Resistance unit",
     "enumeration": "3"
+   },
+   "solution": "OHM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "German electrician who found fame",
+      "at": 0,
+      "meaning": "the physicist Georg Simon, who studied electric currents and gave his name to a law"
+     },
+     {
+      "text": "Resistance unit",
+      "at": 41,
+      "meaning": "the standard measure of electrical resistance"
+     }
+    ],
+    "explanation": {
+     "surface": "A German tradesman becomes a hero of the wartime underground.",
+     "walkthrough": "The capital R suggests the wartime Resistance; it is the electrical kind.",
+     "definitionFit": "The physicist Georg Ohm gave his surname to the measure of how strongly a conductor opposes current."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Resistance"
+    }
    }
   },
   {
@@ -373,6 +1329,47 @@
    "clue": {
     "text": "Smuggled ring in sheepskin leather",
     "enumeration": "4"
+   },
+   "solution": "ROAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sheepskin leather",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Smuggled",
+       "at": 0,
+       "gives": "RAN",
+       "note": "to run goods is to smuggle them, so ran means smuggled"
+      },
+      {
+       "words": "ring",
+       "at": 9,
+       "gives": "O",
+       "note": "the letter O is shaped like a ring"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Jewellery is sneaked past customs in a leather pouch.",
+     "definitionFit": "Roan is a soft material made from sheepskin and used in bookbinding."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ring"
+    }
    }
   },
   {
@@ -386,6 +1383,48 @@
    "clue": {
     "text": "Confined by H.M., a long time however short is severe",
     "enumeration": "5"
+   },
+   "solution": "EAGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "severe",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Confined by",
+       "at": 0,
+       "note": "confined by means shut in, so one piece has another round it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "H.M.",
+       "at": 12,
+       "gives": "ER",
+       "note": "Her Majesty in 1975 was Queen Elizabeth, whose cipher was ER"
+      },
+      {
+       "words": "a long time however short",
+       "at": 18,
+       "gives": "AGE",
+       "note": "an age is a long time, even though the word is a short one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Any spell in one of Her Majesty's prisons is harsh.",
+     "walkthrough": "H.M. suggests Her Majesty's Prison, but it is only the Queen's initials, Elizabeth Regina.",
+     "definitionFit": "Eager once meant keen in the sense of sharp or biting, as in Hamlet's 'an eager air'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "short"
+    }
    }
   },
   {
@@ -399,6 +1438,36 @@
    "clue": {
     "text": "Chances of getting us a job in a tourney are just about nil",
     "enumeration": "5"
+   },
+   "solution": "SAJOU",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "Chances of getting us a job in a tourney are just about nil",
+         "at": 0,
+         "gives": "USAJO",
+         "note": "as the preamble says, one run of the clue's letters is the jumble and the rest is padding: here it is the five letters from the start of 'us'"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Out-of-work players have almost no hope of being hired for a tournament.",
+     "walkthrough": "'Tourney' and 'about' hint at other tricks, but in this clue only the preamble's jumble counts.",
+     "definitionFit": "A sajou is a South American capuchin or spider monkey, one of the family that the title points to."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -412,6 +1481,54 @@
    "clue": {
     "text": "After one passionate outburst, I displayed little breadth in composition",
     "enumeration": "7"
+   },
+   "solution": "ANGUSTI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "displayed little breadth in composition",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "After",
+       "at": 0,
+       "note": "after says that what follows in the clue comes later in the word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one",
+       "at": 6,
+       "gives": "AN",
+       "note": "an is the indefinite article, meaning one"
+      },
+      {
+       "words": "passionate outburst",
+       "at": 10,
+       "gives": "GUST",
+       "note": "a gust is a sudden burst of wind or of passion"
+      },
+      {
+       "words": "I",
+       "at": 31,
+       "note": "the letter itself, as printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer loses their temper once and then turns out a narrow-minded essay.",
+     "walkthrough": "'Composition' is not an essay: it means forming compound words, so the definition is a prefix.",
+     "definitionFit": "Angusti- is a prefix meaning narrow, used in compounds such as 'angustifoliate', having slender leaves."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "composition"
+    }
    }
   },
   {
@@ -425,6 +1542,41 @@
    "clue": {
     "text": "Two consecutive letters and one product of canarium",
     "enumeration": "5"
+   },
+   "solution": "ELEMI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "product of canarium",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Two consecutive letters",
+       "at": 0,
+       "gives": "ELEM",
+       "note": "el and em are the names of L and M, neighbours in the alphabet"
+      },
+      {
+       "words": "one",
+       "at": 28,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pair of letters arrives with something made from a tropical tree.",
+     "walkthrough": "The two letters are spelt out by their names, not written singly.",
+     "definitionFit": "Elemi is a fragrant resin obtained from Canarium trees."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "letters"
+    }
    }
   },
   {
@@ -438,6 +1590,48 @@
    "clue": {
     "text": "Frantic cry for victory? Sounds the reverse!",
     "enumeration": "4"
+   },
+   "solution": "EVOE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frantic cry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "EVOE",
+     "indicators": [
+      {
+       "text": "Sounds",
+       "at": 25,
+       "note": "sounds says a word is taken by ear, not by spelling"
+      },
+      {
+       "text": "the reverse",
+       "at": 32,
+       "note": "the reverse says to take the two initials in the opposite order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "victory",
+       "at": 16,
+       "gives": "EV",
+       "note": "VE is victory in Europe, as in VE Day; its initials are said the other way round, 'ee-vee'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wild shout goes up that seems more like defeat than triumph.",
+     "walkthrough": "The cry is pronounced 'ee-vee', whatever its spelling suggests.",
+     "definitionFit": "It is the ecstatic shout of the followers of Bacchus."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sounds"
+    }
    }
   },
   {
@@ -451,6 +1645,40 @@
    "clue": {
     "text": "Not corrected in class because I didn't utter a word",
     "enumeration": "3"
+   },
+   "solution": "RAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not corrected",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "in says the word is to be found inside the printed words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "class because I didn't utter a word",
+       "at": 17,
+       "note": "the word runs across a join between two of these words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A silent pupil escapes the teacher's notice.",
+     "definitionFit": "Raw data or raw proofs have not yet been checked or edited."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "corrected"
+    }
    }
   },
   {
@@ -464,6 +1692,41 @@
    "clue": {
     "text": "Carry forward and add a note",
     "enumeration": "4"
+   },
+   "solution": "TOTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Carry forward",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "add",
+       "at": 18,
+       "gives": "TOT",
+       "note": "to tot, or tot up, is to add"
+      },
+      {
+       "words": "a note",
+       "at": 22,
+       "gives": "E",
+       "note": "E is a note of the musical scale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bookkeeper finishes a column of figures and writes a comment.",
+     "walkthrough": "The surface is all bookkeeping, but 'note' is musical and 'carry' is physical.",
+     "definitionFit": "To tote is to lug something along with you."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
    }
   },
   {
@@ -477,6 +1740,36 @@
    "clue": {
     "text": "It's patent such wooden raillery is in jest",
     "enumeration": "8"
+   },
+   "solution": "WANDEROO",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "It's patent such wooden raillery is in jest",
+         "at": 0,
+         "gives": "WOODENRA",
+         "note": "as the preamble says, one run of the clue's letters is the jumble and the rest is padding: here it is the eight letters from the start of 'wooden'"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Such clumsy teasing is obviously not meant seriously.",
+     "walkthrough": "The rest of the sentence is padding: the preamble hides a jumble somewhere in it, starting where a word starts.",
+     "definitionFit": "The wanderoo is a langur of Sri Lanka or the lion-tailed macaque, one of the family that the title points to."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -490,6 +1783,36 @@
    "clue": {
     "text": "What a temptation it is at first to withdraw a month's salary",
     "enumeration": "4"
+   },
+   "solution": "MONA",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "What a temptation it is at first to withdraw a month's salary",
+         "at": 0,
+         "gives": "AMON",
+         "note": "as the preamble says, one run of the clue's letters is the jumble and the rest is padding: here it is the four letters from the start of 'a' in 'a month's'"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Payday comes, and it is hard not to take out every penny at once.",
+     "walkthrough": "'At first' looks like a signal for initials, but in this clue only the preamble's jumble counts.",
+     "definitionFit": "The mona is a small West African monkey, one of the family that the title points to."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -503,6 +1826,58 @@
    "clue": {
     "text": "Sloth consumed my first friend",
     "enumeration": "3"
+   },
+   "solution": "AMI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "friend",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "consumed",
+       "at": 6,
+       "note": "something consumed is swallowed, so one piece ends up inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sloth",
+       "at": 0,
+       "gives": "AI",
+       "note": "an ai is a three-toed sloth"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first",
+         "at": 18,
+         "note": "first asks for the opening letter only"
+        }
+       ],
+       "parts": [
+        {
+         "words": "my",
+         "at": 15
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Laziness was the ruin of an early companion.",
+     "walkthrough": "'Sloth' is the animal, not the sin.",
+     "definitionFit": "It is the French word for a pal, also found in English dictionaries."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sloth"
+    }
    }
   },
   {
@@ -516,6 +1891,53 @@
    "clue": {
     "text": "Spruce up-ended displays that spent bark",
     "enumeration": "5"
+   },
+   "solution": "NATTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spruce",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up-ended",
+       "at": 7,
+       "note": "something up-ended in a down light is turned over, so it is read from the bottom"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "that",
+         "at": 25,
+         "gives": "YT",
+         "note": "yt is an old written abbreviation for 'that'"
+        },
+        {
+         "words": "spent bark",
+         "at": 30,
+         "gives": "TAN",
+         "note": "tan is oak bark, including the used bark left over from a tannery"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fallen conifer shows its dead outer layer.",
+     "walkthrough": "'Spruce' looks like the tree, but it is an adjective.",
+     "definitionFit": "Both words describe someone smart and trim in appearance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Spruce"
+    }
    }
   },
   {
@@ -529,6 +1951,36 @@
    "clue": {
     "text": "Davy's possession suggests a dealer in bolts and bars",
     "enumeration": "6"
+   },
+   "solution": "BANDAR",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "Davy's possession suggests a dealer in bolts and bars",
+         "at": 0,
+         "gives": "ANDBAR",
+         "note": "as the preamble says, one run of the clue's letters is the jumble and the rest is padding: here it is the six letters from the start of 'and'"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Davy's belongings make him look like an ironmonger.",
+     "walkthrough": "'Davy's possession' wants to be his locker, but in this clue only the preamble's jumble counts.",
+     "definitionFit": "Bandar is the Hindi name for the rhesus monkey, known from Kipling's Bandar-log, and fits the title."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -542,6 +1994,53 @@
    "clue": {
     "text": "A bomb in the bar gets the poor fellow",
     "enumeration": "3"
+   },
+   "solution": "EGG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bomb",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in says the word wanted sits inside another word to make a longer one"
+      },
+      {
+       "text": "gets",
+       "at": 18,
+       "note": "gets says what results from that, so work back from the result"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the poor fellow",
+       "at": 23,
+       "gives": "BEGGAR",
+       "note": "a beggar is a very poor person"
+      },
+      {
+       "words": "the bar",
+       "at": 10,
+       "gives": "BAR",
+       "note": "this word is the wrapper, and is taken away from the longer word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An explosion in a pub claims an unlucky drinker.",
+     "walkthrough": "Work backwards: this word put 'in the bar' makes the poor fellow.",
+     "definitionFit": "It is old military slang for an explosive dropped from the air."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bar"
+    }
    }
   },
   {
@@ -555,6 +2054,36 @@
    "clue": {
     "text": "A Samaritan is, with justification, one in good repute",
     "enumeration": "7"
+   },
+   "solution": "TAMARIN",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "A Samaritan is, with justification, one in good repute",
+         "at": 0,
+         "gives": "MARITAN",
+         "note": "as the preamble says, one run of the clue's letters is the jumble and the rest is padding: here it is the last seven letters of 'Samaritan'"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A person who helps strangers rightly enjoys a good name.",
+     "walkthrough": "Here the jumbled run finishes where a word finishes, the preamble's other option.",
+     "definitionFit": "A tamarin is a small, silky South American monkey, one of the family that the title points to."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -568,6 +2097,62 @@
    "clue": {
     "text": "I could start on seaweed to produce fungus",
     "enumeration": "6"
+   },
+   "solution": "AGARIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fungus",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 14,
+       "note": "in a down light a piece that is on another stands above it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "seaweed",
+       "at": 17,
+       "gives": "AGAR",
+       "note": "agar is a jelly-yielding seaweed"
+      },
+      {
+       "words": "I",
+       "at": 0,
+       "note": "the letter itself, as printed"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "start",
+         "at": 8,
+         "note": "start asks for the opening letter only"
+        }
+       ],
+       "parts": [
+        {
+         "words": "could",
+         "at": 2
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grower plans to raise mushrooms on a bed of kelp.",
+     "definitionFit": "An agaric is a member of the mushroom family, such as the fly agaric."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "start"
+    }
    }
   },
   {
@@ -581,6 +2166,60 @@
    "clue": {
     "text": "Back in this country one is secure",
     "enumeration": "3"
+   },
+   "solution": "BAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "secure",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Back",
+         "at": 0,
+         "note": "back tells you to read a piece from its end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "this country",
+         "at": 8,
+         "gives": "GB",
+         "note": "GB is Great Britain, the home country of a British paper"
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 21,
+       "gives": "A",
+       "note": "a means one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A returning traveller feels safe at home.",
+     "walkthrough": "'Secure' reads as an adjective meaning safe, but it is a verb.",
+     "definitionFit": "To bag something, such as a good seat, is to get hold of it for yourself."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "secure"
+    }
    }
   },
   {
@@ -594,6 +2233,30 @@
    "clue": {
     "text": "A wild animal used to be worth 74 shillings in Scotland",
     "enumeration": "4"
+   },
+   "solution": "LION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A wild animal",
+      "at": 0,
+      "meaning": "the big cat known as the king of beasts"
+     },
+     {
+      "text": "used to be worth 74 shillings in Scotland",
+      "at": 14,
+      "meaning": "an old Scottish gold coin that carried a picture of the beast and passed for 74 shillings"
+     }
+    ],
+    "explanation": {
+     "surface": "Beasts once fetched a good price in the Highlands.",
+     "walkthrough": "The shilling was an old British coin, a twentieth of a pound.",
+     "definitionFit": "The big cat gave its name to a Scottish gold coin that bore its image."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "worth"
+    }
    }
   },
   {
@@ -607,6 +2270,36 @@
    "clue": {
     "text": "That bell's tune is like a discordant clarion and about 50 more",
     "enumeration": "8"
+   },
+   "solution": "ENTELLUS",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "That bell's tune is like a discordant clarion and about 50 more",
+         "at": 0,
+         "gives": "ELLSTUNE",
+         "note": "as the preamble says, one run of the clue's letters is the jumble and the rest is padding: here it is the eight letters up to the end of 'tune'"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "One chime sounds as harsh as dozens of trumpets.",
+     "walkthrough": "'Discordant' and '50' look like a signal and an L, but in this clue only the preamble's jumble counts.",
+     "definitionFit": "The entellus is the hanuman, the sacred langur of India, one of the family that the title points to."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -620,6 +2313,36 @@
    "clue": {
     "text": "If enough coin is passed round, each Mac becomes ingratiating",
     "enumeration": "6"
+   },
+   "solution": "CHACMA",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "If enough coin is passed round, each Mac becomes ingratiating",
+         "at": 0,
+         "gives": "ACHMAC",
+         "note": "as the preamble says, one run of the clue's letters is the jumble and the rest is padding: here it is the six letters up to the end of 'Mac'"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Scotsmen turn charming once there is enough money going about.",
+     "walkthrough": "Here the jumbled run finishes where a word finishes, the preamble's other option.",
+     "definitionFit": "The chacma is a large baboon of southern Africa, one of the primates that the title points to."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -633,6 +2356,47 @@
    "clue": {
     "text": "Scot rushes for payment — in withdrawn rupees?",
     "enumeration": "4"
+   },
+   "solution": "RINS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scot rushes for payment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "withdrawn",
+       "at": 29,
+       "note": "withdrawn is read as drawn apart, so the two letters separate and leave room between them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rupees",
+       "at": 39,
+       "gives": "RS"
+      },
+      {
+       "words": "in",
+       "at": 26,
+       "gives": "IN",
+       "note": "this word is used as printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Scotsman hurries to collect money in an obsolete Indian currency.",
+     "walkthrough": "'Withdrawn' does not mean taken out of circulation: it pulls a pair of letters apart.",
+     "definitionFit": "To rin is Scots for to run, so a Scot who hurries for money does this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "withdrawn"
+    }
    }
   },
   {
@@ -646,6 +2410,52 @@
    "clue": {
     "text": "It's easily managed when the medico brings up the old priest",
     "enumeration": "6"
+   },
+   "solution": "DOCILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "easily managed",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the medico",
+       "at": 25,
+       "gives": "DOC",
+       "note": "doc is a familiar word for a doctor"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "brings up",
+         "at": 36,
+         "note": "in a down light, bringing something up makes it read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the old priest",
+         "at": 46,
+         "gives": "ELI",
+         "note": "Eli was the elderly priest who raised Samuel in the Bible"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Raising an aged clergyman is no trouble for a doctor.",
+     "definitionFit": "A tame, obedient animal or person gives its handler no trouble."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "brings"
+    }
    }
   },
   {
@@ -659,6 +2469,40 @@
    "clue": {
     "text": "An aged hawk provides very good measure",
     "enumeration": "5"
+   },
+   "solution": "SOARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An aged hawk",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "very",
+       "at": 22,
+       "gives": "SO",
+       "note": "so can mean very, as in 'so kind'"
+      },
+      {
+       "words": "good measure",
+       "at": 27,
+       "gives": "ARE",
+       "note": "an are is a metric unit of area, a hundred square metres"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly bird of prey turns out to be generously useful.",
+     "definitionFit": "A soare, or sore hawk, is a falconer's term for a bird of the first year, before it has moulted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "measure"
+    }
    }
   },
   {
@@ -672,6 +2516,46 @@
    "clue": {
     "text": "Odd looks in rendering Greek drinking song taken up by guests",
     "enumeration": "7"
+   },
+   "solution": "SKOLION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Greek drinking song taken up by guests",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Odd",
+       "at": 0,
+       "note": "odd means strange or irregular, so the letters are out of their usual order"
+      },
+      {
+       "text": "rendering",
+       "at": 13,
+       "note": "a rendering is a new version, so the letters are presented in another form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "looks in",
+       "at": 4,
+       "note": "these printed words supply all the letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A singer pulls strange faces while performing a Greek tavern number.",
+     "walkthrough": "'In' looks like a link word, but its letters are needed.",
+     "definitionFit": "A skolion was sung at ancient banquets by each diner in turn, to the lyre."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "looks"
+    }
    }
   },
   {
@@ -685,6 +2569,55 @@
    "clue": {
     "text": "A curious and loveless action. It's grotesque",
     "enumeration": "5"
+   },
+   "solution": "ANTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "grotesque",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "curious",
+       "at": 2,
+       "note": "curious means strange, so the letters appear in an unusual order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "loveless",
+         "at": 14,
+         "note": "love is nil in tennis, so loveless means without the letter shaped like zero"
+        }
+       ],
+       "parts": [
+        {
+         "words": "action",
+         "at": 23,
+         "note": "this printed word supplies the letters"
+        },
+        {
+         "gives": "O"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something strange and unfeeling is done, and it is hideous.",
+     "definitionFit": "Antic is an old adjective for something bizarre or fantastic, as in Hamlet's 'antic disposition'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "loveless"
+    }
    }
   },
   {
@@ -698,6 +2631,36 @@
    "clue": {
     "text": "For buyer who wants a cure, most are made up to order",
     "enumeration": "8"
+   },
+   "solution": "MARMOSET",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "For buyer who wants a cure, most are made up to order",
+         "at": 0,
+         "gives": "MOSTAREM",
+         "note": "as the preamble says, one run of the clue's letters is the jumble and the rest is padding: here it is the eight letters from the start of 'most'"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Chemists mix nearly every remedy for the individual customer.",
+     "walkthrough": "'Made up' looks like a signal, but in this clue only the preamble's jumble counts.",
+     "definitionFit": "A marmoset is a tiny South American monkey, one of the family that the title points to."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -711,6 +2674,47 @@
    "clue": {
     "text": "Overflow engulfed 50 in this region",
     "enumeration": "5"
+   },
+   "solution": "REALM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this region",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "engulfed",
+       "at": 9,
+       "note": "engulfed means swallowed up, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Overflow",
+       "at": 0,
+       "gives": "REAM",
+       "note": "to ream is a dialect word meaning to foam or brim over"
+      },
+      {
+       "words": "50",
+       "at": 18,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A flood swallowed dozens of people in the district.",
+     "definitionFit": "It is a domain or territory, such as a kingdom."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Overflow"
+    }
    }
   },
   {
@@ -724,6 +2728,52 @@
    "clue": {
     "text": "Safe? Yes, but see me after the wine!",
     "enumeration": "5"
+   },
+   "solution": "PETER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Safe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Yes, but",
+       "at": 6,
+       "note": "yes, but says there is more to be added before the longer word is complete"
+      },
+      {
+       "text": "after",
+       "at": 22,
+       "note": "after says these words follow the one wanted, so they come off the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the wine",
+       "at": 28,
+       "gives": "PETERSEEME",
+       "note": "Peter-see-me is an old name for a sweet Spanish wine"
+      },
+      {
+       "words": "see me",
+       "at": 15,
+       "note": "these printed words are the ones taken away"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cautious host agrees, but asks for a word once the bottle is empty.",
+     "walkthrough": "Work backwards: the wine is Peter-see-me, a corruption of Pedro Ximenez, and 'see me' follows the word you want.",
+     "definitionFit": "It is underworld slang for a strongbox, hence 'peterman' for one who cracks them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Safe"
+    }
    }
   },
   {
@@ -737,6 +2787,36 @@
    "clue": {
     "text": "How delightful to bring us in a god-awful piece of old china!",
     "enumeration": "7"
+   },
+   "solution": "SAGOUIN",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "How delightful to bring us in a god-awful piece of old china",
+         "at": 0,
+         "gives": "USINAGO",
+         "note": "as the preamble says, one run of the clue's letters is the jumble and the rest is padding: here it is the seven letters from the start of 'us'"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A host politely thanks guests for a hideous antique vase.",
+     "walkthrough": "'Awful' looks like a signal, but in this clue only the preamble's jumble counts.",
+     "definitionFit": "A sagouin is a small South American monkey, such as the titi, and belongs to the family in the title."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -749,6 +2829,30 @@
    "length": 6,
    "clue": {
     "text": "Former generation was a regret to Disraeli (6, two words)"
+   },
+   "solution": "OLDAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Former generation",
+      "at": 0,
+      "meaning": "a past era, taking the two words separately"
+     },
+     {
+      "text": "a regret to Disraeli",
+      "at": 22,
+      "meaning": "the last of three stages of life in Disraeli's saying, after youth, 'a blunder', and manhood, 'a struggle'"
+     }
+    ],
+    "explanation": {
+     "surface": "The Victorian statesman was sorry about his predecessors.",
+     "walkthrough": "Disraeli wrote in his novel Coningsby: 'Youth is a blunder; Manhood a struggle; Old Age a regret.'",
+     "definitionFit": "It can be read as a bygone era, and it is the stage of life Disraeli summed up as 'a regret'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "generation"
+    }
    }
   },
   {
@@ -762,6 +2866,36 @@
    "clue": {
     "text": "Provided you arrive back in the end, you should run gladly",
     "enumeration": "6"
+   },
+   "solution": "LANGUR",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "Provided you arrive back in the end, you should run gladly",
+         "at": 0,
+         "gives": "RUNGLA",
+         "note": "as the preamble says, one run of the clue's letters is the jumble and the rest is padding: here it is the six letters from the start of 'run'"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A jogger is cheered by the promise of getting home.",
+     "walkthrough": "'Back' looks like a reversal signal, but in this clue only the preamble's jumble counts.",
+     "definitionFit": "A langur is a slender, long-tailed Asian monkey, one of the family that the title points to."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -775,6 +2909,48 @@
    "clue": {
     "text": "It's a somite without hesitation, blockhead!",
     "enumeration": "6"
+   },
+   "solution": "MEROME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a somite",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 14,
+       "note": "without in its old sense of outside, so one piece stands round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "blockhead",
+       "at": 34,
+       "gives": "MOME",
+       "note": "mome is an old word for a fool"
+      },
+      {
+       "words": "hesitation",
+       "at": 22,
+       "gives": "ER",
+       "note": "er is a sound made while hesitating"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone snaps the correct biological term at a slow pupil.",
+     "walkthrough": "'Without' looks like an order to remove something, but it has the old sense 'outside'.",
+     "definitionFit": "Both are names for one body segment of an animal such as a worm."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   },
   {
@@ -788,6 +2964,36 @@
    "clue": {
     "text": "Ivy climbed up and hung one on a broken rail",
     "enumeration": "6"
+   },
+   "solution": "GUENON",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "Ivy climbed up and hung one on a broken rail",
+         "at": 0,
+         "gives": "UNGONE",
+         "note": "as the preamble says, one run of the clue's letters is the jumble and the rest is padding: here it is the six letters up to the end of 'one'"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A climbing plant drapes itself over a damaged fence.",
+     "walkthrough": "'Climbed up' and 'broken' look like signals, but in this clue only the preamble's jumble counts.",
+     "definitionFit": "A guenon is a long-tailed African monkey, one of the family that the title points to."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -801,6 +3007,52 @@
    "clue": {
     "text": "Provincial squirrels nest in the tops of cedars and great elms",
     "enumeration": "4"
+   },
+   "solution": "CAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Provincial squirrels nest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "tops of",
+       "at": 33,
+       "note": "tops of asks for the opening letter of each word, uppermost in a down light"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cedars",
+       "at": 41
+      },
+      {
+       "words": "and",
+       "at": 48
+      },
+      {
+       "words": "great",
+       "at": 52
+      },
+      {
+       "words": "elms",
+       "at": 58
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Country squirrels make their homes high in the trees.",
+     "walkthrough": "'Nest' looks like a verb, but it is a noun. The missing apostrophe in 'squirrels' is part of the disguise.",
+     "definitionFit": "Cage is a dialect word for a squirrel's home, also called a drey."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nest"
+    }
    }
   },
   {
@@ -812,8 +3064,43 @@
    },
    "length": 5,
    "clue": {
-    "text": "Ruler in India take a ride in a howdah",
+    "text": "Ruler in India takes a ride in a howdah",
     "enumeration": "5"
+   },
+   "solution": "KESAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ruler in India",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in a howdah",
+       "at": 28,
+       "note": "a howdah is a seat that carries its passenger on an elephant, so the word is carried inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "takes a ride",
+       "at": 15,
+       "note": "the word runs across the joins between these words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A maharajah goes for a trip on an elephant.",
+     "walkthrough": "The British monarch was styled Kaisar-i-Hind, 'Emperor of India', also spelt with an E.",
+     "definitionFit": "Kesar is an old spelling of Kaiser, an emperor, the title used by the British monarch in India."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ride"
+    }
    }
   },
   {
@@ -827,6 +3114,51 @@
    "clue": {
     "text": "It's just sentimental glamour but Henry takes a look",
     "enumeration": "4"
+   },
+   "solution": "HALO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's just sentimental glamour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 40,
+       "note": "takes says one piece picks up the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Henry",
+       "at": 34,
+       "gives": "H",
+       "note": "H is the abbreviation for the henry, a unit of inductance"
+      },
+      {
+       "words": "a",
+       "at": 46
+      },
+      {
+       "words": "look",
+       "at": 48,
+       "gives": "LO",
+       "note": "lo is an old word meaning look or behold"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Henry peeps at something pretty but sugary.",
+     "definitionFit": "A halo is the idealised glow with which feeling surrounds a loved person or thing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Henry"
+    }
    }
   },
   {
@@ -840,6 +3172,36 @@
    "clue": {
     "text": "French comic says 'I'm about all right, Jacques!'—that should get a laugh!",
     "enumeration": "4"
+   },
+   "solution": "MICO",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "French comic says 'I'm about all right, Jacques!'—that should get a laugh",
+         "at": 0,
+         "gives": "COMI",
+         "note": "as the preamble says, one run of the clue's letters is the jumble and the rest is padding: here it is the first four letters of 'comic'"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A Parisian comedian tries out a feeble line on Jacques.",
+     "walkthrough": "'French' and 'about' look like working parts, but in this clue only the preamble's jumble counts.",
+     "definitionFit": "A mico is a small South American marmoset, one of the family that the title points to."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -853,6 +3215,45 @@
    "clue": {
     "text": "Rich black variety of lignite on the counter",
     "enumeration": "3"
+   },
+   "solution": "JET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rich black variety of lignite",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 30,
+       "note": "the word wanted has 'on' added to make a longer one, so those letters come off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the counter",
+       "at": 33,
+       "gives": "JETON",
+       "note": "a jeton, or jetton, is a counter or token used in play"
+      },
+      {
+       "gives": "ON"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shopkeeper sets out a dark kind of coal for customers.",
+     "walkthrough": "Read it as an addition: this word with 'on' becomes the counter, which is a token and not a shop fitting.",
+     "definitionFit": "It is the hard dark stone, a form of coal, carved and polished for jewellery."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "counter"
+    }
    }
   },
   {
@@ -866,6 +3267,41 @@
    "clue": {
     "text": "Pepper up an intoxicating Hawaiian drink",
     "enumeration": "3"
+   },
+   "solution": "AVA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an intoxicating Hawaiian drink",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "palindrome",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 7,
+       "note": "up, in a down light, says the word may be read upwards with no change"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pepper",
+       "at": 0,
+       "gives": "AVA",
+       "note": "the ..., or kava, is a shrub of the pepper family"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A barman spices a strong cocktail from the Pacific.",
+     "definitionFit": "It is the Polynesian liquor also called kava, made from the root of the plant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pepper"
+    }
    }
   },
   {
@@ -879,6 +3315,47 @@
    "clue": {
     "text": "Game down under adds up to such a small number",
     "enumeration": "3"
+   },
+   "solution": "TWO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "such a small number",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "adds",
+       "at": 16,
+       "note": "the word wanted adds some letters to make a longer one, so those letters come off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Game down under",
+       "at": 0,
+       "gives": "TWOUP",
+       "note": "two-up is an Australian gambling game played by tossing a pair of coins"
+      },
+      {
+       "words": "up",
+       "at": 21,
+       "note": "this printed word is the part taken away"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Australian wildlife is counted, and there is hardly any left.",
+     "walkthrough": "Work backwards: this word 'adds up' to make the game. 'Game' suggests animals or sport.",
+     "definitionFit": "It is the smallest whole figure after one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "adds"
+    }
    }
   }
  ]

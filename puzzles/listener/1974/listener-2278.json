@@ -33,8 +33,61 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-28",
+  "check": "48 entries, 90 crossings, 0 conflicts",
+  "looked": {
+   "5-across": {
+    "answer": "USUAL",
+    "sure": 93,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "ANTHRAX",
+    "sure": 98,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "SEDAN",
+    "sure": 95,
+    "flag": false
+   },
+   "32-across": {
+    "answer": "ITALIC",
+    "sure": 97,
+    "flag": false
+   },
+   "43-across": {
+    "answer": "TARTS",
+    "sure": 96,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "CADE",
+    "sure": 97,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "TRIM",
+    "sure": 76,
+    "flag": false
+   },
+   "37-down": {
+    "answer": "PARR",
+    "sure": 99,
+    "flag": false
+   },
+   "40-down": {
+    "answer": "MUSE",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -47,6 +100,42 @@
    "clue": {
     "text": "Some fag at Harrow suffered persecution",
     "enumeration": "6"
+   },
+   "solution": "AGATHA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "suffered persecution",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "Some says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fag at Harrow",
+       "at": 5,
+       "gives": "AGATHA",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A junior boy skivvying for his seniors at a public school was cruelly treated.",
+     "walkthrough": "At an English public school such as Harrow, a 'fag' was a younger boy made to do chores for an older one. The definition is brief: it points to a saint by her fate.",
+     "definitionFit": "She is the third-century Sicilian saint tortured and martyred for her Christian faith."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fag"
+    }
    }
   },
   {
@@ -60,6 +149,31 @@
    "clue": {
     "text": "Habitual drink's an ordinary solution",
     "enumeration": "5"
+   },
+   "solution": "USUAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Habitual",
+      "at": 0,
+      "meaning": "customary, happening as a matter of routine"
+     },
+     {
+      "text": "drink's an ordinary solution",
+      "at": 9,
+      "meaning": "the tipple a regular orders at the bar without needing to name it"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone regards a steady intake of alcohol as the everyday way out of trouble.",
+     "walkthrough": "The 'solution' is a liquid one, the order a pub regular need only call 'the' this.",
+     "definitionFit": "As an adjective it means customary; as a noun it is the drink a regular always orders in the pub."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "solution"
+    }
    }
   },
   {
@@ -73,6 +187,47 @@
    "clue": {
     "text": "Tory will have to yearn for hidden treasure",
     "enumeration": "5"
+   },
+   "solution": "CACHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hidden treasure",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "will have",
+       "at": 5,
+       "note": "having something means it is joined on, so one piece is followed by the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tory",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the abbreviation for Conservative, the party also called Tory"
+      },
+      {
+       "words": "to yearn",
+       "at": 15,
+       "gives": "ACHE",
+       "note": "to ache for something is to long for it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Conservative politician is condemned to long for buried riches.",
+     "definitionFit": "A store of valuables put away in a secret place, such as a pirate's hoard."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tory"
+    }
    }
   },
   {
@@ -86,6 +241,35 @@
    "clue": {
     "text": "Gives neither sheep nor woolsorter much pleasure",
     "enumeration": "7"
+   },
+   "solution": "ANTHRAX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gives neither sheep nor woolsorter much pleasure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Gives neither sheep nor woolsorter much pleasure",
+       "at": 0,
+       "note": "think of a disease that kills livestock and can be caught by people who handle their fleeces"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something in the wool trade is no fun for the animals or the workers.",
+     "walkthrough": "The lung form of the illness was long known as woolsorter's disease, which is why that trade is named.",
+     "definitionFit": "This bacterial infection kills sheep, and people sorting fleeces used to catch it by breathing in the spores."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pleasure"
+    }
    }
   },
   {
@@ -99,6 +283,51 @@
    "clue": {
     "text": "The girl of grace is turning brownish-yellow",
     "enumeration": "6"
+   },
+   "solution": "SIENNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "brownish-yellow",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turning",
+       "at": 21,
+       "note": "turning means going round to face the other way, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "The girl of grace",
+         "at": 0,
+         "gives": "ANNE",
+         "note": "the name Anne comes from the Hebrew Hannah, meaning grace"
+        },
+        {
+         "words": "is",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A graceful young woman is acquiring a tan, or perhaps jaundice.",
+     "walkthrough": "'Of grace' refers to what the girl's name means, not to how she moves.",
+     "definitionFit": "This earth pigment is a brownish-yellow in its raw state, before it is burnt to a redder shade."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "grace"
+    }
    }
   },
   {
@@ -112,6 +341,34 @@
    "clue": {
     "text": "Waterloo of Napoleonic fellow",
     "enumeration": "5"
+   },
+   "solution": "SEDAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Waterloo of Napoleonic fellow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Waterloo of Napoleonic fellow",
+       "at": 0,
+       "note": "Waterloo here means a crushing final defeat, and the fellow is a later Napoleon, not the first"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A follower of Bonaparte is linked with the battle of 1815.",
+     "walkthrough": "The first Napoleon wants to be the man meant; it is his nephew, Napoleon III, whose empire fell with his defeat in 1870.",
+     "definitionFit": "At this town in the Ardennes, Napoleon III was beaten and captured by the Prussians in 1870."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Waterloo"
+    }
    }
   },
   {
@@ -125,6 +382,48 @@
    "clue": {
     "text": "Annoyed, this gnu will disconcert rude king",
     "enumeration": "5"
+   },
+   "solution": "IRKED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Annoyed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "will disconcert",
+       "at": 18,
+       "note": "to disconcert is to throw into confusion, so the letters are disturbed from their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rude king",
+       "at": 34,
+       "note": "these eight letters are the pool for the rearrangement"
+      },
+      {
+       "words": "this gnu",
+       "at": 9,
+       "gives": "GNU",
+       "note": "the animal's own three letters, which are put with the answer to complete the pool"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bad-tempered antelope is about to unsettle an ill-mannered monarch.",
+     "walkthrough": "This is a composite anagram: the answer and the animal together use exactly the letters of 'rude king'.",
+     "definitionFit": "Someone annoyed has been vexed or put out by something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "disconcert"
+    }
    }
   },
   {
@@ -138,6 +437,41 @@
    "clue": {
     "text": "Entire change of gastropodous thing",
     "enumeration": "6"
+   },
+   "solution": "NERITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gastropodous thing",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "change of",
+       "at": 7,
+       "note": "a change means things are altered, so the letters go into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Entire",
+       "at": 0,
+       "note": "its six letters are the material to be rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A snail or slug has undergone a complete transformation.",
+     "walkthrough": "'Entire' looks like a plain adjective meaning complete, but it is the material itself.",
+     "definitionFit": "This is a small sea snail, and snails belong to the gastropods."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Entire"
+    }
    }
   },
   {
@@ -151,6 +485,60 @@
    "clue": {
     "text": "More powerful king will get an island back",
     "enumeration": "5"
+   },
+   "solution": "ABLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "More powerful",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "will get",
+       "at": 19,
+       "note": "getting something means it is added on, so the two pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 38,
+         "note": "back means the wrong way round, so the letters are read from the end to the start"
+        }
+       ],
+       "parts": [
+        {
+         "words": "an island",
+         "at": 28,
+         "gives": "ELBA",
+         "note": "Elba is the Mediterranean island where Napoleon was first exiled"
+        }
+       ]
+      },
+      {
+       "words": "king",
+       "at": 14,
+       "gives": "R",
+       "note": "R is the abbreviation for the Latin rex, a king"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mightier monarch is going to recover some lost territory in the sea.",
+     "walkthrough": "'More powerful king' reads as one person; the definition stops before 'king'.",
+     "definitionFit": "Someone with more power or skill to do a thing is better fitted to do it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -164,6 +552,42 @@
    "clue": {
     "text": "The constellation of a Roman hack",
     "enumeration": "5"
+   },
+   "solution": "NORMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The constellation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "hack",
+       "at": 29,
+       "note": "to hack is to cut up roughly, so the letters are broken up and rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a Roman",
+       "at": 21,
+       "gives": "ROMAN",
+       "note": "the word Roman supplies the letters, and the article only introduces it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A jobbing writer in ancient Rome had his own group of stars.",
+     "walkthrough": "The constellation is a small southern one, the Set Square, named by the astronomer Lacaille.",
+     "definitionFit": "It is a faint southern group of stars representing a carpenter's square."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hack"
+    }
    }
   },
   {
@@ -177,6 +601,42 @@
    "clue": {
     "text": "Stoop to explode, ignite a little bit",
     "enumeration": "5"
+   },
+   "solution": "DEIGN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stoop",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "a little bit",
+       "at": 25,
+       "note": "a little bit is only a part, so the answer is a short run of the letters given"
+      }
+     ],
+     "parts": [
+      {
+       "words": "explode, ignite",
+       "at": 9,
+       "gives": "DEIGN",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bend down to set off a charge with a small flame.",
+     "walkthrough": "'Stoop' looks like bending the back; here it is lowering one's dignity.",
+     "definitionFit": "To condescend to do something is to stoop to it, as if it were beneath you."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stoop"
+    }
    }
   },
   {
@@ -190,6 +650,46 @@
    "clue": {
     "text": "I and a swirling river-nymph must fit",
     "enumeration": "5"
+   },
+   "solution": "NAIAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "river-nymph",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "swirling",
+       "at": 8,
+       "note": "swirling means whirling about, so the letters are stirred into a new order"
+      },
+      {
+       "text": "must fit",
+       "at": 29,
+       "note": "the stirred letters have to be fitted together to make the word wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I and a",
+       "at": 0,
+       "note": "these five letters are the material to be rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker and a water spirit in the eddies have to squeeze in together.",
+     "walkthrough": "'Swirling' seems to describe the nymph in her river; it belongs with the words before it.",
+     "definitionFit": "In Greek myth she is the spirit of a river, spring or lake."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "swirling"
+    }
    }
   },
   {
@@ -203,6 +703,31 @@
    "clue": {
     "text": "Leaning towards the right of ancient state",
     "enumeration": "6"
+   },
+   "solution": "ITALIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leaning towards the right",
+      "at": 0,
+      "meaning": "describes sloping type, whose letters tilt that way"
+     },
+     {
+      "text": "of ancient state",
+      "at": 26,
+      "meaning": "belonging to the old peninsula of which Rome became the chief power"
+     }
+    ],
+    "explanation": {
+     "surface": "An old country had rather conservative politics.",
+     "walkthrough": "'Leaning towards the right' sounds like politics, but it is a matter of printing.",
+     "definitionFit": "The word describes sloping print, and also the peoples and languages of ancient Italy."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Leaning"
+    }
    }
   },
   {
@@ -216,6 +741,61 @@
    "clue": {
     "text": "Nanny's headgear obtained at half the rate",
     "enumeration": "5"
+   },
+   "solution": "CAPRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nanny",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "obtained at",
+       "at": 17,
+       "note": "obtained at links the two pieces, the second being set against the first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "headgear",
+       "at": 8,
+       "gives": "CAP",
+       "note": "a cap is something worn on the head"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "half",
+         "at": 29,
+         "note": "half says to keep only two of the four letters, here the opening pair"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the rate",
+         "at": 34,
+         "gives": "RATE",
+         "note": "the word rate is to be cut in two, and the article only introduces it"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A children's nurse bought her uniform hat at a 50 per cent discount.",
+     "walkthrough": "A children's nurse is the first picture, but a nanny is also a female goat.",
+     "definitionFit": "A nanny is a female goat, and this is the Latin name of the goat genus."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Nanny"
+    }
    }
   },
   {
@@ -229,6 +809,56 @@
    "clue": {
     "text": "For caulking a tree-spirit without right",
     "enumeration": "5"
+   },
+   "solution": "OAKUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For caulking",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a tree",
+       "at": 13,
+       "gives": "OAK",
+       "note": "an oak is the tree that bears acorns"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "without",
+         "at": 27,
+         "note": "without means lacking, so something is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "spirit",
+         "at": 20,
+         "gives": "RUM",
+         "note": "rum is a spirit distilled from sugar cane"
+        },
+        {
+         "gives": "R"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dryad with no permission is to be used for plugging a ship's seams.",
+     "walkthrough": "The hyphen in 'tree-spirit' suggests a dryad; break it, and the spirit is one you drink.",
+     "definitionFit": "It is the loose fibre picked from old ropes and driven into a ship's seams to keep water out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spirit"
+    }
    }
   },
   {
@@ -242,6 +872,59 @@
    "clue": {
     "text": "Beat egg removed from parlour being tight",
     "enumeration": "6"
+   },
+   "solution": "LARRUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "being tight",
+       "at": 30,
+       "note": "tight is slang for drunk, so the letters stagger into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "removed from",
+         "at": 9,
+         "note": "removed from means taken away, so something is lost from the material"
+        }
+       ],
+       "parts": [
+        {
+         "words": "parlour",
+         "at": 22,
+         "note": "its seven letters are the starting material"
+        },
+        {
+         "words": "egg",
+         "at": 5,
+         "gives": "O",
+         "note": "O looks like an egg in shape"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Whisk an egg that was taken out of the sitting room by a drunk.",
+     "walkthrough": "'Beat egg' sounds like cookery; the beating here is a thrashing.",
+     "definitionFit": "It is a colloquial word meaning to thrash or flog."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tight"
+    }
    }
   },
   {
@@ -255,6 +938,44 @@
    "clue": {
     "text": "——— glass to drink in Continental Mass!",
     "enumeration": "7"
+   },
+   "solution": "EURASIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Continental Mass",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "EURASIA",
+     "indicators": [
+      {
+       "text": "to drink in",
+       "at": 10,
+       "note": "to drink in words is to listen to them eagerly, so the piece is taken by ear"
+      }
+     ],
+     "parts": [
+      {
+       "words": "——— glass",
+       "at": 0,
+       "gives": "YOURAISEA",
+       "note": "the blank is the start of a sentence about making a toast: 'you raise a' comes before 'glass'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A particular kind of glass is needed for wine at a church service abroad.",
+     "walkthrough": "The capital on 'Mass' suggests a church service, but the mass is one of land. The blank wants three words, not one.",
+     "definitionFit": "It is the great landmass formed by two continents joined together."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Mass"
+    }
    }
   },
   {
@@ -268,6 +989,31 @@
    "clue": {
     "text": "Get sweets for more than one immoral lass",
     "enumeration": "5"
+   },
+   "solution": "TARTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get sweets",
+      "at": 0,
+      "meaning": "sweets here are puddings, such as pastry cases filled with jam or fruit"
+     },
+     {
+      "text": "more than one immoral lass",
+      "at": 15,
+      "meaning": "a plural and old-fashioned insult for women of loose morals"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is sent to buy confectionery for a group of naughty girls.",
+     "walkthrough": "In Britain a 'sweet' can be the pudding course as well as confectionery.",
+     "definitionFit": "Jam-filled pastries are sweets, and the same word is a slang insult for promiscuous women."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sweets"
+    }
    }
   },
   {
@@ -281,6 +1027,42 @@
    "clue": {
     "text": "Pass back and you will see the boy scouts there",
     "enumeration": "5"
+   },
+   "solution": "TROOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "you will see the boy scouts there",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 5,
+       "note": "back means in the opposite direction, so the letters are read from the end to the start"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pass",
+       "at": 0,
+       "gives": "POORT",
+       "note": "a poort is a mountain pass in South Africa"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Go past again in the other direction and the lads in uniform will be in view.",
+     "walkthrough": "'Pass' looks like a verb, but it is a gap in the mountains, under its South African name.",
+     "definitionFit": "Boy scouts are organised in such a unit, made up of several patrols."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pass"
+    }
    }
   },
   {
@@ -294,6 +1076,41 @@
    "clue": {
     "text": "So quarters Nahum in old-fashioned chair",
     "enumeration": "6"
+   },
+   "solution": "ESTATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "old-fashioned chair",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "So quarters",
+       "at": 0,
+       "gives": "ES",
+       "note": "quarters are points of the compass, here east and south"
+      },
+      {
+       "words": "Nahum",
+       "at": 12,
+       "gives": "TATE",
+       "note": "Nahum Tate was an Irish-born Poet Laureate who rewrote King Lear with a happy ending"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In this way the Old Testament prophet is lodged in an antique seat.",
+     "walkthrough": "Nahum the prophet comes to mind first; this one is a poet. The definition rests on an obsolete sense, a chair of state.",
+     "definitionFit": "In obsolete use the word could stand for a 'state', the canopied seat of a great person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quarters"
+    }
    }
   },
   {
@@ -307,6 +1124,53 @@
    "clue": {
     "text": "Produced initially by accredited Christian theological scholar",
     "enumeration": "4"
+   },
+   "solution": "ACTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Produced initially by accredited Christian theological scholar",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "Produced initially by",
+       "at": 0,
+       "note": "initially points to the start of things, so only the opening letter of each word is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "accredited",
+       "at": 22
+      },
+      {
+       "words": "Christian",
+       "at": 33
+      },
+      {
+       "words": "theological",
+       "at": 43
+      },
+      {
+       "words": "scholar",
+       "at": 55
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A work was first written by a recognised expert in Christian doctrine.",
+     "walkthrough": "The whole clue also describes the answer, a New Testament book traditionally credited to St Luke.",
+     "definitionFit": "This New Testament book is traditionally held to be the work of the learned St Luke."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "initially"
+    }
    }
   },
   {
@@ -320,6 +1184,47 @@
    "clue": {
     "text": "Calm Poet Laureate will depart, morose",
     "enumeration": "4"
+   },
+   "solution": "ACID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "morose",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "will depart",
+       "at": 19,
+       "note": "to depart is to go away, so something is taken out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Calm",
+       "at": 0,
+       "gives": "PLACID",
+       "note": "placid means calm and untroubled"
+      },
+      {
+       "words": "Poet Laureate",
+       "at": 5,
+       "gives": "PL",
+       "note": "PL is the abbreviation for Poet Laureate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The unruffled royal versifier is about to leave in a gloomy mood.",
+     "definitionFit": "Both words can describe a sour or sharp temper."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Calm"
+    }
    }
   },
   {
@@ -333,6 +1238,46 @@
    "clue": {
     "text": "Offer up the prayer for a young ewe",
     "enumeration": "6"
+   },
+   "solution": "THEAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a young ewe",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Offer up",
+       "at": 0,
+       "note": "this is a down light, so up tells you to set the first piece above the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the",
+       "at": 9
+      },
+      {
+       "words": "prayer",
+       "at": 13,
+       "gives": "AVE",
+       "note": "an Ave is a prayer to the Virgin Mary, the Hail Mary"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is asked to pray on behalf of a female lamb.",
+     "walkthrough": "The answer is an English dialect word, chiefly from the Midlands, so the wordplay is a safer guide than the definition.",
+     "definitionFit": "It is a dialect word for a female sheep that has not yet borne a lamb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Offer"
+    }
    }
   },
   {
@@ -346,6 +1291,52 @@
    "clue": {
     "text": "H-Hathaway found upside-down in a shrub",
     "enumeration": "5"
+   },
+   "solution": "HENNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a shrub",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "H",
+       "at": 0
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "found upside-down",
+         "at": 11,
+         "note": "in a down light, upside-down means the letters are written from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Hathaway",
+         "at": 2,
+         "gives": "ANNE",
+         "note": "Anne Hathaway was Shakespeare's wife"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Shakespeare's wife, named with a stammer, has fallen head first into a bush.",
+     "walkthrough": "The stammer is not decoration: its extra letter is a piece in its own right.",
+     "definitionFit": "It is an Old World shrub whose leaves yield a reddish dye for hair and skin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "H-Hathaway"
+    }
    }
   },
   {
@@ -359,6 +1350,47 @@
    "clue": {
     "text": "Single one inside, not stricken with dread",
     "enumeration": "6"
+   },
+   "solution": "UNAWED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not stricken with dread",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 11,
+       "note": "inside means within, so one piece is placed in the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Single",
+       "at": 0,
+       "gives": "UNWED",
+       "note": "a single person is unwed, not married"
+      },
+      {
+       "words": "one",
+       "at": 7,
+       "gives": "A",
+       "note": "A is the article used for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lone person indoors is quite unafraid.",
+     "definitionFit": "Awe in its older sense is dread, so someone free of it is not cowed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Single"
+    }
    }
   },
   {
@@ -372,6 +1404,41 @@
    "clue": {
     "text": "Rat is destroyed in flight",
     "enumeration": "5"
+   },
+   "solution": "STAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flight",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "destroyed",
+       "at": 7,
+       "note": "destroyed means wrecked, so the letters are broken up and put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rat is",
+       "at": 0,
+       "note": "these five letters are the material to be rearranged"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rodent is killed while running away.",
+     "walkthrough": "'Flight' looks like escape or air travel, but it is the kind you climb.",
+     "definitionFit": "A flight can be a set of steps between two floors, and this word can stand for such a set."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flight"
+    }
    }
   },
   {
@@ -385,6 +1452,54 @@
    "clue": {
     "text": "A libertine loses his foot in Iran",
     "enumeration": "4"
+   },
+   "solution": "ARAK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Iran",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "loses his foot",
+         "at": 12,
+         "note": "in a down light the foot is the bottom, so the last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "libertine",
+         "at": 2,
+         "gives": "RAKE",
+         "note": "a rake is a dissolute man of loose morals"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dissolute man suffers an amputation while in the Middle East.",
+     "walkthrough": "The definition is only a location: the answer is a place there.",
+     "definitionFit": "This is an industrial city in western Iran, south-west of Tehran."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "foot"
+    }
    }
   },
   {
@@ -398,6 +1513,41 @@
    "clue": {
     "text": "Thrash and pound the crack airman",
     "enumeration": "4"
+   },
+   "solution": "LACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thrash",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "pound",
+       "at": 11,
+       "gives": "L",
+       "note": "L stands for the pound sterling, from the Latin libra"
+      },
+      {
+       "words": "the crack airman",
+       "at": 17,
+       "gives": "ACE",
+       "note": "an ace is a fighter pilot who has shot down many enemy aircraft"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Give a star pilot a severe beating.",
+     "walkthrough": "'Thrash and pound' looks like a pair of verbs, but the pound is money.",
+     "definitionFit": "To beat or whip someone is an old sense of this verb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pound"
+    }
    }
   },
   {
@@ -411,6 +1561,44 @@
    "clue": {
     "text": "Some lax editors should be",
     "enumeration": "4"
+   },
+   "solution": "AXED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some lax editors should be",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "Some says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lax editors should be",
+       "at": 5,
+       "gives": "AXED",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Certain slack newspaper bosses deserve something.",
+     "walkthrough": "'Should be' means nothing alone; the whole clue is a sentence that the answer completes, and it holds the answer as well.",
+     "definitionFit": "Careless newspaper staff deserve to be sacked, and this is an informal word for sacked."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Some"
+    }
    }
   },
   {
@@ -424,6 +1612,45 @@
    "clue": {
     "text": "Nine performers won't finish — by no means",
     "enumeration": "4"
+   },
+   "solution": "NONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "by no means",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "won't finish",
+       "at": 16,
+       "note": "not finishing means stopping short, so the last letter is lost"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nine performers",
+       "at": 0,
+       "gives": "NONET",
+       "note": "a nonet is a group of nine musicians"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A troupe of nine will definitely not get to the end of the show.",
+     "walkthrough": "'By no means' looks like emphasis on the refusal, but it is the definition.",
+     "definitionFit": "As an adverb it means not at all, as in 'none too pleased'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "means"
+    }
    }
   },
   {
@@ -437,6 +1664,41 @@
    "clue": {
     "text": "Brother and daughter of Inachus showing vivacity",
     "enumeration": "4"
+   },
+   "solution": "BRIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "vivacity",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Brother",
+       "at": 0,
+       "gives": "BR",
+       "note": "Br is the abbreviation for Brother, as a monk's title"
+      },
+      {
+       "words": "daughter of Inachus",
+       "at": 12,
+       "gives": "IO",
+       "note": "Io was the daughter of the river god Inachus, turned into a heifer in Greek myth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The two children of a Greek river god are full of life.",
+     "walkthrough": "The brother has nothing to do with Inachus: only the daughter is his.",
+     "definitionFit": "It is an Italian word, used in music, for liveliness and spirit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Brother"
+    }
    }
   },
   {
@@ -450,6 +1712,41 @@
    "clue": {
     "text": "A bit of steel bends in the river",
     "enumeration": "4"
+   },
+   "solution": "ELBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the river",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "A bit of",
+       "at": 0,
+       "note": "a bit of something is only a part, so the answer is a run of the letters given"
+      }
+     ],
+     "parts": [
+      {
+       "words": "steel bends",
+       "at": 9,
+       "gives": "ELBE",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of metal is buckling under the water.",
+     "definitionFit": "It flows through Dresden and Hamburg to the North Sea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bends"
+    }
    }
   },
   {
@@ -463,6 +1760,36 @@
    "clue": {
     "text": "English rebel brought up by hand in a barrel",
     "enumeration": "4"
+   },
+   "solution": "CADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "English rebel",
+      "at": 0,
+      "meaning": "Jack, who led the Kentish rising against Henry VI in 1450"
+     },
+     {
+      "text": "brought up by hand",
+      "at": 14,
+      "meaning": "said of a pet lamb reared by people after losing its mother"
+     },
+     {
+      "text": "a barrel",
+      "at": 36,
+      "meaning": "an old cask, used especially for herrings"
+     }
+    ],
+    "explanation": {
+     "surface": "An insurgent from England had a strange childhood, raised inside a cask.",
+     "walkthrough": "There are three definitions here, not one story about the rebel's childhood.",
+     "definitionFit": "It names Jack, the 1450 rebel leader, a hand-reared lamb and an old cask for herrings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "barrel"
+    }
    }
   },
   {
@@ -476,6 +1803,55 @@
    "clue": {
     "text": "Here's a type of trench; you'll find it below Southern Latitude",
     "enumeration": "4"
+   },
+   "solution": "SLIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Here's a type of trench",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "you'll find",
+       "at": 25,
+       "note": "this says where the next piece is to be located"
+      },
+      {
+       "text": "below",
+       "at": 40,
+       "note": "in a down light, below means further down the answer, so this piece comes last"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Southern",
+       "at": 46,
+       "gives": "S"
+      },
+      {
+       "words": "Latitude",
+       "at": 55,
+       "gives": "L"
+      },
+      {
+       "words": "it",
+       "at": 37
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ocean trough is pointed out, lying in the seas of the other hemisphere.",
+     "walkthrough": "'Trench' suggests the ocean floor, but this is the sort dug by soldiers.",
+     "definitionFit": "A narrow trench dug to shelter soldiers is known by this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trench"
+    }
    }
   },
   {
@@ -489,6 +1865,33 @@
    "clue": {
     "text": "Make smart",
     "enumeration": "4"
+   },
+   "solution": "TRIM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make smart",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Make smart",
+       "at": 0,
+       "note": "smart is about neat appearance here, not about cleverness or pain"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "To 'make smart' could be to educate or to sting; it is neither.",
+     "definitionFit": "To tidy something up, as with a beard or a hedge, is to give it a neat look."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "smart"
+    }
    }
   },
   {
@@ -502,6 +1905,41 @@
    "clue": {
     "text": "The Portuguese folksong is a temporary pursuit, nothing more",
     "enumeration": "4"
+   },
+   "solution": "FADO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Portuguese folksong",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a temporary pursuit",
+       "at": 27,
+       "gives": "FAD",
+       "note": "a fad is a short-lived craze"
+      },
+      {
+       "words": "nothing more",
+       "at": 48,
+       "gives": "O",
+       "note": "O stands for nothing, and more says it is added on"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Traditional music from Lisbon is merely a passing craze.",
+     "walkthrough": "'Nothing more' looks like a dismissal, but the nothing is an extra piece.",
+     "definitionFit": "It is the melancholy style of song associated with Lisbon and Coimbra."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
    }
   },
   {
@@ -515,6 +1953,55 @@
    "clue": {
     "text": "Where you can see mother, half-naked, in Peru",
     "enumeration": "4"
+   },
+   "solution": "MANU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where you can see mother, half-naked, in Peru",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "mother",
+       "at": 18,
+       "gives": "MA",
+       "note": "Ma is an informal word for mother"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "half",
+         "at": 26,
+         "note": "half says to keep only two of the four letters, here the opening pair"
+        }
+       ],
+       "parts": [
+        {
+         "words": "naked",
+         "at": 31,
+         "gives": "NUDE",
+         "note": "nude means naked"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Topless women with children may be observed somewhere in South America.",
+     "walkthrough": "The words outside the wordplay, 'Where' and 'in Peru', say that the answer is a place in that country.",
+     "definitionFit": "It is a river and region of the Peruvian Amazon, known for its national park and forest peoples."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "naked"
+    }
    }
   },
   {
@@ -528,6 +2015,42 @@
    "clue": {
     "text": "A sheaf once proud when standing up",
     "enumeration": "4"
+   },
+   "solution": "GARB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sheaf",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "when standing up",
+       "at": 19,
+       "note": "in a down light, standing up means the letters are written from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "once proud",
+       "at": 8,
+       "gives": "BRAG",
+       "note": "brag is an obsolete adjective meaning proud or boastful, hence once"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bundle of corn used to hold its head high while upright in the field.",
+     "walkthrough": "'Once' marks an obsolete word. The sheaf is one seen on coats of arms.",
+     "definitionFit": "In heraldry this is the name for a sheaf of wheat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "proud"
+    }
    }
   },
   {
@@ -541,6 +2064,51 @@
    "clue": {
     "text": "Medicine if taken the wrong way may not provide this!",
     "enumeration": "6"
+   },
+   "solution": "FILLIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "may not provide this",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "taken the wrong way",
+       "at": 12,
+       "note": "the wrong way means in the opposite direction, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Medicine",
+         "at": 0,
+         "gives": "PILL",
+         "note": "a pill is a dose of medicine to be swallowed"
+        },
+        {
+         "words": "if",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drug that is not used as directed might fail to help.",
+     "walkthrough": "The first half gives the wordplay and also sets the scene for the second: a drug misused will do you no good.",
+     "definitionFit": "It is a stimulus or boost, the very thing that a misused medicine may fail to give."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "taken"
+    }
    }
   },
   {
@@ -554,6 +2122,47 @@
    "clue": {
     "text": "Active one will take the minutes",
     "enumeration": "4"
+   },
+   "solution": "ACTA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the minutes",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "will take",
+       "at": 11,
+       "note": "taking something means it is picked up, so the next piece is added on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Active",
+       "at": 0,
+       "gives": "ACT",
+       "note": "act. is the abbreviation for active, used in grammar"
+      },
+      {
+       "words": "one",
+       "at": 7,
+       "gives": "A",
+       "note": "A is the article used for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An energetic person is going to keep the record of the meeting.",
+     "definitionFit": "It is the Latin term for the official record of proceedings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Active"
+    }
    }
   },
   {
@@ -567,6 +2176,48 @@
    "clue": {
     "text": "Perhaps a painter will be steeped in his craft in Armenia",
     "enumeration": "6"
+   },
+   "solution": "ARARAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Armenia",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "will be steeped in",
+       "at": 18,
+       "note": "steeped in means immersed in, so one piece is sunk into another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "his craft",
+       "at": 37,
+       "gives": "ART",
+       "note": "art is the skill that such a person practises"
+      },
+      {
+       "words": "Perhaps a painter",
+       "at": 0,
+       "gives": "ARA",
+       "note": "RA stands for Royal Academician, who may be a painter, and the article comes with it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist is possibly going to be absorbed in his work in the Caucasus.",
+     "walkthrough": "The mountain of this name stands just over the border in Turkey; the definition points to the Armenian side.",
+     "definitionFit": "It is a province and town of Armenia, beside the mountain linked with Noah's Ark."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "steeped"
+    }
    }
   },
   {
@@ -580,6 +2231,65 @@
    "clue": {
     "text": "A fool in love — not half — can't escape the noose",
     "enumeration": "5"
+   },
+   "solution": "LASSO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the noose",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in means within, so one piece goes inside another"
+      },
+      {
+       "text": "can't escape",
+       "at": 28,
+       "note": "something that can't escape is held on both sides"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "not half",
+         "at": 17,
+         "note": "not half here says that part of the word is missing, leaving its opening pair of letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "love",
+         "at": 10,
+         "gives": "LOVE",
+         "note": "the word love is to be cut in two"
+        }
+       ]
+      },
+      {
+       "words": "A fool",
+       "at": 0,
+       "gives": "ASS",
+       "note": "an ass is a foolish person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A besotted man is well and truly caught, and headed for marriage.",
+     "walkthrough": "'Not half' looks like the British slang for 'very much so', but it is to be taken literally.",
+     "definitionFit": "It is a rope with a running loop, used for catching cattle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "love"
+    }
    }
   },
   {
@@ -593,6 +2303,42 @@
    "clue": {
     "text": "Sharpen up bagpipe compositions",
     "enumeration": "5"
+   },
+   "solution": "PORTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bagpipe compositions",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 8,
+       "note": "in a down light, up means the letters are written from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sharpen",
+       "at": 0,
+       "gives": "STROP",
+       "note": "to strop a razor is to sharpen it on a leather strap"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some tunes for the Highland pipes need improving, or raising in pitch.",
+     "walkthrough": "'Sharpen up' reads as one phrase, but 'up' is a separate instruction.",
+     "definitionFit": "A port is a tune for the bagpipes, from the Gaelic word for a tune."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sharpen"
+    }
    }
   },
   {
@@ -606,6 +2352,62 @@
    "clue": {
     "text": "He will sever the heads of chicken and fish",
     "enumeration": "4"
+   },
+   "solution": "CHEF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He will sever the heads of chicken and fish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "will sever",
+       "at": 3,
+       "note": "to sever is to part things, so one piece comes between the others"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "the heads of",
+         "at": 14,
+         "note": "a word's head is its front, so only the opening letter of each is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "chicken",
+         "at": 27
+        },
+        {
+         "words": "fish",
+         "at": 39
+        }
+       ]
+      },
+      {
+       "words": "He",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A man is about to decapitate some poultry and seafood.",
+     "walkthrough": "The whole clue describes the answer as well as building it.",
+     "definitionFit": "A professional cook prepares poultry and fish, which may mean cutting off their heads."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "heads"
+    }
    }
   },
   {
@@ -619,6 +2421,51 @@
    "clue": {
     "text": "A flower-receptacle upturned in border",
     "enumeration": "4"
+   },
+   "solution": "ABUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "border",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "upturned",
+         "at": 20,
+         "note": "in a down light, upturned means the letters are written from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "flower-receptacle",
+         "at": 2,
+         "gives": "TUB",
+         "note": "a tub is a large container in which plants are grown"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plant pot has been knocked over in a garden bed.",
+     "walkthrough": "The garden setting makes 'border' look like a flower bed, but it is a verb here.",
+     "definitionFit": "To share an edge with something, as neighbouring plots of land do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "border"
+    }
    }
   },
   {
@@ -632,6 +2479,30 @@
    "clue": {
     "text": "Get young salmon for one of Henry's queens",
     "enumeration": "4"
+   },
+   "solution": "PARR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Get young salmon",
+      "at": 0,
+      "meaning": "a fish at the stage before it becomes a smolt and heads for the sea"
+     },
+     {
+      "text": "one of Henry's queens",
+      "at": 21,
+      "meaning": "Catherine, sixth wife of Henry VIII, who outlived him"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is sent to buy fish for a Tudor consort's table.",
+     "walkthrough": "The Henry is Henry VIII of England, who had six wives.",
+     "definitionFit": "It is the name for a young salmon in the river, and the surname of Henry VIII's last wife, Catherine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Get"
+    }
    }
   },
   {
@@ -645,6 +2516,42 @@
    "clue": {
     "text": "Part of the Black Ural flows into the Caspian Sea",
     "enumeration": "4"
+   },
+   "solution": "KURA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flows into the Caspian Sea",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Part of",
+       "at": 0,
+       "note": "Part of says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Black Ural",
+       "at": 12,
+       "gives": "KURA",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stretch of a dark Russian river empties into an inland sea.",
+     "walkthrough": "The Ural really does flow into the Caspian, which makes the disguise a good one; the answer is a different river.",
+     "definitionFit": "This river rises in Turkey and crosses Georgia and Azerbaijan to reach that sea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Black"
+    }
    }
   },
   {
@@ -658,6 +2565,29 @@
    "clue": {
     "text": "Meditate on Polyhymnia perhaps",
     "enumeration": "4"
+   },
+   "solution": "MUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Meditate",
+      "at": 0,
+      "meaning": "to think deeply and quietly"
+     },
+     {
+      "text": "Polyhymnia perhaps",
+      "at": 12,
+      "meaning": "one of nine Greek goddesses of the arts, she being the one of sacred song"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is told to reflect on a figure from Greek myth.",
+     "definitionFit": "The verb means to ponder; the noun is any of the nine sister goddesses who inspire the arts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Meditate"
+    }
    }
   }
  ]
