@@ -690,10 +690,11 @@ def gale_keys():
 
 @functools.cache
 def _gale_docs():
-    """(gale_docs.CACHE, the documents gale_fetch downloaded), both read once."""
+    """(gale_docs.CACHE, the documents gale_fetch holds by its own count: gale_fetch.have_docs, so one kept
+    only in an edition, set aside or staged is not listed for download again), both read once."""
     import gale_docs
     import gale_fetch
-    return gale_docs.load(), {d.upper() for d in gale_fetch.load(gale_fetch.FETCHED)}
+    return gale_docs.load(), gale_fetch.have_docs()
 
 
 def gale_cause(series, date, slack=0):

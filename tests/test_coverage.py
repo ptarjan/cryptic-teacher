@@ -445,6 +445,14 @@ assert [cov.scanless("telegraph", d) for d in ("1971-04-09", "1955-04-05", "1926
 assert cov.gale_cause("listener", "1950-12-23") == "by-hand-only"
 assert cov.gale_cause("listener", "1950-12-23", 4) == "page-held"
 cov._gale_docs = _docs
+# A document held is whatever gale_fetch counts as got (an edition's own too), not only its fetched records.
+import gale_docs, gale_fetch
+kept_ = gale_docs.load, gale_fetch.have_docs
+gale_docs.load, gale_fetch.have_docs = lambda: {"TTDA/1971-01-02": {"doc": "e5"}}, lambda: {"E5"}
+_docs.cache_clear()
+assert cov.gale_cause("times", "1971-01-02") == "page-held"
+gale_docs.load, gale_fetch.have_docs = kept_
+_docs.cache_clear()
 # A page's number is its verdict's, whatever series its old id names.
 assert cov.page_number({"verdicts": [{"id": "indysunday-954", "number": 954}], "scan": {"puzzles": [{"number": 12}]}}) == 954
 assert cov.page_number({"scan": {"puzzles": [{"number": 12}]}}) == 12 and cov.page_number({}) is None
