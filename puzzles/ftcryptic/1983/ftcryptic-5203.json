@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -520,14 +521,72 @@
    },
    "length": 4,
    "clue": {
-    "text": "Seen in church when spring'",
+    "text": "Seen in church when spring is over before Easter starts",
     "enumeration": "4"
    },
    "solution": "APSE",
-   "annotationWithheld": {
-    "why": "Clue as held 'Seen in church when spring'' ends on a stray apostrophe and is cut short: 'when spring' gives AS + SPA, which cannot make the whole answer without a missing indicator or word",
-    "clue": "Seen in church when spring'",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seen in church",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 35,
+       "note": "before says that one piece comes ahead of the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "is over",
+         "at": 27,
+         "note": "something that is over has been turned, so what it points at is read the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "spring",
+         "at": 20,
+         "gives": "SPA",
+         "note": "a spa is a mineral spring"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "starts",
+         "at": 49,
+         "note": "the start of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Easter",
+         "at": 42
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something appears in church once the season ends, ahead of Easter.",
+     "walkthrough": "'Spring' looks like the season because Easter is nearby, but it is a source of water.",
+     "definitionFit": "It is the rounded recess, usually at the east end behind the altar, that a visitor to a church may see."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spring"
+    }
    }
   },
   {
@@ -1327,14 +1386,55 @@
    },
    "length": 6,
    "clue": {
-    "text": "take road transport to America, he tried flying",
+    "text": "I take road transport to America, he tried flying",
     "enumeration": "6"
    },
    "solution": "ICARUS",
-   "annotationWithheld": {
-    "why": "Clue as held 'take road transport to America, he tried flying' opens in lower case with a word lost: the wordplay I + CAR + US needs a leading 'I' that the held clue does not print, and no scan is available",
-    "clue": "take road transport to America, he tried flying",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he tried flying",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 22,
+       "note": "going to something means arriving next to it, so the pieces are joined"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I",
+       "at": 0,
+       "gives": "I"
+      },
+      {
+       "words": "take road transport",
+       "at": 2,
+       "gives": "CAR",
+       "note": "to car is an old and rare verb meaning to travel by car"
+      },
+      {
+       "words": "America",
+       "at": 25,
+       "gives": "US",
+       "note": "US is the abbreviation for the United States"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller heads overland for America after a man's attempt at going by air.",
+     "walkthrough": "In Greek myth he escaped Crete on wings of feathers and wax, flew too near the sun and fell into the sea.",
+     "definitionFit": "In the Greek myth he took to the air on wings his father Daedalus had made."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "flying"
+    }
    }
   },
   {

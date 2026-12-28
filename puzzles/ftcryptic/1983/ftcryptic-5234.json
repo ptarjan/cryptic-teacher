@@ -54,7 +54,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1174,15 +1175,43 @@
    },
    "length": 6,
    "clue": {
-    "text": "Accident on motorway, somewhere near -the",
+    "text": "Accident on motorway, somewhere near the M6",
     "enumeration": "6"
    },
    "solution": "MISHAP",
-   "annotationWithheld": {
-    "why": "Held as 'Accident on motorway, somewhere near -the': the clue stops after 'the', so the end of the phrase placing SHAP is missing, and no page image exists to read it from.",
-    "clue": "Accident on motorway, somewhere near -the",
-    "answer": "MISHAP",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Accident",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "motorway",
+       "at": 12,
+       "gives": "MI",
+       "note": "the M1 is a British motorway, its figure 1 written as the letter I"
+      },
+      {
+       "words": "somewhere near the M6",
+       "at": 22,
+       "gives": "SHAP",
+       "note": "Shap is a Cumbrian village beside the M6 motorway in north-west England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There has been a crash on a main road in northern England.",
+     "walkthrough": "The M6 crosses high ground at Shap Fell in Cumbria, a stretch known to British drivers for bad weather.",
+     "definitionFit": "Both words name an unlucky event that nobody intended."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "somewhere"
+    }
    }
   },
   {

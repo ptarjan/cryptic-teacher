@@ -53,7 +53,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -907,15 +908,55 @@
    },
    "length": 7,
    "clue": {
-    "text": "Not saving when — if in first, swapped",
+    "text": "Not saying when — if in first, swamped",
     "enumeration": "7"
    },
    "solution": "UNDATED",
-   "annotationWithheld": {
-    "why": "Held as 'Not saving when - if in first, swapped': 'Not saying when' would define UNDATED, but 'if in first, swapped' is garbled, gives none of the letters, and there is no page image.",
-    "clue": "Not saving when — if in first, swapped",
-    "answer": "UNDATED",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not saying when",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "if",
+       "at": 18,
+       "note": "'if' sets a condition that is not met in the answer itself, so the extra word must be taken away"
+      },
+      {
+       "text": "first",
+       "at": 24,
+       "note": "the clue says what you would have if this word stood in front, so it comes off the front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "swamped",
+       "at": 31,
+       "gives": "INUNDATED",
+       "note": "inundated means flooded or swamped"
+      },
+      {
+       "words": "in",
+       "at": 21,
+       "gives": "IN",
+       "note": "the word is used just as it stands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone will not reveal the time, and would be flooded if they went in first.",
+     "walkthrough": "The wordplay runs backwards from usual: it tells you what the answer becomes with a word added at the front.",
+     "definitionFit": "A letter or document that does not say when it was written carries no day, month or year."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "first"
+    }
    }
   },
   {
@@ -1276,15 +1317,62 @@
    },
    "length": 9,
    "clue": {
-    "text": "Soft fabric for animal do-for in 2 form of 1!",
+    "text": "Soft fabric for animal doctor in a form of 11",
     "enumeration": "9"
    },
    "solution": "VELVETEEN",
-   "annotationWithheld": {
-    "why": "Clue as held: 'Soft fabric for animal do-for in 2 form of 1!'. The OCR text may be misread or garbled and no page image exists to read it off, so it cannot be checked; the run's reading would need 'Soft fabric for animal doctor in a form of 11!' (OCR misread: the feed reads 'do-for in 2 form of 1' where the wordplay needs 'doctor in a form of 11'), which is more than a misread and has no scan behind it.",
-    "clue": "Soft fabric for animal do-for in 2 form of 1!",
-    "answer": "VELVETEEN",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Soft fabric",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 30,
+       "note": "in tells you that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "a form of",
+         "at": 33,
+         "note": "another form of something has the same letters in a different arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "11",
+         "at": 43,
+         "gives": "ELEVEN",
+         "note": "the number is spelt out as a word"
+        }
+       ]
+      },
+      {
+       "words": "animal doctor",
+       "at": 16,
+       "gives": "VET",
+       "note": "vet is short for veterinary surgeon"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cosy material has been found for someone treating animals.",
+     "walkthrough": "'11' looks like a reference to another clue, but it is simply the number written as a word.",
+     "definitionFit": "It is a cotton cloth with a short pile, made to imitate velvet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "form"
+    }
    }
   },
   {
