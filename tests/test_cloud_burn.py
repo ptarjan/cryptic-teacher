@@ -188,6 +188,12 @@ class Why(Case):
         rows = {"times-1": {"id": "times-1", "unannotated": 2}, "times-2": {"id": "times-2", "unannotated": 28}}
         with mock.patch.object(prereset_plan, "fresh_rows_of", lambda ids: rows):
             self.assertEqual(cb.whole(["times-1", "times-2", "times-3"]), {"times-2"})
+        # A row the runner's facts hold is not read here.
+        asked = []
+        with mock.patch.object(cb, "FACTS", {p: {"row": r} for p, r in rows.items()}), \
+             mock.patch.object(prereset_plan, "fresh_rows_of", lambda ids: asked.extend(ids) or {}):
+            self.assertEqual(cb.whole(["times-1", "times-2", "times-3"]), {"times-2"})
+        self.assertEqual(asked, ["times-3"])
 
 
 class Leases(Case):
@@ -368,6 +374,15 @@ class Choice(Case):
         with mock.patch.object(launch_checks, "lines_for", lambda ids: lines), \
              mock.patch.object(annotate_check, "nothing_due_id", lambda pid: int(pid == "times-3")):
             self.assertEqual(cb.refused_at_home(["times-1", "times-2", "times-3"]), {"times-2", "times-3"})
+
+    def test_a_page_on_disk_is_not_opened_to_keep_its_puzzle_home(self):
+        import scan_crop
+        opened = []
+        with mock.patch.object(scan_crop, "has_gale_doc", lambda p: True), \
+             mock.patch.object(scan_crop, "held_page", lambda pid, puzzle: self.dir / "page.pdf"), \
+             mock.patch.object(annotate_check, "no_page_image", lambda p: opened.append(p)):
+            self.assertTrue(cb.page_held("times-1", {}))
+        self.assertEqual(opened, [])
 
     def why(self, puzzle, **more):
         path = self.dir / "p.json"

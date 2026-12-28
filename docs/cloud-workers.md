@@ -70,7 +70,8 @@ until it is set to off, which is the default. The runs that solve keep theirs. A
 handled as any other: what its runs pushed is landed, and the rest goes back to the queue when its time is up.
 
 A puzzle with a page image goes only while nothing asks for a look at it: no clue is withheld for its text, blank or
-damaged (`cloud_burn.page_unasked`). One still to be solved whole goes with its damaged clues, and its packet names them as
+damaged (`cloud_burn.page_unasked`); one that does ask stays home, its page found on disk by name and not opened
+(`cloud_burn.page_held`). One still to be solved whole goes with its damaged clues, and its packet names them as
 possibly misprinted (`solve_packet.damaged`): the page would mend those few, and the rest is most of the work. No picture leaves home. The run is told that the page is kept elsewhere, and a clue it
 withholds because its text looks damaged (`clue_cutoff.blames_text`) comes home marked `recheck`, so home's next run on the puzzle asks for that clue again with the page open.
 

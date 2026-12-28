@@ -400,9 +400,25 @@ def home_only(pid):
         if said.get("page_unasked", True) or not said["scan"]:
             return None
         puzzle = read_puzzle_file(puzzle_paths.find(pid))
-    if not page_unasked(puzzle) and not annotate_check.no_page_image(puzzle):   # the image is looked for on the share: last
+    # The image is looked for on the share: last.
+    if not page_unasked(puzzle) and (page_held(pid, puzzle) or not annotate_check.no_page_image(puzzle)):
         return "it has a page image to read"
     return None
+
+
+def page_held(pid, puzzle):
+    """Whether the page `pid`, filed off a scan, came from is on disk: found by its name alone, for most. no_page_image
+    opens it and reads the filing ledgers to cut it (40 puzzles: 28 s and 127 MB, against 8 s and 69 MB), so a pick
+    asks that only when this finds none."""
+    import edition_commit
+    import scan_crop
+    if not (edition_commit.off_a_scan(puzzle) or scan_crop.has_gale_doc(puzzle)):
+        return False
+    try:
+        scan_crop.held_page(pid, puzzle)
+    except (scan_crop.NoCrop, OSError, ValueError):
+        return False
+    return True
 
 
 def has_page_image(pid):
@@ -644,7 +660,8 @@ def pick(batch, size, queue, now=None):
     keep = [p for j in jobs for p in j["ids"]]
     if FACTS is not None:
         print(f"cloud: pick {batch} goes by the runner's facts, which {sum(1 for p in queue if not fact(p))} of {len(queue)} "
-              f"queued do not have; {len(keep)} picked in {time.monotonic() - begun:.0f}s", file=sys.stderr)
+              f"queued do not have; {len(keep)} picked in {time.monotonic() - begun:.0f}s, {spent:.0f}s of it reading {looked} at home",
+              file=sys.stderr)
     if len(keep) < min(LEAST, size) and not cut:
         whose.note(keep, TOO_FEW, REFUSED_S)   # else nobody would start them
     whose.save()
@@ -699,10 +716,13 @@ def count(queue):
 
 def whole(ids):
     """Those of `ids` that take a session each. The rest have a clue or a few due and share one, some twenty puzzles
-    to a session, so home starts them first. None of them when the index cannot tell."""
+    to a session, so home starts them first. None of them when the index cannot tell. The rows are the runner's facts,
+    where they hold one: reading them here took 370 MB."""
     import clue_bag
-    import prereset_plan
-    rows = prereset_plan.fresh_rows_of(ids)
+    rows = {p: fact(p)["row"] for p in ids if fact(p)}
+    if lack := [p for p in ids if p not in rows]:
+        import prereset_plan
+        rows.update(prereset_plan.fresh_rows_of(lack))
     return {p for p in ids if p in rows and not (clue_bag.row_is_tail(rows[p]) or clue_bag.row_outdated(rows[p]))}
 
 
