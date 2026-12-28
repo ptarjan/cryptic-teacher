@@ -15,8 +15,41 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-28",
+  "check": "28 entries, 48 crossings, 0 conflicts",
+  "looked": {
+   "4-down": {
+    "answer": "REPLACED",
+    "sure": 96,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "MENDICANTS",
+    "sure": 97,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "ONUS",
+    "sure": 98,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "STICKING",
+    "sure": 85,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "PAWNEE",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +62,75 @@
    "clue": {
     "text": "Dogs the French reared, with short Iberian coat?",
     "enumeration": "8"
+   },
+   "solution": "SPANIELS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dogs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "coat",
+       "at": 43,
+       "note": "a coat goes around its wearer, so one piece wraps another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "short",
+         "at": 29,
+         "note": "short means not at full length, so the last letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Iberian",
+         "at": 35,
+         "gives": "SPANISH",
+         "note": "Spanish means from Spain, on the Iberian peninsula"
+        },
+        {
+         "gives": "H"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "reared",
+         "at": 16,
+         "note": "reared means stood up on end, so in a down clue the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the French",
+         "at": 5,
+         "gives": "LE",
+         "note": "le is a French word for 'the'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A breeder in France raises hounds whose fur is cropped in the style of Spain.",
+     "walkthrough": "'Reared' suggests a breeder and 'coat' suggests fur, but both are instructions about the letters.",
+     "definitionFit": "They are long-eared gun breeds such as the cocker and the springer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reared"
+    }
    }
   },
   {
@@ -42,6 +144,45 @@
    "clue": {
     "text": "Cards (clubs) Monsieur sacrificed",
     "enumeration": "4"
+   },
+   "solution": "ACES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cards",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "sacrificed",
+       "at": 23,
+       "note": "sacrificed means given up, so something is lost"
+      }
+     ],
+     "parts": [
+      {
+       "words": "clubs",
+       "at": 7,
+       "gives": "MACES",
+       "note": "maces are heavy, often spiked, clubs used as weapons"
+      },
+      {
+       "gives": "M"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Frenchman at the bridge table gave up some of his black suit.",
+     "walkthrough": "After 'Cards', 'clubs' looks like the suit (and its abbreviation C), but these are weapons.",
+     "definitionFit": "They are the top or bottom members of the four suits in a pack."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "clubs"
+    }
    }
   },
   {
@@ -55,6 +196,56 @@
    "clue": {
     "text": "Robert Burns's opening in a reel",
     "enumeration": "6"
+   },
+   "solution": "BOBBIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a reel",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Robert",
+       "at": 0,
+       "gives": "BOB",
+       "note": "Bob is a short form of Robert"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "opening",
+         "at": 15,
+         "note": "the opening of a word is where it starts, so only the initial letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Burns's",
+         "at": 7
+        }
+       ]
+      },
+      {
+       "words": "in",
+       "at": 23,
+       "gives": "IN"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Scottish poet takes the first steps in a lively Highland dance.",
+     "walkthrough": "Robert Burns, the Scottish poet, makes 'reel' look like a dance; it is something thread is wound on.",
+     "definitionFit": "It is a small cylinder that holds the thread in a sewing machine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reel"
+    }
    }
   },
   {
@@ -68,6 +259,28 @@
    "clue": {
     "text": "Supplanted — then reinstated",
     "enumeration": "8"
+   },
+   "solution": "REPLACED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Supplanted",
+      "at": 0,
+      "meaning": "ousted, with somebody or something else taking over the position"
+     },
+     {
+      "text": "reinstated",
+      "at": 18,
+      "meaning": "returned to the position held before"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two senses are nearly opposite: one is losing a position to another, the other is getting it back.",
+     "definitionFit": "It can mean having had a substitute take over, or having been put back where it was."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -81,6 +294,34 @@
    "clue": {
     "text": "These beggars are quite in order",
     "enumeration": "10"
+   },
+   "solution": "MENDICANTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "These beggars are quite in order",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "These beggars are quite in order",
+       "at": 0,
+       "note": "an order can be a religious community, and some friars in such orders lived by asking for alms"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'In order' sounds like approval; the order is a religious one, such as the Franciscans or Dominicans.",
+     "definitionFit": "They are friars whose orders gave up property and lived on alms."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "order"
+    }
    }
   },
   {
@@ -94,6 +335,41 @@
    "clue": {
     "text": "Car gathers energy",
     "enumeration": "6"
+   },
+   "solution": "HEARSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Car",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "gathers",
+       "at": 4,
+       "gives": "HEARS",
+       "note": "to gather can be to hear or understand, as in 'I gather you are leaving'"
+      },
+      {
+       "words": "energy",
+       "at": 12,
+       "gives": "E",
+       "note": "E is the symbol for energy in physics"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vehicle picks up speed and power as it goes along.",
+     "walkthrough": "'Gathers' suggests collecting, but it is the sense in 'I gather you're moving house'.",
+     "definitionFit": "It is the vehicle that carries the coffin at a funeral."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gathers"
+    }
    }
   },
   {
@@ -107,6 +383,58 @@
    "clue": {
     "text": "Plausible American added to fake copies",
     "enumeration": "8"
+   },
+   "solution": "SPECIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plausible",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "added to",
+       "at": 19,
+       "note": "one piece is attached to another, so the two are joined end to end"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "fake",
+         "at": 28,
+         "note": "something fake has been doctored, so the letters are worked into a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "copies",
+         "at": 33
+        }
+       ]
+      },
+      {
+       "words": "American",
+       "at": 10,
+       "gives": "US",
+       "note": "US is the abbreviation used for American"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A believable character from the States joins a collection of forgeries.",
+     "walkthrough": "'Fake copies' looks like one phrase for forgeries, but 'fake' is an instruction. The definition also sits apart from 'American', which it seems to describe.",
+     "definitionFit": "Both describe an argument that sounds convincing on the face of it, often misleadingly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fake"
+    }
    }
   },
   {
@@ -120,6 +448,48 @@
    "clue": {
     "text": "Brooded over anger in lampoon",
     "enumeration": "6"
+   },
+   "solution": "SATIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lampoon",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 8,
+       "note": "in a down clue, over means one piece stands above the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Brooded",
+       "at": 0,
+       "gives": "SAT",
+       "note": "a brooding hen sat on her eggs"
+      },
+      {
+       "words": "anger",
+       "at": 13,
+       "gives": "IRE",
+       "note": "ire means anger"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone stewed about the fury expressed in a mocking piece.",
+     "walkthrough": "'Brooded over' suggests dwelling on a grievance; the brooding is what a hen does on eggs.",
+     "definitionFit": "Both are writing that uses ridicule to attack a person or folly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Brooded"
+    }
    }
   },
   {
@@ -133,6 +503,41 @@
    "clue": {
     "text": "The European regular team?",
     "enumeration": "6"
+   },
+   "solution": "ELEVEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "team",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The European",
+       "at": 0,
+       "gives": "EL",
+       "note": "el is the word for 'the' in Spanish, a European language"
+      },
+      {
+       "words": "regular",
+       "at": 13,
+       "gives": "EVEN",
+       "note": "even can mean regular, as in an even pulse"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether this is the continent's usual side.",
+     "walkthrough": "'The European' is not a person or a side: it asks for the word 'the' in a European language.",
+     "definitionFit": "A cricket or football side has this many players, so the number is used as a name for it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "European"
+    }
    }
   },
   {
@@ -146,6 +551,34 @@
    "clue": {
     "text": "The responsibility's ours",
     "enumeration": "4"
+   },
+   "solution": "ONUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The responsibility's ours",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The responsibility's ours",
+       "at": 0,
+       "note": "if a duty is ours, say where it rests in two short words; said together they name the duty itself"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The whole clue is one statement to be read twice: once for the burden itself, once for who carries it.",
+     "definitionFit": "It is a burden or duty, and split in two it says that we are the ones who bear it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ours"
+    }
    }
   },
   {
@@ -159,6 +592,41 @@
    "clue": {
     "text": "Struggled with crude metal racket",
     "enumeration": "10"
+   },
+   "solution": "BATTLEDORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "racket",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Struggled",
+       "at": 0,
+       "gives": "BATTLED",
+       "note": "battled means struggled or fought hard"
+      },
+      {
+       "words": "crude metal",
+       "at": 15,
+       "gives": "ORE",
+       "note": "ore is rock holding metal that has not yet been refined"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody had a hard time coping with a harsh, clanging din.",
+     "walkthrough": "'Racket' suggests noise, especially after 'crude metal', but it is the kind you hit with.",
+     "definitionFit": "It is the light bat used to strike a shuttlecock in the old game that led to badminton."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "racket"
+    }
    }
   },
   {
@@ -172,6 +640,44 @@
    "clue": {
     "text": "Admiral misused lens? No?",
     "enumeration": "6"
+   },
+   "solution": "NELSON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Admiral",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "misused",
+       "at": 8,
+       "note": "misused means handled wrongly, so the letters are put in the wrong order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lens",
+       "at": 16
+      },
+      {
+       "words": "No",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A naval officer is asked whether he mishandled an optical instrument.",
+     "walkthrough": "The surface recalls the story of the one-eyed British commander at Copenhagen who put a telescope to his blind eye and claimed to see no signal.",
+     "definitionFit": "He was the British naval commander who won, and died at, the Battle of Trafalgar in 1805."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "No"
+    }
    }
   },
   {
@@ -191,6 +697,69 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SALLYLUNNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cakes",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 21,
+       "note": "about can mean surrounding, so one piece has others on either side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Charge",
+         "at": 0,
+         "gives": "SALLY",
+         "note": "a sally is a sudden charge out from a besieged place"
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "wrongly",
+           "at": 12,
+           "note": "wrongly means not in the right way, so the letters are put in another order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "nuns",
+           "at": 7
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "pound",
+       "at": 27,
+       "gives": "L",
+       "note": "L stands for a pound, from the Latin libra"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Convent sisters are billed the incorrect price, roughly a quid out, for teatime treats.",
+     "walkthrough": "'About pound' is not an approximate price, and 'Charge' is military. These teacakes are associated with the English city of Bath.",
+     "definitionFit": "They are large, light teacakes, split and served hot with butter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Charge"
+    }
    }
   },
   {
@@ -204,6 +773,48 @@
    "clue": {
     "text": "Repeatedly uses note to introduce series of songs",
     "enumeration": "8"
+   },
+   "solution": "RECYCLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Repeatedly uses",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to introduce",
+       "at": 21,
+       "note": "to introduce something is to come in front of it, so one piece leads the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "note",
+       "at": 16,
+       "gives": "RE",
+       "note": "re is the second note of the sol-fa scale"
+      },
+      {
+       "words": "series of songs",
+       "at": 34,
+       "gives": "CYCLES",
+       "note": "a song cycle is a set of songs meant to be performed together; 'series' is read here as a plural"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A composer keeps starting a set of songs with the same note.",
+     "walkthrough": "'Series' has the same form in the singular and the plural; here it is plural.",
+     "definitionFit": "To put things such as glass or paper back into service is to use them again and again."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "series"
+    }
    }
   },
   {
@@ -217,6 +828,48 @@
    "clue": {
     "text": "Cut — including page's sensational feature",
     "enumeration": "6"
+   },
+   "solution": "SPLASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sensational feature",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "including",
+       "at": 6,
+       "note": "including means having something within, so one piece contains another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cut",
+       "at": 0,
+       "gives": "SLASH",
+       "note": "to slash is to cut"
+      },
+      {
+       "words": "page's",
+       "at": 16,
+       "gives": "P",
+       "note": "p is the abbreviation for page"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An editor drops a story, along with the lurid article on that page.",
+     "walkthrough": "In a newspaper office 'cut' suggests removing copy, but nothing is taken out here.",
+     "definitionFit": "In newspapers it is a story given prominent, eye-catching display."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cut"
+    }
    }
   },
   {
@@ -230,6 +883,48 @@
    "clue": {
     "text": "Twisted, making turn in vehicle",
     "enumeration": "8"
+   },
+   "solution": "SWINDLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Twisted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "in means inside, so one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "vehicle",
+       "at": 24,
+       "gives": "SLED",
+       "note": "a sled is a vehicle that slides over snow"
+      },
+      {
+       "words": "turn",
+       "at": 16,
+       "gives": "WIND",
+       "note": "to wind is to turn, as a road or a clock key does"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driver is contorted at the wheel while steering round a corner.",
+     "walkthrough": "'Twisted' could signal an anagram, but here it is the slang for cheated.",
+     "definitionFit": "To twist somebody is informal English for cheating them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Twisted"
+    }
    }
   },
   {
@@ -243,6 +938,56 @@
    "clue": {
     "text": "Trouble is restricting Northern beau",
     "enumeration": "6"
+   },
+   "solution": "ADONIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "beau",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "restricting",
+       "at": 11,
+       "note": "restricting means confining, so one piece is hemmed in by others"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Trouble",
+         "at": 0,
+         "gives": "ADO",
+         "note": "ado means trouble or fuss"
+        },
+        {
+         "words": "is",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "Northern",
+       "at": 23,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The difficulty lies in holding back a boyfriend from the north.",
+     "walkthrough": "'Is' looks like a mere link, but its letters are needed, and it joins 'Trouble' in doing the restricting.",
+     "definitionFit": "The beautiful youth loved by Aphrodite in Greek myth gives his name to any handsome young man."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "is"
+    }
    }
   },
   {
@@ -256,6 +1001,29 @@
    "clue": {
     "text": "Suffering? It's catching!",
     "enumeration": "8"
+   },
+   "solution": "STICKING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suffering",
+      "at": 0,
+      "meaning": "putting up with something, as in 'I can't stick it any longer', a British use"
+     },
+     {
+      "text": "catching",
+      "at": 16,
+      "meaning": "getting jammed, as a drawer or a door does"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Catching' suggests an infectious illness after 'Suffering', but it is what a jammed zip or door is doing.",
+     "definitionFit": "In British use, to stick something is to endure it; a door that jams or snags also does this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "catching"
+    }
    }
   },
   {
@@ -269,6 +1037,48 @@
    "clue": {
     "text": "Submerged about hour, then withdrawn",
     "enumeration": "6"
+   },
+   "solution": "SHRUNK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "withdrawn",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 10,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Submerged",
+       "at": 0,
+       "gives": "SUNK",
+       "note": "sunk means submerged, gone below the water"
+      },
+      {
+       "words": "hour",
+       "at": 16,
+       "gives": "HR",
+       "note": "hr is a written abbreviation for hour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A submarine dived for roughly sixty minutes before being pulled out.",
+     "walkthrough": "'About hour' sounds like a rough length of time, but 'about' is there to place one piece round another.",
+     "definitionFit": "To draw back from something in fear or reluctance is to recoil from it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -282,6 +1092,51 @@
    "clue": {
     "text": "Scarify boiling hot lobster?",
     "enumeration": "8"
+   },
+   "solution": "CRAYFISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lobster",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "boiling",
+         "at": 8,
+         "note": "boiling liquid bubbles and churns, so the letters are thrown about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Scarify",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "hot",
+       "at": 16,
+       "gives": "H",
+       "note": "H is the abbreviation for hot, as on taps"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cook wonders about scoring the shell of a shellfish in a bubbling pot.",
+     "walkthrough": "'Boiling hot' reads as one phrase, but the two words do separate jobs.",
+     "definitionFit": "The word covers freshwater relatives of the big clawed sea creature, and is also used for the spiny variety."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "boiling"
+    }
    }
   },
   {
@@ -295,6 +1150,58 @@
    "clue": {
     "text": "Study anew before entering right plug",
     "enumeration": "6"
+   },
+   "solution": "REREAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Study anew",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "entering",
+       "at": 18,
+       "note": "entering means going in, so one piece goes inside others"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "right",
+         "at": 27,
+         "gives": "R"
+        },
+        {
+         "words": "plug",
+         "at": 33,
+         "gives": "AD",
+         "note": "a plug is a piece of publicity, so an ad"
+        }
+       ]
+      },
+      {
+       "words": "before",
+       "at": 11,
+       "gives": "ERE",
+       "note": "ere is an old or poetic word for before"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Check the instructions once more prior to putting in the correct electrical connector.",
+     "walkthrough": "'Right plug' looks like an electrical fitting; split it, and the plug is publicity.",
+     "definitionFit": "To go through a book or text a second time is to study it again."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "plug"
+    }
    }
   },
   {
@@ -308,6 +1215,40 @@
    "clue": {
     "text": "Only in name",
     "enumeration": "6"
+   },
+   "solution": "JUSTIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "name",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Only",
+       "at": 0,
+       "gives": "JUST",
+       "note": "just means only, as in 'just a minute'"
+      },
+      {
+       "words": "in",
+       "at": 5,
+       "gives": "IN"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has a title but none of the substance behind it.",
+     "walkthrough": "The familiar phrase 'only in name' hides the break: 'name' is the definition, and it wants a particular one.",
+     "definitionFit": "It is a boy's first name, so it is an example of what the clue asks for."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Only"
+    }
    }
   },
   {
@@ -321,6 +1262,51 @@
    "clue": {
     "text": "Jack pares rough quartz",
     "enumeration": "6"
+   },
+   "solution": "JASPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "quartz",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Jack",
+       "at": 0,
+       "gives": "J",
+       "note": "J is the abbreviation for the jack in a pack of cards"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "rough",
+         "at": 11,
+         "note": "rough means disordered, so the letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pares",
+         "at": 5
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gem cutter named Jack trims an unpolished stone.",
+     "walkthrough": "'Rough quartz' looks like an uncut stone, but 'rough' works on the word before it.",
+     "definitionFit": "It is an opaque, often red, variety of the mineral, used as an ornamental stone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rough"
+    }
    }
   },
   {
@@ -334,6 +1320,41 @@
    "clue": {
     "text": "Partygoers might sample these crushed crackers",
     "enumeration": "10"
+   },
+   "solution": "GROUNDNUTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Partygoers might sample these",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "crushed",
+       "at": 30,
+       "gives": "GROUND",
+       "note": "ground is the past tense of grind, so it means crushed to powder"
+      },
+      {
+       "words": "crackers",
+       "at": 38,
+       "gives": "NUTS",
+       "note": "crackers and nuts are both British slang for mad"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Guests at a do are offered a bowl of broken biscuits.",
+     "walkthrough": "'Crackers' looks like party food or the paper novelties pulled at a British Christmas, but it is the slang word for mad.",
+     "definitionFit": "It is another name for peanuts, a usual nibble with drinks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "crackers"
+    }
    }
   },
   {
@@ -347,6 +1368,40 @@
    "clue": {
     "text": "Some of the ready kept in the bank",
     "enumeration": "4"
+   },
+   "solution": "DYKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the bank",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some of",
+       "at": 0,
+       "note": "some of means only a part is wanted, so the answer is a run of letters within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the ready kept in",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A saver has put part of their cash into an account.",
+     "walkthrough": "'Ready' is slang for cash, which makes the bank look financial; it is a bank of earth. 'In' belongs with 'kept', since the answer is a bank, not something in one.",
+     "definitionFit": "It is a wall of earth built to hold back water, as in the Low Countries."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bank"
+    }
    }
   },
   {
@@ -360,6 +1415,48 @@
    "clue": {
     "text": "Board's to act, introducing commercial",
     "enumeration": "4"
+   },
+   "solution": "DADO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Board",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "introducing",
+       "at": 16,
+       "note": "introducing means bringing in, so one piece is let into another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to act",
+       "at": 8,
+       "gives": "DO",
+       "note": "to do something is to act"
+      },
+      {
+       "words": "commercial",
+       "at": 28,
+       "gives": "AD",
+       "note": "an ad is a commercial"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The company's directors are about to take steps by launching a television advert.",
+     "walkthrough": "The board is not a group of directors but part of a room's decoration.",
+     "definitionFit": "It is the panelling or boarding on the lower part of a room's wall."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Board's"
+    }
    }
   },
   {
@@ -373,6 +1470,30 @@
    "clue": {
     "text": "American Indian's a visitor to uncle?",
     "enumeration": "6"
+   },
+   "solution": "PAWNEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "American Indian",
+      "at": 0,
+      "meaning": "a member of a Native American people of the Great Plains"
+     },
+     {
+      "text": "a visitor to uncle?",
+      "at": 18,
+      "meaning": "'uncle' is old slang for a pawnbroker, so this is someone who leaves goods there for a loan"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Uncle' is no relative: it is old slang for a pawnbroker, who lends money against goods left as security.",
+     "definitionFit": "One sense is a Plains people from Nebraska and Oklahoma; the other is the person dealing with a pawnbroker."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "uncle"
+    }
    }
   },
   {
@@ -386,6 +1507,66 @@
    "clue": {
     "text": "Squeezing ace held by Edward? Yes, with another card",
     "enumeration": "8"
+   },
+   "solution": "KNEADING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Squeezing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Yes, with",
+       "at": 30,
+       "note": "yes answers the question about holding, so the holding happens again, this time with a further piece on the outside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "another card",
+       "at": 40,
+       "gives": "KING",
+       "note": "a king is a playing card"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "held by",
+         "at": 14,
+         "note": "held by means gripped by, so one piece goes within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Edward",
+         "at": 22,
+         "gives": "NED",
+         "note": "Ned is a short form of Edward"
+        },
+        {
+         "words": "ace",
+         "at": 10,
+         "gives": "A",
+         "note": "A is the abbreviation for ace on playing cards"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A card player called Edward grips his ace tightly, together with one more card.",
+     "walkthrough": "'Yes' answers the clue's own question: the ace is held by Edward, and both are then held by the other card.",
+     "definitionFit": "Working dough or a stiff muscle means pressing it firmly with the hands."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Squeezing"
+    }
    }
   }
  ]

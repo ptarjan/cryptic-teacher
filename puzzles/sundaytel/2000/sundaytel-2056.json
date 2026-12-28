@@ -15,8 +15,61 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-28",
+  "check": "28 entries, 44 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "FIRST",
+    "sure": 88,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "ANCESTOR",
+    "sure": 98,
+    "flag": false
+   },
+   "8-across": {
+    "answer": "SNEAK",
+    "sure": 93,
+    "flag": false
+   },
+   "9-down": {
+    "answer": "BANG",
+    "sure": 97,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "LIGHTING",
+    "sure": 85,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "PUTINHAND",
+    "sure": 93,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "HEEL",
+    "sure": 96,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "PLAY",
+    "sure": 87,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "SAYNOMORE",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +82,30 @@
    "clue": {
     "text": "Leading from the beginning",
     "enumeration": "5"
+   },
+   "solution": "FIRST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leading",
+      "at": 0,
+      "meaning": "in front of all the others, as the runner at the head of a race is"
+     },
+     {
+      "text": "the beginning",
+      "at": 13,
+      "meaning": "the start, as in the phrase 'from the very ...' for something known all along"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone has been out in front since the race started.",
+     "walkthrough": "It reads as one description of a runner; cut it at 'from' and each half gives the same word.",
+     "definitionFit": "The adjective describes whoever is in the top position, and the noun means the start of something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Leading"
+    }
    }
   },
   {
@@ -42,6 +119,58 @@
    "clue": {
     "text": "No wood to carry back in",
     "enumeration": "6"
+   },
+   "solution": "DENIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to carry",
+       "at": 8,
+       "note": "carrying something means holding it, so one piece has another within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wood",
+       "at": 3,
+       "gives": "DEAL",
+       "note": "deal is planks of fir or pine"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 17,
+         "note": "back means going the opposite way, so letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "in",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is no timber left to bring indoors.",
+     "walkthrough": "'No' looks like it describes the wood; on its own it is a noun, the reply 'no'.",
+     "definitionFit": "Saying no to an accusation is a refusal to admit it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "No"
+    }
    }
   },
   {
@@ -55,6 +184,58 @@
    "clue": {
     "text": "Pull out an elegant carved ring from inside",
     "enumeration": "8"
+   },
+   "solution": "ELONGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pull out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "from inside",
+       "at": 32,
+       "note": "inside places one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "carved",
+         "at": 20,
+         "note": "carving cuts material into a new shape, so letters are reshaped into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "elegant",
+         "at": 12
+        }
+       ]
+      },
+      {
+       "words": "ring",
+       "at": 27,
+       "gives": "O",
+       "note": "the letter O is a circle, like a ring"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone draws a finely worked piece of jewellery out of a box.",
+     "walkthrough": "'Pull out' suggests extracting something from a box; here it is what you do to dough or elastic.",
+     "definitionFit": "To pull something out is to stretch it and make it longer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pull"
+    }
    }
   },
   {
@@ -68,6 +249,48 @@
    "clue": {
     "text": "Key to the puzzle of what to cook on?",
     "enumeration": "7"
+   },
+   "solution": "GRIDDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "what to cook on?",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 4,
+       "note": "to can mean next to or against, so one piece is set beside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Key",
+       "at": 0,
+       "gives": "G",
+       "note": "G is one of the musical keys"
+      },
+      {
+       "words": "the puzzle",
+       "at": 7,
+       "gives": "RIDDLE",
+       "note": "a riddle is a puzzle in words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cook puzzles over which part of the stove to use.",
+     "walkthrough": "'Key to the puzzle' sounds like a solution; the key is a musical one.",
+     "definitionFit": "It is a flat iron plate, heated for making pancakes and scones."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Key"
+    }
    }
   },
   {
@@ -81,6 +304,35 @@
    "clue": {
     "text": "He's ahead of you in the line",
     "enumeration": "8"
+   },
+   "solution": "ANCESTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's ahead of you in the line",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He's ahead of you in the line",
+       "at": 0,
+       "note": "the line is one of descent, a family line, and those ahead in it were born earlier"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man is in front of you in the queue.",
+     "walkthrough": "The queue is a family tree, and being ahead means having lived before you.",
+     "definitionFit": "A forebear comes earlier than you in the line of descent."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "line"
+    }
    }
   },
   {
@@ -94,6 +346,52 @@
    "clue": {
     "text": "Is his ticket the funny green one?",
     "enumeration": "9"
+   },
+   "solution": "PASSENGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is his ticket the funny green one?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "ticket",
+       "at": 7,
+       "gives": "PASS",
+       "note": "a pass is a ticket that lets you travel or enter"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "funny",
+         "at": 18,
+         "note": "funny can mean odd or out of order, so letters are put in an unusual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "green",
+         "at": 24
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone on a train asks who owns the odd green ticket.",
+     "walkthrough": "The whole clue also points at the answer: 'his' is the person who would hold such a ticket.",
+     "definitionFit": "The owner of the ticket would be someone travelling on a bus or train."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "funny"
+    }
    }
   },
   {
@@ -113,6 +411,58 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FIREALARM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "safety device",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in places one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "business",
+       "at": 3,
+       "gives": "FIRM",
+       "note": "a firm is a business"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "constitutes",
+         "at": 13,
+         "note": "constitutes means makes up, so letters are made up into something new"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a real",
+         "at": 25
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A piece of protective equipment is a genuine asset to a company.",
+     "walkthrough": "'Real' seems to praise the safety device; it is only there for its letters.",
+     "definitionFit": "It protects people in a building by warning them of a blaze."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "constitutes"
+    }
    }
   },
   {
@@ -126,6 +476,30 @@
    "clue": {
     "text": "Steal and you inform on",
     "enumeration": "5"
+   },
+   "solution": "SNEAK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Steal",
+      "at": 0,
+      "meaning": "to take something on the sly, as with a biscuit from the tin"
+     },
+     {
+      "text": "inform on",
+      "at": 14,
+      "meaning": "to tell tales about someone, as a British schoolchild might to a teacher"
+     }
+    ],
+    "explanation": {
+     "surface": "A thief is threatened with being reported to the police.",
+     "walkthrough": "British school slang supplies the second sense: telling tales to a teacher.",
+     "definitionFit": "The verb covers both taking something furtively and, in British school slang, telling tales."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "inform"
+    }
    }
   },
   {
@@ -139,6 +513,30 @@
    "clue": {
     "text": "Report precisely when on",
     "enumeration": "4"
+   },
+   "solution": "BANG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Report",
+      "at": 0,
+      "meaning": "a report can be a loud noise, such as a gun makes"
+     },
+     {
+      "text": "precisely when on",
+      "at": 7,
+      "meaning": "put the word 'on' after it and the phrase means exactly right"
+     }
+    ],
+    "explanation": {
+     "surface": "Staff must say exactly when they start their shift.",
+     "walkthrough": "'When on' is an instruction: add 'on' to the answer and you have an informal phrase for exactly right.",
+     "definitionFit": "A gun's report is a sudden loud noise, and the same word with 'on' after it means exactly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Report"
+    }
    }
   },
   {
@@ -152,6 +550,40 @@
    "clue": {
     "text": "Given to when validated",
     "enumeration": "8"
+   },
+   "solution": "ASSIGNED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Given to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "when",
+       "at": 9,
+       "gives": "AS",
+       "note": "as can mean when, as in 'as I was leaving'"
+      },
+      {
+       "words": "validated",
+       "at": 14,
+       "gives": "SIGNED",
+       "note": "a document is validated by a signature"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A document is handed over once it has been approved.",
+     "definitionFit": "A task or a role given to someone has been allotted to that person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "when"
+    }
    }
   },
   {
@@ -165,6 +597,36 @@
    "clue": {
     "text": "It rhymes with \"loth\"",
     "enumeration": "6"
+   },
+   "solution": "AVERSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "loth",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "A VERSE",
+     "parts": [
+      {
+       "words": "It rhymes",
+       "at": 0,
+       "note": "a piece of poetry often does this; split the answer into two words, the first of one letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone offers a hint about what a word sounds like.",
+     "walkthrough": "The clue seems to want a word sounding like 'loth', such as 'both' or 'oath'; in fact 'loth' is the definition.",
+     "definitionFit": "Someone loth to do a thing is unwilling or opposed to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rhymes"
+    }
    }
   },
   {
@@ -178,6 +640,44 @@
    "clue": {
     "text": "Run away, it is announced, with a circus performer",
     "enumeration": "4"
+   },
+   "solution": "FLEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a circus performer",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "FLEA",
+     "indicators": [
+      {
+       "text": "it is announced",
+       "at": 10,
+       "note": "an announcement is spoken, so a word is taken by ear, not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Run away",
+       "at": 0,
+       "gives": "FLEE",
+       "note": "to flee is to run away"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "News breaks that someone has eloped with an acrobat.",
+     "walkthrough": "The performer is no acrobat: tiny insects were once the stars of their own miniature circuses.",
+     "definitionFit": "Miniature circuses once showed these insects pulling tiny carts."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "performer"
+    }
    }
   },
   {
@@ -191,6 +691,30 @@
    "clue": {
     "text": "A flare path for landing?",
     "enumeration": "8"
+   },
+   "solution": "LIGHTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A flare path",
+      "at": 0,
+      "meaning": "a row of lamps that shows a pilot where the runway is"
+     },
+     {
+      "text": "landing",
+      "at": 17,
+      "meaning": "coming down to settle, as a bird does on a branch"
+     }
+    ],
+    "explanation": {
+     "surface": "Lamps mark out the runway for an aircraft coming down.",
+     "walkthrough": "The two halves belong to one airfield scene, yet each defines the answer alone; the second is from the verb for a bird settling on a perch.",
+     "definitionFit": "Runway flares provide illumination, and the verb 'to light' can mean to settle or come down."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "landing"
+    }
    }
   },
   {
@@ -214,6 +738,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PUTINHAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To get started",
+      "at": 0,
+      "meaning": "to set a piece of work going"
+     },
+     {
+      "text": "have you hold",
+      "at": 16,
+      "meaning": "to make you hold something, taken literally: it is placed in your palm"
+     }
+    ],
+    "explanation": {
+     "surface": "A beginner is told to take hold of something first.",
+     "walkthrough": "The second half takes the idiom literally, as passing you an object to grip.",
+     "definitionFit": "As an idiom it means to begin work on something; literally, it is to give you a thing to grip."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hold"
+    }
    }
   },
   {
@@ -227,6 +775,51 @@
    "clue": {
     "text": "Changes the many astute adapt to",
     "enumeration": "7"
+   },
+   "solution": "MUTATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Changes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the many",
+       "at": 8,
+       "gives": "M",
+       "note": "M is the Roman numeral for 1,000, a large number"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "adapt to",
+         "at": 24,
+         "note": "to adapt is to alter to suit a new purpose, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "astute",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lots of clever people adjust to new circumstances.",
+     "walkthrough": "'Changes' looks like a plural noun; it is a verb.",
+     "definitionFit": "When a virus or a gene changes, this is the biologist's verb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Changes"
+    }
    }
   },
   {
@@ -240,6 +833,68 @@
    "clue": {
     "text": "In rough seas, go in swimming and one worries",
     "enumeration": "8"
+   },
+   "solution": "AGONISES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one worries",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in places one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "rough",
+         "at": 3,
+         "note": "rough means disturbed or uneven, so letters are tossed about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "seas",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "swimming",
+         "at": 21,
+         "note": "swimming means moving about in water, so letters drift into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "go in",
+         "at": 15
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bathing in a stormy sea makes a person nervous.",
+     "walkthrough": "'Rough' and 'swimming' each do their own shuffling, on separate words.",
+     "definitionFit": "One who worries over a decision suffers great anguish about it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "swimming"
+    }
    }
   },
   {
@@ -253,6 +908,59 @@
    "clue": {
     "text": "Gave one a ride out on the vehicle",
     "enumeration": "7"
+   },
+   "solution": "CARRIED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gave one a ride out on the vehicle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 20,
+       "note": "in an across answer, a piece that is on another is written after it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the vehicle",
+       "at": 23,
+       "gives": "CAR",
+       "note": "a car is a vehicle"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 16,
+         "note": "out can mean wrong or not in place, so letters are put in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ride",
+         "at": 11
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A driver took somebody for a spin.",
+     "walkthrough": "The whole clue describes the answer while its second half builds it, so 'ride' serves in both readings.",
+     "definitionFit": "Giving someone a ride in a vehicle is transporting them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
    }
   },
   {
@@ -266,6 +974,60 @@
    "clue": {
     "text": "It's clear dad must go back by himself",
     "enumeration": "8"
+   },
+   "solution": "APPARENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "clear",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 28,
+       "note": "by means beside, so one piece stands next to another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "must go back",
+         "at": 15,
+         "note": "going back means travelling the other way, so letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dad",
+         "at": 11,
+         "gives": "PA",
+         "note": "pa is an informal word for dad"
+        }
+       ]
+      },
+      {
+       "words": "himself",
+       "at": 31,
+       "gives": "PARENT",
+       "note": "this refers to dad again, and a father is a parent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Father plainly has to return home alone.",
+     "walkthrough": "'Himself' means dad a second time, under another name, and 'by' sets the two dads side by side.",
+     "definitionFit": "Something clear is obvious or plain to see."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "himself"
+    }
    }
   },
   {
@@ -279,6 +1041,50 @@
    "clue": {
     "text": "Schoolboy the English nation has fallen for",
     "enumeration": "7"
+   },
+   "solution": "ETONIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Schoolboy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "English",
+       "at": 14,
+       "gives": "E"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "has fallen for",
+         "at": 29,
+         "note": "something that has fallen lands in a jumble, so letters end up out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nation",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The whole of England adores a young pupil.",
+     "walkthrough": "Eton is a famous English boarding school for boys.",
+     "definitionFit": "A pupil at Eton, the English boarding school, is one example of a schoolboy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fallen"
+    }
    }
   },
   {
@@ -292,6 +1098,69 @@
    "clue": {
     "text": "In their new house, caught on the rebound",
     "enumeration": "8"
+   },
+   "solution": "RICOCHET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rebound",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in places one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "new",
+         "at": 9,
+         "note": "new means changed or fresh, so letters take a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "their",
+         "at": 3
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "house",
+         "at": 13,
+         "gives": "CO",
+         "note": "a house can be a business, such as a publishing house, and CO is short for company"
+        },
+        {
+         "words": "caught",
+         "at": 20,
+         "gives": "C",
+         "note": "C is the cricket abbreviation for caught"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody recently jilted finds love with a couple who have just moved.",
+     "walkthrough": "The house is a business, as in 'publishing house', and 'caught' is a way of being out at cricket.",
+     "definitionFit": "A bullet or ball that hits a wall and flies off again does this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "house"
+    }
    }
   },
   {
@@ -305,6 +1174,31 @@
    "clue": {
     "text": "A crumb from the end of the loaf!",
     "enumeration": "4"
+   },
+   "solution": "HEEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A crumb",
+      "at": 0,
+      "meaning": "slang for a contemptible person, a cad"
+     },
+     {
+      "text": "the end of the loaf!",
+      "at": 13,
+      "meaning": "the crusty last piece of bread"
+     }
+    ],
+    "explanation": {
+     "surface": "A tiny scrap of bread has dropped from the crust.",
+     "walkthrough": "'Crumb' is bait beside 'loaf': it is a slang insult, not a bit of bread.",
+     "definitionFit": "Both are slang for a rotter, and the crusty last slice of bread shares the name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "crumb"
+    }
    }
   },
   {
@@ -318,6 +1212,30 @@
    "clue": {
     "text": "Gamble on giving latitude to",
     "enumeration": "4"
+   },
+   "solution": "PLAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gamble on",
+      "at": 0,
+      "meaning": "to bet on something, as with the horses or the stock market"
+     },
+     {
+      "text": "latitude",
+      "at": 17,
+      "meaning": "freedom of movement, like the slack in a rope"
+     }
+    ],
+    "explanation": {
+     "surface": "A bettor takes a chance on allowing somebody more freedom.",
+     "walkthrough": "'Latitude' is freedom of movement, not a line on the map.",
+     "definitionFit": "You can do this to the horses or the markets by betting, and as a noun it is slack or freedom to move."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "latitude"
+    }
    }
   },
   {
@@ -331,6 +1249,60 @@
    "clue": {
     "text": "Frightens, unfortunately, the gentleman standing inside",
     "enumeration": "6"
+   },
+   "solution": "ALARMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frightens",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 49,
+       "note": "inside places one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "unfortunately",
+       "at": 11,
+       "gives": "ALAS",
+       "note": "alas is an exclamation of regret, meaning unfortunately"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "standing",
+         "at": 40,
+         "note": "in a down answer, standing means upright, so letters are read from the bottom up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the gentleman",
+         "at": 26,
+         "gives": "MR",
+         "note": "Mr is the title of a gentleman"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man standing indoors gives someone a scare.",
+     "walkthrough": "'Unfortunately' often signals an anagram; here it is a synonym to be used whole.",
+     "definitionFit": "To frighten people is to fill them with sudden fear."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "standing"
+    }
    }
   },
   {
@@ -344,6 +1316,46 @@
    "clue": {
     "text": "Rejoicing in my slip up",
     "enumeration": "5"
+   },
+   "solution": "MERRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rejoicing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in places one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "my",
+       "at": 13
+      },
+      {
+       "words": "slip up",
+       "at": 16,
+       "gives": "ERR",
+       "note": "to err is to slip up or make a mistake"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone delights in the speaker's mistake.",
+     "walkthrough": "'Up' in a down clue often means reading upwards; here it belongs to the phrase 'slip up'.",
+     "definitionFit": "People who are rejoicing are cheerful and full of fun."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -357,6 +1369,48 @@
    "clue": {
     "text": "Three times in the second hour",
     "enumeration": "6"
+   },
+   "solution": "THRICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Three times",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "in places one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the second",
+       "at": 15,
+       "gives": "TRICE",
+       "note": "a trice is a moment, as a second is"
+      },
+      {
+       "words": "hour",
+       "at": 26,
+       "gives": "H",
+       "note": "hour gives H"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something kept happening between one and two o'clock.",
+     "walkthrough": "'Second' looks like an ordinal beside 'hour'; it is a short moment.",
+     "definitionFit": "It follows 'once' and 'twice' in counting occasions."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "second"
+    }
    }
   },
   {
@@ -370,6 +1424,53 @@
    "clue": {
     "text": "Smuggled back to have evaluated, as reported",
     "enumeration": "8"
+   },
+   "solution": "NARRATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "reported",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 9,
+         "note": "back means going the opposite way, so letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Smuggled",
+         "at": 0,
+         "gives": "RAN",
+         "note": "to run guns or drugs is to smuggle them, so ran means smuggled"
+        }
+       ]
+      },
+      {
+       "words": "have evaluated",
+       "at": 17,
+       "gives": "RATED",
+       "note": "to rate something is to evaluate it, so rated means evaluated"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Goods were secretly brought home to be valued, according to the news.",
+     "walkthrough": "'As reported' looks like the signal for a sound-alike; it is the definition.",
+     "definitionFit": "To report events is to tell the story of them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reported"
+    }
    }
   },
   {
@@ -383,6 +1484,57 @@
    "clue": {
     "text": "Between one and ten, pouring rain",
     "enumeration": "5"
+   },
+   "solution": "INTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Between",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one",
+       "at": 8,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "pouring",
+         "at": 21,
+         "note": "pouring liquid flows freely, so letters run into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ten",
+         "at": 16
+        }
+       ]
+      },
+      {
+       "words": "rain",
+       "at": 29,
+       "gives": "R",
+       "note": "R stands for rain in weather records"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There was a downpour from one o'clock until ten.",
+     "walkthrough": "R for 'rain' comes from the code letters used in weather records.",
+     "definitionFit": "This is the Latin word for 'between', used in English as a prefix, as in 'international'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pouring"
+    }
    }
   },
   {
@@ -406,6 +1558,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SAYNOMORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Don't be so permissive?",
+      "at": 0,
+      "meaning": "a way to become stricter is to refuse people a greater number of times"
+     },
+     {
+      "text": "I understand",
+      "at": 24,
+      "meaning": "a reply telling the speaker that the hint has been taken"
+     }
+    ],
+    "explanation": {
+     "surface": "A parent accepts advice to be stricter.",
+     "walkthrough": "The first half takes the phrase literally, as advice to refuse more often; the second is the everyday reply.",
+     "definitionFit": "A stricter parent would utter the refusal more often, and the phrase is also a reply showing you have got the hint."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "permissive"
+    }
    }
   }
  ]
