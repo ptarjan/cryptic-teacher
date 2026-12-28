@@ -245,18 +245,25 @@ def listing(edits=True):
     return puzzle_paths.snapshot(("listing", str(puzzle_paths.PUZZLE_DIR), edits), lambda: _read_listing(edits))
 
 
+def _index_names():
+    """{name: blob sha} of every .json under puzzles/ that git's index holds: one `ls-files -s`, which reads the
+    index alone and stats nothing."""
+    # Read as git prints it, a record at a time (_git_records), into the one dict this returns: the
+    # listing is ~110k names, and held whole as bytes, text, a list and two dicts it was ~45 MB over
+    # the ~25 MB it is.
+    names = {}
+    for rec in _git_records("ls-files", "-s", "-z", "--", "puzzles"):
+        meta, name = rec.split("\t", 1)
+        if name.endswith(".json"):
+            names[name] = meta.split()[1]
+    return names
+
+
 def _read_listing(edits=True):
     """listing(), read now (three git ls-files and the hash of each edited file)."""
     root = puzzle_paths.PUZZLE_DIR.parent
     try:
-        # Read as git prints it, a record at a time (_git_records), into the one dict this returns: the
-        # listing is ~110k names, and held whole as bytes, text, a list and two dicts it was ~45 MB over
-        # the ~25 MB it is.
-        names = {}
-        for rec in _git_records("ls-files", "-s", "-z", "--", "puzzles"):
-            meta, name = rec.split("\t", 1)
-            if name.endswith(".json"):
-                names[name] = meta.split()[1]
+        names = _index_names()
         specs = puzzle_paths.corpus_pathspecs()
         # -m names a tracked file that is gone from the disk too: it does not hash below, and is dropped there. (Asked
         # for with -d as well, git stat'd the ~110k files a second time in every command that lists the corpus.)
@@ -274,6 +281,48 @@ def _read_listing(edits=True):
         except OSError:
             del names[n]
     return names
+
+
+def _staged_listing(targets):
+    """listing() for a committer's question about `targets` (names under the repo root): git's index, with each
+    target as the disk holds it. No `ls-files -m` or `-o`: both stat the whole corpus, over 30 minutes off a cold disk
+    on a loaded machine, at every checkpoint commit. What the index lacks is not committed, so the pre-push never
+    weighs a target against it. Outside a git checkout, listing()."""
+    root = puzzle_paths.PUZZLE_DIR.parent
+    try:
+        names = _index_names()
+    except (OSError, subprocess.CalledProcessError):
+        return dict(listing())
+    names.update((name, _blob_sha(root / name)) for name in targets)
+    return names
+
+
+def _sha_if_there(path):
+    try:
+        return _blob_sha(path)
+    except FileNotFoundError:
+        return None
+
+
+def _as_on_disk(files, paths, held):
+    """Bring the files of a _staged_listing() that _fill() is about to read (the contents of `paths` the cache `held`
+    lacks) into line with the disk, so no row is stored under a blob it was not read from: a file edited since it
+    was staged is named by its bytes. One that is not there (deleted since, or left out by a sparse checkout) cannot
+    be read: it is dropped and counted on stderr. Changes `files`; the paths still in it."""
+    root = puzzle_paths.PUZZLE_DIR.parent
+    seen, gone = set(), 0
+    # Again while a move leaves another name of the same content to be looked at.
+    while todo := [name for _, name in _lacking(files, [n for n in paths if n in files and n not in seen], held)]:
+        seen.update(todo)
+        for name, sha in zip(todo, parallel.pmap(_sha_if_there, [root / n for n in todo])):
+            if sha is None:
+                del files[name]
+                gone += 1
+            else:
+                files[name] = sha
+    if gone:
+        print(f"puzzle_integrity: {gone} uncached puzzles are not on disk, left out of the comparison", file=sys.stderr)
+    return [n for n in paths if n in files]
 
 
 PUBLISHED_NAME = re.compile(r"[^/]*-[0-9][^/]*\.json")
@@ -538,7 +587,7 @@ def _lap(what):
     _LAP[0] = now
 
 
-def audit(files, paths, today, only=None, cache_only=False):
+def audit(files, paths, today, only=None, cache_only=False, staged=False):
     """One flat list of (flag, puzzle id, what) plus the duplicate groups, over
     the puzzle files `paths` (published(files)) in `files` ({name: blob sha}, from listing()) and whatever
     else sits under puzzles/.
@@ -548,7 +597,9 @@ def audit(files, paths, today, only=None, cache_only=False):
     them, weighed against every other file through the cache.
 
     With `cache_only`, a file the cache lacks is not read: it is left out of the
-    comparison (and counted on stderr), so a run costs the judged files and no more."""
+    comparison (and counted on stderr), so a run costs the judged files and no more.
+
+    `staged`: `files` is a _staged_listing(), whose uncached files are matched to the disk before they are read."""
     global _TODAY
     _TODAY = today
     judged = paths if only is None else [n for n in paths if n in only]
@@ -562,6 +613,8 @@ def audit(files, paths, today, only=None, cache_only=False):
         rows[path] = row
     conn = _open_cache()
     cached = _cached(conn, files)
+    if staged:
+        paths = _as_on_disk(files, paths, cached)
     have = {files[p]: rows[p] for p in judged if files[p] not in cached}
     if have:
         _store(conn, list(have.items()))
@@ -625,12 +678,13 @@ def refused(targets, today):
     """{repo-relative path: [what]} of the puzzle files `targets` that the
     pre-push audit would refuse: a flag on the file's own puzzle, a DUPLICATE
     group holding it, or a cross-file finding that names it (DATE's "not after
-    listener-93's"), so a committer can hold those back and commit the rest."""
-    files = listing()
-    paths = published(files)
+    listener-93's"), so a committer can hold those back and commit the rest.
+    The other files are weighed as git's index has them (_staged_listing)."""
     root = puzzle_paths.PUZZLE_DIR.parent
     only = {puzzle_paths.resolve_puzzle(a).resolve().relative_to(root).as_posix() for a in targets}
-    flags, copies = audit(files, paths, today, only)
+    files = _staged_listing(only)
+    paths = published(files)
+    flags, copies = audit(files, paths, today, only, staged=True)
     out = {}
     for path in sorted(only & set(paths)):
         pid = json.loads((root / path).read_text(encoding="utf-8")).get("id")

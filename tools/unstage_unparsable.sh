@@ -23,21 +23,23 @@ for p in sys.stdin.read().split("\n"):
 # pre-push would refuse (puzzle_integrity.py --refused: its own checks and the
 # corpus-wide DATE, DUPLICATE, NEARDUP), a rename's old path with it, so one
 # refused puzzle is held in the tree and named here while the rest commit and
-# push, instead of stranding the whole commit. A crash of the check is
+# push, instead of stranding the whole commit. Only its stdout is read: its
+# progress lines go to the job's log, and `git reset --` with no path would
+# unstage everything. A crash of the check is
 # reported and the commit goes ahead: the pre-push still judges it.
 ct_unstage_refused() {
   local staged out
   staged=$(git -C "$1" diff --cached --name-status -M --diff-filter=AMR -- 'puzzles/*.json')
   [ -n "$staged" ] || return 0
   if ! out=$(cut -f2- <<<"$staged" | awk -F'\t' '{print $NF}' |
-      (cd "$1" && xargs -d '\n' python3 tools/puzzle_integrity.py --refused) 2>&1); then
-    echo "puzzle_integrity --refused failed, committing unchecked: $out" >&2
+      (cd "$1" && xargs -d '\n' python3 tools/puzzle_integrity.py --refused)); then
+    echo "puzzle_integrity --refused failed, committing unchecked" >&2
     return 0
   fi
   [ -n "$out" ] || return 0
   cut -f1 <<<"$out" | while IFS= read -r p; do
     awk -F'\t' -v p="$p" '$NF == p { for (i = 2; i <= NF; i++) print $i }' <<<"$staged"
-  done | (cd "$1" && xargs -d '\n' git reset -q --)
+  done | (cd "$1" && xargs -r -d '\n' git reset -q --)
   echo "held out of the commit, the pre-push would refuse it:" >&2
   printf '  %s\n' "$out" >&2
   # A DATE pair of new files, one placed by a count the other's filed
