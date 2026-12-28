@@ -127,8 +127,7 @@ function staleReason({ shims = true } = {}) {
     // reader does not browse to), so both count: with only the listed ones
     // the tree never reads as current and every boot rebuilt it.
     const listed = new Set([...manifest.puzzles, ...(manifest.unlisted || [])].map((p) => p.id));
-    const reprints = new Set((manifest.reprints || []).map((r) => r.id));
-    const served = src.ids.filter((id) => listed.has(id) || !reprints.has(id));
+    const served = pp.served(src.ids, manifest);
     if (listed.size !== served.length)
       return `the manifest holds ${listed.size} puzzles and ${served.length} sources exist`;
     const bare = shims && served.find((id) => !src.js.has(id));

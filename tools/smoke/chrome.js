@@ -79,7 +79,9 @@ if (SLICE.i === 0) {
   // A puzzle that is not a cryptic (index style "straight") is left out, as
   // tools/clue_types.py family_hits leaves it out: its definitions are not a cryptic's.
   const straightIds = new Set((global.CRYPTIC_INDEX.puzzles || []).filter((p) => p.style === "straight").map((p) => p.id));
-  pp.puzzleFiles()
+  // A held book copy has no shim, and `n` does not count it (tools/index_build.py reindex).
+  const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, "puzzles", "index.json"), "utf8"));
+  pp.served(pp.puzzleFiles(), manifest, (f) => path.basename(f, ".json"))
     .filter((f) => !straightIds.has(path.basename(f, ".json")))
     .forEach((f) => {
       const puz = pp.readView(f);  // the shim form: a file stores no `type`

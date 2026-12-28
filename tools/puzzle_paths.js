@@ -54,6 +54,16 @@ function puzzleFiles(dir = PUZZLE_DIR) {
   return out.sort((a, b) => path.basename(a).localeCompare(path.basename(b)));
 }
 
+// The `items` (puzzle ids, or files through `idOf`) the index of `manifest` (puzzles/index.json, parsed) serves at
+// their own id, so the ones with a shim. Left out is a book's copy of a held newspaper puzzle
+// (renamed_ids.without_copies): its file is kept, but it is only a `reprints` row, served at the newspaper's id.
+// A sweep of the corpus's shim forms reads these and no others.
+function served(items, manifest, idOf = (item) => item) {
+  const listed = new Set([...manifest.puzzles, ...(manifest.unlisted || [])].map((p) => p.id));
+  const reprints = new Set((manifest.reprints || []).map((r) => r.id));
+  return items.filter((item) => listed.has(idOf(item)) || !reprints.has(idOf(item)));
+}
+
 // The file holding puzzle `id`, or null.
 function find(id, dir = PUZZLE_DIR) {
   const s = path.join(dir, seriesFolder(id));
@@ -79,4 +89,4 @@ function readView(file, dir = PUZZLE_DIR) {
   return window.CRYPTIC_PUZZLES[raw.id];
 }
 
-module.exports = { PUZZLE_DIR, UNDATED, yearFolder, fileFor, puzzleFiles, find, readView };
+module.exports = { PUZZLE_DIR, UNDATED, yearFolder, fileFor, puzzleFiles, served, find, readView };

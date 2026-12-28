@@ -31,6 +31,11 @@ const why = () => {
 
 index({ reprints: [{ id: "book-2", reprintOf: "telegraph-1" }] });
 check(why() === "", `a book's copy served at the newspaper's id needs no row and no shim: ${why()}`);
+// The same rule picks what a sweep of shim forms reads (tools/smoke/chrome.js's runs only in the nightly, CT_FULL).
+const pp = require(path.join(root, "tools", "puzzle_paths.js"));
+const swept = pp.served(pp.puzzleFiles(path.join(root, "puzzles")),
+  JSON.parse(fs.readFileSync(path.join(root, "puzzles", "index.json"), "utf8")), (f) => path.basename(f, ".json"));
+check(swept.map((f) => path.basename(f)).join() === "telegraph-1.json", `a held book copy is not swept: ${swept}`);
 index();
 check(why().endsWith("the manifest holds 1 puzzles and 2 sources exist"), `a puzzle the index does not know is missing: ${why()}`);
 check(Object.keys(checked()).length === 0, "a caller that did not just build it gets no answer and no error");
