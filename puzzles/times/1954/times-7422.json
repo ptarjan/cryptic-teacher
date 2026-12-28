@@ -15,8 +15,53 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-28",
+  "check": "32 entries, 56 crossings, 0 conflicts, agrees with the 30 answers the paper printed",
+  "printed": {
+   "1-across": "CHANCE",
+   "1-down": "CRABBED",
+   "3-down": "CLIMBS",
+   "4-across": "TEACHEST",
+   "6-down": "CALENDAR",
+   "7-down": "EXILE",
+   "8-down": "TILLAGE",
+   "9-across": "ANTRIM",
+   "10-across": "MILLHILL",
+   "11-down": "IDOLISE",
+   "12-across": "BUSYBODY",
+   "13-across": "ANGELA",
+   "14-down": "FEVERED",
+   "15-across": "DIGS",
+   "16-across": "BLUEDANUBE",
+   "17-down": "UNTRIMMED",
+   "18-down": "SPRINGUP",
+   "19-across": "TRESPASSER",
+   "19-down": "TUCKBOX",
+   "20-across": "STIR",
+   "21-down": "RESISTS",
+   "22-down": "JUSTIN",
+   "23-across": "CASSIA",
+   "24-down": "STION",
+   "25-across": "VESUVIUS",
+   "26-down": "UNCO",
+   "27-across": "BRINGING",
+   "28-across": "STUMPS",
+   "29-across": "XENOPHON",
+   "30-across": "ANODES"
+  },
+  "looked": {
+   "5-down": {
+    "answer": "ERIC",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +75,29 @@
     "text": "Conrad's literary gamble",
     "enumeration": "6"
    },
-   "solution": "CHANCE"
+   "solution": "CHANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Conrad's literary",
+      "at": 0,
+      "meaning": "Joseph Conrad published a novel with this one-word title in 1913"
+     },
+     {
+      "text": "gamble",
+      "at": 18,
+      "meaning": "to take a risk on how something turns out"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as a remark about a novelist taking a risk with a book; the gamble is a plain synonym, and the title of the book too.",
+     "definitionFit": "Joseph Conrad's 1913 novel has this title, and the same word means to risk something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "literary"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +111,53 @@
     "text": "Little credit to a sailor going to bed",
     "enumeration": "7"
    },
-   "solution": "CRABBED"
+   "solution": "CRABBED",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 14,
+       "note": "to here means added on to, so the next piece is attached"
+      },
+      {
+       "text": "going to",
+       "at": 26,
+       "note": "going to means arriving at, so the next piece comes on the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Little credit",
+       "at": 0,
+       "gives": "CR",
+       "note": "CR is the short form of credit in accounts"
+      },
+      {
+       "words": "a sailor",
+       "at": 17,
+       "gives": "AB",
+       "note": "AB is an able-bodied seaman, a naval rank"
+      },
+      {
+       "words": "bed",
+       "at": 35,
+       "gives": "BED",
+       "note": "the bed is written as it stands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaman turning in for the night gets scant praise for it.",
+     "walkthrough": "The old Times sometimes left out a definition: every word here builds the answer, and none of them means it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "credit"
+    }
+   }
   },
   {
    "number": 2,
@@ -58,10 +171,38 @@
     "text": "The motor salesman's essential process?",
     "enumeration": "14"
    },
+   "solution": "AUTOSUGGE",
    "group": [
     "2-down",
     "24-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The motor salesman's essential process",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The motor salesman's essential process",
+       "at": 0,
+       "note": "a car seller lives by putting an idea into the buyer's head; the psychologist's word for doing that to oneself opens with a word for a car"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In psychology this is planting an idea in your own mind. Here the first part is read as the car, not as 'self'.",
+     "definitionFit": "Persuading a buyer about a car could be named by a term psychologists use for influencing yourself."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "process"
+    }
+   }
   },
   {
    "number": 3,
@@ -75,7 +216,32 @@
     "text": "\"In front the sun —— slow, how slowly !\" (Clough)",
     "enumeration": "6"
    },
-   "solution": "CLIMBS"
+   "solution": "CLIMBS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In front the sun —— slow, how slowly !",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In front the sun —— slow, how slowly !",
+       "at": 1,
+       "note": "a quotation with one word missing: what the morning sun does in the sky"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The line is from Arthur Hugh Clough's poem 'Say not the struggle nought availeth', and it goes on 'But westward, look, the land is bright'.",
+     "definitionFit": "The missing verb in Clough's line says the sun rises gradually up the sky."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -89,7 +255,34 @@
     "text": "It's full of loose leaves",
     "enumeration": "8"
    },
-   "solution": "TEACHEST"
+   "solution": "TEACHEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's full of loose leaves",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's full of loose leaves",
+       "at": 0,
+       "note": "the leaves are not pages or foliage but the dried kind that go into a pot"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Loose leaves suggest a ring binder or an old book falling apart; these ones are for brewing.",
+     "definitionFit": "The wooden box in which the dried crop was shipped holds leaves that are not in packets."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "leaves"
+    }
+   }
   },
   {
    "number": 5,
@@ -102,6 +295,34 @@
    "clue": {
     "text": "He exemplified the inevitability of gradualness",
     "enumeration": "4"
+   },
+   "solution": "ERIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He exemplified the inevitability of gradualness",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He exemplified the inevitability of gradualness",
+       "at": 0,
+       "note": "the hero of a Victorian school story whose subtitle is 'Little by Little'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'The inevitability of gradualness' is Sidney Webb's phrase for Fabian socialism, so a politician looks likely. The man wanted is a schoolboy in Dean Farrar's 1858 novel, who goes to the bad by small steps.",
+     "definitionFit": "Dean Farrar's schoolboy slides into ruin 'Little by Little', as his book's subtitle puts it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "gradualness"
+    }
    }
   },
   {
@@ -116,7 +337,66 @@
     "text": "Nearly all finish in a motor",
     "enumeration": "8"
    },
-   "solution": "CALENDAR"
+   "solution": "CALENDAR",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in means one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a motor",
+       "at": 21,
+       "gives": "CAR",
+       "note": "a motor is an old-fashioned word for a car"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "Nearly",
+           "at": 0,
+           "note": "nearly means not quite the whole, so the last letter is dropped"
+          }
+         ],
+         "parts": [
+          {
+           "words": "all",
+           "at": 7
+          },
+          {
+           "gives": "L"
+          }
+         ]
+        },
+        {
+         "words": "finish",
+         "at": 11,
+         "gives": "END",
+         "note": "to finish is to end"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Almost everyone completes the journey by driving.",
+     "walkthrough": "The old Times sometimes left out a definition: every word here builds the answer, and none of them means it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "finish"
+    }
+   }
   },
   {
    "number": 7,
@@ -130,7 +410,32 @@
     "text": "\"A kiss, long as my ——, sweet as my revenge!\" (Coriolanus)",
     "enumeration": "5"
    },
-   "solution": "EXILE"
+   "solution": "EXILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A kiss, long as my ——, sweet as my revenge!",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A kiss, long as my ——, sweet as my revenge!",
+       "at": 1,
+       "note": "a quotation with one word missing: what the banished speaker has been enduring"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Coriolanus, banished from Rome, says this to his wife Virgilia when she comes to plead for the city.",
+     "definitionFit": "Shakespeare's Coriolanus compares the kiss with the length of his banishment."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 8,
@@ -144,7 +449,61 @@
     "text": "It's bitter rising in equal scores on the land",
     "enumeration": "7"
    },
-   "solution": "TILLAGE"
+   "solution": "TILLAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the land",
+      "at": 35,
+      "note": "the phrase stands for work done on the land"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "in means one part sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "equal scores",
+       "at": 22,
+       "gives": "TIE",
+       "note": "a tie is when both sides have the same score"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rising",
+         "at": 12,
+         "note": "rising means going upwards, so in a down answer the piece is read from the bottom"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bitter",
+         "at": 5,
+         "gives": "GALL",
+         "note": "gall is a byword for something bitter"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Resentment grows among farm workers whose results all come out level.",
+     "walkthrough": "'Bitter' wants to be beer, but here it is bile.",
+     "definitionFit": "Ploughing and cultivating is the work a farmer does on the land."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bitter"
+    }
+   }
   },
   {
    "number": 9,
@@ -158,7 +517,57 @@
     "text": "Where to find a contrary jolly overlap",
     "enumeration": "6"
    },
-   "solution": "ANTRIM"
+   "solution": "ANTRIM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where to find",
+      "at": 0,
+      "note": "the clue only says that the answer is a place"
+     }
+    ],
+    "wordplay": {
+     "op": "move",
+     "indicators": [
+      {
+       "text": "overlap",
+       "at": 31,
+       "note": "overlap means each piece runs across the edge of the other, so one letter changes places with its neighbour"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a contrary",
+         "at": 14,
+         "gives": "ANTI",
+         "note": "an anti is a person who is against something"
+        },
+        {
+         "words": "jolly",
+         "at": 25,
+         "gives": "RM",
+         "note": "a jolly is old naval slang for a Royal Marine, RM"
+        }
+       ]
+      },
+      {
+       "gives": "I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wants to locate a perverse but cheerful bit of overlapping.",
+     "walkthrough": "'Jolly' is a Royal Marine, not a mood. The definition is thin: it promises a place, and the place is a county in Northern Ireland.",
+     "definitionFit": "It is a county and a town in Northern Ireland, so it is somewhere to look on a map."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "jolly"
+    }
+   }
   },
   {
    "number": 10,
@@ -178,7 +587,34 @@
      }
     ]
    },
-   "solution": "MILLHILL"
+   "solution": "MILLHILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some likeness to Harrow, it seems, but work is here more of a grind",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Some likeness to Harrow, it seems, but work is here more of a grind",
+       "at": 0,
+       "note": "another London public school; Harrow stands on high ground, and a grind is what is done to corn"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Harrow is a famous English private school, known as Harrow on the Hill. The school wanted shares the high ground, and its other word is a place where grinding is done.",
+     "definitionFit": "This north London private school shares high ground with Harrow, and its name also has a place for grinding corn."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "grind"
+    }
+   }
   },
   {
    "number": 11,
@@ -192,7 +628,45 @@
     "text": "I do wreck the little island",
     "enumeration": "7"
    },
-   "solution": "IDOLISE"
+   "solution": "IDOLISE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I do",
+       "at": 0
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wreck",
+         "at": 5,
+         "note": "to wreck something is to smash it up, so the letters end in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the little island",
+         "at": 11,
+         "gives": "ISLE",
+         "note": "an isle is a small island"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vandal owns up to ruining a small place out at sea.",
+     "walkthrough": "The old Times sometimes left out a definition: every word here builds the answer, and none of them means it. The island has to be named before it can be wrecked."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wreck"
+    }
+   }
   },
   {
    "number": 12,
@@ -206,7 +680,42 @@
     "text": "An offensively active group",
     "enumeration": "8"
    },
-   "solution": "BUSYBODY"
+   "solution": "BUSYBODY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An offensively active group",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "An offensively active",
+       "at": 0,
+       "gives": "BUSY",
+       "note": "someone very active is busy"
+      },
+      {
+       "words": "group",
+       "at": 22,
+       "gives": "BODY",
+       "note": "a body of people is a group"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A gang is out looking for trouble.",
+     "walkthrough": "The whole clue also hints at the meaning: this is someone whose activity gives offence.",
+     "definitionFit": "A meddler is active in other people's affairs, and gives offence by it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "group"
+    }
+   }
   },
   {
    "number": 13,
@@ -220,7 +729,51 @@
     "text": "She's an angel starting again",
     "enumeration": "6"
    },
-   "solution": "ANGELA"
+   "solution": "ANGELA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "an angel",
+       "at": 6,
+       "gives": "ANGEL",
+       "note": "the angel is written as it stands"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "starting",
+         "at": 15,
+         "note": "starting points to the opening letter of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "again",
+         "at": 24
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A saintly woman is making a fresh start.",
+     "walkthrough": "'Starting again' looks like a request to repeat the whole thing; only one letter is wanted.",
+     "definitionFit": "It is a woman's name, so 'she' can stand for its owner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "again"
+    }
+   }
   },
   {
    "number": 14,
@@ -234,7 +787,49 @@
     "text": "Always intervening when fed, hence the malaise",
     "enumeration": "7"
    },
-   "solution": "FEVERED"
+   "solution": "FEVERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hence the malaise",
+      "at": 29,
+      "note": "the clue names the illness; the answer describes the person who has it"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "intervening when",
+       "at": 7,
+       "note": "intervening means coming between, so one word goes in the middle of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fed",
+       "at": 24,
+       "gives": "FED",
+       "note": "the word is used as it stands"
+      },
+      {
+       "words": "Always",
+       "at": 0,
+       "gives": "EVER",
+       "note": "ever means always"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone keeps interrupting meals, and the diner feels ill as a result.",
+     "walkthrough": "'Hence the malaise' defines loosely: the noun in the clue leads to an adjective.",
+     "definitionFit": "Someone with a high temperature is unwell, which accounts for the malaise."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fed"
+    }
+   }
   },
   {
    "number": 15,
@@ -248,7 +843,30 @@
     "text": "Quarters gained by spade-work",
     "enumeration": "4"
    },
-   "solution": "DIGS"
+   "solution": "DIGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quarters",
+      "at": 0,
+      "meaning": "rented rooms, in informal British use"
+     },
+     {
+      "text": "gained by spade-work",
+      "at": 9,
+      "meaning": "what somebody with a spade does to the ground"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Quarters are lodgings here, not fourths or mercy.",
+     "definitionFit": "Lodgings are quarters, and the same word is what a person with a spade does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Quarters"
+    }
+   }
   },
   {
    "number": 16,
@@ -268,7 +886,50 @@
      }
     ]
    },
-   "solution": "BLUEDANUBE"
+   "solution": "BLUEDANUBE",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Depressed",
+       "at": 0,
+       "gives": "BLUE",
+       "note": "to be blue is to be sad"
+      },
+      {
+       "words": "Daniel",
+       "at": 10,
+       "gives": "DAN"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "at the end of the",
+         "at": 17,
+         "note": "the end of a word is its closing stretch, here more than one letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tube",
+         "at": 35
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gloomy man has reached the last stop on the London Underground.",
+     "walkthrough": "The old Times sometimes left out a definition: every word here builds the answer, the river of Strauss's waltz. The 'end' of 'tube' is loose, as it takes three letters of the four."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tube"
+    }
+   }
   },
   {
    "number": 17,
@@ -282,7 +943,34 @@
     "text": "My hat, how very severe !",
     "enumeration": "9"
    },
-   "solution": "UNTRIMMED"
+   "solution": "UNTRIMMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "My hat, how very severe !",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "My hat, how very severe !",
+       "at": 0,
+       "note": "'my hat' is a mild old exclamation, but here it is a real hat, and a plain one"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'My hat!' was a cry of surprise. Taken literally, it is headgear with no ribbon or feather.",
+     "definitionFit": "A hat without ribbons, feathers or other decoration looks severe."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hat"
+    }
+   }
   },
   {
    "number": 18,
@@ -302,7 +990,41 @@
      }
     ]
    },
-   "solution": "SPRINGUP"
+   "solution": "SPRINGUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like Jack-in-the-box",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "starting price",
+       "at": 19,
+       "gives": "SP",
+       "note": "SP is the betting abbreviation for starting price"
+      },
+      {
+       "words": "Telephone",
+       "at": 0,
+       "gives": "RINGUP",
+       "note": "to telephone someone is to ring them up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone leaps to the phone to pass on the odds.",
+     "walkthrough": "The starting price is the final odds on a horse when the race begins. It is fitted in front of the phone call, though the clue names it second.",
+     "definitionFit": "The toy leaps out suddenly when its lid is opened."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "starting"
+    }
+   }
   },
   {
    "number": 19,
@@ -316,7 +1038,30 @@
     "text": "Lawrence's character might have been prosecuted",
     "enumeration": "10"
    },
-   "solution": "TRESPASSER"
+   "solution": "TRESPASSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lawrence's character",
+      "at": 0,
+      "meaning": "the title figure of a D. H. Lawrence novel of 1912"
+     },
+     {
+      "text": "might have been prosecuted",
+      "at": 21,
+      "meaning": "the usual warning notice on private land threatens this"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Lawrence brings to mind the Lady Chatterley kind of prosecution, but the book is an earlier one, and the prosecution is the one threatened on signs.",
+     "definitionFit": "D. H. Lawrence's second novel is named after such a person, and notices warn that intruders will be prosecuted."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "prosecuted"
+    }
+   }
   },
   {
    "number": 19,
@@ -336,7 +1081,41 @@
      }
     ]
    },
-   "solution": "TUCKBOX"
+   "solution": "TUCKBOX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "full of good things",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The friar's",
+       "at": 0,
+       "gives": "TUCK",
+       "note": "Friar Tuck is the stout friar of the Robin Hood stories"
+      },
+      {
+       "words": "luggage",
+       "at": 12,
+       "gives": "BOX",
+       "note": "a box was an old word for a trunk"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monk's baggage may turn out to hold treats.",
+     "walkthrough": "It is what a British boarding-school pupil keeps cakes and sweets in, so the good things are to eat.",
+     "definitionFit": "At a British boarding school this holds a pupil's cakes and sweets from home."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "friar's"
+    }
+   }
   },
   {
    "number": 20,
@@ -350,7 +1129,42 @@
     "text": "Porridge if it gets about",
     "enumeration": "4"
    },
-   "solution": "STIR"
+   "solution": "STIR",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "if it gets",
+       "at": 9,
+       "note": "if it gets means the word is porridge only once a piece is added, so that piece must come off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Porridge",
+       "at": 0,
+       "gives": "STIRABOUT",
+       "note": "stirabout is an Irish name for porridge"
+      },
+      {
+       "words": "about",
+       "at": 20,
+       "gives": "ABOUT",
+       "note": "the word is used as it stands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gossip about somebody's breakfast could spread.",
+     "walkthrough": "The clue says what the answer becomes when a word is added. Porridge as slang for prison is tempting, but the dish is meant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gets"
+    }
+   }
   },
   {
    "number": 21,
@@ -364,7 +1178,32 @@
     "text": "Opposes",
     "enumeration": "7"
    },
-   "solution": "RESISTS"
+   "solution": "RESISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Opposes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Opposes",
+       "at": 0,
+       "note": "stands against something and does not give way"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a plain one-word definition with no wordplay, which the old Times allowed itself now and then.",
+     "definitionFit": "To stand out against something is to oppose it."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -378,7 +1217,36 @@
     "text": "Was the emperor nearly run out ?",
     "enumeration": "6"
    },
-   "solution": "JUSTIN"
+   "solution": "JUSTIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Was the emperor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "JUST IN",
+     "parts": [
+      {
+       "words": "nearly run out",
+       "at": 16,
+       "note": "a batsman who is nearly run out has barely got home safely"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ruler was almost out of supplies.",
+     "walkthrough": "In cricket a batsman is run out if the wicket is broken before he reaches his ground. One who only narrowly gets there gives the second reading.",
+     "definitionFit": "Two Byzantine rulers of the sixth century had this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "run"
+    }
+   }
   },
   {
    "number": 23,
@@ -392,7 +1260,32 @@
     "text": "Mrs. Cassius ?",
     "enumeration": "6"
    },
-   "solution": "CASSIA"
+   "solution": "CASSIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mrs. Cassius",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mrs. Cassius",
+       "at": 0,
+       "note": "a Roman family name put into its feminine form"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Cassius is one of Caesar's killers. A Roman woman took the family name with a feminine ending, and this one is also a spice plant.",
+     "definitionFit": "Latin turns a man's name ending in -us into a woman's by changing the ending to -a."
+    },
+    "features": {
+     "aptDefinition": true
+    }
+   }
   },
   {
    "number": 24,
@@ -405,7 +1298,7 @@
    "clue": {
     "text": "See 2."
    },
-   "solution": "STIRN"
+   "solution": "STION"
   },
   {
    "number": 25,
@@ -419,7 +1312,59 @@
     "text": "A great day finds us on both sides of six",
     "enumeration": "8"
    },
-   "solution": "VESUVIUS"
+   "solution": "VESUVIUS",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A great day finds",
+       "at": 0,
+       "gives": "VE",
+       "note": "VE Day was the day of victory in Europe, 8 May 1945"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "on both sides of",
+         "at": 21,
+         "note": "on both sides means spreading outwards from the middle, so the left-hand copy runs backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "us",
+         "at": 18,
+         "gives": "US",
+         "note": "the word is used as it stands"
+        }
+       ]
+      },
+      {
+       "words": "six",
+       "at": 38,
+       "gives": "VI",
+       "note": "VI is the Roman numeral for six"
+      },
+      {
+       "words": "us",
+       "at": 18,
+       "gives": "US",
+       "note": "the same word again, for the other side"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "On a day of celebration, we have gathered round half a dozen.",
+     "walkthrough": "The old Times sometimes left out a definition: every word here builds the answer, a volcano near Naples."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "day"
+    }
+   }
   },
   {
    "number": 26,
@@ -433,7 +1378,42 @@
     "text": "It's uncommon in the North",
     "enumeration": "4"
    },
-   "solution": "UNCO"
+   "solution": "UNCO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's uncommon in the North",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "in the North",
+       "at": 14,
+       "note": "north is the top of a map, so in a down answer it is the upper part of the word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "uncommon",
+       "at": 5
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Something is rarely seen up in the northern counties.",
+     "walkthrough": "The whole clue is also the definition: this is a Scots word for strange or unusual.",
+     "definitionFit": "Scots use this word for something strange or unusual."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "North"
+    }
+   }
   },
   {
    "number": 27,
@@ -453,7 +1433,30 @@
      "f,"
     ]
    },
-   "solution": "BRINGING"
+   "solution": "BRINGING",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "phrase",
+     "reading": "BRING IN G",
+     "parts": [
+      {
+       "words": "A, b, c, d, e, f, and then …",
+       "at": 0,
+       "note": "the alphabet has stopped at f, so the next thing to do is introduce the next letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody reciting the alphabet has got stuck.",
+     "walkthrough": "The clue has no definition: it asks what to do next, and the reply is an instruction."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "then"
+    }
+   }
   },
   {
    "number": 28,
@@ -467,7 +1470,34 @@
     "text": "Drawn, perhaps at 6.30, but not under N.H.S.",
     "enumeration": "6"
    },
-   "solution": "STUMPS"
+   "solution": "STUMPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drawn, perhaps at 6.30, but not under N.H.S.",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Drawn, perhaps at 6.30, but not under N.H.S.",
+       "at": 0,
+       "note": "not teeth pulled by a dentist but the wooden posts pulled out of a cricket pitch"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The N.H.S. is Britain's National Health Service, so a dentist seems to be at work. Half past six was the usual close of play in cricket, when the wickets are pulled up.",
+     "definitionFit": "In cricket these are 'drawn' when play ends for the day, and no dentist is involved."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Drawn"
+    }
+   }
   },
   {
    "number": 29,
@@ -481,7 +1511,63 @@
     "text": "The 1.10 reverses, begin to ring up",
     "enumeration": "8"
    },
-   "solution": "XENOPHON"
+   "solution": "XENOPHON",
+   "annotation": {
+    "wordplayOnly": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "reverses",
+         "at": 9,
+         "note": "reverses means turning round, so the piece is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The 1.10",
+         "at": 0,
+         "gives": "ONEX",
+         "note": "1 is written as a word and 10 as the Roman numeral X"
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "begin to",
+         "at": 19,
+         "note": "to begin something is not to finish it, so the last letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ring up",
+         "at": 28,
+         "gives": "PHONE",
+         "note": "to ring someone up is to phone them"
+        },
+        {
+         "gives": "E",
+         "note": "the letter that is left unfinished"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The ten past one train backs up, so people start telephoning.",
+     "walkthrough": "The old Times sometimes left out a definition: every word here builds the answer, a Greek soldier and historian."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "1.10"
+    }
+   }
   },
   {
    "number": 30,
@@ -495,7 +1581,52 @@
     "text": "Article does change electrically",
     "enumeration": "6"
    },
-   "solution": "ANODES"
+   "solution": "ANODES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "electrically",
+      "at": 20,
+      "note": "the clue only points to the field in which the answer is used"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Article",
+       "at": 0,
+       "gives": "AN",
+       "note": "an is the indefinite article"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "change",
+         "at": 13,
+         "note": "to change is to alter, so the letters take a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "does",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some gadget alters when the current is switched on.",
+     "walkthrough": "'Electrically' is a loose definition: an adverb pointing to electricity, where the answer is a plural noun.",
+     "definitionFit": "They are the positive terminals of a cell or valve, so they belong to electricity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Article"
+    }
+   }
   }
  ]
 }
