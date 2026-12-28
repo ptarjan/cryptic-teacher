@@ -1234,6 +1234,13 @@ SET_ASIDE_WHY = ("the answer read off the scan for this light is wrong, and a so
                  "printed, so none is filed")
 
 
+#: What a run is told of a light left blank for a mid-clue definition: a setter may print one, and wordplay that takes
+#: every clue word proves the answer where the definition's place cannot (hint_proves, file_proven). Untold, runs
+#: withheld the hint for the solve's own refusal, and answers they had worked out in full stayed blank.
+PROVE_IT = ('Annotate it with the others, giving "answer" and that definition: the answer is filed when the hint\'s '
+            "wordplay spells it out of the clue's other words. Withhold it only if no wordplay does.")
+
+
 def partial_plan(puzzle, rest, refused, middle):
     """The entry ids of the lights to leave blank: `middle` when every other check passed (`rest`
     is empty) and every refusal of check_definitions is a mid-clue definition, of 1 to MAX_PARTIAL
@@ -1521,7 +1528,8 @@ def main():
     if mid:
         problems = []
         print(f"{args.number}: the definition of {', '.join(mid)} sits mid-clue and is refused; "
-              f"every other check passed, so the rest is filed and that light left blank (solutions.partial)")
+              f"every other check passed, so the rest is filed and that light left blank (solutions.partial). "
+              f"{PROVE_IT}")
     if not problems:
         problems = check_sources(puzzle, fill, typos=typos)
     print(f"{args.number}: {len(puzzle['entries'])} entries, {len(fill)} answers given, "

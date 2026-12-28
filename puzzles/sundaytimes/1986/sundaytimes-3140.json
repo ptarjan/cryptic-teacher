@@ -18,13 +18,11 @@
   "origin": "model",
   "model": "opus",
   "date": "2026-12-05",
-  "check": "30 entries, 62 crossings, 0 conflicts, 7-down left blank (its definition is mid-clue)",
-  "partial": [
-   "7-down"
-  ]
+  "check": "30 entries, 62 crossings, 0 conflicts"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -410,9 +408,39 @@
     "text": "Five qualifiers in the match? Vice-versa",
     "enumeration": "5"
    },
-   "annotationWithheld": {
-    "why": "'Five qualifiers in the match? Vice-versa': the answer crosses as E?U?L, which suggests a word for 'match', but no wordplay found accounts for 'Five qualifiers' and 'Vice-versa'",
-    "clue": "Five qualifiers in the match? Vice-versa"
+   "solution": "EQUAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the match",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Vice-versa",
+       "at": 30,
+       "note": "swap the sentence round: it is the match that lies in the first two words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Five qualifiers",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Five teams that got through are playing, or the reverse.",
+     "walkthrough": "Turn the sentence round as 'Vice-versa' says: not the qualifiers in the match, but the match in the qualifiers.",
+     "definitionFit": "To equal something is to match it, and an equal is a match for another."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "match"
+    }
    }
   },
   {

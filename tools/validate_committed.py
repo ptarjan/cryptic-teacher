@@ -396,6 +396,11 @@ def edit_distance(a, b):
     return row[-1]
 
 
+#: The Canberra Times's line under its clue lists, which a page's text runs on after the last clue. The reader cuts it
+#: now (file_trove_puzzles.LIST_FOOTER); clues filed before hold it.
+FOOTER_TAIL = re.compile(r"\s+Solution tomorrow\W*$")
+
+
 def ocr_misread_edits(served, printed):
     """The letters an OCR'd clue's correction changes, by clue_words. A run of
     capitals the OCR glued on before the clue ("BEBGOWNAURWN A second
@@ -412,7 +417,8 @@ def ocr_misread_edits(served, printed):
         edits = min(edits, edit_distance(clue_words(served[label.end():]), clue_words(printed)))
     # A dateline, running head or run of grid letters read onto the clue is stray text too (furniture_words).
     edits = min(edits, edit_distance(clue_words(furniture_words.stripped(served)), clue_words(printed)))
-    return edits
+    # So is the line under the lists (FOOTER_TAIL).
+    return min(edits, edit_distance(clue_words(FOOTER_TAIL.sub("", served or "")), clue_words(printed)))
 
 
 #: How a SOURCE_CLUE_WRONG row's evidence opens when its clue was read off
