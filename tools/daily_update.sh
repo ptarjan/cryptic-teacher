@@ -934,6 +934,46 @@ $bad_hints"
 ut_status() {
   git -c core.untrackedCache=true status --porcelain "$@"
 }
+# unit_publish <unit>: push what the unit committed. 0 when all of it is on origin/master (or waits in
+# push_puzzle_commit.sh's batch); 1, the unit unfinished, when any of it is not.
+unit_publish() {
+  # Push only if a remote exists (GitHub Pages picks it up from master).
+  # --autostash and a rebase first: the remote is routinely ahead of the mini
+  # (interactive sessions push to it all day), and a rejected push must not look
+  # like a successful one, or the day's puzzle quietly never reaches the site.
+  if git remote get-url origin >/dev/null 2>&1; then
+    # HEAD is detached in this worktree, so master is named explicitly on both
+    # sides. --autostash still earns its place: a rebase refuses outright with
+    # anything unstaged, and the leftover check above reports that case rather
+    # than preventing it.
+    attempt_push() {
+      git fetch -q origin master &&
+        bash tools/same_history.sh &&
+        { git -c merge.renames=false rebase -q --autostash origin/master || rebuild_generated_conflicts; } &&
+        push_or_raced
+    }
+    # push_race_retry (tools/nightly_worktree.sh) redoes this whole attempt a
+    # few times if a sibling worktree's fetch or push wins the lock on the
+    # shared refs/remotes/origin/master first; anything else it returns straight
+    # through to the fallback below.
+    # Still losing after those, or stopped on a conflict, publish each commit in
+    # memory (push_puzzle_commit.sh --run): what merges lands, and what does not is
+    # left out, with any drop that waits on it, for the next run to redo from master.
+    if ! push_race_retry attempt_push; then
+      stuck=$(git diff --name-only --diff-filter=U | tr '\n' ' ')
+      # No conflict marker outlives the rebase: later steps read these files.
+      git rebase --abort 2>/dev/null
+      if ! tools/push_puzzle_commit.sh --run; then
+        echo "unit $1 unfinished: not everything it committed is on origin/master"
+        alert "the daily unit $1 is unfinished: some of what it committed did not reach origin/master, so the site does not show it. ${stuck:+The rebase onto origin/master conflicted in: $stuck}What could go out did; a conflicted puzzle is redone from master by the next run. See the tail of .update.log."
+        return 1
+      fi
+    fi
+    # A rebase can succeed and its autostash then fail to apply, leaving markers.
+    git diff --name-only --diff-filter=U | while IFS= read -r path; do git checkout -q HEAD -- "$path"; done
+  fi
+}
+
 unit_commit() {  # subject
   python3 tools/daily_units.py keyed --record
   # One whole-tree status serves both this test and the commit test below: on the
@@ -1017,6 +1057,9 @@ unit_commit() {  # subject
       # after a rebase finishes, so it says "in progress" for the rest of the day.
       [ -d "$(git rev-parse --git-path rebase-merge)" ] ||
         [ -d "$(git rev-parse --git-path rebase-apply)" ] || return 1
+      # A conflicted puzzle is no builder's to rewrite, and they cannot read its
+      # markers: the rebase is abandoned and the commits are published one by one.
+      ! git status --porcelain --untracked-files=no -- puzzles clues_only | grep -qE '^(UU|AA|UD|AU|UA) ' || return 1
       # A path master deleted that this run wrote to (modify/delete; `DU`, since
       # in a rebase "us" is master) stays deleted: master retired the file, and
       # what this run wrote there came from tools master has since changed not to
@@ -1065,38 +1108,7 @@ REBUILT
       GIT_EDITOR=true git rebase --continue >/dev/null 2>&1
     }
 
-    # Push only if a remote exists (GitHub Pages picks it up from master).
-    # --autostash and a rebase first: the remote is routinely ahead of the mini
-    # (interactive sessions push to it all day), and a rejected push must not look
-    # like a successful one, or the day's puzzle quietly never reaches the site.
-    if git remote get-url origin >/dev/null 2>&1; then
-      # HEAD is detached in this worktree, so master is named explicitly on both
-      # sides. --autostash still earns its place: a rebase refuses outright with
-      # anything unstaged, and the leftover check above reports that case rather
-      # than preventing it.
-      attempt_push() {
-        git fetch -q origin master &&
-          bash tools/same_history.sh &&
-          { git -c merge.renames=false rebase -q --autostash origin/master || rebuild_generated_conflicts; } &&
-          push_or_raced
-      }
-      # push_race_retry (tools/nightly_worktree.sh) redoes this whole attempt a
-      # few times if a sibling worktree's fetch or push wins the lock on the
-      # shared refs/remotes/origin/master first; anything else it returns straight
-      # through to the alert below.
-      # Still losing after those, push the commit in memory (push_puzzle_commit.sh)
-      # rather than strand it; a real conflict is refused there too.
-      if ! push_race_retry attempt_push &&
-        { stuck=$(git diff --name-only --diff-filter=U | tr '\n' ' ')
-          git rebase --abort 2>/dev/null; ! tools/push_puzzle_commit.sh HEAD; }
-      then
-        # Say which files disagreed, and leave the worktree in a state the next
-        # run can use: nightly_worktree.sh resets --hard, which does not clear a
-        # rebase that is still in progress.
-        git rebase --abort 2>/dev/null
-        alert "the daily unit $1 committed but could not push, so the site does not show it yet. ${stuck:+The rebase onto origin/master conflicted in: $stuck}See the tail of .update.log."
-      fi
-    fi
+    unit_publish "$1" || return 1
   else
     echo "nothing to commit"
   fi

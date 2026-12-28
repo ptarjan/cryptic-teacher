@@ -2,6 +2,7 @@
 # Publish one local commit to origin/master without touching the working tree.
 #
 #     tools/push_puzzle_commit.sh [<commit>]     # default HEAD
+#     tools/push_puzzle_commit.sh --run          # every commit origin/master lacks
 #     PUSH_NOW=1 tools/push_puzzle_commit.sh     # skip the batch window, push now
 #     tools/push_puzzle_commit.sh --flush        # push the waiting batch once its window opens
 #     tools/push_puzzle_commit.sh --sync-target  # what a tree should reset onto: the batch or origin/master
@@ -40,6 +41,9 @@
 # tools/cloud_publish.sh) moves a second branch in the same atomic push: both move or neither does. The commit
 # then goes out whole or not at all: a puzzle that conflicts or anything held fails it (exit 1 or
 # CONFLICT) with nothing pushed, and so does the second branch having moved.
+#
+# A commit that deletes a puzzle folded into an original waits while that original's `source.reprintedIn` credit is
+# not going out (tools/drop_credit.py): it exits CONFLICT too.
 #
 # A 3-way merge rather than copying this commit's blobs over origin/master, so
 # an edit someone else pushed to the same file in the meantime is merged, or
@@ -111,6 +115,29 @@ make_commit() {
   return "$rc"
 }
 
+# hold_drops <parent> <onto> <commit> <tree>: a puzzle <commit> deletes stays while the original that should credit it
+# is not in <tree> (tools/drop_credit.py). HELD_TREE is what may go out. 0: <tree> as it is; 3: something is held,
+# HELD_TREE empty when that is all the commit had; 1: the check failed.
+hold_drops() {
+  HELD_TREE=$4
+  [ -n "$(git diff-tree -r --no-renames --diff-filter=D --name-only "$1" "$3" -- puzzles)" ] || return 0
+  local t rc
+  t=$(python3 "$here/drop_credit.py" "$@"); rc=$?
+  [ "$rc" = 3 ] && { HELD_TREE=""; return 3; }
+  [ "$rc" = 0 ] || { echo "push_puzzle_commit: drop_credit.py $(how_it_ended "$rc")" >&2; return 1; }
+  [ "$t" = "$4" ] && return 0
+  HELD_TREE=$t
+  return 3
+}
+
+# batch_commit <parent> <prev> <commit, followed> <tree> <commit>: the batch's tip with <commit> replayed as <tree>.
+batch_commit() {
+  hold_drops "$1" "$2" "$3" "$4"
+  [ $? = 1 ] && return 1
+  if [ -z "$HELD_TREE" ] || [ "$HELD_TREE" = "$(git rev-parse "$2^{tree}")" ]; then echo "$2"; return 0; fi
+  make_commit "$HELD_TREE" "$2" "$5"
+}
+
 # followed <parent> <onto> <commit>: the "parent commit" to merge onto <onto>: themselves, or, where the commit edits a
 # puzzle <onto> has moved, stand-ins holding it at its new path (tools/follow_renames.py). Every merge here is with git's
 # rename guess off (-X no-renames): a guess paired one puzzle with another and merged its hints into it (12-27).
@@ -131,7 +158,7 @@ onto_for() {
     t=$(git merge-tree --write-tree -X no-renames --merge-base "$p" "$prev" "$m" 2>/dev/null); rc=$?
     if [ "$rc" = 0 ]; then
       [ "$t" = "$(git rev-parse "$prev^{tree}")" ] && continue
-      prev=$(make_commit "$t" "$prev" "$c") || return 1
+      prev=$(batch_commit "$p" "$prev" "$m" "$t" "$c") || return 1
     elif [ "$rc" != 1 ]; then
       # Not a conflict (1) but git failing, so not parked as one.
       echo "push_puzzle_commit: git merge-tree replaying batched $(git log -1 --format=%s "$c") $(how_it_ended "$rc")" >&2
@@ -140,14 +167,14 @@ onto_for() {
          settle_conflict "$p" "$prev" "$m" "$(printf '%s\n' "$t" | head -1)" "${cpaths[@]}"; then
       t=$SETTLED_TREE
       [ "$t" = "$(git rev-parse "$prev^{tree}")" ] && continue
-      prev=$(make_commit "$t" "$prev" "$c") || return 1
+      prev=$(batch_commit "$p" "$prev" "$m" "$t" "$c") || return 1
     else
       git update-ref "refs/push-batch/conflicts/$c" "$c"
       # Its puzzles that do not conflict are published, as a lone commit's are (12-07: 30 of 33 puzzles were
       # parked with 3 an annotation had reached first).
       if t=$(parent="$p" commit="$m" partial_replay "$REST_CTREE" "$prev" "${REST_PATHS[@]}") &&
          [ "$t" != "$(git rev-parse "$prev^{tree}")" ]; then
-        prev=$(make_commit "$t" "$prev" "$c") || return 1
+        prev=$(batch_commit "$p" "$prev" "$m" "$t" "$c") || return 1
         echo "push_puzzle_commit: batched $(git log -1 --format=%s "$c") kept without: ${REST_PATHS[*]}" >&2
       fi
       echo "push_puzzle_commit: batched $(git log -1 --format=%s "$c") no longer replays onto origin/master; kept as refs/push-batch/conflicts/$c" >&2
@@ -529,6 +556,20 @@ case "${1:-}" in
     tip=$(git rev-parse -q --verify "$BATCH_REF") && git merge-base --is-ancestor origin/master "$tip" &&
       { echo "$tip"; exit 0; }
     git rev-parse origin/master; exit $? ;;
+  --run)
+    # Every commit HEAD has that origin/master lacks, each published as above, oldest first, so one that cannot go
+    # never holds back the rest. 0: all are out or batched; 3: something was left out; 1: a push failed.
+    git fetch -q origin master
+    run_rc=0
+    for c in $(git cherry origin/master HEAD | sed -n 's/^+ //p'); do
+      bash "$here/push_puzzle_commit.sh" "$c"
+      case $? in
+        0) ;;
+        "$CONFLICT") [ "$run_rc" = 1 ] || run_rc=$CONFLICT ;;
+        *) run_rc=1 ;;
+      esac
+    done
+    exit "$run_rc" ;;
 esac
 
 take_lock
@@ -584,6 +625,15 @@ for attempt in 1 2 3 4 5 6 7 8 9 10; do
        [ "$rc" -gt 128 ] || exit 1
        sleep "$attempt"; continue ;;
   esac
+  if [ "$tree" != "$(git rev-parse "$onto^{tree}")" ]; then
+    hold_drops "$from" "$onto" "$change" "$tree"; rc=$?
+    [ "$rc" = 1 ] && exit 1
+    if [ "$rc" = "$CONFLICT" ]; then
+      [ -n "$HELD_TREE" ] && [ -z "${PUSH_WITH:-}" ] || exit "$CONFLICT"
+      tree=$HELD_TREE
+      final=$CONFLICT
+    fi
+  fi
   if [ "$tree" = "$(git rev-parse "$onto^{tree}")" ]; then
     echo "push_puzzle_commit: origin/master already has $(git log -1 --format=%s "$commit")" >&2
     sha=$onto

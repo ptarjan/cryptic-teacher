@@ -134,6 +134,13 @@ committed is never filed again. These mechanisms, one shared helper
   hold, are left off `origin/master` by a commit on top and kept at
   `refs/push-held/<commit>`; a row the push broke by changing its puzzle is
   pushed and named in an alert.
+- **A daily unit that cannot rebase publishes commit by commit.**
+  `tools/push_puzzle_commit.sh --run` publishes every commit
+  `origin/master` lacks, so a puzzle that cannot be merged is left out alone
+  and redone from master by the next run. The unit then ends unfinished (rc 1,
+  with an alert). A commit that deletes a copy folded into an original waits
+  while the original's `source.reprintedIn` credit is not going out
+  (`tools/drop_credit.py`).
 - **Two trees filing one puzzle meet at the push.** A Canberra Times reprint
   and its Guardian original filed in two trees never conflict. Both push
   scripts ask `tools/push_fold.py` to compare the puzzles a push files with

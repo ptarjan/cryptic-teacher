@@ -53,6 +53,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+import drop_credit
 import gitio
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -544,7 +545,15 @@ def hold_puzzles(base, tip, changed):
              + date_problems(base, changed, push))
     if lines:
         stems = {Path(line.split(": ", 1)[0]).stem for line in lines}
-        push = commit_files(push, as_base_has(base, changed, stems),
+        back = as_base_has(base, changed, stems)
+        # A copy dropped in favour of a puzzle now held waits with it (tools/drop_credit.py).
+        there = blobs(tip, changed)
+        deleted = [p for p in changed if p.startswith("puzzles/") and p not in there]
+        waits = drop_credit.orphaned(tip, tree_with(git("rev-parse", f"{push}^{{tree}}", text=True).strip(), back),
+                                     changed, deleted, repo=REPO)
+        back.update(blobs(base, waits))
+        lines += [f"{Path(gone).stem}: kept, {Path(path).stem} is held and does not credit it" for gone, path in waits.items()]
+        push = commit_files(push, back,
                             f"Hold {len(stems)} puzzle(s) that would turn CI red\n\n" + "\n".join(lines))
     return push, lines
 
