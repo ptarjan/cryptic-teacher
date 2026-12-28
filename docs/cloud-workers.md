@@ -89,6 +89,13 @@ commit still waits for the burn's push is passed over until master has it, as th
 remembered for a day (a preamble to read again for an hour) and does not count against the next pick, so a long stretch of it does not hold up what
 stands behind. `python3 tools/cloud_burn.py count` tells of a queue on stdin how many can go and why the rest cannot.
 
+**Who judges what can go.** A GitHub runner (`.github/workflows/burn-facts.yml`) reads every puzzle the burn may queue each
+time `master` has moved, and pushes the answers as the one commit of the branch `burn-facts` (`tools/burn_facts.py`): whether it is a solve,
+how many clues are due, whether a clue asks for the page, which launch checks refuse it, and its index row. A pick fetches
+that file and opens no puzzle. A puzzle `master` changed since it was judged waits for the next file. Home adds what only it
+has: the leases, the failure ledger, kept fills, blog posts and page images. With no file younger than an hour and a half home reads
+the puzzles itself, as before.
+
 **What home starts meanwhile.** While the cloud takes work, the burn starts at home only what is home's: the
 puzzles above that must stay, those its launch checks refuse, those the cloud had and did not land, conversations
 begun at home, and hand requests (which a batch may take too: whichever has a place first). The rest of the

@@ -341,6 +341,34 @@ def page_unasked(puzzle):
             and not provenance.set_aside(puzzle) and not clue_cutoff.suspects(puzzle))
 
 
+#: {id: what a runner answered of it} (burn_facts.load) for the ids asked about, once use_facts has them. None: this
+#: machine reads the puzzles itself.
+FACTS = None
+
+
+def use_facts(ids, new=False):
+    """Go by the runner's facts of `ids` from here on, when there are any; `new`: look for newer ones first."""
+    global FACTS
+    import burn_facts
+    root().mkdir(parents=True, exist_ok=True)
+    if new:
+        try:
+            burn_facts.fetch()
+        except (OSError, ValueError, subprocess.CalledProcessError) as e:   # those at hand, while they are not old
+            print(f"cloud: the newest facts did not come: {e!r}", file=sys.stderr)
+    FACTS = burn_facts.load(ids)
+
+
+def fact(pid):
+    return (FACTS or {}).get(pid)
+
+
+def ledgers_own(pid):
+    """Whether what a run on `pid` does hangs on the failure ledger here, which the runner does not have: a model's
+    partial solve is solved again or hinted round by it."""
+    return bool((fact(pid) or {}).get("partial"))
+
+
 def home_only(pid):
     """Why `pid` must be hinted at home, or None when a cloud run has all that a home run would: the repo."""
     import annotate_check
@@ -351,8 +379,15 @@ def home_only(pid):
     from puzzle_io import read_puzzle_file
 
     import clues_only
-    path = puzzle_paths.find(pid)
-    if path is None:
+    said = fact(pid)
+    path = None if said else puzzle_paths.find(pid)
+    if said and "record" in said:
+        if not said["record"]:
+            return "held as clues alone, and its grid is made from a page kept at home"
+    elif said:
+        if read_preamble.ask_path(pid).exists():
+            return UNREAD_PREAMBLE
+    elif path is None:
         # Held as its clues alone: the record is all its solve reads, and the grid search runs where the solve does.
         # Its preamble is read once the solve has given it clue numbers (puzzle_worker.sh worker_read_filed), at home.
         puzzle = clues_only.read(pid)
@@ -368,6 +403,10 @@ def home_only(pid):
         return "an earlier run's fill is kept at home"
     if corroborate.may_have_post(pid):
         return "its answers are compared with a blog post cached at home, or the posts' index does not read"
+    if said:
+        if said.get("page_unasked", True) or not said["scan"]:
+            return None
+        puzzle = read_puzzle_file(puzzle_paths.find(pid))
     if not page_unasked(puzzle) and not annotate_check.no_page_image(puzzle):   # the image is looked for on the share: last
         return "it has a page image to read"
     return None
@@ -384,6 +423,8 @@ def has_page_image(pid):
 
 def solves(pid):
     """Whether the run on `pid` solves it cold first, as the burn's launch asks (needs_solve)."""
+    if fact(pid) and not ledgers_own(pid):
+        return fact(pid)["solves"]
     import prereset_plan
     return prereset_plan.unsolved(pid)
 
@@ -396,6 +437,9 @@ def cold_held(ids):
     import puzzle_paths
 
     import clues_only
+    if FACTS is not None:   # one without a fact is not lent now
+        ids = [i for i in ids if fact(i)]
+        return set(prereset_plan.cold_held_many(ids, [fact(i)["row"] for i in ids]))
     return set(prereset_plan.cold_held_many([i for i in ids if puzzle_paths.find_listed(i) or clues_only.find(i)]))
 
 
@@ -415,6 +459,12 @@ def refused_at_home(ids):
     """The ids of `ids` the burn's own launch would not start: tools/launch_checks.py, and one with nothing due."""
     import annotate_check
     import launch_checks
+    if FACTS is not None:
+        import solutions_wanted
+        import unit_queue
+        held, daily = solutions_wanted.full_held(), unit_queue.Ledger("daily")
+        return {p for p in ids if fact(p)["refused"] or p in held or daily.running(f"annotate:{p}")
+                or (annotate_check.nothing_due_id(p) if ledgers_own(p) else fact(p).get("done"))}
     bad = {pid for pid, kind, _ in launch_checks.lines_for(ids) if kind != "path"}
     return bad | {pid for pid in ids if pid not in bad and annotate_check.nothing_due_id(pid)}
 
@@ -425,7 +475,7 @@ def bagger(runs, queue):
     that bag waits for more tails, clue_bag.held_back). `fit` says of an id whether it may be lent. `queue` is
     every id it is asked about."""
     import clue_bag
-    rows = clue_bag.rows_now(queue)
+    rows = clue_bag.rows_now(queue) if FACTS is None else {p: fact(p)["row"] for p in queue if fact(p)}
     skipped = clue_bag.ledger_skipped(queue) | clue_bag.held_in_bags(runs)
     asked = clue_bag.asked_for(rows)
 
@@ -436,10 +486,15 @@ def bagger(runs, queue):
                 return None
             if pid != lead and (pid in skipped or not fit(pid)):
                 return None
-            return clue_bag.tail_due(pid, row, runs, resume_dir)
+            if not fact(pid) or ledgers_own(pid):
+                return clue_bag.tail_due(pid, row, runs, resume_dir)
+            if (runs / f"{pid}.sid").exists() or (resume_dir / f"ct-prereset-{pid}.resume").exists():
+                return None   # as tail_due has it: a run already holds it
+            return fact(pid).get("due")
         counts = {}
         ids = clue_bag.bag_of(lead, rest, rows, runs, RESUME_DIR, due=due, counts=counts)
-        return ids, clue_bag.held_back(ids, counts, rest, rows, asked)
+        blank = None if FACTS is None else lambda pid: (fact(pid) or {}).get("blank", False)
+        return ids, clue_bag.held_back(ids, counts, rest, rows, asked, blank)
     return bag
 
 
@@ -522,6 +577,8 @@ def pick(batch, size, queue, now=None):
             return False
         if pid in fits:
             return True
+        if FACTS is not None and not fact(pid):
+            return False   # master changed it since, or the runner did not judge it: the next facts tell
         if whose.known(pid) not in (None, "", TOO_FEW) or leased(pid, now):
             return False
         # Out of time with less than half a batch it reads on, to LONGEST_S: with too few all it read would go for
@@ -592,6 +649,9 @@ def pick(batch, size, queue, now=None):
         if not bad:
             break
     keep = [p for j in jobs for p in j["ids"]]
+    if FACTS is not None:
+        print(f"cloud: pick {batch} goes by the runner's facts, which {sum(1 for p in queue if not fact(p))} of {len(queue)} "
+              f"queued do not have; {len(keep)} picked in {time.monotonic() - begun:.0f}s", file=sys.stderr)
     if len(keep) < min(LEAST, size) and not cut:
         whose.note(keep, TOO_FEW, REFUSED_S)   # else nobody would start them
     whose.save()
@@ -1547,6 +1607,7 @@ def main(argv):
         # One list for the pick: asked again for every puzzle looked at, whether it had changed was half of its work.
         with shape_queue.steady(), puzzle_paths.listed_once():
             queue = sys.stdin.read().split()
+            use_facts(queue, new=True)
             if len(args) == 2:
                 picked = pick_many(args[0], int(args[1]), setting()[1], queue)
             else:
@@ -1595,7 +1656,9 @@ def main(argv):
                 settle(outcome, [pid])
                 print(pid, why)
     elif cmd == "home" and not args:
-        what, word, ids = home(sys.stdin.read().split())
+        queue = sys.stdin.read().split()
+        use_facts(queue)
+        what, word, ids = home(queue)
         print(what, word)
         for pid in ids:
             print(pid)

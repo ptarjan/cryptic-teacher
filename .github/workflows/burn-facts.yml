@@ -1,0 +1,84 @@
+# Judges, off master, every puzzle the hint burn may queue, and pushes the answers as the one commit of the branch
+# burn-facts (tools/burn_facts.py says what and why). The home machine looks them up when it picks puzzles for the
+# cloud, and opens no puzzle file for it.
+#
+# A run goes on for hours, as its checkout and its index are most of the work: each time master has moved it judges
+# again. The next one, started by the clock, waits for it to end.
+name: Judge the burn's puzzles
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: burn-facts
+  cancel-in-progress: false
+
+env:
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "1"
+  OPENCV_FOR_THREADS_NUM: "1"
+
+jobs:
+  judge:
+    name: judge
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 350
+    steps:
+      # The checkout is cloud-landings.yml's.
+      - name: Let the disk writes wait
+        run: >-
+          sudo sysctl -q vm.dirty_background_ratio=70 vm.dirty_ratio=90
+          vm.dirty_expire_centisecs=90000 vm.dirty_writeback_centisecs=90000
+      - name: Restore the git store
+        uses: actions/cache/restore@v5
+        with:
+          path: |
+            .git/objects
+            .git/shallow
+            .git/refs/ct
+          key: git-store-${{ github.sha }}
+          restore-keys: git-store-
+      - name: Check out
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q .
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          git config "http.$GITHUB_SERVER_URL/.extraheader" "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for try in 1 2 3; do
+            git fetch -q --no-tags --depth=1 origin +refs/heads/master:refs/remotes/origin/master && break
+            [ "$try" -lt 3 ] || exit 1
+            sleep 5
+          done
+          git -c checkout.workers=0 checkout -q --force -B master refs/remotes/origin/master
+          sudo sysctl -q vm.dirty_background_bytes=268435456 vm.dirty_expire_centisecs=100 vm.dirty_writeback_centisecs=100
+      - uses: ./.github/actions/setup
+      - uses: ./.github/actions/corpus-index
+      - name: Judge at every move of master
+        env:
+          CT_NO_PAGE_IMAGE: "1"
+          OCR_REMOTE: ""
+        run: |
+          python3 tools/build_annotate_prompt.py
+          last="" failed=0
+          while [ "$SECONDS" -lt 18000 ]; do
+            if git fetch -q --no-tags --depth=1 origin +refs/heads/master:refs/remotes/origin/master &&
+               [ "$(git rev-parse origin/master)" != "$last" ]; then
+              git reset -q --hard origin/master
+              if python3 tools/burn_facts.py make "$RUNNER_TEMP/facts.jsonl.gz" &&
+                 python3 tools/burn_facts.py publish "$RUNNER_TEMP/facts.jsonl.gz"; then
+                last=$(git rev-parse HEAD) failed=0
+              else
+                failed=$((failed + 1))
+                [ "$failed" -lt 3 ] || exit 1
+              fi
+            fi
+            sleep 60
+          done
