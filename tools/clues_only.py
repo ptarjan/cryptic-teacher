@@ -785,6 +785,7 @@ def _printed_jigsaw_build(record, answers):
     group on its leader."""
     from file_penguin_puzzle import separators
     from groups import entry_id
+    from source_rows import printed_count_wrong
     entries, parts, problems = fit_jigsaw(record, answers)
     if problems:
         return None, problems
@@ -797,8 +798,8 @@ def _printed_jigsaw_build(record, answers):
         ids.sort(key=lambda i: by_id[i]["clue"] is None or by_id[i]["clue"].startswith("See "))
         if len(ids) > 1:
             grouped.update({i: ids for i in ids})
-        if by_id[ids[0]]["enumeration"]:
-            seps.update(separators(ids, by_id, by_id[ids[0]]["enumeration"]))
+        if said := by_id[ids[0]]["enumeration"]:
+            seps.update(separators(ids, by_id, printed_count_wrong(record["id"], ids[0], said) or said))
     puzzle = {key: record[key] for key in ("id", "number", "setter", "date", "year", "preamble") if record.get(key)}
     puzzle.update({"cluesUnplaced": True, "dimensions": record["dimensions"],
                    "source": {"url": record["source"]["url"], "gridOrigin": "published"},

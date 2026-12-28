@@ -77,7 +77,7 @@ from groups import entry_id
 from normalise_linked_enumerations import resolve_groups
 from puzzle_io import read_puzzle_file
 from puzzle_write import write_puzzle_file
-from source_rows import CLUE_NUMBER_WRONG, mended_bars, mended_numbers, printed_count_wrong
+from source_rows import CLUE_NUMBER_WRONG, PRINTED_COUNT_WRONG, mended_bars, mended_numbers, printed_count_wrong
 from unit_more import backlog_left
 
 
@@ -1793,15 +1793,25 @@ def jigsaw(number, copy, runs, url, date, post):
     clues = [entry_of((n, None), text, {}) for n, text in enumerate(listed, 1)]
     sizes = collections.Counter(n for _, _, n, _ in jigsaw_fit.slots(copy["grid"]))
     counts = [clue_text.count_total(c["enumeration"]) if c["enumeration"] else None for c in clues]
-    if len(clues) != sizes.total() or any(counts) and collections.Counter(counts) != sizes:
+    # A count the paper misprints has a source_rows.PRINTED_COUNT_WRONG row on its light, which the list does not name.
+    pid = series_meta.puzzle_id(SERIES, number)
+    slips = [(clue_text.count_total(was), clue_text.count_total(meant))
+             for (row_pid, _eid), (was, meant, _why) in PRINTED_COUNT_WRONG.items() if row_pid == pid]
+    said_sizes = sizes + collections.Counter(was for was, _ in slips)
+    said_sizes.subtract(meant for _, meant in slips)
+    if len(clues) != sizes.total() or any(counts) and collections.Counter(counts) != +said_sizes:
         return None, "clues-differ", f"{len(clues)} listed clues for {sizes.total()} lights, or their counts differ"
-    meta = {"id": series_meta.puzzle_id(SERIES, number), "number": number, "series": SERIES,
+    meta = {"id": pid, "number": number, "series": SERIES,
             "name": f"Azed No {number:,}", "setter": azed_puzzles.SETTER,
             "date": date.isoformat(), "source": {"url": url}}
     record, problems = clues_only.from_jigsaw(
         meta, [(c["clue"], None) for c in clues], said, GENERATOR, bars=copy["grid"])
     if problems:
         return None, "clues-differ", problems[0]
+    # Any clue printing a misprinted count may be the wrong one: its length is its light's, once the answers are placed.
+    for light in record["clues"]["unplaced"]:
+        if light.get("length") in {was for was, _ in slips}:
+            del light["length"]
     key = {e["number"]: e.get("answer") for e in post["entries"]} if post else {}
     answers = [key.get(c["number"]) for c in clues]
     if len(key) != len(clues) or not all(answers):

@@ -552,6 +552,14 @@ check("a jigsaw with no post is held on its bars", "('Clues are in alphabetical 
       "'Planted clue for Fghij')", str(_jigsaw(_page)))
 check("its post's answers place it on them", "(['ABC', 'AFKP', 'BGLQ'], True)", str(_jigsaw(_page, _post)))
 check("a clue short of the lights refuses it", "clues-differ", str(_jigsaw(_page[:-2])))
+_slip = [(*r[:4], r[4].replace("Fghij (5)", "Fghij (4)")) for r in _page]
+check("a misprinted count with no row refuses it", "clues-differ", str(_jigsaw(_slip)))
+andlit_azed.PRINTED_COUNT_WRONG[("azed-1980", "6-across")] = ("4", "5", "a test's row")
+try:
+    check("its row, on the light it belongs to, lets it be held", "'Planted clue for Fghij')", str(_jigsaw(_slip))[-25:])
+    check("and placed, the printed count kept", "(['ABC', 'AFKP', 'BGLQ'], True)", str(_jigsaw(_slip, _post)))
+finally:
+    del andlit_azed.PRINTED_COUNT_WRONG[("azed-1980", "6-across")]
 check("a clue whose opening the page lost refuses it", "clues-differ",
       str(_jigsaw([(*r[:4], r[4].replace("4  Planted", "4  lanted")) for r in _page])))
 
