@@ -23,9 +23,10 @@ const stripComments = (html) => without(html, "<!--", "-->");
 // The code of a page fragment that is one bare <script> element; anything else throws.
 function scriptBody(html) {
   const s = String(html).trim(), open = "<script>", close = "</script>";
-  if (!s.startsWith(open) || s.indexOf(close) !== s.length - close.length)
+  const end = s.indexOf(close);
+  if (!s.startsWith(open) || end < 0 || end + close.length !== s.length)
     throw new Error("not one <script> element: " + s);
-  return s.slice(open.length, -close.length);
+  return s.slice(open.length, end);
 }
 
 module.exports = { stripTags, stripComments, scriptBody };
