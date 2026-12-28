@@ -115,9 +115,9 @@ def test_two_numbers_the_paper_swapped():
 
 def test_a_recorded_misprinted_count_fills_its_light():
     import file_held_copies
-    assert file_held_copies.count_fits("sundaytimes-3975", "17-down", "7", 9)
-    assert not file_held_copies.misfit({"17-down": 9}, {"17-down": ("Gives up", "7")}, pid="sundaytimes-3975")
-    assert not file_held_copies.count_fits("sundaytimes-3975", "1-across", "7", 9)
+    assert file_held_copies.count_fits("sundaytimes-3928", "10-across", "4", 6)
+    assert not file_held_copies.misfit({"10-across": 6}, {"10-across": ("Gives up", "4")}, pid="sundaytimes-3928")
+    assert not file_held_copies.count_fits("sundaytimes-3928", "1-across", "4", 6)
 
 
 if __name__ == "__main__":
