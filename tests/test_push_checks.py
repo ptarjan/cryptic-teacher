@@ -8,6 +8,7 @@ import ast
 import json
 import subprocess
 
+import clobber_guard
 import push_checks
 
 OCR_REMOTE = 'CALLS = {"here": print, "read": "reader.read"}\n'
@@ -200,6 +201,13 @@ def test_a_puzzle_the_validator_refuses_does_not_go_out(tmp_path, monkeypatch):
     puzzle, lines = held(tmp_path, monkeypatch, annotated(), annotated("Pet now act out"))
     assert lines and all(line.startswith("puzzles/t/2000/t-1.json: ") for line in lines), lines
     assert puzzle == json.loads(annotated())
+
+
+def test_a_hold_says_it_is_a_meant_roll_back(tmp_path, monkeypatch):
+    held(tmp_path, monkeypatch, annotated(), annotated("Pet now act out"))
+    base, tip = push_checks.git("rev-parse", "HEAD^", "HEAD", text=True).split()
+    out, _ = push_checks.hold_puzzles(base, tip, ["puzzles/t/2000/t-1.json"])
+    assert push_checks.git("log", "-1", "--format=%s", out, text=True).startswith(clobber_guard.MEANT)
 
 
 def with_group_first():

@@ -554,8 +554,9 @@ def hold_puzzles(base, tip, changed):
                                      changed, deleted, repo=REPO)
         back.update(blobs(base, waits))
         lines += [f"{Path(gone).stem}: kept, {Path(path).stem} is held and does not credit it" for gone, path in waits.items()]
+        # "Revert": tools/clobber_guard.py reads a puzzle put back under any other subject as an accidental roll-back.
         push = commit_files(push, back,
-                            f"Hold {len(stems)} puzzle(s) that would turn CI red\n\n" + "\n".join(lines))
+                            f"Revert {len(stems)} puzzle(s) that would turn CI red\n\n" + "\n".join(lines))
     return push, lines
 
 
