@@ -46,8 +46,14 @@ does the same for barred grids, which have no blocks to match: bars/<number>.jso
 of the printed solution, found apart from the letters, in the puzzle format's own rows. Every side between two squares of
 lights must be thick or thin as the puzzle's is (bars_fault), and no clue may count another length than its light
 (count_fault: the count is then the answer's, altered on entry). Bars that all agree name the puzzle as surely as a
-number, so a grid no reader finds a number near is taken; one under another number is not. A puzzle whose instructions
-change an answer before entry (a cipher, a jumble, a misprint) prints its entries there, not its answers: leave it out.
+number, so a grid no reader finds a number near is taken; one under another number is not. A model's own solve, made from
+the clues before the print was read, names the puzzle too (solve_agrees): where the print spells nine in ten of its lights,
+a number, a count or bars read otherwise do not hold it. A puzzle whose instructions
+change an answer before entry (a cipher, a jumble, a misprint) prints its entries there, not its answers. --altered names
+a JSON file with those answers, {"<number>": {"<entry id>": <the entry's `alteration`: {"from": ANSWER, "steps": [...]}>}},
+read off the note under the solution or worked out from the rule it states. Each must turn its answer into the entry
+printed (puzzle_integrity.check_alterations), its clue's count is then the answer's, and an alteration the file holds on
+a light the print enters otherwise goes. Leave out a puzzle that alters its answers and has none of them here or in its file.
 """
 import argparse
 import collections
@@ -314,23 +320,45 @@ def bars_fault(puzzle, bars):
     return f"{len(off)} bars are not the puzzle's: {', '.join(off[:4])}" if off else None
 
 
-def count_fault(puzzle):
-    """The clue, of one light alone, that counts another length than its light has, or None."""
+def plain(entry, altered):
+    """The answer `altered` (--altered's of this puzzle) or the file gives a light whose entry is another word, or None."""
+    return ((altered or {}).get(entry_id(entry)) or entry.get("alteration") or {}).get("from")
+
+
+def count_fault(puzzle, altered=None):
+    """The clue, of one light alone, that counts another length than its light, or the answer altered to fill it, has; or None."""
     for e in puzzle["entries"]:
         count = re.findall(r"\d+", (e.get("clue") or {}).get("enumeration") or "")
-        if count and len(e.get("group") or ()) < 2 and sum(map(int, count)) != e["length"]:
+        length = len(re.sub(r"[^A-Z]", "", (plain(e, altered) or "").upper())) or e["length"]
+        if count and len(e.get("group") or ()) < 2 and sum(map(int, count)) != length:
             return f"{entry_id(e)} counts {'-'.join(count)} on a light of {e['length']}: altered on entry, or a misread count"
     return None
 
 
-def typed_grid(puzzle, grids):
+def solve_agrees(puzzle, readings):
+    """Whether `puzzle` holds a model's solve of 20 lights or more, and two readers' grids or more, each alone on its page,
+    spell nine in ten of them or more: no other puzzle's solution does."""
+    if puzzle["solutions"].get("origin") != "model":
+        return False
+    held = [(squares(e), e["solution"].upper()) for e in puzzle["entries"] if len(e.get("solution") or "") == e["length"]]
+    size = puzzle["dimensions"]
+
+    def spells(grids):
+        rows = [str(r).upper() for r in grids[0].get("grid") or ()] if len(grids) == 1 else []
+        return [len(r) for r in rows] == [size["cols"]] * size["rows"] \
+            and sum("".join(rows[y][x] for x, y in at) == word for at, word in held) >= .9 * len(held)
+    return len(held) >= 20 and sum(map(spells, readings.values())) >= 2
+
+
+def typed_grid(puzzle, grids, known=False):
     """(the rows, None) of the one grid of `grids`, a reader's, printed as the solution of `puzzle`'s number and on its
-    own blocks; (None, why) when there is none. A barred puzzle's may stand under no number: its bars name it."""
+    own blocks; (None, why) when there is none. A barred puzzle's may stand under no number: its bars name it. The one grid
+    of a puzzle `known` by solve_agrees may stand under any."""
     import file_archive_org_puzzles as archive
     number = str(puzzle["number"])
     mine = [g for g in grids if str(g.get("number")) == number
             and number in re.findall(r"\d+", re.sub(r"(?<=\d)[.,]?\s?(?=\d{3})", "", g.get("caption") or ""))]
-    if not mine and "bars" in puzzle and len(grids) == 1 and grids[0].get("number") is None:
+    if not mine and len(grids) == 1 and (known or "bars" in puzzle and grids[0].get("number") is None):
         mine = grids
     if len(mine) != 1:
         return None, f"{len(mine)} grids under No {number} (typed: {', '.join(str(g.get('number')) for g in grids) or 'none'})"
@@ -352,19 +380,20 @@ def typed_grid(puzzle, grids):
     return rows, None
 
 
-def typed_answers(puzzle, readings, day, replace=False, bars=None):
+def typed_answers(puzzle, readings, day, replace=False, bars=None, altered=None):
     """({entry id: ANSWER}, [the readers whose grid was used], None) of the solution grid `readings` ({reader: its grids})
     typed off a page of `day` (`bars`: those of a barred one), or (None, readers, why): the conditions of --grids, all of them, in the module's words."""
     import file_archive_org_puzzles as archive
     if str(day) <= str(puzzle.get("date") or "9999"):
         return None, [], f"the page of {day} is no later than the puzzle ({puzzle.get('date')})"
-    why = "bars" in puzzle and (bars_fault(puzzle, bars) or count_fault(puzzle))
+    known = solve_agrees(puzzle, readings)
+    why = not known and "bars" in puzzle and (bars_fault(puzzle, bars) or count_fault(puzzle, altered))
     if why:
         return None, [], why
     lit = {c for e in puzzle["entries"] for c in squares(e)}
     typed, whys = {}, []
     for reader, grids in sorted(readings.items()):
-        rows, why = typed_grid(puzzle, grids)
+        rows, why = typed_grid(puzzle, grids, known)
         if rows:
             typed[reader] = rows
         else:
@@ -406,16 +435,34 @@ def typed_answers(puzzle, readings, day, replace=False, bars=None):
     if why:
         return None, sorted(typed), why
     own = {entry_id(e): (e.get("solution") or "").upper() for e in puzzle["entries"]}
+    words = {**fill_, **{k: a["from"] for k, a in (altered or {}).items()}}
     doubtful = [] if replace else [k for k in archive.flagged_lights(
-        fill_, archive.trove_solution_ocr.light_enums(puzzle["entries"]), puzzle["entries"]) if fill_[k] != own[k]]
+        words, archive.trove_solution_ocr.light_enums(puzzle["entries"]), puzzle["entries"]) if fill_[k] != own[k]]
     if doubtful:
         return None, sorted(typed), "no word, and one letter off one: " + ", ".join(f"{k} {fill_[k]}" for k in doubtful)
     return fill_, sorted(typed), None
 
 
-def apply_grids(folder, pages, write=False, replace=False, bars=None):
+def alter(puzzle, was, altered):
+    """Put `altered`'s alterations on the lights just filled, and take off any on a light that no longer holds the entry
+    (`was`, {entry id: entry}) it ended on; the refusal as a string, else None."""
+    ids = {entry_id(e) for e in puzzle["entries"]}
+    if set(altered) - ids:
+        return f"--altered names no light of the puzzle: {', '.join(sorted(set(altered) - ids))}"
+    for e in puzzle["entries"]:
+        lid = entry_id(e)
+        if was.get(lid) != e["solution"]:
+            e.pop("alteration", None)
+        if lid in altered:
+            e["alteration"] = altered[lid]
+    flags = []
+    puzzle_integrity.check_alterations(puzzle, flags)
+    return "; ".join(why for _, _, why in flags) or None
+
+
+def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=None):
     """{"done": [(puzzle id, its evidence)], "refused": [(puzzle id, why)]} of the typed solution grids under `folder` for the
-    puzzles of `pages` ([(puzzle id, date, URL)]); `bars` is the folder of the barred ones' bars."""
+    puzzles of `pages` ([(puzzle id, date, URL)]); `bars` is the folder of the barred ones' bars, `altered` --altered's answers."""
     import apply_solution
     out = {"done": [], "refused": []}
     for pid, day, url in pages:
@@ -435,7 +482,8 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None):
                     for f in sorted(Path(folder).glob(f"*/{puzzle['number']}.json"))}
         lines = Path(bars) / f"{puzzle['number']}.json" if bars else None
         thick = json.loads(lines.read_text())["bars"] if lines and lines.exists() else None
-        answers, readers, why = typed_answers(puzzle, readings, day, replace, thick)
+        mine = (altered or {}).get(str(puzzle["number"])) or {}
+        answers, readers, why = typed_answers(puzzle, readings, day, replace, thick, mine)
         if why:
             out["refused"].append((pid, why))
             continue
@@ -445,8 +493,14 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None):
             out["refused"].append((pid, f"{len(bad)} problems, first: {bad[0]}"))
             continue
         before = set(provenance.check(puzzle))
+        before_fill = json.loads(json.dumps(puzzle))
+        was = {entry_id(e): e.get("solution") for e in puzzle["entries"]}
         for e in puzzle["entries"]:
             e["solution"] = answers[entry_id(e)]
+        why = alter(puzzle, was, mine)
+        if why:
+            out["refused"].append((pid, why))
+            continue
         if guessed:
             held, puzzle = json.loads(json.dumps(puzzle)), provenance.drop_solution_detail(puzzle)
             for e in held["entries"]:
@@ -466,7 +520,8 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None):
                 out["refused"].append((pid, f"write refused: {err}"))
                 continue
         out["done"].append((pid, f"{len(puzzle['entries'])} entries, {crossings} crossings; the grid printed on {day}, {url}, "
-                                 f"typed alike by {', '.join(readers)}{', on the bars of the puzzle' if thick else ''}"))
+                                 f"typed alike by {', '.join(readers)}{', on the bars of the puzzle' if thick and not bars_fault(puzzle, thick) else ''}"
+                                 f"{', nine lights in ten or more as the model solved them' if solve_agrees(before_fill, readings) else ''}"))
     return out
 
 
@@ -483,13 +538,15 @@ def main(argv=None):
     ap.add_argument("--grids", help="a folder of typed solution grids, <reader>/<number>.json, filed whole (with --pages)")
     ap.add_argument("--bars", help="--grids: a folder of the barred grids' printed bars, <number>.json")
     ap.add_argument("--pages", help="--grids: a TSV of puzzle id, the page's date, the page's URL")
+    ap.add_argument("--altered", help="--grids: a JSON file of the plain answers of lights altered before entry")
     args = ap.parse_args(argv)
     if args.grids or args.pages or not args.file:
         if not (args.grids and args.pages) or args.file or args.model or args.blog_post:
             print("hand_answers: give a file of answers, or --grids with --pages and nothing else", file=sys.stderr)
             return 2
         got = apply_grids(args.grids, [line.split("\t") for line in Path(args.pages).read_text().splitlines() if line],
-                          args.apply, args.replace, args.bars)
+                          args.apply, args.replace, args.bars,
+                          json.loads(Path(args.altered).read_text()) if args.altered else None)
         for pid, said in got["done"]:
             print(f"hand_answers: {'filed' if args.apply else 'would file'} {pid}: {said}")
         for pid, why in got["refused"]:

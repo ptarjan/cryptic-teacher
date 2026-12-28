@@ -275,6 +275,42 @@ check("one no reader finds a number for is known by its bars",
       lined(own, *[sheet(("CAT", "OXE", "WYA"), None, None)] * 3)[0]["1-down"] == "COW")
 check("one side more or less is another grid", "1 bars are not" in lined(["+..", "..b", "..."], *full)[2])
 check("no bars read, no answers", "no bars" in lined(None, *full)[2])
+
+# A model's solve of twenty lights the print spells names the puzzle, whatever number stands over the grid.
+wide = {"id": "times-1", "number": 1, "date": "2000-01-01", "dimensions": {"cols": 3, "rows": 20}, "bars": ["..."] * 20,
+        "solutions": {"origin": "model"}, "entries": [entry(i + 1, "across", 0, i, "CAT", "CAT") for i in range(20)]}
+other = sheet(["CAT"] * 19 + ["COT"], number="7", caption="CROSSWORD SOLUTION 7")
+check("nineteen of twenty lights as solved name it", H.solve_agrees(wide, {"a": other, "b": other}))
+check("one reader alone does not", not H.solve_agrees(wide, {"a": other}))
+check("its bars and its number then do not hold it", "held as CAT, typed COT" in H.typed_answers(
+    wide, {"a": other, "b": other, "c": other}, "2000-01-02", bars=["r.."] * 20)[2])
+poor = sheet(["CAT"] * 17 + ["COT"] * 3)
+check("seventeen are too few", not H.solve_agrees(wide, {"a": poor, "b": poor}))
+
+# --altered: the answers whose entry the puzzle's instructions change.
+coded = copy.deepcopy(barred)
+coded["entries"][2]["clue"]["enumeration"] = "4"
+own_word = {"2-down": {"from": "TEAK", "steps": [{"op": "deletion"}]}}
+check("a count that is not the light's is refused", "counts 4 on a light of 3" in lined(own, *full, of=coded)[2])
+check("nor is it once --altered gives the answer counted",
+      H.typed_answers(coded, dict(zip("abc", full)), "2000-01-02", bars=own, altered=own_word)[0]["2-down"] == "TEA")
+
+
+def altered(words, was="CAT"):
+    p = copy.deepcopy(barred)
+    for e, word in zip(p["entries"], ("CAT", "COW", "TEA")):
+        e["solution"] = word
+    p["entries"][0]["alteration"] = {"from": "ACT", "steps": [{"op": "anagram"}]}
+    return H.alter(p, {"1-across": was, "1-down": "COW"}, words), p["entries"]
+
+
+check("the answer is kept beside the entry printed", altered(own_word)[0] is None
+      and altered(own_word)[1][2]["alteration"] == own_word["2-down"])
+check("an answer that does not turn into the entry is refused",
+      "does not turn" in altered({"2-down": {"from": "TOAD", "steps": [{"op": "deletion"}]}})[0])
+check("an answer of no light is refused", "names no light" in altered({"9-down": own_word["2-down"]})[0])
+check("the file's alteration stands on the entry it ended on", "alteration" in altered({})[1][0])
+check("and goes from a light the print enters otherwise", "alteration" not in altered({}, was="TAC")[1][0])
 check("another number over it refuses it", lined(own, *[sheet(("CAT", "OXE", "WYA"), "2", "SOLUTION 2")] * 3)[0] is None)
 check("a letter one reader of three has otherwise is not settled", "not settled" in lined(own, *full[:2], sheet(("CAT", "OXE", "WYB")))[2])
 counted = copy.deepcopy(barred)
