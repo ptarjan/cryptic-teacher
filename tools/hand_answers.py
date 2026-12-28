@@ -49,9 +49,9 @@ does the same for barred grids, which have no blocks to match: bars/<number>.jso
 of the printed solution, found apart from the letters, in the puzzle format's own rows. Every side between two squares of
 lights must be thick or thin as the puzzle's is (bars_fault), and no clue may count another length than its light
 (count_fault: the count is then the answer's, altered on entry). Bars that all agree name the puzzle as surely as a
-number, so a grid no reader finds a number near is taken; one under another number is not. A model's own solve, made from
-the clues before the print was read, names the puzzle too (solve_agrees): where the print spells nine in ten of its lights,
-a number, a count or bars read otherwise do not hold it. A puzzle whose instructions
+number, so a grid no reader finds a number near is taken; one under another number is not. A barred puzzle, or one whose
+file has altered answers, is named by its letters on two readers and nine in ten of 20 lights or more solved from the
+clues (named_by_letters): a number, a count or bars read otherwise do not hold it then. A puzzle whose instructions
 change an answer before entry (a cipher, a jumble, a misprint) prints its entries there, not its answers. --altered names
 a JSON file with those answers, {"<number>": {"<entry id>": <the entry's `alteration`: {"from": ANSWER, "steps": [...]}>}},
 read off the note under the solution or worked out from the rule it states. Each must turn its answer into the entry
@@ -340,30 +340,14 @@ def count_fault(puzzle, altered=None):
     return None
 
 
-def solve_agrees(puzzle, readings):
-    """Whether `puzzle` holds a model's solve of 20 lights or more, and two readers' grids or more, each alone on its page,
-    spell nine in ten of them or more: no other puzzle's solution does."""
-    if puzzle["solutions"].get("origin") != "model":
-        return False
-    held = [(squares(e), e["solution"].upper()) for e in puzzle["entries"] if len(e.get("solution") or "") == e["length"]]
-    size = puzzle["dimensions"]
-
-    def spells(grids):
-        rows = [str(r).upper() for r in grids[0].get("grid") or ()] if len(grids) == 1 else []
-        return [len(r) for r in rows] == [size["cols"]] * size["rows"] \
-            and sum("".join(rows[y][x] for x, y in at) == word for at, word in held) >= .9 * len(held)
-    return len(held) >= 20 and sum(map(spells, readings.values())) >= 2
-
-
-def typed_grid(puzzle, grids, known=False):
+def typed_grid(puzzle, grids):
     """(the rows, None) of the one grid of `grids`, a reader's, printed as the solution of `puzzle`'s number and on its
-    own blocks; (None, why) when there is none. A barred puzzle's may stand under no number: its bars name it. The one grid
-    of a puzzle `known` by solve_agrees may stand under any."""
+    own blocks; (None, why) when there is none. A barred puzzle's may stand under no number: its bars name it."""
     import file_archive_org_puzzles as archive
     number = str(puzzle["number"])
     mine = [g for g in grids if str(g.get("number")) == number
             and number in re.findall(r"\d+", re.sub(r"(?<=\d)[.,]?\s?(?=\d{3})", "", g.get("caption") or ""))]
-    if not mine and len(grids) == 1 and (known or "bars" in puzzle and grids[0].get("number") is None):
+    if not mine and "bars" in puzzle and len(grids) == 1 and grids[0].get("number") is None:
         mine = grids
     if len(mine) != 1:
         return None, f"{len(mine)} grids under No {number} (typed: {', '.join(str(g.get('number')) for g in grids) or 'none'})"
@@ -389,6 +373,8 @@ def typed_grid(puzzle, grids, known=False):
 
 #: The least share of a puzzle's lights a solve made from the clues must answer to name its printed grid (named_by_letters).
 NAMING_SHARE = 0.8
+#: The fewest lights so solved that name one where reads_apart.
+SOLVED_APART = 20
 
 
 def printed_slip(puzzle, entry, theirs):
@@ -404,44 +390,51 @@ def printed_slip(puzzle, entry, theirs):
             and not answer_typo.answer_typo_problems(puzzle, eid, ours, theirs, {eid: ours}))
 
 
+def reads_apart(puzzle):
+    """Whether the print of `puzzle` may differ from its file with no fault in either: a barred grid, whose thick lines are
+    measured, or one whose answers are altered before entry, so that its counts are not its lights'."""
+    return "bars" in puzzle or any(e.get("alteration") for e in puzzle["entries"])
+
+
 def named_by_letters(puzzle, readings):
-    """({reader: rows}, {"agreed", "solved", "lights"}, None) of a printed grid whose number no one can read for sure and
-    whose letters are `puzzle`'s, or ({}, None, why). Blocks alone name nothing: a paper uses its grids again. A solve made
-    from the clues does: it answers NAMING_SHARE of the lights, none of them off a page (provenance.model_answers), three
-    readers or more typed one grid on the puzzle's blocks, and each solved light reads as it was solved, but for one square
-    the readers do not agree on, or a proven misprint (printed_slip)."""
-    number = str(puzzle["number"])
-    typed = {}
+    """({reader: rows}, {"agreed", "solved", "lights"}, None) of the printed grid whose letters are `puzzle`'s, or ({}, None,
+    why). Blocks alone name nothing: a paper uses its grids again. A solve made from the clues does, none of it off a page
+    (provenance.model_answers): it answers NAMING_SHARE of the lights, three readers or more typed one grid on the puzzle's
+    blocks, and each solved light reads as it was solved, but for one square the readers do not agree on, or a proven
+    misprint (printed_slip). Where reads_apart, two readers and nine in ten of the solved lights, SOLVED_APART or more, are
+    enough: no other puzzle's solution spells that many of them."""
+    apart, number, typed = reads_apart(puzzle), str(puzzle["number"]), {}
+    wanted = 2 if apart else 3
     for reader, grids in sorted(readings.items()):
         fits = [rows for g in grids for rows in [typed_grid(puzzle, [{**g, "number": number, "caption": number}])[0]] if rows]
         if len(fits) == 1:
             typed[reader] = fits[0]
-    if len(typed) < 3:
-        return {}, None, f"{len(typed)} readers typed a grid on its blocks, three are wanted to name it by its letters"
+    if len(typed) < wanted:
+        return {}, None, f"{len(typed)} readers typed a grid on its blocks, {'two' if apart else 'three'} are wanted to name it by its letters"
     guessed = provenance.model_answers(puzzle)
     solved = [e for e in puzzle["entries"] if len(guessed.get(entry_id(e)) or "") == e["length"]]
-    if len(solved) < NAMING_SHARE * len(puzzle["entries"]):
+    if len(solved) < (SOLVED_APART if apart else NAMING_SHARE * len(puzzle["entries"])):
         return {}, None, f"it waits for a solve from the clues ({len(solved)} of {len(puzzle['entries'])} lights solved)"
-    agreed = 0
+    agreed, faults = 0, []
     for e in solved:
-        ours, doubtful, other = e["solution"].upper(), 0, {}
+        ours, doubtful, other = guessed[entry_id(e)].upper(), 0, {}
         for i, (x, y) in enumerate(squares(e)):
             said = collections.Counter(rows[y][x] for rows in typed.values() if rows[y][x] != "?")
-            if said[ours[i]] >= 3 and all(n < said[ours[i]] for ch, n in said.items() if ch != ours[i]):
+            if said[ours[i]] >= wanted and all(n < said[ours[i]] for ch, n in said.items() if ch != ours[i]):
                 continue
-            if len(said) == 1 and not said[ours[i]] and sum(said.values()) >= 3:
+            if len(said) == 1 and not said[ours[i]] and sum(said.values()) >= wanted:
                 other[i] = next(iter(said))
             else:
                 doubtful += 1
         if other:
             theirs = "".join(other.get(i, ch) for i, ch in enumerate(ours))
             if doubtful or len(other) > 1 or not printed_slip(puzzle, e, theirs):
-                return {}, None, f"its letters are not the solve's: {entry_id(e)} is solved {ours}, typed {theirs}"
+                faults.append(f"its letters are not the solve's: {entry_id(e)} is solved {ours}, typed {theirs}")
         elif doubtful > 1:
-            return {}, None, f"{entry_id(e)} has {doubtful} squares not read for sure"
+            faults.append(f"{entry_id(e)} has {doubtful} squares not read for sure")
         agreed += not other and not doubtful
-    if not agreed:
-        return {}, None, "no light reads as it was solved"
+    if not agreed or (agreed < .9 * len(solved) if apart else faults):
+        return {}, None, faults[0] if faults else f"{agreed} of its {len(solved)} solved lights read as they were solved"
     return typed, {"agreed": agreed, "solved": len(solved), "lights": len(puzzle["entries"])}, None
 
 
@@ -451,14 +444,16 @@ def typed_answers(puzzle, readings, day, replace=False, bars=None, altered=None)
     import file_archive_org_puzzles as archive
     if str(day) <= str(puzzle.get("date") or "9999"):
         return None, [], f"the page of {day} is no later than the puzzle ({puzzle.get('date')})"
-    known = solve_agrees(puzzle, readings)
-    why = not known and "bars" in puzzle and (bars_fault(puzzle, bars) or count_fault(puzzle, altered))
+    # A barred or altered print the solve names is held by no number, count or bar read otherwise
+    typed = dict(named_by_letters(puzzle, readings)[0]) if reads_apart(puzzle) else {}
+    named = bool(typed)
+    why = not named and "bars" in puzzle and (bars_fault(puzzle, bars) or count_fault(puzzle, altered))
     if why:
         return None, [], why
     lit = {c for e in puzzle["entries"] for c in squares(e)}
-    typed, whys = {}, []
-    for reader, grids in sorted(readings.items()):
-        rows, why = typed_grid(puzzle, grids, known)
+    whys = []
+    for reader, grids in () if named else sorted(readings.items()):
+        rows, why = typed_grid(puzzle, grids)
         if rows:
             typed[reader] = rows
         else:
@@ -467,15 +462,15 @@ def typed_answers(puzzle, readings, day, replace=False, bars=None, altered=None)
     others = sorted(reader for reader, grids in readings.items() if reader not in typed and any(
         [str(r).upper() for r in g.get("grid") or ()] and typed_grid(
             puzzle, [{**g, "number": puzzle["number"], "caption": str(puzzle["number"])}])[0] for g in grids))
-    if len(typed) < 2 or len(others) >= len(typed):
+    if not named and (len(typed) < 2 or len(others) >= len(typed)):
         why = f"the number over the grid is read otherwise by {', '.join(others)}" if len(typed) > 1 else (
             "; ".join(whys) or "one reader alone")
-        if not others or "bars" in puzzle:
+        if not others or reads_apart(puzzle):
             return None, sorted(typed), why
-        named, _, unnamed = named_by_letters(puzzle, readings)
-        if not named:
+        lettered, _, unnamed = named_by_letters(puzzle, readings)
+        if not lettered:
             return None, sorted(typed), f"{why}; {unnamed}"
-        typed = named
+        typed = lettered
     solve = {}
     if puzzle["solutions"].get("origin") == "model":
         solve = {rc: ch for e in puzzle["entries"] if len(e.get("solution") or "") == e["length"]
@@ -557,7 +552,8 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
         mine = (altered or {}).get(str(puzzle["number"])) or {}
         answers, readers, why = typed_answers(puzzle, readings, day, replace, thick, mine)
         # Readers taken who read no number of the puzzle's: its letters named it, and the file says so
-        named = None if why or all(typed_grid(puzzle, readings[r])[0] for r in readers) else named_by_letters(puzzle, readings)[1]
+        spelled = None if why else named_by_letters(puzzle, readings)[1]
+        named = None if why or all(typed_grid(puzzle, readings[r])[0] for r in readers) else spelled
         if why:
             out["refused"].append((pid, why))
             continue
@@ -567,7 +563,6 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
             out["refused"].append((pid, f"{len(bad)} problems, first: {bad[0]}"))
             continue
         before = set(provenance.check(puzzle))
-        before_fill = json.loads(json.dumps(puzzle))
         was = {entry_id(e): e.get("solution") for e in puzzle["entries"]}
         for e in puzzle["entries"]:
             e["solution"] = answers[entry_id(e)]
@@ -597,9 +592,8 @@ def apply_grids(folder, pages, write=False, replace=False, bars=None, altered=No
                 continue
         out["done"].append((pid, f"{len(puzzle['entries'])} entries, {crossings} crossings; the grid printed on {day}, {url}, "
                                  f"typed alike by {', '.join(readers)}{', on the bars of the puzzle' if thick and not bars_fault(puzzle, thick) else ''}"
-                                 f"{', nine lights in ten or more as the model solved them' if solve_agrees(before_fill, readings) else ''}"
-                                 + (f"; its number is blurred, and it is named by its letters: {named['agreed']} of the "
-                                    f"{named['solved']} lights solved from the clues read the same" if named else "")))
+                                 + ("; its number is blurred, and it is named by its letters" if named else "")
+                                 + (f"; {spelled['agreed']} of the {spelled['solved']} lights solved from the clues read the same" if spelled else "")))
     return out
 
 

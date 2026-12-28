@@ -779,6 +779,8 @@ Other fields:
   detail (not in `provenance.SOLUTION_DETAIL`), so any origin carries it, and `provenance.derive` keeps
   it on every write. A whole solution grid that two or more readers typed alike off a later page
   (`tools/hand_answers.py --grids`) carries no such mark: its origin is `published`, as for a scan's own reading.
+  A puzzle that alters answers before entry prints its entries there; their plain answers go in with `--altered`, as each
+  light's `alteration`.
 - `solutions.namedByLetters` ({agreed, solved, lights}) says the printed solution was known for this puzzle's by its
   letters, the number over it being too blurred to read: `solved` of the puzzle's `lights` had answers made from the
   clues alone, and `agreed` of them read letter for letter the same (`tools/hand_answers.py`, `named_by_letters`).

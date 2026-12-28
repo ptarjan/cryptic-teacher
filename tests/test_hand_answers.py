@@ -319,10 +319,14 @@ check("no bars read, no answers", "no bars" in lined(None, *full)[2])
 
 # A model's solve of twenty lights the print spells names the puzzle, whatever number stands over the grid.
 wide = {"id": "times-1", "number": 1, "date": "2000-01-01", "dimensions": {"cols": 3, "rows": 20}, "bars": ["..."] * 20,
-        "solutions": {"origin": "model"}, "entries": [entry(i + 1, "across", 0, i, "CAT", "CAT") for i in range(20)]}
+        "solutions": {**solved["solutions"]}, "entries": [entry(i + 1, "across", 0, i, "CAT", "CAT") for i in range(20)]}
 other = sheet(["CAT"] * 19 + ["COT"], number="7", caption="CROSSWORD SOLUTION 7")
-check("nineteen of twenty lights as solved name it", H.solve_agrees(wide, {"a": other, "b": other}))
-check("one reader alone does not", not H.solve_agrees(wide, {"a": other}))
+check("nineteen of twenty lights as solved name a barred one",
+      H.named_by_letters(wide, {"a": other, "b": other})[1] == {"agreed": 19, "solved": 20, "lights": 20})
+check("one reader alone does not", "two are wanted" in H.named_by_letters(wide, {"a": other})[2])
+check("nor do answers off a page", "waits for a solve" in H.named_by_letters(
+    {**wide, "solutions": {**wide["solutions"], "graded": {f"{i + 1}-across": "paper" for i in range(20)}}},
+    {"a": other, "b": other})[2])
 check("its bars and its number then do not hold it", "held as CAT, typed COT" in H.typed_answers(
     wide, {"a": other, "b": other, "c": other}, "2000-01-02", bars=["r.."] * 20)[2])
 number = copy.deepcopy({**blank, "numeric": True})
@@ -335,7 +339,13 @@ one = entry(1, "across", 0, 0, "123", "123")
 H.puzzle_integrity.check_length({"id": "listener-1", "numeric": True, "entries": [one]}, [one], flags)
 check("a count over figures is the figures'", not flags)
 poor = sheet(["CAT"] * 17 + ["COT"] * 3)
-check("seventeen are too few", not H.solve_agrees(wide, {"a": poor, "b": poor}))
+check("seventeen are too few", "is solved CAT, typed COT" in H.named_by_letters(wide, {"a": poor, "b": poor})[2])
+plain = {k: v for k, v in wide.items() if k != "bars"}
+check("a blocked one whose answers go in as they are wants three readers and every light",
+      "three are wanted" in H.named_by_letters(plain, {"a": other, "b": other})[2]
+      and "is solved CAT, typed COT" in H.named_by_letters(plain, {"a": other, "b": other, "c": other})[2])
+plain["entries"] = [{**plain["entries"][0], "alteration": {"from": "ACT", "steps": [{"op": "anagram"}]}}] + plain["entries"][1:]
+check("one whose file has an altered answer does not", H.named_by_letters(plain, {"a": other, "b": other})[1]["agreed"] == 19)
 
 # --altered: the answers whose entry the puzzle's instructions change.
 coded = copy.deepcopy(barred)
