@@ -224,32 +224,39 @@ def typed(*sheets, day="2000-01-02", of=blank):
     return H.typed_answers(of, dict(zip("abc", sheets)), day)
 
 
-check("two readers alike answer every light", typed(sheet(), sheet()) ==
-      ({"1-across": "CAT", "1-down": "COW", "2-down": "TEA"}, ["a", "b"], None))
+check("three readers alike answer every light", typed(*[sheet()] * 3) ==
+      ({"1-across": "CAT", "1-down": "COW", "2-down": "TEA"}, ["a", "b", "c"], None))
+check("two alone do not", "not settled" in typed(sheet(), sheet())[2])
+solved = copy.deepcopy(puzzle())
+solved["solutions"] = {"origin": "model", "model": "m", "date": "2026-01-01", "check": "c"}
+solved["entries"][2]["solution"] = "TEA"
+check("two with a model's solve do", typed(sheet(), sheet(), of=solved)[0]["2-down"] == "TEA")
+solved["entries"][2]["solution"] = "TEN"
+check("an answer the model has otherwise holds the puzzle", "held as TEN" in typed(*[sheet()] * 3, of=solved)[2])
+check("until a person looked", H.typed_answers(solved, dict(zip("abc", [sheet()] * 3)), "2000-01-02", replace=True)[0]["2-down"] == "TEA")
 for name, got, said in (
         ("one reader alone is not enough", typed(sheet()), "one reader alone"),
         ("another number's grid is refused", typed(sheet(), sheet(number="2", caption="CROSSWORD SOLUTION 2")), "b: 0 grids"),
         ("a number the caption does not print is refused", typed(sheet(), sheet(caption="CROSSWORD SOLUTION 11")), "b: 0 grids"),
         ("other blocks are refused", typed(sheet(), sheet(("CAT", "O#E", "WAA"))), "row 3"),
-        ("a letter typed two ways is not settled", typed(sheet(), sheet(("CAT", "O#E", "W#D"))), "row 3 column 3 A/D"),
-        ("a letter not read is not settled", typed(sheet(), sheet(("CAT", "O#E", "W#?"))), "A/?"),
+        ("a letter typed two ways is not settled", typed(sheet(), sheet(("CAT", "O#E", "W#D")), sheet()), "1 letters not settled: row 3 column 3 A/D/A"),
+        ("a letter not read is not settled", typed(sheet(), sheet(), sheet(("CAT", "O#E", "W#?"))), "1 letters not settled: row 3 column 3 A/A/?"),
         ("a page no later than the puzzle is refused", typed(sheet(), sheet(), day="2000-01-01"), "no later"),
-        ("no word one letter off a word needs three readers", typed(*[sheet(("CAT", "O#E", "W#B"))] * 2), "2-down TEB"),
-        ("a held answer it contradicts refuses it", typed(*[sheet(("CUT", "O#E", "W#A"))] * 2, of=puzzle()), "held as CAT")):
+                ("a held answer it contradicts refuses it", typed(*[sheet(("CUT", "O#E", "W#A"))] * 3, of=puzzle()), "held as CAT")):
     check(name, got[0] is None and said in got[2])
-check("a third reader settles a letter two typed differently",
-      typed(sheet(), sheet(("CAT", "O#E", "W#D")), sheet())[0]["2-down"] == "TEA")
-check("three readers alike stand for an odd word", typed(*[sheet(("CAT", "O#E", "W#B"))] * 3)[0]["2-down"] == "TEB")
+odd = [sheet(("CAT", "O#E", "W#B"))] * 3
+check("no word one letter off a word holds the puzzle", "2-down TEB" in typed(*odd)[2])
+check("until a person looked at it", H.typed_answers(blank, dict(zip("abc", odd)), "2000-01-02", replace=True)[0]["2-down"] == "TEB")
 check("a number printed with its comma is the puzzle's",
       H.typed_grid({**blank, "number": 12345}, sheet(number="12345", caption="WINNERS OF PRIZE PUZZLE 12,345"))[1] is None)
 check("nor is one with a space after it", H.typed_grid({**blank, "number": 12345}, sheet(number="12345", caption="SOLUTION 12, 345"))[1] is None)
 eight = sheet(number="8", caption="CROSSWORD SOLUTION 8")
 check("a number as many readers read otherwise is not the puzzle's",
       "read otherwise by c, d" in H.typed_answers(blank, {"a": sheet(), "b": sheet(), "c": eight, "d": eight}, "2000-01-02")[2])
-check("one who reads it otherwise is outvoted", typed(sheet(), sheet(), eight)[2] is None)
+check("one who reads it otherwise is outvoted", "otherwise" not in typed(sheet(), sheet(), eight)[2])
 filed = copy.deepcopy(blank)
 for e in filed["entries"]:
-    e["solution"] = typed(sheet(), sheet())[0][entry_id(e)]
+    e["solution"] = typed(*[sheet()] * 3)[0][entry_id(e)]
 filed["solutions"]["origin"] = "published"
 check("answers filed as the paper's pass provenance", not provenance.check(filed))
 

@@ -31,12 +31,14 @@ files whole solution grids that readers typed off later pages: typed/<reader>/<n
 "number", "grid"}]}, every solved grid on the cut as typed, a row a string, '#' a block and '?' a letter not read. A row
 of pages.tsv is "<puzzle id> <the page's date> <the page's URL>". A reader is never told which puzzle is wanted. A puzzle takes
 a grid's answers, all or none, only when (typed_answers): at least two readers typed one grid each under its number, that number
-stands in the printed caption and no as many readers read another over the same grid, the blocks are the puzzle's own square for square, two or more readers agree on each letter
-and outnumber any other (so where two differ a third is needed), the page is later than the puzzle, no held answer says
-otherwise, and the answers pass the checks a scan's reading does: file_archive_org_puzzles.wrong_grid (the clues' word counts, a
-neighbour's grid) and misread_word (a light no word but one letter off one; such a letter stands only where three
-readers typed the whole light so). The answers are the paper's, as a scan's own reading files them: origin published, no
-light marked hand. The page and its readers are printed for the commit's message.
+stands in the printed caption, and fewer readers read another over the same grid; the blocks are the puzzle's own square for
+square; each letter stands on three readings alike, more than any other letter has (a model's solve of the puzzle, made from
+the clues alone, counts as one: two readers both typed ADELE for ABELE, and MY PAIR and POYER for MY FAIR and FOYER, in 2 of
+52 puzzles a model had solved); the page is later than the puzzle, no held answer says otherwise, and the answers pass the checks a scan's reading does: file_archive_org_puzzles.wrong_grid (the clues' word counts, a
+neighbour's grid) and misread_word (a light no word but one letter off one stands only where the file holds the same
+answer, or a person looked). The answers are the paper's, as a scan's own reading files them: origin published, no light
+marked hand; a model's solve is graded by them (puzzle_write.grade_model_fill). An answer the model has otherwise holds
+the puzzle until a person has looked at the print (--replace). The page and its readers are printed for the commit's message.
 """
 import argparse
 import collections
@@ -51,6 +53,7 @@ import file_blog_puzzles
 import provenance
 import puzzle_integrity
 import puzzle_paths
+import puzzle_write
 from puzzle_write import write_puzzle_file
 from puzzle_io import read_puzzle_file
 from groups import cells, entry_id, unaltered_answer
@@ -301,7 +304,7 @@ def typed_grid(puzzle, grids):
     return rows, None
 
 
-def typed_answers(puzzle, readings, day):
+def typed_answers(puzzle, readings, day, replace=False):
     """({entry id: ANSWER}, [the readers whose grid was used], None) of the solution grid `readings` ({reader: its grids})
     typed off a page of `day`, or (None, readers, why): the conditions of --grids, all of them, in the module's words."""
     import file_archive_org_puzzles as archive
@@ -322,13 +325,18 @@ def typed_answers(puzzle, readings, day):
             puzzle, [{**g, "number": puzzle["number"], "caption": str(puzzle["number"])}])[0] for g in grids))
     if len(others) >= len(typed):
         return None, sorted(typed), f"the number over the grid is read otherwise by {', '.join(others)}"
+    solve = {}
+    if puzzle["solutions"].get("origin") == "model":
+        solve = {rc: ch for e in puzzle["entries"] if len(e.get("solution") or "") == e["length"]
+                 for rc, ch in zip(cells(e), e["solution"].upper())}
     letters, open_ = {}, []
     for y, row in enumerate(next(iter(typed.values()))):
         for x, ch in enumerate(row):
             if ch == "#":
                 continue
-            votes = collections.Counter(rows[y][x] for rows in typed.values() if rows[y][x] != "?").most_common(2)
-            if not votes or votes[0][1] < 2 or len(votes) > 1 and votes[1][1] >= votes[0][1]:
+            said = [rows[y][x] for rows in typed.values() if rows[y][x] != "?"]
+            votes = collections.Counter(said + [solve[rc] for rc in [(x, y)] if rc in solve]).most_common(2)
+            if not votes or votes[0][1] < 3 or len(votes) > 1 and votes[1][1] >= votes[0][1]:
                 open_.append(f"row {y + 1} column {x + 1} {'/'.join(rows[y][x] for rows in typed.values())}")
             else:
                 letters[x, y] = votes[0][0]
@@ -341,20 +349,20 @@ def typed_answers(puzzle, readings, day):
     fill_ = {entry_id(e): spelled(e, lambda x, y: letters[x, y]) for e in puzzle["entries"]}
     for e in puzzle["entries"]:
         held = (e.get("solution") or "").strip().upper()
-        if held and held != fill_[entry_id(e)]:
+        if held and held != fill_[entry_id(e)] and not replace:
             return None, sorted(typed), f"{entry_id(e)} is held as {held}, typed {fill_[entry_id(e)]}"
     why = archive.wrong_grid(puzzle["entries"], fill_, puzzle["id"].rsplit("-", 1)[0], int(puzzle["number"]), printed=str(day))
     if why:
         return None, sorted(typed), why
-    doubtful = [k for k in archive.flagged_lights(fill_, archive.trove_solution_ocr.light_enums(puzzle["entries"]), puzzle["entries"])
-                if sum(spelled(e, lambda x, y, r=rows: r[y][x]) == fill_[k] for rows in typed.values()
-                       for e in puzzle["entries"] if entry_id(e) == k) < 3]
+    own = {entry_id(e): (e.get("solution") or "").upper() for e in puzzle["entries"]}
+    doubtful = [] if replace else [k for k in archive.flagged_lights(
+        fill_, archive.trove_solution_ocr.light_enums(puzzle["entries"]), puzzle["entries"]) if fill_[k] != own[k]]
     if doubtful:
         return None, sorted(typed), "no word, and one letter off one: " + ", ".join(f"{k} {fill_[k]}" for k in doubtful)
     return fill_, sorted(typed), None
 
 
-def apply_grids(folder, pages, write=False):
+def apply_grids(folder, pages, write=False, replace=False):
     """{"done": [(puzzle id, its evidence)], "refused": [(puzzle id, why)]} of the typed solution grids under `folder` for the
     puzzles of `pages` ([(puzzle id, date, URL)])."""
     import apply_solution
@@ -365,15 +373,16 @@ def apply_grids(folder, pages, write=False):
             out["refused"].append((pid, "not filed"))
             continue
         puzzle = read_puzzle_file(path)
-        if (puzzle.get("solutions") or {}).get("origin") not in ("unsolved", "published"):
+        guessed = provenance.model_answers(puzzle)
+        if (puzzle.get("solutions") or {}).get("origin") not in ("unsolved", "published", "model"):
             out["refused"].append((pid, f"its answers are {puzzle['solutions'].get('origin')}'s, which this does not replace"))
             continue
-        if all((e.get("solution") or "").strip() for e in puzzle["entries"]):
+        if not guessed and all((e.get("solution") or "").strip() for e in puzzle["entries"]):
             out["refused"].append((pid, "every light is answered"))
             continue
         readings = {f.parent.name: json.loads(f.read_text())["grids"]
                     for f in sorted(Path(folder).glob(f"*/{puzzle['number']}.json"))}
-        answers, readers, why = typed_answers(puzzle, readings, day)
+        answers, readers, why = typed_answers(puzzle, readings, day, replace)
         if why:
             out["refused"].append((pid, why))
             continue
@@ -385,6 +394,10 @@ def apply_grids(folder, pages, write=False):
         before = set(provenance.check(puzzle))
         for e in puzzle["entries"]:
             e["solution"] = answers[entry_id(e)]
+        if guessed:
+            held, puzzle = json.loads(json.dumps(puzzle)), provenance.drop_solution_detail(puzzle)
+            for e in held["entries"]:
+                e["solution"] = guessed.get(entry_id(e))
         puzzle["solutions"]["origin"] = "published"
         puzzle["solutions"].pop("partial", None)
         gained = set(provenance.check(puzzle)) - before
@@ -392,6 +405,8 @@ def apply_grids(folder, pages, write=False):
             out["refused"].append((pid, "provenance: " + "; ".join(sorted(gained))))
             continue
         if write:
+            if guessed:
+                puzzle_write.grade_model_fill(puzzle, guessed, held=held)
             try:
                 write_puzzle_file(path, puzzle)
             except puzzle_integrity.RefusedWrite as err:
@@ -416,10 +431,10 @@ def main(argv=None):
     ap.add_argument("--pages", help="--grids: a TSV of puzzle id, the page's date, the page's URL")
     args = ap.parse_args(argv)
     if args.grids or args.pages or not args.file:
-        if not (args.grids and args.pages) or args.file or args.replace or args.model or args.blog_post:
+        if not (args.grids and args.pages) or args.file or args.model or args.blog_post:
             print("hand_answers: give a file of answers, or --grids with --pages and nothing else", file=sys.stderr)
             return 2
-        got = apply_grids(args.grids, [line.split("\t") for line in Path(args.pages).read_text().splitlines() if line], args.apply)
+        got = apply_grids(args.grids, [line.split("\t") for line in Path(args.pages).read_text().splitlines() if line], args.apply, args.replace)
         for pid, said in got["done"]:
             print(f"hand_answers: {'filed' if args.apply else 'would file'} {pid}: {said}")
         for pid, why in got["refused"]:
