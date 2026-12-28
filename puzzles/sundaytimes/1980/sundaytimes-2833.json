@@ -15,8 +15,66 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-28",
+  "check": "30 entries, 54 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "PRESENCE",
+    "sure": 93,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "ELECTRA",
+    "sure": 98,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "CAST",
+    "sure": 96,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "LOADGUN",
+    "sure": 85,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "ANDCHIPS",
+    "sure": 95,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "GAMESMANSHIP",
+    "sure": 98,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "AGITATOR",
+    "sure": 98,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "TURN",
+    "sure": 82,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "SUICIDES",
+    "sure": 92,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "INSTINCT",
+    "sure": 94,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +87,31 @@
    "clue": {
     "text": "That especial coolness of mind which those who are all there have?",
     "enumeration": "8"
+   },
+   "solution": "PRESENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "That especial coolness of mind",
+      "at": 0,
+      "meaning": "the quality named before 'of mind' in the phrase for staying calm and quick-witted in a crisis"
+     },
+     {
+      "text": "which those who are all there have",
+      "at": 31,
+      "meaning": "people who are there, in attendance, have this: it is the state of being on the spot"
+     }
+    ],
+    "explanation": {
+     "surface": "Only the sane and level-headed enjoy a certain calm.",
+     "walkthrough": "'All there' suggests sanity, but in the second half it is meant literally: the people have all turned up.",
+     "definitionFit": "Calm quick thinking is this 'of mind', and anyone in attendance at an event has it too."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "there"
+    }
    }
   },
   {
@@ -42,6 +125,56 @@
    "clue": {
     "text": "Clip one ringless but confused writer in here",
     "enumeration": "6"
+   },
+   "solution": "PENCIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "writer in here",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "confused",
+       "at": 22,
+       "note": "confused means muddled, so the letters lose their proper order and form a new one"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "ringless",
+         "at": 9,
+         "note": "ringless means lacking a ring, the letter shaped like a circle, so that letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Clip one",
+         "at": 0
+        },
+        {
+         "gives": "O"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is told to clip a bewildered author who wears no ring.",
+     "walkthrough": "'In here' is the crossword grid itself, so the writer is a thing in the solver's hand and not an author.",
+     "definitionFit": "It is an implement for marking letters on paper, which many solvers use to fill in a grid."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "writer"
+    }
    }
   },
   {
@@ -55,6 +188,43 @@
    "clue": {
     "text": "A man in reality, one hears",
     "enumeration": "6"
+   },
+   "solution": "ERNEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ERNEST",
+     "indicators": [
+      {
+       "text": "one hears",
+       "at": 18,
+       "note": "one hears means the word is taken by ear, so its sound counts and not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "reality",
+       "at": 9,
+       "gives": "EARNEST",
+       "note": "'in earnest' means in reality, seriously and not in play"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rumour has it that somebody is a real man.",
+     "walkthrough": "Oscar Wilde built a whole play, The Importance of Being Earnest, on the same pun.",
+     "definitionFit": "It is a male first name, borne by the writer Hemingway."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "man"
+    }
    }
   },
   {
@@ -68,6 +238,35 @@
    "clue": {
     "text": "Playgirl with a father complex",
     "enumeration": "7"
+   },
+   "solution": "ELECTRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Playgirl with a father complex",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Playgirl with a father complex",
+       "at": 0,
+       "note": "a girl in a play, by Sophocles or Euripides, whose name Jung's followers gave to a daughter's fixation on her father"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fun-loving socialite has unresolved feelings about her dad.",
+     "walkthrough": "Split 'Playgirl' into a girl from a play: the play is a Greek tragedy, not a nightclub life.",
+     "definitionFit": "She is the title heroine of Greek tragedies, devoted to avenging her father Agamemnon, and a psychological complex bears her name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Playgirl"
+    }
    }
   },
   {
@@ -81,6 +280,30 @@
    "clue": {
     "text": "Thrown among players",
     "enumeration": "4"
+   },
+   "solution": "CAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Thrown",
+      "at": 0,
+      "meaning": "hurled or flung, as a fishing line or dice may be"
+     },
+     {
+      "text": "players",
+      "at": 13,
+      "meaning": "actors in a production, taken together as a company"
+     }
+    ],
+    "explanation": {
+     "surface": "Something is tossed into the middle of a group of sportsmen.",
+     "walkthrough": "The players belong on a stage, not a pitch.",
+     "definitionFit": "It is the past participle of a verb meaning to hurl, and also the company of actors in a play."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "players"
+    }
    }
   },
   {
@@ -94,6 +317,50 @@
    "clue": {
     "text": "Students caught up in an awkward maul",
     "enumeration": "6"
+   },
+   "solution": "ALUMNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Students",
+      "at": 0,
+      "note": "the plural does not agree with the singular answer; the word is most likely the possessive form that has lost its apostrophe"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "caught up in",
+       "at": 9,
+       "note": "things caught up in something are entangled together, so letters are mixed with one another"
+      },
+      {
+       "text": "awkward",
+       "at": 25,
+       "note": "awkward means clumsy or ungainly, so the letters do not sit in their usual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an",
+       "at": 22
+      },
+      {
+       "words": "maul",
+       "at": 33
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An undergraduate is trapped in a clumsy rugby scrum.",
+     "walkthrough": "A maul is a rugby struggle for the ball. The answer is the Latin feminine singular, and strictly names a former student.",
+     "definitionFit": "It is the Latin word for a female pupil, now used of a woman who has graduated."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "maul"
+    }
    }
   },
   {
@@ -113,6 +380,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LOADGUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shoulder arms and get ready to fire?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shoulder arms and get ready to fire?",
+       "at": 0,
+       "note": "a shoulder arm is a weapon such as a rifle, and before firing one must put the ammunition in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drill sergeant barks two orders at soldiers on parade.",
+     "walkthrough": "'Shoulder arms' is a real drill command, to rest the rifle on the shoulder. The answer describes the step before shooting.",
+     "definitionFit": "Putting ammunition into a rifle is how a soldier prepares it for shooting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Shoulder"
+    }
    }
   },
   {
@@ -126,6 +421,48 @@
    "clue": {
     "text": "They act regally but with cunning in a Belgian town",
     "enumeration": "8"
+   },
+   "solution": "MONARCHS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They act regally",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 34,
+       "note": "in means within, so one piece is placed between the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a Belgian town",
+       "at": 37,
+       "gives": "MONS",
+       "note": "Mons is a town in Belgium, known for a battle of 1914"
+      },
+      {
+       "words": "cunning",
+       "at": 26,
+       "gives": "ARCH",
+       "note": "arch can mean sly or knowing, as in an arch look"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people in Belgium put on royal airs while being rather sly.",
+     "walkthrough": "'Act regally' suggests pretence, but these people really are royal.",
+     "definitionFit": "Kings and queens behave in a royal way because they are royalty."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "act"
+    }
    }
   },
   {
@@ -145,6 +482,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ANDCHIPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fish for this clue, with accompaniment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fish for this clue, with accompaniment",
+       "at": 0,
+       "note": "put the word 'fish' in front of the answer and you have a famous British takeaway meal, with its usual side order"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The solver is told to go angling for an answer while music plays.",
+     "walkthrough": "'Fish' looks like an order to go searching, but it is the food. The answer supplies the rest of the British takeaway dish.",
+     "definitionFit": "These words finish the name of Britain's classic takeaway, giving the fried potato that comes beside battered cod."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Fish"
+    }
    }
   },
   {
@@ -158,6 +524,72 @@
    "clue": {
     "text": "Three identical points and then two more and two more of the same made about love? It's absurd!",
     "enumeration": "8"
+   },
+   "solution": "NONSENSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's absurd!",
+      "at": 83
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 71,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "made",
+         "at": 66,
+         "note": "made means put together or constructed, so the letters are built into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Three identical points",
+         "at": 0,
+         "gives": "NNN",
+         "note": "points are compass points, here N for north three times"
+        },
+        {
+         "words": "then two more",
+         "at": 27,
+         "gives": "SS",
+         "note": "two more compass points, S for south twice"
+        },
+        {
+         "words": "two more of the same",
+         "at": 45,
+         "gives": "EE",
+         "note": "another pair of compass points, E for east twice"
+        }
+       ]
+      },
+      {
+       "words": "love",
+       "at": 77,
+       "gives": "O",
+       "note": "love is a score of nil in tennis, written as O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody makes seven similar remarks about romance, and it is ridiculous.",
+     "walkthrough": "'Points' could be scores or remarks; they are compass points. 'Of the same' means the same sort of thing, not the same letter.",
+     "definitionFit": "Something ridiculous that makes no sense may be dismissed with this exclamation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "points"
+    }
    }
   },
   {
@@ -171,6 +603,48 @@
    "clue": {
     "text": "Was wet when the police attack was made all around a particular quarter",
     "enumeration": "6"
+   },
+   "solution": "RAINED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Was wet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "was made all around",
+       "at": 31,
+       "note": "made all around means set on both sides, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the police attack",
+       "at": 13,
+       "gives": "RAID",
+       "note": "a raid is a sudden police swoop on a place"
+      },
+      {
+       "words": "a particular quarter",
+       "at": 51,
+       "gives": "NE",
+       "note": "a quarter can be a compass direction, here NE for north-east"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone got soaked while officers stormed one district of a town.",
+     "walkthrough": "'Quarter' looks like a district of a city, but it is a direction on the compass.",
+     "definitionFit": "When it was wet, water was falling from the clouds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quarter"
+    }
    }
   },
   {
@@ -184,6 +658,58 @@
    "clue": {
     "text": "Policy changes have seemed endless about many of 1980's troubled events",
     "enumeration": "7"
+   },
+   "solution": "OLYMPIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of 1980's troubled events",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 35,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "changes have seemed endless",
+         "at": 7,
+         "note": "endless changes keep altering a thing, so its letters are put into a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Policy",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "many",
+       "at": 41,
+       "gives": "M",
+       "note": "M is the Roman numeral for a thousand, a large number"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Government U-turns over the turbulent events of 1980 have gone on and on.",
+     "walkthrough": "The clue appeared in 1980, when the United States and other countries boycotted the Moscow Games over Afghanistan.",
+     "definitionFit": "It describes the Games held in Moscow in 1980, which were disrupted by an international boycott."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "events"
+    }
    }
   },
   {
@@ -197,6 +723,40 @@
    "clue": {
     "text": "Maps within maps in collections",
     "enumeration": "6"
+   },
+   "solution": "INSETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Maps within maps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 17,
+       "gives": "IN",
+       "note": "used just as it stands, as two letters of the answer"
+      },
+      {
+       "words": "collections",
+       "at": 20,
+       "gives": "SETS",
+       "note": "sets are groups of things collected together, as of stamps or china"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An atlas collector owns charts that have other charts tucked into them.",
+     "definitionFit": "Small maps printed in a corner of a larger one, often to show a detail, go by this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -210,6 +770,55 @@
    "clue": {
     "text": "The girl Corah is surely not spelt quite right for the ruler?",
     "enumeration": "8"
+   },
+   "solution": "OLIGARCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the ruler?",
+      "at": 51
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "spelt quite",
+       "at": 29,
+       "note": "to be spelt is to have letters set in order, so a fresh order is wanted for these"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "surely not",
+         "at": 18,
+         "note": "surely not is a firm refusal, so something named is kept out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "girl Corah",
+         "at": 4
+        },
+        {
+         "gives": "R"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch is being told that a girl's name looks misspelt.",
+     "walkthrough": "The phrase 'not spelt quite right' has to be split: 'girl Corah' has one letter too many, and 'not' with 'right' says which goes.",
+     "definitionFit": "He is one of a small group that governs a state, so he shares in ruling it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
    }
   },
   {
@@ -223,6 +832,41 @@
    "clue": {
     "text": "Busy types increase in polish",
     "enumeration": "7"
+   },
+   "solution": "BEESWAX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "polish",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Busy types",
+       "at": 0,
+       "gives": "BEES",
+       "note": "bees are proverbially busy insects"
+      },
+      {
+       "words": "increase",
+       "at": 11,
+       "gives": "WAX",
+       "note": "to wax is to grow, as the moon does"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "More and more hard-working people are taking up a language or cleaning.",
+     "walkthrough": "'Increase' looks like a noun, but it is a verb here, the opposite of 'wane'.",
+     "definitionFit": "This natural substance from the hive is rubbed on furniture to make it shine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "types"
+    }
    }
   },
   {
@@ -236,6 +880,35 @@
    "clue": {
     "text": "Potter's skill, with its uppish and winning ways",
     "enumeration": "12"
+   },
+   "solution": "GAMESMANSHIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Potter's skill, with its uppish and winning ways",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Potter's skill, with its uppish and winning ways",
+       "at": 0,
+       "note": "the humorist Stephen Potter wrote books on being 'one up' and on winning without actually cheating"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A charming but snooty craftsman works at the wheel.",
+     "walkthrough": "Potter is Stephen Potter, the British humorist whose 1947 book taught how to win without actually cheating. 'Uppish' nods to his 'one-upmanship'.",
+     "definitionFit": "Stephen Potter made famous this art of winning by psychological ploys while staying just within the rules."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Potter's"
+    }
    }
   },
   {
@@ -249,6 +922,40 @@
    "clue": {
     "text": "But a lame fashion in which to walk?",
     "enumeration": "8"
+   },
+   "solution": "AMBULATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to walk?",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "fashion in which",
+       "at": 11,
+       "note": "to fashion is to shape or make, so the letters are worked into a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "But a lame",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A limp is dismissed as a poor way of getting about.",
+     "walkthrough": "'Fashion' looks like a noun meaning manner, but it works as a verb meaning to shape.",
+     "definitionFit": "It is a formal verb, from Latin, for going about on foot."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fashion"
+    }
    }
   },
   {
@@ -262,6 +969,31 @@
    "clue": {
     "text": "He makes trouble despite being a good mixer",
     "enumeration": "8"
+   },
+   "solution": "AGITATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He makes trouble",
+      "at": 0,
+      "meaning": "a person who stirs up unrest, often a political one"
+     },
+     {
+      "text": "a good mixer",
+      "at": 31,
+      "meaning": "a device that stirs or shakes liquids, as in a washing machine"
+     }
+    ],
+    "explanation": {
+     "surface": "A troublemaker still gets on well with everybody at parties.",
+     "walkthrough": "A 'good mixer' is usually a sociable person; here it is a machine part that stirs.",
+     "definitionFit": "One sense is a person who stirs up unrest, the other an apparatus that stirs liquids."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mixer"
+    }
    }
   },
   {
@@ -285,6 +1017,48 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "MIGHTISRIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The megalomaniac believes that",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "May's past",
+       "at": 31,
+       "gives": "MIGHT",
+       "note": "might is the past tense of the verb may"
+      },
+      {
+       "words": "'s",
+       "at": 41,
+       "gives": "IS",
+       "note": "'s is short for is"
+      },
+      {
+       "words": "absolutely OK",
+       "at": 44,
+       "gives": "RIGHT",
+       "note": "right means correct or perfectly all right"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A power-mad person thinks that a woman called May has a spotless history.",
+     "walkthrough": "'May' looks like a person or a month, but it is the verb, and its past is a matter of grammar.",
+     "definitionFit": "The proverb says that power justifies whatever it does, which is the creed of someone obsessed with power."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "May's"
+    }
    }
   },
   {
@@ -298,6 +1072,46 @@
    "clue": {
     "text": "It's Ron, love, doing the twist!",
     "enumeration": "7"
+   },
+   "solution": "TORSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the twist",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "doing",
+       "at": 16,
+       "note": "doing means working on or performing, so the letters are put to work in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It's Ron",
+       "at": 0
+      },
+      {
+       "words": "love",
+       "at": 10,
+       "gives": "O",
+       "note": "love is a score of nil in tennis, written as O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody tells a sweetheart that Ron is dancing to a sixties hit.",
+     "walkthrough": "The twist was a dance craze of the early 1960s; the answer is a twist in engineering.",
+     "definitionFit": "It is the technical word for the twisting of a body when one end is turned against the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "twist"
+    }
    }
   },
   {
@@ -311,6 +1125,44 @@
    "clue": {
     "text": "Henry and company heard to go for stew",
     "enumeration": "7"
+   },
+   "solution": "HARICOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stew",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "HARICOT",
+     "indicators": [
+      {
+       "text": "heard to go",
+       "at": 18,
+       "note": "what is heard goes by the ear, so the sound matters and not the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Henry and company",
+       "at": 0,
+       "gives": "HARRYCO",
+       "note": "Harry is a familiar form of Henry, and co is the short form of company"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Henry and his friends are said to like ordering a casserole.",
+     "walkthrough": "The answer comes from French, so its final letter is silent.",
+     "definitionFit": "It is a mutton casserole in French cookery, as well as a kind of bean."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "company"
+    }
    }
   },
   {
@@ -324,6 +1176,40 @@
    "clue": {
     "text": "Turf hideaway is absolutely soaking!",
     "enumeration": "6"
+   },
+   "solution": "SODDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "absolutely soaking!",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Turf",
+       "at": 0,
+       "gives": "SOD",
+       "note": "a sod is a piece of turf, earth with grass growing on it"
+      },
+      {
+       "words": "hideaway",
+       "at": 5,
+       "gives": "DEN",
+       "note": "a den is a secret or private retreat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A secret shelter made of grass has let in the rain.",
+     "definitionFit": "It means thoroughly drenched, as ground is after heavy rain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Turf"
+    }
    }
   },
   {
@@ -343,6 +1229,53 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "TEASET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "from what this can offer him",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 12,
+       "note": "takes means receives or holds, so one piece has another put in it"
+      },
+      {
+       "text": "inside",
+       "at": 26,
+       "note": "inside means within, so one piece is placed between the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Non-drinker",
+       "at": 0,
+       "gives": "TT",
+       "note": "TT is short for teetotal, never drinking alcohol"
+      },
+      {
+       "words": "comfort",
+       "at": 18,
+       "gives": "EASE",
+       "note": "ease is a state of comfort"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A teetotaller finds inner consolation in whatever is on offer.",
+     "walkthrough": "'This' is the answer itself, so the whole clue also describes how a teetotaller is cheered by a hot drink.",
+     "definitionFit": "The pot, cups and saucers offer a teetotaller a hot drink that has no alcohol in it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "takes"
+    }
    }
   },
   {
@@ -356,6 +1289,40 @@
    "clue": {
     "text": "Hand true, but fractured. Find your way through this!",
     "enumeration": "8"
+   },
+   "solution": "UNTHREAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Find your way through this!",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "fractured",
+       "at": 15,
+       "note": "fractured means broken, so the letters come apart and are put together differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Hand true",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A steady hand has been broken, yet its owner must still find a path.",
+     "walkthrough": "'This' is most likely a maze: the verb can mean to find one's way out of one.",
+     "definitionFit": "To trace a path through a maze, as Theseus did with his ball of string, is one meaning of the verb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hand"
+    }
    }
   },
   {
@@ -369,6 +1336,63 @@
    "clue": {
     "text": "Bird's marked all over with sticky oil in seaweed",
     "enumeration": "6"
+   },
+   "solution": "ORIOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "marked all over with",
+       "at": 7,
+       "note": "all over means covering on every side, so one piece surrounds another"
+      },
+      {
+       "text": "in",
+       "at": 39,
+       "note": "in means within, so one piece is placed between the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "seaweed",
+       "at": 42,
+       "gives": "ORE",
+       "note": "ore is an old and dialect word for seaweed, found in large dictionaries"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "sticky",
+         "at": 28,
+         "note": "something sticky is messy and awkward to handle, so the letters are in a mess"
+        }
+       ],
+       "parts": [
+        {
+         "words": "oil",
+         "at": 35
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seabird has been covered in an oil slick among the weeds.",
+     "walkthrough": "The picture suggests a seabird, but this one lives in woods and orchards.",
+     "definitionFit": "It is a songbird, the golden kind being bright yellow and black."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "marked"
+    }
    }
   },
   {
@@ -382,6 +1406,30 @@
    "clue": {
     "text": "Bent on change?",
     "enumeration": "4"
+   },
+   "solution": "TURN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bent",
+      "at": 0,
+      "meaning": "a bent is a natural aptitude or inclination, as in 'of a mechanical bent'"
+     },
+     {
+      "text": "change",
+      "at": 8,
+      "meaning": "to become different, as when leaves alter colour in autumn"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody is determined to alter things.",
+     "walkthrough": "'Bent' looks like an adjective, 'bent on' meaning determined to; it is the noun for an inclination.",
+     "definitionFit": "Someone may have this for music, an aptitude, and milk does this when it goes sour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bent"
+    }
    }
   },
   {
@@ -395,6 +1443,46 @@
    "clue": {
     "text": "Arrive at a race on your own in Scotland",
     "enumeration": "6"
+   },
+   "solution": "ATTAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arrive at",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 10,
+       "gives": "A"
+      },
+      {
+       "words": "race",
+       "at": 12,
+       "gives": "TT",
+       "note": "TT is the Tourist Trophy, the motorcycle races held on the Isle of Man"
+      },
+      {
+       "words": "on your own in Scotland",
+       "at": 17,
+       "gives": "AIN",
+       "note": "ain is the Scots form of own"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lone traveller turns up at a sporting event in the Highlands.",
+     "walkthrough": "'On your own' suggests being alone, but only 'own' matters, in its Scots form.",
+     "definitionFit": "To reach a goal or a great age is to arrive there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "race"
+    }
    }
   },
   {
@@ -408,6 +1496,34 @@
    "clue": {
     "text": "Objects to those who are absolutely killing themselves!",
     "enumeration": "8"
+   },
+   "solution": "SUICIDES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Objects to those who are absolutely killing themselves!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Objects to those who are absolutely killing themselves!",
+       "at": 0,
+       "note": "in grammar the object is on the receiving end of the verb, and here the killers are also the ones killed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone complains about people who are helpless with laughter.",
+     "walkthrough": "'Killing themselves' suggests people laughing or overworking, but it is literal. 'Objects' is a noun, those on whom the act is done.",
+     "definitionFit": "These people take their own lives, so they are both the doers and the objects of the killing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Objects"
+    }
    }
   },
   {
@@ -421,6 +1537,41 @@
    "clue": {
     "text": "King Edward and his circle not behaving properly",
     "enumeration": "6"
+   },
+   "solution": "ERRING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not behaving properly",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "King Edward",
+       "at": 0,
+       "gives": "ER",
+       "note": "ER stands for Edward Rex, rex being Latin for king"
+      },
+      {
+       "words": "his circle",
+       "at": 16,
+       "gives": "RING",
+       "note": "a ring is a circle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A king and his friends are up to no good.",
+     "walkthrough": "King Edward is also a British potato, but here it is the royal cipher. The pleasure-loving Edward VII suits the picture.",
+     "definitionFit": "To do wrong or stray morally is to fail to behave as one should."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "circle"
+    }
    }
   },
   {
@@ -434,6 +1585,30 @@
    "clue": {
     "text": "Charged according to an impulse",
     "enumeration": "8"
+   },
+   "solution": "INSTINCT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Charged",
+      "at": 0,
+      "meaning": "an old literary adjective meaning filled or imbued, as in a face charged with life"
+     },
+     {
+      "text": "an impulse",
+      "at": 21,
+      "meaning": "an inborn urge that makes a creature act without thinking"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone was billed, or accused, on a whim.",
+     "walkthrough": "'Charged' suggests a bill or a court, but the sense is a literary one, filled with a quality.",
+     "definitionFit": "As an adjective followed by 'with' it means imbued or filled, and as a noun it is a natural urge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Charged"
+    }
    }
   }
  ]
