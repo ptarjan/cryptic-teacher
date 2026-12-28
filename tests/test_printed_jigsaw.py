@@ -19,6 +19,7 @@ import apply_solution
 import clue_text
 import clues_only
 import puzzle_schema
+import reopen_answers
 from groups import entry_id
 
 fails = []
@@ -66,6 +67,14 @@ else:
         fails.append("the filed jigsaw lost its flag, preamble or clue label")
     if refused := apply_solution.check_definitions(puzzle, {i: "Planted clue" for i in at if i != "2-down"}):
         fails.append(f"a definition straight after the label was refused: {refused}")
+
+# A run's jigsaw sent back to be solved again is rebuilt off its record and written (reopen_answers).
+ran = {**puzzle, "entries": [{**e, "solution": got[entry_id(e)]} for e in puzzle["entries"]]}
+again = reopen_answers.promoted(record, ran)
+if extra := [p for p in puzzle_schema.validate(again) if "is not in the schema" in str(p)]:
+    fails.append(f"a reopened jigsaw cannot be written: {extra}")
+if [entry_id(e) for e in again["entries"]] != [entry_id(e) for e in puzzle["entries"]]:
+    fails.append("a reopened jigsaw was rebuilt with other lights")
 
 wrong = {"unplaced": ["ZBCDEFG", *ANSWERS[1:]]}
 if not apply_solution.promote_clues_only(record, wrong)[2]:

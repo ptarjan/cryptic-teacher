@@ -852,29 +852,39 @@ def solvable(root=None, index=None):
 
 
 def promote(record, answers, **bounds):
-    """(puzzle, problems): the grid puzzle `record` becomes, unsolved, from
+    """(puzzle, problems): promote_with_parts without the part map, a puzzle
+    ready to write."""
+    puzzle, _, problems = promote_with_parts(record, answers, **bounds)
+    return puzzle, problems
+
+
+def promote_with_parts(record, answers, **bounds):
+    """(puzzle, parts, problems): the grid puzzle `record` becomes, unsolved, from
     `answers` ({"across": [...], "down": [...]}, or a jigsaw's {"unplaced":
     [...]}, letters, in clue order).
     tools/apply_solution.py checks the answers against it and writes both.
     `bounds` (max_nodes) is the book builder's search bound, for a caller whose
-    answers are a book's printed key (tools/book_keys.py)."""
+    answers are a book's printed key (tools/book_keys.py). `parts` is a
+    jigsaw's part map (fit_jigsaw), {} for any other: it is no field of a
+    puzzle file."""
     build = builder(record)
     if build is None:
-        return None, [f"no builder for a {grid_kind(record)} grid filed by "
-                      f"{record['source']['acquiredBy']} (clues_only.BUILDERS)"]
+        return None, {}, [f"no builder for a {grid_kind(record)} grid filed by "
+                          f"{record['source']['acquiredBy']} (clues_only.BUILDERS)"]
     puzzle, problems = build(record, answers, **bounds)
     if problems:
-        return None, problems
+        return None, {}, problems
+    parts = puzzle.pop("_parts", {})
     puzzle["source"] = {**puzzle["source"], "acquiredOn": record["source"]["acquiredOn"]}
     # The clue that states the theme was filed by hand on the record, under
     # the id its printed number gives; the grid puzzle keeps it.
     if record.get("themeClue"):
         from groups import entry_id   # late, as in fit_jigsaw
         if record["themeClue"] not in {entry_id(e) for e in puzzle["entries"]}:
-            return None, [f"themeClue {record['themeClue']!r} is not an entry of the "
-                          f"grid these answers build"]
+            return None, {}, [f"themeClue {record['themeClue']!r} is not an entry of the "
+                              f"grid these answers build"]
         puzzle["themeClue"] = record["themeClue"]
-    return puzzle, []
+    return puzzle, parts, []
 
 
 def implausible(record):

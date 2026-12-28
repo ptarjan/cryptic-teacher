@@ -1320,14 +1320,13 @@ def promote_jigsaw(record, fill):
     given = fill["unplaced"]
     answers = {"unplaced": [held_letters(record, v.get("answer") if isinstance(v, dict) else v, normalise)
                             for v in given]}
-    puzzle, problems = clues_only.promote(record, answers)
+    puzzle, parts, problems = clues_only.promote_with_parts(record, answers)
     if problems:
         return None, None, problems
     # Imported here: both import this module.
     import genius_puzzles
     import puzzle_integrity
     by_id = {}
-    parts = puzzle.pop("_parts")
     split = Counter(n for n, _ in parts.values())
     see = {entry_id(e) for e in puzzle["entries"] if (e["clue"].get("text") or "").startswith("See ")}
     for eid, (n, letters) in parts.items():
