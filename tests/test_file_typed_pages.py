@@ -763,6 +763,87 @@ def test_a_clue_under_a_wrong_number_and_a_bar_left_out_keep_their_rows():
     assert (table, key, was, belongs) == ("diagram_bar_wrong", "listener-0/r2c2", ".", "b")
 
 
+def test_a_clue_with_no_count_or_under_anothers_number_files_on_its_answer():
+    rows = ["....", ".b..", "....", "...."]
+    wrong = {"printed": "9-down", "light": "2-down", "answer": "BB"}
+    clues, told = solved(rows, clueNumber=[wrong])
+    bare = {k: {**v, "enumeration": None} for k, v in clues.items()}
+    assert typed.solution_proven(told, bare, None) == ({}, None)
+    assert "solution fills with BB" in typed.solution_rows("listener-0", told, bare)[0][2][2]
+    assert typed.solution_proven({**told, "clueNumber": [{**wrong, "answer": "BC"}]}, bare, None)[0] is None
+    assert typed.solution_proven({**told, "clueNumber": [{k: v for k, v in wrong.items() if k != "answer"}]}, bare, None)[0] is None
+    assert typed.solution_proven(told, {k: v for k, v in bare.items() if k != "3-down"}, None)[0] is None  # a second light with no clue
+
+    twice = {"printed": "3-down", "light": "2-down", "answer": "BB", "readings": [["clue 2 down", "2"], ["clue 2 down", "2"]]}
+    told["clueNumber"] = twice
+    read = {"one": {"3-down": ("clue 3 down", "4")}, "two": {"3-down": ("clue 3 down", "4")}}
+    typed.renumbered_twice(told, read)
+    assert read["one"] == read["two"] == {"3-down": ("clue 3 down", "4"), "2-down": ("clue 2 down", "2")}
+    assert typed.renumbered(told, read["one"]) == read["one"]
+    assert typed.solution_proven(told, clues, None) == ({}, None)
+    assert typed.solution_rows("listener-0", told, clues)[0][2][:2] == ["3 clue 2 down (2)", "2 clue 2 down (2)"]
+    for less in ({"readings": twice["readings"][:1]}, {"answer": "XX"}, {"printed": "9-down"}):
+        assert typed.solution_proven({**told, "clueNumber": {**twice, **less}}, clues, None)[0] is None, less
+
+
+def test_a_misprinted_count_files_on_the_answer_its_solution_prints():
+    rows = ["....", ".b..", "....", "...."]
+    clues, told = solved(rows, printedCounts={"1-across": {"printed": "5", "counts": ["5", "5"], "answer": "ABCD"}})
+    clues["1-across"]["enumeration"] = "5"
+    said, bent = told["printedCounts"]["1-across"], ["r...", *rows[1:]]
+
+    def proven(told=told, clues=clues, **kw):
+        return typed.solution_proven({**told, "solution": {**told["solution"], **kw}}, clues, None)[0]
+    assert proven() == {"1-across": 4}
+    (table, key, (was, belongs, _)), = typed.solution_rows("listener-0", told, clues)
+    assert (table, key, was, belongs) == ("printed_count_wrong", "listener-0/1-across", "5", "4")
+    assert proven(typed=bent) is None and proven(measured=bent) is None and proven(rows=bent) is None
+    for less in ({"counts": ["5"]}, {"counts": ["5", "4"]}, {"printed": "6"}, {"answer": ""}, {"answer": "ABCE"}):
+        assert proven({**told, "printedCounts": {"1-across": {**said, **less}}}) is None, less
+    assert proven(clues={**clues, "1-down": {"text": "x", "enumeration": "3"}}) is None
+    assert proven({k: v for k, v in told.items() if k != "printedCounts"}) is None
+    clues["1-across"]["enumeration"] = "4"
+    assert proven({**told, "printedCounts": {}}) is None and proven({**told, "wrongBars": []}, measured=bent) is None  # told empty is no fault
+
+
+def test_a_square_printed_without_its_number_and_a_third_reading_of_the_picture():
+    rows = ["....", ".b..", "....", "...."]
+    clues, told = solved(rows, numberLeftOut=1)
+    assert typed.solution_proven(told, clues, None)[0] is None  # the number is printed
+    left = {n: at for n, at in told["solution"]["numbers"].items() if n != "1"}
+    told["solution"]["numbers"] = left
+    assert typed.solution_proven(told, clues, None) == ({}, None)
+    (table, key, row), = typed.solution_rows("listener-0", told, clues)
+    assert (table, key, row[:2]) == ("diagram_number_wrong", "listener-0/r1c1", [None, 1])
+    assert typed.solution_proven({**told, "numberLeftOut": 2}, clues, None)[0] is None
+    assert typed.solution_proven(told, {k: v for k, v in clues.items() if k not in ("1-across", "1-down")}, None)[0] is None
+
+    clues, told = solved(rows, printedCounts={"1-across": {"printed": "5", "counts": ["5", "5"], "answer": "ABCD"}})
+    clues["1-across"]["enumeration"] = "5"
+    told["solution"]["measured"] = ["r...", *rows[1:]]
+    assert typed.solution_proven(told, clues, None)[0] is None
+    told["solution"]["typedAgain"] = rows
+    assert typed.solution_proven(told, clues, None)[0] == {"1-across": 4}
+
+
+def test_bars_drawn_out_of_place_are_each_asked_for():
+    rows = ["....", ".b..", "....", "...."]
+    clues, told = solved(rows, wrongBars=[[1, 1, "b"], [2, 1, "b"]])
+    drawn = typed.bars_flipped(rows, told["wrongBars"])
+    assert drawn == ["....", "....", ".b..", "...."] and typed.solution_proven(told, clues, None)[0] is None
+    told["solution"].update(typed=drawn, measured=drawn)
+    assert typed.solution_proven(told, clues, None) == ({}, None)
+    assert [(k, row[:2]) for _, k, row in typed.solution_rows("listener-0", told, clues)] == [
+        ("listener-0/r2c2", [".", "b"]), ("listener-0/r3c2", ["b", "."])]
+    one = {**told, "solution": {**told["solution"], "typed": rows}}
+    assert typed.solution_proven(one, clues, None)[0] is None  # the two readings of the picture must agree
+    idle = {**told, "wrongBars": [[1, 1, "b"]]}
+    idle["solution"] = {**told["solution"], "typed": typed.bars_flipped(rows, [[1, 1, "b"]]), "measured": typed.bars_flipped(rows, [[1, 1, "b"]])}
+    loose = {k: {**v, "enumeration": None} for k, v in clues.items()}
+    assert typed.solution_proven({**idle, "missingBar": [1, 1, "b"]}, clues, None)[0] is None
+    assert typed.solution_proven(idle, loose, None)[0] == {}  # no count, but the clue of 2 down below the bar has no light without it
+
+
 def test_a_told_grids_open_runs_number_no_light():
     import file_gale_listener as fgl
     told = {"rows": ["....", "bbbb", "...."], "unnumberedRuns": [{"x": 0, "y": 0, "direction": "down"}]}
