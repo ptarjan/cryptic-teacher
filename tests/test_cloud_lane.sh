@@ -38,6 +38,7 @@ cloud_burn.solves = lambda pid: True
 cloud_burn.cold_held = lambda ids: set()
 cloud_burn.apply_hints = lambda folder, pids: print("hints", folder.rpartition("/")[2], *pids, file=open("$d/calls", "a"))
 cloud_burn.refused_at_home = lambda ids: set()
+__import__("burn_facts").fetch = lambda: None   # the real ones know none of these puzzles
 if sys.argv[1:2] == ["readings"]:   # the real one is in tests/test_cloud_hints.py
     def file_readings(folder, pids):
         got = [(p, open(f"{folder}/grants/{p}.json").read()) for p in pids if __import__("os").path.exists(f"{folder}/grants/{p}.json")]
@@ -175,6 +176,12 @@ check "a stopping pool lets no further batch go" no "$([ -e "$CLOUD_DIR/pick-bat
 echo "$P-43" >"$CLOUD_DIR/pick-batch-s.in"
 cloud_fill batch-s "$CLOUD_DIR/pick-batch-s" opus
 check "and none goes" "" "$(ls "$CLOUD_DIR/lease")"
+# One that does not start ends the filler; what is behind it is not kept.
+rm -f "$CLOUD_DIR"/pick-*; echo 1 >"$d/worker-rc"; cp "$CLOUD_DIR/log.jsonl" "$d/log.kept"
+printf '%s\n' "$P-41" "$P-43" >"$CLOUD_DIR/pick-batch-u.in"; : >"$CLOUD_DIR/pick-batch-u.go"
+CLOUD_SENDS=1 cloud_fill batch-u "$CLOUD_DIR/pick-batch-u" opus >/dev/null
+check "a batch that does not start ends it, all given back" "" "$(ls "$CLOUD_DIR"/lease "$CLOUD_DIR"/batch | grep "$P\|batch-u")$(compgen -G "$CLOUD_DIR/pick-batch-u.sent-*")"
+echo 0 >"$d/worker-rc"; mv "$d/log.kept" "$CLOUD_DIR/log.jsonl"   # nothing is picked for a while after such a one
 CLOUD_FILLING="" CLOUD_FILL_PID="" wide=1 WIDE_PACE=""
 rm -f "$CLOUD_DIR"/pick-* puzzles/"$P"/2000/"$P"-4[123].json
 echo 0 >"$CLOUD_DIR/batches"

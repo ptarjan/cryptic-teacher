@@ -149,8 +149,9 @@ class Facts(unittest.TestCase):
         blobs = {"HEAD:puzzles/times-4.json": "b2"}
         with mock.patch.object(burn_facts, "_blobs", lambda names: [blobs.get(n, "b1") for n in names]), \
              mock.patch.object(cb, "unpushed", lambda: {"times-5"}), mock.patch.object(puzzle_paths, "find_listed", at.get), \
-             mock.patch("clues_only.find", lambda pid: None):
-            self.assertEqual(held.finished([f"times-{n}" for n in range(1, 7)]), {"times-3", "times-6"})
+             mock.patch("clues_only.find", lambda pid: None), mock.patch("renamed_ids.read", lambda path: {"times-6": "guardian-6"}):
+            # times-6 is renamed; times-7 has no file here and no new id, as while the tree moves
+            self.assertEqual(held.finished([f"times-{n}" for n in range(1, 8)]), {"times-3", "times-6"})
 
     def test_the_cover_is_the_one_made_off_the_files(self):
         import indicator_cover

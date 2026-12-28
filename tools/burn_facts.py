@@ -285,16 +285,18 @@ class Judged:
     def finished(self, ids):
         """Those of `ids` with nothing to hint or solve: the runner read the very file that is here, and has no fact of
         it. So a puzzle hinted since it was queued, which until 12-27 stood in the queue and was looked at by every pick.
-        And those with no file here either: one renamed is in the runner's file under its new id."""
+        And those renamed, which are in the runner's file under their new ids. One that has no file here and no new id
+        says nothing: the tree is on the move, or was cut without the puzzles (2026-12-27: 139 ids counted as gone)."""
         import clues_only
         import cloud_burn
+        import prereset_plan
         import puzzle_paths
         ids = [i for i in self.lacks(ids) if i not in self.whole["unread"]]
         ids = sorted(set(ids) - cloud_burn.unpushed()) if ids else []
         paths = {i: puzzle_paths.find_listed(i) or clues_only.find(i) for i in ids}
         names = {i: Path(p).resolve().relative_to(REPO) for i, p in paths.items() if p}
         was, now = (_blobs([f"{rev}:{n}" for n in names.values()]) for rev in (self.commit, "HEAD"))
-        return {i for i, a, b in zip(names, was, now, strict=True) if a and a == b} | (set(ids) - names.keys())
+        return {i for i, a, b in zip(names, was, now, strict=True) if a and a == b} | prereset_plan.renamed_away(set(ids) - names.keys())
 
 
 def _blobs(names):

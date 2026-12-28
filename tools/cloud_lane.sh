@@ -24,6 +24,7 @@ CLOUD_DIR="${CT_CLOUD_DIR:-${CT_WORKTREE_ROOT:-$HOME/.cryptic-teacher}/cloud}"
 CLOUD_POLL_SECS="${CLOUD_POLL_SECS:-60}"     # how often the batches' branches are looked at
 CLOUD_PICK_SECS="${CLOUD_PICK_SECS:-300}"    # the least time to the next pick after one that sent nothing
 CLOUD_FILL_SECS="${CLOUD_FILL_SECS:-1800}"   # how long one filler goes on before the next takes over; past twice that it is not waited for
+CLOUD_SENDS="${CLOUD_SENDS:-3}"              # batches of one pick that are sent side by side
 CLOUD_SAY_SECS="${CLOUD_SAY_SECS:-300}"      # how often the line for the width log is printed
 CLOUD_LAND_MAX="${CLOUD_LAND_MAX:-1}"        # results applied at once, within the burn's one limit on check chains (POOL_LANES)
 CLOUD_HOLD_MAX="${CLOUD_HOLD_MAX:-24}"       # results the pool holds in all: applied, or waiting for a lane
@@ -442,7 +443,7 @@ cloud_pick() {
 }
 
 cloud_fill() {   # name file-prefix model: each batch's ids are in FILE.sent-BATCH once it is out
-  local batch="$1" f="$2" n=0 back ids=() names=() last=$((SECONDS + CLOUD_FILL_SECS))
+  local batch="$1" f="$2" n=0 back ids=() names=() going=() last=$((SECONDS + CLOUD_FILL_SECS))
   # The pool reads the disk only when nobody else does, which on a busy host is minutes for a second's work. This little is not left so.
   ! command -v ionice >/dev/null 2>&1 || ionice -c2 -n7 -p "$BASHPID" 2>/dev/null
   while [ -e "$f.go" ] && kill -0 $$ 2>/dev/null && cloud_want && [ "$(cloud_out)" -lt "$CLOUD_WANT" ]; do
@@ -460,15 +461,23 @@ cloud_fill() {   # name file-prefix model: each batch's ids are in FILE.sent-BAT
       [ -z "$back" ] || python3 tools/cloud_burn.py free "$batch" $back
       mapfile -t ids < <(grep -vxFf <(printf '%s\n' "$back" | grep .) "$f.ids")
       [ ${#ids[@]} -gt 0 ] || continue
+      # Side by side: one takes two to four minutes, nearly all of it waiting for the disk and for GitHub, while a
+      # batch is home in twenty, so one after another they never filled fourteen places.
+      if [ ${#going[@]} -ge "$CLOUD_SENDS" ]; then wait "${going[0]}"; going=("${going[@]:1}"); fi
       # After one that is not sent, those behind it are given back too.
-      if [ "$n" = 0 ] || ! { [ -e "$f.go" ] && kill -0 $$ 2>/dev/null; }; then
-        n=0
+      if [ -e "$f.unsent" ] || ! { [ -e "$f.go" ] && kill -0 $$ 2>/dev/null; }; then
+        : >"$f.unsent"
         python3 tools/cloud_burn.py free "$batch" "${ids[@]}"
-      elif CT_CLOUD_MODEL="$3" CT_CLOUD_EFFORT="$ANNOTATE_EFFORT" python3 tools/cloud_burn.py send "$batch" "${ids[@]}"; then
-        printf '%s\n' "${ids[@]}" >"$f.new" && mv "$f.new" "$f.sent-$batch"
-      else n=0; fi
+        continue
+      fi
+      ( if CT_CLOUD_MODEL="$3" CT_CLOUD_EFFORT="$ANNOTATE_EFFORT" python3 tools/cloud_burn.py send "$batch" "${ids[@]}"; then
+          printf '%s\n' "${ids[@]}" >"$f.new-$batch" && mv "$f.new-$batch" "$f.sent-$batch"
+        else : >"$f.unsent"; fi ) &
+      going+=("$!")
     done
-    [ "$n" != 0 ] && [ "$SECONDS" -lt "$last" ] || return
+    [ ${#going[@]} -eq 0 ] || wait "${going[@]}"
+    going=()
+    [ ! -e "$f.unsent" ] && [ "$SECONDS" -lt "$last" ] || return
   done
 }
 
