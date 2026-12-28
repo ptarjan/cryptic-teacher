@@ -15,8 +15,96 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-28",
+  "check": "36 entries, 70 crossings, 0 conflicts",
+  "looked": {
+   "3-down": {
+    "answer": "DOWN",
+    "sure": 96,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "STEERED",
+    "sure": 95,
+    "flag": false
+   },
+   "8-across": {
+    "answer": "GATEPOST",
+    "sure": 97,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "PATIENCE",
+    "sure": 98,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "HAIR",
+    "sure": 98,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "BYE",
+    "sure": 98,
+    "flag": false
+   },
+   "14-down": {
+    "answer": "BLINDALLEY",
+    "sure": 98,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "DUST",
+    "sure": 82,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "MARGINAL",
+    "sure": 97,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "GOCARTS",
+    "sure": 95,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "LORRIES",
+    "sure": 88,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "NEXT",
+    "sure": 98,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "THECHAIR",
+    "sure": 97,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "RECEIVED",
+    "sure": 96,
+    "flag": false
+   },
+   "30-down": {
+    "answer": "CHEF",
+    "sure": 93,
+    "flag": false
+   },
+   "31-across": {
+    "answer": "PETROL",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +117,12 @@
    "clue": {
     "text": "Domestic hanging that comes to a sharp point",
     "enumeration": "7"
+   },
+   "solution": "VALANCE",
+   "annotationWithheld": {
+    "why": "Domestic hanging that comes to a sharp point (7): 'a sharp point' gives LANCE, the last five letters of VALANCE, but no word of the clue gives the opening VA",
+    "clue": "Domestic hanging that comes to a sharp point",
+    "answer": "VALANCE"
    }
   },
   {
@@ -42,6 +136,66 @@
    "clue": {
     "text": "Get nothing back in payments for these creatures",
     "enumeration": "7"
+   },
+   "solution": "FELINES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "these creatures",
+      "at": 33,
+      "note": "the clue names a whole family of animals only as creatures"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Get",
+       "at": 0,
+       "note": "get here means take in or acquire, so one piece receives another"
+      },
+      {
+       "text": "in",
+       "at": 17,
+       "note": "in places one piece between the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "payments",
+       "at": 20,
+       "gives": "FEES",
+       "note": "fees are payments made for services"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 12,
+         "note": "back means going the other way, so what it points at is read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nothing",
+         "at": 4,
+         "gives": "NIL",
+         "note": "nil is a word for nothing, as in a football score"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A complaint that money spent on some animals brings no return.",
+     "walkthrough": "'Get nothing back' sounds like a bad investment; take 'back' as an instruction instead.",
+     "definitionFit": "Lions, tigers and domestic cats all belong to this family of animals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -55,6 +209,33 @@
    "clue": {
     "text": "All crosswords have clues which come under this heading",
     "enumeration": "4"
+   },
+   "solution": "DOWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "All crosswords have clues which come under this heading",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "All crosswords have clues which come under this heading",
+       "at": 0,
+       "note": "look at the printed clue lists themselves: each has a title giving the direction of its entries"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The heading is a literal one, printed on the page above half the clues, this one included.",
+     "definitionFit": "The clue lists of a crossword are titled by direction, and this is the title over the vertical entries."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "heading"
+    }
    }
   },
   {
@@ -68,6 +249,34 @@
    "clue": {
     "text": "Guided by an animal?",
     "enumeration": "7"
+   },
+   "solution": "STEERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Guided by an animal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Guided by an animal",
+       "at": 0,
+       "note": "a plain verb for being directed, which looks as if it were formed from the name of a farm animal"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The farm animal is a young bullock, whose name is also the verb for directing a vehicle.",
+     "definitionFit": "To steer is to direct a course, and a steer is also a bullock, so the verb seems to involve the beast."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "animal"
+    }
    }
   },
   {
@@ -81,6 +290,53 @@
    "clue": {
     "text": "Hit and bound to take a hand first",
     "enumeration": "6"
+   },
+   "solution": "CUFFED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "to take",
+       "at": 14,
+       "note": "the result would need to take on an extra piece to make the longer word, so that piece is absent here"
+      },
+      {
+       "text": "first",
+       "at": 29,
+       "note": "first says the missing piece would stand at the front of the longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bound",
+       "at": 8,
+       "gives": "HANDCUFFED",
+       "note": "someone bound at the wrists by the police is handcuffed"
+      },
+      {
+       "words": "a hand",
+       "at": 22,
+       "gives": "HAND",
+       "note": "the word hand is used as it stands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is struck and tied up before being made to join a card game.",
+     "walkthrough": "The clue describes a longer word: put 'hand' in front of the answer and you get one meaning 'bound'.",
+     "definitionFit": "To cuff someone is to strike them, usually with an open palm."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bound"
+    }
    }
   },
   {
@@ -94,6 +350,40 @@
    "clue": {
     "text": "A crisis can arise from it, concerning Russian territory",
     "enumeration": "10"
+   },
+   "solution": "CIRCASSIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "concerning Russian territory",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "arise from it",
+       "at": 13,
+       "note": "to arise from something is to come out of it in a new form, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A crisis can",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dispute over part of the USSR could lead to an international emergency.",
+     "walkthrough": "'Can' looks like part of the instruction, but its letters are needed too. The territory is Circassia, in the north Caucasus.",
+     "definitionFit": "This adjective describes Circassia, a region of the north-west Caucasus, and its people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "can"
+    }
    }
   },
   {
@@ -107,6 +397,47 @@
    "clue": {
     "text": "Am in a Scottish dance having a really hot time!",
     "enumeration": "7"
+   },
+   "solution": "FLAMING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "having a really hot time",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 3,
+       "note": "in places one piece between the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a Scottish dance",
+       "at": 6,
+       "gives": "FLING",
+       "note": "the Highland fling is a vigorous solo dance from Scotland"
+      },
+      {
+       "words": "Am",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reveller is thoroughly enjoying an energetic reel north of the border.",
+     "walkthrough": "'Having a really hot time' suggests enjoyment on the dance floor, but the heat is literal.",
+     "definitionFit": "Something on fire and burning fiercely is having a very hot time indeed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hot"
+    }
    }
   },
   {
@@ -120,6 +451,12 @@
    "clue": {
     "text": "The limit to which some members of the Forces contribute",
     "enumeration": "7"
+   },
+   "solution": "EXTREME",
+   "annotationWithheld": {
+    "why": "The limit to which some members of the Forces contribute (7): 'some members of the Forces' gives REME (Royal Electrical and Mechanical Engineers), the last four letters of EXTREME, but no word of the clue gives the opening EXT",
+    "clue": "The limit to which some members of the Forces contribute",
+    "answer": "EXTREME"
    }
   },
   {
@@ -133,6 +470,34 @@
    "clue": {
     "text": "Associated confidentially with both you and me",
     "enumeration": "8"
+   },
+   "solution": "GATEPOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Associated confidentially with both you and me",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Associated confidentially with both you and me",
+       "at": 0,
+       "note": "think of the British saying used before telling a secret, which adds a third party to the two people talking"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The British phrase 'between you, me and the gatepost' means 'in strict confidence'.",
+     "definitionFit": "In the saying 'between you, me and the gatepost', this object shares the secret with the two speakers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Associated"
+    }
    }
   },
   {
@@ -146,6 +511,48 @@
    "clue": {
     "text": "High tone in a South American town to be found in Italy",
     "enumeration": "6"
+   },
+   "solution": "RIALTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to be found in Italy",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in places one piece between the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a South American town",
+       "at": 13,
+       "gives": "RIO",
+       "note": "Rio is the usual short name of Rio de Janeiro, in Brazil"
+      },
+      {
+       "words": "High tone",
+       "at": 0,
+       "gives": "ALT",
+       "note": "alt is a musical term for a high range of notes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elevated style from a place in Brazil turns up in Europe.",
+     "walkthrough": "The definition is only a location: the place is the famous bridge and market district of Venice.",
+     "definitionFit": "The Rialto is a district of Venice, with a well-known bridge over the Grand Canal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tone"
+    }
    }
   },
   {
@@ -159,6 +566,29 @@
    "clue": {
     "text": "Card game that has often been played on the stage",
     "enumeration": "8"
+   },
+   "solution": "PATIENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Card game",
+      "at": 0,
+      "meaning": "a game for one player, called solitaire in America"
+     },
+     {
+      "text": "has often been played on the stage",
+      "at": 15,
+      "meaning": "the title of a comic opera of 1881 by Gilbert and Sullivan"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Gilbert and Sullivan wrote popular Victorian comic operas, still staged by British companies.",
+     "definitionFit": "One sense is the British name for solitaire; the other is a Gilbert and Sullivan opera."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "played"
+    }
    }
   },
   {
@@ -172,6 +602,41 @@
    "clue": {
     "text": "An earl dies before his estate becomes this",
     "enumeration": "8"
+   },
+   "solution": "REALISED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An earl dies before his estate becomes this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "becomes this",
+       "at": 31,
+       "note": "one thing becoming another is a change, so the letters are made into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "earl dies",
+       "at": 3
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A nobleman's death leads to his property being sold off.",
+     "walkthrough": "The whole clue describes the answer, while only its second and third words supply the letters.",
+     "definitionFit": "To realise an estate is to turn it into money, which is done once the owner has died."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "becomes"
+    }
    }
   },
   {
@@ -185,6 +650,39 @@
    "clue": {
     "text": "Teacher's pain",
     "enumeration": "4"
+   },
+   "solution": "ACHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pain",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "'s",
+       "at": 7,
+       "note": "the possessive says that the answer belongs to, and is contained in, the word before it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Teacher",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A schoolmaster is suffering, perhaps because of the class.",
+     "definitionFit": "A dull continuous pain, as in a tooth or a head, goes by this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Teacher's"
+    }
    }
   },
   {
@@ -198,6 +696,43 @@
    "clue": {
     "text": "This little thing divided is one of the 2 dn.",
     "enumeration": "4"
+   },
+   "solution": "ATOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This little thing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "A TOM",
+     "indicators": [
+      {
+       "text": "divided",
+       "at": 18,
+       "note": "divided means split up, so the word is cut into separate words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one of the 2 dn.",
+       "at": 29,
+       "note": "2 down names a family of animals, and a male cat is one of them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tiny object is split, and turns out to belong to another clue's answer.",
+     "walkthrough": "'Divided' hints at nuclear fission, but the splitting is done to the word. You need the answer to 2 down first.",
+     "definitionFit": "It is the tiny particle of which all matter is made."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "divided"
+    }
    }
   },
   {
@@ -211,6 +746,34 @@
    "clue": {
     "text": "Partings and fallings-out are its lot",
     "enumeration": "4"
+   },
+   "solution": "HAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Partings and fallings-out are its lot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Partings and fallings-out are its lot",
+       "at": 0,
+       "note": "these are not quarrels between people: think of what a comb makes and what baldness brings"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like the story of an unhappy romance, but both troubles belong on the head.",
+     "definitionFit": "It is given a parting with a comb, and it falls out as people go bald."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fallings-out"
+    }
    }
   },
   {
@@ -224,6 +787,33 @@
    "clue": {
     "text": "This may get you into the next round without any effort",
     "enumeration": "3"
+   },
+   "solution": "BYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This may get you into the next round without any effort",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This may get you into the next round without any effort",
+       "at": 0,
+       "note": "the round is a stage of a knockout competition, not drinks at a bar"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In a knockout tournament, a player with no opponent in one round goes straight through to the next.",
+     "definitionFit": "A competitor given one has no opponent, and so advances without playing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -243,6 +833,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BLINDALLEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No sort of road for a long-sighted person to be on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No sort of road for a long-sighted person to be on",
+       "at": 0,
+       "note": "take the sight literally: the road's name suggests lack of vision, and it offers no distant view"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Long-sighted' also suggests someone who plans ahead, and such a person would avoid a road that leads nowhere.",
+     "definitionFit": "It is a cul-de-sac, a road closed at one end, and its name begins with a word for being unable to see."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "long-sighted"
+    }
    }
   },
   {
@@ -256,6 +874,40 @@
    "clue": {
     "text": "Ale set to produce a plant",
     "enumeration": "6"
+   },
+   "solution": "TEASEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plant",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to produce",
+       "at": 8,
+       "note": "to produce is to make something, so a new word is made out of these letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ale set",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some beer is laid down in order to grow a crop.",
+     "walkthrough": "'Set' could itself mean 'planted', but here its letters are needed.",
+     "definitionFit": "It is a tall prickly wild flower, whose dried heads were once used to raise the nap on cloth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "set"
+    }
    }
   },
   {
@@ -269,6 +921,47 @@
    "clue": {
     "text": "As it is planned, you must indeed sign",
     "enumeration": "8"
+   },
+   "solution": "DESIGNED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As it is planned",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "you must",
+       "at": 18,
+       "note": "you must is an order to the solver, to carry out the placing that comes next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "indeed",
+       "at": 27,
+       "gives": "DEED",
+       "note": "indeed is read as two words, in DEED, so the other piece goes there"
+      },
+      {
+       "words": "sign",
+       "at": 34
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told that the arrangements require a signature.",
+     "walkthrough": "The trick is to split 'indeed' into two words, so that it tells you where to sign.",
+     "definitionFit": "Something made according to a plan has been worked out on purpose beforehand."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "indeed"
+    }
    }
   },
   {
@@ -282,6 +975,45 @@
    "clue": {
     "text": "It sounds very different from the eyes",
     "enumeration": "4"
+   },
+   "solution": "NOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It sounds very different from the eyes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "NOSE",
+     "indicators": [
+      {
+       "text": "sounds",
+       "at": 3,
+       "note": "sounds tells you to listen to a word, not to look at its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "very different from the eyes",
+       "at": 10,
+       "gives": "NOES",
+       "note": "eyes is heard as ayes, the votes in favour in Parliament, and the opposite votes are the noes"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "One facial feature is compared with a pair of others.",
+     "walkthrough": "In the British Parliament votes are counted as 'ayes' and 'noes', and 'eyes' stands in for the first of these.",
+     "definitionFit": "It is a feature of the face, quite unlike the eyes, and its name sounds like the votes against."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "eyes"
+    }
    }
   },
   {
@@ -295,6 +1027,34 @@
    "clue": {
     "text": "A fine thing to put one's foot into!",
     "enumeration": "4"
+   },
+   "solution": "DUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A fine thing to put one's foot into",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A fine thing to put one's foot into",
+       "at": 0,
+       "note": "fine describes the size of the particles here, not approval, and the foot leaves a print"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like a sarcastic remark about a blunder; 'fine' really means 'in tiny grains'.",
+     "definitionFit": "It is dry powder made of fine particles, lying where people may tread."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fine"
+    }
    }
   },
   {
@@ -308,6 +1068,33 @@
    "clue": {
     "text": "Such notes are inserted as a commentary",
     "enumeration": "8"
+   },
+   "solution": "MARGINAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such notes are inserted as a commentary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such notes are inserted as a commentary",
+       "at": 0,
+       "note": "these are written remarks, placed beside the text on which they comment"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Notes' could be musical or banknotes; these are the comments a reader or editor writes at the side of a page.",
+     "definitionFit": "Notes written in the blank border of a page comment on the text beside them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "notes"
+    }
    }
   },
   {
@@ -321,6 +1108,46 @@
    "clue": {
     "text": "With 12 ac. I've to accomplish something",
     "enumeration": "7"
+   },
+   "solution": "ACHIEVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "accomplish something",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "With",
+       "at": 0,
+       "note": "with puts the pieces together in one mixture, from which the letters are taken in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "12 ac.",
+       "at": 5,
+       "gives": "ACHE",
+       "note": "this is a reference to the answer at 12 across"
+      },
+      {
+       "words": "I've",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone with a dozen of something means to get a job done.",
+     "walkthrough": "You need the answer to 12 across first. 'With' is a very light signal for a mixture, typical of puzzles of the 1950s.",
+     "definitionFit": "To succeed in doing something is to bring it to a successful end."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "With"
+    }
    }
   },
   {
@@ -340,6 +1167,34 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "GOCARTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "These carriages are clearly not meant to stand still",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "These carriages are clearly not meant to stand still",
+       "at": 0,
+       "note": "the name of these small vehicles opens with a command to move"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The word 'clearly' points at the name itself, whose first half is an order to get moving.",
+     "definitionFit": "They are small wheeled vehicles, and the first part of their name means 'move'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "clearly"
+    }
    }
   },
   {
@@ -353,6 +1208,33 @@
    "clue": {
     "text": "They are driven from place to place, but their progress is always restricted",
     "enumeration": "7"
+   },
+   "solution": "LORRIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are driven from place to place, but their progress is always restricted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They are driven from place to place, but their progress is always restricted",
+       "at": 0,
+       "note": "driven is meant literally, with someone at the wheel, and the restriction is a legal one on speed"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It sounds like persecuted people or herded cattle. In 1950s Britain heavy goods vehicles had a low speed limit on every road.",
+     "definitionFit": "They are heavy goods vehicles, called trucks in America, and special speed limits apply to them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "driven"
+    }
    }
   },
   {
@@ -366,6 +1248,41 @@
    "clue": {
     "text": "A kind of sea-bus that the sailor makes bad use of?",
     "enumeration": "6"
+   },
+   "solution": "ABUSES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that the sailor makes bad use of",
+      "at": 18,
+      "note": "the clue supplies a subject, the sailor, for a verb that needs one"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "A kind of",
+       "at": 0,
+       "note": "a kind of suggests a different version, so the letters appear in another form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sea-bus",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaman misuses some sort of passenger ferry.",
+     "walkthrough": "The definition brings in the sailor for a reason: AB, for able seaman, followed by 'uses' also spells the answer.",
+     "definitionFit": "The verb means misuses or treats wrongly, which is what the sailor is said to do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sea-bus"
+    }
    }
   },
   {
@@ -379,6 +1296,56 @@
    "clue": {
     "text": "In a broken hunch it may become loose",
     "enumeration": "7"
+   },
+   "solution": "UNHITCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "become loose",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in places one piece between the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 5,
+         "note": "something broken is in pieces, so the letters no longer stand in their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hunch",
+         "at": 12
+        }
+       ]
+      },
+      {
+       "words": "it",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A damaged hump might work itself free.",
+     "walkthrough": "'It' looks like a mere pronoun, but its two letters are needed.",
+     "definitionFit": "To unfasten something from a hook or coupling is to let it come free."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "it"
+    }
    }
   },
   {
@@ -392,6 +1359,48 @@
    "clue": {
     "text": "Writers in a West-country river make an outlay",
     "enumeration": "7"
+   },
+   "solution": "EXPENSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an outlay",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in places one piece between the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a West-country river",
+       "at": 11,
+       "gives": "EXE",
+       "note": "the Exe flows through Exeter in Devon, in south-west England"
+      },
+      {
+       "words": "Writers",
+       "at": 0,
+       "gives": "PENS",
+       "note": "pens are things that write"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some authors go bathing in Devon and spend money.",
+     "walkthrough": "'Writers' looks like authors, but these are the tools. The West Country is the south-west of England.",
+     "definitionFit": "An outlay is money spent, which is a cost."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Writers"
+    }
    }
   },
   {
@@ -405,6 +1414,53 @@
    "clue": {
     "text": "Less than 3 dn. by quite a number, admit it",
     "enumeration": "3"
+   },
+   "solution": "OWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "admit it",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Less than",
+       "at": 0,
+       "note": "less than means something is missing from the full word"
+      },
+      {
+       "text": "by",
+       "at": 16,
+       "note": "by introduces the amount by which the word is reduced"
+      }
+     ],
+     "parts": [
+      {
+       "words": "3 dn.",
+       "at": 10,
+       "gives": "DOWN",
+       "note": "this is a reference to the answer at 3 down"
+      },
+      {
+       "words": "quite a number",
+       "at": 19,
+       "gives": "D",
+       "note": "D is the Roman numeral for 500, which is a large number"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is pressed to confess that a total falls well short of three dozen.",
+     "walkthrough": "You need the answer to 3 down first. The 'number' is a Roman numeral.",
+     "definitionFit": "To own a fault is to confess it, as in 'own up'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
    }
   },
   {
@@ -418,6 +1474,33 @@
    "clue": {
     "text": "Following in turn",
     "enumeration": "4"
+   },
+   "solution": "NEXT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Following in turn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Following in turn",
+       "at": 0,
+       "note": "in turn means in order, as in a queue, so this describes whoever comes immediately after"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is little disguise here: it is what a barber calls to the queue.",
+     "definitionFit": "The person whose turn follows immediately is described by this word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
@@ -437,6 +1520,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "THECHAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A place of honour for an honest worker",
+      "at": 0,
+      "meaning": "the seat of the person who presides at a meeting, a post given to someone trusted"
+     },
+     {
+      "text": "to be dreaded if you take life easily in the States",
+      "at": 44,
+      "meaning": "taking life means killing, and some American states executed murderers by electrocution in a special seat"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Take life easily' sounds like idling, but it means killing without a qualm.",
+     "definitionFit": "One is the seat of the person presiding over a meeting; the other is the American electric device for executing murderers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "life"
+    }
    }
   },
   {
@@ -450,6 +1557,33 @@
    "clue": {
     "text": "Accepted delivery, perhaps illegally",
     "enumeration": "8"
+   },
+   "solution": "RECEIVED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Accepted delivery, perhaps illegally",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Accepted delivery, perhaps illegally",
+       "at": 0,
+       "note": "taking in goods is innocent enough, unless they are known to be stolen"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In English law the crime of handling stolen goods was called 'receiving', which explains 'perhaps illegally'.",
+     "definitionFit": "Someone who took in goods did this, and with stolen property it was a crime."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "delivery"
+    }
    }
   },
   {
@@ -463,6 +1597,34 @@
    "clue": {
     "text": "Master of the course?",
     "enumeration": "4"
+   },
+   "solution": "CHEF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Master of the course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Master of the course",
+       "at": 0,
+       "note": "the course is part of a meal, not a place for golf or racing or a series of lessons"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Course' suggests golf, racing or a college; this one is served at table.",
+     "definitionFit": "The head cook of a restaurant is in charge of every course of the meal."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
    }
   },
   {
@@ -476,6 +1638,34 @@
    "clue": {
     "text": "A moving spirit of the times",
     "enumeration": "6"
+   },
+   "solution": "PETROL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A moving spirit of the times",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A moving spirit of the times",
+       "at": 0,
+       "note": "spirit here is a liquid, and it is moving because it makes vehicles go"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A 'moving spirit' is normally a person who inspires others. The answer is the British word for gasoline.",
+     "definitionFit": "Motor spirit is an old name for this fuel, which moves the cars of the modern age."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spirit"
+    }
    }
   },
   {
@@ -489,6 +1679,53 @@
    "clue": {
     "text": "Use a hesitant expression in duty for practice",
     "enumeration": "8"
+   },
+   "solution": "EXERCISE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "practice",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Use",
+       "at": 0,
+       "note": "use is an instruction to employ one piece in the way that the clue goes on to say"
+      },
+      {
+       "text": "in",
+       "at": 26,
+       "note": "in places one piece between the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "duty",
+       "at": 29,
+       "gives": "EXCISE",
+       "note": "excise is a duty charged on goods such as alcohol and tobacco"
+      },
+      {
+       "words": "a hesitant expression",
+       "at": 4,
+       "gives": "ER",
+       "note": "er is the sound of a speaker hesitating"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nervous person at work says 'um' in order to rehearse.",
+     "walkthrough": "'Duty' looks like an obligation, but here it is a tax.",
+     "definitionFit": "Practice, as of a skill or of the body, is training by repeated activity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "duty"
+    }
    }
   },
   {
@@ -502,6 +1739,39 @@
    "clue": {
     "text": "My ales have made it stingy",
     "enumeration": "6"
+   },
+   "solution": "MEASLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stingy",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "have made it",
+       "at": 8,
+       "note": "made means constructed, so these letters are the material from which a new word is built"
+      }
+     ],
+     "parts": [
+      {
+       "words": "My ales",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brewer admits that the beers have caused some meanness.",
+     "definitionFit": "A portion that is contemptibly small and mean is described by this informal word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "made"
+    }
    }
   }
  ]

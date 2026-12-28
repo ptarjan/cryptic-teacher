@@ -15,8 +15,78 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-28",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 20 answers the paper printed",
+  "printed": {
+   "2-down": "CLAMOUR",
+   "3-down": "INDUS",
+   "4-down": "GIDDYGOAT",
+   "5-across": "MODICUM",
+   "5-down": "MORSE",
+   "6-down": "DOUBTLESS",
+   "8-down": "MANATEE",
+   "9-across": "UNAIDED",
+   "10-across": "REUNION",
+   "13-across": "RURAL",
+   "14-down": "LONELYMAN",
+   "15-across": "OLDPEOPLE",
+   "18-down": "SPOTTER",
+   "21-down": "LOTTERY",
+   "22-across": "SHOAL",
+   "23-across": "BRILLIANT",
+   "24-down": "LENIN",
+   "25-across": "UNTAMED",
+   "27-across": "SPRINGY",
+   "28-across": "TANNERY"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "PLUNGER",
+    "sure": 95,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "GOODSTYLE",
+    "sure": 93,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "DODGINGIT",
+    "sure": 95,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "DISCUSS",
+    "sure": 95,
+    "flag": false
+   },
+   "19-across": {
+    "answer": "SHAWL",
+    "sure": 88,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "AVARICE",
+    "sure": 97,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "BUDDY",
+    "sure": 97,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "GENUINE",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +99,60 @@
    "clue": {
     "text": "Give an article of apparel back to an exalted person, preparing to go away",
     "enumeration": "7"
+   },
+   "solution": "PACKING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "preparing to go away",
+      "at": 54
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Give",
+       "at": 0,
+       "note": "one thing is given to another, so the first piece is handed over to join the second"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 27,
+         "note": "back means in the opposite direction, so what it points at is read from its end to its start"
+        }
+       ],
+       "parts": [
+        {
+         "words": "an article of apparel",
+         "at": 5,
+         "gives": "CAP",
+         "note": "a cap is a piece of clothing worn on the head"
+        }
+       ]
+      },
+      {
+       "words": "an exalted person",
+       "at": 35,
+       "gives": "KING",
+       "note": "a king is a person of the highest rank"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch about to travel is handed back a piece of clothing.",
+     "walkthrough": "'Give back' reads as returning lost property; 'back' alone changes the direction of the garment.",
+     "definitionFit": "Someone about to set off on a journey is filling suitcases."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -42,6 +166,30 @@
    "clue": {
     "text": "One of the heavy gamblers familiar in low down dives?",
     "enumeration": "7"
+   },
+   "solution": "PLUNGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of the heavy gamblers",
+      "at": 0,
+      "meaning": "to plunge is to bet recklessly, so this is someone who stakes large sums"
+     },
+     {
+      "text": "familiar in low down dives",
+      "at": 26,
+      "meaning": "a dive is a headlong drop into water, so this is someone at home making one"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The 'dives' look like seedy gambling dens, but they are also leaps into deep water.",
+     "definitionFit": "A reckless better is known by this name, and so is a person who dives."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dives"
+    }
    }
   },
   {
@@ -56,7 +204,12 @@
     "text": "Quiet English people dislike it, but French love most of it",
     "enumeration": "7"
    },
-   "solution": "CLAMOUR"
+   "solution": "CLAMOUR",
+   "annotationWithheld": {
+    "why": "Quiet English people dislike it, but French love most of it: 'French love' gives AMOUR, said to be most of the answer, but no clue word gives the opening CL",
+    "clue": "Quiet English people dislike it, but French love most of it",
+    "answer": "CLAMOUR"
+   }
   },
   {
    "number": 3,
@@ -70,7 +223,54 @@
     "text": "Its source could be the undisputed beginning",
     "enumeration": "5"
    },
-   "solution": "INDUS"
+   "solution": "INDUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Its source could be the undisputed beginning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Its source could be",
+       "at": 0,
+       "note": "the letters are only the source material, and what they could be is a different arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "beginning",
+         "at": 35,
+         "note": "the beginning of a word is its opening stretch, here the first half of it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "undisputed",
+         "at": 24
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Nobody argues about where a river rises.",
+     "walkthrough": "The whole clue also serves as the definition: 'source' hints at a river, and this one rises in Tibet and flows through Pakistan.",
+     "definitionFit": "It is a great Asian river, and a river has a source where it begins."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "source"
+    }
+   }
   },
   {
    "number": 4,
@@ -90,7 +290,34 @@
      }
     ]
    },
-   "solution": "GIDDYGOAT"
+   "solution": "GIDDYGOAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A silly animal that has had its head turned",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A silly animal that has had its head turned",
+       "at": 0,
+       "note": "a turned head suggests vanity, but a head that has been spun round feels dizzy; the animal is a horned farmyard one"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "To 'act' or 'play' this animal is an old British expression for fooling about.",
+     "definitionFit": "A person playing the fool is called this, and a creature whose head has been spun is dizzy."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "turned"
+    }
+   }
   },
   {
    "number": 5,
@@ -104,7 +331,71 @@
     "text": "Silent about a police circle reverse, in a small way",
     "enumeration": "7"
    },
-   "solution": "MODICUM"
+   "solution": "MODICUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in a small way",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 7,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Silent",
+       "at": 0,
+       "gives": "MUM",
+       "note": "mum means silent, as in 'keep mum'"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "reverse",
+         "at": 29,
+         "note": "reverse means turn the other way round, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "a police",
+           "at": 13,
+           "gives": "CID",
+           "note": "the CID is the detective branch of a British police force"
+          },
+          {
+           "words": "circle",
+           "at": 22,
+           "gives": "O",
+           "note": "a circle is the shape of the letter O"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is keeping quiet about a minor setback for a group of police.",
+     "walkthrough": "'Police circle' sounds like a set of officers, but it is two pieces: the CID is the Criminal Investigation Department, Britain's plain-clothes detectives.",
+     "definitionFit": "A small quantity or limited extent of something is what the word names, a noun where the clue uses a looser phrase."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "circle"
+    }
+   }
   },
   {
    "number": 5,
@@ -118,7 +409,34 @@
     "text": "What he invented has been a signal success",
     "enumeration": "5"
    },
-   "solution": "MORSE"
+   "solution": "MORSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What he invented has been a signal success",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What he invented has been a signal success",
+       "at": 0,
+       "note": "signal can mean outstanding, but it is also a message sent over a distance, here by dots and dashes"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Signal success' sounds like a remarkable triumph; the invention really was for sending signals.",
+     "definitionFit": "Samuel, the American inventor, gave his name to the telegraph code of dots and dashes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "signal"
+    }
+   }
   },
   {
    "number": 6,
@@ -132,7 +450,36 @@
     "text": "Undeniably good advice to the sceptic",
     "enumeration": "9"
    },
-   "solution": "DOUBTLESS"
+   "solution": "DOUBTLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Undeniably",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "DOUBT LESS",
+     "parts": [
+      {
+       "words": "good advice to the sceptic",
+       "at": 11,
+       "note": "a sceptic questions everything, so the advice is to be more trusting"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who questions everything is being given very sound counsel.",
+     "walkthrough": "'Undeniably good' wants to be read together; stop after the first word and the rest is advice in two words.",
+     "definitionFit": "Both adverbs mean that something is certain and cannot be questioned."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Undeniably"
+    }
+   }
   },
   {
    "number": 7,
@@ -145,6 +492,12 @@
    "clue": {
     "text": "Bird noise ends by putting up the noise of its enemy",
     "enumeration": "7"
+   },
+   "solution": "CHIRRUP",
+   "annotationWithheld": {
+    "why": "Bird noise ends by putting up the noise of its enemy: the cat's PURR put up gives the ending RRUP, but no clue word gives the opening CHI",
+    "clue": "Bird noise ends by putting up the noise of its enemy",
+    "answer": "CHIRRUP"
    }
   },
   {
@@ -159,7 +512,36 @@
     "text": "It comes from the sea to supply part of a golf course with personnel",
     "enumeration": "7"
    },
-   "solution": "MANATEE"
+   "solution": "MANATEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It comes from the sea",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "MAN A TEE",
+     "parts": [
+      {
+       "words": "to supply part of a golf course with personnel",
+       "at": 22,
+       "note": "to man is to provide staff, and a tee is the place on a golf course where each hole starts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something from the ocean is providing staff for a golf club.",
+     "walkthrough": "The golfing words form an instruction in three words; run together, they name a creature.",
+     "definitionFit": "The sea cow is a large plant-eating mammal of warm coastal waters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "supply"
+    }
+   }
   },
   {
    "number": 9,
@@ -173,7 +555,32 @@
     "text": "A word for use in describing a solo effort",
     "enumeration": "7"
    },
-   "solution": "UNAIDED"
+   "solution": "UNAIDED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A word for use in describing a solo effort",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A word for use in describing a solo effort",
+       "at": 0,
+       "note": "the clue asks for the adjective you would apply to something done with nobody's help"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no letter play here: the clue simply asks for the describing word.",
+     "definitionFit": "Something achieved single-handed was done without any help from others."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 10,
@@ -187,7 +594,34 @@
     "text": "This would make a nice insular setting for an old comrades' meeting",
     "enumeration": "7"
    },
-   "solution": "REUNION"
+   "solution": "REUNION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This would make a nice insular setting for an old comrades' meeting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This would make a nice insular setting for an old comrades' meeting",
+       "at": 0,
+       "note": "insular means 'of an island': one word names both a gathering of former colleagues and a French island in the Indian Ocean"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Insular' usually means narrow-minded, but here it is literal and points to an island whose name suits the occasion.",
+     "definitionFit": "A gathering of ex-servicemen shares its name with a French island east of Madagascar."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "insular"
+    }
+   }
   },
   {
    "number": 11,
@@ -206,6 +640,32 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GOODSTYLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Manner worthy of commendation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Manner worthy of commendation",
+       "at": 0,
+       "note": "read it plainly: an adjective of approval followed by a noun for the way a thing is done"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a plain description with no letter play; the two words of the answer come in the opposite order to the clue's.",
+     "definitionFit": "A way of doing things that deserves praise shows taste and elegance."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -219,6 +679,41 @@
    "clue": {
     "text": "A very early playing card, now never used, thanks commonly to decay",
     "enumeration": "5"
+   },
+   "solution": "TAROT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A very early playing card, now never used",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "thanks commonly",
+       "at": 43,
+       "gives": "TA",
+       "note": "ta is an informal British word for thanks"
+      },
+      {
+       "words": "to decay",
+       "at": 59,
+       "gives": "ROT",
+       "note": "to rot is to decay"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An antique playing card has fallen out of use because such cards usually crumble away.",
+     "walkthrough": "'Thanks commonly to' looks like 'usually because of', but 'commonly' marks an informal way of saying thank you.",
+     "definitionFit": "These picture cards date from fifteenth-century Italy; the setter treats them as obsolete for games, though they survive in fortune-telling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "thanks"
+    }
    }
   },
   {
@@ -233,7 +728,34 @@
     "text": "A contrast to what concerns the ending of reciprocity",
     "enumeration": "5"
    },
-   "solution": "RURAL"
+   "solution": "RURAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A contrast to what concerns the ending of reciprocity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A contrast to what concerns the ending of reciprocity",
+       "at": 0,
+       "note": "the last four letters of 'reciprocity' spell 'city'; what concerns a city is urban, and the clue wants the contrast to that"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'The ending of reciprocity' sounds like a trade agreement breaking down; it is the end of the printed word that matters.",
+     "definitionFit": "The opposite of urban, belonging to a city, is belonging to the countryside."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ending"
+    }
+   }
   },
   {
    "number": 14,
@@ -253,7 +775,32 @@
      }
     ]
    },
-   "solution": "LONELYMAN"
+   "solution": "LONELYMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Robinson Crusoe would have qualified as an example",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Robinson Crusoe would have qualified as an example",
+       "at": 0,
+       "note": "Crusoe is Defoe's castaway, who spent years on an island without company"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue gives an example and asks what he is an example of; think of him before Friday arrives.",
+     "definitionFit": "Defoe's castaway lived for years on an island with no human company."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -273,7 +820,34 @@
      }
     ]
    },
-   "solution": "OLDPEOPLE"
+   "solution": "OLDPEOPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "On the whole they are apt to be a retiring lot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "On the whole they are apt to be a retiring lot",
+       "at": 0,
+       "note": "retiring suggests being shy, but it can also mean giving up work on a pension"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue seems to describe shy folk; 'retiring' is about age and leaving a job.",
+     "definitionFit": "Those of advanced years have generally stopped working and drawn their pensions."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "retiring"
+    }
+   }
   },
   {
    "number": 16,
@@ -292,6 +866,32 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DODGINGIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Every pedestrian should know he can escape injury from a car by this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Every pedestrian should know he can escape injury from a car by this",
+       "at": 0,
+       "note": "the clue asks what a walker does to avoid being hit; the car is referred to by a pronoun"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'By this' asks for an action; the second word of the answer stands for the car.",
+     "definitionFit": "Someone on foot avoids being hit by jumping out of the vehicle's way."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -305,6 +905,58 @@
    "clue": {
     "text": "Lacking cohesion, and the brightest thing it perished about",
     "enumeration": "9"
+   },
+   "solution": "DISUNITED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lacking cohesion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 54,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "perished",
+       "at": 45,
+       "gives": "DIED",
+       "note": "perished means died"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "the brightest thing",
+         "at": 22,
+         "gives": "SUN",
+         "note": "the sun is the brightest object in the sky"
+        },
+        {
+         "words": "it",
+         "at": 42,
+         "gives": "IT"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something fell apart, and its most brilliant feature was lost.",
+     "walkthrough": "'About' ends the clue like a stray adverb, but it governs 'perished' just before it.",
+     "definitionFit": "A group that lacks cohesion is split and does not hold together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -318,6 +970,34 @@
    "clue": {
     "text": "Some athletes this the best way to propel most of it",
     "enumeration": "7"
+   },
+   "solution": "DISCUSS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some athletes this the best way to propel most of it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Some athletes this the best way to propel most of it",
+       "at": 0,
+       "note": "'this' stands for a verb meaning talk over; all but the last letter of that verb names a heavy disc thrown in athletics"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'This' holds the place of the missing verb, and 'most of it' means most of that verb's letters.",
+     "definitionFit": "Throwers talk over their technique, and the verb for that contains the object they throw."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "this"
+    }
    }
   },
   {
@@ -332,7 +1012,34 @@
     "text": "Maybe he is the one who examines the target aimed at by himself beheaded",
     "enumeration": "7"
    },
-   "solution": "SPOTTER"
+   "solution": "SPOTTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Maybe he is the one who examines the target aimed at by himself beheaded",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Maybe he is the one who examines the target aimed at by himself beheaded",
+       "at": 0,
+       "note": "he watches where the shots land; 'beheaded' means losing the first letter, which leaves a person who takes pot shots"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Nobody is executed: 'beheaded' is about the first letter of the word, and what is left is someone shooting at the target.",
+     "definitionFit": "On a rifle range he observes the target and reports where each shot has struck."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "beheaded"
+    }
+   }
   },
   {
    "number": 19,
@@ -345,6 +1052,34 @@
    "clue": {
     "text": "The mantle that often descends on the shoulders of 15 across",
     "enumeration": "5"
+   },
+   "solution": "SHAWL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The mantle that often descends on the shoulders of 15 across",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The mantle that often descends on the shoulders of 15 across",
+       "at": 0,
+       "note": "a mantle descending on someone usually means taking over a role; here it is a real garment for the shoulders"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The phrase about a mantle comes from Elijah's cloak passing to Elisha; read it literally as something to wear.",
+     "definitionFit": "It is a wrap worn round the shoulders for warmth, traditionally pictured on the elderly."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mantle"
+    }
    }
   },
   {
@@ -358,6 +1093,32 @@
    "clue": {
     "text": "This was the undoing of Midas",
     "enumeration": "7"
+   },
+   "solution": "AVARICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This was the undoing of Midas",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This was the undoing of Midas",
+       "at": 0,
+       "note": "Midas was the legendary king who wished that all he touched would turn to gold, and suffered for it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue asks for the failing, not for the golden touch that came from it.",
+     "definitionFit": "King Midas suffered through his greed for gold."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -372,7 +1133,32 @@
     "text": "Through it one might by chance become rich",
     "enumeration": "7"
    },
-   "solution": "LOTTERY"
+   "solution": "LOTTERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Through it one might by chance become rich",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Through it one might by chance become rich",
+       "at": 0,
+       "note": "it is a scheme in which tickets are sold and prizes are decided by pure luck"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The words 'by chance' are meant literally: luck alone decides who wins.",
+     "definitionFit": "Buying a ticket in a prize draw can bring a fortune by luck alone."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -386,7 +1172,32 @@
     "text": "In this a lot of fish are easier to net",
     "enumeration": "5"
    },
-   "solution": "SHOAL"
+   "solution": "SHOAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In this a lot of fish are easier to net",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In this a lot of fish are easier to net",
+       "at": 0,
+       "note": "fish swimming close together in one group can be caught many at a time"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue describes the thing directly, with no letter play: 'this' is the word wanted.",
+     "definitionFit": "Fish swimming together in a large group can be caught in one haul."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -400,7 +1211,41 @@
     "text": "A very bright suggestion till brain be changed",
     "enumeration": "9"
    },
-   "solution": "BRILLIANT"
+   "solution": "BRILLIANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A very bright suggestion",
+      "at": 0,
+      "note": "the clue uses a noun phrase; the answer is the adjective for such an idea"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "be changed",
+       "at": 36,
+       "note": "to be changed is to be altered, so the letters are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "till brain",
+       "at": 25
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody proposes, very cleverly, waiting until minds are altered.",
+     "walkthrough": "The definition runs on to 'suggestion', although the answer supplies only the describing word for it.",
+     "definitionFit": "An outstandingly clever idea is described this way, and so is a dazzling light."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "till"
+    }
+   }
   },
   {
    "number": 23,
@@ -413,6 +1258,30 @@
    "clue": {
     "text": "An American friend, of course, but the friendship has still to flower apparently",
     "enumeration": "5"
+   },
+   "solution": "BUDDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An American friend",
+      "at": 0,
+      "meaning": "an informal word, chiefly American, for a pal"
+     },
+     {
+      "text": "of course, but the friendship has still to flower apparently",
+      "at": 20,
+      "meaning": "a plant that has still to flower carries unopened blooms, and the word looks like an adjective for that"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Flower' seems to be a figure of speech for a growing friendship, but it is botanical.",
+     "definitionFit": "It is American slang for a pal, and looks like an adjective for a plant not yet in bloom."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flower"
+    }
    }
   },
   {
@@ -427,7 +1296,51 @@
     "text": "This Russian was about fifty-nine",
     "enumeration": "5"
    },
-   "solution": "LENIN"
+   "solution": "LENIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This Russian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fifty",
+       "at": 23,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 17,
+         "note": "about can mean turned round, as in 'about turn', so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nine",
+         "at": 29
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man from Russia was nearly sixty years old.",
+     "walkthrough": "'About fifty-nine' looks like an age; split the number at its hyphen, and only one half is a Roman numeral.",
+     "definitionFit": "Vladimir Ilyich, the Bolshevik leader of the 1917 revolution, came from Russia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 25,
@@ -441,7 +1354,40 @@
     "text": "Mute and becoming ignorant of discipline",
     "enumeration": "7"
    },
-   "solution": "UNTAMED"
+   "solution": "UNTAMED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ignorant of discipline",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "becoming",
+       "at": 9,
+       "note": "becoming means turning into something else, so the letters turn into a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mute and",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person who has gone quiet is losing all sense of order.",
+     "walkthrough": "'And' looks like a joining word, but its letters are needed along with those of 'Mute'.",
+     "definitionFit": "A wild creature that has never been trained knows nothing of discipline."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "becoming"
+    }
+   }
   },
   {
    "number": 26,
@@ -454,6 +1400,29 @@
    "clue": {
     "text": "One wants to acquire antiques of this description, it's quite natural",
     "enumeration": "7"
+   },
+   "solution": "GENUINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One wants to acquire antiques of this description",
+      "at": 0,
+      "meaning": "a collector wants pieces that are authentic, not fakes"
+     },
+     {
+      "text": "it's quite natural",
+      "at": 51,
+      "meaning": "something natural is real and not artificial or put on"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Of this description' asks for the describing word a buyer hopes to see applied to an antique.",
+     "definitionFit": "Authentic antiques are the ones buyers want, and something natural is real, not artificial."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "description"
+    }
    }
   },
   {
@@ -468,7 +1437,48 @@
     "text": "Nimble picture of the enemy within the gates about to use the telephone",
     "enumeration": "7"
    },
-   "solution": "SPRINGY"
+   "solution": "SPRINGY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nimble",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 45,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "picture of the enemy within the gates",
+       "at": 7,
+       "gives": "SPY",
+       "note": "a spy is an enemy working secretly inside your own side"
+      },
+      {
+       "words": "to use the telephone",
+       "at": 51,
+       "gives": "RING",
+       "note": "to ring is to telephone someone, in British usage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sprightly portrait shows an infiltrator who is on the point of making a phone call.",
+     "walkthrough": "'About to' reads as 'on the point of'; split it, and 'about' stands apart from the phone call.",
+     "definitionFit": "Someone nimble moves with a light, bouncing step."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 28,
@@ -482,7 +1492,30 @@
     "text": "A place with plenty of bark to it, and a cheap silver ring about it",
     "enumeration": "7"
    },
-   "solution": "TANNERY"
+   "solution": "TANNERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A place with plenty of bark to it",
+      "at": 0,
+      "meaning": "tree bark, rich in tannin, was used in bulk for turning hides into leather"
+     },
+     {
+      "text": "a cheap silver ring about it",
+      "at": 39,
+      "meaning": "tanner was British slang for the sixpence, a small silver coin, so the word has the ring of one"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The bark is from trees, not dogs, and the ring is a sound: a 'tanner' was a sixpence, a low-value silver coin in old British money.",
+     "definitionFit": "Leather works used stocks of oak bark, and the name echoes slang for a silver sixpence."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bark"
+    }
+   }
   }
  ]
 }

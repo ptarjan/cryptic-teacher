@@ -15,8 +15,60 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-28",
+  "check": "36 entries, 60 crossings, 0 conflicts, agrees with the 27 answers the paper printed",
+  "printed": {
+   "1-across": "MANHATTAN",
+   "1-down": "MUSIC",
+   "2-down": "NEUTRAL",
+   "4-down": "TITLE",
+   "5-down": "NEWYORKER",
+   "6-down": "VEIL",
+   "7-down": "STIPEND",
+   "11-across": "CARP",
+   "12-across": "LEMON",
+   "14-down": "ASSET",
+   "15-down": "CRANE",
+   "16-across": "GOLDSTICK",
+   "16-down": "GUINEAPIG",
+   "17-down": "ISLEOFMAN",
+   "19-across": "IRENE",
+   "20-down": "EVEREST",
+   "21-across": "LORGNETTE",
+   "22-down": "TAUNTON",
+   "23-across": "EPEE",
+   "24-across": "TOURS",
+   "25-down": "RACES",
+   "28-down": "LIMP",
+   "29-down": "RUHR",
+   "30-across": "PREMIUM",
+   "31-across": "COUNTRY",
+   "32-across": "GETUP",
+   "33-across": "NOSERINGS"
+  },
+  "looked": {
+   "8-down": {
+    "answer": "RIGMAROLE",
+    "sure": 96,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "WHITING",
+    "sure": 98,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "RADIO",
+    "sure": 88,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +82,59 @@
     "text": "The fellow with a hat to which colour is added in New York",
     "enumeration": "9"
    },
-   "solution": "MANHATTAN"
+   "solution": "MANHATTAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in New York",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to which",
+       "at": 22,
+       "note": "to which points back at what has been built so far, ready for more to join it"
+      },
+      {
+       "text": "is added",
+       "at": 38,
+       "note": "is added says that one more piece is joined on at the end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The fellow",
+       "at": 0,
+       "gives": "MAN",
+       "note": "a fellow is a man"
+      },
+      {
+       "words": "a hat",
+       "at": 16,
+       "gives": "HAT",
+       "note": "the word is used just as it stands in the clue"
+      },
+      {
+       "words": "colour",
+       "at": 31,
+       "gives": "TAN",
+       "note": "tan is a yellowish-brown colour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man in New York is having his headgear brightened up.",
+     "walkthrough": "'New York' looks like mere scenery for the story, but it is the part that defines the answer.",
+     "definitionFit": "It is the island borough at the heart of that American city."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "added"
+    }
+   }
   },
   {
    "number": 1,
@@ -44,7 +148,48 @@
     "text": "Ian could be added to it to make it",
     "enumeration": "5"
    },
-   "solution": "MUSIC"
+   "solution": "MUSIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ian could be added to it to make it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "could be added to it",
+       "at": 4,
+       "note": "what could be added is not there yet, so the longer word is wanted without it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to make it",
+       "at": 25,
+       "gives": "MUSICIAN",
+       "note": "the person whose job is to make the thing the clue calls 'it'"
+      },
+      {
+       "words": "Ian",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A chap called Ian might be the missing ingredient in some recipe.",
+     "walkthrough": "The two uses of 'it' both mean the answer: with the name on the end, it becomes the person who makes it.",
+     "definitionFit": "Put the name on the end and you have a player or composer, the person who produces this art in sound."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Ian"
+    }
+   }
   },
   {
    "number": 2,
@@ -58,7 +203,33 @@
     "text": "State neither this nor that",
     "enumeration": "7"
    },
-   "solution": "NEUTRAL"
+   "solution": "NEUTRAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "State neither this nor that",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "State neither this nor that",
+       "at": 0,
+       "note": "read 'State' as a country, one that will not join this side or that side in a war"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'State' looks like an instruction to say something; it is a noun, a nation.",
+     "definitionFit": "A country that backs neither side in a conflict, as Switzerland does, is described this way."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "State"
+    }
+   }
   },
   {
    "number": 3,
@@ -71,6 +242,48 @@
    "clue": {
     "text": "Assert the average with no time at all",
     "enumeration": "4"
+   },
+   "solution": "AVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Assert",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "with no",
+       "at": 19,
+       "note": "with no says that something is missing and must be taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the average",
+       "at": 7,
+       "gives": "AVERAGE",
+       "note": "the mean or typical figure is the average"
+      },
+      {
+       "words": "time at all",
+       "at": 27,
+       "gives": "AGE",
+       "note": "an age is a long period of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone insists on a typical figure despite being in a great hurry.",
+     "walkthrough": "'No time at all' reads as 'instantly'; here 'time' is a word to be removed.",
+     "definitionFit": "To declare firmly that something is true."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "time"
+    }
    }
   },
   {
@@ -85,7 +298,29 @@
     "text": "The rôle of Othello or appellation",
     "enumeration": "5"
    },
-   "solution": "TITLE"
+   "solution": "TITLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The rôle of Othello",
+      "at": 0,
+      "meaning": "the part in a play whose character gives the play its name"
+     },
+     {
+      "text": "appellation",
+      "at": 23,
+      "meaning": "a name or form of address, such as Sir or Doctor"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Othello is the character after whom Shakespeare's play is called, so his part is described by this word.",
+     "definitionFit": "The part that shares its name with the play is this kind of rôle, and a name or form of address is one too."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rôle"
+    }
+   }
   },
   {
    "number": 5,
@@ -105,7 +340,41 @@
      }
     ]
    },
-   "solution": "NEWYORKER"
+   "solution": "NEWYORKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for an American",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "An unused",
+       "at": 0,
+       "gives": "NEW",
+       "note": "something unused is new"
+      },
+      {
+       "words": "type of ball",
+       "at": 10,
+       "gives": "YORKER",
+       "note": "in cricket, a yorker is a ball bowled to pitch at the batsman's feet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An American is being given a ball nobody has played with.",
+     "walkthrough": "The ball belongs to cricket, the British summer game, which is the last sport an American suggests.",
+     "definitionFit": "Someone from the largest city in the United States."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ball"
+    }
+   }
   },
   {
    "number": 6,
@@ -118,6 +387,44 @@
    "clue": {
     "text": "A Roman figure is or for protection",
     "enumeration": "5"
+   },
+   "solution": "VISOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for protection",
+      "at": 21,
+      "note": "read as a thing that serves for protection"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A Roman figure",
+       "at": 0,
+       "gives": "V",
+       "note": "V is the Roman numeral for five"
+      },
+      {
+       "words": "is",
+       "at": 15
+      },
+      {
+       "words": "or",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A statue of some ancient Roman seems to stand guard.",
+     "walkthrough": "'Figure' suggests a statue or a person, but it is a number. The little words 'is' and 'or' are used just as they stand.",
+     "definitionFit": "The movable front of a helmet shields the wearer's face."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "figure"
+    }
    }
   },
   {
@@ -132,7 +439,41 @@
     "text": "It may cover an evil mixture",
     "enumeration": "4"
    },
-   "solution": "VEIL"
+   "solution": "VEIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may cover",
+      "at": 0,
+      "note": "read as a thing that may cover, such as a bride's face"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "mixture",
+       "at": 21,
+       "note": "a mixture is things stirred together, so the letters are stirred into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "evil",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is hiding a wicked potion.",
+     "walkthrough": "'Cover' seems to act on the mixture, but the definition stops before it.",
+     "definitionFit": "A piece of fine cloth worn to conceal the face."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mixture"
+    }
+   }
   },
   {
    "number": 7,
@@ -146,7 +487,46 @@
     "text": "Send round a gratuity; enough to make a salary",
     "enumeration": "7"
    },
-   "solution": "STIPEND"
+   "solution": "STIPEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "enough to make a salary",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 5,
+       "note": "round says that one piece goes about another, enclosing it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Send",
+       "at": 0
+      },
+      {
+       "words": "a gratuity",
+       "at": 11,
+       "gives": "TIP",
+       "note": "a gratuity is a tip, a small extra payment for service"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pass the hat for tips and somebody will have a living wage.",
+     "walkthrough": "'Send round' reads as one phrase, passing something along; split it and 'round' has its own job.",
+     "definitionFit": "Fixed regular pay, especially that of a clergyman or magistrate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
+   }
   },
   {
    "number": 8,
@@ -159,6 +539,34 @@
    "clue": {
     "text": "A rambling but not walking",
     "enumeration": "9"
+   },
+   "solution": "RIGMAROLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A rambling but not walking",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A rambling but not walking",
+       "at": 0,
+       "note": "rambling can be done with the tongue as well as the feet, and the clue rules out the feet"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Rambling' suggests a country hike until 'not walking' leaves only the wandering kind of talk.",
+     "definitionFit": "It is a long, confused and wandering tale or statement."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rambling"
+    }
    }
   },
   {
@@ -172,6 +580,61 @@
    "clue": {
     "text": "The learner who disturbs dust with a broken net",
     "enumeration": "7"
+   },
+   "solution": "STUDENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The learner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "disturbs",
+         "at": 16,
+         "note": "to disturb things is to put them out of their settled order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dust",
+         "at": 25
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "a broken",
+         "at": 35,
+         "note": "something broken is in pieces, so the letters no longer stand in their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "net",
+         "at": 44
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clumsy beginner raises clouds of dust with a damaged net.",
+     "walkthrough": "'Learner' often gives just the letter L in crosswords; here it is the whole definition.",
+     "definitionFit": "Someone who is studying, at a university for example."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "learner"
+    }
    }
   },
   {
@@ -185,6 +648,29 @@
    "clue": {
     "text": "Chalk fish",
     "enumeration": "7"
+   },
+   "solution": "WHITING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chalk",
+      "at": 0,
+      "meaning": "ground and washed white calcium carbonate, used in paint and for cleaning"
+     },
+     {
+      "text": "fish",
+      "at": 6,
+      "meaning": "a food fish of the cod family"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two words look like an odd pairing, a fish made of chalk; each defines the answer separately.",
+     "definitionFit": "Powdered chalk is sold under this name for cleaning and paint, and a sea fish related to the cod shares it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Chalk"
+    }
    }
   },
   {
@@ -199,7 +685,30 @@
     "text": "Find fault and you might catch it!",
     "enumeration": "4"
    },
-   "solution": "CARP"
+   "solution": "CARP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Find fault",
+      "at": 0,
+      "meaning": "to complain or criticise in a petty way"
+     },
+     {
+      "text": "you might catch it!",
+      "at": 15,
+      "meaning": "a freshwater fish that an angler may land"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Catch it' is an old phrase for getting into trouble, which suits a fault-finder; here it means landing a fish.",
+     "definitionFit": "To complain pettily is one sense, and the other is a pond fish that an angler hopes to land."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "catch"
+    }
+   }
   },
   {
    "number": 12,
@@ -213,7 +722,48 @@
     "text": "Little Monsignor after the French fruit",
     "enumeration": "5"
    },
-   "solution": "LEMON"
+   "solution": "LEMON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fruit",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 17,
+       "note": "after says that one piece follows the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the French",
+       "at": 23,
+       "gives": "LE",
+       "note": "le is a French word for 'the'"
+      },
+      {
+       "words": "Little Monsignor",
+       "at": 0,
+       "gives": "MON",
+       "note": "little asks for a shortened form, here the opening letters of the title"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small priest is chasing a piece of fruit from France.",
+     "walkthrough": "Monsignor is a title for senior Roman Catholic priests. 'The French fruit' has to be split after 'French'.",
+     "definitionFit": "A sour yellow citrus."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
+   }
   },
   {
    "number": 13,
@@ -226,6 +776,41 @@
    "clue": {
     "text": "It's all Greek to make a wager",
     "enumeration": "4"
+   },
+   "solution": "BETA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's all Greek",
+      "at": 0,
+      "note": "read literally: the thing wanted belongs to the Greek alphabet"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "wager",
+       "at": 25,
+       "gives": "BET",
+       "note": "a wager is a bet"
+      },
+      {
+       "words": "a",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone finds the business of gambling quite incomprehensible.",
+     "walkthrough": "'All Greek' usually means unintelligible, from the saying 'it's all Greek to me'; take it literally.",
+     "definitionFit": "It is the second letter of the alphabet used in Athens."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Greek"
+    }
    }
   },
   {
@@ -240,7 +825,33 @@
     "text": "One of the effects one may have",
     "enumeration": "5"
    },
-   "solution": "ASSET"
+   "solution": "ASSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of the effects one may have",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of the effects one may have",
+       "at": 0,
+       "note": "read 'effects' as in 'personal effects', the belongings a person owns"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Effects' suggests results or influence; the sense wanted is property.",
+     "definitionFit": "A single item of property that somebody owns."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "effects"
+    }
+   }
   },
   {
    "number": 15,
@@ -254,7 +865,30 @@
     "text": "The bird to give one a lift?",
     "enumeration": "5"
    },
-   "solution": "CRANE"
+   "solution": "CRANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The bird",
+      "at": 0,
+      "meaning": "a tall wading bird with long legs and a long neck"
+     },
+     {
+      "text": "to give one a lift?",
+      "at": 9,
+      "meaning": "a machine that hoists heavy loads"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as a bird offering a ride; the bird and the lifting are two separate meanings.",
+     "definitionFit": "One is a long-legged wader, the other the hoisting machine seen on building sites and docks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "lift"
+    }
+   }
   },
   {
    "number": 16,
@@ -274,7 +908,34 @@
      }
     ]
    },
-   "solution": "GOLDSTICK"
+   "solution": "GOLDSTICK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He carries himself on State occasions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He carries himself on State occasions",
+       "at": 0,
+       "note": "a court officer is known by the name of the gilded rod he bears, so he bears what he is called"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Carries himself' suggests good posture. In Britain this royal attendant takes his title from the object in his hand at ceremonies.",
+     "definitionFit": "The bearer of a gilded rod before the British sovereign shares his name with the rod."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "carries"
+    }
+   }
   },
   {
    "number": 16,
@@ -294,7 +955,49 @@
      }
     ]
    },
-   "solution": "GUINEAPIG"
+   "solution": "GUINEAPIG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "another",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "put on",
+       "at": 10,
+       "note": "put on says that one piece is placed at the head of the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The price",
+       "at": 0,
+       "gives": "GUINEA",
+       "note": "a guinea was an old British sum of money, twenty-one shillings"
+      },
+      {
+       "words": "one animal",
+       "at": 17,
+       "gives": "PIG",
+       "note": "a pig is a farm animal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A price tag on a beast at market conjures up a second beast.",
+     "walkthrough": "'Another' means another animal. Guineas were long used in Britain for pricing livestock.",
+     "definitionFit": "It is a second animal, a small tailless rodent kept as a pet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "another"
+    }
+   }
   },
   {
    "number": 17,
@@ -318,7 +1021,34 @@
      }
     ]
    },
-   "solution": "ISLEOFMAN"
+   "solution": "ISLEOFMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sounds just the piece of land for him, but not for her",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sounds just the piece of land for him, but not for her",
+       "at": 0,
+       "note": "'Sounds' means 'seems from its name': the place name appears to reserve this land for males"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The place is an island in the Irish Sea, between England and Ireland, whose name seems to shut women out.",
+     "definitionFit": "This piece of land lies in the Irish Sea, and its name suggests it belongs to males only."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Sounds"
+    }
+   }
   },
   {
    "number": 18,
@@ -331,6 +1061,33 @@
    "clue": {
     "text": "Only one is needed for set",
     "enumeration": "5"
+   },
+   "solution": "RADIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Only one is needed for set",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Only one is needed for set",
+       "at": 0,
+       "note": "a set usually has several members, but the kind you listen to is a single object"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Set' suggests a collection, as of china or tools; a wireless receiver is called a set though it is one item.",
+     "definitionFit": "A single wireless receiver is by itself called a set."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "set"
+    }
    }
   },
   {
@@ -345,7 +1102,60 @@
     "text": "She is part of the arena i.e. outside",
     "enumeration": "5"
    },
-   "solution": "IRENE"
+   "solution": "IRENE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 30,
+       "note": "outside says that one piece stands around another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "i.e.",
+       "at": 25,
+       "gives": "IE",
+       "note": "the abbreviation supplies its two letters as they stand"
+      },
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "part of",
+         "at": 7,
+         "note": "part of says that only a run of the letters is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the arena",
+         "at": 15,
+         "gives": "REN",
+         "note": "a run of three letters lies in the middle of these words"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman belongs to the show ground, or rather the outside of it.",
+     "walkthrough": "'i.e.' looks like a mere explanation, 'that is', but its letters are needed.",
+     "definitionFit": "It is a woman's name, from the Greek word for peace."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "i.e."
+    }
+   }
   },
   {
    "number": 20,
@@ -359,7 +1169,51 @@
     "text": "A mountain always set wrongly",
     "enumeration": "7"
    },
-   "solution": "EVEREST"
+   "solution": "EVEREST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A mountain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "always",
+       "at": 11,
+       "gives": "EVER",
+       "note": "always means ever"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wrongly",
+         "at": 22,
+         "note": "wrongly says that the letters are not in their right order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "set",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A peak has been put in the wrong place every time.",
+     "walkthrough": "'Always set wrongly' reads as one phrase about the mountain; split it after 'always'.",
+     "definitionFit": "It is the highest peak on Earth, in the Himalayas."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "set"
+    }
+   }
   },
   {
    "number": 21,
@@ -373,7 +1227,42 @@
     "text": "\"Gentle rot\" (anag.) (and easily seen through)",
     "enumeration": "9"
    },
-   "solution": "LORGNETTE"
+   "solution": "LORGNETTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "easily seen through",
+      "at": 26,
+      "note": "read literally: a thing that one sees through with ease"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 14,
+       "note": "the standard short form of 'anagram', telling the solver to rearrange letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gentle rot",
+       "at": 1
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mild nonsense is being talked, and nobody is fooled by it.",
+     "walkthrough": "'Easily seen through' suggests a feeble deception; take it literally, as looking through lenses.",
+     "definitionFit": "These are spectacles held up to the eyes by a handle, so the user looks through them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "through"
+    }
+   }
   },
   {
    "number": 22,
@@ -387,7 +1276,39 @@
     "text": "A reproach on a place in Somerset",
     "enumeration": "7"
    },
-   "solution": "TAUNTON"
+   "solution": "TAUNTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a place in Somerset",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A reproach",
+       "at": 0,
+       "gives": "TAUNT",
+       "note": "a taunt is a scornful or reproachful remark"
+      },
+      {
+       "words": "on",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is speaking ill of a spot in the west of England.",
+     "walkthrough": "Somerset is a county in south-west England. 'On' looks like part of the phrase 'a reproach on', but its letters count.",
+     "definitionFit": "It is the county town of Somerset."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "on"
+    }
+   }
   },
   {
    "number": 23,
@@ -401,7 +1322,46 @@
     "text": "Remove the first bit of an American Indian tent for use in fencing",
     "enumeration": "4"
    },
-   "solution": "EPEE"
+   "solution": "EPEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for use in fencing",
+      "at": 48,
+      "note": "read as a thing for use in the sport of fencing"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Remove the first bit of",
+       "at": 0,
+       "note": "this tells you to take away the opening letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an American Indian tent",
+       "at": 24,
+       "gives": "TEPEE",
+       "note": "a tepee is the cone-shaped tent of the Plains peoples"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Part of a tent is being taken away to build a fence.",
+     "walkthrough": "'Fencing' after a tent suggests posts and rails; it is the sport with swords.",
+     "definitionFit": "It is a sword used in the sport, one of three kinds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fencing"
+    }
+   }
   },
   {
    "number": 24,
@@ -415,7 +1375,34 @@
     "text": "Does the French city arrange them?",
     "enumeration": "5"
    },
-   "solution": "TOURS"
+   "solution": "TOURS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does the French city arrange them?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does the French city arrange them?",
+       "at": 0,
+       "note": "the city on the Loire has a name that also means the sightseeing trips a travel agent arranges"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The question points at a single word that is both a city on the river Loire and a set of organised trips.",
+     "definitionFit": "The Loire city shares its name with the trips that travel agents organise."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "arrange"
+    }
+   }
   },
   {
    "number": 25,
@@ -429,7 +1416,12 @@
     "text": "Reverse the car to start the events",
     "enumeration": "5"
    },
-   "solution": "RACES"
+   "solution": "RACES",
+   "annotationWithheld": {
+    "why": "'Reverse the car to start the events': 'car' reversed gives only RAC, the start of the printed answer RACES; no word of the clue as held gives the remaining letters ES.",
+    "clue": "Reverse the car to start the events",
+    "answer": "RACES"
+   }
   },
   {
    "number": 26,
@@ -442,6 +1434,41 @@
    "clue": {
     "text": "Heard in a band but a trifle confused",
     "enumeration": "4"
+   },
+   "solution": "TUBA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heard in a band",
+      "at": 0,
+      "note": "read as a thing that is heard in a band"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "trifle confused",
+       "at": 22,
+       "note": "to be a little confused is to be slightly muddled, so the letters lose their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "but a",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in the band can be heard, though the playing is rather muddled.",
+     "walkthrough": "'But a trifle' reads as 'only slightly', yet the split comes before 'trifle'.",
+     "definitionFit": "It is a large, low-pitched brass instrument."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "but"
+    }
    }
   },
   {
@@ -455,6 +1482,46 @@
    "clue": {
     "text": "A stupid fellow put by in a gorge",
     "enumeration": "5"
+   },
+   "solution": "ABYSS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a gorge",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "put",
+       "at": 16,
+       "note": "put says that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A stupid fellow",
+       "at": 0,
+       "gives": "ASS",
+       "note": "an ass is a fool"
+      },
+      {
+       "words": "by",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fool has been stowed away in a ravine.",
+     "walkthrough": "'Put by' reads as 'saved' or 'stored'; here the two words do separate jobs.",
+     "definitionFit": "A chasm so deep that it seems bottomless."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "by"
+    }
    }
   },
   {
@@ -469,7 +1536,34 @@
     "text": "What one halt may do",
     "enumeration": "4"
    },
-   "solution": "LIMP"
+   "solution": "LIMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What one halt may do",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What one halt may do",
+       "at": 0,
+       "note": "read 'halt' in its old sense of lame, as in the biblical phrase 'the halt and the blind'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Halt' suggests stopping. In older English, 'one halt' is a lame person.",
+     "definitionFit": "A lame person may walk unevenly, favouring one leg."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "halt"
+    }
+   }
   },
   {
    "number": 29,
@@ -483,7 +1577,32 @@
     "text": "Industrial area of Germany",
     "enumeration": "4"
    },
-   "solution": "RUHR"
+   "solution": "RUHR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Industrial area of Germany",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Industrial area of Germany",
+       "at": 0,
+       "note": "a plain description with no wordplay: the coal and steel district around Essen and Dortmund"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a straight general-knowledge clue, as papers of the 1950s sometimes printed among the cryptic ones.",
+     "definitionFit": "The coal and steel district around Essen and Dortmund takes its name from a tributary of the Rhine."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 30,
@@ -497,7 +1616,33 @@
     "text": "One of those to be kept up for one's benefit",
     "enumeration": "7"
    },
-   "solution": "PREMIUM"
+   "solution": "PREMIUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of those to be kept up for one's benefit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of those to be kept up for one's benefit",
+       "at": 0,
+       "note": "'kept up' means paid regularly, and 'benefit' is the money an insurance policy pays out"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'For one's benefit' sounds like general well-being; it is the pay-out from an insurance policy.",
+     "definitionFit": "Regular payments to an insurer must be maintained if the policy is to pay out."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "benefit"
+    }
+   }
   },
   {
    "number": 31,
@@ -511,7 +1656,32 @@
     "text": "\"The gift of —— life, near hills and woods\" (Masefield)",
     "enumeration": "7"
    },
-   "solution": "COUNTRY"
+   "solution": "COUNTRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"The gift of —— life, near hills and woods\" (Masefield)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"The gift of —— life, near hills and woods\" (Masefield)",
+       "at": 0,
+       "note": "a quotation with a word missing: the kind of life led among hills and woods, away from towns"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a quotation to complete, with no wordplay. John Masefield was Britain's Poet Laureate when the puzzle appeared.",
+     "definitionFit": "Life near hills and woods is rural life, and this word fills the gap in the line."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 32,
@@ -531,7 +1701,29 @@
      }
     ]
    },
-   "solution": "GETUP"
+   "solution": "GETUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rise",
+      "at": 0,
+      "meaning": "to leave one's bed or stand"
+     },
+     {
+      "text": "clothing?",
+      "at": 8,
+      "meaning": "an informal word for an outfit or costume"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as standing, or leaving bed, while dressed; each end of the clue is a meaning of its own.",
+     "definitionFit": "As a verb phrase it is to stand or leave one's bed; as a noun it is an outfit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rise"
+    }
+   }
   },
   {
    "number": 33,
@@ -551,7 +1743,34 @@
      }
     ]
    },
-   "solution": "NOSERINGS"
+   "solution": "NOSERINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Savage ornaments which have a leading influence",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Savage ornaments which have a leading influence",
+       "at": 0,
+       "note": "'leading' is meant literally: a bull is led along by such an ornament"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Leading influence' suggests importance; it is about pulling a bull along. 'Savage' reflects the attitudes of the 1950s towards tribal dress.",
+     "definitionFit": "They are worn as jewellery through the nostrils, and a farmer leads a bull by one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "leading"
+    }
+   }
   }
  ]
 }
