@@ -956,12 +956,15 @@ def fresh_rows(rows, index_path=None, files=None, row_of=None, state_path=None, 
     return out + list(by_id.values())
 
 
-def read_changed(joined, index_path=None, state_path=None, row_of=None, read=None):
+def read_changed(joined, index_path=None, state_path=None, row_of=None, read=None, queued=None, joining=None):
     """Read the puzzle files changed since the last pass, for as long as CT_DEADLINE gives, and keep their rows for the
     next re-plan. The burn starts it after each re-plan as a process of its own, which a reload does not stop: inside
     the plan the reading came first and took all the time there was between two reloads, so for hours no plan got as far
     as the backlog and no new puzzle joined the queue (12-27). `joined`: a file made when a row read may put a puzzle in
-    the queue, or files are left to read, which makes the next re-plan due sooner. row_of and read (rejudged's) are for the tests."""
+    the queue, or files are left to read, which makes the next re-plan due sooner. row_of and read (rejudged's) are for the tests.
+
+    `joining`, with `queued` (a file of the ids the burn has already): the changed puzzles the burn's queue takes, for
+    it to put there at once (joining_ids)."""
     index_path = Path(INDEX if index_path is None else index_path)
     state = Path(state_path) if state_path else plan_state_path(index_path)
     import index_store
@@ -981,7 +984,28 @@ def read_changed(joined, index_path=None, state_path=None, row_of=None, read=Non
     if new or unread:   # some left: the next plan starts the next look
         Path(joined).touch()
     print(f"changed puzzles: {len(unread)} still to read, {len(new)} may join the queue; peak {_peak_mb()} MB", file=sys.stderr)
+    if joining:
+        have = frozenset(Path(queued).read_text(encoding="utf-8").split())
+        changed = {r["id"] for r in rows_on_record([], index_path, state) if may_queue(r)} - unread - have
+        ids = joining_ids(rows, changed, have) if changed else []
+        if ids:
+            json_merge.write_atomic(Path(joining), "".join(f"{i}\n" for i in ids), sync=False)
+        print(f"changed puzzles: {len(ids)} of the {len(changed)} not queued join it now; peak {_peak_mb()} MB", file=sys.stderr)
     return 0
+
+
+def joining_ids(rows, changed, have):
+    """Those of `changed` the backlog holds, in its order. All that plan_backlog leaves out is left out, by the same
+    code, but every other puzzle it could queue is given as one it knows, so only the files of `changed` are opened: a
+    whole backlog on a busy disk takes longer than the re-plan has, and until one ended nothing filed since joined
+    (2026-12-27: about 500 puzzles over an afternoon). Not in the re-plan, which a reload stops."""
+    import failed_inputs
+    import shape_queue
+    with shape_queue.steady():
+        blocked = failed_inputs.skipped_all(failed_inputs.load())
+        known = have | ({r["id"] for r in queueable(rows)} - changed)
+        ids, _ = plan_backlog(" ".join(blocked["annotate"]), " ".join(blocked["solve"]), rows, known)
+    return [i for i in dict.fromkeys(ids) if i in changed]
 
 
 def keep_rows(state, rows):
@@ -2374,11 +2398,12 @@ def main():
         puzzle_paths.hold_snapshot()
         prefix, *pins = sys.argv[sys.argv.index("--replan") + 1:]
         return in_time(lambda: replan(prefix, " ".join(pins).split()))
-    if "--read-changed" in sys.argv:   # --read-changed JOINED
+    if "--read-changed" in sys.argv:   # --read-changed JOINED [QUEUED JOINING]
         import puzzle_paths
         puzzle_paths.hold_snapshot()
         with puzzle_paths.listed_once():
-            return in_time(lambda: read_changed(sys.argv[sys.argv.index("--read-changed") + 1]))
+            joined, *more = sys.argv[sys.argv.index("--read-changed") + 1:]
+            return in_time(lambda: read_changed(joined, **dict(zip(("queued", "joining"), more, strict=False))))
     if "--cover-first" in sys.argv or "--backlog" in sys.argv or "--waiting" in sys.argv:
         # one plan lists the corpus once: each row map asks the same listing
         import puzzle_paths

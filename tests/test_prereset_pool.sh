@@ -72,7 +72,7 @@ for fn in queue_save pool_what bag_rule pool_live pool_mark pool_launch pool_rea
           pool_session pool_over pool_rc pool_turn_limited pool_land pool_land_job pool_landed pool_sync_due commit_puzzle \
           needs_solve solve_applied pool_apply_fill pool_fill_kept resumed_first reload_due pool_ask_looks pool_nap \
           set_width pool_say_closed hand_next pool_room pool_waits \
-          pool_ahead_going pool_ahead_drop pool_ahead_over pool_checks_current pool_release_tails; do
+          pool_ahead_going pool_ahead_drop pool_ahead_over pool_checks_current pool_release_tails pool_has pool_join; do
   block="$(sed -n "/^$fn() {/,/^}/p" "$SCRIPT")"
   if [ -z "$block" ]; then echo "FAIL tools/prereset_backfill.sh no longer defines $fn()"; exit 1; fi
   eval "$block"
@@ -640,6 +640,14 @@ changed_read() {
 check "changed puzzles are read by one process at a time, no child of the pool" \
   "readers=1 children=0 joined= joined at its end" "$(changed_read 2>/dev/null | tr '\n' ' ' | sed 's/ $//')"
 rm -f "$RUNS/.rows_joined" "$RUNS/.rows.lock"
+join_changed() {
+  queue=(a0 a1 a2) at=1 POOL_REORDER=1
+  POOL_RUNS=([1]=r1)
+  printf '%s\n' n1 a2 r1 n2 >"$RUNS/.joining"
+  pool_join >/dev/null; pool_join
+  echo "${queue[*]}"
+}
+check "what it found joins the queue once, less what the pool has" "a0 a1 a2 n1 n2" "$(join_changed)"
 # An order that is whole when the reload is asked is taken as it is.
 reload_replan() {
   queue=(a1 a2 a3) at=0 POOL_PLAN_KEY=""
@@ -1082,7 +1090,7 @@ for fn in queue_save pool_what bag_rule pool_live pool_mark pool_launch pool_rea
           pool_session pool_over pool_rc pool_turn_limited pool_finished pool_lane_free pool_land pool_land_job pool_landed pool_sync_due \
           set_width pool_say_closed hand_next pool_room pool_waits \
           pool_checkpoint run_pool resumed_first shell_sum reexec_self reexec_load pool_plan_key pool_plan_due pool_topup pool_topup_room weekly_read reload_due pool_apply_fill \
-          pool_ahead_going pool_ahead_drop pool_ahead_over pool_checks_current pool_release_tails; do
+          pool_ahead_going pool_ahead_drop pool_ahead_over pool_checks_current pool_release_tails pool_has pool_join; do
   block="$(sed -n "/^$fn() {/,/^}/p" "$SCRIPT")"
   [ -n "$block" ] || { echo "ALERT tools/prereset_backfill.sh no longer defines $fn()" >>"$EVENTS"; exit 1; }
   eval "$block"

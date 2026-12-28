@@ -1515,7 +1515,8 @@ pool_plan_due() { [ "$(pool_plan_key)" = "$POOL_PLAN_KEY" ] || POOL_REPLAN_DUE=1
 # finishes. Past POOL_PLAN_SECS the subshell and everything under it are killed
 # and the queue keeps its order: a re-plan stuck on .git/ct-rows.sqlite writes
 # with swap full launches nothing, and the pool drains to 0. sqlite rolls a killed writer back.
-POOL_PLAN_SECS="${POOL_PLAN_SECS:-600}"
+# On a host this busy 20 seconds of its work take ten minutes, and nothing here waits for it but a sync.
+POOL_PLAN_SECS="${POOL_PLAN_SECS:-1800}"
 POOL_PLAN_POLL="${POOL_PLAN_POLL:-1}"
 # The longest it waits for the host's turn at a pass over the set (whole_set_turn), which is not counted in
 # POOL_PLAN_SECS; past it the queue keeps its order and the plan is due again at the next checkpoint. At a start, with
@@ -1653,20 +1654,38 @@ pool_replan() {
   POOL_PLAN_BUSY=""
 }
 # The puzzles changed since the last look are read for the next plan by a process of its own, no child of this shell: a
-# reload neither waits for it nor stops it (prereset_plan.read_changed). One at a time, in the host's turn.
+# reload neither waits for it nor stops it (prereset_plan.read_changed). One at a time, in the host's turn. Those of
+# them that the queue takes it names in $RUNS/.joining (pool_join).
 pool_read_changed() {
   [ "$DRY_RUN" != 1 ] || return 0
+  pool_has >"$RUNS/.rows_queued"
   ( ( exec 8>"$RUNS/.rows.lock" && flock -n 8 || exit 0
       whole_set_turn "the burn's changed puzzles"
       export CT_ROW_TIMES=1 CT_DEADLINE=$(( $(date +%s) + POOL_PLAN_SECS * 7 / 10 ))
-      timeout -k 5 "$POOL_PLAN_SECS" python3 tools/prereset_plan.py --read-changed "$RUNS/.rows_joined" ) 9>&- & )
+      timeout -k 5 "$POOL_PLAN_SECS" python3 tools/prereset_plan.py --read-changed "$RUNS/.rows_joined" "$RUNS/.rows_queued" "$RUNS/.joining" ) 9>&- & )
+}
+# The ids this pool has: queued, running, in a bag, lent out, or waiting for more tails.
+pool_has() {
+  # shellcheck disable=SC2046 # lists of ids
+  printf '%s\n' "${queue[@]:$at}" ${POOL_RUNS[@]+"${POOL_RUNS[@]}"} $(cat "$RUNS"/*.bag 2>/dev/null) $(cloud_ids) ${POOL_WAITING[@]+"${POOL_WAITING[@]}"}
+}
+# What pool_read_changed found joins the queue at its end; the next re-plan's first order gives each its place.
+pool_join() {
+  local new=()
+  [ -s "$RUNS/.joining" ] && [ "${POOL_REORDER:-0}" = 1 ] || return 0
+  mapfile -t new < <(grep -vxFf <(pool_has | grep .) "$RUNS/.joining")
+  rm -f "$RUNS/.joining"
+  [ ${#new[@]} -gt 0 ] || return 0
+  queue+=("${new[@]}")
+  CLOUD_ASK_US=0
+  echo "--- ${#new[@]} puzzles filed or changed since join the queue: $(( ${#queue[@]} - at )) queued ---"
 }
 # Whether the re-plan, $1 seconds under way, makes room for a reload that is asked: once it has left an order to take,
 # or after POOL_PLAN_GRACE seconds without one. An order already whole is not cut. Only a whole plan brings new ids in,
 # and on a busy day a reload comes every few minutes: the plan after one that was cut has POOL_PLAN_KEPT seconds first,
 # of its own work: while it still waits for the host's turn there is nothing to keep.
 POOL_PLAN_GRACE="${POOL_PLAN_GRACE:-30}"
-POOL_PLAN_KEPT="${POOL_PLAN_KEPT:-300}"
+POOL_PLAN_KEPT="${POOL_PLAN_KEPT:-900}"
 pool_plan_cut() {   # f: pool_replan's own
   [ "$RELOAD_ASKED" = 1 ] && [ "$POOL_HOLD" = 0 ] && [ ! -e "$f.done" ] &&
     { [ "$POOL_REPLAN_CUT" = 0 ] || [ ! -s "$f.began" ] || [ "$1" -ge "$POOL_PLAN_KEPT" ]; } &&
@@ -2227,7 +2246,7 @@ run_pool() {
         pool_replan
       fi
     fi
-    [ "$stop" != 0 ] || pool_release_tails
+    [ "$stop" != 0 ] || { pool_release_tails; pool_join; }
     cloud_tick "$stop"   # the cloud lane: its results landed, its batches topped up
     look_tick   # the second look's side lane: its batch committed, its jobs topped up
     reflag_tick   # the wit flags asked again

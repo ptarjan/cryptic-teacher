@@ -264,6 +264,30 @@ def read_changed_self_test():
             ids = {r["id"] for r in pp.rows_on_record(rows, index, state)}
             if wrong("quiptic-4" not in ids or reads() != ([], False)):
                 print(f"FAIL read_changed kept {sorted(ids)}, or read one twice", file=sys.stderr)
+            # Read at an earlier pass and not queued yet, it joins by the backlog's own judgement, the rest taken as known.
+            import failed_inputs
+            real, asked = (pp.plan_backlog, failed_inputs.skipped_all, failed_inputs.load), []
+
+            def plan_backlog(annotate, solve, rows, known):
+                asked.append((annotate, solve, len(rows), known & {"quiptic-3", "quiptic-4", "quiptic-9"}))
+                return ["quiptic-4", "quiptic-9"], []
+            queued, joining = d / "queued", d / "joining"
+
+            def joins(have):
+                queued.write_text(have)
+                joining.unlink(missing_ok=True)
+                with contextlib.redirect_stderr(io.StringIO()):
+                    pp.read_changed(joined, index, state, row_of, lambda ids: {}, queued, joining)
+                return joining.read_text().split() if joining.exists() else None
+            pp.plan_backlog = plan_backlog
+            failed_inputs.load, failed_inputs.skipped_all = dict, lambda ledger: {"annotate": ["a"], "solve": ["s"]}
+            try:
+                if wrong((got := joins("quiptic-9\n")) != ["quiptic-4"] or asked != [("a", "s", 4, {"quiptic-9"})]):
+                    print(f"FAIL read_changed joins {got}, the backlog asked {asked}", file=sys.stderr)
+                if wrong(joins("quiptic-4\n") is not None or len(asked) != 1):
+                    print("FAIL read_changed: one the queue has was asked about, or joined again", file=sys.stderr)
+            finally:
+                pp.plan_backlog, failed_inputs.skipped_all, failed_inputs.load = real
         finally:
             index_store.listed_rows = listed
             back()
