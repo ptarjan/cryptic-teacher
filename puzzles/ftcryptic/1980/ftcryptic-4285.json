@@ -53,7 +53,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -939,15 +940,42 @@
    },
    "length": 7,
    "clue": {
-    "text": "Caretaker put wrongly jar into jar",
+    "text": "Caretaker put wrongly into jar",
     "enumeration": "7"
    },
    "solution": "JANITOR",
-   "annotationWithheld": {
-    "why": "Clue as held is 'Caretaker put wrongly jar into jar': 'jar' appears twice. The likely print is 'Caretaker put wrongly into jar' (an anagram of INTO JAR), but the first 'jar' is a stray and no page image exists to confirm that.",
-    "clue": "Caretaker put wrongly jar into jar",
-    "answer": "JANITOR",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Caretaker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "put wrongly",
+       "at": 10,
+       "note": "put wrongly means set down in the wrong places, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "into jar",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A caretaker has been stuffed into a jar by mistake.",
+     "definitionFit": "This is the person employed to look after a building and keep it clean, especially in American and Scottish use."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "jar"
+    }
    }
   },
   {
@@ -1193,15 +1221,43 @@
    },
    "length": 5,
    "clue": {
-    "text": "Gloomy doctor with receiver audio receiver",
+    "text": "Gloomy doctor with audio receiver",
     "enumeration": "5"
    },
    "solution": "DREAR",
-   "annotationWithheld": {
-    "why": "Clue as held is 'Gloomy doctor with receiver audio receiver': DR + EAR is clear from 'doctor' and 'audio receiver', but the first 'receiver' is a stray and no page image exists to read the true wording off.",
-    "clue": "Gloomy doctor with receiver audio receiver",
-    "answer": "DREAR",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gloomy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "doctor",
+       "at": 7,
+       "gives": "DR"
+      },
+      {
+       "words": "audio receiver",
+       "at": 19,
+       "gives": "EAR",
+       "note": "an ear receives sound"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A downcast medic is holding a piece of hi-fi equipment.",
+     "walkthrough": "'audio receiver' sounds like hi-fi equipment, but it is a part of the body.",
+     "definitionFit": "It is a mainly poetic word for dismal or cheerless, shortened from a longer adjective."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "receiver"
+    }
    }
   },
   {

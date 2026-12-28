@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -379,15 +380,14 @@
    },
    "length": 6,
    "clue": {
-    "text": "Something put in a remains the same with no direction",
+    "text": "Something put in a proof remains the same with no direction",
     "enumeration": "6"
    },
    "solution": "INSERT",
    "annotationWithheld": {
-    "why": "Held as 'Something put in a remains the same with no direction': words are lost or misplaced, since S in INERT would give the answer but the clue as held has no sound order for it; no page image or web page shows the printed text.",
-    "clue": "Something put in a remains the same with no direction",
-    "answer": "INSERT",
-    "recheck": "the page scan is now shown"
+    "why": "The scan reads 'Something put in a proof remains the same with no direction'. The wordplay runs backwards: it is the answer without its S that gives INERT (remains the same), and no word of the clue signals putting the S in, only 'with no', which signals taking it out.",
+    "clue": "Something put in a proof remains the same with no direction",
+    "answer": "INSERT"
    }
   },
   {
@@ -497,11 +497,70 @@
     "enumeration": "8"
    },
    "solution": "PARTISAN",
-   "annotationWithheld": {
-    "why": "Held as 'Team-leader in Paris with a letter from supporter': T in PARIS plus A is clear, but the words after 'letter from' that would give the final N are lost; no page image or web page shows the printed text.",
-    "clue": "Team-leader in Paris with a letter from supporter",
-    "answer": "PARTISAN",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "supporter",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 12,
+         "note": "in puts one piece within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Paris",
+         "at": 15
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "leader",
+           "at": 5,
+           "note": "the leader of a word is the letter at its front"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Team",
+           "at": 0
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 26,
+       "gives": "A"
+      },
+      {
+       "words": "letter",
+       "at": 28,
+       "gives": "N",
+       "note": "N is simply one letter of the alphabet, and the clue does not say which"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The captain of a team visiting Paris carries a letter from a fan.",
+     "walkthrough": "'letter' is loose: it could be any of the 26, so only the crossings and the definition settle the N.",
+     "definitionFit": "This is a committed follower of a party or cause."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Team-leader"
+    }
    }
   },
   {
@@ -889,15 +948,51 @@
    },
    "length": 8,
    "clue": {
-    "text": "Where some people over club it could smoother",
+    "text": "Where some people live over club it could be smoother",
     "enumeration": "8"
    },
    "solution": "FLATIRON",
-   "annotationWithheld": {
-    "why": "Held as 'Where some people over club it could smoother': FLAT over IRON is clear, but verbs are missing from 'Where some people' and from the definition 'it could smoother'; no page image or web page shows the printed text.",
-    "clue": "Where some people over club it could smoother",
-    "answer": "FLATIRON",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it could be smoother",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 23,
+       "note": "in a down answer, over means one piece stands above the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Where some people live",
+       "at": 0,
+       "gives": "FLAT",
+       "note": "a flat is a British word for an apartment"
+      },
+      {
+       "words": "club",
+       "at": 28,
+       "gives": "IRON",
+       "note": "an iron is a type of golf club"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some residents live above a nightclub, and life there is far from comfortable.",
+     "walkthrough": "'smoother' is a noun here, a thing that smooths clothes. A flat is what Americans call an apartment.",
+     "definitionFit": "It is an old laundry tool, heated and pressed over clothes to take out the creases."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "smoother"
+    }
    }
   },
   {

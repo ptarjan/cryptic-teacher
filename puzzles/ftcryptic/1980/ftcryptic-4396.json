@@ -19,7 +19,8 @@
   "previousOrigin": "model"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1107,15 +1108,50 @@
    },
    "length": 6,
    "clue": {
-    "text": "Employ mother gallery",
+    "text": "Employ mother outside gallery",
     "enumeration": "6"
    },
    "solution": "MUSEUM",
-   "annotationWithheld": {
-    "why": "Held as 'Employ mother gallery': USE (employ) inside MUM (mother) gives the answer, but no word of the clue signals the insertion, and no page image exists to show whether a word was lost.",
-    "clue": "Employ mother gallery",
-    "answer": "MUSEUM",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gallery",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 14,
+       "note": "outside means surrounding, so one piece is wrapped round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mother",
+       "at": 7,
+       "gives": "MUM",
+       "note": "mum is an informal word for a mother"
+      },
+      {
+       "words": "Employ",
+       "at": 0,
+       "gives": "USE",
+       "note": "to employ a thing is to use it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to give a mother a job outside an art gallery.",
+     "walkthrough": "'Employ' looks like hiring somebody, but here it means putting something to work.",
+     "definitionFit": "A gallery is a building where works of art are kept on show, as such an institution does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Employ"
+    }
    }
   },
   {

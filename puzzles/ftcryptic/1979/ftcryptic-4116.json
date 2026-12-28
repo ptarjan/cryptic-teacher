@@ -62,7 +62,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -532,15 +533,42 @@
    },
    "length": 5,
    "clue": {
-    "text": "Window left in part of door Redoute…",
+    "text": "Window left in part of door",
     "enumeration": "5"
    },
    "solution": "PANEL",
-   "annotationWithheld": {
-    "why": "Held as 'Window left in part of door Redoute…': PANE + L for 'part of door' is plain, but 'Redoute…' is stray text run in from the page, no page image can be read and a search found no reprint.",
-    "clue": "Window left in part of door Redoute…",
-    "answer": "PANEL",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part of door",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Window",
+       "at": 0,
+       "gives": "PANE",
+       "note": "a pane is the sheet of glass in a window"
+      },
+      {
+       "words": "left",
+       "at": 7,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has fitted a window into a door and gone away.",
+     "walkthrough": "'left' looks like a verb, but it is only the direction, shortened.",
+     "definitionFit": "Many doors are made of flat rectangular sections set in a frame, and this is one of them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
    }
   },
   {
@@ -927,7 +955,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Read for matriculation initially, then follow the Usinor horses",
+    "text": "Read for matriculation initially, then follow the horses",
     "enumeration": "5,4",
     "separators": [
      {
@@ -937,11 +965,54 @@
     ]
    },
    "solution": "STUDYFORM",
-   "annotationWithheld": {
-    "why": "Held as 'Read for matriculation initially, then follow the Usinor horses': STUDY + FOR + M for 'follow the horses' is plain, but 'Usinor' is stray text run in from the page, no page image can be read and a search found no reprint.",
-    "clue": "Read for matriculation initially, then follow the Usinor horses",
-    "answer": "STUDYFORM",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "follow the horses",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Read",
+       "at": 0,
+       "gives": "STUDY",
+       "note": "to read a subject is to study it, especially at university"
+      },
+      {
+       "words": "for",
+       "at": 5,
+       "gives": "FOR"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 23,
+         "note": "initially means at the start, so only the opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "matriculation",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student works for a university entrance exam and then takes up racing.",
+     "walkthrough": "'Read' is the British use, as in reading law at Oxford. In racing, a horse's form is its record of past results.",
+     "definitionFit": "Punters who follow racing look closely at the horses' past results before they bet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "follow"
+    }
    }
   },
   {

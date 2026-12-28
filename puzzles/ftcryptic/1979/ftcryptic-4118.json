@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -585,15 +586,53 @@
    },
    "length": 5,
    "clue": {
-    "text": "Fish with ale could be per feet",
+    "text": "Fish with ale could be perfect",
     "enumeration": "5"
    },
    "solution": "IDEAL",
-   "annotationWithheld": {
-    "why": "Held as 'Fish with ale could be per feet': 'per feet' is a misreading of 'perfect', but IDE (fish) with ALE gives six letters, not the five of IDEAL, and no word removes one. No page image can be read and a search found no reprint.",
-    "clue": "Fish with ale could be per feet",
-    "answer": "IDEAL",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "perfect",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fish",
+       "at": 0,
+       "gives": "ID",
+       "note": "id is a rarer spelling of ide, a freshwater fish of the carp family"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "could be",
+         "at": 14,
+         "note": "could be means the letters might be arranged another way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ale",
+         "at": 10
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plate of fish and a pint of beer might make the best of meals.",
+     "walkthrough": "The fish is usually spelt with a final E, which would give one letter too many; its short form is the one needed.",
+     "definitionFit": "Something that could not be bettered is just what one would wish for."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "perfect"
+    }
    }
   },
   {
