@@ -43,6 +43,7 @@ from pathlib import Path
 import coverage_plans
 import local_config
 import pile_notes
+import pile_reasons
 import progress
 import series as series_meta
 import wake_room
@@ -69,11 +70,13 @@ IDLE = HOUR              # no work for this long alarms
 AGAIN = 3 * HOUR         # and the same spell again after this
 ROOM_GAP = HOUR          # a room is woken at most this often
 RECHECK = 3 * HOUR       # a wait nobody has checked for this long is asked about, and a room at most this often
+ACCOUNT_GAP = HOUR / 2   # code looks for the reasons itself (account) at most this often
 GREW = 10                # a pile at more than twice the size its wait's reason was given at, and this many over, has outgrown it
 LISTED = 15              # piles a wake gives a line each; the rest it names
 TURN_MAX = 3 * HOUR      # how long "its worker is busy on another paper" excuses a pile
 DARK_IDLE = 24 * HOUR    # nothing finished for this long, where no record of the work reaches here
 FEED_STALE = HOUR        # the desktop feed is down: its newest line is older (it writes one every ten minutes)
+GALE_KEPT = 10 * 24 * HOUR  # how long the archive's answer for a date is kept
 COUNT_HOUR = 6           # the nightly count's hour
 #: A first run reads this much of each log's end, and this far back in the commits.
 FIRST_BYTES, FIRST_AGE = 8_000_000, 24 * HOUR
@@ -162,7 +165,7 @@ def new_lines(path, marks):
 
 def gale_paper(prod, date, kind=None):
     """The series of a page of product `prod` printed on `date`, None when it is none of ours."""
-    if kind:
+    if kind and not kind.startswith("page-"):
         return KINDS.get(kind) or KINDS.get(kind.split("-")[0])
     weekday, sunday = GALE.get(prod, (None, None))
     try:
@@ -182,13 +185,13 @@ def gale_events(marks, kinds):
             if val.get("doc") and kind:
                 kinds[val["doc"].upper()] = kind
             out.append({"at": epoch(val["at"]), "paper": gale_paper(parts[0], parts[-1], kind), "key": parts[-1],
-                        "action": "lookup"})
+                        "action": "lookup", "said": "found" if val.get("doc") else "none"})
     for row in new_lines(FETCHED, marks):
         val = row.get("_val")
         if isinstance(val, dict) and epoch(val.get("at")):
             kind = kinds.pop(str(row.get("_key")).upper(), None)
             out.append({"at": epoch(val["at"]), "paper": gale_paper(val.get("prod"), val.get("date"), kind),
-                        "key": val.get("date"), "action": "download"})
+                        "key": val.get("date"), "action": "download", "said": "came"})
     return out
 
 
@@ -382,14 +385,19 @@ def index(state):
     return out
 
 
+def names(ev):
+    """What the nightly map may call an event's puzzle: its print date, its number, or (the Canberra Times's) its id."""
+    return str(ev.get("key")), str(ev.get("number")), f"{ev.get('paper')}-{ev.get('number')}"
+
+
 def pile_of(state, known, ev):
     """The pile an event belongs to, or None: its own word, the nightly map's (`known`, the paper's), or
     a guess."""
     if ev.get("pile"):
         return ev["pile"]
-    for k in (ev.get("key"), ev.get("number")):
-        if str(k) in known:
-            return known[str(k)]
+    for k in names(ev):
+        if k in known:
+            return known[k]
     if known and ev["action"] in ("lookup", "download"):
         return None  # asked for a puzzle that is filed already, or outside the target
     sizes = {k: state["piles"].get(f"{ev['paper']}/{k}", {}).get("n", 0) for k in DEFAULTS.get(ev["action"], READ)}
@@ -434,11 +442,13 @@ def record(state, where, ev):
         row = piles.setdefault(f"{s}/{ev['pile']}", {"n": 0})
         row.update(until=epoch(ev.get("until")), why=ev.get("why"), noted=at, checked=at, estimated=False, sized=ev.get("of") or row["n"])
         row.pop("found", None)
+        pile_reasons.answered(row, at)
         return
     if action == "checked":  # a look at why it waits: no work on the pile, and no later end
         row = piles.get(f"{s}/{ev['pile']}")
         if row is not None:
             row.update(checked=at, found=ev.get("found"), sized=row["n"])
+            pile_reasons.answered(row, at)
         return
     known = where.setdefault(s, {})
     pile = pile_of(state, known, ev)
@@ -463,9 +473,9 @@ def record(state, where, ev):
         resize(state, f"{s}/{pile}", -1, at)
         if to:
             resize(state, f"{s}/{to}", 1, at)
-    for k in (ev.get("key"), ev.get("number")):
-        if str(k) in known:
-            known[str(k)] = state["moved"][f"{s}/{k}"] = to
+    for k in names(ev):
+        if k in known:
+            known[k] = state["moved"][f"{s}/{k}"] = to
 
 
 def update(state, now):
@@ -478,6 +488,10 @@ def update(state, now):
     old = state.get("commit") or git("rev-list", "-1", f"--before={int(now - FIRST_AGE)}", new).decode().strip()
     events = [*gale_events(marks, state.setdefault("kinds", {})), *edition_events(marks), *ft_events(marks), *book_events(marks),
               *noted_events(marks), *feed_events(marks), *(commit_events(old, new) if old != new else ())]
+    if "gale" not in state:  # what the archive said before this was kept
+        pile_reasons.note_gale(state, gale_events({}, {}))
+    pile_reasons.note_gale(state, events)
+    state["gale"] = {k: v for k, v in state["gale"].items() if now - v[1] < GALE_KEPT}
     state["commit"] = new
     for ev in sorted(events, key=lambda e: e["at"]):
         record(state, where, ev)
@@ -555,6 +569,38 @@ def statuses(state, now):
             if pile.get("n") and name.split("/", 1)[1] in coverage_plans.PLANS}
 
 
+def only(pile):
+    """What a wake adds for a pile account() explained but for a few."""
+    ids = pile.get("open") or ()
+    more = f" and {len(ids) - LISTED} more" if len(ids) > LISTED else ""
+    return f" Code accounts for all but {len(ids)} of them, so look at these alone: {' '.join(ids[:LISTED])}{more}." if ids else ""
+
+
+def account(state, now):
+    """Give each pile about to be asked about its reason where code can say why every puzzle in it waits (pile_reasons)."""
+    due = {name for rows in (*alarms(state, now).values(), *unchecked(state, now).values()) for name, _ in rows}
+    due = {k: [n for n in due if n.split("/", 1)[1] in k] for k in (pile_reasons.HINTS, pile_reasons.PAGES)}
+    if not any(due.values()) or now - state.get("accounted", 0) < ACCOUNT_GAP:
+        return
+    state["accounted"] = now
+    busy = collections.Counter()
+    for name, pile in state["piles"].items():
+        kind = worker(name) and ("hints" if name.split("/", 1)[1] in pile_reasons.HINTS else worker(name))
+        busy[kind] = max(busy[kind], pile.get("work", 0))
+
+    def moving(name):
+        return now - busy["hints" if name.split("/", 1)[1] in pile_reasons.HINTS else worker(name)] < RECHECK
+    for kind, rows in due.items():
+        try:
+            found = rows and (pile_reasons.of_hints(state, now) if kind is pile_reasons.HINTS else
+                              pile_reasons.of_pages(state, now, index(state), gale_paper))
+        except (OSError, EOFError, ValueError, KeyError) as err:
+            print(f"no reasons for {', '.join(kind)}: {err!r}", file=sys.stderr)
+            continue
+        if found:
+            pile_reasons.settle(state, now, rows, found, moving)
+
+
 def alarms(state, now):
     """{room: [(pile, line)]} of the piles to alarm about, the largest first."""
     out = collections.defaultdict(list)
@@ -576,7 +622,7 @@ def alarms(state, now):
             line = f"last finished one {local(last_done(pile))}; no record of the work between reaches the tracker"
         else:
             continue
-        out[plan.owner].append((name, f"- {s} {key}: {pile['n']:,} puzzles, {line}"))
+        out[plan.owner].append((name, f"- {s} {key}: {pile['n']:,} puzzles, {line}.{only(pile)}"))
     return dict(out)
 
 
@@ -596,7 +642,7 @@ def unchecked(state, now):
         out[coverage_plans.plan(s, key).owner].append(
             (name, f"- {s} {key}: {pile['n']:,} puzzles, waits until {local(pile['until'])}, last checked {checked}. "
                    + (f"It has outgrown its reason, given for {pile['sized']:,}, and no longer counts as waiting. " if over else "")
-                   + f"Reason: {why}"))
+                   + f"Reason: {why}{only(pile)}"))
     return dict(out)
 
 
@@ -619,6 +665,7 @@ def recheck(state, now, tell):
 def wake(state, now, tell=wake_room.wake):
     """Wake each owner with a pile that stands still and was not told of this spell in AGAIN: one wake, naming all.
     Then recheck() the waits."""
+    account(state, now)
     rooms = state.setdefault("rooms", {})
 
     def told(name):

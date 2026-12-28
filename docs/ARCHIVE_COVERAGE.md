@@ -213,4 +213,6 @@ no work. A pile whose work no log shows is said to be so, and alarms only after 
 no log is recorded with `pile_track.py note PAPER PILE`; a pile that waits for something says so with `pile_track.py
 wait PAPER PILE --until TIME --why TEXT`, which holds its alarm until then. A reason can stop being true before that,
 so a waiting pile nobody has checked for three hours is named to its room, which proves the wait and answers with
-`pile_track.py checked PAPER PILE --found TEXT`.
+`pile_track.py checked PAPER PILE --found TEXT`. For the answers, hints, download and unlisted piles
+`tools/pile_reasons.py` first sorts every puzzle by what the hint writer and the downloader keep; where that accounts
+for all of them it writes the check and the reason itself, and otherwise the wake names the puzzles left over.
