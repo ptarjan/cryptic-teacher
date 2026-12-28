@@ -164,6 +164,27 @@ def linked_form(light, text):
     return f"{tails} {text[LABEL.match(text).end():]}"
 
 
+def bracketed_label(light, text):
+    """`text` with the further numbers of a linked clue's label, typed bare after the line's own number ("1 & 4 English": "& 4
+    English"), in the form LABEL reads, "(1 & 4) English"; `text` itself where it opens with no "&" and number."""
+    m = re.match(r"((?:&\s*\d{1,2}\s+)+)(?=\W*[^\W\d_])", text or "")
+    return f"({light.split('-')[0]} {m.group(1).strip()}) {text[m.end():]}" if m else text
+
+
+def labels_named(readings, lengths):
+    """{leader: [leader, tail, ...]} of the links that the label of a clue names in every one of two or more `readings` ({reader:
+    {light: (text, count)}}) alike, each tail the one light of `lengths` its number can be (resolved_tails) and clued by no
+    reader. A light named twice, or a leader that is another's tail, links nothing."""
+    out = {}
+    for light in lengths if len(readings) > 1 else ():
+        named = [resolved_tails(light, r, lengths) if light in r and labelled(light, r[light][0]) else None
+                 for r in readings.values()]
+        if named[0] and all(n == named[0] for n in named) and not any(k in r for k in named[0] for r in readings.values()):
+            out[light] = [light, *named[0]]
+    uses = collections.Counter(k for group in out.values() for k in group)
+    return {k: group for k, group in out.items() if all(uses[t] == 1 for t in group)}
+
+
 def split_word(split, whole):
     """Whether `split` is `whole` but for one word of it set as two ("be longed", "belonged")."""
     from puzzle_io import clue_words
@@ -1688,6 +1709,8 @@ def main(argv=None):
             return write(where, puzzle, verdict)
         return commit
 
+    typed_by = {}  # {a Nation page: its readings, their labels in (settled drops those)}
+
     def settle(pid, own=None, prints=None):
         """settled() of the page's readers, its row noted and its differing lines printed; None when the page is held."""
         import clue_text
@@ -1703,6 +1726,10 @@ def main(argv=None):
                 row.setdefault("readers", {})[name] = why
             else:
                 into[name] = {**clues, **(figure_clues(folder / f"{stem_of[pid]}.txt") if row["series"] == "listener" else {})}
+        if row["series"] == "nation":
+            for said in (*readings.values(), *looks.values()):
+                said.update({k: (bracketed_label(k, t), n) for k, (t, n) in said.items()})
+            typed_by[pid] = {name: dict(said) for name, said in readings.items()}
         renumbered_twice(told_of.get(pid) or {}, readings)
         for light in told_of.get(pid, {}).get("nocount") or ():
             for said in (*readings.values(), *looks.values()):
@@ -1777,7 +1804,8 @@ def main(argv=None):
             row["result"] = f"gate: the grid's lights stand in patches apart, and {short} have no typed clue and count"[:300]
             return
         unprinted = unprinted_of(pid, copy_, clues) if readers > 1 else set()
-        puzzle, why = held_copies.typed_copy(fa, copy_, clues, alike, like, unprinted)
+        linked = labels_named(typed_by.get(pid) or {}, {held_copies.light_of(e): e["length"] for e in copy_["entries"]})
+        puzzle, why = held_copies.typed_copy(fa, copy_, clues, alike, like, unprinted, linked)
         if unprinted and not why:
             # decide() files only a puzzle whole of clues: one the paper left a clue out of goes through the write gates
             import quick_set_held

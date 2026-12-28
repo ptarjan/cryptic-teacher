@@ -490,6 +490,31 @@ def test_a_count_in_words_is_held_to_its_light():
         assert "does not fill" in typed.worded_misfit(puzzle((5, 9, text))), text
 
 
+def test_two_readers_labels_link_lights_of_a_list_with_no_counts():
+    """nation-22 opens "1 & 4 English version of Cavalleria Rusticana", in a list that prints no counts."""
+    text = "English version of Cavalleria Rusticana"
+    assert typed.bracketed_label("1-across", "& 4 " + text) == "(1 & 4) " + text
+    for plain in (text, "&c. at 4", "4 men"):
+        assert typed.bracketed_label("1-across", plain) == plain
+    lengths = {"1-across": 6, "4-across": 8, "1-down": 5}
+    one, two = {"1-across": ("(1 & 4) " + text, None)}, {"1-across": ("(1, 4) " + text, None)}
+    assert typed.labels_named({"a": one, "b": two}, lengths) == {"1-across": ["1-across", "4-across"]}
+    for readings, cells in (({"a": one}, lengths), ({"a": one, "b": {"1-across": (text, None)}}, lengths),
+                            ({"a": one, "b": {**two, "4-across": ("Words", None)}}, lengths),
+                            ({"a": one, "b": two}, {**lengths, "4-down": 5}), ({"a": one, "b": two}, {"1-across": 6})):
+        assert typed.labels_named(readings, cells) == {}
+    import file_archive_org_puzzles as fa
+    own = {"enumeration": "5", "countFrom": "grid"}
+    copy_ = {"entries": [{"number": int(k.split("-")[0]), "direction": k.split("-")[1], "length": n, "clue": {"text": "Od", **own}}
+                         for k, n in lengths.items()]}
+    clues = {"1-across": (text, None), "1-down": ("Kept", None)}
+    assert "missing ['4-across']" in held.typed_copy(fa, copy_, clues)[1]
+    puzzle, why = held.typed_copy(fa, copy_, clues, linked={"1-across": ["1-across", "4-across"]})
+    first, tail, _ = puzzle["entries"]
+    assert why is None and first["group"] == ["1-across", "4-across"] and tail["clue"] == {"text": "See 1"}
+    assert first["clue"] == {"text": text, "enumeration": "14", "countFrom": "grid"}
+
+
 def test_a_link_label_may_letter_its_numbers():
     text = "(9U, 57A) Not to be confused"
     assert typed.unlabelled("9-down", text) == ("Not to be confused", [9, 57])

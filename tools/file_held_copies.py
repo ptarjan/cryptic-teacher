@@ -249,11 +249,12 @@ def odd_alike(text):
                               if why != "a stray letter" or raw in ocr_clues.lone_printed(text)))
 
 
-def typed_copy(fa, copy_, clues, alike=(), like=None, unprinted=()):
+def typed_copy(fa, copy_, clues, alike=(), like=None, unprinted=(), linked=None):
     """(the copy with the typed clues in place of the machine's, None), or (None, the gate they fail). `alike`: the lights
     two readers typed letter for letter alike, whose odd tokens are the print's (odd_alike). `like`: the puzzle whose clues
     show whether the paper prints counts, for a copy with none read (default: the copy). `unprinted`: lights the page prints
-    no clue for, filed {"missing": true}."""
+    no clue for, filed {"missing": true}. `linked` {leader: its group}: links the printed labels name (file_typed_pages.labels_named),
+    the only evidence of one in a list that prints no counts."""
     import puzzle_io
     import quick_set_held
     lengths = {light_of(e): e.get("length") for e in copy_["entries"]}
@@ -261,11 +262,12 @@ def typed_copy(fa, copy_, clues, alike=(), like=None, unprinted=()):
     # papers count the answer of several words alone, "(3-4)" (The Nation, 1943-46): a count of one part is of another kind
     like = like or copy_
     countless = all(not count or re.search(r"\d\D+\d", count) for _, count in clues.values()) and count_of("", like, 0) is not None
-    bare = {k: count_of(text, like, lengths[k]) for k, (text, count) in clues.items()
+    lengths_of = {**lengths, **{k: sum(lengths[t] for t in group) for k, group in (linked or {}).items()}}
+    bare = {k: count_of(text, like, lengths_of[k]) for k, (text, count) in clues.items()
             if k in lengths and not count} if countless else {}
     clues = {k: (text, count or bare.get(k, {}).get("enumeration")) for k, (text, count) in clues.items()}
     lengths = {k: v for k, v in lengths.items() if k not in unprinted}
-    tails = linked_tails(copy_, clues, lengths)
+    tails = {**linked_tails(copy_, clues, lengths), **(linked or {})}
     said = {k: clues[k][0] for group in tails.values() for k in group[1:] if k in clues}
     for leader, group in tails.items():
         lengths = {**{k: v for k, v in lengths.items() if k not in group[1:]}, leader: sum(lengths[k] for k in group)}
@@ -283,6 +285,8 @@ def typed_copy(fa, copy_, clues, alike=(), like=None, unprinted=()):
         if light_of(e) in kept:
             if light_of(e) in said:  # "See 13" as typed; else the copy's own, the page printing no line for it
                 e["clue"] = {"text": said[light_of(e)]}
+            elif light_of(e) in {k for group in (linked or {}).values() for k in group[1:]}:
+                e["clue"] = {"text": f"See {next(g[0] for g in linked.values() if light_of(e) in g).split('-')[0]}"}
             continue
         text, count = clues[light_of(e)]
         e["clue"] = {"text": text, **(bare[light_of(e)] if light_of(e) in bare else {"enumeration": count} if count else {})}
