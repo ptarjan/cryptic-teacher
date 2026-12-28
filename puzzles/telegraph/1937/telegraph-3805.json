@@ -15,8 +15,67 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-28",
+  "check": "37 entries, 70 crossings, 0 conflicts, agrees with the 29 answers the paper printed",
+  "printed": {
+   "1-down": "KELPIE",
+   "2-down": "TOILET",
+   "3-down": "DRAPER",
+   "4-down": "STREAK",
+   "8-across": "DEMOCRAT",
+   "10-across": "APPLEPIE",
+   "14-across": "HELTERSKELTER",
+   "15-down": "EAGLE",
+   "16-down": "SALVO",
+   "17-down": "EXITS",
+   "18-down": "TAGUS",
+   "19-across": "AROMA",
+   "20-down": "SPOT",
+   "21-down": "ROPE",
+   "22-across": "GALLING",
+   "23-across": "PROWL",
+   "24-down": "WRECKER",
+   "25-across": "PREPOSSESSION",
+   "26-down": "PETREL",
+   "27-down": "SPLICE",
+   "28-down": "EMBLEM",
+   "29-down": "SLEEPY",
+   "30-down": "OBTUSE",
+   "31-across": "TREE",
+   "32-down": "RURAL",
+   "33-across": "LIBRETTO",
+   "34-across": "BROKER",
+   "35-across": "CHEAPEST",
+   "36-across": "FLORAL"
+  },
+  "looked": {
+   "5-across": {
+    "answer": "SUPPLE",
+    "sure": 90,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "SERIAL",
+    "sure": 97,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "PLASTER",
+    "sure": 96,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "LOOSE",
+    "sure": 95,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +89,12 @@
     "text": "The head of this sprite grew in the sea",
     "enumeration": "6"
    },
-   "solution": "KELPIE"
+   "solution": "KELPIE",
+   "annotationWithheld": {
+    "why": "The head of this sprite grew in the sea: only the first four letters (KELP, seaweed) are clued; no clue word gives the closing IE",
+    "clue": "The head of this sprite grew in the sea",
+    "answer": "KELPIE"
+   }
   },
   {
    "number": 2,
@@ -44,7 +108,12 @@
     "text": "The rising man makes it, but it is hard work to start with",
     "enumeration": "6"
    },
-   "solution": "TOILET"
+   "solution": "TOILET",
+   "annotationWithheld": {
+    "why": "The rising man makes it, but it is hard work to start with: only the first four letters (TOIL, hard work) are clued; no clue word gives the closing ET",
+    "clue": "The rising man makes it, but it is hard work to start with",
+    "answer": "TOILET"
+   }
   },
   {
    "number": 3,
@@ -58,7 +127,12 @@
     "text": "This tradesman embraces a simian",
     "enumeration": "6"
    },
-   "solution": "DRAPER"
+   "solution": "DRAPER",
+   "annotationWithheld": {
+    "why": "This tradesman embraces a simian: only the middle (APE) is clued; no clue word gives the DR and R round it",
+    "clue": "This tradesman embraces a simian",
+    "answer": "DRAPER"
+   }
   },
   {
    "number": 4,
@@ -72,7 +146,48 @@
     "text": "Without the third letter a flash would be flesh",
     "enumeration": "6"
    },
-   "solution": "STREAK"
+   "solution": "STREAK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a flash",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Without",
+       "at": 0,
+       "note": "without has an old sense of outside, so one piece stands outside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "flesh",
+       "at": 42,
+       "gives": "STEAK",
+       "note": "steak is a cut of meat, the flesh of an animal"
+      },
+      {
+       "words": "the third letter",
+       "at": 8,
+       "gives": "R",
+       "note": "the clue counts along the word wanted: its third letter is an R, the one the shorter word lacks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sudden glimmer of light would turn into meat if one letter were missing.",
+     "walkthrough": "The clue works backwards: it says what the word wanted would become if it lost a letter, so put that letter back.",
+     "definitionFit": "A bolt of lightning shows as a sudden narrow line of light across the sky."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flash"
+    }
+   }
   },
   {
    "number": 5,
@@ -85,6 +200,34 @@
    "clue": {
     "text": "Not a stiff word to start with",
     "enumeration": "6"
+   },
+   "solution": "SUPPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a stiff word to start with",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a stiff word to start with",
+       "at": 0,
+       "note": "a word for something that bends easily, and the opening across clue of the puzzle, so it is the word you start with"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is the first across clue, so 'to start with' is a wink at the solver beginning the puzzle; 'stiff' can mean difficult as well as rigid.",
+     "definitionFit": "Something pliant bends easily, which is the opposite of being stiff."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stiff"
+    }
    }
   },
   {
@@ -98,6 +241,34 @@
    "clue": {
     "text": "This story may be a good one in parts",
     "enumeration": "6"
+   },
+   "solution": "SERIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This story may be a good one in parts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This story may be a good one in parts",
+       "at": 0,
+       "note": "the parts are the instalments in which a magazine or a broadcaster puts out a long tale"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Good in parts' recalls the curate's egg, a British saying for something of mixed quality; here the parts are instalments.",
+     "definitionFit": "A tale published in instalments reaches its readers one part at a time."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "parts"
+    }
    }
   },
   {
@@ -111,6 +282,32 @@
    "clue": {
     "text": "Part of the first-aid box",
     "enumeration": "7"
+   },
+   "solution": "PLASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of the first-aid box",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Part of the first-aid box",
+       "at": 0,
+       "note": "a plain description of a sticky dressing kept with the bandages for small cuts"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a plain description with no letter play; British speakers use this word for what Americans call a Band-Aid.",
+     "definitionFit": "A sticky dressing for cuts is a standard item in any first-aid kit."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -124,6 +321,33 @@
    "clue": {
     "text": "At large, apparently",
     "enumeration": "5"
+   },
+   "solution": "LOOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "At large, apparently",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "At large, apparently",
+       "at": 0,
+       "note": "a plain description of something that has got free, such as an escaped animal"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Large' suggests size, but 'at large' is the set phrase for having escaped.",
+     "definitionFit": "An escaped prisoner who is at large is free and not tied up or confined."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "large"
+    }
    }
   },
   {
@@ -138,7 +362,61 @@
     "text": "If this political fellow could not be got in straightforwardly in America would they say \"Drat, come in backwards!\"?",
     "enumeration": "8"
    },
-   "solution": "DEMOCRAT"
+   "solution": "DEMOCRAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If this political fellow could not be got in straightforwardly in America would they say \"Drat, come in backwards!\"?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 101,
+       "pick": 3,
+       "note": "in is a direction for entering, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Drat",
+       "at": 90,
+       "note": "the mild oath, used letter for letter"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backwards",
+         "at": 104,
+         "note": "backwards tells you to read the letters from last to first"
+        }
+       ],
+       "parts": [
+        {
+         "words": "come",
+         "at": 96,
+         "note": "the word used as printed, before anything is done to it"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Frustrated American campaigners tell a candidate who cannot get elected normally to enter back to front.",
+     "walkthrough": "The quoted exclamation is the whole construction, and the rest of the clue paints the American politician it describes.",
+     "definitionFit": "The clue pictures an American party politician whom supporters are trying to get into office."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "in"
+    }
+   }
   },
   {
    "number": 9,
@@ -151,6 +429,41 @@
    "clue": {
     "text": "Motive concerning offspring",
     "enumeration": "6"
+   },
+   "solution": "REASON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Motive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "concerning",
+       "at": 7,
+       "gives": "RE",
+       "note": "re means about or concerning, as at the head of a business letter"
+      },
+      {
+       "words": "offspring",
+       "at": 18,
+       "gives": "ASON",
+       "note": "a son is one kind of offspring, taken here with its article"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's motive has to do with their children.",
+     "walkthrough": "'Concerning' reads as the ordinary word joining 'Motive' to 'offspring', but it supplies letters of its own.",
+     "definitionFit": "A motive is the cause that explains why somebody does something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "concerning"
+    }
    }
   },
   {
@@ -165,7 +478,46 @@
     "text": "All that is needed for this sweet dish is just peel and a pip",
     "enumeration": "8"
    },
-   "solution": "APPLEPIE"
+   "solution": "APPLEPIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "All that is needed for this sweet dish is just peel and a pip",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "All that is needed for",
+       "at": 0,
+       "note": "what is needed for a dish is its ingredients, so these letters are to be mixed together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "peel",
+       "at": 47
+      },
+      {
+       "words": "a pip",
+       "at": 56
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A recipe for a pudding calls for nothing but fruit skin and a seed.",
+     "walkthrough": "The ingredients are letters, not food; the grid runs the two words of the dish together.",
+     "definitionFit": "The pudding is made from a fruit that has both peel and pips."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "needed"
+    }
+   }
   },
   {
    "number": 11,
@@ -178,6 +530,44 @@
    "clue": {
     "text": "Sounds like what might drop because of a row",
     "enumeration": "4"
+   },
+   "solution": "TIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a row",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "TIER",
+     "indicators": [
+      {
+       "text": "Sounds like",
+       "at": 0,
+       "note": "sounds like means a word is taken as it is heard, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "what might drop",
+       "at": 12,
+       "gives": "TEAR",
+       "note": "a tear is a drop that falls from the eye"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A noise suggests something may fall after a quarrel.",
+     "walkthrough": "'Row' looks like a quarrel, rhyming with 'cow', the kind that ends in crying; the definition is the other word, rhyming with 'go'.",
+     "definitionFit": "Seats in a theatre rise in rows, one level above another."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "row"
+    }
    }
   },
   {
@@ -191,6 +581,12 @@
    "clue": {
     "text": "In about or going up",
     "enumeration": "4"
+   },
+   "solution": "IRON",
+   "annotationWithheld": {
+    "why": "In about or going up: IN round OR reversed gives every letter of IRON, and that uses every word of the clue, so no word defines the answer",
+    "clue": "In about or going up",
+    "answer": "IRON"
    }
   },
   {
@@ -204,6 +600,12 @@
    "clue": {
     "text": "By this I sing understand",
     "enumeration": "4"
+   },
+   "solution": "READ",
+   "annotationWithheld": {
+    "why": "By this I sing understand: 'understand' defines READ, but 'By this I sing' neither defines it nor builds its letters, and the wording looks garbled with no scan to check it",
+    "clue": "By this I sing understand",
+    "answer": "READ"
    }
   },
   {
@@ -218,7 +620,32 @@
     "text": "Pell-mell",
     "enumeration": "13"
    },
-   "solution": "HELTERSKELTER"
+   "solution": "HELTERSKELTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pell-mell",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pell-mell",
+       "at": 0,
+       "note": "an adverb for moving in confused, headlong haste"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a bare synonym: one rhyming expression for disorderly haste stands for another.",
+     "definitionFit": "Both rhyming expressions describe rushing along in disorderly haste."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 15,
@@ -229,10 +656,53 @@
    },
    "length": 5,
    "clue": {
-    "text": "In his flighty offspring he is fitted tea \"T\"",
+    "text": "In his flighty offspring he is fitted to a \"T\"",
     "enumeration": "5"
    },
-   "solution": "EAGLE"
+   "solution": "EAGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In his flighty offspring he is fitted to a \"T\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "fitted to a",
+       "at": 31,
+       "note": "fitted to a letter says the word wanted has that letter joined on, so take it off the longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "his flighty offspring",
+       "at": 3,
+       "gives": "EAGLET",
+       "note": "an eaglet is a young bird of prey, flighty because it flies"
+      },
+      {
+       "words": "T",
+       "at": 44,
+       "gives": "T",
+       "note": "the letter as printed in the clue"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A father sees himself perfectly matched in his giddy child.",
+     "walkthrough": "'To a T' means exactly, but here it is a real letter T: the parent with a T added gives the name of its young.",
+     "definitionFit": "The parent is a large bird of prey whose chick bears its name with one more letter."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flighty"
+    }
+   }
   },
   {
    "number": 16,
@@ -246,7 +716,12 @@
     "text": "A constituent of Sal volatile",
     "enumeration": "5"
    },
-   "solution": "SALVO"
+   "solution": "SALVO",
+   "annotationWithheld": {
+    "why": "A constituent of Sal volatile: SALVO is hidden in 'Sal volatile' and that uses every word but 'A', so no word defines the answer",
+    "clue": "A constituent of Sal volatile",
+    "answer": "SALVO"
+   }
   },
   {
    "number": 17,
@@ -261,7 +736,34 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "EXITS"
+   "solution": "EXITS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What to make for after the show",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What to make for after the show",
+       "at": 0,
+       "note": "to make for a place is to head towards it, as an audience does when the curtain falls"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Make for' looks like preparing something, perhaps supper; it means head towards.",
+     "definitionFit": "A theatre audience heads for the ways out once the performance ends."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "make"
+    }
+   }
   },
   {
    "number": 18,
@@ -272,10 +774,37 @@
    },
    "length": 5,
    "clue": {
-    "text": "Something current interest in the Peninsula",
+    "text": "Something of current interest in the Peninsula",
     "enumeration": "5"
    },
-   "solution": "TAGUS"
+   "solution": "TAGUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something of current interest in the Peninsula",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Something of current interest in the Peninsula",
+       "at": 0,
+       "note": "the current is flowing water, and the Peninsula is the Iberian one, Spain and Portugal"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Current' suggests news; it is the flow of a river, and the Peninsula is Spain and Portugal, as in the Peninsular War.",
+     "definitionFit": "It is the longest river of Iberia, reaching the sea at Lisbon."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "current"
+    }
+   }
   },
   {
    "number": 19,
@@ -289,7 +818,44 @@
     "text": "Sounds like a tramp, possibly, but does not offend the nose",
     "enumeration": "5"
    },
-   "solution": "AROMA"
+   "solution": "AROMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "does not offend the nose",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "AROMA",
+     "indicators": [
+      {
+       "text": "Sounds like",
+       "at": 0,
+       "note": "sounds like means the words are taken as they are heard, not as they are spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a tramp, possibly",
+       "at": 12,
+       "gives": "AROAMER",
+       "note": "a roamer is a wanderer, and a tramp is one possible example"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone seems to be a vagrant, though a surprisingly clean one.",
+     "walkthrough": "The match works in British speech, where the final R of the wanderer is silent.",
+     "definitionFit": "The word is used of pleasant smells, such as coffee, which the nose welcomes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tramp"
+    }
+   }
   },
   {
    "number": 20,
@@ -303,7 +869,34 @@
     "text": "The invention of this introduced a revolution into cooking",
     "enumeration": "4"
    },
-   "solution": "SPOT"
+   "solution": "SPIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The invention of this introduced a revolution into cooking",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The invention of this introduced a revolution into cooking",
+       "at": 0,
+       "note": "the revolution is a literal turning, that of a joint of meat before the fire"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Revolution' looks like a great change in the kitchen; it is the turning of roasting meat. The printed solution has a different vowel, in an uncrossed square.",
+     "definitionFit": "It is the rod on which meat is turned round and round as it roasts."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "revolution"
+    }
+   }
   },
   {
    "number": 21,
@@ -317,7 +910,41 @@
     "text": "Part of Europe that might easily be stranded",
     "enumeration": "4"
    },
-   "solution": "ROPE"
+   "solution": "ROPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that might easily be stranded",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Part of",
+       "at": 0,
+       "note": "part of says that only a run of the letters that follow is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Europe",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some region of the Continent could readily be cut off.",
+     "walkthrough": "'Stranded' suggests being left helpless; here it means made of strands.",
+     "definitionFit": "A thick cord is made by twisting strands together, so it can be called stranded."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stranded"
+    }
+   }
   },
   {
    "number": 22,
@@ -331,7 +958,60 @@
     "text": "There's a bad turn in the group; it's most irritating",
     "enumeration": "7"
    },
-   "solution": "GALLING"
+   "solution": "GALLING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "most irritating",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "in puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the group",
+       "at": 22,
+       "gives": "GANG",
+       "note": "a gang is a group of people"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn",
+         "at": 14,
+         "note": "to turn something is to make it face the other way, so its letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bad",
+         "at": 10,
+         "gives": "ILL",
+         "note": "ill means bad, as in ill fortune"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One member of a troupe performs an awful act, to everyone's annoyance.",
+     "walkthrough": "'A bad turn' looks like a poor stage act or a dizzy spell; 'turn' is an instruction here.",
+     "definitionFit": "Something that vexes or chafes you badly is very irritating."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
+   }
   },
   {
    "number": 23,
@@ -345,7 +1025,12 @@
     "text": "Animals on this don't make the middle, as a rule",
     "enumeration": "5"
    },
-   "solution": "PROWL"
+   "solution": "PROWL",
+   "annotationWithheld": {
+    "why": "Animals on this don't make the middle, as a rule: only the middle (ROW, a noise) is clued; no clue word gives the outer P and L",
+    "clue": "Animals on this don't make the middle, as a rule",
+    "answer": "PROWL"
+   }
   },
   {
    "number": 24,
@@ -359,7 +1044,33 @@
     "text": "He seems to keep the firing squads busy in Russia",
     "enumeration": "7"
    },
-   "solution": "WRECKER"
+   "solution": "WRECKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He seems to keep the firing squads busy in Russia",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He seems to keep the firing squads busy in Russia",
+       "at": 0,
+       "note": "in the Soviet trials of the 1930s this was the official name for a person accused of industrial sabotage"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is topical: in 1937 Stalin's courts were condemning supposed saboteurs of Soviet industry to be shot.",
+     "definitionFit": "Soviet courts used this label for alleged saboteurs, many of whom were shot."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "busy"
+    }
+   }
   },
   {
    "number": 25,
@@ -373,7 +1084,30 @@
     "text": "Favourable prejudice is more than nine points of the law",
     "enumeration": "13"
    },
-   "solution": "PREPOSSESSION"
+   "solution": "PREPOSSESSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Favourable prejudice",
+      "at": 0,
+      "meaning": "a liking formed beforehand, before the facts are known"
+     },
+     {
+      "text": "more than nine points of the law",
+      "at": 24,
+      "meaning": "a proverb says that having a thing in your hands is nine points of the law; a longer word than the proverb's is more than that"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The proverb is 'possession is nine points of the law'; a word with something extra in front of it is 'more than' that.",
+     "definitionFit": "The first sense is a bias in someone's favour; the second plays on the proverb about ownership, with a prefix making it more."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "points"
+    }
+   }
   },
   {
    "number": 26,
@@ -387,7 +1121,12 @@
     "text": "This sea bird has to be French internally",
     "enumeration": "6"
    },
-   "solution": "PETREL"
+   "solution": "PETREL",
+   "annotationWithheld": {
+    "why": "This sea bird has to be French internally: only the middle (ETRE, French for to be) is clued; no clue word gives the outer P and L",
+    "clue": "This sea bird has to be French internally",
+    "answer": "PETREL"
+   }
   },
   {
    "number": 27,
@@ -401,7 +1140,33 @@
     "text": "Do this to join 21 down, possibly",
     "enumeration": "6"
    },
-   "solution": "SPLICE"
+   "solution": "SPLICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Do this to join 21 down, possibly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Do this to join 21 down, possibly",
+       "at": 0,
+       "note": "the answer at 21 down is something with strands, which can be joined by weaving the ends together"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Join' may suggest becoming a member; it means fastening two ends into one, so solve 21 down first.",
+     "definitionFit": "Sailors join two lengths of cordage by interweaving their strands."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "join"
+    }
+   }
   },
   {
    "number": 28,
@@ -415,7 +1180,32 @@
     "text": "Symbol",
     "enumeration": "6"
    },
-   "solution": "EMBLEM"
+   "solution": "EMBLEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Symbol",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Symbol",
+       "at": 0,
+       "note": "a design or object that stands for something else, such as a badge"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a bare synonym with no wordplay.",
+     "definitionFit": "Each is a sign that represents something, as the rose does England."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -429,7 +1219,34 @@
     "text": "Inclined to nod",
     "enumeration": "6"
    },
-   "solution": "SLEEPY"
+   "solution": "SLEEPY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inclined to nod",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Inclined to nod",
+       "at": 0,
+       "note": "to nod here is to let the head droop as you doze off"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Nod' suggests agreement, and 'inclined' a slope or a bow; the nodding is that of someone dozing off.",
+     "definitionFit": "A drowsy person's head droops, so they are apt to nod off."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "nod"
+    }
+   }
   },
   {
    "number": 30,
@@ -443,7 +1260,34 @@
     "text": "This has no acute significance",
     "enumeration": "6"
    },
-   "solution": "OBTUSE"
+   "solution": "OBTUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This has no acute significance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This has no acute significance",
+       "at": 0,
+       "note": "acute is meant as in geometry, for an angle under ninety degrees"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Acute' suggests something serious; it is the angle, and the word wanted is used of the other kind. It also means slow-witted, not acute in mind.",
+     "definitionFit": "In geometry it describes an angle of more than ninety degrees, so never an acute one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "acute"
+    }
+   }
   },
   {
    "number": 31,
@@ -457,7 +1301,33 @@
     "text": "Often found in a boot",
     "enumeration": "4"
    },
-   "solution": "TREE"
+   "solution": "TREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Often found in a boot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Often found in a boot",
+       "at": 0,
+       "note": "a shaped wooden block is put in footwear to keep its form when it is not being worn"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The boot is footwear, not the luggage space of a British car; the thing inside is a wooden shaper.",
+     "definitionFit": "A shaped block kept inside a boot or shoe to hold its form has this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "boot"
+    }
+   }
   },
   {
    "number": 32,
@@ -471,7 +1341,32 @@
     "text": "Bucolic",
     "enumeration": "5"
    },
-   "solution": "RURAL"
+   "solution": "RURAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bucolic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bucolic",
+       "at": 0,
+       "note": "to do with country life, from the Greek for a herdsman"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue is a bare synonym with no wordplay.",
+     "definitionFit": "Both words describe the countryside and its way of life."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 33,
@@ -485,7 +1380,33 @@
     "text": "The book of the words",
     "enumeration": "8"
    },
-   "solution": "LIBRETTO"
+   "solution": "LIBRETTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The book of the words",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The book of the words",
+       "at": 0,
+       "note": "the words are those sung in an opera or a musical, printed as a small book"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Every book has words; these are the ones set to music, and the term is Italian for a little book.",
+     "definitionFit": "It is the text of an opera, printed apart from the music."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "words"
+    }
+   }
   },
   {
    "number": 34,
@@ -499,7 +1420,12 @@
     "text": "This dealer is O.K. at heart",
     "enumeration": "6"
    },
-   "solution": "BROKER"
+   "solution": "BROKER",
+   "annotationWithheld": {
+    "why": "This dealer is O.K. at heart: only the middle (OK) is clued; no clue word gives the outer BR and ER",
+    "clue": "This dealer is O.K. at heart",
+    "answer": "BROKER"
+   }
   },
   {
    "number": 35,
@@ -513,7 +1439,41 @@
     "text": "Footwear of this description is not economical in the long run; each step combines to show it",
     "enumeration": "8"
    },
-   "solution": "CHEAPEST"
+   "solution": "CHEAPEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Footwear of this description is not economical in the long run",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "combines to show it",
+       "at": 74,
+       "note": "to combine things is to mix them together, so these letters are blended into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "each step",
+       "at": 64
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Poor shoes wear out quickly, as every pace you take proves.",
+     "walkthrough": "'In the long run' is a pun on running in the shoes, and 'step' keeps the walking picture going.",
+     "definitionFit": "Shoes at the lowest price wear out soon, so they cost more over time."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "step"
+    }
+   }
   },
   {
    "number": 36,
@@ -527,7 +1487,33 @@
     "text": "The latter part of 6 down might be this sort of buttonhole",
     "enumeration": "6"
    },
-   "solution": "FLORAL"
+   "solution": "FLORAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The latter part of 6 down might be this sort of buttonhole",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The latter part of 6 down might be this sort of buttonhole",
+       "at": 0,
+       "note": "the last five letters of the answer at 6 down name a daisy-like garden plant, which could be worn in a lapel"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A buttonhole in Britain is also a bloom worn in the lapel, not just the slit in the cloth; solve 6 down first.",
+     "definitionFit": "A buttonhole worn at a wedding is a bloom, so it is made of flowers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "buttonhole"
+    }
+   }
   }
  ]
 }
