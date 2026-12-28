@@ -76,7 +76,8 @@ possibly misprinted (`solve_packet.damaged`): the page would mend those few, and
 withholds because its text looks damaged (`clue_cutoff.blames_text`) comes home marked `recheck`, so home's next run on the puzzle asks for that clue again with the page open.
 
 What an earlier run left of a puzzle, its fill or hints (`tools/kept_fill.py`), goes with it: home pushes those files as the
-one commit of `claude/kept-BATCH`, and the batch's runs start from them. A run that a usage limit ended leaves what it
+one commit of `claude/kept-BATCH`, and the batch's runs start from them. When that push fails the batch does not go:
+its puzzles stay in the queue for the next pick (`cloud_burn.wait_for_kept`). A run that a usage limit ended leaves what it
 had written, which home keeps as it takes the result in, so the next batch pays for the rest only (`cloud_burn.keep_cut_off`).
 The mark that has kept work used again goes when the puzzle lands.
 

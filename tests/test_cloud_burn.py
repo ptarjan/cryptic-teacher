@@ -701,6 +701,20 @@ class Sending(Case):
         self.assertEqual(dropped, ["batch-a"])
         self.assertTrue(cb.batches()["batch-a"]["kept"])
 
+    def test_a_batch_whose_kept_work_cannot_be_pushed_waits_for_the_next_pick(self):
+        dropped = []
+
+        def stalled(batch, ids):
+            raise subprocess.TimeoutExpired("git push", 300)
+        self.lend("batch-a", "times-1", "times-2", until=time.time() + 60)
+        with mock.patch.object(cb, "push_kept", stalled), mock.patch.object(cb, "drop_kept", dropped.append):
+            self.assertEqual(self.send(0), (False, []))   # no session is started
+        self.assertEqual(dropped, ["batch-a"])
+        self.assertFalse(cb.leased("times-1") or cb.leased("times-2") or cb.batches())
+        cb.main(["batches", "2"])
+        self.assertEqual(cb.not_taking(), "")   # home does not take everything for it
+        self.assertEqual(self.pick("batch-b", 1, ["times-1"]), ["times-1"])
+
     def test_a_bag_is_one_word_of_the_task_and_comes_under_its_first(self):
         self.lend("batch-a", jobs=[hints("times-3", "times-1", "times-2"), hints("times-4"), solve("times-5")])
         said = []

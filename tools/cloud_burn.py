@@ -831,22 +831,30 @@ def brief(batch, jobs, model, effort, kept=False):
 
 def push_kept(batch, ids):
     """Push the fills and hints earlier runs were paid for on `ids` (kept_fill.files) as the one commit of the branch
-    KEPT + `batch`, for its session to start from. False when there are none, or they could not go: it starts afresh."""
+    KEPT + `batch`, for its session to start from. False when there are none. Raises when they could not go."""
     import kept_fill
-    rows = []
-    try:
-        for f in [f for p in ids for f in kept_fill.files(p)]:
-            rows.append(f"100644 blob {git('hash-object', '-w', '--no-filters', str(f)).strip()}\t{f.name}\n")
-        if not rows:
-            return False
-        tree = gitio.out("mktree", repo=REPO, input="".join(rows), timeout=300).strip()
-        commit = git("-c", "user.name=Hint batch", "-c", "user.email=noreply@anthropic.com", "-c", "commit.gpgsign=false",
-                     "commit-tree", tree, "-m", f"Kept for hint batch {batch}").strip()
-        git("push", "-q", "--no-verify", "origin", f"+{commit}:refs/heads/{KEPT}{batch}")
-    except (*UNREAD, subprocess.TimeoutExpired) as e:
-        print(f"cloud: batch {batch} goes without what is kept of its puzzles: {type(e).__name__}: {e}")
+    rows = [f"100644 blob {git('hash-object', '-w', '--no-filters', str(f)).strip()}\t{f.name}\n"
+            for p in ids for f in kept_fill.files(p)]
+    if not rows:
         return False
+    tree = gitio.out("mktree", repo=REPO, input="".join(rows), timeout=300).strip()
+    commit = git("-c", "user.name=Hint batch", "-c", "user.email=noreply@anthropic.com", "-c", "commit.gpgsign=false",
+                 "commit-tree", tree, "-m", f"Kept for hint batch {batch}").strip()
+    git("push", "-q", "--no-verify", "origin", f"+{commit}:refs/heads/{KEPT}{batch}")
     return True
+
+
+def wait_for_kept(batch, ids, why):
+    """`batch` does not go, for what is kept of its puzzles could not be pushed (`why`) and without it they are paid for
+    again. They are still in the burn's queue, so the next pick has them. No "not sent": the cloud refused nothing."""
+    with contextlib.suppress(OSError, subprocess.SubprocessError):
+        drop_kept(batch)   # a push that was not waited out may have got there
+    with locked():
+        for p in ids:
+            _drop(p, batch)
+        _batch_path(batch).unlink(missing_ok=True)
+    print(f"cloud: batch {batch} waits, its {len(ids)} puzzles free for the next pick: what is kept of them could not be "
+          f"pushed: {type(why).__name__}: {why}")
 
 
 def drop_kept(batch):
@@ -864,7 +872,11 @@ def send(batch, ids, run=subprocess.run):
     told = {"nopost": {p for p in ids if corroborate.needs_posts(p) and not corroborate.may_have_post(p)},
             "scan": {p for p in ids if has_page_image(p)}}
     land = {"land": "cloud"} if cloud_landings.at_cloud() else {}
-    kept = {"kept": True} if push_kept(batch, ids) else {}
+    try:
+        kept = {"kept": True} if push_kept(batch, ids) else {}
+    except (*UNREAD, subprocess.TimeoutExpired) as e:
+        wait_for_kept(batch, ids, e)
+        return False
     with locked():
         ids = [p for p in ids if holds(p, batch)]
         jobs = jobs_of(batches().get(batch) or {"ids": ids}, set(ids))
