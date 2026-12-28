@@ -15,9 +15,10 @@ const { allPuzzles, assert, btnNames, canonicalLink, htmlEsc, onPages, pickerRow
 // were annotated and two of which failed validation. The hint panel is per
 // clue, so such a puzzle opens on a real ladder and correctly shows no Reveal —
 // asserting the degraded panel on it tests the picker's luck, not the app.
+// Nor one whose clues are unplaced: it opens with no clue picked, so with no panel and no clue in its address.
 const noneAnnotated = (p) => {
   const puz = global.window.CRYPTIC_PUZZLES[p.id];
-  return puz && !puz.blog && puz.entries.every((e) => !e.annotation);
+  return puz && !puz.blog && !puz.cluesUnplaced && puz.entries.every((e) => !e.annotation);
 };
 const autoPuzzle = allPuzzles.find((p) => !p.annotated && p.hasSolutions && noneAnnotated(p));
 const autoRow = shape("a puzzle with no annotation and no blog", autoPuzzle)

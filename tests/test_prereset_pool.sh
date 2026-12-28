@@ -622,7 +622,8 @@ unfed() {
   queue=(a1 a2 a3) at=0
   : >"$EVENTS"
   python3() { [ "$1 $2" = "tools/burn_facts.py waits" ]; }
-  POOL_REPLAN_DUE=0 wide=4 POOL_PLANNED=0 pool_replan
+  POOL_REPLAN_DUE=0  # on its own line: set for the call alone, what the call makes of it is lost
+  wide=4 POOL_PLANNED=0 pool_replan
   echo "queue=${queue[*]} due=$POOL_REPLAN_DUE planned=$(grep -c '^replan' "$EVENTS")"
 }
 check "a re-plan waits for the runner's next file" "queue=a1 a2 a3 due=1 planned=0" "$(unfed 2>/dev/null | grep '^queue=')"

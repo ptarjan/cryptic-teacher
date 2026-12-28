@@ -111,14 +111,14 @@ const corpus = (() => {
     // Twenty rather than five: most new puzzles carry a blog's facts, and both
     // the degraded panel and the blog-hint ladder below each need one.
     newest((p) => !p.annotated && p.hasSolutions).slice(0, 20),
-    // The degraded panel wants one with no blog and no annotation at all, which
+    // The degraded panel wants one with no blog and no annotation at all, its clues placed (degraded_open.js), which
     // the newest twenty stop holding once the blogs cover them.
     // find, not filter: it stops at the first match instead of loading every
     // un-annotated puzzle in the index to throw all but one away.
     [newest((p) => !p.annotated && p.hasSolutions).find((p) => {
       load(p);
       const puz = global.window.CRYPTIC_PUZZLES[p.id];
-      return puz && !puz.blog && puz.entries.every((e) => !e.annotation);
+      return puz && !puz.blog && !puz.cluesUnplaced && puz.entries.every((e) => !e.annotation);
     })].filter(Boolean),
     newest((p) => p.solutionsUnofficial).slice(0, 1),
     newest((p) => p.annotated && p.hasSolutions && !p.solutionsUnofficial).slice(0, 1),
