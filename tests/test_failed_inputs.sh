@@ -69,6 +69,8 @@ check "ct-1 is skipped" "$(ledger skipped annotate)" "ct-1"
 
 echo "a transient failure is not recorded, so it retries next night"
 record_annotate_failure ct-2 "ct-2 failed: API Error: 529 overloaded" >/dev/null
+record_annotate_failure ct-2 "API Error: Output blocked by content filtering policy" >/dev/null
+record_annotate_failure ct-2 "API Error: 400 invalid_request_error" --judged >/dev/null
 record_annotate_failure ct-2 "ct-2 failed: Claude AI usage limit reached" >/dev/null
 record_annotate_failure ct-2 "You've hit your monthly spend limit" >/dev/null
 record_annotate_failure ct-2 "You've hit your weekly limit · resets Oct 14, 5am (America/Edmonton)" >/dev/null

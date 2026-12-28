@@ -30,10 +30,12 @@ and decide: `triage annotate` lists them, `clear` retries one.
 
 A transient failure is never recorded, because it says nothing about the item.
 That covers a usage lockout, an expired login, a network error, an overloaded
-API, or a model call that ran out of time.`record` refuses those itself (TRANSIENT below), so no caller can charge an
+API, any other API error (a content filter's too), or a model call that ran out
+of time. `record` refuses those itself (TRANSIENT below), so no caller can charge an
 item for them. The check reads the CLI's last words, so it is skipped for
 --judged failures: a validator's or applier's verdict on the output is about the
-item by definition, and it quotes clue text that could contain any word.
+item by definition, and it quotes clue text that could contain any word. Only the
+CLI's "API Error:" is refused from those too (API_ERROR), and a row holding it is due.
 
     python3 tools/failed_inputs.py record <kind> <id> --reason "..." [--judged]
     python3 tools/failed_inputs.py clear <kind> <id> [<id> ...]   # it succeeded, or retry it
@@ -82,13 +84,17 @@ KINDS = ("annotate", "solve")
 TRANSIENT = re.compile(
     r"\A\s*hostslots: |"   # stopped while it waited for the machine: the run had not begun
     r"usage limit|spend limit|limit reached|rate limit|Not logged in|"
-    r"authenticate|OAuth|credit balance|overloaded|API Error: (?:5\d\d|429)|"
+    r"authenticate|OAuth|credit balance|overloaded|API Error\b|"
     r"Connection error|ECONNRESET|ETIMEDOUT|ENOTFOUND|EAI_AGAIN|fetch failed|"
     r"Request timed out|run timed out|network|safeguards flagged|"
     # A model call out of time: author_trial.claude's line, or the TimeoutExpired of a `claude`
     # command. Our own scripts running out of time are not matched: that can be the puzzle's.
     r"model call timed out|Command '\['claude'(?:, '[^']*')*\]' timed out after|"
     r"hit your (?:weekly |session |usage )?limit|weekly limit", re.IGNORECASE)
+
+# The CLI's own words for a call the API refused or dropped, of any kind (a 5xx, a content filter, a bad request):
+# no validator or applier says them, so they are never a verdict on the item, whoever records them.
+API_ERROR = re.compile(r"\bAPI Error(?::| \()")
 
 # The machine's, never the puzzle's: downloads.MediaMissing / the old import-time exit.
 MEDIA_DOWN = re.compile(r"\.on-media-disk is missing|media disk (?:is )?not mounted", re.IGNORECASE)
@@ -400,6 +406,8 @@ def due(kind, pid, rec):
     the bulk) holds on its puzzle alone."""
     if rec.get("hold"):
         return False   # `record --hold`: only `clear` releases it
+    if API_ERROR.search(rec.get("reason") or ""):
+        return True   # recorded before `record` refused it: no verdict on the puzzle
     if rec["puzzle"] != input_hash(pid):
         return True
     if withdrawn(kind, rec):
@@ -534,7 +542,7 @@ def cmd_record(args):
         print(f"not recording {args.id}: the media disk did not serve the run (missing, or a file on it refused "
               "this account), it stays due")
         sys.exit(3)
-    if not args.judged and TRANSIENT.search(args.reason or ""):
+    if (API_ERROR if args.judged else TRANSIENT).search(args.reason or ""):
         print(f"not recording {args.id}: that failure was ours or the "
               "network's, not the item's — it retries next run")
         sys.exit(3)   # a caller that alerts on a real failure tests for this
