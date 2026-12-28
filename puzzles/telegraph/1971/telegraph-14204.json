@@ -15,8 +15,71 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-28",
+  "check": "28 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "CAMPBELL",
+    "sure": 98,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "CONCERN",
+    "sure": 98,
+    "flag": false
+   },
+   "6-across": {
+    "answer": "CHAMPIONBOXER",
+    "sure": 98,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "CONDUCTEDTOUR",
+    "sure": 97,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "RISINGSPIRITS",
+    "sure": 97,
+    "flag": false
+   },
+   "8-across": {
+    "answer": "SNIPER",
+    "sure": 94,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "RYE",
+    "sure": 97,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "ODDNESS",
+    "sure": 98,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "DEADHEAT",
+    "sure": 97,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "REBUFF",
+    "sure": 99,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "HOTAIR",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +92,30 @@
    "clue": {
     "text": "Poet, one of those coming, hurrah!",
     "enumeration": "8"
+   },
+   "solution": "CAMPBELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poet",
+      "at": 0,
+      "meaning": "Thomas, the Scottish poet who wrote Hohenlinden and Ye Mariners of England"
+     },
+     {
+      "text": "one of those coming, hurrah!",
+      "at": 6,
+      "meaning": "a member of the Scottish clan whose arrival is announced in a well-known traditional song, with a cheer after it"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The cheer comes from a traditional Scottish song about a clan on the march: they 'are coming, hurrah, hurrah'.",
+     "definitionFit": "Thomas was a Scottish poet with this surname; the old song cheers the coming of the clan that shares it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "coming"
+    }
    }
   },
   {
@@ -42,6 +129,48 @@
    "clue": {
     "text": "Young salmon swallowed by animals and birds",
     "enumeration": "8"
+   },
+   "solution": "SPARROWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "birds",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "swallowed by",
+       "at": 13,
+       "note": "what is swallowed ends up inside the swallower, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "animals",
+       "at": 26,
+       "gives": "SOWS",
+       "note": "sows are female pigs"
+      },
+      {
+       "words": "Young salmon",
+       "at": 0,
+       "gives": "PARR",
+       "note": "a parr is a young salmon, before it goes to sea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Small fish are being eaten by all sorts of wildlife.",
+     "walkthrough": "'Animals and birds' look like joint diners, but only the animals do the eating.",
+     "definitionFit": "These are small brown birds, common in towns and gardens."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "swallowed"
+    }
    }
   },
   {
@@ -55,6 +184,29 @@
    "clue": {
     "text": "A firm but solicitous regard",
     "enumeration": "7"
+   },
+   "solution": "CONCERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A firm",
+      "at": 0,
+      "meaning": "a business or company"
+     },
+     {
+      "text": "solicitous regard",
+      "at": 11,
+      "meaning": "anxious care or interest shown for somebody"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Firm' looks like an adjective paired with 'solicitous', both describing the regard; it is a noun, a business.",
+     "definitionFit": "A business is often called this, as in a going one, and so is caring interest in another person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "firm"
+    }
    }
   },
   {
@@ -68,6 +220,52 @@
    "clue": {
     "text": "Old boy with tortured soul handed over to Charon for transit",
     "enumeration": "6"
+   },
+   "solution": "OBOLUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "handed over to Charon for transit",
+      "at": 27,
+      "note": "this describes the thing that is handed over: the fare for a journey with Charon"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Old boy",
+       "at": 0,
+       "gives": "OB",
+       "note": "OB is the abbreviation for old boy, a former pupil of a school"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "tortured",
+         "at": 13,
+         "note": "tortured means twisted out of shape, so the letters are contorted into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "soul",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tormented former pupil has died and is being delivered to the ferryman of the underworld.",
+     "walkthrough": "Charon ferried the dead across the Styx in Greek myth. What was handed over is not the passenger but the fare.",
+     "definitionFit": "This small Greek coin was put in the mouth of the dead to pay the ferryman of the underworld."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "handed"
+    }
    }
   },
   {
@@ -81,6 +279,42 @@
    "clue": {
     "text": "Bulldog soup?",
     "enumeration": "6"
+   },
+   "solution": "OXTAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "soup",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bull",
+       "at": 0,
+       "gives": "OX",
+       "note": "a bull is a male of the cattle family, as is an ox"
+      },
+      {
+       "words": "dog",
+       "at": 4,
+       "gives": "TAIL",
+       "note": "to dog someone is to follow them closely, or tail them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bowl of something hot has apparently been made from a pet.",
+     "walkthrough": "'Bulldog' has to be cut into two words, and the second is a verb.",
+     "definitionFit": "This is a rich, traditional British beef soup."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Bulldog"
+    }
    }
   },
   {
@@ -100,6 +334,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CHAMPIONBOXER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Acknowledged ring-master",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Acknowledged ring-master",
+       "at": 0,
+       "note": "someone everybody recognises as supreme in the ring, where the ring has ropes and a canvas floor"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The ring-master wants to be a man in a top hat at the circus; this ring has ropes round it and a referee in it.",
+     "definitionFit": "The holder of a title fight's belt is officially recognised as master of everyone else in the ring."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ring-master"
+    }
    }
   },
   {
@@ -119,6 +381,33 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CONDUCTEDTOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What sight-seers can do with a holiday guide",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What sight-seers can do with a holiday guide",
+       "at": 0,
+       "note": "to 'do with' something can mean to find it welcome, so this is what sightseers would like, with a guide in charge"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Can do with' is the idiom for needing or welcoming something, and the guide is a person, not a book.",
+     "definitionFit": "Sightseers may welcome an organised trip on which a guide leads them round."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "do"
+    }
    }
   },
   {
@@ -138,6 +427,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "RISINGSPIRITS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rebellious ghosts",
+      "at": 0,
+      "meaning": "phantoms who are in revolt against authority"
+     },
+     {
+      "text": "an improvement in morale!",
+      "at": 35,
+      "meaning": "a mood that is getting more cheerful"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "To rebel is to rise up, and a ghost is a spirit; put together, the same words describe a mood on the way up.",
+     "definitionFit": "Phantoms in revolt are literally this, and people whose mood is lifting are said to have them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ghosts"
+    }
    }
   },
   {
@@ -151,6 +464,34 @@
    "clue": {
     "text": "As a potter he's singularly effective",
     "enumeration": "6"
+   },
+   "solution": "SNIPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As a potter he's singularly effective",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "As a potter he's singularly effective",
+       "at": 0,
+       "note": "to pot is also to shoot at, so this potter takes shots, and he picks off his targets singly"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clay and the wheel are a blind: this potter takes pot shots, and 'singularly' means one victim at a time.",
+     "definitionFit": "A concealed marksman pots his targets, hitting them one by one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "potter"
+    }
    }
   },
   {
@@ -164,6 +505,41 @@
    "clue": {
     "text": "A saddle to slip back and go to pieces!",
     "enumeration": "8"
+   },
+   "solution": "COLLAPSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "go to pieces",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A saddle",
+       "at": 0,
+       "gives": "COL",
+       "note": "a col is a saddle-shaped dip in a mountain ridge"
+      },
+      {
+       "words": "to slip back",
+       "at": 9,
+       "gives": "LAPSE",
+       "note": "to lapse is to slip back, for example into old habits"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is urging a riding saddle to slide off the horse and break up.",
+     "walkthrough": "The saddle belongs to a mountain ridge, not to a horse.",
+     "definitionFit": "Both describe breaking down completely, as a structure or a person under strain may."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "saddle"
+    }
    }
   },
   {
@@ -177,6 +553,30 @@
    "clue": {
     "text": "A port once English, not Scotch",
     "enumeration": "3"
+   },
+   "solution": "RYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A port once English",
+      "at": 0,
+      "meaning": "a town on the Sussex coast of England, one of the old Cinque Ports, whose harbour long ago silted up"
+     },
+     {
+      "text": "not Scotch",
+      "at": 21,
+      "meaning": "a whiskey made from a different grain, chiefly in America, and so not the Scottish kind"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Scotch' looks like a nationality set against 'English', but it is the drink. The port is in Sussex, on England's south coast, and the sea has since retreated from it.",
+     "definitionFit": "One sense is a Sussex town that used to be a working harbour; the other is a grain whiskey distilled outside Scotland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Scotch"
+    }
    }
   },
   {
@@ -190,6 +590,50 @@
    "clue": {
     "text": "Cross out Ed. somehow for a dinner-jacket",
     "enumeration": "6"
+   },
+   "solution": "TUXEDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a dinner-jacket",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "somehow",
+       "at": 14,
+       "note": "somehow means in one way or another, so the letters may be put in any order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cross",
+       "at": 0,
+       "gives": "X",
+       "note": "a cross is the shape of the letter X"
+      },
+      {
+       "words": "out",
+       "at": 6
+      },
+      {
+       "words": "Ed.",
+       "at": 10
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An editor's name is to be struck off in exchange for some evening wear.",
+     "walkthrough": "'Cross out' reads as one instruction to delete; split it, and 'Cross' is a letter by its shape while 'out' is used as it stands.",
+     "definitionFit": "This is the American name for the black jacket worn on formal evenings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cross"
+    }
    }
   },
   {
@@ -203,6 +647,52 @@
    "clue": {
     "text": "Rex rings a world-famous singer, the daughter of a banished duke",
     "enumeration": "8"
+   },
+   "solution": "ROSALIND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the daughter of a banished duke",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Rex",
+       "at": 0,
+       "gives": "R",
+       "note": "R is the abbreviation for Rex, the Latin for king"
+      },
+      {
+       "words": "rings",
+       "at": 4,
+       "gives": "OS",
+       "note": "the letter O is ring-shaped, so rings are more than one O"
+      },
+      {
+       "words": "a",
+       "at": 10,
+       "gives": "A"
+      },
+      {
+       "words": "world-famous singer",
+       "at": 12,
+       "gives": "LIND",
+       "note": "Jenny Lind was the soprano known as the Swedish Nightingale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Rex telephones a celebrated singer who comes from an exiled noble family.",
+     "walkthrough": "The banished duke is Duke Senior, in Shakespeare's As You Like It; his daughter is its heroine. 'Rings' looks like a telephone call but is a noun.",
+     "definitionFit": "The heroine of Shakespeare's As You Like It is the child of Duke Senior, who has been exiled to the Forest of Arden."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rings"
+    }
    }
   },
   {
@@ -216,6 +706,41 @@
    "clue": {
     "text": "An old penny connection",
     "enumeration": "3"
+   },
+   "solution": "AND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "connection",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "An",
+       "at": 0,
+       "gives": "AN",
+       "note": "this word is used exactly as it stands"
+      },
+      {
+       "words": "old penny",
+       "at": 3,
+       "gives": "D",
+       "note": "D, from the Latin denarius, was the abbreviation for a penny in Britain's money before 1971"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has a link with the coinage of former days.",
+     "walkthrough": "Before Britain's currency went decimal in 1971, pence were written with a d.",
+     "definitionFit": "This little conjunction joins words or clauses, so it makes a connection between them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "connection"
+    }
    }
   },
   {
@@ -229,6 +754,39 @@
    "clue": {
     "text": "Sly hits exchanged with elegance",
     "enumeration": "7"
+   },
+   "solution": "STYLISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with elegance",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "exchanged",
+       "at": 9,
+       "note": "exchanged means swapped about, so the letters change places with one another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sly hits",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two opponents trade crafty blows, and do it gracefully.",
+     "definitionFit": "Someone or something having elegance is chic and smart."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hits"
+    }
    }
   },
   {
@@ -242,6 +800,42 @@
    "clue": {
     "text": "Island mount from 24 across",
     "enumeration": "3"
+   },
+   "solution": "IDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Island mount",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 13,
+       "note": "from means made out of, so the same letters are used to form something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "24 across",
+       "at": 18,
+       "gives": "AID",
+       "note": "this points to the answer at 24 across, whose letters are used here"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mountain on an island is being looked at from some distance away.",
+     "walkthrough": "The mountain is on Crete, and in Greek myth Zeus was brought up there.",
+     "definitionFit": "The highest mountain on the island of Crete has this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mount"
+    }
    }
   },
   {
@@ -255,6 +849,34 @@
    "clue": {
     "text": "The quality of the rum?",
     "enumeration": "7"
+   },
+   "solution": "ODDNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The quality of the rum?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The quality of the rum?",
+       "at": 0,
+       "note": "rum is also an old British adjective for strange or peculiar, so this asks what strange things have in common"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The drink is a decoy. 'Rum' is British slang for peculiar, and 'the rum' means peculiar people or things, as 'the rich' means rich people.",
+     "definitionFit": "Peculiarity is the characteristic shared by all that is rum, in the sense of strange."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rum"
+    }
    }
   },
   {
@@ -274,6 +896,34 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "DEADHEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A tie for the ashes?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A tie for the ashes?",
+       "at": 0,
+       "note": "a tie is a level finish, and ashes are what is left when a fire has gone out and its warmth is no more"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The Ashes is the cricket contest between England and Australia, so a drawn series comes to mind; read literally, ashes are a fire whose warmth has died.",
+     "definitionFit": "A race in which competitors finish level is a tie, and the words also suit a burnt-out fire."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ashes"
+    }
    }
   },
   {
@@ -287,6 +937,48 @@
    "clue": {
     "text": "Swimming race in which there is little thanks",
     "enumeration": "8"
+   },
+   "solution": "NATATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Swimming",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in which there is",
+       "at": 14,
+       "note": "in which there is says that one piece contains another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "race",
+       "at": 9,
+       "gives": "NATION",
+       "note": "a race, in the sense of a people, is a nation"
+      },
+      {
+       "words": "little thanks",
+       "at": 32,
+       "gives": "TA",
+       "note": "ta is a short, informal British way of saying thanks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Competing in the pool is a thankless business.",
+     "walkthrough": "'Swimming race' wants to be read as one event; cut it in two, and the race is a people.",
+     "definitionFit": "This is a formal word, from Latin, for the act or art of swimming."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "race"
+    }
    }
   },
   {
@@ -300,6 +992,45 @@
    "clue": {
     "text": "I erred with a more willing combination",
     "enumeration": "7"
+   },
+   "solution": "READIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "more willing",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "combination",
+       "at": 28,
+       "note": "a combination is a way of putting things together, so the letters are assembled afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I erred",
+       "at": 0
+      },
+      {
+       "words": "a",
+       "at": 13,
+       "note": "this word is used exactly as it stands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone regrets a mistake made alongside a keener set of partners.",
+     "walkthrough": "The definition sits in the middle of the clue, with the signal after it.",
+     "definitionFit": "Someone more prepared to do a thing is more willing to do it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "combination"
+    }
    }
   },
   {
@@ -313,6 +1044,53 @@
    "clue": {
     "text": "Sort of girl competent and quite charming",
     "enumeration": "8"
+   },
+   "solution": "ADORABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "quite charming",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Sort of",
+         "at": 0,
+         "note": "to sort things is to arrange them afresh, so the letters are put in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "girl",
+         "at": 8,
+         "gives": "DORA",
+         "note": "Dora is a girl's name"
+        }
+       ]
+      },
+      {
+       "words": "competent",
+       "at": 13,
+       "gives": "ABLE",
+       "note": "able means competent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman is praised as capable and delightful too.",
+     "walkthrough": "The girl has to be named before her letters can be sorted, a step many modern setters avoid.",
+     "definitionFit": "Someone utterly lovable is delightful, or quite charming."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sort"
+    }
    }
   },
   {
@@ -326,6 +1104,32 @@
    "clue": {
     "text": "\"Then, welcome each —— That turns earth's smoothness rough\" (Browning: Rabbi Ben Ezra)",
     "enumeration": "6"
+   },
+   "solution": "REBUFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Then, welcome each —— That turns earth's smoothness rough",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Then, welcome each —— That turns earth's smoothness rough",
+       "at": 1,
+       "note": "a line of verse with a word left out: the gap wants a setback or snub that makes life less smooth"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a quotation to complete, not a cryptic clue. In Robert Browning's poem the old rabbi urges us to be glad of life's setbacks.",
+     "definitionFit": "The missing word in Browning's line means a snub or check, the kind of setback that roughens life's path."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -339,6 +1143,49 @@
    "clue": {
     "text": "He holds up a small piece about 13 down",
     "enumeration": "6"
+   },
+   "solution": "BANDIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He holds up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 26,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a small piece",
+       "at": 12,
+       "gives": "BIT",
+       "note": "a bit is a small piece of something"
+      },
+      {
+       "words": "13 down",
+       "at": 32,
+       "gives": "AND",
+       "note": "this points to the answer at 13 down, whose letters are used here"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man is lifting some little fragment that has to do with another clue.",
+     "walkthrough": "'Holds up' looks like lifting, but this is the hold-up that happens on a lonely road.",
+     "definitionFit": "An armed robber holds up travellers and takes their money."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "holds"
+    }
    }
   },
   {
@@ -352,6 +1199,57 @@
    "clue": {
     "text": "Atta boy, without the lad, in reach!",
     "enumeration": "6"
+   },
+   "solution": "ATTAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "reach",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "without",
+         "at": 10,
+         "note": "without means lacking, so some of the letters are taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Atta boy",
+         "at": 0
+        },
+        {
+         "words": "the lad",
+         "at": 18,
+         "gives": "BOY",
+         "note": "a lad is a boy"
+        }
+       ]
+      },
+      {
+       "words": "in",
+       "at": 27,
+       "gives": "IN",
+       "note": "this word is used exactly as it stands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cry of encouragement goes up, though the youngster himself is missing.",
+     "walkthrough": "'In reach' sounds like one phrase, but the two words do separate jobs.",
+     "definitionFit": "To get to a goal or a level is to reach it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -365,6 +1263,48 @@
    "clue": {
     "text": "Relief one gets in modern times",
     "enumeration": "3"
+   },
+   "solution": "AID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Relief",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "gets in",
+       "at": 11,
+       "note": "to get in is to enter, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "modern times",
+       "at": 19,
+       "gives": "AD",
+       "note": "AD, short for Anno Domini, marks the years of our own era"
+      },
+      {
+       "words": "one",
+       "at": 7,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Life today offers a person some welcome respite.",
+     "walkthrough": "'Modern' is generous: the era in question covers the last two thousand years.",
+     "definitionFit": "Help sent to people in distress, such as famine victims, is called relief."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "modern"
+    }
    }
   },
   {
@@ -378,6 +1318,51 @@
    "clue": {
     "text": "Curry Enid mixed in conjunction with something else",
     "enumeration": "8"
+   },
+   "solution": "COMBINED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in conjunction with something else",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Curry",
+       "at": 0,
+       "gives": "COMB",
+       "note": "to curry a horse is to groom it by combing its coat"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixed",
+         "at": 11,
+         "note": "mixed means stirred together, so the letters end up in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Enid",
+         "at": 6
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Enid has stirred up a spicy dish to be served alongside another.",
+     "walkthrough": "The food is a blind: this 'Curry' is the stable-yard verb, as in a groom's work on a horse's coat.",
+     "definitionFit": "Things joined or merged are working in conjunction, not singly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Curry"
+    }
    }
   },
   {
@@ -397,6 +1382,30 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "HOTAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Idle talk",
+      "at": 0,
+      "meaning": "empty or boastful chatter, with nothing of substance behind it"
+     },
+     {
+      "text": "wafted over burning sands?",
+      "at": 10,
+      "meaning": "what a breeze carries across a scorching desert, taken literally"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second half takes the everyday phrase at its word and puts it in a desert.",
+     "definitionFit": "Empty chatter goes by this slang name, and a desert breeze is literally the same thing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "wafted"
+    }
    }
   },
   {
@@ -410,6 +1419,41 @@
    "clue": {
     "text": "They keep very cool if terror rages indiscriminately.",
     "enumeration": "13"
+   },
+   "solution": "REFRIGERATORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They keep very cool",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "indiscriminately",
+       "at": 36,
+       "note": "indiscriminately means at random, without any system, so the letters fall in any order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "if terror rages",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people stay perfectly calm even when panic breaks out on every side.",
+     "walkthrough": "'Cool' looks like calm under pressure, but here it is a matter of temperature.",
+     "definitionFit": "These kitchen appliances hold their contents, and themselves, at a low temperature."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cool"
+    }
    }
   }
  ]
