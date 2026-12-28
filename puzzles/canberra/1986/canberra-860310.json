@@ -15,8 +15,51 @@
   "gridOrigin": "reconstructed"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-28",
+  "check": "26 entries, 45 crossings, 0 conflicts",
+  "looked": {
+   "4-down": {
+    "answer": "VICTORIA",
+    "sure": 95,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "MEDIUM",
+    "sure": 97,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "PAULINE",
+    "sure": 96,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "CARTON",
+    "sure": 95,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "DIPSTICK",
+    "sure": 97,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "RUBBER",
+    "sure": 98,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "BETTER",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +72,58 @@
    "clue": {
     "text": "Vera gets trip in state ship",
     "enumeration": "7"
+   },
+   "solution": "CARAVEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ship",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in places one piece inside another, so look for a container"
+      }
+     ],
+     "parts": [
+      {
+       "words": "state",
+       "at": 18,
+       "gives": "CAL",
+       "note": "CAL is a short form of California, one of the United States"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "gets trip",
+         "at": 5,
+         "note": "something that gets a trip stumbles and tumbles, so the letters fall into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Vera",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Vera wins an outing aboard an official government vessel.",
+     "walkthrough": "'State ship' reads as one ceremonial vessel, but the two words do separate jobs.",
+     "definitionFit": "This was a small, fast sailing vessel used by Spanish and Portuguese explorers from the fifteenth century."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "state"
+    }
    }
   },
   {
@@ -42,6 +137,68 @@
    "clue": {
     "text": "Tower of vehicle turned up with breathless greeting",
     "enumeration": "8"
+   },
+   "solution": "MARTELLO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turned up",
+         "at": 17,
+         "note": "in a down answer, turned up means written from bottom to top, so read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "vehicle",
+         "at": 9,
+         "gives": "TRAM",
+         "note": "a tram is a passenger vehicle that runs on rails in the street"
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "breathless",
+         "at": 32,
+         "note": "an H is sounded as a puff of breath, so a word that is breathless loses it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "greeting",
+         "at": 43,
+         "gives": "HELLO",
+         "note": "hello is an everyday greeting"
+        },
+        {
+         "gives": "H"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone panting out a hello arrives in a breakdown truck or something that tows.",
+     "walkthrough": "'Breathless' is the Cockney habit of dropping the aspirate, not a sign of exhaustion.",
+     "definitionFit": "It is a small round coastal fort, many of which were built in Britain against Napoleon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "breathless"
+    }
    }
   },
   {
@@ -55,6 +212,58 @@
    "clue": {
     "text": "Mother is upset about Ena — she's in a frenzy",
     "enumeration": "6"
+   },
+   "solution": "MAENAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "she's in a frenzy",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 16,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "is upset",
+         "at": 7,
+         "note": "in a down answer, something upset is turned bottom to top, so read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Mother",
+         "at": 0,
+         "gives": "DAM",
+         "note": "a dam is a mother, especially of an animal"
+        }
+       ]
+      },
+      {
+       "words": "Ena",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A distraught mother worries over her hysterical daughter Ena.",
+     "walkthrough": "'Upset about' looks like one phrase of worry, but each word gives a separate instruction.",
+     "definitionFit": "She was a female follower of Bacchus, the Greek and Roman wine god, given to wild ecstatic rites."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
    }
   },
   {
@@ -68,6 +277,29 @@
    "clue": {
     "text": "The building of a railway carriage?",
     "enumeration": "8"
+   },
+   "solution": "VICTORIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The building of a railway",
+      "at": 0,
+      "meaning": "a London terminus, the station building that serves trains to the south coast"
+     },
+     {
+      "text": "carriage",
+      "at": 26,
+      "meaning": "a light, low, four-wheeled horse-drawn vehicle with a folding hood, named after a queen"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Railway carriage' wants to be one thing; split it, and the carriage is pulled by a horse.",
+     "definitionFit": "It names both a major London railway station and a type of horse-drawn vehicle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "carriage"
+    }
    }
   },
   {
@@ -81,6 +313,29 @@
    "clue": {
     "text": "Agency offers part in \"Blithe Spirit\"",
     "enumeration": "6"
+   },
+   "solution": "MEDIUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Agency",
+      "at": 0,
+      "meaning": "a means or channel by which something is done or conveyed"
+     },
+     {
+      "text": "part in \"Blithe Spirit\"",
+      "at": 14,
+      "meaning": "Madame Arcati, who holds the seance in Noel Coward's 1941 stage comedy, has this occupation"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Blithe Spirit is a Noel Coward comedy in which a seance summons a dead wife.",
+     "definitionFit": "It is a means through which something works, and also the profession of Coward's character Madame Arcati."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Agency"
+    }
    }
   },
   {
@@ -94,6 +349,29 @@
    "clue": {
     "text": "Schoolboy taken for a girl?",
     "enumeration": "7"
+   },
+   "solution": "PAULINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Schoolboy",
+      "at": 0,
+      "meaning": "a pupil of St Paul's School in London is known by this name"
+     },
+     {
+      "text": "a girl",
+      "at": 20,
+      "meaning": "a female first name, the feminine form of one borne by an apostle"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "St Paul's is a long-established London school, traditionally for boys, whose pupils take their name from the saint.",
+     "definitionFit": "It is the term for a pupil at St Paul's School, and also a woman's first name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Schoolboy"
+    }
    }
   },
   {
@@ -107,6 +385,41 @@
    "clue": {
     "text": "Girl is given a cooler cloak",
     "enumeration": "7"
+   },
+   "solution": "SARAFAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cloak",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Girl",
+       "at": 0,
+       "gives": "SARA",
+       "note": "Sara is a girl's name"
+      },
+      {
+       "words": "a cooler",
+       "at": 14,
+       "gives": "FAN",
+       "note": "a fan moves air to cool people down"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman receives a lighter outer garment for warm weather.",
+     "walkthrough": "'Cooler' looks like an adjective describing the cloak, but it is a noun: a thing that cools.",
+     "definitionFit": "It is a long garment worn in the East, and the word can mean a man's robe or outer covering."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cooler"
+    }
    }
   },
   {
@@ -120,6 +433,40 @@
    "clue": {
     "text": "Generous writer of letters in Braille",
     "enumeration": "7"
+   },
+   "solution": "LIBERAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Generous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "writer of letters in",
+       "at": 9,
+       "note": "a writer sets letters down in an order of their own choosing, so the letters are arranged afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Braille",
+       "at": 30
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A kindly correspondent writes to blind friends in raised dots.",
+     "walkthrough": "'Letters' suggests correspondence, but it means the individual characters of a word.",
+     "definitionFit": "Someone who gives freely, as with a large helping, can be described by either word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "letters"
+    }
    }
   },
   {
@@ -139,6 +486,40 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "SHOPSTEWARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Factory man",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "renewing",
+       "at": 31,
+       "note": "renewing something means making it over again, so the letters are remade in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "spades worth",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A works employee decides that some old digging tools deserve replacing.",
+     "walkthrough": "The phrase 'worth renewing' has to be split: only its second word gives an instruction.",
+     "definitionFit": "He is a trade union representative elected by fellow workers on the factory floor."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "worth"
+    }
    }
   },
   {
@@ -152,6 +533,34 @@
    "clue": {
     "text": "Dickensian boxer lost head?",
     "enumeration": "6"
+   },
+   "solution": "CARTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dickensian boxer lost head?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dickensian boxer lost head?",
+       "at": 0,
+       "note": "a boxer can be something that boxes goods up, and this character in A Tale of Two Cities went to the guillotine"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Sydney is his first name. 'Lost head' suggests dropping a first letter, but here it is meant literally.",
+     "definitionFit": "He is the Dickens hero who is beheaded in another man's place, and his surname is also a cardboard box."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "boxer"
+    }
    }
   },
   {
@@ -165,6 +574,48 @@
    "clue": {
     "text": "Perhaps bowler goes to some ground in a Herts town",
     "enumeration": "8"
+   },
+   "solution": "HATFIELD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a Herts town",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "goes to",
+       "at": 15,
+       "note": "going to something means arriving next to it, so one piece is set beside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Perhaps bowler",
+       "at": 0,
+       "gives": "HAT",
+       "note": "a bowler is an example of a hat, and 'perhaps' marks it as only one kind"
+      },
+      {
+       "words": "some ground",
+       "at": 23,
+       "gives": "FIELD",
+       "note": "a field is a piece of ground"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricketer travels to play at a pitch in Hertfordshire.",
+     "walkthrough": "The bowler wants to be a cricketer; it is the stiff round headgear once usual for British businessmen. Herts is short for Hertfordshire, a county north of London.",
+     "definitionFit": "This is a real place in Hertfordshire, north of London, known for its Jacobean great house."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bowler"
+    }
    }
   },
   {
@@ -178,6 +629,40 @@
    "clue": {
     "text": "Some appealing for a catch?",
     "enumeration": "4"
+   },
+   "solution": "PEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a catch",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "some means only a part, so the answer is a stretch of the letters printed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "appealing",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fielders shout to the umpire, hoping the batsman will be given out.",
+     "walkthrough": "The picture is cricket, where fielders appeal to the umpire for a catch; the catch wanted here is an angler's.",
+     "definitionFit": "It is a dialect name for a young sea trout, something an angler might land."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "catch"
+    }
    }
   },
   {
@@ -191,6 +676,59 @@
    "clue": {
     "text": "Leave Mr French 10 letters from the branch",
     "enumeration": "10"
+   },
+   "solution": "DEPARTMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the branch",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Leave",
+       "at": 0,
+       "gives": "DEPART",
+       "note": "to depart is to leave"
+      },
+      {
+       "words": "Mr French",
+       "at": 6,
+       "gives": "M",
+       "note": "M is the abbreviation for Monsieur, the French equivalent of Mr"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "letters from",
+         "at": 19,
+         "note": "letters taken from a word need not keep their order, so they can be rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "10",
+         "at": 16,
+         "gives": "TEN",
+         "note": "the figure 10 is spelt out as the word ten"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to hand a Mr French ten pieces of mail from the local office.",
+     "walkthrough": "'Mr French' looks like a man's name, but it asks for the French version of 'Mr'.",
+     "definitionFit": "Each is a section or division of a larger organisation, such as a government or business."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    }
    }
   },
   {
@@ -210,6 +748,39 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GOODSTRAINS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Transport",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "distributes",
+       "at": 10,
+       "note": "distributing things means dealing them out to different places, so the letters are moved around"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dogs' rations",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A delivery lorry hands out food for hungry hounds.",
+     "definitionFit": "They are railway vehicles that carry freight, a means of moving things from place to place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "distributes"
+    }
    }
   },
   {
@@ -223,6 +794,34 @@
    "clue": {
     "text": "Meant to try one's level best in the garage?",
     "enumeration": "8"
+   },
+   "solution": "DIPSTICK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Meant to try one's level best in the garage?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Meant to try one's level best in the garage?",
+       "at": 0,
+       "note": "the level is the height of oil in a car engine, and to try it is to test it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'One's level best' normally means one's utmost effort; here 'level' is a noun, and it is the car's oil that has one.",
+     "definitionFit": "It is the rod used to test how much oil is in an engine, a job often done at a garage."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "level"
+    }
    }
   },
   {
@@ -236,6 +835,58 @@
    "clue": {
     "text": "Bird appears an odd thing on the vessel",
     "enumeration": "8"
+   },
+   "solution": "NIGHTJAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 26,
+       "note": "in a down answer, one piece on another sits directly above it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "odd",
+         "at": 16,
+         "note": "odd means strange or out of the ordinary, so the letters are in an unusual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "thing",
+         "at": 20
+        }
+       ]
+      },
+      {
+       "words": "the vessel",
+       "at": 29,
+       "gives": "JAR",
+       "note": "a jar is a vessel for holding things"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sailors notice a feathered creature that looks peculiar aboard their boat.",
+     "walkthrough": "The vessel suggests a ship, but it is a container for the kitchen shelf.",
+     "definitionFit": "It is a nocturnal species that catches insects in flight and is known for its churring call."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "vessel"
+    }
    }
   },
   {
@@ -249,6 +900,41 @@
    "clue": {
     "text": "To a Gide translator, it could be a bloomer",
     "enumeration": "7"
+   },
+   "solution": "GODETIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a bloomer",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "translator",
+       "at": 10,
+       "note": "a translator turns something into another form, so the letters are turned into a new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "To a Gide",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone putting a French novelist into English might make an embarrassing mistake.",
+     "walkthrough": "Andre Gide was a French author. 'Bloomer' is British slang for a blunder, but here it is something that blooms.",
+     "definitionFit": "It is a garden plant with showy flowers, so it is literally a thing that blooms."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bloomer"
+    }
    }
   },
   {
@@ -262,6 +948,49 @@
    "clue": {
     "text": "Time to make witty remarks about people",
     "enumeration": "7"
+   },
+   "solution": "MOMENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Time",
+      "at": 0,
+      "note": "time here is a stretch made up of many brief instants, so the singular word is matched by a plural"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 27,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "witty remarks",
+       "at": 13,
+       "gives": "MOTS",
+       "note": "mots are witty remarks, as in the French phrase bons mots"
+      },
+      {
+       "words": "people",
+       "at": 33,
+       "gives": "MEN",
+       "note": "men can mean people in general"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The hour has come to crack clever jokes at everyone's expense.",
+     "walkthrough": "'About people' looks like the subject of the jokes, but 'about' is a direction for placing the pieces.",
+     "definitionFit": "Time is thought of here as a series of brief instants, though the answer is plural."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -281,6 +1010,41 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "HORSEPOWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "familiar to motorists",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Animal",
+       "at": 0,
+       "gives": "HORSE",
+       "note": "a horse is an animal"
+      },
+      {
+       "words": "might",
+       "at": 7,
+       "gives": "POWER",
+       "note": "might as a noun means power or strength"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Drivers may recognise some creature they often see on the road.",
+     "walkthrough": "'Might' looks like a verb here, but it is a noun meaning strength.",
+     "definitionFit": "Drivers know it as the unit in which the output of a car's engine is measured."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "might"
+    }
    }
   },
   {
@@ -294,6 +1058,59 @@
    "clue": {
     "text": "Heavens, about one to two pounds for gruel!",
     "enumeration": "6"
+   },
+   "solution": "SKILLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gruel",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 9,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Heavens",
+       "at": 0,
+       "gives": "SKY",
+       "note": "the heavens are the sky"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one",
+         "at": 15,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "two pounds",
+         "at": 22,
+         "gives": "LL",
+         "note": "L is an abbreviation for a pound, from the Latin libra, so two pounds give a pair of them"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diner is outraged at the price of a bowl of thin porridge.",
+     "walkthrough": "'Heavens' is dressed as a cry of shock, and 'about' as 'approximately'; neither is meant that way.",
+     "definitionFit": "It is a thin oatmeal broth, once served in British prisons and workhouses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Heavens"
+    }
    }
   },
   {
@@ -307,6 +1124,29 @@
    "clue": {
     "text": "Some card games supplied by a stationer?",
     "enumeration": "6"
+   },
+   "solution": "RUBBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some card games",
+      "at": 0,
+      "meaning": "a set of three or five games in bridge or whist, won by the side that takes most"
+     },
+     {
+      "text": "supplied by a stationer",
+      "at": 16,
+      "meaning": "an item sold with pens and paper, used for removing pencil marks"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "In British English this is the everyday word for a pencil eraser.",
+     "definitionFit": "It is a match of several games at bridge or whist, and also the British word for an eraser."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "games"
+    }
    }
   },
   {
@@ -320,6 +1160,35 @@
    "clue": {
     "text": "Stupid person appears to make progress",
     "enumeration": "4"
+   },
+   "solution": "GOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stupid person",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "GO ON",
+     "parts": [
+      {
+       "words": "appears to make progress",
+       "at": 14,
+       "note": "to make progress is to continue or move forward, and 'appears' says that the letters only look like that phrase"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dimwit seems at last to be getting somewhere.",
+     "walkthrough": "'Appears' matters: the answer only looks like the phrase for making progress once a space is put in.",
+     "definitionFit": "Both are names for a fool, someone silly or slow-witted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "progress"
+    }
    }
   },
   {
@@ -333,6 +1202,45 @@
    "clue": {
     "text": "Someone who intervenes — or means to? Right",
     "enumeration": "8"
+   },
+   "solution": "MEDIATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Someone who intervenes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "means",
+       "at": 28,
+       "gives": "MEDIA",
+       "note": "media are means of communication, the plural of medium"
+      },
+      {
+       "words": "to",
+       "at": 34,
+       "gives": "TO"
+      },
+      {
+       "words": "Right",
+       "at": 38,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person steps into a quarrel, or at least intends to, and is approved of.",
+     "walkthrough": "'Means to' reads as 'intends to', but 'means' is a plural noun.",
+     "definitionFit": "This person steps in between two sides in a dispute to help them reach agreement."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "means"
+    }
    }
   },
   {
@@ -346,6 +1254,30 @@
    "clue": {
     "text": "Comparatively good man of course?",
     "enumeration": "6"
+   },
+   "solution": "BETTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Comparatively good",
+      "at": 0,
+      "meaning": "the comparative form of the adjective good"
+     },
+     {
+      "text": "man of course",
+      "at": 19,
+      "meaning": "a man found at the racecourse, putting money on the horses"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Of course' looks like 'naturally', but the course is a racecourse. 'Comparatively' is meant in the grammatical sense.",
+     "definitionFit": "It is the comparative of 'good', and also a gambler, a man who belongs at the racecourse."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
    }
   },
   {
@@ -359,6 +1291,59 @@
    "clue": {
     "text": "Odd detail about number, in a manner of speaking",
     "enumeration": "7"
+   },
+   "solution": "DIALECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a manner of speaking",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 11,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Odd",
+         "at": 0,
+         "note": "odd means strange or out of the ordinary, so the letters are in an unusual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "detail",
+         "at": 4
+        }
+       ]
+      },
+      {
+       "words": "number",
+       "at": 17,
+       "gives": "C",
+       "note": "C is the Roman numeral for 100"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is, so to speak, something peculiar about a figure.",
+     "walkthrough": "'In a manner of speaking' normally means 'so to speak'; here it is literally a way of talking.",
+     "definitionFit": "It is the form of a language used in a particular region, with its own words and sounds."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "speaking"
+    }
    }
   },
   {
@@ -372,6 +1357,53 @@
    "clue": {
     "text": "The foreign vessel has to join the battle",
     "enumeration": "7"
+   },
+   "solution": "LEPANTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the battle",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "join",
+       "at": 26,
+       "note": "to join things is to connect them, so the pieces are linked end to end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "The foreign",
+       "at": 0,
+       "gives": "LE",
+       "note": "le is a French word for 'the'"
+      },
+      {
+       "words": "vessel",
+       "at": 12,
+       "gives": "PAN",
+       "note": "a pan is a cooking vessel"
+      },
+      {
+       "words": "to",
+       "at": 23,
+       "gives": "TO"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ship from overseas is obliged to enter a naval fight.",
+     "walkthrough": "The vessel looks like a warship, but it belongs in the kitchen.",
+     "definitionFit": "It was the naval fight of 1571 in which a Christian fleet defeated the Ottoman Turks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "vessel"
+    }
    }
   }
  ]

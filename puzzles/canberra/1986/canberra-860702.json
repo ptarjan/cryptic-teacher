@@ -15,8 +15,41 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-28",
+  "check": "28 entries, 62 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "CIRCUMSTANTIAL",
+    "sure": 98,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "MALTHUS",
+    "sure": 98,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "CROWN",
+    "sure": 96,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "OTTER",
+    "sure": 98,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "APPLESANDPEARS",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +62,29 @@
    "clue": {
     "text": "Detailed but indirect?",
     "enumeration": "14"
+   },
+   "solution": "CIRCUMSTANTIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Detailed",
+      "at": 0,
+      "meaning": "describes an account that is full of particulars and minor facts"
+     },
+     {
+      "text": "indirect",
+      "at": 13,
+      "meaning": "describes evidence that points to a fact without proving it outright"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two senses pull against each other, which is why the clue says 'but': a full account sounds solid, while evidence of this kind only hints.",
+     "definitionFit": "A minute, particular account and evidence that works by inference are both described by this adjective."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "indirect"
+    }
    }
   },
   {
@@ -42,6 +98,12 @@
    "clue": {
     "text": "I'm Cesarion, so I'm required to keep the door",
     "enumeration": "14"
+   },
+   "solution": "COMMISSIONAIRE",
+   "annotationWithheld": {
+    "why": "'I'm Cesarion, so I'm required to keep the door': COMMISSIONAIRE is an anagram of I'M CESARION + SO I'M, but no word of the clue signals the anagram",
+    "clue": "I'm Cesarion, so I'm required to keep the door",
+    "answer": "COMMISSIONAIRE"
    }
   },
   {
@@ -55,6 +117,47 @@
    "clue": {
     "text": "Take over from a king and two Bible characters",
     "enumeration": "7"
+   },
+   "solution": "RELIEVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Take over from",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a king",
+       "at": 15,
+       "gives": "R",
+       "note": "R is the abbreviation for rex, Latin for king"
+      },
+      {
+       "words": "two Bible characters",
+       "at": 26,
+       "gives": "ELI",
+       "note": "Eli is the priest who brought up Samuel"
+      },
+      {
+       "words": "two Bible characters",
+       "at": 26,
+       "gives": "EVE",
+       "note": "Eve is the first woman in Genesis"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Scriptural figures are to succeed a monarch on the throne.",
+     "walkthrough": "'Take over from a king' suggests seizing a throne, but the king is only an abbreviation.",
+     "definitionFit": "A guard coming on duty takes over from the one who is going off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "king"
+    }
    }
   },
   {
@@ -68,6 +171,59 @@
    "clue": {
     "text": "Hop about in N. Ireland as chairmen do?",
     "enumeration": "9"
+   },
+   "solution": "UPHOLSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "as chairmen do",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in means that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "N. Ireland",
+       "at": 13,
+       "gives": "ULSTER",
+       "note": "Ulster is a common name for Northern Ireland"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 4,
+         "note": "about can mean here and there, so the letters are moved around"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Hop",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Company bosses are jumping around Belfast.",
+     "walkthrough": "These chairmen do not run meetings: they are men who work on chairs.",
+     "definitionFit": "Men who make chairs pad and cover them with fabric."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "chairmen"
+    }
    }
   },
   {
@@ -81,6 +237,48 @@
    "clue": {
     "text": "Sigh for something of church on Sunday",
     "enumeration": "7"
+   },
+   "solution": "SUSPIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sigh",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 29,
+       "note": "on means coming after, or attached to, the other piece"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sunday",
+       "at": 32,
+       "gives": "SU",
+       "note": "Su is a calendar abbreviation for Sunday"
+      },
+      {
+       "words": "something of church",
+       "at": 9,
+       "gives": "SPIRE",
+       "note": "a spire is the pointed top of a church tower"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone longs for a little worship at the weekend.",
+     "walkthrough": "'Sigh for' looks like yearning, but 'for' only joins the definition to the wordplay.",
+     "definitionFit": "It is a rare, poetic verb from the Latin for breathing out deeply."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "something"
+    }
    }
   },
   {
@@ -94,6 +292,12 @@
    "clue": {
     "text": "Caveat emptor! No cave or cross inside",
     "enumeration": "7"
+   },
+   "solution": "ATTEMPT",
+   "annotationWithheld": {
+    "why": "'Caveat emptor! No cave or cross inside': CAVEAT EMPTOR less CAVE and OR, with T (cross) inside, gives ATTEMPT, but every word is wordplay and none defines the answer",
+    "clue": "Caveat emptor! No cave or cross inside",
+    "answer": "ATTEMPT"
    }
   },
   {
@@ -107,6 +311,54 @@
    "clue": {
     "text": "Shy back during the Nunc Dimittis",
     "enumeration": "5"
+   },
+   "solution": "TIMID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 4,
+       "note": "back means the letters are read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "during",
+         "at": 9,
+         "note": "during means within the course of, so look inside the words"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the Nunc Dimittis",
+         "at": 16,
+         "gives": "DIMIT",
+         "note": "five letters in a row are taken from the second Latin word"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bashful person returns in the middle of evensong.",
+     "walkthrough": "The Nunc Dimittis is the song of Simeon, sung at evening services in the Church of England.",
+     "definitionFit": "Someone who lacks confidence and is easily frightened is bashful."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Shy"
+    }
    }
   },
   {
@@ -120,6 +372,60 @@
    "clue": {
     "text": "An unfinished vocal note, one of 25?",
     "enumeration": "7"
+   },
+   "solution": "AVOCADO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one of 25",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "An",
+       "at": 0,
+       "gives": "A",
+       "note": "an and a are two forms of the same article"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "unfinished",
+         "at": 3,
+         "note": "unfinished means the last letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "vocal",
+         "at": 14
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      },
+      {
+       "words": "note",
+       "at": 20,
+       "gives": "DO",
+       "note": "do is the first note of the sol-fa scale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A singer breaks off a note, one of a couple of dozen.",
+     "walkthrough": "'25' is no quantity of notes: it sends you to 25 across, whose clue begins with 'Fruit'.",
+     "definitionFit": "This green fruit with a large stone is also called an alligator pear, so it belongs with the fruit at 25 across."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
    }
   },
   {
@@ -143,6 +449,66 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "NAMEANDADDRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on an envelope",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "has",
+       "at": 23,
+       "note": "has means possesses, so the next piece is attached to what came before"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pole",
+       "at": 0,
+       "gives": "N",
+       "note": "N is the abbreviation for north, one of the poles"
+      },
+      {
+       "words": "a",
+       "at": 6,
+       "gives": "A"
+      },
+      {
+       "words": "stingy",
+       "at": 8,
+       "gives": "MEAN",
+       "note": "mean is a British word for unwilling to spend money"
+      },
+      {
+       "words": "parent",
+       "at": 15,
+       "gives": "DAD",
+       "note": "a dad is a male parent"
+      },
+      {
+       "words": "clothing",
+       "at": 27,
+       "gives": "DRESS",
+       "note": "dress can mean clothing in general, as in evening dress"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A miserly father from Warsaw keeps garments on top of some stationery.",
+     "walkthrough": "The Pole is a point on the globe, not a person from Warsaw.",
+     "definitionFit": "These are the details of the recipient, written there so that a letter can be delivered."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Pole"
+    }
    }
   },
   {
@@ -155,6 +521,35 @@
    "length": 7,
    "clue": {
     "text": "Too many people frightened him!"
+   },
+   "solution": "MALTHUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Too many people frightened him!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Too many people frightened him",
+       "at": 0,
+       "note": "he was alarmed not by crowds but by the growth of the whole world's population"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shy man is terrified of crowds.",
+     "walkthrough": "Thomas the English economist argued in 1798 that population would outgrow the food supply.",
+     "definitionFit": "The English economist warned that population growth would outstrip the supply of food."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "people"
+    }
    }
   },
   {
@@ -168,6 +563,55 @@
    "clue": {
     "text": "Cat with a hat sounds a lottery",
     "enumeration": "7"
+   },
+   "solution": "TOMBOLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a lottery",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Cat",
+       "at": 0,
+       "gives": "TOM",
+       "note": "a tom is a male cat"
+      },
+      {
+       "op": "homophone",
+       "spelt": "BOLA",
+       "indicators": [
+        {
+         "text": "sounds",
+         "at": 15,
+         "note": "sounds tells you to go by the ear here, not by the spelling"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a hat",
+         "at": 9,
+         "gives": "BOWLER",
+         "note": "a bowler is a hard, round-topped British hat"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cat wearing a hat strikes someone as a gamble.",
+     "walkthrough": "The match in sound needs a British accent, in which the final R of the hat is silent.",
+     "definitionFit": "It is a game at fairs and fetes in which tickets drawn from a drum win prizes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "sounds"
+    }
    }
   },
   {
@@ -181,6 +625,35 @@
    "clue": {
     "text": "I'm a merchant without fault",
     "enumeration": "5"
+   },
+   "solution": "IDEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "without fault",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "I DEAL",
+     "parts": [
+      {
+       "words": "I'm a merchant",
+       "at": 0,
+       "note": "a merchant buys and sells, and could say so of himself in two short words"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A trader insists that he is blameless.",
+     "walkthrough": "'Without fault' reads as the merchant's boast about his conduct, but it stands apart from him as the definition.",
+     "definitionFit": "Something perfect has no flaws at all."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "merchant"
+    }
    }
   },
   {
@@ -194,6 +667,71 @@
    "clue": {
     "text": "I'm a friend without half the editor's prompt",
     "enumeration": "9"
+   },
+   "solution": "IMMEDIATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "prompt",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I'm",
+       "at": 0,
+       "gives": "IM",
+       "note": "I'm without its apostrophe"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "without",
+         "at": 13,
+         "note": "without has an old sense of outside, so one piece stands around another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a friend",
+         "at": 4,
+         "gives": "MATE",
+         "note": "mate is an informal British word for a friend"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "half the",
+           "at": 21,
+           "note": "half tells you to keep only three letters out of six"
+          }
+         ],
+         "parts": [
+          {
+           "words": "editor's",
+           "at": 30,
+           "gives": "EDITOR",
+           "note": "the word editor, with the 's not used"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A friend manages without much of the prompting an editor gives.",
+     "walkthrough": "'Without' has its old sense, the opposite of 'within'. 'Prompt' looks like a noun, a nudge from the editor, but is an adjective.",
+     "definitionFit": "A prompt reply is one given at once, with no delay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "prompt"
+    }
    }
   },
   {
@@ -207,6 +745,49 @@
    "clue": {
     "text": "Confection of courses in the wrong order?",
     "enumeration": "9"
+   },
+   "solution": "SWEETMEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Confection",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "in the wrong order",
+       "at": 22,
+       "note": "the wrong order means that what should be served later comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "courses",
+       "at": 14,
+       "gives": "SWEET",
+       "note": "sweet is a British word for the dessert course"
+      },
+      {
+       "words": "courses",
+       "at": 14,
+       "gives": "MEAT",
+       "note": "meat is the main course of a traditional meal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pudding is made up of dishes served back to front.",
+     "walkthrough": "Nobody eats the pudding before the main dish, which is what makes the order wrong.",
+     "definitionFit": "It is an old word for a piece of confectionery, such as a candied fruit or bonbon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "courses"
+    }
    }
   },
   {
@@ -220,6 +801,30 @@
    "clue": {
     "text": "Wear or quarter of a sovereign?",
     "enumeration": "5"
+   },
+   "solution": "CROWN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wear",
+      "at": 0,
+      "meaning": "wear is a noun here, as in headwear: what a sovereign has on for state occasions"
+     },
+     {
+      "text": "quarter of a sovereign",
+      "at": 8,
+      "meaning": "a sovereign was a British gold coin worth twenty shillings, and this coin was worth five"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Of a sovereign' serves both halves: first the sovereign is a monarch, then a gold pound coin.",
+     "definitionFit": "It is a monarch's headgear, and also an old British coin worth five shillings, a fourth part of a pound."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sovereign"
+    }
    }
   },
   {
@@ -239,6 +844,49 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CLEARSOUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it's transparent, of course",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in means that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bid for power",
+       "at": 18,
+       "gives": "COUP",
+       "note": "a coup is an attempt to seize control of a state"
+      },
+      {
+       "words": "British King's",
+       "at": 0,
+       "gives": "LEARS",
+       "note": "Lear is the legendary king of Britain in Shakespeare's play, and the 's is kept"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch's grab for control is obvious to everyone.",
+     "walkthrough": "'Of course' is not 'naturally': the course is part of a meal.",
+     "definitionFit": "This thin broth, such as a consomme, can be seen through and is served as a course at dinner."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
    }
   },
   {
@@ -252,6 +900,30 @@
    "clue": {
     "text": "Comparatively 'eated animal",
     "enumeration": "5"
+   },
+   "solution": "OTTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Comparatively 'eated",
+      "at": 0,
+      "meaning": "the apostrophe marks a dropped H, so the word for 'more heated' loses its H as well"
+     },
+     {
+      "text": "animal",
+      "at": 21,
+      "meaning": "a sleek, fish-eating mammal of rivers and coasts"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The missing H in ''eated' is a Cockney accent, and the answer must drop its own H to match.",
+     "definitionFit": "A Londoner who drops aitches would say this for 'more heated', and it is also a fish-eating river mammal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Comparatively"
+    }
    }
   },
   {
@@ -265,6 +937,45 @@
    "clue": {
     "text": "Writer of novels, unfinished, no better than she should be",
     "enumeration": "7"
+   },
+   "solution": "TROLLOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "no better than she should be",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "unfinished",
+       "at": 18,
+       "note": "unfinished means the last letter is missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Writer of novels",
+       "at": 0,
+       "gives": "TROLLOPE",
+       "note": "Anthony Trollope was the Victorian author of the Barchester novels"
+      },
+      {
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A novelist with a book still to complete is a woman of doubtful morals.",
+     "walkthrough": "'No better than she should be' is an old British euphemism for a woman thought to be promiscuous.",
+     "definitionFit": "The phrase is a dated, disapproving way to call a woman sexually immoral."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "unfinished"
+    }
    }
   },
   {
@@ -278,6 +989,47 @@
    "clue": {
     "text": "Flier's laconic article on the South Bank",
     "enumeration": "9"
+   },
+   "solution": "BATTERSEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "on the South Bank",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Flier's",
+       "at": 0,
+       "gives": "BAT",
+       "note": "a bat is a flying mammal; the 's is not used"
+      },
+      {
+       "words": "laconic",
+       "at": 8,
+       "gives": "TERSE",
+       "note": "laconic means using few words, as terse does"
+      },
+      {
+       "words": "article",
+       "at": 16,
+       "gives": "A",
+       "note": "a is the indefinite article"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pilot has written a short piece about London's arts quarter.",
+     "walkthrough": "'Article on the South Bank' suggests journalism, but the article is a grammatical one. The South Bank is the side of the Thames opposite central London.",
+     "definitionFit": "This London district, known for its power station, lies along the south side of the Thames."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
    }
   },
   {
@@ -291,6 +1043,48 @@
    "clue": {
     "text": "Achilles' woman will get up during the encore",
     "enumeration": "7"
+   },
+   "solution": "BRISEIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Achilles' woman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "during",
+       "at": 28,
+       "note": "during means within the course of, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the encore",
+       "at": 35,
+       "gives": "BIS",
+       "note": "bis is a call for a repeat performance, from the Latin for twice"
+      },
+      {
+       "words": "will get up",
+       "at": 16,
+       "gives": "RISE",
+       "note": "to rise is to get up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hero's girlfriend plans to stand while the band plays an extra number.",
+     "walkthrough": "In Homer's Iliad, Agamemnon takes her from Achilles, who then refuses to fight.",
+     "definitionFit": "She was the captive awarded to the Greek hero as a prize at Troy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "encore"
+    }
    }
   },
   {
@@ -304,6 +1098,12 @@
    "clue": {
     "text": "No tears for crime",
     "enumeration": "7"
+   },
+   "solution": "TREASON",
+   "annotationWithheld": {
+    "why": "'No tears for crime': TREASON is an anagram of NO TEARS defined by 'crime', but no word of the clue signals the anagram",
+    "clue": "No tears for crime",
+    "answer": "TREASON"
    }
   },
   {
@@ -317,6 +1117,41 @@
    "clue": {
     "text": "Southern Spain and Portugal in Asia",
     "enumeration": "7"
+   },
+   "solution": "SIBERIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Asia",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Southern",
+       "at": 0,
+       "gives": "S"
+      },
+      {
+       "words": "Spain and Portugal",
+       "at": 9,
+       "gives": "IBERIA",
+       "note": "Iberia is the peninsula that the two countries share"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Parts of two European countries have turned up on the wrong continent.",
+     "walkthrough": "'Southern' does not describe Spain; it is a separate piece of the wordplay.",
+     "definitionFit": "This vast, cold region of Russia stretches from the Urals to the Pacific, on the Asian side."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Southern"
+    }
    }
   },
   {
@@ -330,6 +1165,12 @@
    "clue": {
     "text": "An extended team?",
     "enumeration": "9"
+   },
+   "solution": "ALONGSIDE",
+   "annotationWithheld": {
+    "why": "'An extended team?' reads only as the wordplay A LONG SIDE; no word of the clue defines ALONGSIDE",
+    "clue": "An extended team?",
+    "answer": "ALONGSIDE"
    }
   },
   {
@@ -343,6 +1184,12 @@
    "clue": {
     "text": "Knightly objective — a girl?",
     "enumeration": "5"
+   },
+   "solution": "GRAIL",
+   "annotationWithheld": {
+    "why": "'Knightly objective - a girl?': GRAIL is an anagram of A GIRL defined by 'Knightly objective', but no word of the clue signals the anagram",
+    "clue": "Knightly objective — a girl?",
+    "answer": "GRAIL"
    }
   },
   {
@@ -356,6 +1203,48 @@
    "clue": {
     "text": "Mad attempt by painter?",
     "enumeration": "5"
+   },
+   "solution": "RABID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mad",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 12,
+       "note": "by means beside, so the pieces stand next to each other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "painter",
+       "at": 15,
+       "gives": "RA",
+       "note": "RA stands for Royal Academician, a member of Britain's Royal Academy of Arts"
+      },
+      {
+       "words": "attempt",
+       "at": 4,
+       "gives": "BID",
+       "note": "a bid is an attempt, as in a bid for the record"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist has a crazy go at something.",
+     "walkthrough": "'Mad attempt' looks like a single phrase, but the first word stands alone as the definition.",
+     "definitionFit": "An animal infected with rabies was traditionally called mad, as in a mad dog."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "painter"
+    }
    }
   },
   {
@@ -369,6 +1258,41 @@
    "clue": {
     "text": "Discharge in the matter of tenancy",
     "enumeration": "7"
+   },
+   "solution": "RELEASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Discharge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in the matter of",
+       "at": 10,
+       "gives": "RE",
+       "note": "re means concerning, from the Latin for 'in the matter of'"
+      },
+      {
+       "words": "tenancy",
+       "at": 27,
+       "gives": "LEASE",
+       "note": "a lease is the contract by which a tenant holds property"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tenant is freed from obligations in a legal dispute over a flat.",
+     "walkthrough": "The whole clue keeps to legal language, so 'in the matter of' passes as plain English when it stands for a Latin term.",
+     "definitionFit": "To discharge prisoners or patients is to let them go free."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "matter"
+    }
    }
   },
   {
@@ -382,6 +1306,53 @@
    "clue": {
     "text": "Part of the Scottish desire for punishment",
     "enumeration": "7"
+   },
+   "solution": "SCOURGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "punishment",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "Part of",
+         "at": 0,
+         "note": "part of means only a portion of the letters is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the Scottish",
+         "at": 8,
+         "gives": "SCO",
+         "note": "the letters S, C and O stand together in these words"
+        }
+       ]
+      },
+      {
+       "words": "desire",
+       "at": 21,
+       "gives": "URGE",
+       "note": "an urge is a strong desire"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some people in Scotland long to see wrongdoers suffer.",
+     "walkthrough": "'Desire for punishment' reads as one idea, but the desire is a piece of the wordplay and the punishment is the definition.",
+     "definitionFit": "It is a whip used for flogging, and so by extension any severe affliction or penalty."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Part"
+    }
    }
   },
   {
@@ -405,6 +1376,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "APPLESANDPEARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fruit of Cockney descent?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Fruit of Cockney descent",
+       "at": 0,
+       "note": "descent is a way of going down in a house, and Cockneys have a rhyming name for it made of fruit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some produce comes from an old East London family.",
+     "walkthrough": "In Cockney rhyming slang, the coded speech of London's East End, this pair of fruits means the stairs.",
+     "definitionFit": "The two orchard fruits are Cockney rhyming slang for stairs, by which you descend."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "descent"
+    }
    }
   }
  ]
