@@ -123,12 +123,17 @@ jobs:
           restore-keys: fetchers-state-
       # Frozen since 2023, so one entry for good; fetched from its own site when that is gone.
       - id: georgeho
-        uses: actions/cache@v5
+        uses: actions/cache/restore@v5
         with:
           path: /tmp/cryptic-downloads/georgeho
           key: georgeho-2023-07-15
       - if: steps.georgeho.outputs.cache-hit != 'true'
         run: mkdir -p "$CT_DOWNLOADS" && python3 tools/corroborate.py --download
+      - if: steps.georgeho.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v5
+        with:
+          path: /tmp/cryptic-downloads/georgeho
+          key: georgeho-2023-07-15
       - name: See that every source is here
         run: |
           rm -rf "$CT_DOWNLOADS/cross-validate"  # the reports of another job's runs

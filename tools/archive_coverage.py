@@ -31,6 +31,7 @@ import functools
 import json
 import os
 import re
+import subprocess
 from pathlib import Path
 
 import canberra_london_numbers
@@ -150,6 +151,15 @@ def committed_corpus(series, commit="HEAD"):
     in a tree of its own (gale_inbox's tick, gale_fetch's plan: listing and stat'ing the files took minutes)."""
     return _by_date_and_number(series, mtime_cache.scan_commit(
         f"corpus-{series}", f"puzzles/{series}", re.compile(rf"[^/]+/{re.escape(series)}-[0-9][^/]*\.json"), _date_and_number, commit))
+
+
+def filed_ids(series):
+    """The ids filed under `series`, off the file names: COMMIT's where corpus() asks it."""
+    if not COMMIT:
+        return {p.stem for p in puzzle_paths.puzzle_files(series)}
+    names = subprocess.run(["git", "--no-optional-locks", "ls-tree", "-r", "--name-only", COMMIT, "--", f"puzzles/{series}/"],
+                           cwd=Path(__file__).resolve().parent.parent, capture_output=True, text=True, check=True).stdout
+    return {Path(n).stem for n in names.splitlines() if re.search(rf"/{re.escape(series)}-[0-9][^/]*\.json$", n)}
 
 
 def _by_date_and_number(series, found):

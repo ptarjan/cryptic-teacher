@@ -17,9 +17,13 @@ import os
 import time
 from pathlib import Path
 
+import gitio
+
 
 #: Seconds between saves while files are being read: a run killed for its time starts from the last one.
 SAVE_EVERY = 30
+#: Files whose text is held at once (scan_commit).
+READ_AT_ONCE = 200
 
 
 def _dir():
@@ -83,31 +87,32 @@ def scan_commit(name, folder, pattern, fn, commit="HEAD"):
         return subprocess.run(["git", "--no-optional-locks", *args], cwd=root, capture_output=True, check=True).stdout
 
     class Blob:
-        def __init__(self, sha):
-            self.sha = sha
+        def __init__(self, text):
+            self.text = text
 
         def read_text(self):
-            return git("cat-file", "blob", self.sha).decode()
+            return self.text
 
     cache_file = _dir() / f"{name}.json"
     try:
         rows = json.loads(cache_file.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         rows = {}
-    out, new, saved = {}, False, time.monotonic()
+    held, saved = {}, time.monotonic()
     for rec in git("ls-tree", "-r", "-z", commit, "--", f"{folder}/").decode().split("\0"):
         meta, _, path = rec.partition("\t")
-        if not pattern.fullmatch(path[len(folder) + 1:]):
-            continue
-        blob = meta.split()[2]
-        hit = rows.get(path)
-        if not hit or hit[0] != blob:
-            hit = rows[path] = [blob, fn(Blob(blob))]
-            new = True
-            if time.monotonic() - saved > SAVE_EVERY:
-                _save(cache_file, rows)
-                saved = time.monotonic()
-        out[path] = hit[1]
+        if pattern.fullmatch(path[len(folder) + 1:]):
+            held[path] = meta.split()[2]
+    new = [p for p, blob in held.items() if not rows.get(p) or rows[p][0] != blob]
+    # A git process for the lot, not one a file: a day's commits touch thousands of puzzles, and on a busy machine each
+    # process took a third of a second (2026-12-27: the counts of what is filed ran past ten minutes).
+    for i in range(0, len(new), READ_AT_ONCE):
+        some = new[i:i + READ_AT_ONCE]
+        for path, data in zip(some, gitio.blobs([held[p] for p in some], repo=root), strict=True):
+            rows[path] = [held[path], fn(Blob(data.decode()))]
+        if time.monotonic() - saved > SAVE_EVERY:
+            _save(cache_file, rows)
+            saved = time.monotonic()
     if new:
         _save(cache_file, rows)
-    return out
+    return {p: rows[p][1] for p in held}

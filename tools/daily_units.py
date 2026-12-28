@@ -56,10 +56,10 @@ TREE = "daily_unit"
 #: unit holds none of these up.
 TOOLS_SLOTS = 2
 TOOLS_TREE = "daily_tools"
-TOOLS_ONLY = ("cache-sync", "minute", "reports")
+TOOLS_ONLY = ("cache-sync", "minute", "reports", "progress-counts")
 #: Units of little memory and seconds of CPU (unit_queue.Unit.light): each is
 #: charged what it was measured to hold, and waits for no CPU gate.
-LIGHT = (*TOOLS_ONLY, "progress-counts", "checks")
+LIGHT = (*TOOLS_ONLY, "checks")
 #: Model runs (annotate, miss, reports) at once, and backfills draining at
 #: once: with both full, SLOTS - 4 trees are left for the fetchers and the
 #: rest, so a backfill that reruns until its backlog is done never makes a
