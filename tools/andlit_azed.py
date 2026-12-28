@@ -30,7 +30,9 @@ unanswered, a plain puzzle files unsolved for the backfill to solve. A special
 use) files the same way, carrying its preamble (the HTML page's "Special
 instructions", or the PDF's lines above ACROSS: pdf_preamble), the post's
 answers only where they cross, else unsolved; one whose preamble no reader
-finds files with awaitsPreamble. Clues are the only must-have. A scanned copy
+finds files with awaitsPreamble. A Jigsaw, its clues one list and its barred
+diagram blank, files on that diagram when the post answers every clue, else is
+held in clues_only/ for the solve (jigsaw). Clues are the only must-have. A scanned copy
 (2006-08's PDFs are one page image) is read by the shared OCR vote and the
 barred grid finder (read_scan), to a time budget. Numbers
 already filed are left alone. A filing run over every number (no --dry-run or
@@ -64,6 +66,8 @@ import pdf_matrix
 import pile_notes
 import listener_puzzles as lp
 import clue_text
+import clues_only
+import jigsaw_fit
 import dashes
 import quotes
 import reconstruct_grid as rg
@@ -1745,6 +1749,74 @@ def assemble(number, copy, url, date, post, kind=""):
     return puzzle, None, ""
 
 
+JIGSAW = re.compile(r"(?i)\bjigsaw\b")
+#: A line opening a jigsaw's next clue: its place in the list, "*" before a competition's definition.
+LISTED = re.compile(r"^(\*?)\s*(\d{1,2})\.?\s+(\*?\s*\S.*)$")
+
+
+def jigsaw_list(runs):
+    """(instruction, [clue, ...]) of a jigsaw's page, its text runs [(x0, y0, x1, y1, text)] in the page's order:
+    the clues numbered 1, 2, ... down one list, each with the lines that run on under it. The notes and solution
+    grid beside it are out of its column."""
+    said, clues, last = [], [], None
+    for x0, y0, _, y1, text in runs:
+        text = " ".join(text.split())
+        m = LISTED.match(text)
+        if m and int(m.group(2)) == len(clues) + 1:
+            clues.append(m.group(1) + m.group(3))
+        elif not clues and not said and (at := text.find("Clues")) >= 0:
+            said.append(text[at:])
+        elif text and last and 0 < y0 - last[1] < 1.6 * (last[2] - last[1]) and abs(x0 - last[0]) < 30 \
+                and not (clues and re.search(r"\(\d[^()]*\)$", clues[-1])):
+            if clues:
+                clues[-1] += " " + text
+            else:
+                said.append(text)
+        else:
+            continue
+        last = (x0, y0, y1)
+    return " ".join(said), clues
+
+
+def jigsaw(number, copy, runs, url, date, post):
+    """(puzzle or clues-only record, None, "") or (None, CAUSES key, detail) for a Jigsaw: `clues_only.fit_jigsaw`
+    places the post's answers, one a clue in the list's order, on the printed bars. The clues must number the
+    diagram's lights and count their lengths; a list printed with no counts has the first test alone."""
+    if not copy["grid"]:
+        return None, "grid-unread", ""
+    said, listed = jigsaw_list(runs)
+    said = said or copy["preamble"].partition(" 1 ")[0].strip()
+    if not said:
+        return None, "clues-differ", "the jigsaw's instruction is not read"
+    if cut := [n for n, text in enumerate(listed, 1) if text.lstrip("*‘“ ")[:1].islower()]:
+        return None, "clues-differ", f"clue {cut[0]} has lost its opening letters"
+    clues = [entry_of((n, None), text, {}) for n, text in enumerate(listed, 1)]
+    sizes = collections.Counter(n for _, _, n, _ in jigsaw_fit.slots(copy["grid"]))
+    counts = [clue_text.count_total(c["enumeration"]) if c["enumeration"] else None for c in clues]
+    if len(clues) != sizes.total() or any(counts) and collections.Counter(counts) != sizes:
+        return None, "clues-differ", f"{len(clues)} listed clues for {sizes.total()} lights, or their counts differ"
+    meta = {"id": series_meta.puzzle_id(SERIES, number), "number": number, "series": SERIES,
+            "name": f"Azed No {number:,}", "setter": azed_puzzles.SETTER,
+            "date": date.isoformat(), "source": {"url": url}}
+    record, problems = clues_only.from_jigsaw(
+        meta, [(c["clue"], None) for c in clues], said, GENERATOR, bars=copy["grid"])
+    if problems:
+        return None, "clues-differ", problems[0]
+    key = {e["number"]: e.get("answer") for e in post["entries"]} if post else {}
+    answers = [key.get(c["number"]) for c in clues]
+    if len(key) != len(clues) or not all(answers):
+        return record, None, ""
+    puzzle, parts, problems = clues_only.promote_with_parts(record, {"unplaced": answers})
+    if problems:
+        return None, "answers-disagree", problems[0]
+    for e in puzzle["entries"]:
+        e["solution"] = parts[entry_id(e)][1]
+    puzzle["solutions"] = {"origin": "writeup", "blog": "fifteensquared", "url": post["link"], "date": post["date"],
+                           "check": "bars and clues read from the Guardian's printable copy; every fifteensquared "
+                                    "answer placed on the bars, which they fill one way"}
+    return puzzle, None, ""
+
+
 def file(write=True, numbers=None, log=print, scan_seconds=None, clock=time.monotonic, typed=None):
     """File every cached copy not yet in puzzles/; (filed, Counter of causes).
     A scan not yet read is read (read_scan) only while `scan_seconds` have
@@ -1758,7 +1830,7 @@ def file(write=True, numbers=None, log=print, scan_seconds=None, clock=time.mono
         if numbers and n not in numbers:
             continue
         path = cached(n)
-        if path is None or puzzle_path(SERIES, n).exists():
+        if path is None or puzzle_path(SERIES, n).exists() or clues_only.find(series_meta.puzzle_id(SERIES, n)):
             continue
         if typed:
             copy, why_not = typed_copy(typed, n, path)
@@ -1773,12 +1845,20 @@ def file(write=True, numbers=None, log=print, scan_seconds=None, clock=time.mono
             held["scan-unread"] += 1
             why[n] = "scan-unread"
             continue
-        puzzle, cause, detail = assemble(n, copy, where.get(n, ROUTER.format(n)), idx[n][0],
-                                         posts.get(n), idx[n][1])
+        url = where.get(n, ROUTER.format(n))
+        if copy and "lines" in copy and JIGSAW.search(f"{idx[n][1]} {copy['title']}"):
+            puzzle, cause, detail = jigsaw(n, copy, page_text(path)[1][0], url, idx[n][0], posts.get(n))
+        else:
+            puzzle, cause, detail = assemble(n, copy, url, idx[n][0], posts.get(n), idx[n][1])
         if puzzle is None:
             held[cause] += 1
             why[n] = cause
             log(f"  No {n}: {CAUSES[cause]}{': ' + detail if detail else ''}")
+            continue
+        if "clues" in puzzle:       # a jigsaw's record, for the solve to answer
+            if write:
+                clues_only.write(puzzle)
+            filed.append(puzzle["id"])
             continue
         # No `held`: the write itself refuses a copy (fetch_puzzle.check_not_copy), as "refused-on-write".
         if refused := filing.place(puzzle, puzzle_path(SERIES, n), GENERATOR, write=write,

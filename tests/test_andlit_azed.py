@@ -7,6 +7,7 @@
 #
 # Hand-built inputs only. Nothing here reads the network, the cache or the corpus.
 import _path  # puts tools/ on sys.path
+import datetime
 import subprocess
 import sys
 from pathlib import Path
@@ -525,6 +526,34 @@ check("cell numbers glued across three cells are split",
 
 check("a clue shared with a linked light opens the first number's",
       "(25, 'Dog going berserk (9)')", str(andlit_azed.opened("25, 1 Across Dog going berserk (9)")))
+
+# A Jigsaw's page: the instruction, one list of clues with a line run on, and a note off its column.
+_words = ["ABC", "DE", "FGHIJ", "KLMNO", "PQRST", "AFKP", "BGLQ", "CHMR", "DINS", "EJOT"]
+_bars = ["..r..", ".....", ".....", "....."]
+_page = [(50, 10, 200, 18, "Special instructions: Clues are in alphabetical order"), (50, 19, 200, 27, "of their solutions."),
+         (300, 28, 400, 36, "Solution to last week")]
+for _n, _w in enumerate(_words, 1):
+    _page += [(50, 20 + 20 * _n, 200, 28 + 20 * _n, f"{_n}  Planted clue"), (55, 29 + 20 * _n, 200, 37 + 20 * _n, f"for {_w.title()} ({len(_w)})")]
+
+
+def _jigsaw(page, post=None):
+    puzzle, cause, _ = andlit_azed.jigsaw(1980, {"grid": _bars, "preamble": ""}, page, "https://example.com/a.pdf",
+                                          datetime.date(2010, 5, 9), post)
+    if puzzle is None:
+        return cause
+    if "clues" in puzzle:
+        return puzzle["preamble"], len(puzzle["clues"]["unplaced"]), puzzle["clues"]["unplaced"][2]["clue"]["text"]
+    return [e["solution"] for e in puzzle["entries"][:3]], puzzle["bars"] == _bars
+
+
+_post = {"link": "https://example.com/post", "date": "2010-05-15",
+         "entries": [{"number": n, "answer": w} for n, w in enumerate(_words, 1)]}
+check("a jigsaw with no post is held on its bars", "('Clues are in alphabetical order of their solutions.', 10, "
+      "'Planted clue for Fghij')", str(_jigsaw(_page)))
+check("its post's answers place it on them", "(['ABC', 'AFKP', 'BGLQ'], True)", str(_jigsaw(_page, _post)))
+check("a clue short of the lights refuses it", "clues-differ", str(_jigsaw(_page[:-2])))
+check("a clue whose opening the page lost refuses it", "clues-differ",
+      str(_jigsaw([(*r[:4], r[4].replace("4  Planted", "4  lanted")) for r in _page])))
 
 if len(fails) == 0:
     print("all passed")

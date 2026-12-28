@@ -609,7 +609,8 @@ tree.
   Filing it changes the puzzle's failed-inputs hash, so a withdrawn annotate
   run is due again.
 - `grid` (clues-only records only) is the blank diagram a jigsaw's paper printed,
-  rows of `.` and `#`. `clues_only.fit_jigsaw` places the solved answers on it and
+  rows of `.` and `#`; `bars` on such a record is a barred diagram's, as on a grid
+  puzzle (an Azed Jigsaw). `clues_only.fit_jigsaw` places the solved answers on it and
   refuses them unless they fill it one way. A clue of a lettered jigsaw keeps its
   label, `(A) `, which is no part of its definition or wordplay.
 - `preambleReport` (puzzle level) is the special instructions of a puzzle whose

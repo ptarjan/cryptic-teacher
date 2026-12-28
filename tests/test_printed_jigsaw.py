@@ -28,14 +28,15 @@ ANSWERS = ["ABCDEFG", "HIJKLMN", "OPQRSTU", "EXLBS", "GYNCU", "AVHZOCWJAQ"]
 LABELS = "AHOEGA"
 
 
-def held(grid, answers, labels):
+def held(grid, answers, labels, **drawn):
     meta = {"id": "cryptic-13013", "number": 13013, "series": "cryptic", "name": "Guardian cryptic crossword No 13,013", "date": "1971-07-20",
             "source": {"url": "https://archive.org/details/x/page/n1/mode/1up"}}
     # Each its own words: a reopened jigsaw's clues are found by them.
     clues = [(f"({label}) Planted clue for the {nth} answer", str(len(a)))
-             for label, nth, a in zip(labels, ("first", "second", "third", "fourth", "fifth", "sixth"), answers)]
+             for label, nth, a in zip(labels, ("first", "second", "third", "fourth", "fifth", "sixth", "seventh",
+                                               "eighth", "ninth", "tenth"), answers)]
     return clues_only.from_jigsaw(meta, clues, "Fit the answers in wherever they will go.",
-                                  "tools/file_archive_org_puzzles.py", grid)
+                                  "tools/file_archive_org_puzzles.py", grid, **drawn)
 
 
 record, problems = held(GRID, ANSWERS, LABELS)
@@ -77,6 +78,17 @@ if extra := [p for p in puzzle_schema.validate(again) if "is not in the schema" 
     fails.append(f"a reopened jigsaw cannot be written: {extra}")
 if [entry_id(e) for e in again["entries"]] != [entry_id(e) for e in puzzle["entries"]]:
     fails.append("a reopened jigsaw was rebuilt with other lights")
+
+# A barred diagram, "r" a bar right of its cell, is fitted by its bars and kept as the puzzle's.
+BARS = ["..r..", ".....", ".....", "....."]
+BARRED = ["ABC", "DE", "FGHIJ", "KLMNO", "PQRST", "AFKP", "BGLQ", "CHMR", "DINS", "EJOT"]
+barred, problems = held(None, BARRED, "ABCDEFGHIJ", bars=BARS)
+barred["source"]["acquiredBy"] = "tools/andlit_azed.py"
+if problems := problems or puzzle_schema.validate_clues_only(barred):
+    fails.append(f"a barred jigsaw's record is refused: {problems}")
+puzzle, _, problems = apply_solution.promote_clues_only(barred, {"unplaced": BARRED})
+if problems or puzzle.get("bars") != BARS or len(puzzle["entries"]) != 10:
+    fails.append(f"a barred jigsaw was not placed on its bars: {problems}")
 
 wrong = {"unplaced": ["ZBCDEFG", *ANSWERS[1:]]}
 if not apply_solution.promote_clues_only(record, wrong)[2]:

@@ -369,17 +369,21 @@ def fit(words, cols=15, rows=15, max_nodes=DEFAULT_MAX_NODES):
 
 
 def slots(grid):
-    """[(x, y, length, "across"|"down")] of a printed blocked grid's lights
-    ("#" a block), in reading order."""
+    """[(x, y, length, "across"|"down")] of a printed grid's lights, in
+    reading order: a blocked grid's rows ("#" a block), or a barred one's
+    (a puzzle's `bars`: "r" a bar right of the cell, "b" below it, "+" both)."""
     rows, cols = len(grid), len(grid[0])
     white = lambda x, y: 0 <= x < cols and 0 <= y < rows and grid[y][x] != "#"
+    def on(x, y, d):
+        """Whether the light through (x, y) runs on into the next cell."""
+        return white(x, y) and white(x + (d == 0), y + (d == 1)) and grid[y][x] not in ("r+", "b+")[d]
     out = []
     for y in range(rows):
         for x in range(cols):
             for d, (dx, dy) in enumerate(((1, 0), (0, 1))):
-                if white(x, y) and not white(x - dx, y - dy) and white(x + dx, y + dy):
+                if on(x, y, d) and not on(x - dx, y - dy, d):
                     run = 1
-                    while white(x + dx * run, y + dy * run):
+                    while on(x + dx * (run - 1), y + dy * (run - 1), d):
                         run += 1
                     out.append((x, y, run, DIRS[d]))
     return out

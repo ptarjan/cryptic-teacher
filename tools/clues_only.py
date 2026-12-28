@@ -341,7 +341,7 @@ def from_book(meta, across, down, generator, preamble=None, size=15):
     return record, problems
 
 
-def from_jigsaw(meta, clues, preamble, generator, grid=None):
+def from_jigsaw(meta, clues, preamble, generator, grid=None, bars=None):
     """(record, problems) for a book jigsaw: one list of clues printed with no
     numbers and no across or down, under the instruction `preamble` ("Method:
     solve the clues and enter the answers jigsaw-wise, wherever they will go").
@@ -349,8 +349,9 @@ def from_jigsaw(meta, clues, preamble, generator, grid=None):
     as `unplaced` with `cluesUnplaced`; the solve answers them in that order
     and the filer's JIGSAW_BUILDERS entry fits the answers into the grid.
     `grid` is the blank diagram the paper printed, rows of "." (a light's
-    cell) and "#" (a block), kept on the record; without it the record is of
-    a 15x15 whose grid the answers must give."""
+    cell) and "#" (a block), kept on the record; `bars` is a barred one's, as
+    a puzzle's `bars`. Without either the record is of a 15x15 whose grid the
+    answers must give."""
     import enumeration
     import puzzle_schema
     from puzzle_io import has_words
@@ -361,21 +362,21 @@ def from_jigsaw(meta, clues, preamble, generator, grid=None):
             continue
         line = f"{text} ({count})" if count else text
         item = {"clue": enumeration.clue(line, missing=not has_words(enumeration.split(line)[0]))}
-        cells = clue_text.count_total(count or "")
-        if cells:
+        if cells := clue_text.count_total(count or "") or (enumeration.worded(line) or (0,))[0]:
             item["length"] = cells
         out.append(item)
     if not out:
         problems.append("no clues were read")
     record = {key: meta[key] for key in ("id", "number", "series", "name", "setter",
                                          "date", "year") if meta.get(key)}
+    drawn = grid or bars
     record.update({**({"preamble": preamble} if preamble else {}), "cluesUnplaced": True,
-                   "dimensions": {"cols": len(grid[0]), "rows": len(grid)} if grid else {"cols": 15, "rows": 15},
-                   **({"grid": list(grid)} if grid else {}),
+                   "dimensions": {"cols": len(drawn[0]), "rows": len(drawn)} if drawn else {"cols": 15, "rows": 15},
+                   **({"grid": list(grid)} if grid else {}), **({"bars": list(bars)} if bars else {}),
                    "source": {"url": meta["source"]["url"], "acquiredBy": generator,
                               "acquiredOn": datetime.date.today().isoformat()},
                    "clues": {"unplaced": out}})
-    if grid and len({len(row) for row in grid}) != 1:
+    if drawn and len({len(row) for row in drawn}) != 1:
         problems.append("the printed grid's rows are not all one length")
     return puzzle_schema.order(record, puzzle_schema.CLUES_ONLY), problems
 
@@ -634,7 +635,7 @@ def fit_jigsaw(record, answers):
     """(entries, part by entry id, problems) for a jigsaw: the grid its answers
     (`answers["unplaced"]`, letters, in the printed order) interlock in
     (tools/jigsaw_fit.py), numbered, each light given its clue. A record with
-    the printed `grid` places them on that grid (fit_grid), every answer on a
+    the printed `grid` or `bars` places them on it (fit_grid), every answer on a
     light; one without takes the one grid they interlock in (fit). A linked
     answer's leader carries the clue and the whole count; its continuation
     reads "See N", the shape every book's linked lights take. The part map is
@@ -650,7 +651,7 @@ def fit_jigsaw(record, answers):
             return None, None, [f"clue {n}'s answer {word} is {len(word)} letters; "
                                 f"its enumeration says {light['length']}"]
     dims = record["dimensions"]
-    rows = record.get("grid")
+    rows = record.get("grid") or record.get("bars")
     if rows:
         placed, why = jigsaw_fit.fit_grid(given, rows, max_nodes=JIGSAW_BUDGET)
         # More lights than answers and no way to fill them whole: some count of several parts
@@ -668,7 +669,9 @@ def fit_jigsaw(record, answers):
         if rows is None:
             return None, None, [f"the answers fit no single grid: {why}"]
     at = {(x, y, d): (n, part, w) for n, part, w, x, y, d in placed}
-    slots = slots_of(rows)
+    numbers, slots = {}, []     # numbered in reading order, as slots_of's
+    for x, y, run, d in jigsaw_fit.slots(rows):
+        slots.append((numbers.setdefault((x, y), len(numbers) + 1), x, y, run, d))
     leader = {at[(x, y, d)][0]: num for num, x, y, _, d in slots if at[(x, y, d)][1] == 0}
     entries, parts = [], {}
     for num, x, y, run, d in slots:
@@ -776,7 +779,7 @@ def _genius_jigsaw_build(record, answers):
 
 def _printed_jigsaw_build(record, answers):
     """(puzzle, problems): a newspaper's jigsaw, read off the page scan with its
-    blank diagram (`grid`), filed unsolved on that diagram: fit_jigsaw places
+    blank diagram (`grid`, or `bars`), filed unsolved on that diagram: fit_jigsaw places
     the answers, and the file keeps `cluesUnplaced`, its preamble and the
     part map, as _jigsaw_build's does. A linked answer's two lights are one
     group on its leader."""
@@ -800,12 +803,15 @@ def _printed_jigsaw_build(record, answers):
     puzzle.update({"cluesUnplaced": True, "dimensions": record["dimensions"],
                    "source": {"url": record["source"]["url"], "gridOrigin": "published"},
                    "entries": worded_entries(entries, seps, grouped), "_parts": parts})
+    if record.get("bars"):
+        puzzle["bars"] = record["bars"]
     return puzzle, []
 
 
 JIGSAW_BUILDERS = {("tools/acquire_book.py", "blocked"): _jigsaw_build,
                    ("tools/genius_puzzles.py", None): _genius_jigsaw_build,
-                   ("tools/file_archive_org_puzzles.py", None): _printed_jigsaw_build}
+                   ("tools/file_archive_org_puzzles.py", None): _printed_jigsaw_build,
+                   ("tools/andlit_azed.py", None): _printed_jigsaw_build}
 
 
 #: The builders that read the record and this repository and nothing else. The others open what a fetcher keeps at
@@ -826,7 +832,7 @@ def builder(record):
     if record.get("cluesUnplaced"):
         build = JIGSAW_BUILDERS.get(key)
         # A printed jigsaw with no diagram on the record has nowhere to put its answers.
-        return None if build is _printed_jigsaw_build and not record.get("grid") else build
+        return None if build is _printed_jigsaw_build and not (record.get("grid") or record.get("bars")) else build
     return BUILDERS.get(key)
 
 
