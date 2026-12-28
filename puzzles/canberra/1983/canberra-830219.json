@@ -15,8 +15,56 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-28",
+  "check": "28 entries, 48 crossings, 0 conflicts",
+  "looked": {
+   "3-down": {
+    "answer": "GAUCHE",
+    "sure": 98,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "BLUENILE",
+    "sure": 96,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "TRUE",
+    "sure": 96,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "CUMBERLAND",
+    "sure": 98,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "RUSTLE",
+    "sure": 98,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "RANTER",
+    "sure": 97,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "DEFINITION",
+    "sure": 97,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "RUBY",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +77,58 @@
    "clue": {
     "text": "Most savage misguided strife about the church",
     "enumeration": "8"
+   },
+   "solution": "FIERCEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Most savage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 29,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "misguided",
+         "at": 12,
+         "note": "misguided means led astray, so letters go off in the wrong order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "strife",
+         "at": 22
+        }
+       ]
+      },
+      {
+       "words": "the church",
+       "at": 35,
+       "gives": "CE",
+       "note": "CE is the abbreviation for Church of England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Terribly violent and wrong-headed quarrels rage over religion.",
+     "walkthrough": "'About' looks like 'concerning', the subject of the quarrel, but it is telling you where a piece goes.",
+     "definitionFit": "Savage means violently aggressive, and the superlative 'most' matches the -est ending."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -42,6 +142,42 @@
    "clue": {
     "text": "Give up some vice — deliberately",
     "enumeration": "4"
+   },
+   "solution": "CEDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Give up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "some",
+       "at": 8,
+       "note": "some says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "vice — deliberately",
+       "at": 13,
+       "gives": "CEDE",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone resolves on purpose to abandon one of their bad habits.",
+     "walkthrough": "'Give up some vice' reads as a single phrase about kicking a habit; stop after 'up' and the definition is complete.",
+     "definitionFit": "To give up territory or a point in an argument is to yield it to someone else."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "some"
+    }
    }
   },
   {
@@ -55,6 +191,31 @@
    "clue": {
     "text": "It's awkward being left abroad",
     "enumeration": "6"
+   },
+   "solution": "GAUCHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "awkward",
+      "at": 5,
+      "meaning": "clumsy or lacking social grace"
+     },
+     {
+      "text": "being left abroad",
+      "at": 13,
+      "meaning": "the French word for the left-hand side"
+     }
+    ],
+    "explanation": {
+     "surface": "A traveller is stranded in a foreign country and finds it uncomfortable.",
+     "walkthrough": "'Left' is a direction, not 'abandoned', and 'abroad' asks for the word used in France.",
+     "definitionFit": "English borrowed the French word for left, the clumsy hand for most people, to mean socially clumsy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "left"
+    }
    }
   },
   {
@@ -68,6 +229,59 @@
    "clue": {
     "text": "Wig, money (not English) procured, in USA",
     "enumeration": "7"
+   },
+   "solution": "WYOMING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in USA",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "procured",
+       "at": 25,
+       "note": "procured means obtained by some effort or contrivance, so the letters must be worked into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Wig",
+       "at": 0
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not",
+         "at": 12,
+         "note": "not says that something is absent, so it is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "money",
+         "at": 5
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone buys a hairpiece and foreign currency while on a trip to America.",
+     "walkthrough": "'Procured' is an unusual signal for an anagram, and the definition says only where the place is.",
+     "definitionFit": "It is a western state, home of most of Yellowstone National Park, so it is found in America."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "procured"
+    }
    }
   },
   {
@@ -87,6 +301,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BLUENILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Colourful flower in Ethiopia mainly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Colourful flower in Ethiopia mainly",
+       "at": 0,
+       "note": "a flower can be something that flows, so think of a river with a colour in its name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bright blossom grows mostly in one African country.",
+     "walkthrough": "'Flower' wants to be a blossom; it is a thing that flows. This river rises at Lake Tana and joins its White partner at Khartoum.",
+     "definitionFit": "This river has a colour in its name, and it rises in the Ethiopian highlands before entering Sudan."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flower"
+    }
    }
   },
   {
@@ -100,6 +343,58 @@
    "clue": {
     "text": "I can make adjustments in fruit machines",
     "enumeration": "10"
+   },
+   "solution": "APPLIANCES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "machines",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fruit",
+       "at": 26,
+       "gives": "APPLES",
+       "note": "apples are a common fruit"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "make adjustments",
+         "at": 6,
+         "note": "to make adjustments is to alter how things are set, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I can",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mechanic boasts of being able to tinker with gambling machines in a pub.",
+     "walkthrough": "'Fruit machines' are what the British call slot machines, but the phrase must be cut between its two words.",
+     "definitionFit": "Machines such as washers, cookers and fridges are called this, especially in the home."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fruit"
+    }
    }
   },
   {
@@ -113,6 +408,57 @@
    "clue": {
     "text": "Fox wrecked fence around noon",
     "enumeration": "6"
+   },
+   "solution": "FENNEC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fox",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 18,
+       "note": "around says that one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wrecked",
+         "at": 4,
+         "note": "something wrecked is smashed up, so its letters fall into disorder"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fence",
+         "at": 12
+        }
+       ]
+      },
+      {
+       "words": "noon",
+       "at": 25,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wild animal broke down a garden barrier at about midday.",
+     "walkthrough": "'Around noon' looks like a time of day, but 'around' describes a position.",
+     "definitionFit": "It is a small desert species from North Africa, known for its very large ears."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "around"
+    }
    }
   },
   {
@@ -133,10 +479,45 @@
      }
     ]
    },
+   "solution": "LITERARY",
    "group": [
     "8-across",
     "9-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "15, 17's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "verbal",
+       "at": 9,
+       "gives": "LITERARY",
+       "note": "verbal here means to do with words, as writing is"
+      },
+      {
+       "words": "slips",
+       "at": 16,
+       "gives": "LAPSES",
+       "note": "slips are small mistakes or moments of carelessness"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone at numbers 15 and 17 keeps getting their words wrong.",
+     "walkthrough": "The cross-reference leads to a Canadian humorist, and this is the title of a famous 1910 book of comic sketches.",
+     "definitionFit": "The possessive points to something belonging to the humorist at 15 and 17: this 1910 collection of comic sketches."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "verbal"
+    }
+   }
   },
   {
    "number": 9,
@@ -148,7 +529,8 @@
    "length": 6,
    "clue": {
     "text": "See 8"
-   }
+   },
+   "solution": "LAPSES"
   },
   {
    "number": 10,
@@ -161,6 +543,30 @@
    "clue": {
     "text": "One of 20's 25 is right",
     "enumeration": "4"
+   },
+   "solution": "TRUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of 20's 25",
+      "at": 0,
+      "meaning": "the huntsman at 20 across has a pack at 25 across, and an old song names several of its members"
+     },
+     {
+      "text": "right",
+      "at": 18,
+      "meaning": "right in the sense of correct or accurate"
+     }
+    ],
+    "explanation": {
+     "surface": "A single item belonging to someone turns out to be correct.",
+     "walkthrough": "The song about the huntsman at 20 lists his pack: 'Ranter and Ringwood, Bellman and' this one.",
+     "definitionFit": "It is the name of a dog in the famous hunting song, and also an everyday word for correct."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
    }
   },
   {
@@ -174,6 +580,30 @@
    "clue": {
     "text": "Butcher 20's part of England",
     "enumeration": "10"
+   },
+   "solution": "CUMBERLAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Butcher",
+      "at": 0,
+      "meaning": "the nickname of the royal duke who crushed the Jacobites at Culloden in 1746"
+     },
+     {
+      "text": "20's part of England",
+      "at": 8,
+      "meaning": "the old north-western county where the huntsman at 20 across lived"
+     }
+    ],
+    "explanation": {
+     "surface": "A meat trader works in someone's home region of England.",
+     "walkthrough": "'Butcher' is no shopkeeper: it is the nickname given to George II's son for his brutality after the battle of Culloden in 1746.",
+     "definitionFit": "The duke nicknamed for his savagery after Culloden took his title from this county, where the famous huntsman lived."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Butcher"
+    }
    }
   },
   {
@@ -187,6 +617,41 @@
    "clue": {
     "text": "As to 2, go back",
     "enumeration": "6"
+   },
+   "solution": "RECEDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "go back",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "As to",
+       "at": 0,
+       "gives": "RE",
+       "note": "as to means concerning, which in business letters is re"
+      },
+      {
+       "words": "2",
+       "at": 6,
+       "gives": "CEDE",
+       "note": "the number points to the answer at 2 down"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "On the matter of the second item, please return to it.",
+     "walkthrough": "'2' is a cross-reference to another light, not a number to be spelt.",
+     "definitionFit": "To go back is to withdraw or retreat, as a tide or a hairline does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "2"
+    }
    }
   },
   {
@@ -200,6 +665,41 @@
    "clue": {
     "text": "Elaborations of Saxons I pen",
     "enumeration": "10"
+   },
+   "solution": "EXPANSIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Elaborations of Saxons I pen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Elaborations of",
+       "at": 0,
+       "note": "elaborations are worked-up versions of something, so the letters are worked into a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Saxons I pen",
+       "at": 16
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "An author writes long and detailed accounts of early English people.",
+     "walkthrough": "The whole clue serves as both wordplay and definition: a writer's fuller treatments of a subject.",
+     "definitionFit": "When an author writes at greater length on a subject, the results are enlargements of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Elaborations"
+    }
    }
   },
   {
@@ -213,6 +713,46 @@
    "clue": {
     "text": "The trouble is in a shade of meaning",
     "enumeration": "8"
+   },
+   "solution": "NUISANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The trouble",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a shade of meaning",
+       "at": 18,
+       "gives": "NUANCE",
+       "note": "a nuance is a subtle difference in sense"
+      },
+      {
+       "words": "is",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Subtle differences between words are what cause all the difficulty.",
+     "walkthrough": "The clue reads as a plain remark about language, with 'is' passing for its verb; here 'is' supplies letters.",
+     "definitionFit": "A trouble in this sense is a bother or an annoyance, such as a noisy neighbour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "is"
+    }
    }
   },
   {
@@ -233,10 +773,65 @@
      }
     ]
    },
+   "solution": "STEPHEN",
    "group": [
     "15-across",
     "17-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a humorist",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before and behind",
+       "at": 29,
+       "note": "before and behind says that something stands on each side, one in front and one at the back"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Walk",
+       "at": 0,
+       "gives": "STEP",
+       "note": "to walk is to step"
+      },
+      {
+       "words": "fowls",
+       "at": 23,
+       "gives": "HEN",
+       "note": "a hen is a female farmyard fowl"
+      },
+      {
+       "words": "the field",
+       "at": 8,
+       "gives": "LEA",
+       "note": "a lea is a meadow or open field, mostly in poetry"
+      },
+      {
+       "words": "fowls",
+       "at": 23,
+       "gives": "COCK",
+       "note": "a cock is a male farmyard fowl"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone strolls to a meadow surrounded by poultry, with a comedian in the middle.",
+     "walkthrough": "'Fowls' is plural because it gives two different birds, one on each side of the field.",
+     "definitionFit": "He was a Canadian economist who became one of the best-known comic writers in English in the early twentieth century."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "behind"
+    }
+   }
   },
   {
    "number": 16,
@@ -249,6 +844,40 @@
    "clue": {
     "text": "Serious poet composed a glee: it's …",
     "enumeration": "8"
+   },
+   "solution": "ELEGIAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Serious poet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "composed",
+       "at": 13,
+       "note": "to compose is to put together or arrange, so letters are arranged afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a glee: it's",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A solemn writer of verse turned out a cheerful part-song.",
+     "walkthrough": "A glee is an unaccompanied part-song, which suits 'composed' so well that the signal is easy to miss. The dots only join this clue to the next.",
+     "definitionFit": "This writer produces mournful verse, often laments for the dead, so the work is serious."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "composed"
+    }
    }
   },
   {
@@ -261,7 +890,8 @@
    "length": 7,
    "clue": {
     "text": "See 15"
-   }
+   },
+   "solution": "LEACOCK"
   },
   {
    "number": 18,
@@ -274,6 +904,47 @@
    "clue": {
     "text": "… about former sign of 20's home in 11",
     "enumeration": "8"
+   },
+   "solution": "CALDBECK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "20's home in 11",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 2,
+       "gives": "C",
+       "note": "C is the abbreviation for circa, Latin for about, used with dates"
+      },
+      {
+       "words": "former",
+       "at": 8,
+       "gives": "ALD",
+       "note": "ald is an old and northern dialect spelling of old, and old can mean former"
+      },
+      {
+       "words": "sign",
+       "at": 15,
+       "gives": "BECK",
+       "note": "a beck is a beckoning gesture, as in at one's beck and call"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It concerns an earlier signboard outside somebody's house.",
+     "walkthrough": "'Former' has to be the dialect form of 'old', which is the obscure step. The definition needs two other answers, the huntsman at 20 and the county at 11.",
+     "definitionFit": "It is the Cumbrian village where the huntsman lived and is buried."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sign"
+    }
    }
   },
   {
@@ -287,6 +958,46 @@
    "clue": {
     "text": "Spell that is developing shape",
     "enumeration": "7"
+   },
+   "solution": "ELLIPSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shape",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "developing",
+       "at": 14,
+       "note": "developing means changing into something new, so the letters take on a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Spell",
+       "at": 0
+      },
+      {
+       "words": "that is",
+       "at": 6,
+       "gives": "IE",
+       "note": "i.e. is short for the Latin id est, meaning that is"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A magic charm is slowly beginning to take form.",
+     "walkthrough": "'That is' looks like ordinary grammar, but it is the phrase abbreviated in Latin.",
+     "definitionFit": "It is a geometrical figure, a regular oval like the path of a planet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Spell"
+    }
    }
   },
   {
@@ -306,6 +1017,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "JOHNPEEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one with a questioning air",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Artist",
+       "at": 0,
+       "gives": "JOHN",
+       "note": "Augustus John was a Welsh painter, famous for his portraits"
+      },
+      {
+       "words": "ex-PM",
+       "at": 11,
+       "gives": "PEEL",
+       "note": "Sir Robert Peel was a British Prime Minister in the 1830s and 1840s"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter and a retired politician meet, and one of them looks inquisitive.",
+     "walkthrough": "The 'air' is a tune, not a manner: the old English hunting song opens with a question, 'D'ye ken...?'",
+     "definitionFit": "This Cumbrian huntsman is the subject of a song, or air, that starts by asking whether you know him."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "air"
+    }
    }
   },
   {
@@ -319,6 +1066,39 @@
    "clue": {
     "text": "A German waiter on Titania's husband",
     "enumeration": "6"
+   },
+   "solution": "OBERON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Titania's husband",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A German waiter",
+       "at": 0,
+       "gives": "OBER",
+       "note": "Ober is the German word for a waiter, as in Herr Ober"
+      },
+      {
+       "words": "on",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A member of a restaurant's staff gives an opinion of a fairy queen's spouse.",
+     "walkthrough": "Titania is the fairy queen in Shakespeare's 'A Midsummer Night's Dream'.",
+     "definitionFit": "He is the king of the fairies in 'A Midsummer Night's Dream', and she is his queen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "on"
+    }
    }
   },
   {
@@ -332,6 +1112,30 @@
    "clue": {
     "text": "To steal cattle is sound",
     "enumeration": "6"
+   },
+   "solution": "RUSTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To steal cattle",
+      "at": 0,
+      "meaning": "what outlaws do to a rancher's herd in a Western"
+     },
+     {
+      "text": "sound",
+      "at": 19,
+      "meaning": "a soft noise, such as dry leaves or silk make"
+     }
+    ],
+    "explanation": {
+     "surface": "Making off with someone's herd is declared a sensible idea.",
+     "walkthrough": "'Sound' looks like 'sensible' or a hint to listen, but it is simply a noise.",
+     "definitionFit": "Thieves who take livestock do this, and it is also the soft crackling noise of leaves or paper."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
    }
   },
   {
@@ -345,6 +1149,30 @@
    "clue": {
     "text": "The extravagant preacher among 20's 25",
     "enumeration": "6"
+   },
+   "solution": "RANTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The extravagant preacher",
+      "at": 0,
+      "meaning": "a speaker who declaims loudly and wildly from the pulpit"
+     },
+     {
+      "text": "among 20's 25",
+      "at": 25,
+      "meaning": "one of the pack at 25 across belonging to the huntsman at 20 across, named in the song about him"
+     }
+    ],
+    "explanation": {
+     "surface": "A flamboyant clergyman stands in the middle of somebody's followers.",
+     "walkthrough": "The song about the huntsman at 20 pairs this member of his pack with Ringwood.",
+     "definitionFit": "It describes someone who sermonises in a wild, bombastic way, and it is a dog's name in the famous hunting song."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "among"
+    }
    }
   },
   {
@@ -358,6 +1186,30 @@
    "clue": {
     "text": "Explanatory summing-up of sharpness",
     "enumeration": "10"
+   },
+   "solution": "DEFINITION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Explanatory summing-up",
+      "at": 0,
+      "meaning": "the short statement of a word's meaning, as a dictionary gives"
+     },
+     {
+      "text": "sharpness",
+      "at": 26,
+      "meaning": "clearness of outline in a picture or photograph"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone gives a brief account of how keen a blade is.",
+     "walkthrough": "'Sharpness' concerns a picture, as in a high-quality television image, rather than a blade.",
+     "definitionFit": "A dictionary entry sums up what a word means, and a photograph with crisp outlines has this quality."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sharpness"
+    }
    }
   },
   {
@@ -371,6 +1223,30 @@
    "clue": {
     "text": "The gem of 20's 25",
     "enumeration": "4"
+   },
+   "solution": "RUBY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The gem",
+      "at": 0,
+      "meaning": "a precious red stone"
+     },
+     {
+      "text": "of 20's 25",
+      "at": 8,
+      "meaning": "one of the pack at 25 across belonging to the huntsman at 20 across, named in the song about him"
+     }
+    ],
+    "explanation": {
+     "surface": "One item is the pride of somebody's whole collection.",
+     "walkthrough": "The song about the huntsman at 20 names this member of his pack straight after him.",
+     "definitionFit": "It is a red precious stone, and also the name of a dog in the famous hunting song."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gem"
+    }
    }
   },
   {
@@ -384,6 +1260,40 @@
    "clue": {
     "text": "Star-turn? Rubbish!",
     "enumeration": "4"
+   },
+   "solution": "RATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rubbish",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turn",
+       "at": 5,
+       "note": "a turn is a change to the opposite direction, so what it points at is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Star",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A critic dismisses the leading performer's act as worthless.",
+     "walkthrough": "'Star-turn' is a show's main act; the hyphen hides a word and an instruction. Rubbish is an exclamation here.",
+     "definitionFit": "Both are exclamations of disbelief or scorn, meaning 'nonsense!'"
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
@@ -397,6 +1307,69 @@
    "clue": {
     "text": "Holyhead university dramatic club initially without a name — scoundrels",
     "enumeration": "6"
+   },
+   "solution": "HOUNDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "scoundrels",
+      "at": 61
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "head",
+         "at": 4,
+         "note": "split the place name and it asks for the head, or first letter, of holy"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Holy",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "without",
+         "at": 44,
+         "note": "without can mean outside, the opposite of within, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "university dramatic club initially",
+         "at": 9,
+         "gives": "OUDS",
+         "note": "OUDS is the set of initials of the Oxford University Dramatic Society"
+        },
+        {
+         "words": "a name",
+         "at": 52,
+         "gives": "N",
+         "note": "N is the abbreviation for name"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Welsh port's student actors, who haven't yet chosen a title, are a bad lot.",
+     "walkthrough": "Holyhead is a port in Wales, but here it must be cut into two words. 'Without' has its old sense of 'outside'.",
+     "definitionFit": "Calling men by this dog's name is an old-fashioned insult for rogues and villains."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   },
   {
@@ -410,6 +1383,50 @@
    "clue": {
     "text": "They have doubts as to step cricket club is resolved about",
     "enumeration": "8"
+   },
+   "solution": "SCEPTICS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They have doubts as to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "resolved about",
+       "at": 44,
+       "note": "to resolve something is to break it up into parts, and about suggests the parts moving around"
+      }
+     ],
+     "parts": [
+      {
+       "words": "step",
+       "at": 23
+      },
+      {
+       "words": "cricket club",
+       "at": 28,
+       "gives": "CC",
+       "note": "CC is the abbreviation for cricket club, as in MCC"
+      },
+      {
+       "words": "is",
+       "at": 41
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People are unsure about an action that a sports club is determined to take.",
+     "walkthrough": "'Resolved' looks like 'determined', but here it has its older sense of broken up into parts.",
+     "definitionFit": "These are people who question claims and are slow to believe them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "resolved"
+    }
    }
   }
  ]
