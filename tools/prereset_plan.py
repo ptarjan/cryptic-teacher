@@ -985,6 +985,7 @@ def read_changed(joined, index_path=None, state_path=None, row_of=None, read=Non
         Path(joined).touch()
     print(f"changed puzzles: {len(unread)} still to read, {len(new)} may join the queue; peak {_peak_mb()} MB", file=sys.stderr)
     if joining:
+        os.environ.pop("CT_DEADLINE", None)   # that was the reading's: what is read is of no use until it joins
         have = frozenset(Path(queued).read_text(encoding="utf-8").split())
         changed = {r["id"] for r in rows_on_record([], index_path, state) if may_queue(r)} - unread - have
         ids = joining_ids(rows, changed, have) if changed else []

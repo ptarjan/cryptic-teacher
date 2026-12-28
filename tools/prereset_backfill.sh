@@ -1661,7 +1661,7 @@ pool_read_changed() {
   ( ( exec 8>"$RUNS/.rows.lock" && flock -n 8 || exit 0
       whole_set_turn "the burn's changed puzzles"
       export CT_ROW_TIMES=1 CT_DEADLINE=$(( $(date +%s) + POOL_PLAN_SECS * 7 / 10 ))
-      timeout -k 5 "$POOL_PLAN_SECS" python3 tools/prereset_plan.py --read-changed "$RUNS/.rows_joined" "$RUNS/.rows_queued" "$RUNS/.joining" ) 9>&- & )
+      timeout -k 5 $((POOL_PLAN_SECS * 3)) python3 tools/prereset_plan.py --read-changed "$RUNS/.rows_joined" "$RUNS/.rows_queued" "$RUNS/.joining" ) 9>&- & )
 }
 # The ids this pool has: queued, running, in a bag, lent out, or waiting for more tails.
 pool_has() {
