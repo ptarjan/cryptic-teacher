@@ -15,8 +15,111 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-28",
+  "check": "36 entries, 60 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "BOARD",
+    "sure": 88,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "OPAL",
+    "sure": 98,
+    "flag": false
+   },
+   "6-across": {
+    "answer": "ASTI",
+    "sure": 98,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "MAYS",
+    "sure": 95,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "BREASTPLATE",
+    "sure": 99,
+    "flag": false
+   },
+   "12-down": {
+    "answer": "POET",
+    "sure": 99,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "MEDOC",
+    "sure": 99,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "SCAPEGRACE",
+    "sure": 98,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "ORLEANS",
+    "sure": 98,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "REPRESS",
+    "sure": 97,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "BENEFIT",
+    "sure": 99,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "BUTT",
+    "sure": 98,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "EMU",
+    "sure": 99,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "PAGAN",
+    "sure": 99,
+    "flag": false
+   },
+   "28-down": {
+    "answer": "CHEER",
+    "sure": 95,
+    "flag": false
+   },
+   "31-down": {
+    "answer": "OVER",
+    "sure": 95,
+    "flag": false
+   },
+   "32-down": {
+    "answer": "TROY",
+    "sure": 99,
+    "flag": false
+   },
+   "33-across": {
+    "answer": "LEAD",
+    "sure": 98,
+    "flag": false
+   },
+   "35-across": {
+    "answer": "SPEY",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +133,29 @@
     "text": "Bit of wood that may be the power above 21 across",
     "enumeration": "5",
     "countFrom": "grid"
+   },
+   "solution": "BOARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bit of wood",
+      "at": 0,
+      "meaning": "a flat sawn length of timber, such as a plank"
+     },
+     {
+      "text": "the power above 21 across",
+      "at": 24,
+      "meaning": "the directors of a company, to whom the person at 21 across answers"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The number points to another light, whose holder reports to the directors.",
+     "definitionFit": "One sense is a plank; the other is the group of directors who sit over a company's staff."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "above"
+    }
    }
   },
   {
@@ -44,6 +170,42 @@
     "text": "A disjointed snake may tell a tale",
     "enumeration": "5",
     "countFrom": "grid"
+   },
+   "solution": "SNEAK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "may tell a tale",
+      "at": 19,
+      "note": "the clue describes what such a person does: telling tales at school is informing on others"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disjointed",
+       "at": 2,
+       "note": "disjointed means taken apart at the joints, so letters come apart and are put together afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "snake",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reptile with its joints out of place has a story to relate.",
+     "walkthrough": "In British school slang, telling tales means reporting other pupils to a teacher.",
+     "definitionFit": "Someone who tells tales informs on others, which British schoolchildren call by this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "snake"
+    }
    }
   },
   {
@@ -58,6 +220,12 @@
     "text": "Hidden in \"Don't hiss; can he be a new tenor, Edith?\"",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "NEWT",
+   "annotationWithheld": {
+    "why": "Hidden in \"Don't hiss; can he be a new tenor, Edith?\": NEWT is hidden in 'new tenor', but no word of the clue defines it",
+    "clue": "Hidden in \"Don't hiss; can he be a new tenor, Edith?\"",
+    "answer": "NEWT"
    }
   },
   {
@@ -72,6 +240,32 @@
     "text": "Precious stone",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "OPAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Precious stone",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Precious stone",
+       "at": 0,
+       "note": "a straight description with no wordplay: think of gems, here a milky one that flashes several colours"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a plain definition, so the crossing letters decide which gem is wanted.",
+     "definitionFit": "It is an iridescent gem, much of it mined in Australia."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -86,6 +280,49 @@
     "text": "This sky had a lowering effect in Russia",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "TROT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This sky had a lowering effect in Russia",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "This",
+       "at": 0,
+       "note": "This stands for the entry itself, so the entry is what remains once the word printed next to it is taken off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "had a lowering effect in Russia",
+       "at": 9,
+       "gives": "TROTSKY",
+       "note": "Leon Trotsky helped to bring down the old order in the Russian Revolution of 1917"
+      },
+      {
+       "words": "sky",
+       "at": 5,
+       "note": "the word as printed, the tail of the revolutionary's name"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Heavy, gloomy clouds hang over the Russian landscape.",
+     "walkthrough": "'Lowering' suggests dark clouds, but here it is the bringing down of a regime: read 'This sky' as one name.",
+     "definitionFit": "Put before 'sky', these four letters complete the name of the revolutionary Leon Trotsky."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sky"
+    }
    }
   },
   {
@@ -100,6 +337,32 @@
     "text": "Kind of wine",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "ASTI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kind of wine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Kind of wine",
+       "at": 0,
+       "note": "a straight description with no wordplay: think of wines named after places, here an Italian one that is often sparkling"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a plain definition, so the crossing letters decide which wine is wanted.",
+     "definitionFit": "The town in Piedmont, Italy, gives its name to a sparkling white."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -114,6 +377,48 @@
     "text": "This drink becomes a useful aid to an angler when without its first letter",
     "enumeration": "10",
     "countFrom": "grid"
+   },
+   "solution": "SHANDYGAFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This drink",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "when without",
+       "at": 45,
+       "note": "when without says the rest of the entry stands by itself once its opening is set apart"
+      }
+     ],
+     "parts": [
+      {
+       "words": "its first letter",
+       "at": 58,
+       "gives": "S",
+       "note": "the opening letter of the drink's own name, which the clue leaves you to find"
+      },
+      {
+       "words": "a useful aid to an angler",
+       "at": 19,
+       "gives": "HANDYGAFF",
+       "note": "a gaff is a hooked pole for landing fish, and one that is useful is handy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tipple turns into something helpful for a fisherman.",
+     "walkthrough": "The clue works backwards: it tells you what is left of the drink when its opening letter goes, not how to build it.",
+     "definitionFit": "It is an old British mixture of beer and ginger beer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drink"
+    }
    }
   },
   {
@@ -128,6 +433,47 @@
     "text": "Wholly, a danger; divided, in safety",
     "enumeration": "10",
     "countFrom": "grid"
+   },
+   "solution": "INSECURITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wholly, a danger",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "divided",
+       "at": 18,
+       "note": "divided means split in two, so the entry is to be read as separate words side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in",
+       "at": 27,
+       "gives": "IN"
+      },
+      {
+       "words": "safety",
+       "at": 30,
+       "gives": "SECURITY",
+       "note": "safety is freedom from threat, or security"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is perilous as a whole but harmless once broken up.",
+     "walkthrough": "'Wholly' tells you to take the entry as one word for the definition; cut in two, it says the opposite.",
+     "definitionFit": "Being exposed to threat, without protection, is a state of peril."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "divided"
+    }
    }
   },
   {
@@ -142,6 +488,36 @@
     "text": "A portion of a shop is a duplicate",
     "enumeration": "11",
     "countFrom": "grid"
+   },
+   "solution": "COUNTERPART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a duplicate",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "COUNTER PART",
+     "parts": [
+      {
+       "words": "A portion of a shop",
+       "at": 0,
+       "note": "a section of the surface in a store across which customers are served"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One section of a store looks just like another.",
+     "walkthrough": "Cut the single word in two and it names a piece of shop furniture.",
+     "definitionFit": "It is a copy, as of a legal document, or a matching equivalent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "portion"
+    }
    }
   },
   {
@@ -156,6 +532,33 @@
     "text": "Cambridge races",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "MAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cambridge races",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Cambridge races",
+       "at": 0,
+       "note": "a straight description with no wordplay: these are the university's summer rowing contests, known by the name of a month"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The college boat races at Cambridge University, in England, kept their name although they came to be rowed in June.",
+     "definitionFit": "They are the college rowing contests, or bumps, held on the River Cam in early summer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "races"
+    }
    }
   },
   {
@@ -170,6 +573,32 @@
     "text": "A bit of old armour",
     "enumeration": "11",
     "countFrom": "grid"
+   },
+   "solution": "BREASTPLATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bit of old armour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A bit of old armour",
+       "at": 0,
+       "note": "a straight description with no wordplay: think of the metal pieces a knight wore, here the one over the chest"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a plain definition, so the length and the crossing letters decide which piece is wanted.",
+     "definitionFit": "It is the metal piece that protected a knight's chest."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -184,6 +613,32 @@
     "text": "\"The lunatic, the lover, and the —— are of imagination all compact\" (\"Midsummer Night's Dream\")",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "POET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"The lunatic, the lover, and the —— are of imagination all compact\" (\"Midsummer Night's Dream\")",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"The lunatic, the lover, and the —— are of imagination all compact\" (\"Midsummer Night's Dream\")",
+       "at": 0,
+       "note": "a quotation with a gap: Theseus names three kinds of people ruled by fancy, and the third is a writer"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Theseus speaks the line in Act 5 of Shakespeare's play; the dash stands for the missing word.",
+     "definitionFit": "The missing third figure is the writer of verse, whose eye rolls 'in a fine frenzy' a few lines later."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -198,6 +653,12 @@
     "text": "Hidden in \"In him Alec had a most able apostle\"",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "ADAM",
+   "annotationWithheld": {
+    "why": "Hidden in \"In him Alec had a most able apostle\": ADAM is hidden in 'had a most', but no word of the clue defines it",
+    "clue": "Hidden in \"In him Alec had a most able apostle\"",
+    "answer": "ADAM"
    }
   },
   {
@@ -212,6 +673,40 @@
     "text": "Nine met to become famous",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "EMINENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "famous",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to become",
+       "at": 9,
+       "note": "to become means to turn into something else, so the letters change into a new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nine met",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A group of people held a meeting and won celebrity.",
+     "walkthrough": "'Nine met' reads as a gathering, but only its letters matter.",
+     "definitionFit": "Someone distinguished and widely known in a field is described by both words."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "met"
+    }
    }
   },
   {
@@ -226,6 +721,32 @@
     "text": "Another kind of wine",
     "enumeration": "5",
     "countFrom": "grid"
+   },
+   "solution": "MEDOC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Another kind of wine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Another kind of wine",
+       "at": 0,
+       "note": "a straight description with no wordplay: 'another' only looks back to the wine at 6 across, and this one is a red from Bordeaux"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Another' refers to 6 across, which has almost the same clue.",
+     "definitionFit": "It is a red from the district of that name near Bordeaux in France."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -240,6 +761,12 @@
     "text": "\"O slim toper\" (anag.)",
     "enumeration": "10",
     "countFrom": "grid"
+   },
+   "solution": "METROPOLIS",
+   "annotationWithheld": {
+    "why": "\"O slim toper\" (anag.): the anagram gives METROPOLIS, but the clue is only fodder and label, and no word defines the answer",
+    "clue": "\"O slim toper\" (anag.)",
+    "answer": "METROPOLIS"
    }
   },
   {
@@ -254,6 +781,32 @@
     "text": "Someone in trouble as usual",
     "enumeration": "10",
     "countFrom": "grid"
+   },
+   "solution": "SCAPEGRACE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Someone in trouble as usual",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Someone in trouble as usual",
+       "at": 0,
+       "note": "a description with no wordplay: think of a rascal who is for ever getting into scrapes"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'As usual' is the key: the person is habitually in disgrace, not just unlucky once.",
+     "definitionFit": "It is an old word for an incorrigible rascal, always in one scrape or another."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -268,6 +821,32 @@
     "text": "Town of France",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "ORLEANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Town of France",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Town of France",
+       "at": 0,
+       "note": "a straight description with no wordplay: think of places on the Loire, here the one Joan of Arc relieved"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a plain definition, so the crossing letters decide which place is wanted.",
+     "definitionFit": "It stands on the Loire, and Joan of Arc lifted the English siege of it in 1429."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -282,6 +861,49 @@
     "text": "This sure is the sign of some error",
     "enumeration": "3",
     "countFrom": "grid"
+   },
+   "solution": "ERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This sure is the sign of some error",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "This",
+       "at": 0,
+       "note": "This stands for the entry itself, so the entry is what remains once the word printed next to it is taken off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the sign of some error",
+       "at": 13,
+       "gives": "ERASURE",
+       "note": "an erasure, a rubbed-out place, shows that a mistake was made"
+      },
+      {
+       "words": "sure",
+       "at": 5,
+       "note": "the word as printed, the tail of the longer word"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Somebody is confident that a mistake has been made.",
+     "walkthrough": "'This sure' looks like casual emphasis; join the missing word to 'sure' and the pair names a rubbing-out.",
+     "definitionFit": "Put before 'sure', these three letters complete the word for a rubbed-out mistake."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sure"
+    }
    }
   },
   {
@@ -296,6 +918,46 @@
     "text": "Extract from any book except about a letter",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "EXCERPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Extract from any book",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 29,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "except",
+       "at": 22
+      },
+      {
+       "words": "a letter",
+       "at": 35,
+       "gives": "R",
+       "note": "any single letter of the alphabet could be meant; the crossings show it is R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Take a passage from any volume, unless it concerns correspondence.",
+     "walkthrough": "'About a letter' sounds like a book's subject. The clue does not say which letter is wanted, so the definition must settle it.",
+     "definitionFit": "It is a passage taken out of a longer written work."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "letter"
+    }
    }
   },
   {
@@ -310,6 +972,40 @@
     "text": "The person in control who may be a German",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "MANAGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The person in control",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "who may be",
+       "at": 22,
+       "note": "who may be suggests another possible form, so the letters can be arranged differently"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a German",
+       "at": 33
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The boss is possibly from Berlin.",
+     "walkthrough": "The nationality is only a supply of letters.",
+     "definitionFit": "The one who runs a business or a team directs what others do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "German"
+    }
    }
   },
   {
@@ -324,6 +1020,33 @@
     "text": "Check",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "REPRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Check",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Check",
+       "at": 0,
+       "note": "a straight description with no wordplay: take the word as a verb, to hold something back or keep it down"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Check' has many senses, such as inspect, a pattern or a chess threat; the one wanted is restrain.",
+     "definitionFit": "To hold back a feeling or an uprising is to restrain it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Check"
+    }
    }
   },
   {
@@ -338,6 +1061,12 @@
     "text": "\"Within the apse that ends our lane her shape divine appears again\" (hidden)",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "SETH",
+   "annotationWithheld": {
+    "why": "\"Within the apse that ends our lane her shape divine appears again\" (hidden): SETH is hidden in 'apse that', but no word of the clue defines him ('her shape divine' suggests a goddess)",
+    "clue": "\"Within the apse that ends our lane her shape divine appears again\" (hidden)",
+    "answer": "SETH"
    }
   },
   {
@@ -352,6 +1081,32 @@
     "text": "Profit",
     "enumeration": "7",
     "countFrom": "grid"
+   },
+   "solution": "BENEFIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Profit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Profit",
+       "at": 0,
+       "note": "a straight description with no wordplay: take it as gain or advantage, as noun or verb"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a plain definition; the wider sense of advantage is wanted, not only money.",
+     "definitionFit": "Each means an advantage, or to gain one, as in learning from experience."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -366,6 +1121,32 @@
     "text": "Kind of barrel",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "BUTT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kind of barrel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Kind of barrel",
+       "at": 0,
+       "note": "a straight description with no wordplay: think of casks for wine or ale, here a large one"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a plain definition, so the crossing letters decide which cask is wanted.",
+     "definitionFit": "It is a large cask for wine or ale, like the one of malmsey in which Clarence was said to have drowned."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -380,6 +1161,32 @@
     "text": "Bird",
     "enumeration": "3",
     "countFrom": "grid"
+   },
+   "solution": "EMU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bird",
+       "at": 0,
+       "note": "a straight description with no wordplay: think of short names, here a tall flightless Australian species"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a plain definition, so the crossing letters decide which species is wanted.",
+     "definitionFit": "It is the large flightless species of Australia."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -394,6 +1201,32 @@
     "text": "Heathen",
     "enumeration": "5",
     "countFrom": "grid"
+   },
+   "solution": "PAGAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Heathen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Heathen",
+       "at": 0,
+       "note": "a straight description with no wordplay: someone outside the major religions, such as a worshipper of many gods"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a plain synonym, as noun or adjective.",
+     "definitionFit": "Each names a person who does not follow one of the main world religions."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -408,6 +1241,45 @@
     "text": "If this bit of the vegetable world is roughly handled it may bring you to tears",
     "enumeration": "5",
     "countFrom": "grid"
+   },
+   "solution": "ASTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "If this bit of the vegetable world",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is roughly handled",
+       "at": 35,
+       "note": "something roughly handled is knocked about, so the letters are thrown out of order"
+      },
+      {
+       "text": "it may bring you to",
+       "at": 54,
+       "note": "it may bring you to says that one word leads to the other when the letters move"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tears",
+       "at": 74
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Treat a certain plant carelessly and you could end up crying.",
+     "walkthrough": "An onion looks the obvious answer, but the crying is only a supply of letters.",
+     "definitionFit": "It is a garden plant with daisy-like flowers, so a member of the plant kingdom."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tears"
+    }
    }
   },
   {
@@ -422,6 +1294,29 @@
     "text": "Food that may be audible encouragement",
     "enumeration": "5",
     "countFrom": "grid"
+   },
+   "solution": "CHEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Food",
+      "at": 0,
+      "meaning": "an old sense: provisions for a feast, as in the good things served at Christmas"
+     },
+     {
+      "text": "audible encouragement",
+      "at": 17,
+      "meaning": "a shout of support from a crowd"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The food sense is now old-fashioned, but it survives in talk of festive fare.",
+     "definitionFit": "An old word for festive fare is also a shout of support from a crowd."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "audible"
+    }
    }
   },
   {
@@ -436,6 +1331,12 @@
     "text": "'Tis hot out of order in this dance",
     "enumeration": "11",
     "countFrom": "grid"
+   },
+   "solution": "SCHOTTISCHE",
+   "annotationWithheld": {
+    "why": "'Tis hot out of order in this dance: the anagram of 'Tis hot' gives only HOTTIS, the middle of SCHOTTISCHE; no clue word gives the other letters, SC and CHE",
+    "clue": "'Tis hot out of order in this dance",
+    "answer": "SCHOTTISCHE"
    }
   },
   {
@@ -450,6 +1351,12 @@
     "text": "Part of a telescope",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "COPE",
+   "annotationWithheld": {
+    "why": "Part of a telescope: COPE is the end of the word telescope, but no word of the clue defines it, and a cope is not a component of the instrument",
+    "clue": "Part of a telescope",
+    "answer": "COPE"
    }
   },
   {
@@ -464,6 +1371,34 @@
     "text": "The cry of \"Man this 1 down\" may draw attention to a tragedy",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "OVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The cry of \"Man this 1 down\" may draw attention to a tragedy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The cry of \"Man this 1 down\" may draw attention to a tragedy",
+       "at": 0,
+       "note": "a well-known shout at sea with one word missing: 'this' marks the gap, and the light at 1 down supplies the last word"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Man' looks like an order to crew something; it is the person who has fallen from the ship.",
+     "definitionFit": "It fills the gap in the sailors' shout that goes up when somebody falls from a ship."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Man"
+    }
    }
   },
   {
@@ -478,6 +1413,31 @@
     "text": "An ancient town still has weight to-day",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "TROY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An ancient town",
+      "at": 0,
+      "meaning": "the city of Homer's Iliad, besieged by the Greeks for ten years"
+     },
+     {
+      "text": "still has weight to-day",
+      "at": 16,
+      "meaning": "a system of weights, with 12 ounces to the pound, is still used for gold and silver"
+     }
+    ],
+    "explanation": {
+     "surface": "A very old settlement remains influential in modern times.",
+     "walkthrough": "'Has weight' suggests influence, but it is the system by which precious metals are weighed.",
+     "definitionFit": "Homer's besieged city shares its name with the system of weights used for gold and silver."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "weight"
+    }
    }
   },
   {
@@ -492,6 +1452,32 @@
     "text": "Metal",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "LEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Metal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Metal",
+       "at": 0,
+       "note": "a straight description with no wordplay: think of short names, here a soft and very heavy one once used for pipes"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a plain definition, so the crossing letters decide which one is wanted.",
+     "definitionFit": "It is a soft, heavy element with the chemical symbol Pb."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -506,6 +1492,13 @@
     "text": "is probably often shown on this instrument",
     "enumeration": "11",
     "countFrom": "grid"
+   },
+   "solution": "SPEEDOMETER",
+   "annotationWithheld": {
+    "why": "'is probably often shown on this instrument' is cut short: it starts at 'is', and the opening words, probably a figure such as a speed, are missing; no scan can be opened here",
+    "clue": "is probably often shown on this instrument",
+    "answer": "SPEEDOMETER",
+    "recheck": "the page image is kept at home and that run could not open it"
    }
   },
   {
@@ -520,6 +1513,32 @@
     "text": "Scottish river",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "SPEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scottish river",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Scottish river",
+       "at": 0,
+       "note": "a straight description with no wordplay: think of Highland waters, here one known for salmon and whisky distilleries"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a plain definition, so the crossing letters decide which water is wanted.",
+     "definitionFit": "It flows through north-east Scotland and is famous for salmon fishing and whisky."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   }
  ]
