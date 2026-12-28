@@ -915,7 +915,7 @@ def rows_on_record(rows, index_path=None, state_path=None):
     return [kept.pop(r["id"], r) for r in rows if r["id"] not in saved.gone] + list(kept.values())
 
 
-def fresh_rows(rows, index_path=None, files=None, row_of=None, state_path=None, unread=None, look=True):
+def fresh_rows(rows, index_path=None, files=None, row_of=None, state_path=None, unread=None, look=True, found=None):
     """The index's rows, each puzzle file written since the index was rebuilt
     read again (index_build.index_row), and a file the index lacks added.
 
@@ -935,7 +935,8 @@ def fresh_rows(rows, index_path=None, files=None, row_of=None, state_path=None, 
     The corpus is the tree the index belongs to, as held_dir()'s is: INDEX
     read at call time, so a test that points it at a scratch index does not
     re-read the whole live corpus (CI 10-15 hung on it, cold row cache).
-    files and row_of are for the tests."""
+    `found(rows)` is given the rows read so far each time before they are kept, for a caller that must hear of each once
+    however the pass ends. files and row_of are for the tests."""
     index_path = Path(INDEX if index_path is None else index_path)
     try:
         built = Path(index_path).stat().st_mtime
@@ -981,6 +982,8 @@ def fresh_rows(rows, index_path=None, files=None, row_of=None, state_path=None, 
     listed_before = state is not None and saved is not None
 
     def keep(fresh, left):
+        if found is not None:
+            found(fresh)
         by_id.update({r["id"]: r for r in fresh if not series.unlisted(r["series"])})
         if state is not None and (stale or not saved_rows or new_gone) and head:
             try:
@@ -1008,7 +1011,9 @@ def fresh_rows(rows, index_path=None, files=None, row_of=None, state_path=None, 
 def read_changed(joined, index_path=None, state_path=None, row_of=None, read=None, queued=None, joining=None,
                  give_way=lambda: None):
     """_read_changed, given up once `give_way` raises FactsCame: the rows read by then are kept, and the next re-plan,
-    cheap by the runner's file and due at once (`joined`), takes in what there is."""
+    cheap by the runner's file and due at once (`joined`), takes in what there is. A pass out of time makes one due at
+    once too: the next look starts as it ends."""
+    import budget
     global _give_way
     _give_way = give_way
     try:
@@ -1017,6 +1022,9 @@ def read_changed(joined, index_path=None, state_path=None, row_of=None, read=Non
         Path(joined).touch()
         print(f"changed puzzles: the runner's file is at hand, so the reading here stops; peak {_peak_mb()} MB", file=sys.stderr)
         return 0
+    except budget.Stopped:
+        Path(joined).touch()
+        raise
     finally:
         _give_way = lambda: None
 
@@ -1031,7 +1039,9 @@ def _read_changed(joined, index_path, state_path, row_of, read, queued, joining)
     `joining`, with `queued` (a file of the ids the burn has already): the changed puzzles the burn's queue takes, for
     it to put there at once (joining_ids). Each is judged once, by this pass or, when that was stopped, the next, off
     the list JOINING_due: one the backlog leaves out is the whole re-plan's to look at again. So a pass that finds
-    nothing new reads no backlog (640 MB, twice in ten minutes, 2026-12-27)."""
+    nothing new reads no backlog (640 MB, twice in ten minutes, 2026-12-27). A row goes on that list before it is kept:
+    once kept it is no news to the next pass, and a pass stopped in between, by the runner's file or its time, left its
+    new puzzles to the whole re-plan (2026-12-28)."""
     index_path = Path(INDEX if index_path is None else index_path)
     state = Path(state_path) if state_path else plan_state_path(index_path)
     import index_store
@@ -1040,7 +1050,19 @@ def _read_changed(joined, index_path, state_path, row_of, read, queued, joining)
     def may_queue(row):
         return row is not None and not row["annotated"] and not row_hold(row)
     before = {r["id"]: r for r in rows_on_record(listed, index_path, state)}
-    rows = fresh_rows(listed, index_path, row_of=row_of, state_path=state, unread=unread)
+    owed = Path(f"{joining}_due")
+
+    def owe(ids):
+        """Put `ids` on JOINING_due; all that is on it now."""
+        due = set(owed.read_text(encoding="utf-8").split()) if owed.exists() else set()
+        if not due.issuperset(ids):
+            due.update(ids)
+            json_merge.write_atomic(owed, "".join(f"{i}\n" for i in sorted(due)), sync=False)
+        return due
+
+    def found(read_now):
+        owe([r["id"] for r in read_now if may_queue(r) and not may_queue(before.get(r["id"]))])
+    rows = fresh_rows(listed, index_path, row_of=row_of, state_path=state, unread=unread, found=found if joining else None)
     if not unread:   # and what a hold in the code kept out, by the code as it is now
         now = {r["id"]: r for r in rejudged(rows, read)}
         moved = {r["id"]: now[r["id"]] for r in rows if now[r["id"]] != r}
@@ -1054,9 +1076,7 @@ def _read_changed(joined, index_path, state_path, row_of, read, queued, joining)
     if joining:
         os.environ.pop("CT_DEADLINE", None)   # that was the reading's: what is read is of no use until it joins
         have = frozenset(Path(queued).read_text(encoding="utf-8").split())
-        owed = Path(f"{joining}_due")
-        due = set(new) | (set(owed.read_text(encoding="utf-8").split()) if owed.exists() else set())
-        json_merge.write_atomic(owed, "".join(f"{i}\n" for i in sorted(due)), sync=False)
+        due = owe(new)   # with those that only the code held back, which are no news to `found`
         changed = {r["id"] for r in rows if r["id"] in due and may_queue(r)} - unread - have
         ids = joining_ids(rows, changed, have) if changed else []
         if ids:

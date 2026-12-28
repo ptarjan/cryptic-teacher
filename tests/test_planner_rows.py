@@ -311,6 +311,38 @@ def read_changed_self_test():
                     print(f"FAIL read_changed given way kept nothing: the next read {read}", file=sys.stderr)
             finally:
                 pp.READ_PART = part
+            # Stopped at any point, by the runner's file or out of time (75), it reads no file twice, and every new puzzle
+            # joins the queue: once a stopped pass had kept its row, the next took it for one it had always had.
+            import budget
+
+            def stop_rejudging(ids):
+                raise budget.Stopped(0)
+            real = (pp.plan_backlog, failed_inputs.skipped_all, failed_inputs.load, pp.row_hold, pp.READ_PART)
+            pp.plan_backlog = lambda annotate, solve, rows, known: ([r["id"] for r in rows if r["id"] not in known], [])
+            failed_inputs.load, failed_inputs.skipped_all, pp.READ_PART = dict, lambda ledger: {"annotate": [], "solve": []}, 1
+            try:
+                for why, first, stop, rc in (("the runner's file", 10, {"give_way": came}, 0), ("no time to rejudge", 20, {}, 75)):
+                    new = {f"quiptic-{n}" for n in range(first, first + 3)}
+                    for pid in sorted(new):
+                        (folder / f"{pid}.json").write_text("{}")
+                    for args in (["add", "-A"], ["commit", "-qm", why]):
+                        subprocess.run([*git, *args], check=True, capture_output=True)
+                    pp.row_hold = (lambda row: False) if stop else lambda row: row["id"] == "quiptic-4"
+                    queued.write_text("".join(f"quiptic-{n}\n" for n in range(1, first)))
+                    (d / "joining_due").unlink(missing_ok=True)
+                    joining.unlink(missing_ok=True)
+                    joined.unlink(missing_ok=True)
+                    read.clear()
+                    with contextlib.redirect_stderr(io.StringIO()):
+                        ended = pp.in_time(lambda: pp.read_changed(joined, index, state, row_of, stop_rejudging, queued, joining, **stop))
+                        due = joined.exists()
+                        pp.read_changed(joined, index, state, row_of, lambda ids: {}, queued, joining)
+                    took = set(joining.read_text().split()) if joining.exists() else set()
+                    if wrong((ended, due, sorted(read), new <= took) != (rc, True, sorted(new), True)):
+                        print(f"FAIL read_changed stopped by {why}: rc {ended}, a plan due {due}, read {read}, "
+                              f"joined {sorted(took)} of {sorted(new)}", file=sys.stderr)
+            finally:
+                pp.plan_backlog, failed_inputs.skipped_all, failed_inputs.load, pp.row_hold, pp.READ_PART = real
         finally:
             index_store.listed_rows = listed
             back()
