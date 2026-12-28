@@ -626,6 +626,13 @@ stop_reason=""
 # summary below does not say the same failure again as a headline.
 stop_alerted=""
 lost_ids=""
+# Of these ids, those this job runs itself (cloud_burn.py nightly); all of them when that cannot be asked.
+nightly_keeps() {  # id...
+  local burn_pid flag=""
+  if burn_alive; then flag=--burn; fi
+  # shellcheck disable=SC2086 # no word when the burn is down
+  python3 tools/cloud_burn.py nightly $flag "$@" || echo "$*"
+}
 unit_annotate() {  # id [solve]
   local pending="$1" unsolved=""
   # The choice may be an hour old (daily_units.PICKS_KEEP): what it was made under is asked again. 75: not begun.
@@ -665,6 +672,7 @@ unit_annotate() {  # id [solve]
         python3 tools/cloud_burn.py leased "$num"
         [ $? -eq 3 ] || { echo "$num is being hinted in the cloud; leaving it"; continue; }
       fi
+      [ -n "$(nightly_keeps "$num")" ] || continue
       # The conversation's record, where a unit killed mid-run (its time limit,
       # a restart) leaves it for the next unit given this puzzle, in whichever
       # tree: that one resumes it (worker_put_back), its edits put back.
@@ -1449,6 +1457,9 @@ if [ -n "$burn_up" ] && [ -n "$fresh" ]; then
   done
   fresh=$(echo $mine)
 fi
+# What the burn has queued for the cloud is left to it, and what has nothing due is run by neither.
+[ -z "$fresh" ] || fresh=$(echo $(nightly_keeps $fresh))
+[ -z "$kept" ] || kept=$(echo $(nightly_keeps $kept))
 # The index the next tick reads, rebuilt now that this one has chosen.
 start_index_rebuild
 ANNOTATE_MAX="$ANNOTATE_MAX" ANNOTATE_MAX_MINUTES="$ANNOTATE_MAX_MINUTES" \

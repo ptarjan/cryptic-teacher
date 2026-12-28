@@ -132,6 +132,12 @@ The runs home may start and has no puzzle for are made up for in the cloud: one 
 six, beside the setting (`cloud_lane.sh cloud_width`, the file `extra` of the state folder). It is the planner's width that
 is moved, so the quota is spent at the same pace. The field and blog backfills and the second look are home's as before: a batch has no job for them.
 
+**The nightly's arrivals.** `daily_update.sh` leaves a puzzle to the burn when the burn runs, the cloud takes work, and
+the puzzle is lent out or waits in the burn's queue (`.ct-runs/prereset_backfill/.queue`) as the cloud's
+(`cloud_burn.py nightly`). It runs the rest itself: what is home's, what the burn has not queued yet, and everything
+while the setting is 0 or the burn is down. A puzzle with no clue a run could write is run by neither. The pick asks,
+and the unit asks again with its lock held.
+
 ## Who lands
 
 ```sh

@@ -1140,5 +1140,33 @@ class Pack(Case):
         self.assertEqual(left, sorted([own, "fill.json"]))
 
 
+class Nightly(Case):
+    """Which puzzles daily_update.sh runs itself."""
+
+    def ask(self, ids, burn=True, why="", done=(), cloud=""):
+        runs = self.dir / "main" / ".ct-runs" / "prereset_backfill"
+        runs.mkdir(parents=True, exist_ok=True)
+        (runs / ".queue").write_text("cryptic-1\ncryptic-2\n")
+        with mock.patch.object(annotate_check, "nothing_due_id", lambda p: int(p in done)), \
+             mock.patch.object(cb, "not_taking", lambda: cloud), \
+             mock.patch.object(cb, "home_only", lambda p: why or None), \
+             mock.patch.object(cb, "RESUME_DIR", self.dir), \
+             mock.patch.dict(os.environ), \
+             contextlib.redirect_stderr(io.StringIO()):
+            return cb.nightly(ids, burn)
+
+    def test_the_burns_queue_is_left_to_it_and_the_rest_runs_here(self):
+        self.assertEqual(self.ask(["cryptic-1", "cryptic-3"]), ["cryptic-3"])
+
+    def test_home_runs_all_of_it_without_the_cloud_or_the_burn(self):
+        ids = ["cryptic-1", "cryptic-3"]
+        self.assertEqual(self.ask(ids, cloud="the cloud's setting is 0"), ids)
+        self.assertEqual(self.ask(ids, burn=False), ids)
+
+    def test_what_is_homes_stays_and_what_has_nothing_due_goes(self):
+        self.assertEqual(self.ask(["cryptic-1", "cryptic-2"], why="it has a page image to read", done=["cryptic-2"]),
+                         ["cryptic-1"])
+
+
 if __name__ == "__main__":
     unittest.main()

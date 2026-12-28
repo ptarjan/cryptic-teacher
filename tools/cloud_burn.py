@@ -485,6 +485,36 @@ def refused_at_home(ids):
     return bad | {pid for pid in ids if pid not in bad and annotate_check.nothing_due_id(pid)}
 
 
+def nightly(ids, burn):
+    """The ids of `ids` the nightly still runs itself: not one with nothing due, and with the burn running (`burn`)
+    and the cloud taking work, not one that is lent out or that waits in the burn's queue for the cloud."""
+    import annotate_check
+    due = []
+    for p in ids:
+        if annotate_check.nothing_due_id(p):
+            print(f"{p}: no clue a run could write; not run", file=sys.stderr)
+        else:
+            due.append(p)
+    if not burn or not_taking():
+        return due
+    runs = gitio.live_checkout(REPO) / ".ct-runs" / "prereset_backfill"
+    try:
+        queued = set((runs / ".queue").read_text().split())
+    except OSError:
+        queued = set()
+    os.environ.setdefault("CT_BURN_RUNS", str(runs))   # a run begun there stays where its conversation is
+    whose, mine = Whose(), []
+    for p in due:
+        why = whose.known(p) if p in queued else None
+        if why is None and p in queued:
+            why = whose.ask(p)   # not saved: the burn asks for itself, in its own tree
+        if leased(p) or (why == "" and not whose.resting(p)):
+            print(f"{p}: the burn's, for the cloud; not run here", file=sys.stderr)
+        else:
+            mine.append(p)
+    return mine
+
+
 def bagger(runs, queue):
     """bag(lead, rest, fit): (`lead` and the puzzles of `rest` (ids, in the queue's order) that share its session, as
     the burn's launch bags them (prereset_backfill.sh pool_bag, clue_bag.py): [lead] when it is no tail; whether
@@ -1846,6 +1876,8 @@ def main(argv):
             fcntl.flock(f, fcntl.LOCK_EX)
             leads = cloud_landings.offer_again(int(args[0]))
         print(f"{len(leads)} results are the landing workflow's again: {' '.join(leads)}")
+    elif cmd == "nightly":   # [--burn] ids: those the nightly runs itself (daily_update.sh)
+        print(*nightly([a for a in args if a != "--burn"], "--burn" in args))
     elif cmd == "width" and not args:
         print(RUN_WIDTH)
     elif cmd == "pick" and len(args) in (1, 2):
