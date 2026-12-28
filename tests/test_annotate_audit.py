@@ -337,6 +337,15 @@ with tempfile.TemporaryDirectory() as d:
         st = a._new_state()
         a._advance(st, f, 0, "annotate")
         check(round(a._finish(st, {}, ())["wall_min"], 2), want, f"idle gap before {told[:20]!r}")
+    # The usage limit refused the run before any model answered: it cost nothing, and is no model without a price.
+    for tokens, want in ((0, 0), (5, None)):
+        with open(f, "w") as fh:
+            fh.write(rec("2026-11-22T22:00:00Z", "user", message={"role": "user", "content": a.BAG_PREFIX + " x: a-1."}))
+            fh.write(rec("2026-11-22T22:00:01Z", "assistant", message={
+                "id": "m1", "model": "<synthetic>", "content": [], "usage": {"input_tokens": tokens}}))
+        st = a._new_state()
+        a._advance(st, f, 0, "annotate")
+        check(a._finish(st, {}, ())["cost"], want, f"the cost of a run no model answered, {tokens} tokens")
 for text, want in ((stop, True), ("This session holds several puzzles; for each one:\n[a-1] " + stop, True),
                    ("[a-1] " + stop, True), ("The note said: " + stop, False)):
     check(a._is_resume({"type": "queue-operation", "content": text}), want, f"a resume notice is known by its lead: {text[:40]!r}")

@@ -646,7 +646,9 @@ def _finish(st, templates, retired=()):
          "validator_reads": st["validator_reads"], "max_tokens": st["max_tokens"]}
     # is_check again: a state cached before it counted every mode of annotate_check.
     check_outs, writes = [c for c in st["check_outs"] if is_check(c[0])], st["writes"]
-    costs = [(token_prices.cost(model, u), after) for u, after in turns.values()]
+    # No model answered at all (the usage limit refused the run): the CLI's own error line, which costs nothing.
+    unanswered = model is None and not any(v for u, _ in turns.values() for v in u.values() if isinstance(v, (int, float)))
+    costs = [(0 if unanswered else token_prices.cost(model, u), after) for u, after in turns.values()]
     priced = all(c is not None for c, _ in costs)
     first_usage = next(iter(turns.values()))[0]
     s.update(
