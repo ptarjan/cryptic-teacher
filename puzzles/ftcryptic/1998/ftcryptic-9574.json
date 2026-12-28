@@ -58,7 +58,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -319,15 +320,50 @@
    },
    "length": 4,
    "clue": {
-    "text": "Singer on Venetian bridge wanting religious instruction- Lion",
+    "text": "Singer on Venetian bridge wanting religious instruction",
     "enumeration": "4"
    },
    "solution": "ALTO",
-   "annotationWithheld": {
-    "why": "Held as 'Singer on Venetian bridge wanting religious instruction- Lion': the bridge less RI gives the answer, but the stray word 'Lion' (left from a line-broken 'instruc-tion') has no job, no page image exists, and a web search found no other print.",
-    "clue": "Singer on Venetian bridge wanting religious instruction- Lion",
-    "answer": "ALTO",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Singer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "wanting",
+       "at": 26,
+       "note": "wanting can mean lacking, so some letters are missing from a longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Venetian bridge",
+       "at": 10,
+       "gives": "RIALTO",
+       "note": "the Rialto is the famous stone bridge over the Grand Canal in Venice"
+      },
+      {
+       "words": "religious instruction",
+       "at": 34,
+       "gives": "RI",
+       "note": "RI is the abbreviation for religious instruction, once a British school subject"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A vocalist standing on a bridge in Venice longs for some lessons in faith.",
+     "walkthrough": "'Wanting' looks like a wish for lessons, but it means being without them.",
+     "definitionFit": "This is a voice in a choir, between soprano and tenor, and also the person who has it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wanting"
+    }
    }
   },
   {
