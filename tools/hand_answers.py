@@ -31,12 +31,12 @@ files whole solution grids that readers typed off later pages: typed/<reader>/<n
 "number", "grid"}]}, every solved grid on the cut as typed, a row a string, '#' a block and '?' a letter not read. A row
 of pages.tsv is "<puzzle id> <the page's date> <the page's URL>". A reader is never told which puzzle is wanted. A puzzle takes
 a grid's answers, all or none, only when (typed_answers): at least two readers typed one grid each under its number, that number
-stands in the printed caption, the blocks are the puzzle's own square for square, two or more readers agree on each letter
+stands in the printed caption and no as many readers read another over the same grid, the blocks are the puzzle's own square for square, two or more readers agree on each letter
 and outnumber any other (so where two differ a third is needed), the page is later than the puzzle, no held answer says
 otherwise, and the answers pass the checks a scan's reading does: file_archive_org_puzzles.wrong_grid (the clues' word counts, a
 neighbour's grid) and misread_word (a light no word but one letter off one; such a letter stands only where three
-readers typed the whole light so). The answers are the paper's: origin published, with the page and its readers in
-solutions.url and check, not marked hand.
+readers typed the whole light so). The answers are the paper's, as a scan's own reading files them: origin published, no
+light marked hand. The page and its readers are printed for the commit's message.
 """
 import argparse
 import collections
@@ -287,7 +287,7 @@ def typed_grid(puzzle, grids):
     import file_archive_org_puzzles as archive
     number = str(puzzle["number"])
     mine = [g for g in grids if str(g.get("number")) == number
-            and number in re.findall(r"\d+", re.sub(r"(?<=\d)[.,\s](?=\d{3})", "", g.get("caption") or ""))]
+            and number in re.findall(r"\d+", re.sub(r"(?<=\d)[.,]?\s?(?=\d{3})", "", g.get("caption") or ""))]
     if len(mine) != 1:
         return None, f"{len(mine)} grids under No {number} (typed: {', '.join(str(g.get('number')) for g in grids) or 'none'})"
     rows = [str(r).upper() for r in mine[0].get("grid") or ()]
@@ -316,6 +316,12 @@ def typed_answers(puzzle, readings, day):
             whys.append(f"{reader}: {why}")
     if len(typed) < 2:
         return None, sorted(typed), "; ".join(whys) or "one reader alone"
+    # A reader who typed another number over the very same grid read the blurred print otherwise
+    others = sorted(reader for reader, grids in readings.items() if reader not in typed and any(
+        [str(r).upper() for r in g.get("grid") or ()] and typed_grid(
+            puzzle, [{**g, "number": puzzle["number"], "caption": str(puzzle["number"])}])[0] for g in grids))
+    if len(others) >= len(typed):
+        return None, sorted(typed), f"the number over the grid is read otherwise by {', '.join(others)}"
     letters, open_ = {}, []
     for y, row in enumerate(next(iter(typed.values()))):
         for x, ch in enumerate(row):
@@ -349,7 +355,7 @@ def typed_answers(puzzle, readings, day):
 
 
 def apply_grids(folder, pages, write=False):
-    """{"done": [puzzle id], "refused": [(puzzle id, why)]} of the typed solution grids under `folder` for the
+    """{"done": [(puzzle id, its evidence)], "refused": [(puzzle id, why)]} of the typed solution grids under `folder` for the
     puzzles of `pages` ([(puzzle id, date, URL)])."""
     import apply_solution
     out = {"done": [], "refused": []}
@@ -379,10 +385,8 @@ def apply_grids(folder, pages, write=False):
         before = set(provenance.check(puzzle))
         for e in puzzle["entries"]:
             e["solution"] = answers[entry_id(e)]
-        puzzle = provenance.with_solution_detail(puzzle, {"url": url, "check": (
-            f"{len(puzzle['entries'])} entries, {crossings} crossings, 0 conflicts; the solution grid printed on {day}, "
-            f"typed alike by {len(readers)} readers ({', '.join(readers)})")})
         puzzle["solutions"]["origin"] = "published"
+        puzzle["solutions"].pop("partial", None)
         gained = set(provenance.check(puzzle)) - before
         if gained:
             out["refused"].append((pid, "provenance: " + "; ".join(sorted(gained))))
@@ -393,7 +397,8 @@ def apply_grids(folder, pages, write=False):
             except puzzle_integrity.RefusedWrite as err:
                 out["refused"].append((pid, f"write refused: {err}"))
                 continue
-        out["done"].append(pid)
+        out["done"].append((pid, f"{len(puzzle['entries'])} entries, {crossings} crossings; the grid printed on {day}, {url}, "
+                                 f"typed alike by {', '.join(readers)}"))
     return out
 
 
@@ -415,8 +420,8 @@ def main(argv=None):
             print("hand_answers: give a file of answers, or --grids with --pages and nothing else", file=sys.stderr)
             return 2
         got = apply_grids(args.grids, [line.split("\t") for line in Path(args.pages).read_text().splitlines() if line], args.apply)
-        for pid in got["done"]:
-            print(f"hand_answers: {'filed' if args.apply else 'would file'} {pid}")
+        for pid, said in got["done"]:
+            print(f"hand_answers: {'filed' if args.apply else 'would file'} {pid}: {said}")
         for pid, why in got["refused"]:
             print(f"hand_answers: REFUSED {pid}: {why}", file=sys.stderr)
         return 1 if got["refused"] else 0

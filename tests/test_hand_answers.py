@@ -207,5 +207,51 @@ check("one a crossing contradicts is refused", bool(why)
 check("the answer already there is refused", bool(H.correct_model(copy.deepcopy(solve), [row(old)])[1]))
 check("a grid no model solved is refused", bool(H.correct_model(p, [("times-1", 2, "down", "TEN")])[1]))
 
+# --grids: a solution grid typed by readers is taken whole, or not at all.
+archive.held_file = lambda *a, **k: None    # no neighbours here
+archive.flagged_lights = lambda answers, enums, entries: [k for k, a in answers.items() if a == "TEB"]
+blank = puzzle()
+for e in blank["entries"]:
+    e["solution"] = None
+blank["solutions"] = {"origin": "unsolved"}
+
+
+def sheet(rows=("CAT", "O#E", "W#A"), number="1", caption="CROSSWORD SOLUTION 1"):
+    return [{"caption": caption, "number": number, "grid": list(rows)}]
+
+
+def typed(*sheets, day="2000-01-02", of=blank):
+    return H.typed_answers(of, dict(zip("abc", sheets)), day)
+
+
+check("two readers alike answer every light", typed(sheet(), sheet()) ==
+      ({"1-across": "CAT", "1-down": "COW", "2-down": "TEA"}, ["a", "b"], None))
+for name, got, said in (
+        ("one reader alone is not enough", typed(sheet()), "one reader alone"),
+        ("another number's grid is refused", typed(sheet(), sheet(number="2", caption="CROSSWORD SOLUTION 2")), "b: 0 grids"),
+        ("a number the caption does not print is refused", typed(sheet(), sheet(caption="CROSSWORD SOLUTION 11")), "b: 0 grids"),
+        ("other blocks are refused", typed(sheet(), sheet(("CAT", "O#E", "WAA"))), "row 3"),
+        ("a letter typed two ways is not settled", typed(sheet(), sheet(("CAT", "O#E", "W#D"))), "row 3 column 3 A/D"),
+        ("a letter not read is not settled", typed(sheet(), sheet(("CAT", "O#E", "W#?"))), "A/?"),
+        ("a page no later than the puzzle is refused", typed(sheet(), sheet(), day="2000-01-01"), "no later"),
+        ("no word one letter off a word needs three readers", typed(*[sheet(("CAT", "O#E", "W#B"))] * 2), "2-down TEB"),
+        ("a held answer it contradicts refuses it", typed(*[sheet(("CUT", "O#E", "W#A"))] * 2, of=puzzle()), "held as CAT")):
+    check(name, got[0] is None and said in got[2])
+check("a third reader settles a letter two typed differently",
+      typed(sheet(), sheet(("CAT", "O#E", "W#D")), sheet())[0]["2-down"] == "TEA")
+check("three readers alike stand for an odd word", typed(*[sheet(("CAT", "O#E", "W#B"))] * 3)[0]["2-down"] == "TEB")
+check("a number printed with its comma is the puzzle's",
+      H.typed_grid({**blank, "number": 12345}, sheet(number="12345", caption="WINNERS OF PRIZE PUZZLE 12,345"))[1] is None)
+check("nor is one with a space after it", H.typed_grid({**blank, "number": 12345}, sheet(number="12345", caption="SOLUTION 12, 345"))[1] is None)
+eight = sheet(number="8", caption="CROSSWORD SOLUTION 8")
+check("a number as many readers read otherwise is not the puzzle's",
+      "read otherwise by c, d" in H.typed_answers(blank, {"a": sheet(), "b": sheet(), "c": eight, "d": eight}, "2000-01-02")[2])
+check("one who reads it otherwise is outvoted", typed(sheet(), sheet(), eight)[2] is None)
+filed = copy.deepcopy(blank)
+for e in filed["entries"]:
+    e["solution"] = typed(sheet(), sheet())[0][entry_id(e)]
+filed["solutions"]["origin"] = "published"
+check("answers filed as the paper's pass provenance", not provenance.check(filed))
+
 print("FAILED" if fails else "ok")
 raise SystemExit(1 if fails else 0)

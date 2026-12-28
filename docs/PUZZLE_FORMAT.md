@@ -772,7 +772,8 @@ Other fields:
 - `solutions.hand` ({entry id: ISO date}) marks lights a person read off the paper's printed solution
   grid (`tools/hand_answers.py`). No reread, repair or merge changes or drops them. It is no solution
   detail (not in `provenance.SOLUTION_DETAIL`), so any origin carries it, and `provenance.derive` keeps
-  it on every write.
+  it on every write. A whole solution grid that two or more readers typed alike off a later page
+  (`tools/hand_answers.py --grids`) carries no such mark: its origin is `published`, as for a scan's own reading.
 - `solutions.corrected` ([{entry, was, now, date}]) lists a model's own answers replaced later by ones
   worked out from the clue: by an annotate run's `answer` (`apply_annotations.model_corrections`), or by
   `tools/hand_answers.py --model` (a clue that was blank when the grid was solved, read since). The new

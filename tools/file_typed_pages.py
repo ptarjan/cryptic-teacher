@@ -2297,6 +2297,7 @@ def main(argv=None):
                 number, way = head.split("-")
                 clues.update({k: (f"See {number}{way[0].upper()}.", None) for k in group[1:]})
                 groups[head] = group
+                clues[head] = unlabelled(head, clues[head][0])[0], clues[head][1]  # the group says what the label did
         # a count the paper printed wrong (its row) is filed as printed, held to its light by the count it means
         meant, misprinted = meant_typed(pid, clues)
         puzzle, why = held_copies.typed_copy(fa, copy_, meant, alike, like, unprinted, groups)
