@@ -24,9 +24,24 @@ print's answer, certain, which no reread, repair or merge changes or drops
 (file_archive_org_puzzles._merge_answers and improves, repair_fetched's blankers). The file's
 origin stays as it was; a model-solved file's solutions.printed takes the answer too. A linked answer's
 hint that no longer checks against a replaced light goes, so its leader is annotated again.
+
+    python3 tools/hand_answers.py --grids typed --pages pages.tsv [--apply]
+
+files whole solution grids that readers typed off later pages: typed/<reader>/<number>.json holds {"grids": [{"caption",
+"number", "grid"}]}, every solved grid on the cut as typed, a row a string, '#' a block and '?' a letter not read. A row
+of pages.tsv is "<puzzle id> <the page's date> <the page's URL>". A reader is never told which puzzle is wanted. A puzzle takes
+a grid's answers, all or none, only when (typed_answers): at least two readers typed one grid each under its number, that number
+stands in the printed caption, the blocks are the puzzle's own square for square, two or more readers agree on each letter
+and outnumber any other (so where two differ a third is needed), the page is later than the puzzle, no held answer says
+otherwise, and the answers pass the checks a scan's reading does: file_archive_org_puzzles.wrong_grid (the clues' word counts, a
+neighbour's grid) and misread_word (a light no word but one letter off one; such a letter stands only where three
+readers typed the whole light so). The answers are the paper's: origin published, with the page and its readers in
+solutions.url and check, not marked hand.
 """
 import argparse
+import collections
 import datetime
+import json
 import re
 import sys
 from pathlib import Path
@@ -266,9 +281,125 @@ def apply(rows, write=False, replace=False, post=None, model=False):
     return out
 
 
+def typed_grid(puzzle, grids):
+    """(the rows, None) of the one grid of `grids`, a reader's, printed as the solution of `puzzle`'s number and on its
+    own blocks; (None, why) when there is none."""
+    import file_archive_org_puzzles as archive
+    number = str(puzzle["number"])
+    mine = [g for g in grids if str(g.get("number")) == number
+            and number in re.findall(r"\d+", re.sub(r"(?<=\d)[.,\s](?=\d{3})", "", g.get("caption") or ""))]
+    if len(mine) != 1:
+        return None, f"{len(mine)} grids under No {number} (typed: {', '.join(str(g.get('number')) for g in grids) or 'none'})"
+    rows = [str(r).upper() for r in mine[0].get("grid") or ()]
+    if any(ch != "#" and ch != "?" and not "A" <= ch <= "Z" for r in rows for ch in r):
+        return None, "a square holds neither a letter, a block nor '?'"
+    want = archive.trove_solution_ocr.puzzle_grid(puzzle)
+    if ["".join("#" if ch == "#" else "." for ch in r) for r in rows] != want:
+        off = [f"row {i + 1}" for i, w in enumerate(want)
+               if i >= len(rows) or "".join("#" if ch == "#" else "." for ch in rows[i]) != w]
+        return None, f"its blocks are not the puzzle's ({len(rows)} rows typed; {', '.join(off[:4]) or 'more rows'})"
+    return rows, None
+
+
+def typed_answers(puzzle, readings, day):
+    """({entry id: ANSWER}, [the readers whose grid was used], None) of the solution grid `readings` ({reader: its grids})
+    typed off a page of `day`, or (None, readers, why): the conditions of --grids, all of them, in the module's words."""
+    import file_archive_org_puzzles as archive
+    if str(day) <= str(puzzle.get("date") or "9999"):
+        return None, [], f"the page of {day} is no later than the puzzle ({puzzle.get('date')})"
+    typed, whys = {}, []
+    for reader, grids in sorted(readings.items()):
+        rows, why = typed_grid(puzzle, grids)
+        if rows:
+            typed[reader] = rows
+        else:
+            whys.append(f"{reader}: {why}")
+    if len(typed) < 2:
+        return None, sorted(typed), "; ".join(whys) or "one reader alone"
+    letters, open_ = {}, []
+    for y, row in enumerate(next(iter(typed.values()))):
+        for x, ch in enumerate(row):
+            if ch == "#":
+                continue
+            votes = collections.Counter(rows[y][x] for rows in typed.values() if rows[y][x] != "?").most_common(2)
+            if not votes or votes[0][1] < 2 or len(votes) > 1 and votes[1][1] >= votes[0][1]:
+                open_.append(f"row {y + 1} column {x + 1} {'/'.join(rows[y][x] for rows in typed.values())}")
+            else:
+                letters[x, y] = votes[0][0]
+    if open_:
+        return None, sorted(typed), f"{len(open_)} letters not settled: {', '.join(open_[:6])}"
+
+    def spelled(entry, at):
+        x, y = entry["position"]["x"], entry["position"]["y"]
+        return "".join(at(x + i, y) if entry["direction"] == "across" else at(x, y + i) for i in range(entry["length"]))
+    fill_ = {entry_id(e): spelled(e, lambda x, y: letters[x, y]) for e in puzzle["entries"]}
+    for e in puzzle["entries"]:
+        held = (e.get("solution") or "").strip().upper()
+        if held and held != fill_[entry_id(e)]:
+            return None, sorted(typed), f"{entry_id(e)} is held as {held}, typed {fill_[entry_id(e)]}"
+    why = archive.wrong_grid(puzzle["entries"], fill_, puzzle["id"].rsplit("-", 1)[0], int(puzzle["number"]), printed=str(day))
+    if why:
+        return None, sorted(typed), why
+    doubtful = [k for k in archive.flagged_lights(fill_, archive.trove_solution_ocr.light_enums(puzzle["entries"]), puzzle["entries"])
+                if sum(spelled(e, lambda x, y, r=rows: r[y][x]) == fill_[k] for rows in typed.values()
+                       for e in puzzle["entries"] if entry_id(e) == k) < 3]
+    if doubtful:
+        return None, sorted(typed), "no word, and one letter off one: " + ", ".join(f"{k} {fill_[k]}" for k in doubtful)
+    return fill_, sorted(typed), None
+
+
+def apply_grids(folder, pages, write=False):
+    """{"done": [puzzle id], "refused": [(puzzle id, why)]} of the typed solution grids under `folder` for the
+    puzzles of `pages` ([(puzzle id, date, URL)])."""
+    import apply_solution
+    out = {"done": [], "refused": []}
+    for pid, day, url in pages:
+        path = puzzle_paths.find(pid)
+        if path is None:
+            out["refused"].append((pid, "not filed"))
+            continue
+        puzzle = read_puzzle_file(path)
+        if (puzzle.get("solutions") or {}).get("origin") not in ("unsolved", "published"):
+            out["refused"].append((pid, f"its answers are {puzzle['solutions'].get('origin')}'s, which this does not replace"))
+            continue
+        if all((e.get("solution") or "").strip() for e in puzzle["entries"]):
+            out["refused"].append((pid, "every light is answered"))
+            continue
+        readings = {f.parent.name: json.loads(f.read_text())["grids"]
+                    for f in sorted(Path(folder).glob(f"*/{puzzle['number']}.json"))}
+        answers, readers, why = typed_answers(puzzle, readings, day)
+        if why:
+            out["refused"].append((pid, why))
+            continue
+        _, crossings, bad = apply_solution.check_fill(puzzle, answers)
+        bad += apply_solution.check_off_grid(puzzle, answers)
+        if bad:
+            out["refused"].append((pid, f"{len(bad)} problems, first: {bad[0]}"))
+            continue
+        before = set(provenance.check(puzzle))
+        for e in puzzle["entries"]:
+            e["solution"] = answers[entry_id(e)]
+        puzzle = provenance.with_solution_detail(puzzle, {"url": url, "check": (
+            f"{len(puzzle['entries'])} entries, {crossings} crossings, 0 conflicts; the solution grid printed on {day}, "
+            f"typed alike by {len(readers)} readers ({', '.join(readers)})")})
+        puzzle["solutions"]["origin"] = "published"
+        gained = set(provenance.check(puzzle)) - before
+        if gained:
+            out["refused"].append((pid, "provenance: " + "; ".join(sorted(gained))))
+            continue
+        if write:
+            try:
+                write_puzzle_file(path, puzzle)
+            except puzzle_integrity.RefusedWrite as err:
+                out["refused"].append((pid, f"write refused: {err}"))
+                continue
+        out["done"].append(pid)
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("file", help="lines of '<puzzle id> <light> <ANSWER>', or - for stdin")
+    ap.add_argument("file", nargs="?", help="lines of '<puzzle id> <light> <ANSWER>', or - for stdin")
     ap.add_argument("--apply", action="store_true", help="write the files (default: check only)")
     ap.add_argument("--replace", action="store_true", help="take a hand answer over a held one")
     ap.add_argument("--model", action="store_true",
@@ -276,7 +407,19 @@ def main(argv=None):
     ap.add_argument("--blog-post", help="the URL of the one write-up these answers were read from: they are "
                                         "recorded as the blog's, not as read from the print (one puzzle a run)")
     ap.add_argument("--post-date", help="that post's date, YYYY-MM-DD")
+    ap.add_argument("--grids", help="a folder of typed solution grids, <reader>/<number>.json, filed whole (with --pages)")
+    ap.add_argument("--pages", help="--grids: a TSV of puzzle id, the page's date, the page's URL")
     args = ap.parse_args(argv)
+    if args.grids or args.pages or not args.file:
+        if not (args.grids and args.pages) or args.file or args.replace or args.model or args.blog_post:
+            print("hand_answers: give a file of answers, or --grids with --pages and nothing else", file=sys.stderr)
+            return 2
+        got = apply_grids(args.grids, [line.split("\t") for line in Path(args.pages).read_text().splitlines() if line], args.apply)
+        for pid in got["done"]:
+            print(f"hand_answers: {'filed' if args.apply else 'would file'} {pid}")
+        for pid, why in got["refused"]:
+            print(f"hand_answers: REFUSED {pid}: {why}", file=sys.stderr)
+        return 1 if got["refused"] else 0
     text = sys.stdin.read() if args.file == "-" else Path(args.file).read_text()
     try:
         rows = parse(text)
