@@ -97,7 +97,7 @@ HOURS = 3.0
 UNSENT_S = 900
 #: Puzzles read for one pick, and the seconds it may take. An id whose answer is remembered is no look, so
 #: a pick goes on past what earlier ones ruled out, however long that stretch is. One with less than half a batch
-#: by then has LONGEST_S, inside the time its leases hold (UNSENT_S).
+#: by then has LONGEST_S, inside the time its leases hold while it picks (twice UNSENT_S).
 LOOK, LOOK_S, LONGEST_S = 900, 240, 600
 #: Ids of the queue ahead a pick asks the cold hold about at a time.
 COLD_ASK = 300
@@ -476,16 +476,16 @@ def pick(batch, size, queue, now=None):
     if any(r.get("why") == "not sent" and now - r["at"] < REST_S for r in log_rows()):
         return []
     whose = Whose(now)
-    until = now + UNSENT_S
+    until, spent = now + 2 * UNSENT_S, 0.0
     fits, mine, jobs, looked, cut, bag = set(), set(), [], 0, False, None
     cold, judged = set(), set()
     waiting = set()
     ahead = unpushed()   # not remembered as home's: the cloud's once the push is done
-    begun = time.monotonic()   # git's answer, minutes on a busy disk, is no time of the reading's
+    begun = time.monotonic()
 
     def fit(pid):
         """Whether the cloud can do `pid`. No for the rest once this pick has read its share."""
-        nonlocal looked, cut
+        nonlocal looked, cut, spent
         if pid in mine or pid in ahead:
             return False
         if pid in fits:
@@ -494,12 +494,16 @@ def pick(batch, size, queue, now=None):
             return False
         # Out of time with less than half a batch it reads on, to LONGEST_S: with too few all it read would go for
         # nothing, and a small batch fills a place of the setting as a whole one does (2026-12-27: five in place of 40).
-        spent, enough = time.monotonic() - begun, sum(len(j["ids"]) for j in jobs) >= max(size / 2, min(LEAST, size))
+        # Only the reading counts: the ledgers and git took ten minutes of a busy disk, and one puzzle was looked at.
+        enough = sum(len(j["ids"]) for j in jobs) >= max(size / 2, min(LEAST, size))
         if looked >= LOOK or spent > (LOOK_S if enough else LONGEST_S):
             cut = True
             return False
         looked += 1   # one remembered as the cloud's is read again before it is lent
-        if whose.ask(pid):
+        since = time.monotonic()
+        why = whose.ask(pid)
+        spent += time.monotonic() - since
+        if why:
             return False
         fits.add(pid)
         return True
