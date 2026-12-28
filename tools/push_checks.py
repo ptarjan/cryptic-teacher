@@ -388,13 +388,14 @@ def date_problems(base, changed, head=None):
     return lines
 
 
-def twin_problems(base, changed):
-    """The changed puzzles whose clues-only copy HEAD still holds, unless BASE already held both."""
+def twin_problems(base, changed, head=None):
+    """The changed puzzles whose clues-only copy `head` still holds, unless BASE already held both."""
     import drop_clues_only_twin
 
-    puzzles = blobs(HEAD, [p for p in changed if p.startswith("puzzles/") and p.endswith(".json")])
+    head = head or HEAD
+    puzzles = blobs(head, [p for p in changed if p.startswith("puzzles/") and p.endswith(".json")])
     twins = {p: drop_clues_only_twin.twin_of(p).as_posix() for p in puzzles}
-    now = blobs(HEAD, twins.values())
+    now = blobs(head, twins.values())
     if not now:
         return []
     import integrity_audit
@@ -537,12 +538,12 @@ def as_base_has(base, changed, pids):
 
 def hold_puzzles(base, tip, changed):
     """(the commit to push for `tip`, what was held out of it): stale stamps cleared, and each puzzle that
-    would still turn CI red (schema, validator, date order) put back as `base` has it (or left off, when new)."""
+    would still turn CI red (schema, validator, date order, clues-only copy left) put back as `base` has it (or left off, when new)."""
     push = tip
     if stamps := restamped(tip, changed):
         push = commit_files(push, stamps, "Clear stale seeClue stamps")
     lines = (schema_problems(base, changed, push) + annotation_problems(base, changed, push)
-             + date_problems(base, changed, push))
+             + date_problems(base, changed, push) + twin_problems(base, changed, push))
     if lines:
         stems = {Path(line.split(": ", 1)[0]).stem for line in lines}
         back = as_base_has(base, changed, stems)

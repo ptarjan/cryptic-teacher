@@ -31,7 +31,9 @@ LABELS = "AHOEGA"
 def held(grid, answers, labels):
     meta = {"id": "cryptic-13013", "number": 13013, "series": "cryptic", "name": "Guardian cryptic crossword No 13,013", "date": "1971-07-20",
             "source": {"url": "https://archive.org/details/x/page/n1/mode/1up"}}
-    clues = [(f"({label}) Planted clue for this answer", str(len(a))) for label, a in zip(labels, answers)]
+    # Each its own words: a reopened jigsaw's clues are found by them.
+    clues = [(f"({label}) Planted clue for the {nth} answer", str(len(a)))
+             for label, nth, a in zip(labels, ("first", "second", "third", "fourth", "fifth", "sixth"), answers)]
     return clues_only.from_jigsaw(meta, clues, "Fit the answers in wherever they will go.",
                                   "tools/file_archive_org_puzzles.py", grid)
 

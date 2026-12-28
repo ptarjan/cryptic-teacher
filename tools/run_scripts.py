@@ -155,7 +155,10 @@ class Turns:
         except OSError as err:
             status, out = 127, str(err)
         if status == 0:
-            os.environ.update(index_checked())
+            try:
+                os.environ.update(index_checked())
+            except StaleIndex as err:
+                status, out = 1, f"{out.rstrip()}\nError: {err}"
         with self.turn:
             self.log = f"::group::the index build ({time.monotonic() - began:.0f}s, exit {status})\n{out.rstrip()}\n::endgroup::"
             self.page = page_bytes()
@@ -189,13 +192,22 @@ class Turns:
             return not retry
 
 
+class StaleIndex(Exception):
+    """The index just built does not read as current."""
+
+
 def index_checked():
-    """tools/reindex.js checked(): the index just built, asked once whether it is current, for every script after."""
-    ask = "process.stdout.write(JSON.stringify(require('./tools/reindex.js').checked()))"
-    try:
-        return json.loads(subprocess.run(["node", "-e", ask], cwd=ROOT, check=True, capture_output=True, text=True).stdout)
-    except (OSError, ValueError, subprocess.CalledProcessError):
-        return {}   # no answer: each script asks
+    """tools/reindex.js checked(): the index just built, asked once whether it is current, for every script after.
+    One that is not fails the build: each script would build it again under the others, and the one-puzzle index of
+    reindex.js scoped() replaced it while the browser tests read it (run 52250423415)."""
+    if not (ROOT / "tools" / "reindex.js").is_file():
+        return {}   # a test's made-up repo
+    ask = "process.stdout.write(JSON.stringify(require('./tools/reindex.js').checked({ must: true })))"
+    done = subprocess.run(["node", "-e", ask], cwd=ROOT, capture_output=True, text=True)
+    if done.returncode:
+        said = [x for x in done.stderr.splitlines() if x.startswith("Error: ")]
+        raise StaleIndex(said[0].removeprefix("Error: ") if said else done.stderr.strip()[-500:])
+    return json.loads(done.stdout)
 
 
 def core_seconds():

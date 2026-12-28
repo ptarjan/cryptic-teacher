@@ -74,6 +74,13 @@ def main():
         check("a failed build fails the run, says why, and starts nothing that reads the index",
               rc == 1 and "(the index build)" in out and "Error: no index" in out and order[0].startswith("quick")
               and not any(x.startswith("reads") for x in order), f"{order}\n{out}")
+        (root / "tools" / "reindex.js").write_text("exports.checked = () => { throw new Error('reads as stale: by design'); };")
+        subprocess.run([*git, "add", "."], cwd=root, check=True)
+        rc, out, order = go(["quick"], ["reads"])
+        check("an index that reads as stale once built fails the run, and nothing builds it again",
+              rc == 1 and "Error: reads as stale: by design" in out and not any(x.startswith("reads") for x in order), f"{order}\n{out}")
+        (root / "tools" / "reindex.js").write_text("exports.checked = () => ({});")
+        subprocess.run([*git, "add", "."], cwd=root, check=True)
         rc, out, _ = go(["litters"], [])
         check("a script that leaves a file behind fails the run", rc == 1 and "left the working tree dirty" in out, out)
         rc, out, _ = go([], ["restamps"])

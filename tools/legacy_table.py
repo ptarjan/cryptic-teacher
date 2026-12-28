@@ -81,8 +81,9 @@ def write_rows(tree, held):
 
 def rehome(commit, tree):
     """TREE, COMMIT's replay, with no row of a table file COMMIT touched outside the shard its id
-    picks: rows COMMIT changed or removed are changed or removed there, and any other misfiled row
-    is an old copy, dropped."""
+    picks: rows COMMIT changed or removed are changed or removed there. Any other misfiled row
+    is an old copy, dropped, where its own shard has the key, and else moves there: a tree on the old
+    rule pushed it, and this is the only copy."""
     held = {}
     touched = git("diff-tree", "--no-commit-id", "--name-only", "-r", f"{commit}^", commit, "--", *TABLE_DIRS).split()
     for path in touched:
@@ -104,7 +105,13 @@ def rehome(commit, tree):
                 held[rel][k] = new[k]
             else:
                 held[rel].pop(k, None)
-        held[path] = {k: v for k, v in held[path].items() if rel_of(k) == path}
+        for k in [k for k in held[path] if rel_of(k) != path]:
+            row, rel = held[path].pop(k), rel_of(k)
+            if old.get(k) != new.get(k):
+                continue   # COMMIT's own, dealt with above
+            if rel not in held:
+                held[rel] = rows_of(tree, rel)
+            held[rel].setdefault(k, row)
     changed = {rel: rows for rel, rows in held.items() if rows != rows_of(tree, rel)}
     return write_rows(tree, changed) if changed else tree
 

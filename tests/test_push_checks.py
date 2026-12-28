@@ -289,5 +289,7 @@ def test_a_filed_puzzle_with_its_clues_only_copy_left(tmp_path, monkeypatch):
     monkeypatch.setattr(push_checks, "REPO", tmp_path)
     assert push_checks.twin_problems("HEAD^", [filed]) == [
         f"{filed}: {twin} is its clues-only copy: drop it (tools/drop_clues_only_twin.py {filed})"]
+    base, tip = push_checks.git("rev-parse", "HEAD^", "HEAD", text=True).split()
+    assert push_checks.twin_problems(base, [filed], tip), "a burn's push asks of the commit it is about to push"
     push(tmp_path, {filed: "{ }"})
     assert push_checks.twin_problems("HEAD^", [filed]) == [], "BASE already held both"

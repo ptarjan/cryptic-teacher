@@ -54,9 +54,9 @@ BUCKET_DEFAULT = 5000
 #: new code: reload the burn first thing after the push. One commit replayed by the old code (12-21,
 #: 8cb4e517150) put 88 emptied files back whole beside the new ones; save(name, load(name)) drops them.
 PART = 250
-#: A series whose rows crowd its low numbers is cut finer: the Nation's archive pages alone took
-#: nation-00 past the limit at 250.
-PART_OF = {"nation": 50}
+#: A series whose rows crowd some numbers is cut finer: at 250 the Nation's archive pages took
+#: nation-00 past the limit, and telegraph-00-6 and sundaytimes-00-4 came near it.
+PART_OF = {"nation": 50, "sundaytimes": 50, "telegraph": 50}
 _ID = re.compile(r"([a-z][a-z0-9]*)-(\d+)")
 
 

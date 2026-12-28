@@ -31,8 +31,8 @@ const PUZZLES = path.join(ROOT, "puzzles");
 let built = false;
 
 // One pass over the puzzle sources (puzzles/<series>/<year>/<id>.json) and the
-// flat puzzles/<id>.js shims: the newest source mtime, how many sources there
-// are, and whether each has its shim. Stats rather than a content hash on
+// flat puzzles/<id>.js shims: the newest source mtime, the sources' ids, and
+// the ids that have a shim. Stats rather than a content hash on
 // purpose — hashing the inputs means reading the whole corpus, which is most of what the
 // rebuild costs in the first place, and a stat is what tells us whether reading
 // them could possibly change the answer.
@@ -44,8 +44,7 @@ function scanPuzzles() {
     const m = fs.statSync(f).mtimeMs;
     if (m > at) at = m;
   }
-  const ids = files.map((f) => path.basename(f, ".json"));
-  return { ids, at, shimmed: ids.every((id) => js.has(id)) };
+  return { ids: files.map((f) => path.basename(f, ".json")), at, js };
 }
 
 // Newest mtime among the entries of `dir` whose name `keep` accepts.
@@ -69,8 +68,14 @@ const CHECKED = "CT_INDEX_CHECKED";
 const writtenAt = () => ["index.json", "idx/head-live.json"].map((f) => {
   try { return fs.statSync(path.join(PUZZLES, f)).mtimeMs; } catch (e) { return 0; }
 });
-// For the environment of the scripts to come: {} when the index is stale, and each then says so itself.
-const checked = () => (staleReason() === null ? { [CHECKED]: writtenAt().join() } : {});
+// For the environment of the scripts to come: {} when the index is stale, and each then says so itself. `must`, for
+// a caller that has just built it: stale is an error then, since every script would build it again beside the others.
+function checked({ must = false } = {}) {
+  const why = staleReason();
+  if (why === null) return { [CHECKED]: writtenAt().join() };
+  if (must) throw new Error(`the index just built reads as stale: ${why}`);
+  return {};
+}
 
 /* Is the index on disk already the index this rebuild would write?
 
@@ -90,6 +95,10 @@ const checked = () => (staleReason() === null ? { [CHECKED]: writtenAt().join() 
    survivor older than the index that still lists it — so the count in the
    manifest is held against the count of sources on disk as well.
 
+   A book's copy of a held newspaper puzzle (renamed_ids.without_copies) is a
+   source the index serves at the newspaper's id: it is in the manifest as one
+   of its `reprints` rows, and has no shim and no place in the count.
+
    The shims are checked for EXISTENCE, one per source, and never counted:
    the reindex does not prune shims, so a tree that has had puzzles deleted carries
    orphan .js files forever and a count would read as stale on every run —
@@ -105,7 +114,6 @@ function staleReason({ shims = true } = {}) {
   try {
     const src = scanPuzzles();
     if (src.at > builtAt) return `a puzzle source is newer than the index by ${((src.at - builtAt) / 1000).toFixed(1)}s`;
-    if (shims && !src.shimmed) return "a puzzle has no shim";
 
     for (const [dir, keep] of [[path.join(ROOT, "tools"), (f) => f.endsWith(".py")],
                                [path.join(ROOT, "tools", "data"), () => true]]) {
@@ -118,10 +126,13 @@ function staleReason({ shims = true } = {}) {
     // Every source is in the manifest, listed or "unlisted" (a puzzle the
     // reader does not browse to), so both count: with only the listed ones
     // the tree never reads as current and every boot rebuilt it.
-    const listed = manifest.puzzles.length + (manifest.unlisted || []).length;
-    if (listed !== src.ids.length)
-      return `the manifest holds ${listed} puzzles and ${src.ids.length} sources exist`;
-    return null;
+    const listed = new Set([...manifest.puzzles, ...(manifest.unlisted || [])].map((p) => p.id));
+    const reprints = new Set((manifest.reprints || []).map((r) => r.id));
+    const served = src.ids.filter((id) => listed.has(id) || !reprints.has(id));
+    if (listed.size !== served.length)
+      return `the manifest holds ${listed.size} puzzles and ${served.length} sources exist`;
+    const bare = shims && served.find((id) => !src.js.has(id));
+    return bare ? `a puzzle has no shim: ${bare}` : null;
   } catch (e) { return `unreadable (${e.message})`; }   // anything unreadable is a tree to rebuild
 }
 
