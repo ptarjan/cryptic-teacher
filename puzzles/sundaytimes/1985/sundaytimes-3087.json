@@ -15,8 +15,36 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-28",
+  "check": "30 entries, 61 crossings, 0 conflicts",
+  "looked": {
+   "8-across": {
+    "answer": "ACRE",
+    "sure": 93,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "SEWERS",
+    "sure": 96,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "FIVE",
+    "sure": 99,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "HYDE",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +57,12 @@
    "clue": {
     "text": "One of these defenders has a game with soldiers at heart",
     "enumeration": "10"
+   },
+   "solution": "APOLOGISTS",
+   "annotationWithheld": {
+    "why": "'One of these defenders has a game with soldiers at heart': the only parse found for APOLOGISTS is ATS (women soldiers) holding POLO and GIS, which needs 'defenders' both as the definition and as the word for ATS, so one word does two jobs.",
+    "clue": "One of these defenders has a game with soldiers at heart",
+    "answer": "APOLOGISTS"
    }
   },
   {
@@ -42,6 +76,60 @@
    "clue": {
     "text": "Eat up in second rank inns",
     "enumeration": "4"
+   },
+   "solution": "PUBS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "inns",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "in tells you that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 4,
+         "note": "up, in a down clue, sends the letters climbing, so they read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Eat",
+         "at": 0,
+         "gives": "SUP",
+         "note": "to sup is to eat, especially in the evening"
+        }
+       ]
+      },
+      {
+       "words": "second rank",
+       "at": 10,
+       "gives": "B",
+       "note": "B marks the second grade, below A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diner is told to finish the meal in some rather mediocre hostelries.",
+     "walkthrough": "'Eat up' and 'second rank inns' both sound like natural phrases, and each has to be cut in two.",
+     "definitionFit": "An inn is a house serving drink, which the British call a public house for short."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -55,6 +143,58 @@
    "clue": {
     "text": "If a pound were missing from the money, it would cause resentment",
     "enumeration": "4"
+   },
+   "solution": "LIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the money",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "If",
+       "at": 0,
+       "note": "If sets up a supposed case: what follows describes the whole answer with something taken off"
+      },
+      {
+       "text": "were missing from",
+       "at": 11,
+       "note": "were missing from says this piece belongs to the full word, so it has to be put back"
+      },
+      {
+       "text": "it would cause",
+       "at": 40,
+       "note": "it would cause introduces what is left once the first piece has gone"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a pound",
+       "at": 3,
+       "gives": "L",
+       "note": "L stands for a pound sterling, from the Latin libra"
+      },
+      {
+       "words": "resentment",
+       "at": 55,
+       "gives": "IRE",
+       "note": "ire is anger or resentment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone would be bitter if a banknote vanished from the cash.",
+     "walkthrough": "The clue works backwards: it says what remains when the answer loses its pound, so add the pound to the resentment.",
+     "definitionFit": "These were the units of currency in Italy before the euro."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pound"
+    }
    }
   },
   {
@@ -68,6 +208,48 @@
    "clue": {
     "text": "Idle talk turns on having a little drink",
     "enumeration": "6"
+   },
+   "solution": "GOSSIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Idle talk",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on having",
+       "at": 16,
+       "note": "on having adds a further piece, so one part is followed by the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "turns",
+       "at": 10,
+       "gives": "GOS",
+       "note": "a go is a turn in a game, so several are gos"
+      },
+      {
+       "words": "a little drink",
+       "at": 26,
+       "gives": "SIP",
+       "note": "a sip is a small mouthful of liquid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lazy chatter starts up once somebody has had a drop of alcohol.",
+     "walkthrough": "'Turns on' looks like a verb phrase about the talk; 'turns' is a plural noun, as in taking turns at a game.",
+     "definitionFit": "Chatter about other people's affairs is casual and serves no serious purpose."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turns"
+    }
    }
   },
   {
@@ -91,6 +273,12 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "STANDANDDELIVER",
+   "annotationWithheld": {
+    "why": "'In the end vandals tried a hold-up': STAND AND DELIVER is an anagram of END VANDALS TRIED, but no word signals the shuffle; the only candidate, 'vandals', is itself part of the fodder and would do two jobs.",
+    "clue": "In the end vandals tried a hold-up",
+    "answer": "STANDANDDELIVER"
    }
   },
   {
@@ -104,6 +292,41 @@
    "clue": {
     "text": "Lovers are crazy and you are one",
     "enumeration": "6"
+   },
+   "solution": "SOLVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "you are one",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "crazy",
+       "at": 11,
+       "note": "crazy means wild and disordered, so letters are thrown into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lovers",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told that people in love are mad, and that they are in love too.",
+     "walkthrough": "'You are one' seems to call you a lover; it speaks to the person holding the pencil.",
+     "definitionFit": "The clue addresses its reader, who is working out a crossword at this moment."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "you"
+    }
    }
   },
   {
@@ -123,6 +346,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "REDSETTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dogs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Communist",
+       "at": 5,
+       "gives": "RED",
+       "note": "a red is a communist, from the colour of the flag"
+      },
+      {
+       "words": "composers",
+       "at": 15,
+       "gives": "SETTERS",
+       "note": "people who compose crosswords are called setters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone trails left-wing musicians wherever they go.",
+     "walkthrough": "The composers write crosswords, not music, and 'Dogs' is a noun, not a verb meaning follows.",
+     "definitionFit": "These are Irish gundogs with a rich chestnut coat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "composers"
+    }
    }
   },
   {
@@ -136,6 +394,30 @@
    "clue": {
     "text": "Agricultural measures for a town",
     "enumeration": "4"
+   },
+   "solution": "ACRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Agricultural measures",
+      "at": 0,
+      "meaning": "a unit of farmland, 4,840 square yards; the clue's plural is loose, since only one unit is meant"
+     },
+     {
+      "text": "a town",
+      "at": 26,
+      "meaning": "a port in northern Israel, besieged during the Crusades"
+     }
+    ],
+    "explanation": {
+     "surface": "New farming policies are being brought in to help a town.",
+     "walkthrough": "The 'measures' are not policies but units of land, and the town is a Crusader port in Israel.",
+     "definitionFit": "One sense is a unit of land area used by farmers, the other a historic port on the Israeli coast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "measures"
+    }
    }
   },
   {
@@ -149,6 +431,60 @@
    "clue": {
     "text": "Has a party, like a sailor going back into the sea",
     "enumeration": "10"
+   },
+   "solution": "CELEBRATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Has a party",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 38,
+       "note": "into places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the sea",
+       "at": 43,
+       "gives": "CELEBES",
+       "note": "the Celebes Sea lies between Indonesia and the Philippines"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "going back",
+         "at": 27,
+         "note": "going back means travelling the other way, so letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a sailor",
+         "at": 18,
+         "gives": "TAR",
+         "note": "tar is an old nickname for a sailor"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone parties with the joy of a mariner returning to the waves.",
+     "walkthrough": "The sea is a particular one, named after the Indonesian island now called Sulawesi.",
+     "definitionFit": "Marking a happy occasion with festivities is what someone throwing a party does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "party"
+    }
    }
   },
   {
@@ -162,6 +498,48 @@
    "clue": {
     "text": "Where the chief commodity is found at the back of the store",
     "enumeration": "10"
+   },
+   "solution": "BARNSTAPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "is found at the back of",
+       "at": 26,
+       "note": "is found at the back of places one piece behind another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the store",
+       "at": 50,
+       "gives": "BARN",
+       "note": "a barn is a farm building for storing grain or hay"
+      },
+      {
+       "words": "the chief commodity",
+       "at": 6,
+       "gives": "STAPLE",
+       "note": "a staple is the main product a place trades in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A customer is told to look at the rear of the shop for its main product.",
+     "walkthrough": "The definition is only 'Where': the clue asks for a place. It is a market town in Devon, in south-west England.",
+     "definitionFit": "The answer is a location, a town in Devon, and the clue's question word asks for a place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "store"
+    }
    }
   },
   {
@@ -175,6 +553,59 @@
    "clue": {
     "text": "After a quiet start ailments provide their own cures",
     "enumeration": "4"
+   },
+   "solution": "ILLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ailments",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "After",
+       "at": 0,
+       "note": "After says this piece comes in front of the answer to make a longer word, so it must be taken off again"
+      },
+      {
+       "text": "start",
+       "at": 14,
+       "note": "start says where the extra piece stands: at the very beginning of the longer word"
+      },
+      {
+       "text": "provide",
+       "at": 29,
+       "note": "provide says what the answer turns into once the extra piece is added"
+      }
+     ],
+     "parts": [
+      {
+       "words": "their own cures",
+       "at": 37,
+       "gives": "PILLS",
+       "note": "pills are tablets taken to cure an illness"
+      },
+      {
+       "words": "quiet",
+       "at": 8,
+       "gives": "P",
+       "note": "p, short for piano, is the musical mark for quiet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Illnesses that begin gently clear up without any treatment.",
+     "walkthrough": "The clue tells you what the answer becomes when a letter is put in front of it: the complaint turns into its own remedy.",
+     "definitionFit": "Both words mean troubles, especially of health."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "quiet"
+    }
    }
   },
   {
@@ -194,6 +625,39 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LESSEREVIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not such a serious disadvantage",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "turn out to be",
+       "at": 12,
+       "note": "turn out to be suggests changing into something else, so letters take a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Severe ills",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Grave illnesses prove to be less of a handicap than was feared.",
+     "definitionFit": "Of two bad things, this is the one that does the smaller harm."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ills"
+    }
    }
   },
   {
@@ -207,6 +671,48 @@
    "clue": {
     "text": "Rows about a thousand pennies formerly being made by swindles",
     "enumeration": "7"
+   },
+   "solution": "FIDDLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "swindles",
+      "at": 53
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 5,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rows",
+       "at": 0,
+       "gives": "FILES",
+       "note": "files are lines of people or things, one behind another"
+      },
+      {
+       "words": "a thousand pennies formerly",
+       "at": 11,
+       "gives": "DD",
+       "note": "d was the sign for a penny before Britain's 1971 decimal coinage; as a Roman numeral it is 500, so two of them make a thousand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People quarrel over a large sum in old coins that was made by cheating.",
+     "walkthrough": "The rows are lines, not quarrels. 'A thousand' and 'pennies formerly' both point to the same pair of letters.",
+     "definitionFit": "These are petty frauds, such as falsifying expenses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rows"
+    }
    }
   },
   {
@@ -220,6 +726,48 @@
    "clue": {
     "text": "Quite just as a note on foreigners",
     "enumeration": "7"
+   },
+   "solution": "FAIRISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quite just",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 21,
+       "note": "on, in a down clue, sets one piece above another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a note",
+       "at": 14,
+       "gives": "FA",
+       "note": "fa is a note of the sol-fa scale"
+      },
+      {
+       "words": "foreigners",
+       "at": 24,
+       "gives": "IRISH",
+       "note": "the Irish are foreigners from a British setter's point of view"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A written comment about people from abroad is reasonably balanced.",
+     "walkthrough": "The note is musical, not written, and the foreigners are Britain's neighbours.",
+     "definitionFit": "The ending -ish weakens an adjective meaning just to moderately so, which is what 'quite' does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
    }
   },
   {
@@ -233,6 +781,57 @@
    "clue": {
     "text": "Excursions in which one starts socialising with friends",
     "enumeration": "7"
+   },
+   "solution": "SALLIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Excursions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 43,
+       "note": "with joins one piece to the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "starts",
+         "at": 24,
+         "note": "starts points to the opening letter of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "socialising",
+         "at": 31
+        }
+       ]
+      },
+      {
+       "words": "friends",
+       "at": 48,
+       "gives": "ALLIES",
+       "note": "allies are friends, particularly between nations"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "On these outings people begin to mix with their pals.",
+     "definitionFit": "Both words can mean trips out from a base, as when besieged troops rush out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "starts"
+    }
    }
   },
   {
@@ -246,6 +845,40 @@
    "clue": {
     "text": "Skater's hat an arctic feature",
     "enumeration": "6"
+   },
+   "solution": "ICECAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an arctic feature",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Skater's",
+       "at": 0,
+       "gives": "ICE",
+       "note": "ice is the skater's surface"
+      },
+      {
+       "words": "hat",
+       "at": 9,
+       "gives": "CAP",
+       "note": "a cap is a kind of hat"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "What a skater wears on the head is a common sight in the far north.",
+     "definitionFit": "This is a permanent sheet of frozen water covering land near the pole."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hat"
+    }
    }
   },
   {
@@ -265,6 +898,42 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "INDIANFILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The singularly progressive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "of a great country",
+       "at": 34,
+       "gives": "INDIAN",
+       "note": "Indian means of India, a very large country"
+      },
+      {
+       "words": "record",
+       "at": 27,
+       "gives": "FILE",
+       "note": "a file is a record kept on a person or subject"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mighty nation has an exceptionally forward-looking history.",
+     "walkthrough": "'Singularly' means one at a time and 'progressive' means moving forward. The phrase is an old one for single file, now dated.",
+     "definitionFit": "People walking one behind another are moving forward singly."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "singularly"
+    }
    }
   },
   {
@@ -278,6 +947,48 @@
    "clue": {
     "text": "Butler is given a piece for the animal",
     "enumeration": "6"
+   },
+   "solution": "RABBIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the animal",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "is given",
+       "at": 7,
+       "note": "is given hands one piece to another, so the second is added on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Butler",
+       "at": 0,
+       "gives": "RAB",
+       "note": "R. A. Butler, a leading British Conservative politician of the 1940s to 1960s, was known as Rab"
+      },
+      {
+       "words": "a piece",
+       "at": 16,
+       "gives": "BIT",
+       "note": "a bit is a small piece"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A manservant is handed a morsel to feed the household pet.",
+     "walkthrough": "The butler is a surname, hidden by its place at the start: a British politician who was Chancellor and Home Secretary.",
+     "definitionFit": "This is a burrowing mammal with long ears."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Butler"
+    }
    }
   },
   {
@@ -297,6 +1008,74 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "DESERTEDVILLAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "abandoned place",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 14,
+       "note": "on joins one piece to another, here to the end of it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "barren land",
+       "at": 17,
+       "gives": "DESERT",
+       "note": "a desert is dry land where little grows"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "roughly",
+         "at": 6,
+         "note": "roughly means in a disorderly way, so letters lose their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Lived",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "damage",
+         "at": 39,
+         "note": "damage suggests something knocked about, so letters are broken up and rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gale",
+         "at": 34
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody scraped a living on poor soil in a storm-battered ghost town.",
+     "walkthrough": "There are two separate anagrams, each with its own signal. 'The Deserted Village' is also a poem by Oliver Goldsmith.",
+     "definitionFit": "It is a small settlement whose inhabitants have all gone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Lived"
+    }
    }
   },
   {
@@ -310,6 +1089,45 @@
    "clue": {
     "text": "Art is nothing different from a feature of language",
     "enumeration": "6"
+   },
+   "solution": "AORIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a feature of language",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "different",
+       "at": 15,
+       "note": "different means changed, so letters appear in another order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Art is",
+       "at": 0
+      },
+      {
+       "words": "nothing",
+       "at": 7,
+       "gives": "O",
+       "note": "O looks like zero, so it stands for nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Painting is just one more kind of speech.",
+     "definitionFit": "This is a past tense of the verb, found in Ancient Greek among others."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
    }
   },
   {
@@ -323,6 +1141,47 @@
    "clue": {
     "text": "Boy embraces girl after sunbathing?",
     "enumeration": "6"
+   },
+   "solution": "TANNED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "after sunbathing",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embraces",
+       "at": 4,
+       "note": "embraces means puts its arms round, so one piece wraps another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Boy",
+       "at": 0,
+       "gives": "TED",
+       "note": "Ted is a boy's name"
+      },
+      {
+       "words": "girl",
+       "at": 13,
+       "gives": "ANN",
+       "note": "Ann is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lad hugs his girlfriend when they have been lying in the sun.",
+     "definitionFit": "Skin turns brown when someone has lain in the sun."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "embraces"
+    }
    }
   },
   {
@@ -336,6 +1195,30 @@
    "clue": {
     "text": "Outlets for dressmakers?",
     "enumeration": "6"
+   },
+   "solution": "SEWERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Outlets",
+      "at": 0,
+      "meaning": "underground channels that carry waste water away"
+     },
+     {
+      "text": "dressmakers",
+      "at": 12,
+      "meaning": "people who work with needle and thread"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two senses are said differently: the drains rhyme with 'doers', the needleworkers with 'goers'.",
+     "definitionFit": "Drains let waste water out, while people who stitch clothes share the spelling but not the sound."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Outlets"
+    }
    }
   },
   {
@@ -349,6 +1232,53 @@
    "clue": {
     "text": "There is something to be said in points being provided for weapons",
     "enumeration": "6"
+   },
+   "solution": "SWORDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "weapons",
+      "at": 59
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "There is",
+       "at": 0,
+       "note": "There is begins the statement that one thing lies within another"
+      },
+      {
+       "text": "in",
+       "at": 30,
+       "note": "in tells you that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "points",
+       "at": 33,
+       "gives": "SS",
+       "note": "S is the compass point south, and the plural asks for two"
+      },
+      {
+       "words": "something to be said",
+       "at": 9,
+       "gives": "WORD",
+       "note": "a word is a thing that is spoken"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some argument exists for awarding marks for arms.",
+     "walkthrough": "The points are on a compass, one at each side of the thing said.",
+     "definitionFit": "These are long-bladed arms carried by knights and fencers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "points"
+    }
    }
   },
   {
@@ -362,6 +1292,48 @@
    "clue": {
     "text": "Makes holy greeting to Gilbert",
     "enumeration": "7"
+   },
+   "solution": "HALLOWS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Makes holy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 20,
+       "note": "to attaches one piece to the end of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "greeting",
+       "at": 11,
+       "gives": "HALLO",
+       "note": "hallo is a spelling of hello"
+      },
+      {
+       "words": "Gilbert",
+       "at": 23,
+       "gives": "WS",
+       "note": "W. S. Gilbert wrote the words of the Gilbert and Sullivan comic operas, and W and S are his initials"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone turns a hello to a friend into something sacred.",
+     "walkthrough": "Gilbert is the Victorian librettist who worked with Sullivan, known by his two initials.",
+     "definitionFit": "To consecrate something is to set it apart as sacred."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Gilbert"
+    }
    }
   },
   {
@@ -375,6 +1347,33 @@
    "clue": {
     "text": "Number one more than its centre",
     "enumeration": "4"
+   },
+   "solution": "FIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Number one more than its centre",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Number one more than its centre",
+       "at": 0,
+       "note": "the middle two letters of the word, read as a Roman numeral, are worth one less than the word itself"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Number one' is not a phrase here: the number is one more than its centre, IV, the Roman four.",
+     "definitionFit": "Its two middle letters are the Roman numeral for four, so its value is one greater."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "one"
+    }
    }
   },
   {
@@ -388,6 +1387,40 @@
    "clue": {
     "text": "A record in Scotland is called a log",
     "enumeration": "4"
+   },
+   "solution": "DISC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A record",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "in says the answer lies within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Scotland is called a log",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Scots have their own word for a written account.",
+     "walkthrough": "'A log' invites you to look for a Scots word for a diary; the record is the kind you play.",
+     "definitionFit": "A flat round piece of vinyl holding music is one kind of recording."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "record"
+    }
    }
   },
   {
@@ -401,6 +1434,30 @@
    "clue": {
     "text": "Park which is for the evil side of one's nature",
     "enumeration": "4"
+   },
+   "solution": "HYDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Park",
+      "at": 0,
+      "meaning": "the name of a large royal park in central London"
+     },
+     {
+      "text": "the evil side of one's nature",
+      "at": 18,
+      "meaning": "the wicked half of Dr Jekyll in Stevenson's story"
+     }
+    ],
+    "explanation": {
+     "surface": "A public garden is set aside for people to indulge their worst urges.",
+     "walkthrough": "Robert Louis Stevenson's Dr Jekyll turns into a wicked second self, whose surname is also that of a London park.",
+     "definitionFit": "It names a London open space and also Dr Jekyll's wicked other self in Stevenson's story."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Park"
+    }
    }
   },
   {
@@ -414,6 +1471,59 @@
    "clue": {
     "text": "College which gives one poetry in drama feature",
     "enumeration": "10"
+   },
+   "solution": "UNIVERSITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "College",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 31,
+       "note": "in tells you that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "drama feature",
+       "at": 34,
+       "gives": "UNITY",
+       "note": "classical drama was meant to keep the three unities, of time, place and action"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one",
+         "at": 20,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "poetry",
+         "at": 24,
+         "gives": "VERS",
+         "note": "vers is French for verse, met in English in 'vers libre'"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A place of learning offers its students verse as part of a play.",
+     "walkthrough": "A unity is one of three rules drawn from Aristotle: a play should keep to one action, one place and one day.",
+     "definitionFit": "Both are places of higher education, and 'going to college' often means this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "feature"
+    }
    }
   },
   {
@@ -427,6 +1537,48 @@
    "clue": {
     "text": "Painter foully deprived of a weapon",
     "enumeration": "4"
+   },
+   "solution": "LELY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Painter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "deprived of",
+       "at": 15,
+       "note": "deprived of means having something taken away, so letters are removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "foully",
+       "at": 8,
+       "gives": "VILELY",
+       "note": "vilely means in a foul way"
+      },
+      {
+       "words": "a weapon",
+       "at": 27,
+       "gives": "VI",
+       "note": "the V-1 was the German flying bomb of the Second World War, its figure 1 written here as I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist has been robbed of a gun by some wicked trick.",
+     "walkthrough": "The painter is Sir Peter, the Dutch-born portraitist at the court of Charles II.",
+     "definitionFit": "Sir Peter was the leading portrait artist of Restoration England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "foully"
+    }
    }
   },
   {
@@ -440,6 +1592,39 @@
    "clue": {
     "text": "Nobody knows where deer tracks may be found",
     "enumeration": "4.6"
+   },
+   "solution": "DARKSECRET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nobody knows",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may be found",
+       "at": 31,
+       "note": "may be found says the letters can be discovered in some other arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "deer tracks",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The place to look for hoofprints is a mystery to everyone.",
+     "definitionFit": "Something kept completely hidden is a thing of which no one is aware."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tracks"
+    }
    }
   }
  ]
