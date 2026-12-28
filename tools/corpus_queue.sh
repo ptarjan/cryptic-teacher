@@ -11,7 +11,8 @@ CT_GENERATED=none
 # shellcheck disable=SC2034  # read by the sourced nightly_worktree.sh
 CT_SPARSE="tools"
 # shellcheck disable=SC2034  # read by the sourced nightly_worktree.sh
-[ "$*" != tick ] || CT_TICK=1   # put off while the machine is starved
+# Put off while the machine is starved; the main checkout is followed by the jobs that take minutes.
+[ "$*" != tick ] || { CT_TICK=1; CT_NO_FOLLOW=1; }
 . "$(dirname "$0")/nightly_worktree.sh"
 cd "$(dirname "$0")/.." || exit 1
 exec python3 tools/corpus_queue.py "$@"

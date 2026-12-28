@@ -21,6 +21,8 @@ The rules that keep it from stopping anything:
   * Nobody holds it while waiting on another who needs it. The downloader's planning child takes it, not the parent;
     a shell takes it in the background subshell that plans, not in the pool.
   * With the slot, a pass waits for free memory at most MEMORY_S, then goes ahead.
+  * A unit that holds a tree others wait for asks with `put_off`: with no turn in PUT_OFF_S it ends there, its work left
+    for the next tick (budget.stop). 2026-12-27: one waited 90 minutes with the machine's only tree, five behind it.
   * A wait is no part of a time limit: it moves CT_DEADLINE on, and tools/unit_queue.py adds it to the unit's limit
     (budget.queued).
 """
@@ -41,6 +43,8 @@ KIND = "whole-set"
 POLL_S = 1.0
 #: The longest a pass that has the slot waits for memory: longer, and it would keep the others from theirs.
 MEMORY_S = int(os.environ.get("CT_WHOLE_SET_MEMORY_S") or 120)
+#: The longest a unit of the queue keeps its tree while it waits for the turn (`put_off`).
+PUT_OFF_S = float(os.environ.get("CT_WHOLE_SET_PUT_OFF_S") or 600)
 
 
 def tool():
@@ -66,10 +70,10 @@ def say(text):
     print(f"whole-set turn: {text}", file=sys.stderr, flush=True)
 
 
-def wait(fd, name, slots, wanted=lambda: True, sleep=time.sleep, most=None):
+def wait(fd, name, slots, wanted=lambda: True, sleep=time.sleep, most=None, put_off=False):
     """Return once `fd`, the slot's file open, has its lock and there is memory (or MEMORY_S has passed). Exits 1 when
     `wanted()` says that nobody waits for this pass any more. `most`: go ahead without the turn after so many seconds, for
-    a pass that other work stands still for."""
+    a pass that other work stands still for. `put_off`: in a unit of the queue, stop the unit after PUT_OFF_S without it."""
     import fcntl  # not on the OCR desktop (Windows), which imports what imports this
     began, had, told = time.monotonic(), None, False
     before = budget.queued()
@@ -90,6 +94,8 @@ def wait(fd, name, slots, wanted=lambda: True, sleep=time.sleep, most=None):
             told = True
         if had is None and most is not None and time.monotonic() - began >= most:
             break
+        if had is None and put_off and os.environ.get("UNIT_QUEUED") and time.monotonic() - began >= PUT_OFF_S:
+            budget.stop(f"{name} had no turn in {PUT_OFF_S:.0f}s; the next run asks again")
         sleep(POLL_S)
         budget.count_queue(before + time.monotonic() - began)
         if not wanted():
@@ -102,7 +108,7 @@ def wait(fd, name, slots, wanted=lambda: True, sleep=time.sleep, most=None):
 
 
 @contextlib.contextmanager
-def turn(name, wanted=lambda: True, most_held=None, most=None):
+def turn(name, wanted=lambda: True, most_held=None, most=None, put_off=False):
     """The slot for the block. Freed at its end for any child still alive too (LOCK_UN, not only a close).
     `most_held`: freed after so many seconds though the block goes on, for a pass at the lowest priority: 17 s of work
     held it for 10 to 30 minutes on a busy host (2026-12-27), and passes of more weight stood behind it."""
@@ -110,7 +116,7 @@ def turn(name, wanted=lambda: True, most_held=None, most=None):
     try:
         if slots is not None:
             fd = os.open(slot_file(slots), os.O_RDWR | os.O_CREAT | os.O_CLOEXEC, 0o666)
-            wait(fd, name, slots, wanted, most=most)
+            wait(fd, name, slots, wanted, most=most, put_off=put_off)
             if most_held is not None:
                 import fcntl
                 early = threading.Timer(most_held, fcntl.flock, (fd, fcntl.LOCK_UN))

@@ -460,6 +460,11 @@ if [ "${CT_IN_WORKTREE:-0}" != 1 ] && [ "${CT_NO_WORKTREE:-0}" != 1 ]; then
       # below for a tree without it read as that file deleted, and no sparse
       # tree counted as clean (CT_REMOVE_TREE and tree_sweep kept them all).
       [ -L "$_ct_tree/.claude" ] && rm -f "$_ct_tree/.claude"
+      # Narrowed to these already: `set` would visit every one of the index's 100k entries and write it again, each
+      # start (25-110 s of a tick's setup on a busy host, 2026-12-27); asking takes a third of a second.
+      # shellcheck disable=SC2086  # CT_SPARSE is a word list
+      [ -e "$(_ct_index)" ] &&
+        [ "$(git -C "$_ct_tree" sparse-checkout list 2>/dev/null | sort)" = "$(printf '%s\n' .claude $CT_SPARSE | sort)" ] && return 0
       # shellcheck disable=SC2086  # CT_SPARSE is a word list
       git -C "$_ct_tree" sparse-checkout set --cone .claude $CT_SPARSE >/dev/null 2>&1 ||
         echo "WORKTREE: sparse-checkout set failed in $_ct_tree — it stays as it is" >&2

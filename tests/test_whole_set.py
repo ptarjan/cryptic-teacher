@@ -35,7 +35,7 @@ from pathlib import Path
 sys.path.insert(0, sys.argv[1])
 import whole_set
 name, d = sys.argv[2], Path(sys.argv[3])
-with whole_set.turn(name, most_held=float(os.environ["HELD"]) if "HELD" in os.environ else None):
+with whole_set.turn(name, put_off="CT_WHOLE_SET_PUT_OFF_S" in os.environ, most_held=float(os.environ["HELD"]) if "HELD" in os.environ else None):
     with open(d / "events", "a") as f: f.write(f"{name} in\\n")
     (d / f"{name}.in").touch()
     while not (d / f"{name}.go").exists(): time.sleep(0.02)
@@ -103,6 +103,15 @@ with tempfile.TemporaryDirectory() as t:
     (t / "e.go").touch()
     (t / "f.go").touch()
     check("both of these end well", (e.wait(60), f.wait(60)), (0, 0))
+
+    # A unit that would keep its tree while it waits stops, with work left, and the holder is not disturbed.
+    g = start("g")
+    until("a pass begins", (t / "g.in").exists)
+    h = start("h", CT_WHOLE_SET_PUT_OFF_S="0.1", UNIT_QUEUED=str(t / "queued"), UNIT_MORE=str(t / "more"))
+    check("a unit with no turn in its time ends well", h.wait(60), 0)
+    check("having begun nothing, with work left", ((t / "h.in").exists(), (t / "more").exists(), g.poll()), (False, True, None))
+    (t / "g.go").touch()
+    check("and the holder ends well", g.wait(60), 0)
 
     # A shell's turn lasts as long as the subshell and what it runs, and ends with them.
     lane = subprocess.run(["bash", "-c", f'''cd "{TOOLS.parent}"

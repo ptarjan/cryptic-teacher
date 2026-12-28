@@ -35,6 +35,9 @@ LEDGERS = {"filed": downloads.ARCHIVE_ORG / "filed.jsonl", "filed-gale": downloa
 STATE = media_manifest.DIR / "pc-merged.json"
 #: Seconds a file may wait for its .sha256 before that is reported.
 SUM_GRACE = 3600
+#: Seconds of merging after which a pass begins no other file: each reads its whole ledger, minutes on a starved host, and
+#: the tick is killed at 600 s, its tree's setup included. Each file is whole and recorded by itself; the next tick goes on.
+MERGE_S = 150
 
 
 class Refused(Exception):
@@ -266,6 +269,7 @@ def tick(drop=None, ledgers=None, state_path=None):
         return []
     state_path.parent.mkdir(parents=True, exist_ok=True)
     problems = []
+    began, merged = time.monotonic(), 0
     with open(state_path.with_suffix(".lock"), "w") as lock:
         try:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -283,6 +287,9 @@ def tick(drop=None, ledgers=None, state_path=None):
         for name in sorted(names, key=lambda n: (NAME.fullmatch(n)[2], n)):
             if name in state["merged"]:
                 continue
+            if merged and time.monotonic() - began >= MERGE_S:
+                _say(f"{merged} merged in {time.monotonic() - began:.0f}s; the rest at the next tick")
+                break
             path = drop / name
             try:
                 got = _checked(path)
@@ -302,6 +309,7 @@ def tick(drop=None, ledgers=None, state_path=None):
                 break
             _say(f"merged {name} -> {record['ledger']}: {record['added']} rows added, {record['skipped']} skipped "
                  f"(already there), {record['again']} standing rows appended again after older ones")
+            merged += 1
     return problems
 
 

@@ -175,6 +175,18 @@ class MergeTest(unittest.TestCase):
             self.assertEqual(self.standing("A/1")["readAt"], NEW, cut)
             self.assertEqual(self.standing("A/3")["readAt"], NEW, cut)
 
+    def test_past_its_time_the_other_files_wait_for_the_next_tick(self):
+        self.ledger.write_text("")
+        later = "filed.20261226T010101.jsonl"
+        self.drop_file(row("A/1", OLD, "times-1"))
+        self.drop_file(row("A/2", OLD, "times-2"), later)
+        with mock.patch.object(pc, "MERGE_S", 0):
+            said = self.tick()[1]
+            self.assertIn("the rest at the next tick", said)
+            self.assertEqual(self.ledger.read_text(), row("A/1", OLD, "times-1"))
+            self.assertIn(f"merged {later}", self.tick()[1])  # one a tick at the least
+        self.assertEqual(self.ledger.read_text(), row("A/1", OLD, "times-1") + row("A/2", OLD, "times-2"))
+
     def test_a_run_that_dies_before_its_record_adds_nothing_again(self):
         self.ledger.write_text(row("A/1", NEW, "times-1"))
         self.drop_file(row("A/1", OLD, "times-1"))

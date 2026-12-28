@@ -2034,7 +2034,7 @@ def corroborate_all(series=None, limit=None, only=None, new=False, write=False, 
     for a in adapters:
         a.offline = True
     wanted = set(series) if series else {s for a in adapters for s in a.series}
-    with whole_set.turn("the cross-check of every copy") if whole else contextlib.nullcontext():
+    with whole_set.turn("the cross-check of every copy", put_off=True) if whole else contextlib.nullcontext():
         disk = held_paths(wanted)
         if resumable and MODEL_CURSOR.exists():
             after = json.loads(MODEL_CURSOR.read_text()).get("after", "")

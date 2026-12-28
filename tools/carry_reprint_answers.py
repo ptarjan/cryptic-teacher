@@ -156,7 +156,7 @@ def main(argv=None):
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--unsolved", action="store_true", help="the pairs found by clues (above), of these ids or all")
     a = ap.parse_args(argv)
-    with contextlib.nullcontext() if a.ids or not a.unsolved else whole_set.turn("the search for reprints"):
+    with contextlib.nullcontext() if a.ids or not a.unsolved else whole_set.turn("the search for reprints", put_off=True):
         prints = found_pairs(a.ids or unsolved_ids()) if a.unsolved else ()
     if a.unsolved and not prints:
         print("no unsolved puzzle has another print held")
