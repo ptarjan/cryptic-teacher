@@ -3037,9 +3037,10 @@ def main(argv=None):
             traceback.print_exc()
         if args.show and rows[pid].get("result") in ("files", "filed") and pid in shown:
             json_merge.write_atomic(args.show / f"{pid}.json", json.dumps(shown[pid], indent=1, ensure_ascii=False) + "\n")
-    args.out.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows.values()), encoding="utf-8")
-    for r in rows.values():
-        print(r["id"], r["result"])
+        # saved page by page: a run stopped part way keeps the verdicts it reached
+        print(pid, rows[pid].get("result"), flush=True)
+        json_merge.write_atomic(args.out, "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows.values()))
+    json_merge.write_atomic(args.out, "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows.values()))
     tally = collections.Counter(r["result"].split(":")[0].split(" as ")[0] for r in rows.values())
     print(f"{len(rows)} typed pages: {dict(tally)}; differing clues in {differ}")
 
