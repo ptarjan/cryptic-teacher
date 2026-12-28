@@ -39,18 +39,20 @@ fields, never its prose. A record that holds only prose gets that pipeline's
 A claim from a source that can still deliver beats one that cannot; a puzzle
 no source claims is ("none", "no-source").
 
-The ledger reads caches and files only, in well under a minute. It is not a
-corpus job.
+The ledger reads caches and files only; --commit takes the puzzles from git's
+objects, so no puzzle file is needed. It is not a corpus job.
 """
 import argparse
 import bisect
 import collections
 import datetime
+import fnmatch
 import functools
 import json
 import os
 import re
 import sys
+import time
 from pathlib import Path
 
 import archive_coverage
@@ -59,6 +61,7 @@ import coverage_plans
 import downloads
 import file_trove_puzzles
 import ft_pdf_failed
+import gitio
 import media_manifest
 import reprints
 import scan_queue
@@ -101,6 +104,66 @@ BOOK_PUZZLE_STATUSES = [
 def ask_commit(commit):
     """Have the filed puzzles read off `commit`, for a process whose tree holds no puzzle files."""
     archive_coverage.COMMIT = commit
+
+
+@functools.cache
+def _committed(root, commit):
+    """{series: {path: blob}} of the puzzles/<series>/<year>/*.json that `commit` of `root` holds."""
+    out = collections.defaultdict(dict)
+    for rec in gitio.out("ls-tree", "-r", "-z", commit, "--", "puzzles/", repo=root).split("\0"):
+        meta, _, path = rec.partition("\t")
+        parts = path.split("/")
+        if len(parts) == 4 and path.endswith(".json"):
+            out[parts[1]][path] = meta.split()[2]
+    return dict(out)
+
+
+@functools.cache
+def _blobs(root):
+    return gitio.Blobs(root)
+
+
+def puzzle_files(root, series=None, name="*"):
+    """puzzles/<series>/<year>/<name>.json (every series by default): the tree's, or those ask_commit's holds."""
+    commit = archive_coverage.COMMIT
+    if not commit:
+        return list((root / "puzzles").glob(f"{series or '*'}/*/{name}.json"))
+    held = _committed(root, commit)
+    return [root / path for s in ([series] if series else held) for path in held.get(s, ())
+            if fnmatch.fnmatchcase(path.rsplit("/", 1)[1], f"{name}.json")]
+
+
+def puzzle_text(path):
+    """The text of the puzzle or clue list file `path`; None where there is none."""
+    commit = archive_coverage.COMMIT
+    if commit and path.is_relative_to(ROOT / "puzzles"):
+        rel = path.relative_to(ROOT).as_posix()
+        blob = _committed(ROOT, commit).get(rel.split("/")[1], {}).get(rel)
+        data = _blobs(ROOT).get(blob) if blob else None
+        return None if data is None else data.decode("utf-8")
+    try:
+        return path.read_text(encoding="utf-8")
+    except OSError:
+        return None
+
+
+def committed_text(series, n):
+    """The text of the held `series`-n where ask_commit has it read off git; None for a reader to open the tree's."""
+    if not archive_coverage.COMMIT:
+        return None
+    return next((puzzle_text(p) for p in puzzle_files(ROOT, series, f"{series}-{n}")), None)
+
+
+_BEGAN = _LAPPED = time.monotonic()
+
+
+def lap(step):
+    """Say how long `step` took, at once: a run stopped at its limit shows in its log where it was."""
+    global _LAPPED
+    now = time.monotonic()
+    print(f"coverage: {step} took {now - _LAPPED:.1f}s ({now - _BEGAN:.0f}s so far)", file=sys.stderr, flush=True)
+    _LAPPED = now
+
 
 
 def book_status(row):
@@ -367,7 +430,7 @@ def jsonl(path):
 def own_numbers(series):
     """The numbers of `series` with a file of their own, in puzzles/ or clues_only/."""
     out = set()
-    for p in [*(ROOT / "puzzles" / series).glob(f"*/{series}-*.json"),
+    for p in [*puzzle_files(ROOT, series, f"{series}-*"),
               *(ROOT / "clues_only" / series).glob(f"{series}-*.json")]:
         try:
             out.add(int(p.stem.rsplit("-", 1)[1]))
@@ -404,8 +467,9 @@ def twin_ids(series):
 
 @functools.cache
 def _print_dates(root):
-    files = [*(root / "puzzles").glob("*/*/*.json"), *(root / "clues_only").glob("*/*.json")]
-    return reprints.print_dates(files, "coverage-print-dates")
+    commit = archive_coverage.COMMIT
+    files = [*([] if commit else puzzle_files(root)), *(root / "clues_only").glob("*/*.json")]
+    return reprints.print_dates(files, "coverage-print-dates", commit, root)
 
 
 @functools.cache
@@ -415,7 +479,7 @@ def _twin_ids(root):
     renamed_ids: its rows move files, and this id never had one."""
     import book_twins
     import renamed_ids
-    held = {p.stem for p in [*(root / "puzzles" / series_meta.BOOK_SERIES).glob("*/*.json"),
+    held = {p.stem for p in [*puzzle_files(root, series_meta.BOOK_SERIES),
                              *(root / "clues_only" / series_meta.BOOK_SERIES).glob("*.json")]}
     table = root / "tools" / "data" / "renamed_ids.json"
     now = renamed_ids.current(renamed_ids.read(table), held) if table.exists() else {}
@@ -462,7 +526,7 @@ def _renamed(root):
     import renamed_ids
     path = root / "tools" / "data" / "renamed_ids.json"
     rows = renamed_ids.read(path) if path.exists() else {}
-    grids = renamed_ids.without_copies(list((root / "puzzles").glob("*/*/*.json")), rows)
+    grids = renamed_ids.without_copies(puzzle_files(root), rows)
     return rows, ({p.stem for p in grids}
                   | {p.stem for p in (root / "clues_only").glob("*/*.json")} - rows.keys())
 
@@ -479,9 +543,10 @@ def _other_books():
 @functools.cache
 def _reprinted_ids(root):
     import renamed_ids
-    files = [*(root / "puzzles").glob("*/*/*.json"), *(root / "clues_only").glob("*/*.json")]
+    commit = archive_coverage.COMMIT
+    files = [*([] if commit else puzzle_files(root)), *(root / "clues_only").glob("*/*.json")]
     out = set(renamed_ids.reprinted_in(*_renamed(root)))
-    out |= reprints.printed_ids(files, "coverage-reprinted")
+    out |= reprints.printed_ids(files, "coverage-reprinted", commit, root)
     return frozenset(out)
 
 
@@ -1093,16 +1158,21 @@ def collect(today=None):
     """{series: Ledger} of every series' puzzles and claims as of `today`."""
     import file_archive_org_puzzles as filer  # slow (the OCR stack), once
     today = today or datetime.datetime.now().astimezone().date()
+    lap("loading the filer")
+    _print_dates(ROOT), _reprinted_ids(ROOT)
+    lap("reprints recorded on held puzzles")
     ledgers = {}
     for paper in filer.PAPERS.values():
         if paper.series in archive_coverage.PRINTED and paper.series not in ledgers:
             ledgers[paper.series] = printed(paper.series, paper, today)
+    lap("dailies by print date")
     pages = list(gale_pages(filer))
     numbered = {}
     for s in series_meta.SERIES:
         first = series_meta.first_number(s)
         if first is not None and s not in ledgers:
             numbered[s] = (first, held_numbers(s), set())
+    lap("Gale pages and held numbers")
     gale_seen = collections.defaultdict(collections.Counter)
     anchors, dated = {}, collections.defaultdict(lambda: collections.defaultdict(set))
     for s, date, cls, n in pages:
@@ -1116,11 +1186,12 @@ def collect(today=None):
                 numbered[s][2].add((n, "gale", cls))
                 dated[s][n].add(date)
     claim_posts(ledgers, numbered, blog_rows(), held_numbers)
+    lap("blog posts")
     import fetch_times_feed
     for s, n, date in fetch_times_feed.cached_numbers():
         if s in ledgers:
             led = ledgers[s]
-            if date in led.exists - led.filed and fetch_times_feed.prints_held(s, n, date):
+            if date in led.exists - led.filed and fetch_times_feed.prints_held(s, n, date, committed_text(s, n)):
                 led.filed.add(date)
                 led.reprinted.add(date)
             claim_dated(led, "times-feed", [date], "cached-not-filed")
@@ -1129,6 +1200,7 @@ def collect(today=None):
     if "timesquick" in numbered:
         for n in fetch_times_feed.QUICK_LOST:
             numbered["timesquick"][2].add((n, "times-feed", "not-in-feed"))
+    lap("cached feeds")
     if "genius" in numbered:
         import genius_puzzles
         for n, cause in genius_puzzles.LOST.items():
@@ -1170,8 +1242,11 @@ def collect(today=None):
     for s, tally in gale_seen.items():
         ledgers[s].notes.append("Gale pages downloaded: " + ", ".join(
             f"{tally[k]} {k}" for k in GALE_STATES if tally[k]))
+    lap("numbered series")
     ledgers["canberra"] = trove()
+    lap("canberra")
     ledgers["book"] = books()
+    lap("books")
     claim_discovered(ledgers)
     return ledgers
 
@@ -1198,11 +1273,12 @@ def render(ledgers):
 
 def number_date(series, n):
     """The print date of `series`-n's file, or None (no file, or undated)."""
-    for p in [*(ROOT / "puzzles" / series).glob(f"*/{series}-{n}.json"),
-              ROOT / "clues_only" / series / f"{series}-{n}.json"]:
+    for p in [*puzzle_files(ROOT, series, f"{series}-{n}"), ROOT / "clues_only" / series / f"{series}-{n}.json"]:
+        if (text := puzzle_text(p)) is None:
+            continue
         try:
-            day = json.loads(p.read_text(encoding="utf-8")).get("date")
-        except (OSError, ValueError):
+            day = json.loads(text).get("date")
+        except ValueError:
             continue
         if day:
             return datetime.date.fromisoformat(day)
@@ -1328,7 +1404,7 @@ def trove():
         led.notes.append(f"Trove filer ledger read is {age:.0f} days old ({ledger_path.name}): zones-arrived "
                          "counts rows read before their clue columns landed and re-read since by the desktop")
     # A reprint filed as the London Times or Guardian puzzle it is counts too.
-    led.filed = ({p.stem for p in (ROOT / "puzzles" / "canberra").glob("*/canberra-*.json")}
+    led.filed = ({p.stem for p in puzzle_files(ROOT, "canberra", "canberra-*")}
                  | reprinted_ids("canberra"))
     led.reprinted = set(reprinted_ids("canberra"))
     twins = twin_ids("canberra")
@@ -1609,6 +1685,7 @@ def daily(dry):
         previous = None
     print(report(ledger))
     text = note(ledger, previous)
+    lap("report and note")
     if not dry:
         STATE.mkdir(parents=True, exist_ok=True)
         (STATE / f"{ledger['at'][:10]}.json").write_text(json.dumps(ledger, indent=1))
@@ -1617,6 +1694,7 @@ def daily(dry):
         (STATE / "latest.json").write_text(json.dumps(ledger, indent=1))
         (STATE / "no_source.json").write_text(json.dumps(no_source(ledgers), indent=1))
         write_piles(ledgers)
+        lap("saving the ledger and piles")
     if text is None:
         print("\nno recoverable bucket and no regression: no note")
         return ledger, None
@@ -1636,7 +1714,10 @@ def main(argv=None):
     ap.add_argument("--dry-run", action="store_true", help="daily: neither save nor queue")
     ap.add_argument("--json", type=Path, help="write the ledger here")
     ap.add_argument("--top", type=int, default=25)
+    ap.add_argument("--commit", help="read the filed puzzles off this commit, for a tree with no puzzle files")
     args = ap.parse_args(argv)
+    if args.commit:
+        ask_commit(args.commit)
     if args.cmd == "daily":
         ledger, _ = daily(args.dry_run)
     elif args.cmd == "piles":

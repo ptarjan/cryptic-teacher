@@ -316,6 +316,53 @@ import book_twins
 book_twins.add("book-1001", "toughie-2009", root=sroot)
 assert book_twins.read(sroot)["book-1001"] == "toughie-2003", "a written row stands"
 cov.ROOT = saved_root
+# The daily job's tree has no puzzle files (--commit): read off git, every puzzle it asks about says what the files did.
+croot = tmp / "committed"
+for rel, body in {
+    "puzzles/canberra/1970/canberra-1.json": {"date": "1970-01-02"},
+    "puzzles/times/2000/times-9.json": {
+        "date": "2000-01-05", "source": {"reprintedIn": [{"series": "toughie", "number": 7, "date": "2000-01-06"}]}},
+    "puzzles/book/1/book-1001.json": {},
+    "puzzles/toughie/2021/toughie-2000.json": {"date": "2021-01-05"},
+    "puzzles/toughie/2021/toughie-100012.json": {},
+    "clues_only/toughie/toughie-2002.json": {"date": "2021-01-07"},
+    "tools/data/book_twins.json": {"book-1001": "toughie-2003"},
+}.items():
+    (croot / rel).parent.mkdir(parents=True, exist_ok=True)
+    (croot / rel).write_text(json.dumps(body))
+for args in (["init", "-q"], ["add", "-A"], ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "fixture"]):
+    subprocess.run(["git", "-C", str(croot), *args], check=True)
+
+
+def puzzles_say():
+    cov._print_dates.cache_clear(), cov._reprinted_ids.cache_clear(), cov._twin_ids.cache_clear()
+    return (cov.held_numbers("toughie"), cov.own_numbers("times"), cov.number_date("toughie", 2000),
+            cov.number_date("toughie", 2002), cov.number_date("toughie", 2001), cov._print_dates(cov.ROOT),
+            cov._reprinted_ids(cov.ROOT), {p.stem for p in cov.puzzle_files(cov.ROOT, "canberra", "canberra-*")},
+            sorted(p.stem for p in cov.puzzle_files(cov.ROOT)))
+
+
+cov.ROOT = croot
+was_cache = os.environ.get("CT_MTIME_CACHE_DIR")
+os.environ["CT_MTIME_CACHE_DIR"] = str(tmp / "committed-cache")
+from_files = puzzles_say()
+assert from_files[0] == {7, 2000, 2002, 2003} and from_files[2] == D(2021, 1, 5), from_files
+times_9 = (croot / "puzzles" / "times" / "2000" / "times-9.json").read_text()
+assert cov.committed_text("times", 9) is None, "a tree with its files opens them"
+cov.ask_commit("HEAD")
+shutil.rmtree(croot / "puzzles")
+shutil.rmtree(tmp / "committed-cache")
+for read in ("off the blobs", "off the cache"):
+    got = puzzles_say()
+    assert got == from_files, (read, got, from_files)
+assert cov.committed_text("times", 9) == times_9 and cov.committed_text("times", 8) is None
+cov.ask_commit(None)
+cov.ROOT = saved_root
+cov._print_dates.cache_clear(), cov._reprinted_ids.cache_clear(), cov._twin_ids.cache_clear()
+if was_cache is None:
+    del os.environ["CT_MTIME_CACHE_DIR"]
+else:
+    os.environ["CT_MTIME_CACHE_DIR"] = was_cache
 dated = lambda s, n: {2000: D(2020, 1, 7), 2001: D(2020, 1, 8), 100012: D(2020, 12, 25)}.get(n)
 for fn in (cov.due_number, cov.number_runs):
     assert fn("toughie", {2000, 2001, 100012}, D(2021, 1, 1), dated) == fn("toughie", {2000, 2001}, D(2021, 1, 1), dated), fn.__name__

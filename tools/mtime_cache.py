@@ -75,13 +75,13 @@ def scan(name, paths, fn):
     return out
 
 
-def scan_commit(name, folder, pattern, fn, commit="HEAD"):
+def scan_commit(name, folder, pattern, fn, commit="HEAD", root=None):
     """{path: fn(path)} as scan(name, ...) gives it, for the files under repo folder `folder` whose path there matches
     `pattern` (a compiled regex), as `commit` holds them: their names and blobs come from its trees, so no file is
     listed or stat'd, and none need be checked out. Only a file whose result is not kept is read, from its blob; `fn`
-    is given an object with read_text()."""
+    is given an object with read_text(). `root` is the repo (this one)."""
     import subprocess
-    root = Path(__file__).resolve().parent.parent
+    root = root or Path(__file__).resolve().parent.parent
 
     def git(*args):
         return subprocess.run(["git", "--no-optional-locks", *args], cwd=root, capture_output=True, check=True).stdout
@@ -90,7 +90,7 @@ def scan_commit(name, folder, pattern, fn, commit="HEAD"):
         def __init__(self, text):
             self.text = text
 
-        def read_text(self):
+        def read_text(self, encoding=None):
             return self.text
 
     cache_file = _dir() / f"{name}.json"

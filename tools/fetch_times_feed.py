@@ -767,19 +767,22 @@ def cached_numbers():
             for name, (series, number) in sorted(index.items()) if series and number]
 
 
-def prints_held(series, number, date):
+def prints_held(series, number, date, text=None):
     """Whether the cached `series` No `number` of `date` (YYYY-MM-DD) is a puzzle we already hold under that number: the
     Times prints an old puzzle again (20 May 2015 gave No 13,414 of 1973), which --file rightly leaves alone, so the
-    date is not missing. The number alone is not enough (the feed misnumbers some): every clue is the held one's."""
+    date is not missing. The number alone is not enough (the feed misnumbers some): every clue is the held one's.
+    `text` is the held file's, for a caller whose tree has no puzzle files."""
     from fetch_puzzle import puzzle_path
 
     def words(entries):
         return {(e["number"], e["direction"]): re.sub(r"[^a-z0-9]", "", e["clue"]["text"].lower()) for e in entries}
 
-    path = puzzle_path(series, number)
-    if not path.exists():
-        return False
-    held = words(json.loads(path.read_text(encoding="utf-8"))["entries"])
+    if text is None:
+        path = puzzle_path(series, number)
+        if not path.exists():
+            return False
+        text = path.read_text(encoding="utf-8")
+    held = words(json.loads(text)["entries"])
     day = datetime.date.fromisoformat(date)
     for p in listing(CACHE):
         if PUZZLE_FILE.match(p.name) and p.name.startswith(f"{day:%Y%m%d}-"):

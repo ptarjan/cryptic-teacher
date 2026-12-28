@@ -47,11 +47,20 @@ def _prints(path):
             for r in (json.loads(text).get("source") or {}).get("reprintedIn") or ()]
 
 
-def printed_ids(files, cache):
-    """The ids of the prints recorded (source.reprintedIn) on the puzzles `files`, each read once a
-    version (mtime_cache, under the name `cache`)."""
+def _scan(cache, files, fn, commit, root):
+    """mtime_cache.scan of `files`, and with `commit` of every puzzle file that commit of `root` holds too."""
     import mtime_cache
-    return {i for ids in mtime_cache.scan(cache, files, _prints).values() for i in ids}
+    held = {}
+    if commit:
+        held = mtime_cache.scan_commit(cache, "puzzles", re.compile(r"[^/]+/[^/]+/[^/]+\.json"), fn, commit, root)
+    return [*held.values(), *mtime_cache.scan(cache, files, fn).values()]
+
+
+def printed_ids(files, cache, commit=None, root=None):
+    """The ids of the prints recorded (source.reprintedIn) on the puzzles `files`, each read once a
+    version (mtime_cache, under the name `cache`). With `commit`, its puzzles are read off git as well, so
+    `files` names only the others."""
+    return {i for ids in _scan(cache, files, _prints, commit, root) for i in ids}
 
 
 def _dated_prints(path):
@@ -62,10 +71,9 @@ def _dated_prints(path):
             for r in (json.loads(text).get("source") or {}).get("reprintedIn") or ()]
 
 
-def print_dates(files, cache):
+def print_dates(files, cache, commit=None, root=None):
     """{id: print date} of the prints recorded (source.reprintedIn) on the puzzles `files`, kept as printed_ids."""
-    import mtime_cache
-    return {i: date for rows in mtime_cache.scan(cache, files, _dated_prints).values() for i, date in rows}
+    return {i: date for rows in _scan(cache, files, _dated_prints, commit, root) for i, date in rows}
 
 
 def pending():
