@@ -669,6 +669,7 @@ def _pdf_pages_there(data):
 CALLS = {"reconstruct": _reconstruct_there, "twins": _twins_there, "pdf_pages": _pdf_pages_there, "scan": _scan_there,
          "listener_read": "gale_listener.read_there", "listener_grids": "file_gale_listener.grids_there",
          "gale_layout": "gale_inbox.layout_there", "gale_lattice": "gale_inbox.lattice_there",
+         "gale_preview": "gale_docs.preview_there",
          "solution_answers": "trove_solution_ocr.answers_there",
          "solution_fits": "trove_solution_ocr.fits_there", "clue_vote": "file_trove_puzzles.vote_there"}
 

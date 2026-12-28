@@ -1351,7 +1351,7 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
     again, rest = [], []  # rows to try again, and those of the batch after them
     hands = concurrent.futures.ThreadPoolExecutor(1, thread_name_prefix="layout") if beside else None
 
-    downloading = [0.0]  # when the last download was about to start
+    downloading = [0.0]  # when the last download or lookup was about to start
     over = threading.Event()
 
     def watch_games():
@@ -1359,7 +1359,7 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
         ten seconds or more to say, and each check of a page waited for it (half the layout thread's time,
         2026-12-27). While one probe runs, the last answer stands (desktop_busy.busy)."""
         while not over.wait(2.0):
-            if time.time() - downloading[0] < 120:
+            if time.time() - downloading[0] < 300:  # a date's lookup may preview two dozen pages
                 with contextlib.suppress(OSError, ValueError, subprocess.SubprocessError):
                     playing()
 
@@ -1604,6 +1604,7 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
                         log(f"would look up {prod} {day}{' report' if ask[1:2] == [True] else ''}{' Listener article' if ask[2:] else ''}"
                             f"{'' if lookups_only else ', then fetch it'}")
                         continue
+                    game_soon()
                     try:
                         e = lookup_of(prod, day, *ask)
                         dir_cache._trim_heap()  # a miss reads the lookup cache for the neighbouring weeks' pages

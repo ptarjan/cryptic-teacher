@@ -10,6 +10,7 @@
 # No ssh, no OCR: ocr_remote.call is replaced, the images are drawn.
 import pickle
 import sys
+import threading
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -18,6 +19,7 @@ import numpy as np
 from PIL import Image
 
 import file_trove_puzzles as ftp
+import gale_docs
 import ocr_remote
 import trove_solution_ocr as tso
 from _check import want_got_expected as check, fails
@@ -36,7 +38,7 @@ def calling(fn):
 
 
 for name, target in (("clue_vote", "file_trove_puzzles.vote_there"), ("solution_fits", "trove_solution_ocr.fits_there"),
-                     ("gale_lattice", "gale_inbox.lattice_there")):
+                     ("gale_lattice", "gale_inbox.lattice_there"), ("gale_preview", "gale_docs.preview_there")):
     check(f"CALLS names {name}", target, ocr_remote.CALLS.get(name))
 
 # The vote: the stage's answer travels pickled; None (or an empty reply) runs it here.
@@ -59,6 +61,33 @@ with calling(lambda *a, **k: ({}, b"")):
     check("vote falls back on an empty reply", ("here", (3,)), ftp.vote_anywhere("probe", 3))
 check("vote_there runs the stage on the pickled arguments", ({}, pickle.dumps(("here", (4, 5)), protocol=4)),
       ftp.vote_there(pickle.dumps((4, 5), protocol=4), "probe"))
+
+# A page preview's grid check: the desktop's answer once its session is open, else the same check here.
+gale_docs.preview_barred = lambda jpeg: jpeg == b"barred"
+sent = []
+
+
+def eyes(name, *args, data=b"", **kw):
+    sent.append((name, args, data))
+    return gale_docs.preview_there(data, *args)
+
+
+hosts, opened_session = ocr_remote.hosts, ocr_remote.session
+with calling(eyes):
+    check("no desktop: the preview is checked here", (True, []), (gale_docs.shows_grid(b"barred", "mephisto"), sent))
+    ocr_remote.hosts = lambda: ["u@pc"]
+    ready = threading.Event()
+    ocr_remote.session = lambda: ready.wait(60)
+    check("its session still opening: here, not waited for", (True, []),
+          (gale_docs.shows_grid(b"barred", "mephisto"), sent))
+    ready.set()
+    gale_docs._EYES[1].result()
+    check("its session open: checked there", ([True, False], [("gale_preview", ("preview_barred",), b"barred"),
+                                                             ("gale_preview", ("preview_barred",), b"other")]),
+          ([gale_docs.shows_grid(b, "mephisto") for b in (b"barred", b"other")], sent))
+with calling(lambda *a, **k: None):
+    check("the desktop out: checked here", True, gale_docs.shows_grid(b"barred", "mephisto"))
+ocr_remote.hosts, ocr_remote.session = hosts, opened_session
 
 # The match: a drawn 15x15 solution image, sent with one rival image.
 tmp = Path(__file__).resolve().parent.parent / "tools" / "fixtures" / "trove"

@@ -1118,8 +1118,7 @@ def preview_entry(prod, day, dvis, gale, docs=None, kind=None, grid=None, skip=(
     `dvis`, whose contents and text name no crossword. `grid`: whether JPEG bytes show one. The pages `skip`
     are not looked at: another puzzle's grid is on them (lookup's "alone"), or a download found none."""
     docs, seen = load() if docs is None else docs, []
-    grid = grid or {MEPHISTO_KIND: preview_barred, JUMBO_KIND: preview_jumbo, INDA_PRIZE_KIND: preview_prize}.get(
-        kind, preview_grid)
+    grid = grid or (lambda jpeg: shows_grid(jpeg, kind))
     for dvi in dvis:
         by_page = {int(p["pageNumber"]): p["mediaRecordId"] for p in dvi.get("pageDocuments") or ()}
         arts = [a for a in articles(dvi["originalDocument"].get("articleTableOfContents"))
@@ -1144,6 +1143,38 @@ def preview_entry(prod, day, dvis, gale, docs=None, kind=None, grid=None, skip=(
                             kind, "Crossword"),
                         "page": page, "records": [by_page[page]], "how": "page preview", **({"kind": kind} if kind else {})}, seen
     return None, seen
+
+
+#: The check a kind's previews are put to, preview_grid for any other row.
+PREVIEW_CHECKS = {MEPHISTO_KIND: "preview_barred", JUMBO_KIND: "preview_jumbo", INDA_PRIZE_KIND: "preview_prize"}
+_EYES = []  # the thread that asks the gaming PC, with its own session there, and the future of that session's opening
+
+
+def shows_grid(jpeg, kind=None):
+    """Whether the page preview `jpeg` shows the grid a row of `kind` looks for, seen on the gaming PC when it answers:
+    here a check took 20 to 30 s on the busy host, three quarters of the downloader's time (2026-12-27)."""
+    name = PREVIEW_CHECKS.get(kind, "preview_grid")
+    got = seen_there(jpeg, name)
+    return globals()[name](jpeg) if got is None else got[0]
+
+
+def seen_there(jpeg, name):
+    """preview_there(jpeg, name) as the gaming PC answers it, or None: no PC, or its session is still being opened (a
+    new version of the code is copied there first, many minutes), which no preview waits for."""
+    import ocr_remote
+    if not ocr_remote.hosts():
+        return None
+    if not _EYES:
+        import concurrent.futures
+        pool = concurrent.futures.ThreadPoolExecutor(1, thread_name_prefix="previews")
+        _EYES[:] = [pool, pool.submit(ocr_remote.session)]
+    pool, opening = _EYES
+    return pool.submit(ocr_remote.call, "gale_preview", name, data=jpeg).result() if opening.done() else None
+
+
+def preview_there(jpeg, name):
+    """The check `name` (PREVIEW_CHECKS) of `jpeg`, as tools/ocr_remote.py's CALLS answers it."""
+    return bool(globals()[name](jpeg)), b""
 
 
 def preview_grid(jpeg):
