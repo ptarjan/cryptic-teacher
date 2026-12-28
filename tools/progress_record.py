@@ -280,7 +280,15 @@ def write_counts(today):
     if ledger is None:
         print(f"no coverage ledger for {today} yet")
         return 75
-    queue = guard_queue(backlog() or {}, progress.load(), today)
+    began = time.monotonic()
+
+    def stage(what):   # a run stopped at its limit shows in the log where it was
+        print(f"progress-counts: {what} (after {time.monotonic() - began:.0f}s, {time.process_time():.0f}s of CPU)", flush=True)
+    stage("counting the media disk's editions off the manifests")
+    queue = backlog() or {}
+    stage("reading the progress history")
+    queue = guard_queue(queue, progress.load(), today)
+    stage("reading the ledger's nights")
     led =ledger.get("series", {})
     series = {s: [*(progress.own(led[s]) if s in led else [None, None]),
                   *queue.get(s, [None, None]),

@@ -38,10 +38,12 @@ its first ledger read (readAt, the Listener's readOn).
 """
 import collections
 import datetime
+import hashlib
 import json
 import os
 import re
 import sys
+from pathlib import Path
 
 import canberra_london_numbers
 import archive_coverage
@@ -53,6 +55,8 @@ import gale_listener
 import media_manifest
 import puzzle_paths
 import renamed_ids
+import dir_cache
+import json_merge
 import scan_queue
 
 
@@ -114,13 +118,58 @@ def _editions_listed(cache):
                 yield paper.key, item, ed
 
 
+#: What read_editions kept of each ledger on the media disk: how far it read, and the editions named up to there.
+READ_STATE = Path.home() / ".cache" / "cryptic-teacher" / "backlog-read-editions.json"
+TAIL = 4096
+
+
+def _tail(f, at):
+    """A digest of the TAIL bytes before `at`: a ledger rewritten since does not hold the same ones there."""
+    f.seek(max(0, at - TAIL))
+    return hashlib.sha256(f.read(min(TAIL, at))).hexdigest()
+
+
+def read_editions(ledger, state=None):
+    """The editions a filer ledger's rows say were read ("inputs"). A ledger is only appended to and runs to ~200 MB,
+    so one on the media disk is read from where the last run stopped (READ_STATE), kept ledger by ledger: a run
+    killed part way goes on from there. One that was rewritten is read whole."""
+    state = state or (READ_STATE if media_manifest.on_media(ledger) else None)
+    if state is None:
+        return {r["edition"] for r in scan_queue.each_row(ledger) if "inputs" in r and "edition" in r}
+    try:
+        held = json.loads(state.read_text())
+    except (OSError, ValueError):
+        held = {}
+    was = held.get(str(ledger)) or {}
+    try:
+        f = open(dir_cache.local_copy(ledger), "rb")
+    except FileNotFoundError:
+        return set()
+    with f:
+        size = f.seek(0, 2)
+        at = was.get("at", 0)
+        if at > size or (at and _tail(f, at) != was["tail"]):
+            at, was = 0, {}
+        begun, read = at, set(was.get("read", ()))
+        f.seek(at)
+        for line in f:
+            if not line.endswith(b"\n"):
+                break
+            at += len(line)
+            if line.strip():
+                read.update(r["edition"] for r in scan_queue.parse_line(line, ledger.name) if "inputs" in r and "edition" in r)
+        if at != begun:
+            held[str(ledger)] = {"at": at, "tail": _tail(f, at), "read": sorted(read)}
+            json_merge.write_atomic(state, json.dumps(held), sync=False)
+    return read
+
+
 def archive_counts(cache=downloads.ARCHIVE_ORG):
     """({paper key: [edition dirs on disk, never read]} over FILERS, the raw
     copies; {series: by_day()} of them, the puzzles)."""
     read = set()
     for key in {fa.ledger_of(cache, p) for p in fa.FILERS.values()}:
-        # Streamed: the filer ledgers are ~200 MB of text, and jsonl_rows kept every row (~1 GB).
-        read.update(r["edition"] for r in scan_queue.each_row(key) if "inputs" in r and "edition" in r)
+        read |= read_editions(key)
     out, rows = {}, []
     for key, item, ed in _editions(cache):
         unread = f"{item}/{ed}" not in read
