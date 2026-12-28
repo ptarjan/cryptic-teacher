@@ -100,8 +100,11 @@ stands behind. `python3 tools/cloud_burn.py count` tells of a queue on stdin how
 time `master` has moved, and pushes the answers as the one commit of the branch `burn-facts` (`tools/burn_facts.py`): whether it is a solve,
 how many clues are due, whether a clue asks for the page, which launch checks refuse it, and its index row. A pick fetches
 that file and opens no puzzle. A puzzle `master` changed since it was judged waits for the next file. Home adds what only it
-has: the leases, the failure ledger, blog posts and page images. With no file younger than an hour and a half home reads
-the puzzles itself, as before. The burn's re-plan goes by the same file (`prereset_plan.replan`), so it waits for no
+has: the leases, the failure ledger, blog posts and page images. With no file younger than an hour and a half a pick reads
+the puzzles itself; the burn's re-plan and its reader of changed puzzles wait for the runner's next file instead, read at
+home only when the newest is six hours old (`burn_facts.SILENT_S`), and a home reading under way stops, keeping what it
+read, once a file arrives (`prereset_plan.facts_came`). Each re-plan's line in the burn's log says how long it took and
+whose reading it went by. A run of the workflow asks for the next as it ends. The burn's re-plan goes by the same file (`prereset_plan.replan`), so it waits for no
 other pass over the set: the file's first line has the lists made of every puzzle (the oldest of each series, `/showcase/`'s
 picks, the indicators no hint links yet), and each puzzle's line which held puzzles it copies, which clues look cut short
 and whether a reread may change an answer. A puzzle new in it joins the queue at the next plan, a quarter of an hour

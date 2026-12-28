@@ -5,6 +5,7 @@
     tools/burn_facts.py publish FILE   # push it as the one commit of the branch burn-facts
     tools/burn_facts.py fetch          # at home: the newest one, into the cloud's state folder
     tools/burn_facts.py fresh          # exit 0 when the newest one is new enough for a re-plan about to start
+    tools/burn_facts.py waits          # exit 0 when it is not, and the next is to be waited for (SILENT_S)
 
 A pick for the cloud (cloud_burn.py) read hundreds of puzzle files and the whole clue index at home: 426 MB and half an
 hour of a busy disk on 2026-12-27, while ten of the fourteen batches it could fill stood empty. All of that is the
@@ -38,6 +39,9 @@ PART = 200
 HOMES = ("path", "held", "nightly")
 #: What a re-plan about to start may still wait before it reads the file.
 START_S = 900
+#: With the facts old, home waits for the runner's next file and reads no puzzle for them (a re-plan's read was 700 MB),
+#: unless the newest is older than this.
+SILENT_S = 6 * 3600
 
 
 def _git(*args, data=None):
@@ -359,6 +363,17 @@ def at_hand(start=None):
         return None
 
 
+def waits():
+    """Whether there is no file to plan by and home is to wait for one: the newest is under SILENT_S old."""
+    if at_hand(START_S) is not None:
+        return False
+    try:
+        with gzip.open(_kept(), "rt", encoding="utf-8") as f:
+            return time.time() - json.loads(f.readline())["at"] < SILENT_S
+    except (OSError, EOFError, ValueError, KeyError):
+        return False
+
+
 def main(argv):
     if len(argv) == 2 and argv[0] == "make":
         return 0 if make(argv[1]) else 1
@@ -370,6 +385,8 @@ def main(argv):
         return 0
     if argv == ["fresh"]:
         return 0 if at_hand(START_S) else 1
+    if argv == ["waits"]:
+        return 0 if waits() else 1
     print(__doc__, file=sys.stderr)
     return 2
 

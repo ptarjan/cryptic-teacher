@@ -860,6 +860,28 @@ def read_rows(files):
 READ_PART = 100
 
 
+class FactsCame(BaseException):
+    """The runner's file is at hand: this reading of the puzzles at home is of no more use. No step's own handler
+    of failures takes it for one."""
+
+
+#: Called between parts of a long reading; read_changed sets it to what raises FactsCame.
+_give_way = lambda: None
+
+
+def facts_came(every=60):
+    """A check raising FactsCame once the runner's file is at hand, looked for at most every `every` seconds."""
+    import burn_facts
+    looked = [time.time()]
+
+    def check():
+        if time.time() - looked[0] >= every:
+            looked[0] = time.time()
+            if burn_facts.at_hand(burn_facts.START_S):
+                raise FactsCame
+    return check
+
+
 def rows_in_time(files, read, keep=lambda rows, left: None):
     """(the rows read(part) gives for `files`, a part at a time, the files the deadline left unread). At least one
     part is asked for, so a pass always gets further than the last. keep(the rows so far, the files left) between two
@@ -869,6 +891,7 @@ def rows_in_time(files, read, keep=lambda rows, left: None):
     for i in range(0, len(files), size):
         if i:
             keep(out, files[i:])
+            _give_way()
         if i and budget.spent():
             return out, files[i:]
         try:
@@ -982,7 +1005,23 @@ def fresh_rows(rows, index_path=None, files=None, row_of=None, state_path=None, 
     return out + list(by_id.values())
 
 
-def read_changed(joined, index_path=None, state_path=None, row_of=None, read=None, queued=None, joining=None):
+def read_changed(joined, index_path=None, state_path=None, row_of=None, read=None, queued=None, joining=None,
+                 give_way=lambda: None):
+    """_read_changed, given up once `give_way` raises FactsCame: the rows read by then are kept, and the next re-plan,
+    cheap by the runner's file and due at once (`joined`), takes in what there is."""
+    global _give_way
+    _give_way = give_way
+    try:
+        return _read_changed(joined, index_path, state_path, row_of, read, queued, joining)
+    except FactsCame:
+        Path(joined).touch()
+        print(f"changed puzzles: the runner's file is at hand, so the reading here stops; peak {_peak_mb()} MB", file=sys.stderr)
+        return 0
+    finally:
+        _give_way = lambda: None
+
+
+def _read_changed(joined, index_path, state_path, row_of, read, queued, joining):
     """Read the puzzle files changed since the last pass, for as long as CT_DEADLINE gives, and keep their rows for the
     next re-plan. The burn starts it after each re-plan as a process of its own, which a reload does not stop: inside
     the plan the reading came first and took all the time there was between two reloads, so for hours no plan got as far
@@ -1205,6 +1244,7 @@ def _progress(what, since):
     long it took: the pre-wave plan runs for many minutes on a cold cache and
     printed nothing between its start and its queue, which read as a stall."""
     print(f"  backlog: {what} ({time.time() - since:.0f}s)", file=sys.stderr, flush=True)
+    _give_way()
 
 
 def print_backlog(annotate_blocked, solve_blocked):
@@ -1530,7 +1570,11 @@ def cold_hold(rows, asked=(), solve_blocked=()):
     import solutions_wanted
     asked = set(asked)
     # kept_fill last: it looks on the disk, and only the few thousand rows that lack answers need it.
-    held = [r for r in rows if r["id"] not in asked and cold_start_row(r, solve_blocked) and not kept_fill(r["id"])]
+    def unfilled(pid):
+        _give_way()   # this pass over a few thousand puzzle files is the longest
+        return not kept_fill(pid)
+
+    held = [r for r in rows if r["id"] not in asked and cold_start_row(r, solve_blocked) and unfilled(r["id"])]
     let_go = solutions_wanted.released(held)
     return {r["id"] for r in held if r["id"] not in let_go}
 
@@ -2058,6 +2102,8 @@ def replan(prefix, pinned):
         with shape_queue.steady(), puzzle_paths.listed_once():
             with stage("early order"):
                 judged = attempt("the runner's file", burn_facts.at_hand, None, 0.4)
+                # For the burn's line on this plan (pool_replan).
+                file("by").write_text("home's own reading" if judged is None else "the runner's file", encoding="utf-8")
                 if judged is None:
                     listed = index_store.listed_rows(INDEX)
                     on_record = rows_on_record(listed)
@@ -2483,7 +2529,8 @@ def main():
         puzzle_paths.hold_snapshot()
         with puzzle_paths.listed_once():
             joined, *more = sys.argv[sys.argv.index("--read-changed") + 1:]
-            return in_time(lambda: read_changed(joined, **dict(zip(("queued", "joining"), more, strict=False))))
+            return in_time(lambda: read_changed(joined, **dict(zip(("queued", "joining"), more, strict=False)),
+                                                give_way=facts_came()))
     if "--cover-first" in sys.argv or "--backlog" in sys.argv or "--waiting" in sys.argv:
         # one plan lists the corpus once: each row map asks the same listing
         import puzzle_paths

@@ -118,6 +118,15 @@ class Facts(unittest.TestCase):
                 f.write(json.dumps({"commit": "c", "at": time.time() - burn_facts.OLD_S + 60, "whole": {}}) + "\n")
             self.assertIsNone(burn_facts.at_hand(burn_facts.START_S))   # too old by the time a plan reads it
 
+    def test_old_facts_are_waited_for_until_the_runner_has_long_been_silent(self):
+        with mock.patch.object(burn_facts, "fetch"):
+            (cb.root() / burn_facts.FILE).unlink(missing_ok=True)
+            self.assertFalse(burn_facts.waits())   # never heard from: home reads
+            for age, want in ((0, False), (burn_facts.OLD_S + 60, True), (burn_facts.SILENT_S + 60, False)):
+                with gzip.open(cb.root() / burn_facts.FILE, "wt") as f:
+                    f.write(json.dumps({"commit": "c", "at": time.time() - age, "whole": {}}) + "\n")
+                self.assertEqual(burn_facts.waits(), want, age)
+
     def test_a_copy_is_judged_as_home_would(self):
         rows = {"times-1": {}, "times-2": {"hasSolutions": True}, "times-3": {}, "times-4": {}}
         fact = {"like": ["times-4", "times-1", "times-2", "times-3"]}

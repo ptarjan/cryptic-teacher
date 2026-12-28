@@ -291,6 +291,26 @@ def read_changed_self_test():
                     print("FAIL read_changed: one judged before was judged again with nothing new", file=sys.stderr)
             finally:
                 pp.plan_backlog, failed_inputs.skipped_all, failed_inputs.load = real
+            # The runner's file comes while it reads: it stops there, keeps what it read, and makes a plan due.
+            (folder / "quiptic-5.json").write_text("{}")
+            (folder / "quiptic-6.json").write_text("{}")
+            for args in (["add", "-A"], ["commit", "-qm", "three"]):
+                subprocess.run([*git, *args], check=True, capture_output=True)
+
+            def came():
+                raise pp.FactsCame
+            part, pp.READ_PART = pp.READ_PART, 1
+            try:
+                read.clear()
+                joined.unlink(missing_ok=True)
+                with contextlib.redirect_stderr(io.StringIO()):
+                    rc = pp.read_changed(joined, index, state, row_of, lambda ids: {}, give_way=came)
+                if wrong((rc, len(read), joined.exists()) != (0, 1, True)):
+                    print(f"FAIL read_changed given way: rc {rc}, read {read}, a plan due {joined.exists()}", file=sys.stderr)
+                if wrong(len(reads()[0]) != 1):
+                    print(f"FAIL read_changed given way kept nothing: the next read {read}", file=sys.stderr)
+            finally:
+                pp.READ_PART = part
         finally:
             index_store.listed_rows = listed
             back()

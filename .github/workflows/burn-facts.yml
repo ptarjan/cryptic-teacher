@@ -3,7 +3,8 @@
 # cloud, and opens no puzzle file for it.
 #
 # A run goes on for hours, as its checkout and its index are most of the work: each time master has moved it judges
-# again, and every half hour when it has not, as home goes by no old answers (burn_facts.OLD_S). The next one, started by the clock, waits for it to end.
+# again, and every half hour when it has not, as home goes by no old answers (burn_facts.OLD_S). It asks for the next as
+# it ends; the clock is what starts one when none runs.
 name: Judge the burn's puzzles
 
 on:
@@ -13,6 +14,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # to start the next run
 
 concurrency:
   group: burn-facts
@@ -85,3 +87,9 @@ jobs:
             fi
             sleep 60
           done
+      # The clock drops runs (none began from 09:40 to 13:03 UTC on 12-28, and home read the puzzles itself), so a run
+      # that ends well asks for the next, which waits for this one to end. The clock starts it again after a failure.
+      - name: Start the next run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run burn-facts.yml --ref master

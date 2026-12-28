@@ -617,6 +617,15 @@ check "a re-plan stopped as it waits for its turn is due again as it was" \
   "queue=a1 a2 a3 since=0 cut=0 queue=a1 a2 a3 since=0 cut=1" \
   "$(echo "$(turnless_cut 0 2>/dev/null | grep '^queue=') $(turnless_cut 1 2>/dev/null | grep '^queue=')")"
 check "and it too waits no more" 0 "$(gone "6000.$$")"
+# With the runner's file old and the runner lately heard from (burn_facts.waits), nothing is read here: no plan, due again.
+unfed() {
+  queue=(a1 a2 a3) at=0
+  : >"$EVENTS"
+  python3() { [ "$1 $2" = "tools/burn_facts.py waits" ]; }
+  POOL_REPLAN_DUE=0 wide=4 POOL_PLANNED=0 pool_replan
+  echo "queue=${queue[*]} due=$POOL_REPLAN_DUE planned=$(grep -c '^replan' "$EVENTS")"
+}
+check "a re-plan waits for the runner's next file" "queue=a1 a2 a3 due=1 planned=0" "$(unfed 2>/dev/null | grep '^queue=')"
 grace() { local f="$tree/no-such-plan"; pool_plan_cut "$1" && echo "$1 cut" || echo "$1 kept"; }
 check "with no order left yet it is given POOL_PLAN_GRACE seconds, and all it needs when no reload is asked" \
   "29 kept 30 cut 500 kept" \

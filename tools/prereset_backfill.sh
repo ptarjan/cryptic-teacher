@@ -1531,7 +1531,14 @@ pool_plan_age() {
 pool_replan() {
   local f pid t0 waited p why planner_s key cut=0 queue_s=$POOL_PLAN_QUEUE_SECS
   [ "${wide:-0}" -gt 0 ] || [ "$queue_s" -le 60 ] || queue_s=60
-  local merged=()
+  local merged=() by
+  # Read at home it is a pass over the whole set (700 MB), so with the runner's file old but not long silent the plan
+  # waits for the next one (burn_facts.waits), and is due again meanwhile.
+  if python3 tools/burn_facts.py waits; then
+    POOL_REPLAN_DUE=1
+    echo "--- the runner's file is old: the re-plan waits for its next one, the queue keeps its order ---"
+    return
+  fi
   f=$(mktemp "${TMPDIR:-/tmp}/ct-prereset-plan.XXXXXX") || return
   POOL_LAND_HOLD=0  # the tree moves once this is over: what finishes meanwhile is landed
   # An exec under a planner would orphan it, so a USR1 is seen to once the plan is over (reload_due), and the plan
@@ -1591,7 +1598,7 @@ pool_replan() {
       fi
     elif [ "$waited" -ge "$POOL_PLAN_SECS" ]; then
       pool_kill_tree "$pid"
-      echo "--- re-plan still running after ${waited}s: stopped ---"
+      echo "--- re-plan still running after ${waited}s (by $(cat "$f.by" 2>/dev/null || echo "what it did not say")): stopped ---"
       break
     fi
     if pool_plan_cut "$waited"; then
@@ -1609,6 +1616,7 @@ pool_replan() {
     sleep "$POOL_PLAN_POLL"
   done
   wait "$pid" 2>/dev/null
+  by=$(cat "$f.by" 2>/dev/null || echo "what it did not say")
   # A planner that did not end, stopped here or by its own timeout, has most often left an order of the queue as it was
   # given (prereset_plan.replan writes it first): that order is taken.
   if [ -s "$f.early" ] && [ "$(cat "$f.rc" 2>/dev/null)" != 0 ]; then
@@ -1643,13 +1651,13 @@ pool_replan() {
     planner_s=$(cat "$f.secs" 2>/dev/null || echo "?")
     if [ -z "$why" ]; then
       POOL_PLAN_KEY=$key
-      echo "--- re-plan done in ${waited}s (planner ${planner_s}s): order taken, $(grep -c . "$f.wait" 2>/dev/null || true) waiting on a reread left the queue, next ${queue[*]:$at:5} ---"
+      echo "--- re-plan done in ${waited}s (planner ${planner_s}s): order taken (by $by), $(grep -c . "$f.wait" 2>/dev/null || true) waiting on a reread left the queue, next ${queue[*]:$at:5} ---"
     else
-      echo "--- re-plan done in ${waited}s (planner ${planner_s}s) but discarded, the queue keeps its order: $why ---"
+      echo "--- re-plan done in ${waited}s (planner ${planner_s}s) but discarded (by $by), the queue keeps its order: $why ---"
     fi
     CLOUD_ASK_US=0   # whose the new ones are, a hand request among them, is asked at once
   fi
-  rm -f "$f" "$f.in" "$f.wait" "$f.new" "$f.out" "$f.done" "$f.rc" "$f.secs" "$f.held" "$f.early" "$f.began" "$f".*.tmp "$f".{queue,going,merged}
+  rm -f "$f" "$f.in" "$f.wait" "$f.new" "$f.out" "$f.done" "$f.rc" "$f.secs" "$f.held" "$f.early" "$f.began" "$f.by" "$f".*.tmp "$f".{queue,going,merged}
   POOL_PLAN_BUSY=""
 }
 # The puzzles changed since the last look are read for the next plan by a process of its own, no child of this shell: a
@@ -1662,9 +1670,13 @@ pool_read_changed() {
   ( ( exec 8>"$RUNS/.rows.lock" && flock -n 8 || exit 0
       # The runner's file has read them: nothing to read here, and what is new in it joins at a plan, which is cheap then.
       if python3 tools/burn_facts.py fresh; then sleep "$POOL_READ_GAP"; : >"$RUNS/.rows_joined"; exit 0; fi
+      # Old, but the runner was heard from lately: the next file is waited for, and the next look finds it.
+      ! python3 tools/burn_facts.py waits || exit 0
       # Not within a quarter of an hour of the last one's end, however soon a reload plans again: 300 MB each.
       sleep $(( $(stat -c %Y "$RUNS/.rows_read" 2>/dev/null || echo 0) + POOL_READ_GAP - $(date +%s) )) 2>/dev/null
       whole_set_turn "the burn's changed puzzles"
+      # Those two waits can be hours: asked again (and the reading itself gives way, prereset_plan.facts_came).
+      if python3 tools/burn_facts.py fresh; then : >"$RUNS/.rows_joined"; exit 0; fi
       export CT_ROW_TIMES=1 CT_DEADLINE=$(( $(date +%s) + POOL_PLAN_SECS * 7 / 10 ))
       timeout -k 5 $((POOL_PLAN_SECS * 3)) python3 tools/prereset_plan.py --read-changed "$RUNS/.rows_joined" "$RUNS/.rows_queued" "$RUNS/.joining"
       : >"$RUNS/.rows_read" ) 9>&- & )
