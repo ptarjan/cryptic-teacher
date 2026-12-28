@@ -62,7 +62,7 @@ jobs:
       - uses: ./.github/actions/setup
         with:
           # A clue spliced into its neighbour is told by the archive.org reader's code (clue_cutoff.spliced_lights).
-          pip: numpy opencv-python-headless
+          pip: numpy pillow pypdf opencv-python-headless
       - uses: ./.github/actions/corpus-index
       - name: Judge at every move of master
         env:
