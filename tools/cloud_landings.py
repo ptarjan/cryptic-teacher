@@ -296,9 +296,14 @@ def _fetch_bases(leads):
     """The commits these results were made from: a shallow clone lacks them, and what changed since is asked of them."""
     bases = {(cb.root() / "in" / lead / "base").read_text().strip() for lead in leads}
     for base in sorted(bases):
-        if subprocess.run(["git", "-C", str(cb.REPO), "cat-file", "-e", base + "^{commit}"], capture_output=True, check=False).returncode:
-            with contextlib.suppress(subprocess.CalledProcessError):   # without it the result is home's (cloud_publish.sh)
+        for turn in range(3):   # one fetch that failed left ten good results to home (2026-12-27)
+            if subprocess.run(["git", "-C", str(cb.REPO), "cat-file", "-e", base + "^{commit}"], capture_output=True, check=False).returncode == 0:
+                break
+            time.sleep(5 * turn)
+            try:   # without it the result is home's (cloud_publish.sh)
                 cb.git("fetch", "-q", "--no-tags", "--no-write-fetch-head", "--depth=1", "origin", base)
+            except subprocess.SubprocessError as e:
+                print(f"cloud: {base[:10]} could not be fetched: {(getattr(e, 'stderr', '') or str(e)).strip()[-300:]}", file=sys.stderr)
 
 
 def claim(most, now=None):

@@ -386,6 +386,13 @@ class Choice(Case):
         with mock.patch.object(kept_fill, "current", lambda pid: "corrected since"):
             self.assertIsNone(self.why(plain))
 
+    def test_one_pick_fills_several_batches(self):
+        with mock.patch.object(cb, "pick", lambda batch, size, queue: (self.lend(batch, *queue[:size]), queue[:size])[1]):
+            got = cb.pick_many("batch-a", 3, 2, [f"times-{n}" for n in range(1, 6)])
+        self.assertEqual(got, [("batch-a", ["times-1", "times-2"]), ("batch-a-b", ["times-3", "times-4"]), ("batch-a-c", ["times-5"])])
+        self.assertTrue(cb.holds("times-5", "batch-a-c") and cb.holds("times-1", "batch-a"))
+        self.assertEqual({b: r["ids"] for b, r in cb.batches().items()}, dict(got))
+
     def test_one_with_a_page_image_is_lent_only_while_nothing_asks_for_a_look_at_it(self):
         def why(first=None, **more):
             clues = ("Animal in the garden running wild (6)", "Quiet study is put away (4)", "Small bird left after tea (5)")
@@ -394,7 +401,8 @@ class Choice(Case):
             entries[0].update(first or {})
             return self.why({"id": "times-1", "series": "times", "entries": entries, **more}, no_image=False)
         self.assertIsNone(why())
-        for first in ({"annotation": {"x": 1}}, {"annotationWithheld": {"why": "garbled"}}, {"clue": {"text": ""}},
+        self.assertIsNone(why({"annotation": {"x": 1}}))
+        for first in ({"annotationWithheld": {"why": "garbled"}}, {"clue": {"text": ""}},
                       {"alsoLeads": [{"clue": {"text": "x"}, "annotationWithheld": {"why": "garbled"}}]}):
             self.assertIn("page image", why(first) or "", first)
         with mock.patch.object(provenance, "set_aside", lambda puzzle: ["1-across"]):

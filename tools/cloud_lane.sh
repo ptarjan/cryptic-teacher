@@ -438,22 +438,33 @@ cloud_pick() {
 }
 
 cloud_fill() {   # name file-prefix model: each batch's ids are in FILE.sent-BATCH once it is out
-  local batch="$1" f="$2" n=0 back ids=()
+  local batch="$1" f="$2" n=0 back ids=() names=()
   # The pool reads the disk only when nobody else does, which on a busy host is minutes for a second's work. This little is not left so.
   ! command -v ionice >/dev/null 2>&1 || ionice -c2 -n7 -p "$BASHPID" 2>/dev/null
   while [ -e "$f.go" ] && kill -0 $$ 2>/dev/null && cloud_want && [ "$(cloud_out)" -lt "$CLOUD_WANT" ]; do
     [ "$n" = 0 ] || batch="$1-$n"
     n=$((n + 1))
-    CT_BURN_RUNS="$RUNS" python3 tools/cloud_burn.py pick "$batch" <"$f.in" >"$f.out" ||
+    # All that are wanted out of one pick: each reads the ledgers and hundreds of puzzles.
+    CT_BURN_RUNS="$RUNS" python3 tools/cloud_burn.py pick "$batch" $((CLOUD_WANT - $(cloud_out))) <"$f.in" >"$f.out" ||
       { python3 tools/cloud_burn.py pick-failed "$batch"; return; }
-    back=$(cloud_begun <"$f.out")
-    # shellcheck disable=SC2086
-    [ -z "$back" ] || python3 tools/cloud_burn.py free "$batch" $back
-    mapfile -t ids < <(grep -vxFf <(printf '%s\n' "$back" | grep .) "$f.out")
-    [ ${#ids[@]} -gt 0 ] || return
-    [ -e "$f.go" ] && kill -0 $$ 2>/dev/null || { python3 tools/cloud_burn.py free "$batch" "${ids[@]}"; return; }
-    CT_CLOUD_MODEL="$3" CT_CLOUD_EFFORT="$ANNOTATE_EFFORT" python3 tools/cloud_burn.py send "$batch" "${ids[@]}" || return
-    printf '%s\n' "${ids[@]}" >"$f.new" && mv "$f.new" "$f.sent-$batch"
+    mapfile -t names < <(cut -d' ' -f1 "$f.out" | uniq | grep .)
+    [ ${#names[@]} -gt 0 ] || return
+    for batch in "${names[@]}"; do
+      sed -n "s/^$batch //p" "$f.out" >"$f.ids"
+      back=$(cloud_begun <"$f.ids")
+      # shellcheck disable=SC2086
+      [ -z "$back" ] || python3 tools/cloud_burn.py free "$batch" $back
+      mapfile -t ids < <(grep -vxFf <(printf '%s\n' "$back" | grep .) "$f.ids")
+      [ ${#ids[@]} -gt 0 ] || continue
+      # After one that is not sent, those behind it are given back too.
+      if [ "$n" = 0 ] || ! { [ -e "$f.go" ] && kill -0 $$ 2>/dev/null; }; then
+        n=0
+        python3 tools/cloud_burn.py free "$batch" "${ids[@]}"
+      elif CT_CLOUD_MODEL="$3" CT_CLOUD_EFFORT="$ANNOTATE_EFFORT" python3 tools/cloud_burn.py send "$batch" "${ids[@]}"; then
+        printf '%s\n' "${ids[@]}" >"$f.new" && mv "$f.new" "$f.sent-$batch"
+      else n=0; fi
+    done
+    [ "$n" != 0 ] || return
   done
 }
 

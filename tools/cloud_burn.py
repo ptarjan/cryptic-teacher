@@ -46,6 +46,7 @@ left on its branch. One taken is landed only when the puzzle's file is still as 
 (cloud_lane.sh cloud_land).
 
     ids | cloud_burn.py pick BATCH        # lease the first SIZE ids a cloud run can do; print them
+    ids | cloud_burn.py pick BATCH MOST   # the same for up to MOST batches at once: "<batch> <id>" lines (pick_many)
     cloud_burn.py send BATCH ID...        # start the session for them (a failed start frees them)
     cloud_burn.py poll                    # fetch what the batches pushed; free what will not come
     cloud_burn.py free BATCH ID...        # give ids back
@@ -100,6 +101,8 @@ UNSENT_S = 900
 #: a pick goes on past what earlier ones ruled out, however long that stretch is. One with less than half a batch
 #: by then has LONGEST_S, inside the time its leases hold while it picks (twice UNSENT_S).
 LOOK, LOOK_S, LONGEST_S = 900, 240, 600
+#: Batches one pick may fill: they are sent in turn, a minute each or more on a busy disk.
+PICK_MOST = 5
 #: Ids of the queue ahead a pick asks the cold hold about at a time.
 COLD_ASK = 300
 #: Fewer puzzles than this are not worth a session, unless the setting asks for so few.
@@ -605,6 +608,29 @@ def pick(batch, size, queue, now=None):
             _write_lease(p, batch, until)
         save()
     return keep
+
+
+def pick_many(batch, most, size, queue):
+    """[(batch, its ids)] for up to `most` batches of `size` out of one pick, which reads the ledgers, git and the queue
+    once for them all. The first is `batch`, the others `batch`-b, -c and so on; the last may be a short one."""
+    most = max(1, min(most, PICK_MOST))
+    keep = pick(batch, size * most, queue)
+    if not keep:
+        return []
+    parts = [[]]
+    for job in jobs_of(batches()[batch]):
+        if len(parts) < most and sum(len(j["ids"]) for j in parts[-1]) >= size:
+            parts.append([])
+        parts[-1].append(job)
+    until, out = time.time() + UNSENT_S * len(parts), []   # they are sent one after another
+    with locked():
+        for n, jobs in enumerate(parts):
+            name, ids = batch + (f"-{'abcdefgh'[n]}" if n else ""), [p for j in jobs for p in j["ids"]]
+            for p in ids:
+                _write_lease(p, name, until)
+            _save(name, {"ids": ids, "jobs": jobs, "at": int(time.time()), "until": int(until)})
+            out.append((name, ids))
+    return out
 
 
 def count(queue):
@@ -1515,13 +1541,17 @@ def main(argv):
         print(f"{len(leads)} results are the landing workflow's again: {' '.join(leads)}")
     elif cmd == "width" and not args:
         print(RUN_WIDTH)
-    elif cmd == "pick" and len(args) == 1:
+    elif cmd == "pick" and len(args) in (1, 2):
         import puzzle_paths
         import shape_queue
         # One list for the pick: asked again for every puzzle looked at, whether it had changed was half of its work.
         with shape_queue.steady(), puzzle_paths.listed_once():
-            ids = pick(args[0], setting()[1], sys.stdin.read().split())
-        print("".join(f"{pid}\n" for pid in ids), end="")
+            queue = sys.stdin.read().split()
+            if len(args) == 2:
+                picked = pick_many(args[0], int(args[1]), setting()[1], queue)
+            else:
+                picked = [("", pick(args[0], setting()[1], queue))]
+        print("".join(f"{name} {pid}\n".lstrip() for name, ids in picked for pid in ids), end="")
     elif cmd == "pick-failed" and len(args) == 1:   # it ended without an answer (cloud_lane.sh cloud_pick)
         log("pick-failed", args[0])
     elif cmd == "send" and len(args) >= 2:
