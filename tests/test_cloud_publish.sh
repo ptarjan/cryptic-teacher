@@ -144,7 +144,9 @@ EOF
 says() { git fetch -q origin "+refs/heads/burn-landings:refs/seen" && git show refs/seen:landings.json | "$real" -c '
 import json, sys
 print(*sorted(f"{lead.rpartition(chr(45))[2]}:{d[chr(119)+"hat"]}" for r in json.load(sys.stdin).values() for lead, d in r["done"].items()))'; }
-why() { git show refs/seen:landings.json | grep -A2 "\"$P-$1\": {" | grep why; }
+why() { git show refs/seen:landings.json | "$real" -c '
+import json, sys
+print(*(json.dumps(r["done"][sys.argv[1]]["why"]) for r in json.load(sys.stdin).values() if "why" in r["done"].get(sys.argv[1], {})), sep="\n")' "$P-$1"; }
 master() { git fetch -q origin master && git show "origin/master:puzzles/$P/1900/$P-$1.json" | xargs; }
 turn() { git fetch -q origin master && git checkout -q -f -B master origin/master && PATH="$d/bin:$PATH" CT_PUBLISH_DIR="$d/work" tools/cloud_publish.sh turn >"$d/said" 2>&1; }
 
