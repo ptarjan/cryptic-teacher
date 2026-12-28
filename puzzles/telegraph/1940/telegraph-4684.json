@@ -15,8 +15,135 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-28",
+  "check": "36 entries, 64 crossings, 0 conflicts",
+  "reopened": {
+   "13-down": "SEA",
+   "26-down": "DIVING"
+  },
+  "looked": {
+   "1-down": {
+    "answer": "HEIGHT",
+    "sure": 93,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "CLEAR",
+    "sure": 93,
+    "flag": false
+   },
+   "5-across": {
+    "answer": "PRAGUE",
+    "sure": 98,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "GOODNESS",
+    "sure": 98,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "INTHEWAY",
+    "sure": 97,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "STROKE",
+    "sure": 96,
+    "flag": false
+   },
+   "11-down": {
+    "answer": "SKEWER",
+    "sure": 98,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "HAVERSACK",
+    "sure": 98,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "SEA",
+    "sure": 55,
+    "flag": true
+   },
+   "14-across": {
+    "answer": "INNER",
+    "sure": 97,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "RETICENCE",
+    "sure": 95,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "CAPPED",
+    "sure": 95,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "GRINNING",
+    "sure": 95,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "PARADE",
+    "sure": 97,
+    "flag": false
+   },
+   "26-down": {
+    "answer": "DIVING",
+    "sure": 68,
+    "flag": true
+   },
+   "27-down": {
+    "answer": "BEGGAR",
+    "sure": 97,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "EXPLOSIVE",
+    "sure": 98,
+    "flag": false
+   },
+   "30-down": {
+    "answer": "PILOT",
+    "sure": 98,
+    "flag": false
+   },
+   "31-down": {
+    "answer": "OPERA",
+    "sure": 97,
+    "flag": false
+   },
+   "32-across": {
+    "answer": "FRIEND",
+    "sure": 96,
+    "flag": false
+   },
+   "33-across": {
+    "answer": "SLEEPING",
+    "sure": 88,
+    "flag": false
+   },
+   "34-across": {
+    "answer": "CYGNET",
+    "sure": 98,
+    "flag": false
+   },
+   "35-across": {
+    "answer": "STRANGER",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +156,59 @@
    "clue": {
     "text": "Crime for self and Scotland Yard in place of family circle",
     "enumeration": "8"
+   },
+   "solution": "HOMICIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crime",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 33,
+       "note": "in puts one part of the wordplay within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "place of family circle",
+       "at": 36,
+       "gives": "HOME",
+       "note": "the family circle gathers at home"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "self",
+         "at": 10,
+         "gives": "I",
+         "note": "oneself, the first person: I"
+        },
+        {
+         "words": "Scotland Yard",
+         "at": 19,
+         "gives": "CID",
+         "note": "the CID is the Criminal Investigation Department, the detectives of London's police"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A family's private wrongdoing is being looked into by London's detectives.",
+     "walkthrough": "Scotland Yard is the headquarters of London's police, so it stands here for its detectives.",
+     "definitionFit": "Killing a person is among the gravest offences in law."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "circle"
+    }
    }
   },
   {
@@ -42,6 +222,34 @@
    "clue": {
     "text": "Feet up?",
     "enumeration": "6"
+   },
+   "solution": "HEIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Feet up?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Feet up?",
+       "at": 0,
+       "note": "feet up suggests resting, but feet are also units of length, and up gives the direction they are measured in"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It suggests lounging on a sofa; the feet are twelve inches each, counted upwards.",
+     "definitionFit": "How tall something is gets measured in feet, going upwards from the ground."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Feet"
+    }
    }
   },
   {
@@ -55,6 +263,58 @@
    "clue": {
     "text": "Purpose to upset it in shift",
     "enumeration": "6"
+   },
+   "solution": "MOTIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Purpose",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "in puts one part of the wordplay within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "shift",
+       "at": 23,
+       "gives": "MOVE",
+       "note": "to shift something is to move it"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "to upset",
+         "at": 8,
+         "note": "to upset is to overturn, so in a down light the letters run upwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody plans to spoil things during a spell at work.",
+     "walkthrough": "'Purpose to upset' reads as a single phrase, 'intention to disturb'; only its first word is the definition.",
+     "definitionFit": "The reason someone has for acting, as in a detective story, is their purpose."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shift"
+    }
    }
   },
   {
@@ -68,6 +328,34 @@
    "clue": {
     "text": "All this is an even note",
     "enumeration": "5"
+   },
+   "solution": "CLEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "All this is an even note",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "All this is an even note",
+       "at": 0,
+       "note": "put the missing word after All and you have the wartime siren signal, a steady note, that ended an air raid"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A listener remarks that the whole piece of music stays on one level tone.",
+     "walkthrough": "In wartime Britain a wavering siren warned of an air raid; a steady one said the danger was over. Read 'All this' as 'All' plus the answer.",
+     "definitionFit": "The 'all clear' of the air-raid sirens was sounded on one steady, unwavering tone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
    }
   },
   {
@@ -81,6 +369,12 @@
    "clue": {
     "text": "Girl with boy at heart",
     "enumeration": "5"
+   },
+   "solution": "DIANA",
+   "annotationWithheld": {
+    "why": "'Girl with boy at heart': 'boy' gives IAN at the centre of the answer, but no word of the clue gives the outer letters D and A",
+    "clue": "Girl with boy at heart",
+    "answer": "DIANA"
    }
   },
   {
@@ -94,6 +388,35 @@
    "clue": {
     "text": "One of Hitler's capital acquisitions",
     "enumeration": "6"
+   },
+   "solution": "PRAGUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of Hitler's capital acquisitions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One of Hitler's capital acquisitions",
+       "at": 0,
+       "note": "capital looks like 'splendid' or 'financial', but here it means a country's seat of government, taken by the Nazis"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The dictator is pleased with a splendid addition to his property.",
+     "walkthrough": "Vienna fits the length and the history too; the crossing letters decide between the two cities.",
+     "definitionFit": "German troops occupied the Czech city in March 1939, making it a seat of government that Hitler seized."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "capital"
+    }
    }
   },
   {
@@ -107,6 +430,40 @@
    "clue": {
     "text": "Got back from ever tired mix up",
     "enumeration": "9"
+   },
+   "solution": "RETRIEVED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Got back",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "mix up",
+       "at": 25,
+       "note": "to mix up is to jumble, so letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ever tired",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has just returned from a muddle that always left them exhausted.",
+     "walkthrough": "'Got back' suggests a person returning; here it means that something was recovered.",
+     "definitionFit": "To have recovered a lost thing is to have got it back."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -120,6 +477,29 @@
    "clue": {
     "text": "Exclamation of some virtue",
     "enumeration": "8"
+   },
+   "solution": "GOODNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exclamation",
+      "at": 0,
+      "meaning": "a mild cry of surprise, like 'gracious!'"
+     },
+     {
+      "text": "some virtue",
+      "at": 15,
+      "meaning": "moral excellence, the quality of a kind and upright person"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue reads as one phrase, a cry that has some merit; it is two separate meanings.",
+     "definitionFit": "People cry it in surprise, as with 'my!' or 'gracious!', and it is also the quality of being morally upright."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Exclamation"
+    }
    }
   },
   {
@@ -133,6 +513,41 @@
    "clue": {
     "text": "Say your worst about river container",
     "enumeration": "8"
+   },
+   "solution": "EXECRATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Say your worst about",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "river",
+       "at": 21,
+       "gives": "EXE",
+       "note": "the Exe is a river in Devon, in south-west England"
+      },
+      {
+       "words": "container",
+       "at": 27,
+       "gives": "CRATE",
+       "note": "a crate is a box for goods"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People are invited to be as rude as they like about a vessel on the river.",
+     "walkthrough": "'About' looks like a signal to put one thing round another, but it belongs to the definition. The Exe flows through Devon in England.",
+     "definitionFit": "To curse or denounce something is to say the worst you can of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -156,6 +571,32 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "INTHEWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Obstructive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Obstructive",
+       "at": 0,
+       "note": "a plain description with no wordplay: blocking someone's path"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A straight definition; the printed count of three words is the only extra help.",
+     "definitionFit": "Something that blocks your path hinders you, which is what being obstructive means."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -169,6 +610,35 @@
    "clue": {
     "text": "He doesn't caress his men of course",
     "enumeration": "6"
+   },
+   "solution": "STROKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He doesn't caress his men of course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He doesn't caress his men of course",
+       "at": 0,
+       "note": "the course is a stretch of river, and the men are a rowing crew who take their rhythm from him"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An officer is naturally not affectionate towards the soldiers under him.",
+     "walkthrough": "'Of course' reads as 'naturally', but the course is the one a boat race is rowed over. The verb with the same spelling does mean to caress.",
+     "definitionFit": "The oarsman nearest the stern sets the rowing rate for his crew; his title is also a word for a caress."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
    }
   },
   {
@@ -182,6 +652,35 @@
    "clue": {
     "text": "A contributor to joint cohesion",
     "enumeration": "6"
+   },
+   "solution": "SKEWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A contributor to joint cohesion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A contributor to joint cohesion",
+       "at": 0,
+       "note": "joint sounds like 'shared', but here it is a piece of meat for roasting that has to be held together"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A committee praises a member who helps everyone to pull together.",
+     "walkthrough": "In Britain a joint is a large cut of meat for roasting, such as a rolled piece of beef.",
+     "definitionFit": "This long pin is pushed through a piece of meat to hold it in shape while it roasts."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "joint"
+    }
    }
   },
   {
@@ -195,6 +694,35 @@
    "clue": {
     "text": "This is carried unanimously in the army",
     "enumeration": "9"
+   },
+   "solution": "HAVERSACK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This is carried unanimously in the army",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This is carried unanimously in the army",
+       "at": 0,
+       "note": "carried sounds like a motion being voted through, but here it means borne on the body, by every soldier"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A motion put to the troops has been passed without one vote against.",
+     "walkthrough": "'Carried unanimously' is the language of meetings; take 'carried' literally and ask what all soldiers have on them.",
+     "definitionFit": "Every soldier has this canvas bag for rations slung from the shoulder, so all of them carry one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "carried"
+    }
    }
   },
   {
@@ -221,6 +749,34 @@
    "clue": {
     "text": "This circle is denied to the outsider",
     "enumeration": "5"
+   },
+   "solution": "INNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This circle is denied to the outsider",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This circle is denied to the outsider",
+       "at": 0,
+       "note": "a circle can be a group of intimates, and the clue asks which kind shuts other people out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stranger is being refused admission to a select social set.",
+     "walkthrough": "The answer is an adjective that goes before 'circle', and it is the opposite of the start of 'outsider'.",
+     "definitionFit": "A small, exclusive group of confidants is called an inner circle, and those outside it are kept out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "circle"
+    }
    }
   },
   {
@@ -234,6 +790,43 @@
    "clue": {
     "text": "Animal with head and tail alike",
     "enumeration": "3"
+   },
+   "solution": "EWE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Animal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "palindrome",
+     "indicators": [
+      {
+       "text": "with head and tail alike",
+       "at": 7,
+       "note": "head and tail are the first and last letters, and if they match a three-letter word reads the same both ways"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Animal",
+       "at": 0,
+       "gives": "EWE",
+       "note": "these definition words give the whole answer, and the answer is itself the palindrome: it reads the same from either end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strange beast looks the same at the front as it does at the back.",
+     "walkthrough": "The head and tail belong to the word, not to the beast.",
+     "definitionFit": "A female sheep is a farm creature."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "tail"
+    }
    }
   },
   {
@@ -247,6 +840,53 @@
    "clue": {
     "text": "Backward bend to render submissive in Poland",
     "enumeration": "6"
+   },
+   "solution": "CRACOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Poland",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "Backward",
+         "at": 0,
+         "note": "Backward means in the opposite direction, so letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bend",
+         "at": 9,
+         "gives": "ARC",
+         "note": "an arc is a curve"
+        }
+       ]
+      },
+      {
+       "words": "to render submissive",
+       "at": 14,
+       "gives": "COW",
+       "note": "to cow someone is to intimidate them into obeying"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is made to bow over backwards by an oppressor in Poland.",
+     "walkthrough": "The definition only says where the answer is: it is a city, spelt here in the older English way.",
+     "definitionFit": "This city on the Vistula, once the royal capital, is a place found in Poland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bend"
+    }
    }
   },
   {
@@ -260,6 +900,35 @@
    "clue": {
     "text": "May be noted in one's closest colleagues, though it isn't saying much",
     "enumeration": "9"
+   },
+   "solution": "RETICENCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "May be noted in one's closest colleagues, though it isn't saying much",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "May be noted in one's closest colleagues, though it isn't saying much",
+       "at": 0,
+       "note": "closest suggests most intimate, but close also means secretive, and isn't saying much is to be taken literally"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone makes a rather feeble compliment about the people they work with most.",
+     "walkthrough": "'Closest' means the most tight-lipped, and 'it isn't saying much' is a literal description of the answer.",
+     "definitionFit": "People who are close, in the sense of secretive, show a reluctance to speak: they do not say much."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "closest"
+    }
    }
   },
   {
@@ -273,6 +942,34 @@
    "clue": {
     "text": "True of the yarn that elicited a better one?",
     "enumeration": "6"
+   },
+   "solution": "CAPPED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "True of the yarn that elicited a better one?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "True of the yarn that elicited a better one?",
+       "at": 0,
+       "note": "a yarn here is a tall story, and the clue asks what happens to it when somebody follows it with a finer one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An honest tale prompts the listener to come up with something finer.",
+     "walkthrough": "'True' hints at a truthful story, but 'True of' only means that the answer describes the yarn.",
+     "definitionFit": "To follow a story with an even better one is to cap it, so the first tale has been outdone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "True"
+    }
    }
   },
   {
@@ -286,6 +983,46 @@
    "clue": {
     "text": "Is it after five? Just right for a call",
     "enumeration": "5"
+   },
+   "solution": "VISIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Just right for a call",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 6,
+       "note": "after tells you which part comes later in the order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "five",
+       "at": 12,
+       "gives": "V",
+       "note": "V is the Roman numeral for five"
+      },
+      {
+       "words": "Is it",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone checks whether it is past five o'clock, a good time to drop in on friends.",
+     "walkthrough": "'Five' looks like a time of day, but it is a Roman numeral. The definition is loose: the answer is the call itself.",
+     "definitionFit": "Dropping in on someone at home is paying a call, and late afternoon is a suitable hour for it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "five"
+    }
    }
   },
   {
@@ -299,6 +1036,57 @@
    "clue": {
     "text": "To blunder if in pain is very alarming",
     "enumeration": "8"
+   },
+   "solution": "TERRIFIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "very alarming",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "in puts one part of the wordplay within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pain",
+       "at": 17,
+       "gives": "TIC",
+       "note": "a tic, as in tic douloureux, is a painful facial spasm"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "To blunder",
+         "at": 0,
+         "gives": "ERR",
+         "note": "to err is to make a mistake"
+        },
+        {
+         "words": "if",
+         "at": 11
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Making a mistake while you are hurting is a frightening prospect.",
+     "walkthrough": "The pain is the facial neuralgia called tic douloureux. The definition uses the older, literal sense of the answer, not 'excellent'.",
+     "definitionFit": "In its original sense the word means causing terror, so frightening in the extreme."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pain"
+    }
    }
   },
   {
@@ -312,6 +1100,33 @@
    "clue": {
     "text": "Enjoying the joke apparently",
     "enumeration": "8"
+   },
+   "solution": "GRINNING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Enjoying the joke apparently",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Enjoying the joke apparently",
+       "at": 0,
+       "note": "apparently means judging by appearances, so the clue asks what shows on the face of an amused person"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Apparently' is meant literally: it is what can be seen on someone's face.",
+     "definitionFit": "A broad smile on someone's face is the visible sign of amusement."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "apparently"
+    }
    }
   },
   {
@@ -325,6 +1140,57 @@
    "clue": {
     "text": "Crop owner: — for example start of 6 down",
     "enumeration": "5"
+   },
+   "solution": "EGRET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crop owner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "for example",
+       "at": 14,
+       "gives": "EG",
+       "note": "e.g. is short for the Latin exempli gratia, for example"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "start of",
+         "at": 26,
+         "note": "start of means only the opening letters of what it points at are used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "6 down",
+         "at": 35,
+         "gives": "RETRIEVED",
+         "note": "the answer to 6 down in this grid"
+        },
+        {
+         "gives": "RIEVED"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farmer who has a field of produce is offered as an example.",
+     "walkthrough": "A crop is also the pouch in a bird's throat where food is stored, so the owner is not a farmer. Here 'start' covers three letters.",
+     "definitionFit": "The setter means a white heron: birds have a crop, the pouch in the gullet."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Crop"
+    }
    }
   },
   {
@@ -338,6 +1204,35 @@
    "clue": {
     "text": "It's often on the square as soldiers know",
     "enumeration": "6"
+   },
+   "solution": "PARADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's often on the square as soldiers know",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It's often on the square as soldiers know",
+       "at": 0,
+       "note": "on the square can mean honest, but here the square is the barrack square where troops drill"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Soldiers can vouch that something is generally honest and above board.",
+     "walkthrough": "'On the square' is an idiom for 'honest'; the soldiers point to the barrack square instead.",
+     "definitionFit": "Troops assemble and march on the barrack square for this ceremonial drill."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "square"
+    }
    }
   },
   {
@@ -351,6 +1246,12 @@
    "clue": {
     "text": "If in a show doesn't go down much",
     "enumeration": "3"
+   },
+   "solution": "ALL",
+   "annotationWithheld": {
+    "why": "'If in a show doesn't go down much': the answer put in 'show' makes SHALLOW, which doesn't go down much; that uses every word and no word of the clue defines ALL",
+    "clue": "If in a show doesn't go down much",
+    "answer": "ALL"
    }
   },
   {
@@ -364,6 +1265,12 @@
    "clue": {
     "text": "This act is rather a blow",
     "enumeration": "3"
+   },
+   "solution": "IMP",
+   "annotationWithheld": {
+    "why": "'This act is rather a blow': the answer put before 'act' makes IMPACT, a blow, which uses every word; no word of the clue defines IMP",
+    "clue": "This act is rather a blow",
+    "answer": "IMP"
    }
   },
   {
@@ -390,6 +1297,35 @@
    "clue": {
     "text": "He's usually asking for it",
     "enumeration": "6"
+   },
+   "solution": "BEGGAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He's usually asking for it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He's usually asking for it",
+       "at": 0,
+       "note": "asking for it suggests inviting trouble, but here it is literal: he asks people for money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An annoying man generally deserves whatever trouble comes his way.",
+     "walkthrough": "'Asking for it' is an idiom for inviting trouble; take it literally, with 'it' as money.",
+     "definitionFit": "Someone who lives on charity regularly requests money from passers-by."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "asking"
+    }
    }
   },
   {
@@ -403,6 +1339,12 @@
    "clue": {
     "text": "To be found in Peru, Nicaragua, etc.",
     "enumeration": "5"
+   },
+   "solution": "RUNIC",
+   "annotationWithheld": {
+    "why": "'To be found in Peru, Nicaragua, etc.': the answer is hidden across 'Peru, Nicaragua', and no word of the clue defines RUNIC",
+    "clue": "To be found in Peru, Nicaragua, etc.",
+    "answer": "RUNIC"
    }
   },
   {
@@ -416,6 +1358,35 @@
    "clue": {
     "text": "This goes off and throws things about",
     "enumeration": "9"
+   },
+   "solution": "EXPLOSIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This goes off and throws things about",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This goes off and throws things about",
+       "at": 0,
+       "note": "goes off sounds like leaving in a temper, but here it means detonates"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody storms out in a rage, hurling the crockery around.",
+     "walkthrough": "It reads as a person's tantrum; 'goes off' is what a bomb does.",
+     "definitionFit": "Dynamite, for one, detonates and scatters debris in all directions."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "goes"
+    }
    }
   },
   {
@@ -429,6 +1400,34 @@
    "clue": {
     "text": "Hurricane controller?",
     "enumeration": "5"
+   },
+   "solution": "PILOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hurricane controller?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hurricane controller?",
+       "at": 0,
+       "note": "hurricane suggests a storm, but with its capital it is also a British fighter plane of the Second World War"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The Hawker Hurricane was an RAF fighter aircraft in the Battle of Britain, so no power over the weather is needed.",
+     "definitionFit": "The airman at the controls of a Hurricane fighter plane is the person flying it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Hurricane"
+    }
    }
   },
   {
@@ -442,6 +1441,35 @@
    "clue": {
     "text": "Sometimes the cause of singing in your ears",
     "enumeration": "5"
+   },
+   "solution": "OPERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sometimes the cause of singing in your ears",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sometimes the cause of singing in your ears",
+       "at": 0,
+       "note": "singing in the ears suggests a medical complaint, a ringing noise, but here it is real singing that you hear"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A doctor suggests what may lie behind a patient's ringing ears.",
+     "walkthrough": "It reads as a symptom such as tinnitus; the singing is a real performance.",
+     "definitionFit": "A performance of Verdi or Wagner fills the listener's ears with sung music."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "singing"
+    }
    }
   },
   {
@@ -455,6 +1483,35 @@
    "clue": {
     "text": "The one who goes there?",
     "enumeration": "6"
+   },
+   "solution": "FRIEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The one who goes there?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The one who goes there?",
+       "at": 0,
+       "note": "this echoes the sentry's challenge 'Who goes there?', and asks for the traditional reply"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody wonders which person is in the habit of visiting a certain place.",
+     "walkthrough": "Turn the clue into the sentry's challenge, 'Who goes there?', and give the reply that lets you pass.",
+     "definitionFit": "The customary reply to a sentry's challenge declares that the person approaching is no foe."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "goes"
+    }
    }
   },
   {
@@ -468,6 +1525,35 @@
    "clue": {
     "text": "Most desirable thing to spend the night in",
     "enumeration": "8"
+   },
+   "solution": "SLEEPING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Most desirable thing to spend the night in",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Most desirable thing to spend the night in",
+       "at": 0,
+       "note": "spend the night in looks like it wants a place or a garment, but it can take an activity: to spend the night in doing something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller dreams of the perfect bed, hotel or pair of pyjamas.",
+     "walkthrough": "A bed or nightwear is the natural first guess, but 'spend the night in' is followed here by an activity.",
+     "definitionFit": "Slumber is what everyone most wants to pass the hours of darkness doing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "thing"
+    }
    }
   },
   {
@@ -481,6 +1567,32 @@
    "clue": {
     "text": "Young bird",
     "enumeration": "6"
+   },
+   "solution": "CYGNET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Young bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Young bird",
+       "at": 0,
+       "note": "a plain description with no wordplay: the chick of one particular large white waterfowl"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A straight definition; the crossing letters pick out which bird's young is meant.",
+     "definitionFit": "A baby swan has its own name, so it is an example of a young bird."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -494,6 +1606,35 @@
    "clue": {
     "text": "You won't know him of course",
     "enumeration": "8"
+   },
+   "solution": "STRANGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You won't know him of course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "You won't know him of course",
+       "at": 0,
+       "note": "it sounds like a remark about one obscure man, but it is true by definition of anyone you have not met"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A name-dropper condescendingly assumes you have never met their friend.",
+     "walkthrough": "'Of course' is the key: not knowing him is what makes him one.",
+     "definitionFit": "A person you have never met is, by the meaning of the word, someone you do not know."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
    }
   }
  ]
