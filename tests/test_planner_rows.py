@@ -314,6 +314,7 @@ def replan_self_test():
     import io
     import tempfile
     import budget
+    import burn_facts
     import burn_pool
     import failed_inputs
     import index_store
@@ -336,16 +337,18 @@ def replan_self_test():
         unread.add("quiptic-9")
         return rows
     plain = {"rows_on_record": lambda r: r, "fresh_rows": lambda r, unread, look: r,
-             "plan_backlog": lambda a, s, r, known: (["quiptic-1", "quiptic-8", "quiptic-9"], []),
-             "leaving": lambda ids, pins, r: ["quiptic-2"], "prune_redo_list": lambda: None, "reread_pending": set,
+             "plan_backlog": lambda a, s, r, known, judged=None: (["quiptic-1", "quiptic-8", "quiptic-9"], []),
+             "leaving": lambda ids, pins, r, change=None: ["quiptic-2"], "renamed_away": lambda ids: set(), "prune_redo_list": lambda: None, "reread_pending": set,
              "requested": lambda r: ["quiptic-3"], "small_series": list, "finish_off_series": list}
     ledgers = {"skipped_all": lambda data: {"annotate": [], "solve": []}, "load": dict, "last_skipped": set}
-    was = [(m, n, getattr(m, n)) for m, names in ((pp, plain), (failed_inputs, ledgers), (index_store, ["listed_rows"]))
+    was = [(m, n, getattr(m, n)) for m, names in ((pp, [*plain, "fresh_rows_of", "index_rows_of"]), (failed_inputs, ledgers), (index_store, ["listed_rows"]),
+                                                  (burn_facts, ["at_hand"]))
            for n in names]
 
     def run(held=True, **stubs):
         """(its status, the reason burn_pool would not take its order, the queue after it)"""
-        for m, names in ((pp, plain), (failed_inputs, ledgers), (index_store, {"listed_rows": lambda path: rows})):
+        for m, names in ((pp, plain), (failed_inputs, ledgers), (index_store, {"listed_rows": lambda path: rows}),
+                         (burn_facts, {"at_hand": lambda: None})):
             for n, stub in names.items():
                 setattr(m, n, stubs.get(n, stub))
         with tempfile.TemporaryDirectory() as d:
@@ -361,12 +364,23 @@ def replan_self_test():
             ids = {n: burn_pool.ids(p) for n, p in f.items()}
         out = ids["out"] if rc == 0 else ids["early"]   # as pool_replan takes them
         return rc, burn_pool.mismatch(ids["in"], out, "0"), burn_pool.merge_plan(given, out, ids["wait"], ids["new"])
+
+    def by_the_runner():
+        lists = {"priority": [], "oldest": [], "wanted": [], "unlinked": [], "left": {}, "unread": []}
+        judged = burn_facts.Judged({"commit": "c", "at": time.time(), "whole": lists},
+                                   {r["id"]: {"row": r} for r in rows if r["id"] != "quiptic-4"})
+        judged.settle, judged.finished = (lambda known: None), (lambda ids: {"quiptic-4", "quiptic-5"})   # 5 is pinned
+        return judged
     all_in, whole = sorted(given), sorted({*given, "quiptic-8", "quiptic-9"} - {"quiptic-2"})
     back = deadline(time.time() + 100)
+    pp.fresh_rows_of = pp.index_rows_of = lambda ids: {r["id"]: r for r in rows if r["id"] in ids}
     try:
         for label, stubs, want_rc, want in (
                 ("with nothing amiss", {}, 0, whole),
                 ("at a start, the backlog just read", {"held": False}, 0, sorted({*given} - {"quiptic-2"})),
+                ("by the runner's file, with one finished and no row read here",
+                 {"at_hand": by_the_runner, "fresh_rows": killed, "rows_on_record": killed, "listed_rows": killed}, 0, sorted({*whole} - {"quiptic-4"})),
+                ("a puzzle renamed since", {"renamed_away": lambda ids: {"quiptic-4"}}, 0, sorted({*whole} - {"quiptic-4"})),
                 ("a changed puzzle not read yet", {"fresh_rows": late}, 0, sorted({*whole} - {"quiptic-9"})),
                 ("a backlog out of time", {"plan_backlog": stops}, 0, sorted({*given} - {"quiptic-2"})),
                 ("a backlog that breaks", {"plan_backlog": breaks}, 0, sorted({*given} - {"quiptic-2"})),

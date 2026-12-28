@@ -130,6 +130,34 @@ def order(queue, pairs_of, weight, pinned=()):
     return pin + [pid for pid, _ in picks] + [p for p in rest if p not in first], picks
 
 
+def judged_pairs(pids):
+    """([[type, indicator, its clue count]] of those no annotation links outside `pids`, {id: {"links": the pairs of them
+    its own annotations link, "covers": those its blog facts give}}): what plan_judged() plans a queue of `pids` off."""
+    import plan_rows
+    lex = json.loads(INDICATORS.read_text(encoding="utf-8"))
+    linked = linked_pairs(lex, skip=set(pids))
+    weight = {(t, k): n for t, d in lex.items() for k, n in d.items() if (t, k) not in linked}
+    of = {pid: {} for pid in pids}
+    files = [p for p in map(puzzle_paths.find_listed, pids) if p is not None]
+    for path, said in zip(files, plan_rows.indicators(files), strict=True):
+        if own := entry_pairs(lex, [{"for": t, "text": phrase} for t, phrase in said]) & weight.keys():
+            of[path.stem]["links"] = sorted(own)
+    for pid, pairs in (blog_pairs(lex, pids) if weight else {}).items():
+        if pairs & weight.keys():
+            of[pid]["covers"] = sorted(pairs & weight.keys())
+    return [[t, k, n] for (t, k), n in weight.items()], of
+
+
+def plan_judged(queue, pinned, unlinked, facts):
+    """plan() off judged_pairs(): `unlinked`, and `facts`, whose entries hold each puzzle's part."""
+    queued = set(queue)
+    linked = {tuple(p) for pid, f in facts.items() if pid not in queued for p in f.get("links", ())}
+    weight = {(t, k): n for t, k, n in unlinked if (t, k) not in linked}
+    pairs_of = {pid: set(map(tuple, facts[pid]["covers"])) for pid in queue if facts.get(pid, {}).get("covers")}
+    ordered, picks = order(queue, pairs_of, weight, pinned)
+    return ordered, picks, weight
+
+
 def plan(queue, pinned=()):
     """order() against the data on disk. Returns (queue, picks, unlinked weights)."""
     lex = json.loads(INDICATORS.read_text(encoding="utf-8"))

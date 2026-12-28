@@ -166,23 +166,28 @@ def promote(queue, pinned, tagged):
 OLDEST_PER_SERIES = 10
 
 
-def oldest_per_series(queue, pinned, rows, n=OLDEST_PER_SERIES):
-    """pinned, then the queued ones among each series' n oldest puzzles the
-    burn can take (rows annotated, answered or cold-solvable, dated by
-    series.puzzle_day), oldest first. The n are picked from the whole index,
-    annotated rows included, so annotating them does not pull the next oldest
-    up: a set picked from the queue alone slides, and walks every series
-    oldest-first."""
+def oldest_ids(rows, n=OLDEST_PER_SERIES):
+    """The ids of each series' n oldest puzzles the burn can take among the whole index's `rows`, oldest first."""
     from puzzle_io import cold_solvable
     lanes = {}
     for r in rows:
         day = series.puzzle_day(r)
         if day and (r.get("annotated") or r.get("hasSolutions") or cold_solvable(r)):
             lanes.setdefault(r["series"], []).append((day, r["id"]))
-    oldest = sorted(x for lane in lanes.values() for x in sorted(lane)[:n])
+    return [pid for _, pid in sorted(x for lane in lanes.values() for x in sorted(lane)[:n])]
+
+
+def oldest_per_series(queue, pinned, rows, n=OLDEST_PER_SERIES, oldest=None):
+    """pinned, then the queued ones among each series' n oldest puzzles the
+    burn can take (rows annotated, answered or cold-solvable, dated by
+    series.puzzle_day), oldest first. The n are picked from the whole index,
+    annotated rows included, so annotating them does not pull the next oldest
+    up: a set picked from the queue alone slides, and walks every series
+    oldest-first. `oldest`: oldest_ids(rows), when the rows in hand are not the whole index's."""
+    oldest = oldest_ids(rows, n) if oldest is None else oldest
     queued = set(queue)
     taken = set(pinned)
-    return pinned + [pid for _, pid in oldest if pid in queued and pid not in taken]
+    return pinned + [pid for pid in oldest if pid in queued and pid not in taken]
 
 
 # Series order within a round, so a window cut short by a lockout has spent
@@ -249,7 +254,7 @@ def hinted_retries(rows, read=None):
     return {pid for pid, puzzle in asked.items() if puzzle and blank_lights_asked_again(puzzle)}
 
 
-def backlog(rows, annotate_blocked=(), solve_blocked=(), only=(), index=None, known=frozenset(), copies=None, read=None):
+def backlog(rows, annotate_blocked=(), solve_blocked=(), only=(), index=None, known=frozenset(), copies=None, read=None, judged=None):
     """The burn's queue: every un-annotated row, round-robin across the series,
     newest first inside each one.
 
@@ -283,17 +288,20 @@ def backlog(rows, annotate_blocked=(), solve_blocked=(), only=(), index=None, kn
     narrows the queue to those series keys. With the clue `index`, a row to be
     solved cold whose clues are a held puzzle's is left out (without_copies),
     but one of `known` (queued_already()), judged when it was queued. A dict
-    passed as `copies` is given {id left out as a copy: the puzzle it copies}."""
+    passed as `copies` is given {id left out as a copy: the puzzle it copies}. With `judged` (burn_facts.Judged) no
+    puzzle file is opened: a runner has read them."""
     annotate_blocked, solve_blocked, only = set(annotate_blocked), set(solve_blocked), set(only)
     blocked = annotate_blocked | solve_blocked
-    again = hinted_retries([p for p in rows if p["id"] not in blocked and p["id"] not in known], read)
+    again = ({p["id"] for p in rows if p["id"] not in blocked and p["id"] not in known and p.get("annotated")
+              and p.get("modelPartial") and judged.says(p["id"], "again")} if judged is not None
+             else hinted_retries([p for p in rows if p["id"] not in blocked and p["id"] not in known], read))
     todo = [p for p in rows
             if (not p["annotated"] or p["id"] in again) and p["id"] not in annotate_blocked and not row_hold(p)
             and (p.get("hasSolutions") or p.get("modelPartial") or p["id"] not in solve_blocked)
             and (not only or p["series"] in only)]
     import puzzle_paths
     with puzzle_paths.listed_once():   # it reads each cold solve's file: one listing a series, not one an id
-        todo = without_copies(todo, rows, index, known=known, copies=copies)
+        todo = without_copies(todo, rows, index, known=known, copies=copies, judged=judged)
     todo = without_reprint_twins(todo, copies)
     second = [p for p in todo if retry_row(p) and p["id"] not in solve_blocked]
     ids = {p["id"] for p in second}
@@ -318,7 +326,7 @@ def queued_now(rows, held_out=None, held=None):
                    os.environ.get("CT_SERIES", "").split())
 
 
-def without_copies(todo, rows, index=None, read=None, known=frozenset(), copies=None):
+def without_copies(todo, rows, index=None, read=None, known=frozenset(), copies=None, judged=None):
     """`todo` less the puzzles of puzzles/ whose cold solve would be paid for and
     then refused: they have no answers and their clues are a held puzzle's
     (clues_only.copy_of, as clues_only_rows leaves out a clues-only record).
@@ -332,7 +340,18 @@ def without_copies(todo, rows, index=None, read=None, known=frozenset(), copies=
     unsolved copies one is solved, the other then refused as the copy. A match
     that is unsolved and not queued (blocked, unreadable) holds no original.
     No `index`, no check, nor of an id in `known`. `read(id)` is the puzzle of an id, None where it has
-    no file (a clues-only row, already judged by clues_only_rows)."""
+    no file (a clues-only row, already judged by clues_only_rows). `judged`: a runner has looked them up (burn_facts.copies)."""
+    if judged is not None:
+        cold, kept = {p["id"] for p in todo if not p.get("hasSolutions") and not p.get("modelPartial")}, []
+        for p in todo:
+            pid = p["id"]
+            of = judged.copy_of(pid, lambda other, pid=pid: other in cold and copy_rank(other) < copy_rank(pid)) \
+                if pid in cold and pid not in known else None
+            if of is None:
+                kept.append(p)
+            elif copies is not None:
+                copies[pid] = of
+        return kept
     if index is None:
         return todo
     import clues_only
@@ -486,7 +505,17 @@ def queued_already():
     return frozenset(Path(path).read_text(encoding="utf-8").split()) if path else frozenset()
 
 
-def redo_apart(requests, rows, lights=misread_lights, known=frozenset()):
+def stands_apart(puzzle, lights=misread_lights):
+    """Whether `puzzle` is hinted in part, or owes a redo, and no clue it owes (nor a light linked to one) is in doubt."""
+    import annotate_check
+    due = annotate_check.to_write(puzzle, None)
+    if not due:     # None: the run takes the whole puzzle
+        return False
+    groups = {f"{e['number']}-{e['direction']}": e.get("group") or () for e in puzzle["entries"]}
+    return not {x for d in due for x in (d, *groups.get(d, ()))} & lights(puzzle)
+
+
+def redo_apart(requests, rows, lights=misread_lights, known=frozenset(), judged=None):
     """The redo and partly hinted puzzles that need not wait for a re-read of their scan: a redo writes only the clues
     it owes, so it waits when one of those (or a light linked to it) is in doubt, not when another
     clue of the puzzle is. A re-read asked for any other reason (`requests`) may be about any clue,
@@ -495,8 +524,8 @@ def redo_apart(requests, rows, lights=misread_lights, known=frozenset()):
     Of the requested puzzles only those `rows` (fresh_rows) has a clue to hint in are read: backlog() takes a fully
     hinted puzzle off the redo list alone (reannotate_tier), whose puzzles are all read here, so no answer about
     another one changes the queue. Reading every one asked for was ~25,000 files that cannot be queued, minutes
-    of a re-plan on a busy disk (12-23: each re-plan ran out its limit). Nor is one of `known` (queued_already())."""
-    import annotate_check
+    of a re-plan on a busy disk (12-23: each re-plan ran out its limit). Nor is one of `known` (queued_already()).
+    `judged` (burn_facts.Judged): a runner has read them all, and none is opened."""
     import puzzle_paths
     import shape_queue
     held = {r["id"] for r in requests if not set(r["why"]) <= {"printedClue", "clueCutShort"}}
@@ -508,15 +537,11 @@ def redo_apart(requests, rows, lights=misread_lights, known=frozenset()):
     with puzzle_paths.listed_once():   # each series listed once, not its year folders stat'd again an id
         for pid in (shape_queue.puzzle_ids() | ({r["id"] for r in requests} & owing)) - held - known:
             try:
-                puzzle = json.loads(puzzle_paths.find_listed(pid).read_text(encoding="utf-8"))
-                due = annotate_check.to_write(puzzle, None)
+                if (judged.says(pid, "apart") if judged is not None else
+                        stands_apart(json.loads(puzzle_paths.find_listed(pid).read_text(encoding="utf-8")), lights)):
+                    out.add(pid)
             except (AttributeError, KeyError, TypeError, OSError, ValueError, SystemExit):
                 continue
-            if not due:     # None: the run takes the whole puzzle
-                continue
-            groups = {f"{e['number']}-{e['direction']}": e.get("group") or () for e in puzzle["entries"]}
-            if not {x for d in due for x in (d, *groups.get(d, ()))} & lights(puzzle):
-                out.add(pid)
     return out
 
 
@@ -1206,9 +1231,10 @@ def print_backlog(annotate_blocked, solve_blocked):
     return 0
 
 
-def plan_backlog(annotate_blocked, solve_blocked, rows, known=frozenset(), began=None):
+def plan_backlog(annotate_blocked, solve_blocked, rows, known=frozenset(), began=None, judged=None):
     """(the ids of print_backlog's queue in order, the clues-only rows beside `rows`), off the `rows` in hand. `known`:
-    the ids queued already (queued_already)."""
+    the ids queued already (queued_already). `judged` (burn_facts.Judged): what a runner found in the puzzle files, `rows`
+    being its rows of those that may be queued: then none is opened here, nor the clue index."""
     import clue_cutoff
     import failed_inputs
     import scan_queue
@@ -1218,28 +1244,32 @@ def plan_backlog(annotate_blocked, solve_blocked, rows, known=frozenset(), began
     # Judged below without redo_apart: an answered puzzle by its doubts, one lacking answers by the cold hold.
     unsolvable = set(solve_blocked.split())
     settled = doubts | {r["id"] for r in rows if not r["annotated"] and cold_start_row(r, unsolvable)}
-    apart = redo_apart(requests, rows, known=known | settled)
+    apart = redo_apart(requests, rows, known=known | settled, judged=judged)
     rereads = {r["id"] for r in requests} - apart - doubts
     if requests:
         print(f"  {len(rereads)} OCR'd puzzles wait on a re-read of their scan, left out until it lands; {len(doubts)} "
               "answered ones with only a clue in doubt do not", file=sys.stderr)
     whole = {r["id"] for r in rows if r.get("hasSolutions") and not r["annotated"]}
     _progress("redos of a clue no re-read is about told apart", began)
-    from puzzle_write import clue_index
-    held_index = clue_index(edits=False)   # for edited files git stats all ~110k: over 4 minutes of a re-plan on a busy disk
-    held = clues_only_rows({r["id"] for r in rows}, index=held_index)
+    held_index = None
+    if judged is None:
+        from puzzle_write import clue_index
+        held_index = clue_index(edits=False)   # for edited files git stats all ~110k: over 4 minutes of a re-plan on a busy disk
+        held = clues_only_rows({r["id"] for r in rows}, index=held_index)
+    else:
+        held = judged.held()
     # A listed puzzle whose solution reread is still due is put off, not solved and hinted on answers the checker
     # will not overrule; it joins the queue by itself once its edition is read. Hand requests stay.
     # Asked of the puzzles that could be queued alone: each listed one's file is read, and most listed are hinted.
     could = queueable(rows)
-    waiting = best_effort("solution reread wait", lambda: reread_waiting(could, requested(rows)), set(), 0.4)
+    waiting = best_effort("solution reread wait", lambda: reread_waiting(could, requested(rows), change=judged and judged.may_change), set(), 0.4)
     if waiting:
         print(f"  {sum(1 for r in could if r['id'] in waiting and not r['annotated'])} unhinted puzzles wait on "
               f"their solution reread, left out until it lands; the newest page read the "
               f"ledgers here know of was read {newest_read(scan_queue.sources())}", file=sys.stderr)
     rereads |= waiting
     # Cold solves are held (cold_hold): only the hand requests and the puzzles solutions_wanted lets go lack answers here.
-    best_effort("cold release", lambda: refresh_release(rows + held), None, 0.4)
+    best_effort("cold release", lambda: refresh_release(rows + held, answered=judged and judged.answered), None, 0.4)
     cold = cold_hold(rows + held, requested(rows + held), solve_blocked.split())
     if cold:
         print(f"  {len(cold)} puzzles lack answers and wait for their solution (cold solves are held), left out",
@@ -1255,7 +1285,7 @@ def plan_backlog(annotate_blocked, solve_blocked, rows, known=frozenset(), began
     rereads = (rereads - free) | cold | by_hand
     copies, only = {}, os.environ.get("CT_SERIES", "").split()
     todo = backlog(rows + held, annotate_blocked.split() + sorted(rereads), solve_blocked.split(),
-                   only, index=held_index, known=known, copies=copies)
+                   only, index=held_index, known=known, copies=copies, judged=judged)
     _progress(f"queue of {len(todo)} ordered, {len(held)} held clues-only", began)
     for p in todo[:5]:
         when = (f"{p['year']:<10}" if "year" in p
@@ -1270,7 +1300,8 @@ def plan_backlog(annotate_blocked, solve_blocked, rows, known=frozenset(), began
     # reads: best_effort stores the rows made and goes on with only the
     # reread_unfixable holds, the next re-plan finishing the rest.
     ids = sorted(queued - known)  # one the queue holds already passed as it joined
-    cut = best_effort("clue cut-short gate", lambda: memo_gate(clue_cutoff, ids),
+    cut = best_effort("clue cut-short gate", lambda: memo_gate(clue_cutoff, ids) if judged is None else
+                      clue_cutoff.gate(ids, log=CUT_SHORT_LOG, judged=judged.cut()),
                       clue_cutoff.held_only(ids), 0.5)
     # "*": no re-read can mend the puzzle, whichever clue is in doubt
     # an answered puzzle, or a cold solve let go, waits only on doubt_holds
@@ -1281,7 +1312,7 @@ def plan_backlog(annotate_blocked, solve_blocked, rows, known=frozenset(), began
         print(f"  {len(cut)} puzzles hold a clue cut short or garbled (tools/clue_cutoff.py), left out until "
               "their source is read again", file=sys.stderr)
     failed = set(annotate_blocked.split()) - set(full := failed_inputs.full_held())
-    print_left_out(left_out(rows + held, queued | known, [
+    print_left_out((judged.left() if judged is not None else {}) | left_out(rows + held, queued | known, [
         ("not one of $CT_SERIES", {r["id"] for r in rows + held if only and r["series"] not in only}),
         ("held from hints too by tools/data/cold_hold.tsv (`all`)", set(full)),
         ("clues being corrected by hand (scan_queue.BY_HAND)", set(by_hand)),
@@ -1430,11 +1461,11 @@ def priority_ids(rows, series_window=None):
     return out
 
 
-def priority_first(queue, pinned, rows, tried=()):
+def priority_first(queue, pinned, rows, tried=(), priority=None):
     """pinned, then the queue's puzzles in priority_ids(rows), newest first,
-    leaving out those a failure is on record for (tried)."""
+    leaving out those a failure is on record for (tried). `priority`: those ids, when `rows` are not the whole index's."""
     inq, taken = set(queue), set(pinned)
-    return pinned + [pid for pid in priority_ids(rows)
+    return pinned + [pid for pid in (priority_ids(rows) if priority is None else priority)
                      if pid in inq and pid not in taken and pid not in tried]
 
 
@@ -1526,12 +1557,12 @@ def held_rows():
 RELEASE_EVERY = 6 * 3600
 
 
-def refresh_release(rows, now=None):
+def refresh_release(rows, now=None, answered=None):
     """Re-evaluate the held rows' release (solutions_wanted.refresh) when the last evaluation is older than
     RELEASE_EVERY or was made under other rules (solutions_wanted.rules_sig: a changed solutions_wanted.py or
     tools/data/cold_hold.tsv, or a new day, so a hold's end date is crossed at the next start, not up to 6 hours on);
     the burn's run start and the nightly call it. A failure leaves the last state standing. `rows` may be a function
-    giving them, called only when there is an evaluation to make."""
+    giving them, called only when there is an evaluation to make. `answered`: solutions_wanted.refresh's."""
     import solutions_wanted
     now = time.time() if now is None else now
     last = solutions_wanted._load()
@@ -1543,7 +1574,7 @@ def refresh_release(rows, now=None):
         held = [r for r in rows if cold_start_row(r) and r["id"] not in asked]
         if not held:  # nothing to judge: never write an empty state over the last one
             return
-        solutions_wanted.refresh(held)
+        solutions_wanted.refresh(held, answered=answered)
     except Exception as err:  # the last evaluation stands
         print(f"cold release refresh failed ({err}); the last evaluation stands", file=sys.stderr)
 
@@ -1634,13 +1665,13 @@ def hint_proved(puzzle):
     return proved | checked
 
 
-def reread_waiting(rows, asked=(), sources=None, read=held_puzzle):
+def reread_waiting(rows, asked=(), sources=None, read=held_puzzle, change=None):
     """The ids of `rows` put off while their solution reread is still due: listed by a registered fix reason (tools/reasons,
     tools/data/wrong_answers_unsure.json, solution_far_lag.json) and their source edition's ledger row not read since its
     REREAD stamp (fix_reasons.waiting, off scan_queue.sources(): the cached slim rows, never the filed.jsonl). The
     hinting a model would do on answers the checker will not overrule is wasted. Not deleted, not parked: the id is back
     in the next plan once the edition has been read after the fix. The hand requests (`asked`) are never put off, nor is
-    a puzzle no answer of which the reread may change (reread_can_change, off its file: `read`)."""
+    a puzzle no answer of which the reread may change (reread_can_change, off its file: `read`; or change(id), which says so)."""
     import fix_reasons
     import scan_queue
     held = scan_queue.sources() if sources is None else sources
@@ -1649,8 +1680,7 @@ def reread_waiting(rows, asked=(), sources=None, read=held_puzzle):
     for r in rows:
         pid = r["id"]
         if pid in held and pid not in asked and fix_reasons.waiting(pid, held[pid][2]):
-            puzzle = read(pid)
-            if puzzle is None or reread_can_change(puzzle):
+            if change(pid) if change else (puzzle := read(pid)) is None or reread_can_change(puzzle):
                 out.add(pid)
     return out
 
@@ -1742,7 +1772,7 @@ def cold_row(row, kept=False):
             and (not row.get("partial") or bool(row.get("modelPartial"))))
 
 
-def head_of_queue(queue, pinned, rows, wanted=(), tagged=(), small=(), asked=(), finish=(), tried=(), pending=(), mostly=()):
+def head_of_queue(queue, pinned, rows, wanted=(), tagged=(), small=(), asked=(), finish=(), tried=(), pending=(), mostly=(), judged=None):
     """(the queue newest first, the ids that go ahead of it in order): pinned
     (cut off by a lockout), then the hand requests (asked, requested()), then
     the redo puzzles (redo_first; owner 12-04), then
@@ -1761,7 +1791,7 @@ def head_of_queue(queue, pinned, rows, wanted=(), tagged=(), small=(), asked=(),
     `mostly` (solutions_wanted.mostly_ids: released with most of their answers already filed, so only the few blank lights
     are solved), then the rest in their order. A cold solve in `pending` (reread_pending(): another machine is about to
     file its printed answers) goes after the others, a `mostly` one excepted. A second solve (retry_row, none of `tried`)
-    goes after every one of them."""
+    goes after every one of them. `judged` (burn_facts.Judged) has the lists made of the whole index, which `rows` is not then."""
     queue = newest_first(queue, rows)
     straight = {r["id"] for r in rows if r.get("style")}
     # The re-annotation tier is pinned by nothing but a lockout: promote(),
@@ -1780,7 +1810,7 @@ def head_of_queue(queue, pinned, rows, wanted=(), tagged=(), small=(), asked=(),
     # is no bag tail and used to wait behind every new puzzle).
     pinned = redo_first([pid for pid in queue if pid not in straight], pinned, rows)
     redo_end = len(pinned)
-    pinned = priority_first(queue, pinned, rows, tried)
+    pinned = priority_first(queue, pinned, rows, tried, judged and judged.whole["priority"])
     priority_end = len(pinned)
     # owner 10-22: "don't add the ones that we tried before or see unlikely to
     # work": only an answered puzzle with no annotate or solve failure on record
@@ -1801,7 +1831,7 @@ def head_of_queue(queue, pinned, rows, wanted=(), tagged=(), small=(), asked=(),
     pinned = promote(cryptic, pinned, wanted)
     marks.append(len(pinned))
     pinned = first_issues(cryptic, pinned)
-    pinned = oldest_per_series(cryptic, pinned, rows)
+    pinned = oldest_per_series(cryptic, pinned, rows, oldest=judged and judged.whole["oldest"])
     marks.append(len(pinned))
     pinned = promote(cryptic, pinned, tagged)
     marks.append(len(pinned))
@@ -1906,31 +1936,31 @@ def cover_first(pinned):
     return 0
 
 
-def lead_order(given, pinned, rows, wanted=(), tagged=(), tried=(), pending=()):
+def lead_order(given, pinned, rows, wanted=(), tagged=(), tried=(), pending=(), judged=None):
     """head_of_queue()'s order of `given`, off the rows and the small lists beside them: no puzzle file is read."""
     from solutions_wanted import mostly_ids
     return head_of_queue(given, pinned, rows, wanted, tagged, small_series(), requested(rows), finish_off_series(), tried,
-                         pending, mostly_ids())
+                         pending, mostly_ids(), judged)
 
 
-def order_queue(given, pinned, rows, tagged=(), tried=(), pending=()):
+def order_queue(given, pinned, rows, tagged=(), tried=(), pending=(), judged=None):
     """The ids `given` in cover_first()'s order, each once, None when it is no order at all (all_given). /showcase/'s
     picks and the indicator cover are asked for where they change what is next: not of a queue of FEW or less, nor when
     FEW puzzles go ahead of both, nor when no more than FEW answered ones are left for them to order. Both read rows of
     the whole corpus, and until 12-27 took up to 8 minutes of a re-plan and were stopped short, for a queue whose 697
-    first puzzles they do not touch."""
+    first puzzles they do not touch. `judged` (burn_facts.Judged): a runner has made both."""
     import indicator_cover
     small, finish, cut = small_series(), finish_off_series(), len(pinned)
-    first = lead_order(given, pinned, rows, (), tagged, tried, pending)
+    first = lead_order(given, pinned, rows, (), tagged, tried, pending, judged)
     _early(all_given(given, indicator_cover.order(first[0], {}, {}, first[1])[0]))
     rows_by, front = {r["id"]: r for r in rows}, set(first[1])
     ahead = first[2][0]
     behind = sum(1 for p in first[0] if not cold_row(rows_by.get(p), p in front)) - ahead
     few = len(given) <= FEW or ahead >= FEW or behind <= FEW
-    wanted = set() if few else best_effort("showcase", showcase_wanted, set(), 0.4)
+    wanted = set() if few else set(judged.whole["wanted"]) if judged is not None else best_effort("showcase", showcase_wanted, set(), 0.4)
 
     def lead(wanted):
-        return lead_order(given, pinned, rows, wanted, tagged, tried, pending)
+        return lead_order(given, pinned, rows, wanted, tagged, tried, pending, judged)
     queue, pinned, n = lead(wanted) if wanted else first
     print(f"requested: {n[5]} queued puzzles on tools/data/burn_requests.json go first"
           + (f" ({', '.join(pinned[cut:cut + n[5]])})" if n[5] else ""), file=sys.stderr)
@@ -1963,7 +1993,8 @@ def order_queue(given, pinned, rows, tagged=(), tried=(), pending=()):
           f"the other {len(queue)}", file=sys.stderr)
     uncovered = indicator_cover.order(queue, {}, {}, pinned)[0]
     _early(all_given(given, uncovered + cold_tail))
-    ordered, picks, weight = (uncovered, [], {}) if few else best_effort(
+    ordered, picks, weight = (uncovered, [], {}) if few else indicator_cover.plan_judged(
+        queue, pinned, judged.whole["unlinked"], judged.facts) if judged is not None else best_effort(
         "indicator cover", lambda: indicator_cover.plan(queue, pinned), (uncovered, [], {}), 1.0)
     reached = set().union(*(m for _, m in picks))
     head = ", ".join(f"{pid} ({len(m)})" for pid, m in picks[:4])
@@ -1988,9 +2019,13 @@ def replan(prefix, pinned):
 
     A step that fails or runs out of time costs its own part: no new id joins, or none leaves, or the order is the early
     one. No puzzle file is read for its row: one changed since read_changed last ran joins at a later plan. Exits 75
-    when it is out of time with no order but the early one."""
+    when it is out of time with no order but the early one.
+
+    What it asks of the puzzle files a GitHub runner has read (tools/burn_facts.py), so none is opened here but one
+    changed here and not yet on master. Only with no such file at hand, or an old one, are they read here."""
     import contextlib
 
+    import burn_facts
     import failed_inputs
     import index_store
     import puzzle_paths
@@ -2021,17 +2056,33 @@ def replan(prefix, pinned):
     try:
         with shape_queue.steady(), puzzle_paths.listed_once():
             with stage("early order"):
-                listed = index_store.listed_rows(INDEX)
+                judged = attempt("the runner's file", burn_facts.at_hand, None, 0.4)
+                if judged is None:
+                    listed = index_store.listed_rows(INDEX)
+                    on_record = rows_on_record(listed)
+                else:
+                    print(f"re-plan: by the runner's file of {judged.age() / 60:.0f} min ago: {len(judged.facts)} puzzles, "
+                          "none of which is opened here", file=sys.stderr)
+                    listed = on_record = judged.rows() + judged.held() + list(index_rows_of(judged.lacks(given)).values())
                 tagged = notable_tags(listed)
-                on_record = rows_on_record(listed)
-                first = order_early(given, pinned, on_record, tagged, failed_inputs.last_skipped())
+                first = order_early(given, pinned, on_record, tagged, failed_inputs.last_skipped(), judged)
                 json_merge.write_atomic(file("early"), "".join(f"{i}\n" for i in first), sync=False)
         os.environ.pop("CT_PLAN_EARLY", None)   # a later order holds other ids than `in` does until the end
         prune_redo_list()   # before the list is held again below
         with shape_queue.steady(), puzzle_paths.listed_once():
-            unread = set()
+            unread, done = set(), set()
             with stage("changed puzzles listed"):
-                fresh = attempt("changed puzzles", lambda: fresh_rows(listed, unread=unread, look=False), None, 0.4)
+                if judged is not None:   # `given` is in `held` too, but at a start
+                    mine = set(given) | (set(file("held").read_text(encoding="utf-8").split()) if file("held").exists() else set())
+                    attempt("puzzles changed here", lambda: judged.settle(mine), None, 0.4)
+                    done = attempt("finished puzzles", lambda: judged.finished(given), set(), 0.4) - set(pinned)
+                else:
+                    done = attempt("renamed puzzles", lambda: renamed_away(given), set(), 0.4) - set(pinned)
+                if done:
+                    print(f"re-plan: {len(done)} queued puzzles are hinted, renamed or gone, and leave the queue: "
+                          f"{' '.join(sorted(done))}", file=sys.stderr)
+                fresh = judged.rows() + list(attempt("queued puzzles the runner's file lacks", lambda: fresh_rows_of(
+                    [i for i in judged.lacks(given) if i not in done]), {}, 0.4).values()) if judged is not None else attempt("changed puzzles", lambda: fresh_rows(listed, unread=unread, look=False), None, 0.4)
                 rows = on_record if fresh is None else fresh
                 if unread:
                     print(f"re-plan: {len(unread)} changed puzzles are not read yet and join at a later one", file=sys.stderr)
@@ -2042,22 +2093,26 @@ def replan(prefix, pinned):
                 if blocked and fresh is not None and file("held").exists():
                     known = frozenset(file("held").read_text(encoding="utf-8").split())
                     ids, held = attempt("backlog", lambda: plan_backlog(
-                        " ".join(blocked["annotate"]), " ".join(blocked["solve"]), rows, known), ([], []), 0.6)
+                        " ".join(blocked["annotate"]), " ".join(blocked["solve"]), rows, known, judged=judged), ([], []), 0.6)
                     new = [i for i in dict.fromkeys(ids) if i not in known and i not in unread]
+            if judged is not None:
+                held = judged.held()   # the queue holds such ones too, whatever became of the backlog
             given = list(dict.fromkeys([*given, *new]))
             if new:
                 # `early` last: a planner stopped between the three leaves an order that is not of `in`, which is refused.
-                first = order_early(given, pinned, rows + held, tagged, failed_inputs.last_skipped())
+                first = order_early(given, pinned, rows + held, tagged, failed_inputs.last_skipped(), judged)
                 for name, ids in (("new", new), ("in", given), ("early", first)):
                     json_merge.write_atomic(file(name), "".join(f"{i}\n" for i in ids), sync=False)
             with stage("waiting on a reread"):
-                wait = attempt("waiting on a reread", lambda: leaving(given, pinned, rows + held), [], 0.5)
+                wait = attempt("waiting on a reread", lambda: leaving(
+                    [i for i in given if i not in done], pinned, rows + held, judged and judged.may_change), [], 0.5)
+            wait = [*wait, *(i for i in given if i in done)]
             gone = set(wait)
             given = [i for i in given if i not in gone]
             with stage("order"):
                 tried = {i for ids in (blocked or {}).values() for i in ids}
                 order = order_queue(given, pinned, rows + held, tagged, tried,
-                                    attempt("reread pending", reread_pending, set(), 0.4)) if given else []
+                                    attempt("reread pending", reread_pending, set(), 0.4), judged) if given else []
     finally:
         stages.append(f"peak {_peak_mb()} MB")
         print(f"re-plan stages: {', '.join(stages)}; {time.time() - since:.0f}s in all", file=sys.stderr, flush=True)
@@ -2069,21 +2124,31 @@ def replan(prefix, pinned):
     return 0
 
 
-def order_early(given, pinned, rows, tagged, tried):
+def renamed_away(ids):
+    """Those of `ids` that tools/data/renamed_ids.json gives another id, with no file under the old one: they cannot be
+    solved, and as rows they made the renamed puzzle a copy of itself (12-27: seven Guardians, queued as canberra-8207..)."""
+    import clues_only
+    import puzzle_paths
+    import renamed_ids
+    now = renamed_ids.read(REPO / "tools" / "data" / "renamed_ids.json")
+    return {i for i in ids if i in now and not puzzle_paths.find_listed(i) and not clues_only.find(i)}
+
+
+def order_early(given, pinned, rows, tagged, tried, judged=None):
     """replan()'s first order, of exactly the ids `given`."""
     import indicator_cover
-    queue, front, _ = lead_order(given, pinned, rows, (), tagged, tried)
+    queue, front, _ = lead_order(given, pinned, rows, (), tagged, tried, judged=judged)
     return all_given(given, indicator_cover.order(queue, {}, {}, front)[0])
 
 
-def leaving(given, pinned, rows):
+def leaving(given, pinned, rows, change=None):
     """waiting_ids() of `given`, off the rows in hand; an id none of them names is looked at by itself (cold_rows)."""
     import failed_inputs
     wanted = set(given)
     rows = cold_rows(given, {r["id"]: r for r in rows if r["id"] in wanted})
     solve = solve_held_out(rows)
     cold = cold_hold(rows, (), solve)
-    return waiting_ids(given, pinned, cold=cold, free=cold_let_go(rows, cold, solve), full=failed_inputs.full_held(given))
+    return waiting_ids(given, pinned, cold=cold, free=cold_let_go(rows, cold, solve), full=failed_inputs.full_held(given), change=change)
 
 
 def _peak_mb():
@@ -2110,7 +2175,7 @@ def _early(ordered):
         json_merge.write_atomic(path, "\n".join(ordered) + "\n", sync=False)
 
 
-def waiting_ids(given, pinned=(), asked=None, sources=None, cold=(), free=(), full=(), read=held_puzzle):
+def waiting_ids(given, pinned=(), asked=None, sources=None, cold=(), free=(), full=(), read=held_puzzle, change=None):
     """The ids of `given` (in order, once each) the burn's re-plan takes off its queue: still waiting on a solution
     reread (reread_waiting), or `cold`: lacking answers while cold solves are held (cold_hold). A cold solve let go (`free`, cold_let_go) waits on no reread. The lockout
     cut-offs and resumed runs (`pinned`) and the hand requests (`asked`, else requested()) stay, but a hand request
@@ -2118,7 +2183,7 @@ def waiting_ids(given, pinned=(), asked=None, sources=None, cold=(), free=(), fu
     return through --backlog once their edition has been read; a held cold solve when the hold lifts for it."""
     given = list(dict.fromkeys(given))
     asked = set(requested([]) if asked is None else asked) | set(pinned)
-    gone = reread_waiting([{"id": i} for i in given], asked, sources, read) - set(free) | (set(cold) - asked) | (set(full) - set(pinned))
+    gone = reread_waiting([{"id": i} for i in given], asked, sources, read, change) - set(free) | (set(cold) - asked) | (set(full) - set(pinned))
     return [i for i in given if i in gone]
 
 

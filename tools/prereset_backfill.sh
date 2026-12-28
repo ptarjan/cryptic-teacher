@@ -1543,7 +1543,8 @@ pool_replan() {
   t0=${EPOCHREALTIME/[.,]/}
   (
     # Nothing stands still for it, so it does not start on a host short of memory either: it is put off (below).
-    CT_WHOLE_SET_MEMORY_S=$((queue_s * 2)) whole_set_turn "the burn's re-plan"
+    # By the runner's file it is no pass over the set (about 100 MB), and waits for nobody.
+    python3 tools/burn_facts.py fresh || CT_WHOLE_SET_MEMORY_S=$((queue_s * 2)) whole_set_turn "the burn's re-plan"
     t0=${EPOCHREALTIME/[.,]/}
     echo "$t0" >"$f.began.tmp" && mv "$f.began.tmp" "$f.began"
     # The planner's soft deadline (tools/budget.py), well inside the kill: a
@@ -1659,6 +1660,8 @@ pool_read_changed() {
   [ "$DRY_RUN" != 1 ] || return 0
   pool_has >"$RUNS/.rows_queued"
   ( ( exec 8>"$RUNS/.rows.lock" && flock -n 8 || exit 0
+      # The runner's file has read them: nothing to read here, and what is new in it joins at a plan, which is cheap then.
+      if python3 tools/burn_facts.py fresh; then sleep "$POOL_READ_GAP"; : >"$RUNS/.rows_joined"; exit 0; fi
       # Not within a quarter of an hour of the last one's end, however soon a reload plans again: 300 MB each.
       sleep $(( $(stat -c %Y "$RUNS/.rows_read" 2>/dev/null || echo 0) + POOL_READ_GAP - $(date +%s) )) 2>/dev/null
       whole_set_turn "the burn's changed puzzles"

@@ -94,7 +94,11 @@ time `master` has moved, and pushes the answers as the one commit of the branch 
 how many clues are due, whether a clue asks for the page, which launch checks refuse it, and its index row. A pick fetches
 that file and opens no puzzle. A puzzle `master` changed since it was judged waits for the next file. Home adds what only it
 has: the leases, the failure ledger, kept fills, blog posts and page images. With no file younger than an hour and a half home reads
-the puzzles itself, as before.
+the puzzles itself, as before. The burn's re-plan goes by the same file (`prereset_plan.replan`), so it waits for no
+other pass over the set: the file's first line has the lists made of every puzzle (the oldest of each series, `/showcase/`'s
+picks, the indicators no hint links yet), and each puzzle's line which held puzzles it copies, which clues look cut short
+and whether a reread may change an answer. A puzzle new in it joins the queue at the next plan, a quarter of an hour
+at most; one that has nothing left to do leaves. A puzzle changed here and not on `master` yet is judged here.
 
 **What home starts meanwhile.** While the cloud takes work, the burn starts at home only what is home's: the
 puzzles above that must stay, those its launch checks refuse, those the cloud had and did not land, conversations

@@ -936,26 +936,39 @@ def copy_of(record, index=None, original=None):
     unsolved puzzle of puzzles/ is in the index itself, and `original(id)`
     says which of its matches count, so that of two unsolved copies one stays
     solvable (prereset_plan.backlog); None counts them all."""
-    import clue_index
     from puzzle_write import clue_index as held_index
+    index = index or held_index()
+    keys, strict = _asked(record)
+    # An OCR misread (a stray clue number, a cut tail) drops the exact clues
+    # under the filing's 80%, the solve's repairs lift it over again: so a
+    # copy is also a puzzle whose other clues are these misread (garbled_matches).
+    hits = [h for h in index.matches(record["id"], keys) if original is None or original(h[0])]
+    hits = hits or [h for h in index.garbled_matches(record["id"], keys, **strict)
+                    if original is None or original(h[0])]
+    return (hits[0][0], hits[0][1], hits[0][2]) if hits else None
+
+
+def like(record, index):
+    """The ids copy_of() asks its `original` about, in the order it does, whatever that answers."""
+    keys, strict = _asked(record)
+    return list(dict.fromkeys(h[0] for h in [*index.matches(record["id"], keys),
+                                             *index.garbled_matches(record["id"], keys, **strict)]))
+
+
+def _asked(record):
+    """(the clue keys of `record`, how alike a misread copy of it must be: garbled_matches' arguments)."""
+    import clue_index
     if "entries" in record:
         texts = [e.get("clue") if isinstance(e.get("clue"), str) else (e.get("clue") or {}).get("text")
                  for e in record["entries"]]
     else:
         texts = [(light.get("clue") or {}).get("text")
                  for lights in (record.get("clues") or {}).values() for light in lights]
-    index = index or held_index()
     keys = clue_index.clue_keys({"entries": [{"clue": t} for t in texts if t]})
-    # An OCR misread (a stray clue number, a cut tail) drops the exact clues
-    # under the filing's 80%, the solve's repairs lift it over again: so a
-    # copy is also a puzzle whose other clues are these misread (garbled_matches).
-    hits = [h for h in index.matches(record["id"], keys) if original is None or original(h[0])]
     # A grid puzzle's reworded rerun is not a misread copy: see REPRINT_SIMILARITY.
     strict = ({"similarity": clue_index.REPRINT_SIMILARITY, "threshold": clue_index.THRESHOLD}
               if "entries" in record else {})
-    hits = hits or [h for h in index.garbled_matches(record["id"], keys, **strict)
-                    if original is None or original(h[0])]
-    return (hits[0][0], hits[0][1], hits[0][2]) if hits else None
+    return keys, strict
 
 
 def fold_copies(write=True, index=None):

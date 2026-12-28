@@ -103,6 +103,70 @@ class Facts(unittest.TestCase):
             bag = cb.bagger(cb.root(), list(cb.FACTS))
             self.assertEqual(bag("times-1", ["times-2", "times-3"], lambda pid: True), (["times-1", "times-2"], False))
 
+    def at_hand(self, facts, **whole):
+        lists = {"priority": [], "oldest": [], "wanted": [], "unlinked": [], "left": {}, "unread": [], **whole}
+        return burn_facts.Judged({"commit": "c", "at": time.time(), "whole": lists}, facts)
+
+    def test_a_file_without_the_lists_of_a_plan_is_not_planned_by(self):
+        with mock.patch.object(burn_facts, "fetch"):
+            self.assertIsNone(burn_facts.at_hand())
+            for head, want in (({}, False), ({"whole": {}}, True), ({"whole": {}, "at": time.time() - burn_facts.OLD_S - 60}, False)):
+                with gzip.open(cb.root() / burn_facts.FILE, "wt") as f:
+                    f.write(json.dumps({"commit": "c", "at": time.time(), **head}) + "\n" + f"times-1\t{json.dumps(judged('times-1'))}\n")
+                self.assertEqual(burn_facts.at_hand() is not None, want)
+            with gzip.open(cb.root() / burn_facts.FILE, "wt") as f:
+                f.write(json.dumps({"commit": "c", "at": time.time() - burn_facts.OLD_S + 60, "whole": {}}) + "\n")
+            self.assertIsNone(burn_facts.at_hand(burn_facts.START_S))   # too old by the time a plan reads it
+
+    def test_a_copy_is_judged_as_home_would(self):
+        rows = {"times-1": {}, "times-2": {"hasSolutions": True}, "times-3": {}, "times-4": {}}
+        fact = {"like": ["times-4", "times-1", "times-2", "times-3"]}
+        burn_facts.settle_copies("book-9", fact, rows, {"times-1", "times-3"})   # times-4 is unsolved and never queued
+        self.assertEqual(fact, {"like": ["times-1"], "like_of": "times-2"})
+        self.assertEqual(self.at_hand({"book-9": fact}).copy_of("book-9", lambda o: True), "times-1")
+        self.assertEqual(self.at_hand({"book-9": fact}).copy_of("book-9", lambda o: False), "times-2")
+        cold = [{"id": "book-9", "series": "book"}, {"id": "times-1", "series": "times"}]
+        held = self.at_hand({"book-9": {"like": ["times-1"]}, "times-1": {"like": ["book-9"]}})
+        copies = {}
+        self.assertEqual([p["id"] for p in prereset_plan.without_copies(cold, cold, judged=held, copies=copies)], ["times-1"])
+        self.assertEqual(copies, {"book-9": "times-1"})
+
+    def test_only_what_is_here_and_on_master_as_judged_may_join(self):
+        held = self.at_hand({p: judged(p) for p in ("times-1", "times-2", "times-3", "times-4")})
+        blobs = {"HEAD:puzzles/times-2.json": "b2", "origin/master:puzzles/times-3.json": "b2", "HEAD:puzzles/times-4.json": "b2"}
+        with mock.patch.object(burn_facts, "_blobs", lambda names: [blobs.get(n, "b1") for n in names]), \
+             mock.patch.object(cb, "unpushed", set):
+            held.settle({"times-4"})
+        self.assertEqual(list(held.facts), ["times-1", "times-4"])   # times-4 is queued: its place is still asked
+        with mock.patch.object(burn_facts, "_git", side_effect=subprocess.CalledProcessError(1, "git")), \
+             mock.patch.object(cb, "unpushed", set):
+            held.settle({"times-4"})
+        self.assertEqual(list(held.facts), ["times-4"])
+
+    def test_a_puzzle_with_nothing_left_leaves_the_queue(self):
+        held = self.at_hand({"times-1": judged("times-1")}, unread=["times-2"])
+        at = {f"times-{n}": burn_facts.REPO / "puzzles" / f"times-{n}.json" for n in (3, 4, 5)}
+        blobs = {"HEAD:puzzles/times-4.json": "b2"}
+        with mock.patch.object(burn_facts, "_blobs", lambda names: [blobs.get(n, "b1") for n in names]), \
+             mock.patch.object(cb, "unpushed", lambda: {"times-5"}), mock.patch.object(puzzle_paths, "find_listed", at.get), \
+             mock.patch("clues_only.find", lambda pid: None):
+            self.assertEqual(held.finished([f"times-{n}" for n in range(1, 7)]), {"times-3", "times-6"})
+
+    def test_the_cover_is_the_one_made_off_the_files(self):
+        import indicator_cover
+        unlinked = [["anagram", "wild", 5], ["hidden", "in", 3], ["reversal", "back", 9]]
+        facts = {"a": {"covers": [["hidden", "in"]]}, "b": {"covers": [["anagram", "wild"], ["reversal", "back"]]},
+                 "c": {}, "d": {"links": [["reversal", "back"]]}}   # d is hinted in part, and not in this queue
+        order, picks, weight = indicator_cover.plan_judged(["c", "a", "b"], [], unlinked, facts)
+        self.assertEqual((order, [p for p, _ in picks]), (["b", "a", "c"], ["b", "a"]))
+        self.assertEqual(weight, {("anagram", "wild"): 5, ("hidden", "in"): 3})
+
+    def test_the_gate_goes_by_the_judged_clues(self):
+        import clue_cutoff
+        cut = {"times-1": {"found": {"1-across": "cut"}, "spliced": {}, "texts": {"1-across": "x"}, "ocr": False, "channel": None}}
+        with mock.patch.object(puzzle_paths, "find_listed", side_effect=AssertionError("a file is looked for")):
+            self.assertEqual(clue_cutoff.gate(["times-1", "times-2"], judged=cut), {"times-1": {"1-across": "cut"}})
+
 
 if __name__ == "__main__":
     unittest.main()

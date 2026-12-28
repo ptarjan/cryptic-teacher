@@ -349,8 +349,23 @@ def held_only(pids):
     return {pid: {"*": unfix[pid]} for pid in pids if pid in unfix}
 
 
-def gate(pids, read=None, log=None):
-    """{puzzle id: {entry id: why}} for the ids in `pids` whose file shows a cut-short clue.
+def judged_row(puzzle):
+    """puzzle_row() of `puzzle` for a gate elsewhere (burn_facts), the exempt lights dropped and the channel its page came
+    by beside it; None when no clue is in doubt."""
+    import provenance
+    from groups import entry_id
+    found, spliced = suspects(puzzle), spliced_lights(puzzle)
+    if not found and not spliced:
+        return None
+    channel = (puzzle.get("source") or {}).get("retrievedFrom")
+    return {"found": found, "spliced": spliced, "channel": channel, "ocr": channel in provenance.OCR_CHANNELS,
+            "texts": {entry_id(e): e["clue"].get("text") for e in puzzle.get("entries", ())
+                      if isinstance(e.get("clue"), dict) and entry_id(e) in {**found, **spliced}}}
+
+
+def gate(pids, read=None, log=None, judged=None):
+    """{puzzle id: {entry id: why}} for the ids in `pids` whose file shows a cut-short clue. With `judged` ({id:
+    judged_row()}) no file is opened: an id it does not have has no clue in doubt.
 
     `read(pid)` returns the puzzle dict (default: its file in the checkout, with
     the raw suspects of each file held in the row cache). An OCR'd
@@ -369,9 +384,9 @@ def gate(pids, read=None, log=None):
     pids = list(pids)
     flagged = {}
     held = unfixable()
-    skip = exempt()
+    skip = exempt() if judged is None else ()   # judged_row dropped them
     with puzzle_paths.listed_once():
-        if read is None:
+        if read is None and judged is None:
             import row_cache
             paths = {pid: puzzle_paths.find_listed(pid) for pid in pids if pid not in held}
             have = sorted({p for p in paths.values() if p is not None})
@@ -387,7 +402,7 @@ def gate(pids, read=None, log=None):
                 flagged[pid] = {"*": held[pid]}
                 continue
             if read is None:
-                row = rows.get(paths[pid])
+                row = rows.get(paths[pid]) if judged is None else judged.get(pid)
                 if row is None:  # queued, then renamed or removed: skip it
                     continue
                 found = {k: v for k, v in row["found"].items() if (pid, k) not in skip}
@@ -410,7 +425,8 @@ def gate(pids, read=None, log=None):
             if spliced:  # the whole puzzle waits (prereset_plan.doubt_holds); the reread is asked, a mended text lifts it
                 flagged[pid] = {**found, "*": "a neighbouring clue's words are spliced into " + ", ".join(spliced)}
             if ocr:
-                scan_queue.request_reread(puzzle if read else _reload(paths[pid]), shown, ["clueCutShort"])
+                scan_queue.request_reread(puzzle if read else _reload(paths[pid]) if judged is None
+                                          else {"id": pid, "source": {"retrievedFrom": row["channel"]}}, shown, ["clueCutShort"])
             elif log:
                 with open(log, "a", encoding="utf-8") as f:
                     f.write(json.dumps({"id": pid, "lights": found}) + "\n")
