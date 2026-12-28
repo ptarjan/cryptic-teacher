@@ -156,8 +156,9 @@ So a not-landed row is always home's, and so is its reason. A bag goes as a whol
 for each result `landed` or `home` with why. The runner moves it in the same atomic push as the puzzles, and every
 writer moves it only from the state it read, so a result is on `master` exactly when the ledger says `landed`. Home
 lands a result itself only after `home` stands there. It takes one back when the runner left it, when it has waited
-too long (`WAIT_S` in `tools/cloud_landings.py`), or when the setting is home again: a workflow that is down
-costs that wait and nothing else.
+`WAIT_S` (`tools/cloud_landings.py`) and the runner has said nothing of any result for as long, when the runner takes no
+more of its batch (`MARGIN_S` before the leases end), or when the setting is home again. A workflow that is down costs
+that wait and nothing else, and one that is only behind keeps its queue.
 
 **When master moved first.** A session reads `master`, which can be ahead of home's tree. Before home lands a result it
 looks at each puzzle on `master` as the last poll fetched it: one whose answers, or hints, are there already is settled

@@ -239,6 +239,28 @@ class Ledger(t.Origin):
         self.assertEqual(self.home(), ["times-1"])
         self.assertEqual(cb.batches()["batch-a"].get("closed"), None)
 
+    def test_a_runner_that_is_only_behind_keeps_its_queue_while_it_can_take_it(self):
+        self.offered("batch-a", "times-1", "times-2")
+        ok = t.result(base=self.base)
+        self.push("batch-a", {"times-1": ok, "times-2": ok})
+        began, wait = time.time(), cl.WAIT_S + 5
+        cb.poll(now=began)
+        cl.change(lambda ledger: cl.settle(ledger, "batch-a", "times-1", "landed", at=int(began + wait - 60)))
+        cb.poll(now=began + wait)
+        self.assertEqual(self.home(), [])
+        cb.poll(now=cb.batches()["batch-a"]["until"] - cl.MARGIN_S + 5)   # the runner takes none of it from here on
+        self.assertEqual(self.home(), ["times-2"])
+
+    def test_the_runner_says_when_it_judged(self):
+        self.offered("batch-a", "times-1")
+        self.push("batch-a", {"times-1": t.result(base=self.base)})
+        left = self.dir / "turn" / "left"
+        left.mkdir(parents=True)
+        (left / "times-1").write_text("a page image\n")
+        new, branch, _ = cl.verdicts(self.dir / "turn").split()
+        self.git("push", "-q", "-f", "origin", f"{new}:refs/heads/{branch}")
+        self.assertAlmostEqual(cl.read()[0]["batch-a"]["done"]["times-1"]["at"], time.time(), delta=60)
+
     def test_home_lands_them_when_the_setting_goes_back(self):
         self.offered("batch-a", "times-1")
         self.push("batch-a", {"times-1": t.result(base=self.base)})

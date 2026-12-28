@@ -20,6 +20,7 @@ that home parses only the ids it asks for. A fact is of one version of the puzzl
 that master has changed since, and the next file has it. What the runner cannot know is no part of a fact and is asked
 at home: the ledgers, leases, fills and blog posts kept there, and whether a page picture is on the share.
 """
+import contextlib
 import gzip
 import json
 import os
@@ -369,9 +370,25 @@ def waits():
         return False
     try:
         with gzip.open(_kept(), "rt", encoding="utf-8") as f:
-            return time.time() - json.loads(f.readline())["at"] < SILENT_S
+            age = time.time() - json.loads(f.readline())["at"]
     except (OSError, EOFError, ValueError, KeyError):
         return False
+    if age > OLD_S:
+        start_runner()
+    return age < SILENT_S
+
+
+def start_runner():
+    """Have the workflow run, asked once in START_S: its chain of runs breaks at one that fails, and GitHub's clock can
+    leave it down for hours. One that runs already goes on."""
+    import gitio
+    asked = _kept().with_name("burn-facts.asked")
+    with contextlib.suppress(OSError):
+        if time.time() - asked.stat().st_mtime < START_S:
+            return
+    asked.touch()
+    if why := gitio.start_workflow("burn-facts.yml", REPO):
+        print(f"facts: the runner's workflow did not start: {why}")
 
 
 def main(argv):

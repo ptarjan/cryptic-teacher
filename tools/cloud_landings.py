@@ -12,12 +12,13 @@ so back to home takes effect at the next poll, for what is out as well.
     python3 tools/cloud_burn.py land [home|cloud]
 
 THE LEDGER is one commit without a parent on the branch BRANCH, holding FILE: {batch: {"jobs": [{ids, solve}], "until":
-epoch, "done": {a job's first id: {"what": "landed" or "home", "why", "reread"}}}}. Home writes a batch in as it sends
+epoch, "done": {a job's first id: {"what": "landed" or "home", "why", "reread", "at": when the runner said it}}}}. Home writes a batch in as it sends
 it, with the jobs it lent, so nothing else a session pushes is looked at. A job is settled by the first "what" written, and every
 write names the ledger it was made from (git's --force-with-lease), so of two at once one is refused and reads again. The
 runner writes "landed" in the same atomic push as the puzzles (tools/push_puzzle_commit.sh PUSH_WITH): a result is on
-master exactly when the ledger says so. Home writes "home" for one it has waited WAIT_S for (the workflow is down), and
-lands it only once that stands. So no result lands twice, whoever stops when.
+master exactly when the ledger says so. Home writes "home" for one that has waited WAIT_S with no verdict of the runner's
+on any result meanwhile (the workflow is down; a busy one keeps its queue), or that the runner takes no more, and lands
+it only once that stands. So no result lands twice, whoever stops when.
 
 A LEDGER HOME CANNOT READ OR WRITE settles nothing: its results wait, the runner's still, until a later poll can, and
 home says why in one line. Reading it writes no ref, since a send and a poll read it at once.
@@ -51,7 +52,7 @@ import gitio
 BRANCH = "burn-landings"
 FILE = "landings.json"
 WORKFLOW = "cloud-landings.yml"
-#: How long a result waits for the runner before home takes it back: several of the runner's turns.
+#: How long a result waits for a runner that says nothing before home takes it back: several of the runner's turns.
 WAIT_S = 1500
 #: The runner takes nothing so shortly before a batch's leases end.
 MARGIN_S = 900
@@ -133,11 +134,11 @@ def change(edit):
     raise AssertionError("not reached")
 
 
-def settle(ledger, batch, lead, what, why="", reread=None):
+def settle(ledger, batch, lead, what, why="", reread=None, at=None):
     """Write what became of a job, unless that stands already. A batch the ledger lacks cannot be landed by the runner."""
     if batch in ledger:
         ledger[batch]["done"].setdefault(lead, {"what": what, **({"why": why[:300]} if why else {}),
-                                                **({"reread": reread} if reread else {})})
+                                                **({"reread": reread} if reread else {}), **({"at": at} if at else {})})
 
 
 # --- home -----------------------------------------------------------------------
@@ -233,7 +234,11 @@ def sort_out(batch, rec, pushed, ledger, now):
         return {}, {}, len(pushed)
     done = dict(ledger.get(batch, {}).get("done", {}))
     open_ = [lead for lead in pushed if lead not in done]
-    late = [lead for lead in open_ if not at_cloud() or now - seen[lead] > WAIT_S or now > rec["until"]]
+    # A runner behind with its work has the rest of the leases to come to these, and what home
+    # takes from it home checks itself, about 360 MB a puzzle.
+    heard = max((said.get("at", 0) for r in ledger.values() for said in r.get("done", {}).values()), default=0)
+    late = [lead for lead in open_ if not at_cloud() or now - max(seen[lead], heard) > WAIT_S
+            or now > rec["until"] - MARGIN_S]
     if late:
         try:
             done.update(take_back(batch, late))
@@ -421,7 +426,7 @@ def verdicts(folder):
             if path.name in batch_of:
                 asks = Path(folder) / "reread" / path.name
                 settle(ledger, batch_of[path.name], path.name, what, path.read_text().strip() if what == "home" else "",
-                       json.loads(asks.read_text()) if what == "landed" and asks.exists() else None)
+                       json.loads(asks.read_text()) if what == "landed" and asks.exists() else None, at=int(time.time()))
     return "" if json.dumps(ledger, sort_keys=True) == before else f"{commit(ledger)} {BRANCH} {was}"
 
 
