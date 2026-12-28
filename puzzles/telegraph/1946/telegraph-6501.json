@@ -15,8 +15,141 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-28",
+  "check": "36 entries, 60 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "COTTER",
+    "sure": 97,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "SIGN",
+    "sure": 93,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "INVALID",
+    "sure": 97,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "SORRYLOOKS",
+    "sure": 95,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "HARDBAKE",
+    "sure": 95,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "MULETEER",
+    "sure": 97,
+    "flag": false
+   },
+   "8-across": {
+    "answer": "HOBO",
+    "sure": 96,
+    "flag": false
+   },
+   "9-across": {
+    "answer": "OPAQUE",
+    "sure": 98,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "GIVER",
+    "sure": 97,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "RUDDER",
+    "sure": 96,
+    "flag": false
+   },
+   "13-across": {
+    "answer": "CLAY",
+    "sure": 98,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "BRAT",
+    "sure": 95,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "PADDOCK",
+    "sure": 95,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "AGRA",
+    "sure": 98,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "GUNMETAL",
+    "sure": 96,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "ABATTOIR",
+    "sure": 98,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "BULLOCK",
+    "sure": 97,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "OCULIST",
+    "sure": 97,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "MAGGOT",
+    "sure": 97,
+    "flag": false
+   },
+   "26-down": {
+    "answer": "SHERRY",
+    "sure": 96,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "SHUT",
+    "sure": 92,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "ANGLER",
+    "sure": 95,
+    "flag": false
+   },
+   "29-down": {
+    "answer": "ANON",
+    "sure": 90,
+    "flag": false
+   },
+   "30-across": {
+    "answer": "UNION",
+    "sure": 96,
+    "flag": false
+   },
+   "33-across": {
+    "answer": "EXTINCT",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +162,31 @@
    "clue": {
     "text": "Peasant who eats fish if beheaded",
     "enumeration": "6"
+   },
+   "solution": "COTTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Peasant",
+      "at": 0,
+      "meaning": "a poor countryman, one who lived in a small rented cottage on a Scottish or Irish holding"
+     },
+     {
+      "text": "who eats fish if beheaded",
+      "at": 8,
+      "meaning": "take the head off the word, its first letter, and what remains is a sleek river animal that lives on fish"
+     }
+    ],
+    "explanation": {
+     "surface": "A countryman dines on fish even after losing his head.",
+     "walkthrough": "The beheading happens to the word, not to the peasant, and only the headless word eats fish.",
+     "definitionFit": "The word is an old one for a Scottish or Irish smallholder, and without its first letter it names a fish-eating river mammal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "beheaded"
+    }
    }
   },
   {
@@ -42,6 +200,12 @@
    "clue": {
     "text": "Some of the company that end of it and talks",
     "enumeration": "7"
+   },
+   "solution": "GOSSIPS",
+   "annotationWithheld": {
+    "why": "Clue as held: 'Some of the company that end of it and talks'. 'talks' defines GOSSIPS and the crossings fit, but the rest reads as garbled and no parse found gives the letters; no page image can be read to check the wording.",
+    "clue": "Some of the company that end of it and talks",
+    "answer": "GOSSIPS"
    }
   },
   {
@@ -55,6 +219,53 @@
    "clue": {
     "text": "Put poor ground up for lease, and get a cup for it",
     "enumeration": "6"
+   },
+   "solution": "GOBLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a cup",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 16,
+         "note": "in a down clue the letters run down the page, so up means they are read from the bottom"
+        }
+       ],
+       "parts": [
+        {
+         "words": "poor ground",
+         "at": 4,
+         "gives": "BOG",
+         "note": "a bog is wet, spongy land of little use to a farmer"
+        }
+       ]
+      },
+      {
+       "words": "lease",
+       "at": 23,
+       "gives": "LET",
+       "note": "to lease a property is to let it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A landowner rents out some worthless land and wins a trophy for doing so.",
+     "walkthrough": "'Up for lease' reads as one phrase about property; cut it after 'up'.",
+     "definitionFit": "It is a drinking vessel with a stem and a foot, but no handles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -68,6 +279,34 @@
    "clue": {
     "text": "Don't do this if you want to remain 29 down in full",
     "enumeration": "4"
+   },
+   "solution": "SIGN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Don't do this if you want to remain 29 down in full",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Don't do this if you want to remain 29 down in full",
+       "at": 0,
+       "note": "29 down is also a short form, seen under quotations; written in full it describes a writer whose name is not given, so think what would give the name away"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advice on what to avoid if you want to stay as another clue describes.",
+     "walkthrough": "Solve 29 down first, then treat it as an abbreviation and expand it.",
+     "definitionFit": "Putting your name at the foot of a letter or poem is what an unnamed author must avoid."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "full"
+    }
    }
   },
   {
@@ -81,6 +320,34 @@
    "clue": {
     "text": "Too feeble to have any effect",
     "enumeration": "7"
+   },
+   "solution": "INVALID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Too feeble to have any effect",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Too feeble to have any effect",
+       "at": 0,
+       "note": "the clue combines two senses of one spelling: a person weakened by illness, and a document or argument with no force"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is so weak that it achieves nothing.",
+     "walkthrough": "The two senses are stressed differently when spoken: the sick person on the first syllable, the worthless ticket on the second.",
+     "definitionFit": "A ticket or contract of this kind has no legal force, and as a noun the word means someone weakened by sickness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "feeble"
+    }
    }
   },
   {
@@ -100,6 +367,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SORRYLOOKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Appearances of the penitent admonished ones?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Appearances of the penitent admonished ones?",
+       "at": 0,
+       "note": "appearances here are the expressions on people's faces, those of people who have been told off and regret what they did"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People who have been told off turn up again, full of remorse.",
+     "walkthrough": "'Appearances' suggests people turning up; it means how their faces seem.",
+     "definitionFit": "Someone rebuked and full of regret wears apologetic expressions."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Appearances"
+    }
    }
   },
   {
@@ -113,6 +408,33 @@
    "clue": {
     "text": "This is made of sugar and almonds",
     "enumeration": "8"
+   },
+   "solution": "HARDBAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This is made of sugar and almonds",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This is made of sugar and almonds",
+       "at": 0,
+       "note": "a plain description of an old-fashioned sweet, a brittle toffee with nuts in it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A confectioner describes what goes into a sweet.",
+     "walkthrough": "Marzipan has the same ingredients and the same length, but the crossing letters rule it out. This is an old British schoolboys' sweet.",
+     "definitionFit": "It is an old British name for a brittle almond toffee, boiled until it sets firm."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -126,6 +448,35 @@
    "clue": {
     "text": "His charge's father was doubtless an ass",
     "enumeration": "8"
+   },
+   "solution": "MULETEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His charge's father was doubtless an ass",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His charge's father was doubtless an ass",
+       "at": 0,
+       "note": "a charge is something in one's care, here an animal whose father is a donkey and whose mother is a horse"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A guardian is rude about the father of the child in his care.",
+     "walkthrough": "'Ass' looks like an insult, but it is meant literally: the father is a donkey.",
+     "definitionFit": "He drives pack animals that are the offspring of a male donkey and a mare."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "ass"
+    }
    }
   },
   {
@@ -139,6 +490,35 @@
    "clue": {
     "text": "A tramp abroad",
     "enumeration": "4"
+   },
+   "solution": "HOBO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A tramp abroad",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A tramp abroad",
+       "at": 0,
+       "note": "a tramp is a homeless wanderer, and abroad points to the word used for one in America"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone goes for a long walk in a foreign country.",
+     "walkthrough": "'A Tramp Abroad' is also a travel book by Mark Twain, where the tramp is a walk. Here it is a person.",
+     "definitionFit": "It is the American word for a vagrant, so to a British solver he is a vagrant overseas."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tramp"
+    }
    }
   },
   {
@@ -152,6 +532,34 @@
    "clue": {
     "text": "Admitting of no light transit",
     "enumeration": "6"
+   },
+   "solution": "OPAQUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Admitting of no light transit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Admitting of no light transit",
+       "at": 0,
+       "note": "light is the kind we see by, and transit is its passage through a material"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A route is closed to small vehicles.",
+     "walkthrough": "'Light' could mean 'not heavy', but it is the noun: daylight.",
+     "definitionFit": "Material of this kind blocks illumination, so nothing can be seen through it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "light"
+    }
    }
   },
   {
@@ -165,6 +573,35 @@
    "clue": {
     "text": "He may be held accountable for the present",
     "enumeration": "5"
+   },
+   "solution": "GIVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He may be held accountable for the present",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He may be held accountable for the present",
+       "at": 0,
+       "note": "the present is something wrapped up for a birthday, not the current time, so ask who is responsible for it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone will be blamed for the state of things today.",
+     "walkthrough": "'For the present' normally means 'for now'; here the present is a gift.",
+     "definitionFit": "The person responsible for a birthday gift is the one who handed it over."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "present"
+    }
    }
   },
   {
@@ -178,6 +615,40 @@
    "clue": {
     "text": "A Slav sprung from the Latins",
     "enumeration": "6"
+   },
+   "solution": "STALIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A Slav",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "sprung from",
+       "at": 7,
+       "note": "sprung from means arising out of, so the letters come out of those words in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Latins",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man from eastern Europe turns out to have Roman ancestry.",
+     "walkthrough": "The definition is loose: the Soviet leader was Georgian by birth, not a Slav.",
+     "definitionFit": "The setter takes the Soviet dictator for a Russian, and Russians are a Slavonic people."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sprung"
+    }
    }
   },
   {
@@ -191,6 +662,35 @@
    "clue": {
     "text": "It serves a turn at sea",
     "enumeration": "6"
+   },
+   "solution": "RUDDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It serves a turn at sea",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It serves a turn at sea",
+       "at": 0,
+       "note": "to serve a turn is to be useful for a purpose; here the turn is a real change of a ship's direction"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something comes in useful for a while on a voyage.",
+     "walkthrough": "'Serves a turn' is an old idiom for being useful; take the turn literally.",
+     "definitionFit": "The hinged blade at a ship's stern steers her, so it is what makes her change course."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
@@ -204,6 +704,34 @@
    "clue": {
     "text": "Not the stuff to construct the feet of one's hero",
     "enumeration": "4"
+   },
+   "solution": "CLAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not the stuff to construct the feet of one's hero",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not the stuff to construct the feet of one's hero",
+       "at": 0,
+       "note": "an idol with a hidden weakness is said, after the Book of Daniel, to have feet made of a certain soft earth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sculptor is warned about the wrong material for a statue.",
+     "walkthrough": "The phrase comes from the statue in Nebuchadnezzar's dream, whose weak feet brought it down.",
+     "definitionFit": "An admired person with a hidden flaw is proverbially said to have feet of this potter's material."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stuff"
+    }
    }
   },
   {
@@ -217,6 +745,34 @@
    "clue": {
     "text": "Someone else's offspring, of course",
     "enumeration": "4"
+   },
+   "solution": "BRAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Someone else's offspring, of course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Someone else's offspring, of course",
+       "at": 0,
+       "note": "a rude word for a badly behaved child, which parents use of other families' children and never of their own"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A parent points out that a child belongs to another family.",
+     "walkthrough": "'Of course' carries the point: no parent admits that the word fits their own child.",
+     "definitionFit": "It is an ill-mannered youngster, and parents only ever see that fault in other people's."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
    }
   },
   {
@@ -236,6 +792,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "APPLESAUCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "no room on the dinner plate?",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "anag.",
+       "at": 16,
+       "note": "anag. is the standard short form of anagram, so the quoted letters are to be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A cup please",
+       "at": 1
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diner with a full plate asks for a cup.",
+     "walkthrough": "The bracketed question is only a loose hint: the item is a side helping that has to fit beside the roast.",
+     "definitionFit": "This fruit relish goes with roast pork, and a crowded plate may leave no space for it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "room"
+    }
    }
   },
   {
@@ -249,6 +839,41 @@
    "clue": {
     "text": "It has point enough to make an animal cross",
     "enumeration": "4"
+   },
+   "solution": "APEX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It has point enough",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "animal",
+       "at": 31,
+       "gives": "APE",
+       "note": "an ape is a tailless primate, such as a gorilla"
+      },
+      {
+       "words": "cross",
+       "at": 38,
+       "gives": "X",
+       "note": "X is a cross in shape"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something sharp enough to annoy an animal.",
+     "walkthrough": "'Cross' reads as 'angry' after 'make an animal'; here it is the shape.",
+     "definitionFit": "It is the topmost tip of something such as a triangle or a cone, which comes to a point."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cross"
+    }
    }
   },
   {
@@ -262,6 +887,34 @@
    "clue": {
     "text": "Where 22 across may exercise?",
     "enumeration": "7"
+   },
+   "solution": "PADDOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where 22 across may exercise?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where 22 across may exercise?",
+       "at": 0,
+       "note": "22 across is a farm animal, so ask what enclosed piece of grass it might be let out into"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is looking for a place to keep fit.",
+     "walkthrough": "Solve 22 across first: this is a place where such an animal can move about.",
+     "definitionFit": "It is a small fenced field where farm animals or horses are turned out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "exercise"
+    }
    }
   },
   {
@@ -275,6 +928,33 @@
    "clue": {
     "text": "There is a famous building here",
     "enumeration": "4"
+   },
+   "solution": "AGRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There is a famous building here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There is a famous building here",
+       "at": 0,
+       "note": "here means a city, known round the world for one building, a white marble tomb in India"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A guide points out a well-known landmark.",
+     "walkthrough": "PISA fits the description and the length too; the crossing letters decide against it.",
+     "definitionFit": "This Indian city is the home of the Taj Mahal."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -288,6 +968,35 @@
    "clue": {
     "text": "What made Victoria cross?",
     "enumeration": "8"
+   },
+   "solution": "GUNMETAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What made Victoria cross?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What made Victoria cross?",
+       "at": 0,
+       "note": "the last two words together name Britain's highest medal for bravery, so ask what material it is made from"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something annoyed the Queen.",
+     "walkthrough": "The small 'c' hides the Victoria Cross, Britain's highest award for bravery, traditionally cast from captured cannon.",
+     "definitionFit": "It is the bronze once used for cannon, and the medal is traditionally cast from captured cannon."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cross"
+    }
    }
   },
   {
@@ -301,6 +1010,35 @@
    "clue": {
     "text": "Herein is the end of 22 across",
     "enumeration": "8"
+   },
+   "solution": "ABATTOIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Herein is the end of 22 across",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Herein is the end of 22 across",
+       "at": 0,
+       "note": "the end is a death, not the last letters of a word, so ask where the animal at 22 across is killed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The last part of another answer is to be found in this one.",
+     "walkthrough": "'The end of 22 across' looks like an instruction about letters; it means the animal's death.",
+     "definitionFit": "Farm animals are slaughtered for meat in this building."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "end"
+    }
    }
   },
   {
@@ -314,6 +1052,40 @@
    "clue": {
     "text": "Material asset in every recruit",
     "enumeration": "4"
+   },
+   "solution": "ECRU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Material asset",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in every",
+       "at": 15,
+       "note": "in every means contained by each one, so the letters lie inside what follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "recruit",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Each new soldier brings something of real value to the army.",
+     "walkthrough": "'Material' suggests worldly wealth; here it is cloth.",
+     "definitionFit": "The word names unbleached linen, and its pale fawn shade, so it is an asset in the way of cloth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Material"
+    }
    }
   },
   {
@@ -327,6 +1099,35 @@
    "clue": {
     "text": "The end of this animal might be used to keep him in",
     "enumeration": "7"
+   },
+   "solution": "BULLOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The end of this animal might be used to keep him in",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The end of this animal might be used to keep him in",
+       "at": 0,
+       "note": "the end is the last four letters of the animal's name, which spell a fastening for a gate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farmer uses an animal's tail to shut it in.",
+     "walkthrough": "'The end' is the end of the word, not the tail or the death of the beast.",
+     "definitionFit": "It is a castrated male of the cattle family, and its name finishes with a device for securing a gate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "end"
+    }
    }
   },
   {
@@ -340,6 +1141,35 @@
    "clue": {
     "text": "He profits from the short-sightedness of others",
     "enumeration": "7"
+   },
+   "solution": "OCULIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He profits from the short-sightedness of others",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He profits from the short-sightedness of others",
+       "at": 0,
+       "note": "short-sightedness is the eye condition here, not a failure to plan ahead, so ask who is paid to treat it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sharp operator makes money because other people fail to plan ahead.",
+     "walkthrough": "'Short-sightedness' sounds like poor judgment; take it as myopia.",
+     "definitionFit": "An eye specialist earns a living from patients who cannot see distant things clearly."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "short-sightedness"
+    }
    }
   },
   {
@@ -353,6 +1183,44 @@
    "clue": {
     "text": "Her turn shows no variety",
     "enumeration": "4"
+   },
+   "solution": "ANNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Her",
+      "at": 0,
+      "note": "her stands for a woman, and the woman's name is what is wanted"
+     }
+    ],
+    "wordplay": {
+     "op": "palindrome",
+     "indicators": [
+      {
+       "text": "turn shows no variety",
+       "at": 4,
+       "note": "turning the word round makes no difference, as it reads the same in both directions"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Her",
+       "at": 0,
+       "gives": "ANNA",
+       "note": "her stands for a woman, and the woman's name is what is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A music-hall performer does the same dull act every night.",
+     "walkthrough": "'Turn' and 'variety' suggest the music hall, but the turn is made by the name itself.",
+     "definitionFit": "'Her' tells us only that a woman is meant, and this is a woman's name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "turn"
+    }
    }
   },
   {
@@ -366,6 +1234,41 @@
    "clue": {
     "text": "Many request this disguise",
     "enumeration": "4"
+   },
+   "solution": "MASK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this disguise",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Many",
+       "at": 0,
+       "gives": "M",
+       "note": "M is the Roman numeral for a thousand, used for a large number"
+      },
+      {
+       "words": "request",
+       "at": 5,
+       "gives": "ASK",
+       "note": "to request something is to ask for it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A popular costume is in great demand at the fancy-dress shop.",
+     "walkthrough": "'Request' looks like the verb of the sentence; it is a piece on its own.",
+     "definitionFit": "It is a covering for the face, worn to hide who you are."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Many"
+    }
    }
   },
   {
@@ -379,6 +1282,35 @@
    "clue": {
     "text": "This grub isn't rationed",
     "enumeration": "6"
+   },
+   "solution": "MAGGOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This grub isn't rationed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This grub isn't rationed",
+       "at": 0,
+       "note": "grub is slang for food, but it is also the young of an insect, and nobody would put that on a ration book"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Here is some food you can buy without coupons.",
+     "walkthrough": "The puzzle dates from 1946, when many foods in Britain were still rationed.",
+     "definitionFit": "It is the larva of a fly, a grub that no ration book would cover."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "grub"
+    }
    }
   },
   {
@@ -392,6 +1324,30 @@
    "clue": {
     "text": "Drink with feminine start",
     "enumeration": "6"
+   },
+   "solution": "SHERRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drink",
+      "at": 0,
+      "meaning": "a fortified wine, originally from the Jerez area of Spain"
+     },
+     {
+      "text": "with feminine start",
+      "at": 6,
+      "meaning": "the word opens with three letters that make the pronoun for a woman"
+     }
+    ],
+    "explanation": {
+     "surface": "A cocktail that begins with a ladylike sip.",
+     "walkthrough": "The second half describes the spelling, not the sense: only the opening letters are feminine.",
+     "definitionFit": "It is a fortified Spanish wine, and its first three letters are the feminine pronoun."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "start"
+    }
    }
   },
   {
@@ -405,6 +1361,34 @@
    "clue": {
     "text": "Affording no opening",
     "enumeration": "4"
+   },
+   "solution": "SHUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Affording no opening",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Affording no opening",
+       "at": 0,
+       "note": "an opening is a gap or a way in, and there is none in a door in this state"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A firm has no vacancies for a job-hunter.",
+     "walkthrough": "'Opening' suggests a chance of a job; take it as a physical gap.",
+     "definitionFit": "A closed door or window leaves no gap to go through."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "opening"
+    }
    }
   },
   {
@@ -418,6 +1402,40 @@
    "clue": {
     "text": "The girl from the bar",
     "enumeration": "6"
+   },
+   "solution": "BERTHA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 9,
+       "note": "from means made out of, so the letters that follow are used to build something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the bar",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A barmaid is mentioned by someone in a pub.",
+     "walkthrough": "PORTIA, the lady lawyer in 'The Merchant of Venice', is tempting for 'the bar', but the crossing letters kill it.",
+     "definitionFit": "It is a woman's name of German origin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bar"
+    }
    }
   },
   {
@@ -431,6 +1449,35 @@
    "clue": {
     "text": "He has a reputation for line-shooting, as they say",
     "enumeration": "6"
+   },
+   "solution": "ANGLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He has a reputation for line-shooting, as they say",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He has a reputation for line-shooting, as they say",
+       "at": 0,
+       "note": "to shoot a line is old slang for boasting, and this man also casts a real line, into water"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man is known for his boasting.",
+     "walkthrough": "'Shooting a line' was British air force slang for boasting; tales of the one that got away supply the rest.",
+     "definitionFit": "Someone who fishes uses a line, and is famous for exaggerating the size of the catch."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "line-shooting"
+    }
    }
   },
   {
@@ -444,6 +1491,33 @@
    "clue": {
     "text": "In one instant",
     "enumeration": "4"
+   },
+   "solution": "ANON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In one instant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In one instant",
+       "at": 0,
+       "note": "after a short time, as in saying that you will be there in a moment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something happens all at once.",
+     "walkthrough": "'In' has the sense of 'after', as in 'back in a minute'. The word is old-fashioned.",
+     "definitionFit": "This old word means soon or shortly, that is, in a moment."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -457,6 +1531,35 @@
    "clue": {
     "text": "Why join it when the junction is already made, apparently?",
     "enumeration": "5"
+   },
+   "solution": "UNION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Why join it when the junction is already made, apparently?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Why join it when the junction is already made, apparently?",
+       "at": 0,
+       "note": "it is something workers are asked to join, and its name already means a joining together"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders why a railway junction needs more work.",
+     "walkthrough": "'Join' is what one does to a workers' organisation; the question plays on its name.",
+     "definitionFit": "Workers join a trade body of this name, a word that itself means a joining."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "join"
+    }
    }
   },
   {
@@ -470,6 +1573,54 @@
    "clue": {
     "text": "Learned person turned murderer because of mental trouble",
     "enumeration": "6"
+   },
+   "solution": "MANIAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "because of mental trouble",
+      "at": 31,
+      "note": "the phrase says what makes someone fit the word, rather than naming the person"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Learned person",
+       "at": 0,
+       "gives": "MA",
+       "note": "an MA is a Master of Arts, someone with a university degree"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turned",
+         "at": 15,
+         "note": "turned means facing the other way, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "murderer",
+         "at": 22,
+         "gives": "CAIN",
+         "note": "Cain killed his brother Abel in the Book of Genesis"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scholar becomes a killer after a breakdown.",
+     "walkthrough": "'Turned' seems to mean 'became', but it is an instruction. The whole clue also sketches the sort of person meant.",
+     "definitionFit": "It is an old term for a person who is violently insane, so the state comes from a disordered mind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "turned"
+    }
    }
   },
   {
@@ -483,6 +1634,51 @@
    "clue": {
     "text": "Not a nice fellow to go back with the troops",
     "enumeration": "4"
+   },
+   "solution": "OGRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a nice fellow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 24,
+         "note": "back means in the direction opposite to normal, so letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "go",
+         "at": 21
+        }
+       ]
+      },
+      {
+       "words": "the troops",
+       "at": 34,
+       "gives": "RE",
+       "note": "RE stands for the Royal Engineers, a corps of the British Army"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unpleasant man is returning to the front with the soldiers.",
+     "walkthrough": "'Go back' reads as one verb; only 'back' is an instruction. The Royal Engineers are the British Army's builders and sappers.",
+     "definitionFit": "It is the man-eating giant of fairy tales, and so any cruel or frightening man."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -496,6 +1692,35 @@
    "clue": {
     "text": "Very much put out!",
     "enumeration": "7"
+   },
+   "solution": "EXTINCT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Very much put out!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Very much put out!",
+       "at": 0,
+       "note": "to put out is to quench as well as to annoy; think of a fire, or of a volcano that will not erupt again"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is extremely annoyed.",
+     "walkthrough": "'Put out' suggests 'annoyed'; it is what happens to a flame.",
+     "definitionFit": "A fire that has been quenched is no longer burning, as with a dead volcano."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "put"
+    }
    }
   }
  ]
