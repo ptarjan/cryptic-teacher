@@ -45,7 +45,8 @@ on the puzzles GitHub leaves because a copy may be on the media disk alone, such
 as the FT's PDFs and archive.org's scans; the rest is CI's, the vote on every
 other puzzle included: `.github/workflows/cross-check.yml`, whose list of home's
 part older than twelve hours fails the unit), `checks` (`hintless_overdue` reads the
-local failure ledger and usage gate, `turn_cost` the Claude transcripts) and
+local failure ledger and usage gate, `paid_work` the dropped runs' files and what `.failed_fills` keeps, `turn_cost` the
+Claude transcripts) and
 `cache-sync` (its whole job is writing the media disk).
 
 A unit whose limit is over 30 minutes first waits, in its own process, for the

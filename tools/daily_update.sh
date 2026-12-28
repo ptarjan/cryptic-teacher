@@ -431,6 +431,11 @@ unit_checks() {
     # the text says so.
     hintless=$(python3 tools/hintless_overdue.py 2>&1) || alert "annotation is overdue:"$'\n'"\`\`\`"$'\n'"$(printf '%s\n' "$hintless" | head -15)"$'\n'"\`\`\`"
   fi
+  if step paid_work; then
+    # Answers and hints a run was paid for that are neither live nor kept for the
+    # next run; what can still be recovered is kept here.
+    paid=$(python3 tools/paid_work.py --keep 2>&1) || alert "paid work was dropped:"$'\n'"\`\`\`"$'\n'"$(printf '%s\n' "$paid" | tail -15)"$'\n'"\`\`\`"
+  fi
 
   # tools/puzzle_integrity.py (the puzzles themselves: duplicates, lengths, crossing
   # disagreements) no longer runs here: tests.yml runs the same `--quiet` check on
