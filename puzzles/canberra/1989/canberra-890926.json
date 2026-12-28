@@ -16,8 +16,41 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-28",
+  "check": "30 entries, 60 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "PONTOON",
+    "sure": 98,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "REBOUND",
+    "sure": 97,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "REWIRED",
+    "sure": 98,
+    "flag": false
+   },
+   "20-across": {
+    "answer": "WATCHCHAIN",
+    "sure": 97,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "SNIP",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +63,31 @@
    "clue": {
     "text": "Bridge a game of chance?",
     "enumeration": "7"
+   },
+   "solution": "PONTOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bridge",
+      "at": 0,
+      "meaning": "here a temporary crossing, one that floats on boats or hollow drums"
+     },
+     {
+      "text": "a game of chance",
+      "at": 7,
+      "meaning": "a card game in which players try to reach twenty-one, called blackjack in many countries"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone wonders whether the card game bridge comes down to luck.",
+     "walkthrough": "\"Bridge\" next to \"game\" suggests cards, but the bridge is the kind that crosses water; the cards belong to the other half.",
+     "definitionFit": "An army crosses a river on this floating structure, and British card players use the same word for blackjack."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Bridge"
+    }
    }
   },
   {
@@ -43,6 +101,42 @@
    "clue": {
     "text": "In which Sophia Loren takes her medicine?",
     "enumeration": "5"
+   },
+   "solution": "PHIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In which Sophia Loren takes her medicine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in means inside, so look within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sophia Loren",
+       "at": 9
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "The Italian film star swallows a dose prescribed by her doctor.",
+     "walkthrough": "The whole clue describes the thing, a small glass bottle for medicine, and its opening words also say where to find it.",
+     "definitionFit": "A small glass bottle is what a dose of liquid medicine comes in, for a film star as for anyone."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "In"
+    }
    }
   },
   {
@@ -56,6 +150,75 @@
    "clue": {
     "text": "Getting close to musical ability in Bruckner's sixth in G",
     "enumeration": "7"
+   },
+   "solution": "NEARING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Getting close to",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 33,
+       "pick": 1,
+       "note": "in means inside, so one piece goes within what comes next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "nth",
+         "n": 6,
+         "indicators": [
+          {
+           "text": "sixth",
+           "at": 47,
+           "note": "sixth gives a position to count to, so a single letter is wanted"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Bruckner's",
+           "at": 36
+          }
+         ]
+        },
+        {
+         "words": "in",
+         "at": 53,
+         "gives": "IN"
+        },
+        {
+         "words": "G",
+         "at": 56
+        }
+       ]
+      },
+      {
+       "words": "musical ability",
+       "at": 17,
+       "gives": "EAR",
+       "note": "someone who can pick out tunes is said to have a good ear"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician has almost mastered a symphony by the Austrian composer Bruckner.",
+     "walkthrough": "\"Bruckner's sixth\" looks like his Symphony No. 6, but it is only a letter of his name.",
+     "definitionFit": "Drawing closer to a place is moving towards it, with little distance left."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sixth"
+    }
    }
   },
   {
@@ -70,10 +233,62 @@
     "text": "Latin poet holds Lear tragedy not top of the pile",
     "enumeration": "8"
    },
+   "solution": "OVER",
    "group": [
     "3-down",
     "11-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not top of the pile",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holds",
+       "at": 11,
+       "note": "to hold something is to have it inside, so one piece contains another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Latin poet",
+       "at": 0,
+       "gives": "OVID",
+       "note": "Ovid was the Roman poet who wrote the Metamorphoses"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "tragedy",
+         "at": 22,
+         "note": "a tragedy is a disaster, so letters are thrown into disorder"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Lear",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Roman writer reckons King Lear is not Shakespeare's best play.",
+     "walkthrough": "\"Lear tragedy\" is Shakespeare's play on the surface; the second word is there only for the wreckage.",
+     "definitionFit": "Something with other things placed on it is covered, so it cannot be at the top of the pile."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tragedy"
+    }
+   }
   },
   {
    "number": 4,
@@ -96,6 +311,69 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "NEEDLEANDTHREAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "for sowing",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 18,
+       "note": "around means on both sides, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Fresh",
+         "at": 0,
+         "note": "fresh means new, so letters are given a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "land needed",
+         "at": 6
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "various parts of",
+         "at": 25,
+         "note": "various parts of something are its bits in no fixed order, so letters are mixed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "earth",
+         "at": 42
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farmer wants new fields in several places to plant seed.",
+     "walkthrough": "\"Sowing\" puns on 'sewing', which is said the same way; the question mark warns of it. The farming picture hides a job done with cloth.",
+     "definitionFit": "These are what you use for sewing, the job that sounds just like the planting of seed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sowing"
+    }
    }
   },
   {
@@ -109,6 +387,48 @@
    "clue": {
     "text": "Can be called a message without object",
     "enumeration": "7"
+   },
+   "solution": "CITABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Can be called",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 24,
+       "note": "without has an old sense of outside, so one piece stands outside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a message",
+       "at": 14,
+       "gives": "CABLE",
+       "note": "a cable is a telegram, once sent by undersea wire"
+      },
+      {
+       "words": "object",
+       "at": 32,
+       "gives": "IT",
+       "note": "'it' is the pronoun used for an object rather than a person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pointless communication still deserves the name of message.",
+     "walkthrough": "\"Without\" does not mean lacking here: it is the opposite of 'within', as in the hymn's 'without a city wall'.",
+     "definitionFit": "Someone who may be cited can be summoned, or called, to appear in court."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   },
   {
@@ -128,6 +448,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CUSTOMSOFFICIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Might he seize my camera",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "being out",
+       "at": 49,
+       "note": "being out means being wrong or out of place, so letters need putting in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "claim of its focus",
+       "at": 30
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A photographer fears losing a camera because someone says it does not focus properly.",
+     "walkthrough": "\"Out\" sounds like a lens fault. The seizing would happen at a port or airport, where goods may be taken from travellers.",
+     "definitionFit": "This airport or harbour officer has the power to confiscate goods that travellers bring in."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "out"
+    }
    }
   },
   {
@@ -147,6 +501,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "THROWASIDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cast off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "in means inside, so look within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ninth row as I decide next move",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A knitter pauses at the ninth row to work out what to do.",
+     "walkthrough": "\"Cast off\" and \"row\" belong to knitting, where casting off finishes the work; here it means getting rid of something.",
+     "definitionFit": "To cast off an old coat or a lover is to discard them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cast"
+    }
    }
   },
   {
@@ -160,6 +548,73 @@
    "clue": {
     "text": "Stiff hair British grow around top lip initially",
     "enumeration": "7"
+   },
+   "solution": "BRISTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stiff hair",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "British",
+       "at": 11,
+       "gives": "B"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "around",
+         "at": 24,
+         "note": "around means on both sides, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "grow",
+         "at": 19,
+         "gives": "RISE",
+         "note": "to rise is to grow, as dough or prices do"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "initially",
+           "at": 39,
+           "note": "initially means at the start, so only opening letters are wanted"
+          }
+         ],
+         "parts": [
+          {
+           "words": "top",
+           "at": 31
+          },
+          {
+           "words": "lip",
+           "at": 35
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The men of Britain begin their moustaches with coarse growth.",
+     "walkthrough": "\"Stiff\", \"British\" and \"lip\" recall the stiff upper lip, the proverbial British refusal to show emotion.",
+     "definitionFit": "A short, coarse hair on a chin, a hog or a brush goes by this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "grow"
+    }
    }
   },
   {
@@ -173,6 +628,58 @@
    "clue": {
     "text": "Makes certain changes of sense outside the old town",
     "enumeration": "7"
+   },
+   "solution": "ENSURES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Makes certain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 31,
+       "note": "outside means around the edges, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "changes of",
+         "at": 14,
+         "note": "changes mean alterations, so letters are put in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sense",
+         "at": 25
+        }
+       ]
+      },
+      {
+       "words": "the old town",
+       "at": 39,
+       "gives": "UR",
+       "note": "Ur was an ancient city of Mesopotamia, a crossword favourite"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody brings about a few shifts of meaning beyond the historic quarter.",
+     "walkthrough": "\"Certain\" seems to describe \"changes\", but it goes with \"Makes\": the definition stops between those two words.",
+     "definitionFit": "Someone who makes certain that a door is locked guarantees that it is."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "certain"
+    }
    }
   },
   {
@@ -186,6 +693,36 @@
    "clue": {
     "text": "I remain young — having no mirrors, perhaps!",
     "enumeration": "9"
+   },
+   "solution": "IMAGELESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "having no mirrors, perhaps",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "IM AGELESS",
+     "parts": [
+      {
+       "words": "I remain young",
+       "at": 0,
+       "note": "a person who says this is claiming never to grow old; put the claim in two words, starting with a contraction"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody feels eternally youthful because no looking glass is there to contradict them.",
+     "walkthrough": "The apostrophe of the spoken claim vanishes when its words are run together.",
+     "definitionFit": "Without a mirror there is no reflection to see, so a room lacking mirrors would show no pictures of you."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mirrors"
+    }
    }
   },
   {
@@ -199,6 +736,48 @@
    "clue": {
     "text": "Manages to conceal one's remains",
     "enumeration": "5"
+   },
+   "solution": "RUINS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "remains",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to conceal",
+       "at": 8,
+       "note": "to conceal something is to cover it on both sides, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Manages",
+       "at": 0,
+       "gives": "RUNS",
+       "note": "to manage a business is to run it, so manages is runs"
+      },
+      {
+       "words": "one's",
+       "at": 19,
+       "gives": "I",
+       "note": "one is I in Roman numerals"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone succeeds in hiding a dead body, possibly their own.",
+     "walkthrough": "\"Remains\" reads as a corpse, but it is what is left of an old building.",
+     "definitionFit": "The remains of a castle or abbey are what still stands after it has collapsed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "remains"
+    }
    }
   },
   {
@@ -211,7 +790,8 @@
    "length": 4,
    "clue": {
     "text": "See 3"
-   }
+   },
+   "solution": "LAID"
   },
   {
    "number": 12,
@@ -222,8 +802,51 @@
    },
    "length": 10,
    "clue": {
-    "text": "Life's essentials — about a pound to much for the bank?",
+    "text": "Life's essentials — about a pound too much for the bank?",
     "enumeration": "10"
+   },
+   "solution": "FLOODWATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "too much for the bank",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 20,
+       "note": "about can mean around, so one piece is placed around another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Life's essentials",
+       "at": 0,
+       "gives": "FOODWATER",
+       "note": "the two things nobody can live without are something to eat and something to drink: food and water"
+      },
+      {
+       "words": "a pound",
+       "at": 26,
+       "gives": "L",
+       "note": "L is the abbreviation for a pound sterling, from the Latin libra"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The basics of living cost more pounds than the bank is willing to lend.",
+     "walkthrough": "The pound points to a high-street bank, but this bank is the side of a river.",
+     "definitionFit": "When a river rises higher than its bank can hold, this is what spills over the land."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bank"
+    }
    }
   },
   {
@@ -247,6 +870,51 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ENOUGHTODO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Full work load",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 15,
+         "note": "upset means knocked over or disturbed, so letters are thrown out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one tough",
+         "at": 21
+        }
+       ]
+      },
+      {
+       "words": "party",
+       "at": 31,
+       "gives": "DO",
+       "note": "a do is an informal British word for a party"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Too many tasks at the office annoyed one hardened group.",
+     "walkthrough": "\"Tough party\" sounds like a hardened person, but the two words do separate jobs.",
+     "definitionFit": "Someone with this has as many tasks as they can manage, and cannot take on more."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "party"
+    }
    }
   },
   {
@@ -260,6 +928,51 @@
    "clue": {
     "text": "Grow old and doddery, that's the programme",
     "enumeration": "6"
+   },
+   "solution": "AGENDA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the programme",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Grow old",
+       "at": 0,
+       "gives": "AGE",
+       "note": "to age is to grow old"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "doddery",
+         "at": 13,
+         "note": "doddery means shaky and unsteady, so letters wobble out of their usual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "and",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gloomy forecast of life: you get older, then you get shaky.",
+     "walkthrough": "\"Grow old and doddery\" reads as one phrase, but \"and\" is letters to be used, not a joining word.",
+     "definitionFit": "The programme for a meeting is its list of items to be dealt with."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "doddery"
+    }
    }
   },
   {
@@ -273,6 +986,63 @@
    "clue": {
     "text": "South, taking lead from Yorkshire, stops plans",
     "enumeration": "7"
+   },
+   "solution": "SYSTEMS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plans",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "taking",
+       "at": 7,
+       "note": "taking something means picking it up, so the next piece is added on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "South",
+       "at": 0,
+       "gives": "S"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "lead from",
+         "at": 14,
+         "note": "the lead is what comes at the front, so only the opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Yorkshire",
+         "at": 24
+        }
+       ]
+      },
+      {
+       "words": "stops",
+       "at": 35,
+       "gives": "STEMS",
+       "note": "to stem a flow is to stop it, so stops is stems"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The south of England follows Yorkshire's example and halts its projects.",
+     "walkthrough": "Yorkshire is a county in the north of England, which gives the surface its north and south rivalry.",
+     "definitionFit": "A gambler's plans for beating the casino are organised methods of this kind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lead"
+    }
    }
   },
   {
@@ -286,6 +1056,30 @@
    "clue": {
     "text": "Make a come-back like a book made new",
     "enumeration": "7"
+   },
+   "solution": "REBOUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make a come-back",
+      "at": 0,
+      "meaning": "to spring back again, as a ball does off a wall"
+     },
+     {
+      "text": "like a book made new",
+      "at": 17,
+      "meaning": "given a fresh cover and spine, with a prefix meaning 'again'"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody returns to the limelight as fresh as a restored volume.",
+     "walkthrough": "The two halves use different verbs: one is to leap back, the other the past form of what a craftsman does to pages and covers.",
+     "definitionFit": "A ball that bounces comes back, and an old volume given new covers has been through the binder's hands again."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "come-back"
+    }
    }
   },
   {
@@ -299,6 +1093,30 @@
    "clue": {
     "text": "Sent another telegram with fresh connections",
     "enumeration": "7"
+   },
+   "solution": "REWIRED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sent another telegram",
+      "at": 0,
+      "meaning": "a telegram was informally called a wire, so this is to have sent one again"
+     },
+     {
+      "text": "with fresh connections",
+      "at": 22,
+      "meaning": "given new electrical cables, as an old house may be"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody with new contacts gets in touch with them by telegram.",
+     "walkthrough": "\"Connections\" sounds like useful acquaintances; they are electrical.",
+     "definitionFit": "To wire was to telegraph, so doing it twice fits the first half; a house with new electrical cables fits the second."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "connections"
+    }
    }
   },
   {
@@ -312,6 +1130,64 @@
    "clue": {
     "text": "Given the sack over tailless object in tub?",
     "enumeration": "7"
+   },
+   "solution": "BATHING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in tub",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 15,
+       "note": "over can mean covering, so one piece wraps round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Given the sack",
+       "at": 0,
+       "gives": "BAG",
+       "note": "the sack given here is a bag, a container for goods"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "tailless",
+         "at": 20,
+         "note": "tailless means without the end, so the final letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "object",
+         "at": 29,
+         "gives": "THING",
+         "note": "an object is a thing"
+        },
+        {
+         "gives": "G"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An employee loses a job because of some broken item in a bucket.",
+     "walkthrough": "\"Given the sack\" is British slang for being dismissed from a job; here the sack is a real one, handed over to build with.",
+     "definitionFit": "Someone in the tub is having a soak and a wash."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sack"
+    }
    }
   },
   {
@@ -325,6 +1201,48 @@
    "clue": {
     "text": "Violin record cut by churchman",
     "enumeration": "6"
+   },
+   "solution": "FIDDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Violin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "cut by",
+       "at": 14,
+       "note": "cut by means something slices into it, so one piece splits another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "record",
+       "at": 7,
+       "gives": "FILE",
+       "note": "a file is a record kept on a person or subject"
+      },
+      {
+       "words": "churchman",
+       "at": 21,
+       "gives": "DD",
+       "note": "DD is Doctor of Divinity, a degree held by a senior churchman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman has made an album of violin music.",
+     "walkthrough": "\"Violin record\" suggests an LP, and \"cut\" the making of one; the record is a folder of papers.",
+     "definitionFit": "Folk players and orchestral musicians alike use this informal name for a violin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "record"
+    }
    }
   },
   {
@@ -344,6 +1262,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LINKMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Go-between",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "ordered",
+       "at": 29,
+       "note": "ordered means arranged, so letters are put into a new sequence"
+      }
+     ],
+     "parts": [
+      {
+       "words": "milk Ann",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An intermediary brings round the pint that Ann asked for.",
+     "walkthrough": "\"Ordered\" seems to be what Ann did with the milk.",
+     "definitionFit": "This person connects two parties, as a broadcaster does between one item and the next."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ordered"
+    }
    }
   },
   {
@@ -363,6 +1315,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "WATCHCHAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "On which the timekeeper depends",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "On which the timekeeper depends",
+       "at": 0,
+       "note": "a timekeeper can be a thing carried in a waistcoat pocket, and to depend is, literally, to hang down"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A race official relies on some essential piece of equipment.",
+     "walkthrough": "\"Depends\" is used in its original Latin sense, 'hangs from', and the timekeeper is a device, not an official with a stopwatch.",
+     "definitionFit": "An old pocket timepiece hung from a row of metal links fastened to the waistcoat."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "depends"
+    }
    }
   },
   {
@@ -376,6 +1357,30 @@
    "clue": {
     "text": "Small cut a bargain?",
     "enumeration": "4"
+   },
+   "solution": "SNIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Small cut",
+      "at": 0,
+      "meaning": "a quick little clip made with scissors"
+     },
+     {
+      "text": "a bargain",
+      "at": 10,
+      "meaning": "an informal British word for something sold cheaply"
+     }
+    ],
+    "explanation": {
+     "surface": "A slight price reduction makes shoppers wonder if they have a good deal.",
+     "walkthrough": "\"Cut\" beside \"bargain\" suggests a lower price, but this one is made with scissors.",
+     "definitionFit": "One little clip of the scissors has this name, and so, in British slang, does something bought cheaply."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cut"
+    }
    }
   },
   {
@@ -389,6 +1394,53 @@
    "clue": {
     "text": "Problem lift — engineer's work",
     "enumeration": "5"
+   },
+   "solution": "POSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Problem",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "lift",
+       "at": 8,
+       "note": "to lift is to raise, so in a down entry letters run upwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "engineer's",
+         "at": 15,
+         "gives": "RES",
+         "note": "RE is the Royal Engineers, the British Army's engineering corps, with the 's kept"
+        },
+        {
+         "words": "work",
+         "at": 26,
+         "gives": "OP",
+         "note": "op is short for opus, a musical work"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A broken elevator needs a mechanic to fix it.",
+     "walkthrough": "\"Problem lift\" looks like a faulty elevator, but the two words part company: the second is a verb.",
+     "definitionFit": "A puzzling question that is hard to answer is a problem of this sort."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lift"
+    }
    }
   },
   {
@@ -402,6 +1454,40 @@
    "clue": {
     "text": "The Island of Pincher McGee",
     "enumeration": "4"
+   },
+   "solution": "HERM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The Island",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 11,
+       "note": "of means belonging to, so what is wanted is part of the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pincher McGee",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A character with a shady nickname owns an island of his own.",
+     "walkthrough": "The island is one of the Channel Islands, between England and France, close to Guernsey.",
+     "definitionFit": "It is one of the smallest of the Channel Islands, a short boat trip from Guernsey."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pincher"
+    }
    }
   },
   {
@@ -415,6 +1501,47 @@
    "clue": {
     "text": "Diminutive ungulate gets one horn crumpled",
     "enumeration": "5"
+   },
+   "solution": "RHINO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Diminutive ungulate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "crumpled",
+       "at": 34,
+       "note": "crumpled means bent out of shape, so letters end up in a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one",
+       "at": 25,
+       "gives": "I",
+       "note": "one is I in Roman numerals"
+      },
+      {
+       "words": "horn",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small hoofed animal has damaged one of its horns.",
+     "walkthrough": "\"Diminutive\" describes the word, not the beast: it is a shortened name for a very large animal. An ungulate is a hoofed mammal.",
+     "definitionFit": "It is the everyday short form of the name of a huge, thick-skinned hoofed mammal."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Diminutive"
+    }
    }
   },
   {
@@ -428,6 +1555,66 @@
    "clue": {
     "text": "Outer sheath in which oriental spider goes head first across road",
     "enumeration": "9"
+   },
+   "solution": "EPIDERMIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Outer sheath",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "oriental",
+       "at": 22,
+       "gives": "E",
+       "note": "oriental means eastern, and E is the abbreviation for east"
+      },
+      {
+       "op": "move",
+       "indicators": [
+        {
+         "text": "goes head first across",
+         "at": 38,
+         "note": "going head first across means the front letter travels over to the far side"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "spider",
+           "at": 31
+          },
+          {
+           "words": "road",
+           "at": 61,
+           "gives": "MI",
+           "note": "the M1 is a British motorway, its figure read as the letter I"
+          }
+         ]
+        },
+        {
+         "gives": "S"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A foreign spider in a protective case dives over the highway.",
+     "walkthrough": "The M1 is the motorway running north from London. Only the spider's head makes the crossing; the rest of it stays put.",
+     "definitionFit": "The outermost layer of skin covers the body like a sheath."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "head"
+    }
    }
   },
   {
@@ -441,6 +1628,58 @@
    "clue": {
     "text": "Tree to have a beneficial effect around the start of winter",
     "enumeration": "7"
+   },
+   "solution": "DOGWOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tree",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 33,
+       "note": "around means on both sides, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to have a beneficial effect",
+       "at": 5,
+       "gives": "DOGOOD",
+       "note": "something that has a beneficial effect is said to do good"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "the start of",
+         "at": 40,
+         "note": "the start of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "winter",
+         "at": 53
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Planting something in the garden as the cold weather arrives will help it.",
+     "walkthrough": "\"The start of winter\" sounds like a date in the calendar, but it is only a letter.",
+     "definitionFit": "It is a small flowering tree or shrub, often grown for its bright red winter stems."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "start"
+    }
    }
   },
   {
@@ -454,6 +1693,75 @@
    "clue": {
     "text": "Article written by deposed tyrant splits left and right in layers",
     "enumeration": "7"
+   },
+   "solution": "LAMINAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in layers",
+      "at": 56
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "splits",
+       "at": 34,
+       "note": "to split a pair is to come between them, so something goes in the middle"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "left",
+         "at": 41,
+         "gives": "L"
+        },
+        {
+         "words": "right",
+         "at": 50,
+         "gives": "R"
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "written by",
+         "at": 8,
+         "note": "written by means set down next to, so one piece is placed beside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "deposed tyrant",
+         "at": 19,
+         "gives": "AMIN",
+         "note": "Idi Amin was the dictator of Uganda, overthrown in 1979"
+        },
+        {
+         "words": "Article",
+         "at": 0,
+         "gives": "A",
+         "note": "'a' is the indefinite article in grammar"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fallen dictator's newspaper piece divides political opinion at several levels.",
+     "walkthrough": "\"Left and right\" looks like politics and \"article\" like journalism; the first is a pair of abbreviations and the second is grammar.",
+     "definitionFit": "It describes something made up of thin sheets, or a fluid flowing in smooth parallel streams."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Article"
+    }
    }
   }
  ]
