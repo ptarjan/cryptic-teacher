@@ -1427,17 +1427,20 @@ def read(path, number=None, scans=True):
 #: Typed clues checked by eye against a crop of the page, for those our saved text of it does not spell out:
 #: "number clue text letter_count how", tab-separated, clue as "26a", how "eye", "eye italic" for a clue the page
 #: sets in italics, or "eye italic=WORD" for one italic word of it. A row stands over the typing; a row whose clue is
-#: "preamble" gives the printed instructions, footer note and all.
+#: "preamble" gives the printed instructions, footer note and all. A jigsaw's clue is its place in the list, "26".
 TYPED_EYE = Path(__file__).resolve().parent / "data" / "azed_typed_eye.tsv"
 
 
 def typed_eye(number):
-    """{light or "preamble": (text, count, how)} TYPED_EYE gives No `number`."""
+    """{light, (place, None) in a jigsaw's list, or "preamble": (text, count, how)} TYPED_EYE gives No `number`."""
     if not TYPED_EYE.exists():
         return {}
     rows = (line.split("\t") for line in TYPED_EYE.read_text(encoding="utf-8").splitlines()[1:])
-    return {r[1] if r[1] == "preamble" else (int(r[1][:-1]), {"a": "across", "d": "down"}[r[1][-1]]): (r[2], r[3], r[4])
-            for r in rows if r[0] == str(number)}
+    def named(clue):
+        if clue == "preamble":
+            return clue
+        return (int(clue), None) if clue.isdigit() else (int(clue[:-1]), {"a": "across", "d": "down"}[clue[-1]])
+    return {named(r[1]): (r[2], r[3], r[4]) for r in rows if r[0] == str(number)}
 
 
 def page_text(path):
@@ -1778,6 +1781,17 @@ def jigsaw_list(runs):
     return " ".join(said), clues
 
 
+def typed_list(typed):
+    """(runs, {place: italic word}) of a scanned jigsaw's page, for jigsaw(), from its typed_eye rows: ([], {}) when
+    its list is not typed."""
+    listed = sorted((light[0], *row) for light, row in typed.items() if light != "preamble" and light[1] is None)
+    if not listed or "preamble" not in typed:
+        return [], {}
+    lines = [typed["preamble"][0]] + [f"{n} {text} ({count})" for n, text, count, _ in listed]
+    return ([(0, 20 * i, 0, 20 * i + 8, line) for i, line in enumerate(lines, 1)],
+            {n: how.partition("=")[2] for n, _, _, how in listed if "italic" in how})
+
+
 def jigsaw(number, copy, runs, url, date, post):
     """(puzzle or clues-only record, None, "") or (None, CAUSES key, detail) for a Jigsaw: `clues_only.fit_jigsaw`
     places the post's answers, one a clue in the list's order, on the printed bars. The clues must number the
@@ -1808,6 +1822,9 @@ def jigsaw(number, copy, runs, url, date, post):
         meta, [(c["clue"], None) for c in clues], said, GENERATOR, bars=copy["grid"])
     if problems:
         return None, "clues-differ", problems[0]
+    for n, word in copy.get("italics", {}).items():
+        said_clue = record["clues"]["unplaced"][n - 1]["clue"]
+        said_clue["italics"] = [{"at": said_clue["text"].index(word), "length": len(word or said_clue["text"])}]
     # Any clue printing a misprinted count may be the wrong one: its length is its light's, once the answers are placed.
     for light in record["clues"]["unplaced"]:
         if light.get("length") in {was for was, _ in slips}:
@@ -1856,8 +1873,14 @@ def file(write=True, numbers=None, log=print, scan_seconds=None, clock=time.mono
             why[n] = "scan-unread"
             continue
         url = where.get(n, ROUTER.format(n))
-        if copy and "lines" in copy and JIGSAW.search(f"{idx[n][1]} {copy['title']}"):
-            puzzle, cause, detail = jigsaw(n, copy, page_text(path)[1][0], url, idx[n][0], posts.get(n))
+        runs = []
+        if copy and JIGSAW.search(f"{idx[n][1]} {copy['title']}"):
+            if "lines" in copy:
+                runs = page_text(path)[1][0]
+            else:       # a scan, its list read by eye
+                runs, copy["italics"] = typed_list(typed_eye(n))
+        if runs:
+            puzzle, cause, detail = jigsaw(n, copy, runs, url, idx[n][0], posts.get(n))
         else:
             puzzle, cause, detail = assemble(n, copy, url, idx[n][0], posts.get(n), idx[n][1])
         if puzzle is None:

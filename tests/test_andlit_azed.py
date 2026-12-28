@@ -562,6 +562,18 @@ finally:
     del andlit_azed.PRINTED_COUNT_WRONG[("azed-1980", "6-across")]
 check("a clue whose opening the page lost refuses it", "clues-differ",
       str(_jigsaw([(*r[:4], r[4].replace("4  Planted", "4  lanted")) for r in _page])))
+_typed = {"preamble": ("Clues are in alphabetical order.", "", "eye")}
+_typed.update({(_n, None): (f"Planted clue for {_w.title()}", str(len(_w)), "eye italic=Fghij" if _n == 3 else "eye")
+               for _n, _w in enumerate(_words, 1)})
+_runs, _italics = andlit_azed.typed_list(_typed)
+check("a scanned jigsaw's typed list is its page", "('Clues are in alphabetical order.', 10, 'Planted clue for Fghij')",
+      str(_jigsaw(_runs)))
+check("with the italic word it was typed with", "{3: 'Fghij'}", str(_italics))
+_filed, _, _ = andlit_azed.jigsaw(1980, {"grid": _bars, "preamble": "", "italics": _italics}, _runs,
+                                  "https://example.com/a.pdf", datetime.date(2010, 5, 9), _post)
+check("and it stays on the light that prints the clue", "[('FGHIJ', [{'at': 17, 'length': 5}])]",
+      str([(e["solution"], e["clue"]["italics"]) for e in _filed["entries"] if e["clue"].get("italics")]))
+check("a jigsaw nobody typed has no page", "([], {})", str(andlit_azed.typed_list({})))
 
 if len(fails) == 0:
     print("all passed")

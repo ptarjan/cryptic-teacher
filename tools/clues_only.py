@@ -804,6 +804,10 @@ def _printed_jigsaw_build(record, answers):
     puzzle.update({"cluesUnplaced": True, "dimensions": record["dimensions"],
                    "source": {"url": record["source"]["url"], "gridOrigin": "published"},
                    "entries": worded_entries(entries, seps, grouped), "_parts": parts})
+    for e in puzzle["entries"]:     # an italic word stays on the light that prints its clue
+        printed = record["clues"]["unplaced"][parts[entry_id(e)][0]]["clue"]
+        if printed.get("italics") and e["clue"].get("text") == printed["text"]:
+            e["clue"]["italics"] = printed["italics"]
     if record.get("bars"):
         puzzle["bars"] = record["bars"]
     return puzzle, []
