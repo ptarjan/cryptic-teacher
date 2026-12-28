@@ -15,8 +15,76 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-28",
+  "check": "36 entries, 68 crossings, 0 conflicts, agrees with the 23 answers the paper printed",
+  "printed": {
+   "2-down": "ROOK",
+   "3-down": "SLEIGH",
+   "4-down": "PLANT",
+   "5-down": "LATHE",
+   "6-down": "SIEVE",
+   "10-across": "FORECASTLE",
+   "12-across": "THEME",
+   "13-down": "HESSIAN",
+   "14-down": "MOIDORE",
+   "15-across": "RIGHT",
+   "15-down": "RIDICULOUS",
+   "16-down": "GENERATION",
+   "17-down": "TRESS",
+   "18-down": "FEAST",
+   "19-across": "RESPITE",
+   "20-across": "DUNCE",
+   "22-across": "SAILORS",
+   "23-across": "CORPS",
+   "26-across": "ANKER",
+   "26-down": "ARGOT",
+   "27-down": "KNAVE",
+   "28-down": "READE",
+   "32-across": "UPON"
+  },
+  "looked": {
+   "7-down": {
+    "answer": "LABORATORY",
+    "sure": 98,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "RETROSPECT",
+    "sure": 97,
+    "flag": false
+   },
+   "11-across": {
+    "answer": "VALOUR",
+    "sure": 96,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "TRYST",
+    "sure": 98,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "RELIEF",
+    "sure": 97,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "LATHER",
+    "sure": 95,
+    "flag": false
+   },
+   "31-across": {
+    "answer": "GRANADILLA",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +98,12 @@
     "text": "\"Pale? Yes, Sir!\" (anag.)",
     "enumeration": "10",
     "countFrom": "grid"
+   },
+   "solution": "ERYSIPELAS",
+   "annotationWithheld": {
+    "why": "The clue as held is '\"Pale? Yes, Sir!\" (anag.)': the quoted words are all anagram fodder and '(anag.)' is a label, so no word defines the answer",
+    "clue": "\"Pale? Yes, Sir!\" (anag.)",
+    "answer": "ERYSIPELAS"
    }
   },
   {
@@ -45,7 +119,30 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "ROOK"
+   "solution": "ROOK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0,
+      "meaning": "a black member of the crow family that nests in noisy colonies"
+     },
+     {
+      "text": "that has been known to mate",
+      "at": 5,
+      "meaning": "the castle-shaped chess piece, which can deliver the final check to a king"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue passes for natural history, since birds do mate; the second half belongs on a chessboard, where mate is short for checkmate.",
+     "definitionFit": "One sense is a crow-like creature of the treetops, the other a chessman able to finish the game."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "mate"
+    }
+   }
   },
   {
    "number": 3,
@@ -60,7 +157,44 @@
     "enumeration": "6",
     "countFrom": "grid"
    },
-   "solution": "SLEIGH"
+   "solution": "SLEIGH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this vehicle",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SLEIGH",
+     "indicators": [
+      {
+       "text": "The sound of",
+       "at": 0,
+       "note": "the sound of something is how it strikes the ear, whatever its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "incite to murder",
+       "at": 32,
+       "gives": "SLAY",
+       "note": "slay is an order to kill, so saying it to someone urges them to commit murder"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The noise of some car or lorry is maddening enough to drive a person to kill.",
+     "walkthrough": "The murder comes from hearing the vehicle's name as a command, not from any noise it makes on the road.",
+     "definitionFit": "It is transport on runners, pulled across snow by horses or reindeer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sound"
+    }
+   }
   },
   {
    "number": 4,
@@ -75,7 +209,27 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "PLANT"
+   "solution": "PLANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "machinery",
+      "at": 9,
+      "meaning": "the heavy equipment of a factory or building site"
+     },
+     {
+      "text": "vegetation",
+      "at": 22,
+      "meaning": "something that grows in the soil, such as a shrub or a herb"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "Industrial equipment and a growing thing share one name."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -90,7 +244,47 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "LATHE"
+   "solution": "LATHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Turner's friend",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "looks positively",
+       "at": 16,
+       "note": "positive is the grammarian's name for an adjective's plain form, so a comparative ending is taken off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "29 across",
+       "at": 33,
+       "gives": "LATHER",
+       "note": "the answer at 29 across, the soapy foam of a shave"
+      },
+      {
+       "gives": "R",
+       "note": "the letter that turns a plain adjective ending in E into a comparative, as in nicer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A companion of the painter Turner has the definite appearance of something else in the puzzle.",
+     "walkthrough": "'Positively' is a grammar joke: positive, comparative, superlative. The soapy word is treated as if it were a comparative like 'nicer', and is put back to its plain form.",
+     "definitionFit": "A turner shapes wood or metal, and this is the machine that spins the work for the craftsman."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "positively"
+    }
+   }
   },
   {
    "number": 6,
@@ -105,7 +299,35 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "SIEVE"
+   "solution": "SIEVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This bars the way to anything coarse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This bars the way to anything coarse",
+       "at": 0,
+       "note": "coarse here means made of large lumps or grains, not vulgar, so think of a kitchen or garden utensil with a mesh"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strict guardian of good manners refuses entry to vulgarity.",
+     "walkthrough": "'Coarse' suggests bad language or rude people, so a censor comes to mind; the thing barred is only a lump too big for the holes.",
+     "definitionFit": "Its mesh lets fine particles fall through and holds back the large ones."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "coarse"
+    }
+   }
   },
   {
    "number": 7,
@@ -119,6 +341,35 @@
     "text": "This room consists largely of speech, and includes the retorts",
     "enumeration": "10",
     "countFrom": "grid"
+   },
+   "solution": "LABORATORY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This room consists largely of speech, and includes the retorts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This room consists largely of speech, and includes the retorts",
+       "at": 0,
+       "note": "retorts are also glass vessels with long bent necks, used by chemists for distilling"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A debating chamber is full of talk and sharp replies.",
+     "walkthrough": "'Retorts' suggests quick replies, which the talk of 'speech' encourages. The speech is in the word itself: its last seven letters are 'oratory', a word for public speaking.",
+     "definitionFit": "Chemists work there, among distilling vessels, test tubes and burners."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "retorts"
+    }
    }
   },
   {
@@ -133,6 +384,33 @@
     "text": "Backward survey",
     "enumeration": "10",
     "countFrom": "grid"
+   },
+   "solution": "RETROSPECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Backward survey",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Backward survey",
+       "at": 0,
+       "note": "the looking is done back over time, at events already past"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Backward' is no instruction to turn letters round here: it gives the direction in which the survey looks.",
+     "definitionFit": "It is a look back over the past, from Latin words for 'back' and 'look'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Backward"
+    }
    }
   },
   {
@@ -147,6 +425,42 @@
     "text": "More than satisfy from meals",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "SATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "More than satisfy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 18,
+       "note": "from says the result is made out of the material named, its letters put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "meals",
+       "at": 23,
+       "gives": "TEAS",
+       "note": "teas are afternoon or early evening meals in Britain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gets more than enough to eat out of their dinners.",
+     "walkthrough": "This is an indirect anagram: the word to rearrange is a synonym of 'meals' that the clue does not print, which modern setters avoid.",
+     "definitionFit": "To fill someone beyond the point of being content is to glut them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "from"
+    }
    }
   },
   {
@@ -162,7 +476,12 @@
     "enumeration": "10",
     "countFrom": "grid"
    },
-   "solution": "FORECASTLE"
+   "solution": "FORECASTLE",
+   "annotationWithheld": {
+    "why": "The clue as held is 'There is mineral cast in this part of a vessel': ORE and CAST account for the middle of FORECASTLE, but no clue word gives the outer letters F and LE",
+    "clue": "There is mineral cast in this part of a vessel",
+    "answer": "FORECASTLE"
+   }
   },
   {
    "number": 11,
@@ -176,6 +495,32 @@
     "text": "Bravery",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "VALOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bravery",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Bravery",
+       "at": 0,
+       "note": "a straight definition: courage, above all in battle"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay: the clue is a plain synonym, common in newspaper crosswords of the 1930s.",
+     "definitionFit": "Both name courage in the face of danger, as in the words on Britain's Victoria Cross, 'For ...'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -191,7 +536,39 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "THEME"
+   "solution": "THEME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the subject",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The",
+       "at": 0
+      },
+      {
+       "words": "personal pronoun",
+       "at": 4,
+       "gives": "ME",
+       "note": "me is a personal pronoun, the first person singular as an object"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grammar lesson points out which word governs the verb in a sentence.",
+     "walkthrough": "'Subject' looks like the grammatical term because of the pronoun; it is really the topic of a talk or an essay.",
+     "definitionFit": "The topic that a talk, essay or piece of music keeps to is its subject."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "subject"
+    }
+   }
   },
   {
    "number": 13,
@@ -206,7 +583,32 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "HESSIAN"
+   "solution": "HESSIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Material",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Material",
+       "at": 0,
+       "note": "a straight definition: a cloth, here a coarse one woven from jute and used for sacks"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay: the clue simply names the class of thing, and the crossing letters must do the rest.",
+     "definitionFit": "It is a rough sacking cloth, called burlap in America."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 14,
@@ -221,7 +623,40 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "MOIDORE"
+   "solution": "MOIDORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an old coin",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "for",
+       "at": 10,
+       "note": "for can mean in exchange for, so these letters are traded for a new arrangement of themselves"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I do more",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A worker puts in extra effort to earn an antique piece of money.",
+     "walkthrough": "'For' is a very light signal, normal in a clue of the 1930s; a modern setter would use a stronger one.",
+     "definitionFit": "It was a gold piece of Portugal, also current in England in the eighteenth century."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "for"
+    }
+   }
   },
   {
    "number": 15,
@@ -236,7 +671,41 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "RIGHT"
+   "solution": "RIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This is found in Brighton",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "is found in",
+       "at": 5,
+       "note": "what is found in something lies within it, so look inside the word that follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Brighton",
+       "at": 17
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Something or other can be seen at a seaside resort on the south coast of England.",
+     "walkthrough": "Brighton is a seaside town in Sussex, but the search is of its name, not its streets. The whole clue is the only description of the answer.",
+     "definitionFit": "The clue describes the word by its location, five consecutive letters of a seaside town's name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "found"
+    }
+   }
   },
   {
    "number": 15,
@@ -251,7 +720,32 @@
     "enumeration": "10",
     "countFrom": "grid"
    },
-   "solution": "RIDICULOUS"
+   "solution": "RIDICULOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Laughable",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Laughable",
+       "at": 0,
+       "note": "a straight definition: so silly that it invites mockery"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay: the clue is a plain synonym.",
+     "definitionFit": "Both describe something so absurd that people mock it."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 16,
@@ -266,7 +760,29 @@
     "enumeration": "10",
     "countFrom": "grid"
    },
-   "solution": "GENERATION"
+   "solution": "GENERATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The making of",
+      "at": 0,
+      "meaning": "the act of producing something, as with electricity"
+     },
+     {
+      "text": "about 30 years",
+      "at": 14,
+      "meaning": "the usual span reckoned between the birth of parents and that of their children"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as one phrase about what shaped a period of three decades; cut it after 'of' and each part defines the same word.",
+     "definitionFit": "One sense is the act of producing, the other the average gap between parents and children."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "making"
+    }
+   }
   },
   {
    "number": 17,
@@ -281,7 +797,12 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "TRESS"
+   "solution": "TRESS",
+   "annotationWithheld": {
+    "why": "The clue as held is 'Periods of repose disturbed': RESTS ('Periods of repose') 'disturbed' gives TRESS, but no word is left to define a lock of hair",
+    "clue": "Periods of repose disturbed",
+    "answer": "TRESS"
+   }
   },
   {
    "number": 18,
@@ -295,6 +816,12 @@
     "text": "Another form of 18 down",
     "enumeration": "5",
     "countFrom": "grid"
+   },
+   "solution": "FEATS",
+   "annotationWithheld": {
+    "why": "The clue as held is 'Another form of 18 down': it only says the letters of 18 down are rearranged, and no word defines FEATS",
+    "clue": "Another form of 18 down",
+    "answer": "FEATS"
    }
   },
   {
@@ -310,7 +837,34 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "FEAST"
+   "solution": "FEAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A fast contrast",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A fast contrast",
+       "at": 0,
+       "note": "a fast here is a period of going without food, and the opposite of that is wanted"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Fast' looks like an adjective meaning quick; it is a noun, and the contrast is with going hungry.",
+     "definitionFit": "A lavish meal is the opposite of abstaining from food."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fast"
+    }
+   }
   },
   {
    "number": 19,
@@ -325,7 +879,32 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "RESPITE"
+   "solution": "RESPITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A reprieve",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A reprieve",
+       "at": 0,
+       "note": "a straight definition: a temporary relief or postponement of something unpleasant"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay: the clue is a plain synonym.",
+     "definitionFit": "Both mean a delay or a breathing space before something unwelcome."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -340,7 +919,32 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "DUNCE"
+   "solution": "DUNCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A dull-headed fellow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A dull-headed fellow",
+       "at": 0,
+       "note": "a straight definition: someone slow to learn, the pupil sent to the corner in a tall paper cap"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay: the clue is a plain description.",
+     "definitionFit": "It is a slow learner, traditionally made to wear a pointed cap in school."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 21,
@@ -354,6 +958,40 @@
     "text": "Got up as a flower",
     "enumeration": "5",
     "countFrom": "grid"
+   },
+   "solution": "AROSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Got up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 10
+      },
+      {
+       "words": "flower",
+       "at": 12,
+       "gives": "ROSE",
+       "note": "a rose is a garden flower with thorns"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody came to the party in fancy dress, disguised as a bloom.",
+     "walkthrough": "'Got up as' suggests a costume; read 'got up' alone, as leaving one's bed or chair.",
+     "definitionFit": "It is the past tense for leaving one's bed or standing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Got"
+    }
    }
   },
   {
@@ -369,7 +1007,32 @@
     "enumeration": "7",
     "countFrom": "grid"
    },
-   "solution": "SAILORS"
+   "solution": "SAILORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For whom 10 across was made",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "For whom 10 across was made",
+       "at": 0,
+       "note": "10 across is the forward part of a ship, where the crew had their quarters"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue needs 10 across first; the question is then who lived in that part of a merchant ship.",
+     "definitionFit": "The ship's crew traditionally slept in the forward part of the vessel."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 23,
@@ -384,7 +1047,47 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "CORPS"
+   "solution": "CORPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this body",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "An extra letter would make",
+       "at": 0,
+       "note": "the word wanted is one letter short of the word described, so a letter must come off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a lifeless one",
+       "at": 37,
+       "gives": "CORPSE",
+       "note": "a corpse is a dead body"
+      },
+      {
+       "gives": "E",
+       "note": "the extra letter, which the clue leaves unnamed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A single letter in the post could be enough to kill somebody.",
+     "walkthrough": "'Body' has two senses: a body of troops is wanted, and 'one' picks the word up again as a dead body.",
+     "definitionFit": "It is a body of troops, such as the Royal Army Medical ... in Britain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "letter"
+    }
+   }
   },
   {
    "number": 24,
@@ -398,6 +1101,32 @@
     "text": "A meeting",
     "enumeration": "5",
     "countFrom": "grid"
+   },
+   "solution": "TRYST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A meeting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A meeting",
+       "at": 0,
+       "note": "a straight definition: an appointment to come together, usually one between lovers"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay: the clue is a plain synonym.",
+     "definitionFit": "It is an arranged rendezvous, especially a secret one between lovers."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -412,6 +1141,34 @@
     "text": "Outstanding artistic work",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "RELIEF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Outstanding artistic work",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Outstanding artistic work",
+       "at": 0,
+       "note": "outstanding is meant literally: the carved figures stand out from the background"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Outstanding' sounds like a critic's praise; it is a physical description of sculpture that projects from a flat surface.",
+     "definitionFit": "It is sculpture whose figures project from a flat background."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Outstanding"
+    }
    }
   },
   {
@@ -427,7 +1184,44 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "ANKER"
+   "solution": "ANKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "may have rum contents",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ANKER",
+     "indicators": [
+      {
+       "text": "Sounds",
+       "at": 0,
+       "note": "sounds says the word is taken as it strikes the ear, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fluky",
+       "at": 7,
+       "gives": "ANCHOR",
+       "note": "flukes are the pointed blades on the arms of an anchor, so an anchor is 'fluky'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It seems a matter of luck, and there may be something odd inside.",
+     "walkthrough": "'Fluky' usually means lucky; here it means having flukes, the barbs that grip the sea bed. The rum is the drink, not 'odd'.",
+     "definitionFit": "It is an old measure for wine and spirits, and a small cask holding that amount."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fluky"
+    }
+   }
   },
   {
    "number": 26,
@@ -442,7 +1236,12 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "ARGOT"
+   "solution": "ARGOT",
+   "annotationWithheld": {
+    "why": "The clue as held is 'Fourpennyworth of slang?': 'Fourpennyworth' gives GROAT, whose letters make ARGOT ('slang'), but no word signals the rearrangement of that unprinted synonym",
+    "clue": "Fourpennyworth of slang?",
+    "answer": "ARGOT"
+   }
   },
   {
    "number": 27,
@@ -457,7 +1256,30 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "KNAVE"
+   "solution": "KNAVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A not too scrupulous fellow",
+      "at": 0,
+      "meaning": "a rogue, a man who cheats"
+     },
+     {
+      "text": "found in clubs",
+      "at": 28,
+      "meaning": "the jack, a playing card in clubs as in the other three suits"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clubs look like the gentlemen's clubs of London, with a card-sharp at the table; they are a suit in the pack.",
+     "definitionFit": "One sense is a dishonest man, the other the court card also called the jack."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "clubs"
+    }
+   }
   },
   {
    "number": 28,
@@ -472,7 +1294,32 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
-   "solution": "READE"
+   "solution": "READE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He wrote \"The Cloister and The Hearth\"",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He wrote \"The Cloister and The Hearth\"",
+       "at": 0,
+       "note": "a straight question of literature: the author of this historical novel of 1861"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay: this is general knowledge. The novel is set in fifteenth-century Europe and was once widely read in Britain.",
+     "definitionFit": "Charles is the first name of the Victorian novelist who published this book in 1861."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 29,
@@ -486,6 +1333,35 @@
     "text": "This may be a contributory factor to that close shave",
     "enumeration": "6",
     "countFrom": "grid"
+   },
+   "solution": "LATHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This may be a contributory factor to that close shave",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This may be a contributory factor to that close shave",
+       "at": 0,
+       "note": "the shave is a real one, with a razor, so think of what goes on the chin first"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An inquiry looks into what helped to cause a narrow escape.",
+     "walkthrough": "'Close shave' is an idiom for a narrow escape, and 'contributory factor' sounds like an accident report; both belong in the bathroom.",
+     "definitionFit": "Soap foam on the face helps a razor to cut the beard closely."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shave"
+    }
    }
   },
   {
@@ -500,6 +1376,40 @@
     "text": "Form of fuel that helps to make it burn",
     "enumeration": "4",
     "countFrom": "grid"
+   },
+   "solution": "FLUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that helps to make it burn",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Form of",
+       "at": 0,
+       "note": "a form of something is another shape of it, so its letters take a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fuel",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some kind of coal or oil is good at catching light.",
+     "walkthrough": "The clue seems to ask for a type of fuel, but the answer only assists the fire: 'it' is the fuel.",
+     "definitionFit": "A chimney passage draws air through a fire and so keeps it alight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Form"
+    }
    }
   },
   {
@@ -514,6 +1424,32 @@
     "text": "Passion flower",
     "enumeration": "10",
     "countFrom": "grid"
+   },
+   "solution": "GRANADILLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Passion flower",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Passion flower",
+       "at": 0,
+       "note": "a straight definition: a tropical climbing plant of this family, grown for its fruit"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay: the clue is a plain description. The 'passion' is the Passion of Christ, which parts of the bloom were said to represent.",
+     "definitionFit": "It is a tropical climber of the genus Passiflora, with large edible fruit."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -529,7 +1465,32 @@
     "enumeration": "4",
     "countFrom": "grid"
    },
-   "solution": "UPON"
+   "solution": "UPON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A preposition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A preposition",
+       "at": 0,
+       "note": "a straight definition by class: a small word that shows position, a more formal relative of 'on'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay: the clue only names the part of speech, and the crossing letters must do the rest.",
+     "definitionFit": "It is a formal word for 'on', which grammar places in this class."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 33,
@@ -543,6 +1504,53 @@
     "text": "Without the fifth letter after that would be the beam",
     "enumeration": "10",
     "countFrom": "grid"
+   },
+   "solution": "THEREAFTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "after that",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Without",
+       "at": 0,
+       "note": "the word wanted lacks something when it is seen as the other phrase, so that something must be put in"
+      },
+      {
+       "text": "would be",
+       "at": 36,
+       "note": "this describes what remains once a letter is absent, so the full word has the letter in place"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the beam",
+       "at": 45,
+       "gives": "THERAFTER",
+       "note": "the rafter is a sloping beam that supports a roof"
+      },
+      {
+       "words": "the fifth letter",
+       "at": 8,
+       "gives": "E",
+       "note": "E is the fifth letter of the alphabet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone puzzles over what follows when a letter in a series goes missing.",
+     "walkthrough": "Read it with a comma after 'letter': take that letter out of the answer and 'the beam' is left. The missing letter is fifth in the alphabet and fifth in the answer too.",
+     "definitionFit": "Both mean from that time on, or next in order."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "after"
+    }
    }
   }
  ]
