@@ -165,7 +165,8 @@ to 1959). A band needs a share of about 5% or more and hand-read cases.
 
 Canberra was measured the same way over every hinted year (12-28): none before 1981; 1981-1995 0-4.1% (1988
 4.1%, 1989 3.7%, the rest under 3%), so no Canberra year is banded. A single puzzle can carry many
-(canberra-880131); it stays strict.
+(canberra-880131, canberra-891008): that is the puzzle's own, granted to the named clues by a
+`preambleReport` with `preambleGrants` (PUZZLE_FORMAT.md), and the band stays strict.
 
 No hand-read case had a separate signal word. Page crops checked: sundaytimes-1453, 1652, 1753,
 times-12066, ftcryptic-373, ftcryptic-1467, listener-1039: each clue reads as held.
