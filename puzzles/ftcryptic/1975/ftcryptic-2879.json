@@ -64,11 +64,17 @@
     "answer": "LAME",
     "sure": 90,
     "flag": false
+   },
+   "21-across": {
+    "answer": "FALLOUT",
+    "sure": 97,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -632,15 +638,53 @@
    },
    "length": 5,
    "clue": {
-    "text": "… a simple chap is backing See smart",
+    "text": "… a simple chap is backing Scotsman",
     "enumeration": "5"
    },
    "solution": "SIMON",
-   "annotationWithheld": {
-    "why": "Held as '... a simple chap is backing See smart': IS reversed leaves MON, so 'See smart' is probably a misreading of 'Scotsman', but that is far more than three letters off and no page image exists.",
-    "clue": "… a simple chap is backing See smart",
-    "answer": "SIMON",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a simple chap",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backing",
+         "at": 19,
+         "note": "backing means going into reverse, so the letters are read from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "is",
+         "at": 16
+        }
+       ]
+      },
+      {
+       "words": "Scotsman",
+       "at": 27,
+       "gives": "MON",
+       "note": "mon is a Scots form of man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An uncomplicated fellow is giving his support to a man from Glasgow.",
+     "walkthrough": "The definition recalls the nursery rhyme in which a simple fellow met a pieman going to the fair.",
+     "definitionFit": "The nursery-rhyme character who met a pieman has 'Simple' as part of his name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "backing"
+    }
    }
   },
   {
@@ -1076,14 +1120,30 @@
    },
    "length": 7,
    "clue": {
-    "text": "Quarrel over dismissal order it. 31 23"
+    "text": "Quarrel over dismissal order"
    },
    "solution": "FALLOUT",
-   "annotationWithheld": {
-    "why": "Held as 'Quarrel over dismissal order it. 31 23': the stray 'it. 31 23' has run in from elsewhere, and no page image exists to read the clue from.",
-    "clue": "Quarrel over dismissal order it. 31 23",
-    "answer": "FALLOUT",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quarrel",
+      "at": 0,
+      "meaning": "to argue and stop being friends"
+     },
+     {
+      "text": "dismissal order",
+      "at": 13,
+      "meaning": "the parade-ground command that tells soldiers they may leave their ranks"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Dismissal' suggests the sack; it is what a sergeant shouts to end a parade.",
+     "definitionFit": "Friends who argue do this, and on parade the same words tell the ranks to disperse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dismissal"
+    }
    }
   },
   {

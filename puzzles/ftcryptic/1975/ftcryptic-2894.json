@@ -63,7 +63,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -175,10 +176,9 @@
    },
    "solution": "ASHDOWN",
    "annotationWithheld": {
-    "why": "Held as 'A …': the clue is cut short after its first word, so neither definition nor wordplay is held, and no page image exists.",
+    "why": "The scan is too faint here: only 'A t...', then a gap, then '...und in the forest (7)' can be read. ASH (a tree) and the Sussex forest fit, but the words that give DOWN are lost.",
     "clue": "A …",
-    "answer": "ASHDOWN",
-    "recheck": "the page scan is now shown"
+    "answer": "ASHDOWN"
    }
   },
   {
@@ -1050,15 +1050,43 @@
    },
    "length": 4,
    "clue": {
-    "text": "North for this' town",
+    "text": "0° North for this town",
     "enumeration": "4"
    },
    "solution": "OBAN",
-   "annotationWithheld": {
-    "why": "Held as 'North for this' town': no wordplay in these words gives OBAN, the stray apostrophe points to scanning damage, and no page image exists.",
-    "clue": "North for this' town",
-    "answer": "OBAN",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this town",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "0°",
+       "at": 0,
+       "gives": "OBA",
+       "note": "nought is written like the letter O, and a degree is a BA, Bachelor of Arts"
+      },
+      {
+       "words": "North",
+       "at": 3,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A map reference on the equator is given for a town.",
+     "walkthrough": "It looks like a latitude; the degree sign stands for a university degree instead.",
+     "definitionFit": "This is a harbour resort on the west coast of Scotland."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "North"
+    }
    }
   },
   {

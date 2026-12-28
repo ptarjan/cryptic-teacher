@@ -19,6 +19,14 @@
   "model": "opus",
   "date": "2026-12-10",
   "check": "28 entries, 64 crossings, 0 conflicts",
+  "corrected": [
+   {
+    "entry": "24-across",
+    "was": "DROSS",
+    "now": "DROPS",
+    "date": "2026-12-28"
+   }
+  ],
   "looked": {
    "8-down": {
     "answer": "HUSTLED",
@@ -34,11 +42,22 @@
     "answer": "IMMERSION",
     "sure": 98,
     "flag": false
+   },
+   "10-across": {
+    "answer": "AUDITRESS",
+    "sure": 96,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "DROPS",
+    "sure": 95,
+    "flag": false
    }
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -572,15 +591,31 @@
    },
    "length": 9,
    "clue": {
-    "text": "Female listener or comp",
+    "text": "Female listener or comptroller",
     "enumeration": "9"
    },
    "solution": "AUDITRESS",
-   "annotationWithheld": {
-    "why": "'Female listener or comp' is cut short: 'comp' is the start of a lost word or words, so the second half of the clue cannot be explained, and no page image exists to read it from.",
-    "clue": "Female listener or comp",
-    "answer": "AUDITRESS",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Female listener",
+      "at": 0,
+      "meaning": "a woman who hears, from the Latin verb for hearing"
+     },
+     {
+      "text": "comptroller",
+      "at": 19,
+      "meaning": "an official who examines accounts, here taken to be a woman"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second half does not repeat 'female', but the answer is a feminine form in both senses.",
+     "definitionFit": "The word can mean a woman who hears, and also a woman who checks financial accounts, as a comptroller does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "listener"
+    }
    }
   },
   {
@@ -858,15 +893,42 @@
    },
    "length": 5,
    "clue": {
-    "text": "Modern edition published afraid",
+    "text": "Melody edition published abroad",
     "enumeration": "5"
    },
    "solution": "AIRED",
-   "annotationWithheld": {
-    "why": "'Modern edition published afraid' is garbled: 'published' gives AIRED but 'Modern edition' and 'afraid' do not parse, and no page image exists to read the true words from.",
-    "clue": "Modern edition published afraid",
-    "answer": "AIRED",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "published abroad",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Melody",
+       "at": 0,
+       "gives": "AIR",
+       "note": "an air is a tune or song"
+      },
+      {
+       "words": "edition",
+       "at": 7,
+       "gives": "ED"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A songbook has been issued by a foreign publisher.",
+     "walkthrough": "'Abroad' looks like overseas; here it means widely, out in the open, as in 'news got abroad'.",
+     "definitionFit": "Views that have been made public or broadcast have been spread widely, which is the older sense of abroad."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "abroad"
+    }
    }
   },
   {
@@ -878,15 +940,49 @@
    },
    "length": 5,
    "clue": {
-    "text": "Show 'n with politician",
+    "text": "Chew tea with politician",
     "enumeration": "5"
    },
    "solution": "CHAMP",
-   "annotationWithheld": {
-    "why": "'Show 'n with politician' is garbled: politician gives MP, but the words for CHA and the definition of CHAMP are misread, and no page image exists to read them from.",
-    "clue": "Show 'n with politician",
-    "answer": "CHAMP",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chew",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 9,
+       "note": "with means accompanied by, so one piece stands beside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tea",
+       "at": 5,
+       "gives": "CHA",
+       "note": "cha is an informal British word for tea"
+      },
+      {
+       "words": "politician",
+       "at": 14,
+       "gives": "MP",
+       "note": "an MP is a Member of Parliament"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has a meal in the company of a member of the Commons.",
+     "definitionFit": "A horse that munches noisily on its bit is said to do this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tea"
+    }
    }
   },
   {
@@ -947,7 +1043,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Young sea moved gradually by earth work is safe",
+    "text": "Young sow moved gradually but such stock is safe",
     "enumeration": "4,5",
     "separators": [
      {
@@ -957,11 +1053,41 @@
     ]
    },
    "solution": "GILTEDGED",
-   "annotationWithheld": {
-    "why": "'Young sea moved gradually by earth work is safe': 'sea' is a misread 'sow' (GILT) and 'moved gradually' is EDGED, but 'by earth work' has no job and may be stray text; no page image exists to settle it.",
-    "clue": "Young sea moved gradually by earth work is safe",
-    "answer": "GILTEDGED",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "such stock is safe",
+      "at": 30,
+      "note": "the answer is an adjective, describing the kind of stock that is safe"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Young sow",
+       "at": 0,
+       "gives": "GILT",
+       "note": "a gilt is a young female pig"
+      },
+      {
+       "words": "moved gradually",
+       "at": 10,
+       "gives": "EDGED",
+       "note": "to edge is to move little by little"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young pig shuffles along, but farm animals like her come to no harm.",
+     "walkthrough": "After a pig, 'stock' suggests farm animals; it is the financial kind, British government securities.",
+     "definitionFit": "Government securities described this way are considered very reliable investments, with little danger of default."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "stock"
+    }
    }
   },
   {
@@ -1037,15 +1163,49 @@
    },
    "length": 9,
    "clue": {
-    "text": "Bearded young mother for foreign part",
+    "text": "Bounder joins mother for foreign port",
     "enumeration": "9"
    },
    "solution": "ROTTERDAM",
-   "annotationWithheld": {
-    "why": "'Bearded young mother for foreign part': 'part' is a misread 'port' and mother gives DAM, but 'Bearded young' is a garble of whatever gave ROTTER, and no page image exists to read it from.",
-    "clue": "Bearded young mother for foreign part",
-    "answer": "ROTTERDAM",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "foreign port",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "joins",
+       "at": 8,
+       "note": "joins means connects with, so the two pieces are linked end to end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bounder",
+       "at": 0,
+       "gives": "ROTTER",
+       "note": "a rotter is a dated British word for a cad"
+      },
+      {
+       "words": "mother",
+       "at": 14,
+       "gives": "DAM",
+       "note": "a dam is the mother of an animal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cad teams up with his mum to reach a harbour overseas.",
+     "definitionFit": "This is the great Dutch harbour city, overseas from a British solver's point of view."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bounder"
+    }
    }
   },
   {
@@ -1224,15 +1384,31 @@
    },
    "length": 5,
    "clue": {
-    "text": "Fille in st",
+    "text": "Falls in spots",
     "enumeration": "5"
    },
-   "solution": "DROSS",
-   "annotationWithheld": {
-    "why": "'Fille in st' is cut short and garbled: neither definition nor wordplay for DROSS can be read from it, and no page image exists.",
-    "clue": "Fille in st",
-    "answer": "DROSS",
-    "recheck": "the page scan is now shown"
+   "solution": "DROPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Falls",
+      "at": 0,
+      "meaning": "goes down suddenly, as temperatures or prices may"
+     },
+     {
+      "text": "spots",
+      "at": 9,
+      "meaning": "small round quantities of liquid, as of rain"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two halves use different parts of speech: 'falls' is a verb here, 'spots' a plural noun.",
+     "definitionFit": "The word is a verb for plunging downwards and a noun for tiny amounts of liquid."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spots"
+    }
    }
   },
   {

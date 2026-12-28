@@ -57,7 +57,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -425,7 +426,7 @@
    },
    "length": 15,
    "clue": {
-    "text": "Demeaning oneself and taking in across?",
+    "text": "Demeaning oneself and taking in 1 across?",
     "enumeration": "6,6,3",
     "separators": [
      {
@@ -439,11 +440,28 @@
     ]
    },
    "solution": "EATINGHUMBLEPIE",
-   "annotationWithheld": {
-    "why": "Held as 'Demeaning oneself and taking in across?': the number before 'across' is lost, so the entry being taken in is unknown, and no page image exists.",
-    "clue": "Demeaning oneself and taking in across?",
-    "answer": "EATINGHUMBLEPIE",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Demeaning oneself",
+      "at": 0,
+      "meaning": "making a very submissive apology, or admitting one was wrong"
+     },
+     {
+      "text": "taking in 1 across",
+      "at": 22,
+      "meaning": "consuming a cheap fried dish of leftovers, which is what the answer to 1 across is"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "1 across is a British fry-up of leftover potato and cabbage: modest food, so taking it in is a literal version of the idiom.",
+     "definitionFit": "The idiom means apologising abjectly; taken literally, it is having a lowly dish for dinner, as 1 across is."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "taking"
+    }
    }
   },
   {
@@ -921,15 +939,51 @@
    },
    "length": 5,
    "clue": {
-    "text": "E following degree in Lance",
+    "text": "Prize following degree in Lancs",
     "enumeration": "5"
    },
    "solution": "BACUP",
-   "annotationWithheld": {
-    "why": "Held as 'E following degree in Lance': BA is the degree, but the word giving CUP is garbled to 'E' and the county abbreviation to 'Lance'; no page image exists to restore them.",
-    "clue": "E following degree in Lance",
-    "answer": "BACUP",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Lancs",
+      "at": 23,
+      "note": "a place in Lancashire, a county in north-west England"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 6,
+       "note": "following means coming behind, so this piece is placed second"
+      }
+     ],
+     "parts": [
+      {
+       "words": "degree",
+       "at": 16,
+       "gives": "BA",
+       "note": "a BA is a Bachelor of Arts degree"
+      },
+      {
+       "words": "Prize",
+       "at": 0,
+       "gives": "CUP",
+       "note": "a cup is a trophy for a winner"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student in Lancashire wins an award after graduating.",
+     "walkthrough": "The definition only says where the place is: Lancs is short for Lancashire, in north-west England.",
+     "definitionFit": "This is a small mill town in the Rossendale district of Lancashire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "degree"
+    }
    }
   },
   {
