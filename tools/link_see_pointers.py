@@ -395,6 +395,9 @@ def apply_regroup(puzzle, plans):
         if plan["strip"]:
             lead["clue"]["text"] = STRAY_WAY.sub("", lead["clue"]["text"], count=1)
         lead["group"] = list(ids)
+        # `selfClued` excuses a light of the old group from pointing back (indysunday-6): no light outside the group needs it
+        if own := [i for i in lead.pop("selfClued", []) if i in ids]:
+            lead["selfClued"] = own
         seps = puzzle_io.separators(lead["clue"]["enumeration"], [by_id[i]["length"] for i in ids]) \
             if lead["clue"].get("enumeration") else []
         for i, s in zip(ids, seps):

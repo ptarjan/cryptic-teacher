@@ -277,7 +277,7 @@ crossed = [{"number": 1, "direction": d, "position": {"x": x, "y": y}, "length":
             "clue": {"text": "x"}, "alteration": {"from": frm, "steps": [{"op": "substitution"}]}}
            for d, x, y, frm, got in [("across", 0, 0, "CAT", "COT"), ("down", 1, 0, "AAT", "OAT")]]
 check("a shared altered square is one letter", False,
-      hm.message_letters({"entries": crossed}, {"kind": "alteration"}) != ("O", True))
+      hm.message_letters({"entries": crossed}, {"kind": "alteration"}) != (["O"], True))
 check("alteration kind passes the schema", False,
       [m for m in puzzle_schema.validate(puzzle_schema.order(puzzle(moved, [{**amsg[0], "text": "SES"}]))) if "messages" in str(m)])
 
@@ -380,6 +380,21 @@ check("a whole puzzle's letters must spell it", True, hm.message_problems(pairs(
 check("struck letters excuse no bare letters in the wordplay", 1, v.bare_in_charade(
     {"op": "charade", "parts": [{"gives": "X"}, {"words": "ox", "gives": "OX"}]}, spared["annotation"]))
 
+# listener-3301: each down clue's surplus word gives two letters, dropped by a step no clue word signals. The other blocks
+# may hold what an indicated cut takes away.
+cut = entry(9, "down", "Pass emptied bottle a litre short", "BOTTE", {"op": "charade", "parts": [
+    {"op": "deletion", "indicators": [{"text": "short", "at": 28}],
+     "parts": [{"words": "bottle", "at": 13, "gives": "BOTTLE"}, {"words": "litre", "at": 22, "gives": "L"}]},
+    {"op": "deletion", "parts": [{"words": "emptied", "at": 5, "gives": "ED"}, {"gives": "ED"}]}]},
+    {"kind": "extra", "letter": "ED"})
+check("letters a preamble's own step drops are extra ones", False, hm.letter_problems(seen(cut), cut))
+for name, change in [("other letters than it drops", lambda t, h: h.update(letter="BO")),
+                     ("a step a clue word signals", lambda t, h: t["parts"][1].update(indicators=[{"text": "a", "at": 20}])),
+                     ("a dropped piece of the clue's words", lambda t, h: t["parts"][1]["parts"][1].update(words="a", at=20))]:
+    off = copy.deepcopy(cut)
+    change(off["annotation"]["wordplay"], off["annotation"]["hiddenLetter"])
+    check(f"... never {name}", True, hm.letter_problems(seen(off), off))
+
 # "correctly spelt" (listener-2051) and "the alphabet in order" (listener-2749) promise no message.
 check("answers entered correctly spelt promise no message", True, not hm.device_kinds(
     "Eighteen clues contain a misprint of one letter only in each, occurring always in the definition part of "
@@ -395,6 +410,43 @@ check("the 26 letters of the alphabet promise no message", True, not hm.device_k
     "The grid contains all 26 letters of the alphabet."))
 check("26 letters that spell something still do", True, bool(hm.device_kinds(
     "The 26 letters omitted from the answers, in clue order, spell a phrase.")))
+
+# listener-4291: letters taken out of all but one of the clues; never letters taken out of answers.
+for text, kinds in [
+        ("A single letter must be removed from all but one of the clues before solving. In clue order the removed "
+         "letters spell out the accomplishment so far.", ["extra"]),
+        ("One letter has to be deleted from most of the across clues. These letters spell a name.", ["extra"]),
+        ("A letter must be removed from each answer to the clues before entry. These letters spell a name.", []),
+        # listener-3020: the missing letters are empty squares of the unclued words
+        ("In the unclued words, the missing letters, when entered to comply with the titular theme, spell, left to "
+         "right, top to bottom, a word.", []),
+        ("The missing letters of the unclued lights spell a name.", []),
+        ("The wordplay of each clue leads to the answer with missing letters. These letters spell a name.", ["omitted"]),
+        ("Each clue to an unclued word's neighbour has a missing letter. These letters spell a name.", ["omitted"])]:
+    check(f"{text[:60]!r} names {kinds}", True, hm.device_kinds(text) == kinds or [])
+
+# listener-4180: one phrase read from letters added, struck out, and both letters of a misprint, either first.
+MIXED = ("Each clue contains a misprint, of one of three types: addition of a single letter, omission of a letter or "
+         "substitution of one letter for another. A quotation is provided by, in clue order, the letters added or "
+         "omitted and both of the letters involved in substitutions.")
+swap = entry(4, "across", "Bat ox", "HOT", {"words": "Bat", "at": 0, "gives": "HOT"},
+             {"kind": "misprint", "letter": "C", "printed": "B", "at": 0})
+gain = entry(6, "across", "Cot ox", "HAT", {"words": "Cot", "at": 0, "gives": "HAT"}, {"kind": "added", "letter": "A"})
+
+
+def mixed(text, *es, kind=("added", "spare", "misprint")):
+    return pairs(*(es or (spared, swap, gain)), messages=[{"text": text, "kind": list(kind), "order": "clues"}],
+                 preamble=MIXED)
+
+
+for text in ["RIB CA", "RIC BA"]:
+    check(f"a phrase of several kinds takes a misprint's letters either way: {text}", False,
+          problems(mixed(text)) + spare_said(mixed(text)))
+for text in ["RIBA", "RICA", "RIB CO", "BC RIA"]:
+    check(f"... and nothing else: {text}", True, hm.message_problems(mixed(text)))
+check("a kind the phrase does not list is not read", True, hm.message_problems(mixed("RIB CA", kind=("added", "spare"))))
+check("part hinted, the letters so far must fit", False, spare_said(mixed("RIC BA", spared, later, gain)))
+check("... and are refused when they do not", True, spare_said(mixed("CAB RI", spared, later, gain)))
 
 if fails:
     raise SystemExit(1 if fails else 0)

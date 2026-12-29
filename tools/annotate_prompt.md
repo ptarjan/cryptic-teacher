@@ -275,7 +275,8 @@ as "I de and run" is `{"kind": "spare", "letter": "RI", "at": 2}`; quote the clu
 them its letters without them, `[ride]DE`). Beside the entry ids, give the phrase: `"messages":
 [{"text": "SUM TO FINAL", "kind": "omitted", "direction": "across", "order": "clues",
 "placement": "belowGrid"}]` (`direction` only when one direction spells it, `placement`
-only when the preamble says where).
+only when the preamble says where; when one phrase reads clues of different devices, `kind` lists them,
+`["added", "spare", "misprint"]`, and each misprint gives both its letters, either first).
 When the preamble says a word of the clue is redundant or "must be removed before solving" (Genius), that word is no definition, leaf, indicator or link: give the clue `"removedWord": "fool"`, the clue's own word, and write the `wp` as if the word were not printed. Only a preamble that describes the device allows it (the validator refuses it elsewhere); it is not a deletion, so never file it as `del(...)`.
 When the letters the preamble reads together are the ones its alterations move (each across drops one, each down gains one, or each answer drops one letter wherever it occurs), no clue gets a `hiddenLetter`: give only `"messages": [{"text": "TRANSFER", "kind": "alteration", "order": "unordered"}]`; the checker reads each entry's `alteration` against its solution.
 Where things are: examples of a correct `hiddenLetter` are `puzzles/genius/2018/genius-178.json` and

@@ -234,6 +234,12 @@ puzzle = {"entries": stray()}
 L.apply_regroup(puzzle, regroup(stray()))
 check("the label leaves the words and the group is the corrected one",
       puzzle["entries"][0]["clue"]["text"] == "After a negative plea" and puzzle["entries"][0]["group"] == ["19-down", "21-across"])
+# indysunday-6: 4 down, grouped by mistake, had a clue of its own and stood in the leader's selfClued.
+for was, kept in [(["21-down"], None), (["21-down", "21-across"], ["21-across"])]:
+    puzzle = {"entries": stray()}
+    puzzle["entries"][0]["selfClued"] = was
+    L.apply_regroup(puzzle, regroup(stray()))
+    check(f"a light that leaves the group leaves selfClued: {was}", puzzle["entries"][0].get("selfClued") == kept)
 check("a clue that really opens on 'Down' keeps its words (lower case follows): only the group is moved",
       [(p["group"], p["strip"]) for p in regroup(stray("Down in the mouth, one has plea"))] == [(["19-down", "21-across"], None)])
 check("a label naming no pointer's direction is a clue's own word: nothing is moved",

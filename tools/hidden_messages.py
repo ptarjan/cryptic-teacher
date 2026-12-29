@@ -86,6 +86,23 @@ def swapped_base(ann, entry):
     return collections.Counter(base.replace(new, old, 1))
 
 
+def dropped_runs(ann):
+    """The letters each deletion with no indicator drops as a bare piece, no clue word beside them: a preamble's step,
+    which the validator refuses in a hint whose clue has no `letterStep` grant."""
+    out = []
+
+    def walk(node):
+        parts = node.get("parts") or []
+        if node.get("op") == "deletion" and not node.get("indicators") and len(parts) == 2 \
+                and "op" not in parts[1] and not parts[1].get("words"):
+            out.append(letters(parts[1].get("gives")))
+        for p in parts:
+            walk(p)
+    if isinstance(ann.get("wordplay"), dict):
+        walk(ann["wordplay"])
+    return out
+
+
 def letter_problems(ann, entry):
     """What is wrong with this annotation's `hiddenLetter`, as sentences."""
     hl = ann.get("hiddenLetter")
@@ -114,7 +131,9 @@ def letter_problems(ann, entry):
             b.get("gives") or "" for b in ann.get("blocks") or [])))
         base = collections.Counter(base_letters(ann, entry))
         swapped = swapped_base(ann, entry)
-        if not any(b is not None and blocks - b == collections.Counter(letter) and not b - blocks
+        # The blocks also hold what an indicated cut takes away (listener-3301: BOTTLE less L), and one L for the two of
+        # a doubling, so the step that drops the letters may name them instead.
+        if not dropped_runs(ann).count(letter) == 1 and not any(b is not None and blocks - b == collections.Counter(letter) and not b - blocks
                    for b in (base, swapped)):
             out.append(f"hiddenLetter extra {letter}: the blocks give "
                        f"{''.join(sorted(blocks.elements()))} and the answer is "
@@ -196,7 +215,7 @@ def spare_problems(puzzle):
         say = lambda what, eid=entry_id(e): out.append((eid, f"hiddenLetter spare {hl.get('letter')}: {what}"))
         if "extra" not in device_kinds(preamble_grants.stated(puzzle)):
             say("the preamble does not say that clues hold redundant letters which are read together")
-        msgs = [m for m in puzzle.get("messages") or [] if m.get("kind") == SPARE
+        msgs = [m for m in puzzle.get("messages") or [] if SPARE in message_kinds(m)
                 and m.get("direction") in (None, e["direction"])]
         if not msgs:
             say("the puzzle has no message of kind `spare` that reads it")
@@ -218,12 +237,12 @@ def spare_problems(puzzle):
                 elif key == "words" and letters(leaf.get("gives")) in ("", letters(words)):
                     say(f"{words!r} is read without them: write [{words}]{letters(left)}, or what {left!r} gives")
     for msg in puzzle.get("messages") or []:
-        if msg.get("kind") != SPARE or msg.get("order") == "unordered":
+        if SPARE not in message_kinds(msg) or msg.get("order") == "unordered":
             continue
         got, complete = message_letters(puzzle, msg)
-        want = iter(letters(msg.get("text")))
-        if not complete and not all(c in want for c in got):
-            out += [(entry_id(e), f"hiddenLetter spare: the clues hinted so far give {got}, which is not in "
+        some = ".*".join(f"(?:{'|'.join(g)})" if isinstance(g, tuple) else ".*".join(g) for g in got)
+        if not complete and not re.search(some, letters(msg.get("text"))):
+            out += [(entry_id(e), f"hiddenLetter spare: the clues hinted so far give {shown(got)}, which is not in "
                                   f"{msg['text']!r} in that order")
                     for e in puzzle["entries"] if ((e.get("annotation") or {}).get("hiddenLetter") or {}).get("kind") == SPARE][:1]
     return out
@@ -279,8 +298,29 @@ def altered_square(entry):
     return groups.cells(entry)[diff[0]], b[diff[0]]
 
 
+def message_kinds(msg):
+    """The kinds of letter a message reads: `kind` is one, or a list when its clues' devices differ (listener-4180)."""
+    kind = msg.get("kind")
+    return tuple(kind) if isinstance(kind, list) else (kind,)
+
+
+def shown(got):
+    """message_letters' runs as one string, a pair read either way as O/U."""
+    return "".join("/".join(g[0]) if isinstance(g, tuple) else g for g in got)
+
+
+def fits(got, msg):
+    """Whether the runs of letters `got`, one a clue in clue order, spell `msg`. A tuple is a run that may be read either
+    way: both letters of a misprint, in a message of several kinds."""
+    want = letters(msg.get("text"))
+    if msg.get("order") == "unordered":
+        return sorted("".join("".join(g[:1]) if isinstance(g, tuple) else g for g in got)) == sorted(want)
+    return bool(re.fullmatch("".join(f"(?:{'|'.join(g)})" if isinstance(g, tuple) else g for g in got), want))
+
+
 def message_letters(puzzle, msg):
-    """(the letters `msg` reads in order, whether every clue it reads is annotated).
+    """(the letters `msg` reads in order, one item a clue, whether every clue it reads is annotated).
+    In a message of several kinds a misprint gives both its letters, as the two orders they may be read in.
     An altered square an across and a down entry share is one letter of an
     `alteration` message, read at the first of them."""
     import groups
@@ -303,9 +343,14 @@ def message_letters(puzzle, msg):
             complete = False
             continue
         hl = ann.get("hiddenLetter")
-        if isinstance(hl, dict) and hl.get("kind") == msg.get("kind"):
+        if not isinstance(hl, dict) or hl.get("kind") not in message_kinds(msg):
+            continue
+        if hl["kind"] == "misprint" and isinstance(msg["kind"], list):
+            pair = (hl.get("printed") or "") + (hl.get("letter") or "")
+            got.append((pair, pair[::-1]))
+        else:
             got.append(hl.get("printed") if msg.get("printed") else hl.get("letter"))
-    return "".join(x or "" for x in got), complete
+    return [x or "" for x in got], complete
 
 
 def annotation_texts(ann):
@@ -394,19 +439,17 @@ def message_problems(puzzle):
         want = letters(msg.get("text"))
         if not complete:
             continue
-        same = (sorted(got) == sorted(want) if msg.get("order") == "unordered"
-                else got == want)
-        if not same:
+        if not fits(got, msg):
             where = f"{msg.get('direction')} " if msg.get("direction") else ""
-            out.append(f"message {msg['text']!r}: the {where}clues' {msg.get('kind')} "
-                       f"letters read {got or 'nothing'}, not {want}. "
+            out.append(f"message {msg['text']!r}: the {where}clues' {' and '.join(message_kinds(msg))} "
+                       f"letters read {shown(got) or 'nothing'}, not {want}. "
                        + ("Each entry's `alteration` must drop, gain or change one letter, or drop one wherever it occurs; "
                           "`correct: true` reads the letter a misprinted entry should have"
                           if msg.get("kind") == ALTERATION else
                           "Each clue that gives a letter needs `hiddenLetter`, in clue order"))
     for e in puzzle["entries"]:
         hl = (e.get("annotation") or {}).get("hiddenLetter")
-        if hl and not any(m.get("kind") == hl.get("kind") for m in puzzle.get("messages") or []) \
+        if hl and not any(hl.get("kind") in message_kinds(m) for m in puzzle.get("messages") or []) \
                 and not names_device(puzzle.get("preamble")):
             out.append(f"{entry_id(e)}: hiddenLetter, but the preamble describes no "
                        f"hidden-letter device. Drop `hiddenLetter`: a letter the preamble "
@@ -429,7 +472,12 @@ DEVICE_PATTERNS = {
               r"|\bletters?\s+(superfluous|to\s+be\s+(disregarded|ignored|discarded))\b"
               r"|\bdiscarded\s+letters\b|\bletter\s+too\s+many\b|\bone\s+letter\s+more\b"
               r"|\bwordplay\b[^.]{0,60}\b(an?|one)\s+(extra|additional)\b"
-              r"|\bletter\s+must\s+be\s+(removed|deleted)\s+from\s+each\s+clue\b"),
+              # "must be removed from each clue"; "from all but one of the clues" (listener-4291), never "from each answer"
+              r"|\bletters?\s+(must|should|has\s+to|have\s+to|needs?\s+to|is\s+to|are\s+to)\s+be\s+(removed|deleted)\s+from\s+"
+              r"((each|every|all|both|most|some|many|but|of|the|these|those|across|down|remaining|other|\d+|one|two|three|four|"
+              r"five|six|seven|eight|nine|ten|eleven|twelve)\s+){1,6}clues?\b"
+              # a misprint that is an added letter (listener-4180), printed in the clue and no part of it
+              r"|\bmisprint[^.]{0,120}\badditions?\s+of\s+an?\s+(single\s+)?letter\b"),
     "omitted": (r"\bomi(t|ts|tted)\s+(a|one|an?\s+\w+)\s+letter\b|\bletters?\s+omitted\b|(?<!minor )\bomissions?\b"
                 r"|\bmissing\s+letters?\b"
                 r"|\bletters?\s+(missing|short|lacking)\b|\bone\s+letter\s+(short|fewer)\b"
@@ -461,13 +509,22 @@ READ_TOGETHER = re.compile(
     r"|" + SPELLS, re.I)
 
 
+#: A sentence whose missing letters are empty squares of the unclued words (listener-3020: "In the unclued words, the
+#: missing letters ... spell"), not letters left out of a clue or its wordplay.
+_UNCLUED_GAPS = re.compile(r"\bunclued\b[^.]*\b(missing\s+letters?|letters?\s+missing)\b"
+                           r"|\b(missing\s+letters?|letters?\s+missing)\b[^.]*\bunclued\b", re.I)
+_OF_CLUES = re.compile(r"\b(clues?|wordplay|subsidiary)\b", re.I)
+
+
 def device_kinds(preamble):
     """The hidden-letter kinds a preamble names, in KINDS order; [] when it names
     none or never reads the letters together."""
     text = preamble or ""
     if not READ_TOGETHER.search(text):
         return []
-    return [k for k in KINDS if k in DEVICE_PATTERNS and re.search(DEVICE_PATTERNS[k], text, re.I)]
+    clues = ".".join(s for s in text.split(".") if not _UNCLUED_GAPS.search(s) or _OF_CLUES.search(s))
+    return [k for k in KINDS if k in DEVICE_PATTERNS
+            and re.search(DEVICE_PATTERNS[k], clues if k == "omitted" else text, re.I)]
 
 
 def names_device(preamble):

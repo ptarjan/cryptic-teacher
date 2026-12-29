@@ -727,7 +727,9 @@ tree.
   "across", "order": "clues", "placement": "belowGrid"}`. `order` is `clues`
   (across by number, then down) or `unordered`; `direction` is absent when both
   directions spell it; `printed: true` reads a misprint's wrong letters;
-  `placement` is absent when the preamble only asks that it be read. A message
+  `placement` is absent when the preamble only asks that it be read. `kind` is a list
+  when the phrase reads clues of different devices (`["added", "spare", "misprint"]`, Listener 4180: a letter left out
+  of the clue, one too many, one for another); each misprint then gives both its letters, either first. A message
   of `kind` `alteration` (`unordered`, or `clues`) reads the letters a preamble moves
   between entries: the one letter each `alteration` drops (once, or wherever it occurs in the answer), gains or substitutes in
   (same length: the letter entered, or with `correct: true` the one it replaced: answers

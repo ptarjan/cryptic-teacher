@@ -245,15 +245,25 @@ import { refreshAll } from "./open.js";
     el.innerHTML = msgs.map((m) => {
       const givers = S.entries.filter((e) => holderOf(e) === e
         && (!m.direction || e.direction === m.direction)
-        && (hiddenLetterOf(e) || {}).kind === m.kind);
-      const letterOf = (e) => (m.printed ? hiddenLetterOf(e).printed : hiddenLetterOf(e).letter);
+        && [].concat(m.kind).includes((hiddenLetterOf(e) || {}).kind));
+      // A message of several kinds reads both letters of a misprint.
+      const paired = (e) => Array.isArray(m.kind) && hiddenLetterOf(e).kind === "misprint";
+      const letterOf = (e) => {
+        const h = hiddenLetterOf(e);
+        return paired(e) ? h.printed + h.letter : m.printed ? h.printed : h.letter;
+      };
+      const phrase = m.text.replace(/[^A-Z]/g, "");
       // A giver's letter may be a whole name (ETA): it fills one slot per letter.
       const cells = (e) => [...(letterOf(e) || "")];
       const solved = givers.filter(isEntrySolved);
       // Unordered letters fill left to right as they come; ordered ones take their own clue's place.
       const queue = m.order === "unordered" ? solved.flatMap(cells) : null;
+      let read = 0;
       const ordered = queue ? null : givers.flatMap((e) => {
         const cs = cells(e);
+        // ... whichever way round the phrase has them.
+        if (paired(e) && cs[0] !== phrase[read]) cs.reverse();
+        read += cs.length;
         return isEntrySolved(e) ? cs : cs.map(() => "");
       });
       let i = 0;
