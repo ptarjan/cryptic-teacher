@@ -67,7 +67,7 @@ from pathlib import Path
 
 from fetch_puzzle import resolve_puzzle
 from puzzle_write import write_puzzle_file
-from source_rows import SYMBOL_NAMES, counts_waived, digits_stated, digits_waived, held_letters, symbols_stated, symbols_waived
+from source_rows import SYMBOL_NAMES, count_waived, digits_stated, digits_waived, held_letters, symbols_stated, symbols_waived
 from index_build import reindex
 from puzzle_io import WITHHELD, withheld_note, read_puzzle_file, withheld_recorded
 from grid_fill import MIN_CHECKED_RATIO  # the authoring rulebook's floor
@@ -369,7 +369,8 @@ def check_off_grid(puzzle, fill):
     for cid, _ in groups.off_grid(puzzle):
         answer = as_held(puzzle, fill.get(cid) or "")
         want = groups.as_entry(puzzle, cid)["length"]
-        if puzzle.get("looseClues") and (not groups.off_grid_count(puzzle, cid) or counts_waived(puzzle)):
+        if puzzle.get("looseClues") and (not (count := groups.off_grid_count(puzzle, cid))
+                                         or count_waived(puzzle, cid, [count], len(answer))):
             # Its lights count it (loose_fill).
             problems += [] if answer else [f"{cid}: no answer given, by a light that names the line or by itself"]
             continue

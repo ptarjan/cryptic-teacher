@@ -318,9 +318,29 @@ COUNTS_STATED = re.compile(
 
 def counts_waived(puzzle):
     """Whether the printed preamble says a clue's count may differ from its light (COUNTS_STATED):
-    the count is then kept as printed and no length check holds it to the grid. So does a row of COUNTS_ALTERED."""
-    p = puzzle or {}
-    return bool(COUNTS_STATED.search(p.get("preamble") or "") or counts_altered(p.get("id"), p.get("preamble")))
+    the count is then kept as printed and no length check holds it to the grid. A page with a row of COUNTS_ALTERED is
+    asked light by light instead (count_waived)."""
+    return bool(COUNTS_STATED.search((puzzle or {}).get("preamble") or ""))
+
+
+def count_altered(puzzle, light, counts, *cells):
+    """Whether `puzzle` has a COUNTS_ALTERED row whose rule for `light` turns the `counts` printed at its clue into one of
+    `cells`, the lengths it may be (its own squares, or those of its linked lights together). A clue line with no
+    direction may go by either."""
+    row = counts_altered((puzzle or {}).get("id"), (puzzle or {}).get("preamble"))
+    if not row or not counts:
+        return False
+    way = str(light).rsplit("-", 1)[-1]
+    lengths = altered_lengths(row[way] if way in ("across", "down") else row["across"] | row["down"], counts)
+    return lengths is None or bool(lengths & set(cells))
+
+
+def count_waived(puzzle, light, counts, *cells):
+    """Whether the preamble lets the `counts` of `light` differ from `cells`: as its COUNTS_ALTERED row says where it has
+    one, else for every light of a page whose words match COUNTS_STATED."""
+    if counts_altered((puzzle or {}).get("id"), (puzzle or {}).get("preamble")):
+        return count_altered(puzzle, light, counts, *cells)
+    return counts_waived(puzzle)
 
 
 #: The pages whose preamble tells, in words of its own, how an answer changes before entry, so that its count is not its

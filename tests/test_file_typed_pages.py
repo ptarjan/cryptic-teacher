@@ -1485,6 +1485,26 @@ def test_a_misprinted_count_on_an_altered_page_goes_by_its_evidence_row():
         typed.source_rows.printed_count_wrong = was
 
 
+def test_the_printed_solution_proves_a_misprint_only_on_a_page_that_alters_its_answers():
+    was, typed.source_rows.printed_count_wrong = typed.source_rows.printed_count_wrong, lambda pid, light, count: "7"
+    clues, row = {"3-down": {"text": "Words", "enumeration": "6"}}, rules("0", "-1")
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            def go(answer, entry, altered=row, looked="me", lights=("3-down",), page="listener-7"):
+                path = Path(tmp) / "t.tsv"
+                path.write_text("page\tlight\tanswer\tentry\tsolution\tlooked\n"
+                                f"{page}\t3-down\t{answer}\t{entry}\tprinted with No 9\t{looked}\n", encoding="utf-8")
+                return typed.rows_solved("listener-7", list(lights), clues, altered, path)
+            assert go("CENSURE", "ENSURE") == ({"3-down": 6}, None) and go("CENSURE", "ENSURE", lights=()) == ({}, None)
+            # an ordinary page, no one who looked, another page's row: a "misprint" proof in --told is still asked for
+            for bad in ({"altered": None}, {"looked": ""}, {"page": "listener-8"}):
+                assert "no \"misprint\" proof" in go("CENSURE", "ENSURE", **bad)[1]
+            # an entry off its answer another way than the row's, and an answer not of the row's count
+            assert "does not prove" in go("CENSURE", "CENSURE")[1] and "does not prove" in go("CENSUR", "ENSURE")[1]
+    finally:
+        typed.source_rows.printed_count_wrong = was
+
+
 def test_an_altered_page_goes_by_grids_read_exact_and_told_bars_are_no_second_reading():
     said = {k: {"text": "Words", "enumeration": "5"} for k in FOUR_LIGHTS}
     fgl = SimpleNamespace(blocked=lambda rows: False)
@@ -2728,13 +2748,37 @@ def test_a_count_a_preamble_says_differs_from_its_light():
     rows = typed.source_rows
     says = "All answers must be amended prior to entry."
     row = rows.counts_altered("listener-4069", says)
-    assert row and rows.counts_waived({"id": "listener-4069", "preamble": says})
-    assert not rows.counts_altered("listener-4069", "Solve.") and not rows.counts_waived({"id": "listener-4070", "preamble": says})
+    page, other = {"id": "listener-4069", "preamble": says}, {"id": "listener-4070", "preamble": says}
+    assert row and not rows.counts_waived(page) and not rows.counts_altered("listener-4069", "Solve.")
+    # each light is let off as its rule says and no other way: an across not at all, a down by one square
+    assert rows.count_waived(page, "1-down", [6], 5) and not rows.count_waived(page, "1-down", [7], 5)
+    assert not rows.count_waived(page, "1-across", [6], 5) and not rows.count_waived(other, "1-down", [6], 5)
+    assert rows.count_waived(page, "2-down", [4, 5], 4, 8)  # a linked clue's count, over its lights together
+    stated = {"id": "listener-4070", "preamble": "Some enumerations are wrong."}
+    assert rows.count_waived(stated, "1-across", [9], 5) and not rows.count_altered(stated, "1-across", [9], 5)
     row = {"across": {0}, "down": {-1, 0}, "changed": 2}
     assert rows.misaltered(row, {"1-across": (5, 5), "1-down": (6, 5), "2-down": (4, 3), "3-down": (4, 4)}) is None
     assert rows.misaltered(row, {"1-across": (5, 4), "1-down": (6, 5)})  # an across light may not differ
     assert rows.misaltered(row, {"1-down": (6, 4), "2-down": (4, 3)})  # by one square, not two
     assert rows.misaltered(row, {"1-down": (6, 5), "2-down": (4, 4)})  # and two lights, not one
+
+
+def test_a_filed_page_that_alters_its_answers_still_refuses_a_count_its_rule_does_not_explain():
+    import puzzle_integrity
+
+    def flags(**said):
+        entries = [{"number": n, "direction": d, "length": 5, "clue": {"text": "Words", "enumeration": said[f"{d}{n}"]},
+                    **({"solution": "ABCDE"} if n == 1 else {})} for n, d in ((1, "across"), (1, "down"), (2, "across"), (2, "down"))]
+        puzzle, out = {"id": "listener-4069", "series": "listener", "preamble": "All answers must be amended prior to entry.",
+                       "entries": entries}, []
+        puzzle_integrity.check_length(puzzle, [e for e in entries if e.get("solution")], out)
+        puzzle_integrity.check_unsolved_counts(puzzle, out)
+        return [f[2].split(":")[0] for f in out]
+    fits = {"across1": "5", "down1": "6", "across2": "5", "down2": "6"}
+    assert flags(**fits) == []
+    # solved (1) and unsolved (2): an across the rule leaves alone, a down off by two
+    assert flags(**{**fits, "across1": "6"}) == ["1-across"] and flags(**{**fits, "down1": "7"}) == ["1-down"]
+    assert flags(**{**fits, "across2": "6"}) == ["2-across"] and flags(**{**fits, "down2": "7"}) == ["2-down"]
 
 
 def test_a_square_in_no_light_is_let_stand_only_where_the_preamble_says_so():

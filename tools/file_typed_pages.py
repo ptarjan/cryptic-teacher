@@ -1735,6 +1735,31 @@ def altered_grid(fgl, pid, row, clues, ours, typed, told=None):
     return [next(g for _, g, r in found if list(r) == rows)], rows, cells, None
 
 
+#: Counts misprinted on pages with a counts_altered row, each with the clue's `answer` and what the `solution` page prints
+#: in its light (`entry`): the proof of its printed_count_wrong row. `looked`: who read the entry off the printed solution.
+MISPRINTS_SOLVED = Path(__file__).resolve().parent / "data" / "listener_misprint_solutions.tsv"
+
+
+def rows_solved(pid, lights, clues, altered, path=MISPRINTS_SOLVED):
+    """({light: its squares}, None) of the `lights` whose counts a printed_count_wrong row corrects, or (None, why). A row
+    alone names a misprint; it does not show one: that takes a "misprint" proof in --told. On a page with a counts_altered
+    row (`altered`), whose light is not its answer's length, the printed solution shows it: the row's count is the
+    answer's, and the entry printed in the light is as long as the page's rule makes that."""
+    head, *lines = [line.split("\t") for line in path.read_text(encoding="utf-8").splitlines()]
+    found = {r["light"]: r for r in (dict(zip(head, line, strict=True)) for line in lines) if r["page"] == pid and r["looked"].strip()}
+    if bare := [k for k in lights if not altered or k not in found]:
+        return None, f"held: a printed_count_wrong row for {bare} and no \"misprint\" proof in --told"
+    out = {}
+    for light in lights:
+        answer, entry = found[light]["answer"], found[light]["entry"]
+        meant = enumeration.counts(source_rows.printed_count_wrong(pid, light, clues[light].get("enumeration")))
+        allowed = source_rows.altered_lengths(altered[light.split("-")[1]], meant)
+        if sum(meant) != len(answer) or (allowed is not None and len(entry) not in allowed):
+            return None, f"held: the printed solution's {answer}, entered as {entry}, does not prove the count of {light}"
+        out[light] = len(entry)
+    return out, None
+
+
 def meant_counts(pid, clues, waived=None, proven=None):
     """(`clues` with each count the join is not to go by replaced by the one the light reads, {light: the printed count}):
     the join, its fit and the completeness test go by that, and printed_back files the print. Such a count is one the
@@ -2420,10 +2445,8 @@ def printed_repeats(puzzle, by, readers):
 def worded_misfit(puzzle):
     """Why a count in words ("(13, two words)", "(10, hyphen)") does not fill its light, or None. Such a count stays on
     the text with no `enumeration`, so no other length check reads it. Its lights are the clue's own, its group's, or its
-    own and those reading "See <its number>". A preamble that waives the counts (source_rows.counts_waived) or a
+    own and those reading "See <its number>". A preamble that waives the count (source_rows.count_waived) or a
     printed_count_wrong row for the light stands."""
-    if source_rows.counts_waived(puzzle):
-        return None
     length = {held_copies.light_of(e): e.get("length") or 0 for e in puzzle["entries"]}
     out = []
     for e in puzzle["entries"]:
@@ -2435,7 +2458,7 @@ def worded_misfit(puzzle):
                  if re.match(rf"\s*see\s+{e['number']}\b", (t.get("clue") or {}).get("text") or "", re.IGNORECASE)]
         cells = {length[light], sum(length.get(g, 0) for g in e.get("group") or [light]),
                  length[light] + sum(length[t] for t in tails if t != light)}
-        if total not in cells:
+        if total not in cells and not source_rows.count_waived(puzzle, light, [total], *cells):
             out.append(f"{light} ({total}, in words, over {length[light]} squares)")
     return f"a count in words does not fill its light: {', '.join(out)}" if out else None
 
@@ -4478,7 +4501,7 @@ def main(argv=None):
         lay_told_groups(laid["clues"], told.get("groups") or ())
         given = "rows" in told or "add" in told
         carried = [v for d in pages[pid].values() if (v := numbers_of(d / f"{stem_of[pid]}.numbers"))]
-        proven = {}
+        proven, by_row = {}, []
         if told.get("misprint"):
             proven, why = misprint_proven(told, laid["clues"])
             if why:
@@ -4493,9 +4516,8 @@ def main(argv=None):
         elif SOLUTION_FAULTS & set(told):
             row["result"] = "held: a fault of the page is told with no \"solution\" to prove it"
             return
-        elif by_row := sorted(meant_counts(pid, laid["clues"])[1]):  # a row alone names a misprint; it does not show one
-            row["result"] = f"held: a printed_count_wrong row for {by_row} and no \"misprint\" proof in --told"
-            return
+        else:
+            by_row = sorted(meant_counts(pid, laid["clues"])[1])
         looked = {n: v for n, d in looks_of.get(stem_of[pid], {}).items()
                   if (v := note_of(d / f"{stem_of[pid]}.note.txt").get("preamble"))}
         preamble, remark = preamble_of(reading.get("preamble"), said, looked)
@@ -4506,6 +4528,10 @@ def main(argv=None):
                                     "\n\n".join(f"{n}: {v.get('preamble')}" for n, v in notes.items()) + "\n")
             return
         if why := unfiled_preamble(preamble, said, list(looked.values())):
+            row["result"] = why
+            return
+        solved, why = rows_solved(pid, by_row, laid["clues"], None if carried or loose else source_rows.counts_altered(pid, preamble))
+        if why:
             row["result"] = why
             return
         typings = {n: held_copies.typed_clues([d / f"{stem_of[pid]}.txt"])[0] or {} for n, d in pages[pid].items()}
@@ -4618,6 +4644,8 @@ def main(argv=None):
             elif altered_row:
                 found_grids, rows_told, by_rule, why = altered_grid(fgl, pid, altered_row, laid["clues"], page, typed,
                                                                     told if given else None)
+                if not why and (off := sorted(k for k, n in solved.items() if by_rule.get(k) != n)):
+                    why = f"held: the printed solution's entry does not fill the light of {off}"
             elif given:
                 found_grids, rows_told, why = told_grids(fgl, page, told)
             else:

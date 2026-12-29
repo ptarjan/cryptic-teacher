@@ -233,7 +233,7 @@ from apply_solution import (
     off_board,
 )
 from group_repair import PER_LIGHT_ENUMERATION, group_orders, prints_own_count
-from source_rows import PRINTED_COUNT_WRONG, count_lights, clue_rivals, corrected_clue, duplicated_clues, printed_count_wrong, is_grid_answer, digits_waived, held_letters, symbols_waived, counts_waived, grid_alphabet, jigsaw_misprints, SYMBOL_NAMES, source_clue, ALPHABET_POSITIONS
+from source_rows import PRINTED_COUNT_WRONG, count_altered, count_lights, count_waived, counts_altered, clue_rivals, corrected_clue, duplicated_clues, printed_count_wrong, is_grid_answer, digits_waived, held_letters, symbols_waived, counts_waived, grid_alphabet, jigsaw_misprints, SYMBOL_NAMES, source_clue, ALPHABET_POSITIONS
 from source_rows import SOURCE_ANSWER_WRONG, number_clues
 from puzzle_io import clued, has_words, is_continuation, puzzle_is_solved
 from puzzle_io import read_puzzle_file as read_puzzle_file, read_puzzle_view as read_puzzle_view  # re-exported
@@ -731,8 +731,7 @@ def check_length(puzzle, checkable, flags):
                                           f"grid wants {e.get('length')}")))
             continue
 
-        # The paper says its counts are not the lights' (counts_waived): the grid length above holds.
-        if counts_waived(puzzle) or eid in misprints:
+        if eid in misprints:
             continue
 
         # A continuation leg ("See 23") carries no count of its own; its length
@@ -745,6 +744,9 @@ def check_length(puzzle, checkable, flags):
         if not counts:
             continue
         group = group_of.get(eid) or [eid]
+        # The paper says its counts are not the lights' (count_waived): the grid length above holds.
+        if count_waived(puzzle, eid, counts, e["length"], sum(by_id.get(g, {}).get("length") or 0 for g in group)):
+            continue
         # A tail whose count the grid gave (clue "countFrom": "grid": no reader's count survived) says nothing
         # about the group: it is its own cells by construction, and the grid-length test above holds it to them.
         # independent-6813's 27-across read "August 2008" over six cells, the "(6)" the grid's, under a head
@@ -845,18 +847,23 @@ def check_unsolved_counts(puzzle, flags):
     either side is the light's. Only a paper that counts each light
     (perLightEnumeration): elsewhere a count may be the answer's before an
     alteration the preamble gives (Azed's specials, the Genius), which no
-    unsolved light can be measured against."""
+    unsolved light can be measured against. A page whose alteration has a row
+    (source_rows.counts_altered) is measured by it in any paper, a linked
+    clue's count over its own light or its group."""
     pid = puzzle.get("id")
-    if series_meta.of(puzzle) not in PER_LIGHT_ENUMERATION or counts_waived(puzzle):
+    ruled = counts_altered(pid, puzzle.get("preamble"))
+    if not ruled and (series_meta.of(puzzle) not in PER_LIGHT_ENUMERATION or counts_waived(puzzle)):
         return
     entries = puzzle.get("entries") or []
     group_of = groups.group_of(entries)
+    lengths = {entry_id(e): e.get("length") for e in entries}
     misprints = jigsaw_misprints(puzzle)
     for e in entries:
         eid, length = entry_id(e), e.get("length")
         if eid in misprints or e.get("solution") or not isinstance(length, int):
             continue
-        if len(group_of.get(eid) or [eid]) > 1 or e.get("alteration"):
+        group = group_of.get(eid) or [eid]
+        if (len(group) > 1 and not ruled) or e.get("alteration"):
             continue
         clue = e.get("clue") or {}
         if is_continuation(clue.get("text", "")):
@@ -865,7 +872,9 @@ def check_unsolved_counts(puzzle, flags):
         enum = printed_count_wrong(pid, eid, printed) or printed or ""
         if not enumeration.counts(enum):
             continue
-        if any(sum(enumeration.counts(side)) == length for side in enum.split(";")):
+        cells = length, sum(lengths.get(g) or 0 for g in group)
+        if any(sum(enumeration.counts(side)) in cells for side in enum.split(";")) \
+                or count_altered(puzzle, eid, enumeration.counts(enum), *cells):
             continue
         if full_squares.KEY in puzzle and sum(enumeration.counts(enum)) > length:
             continue    # the letters over its cells share squares
@@ -942,6 +951,9 @@ def check_printed_counts(puzzle, flags):
                           f"or mend the row"))
             continue
         lights = count_lights(entries, e, intended)
+        if not lights and count_altered(puzzle, eid, enumeration.counts(intended), e["length"],
+                                        sum(by_id[g]["length"] for g in e.get("group") or [eid] if g in by_id)):
+            continue  # the answer's count, on a page that alters each answer: it cuts no light
         if not lights:
             flags.append(("LENGTH", pid, f"{eid}: PRINTED_COUNT_WRONG's intended "
                           f"({intended}) adds up to neither the light nor its group"))
@@ -1281,7 +1293,8 @@ def check_puzzle_text(puzzle, flags):
     loose = puzzle.get("looseClues") is True
     for cid, item in groups.off_grid(bare):
         total = sum(enumeration.counts((item.get("clue") or {}).get("enumeration")))
-        if loose and (not total or counts_waived(puzzle)):
+        if loose and (not total or count_waived(puzzle, cid, enumeration.counts(item["clue"]["enumeration"]),
+                                                len(item.get("solution") or ""))):
             continue
         if not total:
             errors.append(f"{cid}: no enumeration; an answer entered off the grid has no light to count it")
