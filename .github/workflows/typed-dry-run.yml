@@ -65,15 +65,42 @@ jobs:
 
   judge:
     needs: plan
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 30
     strategy:
       fail-fast: false   # what the other runners judged still comes home
       matrix:
         shard: ${{ fromJSON(needs.plan.outputs.shards) }}
     steps:
-      # The whole tree: the write gates read every puzzle, for a copy of its clues or its neighbours' dates.
-      - uses: actions/checkout@v5
+      # The whole tree: the write gates read every puzzle, for a copy of its clues or its neighbours' dates. The checkout is
+      # cloud-landings.yml's: actions/checkout takes over five minutes to write it.
+      - name: Let the disk writes wait
+        run: >-
+          sudo sysctl -q vm.dirty_background_ratio=70 vm.dirty_ratio=90
+          vm.dirty_expire_centisecs=90000 vm.dirty_writeback_centisecs=90000
+      - name: Restore the git store
+        uses: actions/cache/restore@v5
+        with:
+          path: |
+            .git/objects
+            .git/shallow
+            .git/refs/ct
+          key: git-store-${{ github.sha }}
+          restore-keys: git-store-
+      - name: Check out
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q .
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          auth="http.$GITHUB_SERVER_URL/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          for try in 1 2 3; do
+            git -c "$auth" fetch -q --no-tags --depth=1 origin "+$GITHUB_SHA:refs/remotes/origin/master" && break
+            [ "$try" -lt 3 ] || exit 1
+            sleep 5
+          done
+          git -c checkout.workers=0 checkout -q --force -B master refs/remotes/origin/master
+          sudo sysctl -q vm.dirty_background_bytes=268435456 vm.dirty_expire_centisecs=100 vm.dirty_writeback_centisecs=100
       - uses: ./.github/actions/setup
         with:
           pip: numpy pillow pypdf opencv-python-headless

@@ -167,7 +167,7 @@ def test_the_run_is_found_by_its_branch_and_its_artifact_unpacked():
     zipped = io.BytesIO()
     with zipfile.ZipFile(zipped, "w") as z:
         z.writestr("verdicts.jsonl", '{"id": "listener-9001", "result": "files"}\n')
-    runs = {"workflow_runs": [{"id": 1, "display_title": "Typed dry run: typed-dry/x-11"}, {"id": 2, "display_title": "Typed dry run: typed-dry/x-1"}]}
+    runs = {"workflow_runs": [{"id": n, "status": "queued", "display_title": f"Typed dry run: typed-dry/x-{tail}"} for n, tail in ((1, 11), (2, 1))]}
     states = iter(["in_progress", "completed"])
 
     def gh(path, out=None, **how):
