@@ -212,4 +212,8 @@ STANDS = {
     # without `black` is judged as before. So no read or join changes.
     "1868fc1ca1981b18": "091804815e438dfb",  # the readKey: laptop_ocr.read_key, warm_first
     "d378bcbebbec8f37": "52284f98c3f1cb89",  # file_gale_listener's join_key
+    # source_rows' table of counts a preamble alters takes more rules, and its rows are looked up by puzzle id. It is
+    # asked only when a typed puzzle is filed or checked, never as a scan is read or joined. So no read or join changes.
+    "9fc8fa2131243b27": "091804815e438dfb",  # the readKey: laptop_ocr.read_key, warm_first
+    "106f1799a01d8379": "52284f98c3f1cb89",  # file_gale_listener's join_key
 }

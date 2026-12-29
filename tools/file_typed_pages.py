@@ -1147,8 +1147,9 @@ def fit_by_numbers(fgl, pid, rows, clues, to_usual, preamble, groups=None, prove
     lengths = lengths_of(rows)
     altered = source_rows.counts_altered(pid, preamble)
     if altered and (why := source_rows.misaltered(altered, {
-            k: (sum(map(int, re.findall(r"\d+", count or ""))) or (enumeration.worded(text) or (0,))[0],
-                lengths[to_usual[k]]) for k, (text, count) in clues.items()})):
+            k: (enumeration.counts(source_rows.printed_count_wrong(pid, k, count) or count) or [*(enumeration.worded(text) or ())][:1],
+                sum(lengths.get(to_usual.get(g), 0) for g in dict.fromkeys([k, *((groups or {}).get(k) or ())])))
+            for k, (text, count) in clues.items()})):
         return altered, f"held: {why}"
     why = numbered_fit(fgl, rows, clues, to_usual, preamble, groups, proven, altered, boxed)
     return altered, f"held: the typed grid does not fit its clues: {why}" if why else None
@@ -1673,6 +1674,65 @@ def told_grids(fgl, ours, told):
         return None, None, f"held: told as unnumbered, a run at a numbered cell: {numbered[:6]}"
     grid = {**bar_grid(page), **({"unnumbered": long} if long else {})}
     return [{"grid": grid, "fit": {"exact": True, "rows": rows, "printed": printed, "disagree": []}}], rows, None
+
+
+def altered_counts(pid, row, clues, readings):
+    """(bars, {light: the squares its count stands for}) of the one grid among `readings` ([(who read it, its bars)]) that
+    page `pid`'s counts_altered `row` lets the `clues` have, or (None, why). The grid has the clues' lights and no other,
+    and each count (a linked clue's for all its lights) is off as the row says. Printed numbers show where a light starts
+    and a count where it ends, so where the row gives no single length, or a light it changes has no count, two separate
+    readings must have the same bars."""
+    group = {k: list(dict.fromkeys([k, *(c.get("group") or ())])) for k, c in clues.items()}
+    lights = {g for of in group.values() for g in of}
+    said = {}
+    for k, c in clues.items():
+        count = source_rows.printed_count_wrong(pid, k, c.get("enumeration")) or c.get("enumeration")
+        if got := enumeration.counts(count) or list(filter(None, [held_copies.worded_total(c.get("text"))])):
+            said[k] = got
+    rules = row["across"], row["down"]
+    counted = {g for k in said for g in group[k]}
+    ends_shown = all(len(r) == 1 and "any" not in r for r in rules) \
+        and not any(row[k.split("-")[1]] != {0} for k in lights - counted)
+    fits, whys = {}, []
+    for who, rows in readings:
+        lit = lengths_of(rows)
+        if off := sorted(set(lit) ^ lights):
+            whys.append(f"{who}: the grid's lights are not the clues': {off[:6]}")
+        elif why := source_rows.misaltered(row, {k: (said[k], sum(lit[g] for g in group[k])) for k in said}):
+            whys.append(f"{who}: {why}")
+        else:
+            fits.setdefault(tuple(rows), set()).add(who)
+    if len(fits) != 1:
+        return None, "held: counts the preamble alters: " + ("two grids fit them" if fits else "; ".join(whys) or "no grid read whole")
+    (rows, by), = fits.items()
+    if not ends_shown and len(by) < 2:
+        return None, f"held: counts the preamble alters show no light's end here: a second reading of the bars is wanted beside {min(by)}'s"
+    lit = lengths_of(rows)
+    return list(rows), {k: sum(lit[g] for g in group[k]) for k in said}
+
+
+def altered_grid(fgl, pid, row, clues, ours, typed, told=None):
+    """([the grid to join], its rows, {light: squares}, None) of a page with a counts_altered `row`, or (None, None, {},
+    why): the one altered_counts takes of our reader's that number themselves as printed (`ours`), those typed ({reader:
+    rows}) and the one `told`, the last two tried by the numbers our reader read (told_grids). Bars told on top of our
+    grid are no reading apart from ours, nor is a told grid apart from the typed one it is."""
+    found = [("our reader", g, g["fit"]["rows"]) for g in ours if g["fit"].get("exact") and g["fit"].get("rows")
+             and not g["fit"].get("moved") and not g["fit"].get("disagree") and not fgl.blocked(g["fit"]["rows"])]
+    asked = [([n], {"rows": rows}) for n, rows in typed.items() if not told or rows != told.get("rows")]
+    if told:
+        asked.append(([n for n, rows in typed.items() if rows == told.get("rows")] or
+                      ["the told grid" if told.get("rows") else "our reader"], told))
+    faults = []
+    for names, page in asked:
+        grids, rows, why = told_grids(fgl, ours, page)
+        if why:
+            faults.append(f"{names[0]}: {why}")
+        else:
+            found += [(n, grids[0], rows) for n in names]
+    rows, cells = altered_counts(pid, row, clues, [(who, rows) for who, _, rows in found])
+    if not rows:
+        return None, None, {}, "; ".join([cells, *faults])
+    return [next(g for _, g, r in found if list(r) == rows)], rows, cells, None
 
 
 def meant_counts(pid, clues, waived=None, proven=None):
@@ -4541,8 +4601,10 @@ def main(argv=None):
                 for k in tails:
                     laid["clues"].setdefault(k, {"text": "-", "ours": True})
 
+        altered_row = None if numbered else source_rows.counts_altered(pid, preamble)
+
         def judge(page):
-            rows_told = None
+            rows_told, by_rule = None, {}
             if numbered:
                 rows_typed, to_usual, blank = numbered
                 cells = lengths_of(rows_typed)
@@ -4551,6 +4613,9 @@ def main(argv=None):
                     return None, {}, why
                 found_grids = [{"grid": bar_grid(numbered_print), "fit": {"exact": True, "rows": rows_typed, "disagree": [],
                                  "printed": [[*cells[0], n] for (n, _), cells in __import__("reconstruct_grid").light_cells(rows_typed).items()]}}]
+            elif altered_row:
+                found_grids, rows_told, by_rule, why = altered_grid(fgl, pid, altered_row, laid["clues"], page, typed,
+                                                                    told if given else None)
             elif given:
                 found_grids, rows_told, why = told_grids(fgl, page, told)
             else:
@@ -4565,7 +4630,7 @@ def main(argv=None):
                 waived = source_rows.counts_waived({"preamble": preamble}) and {f"{n}-{d}": len(c) for (n, d), c in lit.items()}
                 if waived and numbered:  # the clues are still under their printed numbers
                     waived = {k: waived[lid] for k, lid in numbered[1].items() if lid in waived}
-            meant, misprinted = meant_counts(pid, laid["clues"], waived, proven)
+            meant, misprinted = meant_counts(pid, laid["clues"], waived, {**proven, **by_rule})
             mine_ = {k for k, (text, _) in own.items() if text.strip()}
             if numbered:  # the join numbers lights as light_cells does: the clues go to it so, and come back after
                 meant = {to_usual[k]: {**c, **({"group": [to_usual[g] for g in c["group"]]} if c.get("group") else {})}
@@ -4583,6 +4648,8 @@ def main(argv=None):
                     why = "held: the joined grid or its links are not the typed one's"
                 else:
                     numbered_as_printed(puzzle, rows_typed, to_usual, blank, carried[0])
+            if not why and altered_row and (unsure := [k for k in ("mended", *UNSURE) if verdict.get(k)]):
+                why = f"held: counts the preamble alters, on a page not read outright: {unsure}"
             if not why and rows_told:
                 if verdict.get("flipped") or {(e["number"], e["direction"], e["length"]) for e in puzzle["entries"]} \
                         != {(n, d, len(c)) for (n, d), c in lit.items()}:
@@ -4603,12 +4670,13 @@ def main(argv=None):
             return puzzle, verdict, why
         ours = [g for gs in grids for g in gs if g["fit"]]
         counted, unsettled = None, None
-        if not given and not numbered:  # a told grid was settled against the picture: the counts are not asked for another
+        # a told grid was settled against the picture, and counts the preamble alters settle no grid: not asked for another
+        if not given and not numbered and not altered_row:
             counted, unsettled = counted_grid(fgl, ours, laid["clues"])
             row["counts"] = "settled" if counted else unsettled
         puzzle, verdict, why = judged_by_counts(fgl, ours, counted, judge)
         short = {k for k, note in (verdict.get("mended") or {}).items() if note == fgl.COUNT_NOTE}
-        if why and (links := pointed(clues, short)):  # again, with each count its light does not fill over its "See" too
+        if why and not altered_row and (links := pointed(clues, short)):  # again, with each count its light does not fill over its "See" too
             unlinked = laid
             laid = {**laid, "clues": {**laid["clues"], **{k: {**laid["clues"][k], "group": g} for k, g in links.items()}}}
             linked, _ = counted_grid(fgl, ours, laid["clues"])

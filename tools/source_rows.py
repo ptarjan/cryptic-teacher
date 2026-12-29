@@ -324,31 +324,71 @@ def counts_waived(puzzle):
 
 
 #: The pages whose preamble tells, in words of its own, how an answer changes before entry, so that its count is not its
-#: light's: `page`, by how many squares a light differs from its count (`across`, `down`: "-1", "-4,-3", 0 where a count
-#: may be its light's), how many lights differ (`changed`), the preamble's `words`, and who `looked` at the page.
+#: light's: `page`, how long a light is for its count (`across`, `down`: comma-joined rules, _altered_rule), how many
+#: lights differ (`changed`, "-" where the preamble gives no number), the preamble's `words`, and who `looked` at the
+#: page. A row comes from the preamble, never from the differences measured: those are what tests it.
 COUNTS_ALTERED = Path(__file__).resolve().parent / "data" / "listener_counts_altered.tsv"
+
+
+def _altered_rule(text):
+    """The set of rules a COUNTS_ALTERED cell gives: "-1", "+2", "0" (squares more or less than the count), "*2/3" (that
+    share of it, which must come out whole), "middle" (the middle one of three counts printed), "any" (no size given)."""
+    out = set()
+    for rule in text.split(","):
+        if re.fullmatch(r"[+-]?\d+", rule):
+            out.add(int(rule))
+        elif rule in ("any", "middle") or re.fullmatch(r"\*[1-9]/[1-9]", rule):
+            out.add(rule)
+        else:
+            raise ValueError(f"no rule for an altered count: {rule!r}")
+    return out
 
 
 @functools.cache
 def _altered_rows(path):
-    rows = (line.split("\t") for line in path.read_text(encoding="utf-8").splitlines()[1:])
-    return {page: {"across": {int(n) for n in across.split(",")}, "down": {int(n) for n in down.split(",")},
-                   "changed": int(changed), "words": words} for page, across, down, changed, words, looked in rows if looked.strip()}
+    out = {}
+    for line in path.read_text(encoding="utf-8").splitlines()[1:]:
+        page, across, down, changed, words, looked = line.split("\t")
+        if page in out:
+            raise ValueError(f"{path.name} has {page} twice")
+        out[page] = {"across": _altered_rule(across), "down": _altered_rule(down),
+                     "changed": None if changed == "-" else int(changed), "words": words, "looked": looked.strip()}
+    return {page: row for page, row in out.items() if row["looked"]}
 
 
 def counts_altered(pid, preamble, path=COUNTS_ALTERED):
-    """The COUNTS_ALTERED row of page `pid`, or None: only where its words stand in `preamble`."""
+    """The COUNTS_ALTERED row of page `pid`, or None: only where its words stand in `preamble`, by letters and digits."""
+    def bare(text):
+        return re.sub(r"[\W_]+", "", str(text or "")).casefold()
     row = _altered_rows(path).get(pid)
-    return row if row and row["words"] in quotes.straight(" ".join(str(preamble or "").split())) else None
+    return row if row and bare(row["words"]) in bare(preamble) else None
+
+
+def altered_lengths(rules, counts):
+    """The lengths a light may have by `rules` (_altered_rule) for the `counts` printed at its clue, or None for any."""
+    if "any" in rules:
+        return None
+    said, out = sum(counts), set()
+    for rule in rules:
+        if isinstance(rule, int):
+            out.add(said + rule)
+        elif rule == "middle":
+            out |= {counts[1]} if len(counts) == 3 else set()
+        else:
+            share, of = map(int, rule[1:].split("/"))
+            out |= {said * share // of} if said * share % of == 0 else set()
+    return out
 
 
 def misaltered(row, lights):
-    """Why `lights` ({light: (its printed count's letters, its squares)}) do not differ as `row` (counts_altered) says, or
-    None."""
-    off = {k: cells - said for k, (said, cells) in lights.items() if said and cells != said}
-    if wrong := sorted(k for k, (said, cells) in lights.items() if said and cells - said not in row[k.split("-")[1]]):
+    """Why `lights` ({light: (its printed count, or the list of its counts, its squares)}) do not differ as `row`
+    (counts_altered) says, or None. A linked clue's squares are those of all its lights."""
+    lights = {k: ([said] if isinstance(said, int) else said, cells) for k, (said, cells) in lights.items() if said}
+    if wrong := sorted(k for k, (said, cells) in lights.items()
+                       if (fits := altered_lengths(row[k.split("-")[1]], said)) is not None and cells not in fits):
         return f"the count of {wrong} is not off its light as the preamble's rule has it"
-    if len(off) != row["changed"]:
+    off = [k for k, (said, cells) in lights.items() if cells != sum(said)]
+    if row["changed"] is not None and len(off) != row["changed"]:
         return f"{len(off)} lights differ from their counts, not the {row['changed']} the page has"
     return None
 

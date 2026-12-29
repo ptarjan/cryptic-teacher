@@ -1406,6 +1406,132 @@ def test_counts_a_preamble_leaves_part_of_the_answer_out_of_are_waived():
     assert not waived({"preamble": "The figures in brackets are the numbers of letters in the lights."})
 
 
+def altered(row, readings, said, texts=(), **groups):
+    """typed.altered_counts of the clues `said` ({light: its printed count}) under a counts_altered `row`."""
+    clues = {k: {"text": dict(texts).get(k, "Words"), "enumeration": n, "group": groups.get(k.replace("-", "_"))}
+             for k, n in said.items()}
+    return typed.altered_counts("listener-7", {"changed": None, "words": "", **row}, clues, readings)
+
+
+def rules(across, down, changed=None):
+    return {"across": typed.source_rows._altered_rule(across), "down": typed.source_rows._altered_rule(down), "changed": changed}
+
+
+FOURS = ["....", "....", "....", "...."]  # each light four squares: 1 to 4 down, 1 and 5 to 7 across
+FOUR_LIGHTS = [f"{n}-across" for n in (1, 5, 6, 7)] + [f"{n}-down" for n in (1, 2, 3, 4)]
+
+
+def test_counts_the_preamble_alters_one_way_are_met_by_one_grid():
+    every = lambda n: dict.fromkeys(FOUR_LIGHTS, n)
+    one = [("our reader", FOURS)]
+    fits = lambda row, said, readings=one, **kw: altered(row, readings, said, **kw)[0] == FOURS
+    assert altered(rules("-3", "-3"), one, every("7")) == (FOURS, dict.fromkeys(FOUR_LIGHTS, 4))
+    by_way = {k: "5" if k.endswith("across") else "4" for k in FOUR_LIGHTS}
+    assert fits(rules("-1", "0"), by_way)
+    assert not fits(rules("-1", "0"), {**by_way, "2-down": "5"})  # a down the row leaves alone
+    assert fits(rules("*2/3", "*2/3"), every("6")) and not fits(rules("*2/3", "*2/3"), every("7"))
+    assert fits(rules("middle", "middle"), every("3,4,2")) and not fits(rules("middle", "middle"), every("4,2"))
+    assert not fits(rules("middle", "middle"), {**every("3,4,2"), "2-down": "3,5,2"})
+    assert fits(rules("-1", "-1"), {**every("5"), "2-down": None}, texts={"2-down": "Words (two words, five letters)"}.items()) \
+        == bool(typed.held_copies.worded_total("Words (two words, five letters)"))
+    # a linked clue's one count is for its lights together, and is off by the one amount
+    linked = {**every("5"), "1-across": "9", "5-across": None}
+    assert fits(rules("-1", "-1"), linked, **{"1_across": ["5-across"]})
+    assert not fits(rules("-1", "-1"), {**linked, "1-across": "10"}, **{"1_across": ["5-across"]})
+    # `changed` is how many lights are off, and one light off another way is no such page
+    assert fits(rules("-1", "0", 4), by_way) and not fits(rules("-1", "0", 5), by_way)
+    assert not fits(rules("1", "1"), {**every("3"), "7-across": "5"})
+    # a grid that lacks a clue's light, or has one too many
+    assert not fits(rules("-1", "-1"), {**every("5"), "8-across": "5"})
+    assert not fits(rules("-1", "-1"), {k: "5" for k in FOUR_LIGHTS[1:]})
+
+
+def test_counts_that_show_no_lights_end_want_two_equal_readings_of_the_bars():
+    said = {k: "5" if i % 2 else "3" for i, k in enumerate(FOUR_LIGHTS)}
+    alike, barred = [("our reader", FOURS), ("typed", list(FOURS))], ["....", ".r..", "....", "...."]
+    for row in (rules("-1,+1", "-1,+1"), rules("any", "any"), rules("any", "any", 8)):
+        assert altered(row, alike, said)[0] == FOURS
+        for one in ([("typed", FOURS)], [("typed", FOURS), ("typed", FOURS)], [("our reader", FOURS), ("typed", barred)]):
+            got, why = altered(row, one, said)
+            assert got is None and "second reading of the bars" in why or "two grids" in why, why
+    # two readings do not make a length the row does not have, nor another number of changed lights
+    assert altered(rules("-1,+1", "-1,+1"), alike, {**said, "1-across": "7"})[0] is None
+    assert altered(rules("any", "any", 30), alike, said)[0] is None
+    # a light the row changes whose clue has no count: nothing shows its end
+    less = {**dict.fromkeys(FOUR_LIGHTS, "5"), "2-down": None}
+    assert altered(rules("-1", "-1"), alike[:1], less)[0] is None and altered(rules("-1", "-1"), alike, less)[0] == FOURS
+    assert altered(rules("-1", "0"), alike[:1], {k: None if k == "2-down" else "5" if "across" in k else "4"
+                                                 for k in FOUR_LIGHTS})[0] == FOURS
+    assert altered(rules("-1", "-1"), [], said) == (None, "held: counts the preamble alters: no grid read whole")
+
+
+def test_two_grids_that_both_meet_the_altered_counts_are_refused():
+    # the uncounted light alone differs, so the row's one length suits both grids
+    a, b = ["....", "####", "...r"], ["....", "####", "..r."]
+    numbers = {k: "5" for k in ("1-across",)}
+    lit = [set(typed.lengths_of(g)) for g in (a, b)]
+    said = {**dict.fromkeys(lit[0] | lit[1]), **numbers}
+    got, why = altered(rules("-1", "-1"), [("our reader", a), ("typed", b)], said)
+    assert got is None and (lit[0] != lit[1] or "two grids" in why), why
+
+
+def test_a_misprinted_count_on_an_altered_page_goes_by_its_evidence_row():
+    said, was = {**dict.fromkeys(FOUR_LIGHTS, "5"), "2-down": "6"}, typed.source_rows.printed_count_wrong
+    assert altered(rules("-1", "-1"), [("our reader", FOURS)], said)[0] is None
+    typed.source_rows.printed_count_wrong = lambda pid, light, count: "5" if (light, count) == ("2-down", "6") else None
+    try:
+        assert altered(rules("-1", "-1"), [("our reader", FOURS)], said)[0] == FOURS
+    finally:
+        typed.source_rows.printed_count_wrong = was
+
+
+def test_an_altered_page_goes_by_grids_read_exact_and_told_bars_are_no_second_reading():
+    said = {k: {"text": "Words", "enumeration": "5"} for k in FOUR_LIGHTS}
+    fgl = SimpleNamespace(blocked=lambda rows: False)
+    ours = lambda **fit: [{"grid": "ours", "fit": {"exact": True, "rows": FOURS, "printed": [], "disagree": [], **fit}}]
+    fixed, free = rules("-1", "-1"), rules("any", "any")
+    was, typed.told_grids = typed.told_grids, lambda fgl, ours, told: ([{"grid": "told"}], told.get("rows") or FOURS, None)
+    try:
+        go = lambda row, ours, typed_={}, told=None: typed.altered_grid(fgl, "listener-7", row, said, ours, typed_, told)
+        grids, rows, cells, why = go(fixed, ours())
+        assert (grids[0]["grid"], rows, cells, why) == ("ours", FOURS, dict.fromkeys(FOUR_LIGHTS, 4), None)
+        for bad in ({"exact": False}, {"moved": [1]}, {"disagree": [1]}):
+            assert go(fixed, ours(**bad))[3]
+        assert go(free, ours(), {"a": FOURS})[1] == FOURS and go(free, ours())[3]
+        assert go(free, ours(), told={"rows": FOURS})[1] == FOURS  # bars settled off the picture
+        assert go(free, ours(), told={"add": []})[3]  # our own bars and some more
+        assert go(free, [], {"a": FOURS}, {"rows": FOURS})[3]  # the typed grid itself, told
+    finally:
+        typed.told_grids = was
+
+
+def test_every_row_of_the_altered_counts_table_parses_and_quotes_its_preamble():
+    table = typed.source_rows._altered_rows(typed.source_rows.COUNTS_ALTERED)
+    assert table and all(len(row["words"].split()) > 3 for row in table.values())
+    rule = typed.source_rows._altered_rule
+    assert rule("-1,+1") == {-1, 1}
+    for bad in ("", "some", "*2", "-1;+1"):
+        try:
+            rule(bad)
+        except ValueError:
+            continue
+        raise AssertionError(f"{bad!r} is read as a rule")
+    head = "page\tacross\tdown\tchanged\twords\tlooked\n"
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "t.tsv"
+        path.write_text(head + "listener-7\t-1\t0\t-\tEach answer loses a letter\tme\n"
+                        "listener-8\t-1\t0\t-\tEach answer loses a letter\t\n", encoding="utf-8")
+        at = lambda pid, said: typed.source_rows.counts_altered(pid, said, path)
+        assert at("listener-7", "Before entry, each answer loses\na letter.")["changed"] is None
+        assert not at("listener-7", "Each answer loses its head.") and not at("listener-8", "Each answer loses a letter.")
+        (path := Path(tmp) / "twice.tsv").write_text(head + "listener-9\t-1\t0\t-\tEach answer loses a letter\tme\n" * 2, encoding="utf-8")
+        try:
+            typed.source_rows.counts_altered("listener-9", "Each answer loses a letter.", path)
+        except ValueError:
+            return
+        raise AssertionError("a page in the table twice is taken")
+
+
 def test_a_typed_link_label_names_the_tail():
     copy_ = {"entries": [{"number": n, "direction": d, "length": k} for n, d, k in
                          ((1, "across", 6), (4, "across", 8), (4, "down", 5), (6, "down", 4))]}
