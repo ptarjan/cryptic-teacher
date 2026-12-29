@@ -12,6 +12,7 @@ is run, and it is written to no place but the tree it is judged in, before the c
     python3 tools/cloud_patch.py check JOB [TREE]   # the same without the push
     python3 tools/cloud_pictures.py end JOB         # last: all of it taken out again
 
+Land from a session that may lease a tree: a worker with a tree of its own is refused one, and asks who sent it to land.
 TREE is a clean tree to do it in, and not the one this script is run from, whose modules the patch could change as they
 are being read. Without it one is leased, and given back.
 
@@ -226,6 +227,7 @@ def land(job, tree=None, push=True):
 BRIEF = """\
 You start in a private clone. It holds page pictures and saved blog posts that may never be public. What this job needs is
 in its folder jobs/{job}/: pictures/<puzzle id>.png (a long page goes on in <puzzle id>.*.png) and posts/<puzzle id>.json.
+Either folder is missing when none of its puzzles has one.
 
 1. Clone the public site beside it, to read and to work in. You cannot push to it, so do not try:
      PRIVATE=$(git rev-parse --show-toplevel); JOB=$PRIVATE/jobs/{job}
@@ -233,6 +235,10 @@ in its folder jobs/{job}/: pictures/<puzzle id>.png (a long page goes on in <puz
      cd "$PRIVATE/../cryptic-teacher" && git sparse-checkout set tools tests docs
    The whole is 6 GB, so take no more folders than the job needs. A puzzle's, by its id:
      git sparse-checkout add "$(dirname "$(git ls-tree -r --name-only HEAD puzzles | grep "/ID.json$")")"
+   A tool that reads every puzzle from git would fetch them one by one, for hours. Fetch them together first, in minutes:
+     git rev-list -n 1 --objects --missing=print HEAD -- puzzles | sed -n 's/^?//p' | split -l 10000 - /tmp/blobs.
+     for part in /tmp/blobs.*; do git -c fetch.negotiationAlgorithm=noop fetch -q --no-tags --no-write-fetch-head \\
+       --filter=blob:none --stdin origin <"$part"; done
 2. Do the work and commit it there, on master, in as few commits as make sense. Home refuses the whole patch if any commit
    in it, message and author included:
      - adds or changes a picture or any other binary, or holds one written as base64, numbers or escapes. A test that
