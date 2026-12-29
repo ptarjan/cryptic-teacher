@@ -526,6 +526,11 @@ check("leader in beside the letter it picks is that selection's (NEWNESS)", 1, v
     _ch("leader in", 40, _lf("publishing imprint", 21, "NEWNES"), _lf("style", 50, "S"))))
 check("for a start beside a selection with no indicator is that selection's", 1, v.misplaced_indicators(
     _ch("for a start", 20, _lf("penny", 12, "D"), {"op": "first", "parts": [{"words": "one", "at": 0}]})))
+check("conclusion after pieces in the clue's order places nothing (MARATHON)", 1, v.misplaced_indicators(
+    _ch("conclusion", 39, _lf("to spoil", 16, "MAR"), _lf("at", 25, "AT"), _lf("honourable", 28, "HON"))))
+check("in on a charade whose container carries a selection's word is the container's (RORQUAL)", 1, v.misplaced_indicators(
+    _ch("in", 18, _lf("right", 28, "R"), {"op": "container", "indicators": [{"text": "at the start", "at": 34}],
+                                         "parts": [_lf("exam", 21, "ORAL"), _lf("question", 6, "QU")]})))
 check("puts joining a leaf and an indicated selection is a link (POSTERN)", 0, v.misplaced_indicators(
     _ch("puts", 5, _lf("Bill", 0, "POSTER"), {"op": "last", "indicators": [{"text": "an end to"}], "parts": [{"words": "rain", "at": 20}]})))
 check("puts on a charade under a container with its own word is a link (EPIGRAPH)", 0, v.misplaced_indicators(

@@ -953,7 +953,8 @@ def nowhere_to_move(entry, reason):
     indicator_no_target(), and nothing else in the hint is in doubt. A wrong hint has no op for the word either
     (azed-2695 3d: a container filed as a charade), so alone that says nothing before a try: here every op but a
     charade has an indicator of its own, and every leaf's words are known to give its letters (one letter only by
-    the abbreviation table, as the usage lexicon holds letters picked from a word)."""
+    the abbreviation table, as the usage lexicon holds letters picked from a word). A leaf of the clue's own letters
+    is in doubt: they are what a missing op would work on."""
     if not indicator_no_target(entry, reason):
         return False
     import annotation
@@ -969,9 +970,10 @@ def nowhere_to_move(entry, reason):
             elif node.get("words") and node.get("gives"):
                 gives = wordplay.letters(node["gives"])
                 bare = {**node, "words": re.sub(r"['’]s$", "", node["words"])}
-                if gives != wordplay.letters(node["words"]) and not annotation.is_abbreviation(bare) \
-                        and (len(gives) == 1 or not V._known_pair(node["words"], gives)):
+                if not annotation.is_abbreviation(bare) and (len(gives) == 1 or not V._known_pair(node["words"], gives)):
                     return False
+            elif node.get("words"):
+                return False
     return True
 
 

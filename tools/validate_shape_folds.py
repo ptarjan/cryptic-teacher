@@ -753,8 +753,10 @@ def _end_named(key):
 def _stands_by_end(node, ind, end):
     """Whether the clue sets `ind` by the piece or pieces that stand at that `end` of charade `node`: reading away from
     the word, before it or after it, the first pieces met are the charade's first (last) ones. "to be male lawyer for
-    a start" is MAN + DA before TORY. Not when no place in the clue is filed, and not when a piece is one letter picked
-    from that end of its own words ("leader in style" is the S of style, and the word is that selection's)."""
+    a start" is MAN + DA before TORY. Not when no place in the clue is filed, not when a piece is one letter picked
+    from that end of its own words ("leader in style" is the S of style, and the word is that selection's), and not when
+    the pieces come in the clue's order with the word outside them all: it places nothing ("to spoil at honourable
+    conclusion" is MAR + AT + HON without it)."""
     parts = [p for p in node.get("parts") or [] if isinstance(p, dict)]
     at, text = ind.get("at"), str(ind.get("text") or "")
     if not isinstance(at, int):
@@ -766,7 +768,11 @@ def _stands_by_end(node, ind, end):
             return False
     spans = sorted((x["at"], k) for k, p in enumerate(parts) for x in _walk(p)
                    if "op" not in x and x.get("words") and isinstance(x.get("at"), int))
-    for side in ([k for a, k in reversed(spans) if a < at], [k for a, k in spans if a >= at + len(text)]):
+    before, after = [k for a, k in reversed(spans) if a < at], [k for a, k in spans if a >= at + len(text)]
+    order = list(dict.fromkeys(k for _, k in spans))
+    if order == sorted(order) and not (before and after):
+        return False
+    for side in (before, after):
         met = list(dict.fromkeys(side))
         for n in range(1, min(len(met), len(parts) - 1) + 1):
             if set(met[:n]) == set(range(n) if end == "first" else range(len(parts) - n, len(parts))):
@@ -778,8 +784,9 @@ def _joins_pieces(node, ind, key, signals, above):
     """Whether `ind`, a word the lexicon files under the op types `signals` alone, says how the pieces of charade `node`
     stand together, so that the charade is its right place.
 
-    Never while an op inside the charade has no word of its own, or one of `above` (the ops that hold the charade) of a
-    type the word signals has none: the word may be that op's. Otherwise each type the word signals must read as a join:
+    Never while an op inside the charade has no word, nor while one there or in `above` (the ops that hold the charade),
+    of a type the word signals, has none that is known for its type (_lacks_role: "in" on the charade and "at the start"
+    on the container in it are each other's): the word may be that op's. Otherwise each type the word signals must read as a join:
       * a selection word names an end, and the clue sets it by the piece at that end ("penny, for a start", "ends in
         verse");
       * a reversal word turns the order of the pieces, which do not come in the clue's order ("Go for reversal" = FOR + GO);
@@ -789,7 +796,8 @@ def _joins_pieces(node, ind, key, signals, above):
     A deletion word never is one: it cuts something."""
     parts = [p for p in node.get("parts") or [] if isinstance(p, dict)]
     if any("op" in d and d["op"] != "charade" and not d.get("indicators") for p in parts for d in _walk(p)) \
-            or any(_OP_LEXICON.get(a.get("op")) in signals and not a.get("indicators") for a in above):
+            or any(_OP_LEXICON.get(d.get("op")) in signals and _lacks_role(d, _OP_LEXICON[d["op"]])
+                   for d in [*above, *(d for p in parts for d in _walk(p))]):
         return False
 
     def joins(kind):

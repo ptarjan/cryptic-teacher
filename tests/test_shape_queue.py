@@ -491,6 +491,8 @@ check("a hint of known readings has nothing for a redo to change", Q.nowhere_to_
 check("... a one-letter leaf picked from its word may be the op",
       not Q.nowhere_to_move(_ent(_over(_leaf("queen", "ER"), _leaf("style", "S"))), _mis))
 check("... a leaf no table knows may be wrong", not Q.nowhere_to_move(_ent(_over(_leaf("queen", "ER"), _leaf("zyx", "QJV"))), _mis))
+check("... the clue's own letters may be the fodder of a missing op", not Q.nowhere_to_move(
+    _ent(_over(_leaf("queen", "ER"), {"words": "ton"})), _mis) and not Q.nowhere_to_move(_ent(_charade()), _mis))
 check("... an op with no indicator may want the word", not Q.nowhere_to_move(_ent(_over(
     _leaf("queen", "ER"), {"op": "deletion", "parts": [_leaf("king", "KR"), {"gives": "R"}]})), _mis))
 _nws = {"id": "nw-1", "entries": [_ent(_sure), {**_ent(_over(_leaf("queen", "ER"), _leaf("zyx", "QJV"))), "number": 2}]}

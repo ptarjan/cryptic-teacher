@@ -146,4 +146,8 @@ STANDS = {
     # differ. The rule reads a hint's wordplay tree, which no scanned page's reading has. So no read or join changes.
     "eae52a1c0ee6901f": "eaa589fcd33b3838",  # the readKey: laptop_ocr.read_key, warm_first
     "4ff878552cc76537": "6c0bdb077da2c84b",  # file_gale_listener's join_key
+    # The same rule asks an inner op for a word of its own type (_lacks_role) and a place word to stand between the pieces
+    # or move one. The rule reads a hint's wordplay tree, which no scanned page's reading has. So no read or join changes.
+    "c485edf221edaa48": "eaa589fcd33b3838",  # the readKey: laptop_ocr.read_key, warm_first
+    "05f2b446dc5f3254": "6c0bdb077da2c84b",  # file_gale_listener's join_key
 }
