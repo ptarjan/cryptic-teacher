@@ -18,6 +18,7 @@ REPO = Path(__file__).resolve().parent.parent
 os.chdir(REPO)
 import _path  # puts tools/ on sys.path
 import daily_units as du
+import unit_queue as uq
 from _check import got_want_wanted_line as check, fails
 from _workflow import expanded
 
@@ -142,7 +143,7 @@ for f in du.FETCHERS + du.SLOW_FETCHERS:
     check(f"{f} is not in fetch-puzzles.yml", f"tools/{f}.py" in workflow or f" {f}" in workflow.split("FETCHERS:")[1].split("\n")[0], False)
 
 # progress-counts publishes /progress/'s counts off today's coverage ledger, so it waits for
-# that ledger until LEDGER_WAIT_UNTIL, then records without it.
+# that ledger: without it there is nothing to record.
 du.COVERAGE_STATE = Path(tempfile.mkdtemp())
 
 
@@ -156,11 +157,55 @@ def plans_counts(t):
 
 check("progress-counts waits for today's coverage ledger in the morning", plans_counts(at(3)), False)
 check("the other phases do not wait for it", "checks" in [u.key for u in du.plan(Ledger(), at(3))], True)
-check("progress-counts records without the ledger past LEDGER_WAIT_UNTIL", plans_counts(at(du.LEDGER_WAIT_UNTIL)), True)
+check("and still waits for it in the evening", plans_counts(at(20)), False)
 (du.COVERAGE_STATE / "2026-10-15.json").write_text("{}")
 check("progress-counts runs once today's ledger is saved", plans_counts(at(3)), True)
 check("in a tree of tools/ alone", [u.tools_only for u in du.plan(Ledger(), at(3)) if u.key == "progress-counts"], [True])
 check("yesterday's ledger is not today's", plans_counts(time.mktime((2026, 10, 16, 3, 0, 0, 0, 0, -1))), False)
+
+# A day's row is due once a local date, however late yesterday's run was (2026-12-27: it ran at 23:14, so
+# `every` held the next until 23:14 and the day was lost). A fake clock over a real queue ledger.
+uq.STATE = Path(tempfile.mkdtemp())
+
+
+def when(day, hour, minute=0):
+    return time.mktime((2026, 10, day, hour, minute, 0, 0, 0, -1))
+
+
+def ran(queue, start, rc=0):
+    led = uq.Ledger(queue)
+    led.append({"key": "progress-counts", "event": "start", "at": start})
+    led.append({"key": "progress-counts", "event": "end", "at": start + 800, "rc": rc})
+    return uq.Ledger(queue)
+
+
+def counts_due(ledger, now):
+    return "progress-counts" in [u.key for u, _ in uq.due_units(du, ledger, now)]
+
+
+(du.COVERAGE_STATE / "2026-10-16.json").write_text("{}")
+late = ran("late", when(15, 23, 14))
+check("a late run is not repeated the same date", counts_due(late, when(15, 23, 50)), False)
+check("the next date's is due once its ledger is in", counts_due(late, when(16, 5, 55)), True)
+check("and once that has run, not again that date", counts_due(ran("late", when(16, 5, 55)), when(16, 23, 0)), False)
+for hour in range(17, 23):
+    failing = ran("failing", when(15, hour), rc=124)
+check("a failure backs off within its date", counts_due(failing, when(15, 23, 0)), False)
+check("and does not hold back the next date's", counts_due(failing, when(16, 0, 30)), True)
+
+# A yesterday with no row is alerted once; a row, or a run still going, is not.
+real_git = du.git
+du.git, sent = lambda *a: '{"2026-10-14": {}}', []
+uq.alert = sent.append
+missed = ran("missed", when(15, 6))
+du.alert_missing_days(missed, when(16, 0, 5))
+du.alert_missing_days(uq.Ledger("missed"), when(16, 0, 10))
+check("a day with no row is alerted once", [("2026-10-15" in s, "progress-counts" in s) for s in sent], [(True, True)])
+sent.clear()
+du.git = lambda *a: '{"2026-10-15": {}}'
+du.alert_missing_days(ran("held", when(15, 6)), when(16, 0, 5))
+check("a day with its row is not", sent, [])
+du.git = real_git
 
 # The choice, read off what each unit runs before its own build step.
 for k in [f"fetch:{f}" for f in du.FETCHERS + du.SLOW_FETCHERS] + ["wayback:privateeye", "solutions", "cache-sync",

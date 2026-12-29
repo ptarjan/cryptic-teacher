@@ -28,7 +28,8 @@ A unit (Unit below) is a command with
     take that tree;
   * rows in STATE/<queue>.jsonl: "start" and "end" (rc, seconds).
 What is due comes from the ledger: a unit with `every` is due that long after
-its last good start; one listed as an item (every=None) is due once, and
+its last good start (one that records a day, `daily`, once per local calendar
+day instead, however late the last one ran); one listed as an item (every=None) is due once, and
 again ITEM_AGAIN later if it is still listed; a failure is retried after
 RETRY seconds, doubling per failure in a row up to MAX_BACKOFF. `after` holds
 a unit back while any unit it names is running or due (an explicit
@@ -105,6 +106,15 @@ class Unit:
     #: False: a failure is retried every `retry`, never further apart (a
     #: refusal that is news about the account, not the unit).
     doubling: bool = True
+    #: A unit that records one row a local calendar day: due once per date,
+    #: not `every` seconds after its last good start, which lets one late run
+    #: push the next past midnight. Its run is told the day (UNIT_DAY).
+    daily: bool = False
+
+
+def local_day(t):
+    """The local calendar date of epoch second `t`, YYYY-MM-DD."""
+    return time.strftime("%Y-%m-%d", time.localtime(t))
 
 
 def log(line, out=sys.stderr):
@@ -238,7 +248,9 @@ def why_due(unit, ledger, now, due_keys=()):
         if ledger.running(a) or a in due_keys:
             return None
     start, end, ok = ledger.last_start.get(k), ledger.last_end.get(k), ledger.last_ok.get(k)
-    if end is not None and end.get("rc") != 0 and (ok is None or end["at"] > ok["at"]):
+    # A new day's row does not wait out the backoff of an earlier day's failures.
+    new_day = unit.daily and start is not None and local_day(start["at"]) != local_day(now)
+    if not new_day and end is not None and end.get("rc") != 0 and (ok is None or end["at"] > ok["at"]):
         wait = min(unit.retry * 2 ** max(0, ledger.fails.get(k, 1) - 1), MAX_BACKOFF) if unit.doubling else unit.retry
         if now - end["at"] < wait:
             return None
@@ -256,7 +268,11 @@ def why_due(unit, ledger, now, due_keys=()):
             return f"{t} ended well since"
     if ok is None:
         return unit.why or "never run"
-    every = ITEM_AGAIN if unit.every is None else unit.every
+    if unit.daily:
+        if local_day(ledger.last_start.get(k, ok)["at"]) == local_day(now):
+            return None
+        return unit.why or f"not run today (last ran {(now - ok['at']) / 3600:.1f}h ago)"
+    every =ITEM_AGAIN if unit.every is None else unit.every
     if now - ledger.last_start.get(k, ok)["at"] >= every:
         return unit.why or f"last ran {(now - ok['at']) / 3600:.1f}h ago"
     return None
@@ -683,6 +699,8 @@ def run(queue, key, timeout, cls, argv, tag="", light=False, tools_only=False):
         env["UNIT_READY"] = str(ready)
     ledger = Ledger(queue)
     t0 = time.time()
+    # The day of this start, which a daily unit records: its tree's setup may run past midnight.
+    env["UNIT_DAY"] = local_day(t0)
     # The unit's soft deadline (tools/budget.py), which a unit that opts in
     # exports as CT_DEADLINE: its long passes stop there, keeping their
     # progress, rather than run into the kill below.

@@ -30,6 +30,7 @@ The dependencies, all here:
     the tick's annotation queue reads them as new arrivals (keyed --recent);
     the keys CI's solutions job lands are noted by the tick (keyed --scan).
 """
+import datetime
 import json
 import os
 import re
@@ -40,7 +41,7 @@ from pathlib import Path
 import footprint
 import gitio
 import json_merge
-from unit_queue import STATE, Unit, main_checkout
+from unit_queue import STATE, Unit, local_day, main_checkout
 
 TOOLS = Path(__file__).resolve().parent
 
@@ -60,6 +61,10 @@ TOOLS_ONLY = ("cache-sync", "minute", "reports", "progress-counts")
 #: Units of little memory and seconds of CPU (unit_queue.Unit.light): each is
 #: charged what it was measured to hold, and waits for no CPU gate.
 LIGHT = (*TOOLS_ONLY, "checks")
+#: The units that record one row a local calendar day, by the file at origin/master whose keys are those days. Each
+#: is due once a date, however late the last one ran (unit_queue.Unit.daily), once the day's coverage ledger is in,
+#: and a yesterday with no row there is alerted (alert_missing_days).
+DAY_ROWS = {"progress-counts": "tools/data/pile_nights.json"}
 #: Model runs (annotate, miss, reports) at once, and backfills draining at
 #: once: with both full, SLOTS - 4 trees are left for the fetchers and the
 #: rest, so a backfill that reruns until its backlog is done never makes a
@@ -155,6 +160,9 @@ WRITTEN_UP_DAYS = 7
 #: is set from the old nightly's phase times on a busy machine (2026-10-07:
 #: the Telegraph filer 45m, blog_facts 28-57m), with room to spare.
 PHASES = [
+    # The counts /progress/ cannot see from CI, a row a day (DAY_ROWS): first, so no short unit takes the tools tree
+    # it waits for. The count of the media disk's editions takes minutes of I/O, past 10m on a busy machine.
+    ("progress-counts", DAY, 30 * 60, ()),
     *[(f"fetch:{f}", HOUR, 45 * 60, ()) for f in FETCHERS],
     # The slow series, looked for a few times a day: the TLS is fortnightly.
     # Each is a fetch:<tool> like the dailies (tools/<tool>.py --latest, exit
@@ -175,8 +183,7 @@ PHASES = [
     # blog:times and blog:telegraph (parse, grid rebuild, filing) run in CI (.github/workflows/blog-chain.yml).
     # blog-facts runs in CI (.github/workflows/blog-facts.yml), not here.
     # ratings (progress_record, blog_comment_difficulty) runs in CI (.github/workflows/ratings.yml);
-    # this unit hands it the counts only the home server holds.
-    ("progress-counts", DAY, 10 * 60, ()),
+    # progress-counts hands it the counts only the home server holds.
     # Canberra Times articles printing a puzzle held by now, credited to it (credit_canberra_reprints.py):
     # here, not in CI, because the article texts are on the media disk.
     ("canberra-reprints", DAY, 45 * 60, ()),
@@ -227,7 +234,7 @@ def reads_generated(key):
 
 
 def unit(key, *args, **kw):
-    return Unit(key=key, argv=["bash", str(main_checkout() / SCRIPT), "unit", key, *args], **kw)
+    return Unit(key=key, argv=["bash", str(main_checkout() / SCRIPT), "unit", key, *args], daily=key in DAY_ROWS, **kw)
 
 
 def annotate_paused(ledger, now):
@@ -240,20 +247,15 @@ def annotate_paused(ledger, now):
 #: plugin), one <local date>.json a day: the known/acquired columns of the
 #: /progress/ row ratings.yml records (tools/progress_record.py); the progress-counts unit reads it.
 COVERAGE_STATE = Path(os.environ.get("COVERAGE_STATE", Path.home() / ".cache" / "coverage_ledger"))
-#: Local hour past which progress-counts records without today's ledger: a coverage
-#: run that died must not cost the rest of the night's work.
-LEDGER_WAIT_UNTIL = 12
 
 
 def awaits_ledger(now):
-    """Whether progress-counts waits for today's coverage ledger. Recorded without it,
-    the day's /progress/ row has no known/acquired and the page carries the
-    last ledger's forward for a whole day (2026-10-15: Metro's 10,074 days,
-    fixed in coverage.py at 01:03, stood until the next ratings run)."""
+    """Whether a DAY_ROWS unit waits for today's coverage ledger: with none there is no row to record
+    (progress_record.write_counts), however late the coverage run is. A ledger that never comes is
+    alert_missing_days'."""
     if footprint.on():
         return False  # no coverage run on this machine: there is no ledger to wait for
-    t = time.localtime(now)
-    return t.tm_hour < LEDGER_WAIT_UNTIL and not (COVERAGE_STATE / f"{time.strftime('%Y-%m-%d', t)}.json").exists()
+    return not (COVERAGE_STATE / f"{local_day(now)}.json").exists()
 
 
 #: What `daily_update.sh pick` last chose, and how old it may be. A tick starts
@@ -309,7 +311,7 @@ def plan(ledger, now):
                 room -= 1
             out.append(u)
     for key, every, timeout, trigger in PHASES:
-        if key == "progress-counts" and awaits_ledger(now):
+        if key in DAY_ROWS and awaits_ledger(now):
             continue
         out.append(unit(key, timeout=timeout, every=every, trigger=trigger, after=trigger,
                         light=key in LIGHT, tools_only=key in TOOLS_ONLY,
@@ -352,6 +354,28 @@ def after_tick(ledger, now):
         alert(f"every fetcher's last run failed ({' '.join(FETCHERS)}), so no new puzzle can arrive from any paper "
               "until this is fixed. Their lines are in .update.log, `[fetch:...]`.")
     alert_fetch_streaks(ledger)
+    alert_missing_days(ledger, now)
+
+
+def alert_missing_days(ledger, now):
+    """Alert a DAY_ROWS unit that has run here and left yesterday without a row, once per day (an "alerted" ledger
+    row names it). One still running may yet push it."""
+    from unit_queue import alert
+    if footprint.on():
+        return  # no coverage run on this machine, so no ledger and no row
+    yesterday = (datetime.date.fromtimestamp(now) - datetime.timedelta(days=1)).isoformat()
+    for key, path in DAY_ROWS.items():
+        if key not in ledger.last_start or ledger.running(key):
+            continue
+        if any(r.get("event") == "alerted" and r.get("key") == key and r.get("day") == yesterday for r in ledger.rows):
+            continue
+        rows = json.loads(git("show", f"origin/master:{path}") or "{}")
+        if not rows or yesterday in rows:  # a file not read is no evidence
+            continue
+        ledger.append({"key": key, "event": "alerted", "at": now, "day": yesterday})
+        alert(f"`{key}` left no row for {yesterday} in {path}, so /progress/ has a gap there. Its next run fills "
+              "it if that day's coverage ledger was saved (progress_record.backfill_piles); its lines are in "
+              "`.update.log`, `[" + key + "]`.")
 
 
 #: A fetch:* unit, and `solutions` (which fails when the cross-check on GitHub

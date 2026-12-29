@@ -203,13 +203,16 @@ def progress_page(idx, today=None, now=None, counts=None, nights=None):
     """/progress/: how much of the target is hinted, what is left and what gets it done, paper by paper,
     then the puzzles outside the target. Filed, solved and hinted are this build's (every deploy); the rest
     are the newest recorded night's (tools/progress.py; `counts` its load_counts(), and `nights` its load_nights(), what each night before counted). now is the build's
-    London time the page says it is as of."""
+    London time the page says it is as of; the day its live counts are drawn as is progress.live_day()."""
     if now is None and today is None:
         from zoneinfo import ZoneInfo
         now = datetime.now(ZoneInfo("Europe/London"))
     today = (today or now.date()).isoformat()
     as_of = f"{now:%H:%M} on {short_day(today)}" if now else short_day(today)
-    counts = progress.load_counts() if counts is None else counts
+    held_nights = progress.load_nights() if nights is None else nights
+    if now:
+        today = progress.live_day(now, held_nights)
+    counts =progress.load_counts() if counts is None else counts
     days = progress.with_today(progress.load(), progress.index_counts(idx["puzzles"]), today)
     days[today] = progress.with_counts(days[today], counts)
     lists = progress.clue_lists()
@@ -226,7 +229,7 @@ def progress_page(idx, today=None, now=None, counts=None, nights=None):
     for s, sp in splits.items():
         for kind, n in split_kinds(s, sp).items():
             kinds[kind] += n
-    nights = window(progress.night_splits(days, progress.load_nights() if nights is None else nights), today, splits)
+    nights = window(progress.night_splits(days, held_nights), today, splits)
     left, held, todo = target - stages[0], sum(stages[:3]), stages[1] + stages[2]
     share = f"{1000 * stages[0] // max(target, 1) / 10:.1f}%"
     # The site's puzzles are all hinted when the slower of their two queues is empty, the target when every one is.

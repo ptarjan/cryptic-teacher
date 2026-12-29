@@ -158,6 +158,14 @@ def due_day(now=None):
     return ((now or datetime.datetime.now(datetime.timezone.utc)) - ROW_DUE).date().isoformat()
 
 
+def live_day(now, nights):
+    """The day a page built at `now` (London) gives its live counts: the history's own day (due_day), not the
+    calendar's, whose midnight opens a day nothing has counted yet, drawn as a day skipped. A night already
+    counted for a later date, up to the calendar's, moves it on."""
+    due = due_day(now.astimezone(datetime.timezone.utc) if now.tzinfo else now)
+    return max(due, min(max(nights, default=due), now.date().isoformat()))
+
+
 def day_row(files, ledger, backlog=None):
     """One day's {series: [count per PHASES]}: files is file_counts(), ledger
     is a saved coverage ledger or None, backlog edition_backlog.counts()'s

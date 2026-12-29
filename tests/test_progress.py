@@ -345,8 +345,26 @@ assert total == 24 and rows[0][3] == B.NO_DATE, rows
 assert main.index("<h2>What") < main.index("<h2>By paper") < main.index("<h2>On the site") < main.index("<h2>Not in our")
 night["2026-10-09"]["times"] = [10, 3, 4, 3, 2, 30, 4]
 P.save(night, path)
-# The piles night by night (page_trends): what a change means is told only where the paper's own sums prove it.
+# A page built after London midnight, before the day's count, opens no new day: its live point is the history's
+# day, not a calendar date with the one before it missing. A count already made for that date moves it on.
+from datetime import timezone
 from unittest import mock
+from zoneinfo import ZoneInfo
+P.save({**night, "2026-10-07": night["2026-10-09"], "2026-10-08": night["2026-10-09"]}, path)
+london = ZoneInfo("Europe/London")
+early = datetime(2026, 10, 10, 0, 30, tzinfo=london)
+counted = {d: {"known": {"times": [40, 10]}, "piles": {}} for d in ("2026-10-07", "2026-10-08")}
+assert P.live_day(early, counted) == "2026-10-09", P.live_day(early, counted)
+html = B.progress_page(idx2, now=early, counts={}, nights=counted)
+assert "As of 00:30 on 10 Oct." in html, re.search(r"As of[^<]*", html).group(0)
+assert ">9 Oct</text>" in html and ">10 Oct</text>" not in html, re.findall(r">(\d+ Oct)</text>", html)
+assert P.live_day(early, {**counted, "2026-10-10": {}}) == "2026-10-10"
+assert P.live_day(datetime(2026, 10, 10, 14, 0, tzinfo=timezone.utc), counted) == "2026-10-10"
+# The count's run is told the day the queue started it, which it records however late its tree was ready.
+with mock.patch.dict(os.environ, {"UNIT_DAY": "2026-10-01"}), mock.patch.object(R, "write_counts", lambda d: d):
+    assert R.main(["progress_record.py", "counts"]) == "2026-10-01"
+P.save(night, path)
+# The piles night by night (page_trends): what a change means is told only where the paper's own sums prove it.
 import page_trends as T
 
 

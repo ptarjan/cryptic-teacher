@@ -333,7 +333,9 @@ def write_counts(today):
     piles = {s: {f"{b['source']}/{b['cause']}": b["puzzles"] for b in r["buckets"] if b["puzzles"]}
              for s, r in led.items()}
     write_night(today, led, held_clue_lists())
-    fell = collections.defaultdict(dict)
+    for day in backfill_piles():  # a night no run recorded, off the ledger saved that day
+        print(f"progress-counts: {day} had no night; added from its saved ledger")
+    fell =collections.defaultdict(dict)
     nights = [n for n in coverage.history() if n[0] <= today]
     unread = [(day, sum(n for (_, key), n in coverage.pile_counts(led).items() if key == "read")) for day, led in nights]
     for (s, key), day in coverage.moved(nights).items():
@@ -502,7 +504,8 @@ def main(argv):
             return SKIPPED  # cache still cold: the step runner retries next run
         print(json.dumps(progress.totals(row)))
     elif argv[1:] == ["counts"]:
-        return write_counts(datetime.date.today().isoformat())
+        # The day the queue started the unit (unit_queue UNIT_DAY): its tree may take past midnight to set up.
+        return write_counts(os.environ.get("UNIT_DAY") or datetime.date.today().isoformat())
     elif argv[1:] == ["backfill"]:
         print(f"{backfill()} day(s) backfilled into {progress.HISTORY.relative_to(progress.ROOT)}")
         print(f"downloaded/queued filled on {len(backfill_queue())} day(s)")

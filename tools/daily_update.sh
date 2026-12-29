@@ -387,7 +387,8 @@ unit_backlog_left() {
 # The counts /progress/ cannot see from CI: today's coverage ledger (known, acquired) and the
 # media disk's editions (downloaded, queued), as numbers only in tools/data/progress_counts.json.
 # .github/workflows/ratings.yml reads it for the day's row; unit_commit's `git add -A` commits
-# it. Seconds of CPU. Waits (75, never began) for today's ledger until LEDGER_WAIT_UNTIL.
+# it. Seconds of CPU, minutes of the media disk's I/O. Once a local day (daily_units.DAY_ROWS),
+# after that day's ledger is saved.
 unit_progress_counts() {
   python3 tools/progress_record.py counts
 }

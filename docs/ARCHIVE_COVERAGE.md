@@ -222,7 +222,10 @@ night before. It keeps the ledger's buckets, so a new plan redraws every night a
 rules that moves puzzles between buckets, or in or out of the target, adds its first night to
 `page_trends.RECOUNTED` with a reader's words for it: no change is told across that night, as it would show counting
 as work. A night is drawn when both its ledger and its row in
-`tools/data/progress.json` are held. `progress_record.py backfill-piles` fills a missed night from the saved ledger.
+`tools/data/progress.json` are held. The count runs once a local day, as soon as that day's ledger is saved
+(`daily_units.DAY_ROWS`), and fills any night no run recorded from its saved ledger (`progress_record.py
+backfill-piles` does the same by hand). A yesterday with no night is alerted. The page draws its live counts as
+`progress.live_day`, the history's day, so a build after London midnight opens no empty day.
 The row is `ratings.yml`'s: a run GitHub starts late files it under the day it was due (`progress.due_day`), and a
 second run the same day records it where the first did not.
 
