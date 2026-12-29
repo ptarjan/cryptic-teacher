@@ -121,5 +121,31 @@ check("a rewrite that stays under the threshold is allowed",
 check("a file already over the threshold is not refused again on rewrite",
       raises(puzzle_write.check_not_become_copy, {"id": "book-23998", "entries": clues("beta")},
              {"id": "book-23998", "entries": clues("beta")}) is None)
+# A book's scan loses the ends of clues (book-23045 kept 19 of telegraph-19762's 32 whole and cut 12), so
+# a new book id is a copy at 80% of clues that are the newspaper's, whole or cut short.
+CLUES = [("Wherein lawyers", "may feel at home in many words"), ("Gardener planted", "seven rows of beans behind us"),
+         ("Old sailors drink", "too much rum on Sundays"), ("Quick brown fox", "jumped over it"),
+         ("Bishop vexed by", "a choir singing flat"), ("Jazz club hosts", "tired trumpeters nightly"),
+         ("Mighty empire fell", "through sheer neglect"), ("Dog chased a", "postman up the hill"),
+         ("Unusual pets kept", "under royal warrant"), ("Fifth of November", "saw the plot undone")]
+UNLIKE = ["Painter's blue study wrongly hung", "Trouble beside a river, we hear", "Monarch without crown returns"]
+
+def long_clues(cut=0, unlike=0):
+    """Ten clues: the first `cut` without their endings, the last `unlike` another puzzle's."""
+    texts = [start if i < cut else f"{start} {end}" for i, (start, end) in enumerate(CLUES)]
+    return [{"clue": {"text": t}} for t in texts[:10 - unlike] + UNLIKE[:unlike]]
+
+def book_page(number, entries):
+    return {"id": f"book-{number}", "number": number, "entries": entries}
+
+held_puzzle("telegraph-19762", "1989-06-01", long_clues())
+puzzle_write._CLUE_INDEX = None
+msg = raises(puzzle_write.check_not_copy, book_page(23045, long_clues(cut=5)))
+check("a book page with half its clues cut short is refused, naming the newspaper puzzle",
+      msg is not None and "telegraph-19762" in msg and "10 of 10" in msg)
+check("another newspaper id with half its clues reworded is filed",
+      raises(puzzle_write.check_not_copy, served(2547, long_clues(cut=5))) is None)
+check("a book page sharing seven openings, five of the clues whole, is filed",
+      raises(puzzle_write.check_not_copy, book_page(23046, long_clues(cut=2, unlike=3))) is None)
 print("FAILED: %d" % len(fails) if fails else "all ok")
 sys.exit(1 if fails else 0)

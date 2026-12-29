@@ -171,4 +171,8 @@ STANDS = {
     # moves them.
     "9240f9c106cbe457": "091804815e438dfb",  # the readKey: laptop_ocr.read_key, warm_first
     "a786b1b7b060ead5": "52284f98c3f1cb89",  # file_gale_listener's join_key
+    # puzzle_write.check_not_copy also refuses a new book or newspaper id whose clues are the other's cut short (cut_copies).
+    # It is asked when a puzzle is filed, never while a page is read or joined. So no read or join changes.
+    "28f42fc0f9471517": "f53a9f5697b268e0",  # the readKey: laptop_ocr.read_key, warm_first
+    "93c0b46374c5e401": "063db360834da9f8",  # file_gale_listener's join_key
 }

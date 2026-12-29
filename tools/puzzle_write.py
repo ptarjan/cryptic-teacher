@@ -28,7 +28,7 @@ import series as series_meta  # what each series IS; see tools/series.py
 import small_print  # the page's competition small print in a clue; see tools/small_print.py
 import style_profile  # its bands, which the views in an index row depend on
 import clue_index as clue_store  # its store by itself, for one rewrite
-from clue_index import ClueIndex, StoredClueIndex, clue_keys  # which puzzles share clues
+from clue_index import THRESHOLD, ClueIndex, StoredClueIndex, clue_keys # which puzzles share clues
 from group_repair import order_groups
 from groups import entry_id
 from json_merge import puzzle_text, write_atomic  # every puzzle file's layout, written whole or not at all
@@ -894,11 +894,23 @@ def fold_held_reprint(rid, path, dest):
     return None
 
 
+def cut_copies(pid, keys, index):
+    """The held puzzles whose clues are those of new id `pid`, some cut short or misread, as clue_index matches:
+    a clue one of the two lost the tail of counts as shared (garbled_matches), and THRESHOLD of the smaller puzzle's
+    must be, as for an exact copy. Only for a book beside a newspaper puzzle: a book's scan loses line ends, and a
+    paper's rerun of its own puzzle with clues reworded is filed. Measured on the Brain Sharpener book
+    (book-23001 on), filed beside the Telegraph puzzles it reprints: of 32 pairs with one grid and the same answers,
+    14 reach THRESHOLD on exact clues and all 32 on these; no puzzle of the book shares even
+    clue_index.GARBLED_MIN_SHARED clues with another's original."""
+    return [m for m in index.garbled_matches(pid, keys, threshold=THRESHOLD) if is_book(pid) != is_book(m[0])]
+
+
 def check_not_copy(puzzle, record=True, index=None):
     """Refuse a page whose clues are another held puzzle's, of any series or
     number. /crosswords/cryptic/591 answers 200 as "cryptic 591" dated 1932 with
     Quiptic 591's clues; /cryptic/2545 served cryptic 25,545's. Filing either
-    would make two files hold one puzzle.
+    would make two files hold one puzzle. A new id is a copy too when a book's
+    clues are a newspaper puzzle's cut short or misread (cut_copies).
 
     The held file stands, a book or reprint copy included: a newspaper
     id whose clues are a held book file's is refused like any copy, so no
@@ -911,7 +923,10 @@ def check_not_copy(puzzle, record=True, index=None):
     held path)] of both, for the writer to retire or fold once the puzzle is
     written. `index`: what to ask, clue_index() by default."""
     import puzzle_integrity  # lazy: it imports this module
-    hits = (index or clue_index()).matches(puzzle["id"], clue_keys(puzzle))
+    index, keys = index or clue_index(), clue_keys(puzzle)
+    hits = index.matches(puzzle["id"], keys)
+    if not hits and puzzle_paths.find(puzzle["id"]) is None:
+        hits = cut_copies(puzzle["id"], keys, index)
     yields = []
     for other, shared, m, _ in hits:
         # A book and a newspaper puzzle already both filed and answering alike are
