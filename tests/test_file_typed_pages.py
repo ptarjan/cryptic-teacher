@@ -2410,10 +2410,11 @@ def test_a_light_sharing_a_clued_number_still_needs_a_row_or_a_word():
     assert why is None and sorted(blank) == ["1-across", "3-down"] and to_usual["1-across"] == "1-across", (to_usual, blank, why)
 
 
-def test_a_boxed_square_seen_on_the_page(tmp_path):
-    table = tmp_path / "t.tsv"
-    table.write_text("page\trow\tcolumn\tlooked\nlistener-1\t2\t3\tx\n", encoding="utf-8")
-    assert typed.boxed_seen("listener-1", table) == {(1, 2)} and typed.boxed_seen("listener-2", table) == set()
+def test_a_boxed_square_seen_on_the_page():
+    with tempfile.TemporaryDirectory() as d:
+        table = Path(d) / "t.tsv"
+        table.write_text("page\trow\tcolumn\tlooked\nlistener-1\t2\t3\tx\n", encoding="utf-8")
+        assert typed.boxed_seen("listener-1", table) == {(1, 2)} and typed.boxed_seen("listener-2", table) == set()
 
     class Grid:
         order = staticmethod(str)
