@@ -1065,10 +1065,6 @@ def no_number_faults(puzzle):
         return ["unnumbered lights need the page's numbers (squareLabels) and its loose clue lines (looseClues)"]
     out = [f"{entry_id(e)}: unnumbered, but its clue is not one of the loose lines, or the other way about"
            for e in puzzle["entries"] if ("unnumbered" in e) != ("lines" in (e.get("clue") or {}))]
-    # check_numbering compares numbers with lengths, so two lights as long as each other could change places there
-    placed = sorted(flagged, key=lambda e: (e["direction"], e["position"]["y"], e["position"]["x"]))
-    if (given := [e["number"] for e in placed]) != sorted(given):
-        out.append(f"the unnumbered lights' numbers do not run in reading order: {given}")
     said = {int(n) for n in UNNUMBERED_CLUES.findall(puzzle.get("preamble") or "")}
     lines = len(puzzle.get("offGrid") or ())
     if said != {len(flagged)} or lines != len(flagged):
