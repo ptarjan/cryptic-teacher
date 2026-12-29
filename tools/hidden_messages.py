@@ -345,8 +345,11 @@ DEVICE_PATTERNS = {
 }
 #: "read in order", "in clue order"; not the purpose clause of "In order to prevent solvers completing the
 #: puzzle" (listener-2467), unless a verb of reading comes before it ("taken in order to form a phrase").
-IN_ORDER = (r"(?:\bin\s+clue\s+order\b|\bin\s+order\b(?!\s+(?:to|that)\b)"
+#: Nor "the rest of the alphabet in order", which says how a cipher runs on (listener-2749).
+IN_ORDER = (r"(?:\bin\s+clue\s+order\b|(?<!\balphabet )\bin\s+order\b(?!\s+(?:to|that)\b)"
             r"|\b(?:read|taken|written|arranged|listed|placed)\s+in\s+order\b)")
+#: Letters that spell something; not an answer entered "correctly spelt" (listener-2051).
+SPELLS = r"(?<!\bcorrectly )\b(spell|spells|spelt|spelled)\b"
 #: The letters are read together: "in clue order", "these letters", "the
 #: omissions". Without it a device word only discards letters ("answers lose a
 #: letter before entry").
@@ -357,7 +360,7 @@ READ_TOGETHER = re.compile(
     r"sixteen|seventeen|eighteen|nineteen|twenty)\s+)?(letters|omissions)\b"
     r"|\bsuperfluous\s+material\b"
     r"|\bfirst\s+letters\b|\bthese\s+(spell|form|give|generate|indicate|suggest|can)\b"
-    r"|\b(spell|spells|spelt|spelled)\b", re.I)
+    r"|" + SPELLS, re.I)
 
 
 def device_kinds(preamble):
@@ -378,7 +381,7 @@ def names_device(preamble):
 #: these six letters are lacking from their wordplay"; the blog: no final message).
 SAYS_SPELLED = re.compile(IN_ORDER + r"|\bclue\s+by\s+clue\b|\bfirst\s+letters\b"
                           r"|\bthese\s+(spell|form|give|generate|indicate|suggest|can)\b"
-                          r"|\b(spell|spells|spelt|spelled)\b|\bsuperfluous\s+material\b", re.I)
+                          r"|" + SPELLS + r"|\bsuperfluous\s+material\b", re.I)
 
 
 #: A device that puts more than one letter in a clue ("2 unwanted consecutive letters", Listener 2920;

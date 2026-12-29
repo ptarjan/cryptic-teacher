@@ -75,6 +75,7 @@ import clues_only
 import corroborate
 import puzzle_paths
 import answer_typo
+import enumeration
 import sharded_table
 import definitions
 import full_squares
@@ -672,7 +673,8 @@ def _anagram_beside(answer, before, after):
 
 def _at_an_end(text, d, spots, answer):
     """Whether the definition `d`, found in the clue `text` at `spots`, sits at an end of it, or mid-clue where the
-    letters beside it prove it."""
+    letters beside it prove it. A count kept in the clue's words, "(6, two words)", is no words after it."""
+    text = enumeration.unworded(text)
     return any(_only_links(text[:i]) or _only_links(text[i + len(d):])
                or _spooner_after(text[:i], text[i + len(d):])
                or _hidden_beside(answer, text[:i], text[i + len(d):])

@@ -63,6 +63,12 @@ def worded(text):
     return int(m.group(1)), ("-" if m.group(3) else None)
 
 
+def unworded(text):
+    """`text` without the closing count worded() reads, for a test of where the clue's words end."""
+    m = WORDED.search(text or "")
+    return text[:m.start()].rstrip() if m else text
+
+
 def fits_worded(said, parts):
     """Whether an answer's enumeration parts [(count, mark after), ...] fit
     what worded() read (`said`): the same total in more than one piece, and
