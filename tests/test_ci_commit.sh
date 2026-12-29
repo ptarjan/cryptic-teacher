@@ -50,12 +50,12 @@ git add tools/data && git commit -q -m parked
 echo '{"id": "x-3"}' >puzzles/x/2017/x-3.json
 printf '{\n "x-33": "sums"\n}\n' >tools/data/form_parked.json
 git add puzzles
-tools/ci_commit.sh --staged "Daily x"
+tools/commit_puzzles.sh "daily x"
 check "a parked puzzle's commit drops its row" "puzzles/x/2017/x-3.json tools/data/form_parked.json " \
       "$(git show --format= --name-only HEAD | tr '\n' ' ')"
 echo '{"id": "x-4"}' >puzzles/x/2017/x-4.json
 git add puzzles
-tools/ci_commit.sh --staged "Daily x"
+tools/commit_puzzles.sh "daily x"
 check "another puzzle's commit leaves the list alone" "puzzles/x/2017/x-4.json" "$(git show --format= --name-only HEAD)"
 before=$(git rev-parse HEAD)
 
