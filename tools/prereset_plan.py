@@ -241,17 +241,24 @@ def rows_now(ids):
     return {r["id"]: r for r in read_rows([f for f in files if f and tree in Path(f).resolve().parents])}
 
 
+def hinted_unsolved(row):
+    """Whether this index row is hinted whole but lacks an answer a solve may give, whoever left it blank: a model's
+    solve, a blog's key, or an answer taken off since. Not one whose blank lights' clues we do not hold (`unsourced`)."""
+    return bool(row.get("annotated") and not row.get("hasSolutions") and not row.get("unsourced") and not row_hold(row))
+
+
 def retry_row(row):
-    """Whether a solve of this index row is a second one: a model's solve left a light blank, and the puzzle has hints."""
-    return bool(row.get("modelPartial") and (row.get("annotated") or row.get("unannotated")))
+    """Whether a solve of this index row is a second one: the puzzle is hinted whole, or in part round the light a
+    model's solve left blank."""
+    return bool(row.get("modelPartial") and row.get("unannotated")) or hinted_unsolved(row)
 
 
 def hinted_retries(rows, read=None):
-    """The ids of `rows` that are hinted whole, the blank light of a model's partial solve too, and whose file says a
-    solve may be asked for that light (blank_lights_asked_again). The index calls such a puzzle annotated, so until
-    12-27 the burn never queued it. The solve ledger is the caller's to ask."""
+    """The ids of `rows` that are hinted whole but for an answer (hinted_unsolved), and whose file says a solve may be
+    asked for that light (blank_lights_asked_again). The index calls such a puzzle annotated, so nothing else queues it.
+    The solve ledger is the caller's to ask."""
     read = read or read_listed
-    asked = {r["id"]: read(r["id"]) for r in rows if r.get("annotated") and r.get("modelPartial")}
+    asked = {r["id"]: read(r["id"]) for r in rows if hinted_unsolved(r)}
     return {pid for pid, puzzle in asked.items() if puzzle and blank_lights_asked_again(puzzle)}
 
 
@@ -259,7 +266,7 @@ def backlog(rows, annotate_blocked=(), solve_blocked=(), only=(), index=None, kn
     """The burn's queue: every un-annotated row, round-robin across the series,
     newest first inside each one.
 
-    Then the second solves (retry_row): a hinted puzzle a model's solve left a light blank in, one hinted
+    Then the second solves (retry_row): a hinted puzzle with a light left blank, one hinted
     whole included (hinted_retries, which reads its file with `read`), unless the solve ledger holds it out.
 
     A row without all its answers is in it too, when a model can read enough
@@ -293,8 +300,8 @@ def backlog(rows, annotate_blocked=(), solve_blocked=(), only=(), index=None, kn
     puzzle file is opened: a runner has read them."""
     annotate_blocked, solve_blocked, only = set(annotate_blocked), set(solve_blocked), set(only)
     blocked = annotate_blocked | solve_blocked
-    again = ({p["id"] for p in rows if p["id"] not in blocked and p["id"] not in known and p.get("annotated")
-              and p.get("modelPartial") and judged.says(p["id"], "again")} if judged is not None
+    again = ({p["id"] for p in rows if p["id"] not in blocked and p["id"] not in known and hinted_unsolved(p)
+              and judged.says(p["id"], "again")} if judged is not None
              else hinted_retries([p for p in rows if p["id"] not in blocked and p["id"] not in known], read))
     todo = [p for p in rows
             if (not p["annotated"] or p["id"] in again) and p["id"] not in annotate_blocked and not row_hold(p)
@@ -1412,7 +1419,7 @@ def queueable(rows):
     those on the redo list."""
     import shape_queue
     redo = shape_queue.puzzle_ids()
-    return [r for r in rows if not r["annotated"] or r.get("modelPartial") or r["id"] in redo]
+    return [r for r in rows if not r["annotated"] or r.get("modelPartial") or hinted_unsolved(r) or r["id"] in redo]
 
 
 def blank_lights_asked_again(puzzle):

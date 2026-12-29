@@ -343,6 +343,13 @@ def resize(state, name, by, at):
     state.setdefault("moves", []).append([at, name, by])
 
 
+def count_at(state, name):
+    """The time a pile's last count is of. The answers and hints piles are counted by the site's row, the others by the
+    nightly ledger: by the ledger's later time, what was solved and hinted between the two would wait again."""
+    at = state.get("counted_at", 0)
+    return state.get("site_at", at) if name.split("/", 1)[1] in pile_reasons.HINTS else at
+
+
 def counted(state, now):
     """Set each pile's size from the newest nightly count, once a count; the times stay. A row counted at noon and read
     at four knows nothing of what moved between, so those moves are put on top of it (12-27: without them Nation's 40
@@ -361,8 +368,10 @@ def counted(state, now):
              for key, n in progress.split(c, piles.get(s, {}), lists[s]).piles.items()}
     fell = {**{f"{s}/{key}": d for s, keys in counts.get("moved", {}).items() for key, d in keys.items()},
             **{f"{s}/{key}": d for (s, key), (_, d) in progress.site_piles(days).items()}}
-    since = max(epoch(load(PILES, {}).get("at")) or 0, row_at())
-    state["moves"] = [m for m in state.get("moves", ()) if m[0] > since]
+    site_at = row_at()
+    since = max(epoch(load(PILES, {}).get("at")) or 0, site_at)
+    state["counted_at"], state["site_at"] = since or now, site_at or since or now
+    state["moves"] = [m for m in state.get("moves", ()) if m[0] > count_at(state, m[1])]
     moved = collections.Counter()
     for _, name, by in state["moves"]:
         moved[name] += by
@@ -371,7 +380,7 @@ def counted(state, now):
         pile["n"] = max(sizes.get(name, 0) + moved[name], 0)
         if name in fell:  # the pile shrank before that morning's count: a bound for a pile no event has reached
             pile["fell"] = epoch(fell[name]) + COUNT_HOUR * HOUR
-    state["counted"], state["counted_at"] = stamp, since or now
+    state["counted"] = stamp
 
 
 def index(state):
@@ -473,10 +482,9 @@ def record(state, where, ev):
     row["done"] = max(row.get("done", 0), at)
     hour = str(int(at // HOUR))
     row.setdefault("hours", {})[hour] = row.setdefault("hours", {}).get(hour, 0) + 1
-    if at >= state.get("counted_at", 0):
-        resize(state, f"{s}/{pile}", -1, at)
-        if to:
-            resize(state, f"{s}/{to}", 1, at)
+    for key, by in ((pile, -1), (to, 1)):
+        if key and at >= count_at(state, f"{s}/{key}"):
+            resize(state, f"{s}/{key}", by, at)
     for k in names(ev):
         if k in known:
             known[k] = state["moved"][f"{s}/{k}"] = to
@@ -581,12 +589,17 @@ def only(pile):
 
 
 def account(state, now):
-    """Give each pile about to be asked about its reason where code can say why every puzzle in it waits (pile_reasons)."""
+    """Give each pile about to be asked about its reason where code can say why every puzzle in it waits (pile_reasons).
+    Within ACCOUNT_GAP again only for a pile not looked at then, or whose size a count has changed since."""
     due = {name for rows in (*alarms(state, now).values(), *unchecked(state, now).values()) for name, _ in rows}
     due = {k: [n for n in due if n.split("/", 1)[1] in k] for k in (pile_reasons.HINTS, pile_reasons.PAGES)}
-    if not any(due.values()) or now - state.get("accounted", 0) < ACCOUNT_GAP:
+    asked = [name for rows in due.values() for name in rows]
+    lately = now - state.get("accounted", 0) < ACCOUNT_GAP
+    tried = state.get("tried", {}) if lately else {}
+    if all(name in tried and tried[name] == state["piles"][name]["n"] for name in asked):
         return
-    state["accounted"] = now
+    if not lately:
+        state["accounted"] = now
     busy = collections.Counter()
     for name, pile in state["piles"].items():
         kind = worker(name) and ("hints" if name.split("/", 1)[1] in pile_reasons.HINTS else worker(name))
@@ -596,13 +609,15 @@ def account(state, now):
         return now - busy["hints" if name.split("/", 1)[1] in pile_reasons.HINTS else worker(name)] < RECHECK
     for kind, rows in due.items():
         try:
-            found = rows and (pile_reasons.of_hints(state, now) if kind is pile_reasons.HINTS else
+            paused = pile_reasons.pause(state, now) if rows and kind is pile_reasons.HINTS else None
+            found = rows and (pile_reasons.of_hints(state, now, paused=paused) if kind is pile_reasons.HINTS else
                               pile_reasons.of_pages(state, now, index(state), gale_paper))
         except (OSError, EOFError, ValueError, KeyError) as err:
             print(f"no reasons for {', '.join(kind)}: {err!r}", file=sys.stderr)
             continue
         if found:
-            pile_reasons.settle(state, now, rows, found, moving)
+            pile_reasons.settle(state, now, rows, found, moving, paused)
+    state["tried"] = {**tried, **{name: state["piles"][name]["n"] for name in asked}}
 
 
 def alarms(state, now):

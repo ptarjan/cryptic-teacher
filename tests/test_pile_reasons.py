@@ -2,6 +2,9 @@
 """tools/pile_reasons.py: a pile whose every puzzle has a reason checks itself; one with a puzzle left over asks its
 room about that one; a line that stands still explains nothing."""
 import datetime
+import os
+import tempfile
+from pathlib import Path
 
 import _path  # puts tools/ on sys.path
 import pile_reasons as pr
@@ -23,15 +26,16 @@ FAILED = {"annotate": {"tls-2": {"reason": "HELD rare form"}}, "solve": {"tls-5"
 HOLDS = {"tls-4": (DAY, "blank clue", True)}
 
 
-def hints(state, now=T, queue=frozenset({"tls-1", "tls-5"}), failed=FAILED, holds=HOLDS, made=T):
-    return pr.of_hints(state, now, (made, FACTS, ["genius-7"]), queue, failed, holds, lambda pid: False, {})
+def hints(state, now=T, queue=frozenset({"tls-1", "tls-5"}), failed=FAILED, holds=HOLDS, made=T, paused=None):
+    return pr.of_hints(state, now, (made, FACTS, {"genius-7": "notready", "genius-8": "short"}), queue, failed, holds,
+                       lambda pid: False, {}, paused)
 
 
 state = {}
 found, at = hints(state)
 assert at == T and found == {
     "tls/answers": {"tls-1": "queue", "tls-2": "tried", "tls-3": "blank", "tls-4": "held", "tls-6": "join"},
-    "tls/hints": {"tls-5": "queue"}, "genius/answers": {"genius-7": "notready"}}, found
+    "tls/hints": {"tls-5": "queue"}, "genius/answers": {"genius-7": "notready", "genius-8": "short"}}, found
 # To join the queue "soon" is a reason for a time only, and a lost reason or an ended hold is none.
 later = T + pr.JOIN_MAX
 assert hints(state, later, made=later)[0]["tls/answers"]["tls-6"] is None
@@ -51,7 +55,7 @@ splice = {"found": {}, "spliced": {"9-down": "x"}}
 held = {"tls-2": fact("tls", cut=cut), "tls-7": fact("tls", cut=cut), "tls-8": fact("tls", solved=True, cut=cut),
         "tls-9": fact("tls", solved=True, cut=many), "tls-10": fact("tls", solved=True, cut=splice),
         "tls-11": fact("tls", solved=True, apart=True), "tls-12": fact("tls", solved=True, cut=splice, apart=True)}
-assert pr.of_hints({}, T, (T, held, []), frozenset(), FAILED, {}, lambda pid: False,
+assert pr.of_hints({}, T, (T, held, {}), frozenset(), FAILED, {}, lambda pid: False,
                    {"tls-11": "scan"})[0] == {
     "tls/answers": {"tls-2": "tried", "tls-7": "misread"}, "tls/hints": {
         "tls-8": "join", "tls-9": "misread", "tls-10": "misread", "tls-11": "scan", "tls-12": "join"}}
@@ -74,6 +78,44 @@ assert pile["n"] == 7 and state["moves"][1:] == [[T, name, -2]], "a size put rig
 for state, moving in ((piles(), False), (piles(done=T - pr.STILL), True)):
     pr.settle(state, T + 10, [name], (found, T), lambda n, moving=moving: moving)
     assert "why" not in state["piles"][name]
+# A pile none of the judged puzzles is in has none waiting but what came since; a download pile says nothing by that.
+state = piles()
+state["piles"]["tls/download"] = {"n": 3}
+pr.settle(state, T + 10, [name, "tls/download"], ({}, T), lambda n: True)
+assert [p["n"] for p in state["piles"].values()] == [2, 3] and "why" not in state["piles"][name]
+
+# The burn is paused only where its pacer asks for no runs and wrote down when it starts again.
+back, state = T + 20 * HOUR, {}
+assert pr.pause(state, T, {"need": 0}, None, T - HOUR) is None and pr.pause(state, T, {}, back, T - HOUR) is None
+assert pr.pause(state, T, {"need": 3}, back, T - HOUR) is None and not state
+rest = pr.pause(state, T, {"need": 0}, back, T - HOUR)
+assert rest == (T - HOUR, back) and pr.pause(state, T + HOUR, {"need": 3}) is None
+# At its end it has the hour any pile has to show work in, and no more.
+assert pr.pause(state, back, {}) == (T - HOUR, back + HOUR) and pr.pause(state, back + HOUR, {}) is None and not state
+# While it is, a place in its queue is a reason, however long nothing was finished, until the pacer's own time.
+state = piles(done=T - pr.STILL)
+pr.settle(state, T + 10, [name], (found, T), lambda n: False, rest)
+pile = state["piles"][name]
+assert pile["until"] == back and not pile["estimated"] and "due back by" in pile["why"], pile
+# A puzzle with no reason is asked about all the same.
+state = piles()
+pr.settle(state, T + 10, [name], ({name: {**found[name], "tls-9": None}}, T), lambda n: False, rest)
+assert state["piles"][name]["open"] == ["tls-9"] and "why" not in state["piles"][name]
+# The time a puzzle has to join a queue that is not being made stands still; one whose time was up before stays so.
+state = {"joining": {"tls-6": T - HOUR, "tls-2": T - pr.JOIN_MAX}, "looked": T}
+for t in (T + 10 * HOUR, T + 19 * HOUR):
+    kinds = hints(state, t, made=t, failed={}, paused=rest)[0][name]
+    assert (kinds["tls-6"], kinds["tls-2"]) == ("join", None), kinds
+assert hints(state, T + 25 * HOUR, made=T + 25 * HOUR)[0][name]["tls-6"] is None, "it runs on once the burn does"
+# A paused burn's queue file is read however old it is; one that merely stopped writing says nothing.
+with tempfile.TemporaryDirectory() as d:
+    line = Path(d) / ".queue"
+    line.write_text("tls-1\n")
+    os.utime(line, (T - 9 * HOUR, T - 9 * HOUR))
+    kept, pr.queue_files = pr.queue_files, lambda: [line]
+    assert pr.read_queue(T) is None and pr.read_queue(T, rest) == {"tls-1"}
+    pr.queue_files = kept
+
 # One left over: the pile keeps no reason of ours and names it; once the room has answered it is not asked about again.
 odd = {name: {**found[name], "tls-9": None}}
 state = piles(why="old")

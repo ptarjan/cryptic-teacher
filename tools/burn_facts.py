@@ -80,7 +80,10 @@ def whole(rows, ids):
     for r in rows:
         if not r["annotated"] and (why := plan.row_hold(r)):
             left.setdefault(why, []).append(r["id"])
-    return {"priority": plan.priority_ids(rows), "oldest": plan.oldest_ids(rows), "unlinked": unlinked, "left": left,
+    # Hinted whole, with an answer no solve is asked for: no queue holds it, and its pile still counts it.
+    blank = [r["id"] for r in rows if r["annotated"] and not r.get("hasSolutions") and not r.get("modelPartial")
+             and not plan.hinted_unsolved(r)]
+    return {"priority": plan.priority_ids(rows), "oldest": plan.oldest_ids(rows), "unlinked": unlinked, "left": left, "blank": blank,
             "wanted": sorted(tried("showcase", lambda: plan.showcase_wanted(plan.INDEX), ()))}, pairs
 
 

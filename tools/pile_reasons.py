@@ -38,6 +38,7 @@ SAYS = {
     "tried": "put aside with a recorded reason",
     "held": "held back until a set date while their clues are checked",
     "blank": "hinted but for an answer no clue explains, and not asked for again",
+    "short": "hinted but for an answer whose clue we do not hold, or that the write-up it came from leaves out",
     "notready": "waiting for their printed introduction, or of a kind we do not solve",
     "copy": "a copy of a puzzle that has its answers",
     "misread": "a clue looks misread, page to be reread",
@@ -54,20 +55,57 @@ MOVING = {"queue", "join", "line"}
 
 
 def read_facts():
-    """(when they were made, {id: fact}, [ids whose index row alone holds them]) of the newest judgement here."""
+    """(when they were made, {id: fact}, {id: kind} of those whose index row alone holds them) of the newest judgement here."""
     import burn_facts
     with gzip.open(burn_facts._kept(), "rt", encoding="utf-8") as f:
         head = json.loads(f.readline())
         facts = {pid: json.loads(fact) for pid, _, fact in (line.partition("\t") for line in f)}
-    return head["at"], facts, [i for ids in head["whole"]["left"].values() for i in ids]
+    whole = head["whole"]
+    return head["at"], facts, {**dict.fromkeys((i for ids in whole["left"].values() for i in ids), "notready"),
+                               **dict.fromkeys(whole.get("blank", ()), "short")}
 
 
-def read_queue(now):
-    """The ids the burn has: queued, running or lent to the cloud. None when it wrote none of it in OLD."""
+def queue_files():
     import gitio
     runs = gitio.live_checkout(Path(__file__).resolve().parent.parent) / ".ct-runs" / "prereset_backfill"
-    files = [p for p in (runs / ".queue", runs / ".rows_queued") if p.exists() and now - p.stat().st_mtime < OLD]
+    return [p for p in (runs / ".queue", runs / ".rows_queued") if p.exists()]
+
+
+def read_queue(now, paused=None):
+    """The ids the burn has: queued, running or lent to the cloud. None when it wrote none of it in OLD, unless it is
+    `paused` (pause): what it had then it has still."""
+    files = [p for p in queue_files() if paused or now - p.stat().st_mtime < OLD]
     return {i for p in files for i in p.read_text(encoding="utf-8").split()} if files else None
+
+
+def pause(state, now, plan=None, until=None, since=None):
+    """(since, until) while the burn's own pacer holds it at no runs (tools/burn_pace.py): since its queue was last
+    made, until the time the pacer wrote down for its next start. None when it does not, or wrote no such time: a burn
+    that merely starts nothing is not paused. A pause that has reached its end holds an hour more, the hour any pile has
+    to show work in. `plan`, `until`, `since` are read off the burn's files."""
+    if plan is None:
+        import burn_pace
+        import footprint
+        import gitio
+        import mem_gate
+        plan = mem_gate.burn_state(now=now) or {}
+        if plan.get("need") == 0 and (footprint.disk_short() or footprint.closed()):
+            plan = {}   # no runs for want of disk or by the machine's hours: not the pacer's doing
+        home = gitio.live_checkout()
+        until = burn_pace.fill_by(burn_pace._read(home / burn_pace.FILL_BY), now)
+        natural = burn_pace._read(home / burn_pace.NATURAL_ONLY)
+        if until is None and burn_pace.natural_only(natural, now):
+            until = float(natural)
+        since = max((p.stat().st_mtime for p in queue_files()), default=None)
+    if plan.get("need") == 0 and until and since:
+        state["pause"] = [since, until]
+        return since, until
+    since, until = state.get("pause") or (0, 0)
+    if until <= now < until + HOUR:
+        return since, until + HOUR
+    if now >= until:
+        state.pop("pause", None)
+    return None
 
 
 def is_solved(pid):
@@ -90,19 +128,22 @@ def of_rereads(facts):
     return out | dict.fromkeys([*clue_cutoff.unfixable(), *scan_queue.by_hand(scan_queue.BY_HAND)], "correct")
 
 
-def of_hints(state, now, facts=None, queue=None, failed=None, holds=None, solved=is_solved, rereads=None):
-    """({pile: {id: kind, None for no reason}}, when that was so), or None when what it goes by is missing or old."""
+def of_hints(state, now, facts=None, queue=None, failed=None, holds=None, solved=is_solved, rereads=None, paused=None):
+    """({pile: {id: kind, None for no reason}}, when that was so), or None when what it goes by is missing or old.
+    While the burn is `paused` (pause) its queue is not made again, so the time a puzzle has to join it stands still."""
     if facts is None:
         import failed_inputs
         import solutions_wanted
-        facts, queue = read_facts(), read_queue(now)
+        facts, queue = read_facts(), read_queue(now, paused)
         failed, holds = failed_inputs.load(), solutions_wanted.hold_lines()[0]
     at, facts, left = facts
     if queue is None or now - at > OLD:
         return None
     if rereads is None:
         rereads = of_rereads(facts)
-    today, waits, joins = datetime.date.fromtimestamp(now), state.get("joining", {}), {}
+    stood = max(now - max(state.get("looked", 0), paused[0]), 0) if paused else 0
+    today, joins = datetime.date.fromtimestamp(now), {}
+    waits = {pid: min(t + stood, now) for pid, t in state.get("joining", {}).items()}
 
     def kind(pid, fact, pile):
         if pid in queue:
@@ -137,9 +178,9 @@ def of_hints(state, now, facts=None, queue=None, failed=None, holds=None, solved
             continue
         pile = "hints" if fact["row"].get("hasSolutions") else "answers"
         out[f"{fact['row']['series']}/{pile}"][pid] = kind(pid, fact, pile)
-    for pid in left:
-        out[f"{pid.rsplit('-', 1)[0]}/{'hints' if solved(pid) else 'answers'}"][pid] = "notready"
-    state["joining"] = joins
+    for pid, why in left.items():
+        out[f"{pid.rsplit('-', 1)[0]}/{'hints' if solved(pid) else 'answers'}"][pid] = why
+    state["joining"], state["looked"] = joins, now
     return dict(out), at
 
 
@@ -196,39 +237,50 @@ def of_pages(state, now, where, paper_of, items=None, asked=None, parked=None):
     return dict(out), now
 
 
-def sentence(kinds, now):
-    """The reason in words, and how many puzzles it is of."""
+def sentence(kinds, now, until=None):
+    """The reason in words, and how many puzzles it is of. `until`: when their paused worker starts again."""
     count = collections.Counter(kinds.values())
-    when = datetime.datetime.fromtimestamp(now).strftime("%-d %B %H:%M")
-    return f"{sum(count.values()):,} counted on {when}: " + "; ".join(f"{count[k]:,} {said}" for k, said in SAYS.items() if count[k]) + "."
+
+    def clock(t):
+        return datetime.datetime.fromtimestamp(t).strftime("%-d %B %H:%M")
+    return (f"{sum(count.values()):,} counted on {clock(now)}: " + "; ".join(f"{count[k]:,} {said}" for k, said in SAYS.items() if count[k])
+            + "." + (f" The hint writer, paused to keep within its weekly limit, is due back by {clock(until)}." if until else ""))
 
 
-def settle(state, now, names, found, moving):
+def settle(state, now, names, found, moving, paused=None):
     """Give each pile of `names` that `found` (of_hints, of_pages) accounts for whole its reason, its check and its size.
     One with a puzzle left over keeps those ids in "open", for its room to be asked about them alone. `moving(name)`:
-    whether that pile's worker finished or read anything lately."""
+    whether that pile's worker finished or read anything lately. `paused` (pause): why it need not have, and the
+    end of a reason that rests on it."""
     piles, at = found
+
+    def sized(name, n):
+        if n != state["piles"][name]["n"]:
+            # Of the time it was counted: the next check, by a later count, does not add it again.
+            state.setdefault("moves", []).append([at, name, n - state["piles"][name]["n"]])
+            state["piles"][name]["n"] = n
     for name in names:
         kinds, pile = dict(piles.get(name, {})), state["piles"][name]
         pile.pop("open", None)
         since = sum(by for t, n, by in state.get("moves", ()) if n == name and t > at)
         if not kinds:
+            if name.split("/", 1)[1] in HINTS:   # every puzzle of these is judged, so none is waiting
+                sized(name, max(since, 0))
             continue
         for pid, until in pile.get("hand", {}).items():
             if pid in kinds and kinds[pid] is None and until > now:
                 kinds[pid] = "hand"
         lines = MOVING & set(kinds.values())
-        if lines and (not moving(name) or now - max(pile.get("done", 0), pile.get("fell", 0)) > STILL):
+        if lines and not paused and (not moving(name) or now - max(pile.get("done", 0), pile.get("fell", 0)) > STILL):
             continue   # a place in a line that does not move explains nothing
         if odd := sorted(pid for pid, why in kinds.items() if why is None):
             pile["open"] = odd
             continue
-        size = max(len(kinds) + since, 0)
-        if size != pile["n"]:
-            # Of the time it was counted: the next check, by a later count, does not add it again.
-            state.setdefault("moves", []).append([at, name, size - pile["n"]])
-        ends = max(pile.get("until") or 0, now + OLD + HOUR)
-        pile.update(n=size, sized=size, why=sentence(kinds, now), checked=now, estimated=ends != pile.get("until") or bool(pile.get("estimated")), until=ends)
+        sized(name, max(len(kinds) + since, 0))
+        back = paused[1] if lines and paused else None
+        ends = max(pile.get("until") or 0, back or now + OLD + HOUR)
+        pile.update(sized=pile["n"], why=sentence(kinds, now, back), checked=now,
+                    estimated=ends != back and (ends != pile.get("until") or bool(pile.get("estimated"))), until=ends)
         pile.pop("found", None)
 
 
@@ -244,7 +296,7 @@ def main(argv):
     import pile_track
     name, now = "/".join(argv), time.time()
     state = pile_track.load(pile_track.STATE, {"piles": {}})
-    found = (of_hints(state, now) if argv[1] in HINTS else
+    found = (of_hints(state, now, paused=pause(state, now)) if argv[1] in HINTS else
              of_pages(state, now, pile_track.index(state), pile_track.gale_paper))
     if not found:
         print("nothing here says why: the judgements, the queue or the nightly rows are missing or old")

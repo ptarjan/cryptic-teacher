@@ -248,9 +248,32 @@ assert state["piles"]["tls/hints"]["n"] == 5
 row["tls"][3], row["tls"][4], pt.row_at = 10, 9, lambda: T + 2 * MIN   # counted again: the first is in it
 pt.counted(state, T + 60 * MIN)
 assert (state["piles"]["tls/hints"]["n"], len(state["moves"])) == (4, 6), state
+# A ledger counted after that row does not take what was solved between the two for waiting still.
+with tempfile.TemporaryDirectory() as d:
+    kept, pt.PILES = pt.PILES, Path(d) / "piles.json"
+    pt.PILES.write_text(json.dumps({"at": T + 45 * MIN}))
+    state = {"piles": {}, "moves": [[T + 30 * MIN, "tls/hints", 1], [T + 30 * MIN, "tls/read", 1]]}
+    pt.counted(state, T + 60 * MIN)
+    assert [m[1] for m in state["moves"]] == ["tls/hints"] and state["piles"]["tls/hints"]["n"] == 2, state
+    pt.record(state, {}, {"at": T + 40 * MIN, "paper": "tls", "pile": "read", "action": "filed", "to": "hints"})
+    assert state["piles"]["tls/hints"]["n"] == 3 and len(state["moves"]) == 2, state
+    pt.PILES = kept
 pt.row_at = at
 for name, was in held.items():
     setattr(progress, name, was)
+
+# Code looks again within the half hour for a pile it did not look at, or whose size moved since; not for the same again.
+looks, kept = [], (pt.pile_reasons.of_hints, pt.pile_reasons.pause)
+pt.pile_reasons.of_hints = lambda state, now, paused=None: looks.append(paused) or ({"tls/answers": {"tls-1": None}}, now)
+pt.pile_reasons.pause = lambda state, now: (T, T + 9000 * MIN)
+state = fresh(tls__answers=1)
+for minute, size, want in ((70, 1, 1), (75, 1, 1), (80, 6, 2), (85, 6, 2), (101, 6, 3)):
+    state["piles"]["tls/answers"]["n"] = size
+    pt.account(state, T + minute * MIN)
+    assert len(looks) == want, (minute, looks)
+assert looks[0] and state["piles"]["tls/answers"]["open"] == ["tls-1"]
+assert pt.statuses(state, T + 101 * MIN)["tls/answers"] == "idle", "a paused burn hides no puzzle without a reason"
+pt.pile_reasons.of_hints, pt.pile_reasons.pause = kept
 
 # A day whose ledger is not saved once its last try is over is told once, and again only if the wake failed.
 with tempfile.TemporaryDirectory() as d:

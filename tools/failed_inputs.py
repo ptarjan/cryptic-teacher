@@ -528,12 +528,12 @@ def failed(data, kind, only=None):
 
 
 def retry_owed(puzzle):
-    """Whether a second solve is owed for the lights a model's solve left blank: one may be asked for them, and the
-    solve ledger holds no failure on these inputs. A run on the puzzle has that to do though every clue is hinted
-    (annotate_check.nothing_due)."""
+    """Whether a solve is owed for a puzzle's blank lights, by a model's solve or a blog's partial key: one may be asked
+    for them, and the solve ledger holds no failure on these inputs. A run on the puzzle has that to do though every
+    clue is hinted (annotate_check.nothing_due)."""
     import provenance
     import puzzle_io
-    return (bool(provenance.model_partial(puzzle)) and puzzle_io.blank_lights_asked_again(puzzle)
+    return (puzzle_io.blank_lights_asked_again(puzzle) and not provenance.writeup_keyed(puzzle)
             and not failed(load(), "solve", [puzzle["id"]]))
 
 

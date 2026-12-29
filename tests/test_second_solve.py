@@ -113,6 +113,21 @@ aside = puzzle(setAside={"3-across": "TAN"})
 write(aside)
 check("nor one set aside for a misread scan answer, which no fill can write",
       queue() == [] and annotate_check.nothing_due(aside))
+# Whoever left the light blank: a blog's partial key, or a solve with an answer taken off since.
+for said, solutions in (("a blog's key", {"origin": "blog", "blog": "x", "partial": ["3-across"]}),
+                        ("a reopened light", {"origin": "model", "model": "opus", "reopened": ["3-across"]})):
+    other = {**puzzle(), "solutions": solutions}
+    write(other)
+    fi.save({"annotate": {}, "solve": {}})
+    bare = {k: v for k, v in row(other).items() if k not in ("modelPartial", "partial")}
+    check(f"a hinted puzzle with a light left blank by {said} is queued, and has that to do",
+          queue([bare]) == [PID] and not annotate_check.nothing_due(other)
+          and [r["id"] for r in pp.queueable([bare])] == [PID])
+    record()
+    check("... once on the same inputs", queue([bare]) == [] and annotate_check.nothing_due(other))
+check("not one whose blank light no solve may fill",
+      queue([{**bare, "unsourced": 1}]) == [] and queue([{**bare, "writeupKeyed": True}]) == [])
+fi.save({"annotate": {}, "solve": {}})
 write(puzzle())
 
 # Order: behind every puzzle with no hints.
