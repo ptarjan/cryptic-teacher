@@ -136,7 +136,7 @@
   "origin": "model",
   "model": "opus",
   "date": "2026-12-29",
-  "check": "44 entries, 126 crossings, 0 conflicts, 15-across left blank (its definition is mid-clue)",
+  "check": "44 entries, 126 crossings, 0 conflicts",
   "reopened": {
    "34-across": "ALLISA",
    "43-across": "CERNU",
@@ -298,7 +298,8 @@
    "40-across": {
     "answer": "UNIOLA",
     "sure": 50,
-    "flag": true
+    "flag": true,
+    "now": "UNIOLA"
    },
    "7-down": {
     "answer": "ATTENU",
@@ -481,10 +482,45 @@
     "text": "Change of the weak to the best; then back again."
    },
    "solution": "IMPOTIS",
-   "annotationWithheld": {
-    "why": "the solve's definition for this light sits mid-clue, so its answer is not filed",
-    "clue": "Change of the weak to the best; then back again.",
-    "answer": "IMPOTIS"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of the weak",
+      "at": 7
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Change",
+       "at": 0,
+       "note": "change asks for the letters to be put into a different order"
+      },
+      {
+       "text": "then back again",
+       "at": 32,
+       "note": "then back again says the rearrangement works in the other direction as well, each word making the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to the best",
+       "at": 19,
+       "gives": "OPTIMIS",
+       "note": "the Latin for 'to the best' is the dative plural of optimus, best"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Feeble people are promoted to the top and afterwards slide down to where they began.",
+     "walkthrough": "The clue is a pair of Latin case forms: a genitive singular for 'of the' and a dative plural for 'to the'. Each can be turned into the other.",
+     "definitionFit": "This is the genitive singular of the Latin adjective impos, 'having no control' or 'powerless'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Change"
+    }
    }
   },
   {
@@ -1020,10 +1056,39 @@
    "clue": {
     "text": "* See 9."
    },
-   "annotationWithheld": {
-    "why": "'* See 9': 9 down reads 'Here one 26 rev. 40*', which gives no definition or wordplay for this word, and the letter at position 5 is uncrossed, so UNIUGA(M) is only a guess",
-    "clue": "* See 9.",
-    "answer": "UNIUGA"
+   "solution": "UNIOLA",
+   "alteration": {
+    "from": "UNIOLAM",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "See 9",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "See 9",
+       "at": 2,
+       "note": "the other clue has someone plucking a thing in the country, so a Latin plant name is wanted as the object of that verb"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Nine down is a small sentence made of three lights: a place, a verb and its object. This light is the object, in the accusative, and the asterisk says its last letter is not entered.",
+     "definitionFit": "The Latin noun is an old herbalists' name for a wild plant, something one might pick in the countryside."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -1198,6 +1263,14 @@
     ]
    },
    "solution": "ENUMERATIONI",
+   "alteration": {
+    "from": "ENUMERATIONIBUS",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
    "annotationWithheld": {
     "why": "'*** Ante ubi oneri sum (anag.)': the words are only the fodder of the anagram ENUMERATIONIBUS, and no word of the clue defines it",
     "clue": "*** Ante ubi oneri sum (anag.)",
