@@ -15,7 +15,7 @@ const FILES = ["web/app/state.js", "web/app/dom.js", "web/app/text.js", "web/app
                "web/app/pieces.js", "web/app/marks.js", "web/app/walkthrough.js", "web/app/formula.js",
                "web/app/ids.js", "web/app/index.js", "web/app/progress.js", "web/app/newcomer.js",
                "web/app/votes.js", "web/app/paper.js", "web/app/sync.js", "web/app/notify.js",
-               "web/app/model.js", "web/app/grid.js", "web/app/clues.js", "web/app/select.js",
+               "web/app/model.js", "web/app/board.js", "web/app/grid.js", "web/app/clues.js", "web/app/select.js",
                "web/app/typing.js", "web/app/check.js", "web/app/steps.js", "web/app/ladder.js",
                "web/app/ledger.js", "web/app/wheel.js", "web/app/ask.js", "web/app/guess.js",
                "web/app/redraw.js", "web/app/help.js", "web/app/report.js", "web/app/panelview.js",

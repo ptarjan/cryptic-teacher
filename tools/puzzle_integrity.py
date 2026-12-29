@@ -1063,8 +1063,14 @@ def no_number_faults(puzzle):
         return ["unnumbered lights need the page's numbers (squareLabels) and its loose clue lines (looseClues)"]
     out = [f"{entry_id(e)}: `unnumbered` is for a light whose clue is loose lines (`lines`), and for each one"
            for e in puzzle["entries"] if ("unnumbered" in e) != ("lines" in (e.get("clue") or {}))]
-    if why := unclued_counts.loose_misfit(paper_notes.mended(paper_notes.MISCOUNTS.get(puzzle.get("id")), puzzle.get("preamble")),
-                                             puzzle.get("offGrid") or [], unclued_counts.unclaimed_sizes(puzzle)):
+    lines = puzzle.get("offGrid") or []
+    if "board" in puzzle:
+        # Clue lines for a ring's words answer no light.
+        if len(flagged) > len(lines):
+            out.append(f"{len(flagged)} lights with no clue, but {len(lines)} clue lines")
+    elif why := unclued_counts.loose_misfit(
+            paper_notes.mended(paper_notes.MISCOUNTS.get(puzzle.get("id")), puzzle.get("preamble")),
+            lines, unclued_counts.unclaimed_sizes(puzzle)):
         out.append(why)
     # check_numbering compares numbers, directions and lengths only, so two such lights of one length could swap.
     last = max((int(n) for row in puzzle["squareLabels"] for n in row if n.isdigit()), default=0)
@@ -1157,6 +1163,52 @@ def check_clue_groups(puzzle, flags):
 COLUMN_IGNORED = re.compile(r"\bcentral\s+column\s+is\s+ignored\s+when\s+entering\b", re.I)
 
 
+def board_faults(puzzle):
+    """What is wrong with the puzzle's `board`, the shape of a grid that is no rectangle (docs/PUZZLE_FORMAT.md). On a
+    `round` one the squares that lights, rings and marks use are the ones it has, a down light goes straight in (or out)
+    and an across one round its ring; on a `diamond` the numbers run line by line down the page, one to each square
+    where a light starts."""
+    board, size = puzzle.get("board"), puzzle["dimensions"]
+    if board is None:
+        return []
+    cols, rows, names = size["cols"], size["rows"], puzzle.get("squareLabels")
+    if puzzle.get("lightPaths") != "line" or not names:
+        return ["board goes with lightPaths line and squareLabels"]
+    lights = [(e, groups.cells(e)) for e in puzzle["entries"]]
+    if board["shape"] == "diamond":
+        if extra := sorted(set(board) - {"shape"}):
+            return [f"a diamond board has no {extra[0]}"]
+        starts = {cells[0][::-1] for _, cells in lights}
+        order = sorted(starts, key=lambda at: (at[0] + at[1], at[1] - at[0]))
+        printed = {(y, x): name for y, row in enumerate(names) for x, name in enumerate(row) if name}
+        return ([] if printed == {at: str(n) for n, at in enumerate(order, 1)}
+                else ["the printed numbers are not 1, 2, 3 ... line by line on the squares where lights start"])
+    rings, sectors = board.get("rings", [cols] * rows), board.get("sectors") or [""]
+    if len(rings) != rows or any(cols % n for n in rings) or any(a % b for a, b in zip(rings, rings[1:])):
+        return [f"rings {rings} is not a count for each of {rows} rows, each a whole share of the one outside it"]
+    out = [f"{len(sectors)} sectors do not share {cols} columns"] if cols % len(sectors) else []
+
+    def held(x, y):
+        return x - x % (cols // rings[y])
+    used = [(entry_id(e), at) for e, cells in lights for at in cells]
+    used += [(f"unclued light {n}", (c["x"], c["y"])) for n, u in enumerate(puzzle.get("unclued") or [], 1) for c in u["cells"]]
+    used += [("a mark", (m["x"], m["y"])) for m in puzzle.get("marked") or []]
+    used += [(f"label {name!r}", (x, y)) for y, row in enumerate(names) for x, name in enumerate(row) if name]
+    used += [("a bar", (x, y)) for y, row in enumerate(puzzle.get("bars") or []) for x, ch in enumerate(row) if ch != "."]
+    out += [f"{who}: ({x}, {y}) is inside the square held at ({held(x, y)}, {y})" for who, (x, y) in used
+            if 0 <= x < cols and 0 <= y < rows and held(x, y) != x]
+    for e, cells in lights:
+        for pair in zip(cells, cells[1:]):
+            (x, y), (u, v) = pair if e["direction"] == "across" else sorted(pair, key=lambda at: at[1])
+            if not (0 <= y < rows and 0 <= v < rows):
+                continue
+            if e["direction"] == "across" and (u, v) != ((held(x, y) + cols // rings[y]) % cols, y):
+                out.append(f"{entry_id(e)}: ({x}, {y}) to ({u}, {v}) is not the next square of its ring")
+            if e["direction"] == "down" and (v - y != 1 or u != held(x, v)):
+                out.append(f"{entry_id(e)}: ({x}, {y}) to ({u}, {v}) does not go straight in")
+    return out
+
+
 def check_paths(puzzle, flags):
     """PATHS: a puzzle whose lights follow their own squares (`lightPaths`, docs/PUZZLE_FORMAT.md). Its `cells` are
     held to what the page prints: a `line` light runs from each square to a neighbour (the edges join), a `listed`
@@ -1169,7 +1221,8 @@ def check_paths(puzzle, flags):
         flags.append(("PATHS", pid, why))
 
     way = puzzle.get("lightPaths")
-    for why in (*parts_faults(puzzle), *no_number_faults(puzzle), *lone_faults(puzzle), *note_faults(puzzle), *paper_note_faults(puzzle)):
+    for why in (*parts_faults(puzzle), *no_number_faults(puzzle), *lone_faults(puzzle), *note_faults(puzzle),
+                *paper_note_faults(puzzle), *board_faults(puzzle)):
         bad(why)
     if "numbersInside" in puzzle and (way or "squareLabels" not in puzzle):
         bad("numbersInside is for squareLabels without lightPaths")
@@ -1181,7 +1234,7 @@ def check_paths(puzzle, flags):
                 if key in e and not (key == "label" and "numberedParts" in puzzle):
                     bad(f"{entry_id(e)}: {key} without lightPaths")
         return
-    if not any(e.get("cells") for e in entries):
+    if "board" not in puzzle and not any(e.get("cells") for e in entries):
         bad(f"lightPaths {way!r}, but no entry has cells")
     cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
     names = puzzle.get("squareLabels")
@@ -1218,12 +1271,15 @@ def check_paths(puzzle, flags):
                 if len(set(squares)) != len(squares):
                     bad(f"{eid}: a line passes a square twice")
                 over = cols // 2 if cols % 2 and COLUMN_IGNORED.search(puzzle.get("preamble") or "") else None
-                for (x, y), (u, v) in zip(squares, squares[1:]):
+                ringed = (puzzle.get("board") or {}).get("shape") == "round"  # its steps are board_faults'
+                for (x, y), (u, v) in zip(squares, squares[1:]) if not ringed else ():
                     if over is not None and (x, u, v) == (over - 1, over + 1, y):
                         continue
                     step = ((u - x) % cols, (v - y) % rows)
                     if step == (0, 0) or step[0] not in (0, 1, cols - 1) or step[1] not in (0, 1, rows - 1):
                         bad(f"{eid}: ({x}, {y}) to ({u}, {v}) is no step to a neighbouring square")
+            if e.get("unnumbered"):
+                continue
             # The light's name (its label less the direction letters after the number) is printed where it starts,
             # or at the far end of a straight run (read from there backwards).
             name = re.sub(r"(?<=\d)[A-Za-z]+$", "", e["label"]) if e.get("label") else str(e["number"])
@@ -2592,7 +2648,9 @@ def check_new_stars(old, new, flags):
     meant. Only for a new puzzle, a changed preamble or a lost star, so a held
     file whose source is not to hand stays writable."""
     def starred(puzzle):
-        return any("*" in ((e.get("clue") or {}).get("text") or "") for e in (puzzle or {}).get("entries") or [])
+        puzzle = puzzle or {}
+        return any("*" in ((e.get("clue") or {}).get("text") or "")
+                   for e in (puzzle.get("entries") or []) + (puzzle.get("offGrid") or []))
     preamble = new.get("preamble") or ""
     if not STARRED_CLAIM.search(preamble) or starred(new):
         return

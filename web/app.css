@@ -367,6 +367,20 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 #grid > svg.drawn { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none;
   fill: none; stroke: var(--cellfg); stroke-width: 2px; }
 #grid > svg.drawn .dashed { stroke-dasharray: 7 5; }
+/* A grid that is no rectangle (`board`, board.js): each square is put in its place and cut to its outline, and one
+   drawing holds every line. The square's --cellsize is its letter's, --unit the board's. */
+#grid.board {
+  display: block; width: calc(var(--cols) * (var(--cellsize) + 1px)); aspect-ratio: 1;
+  border: 0; background: none; --unit: var(--cellsize);
+}
+.board .cell { position: absolute; }
+.board .cell .num, .board .cell .mark { right: auto; transform: translate(-50%, -50%); line-height: 1; }
+.board .cell .num { left: var(--num-x); top: var(--num-y); }
+.board .cell .mark { left: var(--mark-x); top: var(--mark-y); font-size: calc(var(--cellsize) * .5); }
+.board-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none;
+  fill: none; stroke: var(--gridline); stroke-width: 1px; }
+.board-lines .thick { stroke: var(--cellfg); stroke-width: 3px; }
+.board-lines text { fill: var(--fg); stroke: none; font: .62px Helvetica, Arial, sans-serif; }
 .cell .num {
   position: absolute; top: 1px; left: 2px;
   font-size: max(8px, calc(var(--cellsize) * .28)); font-weight: 400; color: var(--numfg);

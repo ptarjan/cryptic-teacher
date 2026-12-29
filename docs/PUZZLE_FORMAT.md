@@ -60,7 +60,7 @@ A puzzle whose lights do not all run plainly across or down (`puzzle_integrity.c
 - `squareLabels`: the squares' names as the paper gives them, `rows` lists of `cols` strings, `""` for none. Also used without `lightPaths` for a barred grid that prints numbers in squares where no light starts (a diagonal named by them): then every printed number is listed, 1, 2, 3 ... in reading order, and each entry takes the number of its first square.
 - `numbersInside`: `true` where the page prints some numbers past the first square of their lights, as its preamble says ("jumbled, starting in the numbered cell"). `squareLabels` has every number where it is printed, each entry's number is in one of its squares, and `position` is still the light's first square (`puzzle_integrity.numbers_inside`).
 - `numberedParts`: the parts of a grid that each print numbers of their own (Listener 4075, either side of a central bar), a `{name, x, y, cols, rows}` rectangle each, covering every square once. `number` is the whole grid's sequence, `squareLabels` has the printed numbers (1, 2, 3 ... in each part), and every entry has a `label`: printed number, A or D, and its part's name, without the name where the light runs through both ("7A left", "1A"). The checks: `puzzle_integrity.parts_faults`.
-- entry `unnumbered`: `true` on a light the page prints no numbered clue for, where its loose answers go where they fit (Listeners 4245, 3848). It needs `squareLabels`, and its clue is `lines`: one of the `looseClues` lines, or none. Its `number` is ours, even where a clued light starts in the same square: after the last printed one, the across lights in reading order and then the down ones. These lights, with any whose number is printed but has no clue (Listener 3732), are as many, and as long, as the clue lines and the unclued lights the preamble counts (`unclued_counts.loose_misfit`, asked by `puzzle_integrity.no_number_faults`).
+- entry `unnumbered`: `true` on a light the page prints no numbered clue for, where its loose answers go where they fit (Listeners 4245, 3848). It needs `squareLabels`, and its clue is `lines`: one of the `looseClues` lines, or none. Its `number` is ours, even where a clued light starts in the same square: after the last printed one, the across lights in reading order and then the down ones. These lights, with any whose number is printed but has no clue (Listener 3732), are as many, and as long, as the clue lines and the unclued lights the preamble counts (`unclued_counts.loose_misfit`, asked by `puzzle_integrity.no_number_faults`). On a `board` there are only never more of them than clue lines, as its rings have lines too.
 - `oneSquareLights`: `true` where the page numbers and clues lights of a single square (Listener 1269). `squareLabels` has every printed number, and each such light is shut on both sides along its direction (`puzzle_integrity.lone_faults`).
 - `solutionNote`: `{page, text}`, the paper's explanation of a puzzle with no preamble, printed with its solution on a later page (`page`, that puzzle's id). Filed only where a `listener_counts_altered.tsv` row quotes it, and never shown to a solver.
 - entry `label`: the light's name as printed by the clue, on every entry or on none; for `lightPaths` and `numberedParts` puzzles.
@@ -876,6 +876,15 @@ tree.
   a string per row, `o` for a cell of the area, `.` for any other. The grid holds
   those cells black, so no light or letter is in them; they are drawn white with
   no lines inside and the area's edge drawn (`blank_faults`).
+- `board` is the shape of a grid that is no rectangle of squares. Rows, columns, entries, `bars` and answers stay as in
+  any puzzle; only the drawing and the arrow keys follow the shape (`web/app/board.js`). It goes with `lightPaths: line`
+  and `squareLabels`, which hold the printed numbers (`puzzle_integrity.board_faults`).
+  - `{"shape": "diamond"}`: the grid stood on its first corner (Listener 3290). Across lights run down to the right,
+    down lights down to the left, and the numbers run 1, 2, 3 ... line by line down the page.
+  - `{"shape": "round", "rings": [48, 24], "sectors": ["Goat", ...]}`: row 0 is the outer ring, column 0 the first
+    segment clockwise from the top, a radial light runs down (Listeners 3256, 3267). `rings`, the squares of each ring,
+    is there where inner rings have fewer: a square several columns wide is held at its first column, and a radial
+    light through it lists its `cells`. `sectors` is the names printed round the rim. A ring no clue names is in `unclued`.
 - `drawn` is lines the paper prints over the grid, decoration only:
   `[{"points": [[x, y], ...], "dashed": true}]`, in squares from the top left
   corner, fractions allowed; `dashed` absent is solid (`drawn_faults`).

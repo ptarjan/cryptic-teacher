@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+# A grid that is no rectangle of squares (`board`): puzzle_integrity.board_faults passes a right one and refuses a wrong
+# copy, and the path checks take its lights.
+#
+#     python3 tests/test_board.py
+import copy
+import os
+import sys
+
+from _check import detailed_below as check, fails
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+import apply_solution
+import puzzle_integrity as pi
+
+
+def light(number, direction, x, y, length, cells=None, **keys):
+    at = {"cells": [{"x": u, "y": v} for u, v in cells]} if cells else {}
+    return {"number": number, "direction": direction, "position": {"x": x, "y": y}, "length": length, **at,
+            "clue": {"text": "A clue"}, "solution": None, **keys}
+
+
+# Four radii of three rings, the innermost of two squares.
+ROUND = {"id": "round-1", "dimensions": {"cols": 4, "rows": 3}, "lightPaths": "line",
+         "board": {"shape": "round", "rings": [4, 4, 2], "sectors": ["Bull", "Ram"]},
+         "squareLabels": [["1", "2", "3", "4"], [""] * 4, [""] * 4],
+         "unclued": [{"cells": [{"x": 0, "y": 2}, {"x": 2, "y": 2}]}],
+         "entries": [light(1, "down", 0, 0, 3), light(2, "down", 1, 0, 3, [(1, 0), (1, 1), (0, 2)]),
+                     light(3, "down", 2, 0, 3), light(4, "down", 3, 0, 3, [(3, 0), (3, 1), (2, 2)])]}
+# Printed line by line down the page: 2 and 3 are the squares below 1, to the left and the right.
+DIAMOND = {"id": "diamond-1", "dimensions": {"cols": 3, "rows": 3}, "lightPaths": "line", "board": {"shape": "diamond"},
+           "squareLabels": [["1", "3", "5"], ["2", "", ""], ["4", "", ""]],
+           "entries": [light(1, "across", 0, 0, 3, label="1R"), light(2, "across", 0, 1, 3, label="2R"),
+                       light(4, "across", 0, 2, 3, label="4R"), light(1, "down", 0, 0, 3, label="1L"),
+                       light(3, "down", 1, 0, 3, label="3L"), light(5, "down", 2, 0, 3, label="5L")]}
+
+
+def faults(puzzle):
+    flags = []
+    pi.check_paths(puzzle, flags)
+    return [why for _, _, why in flags]
+
+
+def refuses(puzzle, what, needle, mutate):
+    p = copy.deepcopy(puzzle)
+    mutate(p)
+    said = faults(p)
+    check(f"refuses {what}", any(needle in why for why in said))
+    if not any(needle in why for why in said):
+        print(f"    said {said}", file=sys.stderr)
+
+
+for p in (ROUND, DIAMOND):
+    check(f"{p['id']} passes check_paths", faults(p) == [])
+    check(f"{p['id']} has a coherent grid", apply_solution.check_geometry(p) == [])
+
+refuses(ROUND, "rings that do not share the columns", "not a count for each", lambda p: p["board"].update(rings=[4, 3, 2]))
+refuses(ROUND, "too few rings", "not a count for each", lambda p: p["board"].update(rings=[4, 2]))
+refuses(ROUND, "sectors that do not share the columns", "3 sectors", lambda p: p["board"].update(sectors=["a", "b", "c"]))
+refuses(ROUND, "a light in a square the ring has not", "inside the square held at (0, 2)", lambda p: p["entries"][1].pop("cells"))
+refuses(ROUND, "a ring's word there", "unclued light 1: (1, 2)", lambda p: p["unclued"][0]["cells"].append({"x": 1, "y": 2}))
+refuses(ROUND, "a mark there", "a mark: (3, 2)", lambda p: p.update(marked=[{"x": 3, "y": 2, "text": "*"}]))
+refuses(ROUND, "a radius that turns", "does not go straight in",
+        lambda p: p["entries"][1].update(cells=[{"x": 1, "y": 0}, {"x": 1, "y": 1}, {"x": 2, "y": 2}]))
+refuses(ROUND, "an arc that skips a square", "not the next square of its ring",
+        lambda p: p["entries"].append(light(5, "across", 0, 1, 2, [(0, 1), (2, 1)])))
+refuses(ROUND, "a board without line paths", "board goes with", lambda p: p.pop("lightPaths"))
+refuses(DIAMOND, "numbers along the rows", "line by line",
+        lambda p: p.update(squareLabels=[["1", "2", "3"], ["4", "", ""], ["5", "", ""]]))
+refuses(DIAMOND, "rings on a diamond", "no rings", lambda p: p["board"].update(rings=[3, 3, 3]))
+
+LOOSE = copy.deepcopy(ROUND)
+LOOSE.update(looseClues=True, squareLabels=[[""] * 4] * 3, offGrid=[{"clue": {"text": f"Clue {n}"}} for n in range(6)])
+for e in LOOSE["entries"]:
+    e.update(unnumbered=True, clue={"lines": []})
+check("radii with no printed number take loose clue lines, some of them a ring's", faults(LOOSE) == [])
+refuses(LOOSE, "fewer clue lines than radii", "but 3 clue lines", lambda p: p["offGrid"].__delitem__(slice(3, None)))
+
+sys.exit(1 if fails else 0)

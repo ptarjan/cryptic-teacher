@@ -1,4 +1,5 @@
 import { S } from "./state.js";
+import { boardLines, boardOf, placeSquare } from "./board.js";
 import { $, softKeyboardPossible } from "./dom.js";
 import { nuxTypeIt } from "./newcomer.js";
 import { currentLight, forEachCell } from "./model.js";
@@ -9,20 +10,27 @@ import { esc } from "./text.js";
   export function renderGrid() {
     const grid = $("grid");
     grid.innerHTML = "";
-    grid.style.gridTemplateColumns = `repeat(${S.P.dimensions.cols}, var(--cellsize))`;
-    grid.style.setProperty("--cols", S.P.dimensions.cols);
+    const board = boardOf(S.P);
+    grid.classList.toggle("board", !!board);
+    // How many squares wide and high the drawing is.
+    const wide = board ? board.width.toFixed(3) : S.P.dimensions.cols;
+    const high = board ? wide : S.P.dimensions.rows;
+    grid.style.gridTemplateColumns = board ? "" : `repeat(${wide}, var(--cellsize))`;
+    grid.style.setProperty("--cols", wide);
     // The wide layout sizes the grid's column off the puzzle's shape, and that column is a sibling of the grid, so
     // the numbers go on their shared parent.
     const lay = grid.closest && grid.closest(".layout");
     if (lay) {
-      lay.style.setProperty("--cols", S.P.dimensions.cols);
-      lay.style.setProperty("--rows", S.P.dimensions.rows);
+      lay.style.setProperty("--cols", wide);
+      lay.style.setProperty("--rows", high);
     }
     if (!layoutTracked) { layoutTracked = true; trackLayoutTop(); }
     for (let y = 0; y < S.P.dimensions.rows; y++) {
       for (let x = 0; x < S.P.dimensions.cols; x++) {
         const div = document.createElement("div");
         const c = S.cells[y][x];
+        if (!c && board) continue;
+        if (board) placeSquare(board, div, x, y);
         if (!c) {
           div.className = "cell block";
           // An area the page leaves blank and white: its edge is drawn where it meets the rest of the grid.
@@ -37,7 +45,8 @@ import { esc } from "./text.js";
           const mark = (S.P.marked || []).find((m) => m.black && m.x === x && m.y === y);
           if (mark) div.innerHTML = `<span class="mark">${esc(mark.text)}\uFE0E</span>`;
         } else {
-          div.className = "cell" + (c.unclued && !c.boxed ? " unclued" : "") + (c.printed ? " printed" : "") +
+          // The rings no clue names are most of a round board, and the paper leaves them white.
+          div.className = "cell" + (c.unclued && !c.boxed && !board ? " unclued" : "") + (c.printed ? " printed" : "") +
             (c.marked ? " marked" : "") +
             (c.shaded ? " shaded" : "");
           // A page that names its own squares (lightPaths) prints those names, not the entry numbers.
@@ -72,6 +81,11 @@ import { esc } from "./text.js";
         }
         grid.appendChild(div);
       }
+    }
+    if (board) {
+      grid.insertAdjacentHTML("beforeend", boardLines(board, S.P, (x, y) => !!S.cells[y][x]));
+      refreshGrid();
+      return;
     }
     // Lines the page prints over the grid, in squares from its top left. Drawn as SVG so that they print.
     if (S.P.drawn) {

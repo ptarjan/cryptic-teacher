@@ -1,4 +1,5 @@
 import { S } from "./state.js";
+import { beside } from "./board.js";
 import { $, CLUE_PHONE_MQ, isTouchPrimary } from "./dom.js";
 import { entryId, squareAt } from "./entry.js";
 import { currentLight, stepLight } from "./model.js";
@@ -281,12 +282,11 @@ import { refreshAll } from "./open.js";
 
   export function moveSpatial(dx, dy) {
     let { x, y } = S.cur;
-    const { rows, cols } = S.P.dimensions;
-    for (;;) {
-      x += dx; y += dy;
-      if (x < 0 || y < 0 || x >= cols || y >= rows) return;
-      if (S.cells[y][x]) break;
-    }
+    do {
+      const next = beside(x, y, dx, dy);
+      if (!next) return;
+      [x, y] = next;
+    } while (!S.cells[y][x]);   // round a ring this comes back to the square it left at the latest
     S.cur.x = x; S.cur.y = y;
     const c = S.cells[y][x];
     const wantDir = dx !== 0 ? "across" : "down";

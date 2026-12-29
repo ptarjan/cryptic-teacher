@@ -274,4 +274,9 @@ STANDS = {
     # either, and only typed pages file one. The keys named are those of master before the edit.
     "8067081645be7423": "4b8cb5ce5f057f96",  # the readKey: laptop_ocr.read_key, warm_first
     "86daaa8cb7133d16": "c908e8654f9fe2e6",  # file_gale_listener's join_key
+    # A grid that is no rectangle (`board`): its checks act only on a puzzle with `board`, which no reader files. The
+    # check for stars also reads a loose clue's line (`offGrid`), and the one for names printed in the squares skips
+    # `unnumbered` lights, which only typed pages file. The keys named are those of master before the edit.
+    "199071bfeaf6f1e3": "3ee31afbb34075da",  # the readKey: laptop_ocr.read_key, warm_first
+    "202c58ed3530226e": "f7512dc956ba30eb",  # file_gale_listener's join_key
 }
