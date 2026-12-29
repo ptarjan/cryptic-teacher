@@ -3,7 +3,7 @@
 # never at home, it solves and annotates the batch's puzzles several at a time with the burn's own worker
 # (tools/puzzle_worker.sh) and pushes what each run left, for home to check and land.
 #
-#   tools/cloud_run.sh start BATCH RUN MODEL EFFORT [kept] [no-post:ID,...] JOB...  # start the batch beside this shell
+#   tools/cloud_run.sh start BATCH RUN MODEL EFFORT [kept] [no-post:ID,...] [scan:ID,...] [picture:ID,...] JOB...  # start the batch beside this shell
 #   tools/cloud_run.sh wait BATCH                           # up to 9 minutes; prints "all done" at the end
 #   tools/cloud_run.sh report BATCH USAGE_FILE              # the report commit, once all are done
 #
@@ -15,6 +15,10 @@
 # kept: the branch claude/kept-BATCH holds the fills and hints earlier runs left of some of them (cloud_burn.push_kept),
 # which their runs here start from. Without it they start afresh.
 #
+# picture: names those whose cut page pictures home lent, in the clone of the private sources repository beside this one
+# (tools/cloud_pictures.py). One whose picture is not there is not run. This repository is public: nothing that holds a
+# picture is pushed to it (tools/picture_guard.py).
+#
 # It pushes to one branch, claude/burn-BATCH, which shares no history with master: results/<the job's first id>/
 # holds the run's exit status, log, session id, author, model, effort and base commit, the replies to its second
 # look's calls, its fill and its annotations as it left them (a hint job's in ann/<id>.json), its withdrawal if it made one, its rows of the
@@ -23,7 +27,7 @@
 # tools/cloud_lane.sh cloud_land).
 set -uo pipefail
 cd "$(dirname "$0")/.." || exit 1
-usage() { sed -n '2,21p' tools/cloud_run.sh >&2; exit 2; }
+usage() { sed -n '2,27p' tools/cloud_run.sh >&2; exit 2; }
 [ "${CLAUDE_CODE_REMOTE:-}" = true ] || { echo "cloud_run.sh runs in a cloud session only" >&2; exit 1; }
 [ $# -ge 2 ] || usage
 cmd="$1" batch="$2"
@@ -35,6 +39,8 @@ BRANCH="claude/burn-$batch"
 WIDTH="${CT_CLOUD_WIDTH:-$(python3 tools/cloud_burn.py width)}"
 #: Runs in a row that a limit, the login or the network ended before the rest are left for home.
 CUT_OFF_MAX=4
+#: The page pictures home lent (scan_crop.LENT_ENV), copied here so that no run sees the name of the clone they came in.
+LENT="$WORK/pictures"
 
 # Commit $WORK/tree as it stands on the batch's branch, with message $1, and push it. One at a time.
 publish() (
@@ -50,6 +56,7 @@ publish() (
   tree=$(git write-tree) || return 1
   [ ! -s "$WORK/head" ] || parent=(-p "$(<"$WORK/head")")
   commit=$(git commit-tree "$tree" ${parent[@]+"${parent[@]}"} -m "$1") || return 1
+  python3 tools/picture_guard.py commit "$commit" || return 1
   for pause in 0 5 20 60; do
     sleep "$pause"
     git push -q origin "$commit:refs/heads/$BRANCH" && { echo "$commit" >"$WORK/head"; return 0; }
@@ -158,10 +165,18 @@ count_cut_off() {
 # One job: its run, the one resume a refused fill or refused hints get (worker_apply, as at home), its
 # result pushed. The apply here only decides on that resume; home applies the fill again and judges.
 one() {
-  local id rec prompt rc applied ids=()
+  local id rec prompt rc applied ids=() m lent=() read="" why
   case "$1" in hint:*) IFS=, read -ra ids <<<"${1#hint:}" ;; esac
   id="${ids[0]:-$1}" rec="$RUNS/${ids[0]:-$1}"
   prompt="${ANNOTATE_PROMPT//@/$id}"
+  for m in "${ids[@]:-$id}"; do
+    case ",$(cat "$WORK/picture" 2>/dev/null)," in *",$m,"*) lent+=("$m") ;; *) continue ;; esac
+    if [ ! -s "$LENT/$m.png" ]; then
+      echo "$id is left for home, the page picture of $m is not here"
+      echo "$id" >>"$WORK/finished"
+      return
+    fi
+  done
   if ! read_first "${ids[@]:-$id}" >"$rec.log" 2>&1; then
     echo "$id is left for home, its preamble could not be read: $(tail -n 1 "$rec.log" | cut -c1-200)"
     count_cut_off "$id" 1
@@ -198,8 +213,17 @@ one() {
   [ ${#ids[@]} -gt 0 ] || ids=("$id")
   [ "$applied" -ne 0 ] || python3 tools/second_look.py --ask "$WORK/out/$id/asked" "${ids[@]}" || true
   count_cut_off "$id" "$rc"
+  if [ ${#lent[@]} -gt 0 ]; then
+    read=", page picture opened $(python3 tools/cloud_pictures.py opened "$(worker_sid "$rec.sid")" "${lent[@]}") times"
+    echo "$id${read}" >>"$WORK/out/$id/log"
+  fi
+  if ! why=$(python3 tools/picture_guard.py files "$WORK/out/$id" 2>&1); then
+    echo "$id is left for home, its result is $(tail -n 1 <<<"$why" | cut -c1-300)"
+    echo "$id" >>"$WORK/finished"
+    return
+  fi
   mkdir -p "$WORK/tree/results" && mv "$WORK/out/$id" "$WORK/tree/results/$id"
-  publish "Hint batch $batch: $id" && echo "$id finished (exit $rc)"
+  publish "Hint batch $batch: $id" && echo "$id finished (exit $rc$read)"
   echo "$id" >>"$WORK/finished"
 }
 
@@ -236,8 +260,10 @@ drive() {
   WORKER_JOB="the cloud batch" WORKER_WRAP="timeout 60m"
   RUNS="$(worker_runs cloud)" || exit 1
   git rev-parse HEAD >"$WORK/base"
-  # No page image can be opened here: home names the puzzles it has one of. Grids are searched on this VM.
+  # No page image can be opened here but the pictures home lent: it names the other puzzles it has one of. Grids are
+  # searched on this VM.
   export CT_NO_PAGE_IMAGE=1 OCR_REMOTE=
+  [ ! -s "$WORK/picture" ] || export CT_LENT_PICTURES="$LENT"
   CT_NO_BLOG_POST="$(cat "$WORK/nopost" 2>/dev/null)"
   CT_SCAN_AT_HOME="$(cat "$WORK/scan" 2>/dev/null)"
   export CT_NO_BLOG_POST CT_SCAN_AT_HOME
@@ -261,12 +287,18 @@ case "$cmd" in
   start)
     [ $# -ge 4 ] || usage
     case "$1" in cw-?*) ;; *) echo "'$1' is no run id: start again with the id on the Cloud-Run line of the brief (cw-...)" >&2; exit 2 ;; esac
+    python3 tools/picture_guard.py install || { echo "the guard on pushes could not be put in place: nothing is run" >&2; exit 1; }
     mkdir "$WORK" 2>/dev/null || { echo "batch $batch is already started: wait for it"; exit 0; }
     echo "$1 $2 $3" >"$WORK/args"
     shift 3
     case "${1:-}" in kept) : >"$WORK/kept"; shift ;; esac
     case "${1:-}" in no-post:*) echo "${1#no-post:}" >"$WORK/nopost"; shift ;; esac
     case "${1:-}" in scan:*) echo "${1#scan:}" >"$WORK/scan"; shift ;; esac
+    case "${1:-}" in picture:*)
+      echo "${1#picture:}" >"$WORK/picture"
+      mkdir "$LENT" && cp ../*/pictures/*.png "$LENT/" 2>/dev/null   # one that is not there is not run (one)
+      shift ;;
+    esac
     printf '%s\n' "$@" >"$WORK/ids"
     setsid nohup tools/cloud_run.sh drive "$batch" >"$WORK/log" 2>&1 </dev/null &
     echo $! >"$WORK/pid"

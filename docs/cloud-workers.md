@@ -72,8 +72,30 @@ handled as any other: what its runs pushed is landed, and the rest goes back to 
 A puzzle with a page image goes only while nothing asks for a look at it: no clue is withheld for its text, blank or
 damaged (`cloud_burn.page_unasked`); one that does ask stays home, its page found on disk by name and not opened
 (`cloud_burn.page_held`). One still to be solved whole goes with its damaged clues, and its packet names them as
-possibly misprinted (`solve_packet.damaged`): the page would mend those few, and the rest is most of the work. No picture leaves home. The run is told that the page is kept elsewhere, and a clue it
+possibly misprinted (`solve_packet.damaged`): the page would mend those few, and the rest is most of the work. No picture goes with any of these. The run is told that the page is kept elsewhere, and a clue it
 withholds because its text looks damaged (`clue_cutoff.blames_text`) comes home marked `recheck`, so home's next run on the puzzle asks for that clue again with the page open.
+
+**Page pictures.** A puzzle whose run must read its page is home's unless the setting names it:
+
+```sh
+python3 tools/cloud_burn.py pictures             # the setting: off unless set
+python3 tools/cloud_burn.py pictures all         # or the ids of a few
+python3 tools/cloud_burn.py pictures off
+```
+
+It then goes with the cut pictures of its page (`tools/cloud_pictures.py`). They may not be public, so they are in a
+private repository, which the routine clones beside this one. Home's file `pictures-repo`, in the folder of the settings, names it; no
+file, log or message here does. That repository holds the pictures of what is out now and nothing else, as one commit replaced whole: each poll takes out what has come home. GitHub is
+asked before every push whether it is private, and nothing is pushed on any answer but yes. A puzzle whose pictures
+cannot be cut or sent is home's again. The session has the pictures only, not the page, so `scan_crop.py zoom` tells it
+so. Its result says in its log how often the run opened a picture, and home judges it, never a GitHub runner, which has
+no page to look at.
+
+With two sources a session starts in the folder above both clones, so the task names every path in full, and the hooks of
+`.claude/settings.json` are not loaded. What must hold there is in the code instead: `tools/cloud_run.sh start` installs
+a pre-push hook (`tools/picture_guard.py`) and does not start without it, and what a run hands back goes through the same check
+before it is committed. It refuses a picture under any name or encoding, and any file of the sources clone, and that
+clone's name; the runs read a copy of the pictures in the batch's own folder.
 
 What an earlier run left of a puzzle, its fill or hints (`tools/kept_fill.py`), goes with it: home pushes those files as the
 one commit of `claude/kept-BATCH`, and the batch's runs start from them. When that push fails the batch does not go:
@@ -83,7 +105,7 @@ The mark that has kept work used again goes when the puzzle lands.
 
 The number of batches is 0 by default and read by the burn at every turn, so a change needs no restart. The width log
 carries the same status words. A batch takes the first puzzles in the burn's order that need only this
-repository: no page image that must be read, no cached blog post to compare with and no preamble to read a
+repository: no page image that must be read (but see "Page pictures"), no cached blog post to compare with and no preamble to read a
 second time (`cloud_burn.home_only`). A puzzle held as its clues alone (`tools/clues_only.py`) is a solve like any other: the
 session has its record from the repository, searches the grid itself and hands back the same fill and hints, and home or
 the runner derives the grid from that fill again as it files it. Only those whose grid is made from a page kept

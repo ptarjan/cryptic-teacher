@@ -387,6 +387,11 @@ class Ledger(t.Origin):
             self.assertEqual(cl.claim(2), ["times-1", "times-2"])
 
 
+class Pictures(unittest.TestCase):
+    def test_a_result_read_with_its_page_picture_is_homes_to_judge(self):
+        self.assertIn("page picture", cl.bring({"ids": ["times-1"], "solve": True, "picture": ["times-1"]}, {}))
+
+
 class Needs(unittest.TestCase):
     def ask(self, made, lights=("1a",), channel=None, misread=(), committed=()):
         import annotate_check

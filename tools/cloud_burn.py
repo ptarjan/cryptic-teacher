@@ -40,6 +40,11 @@ gone. No file is off: the session has the account's default.
 
     python3 tools/cloud_burn.py session [off | MODEL [once]]   # print the setting, or write it
 
+PAGE PICTURES. A puzzle whose run reads its page is home's, unless the file `pictures` names it, or says all: it is
+then lent with the cut pictures of that page, in a private repository (cloud_pictures.py).
+
+    python3 tools/cloud_burn.py pictures [off | all | ID...]   # print the setting, or write it
+
 ONE HOLDER. A puzzle lent out has a lease, the file lease/<id> in the same folder ("<epoch it ends> <batch>
 <the id its result comes under>"), made with O_EXCL under one lock, so two batches never hold one puzzle. Whoever starts a run at home asks
 first: the burn's launch and its bags (cloud_lane.sh cloud_leased, cloud_unleased), the nightly
@@ -129,6 +134,9 @@ BEGUN, TOO_FEW = "its conversation is at home", "too few are left for a batch"
 #: Of one with a blog post whose cloud result did not pass, or with kept work (push_kept): a session has no post to mend
 #: its answers by, so another would give the same ones again.
 POST_HOME = "what was made of it did not pass, and the blog post it is mended by is at home"
+#: One that reads its page is the cloud's where the setting `pictures` lends its pictures (lends_picture), but not when
+#: they could not be cut or sent.
+PAGE, NO_PICTURE = "it has a page image to read", "its page pictures could not be cut or sent for a cloud run"
 #: Seconds one answer to the launch gate may read puzzles for. What it did not reach is the cloud's until the next.
 HOME_S = 60
 #: A batch has brought nothing when SLOW times the slowest first result of the last JUDGED batches is past (12-24: 3
@@ -412,7 +420,7 @@ def home_only(pid):
         puzzle = read_puzzle_file(puzzle_paths.find(pid))
     # The image is looked for on the share: last.
     if not page_unasked(puzzle) and (page_held(pid, puzzle) or not annotate_check.no_page_image(puzzle)):
-        return "it has a page image to read"
+        return PAGE
     return None
 
 
@@ -438,6 +446,14 @@ def has_page_image(pid):
     from puzzle_io import read_puzzle_file
     path = puzzle_paths.find(pid)   # one held as its clues alone is lent only without (page_unasked)
     return path is not None and not annotate_check.no_page_image(read_puzzle_file(path))
+
+
+def picture_setting():
+    """Whose page pictures are lent (cloud_pictures.py), as written in the file `pictures`: ids, "all", or none."""
+    try:
+        return set((root() / "pictures").read_text().split())
+    except OSError:
+        return set()
 
 
 def solves(pid):
@@ -559,6 +575,7 @@ class Whose:
         self.now = now or time.time()
         self.runs = Path(os.environ.get("CT_BURN_RUNS") or os.devnull)
         self.memo, self.new = self._read(), {}
+        self.pictures = picture_setting()
         self.tries = {}   # {id: [how often it was sent since it last landed or changed, when last]}
         self.refused = set()   # the ids whose last result did not pass here
         for r in log_rows():
@@ -592,7 +609,11 @@ class Whose:
         import kept_fill
         if (pid in self.refused or kept_fill.kept(pid)) and corroborate.may_have_post(pid):
             return POST_HOME
-        return self.memo[pid][1] if pid in self.memo else None
+        return ("" if self.lends_picture(pid) else self.memo[pid][1]) if pid in self.memo else None
+
+    def lends_picture(self, pid):
+        """Whether `pid`, home's for the page its run reads, is lent with the pictures of it."""
+        return self.memo.get(pid, (0, ""))[1] == PAGE and bool(self.pictures & {pid, "all"})
 
     def ask(self, pid):
         """home_only's answer, "" for the cloud's, asked now and remembered."""
@@ -601,7 +622,7 @@ class Whose:
         except UNREAD as e:
             why = f"unread: {type(e).__name__}"
         self.note([pid], why, REFUSED_S if why == UNREAD_PREAMBLE else MEMO_S)
-        return why
+        return "" if self.lends_picture(pid) else why
 
     def note(self, pids, why, secs):
         for pid in pids:
@@ -890,21 +911,25 @@ KINDS = {REFUSES: "refused", NO_COLD: "refused", BEGUN: "begun", RESTING: "resti
 #: The word of the task that names the blog-series puzzles the session checks without a post (cloud_run.sh start).
 NO_POST_ARG = "no-post:"
 SCAN_ARG = "scan:"
+#: The word that names those whose page pictures are in the sources clone beside the session's (cloud_pictures.py).
+PICTURE_ARG = "picture:"
+#: Where a routine with two sources puts this one's clone: its session starts in the folder above.
+IN_CLOUD = "/home/user/cryptic-teacher"
 #: The word that says branch KEPT + batch holds what earlier runs left of some of its puzzles (push_kept).
 KEPT_ARG, KEPT = "kept", "claude/kept-"
 
 BRIEF = """Hint batch {batch}: {n} crossword puzzles.
 
-Follow the section "A hint batch" of docs/cloud-workers.md in this repository. This batch lands nothing on the
-default branch: that replaces what is said above about landing and about the report commit. Its only pushes are
-the ones tools/cloud_run.sh makes, to the branch {branch}. Solve, hint and mend nothing yourself.
+The repository is cloned at {repo}. Follow the section "A hint batch" of {repo}/docs/cloud-workers.md. This batch lands
+nothing on the default branch: that replaces what is said above about landing and about the report commit. Its only
+pushes are the ones {repo}/tools/cloud_run.sh makes, to the branch {branch}. Solve, hint and mend nothing yourself.
 
-1. tools/cloud_run.sh start {batch} RUN {model} {effort} {ids}
+1. {repo}/tools/cloud_run.sh start {batch} RUN {model} {effort} {ids}
    where RUN is the id on the Cloud-Run line above.
-2. tools/cloud_run.sh wait {batch}
+2. {repo}/tools/cloud_run.sh wait {batch}
    with a 600000 ms timeout, again and again until it prints "all done".
 3. Save the Cloud-Usage lines (as described above) to /tmp/cloud-usage.txt; an empty file when there are none.
-4. tools/cloud_run.sh report {batch} /tmp/cloud-usage.txt
+4. {repo}/tools/cloud_run.sh report {batch} /tmp/cloud-usage.txt
    It pushes the report commit. When it prints "reported", stop.
 """
 
@@ -918,15 +943,16 @@ def jobs_of(rec, ids=None):
 def brief(batch, jobs, model, effort, kept=False):
     """The session's task. A cold solve is named by its id, hints on held answers as hint:ID[,ID...], a bag's together;
     before them NO_POST_ARG and the ids of the jobs' "nopost" (home has no post) and "post" (home has one, and compares
-    the result with it), then SCAN_ARG and those of their "scan". KEPT_ARG is first, when `kept`."""
+    the result with it), then SCAN_ARG and those of their "scan", then PICTURE_ARG and those of their "picture".
+    KEPT_ARG is first, when `kept`."""
     words = [j["ids"][0] if j["solve"] else "hint:" + ",".join(j["ids"]) for j in jobs]
-    for arg, keys in ((SCAN_ARG, ("scan",)), (NO_POST_ARG, ("nopost", "post"))):
+    for arg, keys in ((PICTURE_ARG, ("picture",)), (SCAN_ARG, ("scan",)), (NO_POST_ARG, ("nopost", "post"))):
         if named := [p for j in jobs for key in keys for p in j.get(key, ())]:
             words.insert(0, arg + ",".join(named))
     if kept:
         words.insert(0, KEPT_ARG)
     return BRIEF.format(batch=batch, n=sum(len(j["ids"]) for j in jobs), branch=BRANCH + batch, model=model, effort=effort,
-                        ids=" ".join(words))
+                        ids=" ".join(words), repo=IN_CLOUD)
 
 
 def push_kept(batch, ids):
@@ -946,7 +972,41 @@ def push_kept(batch, ids):
     return True
 
 
-def wait_for_kept(batch, ids, why):
+def with_pictures(batch, ids):
+    """Those of `ids` to lend with their page pictures. One whose pictures cannot be cut is given back, and is home's."""
+    import cloud_pictures
+    whose = Whose()
+    asked = [p for p in ids if whose.lends_picture(p)]
+    without = [p for p in asked if not cloud_pictures.pictures(p)]
+    if without:
+        whose.note(without, NO_PICTURE, MEMO_S)
+        whose.save()
+        with locked():
+            for p in without:
+                _drop(p, batch)
+        print(f"cloud: {' '.join(without)}: {NO_PICTURE}")
+    return set(asked) - set(without)
+
+
+def wait_for_pictures(batch, ids, lent, why):
+    """`batch` does not go, for the pictures of `lent` could not be sent (`why`). Those are home's for an hour, the others
+    the next pick's."""
+    whose = Whose()
+    whose.note(lent, NO_PICTURE, REFUSED_S)
+    whose.save()
+    wait_for_kept(batch, ids, why, "the page pictures of some could not be sent")
+
+
+def trim_pictures():
+    """Take the pictures of what is no longer out from the sources repository."""
+    import cloud_pictures
+    try:
+        cloud_pictures.sync()
+    except (cloud_pictures.NotPrivate, OSError, subprocess.SubprocessError) as e:
+        print(f"cloud: the lent page pictures could not be brought up to date: {type(e).__name__}: {e}")
+
+
+def wait_for_kept(batch, ids, why, what="what is kept of them could not be pushed"):
     """`batch` does not go, for what is kept of its puzzles could not be pushed (`why`) and without it they are paid for
     again. They are still in the burn's queue, so the next pick has them. No "not sent": the cloud refused nothing."""
     with contextlib.suppress(OSError, subprocess.SubprocessError):
@@ -955,8 +1015,8 @@ def wait_for_kept(batch, ids, why):
         for p in ids:
             _drop(p, batch)
         _batch_path(batch).unlink(missing_ok=True)
-    print(f"cloud: batch {batch} waits, its {len(ids)} puzzles free for the next pick: what is kept of them could not be "
-          f"pushed: {type(why).__name__}: {why}")
+    print(f"cloud: batch {batch} waits, its {len(ids)} puzzles free for the next pick: {what}: "
+          f"{type(why).__name__}: {why}")
 
 
 def drop_kept(batch):
@@ -976,9 +1036,9 @@ def send(batch, ids, run=subprocess.run):
     now = time.time()
     until = now + HOURS * 3600
     # Asked here, where the posts' index is, and carried with each job to the session and the landing runner.
-    posts = {p for p in ids if corroborate.may_have_post(p)}
-    told = {"nopost": {p for p in ids if corroborate.needs_posts(p) and p not in posts}, "post": posts,
-            "scan": {p for p in ids if has_page_image(p)}}
+    posts, lent = {p for p in ids if corroborate.may_have_post(p)}, with_pictures(batch, ids)
+    told = {"nopost": {p for p in ids if corroborate.needs_posts(p) and p not in posts}, "post": posts, "picture": lent,
+            "scan": {p for p in ids if p not in lent and has_page_image(p)}}
     land = {"land": "cloud"} if cloud_landings.at_cloud() else {}
     try:
         kept = {"kept": True} if push_kept(batch, ids) else {}
@@ -1003,6 +1063,13 @@ def send(batch, ids, run=subprocess.run):
         if once:
             (root() / "session").unlink()   # under the lock, and before the start: one trial, whatever becomes of it
         _save(batch, {"ids": ids, "jobs": jobs, "at": int(now), "until": int(until), **({"session": outer} if outer else {}), **land, **kept})
+    if lent := lent & set(ids):
+        import cloud_pictures
+        try:   # after the record, by which a poll beside this knows what is out; before the session, which clones them
+            cloud_pictures.sync()
+        except (cloud_pictures.NotPrivate, OSError, subprocess.SubprocessError) as e:
+            wait_for_pictures(batch, ids, lent, e)
+            return False
     path = root() / f"brief-{batch}.txt"
     path.write_text(brief(batch, jobs, os.environ.get("CT_CLOUD_MODEL") or "opus", os.environ.get("CT_CLOUD_EFFORT") or "medium", bool(kept)))
     try:
@@ -1881,6 +1948,10 @@ def main(argv):
             return 2
         model, once = session_model()
         print(f"a batch's own session runs on {model or 'the default model'}" + (", the next batch only" if once else ""))
+    elif cmd == "pictures":
+        if args:
+            _replace(root() / "pictures", " ".join([] if args == ["off"] else args) + "\n")
+        print("lent with their page pictures: " + (" ".join(sorted(picture_setting())) or "none"))
     elif cmd == "land" and len(args) <= 1:
         import cloud_landings
         if args:
@@ -1928,6 +1999,7 @@ def main(argv):
                 ok = True
             finally:
                 note_poll(ok, at)
+                trim_pictures()
     elif cmd == "free" and args:
         with locked():
             for p in args[1:]:

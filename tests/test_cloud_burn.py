@@ -28,12 +28,14 @@ sys.path.insert(0, str(TOOLS))
 import annotate_check
 import apply_annotations
 import cloud_burn as cb
+import cloud_pictures
 import cloud_why
 import clue_bag
 import clue_cutoff
 import clues_only
 import corroborate
 import failed_inputs
+import gitio
 import kept_fill
 import launch_checks
 import post_index
@@ -718,6 +720,115 @@ class Page(unittest.TestCase):
         for want, second in ((True, {}), (True, held("no wordplay gives the K")), (True, held("no answer yet", recheck="its solve is still to come")),
                              (False, held("the clue is cut short")), (False, held("no wordplay", recheck=puzzle_io.RECHECK_SCAN))):
             self.assertEqual(cb.page_unasked(puzzle(**second)), want, second)
+
+
+class Pictures(Case):
+    """A puzzle that reads its page is lent only where the setting says so, with the pictures of that page."""
+
+    def remember(self, *ids, why=cb.PAGE):
+        whose = cb.Whose()
+        whose.note(ids, why, 9999)
+        whose.save()
+
+    def send(self, *ids, cut=lambda pid: ["a.png"], sync=lambda: 1):
+        """What send answers, and the tasks it started."""
+        said = []
+
+        def run(cmd, **_):
+            said.append(Path(cmd[-1]).read_text())
+            return SimpleNamespace(returncode=0, stdout="", stderr="")
+        self.lend("batch-a", *ids)
+        with mock.patch.dict(os.environ, {"CT_CLOUD_WORKER": "cloud_worker"}), \
+             mock.patch.object(cb, "has_page_image", lambda pid: True), \
+             mock.patch.multiple(cloud_pictures, pictures=cut, sync=sync):
+            return cb.send("batch-a", list(ids), run), said
+
+    def test_it_is_off_until_set_for_some_or_all(self):
+        self.remember("times-1", "times-2")
+        self.remember("times-3", why=cb.BEGUN)
+
+        def whose():
+            return [cb.Whose().known(f"times-{n}") for n in (1, 2, 3)]
+        self.assertEqual(whose(), [cb.PAGE, cb.PAGE, cb.BEGUN])
+        cb.main(["pictures", "times-1"])
+        self.assertEqual(whose(), ["", cb.PAGE, cb.BEGUN])
+        cb.main(["pictures", "all"])
+        self.assertEqual(whose(), ["", "", cb.BEGUN])
+        cb.main(["pictures", "off"])
+        self.assertEqual(whose(), [cb.PAGE, cb.PAGE, cb.BEGUN])
+
+    def test_the_session_is_told_whose_pictures_it_has(self):
+        self.remember("times-1")
+        cb.main(["pictures", "all"])
+        ok, [brief] = self.send("times-1", "times-2")
+        self.assertTrue(ok)
+        self.assertIn("RUN opus medium scan:times-2 picture:times-1 times-1 times-2\n", brief)
+        self.assertIn("1. /home/user/cryptic-teacher/tools/cloud_run.sh start", brief)   # it starts in the folder above
+        self.assertEqual([j.get("picture") for j in cb.batches()["batch-a"]["jobs"]], [["times-1"], None])
+        self.assertEqual(cloud_pictures.wanted(), ["times-1"])
+        cb.settle("landed", ["times-1"])
+        self.assertEqual(cloud_pictures.wanted(), [])
+
+    def test_one_that_cannot_be_cut_is_homes_and_the_rest_go(self):
+        self.remember("times-1")
+        cb.main(["pictures", "all"])
+        ok, [brief] = self.send("times-1", "times-2", cut=lambda pid: [])
+        self.assertTrue(ok)
+        self.assertNotIn("times-1", brief)
+        self.assertFalse(cb.leased("times-1"))
+        self.assertEqual(cb.Whose().known("times-1"), cb.NO_PICTURE)
+
+    def test_a_batch_whose_pictures_cannot_be_sent_starts_no_session(self):
+        def refused():
+            raise cloud_pictures.NotPrivate("it reads public")
+        self.remember("times-1")
+        cb.main(["pictures", "all"])
+        self.assertEqual(self.send("times-1", "times-2", sync=refused), (False, []))
+        self.assertFalse(cb.leased("times-1") or cb.leased("times-2") or cb.batches())
+        self.assertEqual(cb.Whose().known("times-1"), cb.NO_PICTURE)
+        self.assertIn("it reads public", self.said.getvalue())
+
+    def sync(self, answer, **how):
+        """The git commands of a sync when GitHub answers `answer` about the repository."""
+        ran = []
+
+        def run(cmd, **kw):
+            ran.append(cmd)
+            if "push" in cmd:
+                return SimpleNamespace(returncode=0, stdout="", stderr="")
+            return subprocess.run(cmd, **kw)
+        got = SimpleNamespace(returncode=0 if answer else 1, stdout=json.dumps(answer), stderr="")
+        with mock.patch.object(gitio, "gh", lambda args, **_: got), \
+             mock.patch.object(cloud_pictures, "pictures", lambda pid: [self.dir / f"{pid}.png"]):
+            try:
+                cloud_pictures.sync(run, **how)
+            except cloud_pictures.NotPrivate:
+                pass
+        return [c for c in ran if "push" in c]
+
+    def test_only_a_repository_that_reads_private_is_pushed_to(self):
+        name = "someone/pages"
+        private = {"full_name": name, "private": True, "visibility": "private"}
+        (self.dir / "times-1.png").write_bytes(b"\x89PNG one")
+        self.lend("batch-a", jobs=[{**solve("times-1"), "picture": ["times-1"]}, solve("times-2")])
+        self.assertEqual(self.sync(private), [])   # home's file names no repository
+        (cb.root() / "pictures-repo").write_text(name + "\n")
+        for answer in ({}, {**private, "private": False}, {**private, "visibility": "public"}, {"full_name": name},
+                       {**private, "full_name": "ptarjan/cryptic-teacher"}):
+            self.assertEqual(self.sync(answer), [])
+        [push] = self.sync(private)
+        self.assertEqual(push[-2], f"https://github.com/{name}.git")
+        self.assertEqual(self.sync(private), [])   # nothing changed
+
+        def held():
+            return subprocess.run(["git", "--git-dir", str(cb.root() / "sources.git"), "ls-tree", "-r", "--name-only", "master"],
+                                  capture_output=True, text=True, check=True).stdout.split()
+        self.assertEqual(held(), ["pictures/times-1.png"])
+        cb.settle("landed", ["times-1"])
+        self.assertEqual(len(self.sync(private)), 1)   # what landed is taken out, of the history too
+        self.assertEqual(held(), [])
+        self.assertEqual(subprocess.run(["git", "--git-dir", str(cb.root() / "sources.git"), "rev-list", "--count", "master"],
+                                        capture_output=True, text=True, check=True).stdout.strip(), "1")
 
 
 class Sending(Case):

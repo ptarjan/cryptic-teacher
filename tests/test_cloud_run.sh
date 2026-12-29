@@ -17,7 +17,22 @@ git clone -q "$d/origin" "$d/clone" 2>/dev/null
 cd "$d/clone" || exit 1
 git config user.name t && git config user.email t@example.com
 mkdir tools
-cp "$REPO/tools/cloud_run.sh" tools/
+cp "$REPO/tools/cloud_run.sh" "$REPO/tools/picture_guard.py" "$REPO/tools/cloud_pictures.py" "$REPO/tools/gitio.py" tools/
+# The sources clone beside this one, with the pictures of times-31 and times-33 and 34, each a real PNG.
+kept="$d/kept-apart"
+python3 - "$kept/pictures" <<'EOF'
+import struct, sys, zlib
+from pathlib import Path
+out = Path(sys.argv[1])
+out.mkdir(parents=True)
+part = lambda kind, data: struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+for n in (31, 33, 34):
+    rows = b"".join(b"\0" + bytes((x * y * n) % 251 for x in range(64)) for y in range(64))
+    (out / f"times-{n}.png").write_bytes(b"\x89PNG\r\n\x1a\n" + part(b"IHDR", struct.pack(">IIBBBBB", 64, 64, 8, 0, 0, 0, 0))
+                                         + part(b"IDAT", zlib.compress(rows)) + part(b"IEND", b""))
+(out / "note.txt").write_text("a page's own words, kept private\n")
+EOF
+( cd "$kept" && git init -q && git add -A && git -c user.name=t -c user.email=t@example.com commit -qm pictures )
 grep '^ANNOTATE_PROMPT=' "$REPO/tools/prereset_backfill.sh" >tools/prereset_backfill.sh
 : >tools/claude_session.sh; : >tools/build_annotate_prompt.py; : >tools/annotate_check.py; : >tools/annotate_bag.py
 # times-12's hints fail until a resume has mended them.
@@ -45,7 +60,16 @@ worker_annotate() {   # id log sidfile task note fill
   esac
   case "$1" in times-[4-9]*) echo "You've hit your weekly limit" >"$2"; return 1 ;; esac
   echo "ran $1${5:+ again: $5}" >"$2"
-  if [ -n "${6:-}" ]; then echo "{\"fill\": \"$1${5:+ mended}\"}" >"$6"; echo '{}' >"tools/_ann_$1.json"; return; fi
+  if [ -n "${6:-}" ]; then
+    echo "{\"fill\": \"$1${5:+ mended}\"}" >"$6"; echo '{}' >"tools/_ann_$1.json"
+    # A run that leaves its picture in its result: as it is, and written out in its log.
+    case "$1" in
+      times-31) echo "pictures: ${CT_LENT_PICTURES:-none}" >>"$2" ;;
+      times-33) cp "$CT_LENT_PICTURES/times-33.png" tools/_ann_times-33.json ;;
+      times-34) base64 "$CT_LENT_PICTURES/times-34.png" >>"$2" ;;
+    esac
+    return
+  fi
   echo "$1: ${5:-$4}" >>"$PWD/turns"
   local m
   for m in $(cat "${3%.sid}.bag" 2>/dev/null || echo "$1"); do echo "mended: ${5:+yes}" >"tools/_ann_$m.json"; done
@@ -144,5 +168,38 @@ check "as it was read, not as the hint run left it" '[{"words": "Read me"}]' "$(
 check "the base is the commit home knows, not the clone's own" "$master $master" \
   "$(git show refs/z:results/times-21/base) $(git show refs/z:results/times-23/base)"
 check "the reading's commit is pushed nowhere" "$master 1" "$(git ls-remote origin refs/heads/master | cut -f1) $(git log -n 5 --format=%s | grep -c '^Read the preamble of times-21$')"
+
+# --- page pictures, which must not reach this repository ---
+export CLAUDE_CONFIG_DIR="$d/claude"
+mkdir -p "$CLAUDE_CONFIG_DIR/projects/x"
+printf '%s\n' '{"message": {"content": [{"type": "tool_use", "name": "Read", "input": {"file_path": "/r/tools/_scan_times-31.png"}}]}}' \
+  '{"message": {"content": [{"type": "tool_use", "name": "Bash", "input": {"command": "ls tools/_scan_times-31.png"}}]}}' \
+  >"$CLAUDE_CONFIG_DIR/projects/x/01234567-89ab-cdef-0123-456789abcdef.jsonl"
+tools/cloud_run.sh start b-pic cw-4 opus medium picture:times-31,times-32,times-33,times-34 times-31 times-32 times-33 times-34 >/dev/null
+out=$(tools/cloud_run.sh wait b-pic)
+check "a run with its picture says how often it opened it" 1 "$(grep -c '^times-31 finished (exit 0, page picture opened 1 times)$' <<<"$out")"
+check "one whose picture is not there is not run" 1 "$(grep -c '^times-32 is left for home, the page picture of times-32 is not here$' <<<"$out")"
+check "a result with a picture in it is not pushed" 1 "$(grep -c '^times-33 is left for home, its result is not pushed to a public repository: ann.json is no text$' <<<"$out")"
+check "nor one with a picture written out as text" 1 "$(grep -c '^times-34 is left for home, its result is not pushed to a public repository: log holds a picture written as base64$' <<<"$out")"
+tools/cloud_run.sh report b-pic "$d/usage" >/dev/null
+git fetch -q origin '+refs/heads/claude/burn-b-pic:refs/p'
+check "the branch has the one good result" "times-31" "$(git ls-tree --name-only refs/p results/ | cut -d/ -f2 | xargs)"
+check "whose run was shown the batch's own copy, not the clone" 1 "$(git show refs/p:results/times-31/log | grep -c 'pictures: .*/ct-cloud-b-pic/pictures$')"
+
+# Anything else in the clone that pushes meets the hook.
+leak() {   # name, from file: a commit on master's with that file, pushed
+  cp "$2" "$1" && git add -f "$1" && git commit -qm leak
+  git push -q origin "HEAD:refs/heads/claude/leak" >"$d/said" 2>&1
+  echo "$? $(grep -c 'not pushed to a public repository' "$d/said") $(git ls-remote origin refs/heads/claude/leak | wc -l)"
+  git reset -q --hard HEAD~1
+}
+git reset -q --hard && git clean -fdq
+check "a commit with a picture is refused by the hook" "1 1 0" "$(leak page.png "$kept/pictures/times-31.png")"
+check "under another name too" "1 1 0" "$(leak page.txt "$kept/pictures/times-31.png")"
+check "and any file of the sources clone, text or not" "1 1 0" "$(leak words.txt "$kept/pictures/note.txt")"
+echo "read it in $kept/pictures" >"$d/named"
+check "and the clone's name" "1 1 0" "$(leak named.txt "$d/named")"
+echo "a hint's own words" >"$d/plain"
+check "a plain file goes" "0 0 1" "$(leak plain.txt "$d/plain")"
 
 [ "$fails" -eq 0 ] && echo "all passed" || { echo "$fails failed"; exit 1; }

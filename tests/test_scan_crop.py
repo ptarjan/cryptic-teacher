@@ -268,5 +268,20 @@ scan_crop.cap_clue_crops(cache, tmp / "capped")
 check("one read within the hour or with no page to cut it from stays",
       sorted(p.stem for p in capped.glob("*.png")) == ["times-1", "times-4"])
 
+there = tmp / "lent"
+there.mkdir()
+for name in ("times-7.png", "times-7.t10.png", "times-7.t2.png"):
+    (there / name).write_bytes(b"\x89PNG")
+os.environ[scan_crop.LENT_ENV] = str(there)
+check("a cloud session reads the pictures lent to it",
+      [p.name for p in (scan_crop.crop("times-7"), *scan_crop.more_tiles("times-7"))]
+      == ["times-7.png", "times-7.t2.png", "times-7.t10.png"] and scan_crop.lent("times-8") == [])
+try:
+    said = scan_crop.zoom("times-7", (0, 0, 1, 1))
+except scan_crop.NoCrop as e:
+    said = str(e)
+check("and is told it cannot zoom, and what it has", "not here to zoom into" in str(said) and "times-7.t10.png" in str(said))
+del os.environ[scan_crop.LENT_ENV]
+
 print(f"scan_crop:{'all checks passed' if not fails else f'{len(fails)} FAILED'}")
 sys.exit(1 if fails else 0)

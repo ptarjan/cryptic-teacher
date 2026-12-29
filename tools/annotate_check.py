@@ -441,10 +441,23 @@ def scan_at_home(puzzle):
     return puzzle["id"] in os.environ.get(SCAN_AT_HOME_ENV, "").split(",")
 
 
+def _lent_beside(pid):
+    """The pictures home lent this cloud session of `pid` (scan_crop.lent), copied beside its view; [] when none."""
+    import scan_crop
+    out = []
+    for picture in scan_crop.lent(pid):
+        out.append(TOOLS / f"_scan_{picture.name}")
+        if not out[-1].exists():
+            shutil.copyfile(picture, out[-1])
+    return out
+
+
 def no_page_image(puzzle):
     """Whether scan_state would answer (None, True), a certain no, asked without cutting a crop."""
     import edition_commit
     import scan_crop
+    if scan_crop.lent(puzzle["id"]):
+        return False
     if not (edition_commit.off_a_scan(puzzle) or scan_crop.has_gale_doc(puzzle)):
         return True
     if not from_ocr(puzzle) or downloads.share_unreachable():
@@ -458,7 +471,10 @@ def scan_state(puzzle):
     puzzle is outside provenance.OCR_CHANNELS but scan_crop would still cut a
     crop for it: only a puzzle scan_crop answers "no crop" for is certain.
     CT_NO_PAGE_IMAGE=1 says that home, which has the pages, has answered so (tools/cloud_run.sh), but for the
-    puzzles of SCAN_AT_HOME_ENV: theirs exist, and cannot be opened where the run is."""
+    puzzles of SCAN_AT_HOME_ENV: theirs exist, and cannot be opened where the run is. One whose pictures home lent
+    this session (scan_crop.lent) has them, each copied beside the view."""
+    if pictures := _lent_beside(puzzle["id"]):
+        return pictures[0], False
     if os.environ.get("CT_NO_PAGE_IMAGE") == "1":
         return None, not scan_at_home(puzzle)
     import edition_commit
@@ -696,7 +712,11 @@ def write_view(path):
     if scan:
         view["scan"] = f"{scan.relative_to(ROOT)}: the page these clues were OCR'd from"
         import scan_crop
-        if scan_crop.from_pdf(puzzle["id"]):  # a best-effort window of a page PDF, not the filer's clue box
+        if lent := _lent_beside(puzzle["id"]):
+            view["scan"] += ("; cut in tiles, this is the first, Read the others too: "
+                             + ", ".join(str(p.relative_to(ROOT)) for p in lent[1:]) if lent[1:] else "")
+            view["scan"] += "; the whole page is not here, so there is no zoom"
+        elif scan_crop.from_pdf(puzzle["id"]):  # a best-effort window of a page PDF, not the filer's clue box
             more = scan_crop.more_tiles(puzzle["id"])
             view["scan"] += ("; the Gale page cut in tiles for reading" + (
                 f", this is the first, Read the others too: {', '.join(map(str, more))}" if more else "")
@@ -1317,7 +1337,7 @@ def file_printed_rows(draft, page_get=None):
             # verdict while the media disk is away (times-20658, 12-05: 29 checked clues put back).
             if reworded and why.startswith(V.WEB_PAGE):
                 pass            # proved above, from the page itself
-            elif reworded and v[1].startswith(V.SCAN_READ) and downloads.disk_missing():
+            elif reworded and v[1].startswith(V.SCAN_READ) and downloads.disk_missing() and not _lent_beside(puzzle["id"]):
                 problems.append("cites the scan, which cannot be opened now (the media disk is away): drop the row, "
                                 "put the clue's text back as it was and leave the entry null")
             elif reworded and not v[1].startswith(V.SCAN_READ):

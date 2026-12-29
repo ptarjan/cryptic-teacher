@@ -301,6 +301,22 @@ def can_crop(pid, cache=None, crops=None):
     return True
 
 
+#: The folder of the pictures home lent this cloud session (tools/cloud_pictures.py), set by tools/cloud_run.sh alone.
+LENT_ENV = "CT_LENT_PICTURES"
+
+
+def lent(pid):
+    """The pictures of `pid` home lent to this cloud session, its first and then its tiles in order; [] when there are
+    none. The page itself stays at home, so they are all there is of it here."""
+    d = os.environ.get(LENT_ENV)
+    first = pathlib.Path(d or ".") / f"{pid}.png"
+    return [first, *_tiles_in(first.parent, pid)] if d and first.is_file() else []
+
+
+def _tiles_in(d, pid):
+    return sorted(d.glob(f"{pid}.t[0-9]*.png"), key=lambda p: int(p.stem.rsplit(".t", 1)[1]))
+
+
 def _folder(pid, crops=None, local=None):
     """The folder `pid`'s clue picture and its companions are read from: the local one, or <crops>/clues when only that
     one holds a picture."""
@@ -350,6 +366,8 @@ def crop(pid, cache=None, crops=None, cut=True, local=None):
     by, the page itself is cut instead (gale_crop): the Gale PDF the puzzle's docId names, or the leaf it was filed from.
     With `cut` false everything is looked for and nothing is written (can_crop): the
     path is where the crop would be."""
+    if pictures := lent(pid):
+        return pictures[0]
     cache, crops = cache or CACHE, crops or CROPS
     puzzle = read_puzzle_file(resolve_puzzle(pid))
     if not edition_commit.off_a_scan(puzzle):
@@ -741,8 +759,7 @@ def _tiles(page, region, out):
 
 def more_tiles(pid, crops=None, local=None):
     """The paths of `pid`'s tiles after the first (<id>.t2.png ...) a Gale page was cut into, in order."""
-    d = _folder(pid, crops, local)
-    return sorted(d.glob(f"{pid}.t[0-9]*.png"), key=lambda p: int(p.stem.rsplit(".t", 1)[1]))
+    return lent(pid)[1:] or _tiles_in(_folder(pid, crops, local), pid)
 
 
 def gale_crop(pid, puzzle, crops, cut=True, cache=None, local=None):
@@ -836,6 +853,8 @@ def zoom(pid, fractions, local=None, nth=""):
     """The path of the PNG of the region `fractions` (x0, y0, x1, y1, each 0-1 of the page) of `pid`'s Gale
     page PDF, at the scan's resolution (_cut); NoCrop says why not. `nth` names a later zoom of the same id in one
     call, which would else overwrite the first."""
+    if pictures := lent(pid):
+        raise NoCrop("the page is not here to zoom into, only these pictures of it: " + ", ".join(map(str, pictures)))
     puzzle = read_puzzle_file(resolve_puzzle(pid))
     x0, y0, x1, y1 = fractions
     if not (0 <= x0 < x1 <= 1 and 0 <= y0 < y1 <= 1):
