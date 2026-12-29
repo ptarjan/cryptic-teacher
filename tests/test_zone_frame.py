@@ -51,6 +51,17 @@ gray, top = grid_image(0)
 whole = gray[:SIDE]
 assert t.zone_frame(whole) == t.trove_grid.largest_component(whole < t.trove_grid.otsu(whole))
 
+# A grid whose ink falls in two halves, each spanning half the image both ways, has no frame: it is read whole.
+halves = np.full((600, 600), 255, np.uint8)
+halves[10:320, 10:590] = 0
+halves[340:590, 10:590] = 0
+assert t.zone_frame(halves) is None
+
+# A heading with one letter misread still names its puzzle.
+assert t.zone_heading("Yesierday's solution") == ()
+assert t.zone_heading("Yesterday's Australian cryptic") == ("australian", "cryptic")
+assert t.zone_heading("Saturday's solution") is None
+
 # The reread: a row whose zone read failed (none matching its blocks, or none cached) under an older zone reader is due once
 # more; one refused by the current reader is not.
 row = {"id": "canberra-860303", "inputs": "x", "zoneAt": "2026-12-10T20:00:00+00:00", "zonePair": "",

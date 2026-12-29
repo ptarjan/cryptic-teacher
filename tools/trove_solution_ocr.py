@@ -3638,7 +3638,9 @@ def find_solution(puzzle_dir, grid, day, cache=CACHE, articles=None):
 ZONE_CELL = 40
 #: "Yesterday's solution", "Yesterday's Australian cryptic": the Canberra Times from 1982 prints one under a grid in
 #: the next day's crossword article; the words between "Yesterday's" and the noun are what names the puzzle.
-YESTERDAY_HEADING = re.compile(r"yesterday.?s\s+((?:[a-z]+\s+){0,3}?)(solutions?|cryptic|crossword|quick|puzzle)\b", re.I)
+#: The OCR may misread one letter of "yesterday" ("Yesierday's solution", 116373599).
+_YESTERDAY = "|".join("yesterday"[:i] + "[a-z]" + "yesterday"[i + 1:] for i in range(len("yesterday")))
+YESTERDAY_HEADING = re.compile(rf"(?:{_YESTERDAY}).?s\s+((?:[a-z]+\s+){{0,3}}?)(solutions?|cryptic|crossword|quick|puzzle)\b", re.I)
 #: Words of such a heading that name no puzzle.
 HEADING_PLAIN = {"solution", "solutions", "crossword", "puzzle", "the", "and"}
 #: The days before an article the pairing looks back over: find_solution's own.
@@ -3648,8 +3650,9 @@ ZONE_WINDOW = 9
 #: (2: zone_frame takes a grid cut taller than itself, a column's clue lines above it and its caption under it; 3: pairs.tsv
 #: rows of a lag other than one are no pairs, and wide_zone looks through the full-scale images of the next two days' articles, the window of rivals being WIDE_WINDOW days either side;
 #: 4: zone_lattice finds the cells of a grid printed inside a thick frame and a white gutter, or in small blocks with no rules between
-#: the cells: the frame's outer rules (lattice(tight=True)) put them a part of a cell out, and a paper cut at BLOCK_PAPER misjudged the blocks).
-ZONE_READER = 4
+#: the cells: the frame's outer rules (lattice(tight=True)) put them a part of a cell out, and a paper cut at BLOCK_PAPER misjudged the blocks;
+#: 5: zone_frame no longer cuts a zone to a patch of ink that is not square, and a heading with one letter of "yesterday" misread is one).
+ZONE_READER = 5
 
 
 def zone_heading(ocr):
@@ -3959,16 +3962,12 @@ def zone_gray(path, n):
 
 
 def zone_frame(gray):
-    """(x0, y0, x1, y1) of the grid in a zone image, or None when the image is the grid and little else (or none is found).
-    The largest patch of ink when it spans half the image each way. A zone cut taller than its grid (12-10: the clue lines
-    above it and the caption "Yesterday's solution" under it, a column rule beside it) has no such largest patch, and
-    lattice(tight=True) then took the text's lines for the frame (100+ of the failed reads of 12-10, block agreement
-    0.5-0.8): the grid is then the largest ink patch that is square (0.85-1.18, as whole_ink takes a grid) and spans
-    half the image's width."""
+    """(x0, y0, x1, y1) of the grid in a zone image, or None when none is found: the largest patch of ink that is square
+    (0.85-1.18, as whole_ink takes a grid) and spans half the image's width. A zone cut taller than its grid holds the clue
+    lines above it and the caption "Yesterday's solution" under it, and lattice(tight=True) would take the text's lines for
+    the frame. A patch that is not square is no grid: a grid's ink may fall in two halves, each spanning half the image both
+    ways (122424181's zone6), and the image is then read whole."""
     ink = gray < trove_grid.otsu(gray)
-    box = trove_grid.largest_component(ink)
-    if box and 2 * (box[2] - box[0]) >= gray.shape[1] and 2 * (box[3] - box[1]) >= gray.shape[0]:
-        return box
     for _, (x0, y0, x1, y1) in trove_grid.patches(ink)[:ZONE_PATCHES]:
         if 2 * (x1 - x0) >= gray.shape[1] and 0.85 <= (x1 - x0) / max(1, y1 - y0) <= 1.18:
             return x0, y0, x1, y1
