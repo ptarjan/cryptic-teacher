@@ -382,8 +382,12 @@ def date_problems(base, changed, head=None):
                     return n, found, f"{series}-{n}"
             return None
 
+        def jumbo(who, _day):
+            at = listed[series][series_meta.parse_id(who)[1]]
+            return integrity_dates.is_jumbo(json.loads(blobs(head, [at])[at]))
+
         flags = integrity_dates.order_flags(day, pid, nearest(n for n in reversed(others) if n < number),
-                                            nearest(n for n in others if n > number))
+                                            nearest(n for n in others if n > number), jumbo)
         lines += [f"{path}: {flag} {finding}" for flag, _, finding in flags]
     return lines
 

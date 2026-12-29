@@ -100,4 +100,38 @@ integrity_dates.check_dates([("times", 26622, D(2017, 1, 15), "times-26622"),
                              ("times", 26623, D(2017, 1, 16), "times-26623")], flags)
 check("the corpus check names it", [f[:2] for f in flags] == [("DATE", "times-26622")])
 
+# An FT jumbo is an extra in the paper of the prize puzzle numbered next (17,505 and 17,506, both 26 August 2023).
+folder = puzzle_paths.PUZZLE_DIR / "ftcryptic" / "2023"
+folder.mkdir(parents=True)
+
+
+def ft_day(new, filed):
+    """What refuses each ordering of (number, day, rows) puzzles: `new` written beside `filed`, then all in the corpus."""
+    def puzzle(n, day, rows):
+        return {"id": f"ftcryptic-{n}", "number": n, "date": day, "dimensions": {"rows": rows, "cols": rows}}
+
+    for path in folder.iterdir():
+        path.unlink()
+    for one in filed:
+        (folder / f"ftcryptic-{one[0]}.json").write_text(json.dumps(puzzle(*one)))
+    said = []
+    try:
+        integrity_dates.refuse_misdated_write(puzzle(*new))
+    except puzzle_integrity.RefusedWrite as e:
+        said.append(str(e))
+    (folder / f"ftcryptic-{new[0]}.json").write_text(json.dumps(puzzle(*new)))
+    found = []
+    integrity_dates.check_dates([("ftcryptic", n, D.fromisoformat(d), f"ftcryptic-{n}") for n, d, _ in (new, *filed)], found)
+    return bool(said), bool(found)
+
+
+SAT, FRI = "2023-08-26", "2023-08-25"
+check("a jumbo is filed on the day of the prize numbered next", ft_day((17505, SAT, 23), [(17506, SAT, 15)]) == (False, False))
+check("...and the prize beside a jumbo filed first", ft_day((17506, SAT, 15), [(17505, SAT, 23)]) == (False, False))
+check("two ordinary puzzles share no day", ft_day((17505, SAT, 15), [(17506, SAT, 15)]) == (True, True))
+check("nor do two jumbos", ft_day((17505, SAT, 23), [(17506, SAT, 23)]) == (True, True))
+check("nor a jumbo and the puzzle before it", ft_day((17505, FRI, 23), [(17504, FRI, 15)]) == (True, True))
+check("nor a jumbo and one two numbers on", ft_day((17505, SAT, 23), [(17507, SAT, 15)]) == (True, True))
+check("and a jumbo is never dated after it", ft_day((17505, "2023-08-28", 23), [(17506, SAT, 15)]) == (True, True))
+
 sys.exit(1 if fails else 0)

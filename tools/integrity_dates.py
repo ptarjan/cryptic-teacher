@@ -11,6 +11,7 @@ from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 from itertools import pairwise
 
+import gitio
 import provenance
 import puzzle_paths
 import series as series_meta
@@ -38,10 +39,39 @@ def date_of(puzzle):
         return None
 
 
+#: The most rows of an ordinary puzzle in a series whose paper prints a jumbo as an extra on a prize puzzle's day.
+#: The FT's 17,505 (a jumbo) and 17,506 were both printed on 26 August 2023, 18,251 and 18,252 on 27 December 2025.
+ORDINARY_ROWS = {"ftcryptic": 15}
+
+
+def is_jumbo(puzzle):
+    """Is `puzzle`'s grid bigger than its series' ordinary one (ORDINARY_ROWS)?"""
+    most = ORDINARY_ROWS.get(series_meta.of(puzzle))
+    return most is not None and ((puzzle.get("dimensions") or {}).get("rows") or 0) > most
+
+
+def filed_jumbo(pid, day):
+    """is_jumbo of the filed puzzle `pid`, dated `day`; read from HEAD where a sparse checkout leaves it out."""
+    path = puzzle_paths.find(pid)
+    if path:
+        return is_jumbo(json.loads(path.read_text(encoding="utf-8")))
+    source = gitio.blobs([f"HEAD:puzzles/{series_meta.parse_id(pid)[0]}/{day.year}/{pid}.json"])[0]
+    return bool(source) and is_jumbo(json.loads(source))
+
+
+def shares_day(below, above, jumbo=filed_jumbo):
+    """May `below` and `above`, each (number, day, id), have one date? Only a jumbo and the ordinary puzzle numbered
+    next after it. `jumbo(id, day)` says whether a puzzle is one, asked only of a pair that could."""
+    (a, da, first), (b, db, second) = below, above
+    if da != db or b != a + 1 or series_meta.parse_id(first)[0] not in ORDINARY_ROWS:
+        return False
+    return jumbo(first, da) and not jumbo(second, db)
+
+
 def check_dates(held, flags):
     """A series' dates rise with its numbers: one puzzle per issue, numbered in
     the order they are printed. A later number dated on or before an earlier
-    one is a date read off the wrong day. A series that renumbered
+    one is a date read off the wrong day, but for a jumbo's (shares_day). A series that renumbered
     (series.py renumberedBelow) is checked one numbering at a time. `held` is (series, number, day, id)
     per puzzle, the day a datetime.date or None."""
     import puzzle_integrity  # lazy: it imports this module
@@ -56,8 +86,9 @@ def check_dates(held, flags):
         dated = [(n, d, pid) for n, d, pid in rows if d is not None]
         for n, day, pid in dated:
             flags.extend(weekday_flags(series, n, day, pid))
-        for (a, da, _), (_b, db, pid) in pairwise(dated):
-            if db <= da:
+        for before, after in pairwise(dated):
+            (a, da, _), (_b, db, pid) = before, after
+            if db <= da and not shares_day(before, after):
                 finding = f"dated {db}, not after {series}-{a}'s {da}"
                 if (pid, finding) not in puzzle_integrity.PUBLISHED_WRONG:
                     flags.append(("DATE", pid, finding))
@@ -152,17 +183,25 @@ def filed_neighbours(puzzle, steady=None):
     return nearest(below[::-1]), nearest(above)
 
 
-def order_flags(day, pid, below, above):
+def order_flags(day, pid, below, above, jumbo=filed_jumbo):
     """[("DATE", pid, finding)] for a puzzle `pid` dated `day` whose nearest filed numbers below and above it
     (each (number, day, id) or None) do not put it after the one and before the other: the rule the DATE check, the
-    write gate and a filer's title placement (file_archive_org_puzzles.telegraph_number_off) share."""
+    write gate and a filer's title placement (file_archive_org_puzzles.telegraph_number_off) share. A jumbo may have
+    its neighbour's day (shares_day, which `jumbo` is for)."""
     import puzzle_integrity  # lazy: it imports this module
     flags = []
-    if below and day <= below[1]:
+
+    def shared(first, second):
+        if series_meta.parse_id((first or second)[2])[0] not in ORDINARY_ROWS:
+            return False
+        here = (series_meta.parse_id(pid)[1], day, pid)
+        return shares_day(first or here, second or here, jumbo)
+
+    if below and day <= below[1] and not (day == below[1] and shared(below, None)):
         finding = f"dated {day}, not after {below[2]}'s {below[1]}"
         if (pid, finding) not in puzzle_integrity.PUBLISHED_WRONG:
             flags.append(("DATE", pid, finding))
-    if above and day >= above[1]:
+    if above and day >= above[1] and not (day == above[1] and shared(None, above)):
         finding = f"dated {day}, not before {above[2]}'s {above[1]}"
         if (pid, finding) not in puzzle_integrity.PUBLISHED_WRONG:
             flags.append(("DATE", pid, finding))
@@ -196,14 +235,17 @@ def check_new_date(old, new, flags):
         flags.extend(weekday_flags(*series_meta.parse_id(pid), day, pid))
     except (AssertionError, ValueError):
         pass  # no id of a series: check_puzzle's finding
+    def jumbo(who, when):
+        return is_jumbo(new) if who == pid else filed_jumbo(who, when)
+
     below, above = filed_neighbours(new)
-    found = order_flags(day, pid, below, above)
+    found = order_flags(day, pid, below, above, jumbo)
     if found:
         # a lone stray that Held.steady discards (a misnumbered file far off both flanks' offsets) blocks no neighbour;
         # the stray itself is neither rewritten nor removed here
         steady = steady_numbers(new)
         if steady is not None:
-            found = order_flags(day, pid, *filed_neighbours(new, steady))
+            found = order_flags(day, pid, *filed_neighbours(new, steady), jumbo)
     flags.extend(found)
 
 
