@@ -827,6 +827,13 @@ tree.
   else: it parts no lights, and nothing that finds or numbers lights reads it. An
   edge that is a bar is in `bars` alone, and a dotted edge lies between two white
   squares (`tools/puzzle_integrity.py` `dotted_faults`).
+- `blank` is an area the paper prints blank and white, neither squares nor black:
+  a string per row, `o` for a cell of the area, `.` for any other. The grid holds
+  those cells black, so no light or letter is in them; they are drawn white with
+  no lines inside and the area's edge drawn (`blank_faults`).
+- `drawn` is lines the paper prints over the grid, decoration only:
+  `[{"points": [[x, y], ...], "dashed": true}]`, in squares from the top left
+  corner, fractions allowed; `dashed` absent is solid (`drawn_faults`).
 
 ## Provenance: where the puzzle, its grid and its answers each came from
 

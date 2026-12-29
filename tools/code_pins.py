@@ -227,4 +227,8 @@ STANDS = {
     # changes. The readKey is the one warm_first._own_read_key hashes, by read_edition's reach.
     "795e2f658ec8c329": "091804815e438dfb",  # the readKey: laptop_ocr.read_key, warm_first
     "4d601c95032c1a9b": "52284f98c3f1cb89",  # file_gale_listener's join_key
+    # A typed puzzle may hold `blank` and `drawn`, read off a typed page's eye table and checked by check_extra_cells.
+    # Nothing a scan is read or joined by changes. (Each stands for the key the code had just before.)
+    "9bf4e9c3be9d4114": "091804815e438dfb",  # the readKey: laptop_ocr.read_key, warm_first
+    "750403af4f0c72b4": "52284f98c3f1cb89",  # file_gale_listener's join_key
 }

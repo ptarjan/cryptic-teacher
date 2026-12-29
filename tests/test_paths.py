@@ -230,6 +230,31 @@ for bad in ("", "1", "1 above", "1 below, 1 below", "1 below,"):
 check("every typed dotted line has two agreeing readings", all(
     len(r) == 2 and r[0] == r[1] for r in file_typed_pages.seen_dotted().values()))
 
+# A blank area lies on black cells, a drawn line on the grid.
+def shape_faults(**keys):
+    """(the CELLS faults, the schema's faults) of LISTED with `keys`."""
+    flags, puzzle = [], {**LISTED, **keys}
+    puzzle_integrity.check_extra_cells(puzzle, "listed", flags)
+    return ([why for _, _, why in flags],
+            [why for why in puzzle_schema.validate(puzzle_schema.order(puzzle)) if "blank" in why or "drawn" in why])
+
+
+check("a blank area on a black cell passes", shape_faults(blank=[".o..", "....", "....", "...."]) == ([], []))
+check("a blank cell on a white square is flagged",
+      "white square" in str(shape_faults(blank=["....", "..o.", "....", "...."])[0]))
+check("a blank area of another shape, or of no cell, is flagged",
+      "4 rows of 4" in str(shape_faults(blank=["..o."])[0]) and "no cell" in str(shape_faults(blank=["...."] * 4)[0]))
+check("a drawn line on the grid passes", shape_faults(drawn=[{"points": [[0, 0.5], [4, 4]], "dashed": True}]) == ([], []))
+check("a drawn line off the grid is flagged",
+      "off the grid" in str(shape_faults(drawn=[{"points": [[0, 0], [4.1, 1]]}])[0]))
+check("a drawn line of one point is refused", shape_faults(drawn=[{"points": [[0, 0]]}])[1] != [])
+two = [["o.", ".."]] * 2
+check("two agreeing readings give the shape, one or two that differ hold the page",
+      file_typed_pages.shape_values({"blank": two}) == ({"blank": ["o.", ".."]}, None)
+      and all(file_typed_pages.shape_values({"blank": r})[1].startswith("held") for r in (two[:1], [two[0], [".o", ".."]])))
+check("every typed shape has two agreeing readings", all(
+    file_typed_pages.shape_values(seen)[0] is not None for seen in file_typed_pages.seen_shapes().values()))
+
 heads = ["ZONE ONE, Across then Down."] * 2
 check("agreeing typed headings end the preamble, once", all(
     file_typed_pages.headed_preamble(p, heads) == ("Three zones. ZONE ONE, Across then Down.", None)

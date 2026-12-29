@@ -1370,6 +1370,26 @@ def entry_letters(puzzle):
     return out
 
 
+def blank_faults(puzzle, white):
+    """What is wrong with the puzzle's `blank` area, the squares of `white` being its white ones: rows of another shape
+    than the grid's, no cell at all, or a cell that is a square of the grid or carries a mark."""
+    rows, cols, blank = puzzle["dimensions"]["rows"], puzzle["dimensions"]["cols"], puzzle["blank"]
+    if len(blank) != rows or any(len(row) != cols for row in blank):
+        return [f"`blank` is not {rows} rows of {cols}"]
+    area = {(x, y) for y, row in enumerate(blank) for x, ch in enumerate(row) if ch == "o"}
+    marked = {(m.get("x"), m.get("y")) for m in puzzle.get("marked") or []}
+    out = [f"the blank cell ({x}, {y}) is a white square" for x, y in sorted(area & set(white))]
+    out += [f"the blank cell ({x}, {y}) is marked" for x, y in sorted(area & marked)]
+    return out if area else ["`blank` has no cell"]
+
+
+def drawn_faults(puzzle):
+    """What is wrong with the puzzle's `drawn` lines: a point off the grid."""
+    rows, cols = puzzle["dimensions"]["rows"], puzzle["dimensions"]["cols"]
+    return [f"a drawn line's point ({x}, {y}) is off the grid" for line in puzzle["drawn"]
+            for x, y in line["points"] if not (0 <= x <= cols and 0 <= y <= rows)]
+
+
 def dotted_faults(puzzle, white):
     """What is wrong with the puzzle's `dotted` line, the squares of `white` being its white ones: rows of another shape
     than the grid's, no line at all, or an edge that is the grid's own, a black square's or a bar."""
@@ -1448,6 +1468,10 @@ def check_extra_cells(puzzle, flags):
             flags.append(("CELLS", pid, f"marked square ({at[0]}, {at[1]}) has an empty text"))
     if "dotted" in puzzle:
         flags.extend(("CELLS", pid, why) for why in dotted_faults(puzzle, letters))
+    if "blank" in puzzle:
+        flags.extend(("CELLS", pid, why) for why in blank_faults(puzzle, letters))
+    if "drawn" in puzzle:
+        flags.extend(("CELLS", pid, why) for why in drawn_faults(puzzle))
     for p in puzzle.get("printed") or []:
         x, y, letter = p.get("x"), p.get("y"), p.get("letter")
         if (x, y) not in letters:

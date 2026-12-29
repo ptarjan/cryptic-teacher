@@ -25,6 +25,14 @@ import { esc } from "./text.js";
         const c = S.cells[y][x];
         if (!c) {
           div.className = "cell block";
+          // An area the page leaves blank and white: its edge is drawn where it meets the rest of the grid.
+          const blank = (dx, dy) => S.P.blank && (S.P.blank[y + dy] || "")[x + dx] === "o";
+          if (blank(0, 0)) {
+            const { cols, rows } = S.P.dimensions;
+            div.className += " blank" + [["t", 0, -1], ["r", 1, 0], ["b", 0, 1], ["l", -1, 0]].filter(([, dx, dy]) =>
+              x + dx >= 0 && x + dx < cols && y + dy >= 0 && y + dy < rows && !blank(dx, dy))
+              .map(([side]) => " blank-" + side).join("");
+          }
           // U+FE0E asks for the plain glyph: a phone draws a bare arrow as a coloured emoji.
           const mark = (S.P.marked || []).find((m) => m.black && m.x === x && m.y === y);
           if (mark) div.innerHTML = `<span class="mark">${esc(mark.text)}\uFE0E</span>`;
@@ -64,6 +72,14 @@ import { esc } from "./text.js";
         }
         grid.appendChild(div);
       }
+    }
+    // Lines the page prints over the grid, in squares from its top left. Drawn as SVG so that they print.
+    if (S.P.drawn) {
+      const { cols, rows } = S.P.dimensions;
+      grid.insertAdjacentHTML("beforeend", `<svg class="drawn" viewBox="0 0 ${cols} ${rows}" ` +
+        `preserveAspectRatio="none" aria-hidden="true">` + S.P.drawn.map((l) =>
+          `<polyline${l.dashed ? ' class="dashed"' : ""} points="${l.points.map(([x, y]) => `${+x},${+y}`).join(" ")}" ` +
+          `vector-effect="non-scaling-stroke"/>`).join("") + `</svg>`);
     }
     // A barred grid's bars, and the dotted line a paper divides its areas with: "r" on a cell is one on its right, "b"
     // one below it, "+" both.

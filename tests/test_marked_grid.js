@@ -46,4 +46,12 @@ main(async () => {
     "a square in no entry is drawn unshaded and can still be typed in: " + shown);
   draw({ unclued: [light(2, 1, "F")], marked: [{ x: 2, y: 1, shaded: true }] });
   check(wears(element("grid").children[5], "shaded"), "unless the paper shades it");
+  // Two black squares left blank and white: the line between them is not drawn, nor one on the grid's own edge.
+  draw({ entries: [across(1, 0, "ABC"), across(2, 1, "D")], blank: ["...", ".oo"],
+         drawn: [{ points: [[0, 0.5], [1.5, 2]], dashed: true }] });
+  const [, , , , left, right] = element("grid").children;
+  check(left.className === "cell block blank blank-t blank-l" && right.className === "cell block blank blank-t",
+    "a blank area is edged where it meets the rest of the grid: " + [left.className, right.className]);
+  check(element("grid").innerHTML.includes('<polyline class="dashed" points="0,0.5 1.5,2"'),
+    "drawn lines are laid over the grid: " + element("grid").innerHTML);
 });

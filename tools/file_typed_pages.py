@@ -19,7 +19,8 @@ holds the readers' whole answers, listener-<n>.<reader>.json (listed_puzzle). Wh
 squares (they stand inside the clue, or a reader mistyped one), a row in data/listener_lists_eye.tsv gives them. The
 squares a page marks (outlined, printed in, shaded), on these pages and the other Listeners, are two rows in
 data/listener_marks_eye.tsv (MARKS_SEEN), and a dotted line that divides a grid's areas two in
-data/listener_dotted_eye.tsv (DOTTED_SEEN). Headings it prints among the clues to name zones of the grid are two rows in
+data/listener_dotted_eye.tsv (DOTTED_SEEN). An area it leaves blank and white, or lines drawn over the grid, are two rows in
+data/listener_shape_eye.tsv (SHAPES_SEEN). Headings it prints among the clues to name zones of the grid are two rows in
 data/listener_headings_eye.tsv (HEADINGS_SEEN) and end the preamble.
 
 A <id> is <series>-<number>, <series>-<number>_<day> (two pages take the number), or <series>-<day>[a-z] (identified): the number is then the one printed on the page (--numbers,
@@ -3794,6 +3795,32 @@ def dotted_rows(readings, cols, rows):
                     for n in range(y * cols + 1, (y + 1) * cols + 1)) for y in range(rows)], None
 
 
+#: What a page prints that shapes no light, read off it by eye: an area of the grid left blank and white, and lines
+#: drawn over the grid. A row is a reading of one of the puzzle's attributes, as the JSON the puzzle holds; two a page
+#: and attribute, which must agree.
+SHAPES_SEEN = Path(__file__).resolve().parent / "data" / "listener_shape_eye.tsv"
+
+
+def seen_shapes(path=SHAPES_SEEN):
+    """{page: {attribute: [one reading's value]}} of SHAPES_SEEN's rows that say who looked."""
+    out = collections.defaultdict(lambda: collections.defaultdict(list))
+    for line in path.read_text(encoding="utf-8").splitlines()[1:]:
+        page, attribute, value, who = line.split("\t")
+        if attribute not in ("blank", "drawn"):
+            raise ValueError(f"{page}: not an attribute read off a page by eye: {attribute!r}")
+        if who.strip():
+            out[page][attribute].append(json.loads(value))
+    return {page: dict(seen) for page, seen in out.items()}
+
+
+def shape_values(readings):
+    """({attribute: value} of one page's readings (seen_shapes), None), or (None, why the page is held)."""
+    for attribute, values in readings.items():
+        if len(values) < 2 or any(v != values[0] for v in values):
+            return None, f"held: the page prints `{attribute}`, and no two readings of which agree are typed"
+    return {attribute: values[0] for attribute, values in readings.items()}, None
+
+
 #: The headings a page prints among its clues to name zones of its grid, typed off the page: a row a reading, two a
 #: page. `headings` is the text to end the preamble with, in the page's words.
 HEADINGS_SEEN = Path(__file__).resolve().parent / "data" / "listener_headings_eye.tsv"
@@ -4409,7 +4436,8 @@ def main(argv=None):
                             "version": gjr.VERSION, "whole": True, "wrote": True, "typed": True})
 
     def mark_page(pid, puzzle):
-        """Put the page's typed marks (MARKS_SEEN), dotted line (DOTTED_SEEN) and clue headings (HEADINGS_SEEN) on
+        """Put the page's typed marks (MARKS_SEEN), dotted line (DOTTED_SEEN), shapes (SHAPES_SEEN) and clue headings
+        (HEADINGS_SEEN) on
         `puzzle`; why the page is held, or None."""
         if "headings" not in cache:
             cache["headings"] = seen_headings()
@@ -4425,6 +4453,13 @@ def main(argv=None):
             if why:
                 return why
             puzzle["dotted"] = lines
+        if "shapes" not in cache:
+            cache["shapes"] = seen_shapes()
+        if shapes := cache["shapes"].get(pid):
+            values, why = shape_values(shapes)
+            if why:
+                return why
+            puzzle.update(values)
         if "marks" not in cache:
             cache["marks"] = seen_marks()
         if not (marks := cache["marks"].get(pid)):
