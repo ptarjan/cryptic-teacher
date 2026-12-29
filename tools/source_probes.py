@@ -310,16 +310,13 @@ def wp_asks(probe, target):
     if target.unit != "numbers":
         return []
     term = query_term(target.series)
-    return [Ask(f"{term} {n}", f"https://{probe.host}/wp-json/wp/v2/posts?per_page=10&_fields=id,link,title,date&"
+    return [Ask(f"{term} {n}", f"https://{probe.host}/wp-json/wp/v2/posts?per_page=10&_fields=id,link,title,date,content&"
                 + urllib.parse.urlencode({"search": f"{term} {n}"}), "http") for n in samples(target)]
 
 
-#: (blog, series) -> why its posts are no source: they were read and carry no clue text (settled, never a hit).
-BLOG_SETTLED = {
-    ("fifteensquared", "listener"): "its Listener posts are solver commentary only: no clues, no answer list, no "
-                                    "grid table, one photo or scan (read 2026-12-16: Nos 4848, 4850, 4898, 4901, "
-                                    "4911, 4922, 4924, 4935, 4946)",
-}
+#: A clue's printed letter count, "(7)" or "(2-3,4)", and how many of them a post that prints its clues has at least.
+LETTER_COUNT = re.compile(r"\(\d[\d\s,'\u2019-]*\)")
+MIN_CLUES = 10
 
 
 def wp_judge(probe, target, ask, reply):
@@ -332,12 +329,13 @@ def wp_judge(probe, target, ask, reply):
     n = int(ask.key.rsplit(" ", 1)[1])
     found = [p for p in posts if names_number(target.series, n, p["title"]["rendered"])]
     blog = probe.name.removeprefix("wp_")
-    if found and (blog, target.series) in BLOG_SETTLED:
-        return Verdict("miss", [f"No {n}: {found[0]['link']} - {BLOG_SETTLED[(blog, target.series)]}"])
     held = cached_post_ids(blog)
     fresh = [p for p in found if p.get("id") not in held]
+    printed = [p for p in fresh if len(LETTER_COUNT.findall(_plain(p["content"]["rendered"]))) >= MIN_CLUES]
+    if printed:
+        return Verdict("hit", [p["link"] for p in printed[:3]], "fan-blog", (n,))
     if fresh:
-        return Verdict("hit", [p["link"] for p in fresh[:3]], "fan-blog", (n,))
+        return Verdict("miss", [f"No {n}: {p['link']} prints no clues" for p in fresh[:3]])
     if found:
         return Verdict("miss", [f"No {n}: {p['link']} is already in the blog cache" for p in found[:3]])
     return Verdict("miss", [f"{len(posts)} posts, none of No {n}"])
@@ -441,7 +439,7 @@ PROBES = [
            host="web.archive.org"),
     _probe("arquivo_cdx", "memento_cdx", tuple(CDX_PREFIXES), (1996, 2010), 180, cdx_asks, cdx_judge, host="arquivo.pt"),
     *[_probe(f"wp_{name}", "wp_search", None, (year, 2030), 90, wp_asks, wp_judge, host=host,
-             v=4 if name == "fifteensquared" else 3)  # 4: its Listener posts settled (BLOG_SETTLED)
+             v=5)
       for name, (host, year) in BLOGS.items()],
     _probe("web_search_numbered", "web_search", None, (1900, 2030), 180, search_asks, search_judge, browser=True),
     _probe("web_search_setters", "web_search", tuple(SETTERS), (1900, 2030), 365, search_asks, search_judge,

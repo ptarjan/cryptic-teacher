@@ -198,19 +198,22 @@ check(v.status == "candidate" and len(v.evidence) == 1, v)
 check(cdx.judge(cdx, nation, sp.Ask("k", "u", "http"), sp.Reply(403, "")).status == "blocked", "403 is blocked")
 check(cdx.asks(cdx, nation)[0].url.startswith("https://web.archive.org/cdx/search/cdx?"), "cdx url")
 
-# Fan blog: a post titled with the number is a hit for that number (a settled series, fifteensquared's
-# Listener, is a miss: its posts carry no clues).
+# Fan blog: a post titled with the number that prints the clues is a hit for that number; one with answers or
+# commentary alone is a miss.
+CLUES = "<p>" + "</p><p>".join(f"{i} Some clue ({i % 9 + 1},4)" for i in range(1, 29)) + "</p>"
 wp = next(p for p in sp.PROBES if p.name == "wp_fifteensquared")
 lt = sp.Target("listener", 4800, 4899, "numbers", ("2022-01-01", "2024-01-01"))
-posts = json.dumps([{"link": "https://www.fifteensquared.net/2023/x", "title": {"rendered": "Listener 4,805: Name by Setter"}}])
+posts = json.dumps([{"link": "https://www.fifteensquared.net/2023/x", "title": {"rendered": "Listener 4,805: Name by Setter"},
+                     "content": {"rendered": "<p>1. LIES (2) solver commentary</p>"}}])
 v = wp.judge(wp, lt, sp.Ask("Listener 4805", "u", "http"), sp.Reply(200, posts))
-check(v.status == "miss" and "commentary only" in v.evidence[0], ("settled Listener posts are no hit", v))
+check(v.status == "miss" and "prints no clues" in v.evidence[0], ("a post without clues is no hit", v))
 check(wp.judge(wp, lt, sp.Ask("Listener 4806", "u", "http"), sp.Reply(200, posts)).status == "miss", "other number is a miss")
 check(not sp.in_era(wp, T1950), "fifteensquared starts 2008: its era skips 1950")
 
 
 def titled(*titles):
-    return json.dumps([{"link": f"https://www.fifteensquared.net/{i}", "title": {"rendered": t}} for i, t in enumerate(titles)])
+    return json.dumps([{"link": f"https://www.fifteensquared.net/{i}", "title": {"rendered": t},
+                        "content": {"rendered": CLUES}} for i, t in enumerate(titles)])
 
 
 # A hit needs the right series and the whole number: 737 is not the tail of Times 27,737 or Financial Times 17,737,
