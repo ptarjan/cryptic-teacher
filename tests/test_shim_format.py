@@ -83,6 +83,8 @@ def write_shims(out):
     # takes it as given: the packer, not view(), is what these entries exercise.
     odd = {"id": "odd-1", "series": "odd", "number": 1, "dimensions": {"cols": 3, "rows": 3},
            "source": {"acquiredBy": "tests/test_shim_format.py", "url": "x"},
+           # whole floats, which JavaScript spells as integers
+           "drawn": [{"dashed": True, "points": [[1.0, -0.0], [1.5, 2.0]]}],
            "entries": [
                # packed, with extras
                {"number": 1, "direction": "across",

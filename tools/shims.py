@@ -186,6 +186,16 @@ def pack_entry(e):
     return packed + [rest] if rest else packed
 
 
+def js_numbers(v):
+    """v with every whole float an int. JavaScript has one number for both and spells it without the ".0",
+    so this is the only spelling a shim can give back."""
+    if isinstance(v, dict):
+        return {k: js_numbers(x) for k, x in v.items()}
+    if isinstance(v, list):
+        return [js_numbers(x) for x in v]
+    return int(v) if isinstance(v, float) and v.is_integer() else v
+
+
 def browser_puzzle(puzzle):
     """The puzzle as window.CRYPTIC_PUZZLES holds it once its shim has run.
     The file goes through annotation.view_puzzle() first, so the app reads
@@ -228,7 +238,7 @@ def browser_puzzle(puzzle):
         out["entries"] = [{**e, "annotation": {**e["annotation"], "redo": True}}
                           if f"{e['number']}-{e['direction']}" in redo and isinstance(e.get("annotation"), dict) else e
                           for e in out["entries"]]
-    return out
+    return js_numbers(out)
 
 
 def browser_annotation(ann, picked=False, in_mostly_definitions=False):
