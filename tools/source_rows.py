@@ -296,8 +296,39 @@ COUNTS_STATED = re.compile(
 
 def counts_waived(puzzle):
     """Whether the printed preamble says a clue's count may differ from its light (COUNTS_STATED):
-    the count is then kept as printed and no length check holds it to the grid."""
-    return bool(COUNTS_STATED.search((puzzle or {}).get("preamble") or ""))
+    the count is then kept as printed and no length check holds it to the grid. So does a row of COUNTS_ALTERED."""
+    p = puzzle or {}
+    return bool(COUNTS_STATED.search(p.get("preamble") or "") or counts_altered(p.get("id"), p.get("preamble")))
+
+
+#: The pages whose preamble tells, in words of its own, how an answer changes before entry, so that its count is not its
+#: light's: `page`, by how many squares a light differs from its count (`across`, `down`: "-1", "-4,-3", 0 where a count
+#: may be its light's), how many lights differ (`changed`), the preamble's `words`, and who `looked` at the page.
+COUNTS_ALTERED = Path(__file__).resolve().parent / "data" / "listener_counts_altered.tsv"
+
+
+@functools.cache
+def _altered_rows(path):
+    rows = (line.split("\t") for line in path.read_text(encoding="utf-8").splitlines()[1:])
+    return {page: {"across": {int(n) for n in across.split(",")}, "down": {int(n) for n in down.split(",")},
+                   "changed": int(changed), "words": words} for page, across, down, changed, words, looked in rows if looked.strip()}
+
+
+def counts_altered(pid, preamble, path=COUNTS_ALTERED):
+    """The COUNTS_ALTERED row of page `pid`, or None: only where its words stand in `preamble`."""
+    row = _altered_rows(path).get(pid)
+    return row if row and row["words"] in quotes.straight(" ".join(str(preamble or "").split())) else None
+
+
+def misaltered(row, lights):
+    """Why `lights` ({light: (its printed count's letters, its squares)}) do not differ as `row` (counts_altered) says, or
+    None."""
+    off = {k: cells - said for k, (said, cells) in lights.items() if said and cells != said}
+    if wrong := sorted(k for k, (said, cells) in lights.items() if said and cells - said not in row[k.split("-")[1]]):
+        return f"the count of {wrong} is not off its light as the preamble's rule has it"
+    if len(off) != row["changed"]:
+        return f"{len(off)} lights differ from their counts, not the {row['changed']} the page has"
+    return None
 
 
 def symbols_waived(puzzle):

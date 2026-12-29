@@ -71,7 +71,7 @@ when the preamble's words say so (`source_rows.SYMBOLS_STATED`) and the fill hol
 answer differs takes an `alteration` with the `symbol` step (REHASHED to RE#ED), checked against the words each
 symbol stands for.
 
-Where the preamble says the printed counts are deliberately not the lights' (TLS 1626's "Apparent mistakes in the puzzle are hints", "some enumerations are wrong"), each count is filed as printed and no length check holds it to the grid (`source_rows.counts_waived`); without such words a mismatch is a misread and is refused.
+Where the preamble says the printed counts are deliberately not the lights' (TLS 1626's "Apparent mistakes in the puzzle are hints", "some enumerations are wrong"), each count is filed as printed and no length check holds it to the grid (`source_rows.counts_waived`). Where a preamble tells the change in words of its own, `data/listener_counts_altered.tsv` gives a row of those words, by how many squares a light may differ and how many do, and filing checks every light against it (`source_rows.misaltered`); without such words a mismatch is a misread and is refused. A square boxed in on all four sides, in no light, is let stand where the preamble speaks of isolated cells or `tools/data/listener_boxed_eye.tsv` lists it as seen on the printed grid.
 
 A puzzle whose grid holds digits files `digits: true`: a themed one whose preamble explains them, or one with
 no preamble whose answers are spelt with figures (127HOURS). Solutions may then hold 0-9 beside A-Z, every

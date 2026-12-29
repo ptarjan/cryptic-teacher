@@ -2368,12 +2368,13 @@ def test_printed_numbers_grid():
     assert why is None and to_usual == {"1-down": "2-down", "2-down": "3-down", "3-across": "4-across", "4-across": "5-across"}
     assert blank == ["1-across", "1-down"], blank
     for nums, keys, preamble, said in (
-            (numbers, clued, "Solve.", [says, says]), (numbers, clued, says, [says]),
             (numbers, clued, "The three unclued lights are a set.", [says, says]),
             (numbers, clued[1:], says, [says, says]), (numbers, clued + ["9-down"], says, [says, says]),
             ({**numbers, (2, 0): 5}, clued, says, [says, says]),
             ({(0, 1): 2, (0, 2): 1, (1, 0): 3, (2, 0): 4}, clued, says, [says, says])):
         assert typed.printed_lights(rows, nums, keys, preamble, said)[2], (nums, keys, preamble)
+    # the numbers run without a gap, so a light at no number has no clue, whatever the preamble says
+    assert typed.printed_lights(rows, numbers, clued, "Solve.", ["Solve.", "Solve."]) == (to_usual, blank, None)
     entries = [{"number": int(k.split("-")[0]), "direction": k.split("-")[1], "length": 3,
                 "position": {"x": x, "y": y}, "clue": {"text": k}, "solution": None}
                for k, (y, x) in (("1-across", (0, 0)), ("4-across", (1, 0)), ("5-across", (2, 0)),
@@ -2396,6 +2397,86 @@ def test_printed_numbers_grid():
     lone = {**puzzle, "entries": puzzle["entries"][2:3]}
     assert not any("crossing nothing" in f for f in apply_solution.check_geometry(lone))
     assert any("crossing nothing" in f for f in apply_solution.check_geometry({**lone, "unclued": []}))
+
+
+def test_a_light_sharing_a_clued_number_still_needs_a_row_or_a_word():
+    """Listener 4018: 1 down is clued and 1 across is not, and a light at no number stands beside them."""
+    rows, numbers = ["...", "...", "..."], {(0, 0): 1, (0, 1): 2, (1, 0): 3, (2, 0): 4}
+    clued = ["3-across", "4-across", "1-down", "2-down"]
+    page = {"readers": {"opus": (set(clued), {}), "sonnet": (set(clued), {})}}
+    said = ["Solve.", "Solve."]
+    assert "do not all say unclued" in typed.printed_lights(rows, numbers, clued, "Solve.", said, page)[2]
+    to_usual, blank, why = typed.printed_lights(rows, numbers, clued, "Solve.", said, {**page, "seen": {"1-across": (None, 3)}})
+    assert why is None and sorted(blank) == ["1-across", "3-down"] and to_usual["1-across"] == "1-across", (to_usual, blank, why)
+
+
+def test_a_boxed_square_seen_on_the_page(tmp_path):
+    table = tmp_path / "t.tsv"
+    table.write_text("page\trow\tcolumn\tlooked\nlistener-1\t2\t3\tx\n", encoding="utf-8")
+    assert typed.boxed_seen("listener-1", table) == {(1, 2)} and typed.boxed_seen("listener-2", table) == set()
+
+    class Grid:
+        order = staticmethod(str)
+        unlit = staticmethod(lambda rows: [(1, 2)])
+        stray_bar = staticmethod(lambda rows: None)
+    rows = ["..."] * 3
+    assert typed.typed_fit(Grid, rows, {}, "", {(1, 2)}) is None
+    assert typed.typed_fit(Grid, rows, {}, "", {(0, 0), (1, 2)}) and typed.typed_fit(Grid, rows, {}, "")
+
+
+def test_unclued_lights_counted_a_part_at_a_time():
+    says = ("Each of six unclued entries is part of a phrase. Three other unclued entries are synonyms. Solvers must "
+            "highlight the remaining two unclued entries. One unclued entry has lost its article.")
+    blank = [f"{n}-across" for n in range(1, 12)]
+    assert typed.counted_in_parts(says) == 11 and typed.miscounted_lights(says, blank, "have no clue") is None
+    assert typed.accounts_for(says, set(blank), set(blank)) and typed.miscounted_lights(says, blank[1:], "have no clue")
+    assert typed.counted_in_parts("The six unclued entries are a set; two unclued entries are cities.") is None
+
+
+def test_an_unnumbered_run_of_two_is_no_light():
+    """Listener 4038: two open squares with no number are filed as a run, not as an unclued light."""
+    import puzzle_integrity
+    rows = ["b..", "...", "..."]
+    puzzle = {"id": "listener-1", "dimensions": {"cols": 3, "rows": 3}, "bars": rows, "entries": [
+        {"number": n, "direction": d, "length": 3, "position": {"x": x, "y": y}, "clue": {"text": "c"}, "solution": None}
+        for n, d, x, y in ((1, "across", 0, 0), (2, "down", 1, 0), (3, "down", 2, 0), (4, "across", 0, 1), (5, "across", 0, 2))]}
+    usual = {"1-across": "1-across", "2-down": "2-down", "3-down": "3-down", "4-across": "4-across", "5-across": "5-across"}
+    numbers = {(0, 0): 1, (0, 1): 2, (0, 2): 3, (1, 0): 4, (2, 0): 5}
+    del numbers[(1, 0)], usual["4-across"]
+    numbers[(2, 0)] = 4
+    to_usual, blank, why = typed.printed_lights(rows, numbers, ["1-across", "2-down", "3-down", "4-across"], "Solve.", [])
+    assert why is None and sorted(blank) == ["4-across", "4-down"], (blank, why)
+    typed.numbered_as_printed(puzzle, rows, to_usual, blank)
+    assert puzzle["unnumberedRuns"] == [
+        {"x": 0, "y": 1, "direction": "across", "length": 3}, {"x": 0, "y": 1, "direction": "down"}], puzzle
+    assert len(puzzle["unclued"]) == 1
+    flags = []
+    puzzle_integrity.check_numbering(puzzle, flags)
+    assert not flags, flags
+
+
+def test_a_count_a_preamble_says_differs_from_its_light():
+    """Listener 4069: every down answer loses a letter before entry; the row's words must stand in the preamble."""
+    rows = typed.source_rows
+    says = "All answers must be amended prior to entry."
+    row = rows.counts_altered("listener-4069", says)
+    assert row and rows.counts_waived({"id": "listener-4069", "preamble": says})
+    assert not rows.counts_altered("listener-4069", "Solve.") and not rows.counts_waived({"id": "listener-4070", "preamble": says})
+    row = {"across": {0}, "down": {-1, 0}, "changed": 2}
+    assert rows.misaltered(row, {"1-across": (5, 5), "1-down": (6, 5), "2-down": (4, 3), "3-down": (4, 4)}) is None
+    assert rows.misaltered(row, {"1-across": (5, 4), "1-down": (6, 5)})  # an across light may not differ
+    assert rows.misaltered(row, {"1-down": (6, 4), "2-down": (4, 3)})  # by one square, not two
+    assert rows.misaltered(row, {"1-down": (6, 5), "2-down": (4, 4)})  # and two lights, not one
+
+
+def test_a_square_in_no_light_is_let_stand_only_where_the_preamble_says_so():
+    import file_gale_listener as fgl
+    rows = ["+..", "...", "..."]
+    clues = {k: ("c", None) for k in typed.lengths_of(rows)}
+    boxed = {c for c in fgl.unlit(rows)}
+    assert boxed == {(0, 0)}, boxed
+    assert "in no light" in typed.typed_fit(fgl, rows, clues, "Solve.")
+    assert typed.typed_fit(fgl, rows, clues, "The initial goes in one of the isolated cells.") is None
 
 
 def test_a_numbered_light_with_no_clue_needs_a_row_or_a_preamble_that_counts_it():

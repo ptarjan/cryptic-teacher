@@ -178,6 +178,8 @@ jigsaw = ("Clues marked * have been wrongly numbered; their solutions should be 
 check("a setter's wrongly-numbered-clues instruction is no erratum", errata.find(jigsaw) == [] and not errata.CORRECTED.search(jigsaw))
 check("the letters a solver corrects are no erratum", errata.find(
     "The misprints and the corrected letters give two ways to complete the title.") == [])
+check("nor are the letters of a list that ends on them (Listener 4084)", errata.find(
+    "The extra/omitted/corrected letters spell out a message.") == [])
 # Listener 4111, 4180: every write ran errata.apply, which dropped the setter's sentence.
 misprint = "Each clue contains a misprint that must be corrected before solving."
 kinds = ("Each clue contains a misprint that must be corrected before solving, of one of three types: addition of a "

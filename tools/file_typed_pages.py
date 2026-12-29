@@ -47,7 +47,8 @@ does; else the page is held and the lines printed (and kept in
   - Listener: file_gale_listener.join() of our stored reading with the typed clues in place of its own, on the page's
     grids; no typed clue may be lost or changed, no light left unread but one the page prints no clue for (a typed grid
     carrying its printed numbers, <id>.numbers, has its own test, printed_lights: a number no clue starts at is taken only
-    on a row of the whole page, or a preamble that names or counts the lights with no clue). Elsewhere: two readers
+    on a row of the whole page, or a preamble that names or counts the lights with no clue, and a light at no number has
+    no clue; counts a preamble says differ from the lights go by data/listener_counts_altered.tsv). Elsewhere: two readers
     typed none, our reading has no words on it, and another clue cites it, the theme line names it, or the preamble
     accounts for it (names these lights, or counts as many), or says only that lights are unclued and all five of
     unclued_listed's and unclued_joined's checks hold, one of them a row a light in data/listener_unclued_eye.tsv of what a person saw on the
@@ -97,6 +98,7 @@ with CT_DOWNLOADS=<the local copy of the scans>. A page's lone reader is held un
 
     python3 tools/file_typed_pages.py --readings typed --numbers typed/numbers.tsv --out typed.jsonl [--file]
 """
+import csv
 import argparse
 import collections
 import contextlib
@@ -1092,16 +1094,30 @@ def lengths_of(rows):
     return {f"{n}-{d}": len(cells) for (n, d), cells in rg.light_cells(rows).items()}
 
 
-def typed_fit(fgl, rows, clues):
+#: A preamble that says squares of the grid stand alone (Listener 4027, "one of the isolated cells").
+ISOLATED = re.compile(r"\bisolated\s+(?:cells?|squares?)\b", re.IGNORECASE)
+
+
+#: The squares boxed in on all four sides that a look at a page's grid saw there, where its preamble does not name them.
+BOXED_SEEN = Path(__file__).resolve().parent / "data" / "listener_boxed_eye.tsv"
+
+
+def boxed_seen(pid, path=BOXED_SEEN):
+    """The (row, column) from 0 of each square of page `pid` seen boxed in on the printed grid."""
+    with open(path, encoding="utf-8", newline="") as f:
+        return {(int(r["row"]) - 1, int(r["column"]) - 1) for r in csv.DictReader(f, delimiter="\t") if r["page"] == pid}
+
+
+def typed_fit(fgl, rows, clues, preamble=None, boxed=frozenset()):
     """Why a typed barred grid does not fit the typed `clues` ({light: (text, count)}), or None: each on a light, each
-    count filling it, no open cell in no light, no stray bar."""
+    count filling it, no open cell in no light (but where the `preamble` says there are such, ISOLATED, or they are exactly the `boxed`), no stray bar."""
     lengths = lengths_of(rows)
     if extra := sorted(set(clues) - set(lengths), key=fgl.order):
         return f"typed clues on no light of the typed grid: {extra}"
     if wrong := sorted((k for k, (_, count) in clues.items() if count and sum(map(int, re.findall(r"\d+", count))) != lengths[k]),
                        key=fgl.order):
         return f"the count does not fit the typed grid's light in {wrong}"
-    if fgl.unlit(rows):
+    if (unlit := {tuple(c) for c in fgl.unlit(rows)}) and unlit != set(boxed) and not ISOLATED.search(preamble or ""):
         return "an open cell of the typed grid is in no light"
     return fgl.stray_bar(rows)
 
@@ -1164,8 +1180,9 @@ def printed_lights(rows, numbers, clued, preamble, preambles, page=None):
     of unclued lights the preamble states must be theirs. A number no clue starts at is taken for an unclued light only
     where the page's rows of what was seen on the whole of it (data/listener_unclued_eye.tsv) are exactly the numbered
     lights with no clue, or the preamble to file and each reader's name or count exactly the lights with none
-    (accounts_for): "unclued" alone would pass a clue that both readers lost. A light with no clue beside no such row
-    (unnumbered, or sharing a clued light's number) is left where the preambles account so, or all say "unclued". The
+    (accounts_for): "unclued" alone would pass a clue that both readers lost. A light with no clue that shares a clued
+    light's number, beside no such row, is left where the preambles account so, or all say "unclued". A light that starts
+    at no number needs no word of the preamble: the numbers run without a gap, so no clue can be printed for it. The
     first answer holds the lights with no clue too where the page numbers them (rows, or a number of their own); every
     count is the join's to check against its light."""
     import reconstruct_grid as rg
@@ -1211,6 +1228,8 @@ def printed_lights(rows, numbers, clued, preamble, preambles, page=None):
         if not named and (lost := sorted(bare - set(seen), key=lambda k: int(k.split("-")[0]))):
             return None, None, (f"printed numbers no clue starts at: {lost}, with no row of the whole page, and the "
                                 f"preambles neither name nor count the lights with no clue")
+        if not named and set(blank) != {*printed.values()} and not printed.keys() - set(seen):
+            return ({**to_usual, **printed} if seen else to_usual), blank, None
         if not named and (not preamble or len(preambles) < 2
                           or not all(SAYS_UNCLUED.search(p) for p in (preamble, *preambles))):
             return None, None, f"{len(blank)} lights have no clue and the preambles do not all say unclued"
@@ -1220,7 +1239,7 @@ def printed_lights(rows, numbers, clued, preamble, preambles, page=None):
 def numbered_as_printed(puzzle, rows, to_usual, blank):
     """The joined `puzzle` (numbered as light_cells numbers `rows`) numbered as the page prints: each entry under its
     printed number (`to_usual`, printed_lights'), each light of `blank` it gives no number out of the entries into
-    "unclued" as its cells."""
+    "unclued" as its cells, but a run of two, which is no light: with one, they are all "unnumberedRuns" too."""
     import reconstruct_grid as rg
     printed = {usual: int(key.split("-")[0]) for key, usual in to_usual.items()}
     cells = {f"{n}-{d}": c for (n, d), c in rg.light_cells(rows).items()}
@@ -1230,7 +1249,11 @@ def numbered_as_printed(puzzle, rows, to_usual, blank):
             entries.append({**e, "number": printed[lid]})
     order = {"across": 0, "down": 1}
     puzzle["entries"] = sorted(entries, key=lambda e: (order[e["direction"]], e["number"]))
-    if loose := [lid for lid in blank if lid not in printed]:
+    loose = [lid for lid in blank if lid not in printed]
+    if any(len(cells[lid]) == 2 for lid in loose):  # a file that names its unnumbered runs names them all
+        puzzle["unnumberedRuns"] = [{"x": cells[lid][0][1], "y": cells[lid][0][0], "direction": lid.split("-")[1],
+                                     **({"length": n} if (n := len(cells[lid])) > 2 else {})} for lid in loose]
+    if loose := [lid for lid in loose if len(cells[lid]) > 2]:
         puzzle["unclued"] = [{"cells": [{"x": x, "y": y} for y, x in cells[lid]]} for lid in loose]
 
 
@@ -2976,6 +2999,8 @@ def accounts_for(preamble, blank, lights):
 
     def number(word):
         return int(word) if word.isdigit() else NUMBER_WORDS[word.lower()]
+    if counted_in_parts(text) == len(blank):
+        return True
     counts = {number(next(g for g in m.groups() if g)) for m in UNCLUED_COUNT.finditer(text)}
     if counts:
         return counts == {len(blank)}
@@ -3042,9 +3067,24 @@ def listed_between(typed, lid):
     return around, int(n) in listed
 
 
+def counted_in_parts(text):
+    """The sum of the unclued lights `text` counts a part at a time, or None: "Each of six unclued entries ... Three
+    other unclued entries ... the remaining two unclued entries" (Listener 4094). The parts end at "the remaining"; a
+    count after it speaks of a light already counted."""
+    total = 0
+    for i, m in enumerate(m for m in UNCLUED_COUNT.finditer(text) if not WAY_COUNT.match(text, m.start())):
+        word = next(g for g in m.groups() if g)
+        total += int(word) if word.isdigit() else NUMBER_WORDS[word.lower()]
+        if re.search(r"\bthe\s+remaining\s+$", text[:m.start()], re.IGNORECASE):
+            return total if i else None
+    return None
+
+
 def miscounted_lights(preamble, blank, have):
     """Why a count of unclued lights `preamble` states is not that of the lights `blank` (which `have` no clue or a row),
     or None."""
+    if counted_in_parts(preamble) == len(blank):
+        return None
     def number(word):
         return int(word) if word.isdigit() else NUMBER_WORDS[word.lower()]
     for m in UNCLUED_COUNT.finditer(preamble):
@@ -3964,7 +4004,14 @@ def main(argv=None):
             rows_told = None
             if numbered:
                 rows_typed, to_usual, blank = numbered
-                if why := typed_fit(fgl, rows_typed, {to_usual[k]: v for k, v in clues.items() if k in to_usual}):
+                cells = lengths_of(rows_typed)
+                altered = source_rows.counts_altered(pid, preamble)
+                if altered and (why := source_rows.misaltered(altered, {
+                        k: (sum(map(int, re.findall(r"\d+", count or ""))) or (enumeration.worded(text) or (0,))[0],
+                            cells[to_usual[k]]) for k, (text, count) in clues.items() if k in to_usual})):
+                    return None, {}, f"held: {why}"
+                if why := typed_fit(fgl, rows_typed, {to_usual[k]: (text, None if altered else count) for k, (text, count)
+                                                      in clues.items() if k in to_usual}, preamble, boxed_seen(pid)):
                     return None, {}, f"held: the typed grid does not fit its clues: {why}"
                 found_grids = [{"grid": bar_grid(rows_typed), "fit": {"exact": True, "rows": rows_typed, "disagree": [],
                                  "printed": [[*cells[0], n] for (n, _), cells in __import__("reconstruct_grid").light_cells(rows_typed).items()]}}]
@@ -3976,7 +4023,10 @@ def main(argv=None):
             if why:
                 return None, {}, why
             lit = __import__("reconstruct_grid").light_cells(rows_told) if rows_told else {}
-            waived = source_rows.counts_waived({"preamble": preamble}) and {f"{n}-{d}": len(c) for (n, d), c in lit.items()}
+            if numbered and altered:
+                waived = {k: cells[lid] for k, lid in to_usual.items()}
+            else:
+                waived = source_rows.counts_waived({"preamble": preamble}) and {f"{n}-{d}": len(c) for (n, d), c in lit.items()}
             meant, misprinted = meant_counts(pid, laid["clues"], waived, proven)
             mine_ = {k for k, (text, _) in own.items() if text.strip()}
             if numbered:  # the join numbers lights as light_cells does: the clues go to it so, and come back after
