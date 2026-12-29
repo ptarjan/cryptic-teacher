@@ -12,7 +12,7 @@ on the picture; they stand in for a typing that has a strip unread.
 
 OUT.tar is the pack again. A grid barred_grid.between() proves, its half turn
 whole, goes out settled with "settled_by": "logic". Any other stays unsettled,
-with "why" and, where one repair of one side or one count leaves one grid,
+with "why_open" and, where one repair of one side or one count leaves one grid,
 "proposed_rows" and "proposed_if": where to look on the page, never an answer.
 Prints a JSON line a grid."""
 import argparse
@@ -24,6 +24,7 @@ import re
 import tarfile
 
 import barred_grid
+import json_merge
 import reconstruct_grid
 
 NUMBERED = re.compile(r"(\d+)\W*(across|down)")
@@ -103,7 +104,7 @@ def repairs(lights, size, reads):
             got = barred_grid.between([*lights[:k], (number, direction, None), *lights[k + 1:]], size, reads,
                                       max_nodes=REPAIR_NODES)
             if got["status"] == "settled":
-                out.append((f"the count of {number} {direction}, read as {cells}, is wrong", got["rows"]))
+                out.append((f"the count of {number} {direction}, read as {cells}, is wrong", list(got["rows"])))
     cols, rows = size
     for y in range(rows):
         for x in range(cols):
@@ -118,7 +119,7 @@ def repairs(lights, size, reads):
                 freed[y] = freed[y][:x] + {"": ".", "rb": "+"}.get(shut, shut) + freed[y][x + 1:]
                 got = barred_grid.between(lights, size, [freed, *reads[1:], reads[0]], max_nodes=REPAIR_NODES)
                 if got["status"] == "settled":
-                    out.append((f"both readings are wrong {name} of row {y + 1} column {x + 1}", got["rows"]))
+                    out.append((f"both readings are wrong {name} of row {y + 1} column {x + 1}", list(got["rows"])))
     return out
 
 
@@ -234,12 +235,11 @@ def settle_pack(pack, clues, out, picture=None, ids=(), say=print):
             say(json.dumps({"id": new["id"], "settled": new["settled"], "why": new.get("why_open"),
                             "proposed_if": new.get("proposed_if")}), flush=True)
         files[path] = "".join(json.dumps(record) + "\n" for record in records).encode()
-    with tarfile.open(out + ".part", "w") as tar:
+    with json_merge.atomic(out, "wb", sync=False) as whole, tarfile.open(fileobj=whole, mode="w") as tar:
         for path, data in files.items():
             member = tarfile.TarInfo(path)
             member.size = len(data)
             tar.addfile(member, io.BytesIO(data))
-    os.replace(out + ".part", out)
     return done, tried
 
 
