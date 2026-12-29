@@ -56,6 +56,7 @@ import regex_cache  # before the heavy imports: their patterns come compiled
 import argparse
 import copy
 import datetime
+import functools
 import json
 import os
 import re
@@ -1177,6 +1178,60 @@ def check_charade(puzzle, fill, defs, cells, rejects=None, skip=()):
     return problems
 
 
+#: How many clues must use a phrase as a homophone indicator for check_sound to read it as one.
+SOUND_CLUES = 100
+
+
+@functools.lru_cache(maxsize=None)
+def _sound_data():
+    """(the homophone indicators, lexicon word -> its sounds, sound -> the words that have it)."""
+    data = Path(__file__).resolve().parent / "data"
+    heard = json.loads((data / "lexicons" / "indicators.json").read_text(encoding="utf-8"))["homophone"]
+    sounds, alike = {}, defaultdict(set)
+    for line in (data / "lexicon.tsv").read_text(encoding="utf-8").splitlines():
+        row = line.split("\t")
+        if len(row) > 4 and row[4]:
+            sounds[row[0]] = row[4].split("|")
+            for sound in sounds[row[0]]:
+                alike[sound].add(row[0])
+    return frozenset(phrase for phrase, clues in heard.items() if clues >= SOUND_CLUES), sounds, alike
+
+
+def check_sound(puzzle, fill, defs, cells, rejects=None, skip=()):
+    """Answers that may be the word a homophone is heard from, as problems: the clue has a homophone indicator, and
+    a lexicon word that sounds the same differs from the answer only in unchecked cells (AUGERS for "Soothsayer's
+    tools it is said", which is AUGURS). The definition is searched for the indicator too, as a solver who takes the
+    heard word for the answer states both together ("tools it is said"). Over a sample of 5,934 puzzles it
+    fires on 125 of 177,334 correct answers, 97 of them homophones.
+    `rejects`, entry id -> the other spellings (the fill's "notSound"), lets such an answer stand."""
+    problems = []
+    for entry in puzzle["entries"]:
+        eid = entry_id(entry)
+        answer = held_letters(puzzle, fill.get(eid) or "", normalise)
+        if eid in skip or not answer or len(answer) != entry["length"]:
+            continue
+        checked = [len(cells.get(at, ())) > 1 for at in groups.cells(entry)]
+        if all(checked):
+            continue
+        words = re.findall(r"[A-Z]+", _fold(LINKED_PREFIX.sub("", entry["clue"].get("text", ""))).replace("'", "").upper())
+        known, sounds, alike = _sound_data()
+        said = next((run for i in range(len(words)) for j in range(min(i + 4, len(words)), i, -1)
+                     if (run := " ".join(words[i:j])) in known), None)
+        if not said:
+            continue
+        kept = {held_letters(puzzle, w, normalise) for w in re.split(r"[,/]", str((rejects or {}).get(eid) or ""))}
+        rivals = sorted({w for sound in sounds.get(answer, ()) for w in alike[sound]
+                         if len(w) == len(answer) and not any(c and a != b for a, b, c in zip(w, answer, checked))}
+                        - kept - {answer})
+        if rivals:
+            problems.append(
+                f"{eid}: {said.lower()!r} can mark a homophone, and {', '.join(rivals)} sounds like {answer} and fits "
+                f"every crossing too. Reparse it: the word beside the indicator is only heard, and the answer is the "
+                f"spelling that means the definition at the other end. If that is {answer}, keep it and add "
+                f'"notSound": "{",".join(rivals)}" to the entry')
+    return problems
+
+
 def check_cut(puzzle, fill, froms, cells, rejects=None):
     """Altered entries cut in the wrong place, as problems: the answer is its `from` less letters that do not stand
     together there, where taking out as many adjacent letters leaves another lexicon word that differs only in
@@ -1217,7 +1272,7 @@ def fill_problems(puzzle, fill, defs, asked=None, froms=(), deferred=None, kept=
     `asked`: the entry ids this run answers, None for all. The grid is judged whole either way; the checks that
     read one clue against its own answer pass over the others, whose answers passed them when they were filed.
     `kept`: the fill's own words for an answer these checks doubt, {"notHidden" | "notSwap" | "notCompound" |
-    "notCharade" | "notCut": {entry id: words}}.
+    "notCharade" | "notSound" | "notCut": {entry id: words}}.
     `claims`: the run's entries as it gave them, for the answerTypo among them (answer_typos). `aside`: the lights
     to leave blank, their held answer not asked of the fill; a claim may add to it.
     """
@@ -1247,6 +1302,7 @@ def fill_problems(puzzle, fill, defs, asked=None, froms=(), deferred=None, kept=
         rest += check_replaced(puzzle, fill, defs, agreed, kept.get("notSwap"), known)
         rest += check_anagram(puzzle, fill, defs, agreed, kept.get("notCompound"), known)
         rest += check_charade(puzzle, fill, defs, agreed, kept.get("notCharade"), known)
+        rest += check_sound(puzzle, fill, defs, agreed, kept.get("notSound"), known)
     return cells, crossings, rest + typo_problems, refused, middle, typos
 
 
@@ -1639,6 +1695,7 @@ def main():
     unswapped = {eid: v["notSwap"] for eid, v in fill.items() if isinstance(v, dict) and v.get("notSwap")}
     uncompounded = {eid: v["notCompound"] for eid, v in fill.items() if isinstance(v, dict) and v.get("notCompound")}
     uncharaded = {eid: v["notCharade"] for eid, v in fill.items() if isinstance(v, dict) and v.get("notCharade")}
+    unsounded = {eid: v["notSound"] for eid, v in fill.items() if isinstance(v, dict) and v.get("notSound")}
     uncut = {eid: v["notCut"] for eid, v in fill.items() if isinstance(v, dict) and v.get("notCut")}
     given_froms = {eid: v["from"] for eid, v in fill.items() if isinstance(v, dict) and v.get("from")}
     judged, unlaid = loose_fill(puzzle, fill) if puzzle.get("looseClues") else (puzzle, [])
@@ -1663,7 +1720,7 @@ def main():
     cells, crossings, rest, refused, middle, typos = fill_problems(
         judged, fill, defs, froms=froms, deferred=deferred,
         kept={"notHidden": rejects, "notSwap": unswapped, "notCompound": uncompounded, "notCharade": uncharaded,
-              "notCut": uncut},
+              "notSound": unsounded, "notCut": uncut},
         claims=claims, aside=aside)
     rest = unlaid + unproved + rest
     if squares and aside:

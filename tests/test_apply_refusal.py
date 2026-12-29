@@ -122,6 +122,22 @@ check("the answer they spell passes", not spells("TONING UP"))
 check("a rival differing in a checked cell does not fire", not spells(
     "TUNING UP", {(i, 0): {"a": 1, "b": 1} for i in range(8)}))
 check("notCharade lets the answer stand", not spells("TUNING UP", rejects={"15-across": "TONING UP"}))
+# cryptic-20530 AUGURS, answered AUGERS: the word heard, one unchecked letter from the word defined.
+bore = {**hw, "entries": [{**hw["entries"][0], "length": 6, "position": {"x": 0, "y": 0}, "direction": "across",
+                           "clue": {"text": "Soothsayer's tools it is said", "enumeration": "6"}}]}
+bore_cells = {(i, 0): {"a": 1, "b": 1} if i % 2 == 0 else {"a": 1} for i in range(6)}
+heard = lambda ans, d="Soothsayer's", cells=bore_cells, puzzle=bore, **kw: apply_solution.check_sound(
+    puzzle, {"15-across": ans}, {"15-across": d}, cells, **kw)
+check("the word a homophone is heard from is refused, its rival named", "AUGURS" in "".join(heard("AUGERS")))
+check("so it is when the definition given takes in the indicator", "AUGURS" in "".join(heard("AUGERS", "tools it is said")))
+check("a rival spelling the crossings rule out does not fire", not heard(
+    "AUGERS", cells={(i, 0): {"a": 1, "b": 1} for i in range(6)}))
+check("a clue with no homophone indicator does not fire", not heard("AUGERS", "tools", puzzle={
+    **bore, "entries": [{**bore["entries"][0], "clue": {"text": "Soothsayer's boring tools"}}]}))
+check("notSound lets the answer stand", not heard("AUGURS", rejects={"15-across": "AUGERS"}))
+for kept, fires in ((None, True), ({"notSound": {"15-across": "AUGURS"}}, False)):
+    check(f"a solve's checks ask it, notSound given: {not fires}", fires == ("sounds like" in "".join(
+        apply_solution.fill_problems(bore, {"15-across": "AUGERS"}, {"15-across": "Soothsayer's"}, kept=kept)[2])))
 # genius-163 GREY, answered GRAY: GREASY less a chemical symbol. E and S stand apart in it; As does not.
 cut_cells = {(i, 0): {"a": 1, "b": 1} if i % 2 else {"a": 1} for i in range(4)}
 cut = lambda ans, whole="GREASY", cells=cut_cells, **kw: apply_solution.check_cut(
