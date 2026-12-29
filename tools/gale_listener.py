@@ -3487,11 +3487,18 @@ def run(inbox=SAVED, store=STORE, idx=None, out=sys.stdout, reader=read_file):
     return ledger
 
 
+class NoPages(FileNotFoundError):
+    """The saved pages' folder is not there on a machine that holds their ledger: nothing can be planned."""
+
+
 def plan(inbox=SAVED, store=STORE):
     """The saved pages not read at this VERSION, one read unit each
     (tools/edition_queue.py), the earliest saved first: one never read is
     rank 0, never read like the Gale Times pages ("never read (Gale fetch)"); one read at an older
-    VERSION is a whole-corpus re-read, rank 3 (file_archive_org_puzzles.BLANKET)."""
+    VERSION is a whole-corpus re-read, rank 3 (file_archive_org_puzzles.BLANKET).
+    Raises NoPages where the ledger is there and `inbox` is not (a share not mounted), for that is not "nothing due"."""
+    if not Path(inbox).is_dir() and (Path(store) / LEDGER).is_file():
+        raise NoPages(f"{inbox} is not there though {Path(store) / LEDGER} is: is the Gale crosswords folder mounted?")
     ledger = load_ledger(store)
     # A page is known by its Gale document where its name gives one, so a
     # second download of a document read already (the fetcher's copy of one

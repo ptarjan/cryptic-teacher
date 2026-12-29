@@ -1341,8 +1341,13 @@ def asked_planned():
 
 def listener_units():
     """The Listener's reads before the blanket filter: Mephisto, Jumbo, TLS and Listener pages."""
+    try:
+        pages = gale_listener.plan()
+    except gale_listener.NoPages as why:  # the other papers are still planned
+        log(f"LISTENER PAGES NOT PLANNED: {why}")
+        pages = []
     return (gale_mephisto_read.plan() + gale_jumbo_read.plan() + gale_tls_read.plan_back() + gale_tls_read.plan()
-            + gale_listener.plan() + gale_listener.plan_rejoin())
+            + pages + gale_listener.plan_rejoin())
 
 
 def load_caches():
@@ -2107,7 +2112,7 @@ def plan_inputs(papers, cache, reread, asked):
         stamps[k] = None if stamp is None else (stamp, ledger_held(fa.ledger_of(cache, paper)))
     extra = {}
     if "listener" in papers:
-        extra["listener"] = gale_mephisto_read.plan() + gale_jumbo_read.plan() + gale_tls_read.plan_back() + gale_tls_read.plan() + gale_listener.plan() + gale_listener.plan_rejoin()
+        extra["listener"] = listener_units()
     if "trove" in papers:
         led = media_manifest.trove_ledger(ftp.CACHE)
         trove_held = ledger_held(led)

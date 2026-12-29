@@ -986,6 +986,12 @@ check("its ledger row names it at once, and it is still read",
       ([(e["file"], e["number"]) for e in g.load_ledger(ed_store).values()],
        [(u["rel"], u["reason"]) for u in g.plan(ed_saved, ed_store)]))
 check("saved once", (None, "No 2 has a saved page"), lay(counted))
+try:
+    g.plan(ed_saved / "unmounted", ed_store)
+    unmounted = "planned"
+except g.NoPages:
+    unmounted = "raised"
+check("a ledger whose pages' folder is gone is no 'nothing due'", "raised", unmounted)
 check("its name gives the puzzle", 2, g.match(page, rows, read_title=False)["number"])
 check("its source is archive.org's leaf, a Gale page's Gale",
       ({"retrievedFrom": "archive.org",
