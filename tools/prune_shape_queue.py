@@ -107,7 +107,8 @@ def load_committed(pid):
 
 def auto(load=_load, stamp=None, every=AUTO_EVERY_S):
     """What the planner runs: drop the stale rows (stale_ids) and the convention-series shape
-    rows (never redone, they only hid good walkthroughs) in one locked rewrite. Returns the
+    rows (never redone, they only hid good walkthroughs), and hold the rows no redo could
+    change (shape_queue.no_target_ids), in one locked rewrite. Returns the
     count dropped, or None when it ran less than `every` seconds ago (mtime of `stamp`)."""
     import os
     import time
@@ -121,8 +122,10 @@ def auto(load=_load, stamp=None, every=AUTO_EVERY_S):
         import puzzle_paths
         with puzzle_paths.listed_once():   # each series listed once, not a find a clue
             gone = removable(rs, load)
+            held = Q.no_target_ids([r for r in rs if r["id"] not in gone], load)
+        if gone or held:
+            Q.save_all([{**r, "cause": Q.NO_TARGET_CAUSE} if r["id"] in held else r for r in rs if r["id"] not in gone])
         if gone:
-            Q.save_all([r for r in rs if r["id"] not in gone])
             note_pending(gone)
             log_line(f"  shape redo list: pruned {len(gone)} settled rows ({len(rs) - len(gone)} left)")
     return len(gone)

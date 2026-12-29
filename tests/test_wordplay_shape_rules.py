@@ -18,9 +18,9 @@ from _check import want_got_args as check, fails
 # The lexicon is rebuilt nightly, and a word near the listing bar comes and goes ("to start": 245 uses
 # one night, unlisted the next), so the words the misplaced checks below name are held at fixed counts.
 _lex = folds._indicator_lexicon()  # the cached copy every rule reads
-for _type, _words in {"letter_selection": ("CLOSE TO", "TO START", "TO START WITH", "IN THE END"),
-                      "reversal": ("RETURNED", "TO BACK"), "charade": ("AFTER",), "anagram": ("PERHAPS",),
-                      "container": ("EATING", "TO SECURE", "AROUND")}.items():
+for _type, _words in {"letter_selection": ("CLOSE TO", "TO START", "TO START WITH", "IN THE END", "FOR A START", "ENDS IN", "LEADER IN"),
+                      "reversal": ("RETURNED", "TO BACK", "REVERSAL"), "charade": ("AFTER",), "anagram": ("PERHAPS", "ASSEMBLY"),
+                      "container": ("EATING", "TO SECURE", "AROUND", "PUTS", "PUTTING"), "deletion": ("BRIEF",)}.items():
     for _w in _words:
         for _listed in _lex.values():
             _listed.pop(_w, None)
@@ -503,6 +503,49 @@ check("to back beside a reversal with no word of its own is misplaced", 1, v.mis
 check("in the end on a charade is an ordering word, not misplaced", 0, v.misplaced_indicators(
     {"op": "charade", "indicators": [{"text": "in the end"}], "parts": [
         {"words": "without", "gives": "SINE"}, {"words": "Weak", "gives": "W"}]}))
+# A word that says how the pieces stand together is in its place on the charade (_joins_pieces), whatever op the
+# lexicon files it under; each shape beside the misfiled one it must not let by.
+def _ch(word, at, *parts, **kw):
+    return {"op": "charade", "indicators": [{"text": word, **({} if at is None else {"at": at})}], "parts": list(parts), **kw}
+def _lf(words, at, gives):
+    return {"words": words, "at": at, "gives": gives}
+_heir = {"op": "anagram", "indicators": [{"text": "out", "at": 27}], "parts": [{"words": "heir", "at": 16}, {"words": "isn't", "at": 21}]}
+check("for a start after the piece that goes first is order (DISINHERIT)", 0, v.misplaced_indicators(
+    _ch("for a start", 45, _lf("penny", 38, "D"), {"op": "charade", "parts": [_lf("one", 12, "I"), _heir]})))
+check("for a start after the two pieces that go first is order (MANDATORY)", 0, v.misplaced_indicators(
+    _ch("for a start", 46, _lf("male", 34, "MAN"), _lf("lawyer", 39, "DA"), _lf("Conservative", 15, "TORY"))))
+check("for a start before the piece that goes first is order (NETTLERASH)", 0, v.misplaced_indicators(
+    _ch("for a start", 15, _lf("annoy", 31, "NETTLE"), _lf("reckless", 5, "RASH"))))
+check("for a start after the piece that goes last is misplaced", 1, v.misplaced_indicators(
+    _ch("for a start", 20, _lf("first", 0, "AB"), _lf("second", 12, "CD"))))
+check("for a start with no place filed is misplaced", 1, v.misplaced_indicators(
+    _ch("for a start", None, _lf("penny", 38, "D"), _lf("one", 12, "I"))))
+check("ends in before the piece that goes last is order (LUSTRUM)", 0, v.misplaced_indicators(
+    _ch("ends in", 40, _lf("viciously", 27, "LUST"), _lf("drink", 48, "RUM"))))
+check("leader in beside the letter it picks is that selection's (NEWNESS)", 1, v.misplaced_indicators(
+    _ch("leader in", 40, _lf("publishing imprint", 21, "NEWNES"), _lf("style", 50, "S"))))
+check("for a start beside a selection with no indicator is that selection's", 1, v.misplaced_indicators(
+    _ch("for a start", 20, _lf("penny", 12, "D"), {"op": "first", "parts": [{"words": "one", "at": 0}]})))
+check("puts joining a leaf and an indicated selection is a link (POSTERN)", 0, v.misplaced_indicators(
+    _ch("puts", 5, _lf("Bill", 0, "POSTER"), {"op": "last", "indicators": [{"text": "an end to"}], "parts": [{"words": "rain", "at": 20}]})))
+check("puts on a charade under a container with its own word is a link (EPIGRAPH)", 0, v.misplaced_indicators(
+    {"op": "container", "indicators": [{"text": "about"}], "parts": [_lf("What", 0, "EH"), _ch("putting", 11, _lf("glutton", 28, "PIG"), _lf("blame", 19, "RAP"))]}))
+check("a container word beside a cut no word tells of is misplaced (AIDT)", 1, v.misplaced_indicators(
+    _ch("in", 31, {"op": "deletion", "parts": [_lf("small island", 34, "AIT"), {"gives": "T"}]}, _lf("deserted", 22, "D"))))
+check("reversal on pieces that swap places is order (FORGO)", 0, v.misplaced_indicators(
+    _ch("reversal", 7, {"words": "for", "at": 3}, {"words": "Go", "at": 0})))
+check("a reversal word on pieces in the clue's order is misplaced", 1, v.misplaced_indicators(
+    _ch("returned", 7, _lf("one", 0, "AB"), _lf("two", 4, "CD"))))
+check("a reversal word on swapped pieces beside a bare reversal is misplaced", 1, v.misplaced_indicators(
+    _ch("returned", 7, _lf("one", 4, "AB"), {"op": "reversal", "parts": [_lf("two", 0, "CD")]})))
+check("assembly of synonyms in a row is a join (SINGLETON)", 0, v.misplaced_indicators(
+    _ch("assembly", 23, _lf("one", 10, "SINGLE"), _lf("fashion", 14, "TON"))))
+check("assembly of the clue's own letters alone is misplaced", 1, v.misplaced_indicators(
+    _ch("assembly", 10, {"words": "for", "at": 0}, {"words": "go", "at": 4})))
+check("assembly beside a bare anagram is misplaced", 1, v.misplaced_indicators(
+    _ch("assembly", 23, _lf("one", 10, "SINGLE"), {"op": "anagram", "parts": [{"words": "not", "at": 14}]})))
+check("a deletion word on a charade is misplaced (CRITH)", 1, v.misplaced_indicators(
+    _ch("Brief", 0, _lf("judgement", 6, "CRIT"), _lf("hospital", 19, "H"))))
 check("last over 'final of competition' needs no separate indicator", 0, v.unindicated_uncovered(
     {"op": "container", "indicators": [{"text": "hosting"}], "parts": [
         {"words": "Place", "gives": "AREA"}, {"op": "last", "parts": [{"words": "final of competition"}]}]}))

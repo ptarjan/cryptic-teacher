@@ -11,10 +11,12 @@ import os
 import re
 from pathlib import Path
 
+import annotation
 import lean_tables
 import wordplay
 
 from validate_base import ROOT
+from validate_committed import SELECT_ADVERBS, SELECT_NOUNS
 from validate_link import link_vocabulary
 from validate_shape_base import (
     _walk, _OP_LEXICON, REPEAT_WORDS, indicator_role_key, _role_counts, _known_pair, _owner_type, CUT_WORDS,
@@ -738,19 +740,91 @@ def _positional_charade(node, key):
     return not any(p.get("op") == "container" or (p.get("op") == "outer" and not p.get("indicators")) for p in parts)
 
 
+def _end_named(key):
+    """Which end a selection word names, "first" or "last", by the shared selector words (validate_committed's
+    SELECT_NOUNS and SELECT_ADVERBS): "for a start" and "leader in" the first, "ends in" the last. None when it
+    names neither, or both."""
+    text = key.lower()
+    ends = {end for end in ("first", "last")
+            if text in SELECT_ADVERBS[end].split("|") or set(text.split()) & set(SELECT_NOUNS[end].split("|"))}
+    return ends.pop() if len(ends) == 1 else None
+
+
+def _stands_by_end(node, ind, end):
+    """Whether the clue sets `ind` by the piece or pieces that stand at that `end` of charade `node`: reading away from
+    the word, before it or after it, the first pieces met are the charade's first (last) ones. "to be male lawyer for
+    a start" is MAN + DA before TORY. Not when no place in the clue is filed, and not when a piece is one letter picked
+    from that end of its own words ("leader in style" is the S of style, and the word is that selection's)."""
+    parts = [p for p in node.get("parts") or [] if isinstance(p, dict)]
+    at, text = ind.get("at"), str(ind.get("text") or "")
+    if not isinstance(at, int):
+        return False
+    for p in parts:
+        words, gives = wordplay.letters(p.get("words")), wordplay.letters(p.get("gives"))
+        if "op" not in p and len(words) > 1 and gives == words[0 if end == "first" else -1] \
+                and not annotation.is_abbreviation({**p, "words": re.sub(r"['’]s$", "", p["words"])}):
+            return False
+    spans = sorted((x["at"], k) for k, p in enumerate(parts) for x in _walk(p)
+                   if "op" not in x and x.get("words") and isinstance(x.get("at"), int))
+    for side in ([k for a, k in reversed(spans) if a < at], [k for a, k in spans if a >= at + len(text)]):
+        met = list(dict.fromkeys(side))
+        for n in range(1, min(len(met), len(parts) - 1) + 1):
+            if set(met[:n]) == set(range(n) if end == "first" else range(len(parts) - n, len(parts))):
+                return True
+    return False
+
+
+def _joins_pieces(node, ind, key, signals, above):
+    """Whether `ind`, a word the lexicon files under the op types `signals` alone, says how the pieces of charade `node`
+    stand together, so that the charade is its right place.
+
+    Never while an op inside the charade has no word of its own, or one of `above` (the ops that hold the charade) of a
+    type the word signals has none: the word may be that op's. Otherwise each type the word signals must read as a join:
+      * a selection word names an end, and the clue sets it by the piece at that end ("penny, for a start", "ends in
+        verse");
+      * a reversal word turns the order of the pieces, which do not come in the clue's order ("Go for reversal" = FOR + GO);
+      * an anagram word puts together bare leaves, a synonym among them, that spell the answer as they stand ("one
+        fashion, assembly"): letters in order are no anagram, and a synonym is no fodder;
+      * a container word sets pieces side by side ("Bill puts an end to rain under"): they concatenate to the letters.
+    A deletion word never is one: it cuts something."""
+    parts = [p for p in node.get("parts") or [] if isinstance(p, dict)]
+    if any("op" in d and d["op"] != "charade" and not d.get("indicators") for p in parts for d in _walk(p)) \
+            or any(_OP_LEXICON.get(a.get("op")) in signals and not a.get("indicators") for a in above):
+        return False
+
+    def joins(kind):
+        if kind == "letter_selection":
+            end = _end_named(key)
+            return end is not None and _stands_by_end(node, ind, end)
+        if kind == "reversal":
+            starts = [min((x["at"] for x in _walk(p) if isinstance(x.get("at"), int)), default=None) for p in parts]
+            return None not in starts and starts != sorted(starts)
+        if kind == "anagram":
+            return not any("op" in p or p.get("unchecked") for p in parts) and any(
+                p.get("gives") and wordplay.letters(p["gives"]) != wordplay.letters(p.get("words")) for p in parts)
+        return kind == "container"
+    return all(joins(kind) for kind in signals)
+
+
 def misplaced_indicators(tree):
     """How many indicators on a checked op that the lexicon files only under another op.
 
     A checked charade of pieces that are bare leaves or in-place anagram / alternate-letters results,
     not held by a container, gets the same leaf-only allowance: its pieces concatenate to its letters, so
     a container word on it is the clue's link (everyman-3776 9d UPBEAT "pub receives penalty regularly":
-    anagram(pub) + alternate(penalty))."""
+    anagram(pub) + alternate(penalty)). A word that says how the pieces stand together (_joins_pieces) is in its
+    place on the charade, whatever op the lexicon knows it for."""
     lex = _indicator_lexicon()
     if not lex:
         return 0
     n = 0
     under_container = {id(p) for c in _walk(tree) if c.get("op") == "container"
                        for p in c.get("parts") or [] if isinstance(p, dict)}
+    above = {}      # id of a node: the ops that hold it
+    for node in _walk(tree):    # a node comes before its parts
+        for p in node.get("parts") or []:
+            if isinstance(p, dict):
+                above[id(p)] = [*above.get(id(node), []), node]
     for node in _walk(tree):
         op = node.get("op")
         if op != "charade" or node.get("unchecked"):
@@ -775,8 +849,8 @@ def misplaced_indicators(tree):
                 continue
             if leaf_only and key.lower() in EXAMPLE_MARKERS:
                 continue  # "perhaps" marks a leaf as an example of its clue words (times-26889 15d VAN)
-            n += any(c >= MISPLACED_MIN_USES for t, d in lex.items() if t != own
-                     for c in [d.get(key, 0)])
+            signals = {t for t, d in lex.items() if t != own and d.get(key, 0) >= MISPLACED_MIN_USES}
+            n += bool(signals) and not _joins_pieces(node, i, key, signals, above.get(id(node), []))
     return n
 
 

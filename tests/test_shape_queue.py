@@ -481,6 +481,24 @@ Q.PATH.write_text(Q.dump([{"id": "nw-1#1a", "reason": _mis, "tried": True, "trie
                           {"id": "nw-1#2a", "reason": _mis, "tried": True, "tries": 1}]))
 check("the sweep over old rows holds the ones with tries and a hint with no target",
       Q.settle_no_target(lambda pid: _nw) == ["nw-1#1a"] and {r["id"] for r in Q.load_all() if r.get("cause")} == {"nw-1#1a"})
+# Before any redo: held when nothing else in the hint is in doubt, so the row is never sent; a hint with an
+# unindicated op or a leaf whose letters its words are not known to give may be wrong, and goes to a run.
+_leaf = lambda w, g: {"words": w, "gives": g}
+def _over(*parts):
+    return {"op": "charade", "indicators": [{"text": "returned"}], "parts": list(parts)}
+_sure = _over(_leaf("king", "K"), _leaf("queen", "ER"))
+check("a hint of known readings has nothing for a redo to change", Q.nowhere_to_move(_ent(_sure), _mis))
+check("... a one-letter leaf picked from its word may be the op",
+      not Q.nowhere_to_move(_ent(_over(_leaf("queen", "ER"), _leaf("style", "S"))), _mis))
+check("... a leaf no table knows may be wrong", not Q.nowhere_to_move(_ent(_over(_leaf("queen", "ER"), _leaf("zyx", "QJV"))), _mis))
+check("... an op with no indicator may want the word", not Q.nowhere_to_move(_ent(_over(
+    _leaf("queen", "ER"), {"op": "deletion", "parts": [_leaf("king", "KR"), {"gives": "R"}]})), _mis))
+_nws = {"id": "nw-1", "entries": [_ent(_sure), {**_ent(_over(_leaf("queen", "ER"), _leaf("zyx", "QJV"))), "number": 2}]}
+Q.PATH.write_text(Q.dump([{"id": "nw-1#1a", "reason": _mis}, {"id": "nw-1#2a", "reason": _mis}]))
+Q._cache.clear()
+Q._pending_cache.clear()
+check("an untried row a redo could only hand back is not sent", set(Q.flagged(_nws)) == {"2-across"})
+check("... and the prune's test holds it alone", Q.no_target_ids(Q.load_all(), lambda pid: _nws) == {"nw-1#1a"})
 _base = Q.dump([{"id": "nw-1#1a", "reason": _mis, "tried": True, "tries": 1, "cause": Q.NO_TARGET_CAUSE}])
 _burn = Q.dump([{"id": "nw-1#1a", "reason": _mis, "tried": True, "tries": 2, "tried_code": "x"}])
 check("a burn tree's older copy of a settled row keeps the cause when spliced over it",

@@ -27,8 +27,9 @@ refuses it, or the format has no form for the clue. No run takes it, at any trie
 form that changes settles it as ever, or `shape_queue.py --release CAUSE` puts that cause's
 rows back in the queue together, untried. `--causes` counts them. A misplacedIndicator redo that comes
 back unchanged, its charade holding no op of the type the word signals, takes the cause
-"rule-indicator-no-target" by itself (indicator_no_target, apply_annotations); `--settle-no-target`
-holds the older tried rows that qualify.
+"rule-indicator-no-target" by itself (indicator_no_target, apply_annotations). One whose hint leaves nothing
+else in doubt (nowhere_to_move) is held before any redo is paid for: flagged() skips it, and the planner's prune
+gives it the cause. `--settle-no-target` holds the rows that qualify, by either test.
 
 The row changes ship in the puzzle's own commit (tools/own_rows.py), so a
 pruned row reaches master with the tree that settled it, and a discarded run
@@ -526,13 +527,15 @@ def _by_entry(puzzle, want):
 
 def flagged(puzzle):
     """{entry id ("22-across"): reason} for this puzzle's pending clues, less the
-    stale ones (settled(): no detector the row names fires on the tree now), so
+    stale ones (settled(): no detector the row names fires on the tree now) and the
+    ones a redo could only hand back (nowhere_to_move), so
     the burn's bag and a run skip them without the file being rewritten under it;
     tools/prune_shape_queue.py drops the rows. Reads no other puzzle."""
     pid = puzzle.get("id")
     got = _by_entry(puzzle, _redone(pid, _untried().get(pid, {}), puzzle))
     by_id = {entry_id(e): e for e in puzzle.get("entries") or []}
-    return {k: why for k, why in got.items() if not settled(by_id[k], why, puzzle)}
+    return {k: why for k, why in got.items()
+            if not settled(by_id[k], why, puzzle) and not nowhere_to_move(by_id[k], why)}
 
 
 def listed(puzzle):
@@ -942,6 +945,33 @@ def indicator_no_target(entry, reason):
                     return False
         if flagged != V.misplaced_indicators(tree):
             return False    # the tree's own count differs from the per-node reading: leave it to a run
+    return True
+
+
+def nowhere_to_move(entry, reason):
+    """True when a redo of a misplacedIndicator row could only hand the hint back, told before one is paid for:
+    indicator_no_target(), and nothing else in the hint is in doubt. A wrong hint has no op for the word either
+    (azed-2695 3d: a container filed as a charade), so alone that says nothing before a try: here every op but a
+    charade has an indicator of its own, and every leaf's words are known to give its letters (one letter only by
+    the abbreviation table, as the usage lexicon holds letters picked from a word)."""
+    if not indicator_no_target(entry, reason):
+        return False
+    import annotation
+    import validate_annotations as V
+    import wordplay
+    for route in annotation.routes(entry["annotation"]):
+        for node in V._walk(route.get("wordplay")):
+            if node.get("unchecked"):
+                return False
+            if "op" in node:
+                if node["op"] != "charade" and not node.get("indicators"):
+                    return False
+            elif node.get("words") and node.get("gives"):
+                gives = wordplay.letters(node["gives"])
+                bare = {**node, "words": re.sub(r"['’]s$", "", node["words"])}
+                if gives != wordplay.letters(node["words"]) and not annotation.is_abbreviation(bare) \
+                        and (len(gives) == 1 or not V._known_pair(node["words"], gives)):
+                    return False
     return True
 
 
@@ -1530,30 +1560,34 @@ def drop_orphans(ref="origin/master"):
     return dropped
 
 
+def no_target_ids(rs, load, min_tries=2):
+    """The ids of the misplacedIndicator rows among `rs`, with no cause yet, to hold under NO_TARGET_CAUSE: the ones
+    tried `min_tries` times with nowhere to move the word (indicator_no_target), and the ones, tried or not, a redo
+    could only hand back (nowhere_to_move). `load(pid)` gives the puzzle, or None."""
+    hit, cache = set(), {}
+    for r in rs:
+        if r.get("cause") or not str(r.get("reason", "")).startswith("misplacedIndicator"):
+            continue
+        pid, _, c = r["id"].partition("#")
+        if pid not in cache:
+            cache[pid] = load(pid) or {}
+        entry = next((e for e in cache[pid].get("entries") or [] if clue_key(e) == c), None)
+        test = indicator_no_target if r.get("tried") and tries(r) >= min_tries else nowhere_to_move
+        if entry and test(entry, r["reason"]):
+            hit.add(r["id"])
+    return hit
+
+
 def settle_no_target(load, min_tries=2):
-    """Hold under NO_TARGET_CAUSE every tried misplacedIndicator row (at least `min_tries` tries, no cause
-    yet) that indicator_no_target() says has nowhere to move its word: the rows a redo kept before
-    apply settled such a row itself. `load(pid)` gives the puzzle. Returns the ids it held."""
+    """Hold no_target_ids()'s rows under NO_TARGET_CAUSE. Returns the ids it held."""
     drop_orphans()      # a row for a puzzle master no longer holds has nothing to settle
     with locked():
-        rs = load_all()
-        hit = []
-        cache = {}
-        for r in rs:
-            if r.get("cause") or tries(r) < min_tries or not r.get("tried"):
-                continue
-            pid, _, c = r["id"].partition("#")
-            if not str(r.get("reason", "")).startswith("misplacedIndicator"):
-                continue
-            puzzle = cache.get(pid) or cache.setdefault(pid, load(pid))
-            entry = next((e for e in puzzle.get("entries") or [] if clue_key(e) == c), None)
-            if entry and indicator_no_target(entry, r["reason"]):
-                hit.append(r["id"])
+        hit = no_target_ids(load_all(), load, min_tries)
         for path in files():    # only the files holding a hit, each rewritten as it is
             part = read(path)
             if any(r["id"] in hit for r in part):
                 put(path, [{**r, "cause": NO_TARGET_CAUSE} if r["id"] in hit else r for r in part])
-    return hit
+    return sorted(hit)
 
 
 def unshipped(pid):

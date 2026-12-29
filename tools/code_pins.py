@@ -141,4 +141,9 @@ STANDS = {
     # So no read or join changes.
     "f451026fbf284b39": "4671fd8001f14ac0",  # the readKey: laptop_ocr.read_key, warm_first
     "c4e8337e9a69d078": "259f3a8320ea658f",  # file_gale_listener's join_key
+    # validate_shape_folds.misplaced_indicators passes a word that says how a charade's pieces join (_joins_pieces and its
+    # two helpers, over validate_committed's SELECT_NOUNS and SELECT_ADVERBS): the only definitions either key covers that
+    # differ. The rule reads a hint's wordplay tree, which no scanned page's reading has. So no read or join changes.
+    "eae52a1c0ee6901f": "eaa589fcd33b3838",  # the readKey: laptop_ocr.read_key, warm_first
+    "4ff878552cc76537": "6c0bdb077da2c84b",  # file_gale_listener's join_key
 }
