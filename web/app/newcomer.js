@@ -49,7 +49,7 @@ import { refreshAll } from "./open.js";
      A cursor, not a set of flags: exactly one line is current and everything that spends one advances the same
      integer, so nothing can show two, show them out of order or bring one back. */
   const NUX_KEY = "ct:nux";
-  export const NUX_LINES = [
+  const NUX_LINES = [
     // The first step is a dialog, not a line: on a phone the hint panel the lines live in starts two screens
     // down. Its text is in index.html (#welcome) because it holds markup.
     { id: "welcome", modal: true },
@@ -61,7 +61,7 @@ import { refreshAll } from "./open.js";
   ];
   // An integer index into NUX_LINES, or null for a browser that is owed none of them. undefined until the
   // first visit this code has seen, which is the only time the question can be asked.
-  export let nux = store.get(NUX_KEY, undefined);
+  let nux = store.get(NUX_KEY, undefined);
   let nuxDrawn = null;   // the id currently on screen, so a keystroke redraws nothing
   // The sentence the walk is saying now, "" for none. It can be said in two places, the line in the panel or the
   // caption beside the spotlight, and the node not saying it must be EMPTY: hiding it in CSS alone would show the
