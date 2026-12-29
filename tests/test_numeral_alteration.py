@@ -147,7 +147,7 @@ same("a wrong numeral is refused", numbered("roman", [("GARNET", "VIIIXVIIIXIVVX
 same("a word entered in letters is refused", numbered("roman", [(None, "XIX")]), ["ALTERED"])
 same("the other numbering is refused", numbered(3, [("BANG", "IIIXIVVII")]), ["ALTERED"])
 same("words the preamble does not print are refused", numbered("roman", [("A", "I")], words="as Greek"), ["SHAPE"])
-same("a base needs the digits waiver", numbered(3, [("A", "1")], digits=False), ["SHAPE"])
+same("a base needs the digits waiver", numbered(3, [("A", "1")], digits=False), ["ALTERED", "SHAPE"])
 same("no attribute, no Roman spelling", altered([("GAG", "VIIIVII")], "letterValue", AS_DIGITS), ["1-across"])
 roman = {"lettersAsNumbers": {"in": "roman", "words": "w"}}
 same("a fill is read as that step", steps("ADA", "IIVI", pi.fill_ops(roman, "1-across"), ops=pi.alteration_ops(roman)),
