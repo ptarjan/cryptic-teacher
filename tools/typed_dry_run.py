@@ -153,12 +153,20 @@ def told_faults(told):
 def listener_facts(number, gl, idx):
     """(the plain facts of Listener `number` its join needs, [the checks only home can make]), or (None, why)."""
     import file_typed_pages as typed
+    import saved_scans
     path, ledger = gl.STORE / f"listener-{number}.json", gl.load_ledger(gl.STORE, {number})
-    where = gl.pages_named(gl.SAVED, {e["file"] for e in ledger.values()})
-    if path.exists():
-        reading = json.loads(path.read_text(encoding="utf-8"))
-    elif not (reading := typed.unread_reading(gl, number, idx(), ledger, where)):
-        return None, "gate: no stored reading, and no saved page the index names as the number"
+    scans = saved_scans.Scans()  # as the filer reaches them: a scan this machine lacks is on the desktop's copy
+    try:
+        named = {e["file"]: sha for sha, e in ledger.items() if e.get("number") == number}
+        where, unreached = scans.named(gl.SAVED, named, ("", gl.FETCHED, gl.TIMES))
+        if unreached and not where:
+            return None, saved_scans.unreached(unreached)
+        if path.exists():
+            reading = json.loads(path.read_text(encoding="utf-8"))
+        elif not (reading := typed.unread_reading(gl, number, idx(), ledger, where)):
+            return None, "gate: no stored reading, and no saved page the index names as the number"
+    finally:
+        scans.clear()
     unchecked = [OWN_READING] if reading.get("preamble") or any(c.get("text") for c in reading["clues"].values()) else []
     unchecked += [PICTURE] if where else []
     kept = {k: reading.get(k) for k in ("id", "number", "series", "name", "setter", "date")}

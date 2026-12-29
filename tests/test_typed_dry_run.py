@@ -3,6 +3,7 @@ branch is gone afterwards. The runner's half is tried whole by .github/workflows
 import _path  # puts tools/ on sys.path
 
 import argparse
+import hashlib
 import io
 import json
 import subprocess
@@ -14,8 +15,10 @@ from unittest import mock
 
 import _typed_sample as sample
 import cache_sync
+import downloads
 import file_typed_pages as typed
 import gitio
+import saved_scans
 import typed_dry_run as dry
 
 PUZZLE = {"id": "listener-9001", "number": 9001, "title": "Bars", "setter": "Ann", "date": "1950-01-05",
@@ -62,18 +65,17 @@ def test_only_typed_files_may_go():
 
 class Shelf:
     """gale_listener's store of a scratch home: No 9001 read off a saved page, no other known."""
+    FETCHED, TIMES = "Fetched", Path("Times") / "Fetched"
 
     def __init__(self, tmp):
         self.STORE, self.SAVED = tmp, tmp
+        (tmp / "9001.pdf").write_bytes(b"a scan")
         (tmp / "listener-9001.json").write_text(json.dumps({**sample.fact(PUZZLE)["reading"], "preamble": "SECRET preamble",
                                                             "verdict": {"words": "SECRET"}, "alternatives": ["SECRET"],
                                                             "clues": {"1-across": {"text": "SECRET words", "enumeration": "3"}}}))
 
     def load_ledger(self, store, numbers):
         return {"a": {"file": "9001.pdf", "number": 9001}} if numbers == {9001} else {}
-
-    def pages_named(self, inbox, names):
-        return dict.fromkeys(names)
 
     def index(self, **how):
         return []
@@ -106,6 +108,20 @@ def test_the_branch_has_the_typed_files_and_plain_facts_alone():
         got = {r["id"]: r["result"] for r in rows}
         assert got["telegraph-8"] == "already filed" and got["telegraph-7"].startswith("not judged on Actions: ")
         assert got["listener-9003"].startswith("gate: no stored reading") and set(got) == {"telegraph-7", "telegraph-8", "listener-9003"}
+
+
+def test_a_listener_scan_not_on_this_machine_is_fetched_as_the_filer_fetches_it():
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        shelf = Shelf(tmp)
+        (tmp / "9001.pdf").unlink()
+        with mock.patch.object(downloads, "GALE_CROSSWORDS", tmp / "crosswords"), \
+                mock.patch.object(saved_scans.Scans.__init__, "__defaults__", (lambda names: {n: b"a scan" for n in names if n == "Listener/9001.pdf"},)):
+            shelf.SAVED = tmp / "Listener"
+            ledger = {hashlib.sha256(b"a scan").hexdigest(): {"file": "9001.pdf", "number": 9001}}
+            shelf.load_ledger = lambda store, numbers: ledger
+            kept, unchecked = dry.listener_facts(9001, shelf, lambda: [])
+        assert kept["date"] and dry.PICTURE in unchecked
 
 
 def test_a_picture_in_the_folder_stops_it_all():
