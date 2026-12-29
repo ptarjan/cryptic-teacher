@@ -41,7 +41,8 @@ import { refreshAll } from "./open.js";
     // Listed paths all filed one way are one list, as the page prints them.
     const ways = new Set(S.entries.filter((e) => !e.offGrid).map((e) => e.direction));
     const oneList = headed ? !headed.down.length : S.jigsaw || (!!S.P.lightPaths && ways.size < 2);
-    $("clues-across-h").textContent = headed ? headed.across[0].heading : oneList ? "Clues" : "Across";
+    $("clues-across-h").textContent = headed ? headed.across[0].heading
+      : !oneList ? "Across" : S.P.looseClues ? "Lights" : "Clues";  // loose clues have a list of their own
     $("clues-down-h").textContent = headed && !oneList ? headed.down[0].heading : "Down";
     $("clues-down-section").classList.toggle("hidden", oneList);
     $("offgrid-section").classList.toggle("hidden", S.jigsaw || !(S.P.offGrid || []).length);
