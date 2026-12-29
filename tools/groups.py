@@ -138,8 +138,8 @@ def share_lights(groups, runs, by_id):
         for member in dict.fromkeys(m for m in ids[1:] if m != leader):
             if not is_pointer(by_id[member]["clue"], counted=True):
                 by_id[leader].setdefault("selfClued", []).append(member)
-            else:
-                groups.setdefault(member, ids)
+            elif set(groups.get(member, ids)) == set(ids):
+                groups[member] = ids
 
 
 def entry_id(e):

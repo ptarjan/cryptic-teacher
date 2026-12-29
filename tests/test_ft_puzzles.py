@@ -204,6 +204,27 @@ print("SLIPPED", answers(table(
     ["ACROSS"], ["11", "HARD=BOILED EGG", "Cynical (4-6,3)"], ["12", "ATHL;ETIC", "Robust (8)"],
     ["13", "EDNA O”BRIEN", "Writer (4,6)"], ["14", "IF YOU CAN’T BEAT ‘EM", "Resignation (2,3,4,4,2)"])))
 
+# Slips of the blogger's that hid a clue, each from a real post.
+def paragraphs(*rows):
+    return "".join(f"<p>{r}</p>" for r in rows)
+def groups(html):
+    return [(g["lights"], g["answer"]) for g in F.parse_entries(html)[1]]
+print("COUNTALONE", show(paragraphs("ACROSS", "1 Complain about (4)", "CARP",
+    "25 Unfortunate wordplay for traders?", "(3- 7)", "BAD-MOUTHED", "27 Sensitive (4)", "SORE")))
+print("GLUED", show(paragraphs("DOWN", *(x for n in range(1, 18) for x in (f"{n}Craftsman employed (4)", "CARP")),
+    "1915 equals 500 plus 4 (7)", "DELIGHT", "20Sensitive one (4)", "SORE")).split("; ")[-2])
+print("ZERO", answers(table(["ACROSS"], ["18", "CARP", "Complain about (4)"], ["0", "SORE", "Sensitive (4)"],
+    ["21", "PUT", "Place (3)"])))
+print("WRONGLENGTH", answers(paragraphs("DOWN", "1 Like a rash (8)", "STEEPLE", "2 Sensitive (4)", "SORE")))
+print("NUMBERPROSE", answers(table(["DOWN"], ["2", "CARP", "Complain about (4)"], ["3", "MASSIF", "Range (6)"],
+    ["", "", "12 MIDNIGHT + MASS"], ["4", "SORE", "Sensitive (4)"], ["5", "PUT", "Place (3)"])))
+print("PREAMBLE", groups(paragraphs("Thanks to the setter.", "10. Endlessly in quest underwater (3,6) SEA URCHIN",
+    "ACROSS", "1 Complain about (4)", "CARP", "DOWN", "2 Sensitive (4)", "SORE")))
+print("SECONDHEADS", groups(table(["ACROSS"], ["1", "CARP", "Complain about (4)"], ["10", "", "See 8 Down"], ["DOWN"],
+    ["7", "PUT", "Place (3)"], ["10", "BREATH YOU TAKE", "Every one, by the Police (6,3,4)"])))
+print("LINKEDSLIP", groups(table(["ACROSS"], ["1", "CARP", "Complain about (4)"],
+    ["8, 3", "GERRY AND THE PACMAKERS", "Band (5,3,3,10)"], ["12", "SORE", "Sensitive (4)"])))
+
 # The Saturday prize is blogged on the Monday with Monday's puzzle, and a
 # Wednesday blogged a day late on the Thursday with Thursday's.
 recs = [{"number": n, "date": d} for n, d in ((100, "2026-09-14"), (101, "2026-09-15"),
@@ -348,6 +369,30 @@ check('a heading after an unanswered clue of its length is still a heading',
 check('an answer cell with stray punctuation is read by its letters',
       '11a=HARDBOILEDEGG 12a=ATHLETIC 13a=EDNAOBRIEN 14a=IFYOUCANTBEATEM',
       field('SLIPPED'))
+check('a count on a line of its own joins the clue above it (ftcryptic-18313)',
+      '1a=CARP|Complain about (4); 25a=BADMOUTHED|Unfortunate wordplay for traders? (3- 7); 27a=SORE|Sensitive (4)',
+      field('COUNTALONE'))
+check('a number typed onto a clue that opens with another (ftcryptic-16527)',
+      '19d=DELIGHT|15 equals 500 plus 4 (7)',
+      field('GLUED'))
+check('a light numbered 0 keeps it for the grid to number (ftcryptic-15393)',
+      '18a=CARP 0a=SORE 21a=PUT',
+      field('ZERO'))
+check('an answer of the wrong length ends its light, unread (ftcryptic-18448)',
+      '1d= 2d=SORE',
+      field('WRONGLENGTH'))
+check('prose that opens with a number is no light when lower ones follow (ftcryptic-17102)',
+      '2d=CARP 3d=MASSIF 4d=SORE 5d=PUT',
+      field('NUMBERPROSE'))
+check('a clue printed above the first heading leaves its direction to the grid (ftcryptic-16570)',
+      "[([[10, None]], 'SEAURCHIN')]",
+      field('PREAMBLE'))
+check('a linked answer headed by its second light goes to the first its "See" names (ftcryptic-16906)',
+      "[([[8, 'down'], [10, 'across']], 'BREATHYOUTAKE')]",
+      field('SECONDHEADS'))
+check('a linked answer a letter out is kept as printed, to be corrected (ftcryptic-15357)',
+      "[([[8, 'across'], [3, None]], 'GERRYANDTHEPACMAKERS')]",
+      field('LINKEDSLIP'))
 check('a puzzle blogged late dated to its own day: the prize to its Saturday',
       '100:Mon 101:Tue 102:Wed 103:Thu 104:Fri 105:Sat 106:Mon 107:Tue 108:Wed 109:Thu',
       field('DATES'))

@@ -4,6 +4,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 import ft_puzzles
+import groups
 import parse_bigdave44
 import times_grids as tg
 
@@ -48,6 +49,41 @@ class LaidOn(unittest.TestCase):
         self.assertEqual([(e["number"], e["answer"]) for e in entries], [(5, "KLMNO")])
         kept = [e for e in self.whole if e["number"] not in (4, 5)]
         self.assertEqual(self.named(tg.split_by(record([*kept, *entries], unsplit=unsplit), GRID)), WORDS)
+
+    def test_a_light_leads_one_linked_answer_and_continues_another_whose_heading_names_it(self):
+        kept = [e for e in self.whole if (e["number"], e["direction"]) not in ((1, "across"), (4, "across"), (5, "across"))]
+        four = {"lights": [[4, "across"], [5, None]], "answer": "FGHIJKLMNO", "clue": "Two words (10)"}
+        one = {"lights": [[1, "across"], [4, None]], "answer": "ABCDEFGHIJ", "clue": "Two more (10)"}
+        rec = tg.laid_on(record(kept, unsplit=[four, one]), GRID)
+        self.assertEqual(self.named(rec), WORDS)
+        self.assertEqual({e["number"]: e["clue"] for e in rec["entries"] if e["direction"] == "across"},
+                         {1: "Two more (10)", 4: "Two words (10)", 5: "See 4"})
+        unnamed = entry(1, "across", "ABCDEFGHIJ", "Two more (10)")
+        self.assertIsNone(tg.laid_on(record([*kept, unnamed], unsplit=[four]), GRID))
+
+    def test_an_answer_headed_by_its_second_light_starts_in_the_unnamed_one_before(self):
+        kept = [e for e in self.whole if e["number"] not in (4, 5)]
+        rec = tg.laid_on(record([*kept, entry(5, "across", "FGHIJKLMNO", "Two words (10)")]), GRID)
+        self.assertEqual(self.named(rec), WORDS)
+        self.assertIsNone(tg.laid_on(record([*kept, entry(4, "across", "KLMNOFGHIJ", "Two words (10)")]), GRID))
+
+    def test_lights_of_a_linked_answer_grouped_in_the_order_they_read(self):
+        ids = ["8-down", "22-across", "20-across"]
+        by_id = {i: {"clue": "See 8"} for i in ids}
+        by_id["8-down"]["clue"] = "Band (5,3,3,10)"
+        found = {i: ["8-down", "20-across", "22-across"] for i in ids}
+        groups.share_lights(found, {"8-down": ids}, by_id)
+        self.assertEqual(found, dict.fromkeys(ids, ids))
+
+    def test_a_linked_answer_corrected_whole_is_split_as_corrected(self):
+        kept = [e for e in self.whole if e["number"] not in (4, 5)]
+        slip = {"lights": [[4, "across"], [5, None]], "answer": "FGHIJKLMN", "clue": "Two words (10)"}
+        rec = record(kept, unsplit=[slip])
+        amended, made = tg.amend(rec, {1: {(4, "across"): "FGHIJKLMNO"}})
+        self.assertEqual(self.named(tg.split_by(amended, GRID)), WORDS)
+        row = {"corrections": made}
+        split = tg.split_by(tg.answered_groups(rec, row), GRID)
+        self.assertEqual({(e["number"], e["direction"]): e["answer"] for e in tg.answers(split, row)}, WORDS)
 
     def test_a_light_no_answer_reaches(self):
         self.assertIsNone(tg.laid_on(record(self.whole[:-1]), GRID))

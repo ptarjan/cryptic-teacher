@@ -28,6 +28,7 @@ import collections
 import datetime
 import functools
 import html
+import itertools
 import json
 import re
 import sys
@@ -158,6 +159,10 @@ def head_of(ln, direction, last, bare=False, top=MOST_NUMBER):
     above `top`, is the blogger's prose ("1 SEN = 1/100th of a yen"), not a light.
     """
     ln = re.sub(r"^\s*\*+", "", ln)
+    if ln.strip() == "0":
+        # The paper misprinted the light's number (15393's 20 across): it
+        # keeps the 0, which the grid renumbers (times_grids.numbered_by).
+        return [(0, direction)], ""
     m = tftt.LINK_HEAD.match(ln)
     if m:
         lights = tftt.link_lights(m, direction)
@@ -333,9 +338,111 @@ def wrapped_answer(lines, enum, clue):
 
 
 def complete(lines, bare=False):
-    """Has this light its clue and its answer? A "See N" has no answer."""
-    clue, _, answer = read_light(lines, bare)
-    return bool(clue) and (answer is not None or bool(tftt.is_continuation_line(clue)))
+    """Has this light its clue and its answer? A "See N" has no answer. One
+    answered with a word the clue does not count (18448's 1 down, "(8)" over
+    STEEPLE) has all the post gives it."""
+    clue, enum, answer = read_light(lines, bare)
+    if not clue:
+        return False
+    return (answer is not None or bool(tftt.is_continuation_line(clue))
+            or bool(enum) and any(tftt.ENUM.search(a) and WHOLE_ANSWER.fullmatch(b.strip())
+                                  for a, b in itertools.pairwise(lines)))
+
+
+#: A clue's count on a line of its own, "(3- 7)".
+COUNT_ALONE = re.compile(r"\(\s*\d{1,2}(?:[,\-–\s]+\d{1,2})*\s*\)")
+#: A number typed onto its clue, "17Craftsman employed".
+GLUED_NUMBER = re.compile(r"\d{1,2}[A-Z‘“'\"][^()]*[a-z]")
+
+
+def rejoined(lines):
+    """`lines` with a count printed on its own line put back on the clue
+    above it (18313's "Unfortunate wordplay for traders?")."""
+    out = []
+    for ln in lines:
+        if (out and COUNT_ALONE.fullmatch(ln.strip()) and re.match(r"\d", out[-1])
+                and re.search(r"[a-z]", out[-1]) and not tftt.ENUM.search(out[-1])):
+            out[-1] = f"{out[-1]} {ln.strip()}"
+        else:
+            out.append(ln)
+    return out
+
+
+def unglued(ln, last, top):
+    """`ln` with its light's number parted from the number its clue opens on,
+    in a post that types the two together ("1915 equals 500 plus 4 (7)" after
+    17 down is 19's), or as it is when no one parting follows `last`."""
+    m = re.match(r"(\d{3,4})(?=\s)", ln)
+    cuts = [k for k in (1, 2) if last < int(m[1][:k]) <= top and m[1][k] != "0"] if m and tftt.ENUM.search(ln) else []
+    return f"{ln[:cuts[0]]} {ln[cuts[0]:]}" if len(cuts) == 1 else ln
+
+
+def numbered_later(number, lines, direction, last, bare, top):
+    """Does a lower number still to come, alone in its cell, show that a line
+    opening on `number` is prose ("12 MIDNIGHT + MASS" with 4 down below it)?"""
+    for ln in lines:
+        if heading(ln):
+            return False
+        head = head_of(ln, direction, last, bare, top)
+        if head and not head[1] and head[0][0][0]:
+            return head[0][0][0] <= number
+    return False
+
+
+#: A light the blogger gives above the headings, having left it out of the
+#: list: "10 Endlessly in quest ... animal Answer: SEA URCHIN", or in quotes
+#: “23 Completely unknown associate (4)”. ALLY.
+STRANDED = re.compile(r"(?:^|[“\"‘])(\d{1,2})[.\s]\s*([A-Z][^()]*?[a-z?!.]\s*(?:\(\d[^()]*\))?)"
+                      r"[”\"’.\s]*(Answer:)?\s*([A-Z][A-Z'’\- ]*[A-Z])(?![A-Za-z])")
+
+
+def stranded(lines, had, top):
+    """The numbered clues with answers among `lines`, those above the first
+    heading, as linked groups of one light: nothing says its direction, so
+    the grid does. Not one whose answer is in `had`."""
+    out = []
+    for ln in lines:
+        m = STRANDED.search(ln)
+        if not m or int(m[1]) > top:
+            continue
+        clue, printed = m[2].strip(), m[4].strip()
+        letters, enum = re.sub(r"[^A-Z]", "", printed), tftt.ENUM.search(clue)
+        if letters in had or not (tftt.enum_fits(printed, enum[1]) if enum else m[3]):
+            continue
+        count = enum[1].strip() if enum else enum_of(printed)
+        out.append({"lights": [[int(m[1]), None]], "answer": letters, "answer_printed": printed,
+                    "clue": tidy(clue if enum else f"{clue} ({count})"), "enumeration": count})
+    return out
+
+
+def linked_slip(lines, enum):
+    """A linked answer the blogger typed a letter out, alone on the line
+    above its clue: kept as printed for tools/data/blog_answers.json to
+    correct, as wrapped_answer keeps one."""
+    want = sum(int(n) for n in re.findall(r"\d+", enum))
+    for ln in lines:
+        if tftt.ENUM.search(ln):
+            return None
+        if WHOLE_ANSWER.fullmatch(ln.strip()) and abs(len(re.sub(r"[^A-Z]", "", ln)) - want) == 1:
+            return " ".join(ln.split())
+    return None
+
+
+def headed_by_pointer(entries, unsplit, pointers):
+    """Give a linked answer its leader back where the blogger headed it with
+    its second light: "10 BREATH YOU TAKE (6,3,4)" under DOWN, no 8 down, and
+    "10 See 8 Down" under ACROSS is 8 down and 10 across."""
+    lights = {(e["number"], e["direction"]) for e in entries} | {tuple(x) for g in unsplit for x in g["lights"]}
+    for (n, d), clue in pointers:
+        m = re.match(r"\W*See\s+(\d+)\s*(across|down)\b", clue, re.IGNORECASE)
+        leader = m and (int(m[1]), m[2].lower())
+        if not leader or leader in lights or leader[1] == d:
+            continue
+        for e in [e for e in entries if (e["number"], e["direction"]) == (n, leader[1])]:
+            if len(re.findall(r"\d+", e["enumeration"] or "")) > 1 and e["answer"]:
+                entries.remove(e)
+                unsplit.append({"lights": [list(leader), [n, d]], "answer": e["answer"], "answer_printed": None,
+                                "clue": e["clue"], "enumeration": e["enumeration"]})
 
 
 def clued(entries):
@@ -388,31 +495,43 @@ def heading_answers(ln, lines, after, last, bare=False):
 
 
 def read_entries(rendered, bare=False, top=MOST_NUMBER):
-    direction, last, lights = None, 0, None
+    direction, last, alone = None, 0, False
     segments = []
-    lines_ = [ln for ln in tftt.lines(rendered) if ln]
-    for ln, after in zip(lines_, lines_[1:] + [""]):
+    lines_ = rejoined([ln for ln in tftt.lines(rendered) if ln])
+    above = list(itertools.takewhile(lambda ln: not heading(ln), lines_))
+    glues = sum(bool(GLUED_NUMBER.match(ln)) for ln in lines_) >= PLAUSIBLE[0] // 2
+    for i, ln in enumerate(lines_):
+        after = lines_[i + 1] if i + 1 < len(lines_) else ""
         way = heading(ln)
         if way and not (segments and heading_answers(ln, segments[-1][1], after, last, bare)):
             direction, last = way, 0
             continue
         if direction is None:
             continue
+        if glues:
+            ln = unglued(ln, last, top)
         head = head_of(ln, direction, last, bare, top)
         # A clue can open with a number, "16 9 church in Leicester", so a
         # number with text after it only opens a light once the one before it
-        # has its clue and its answer. A bare number cell always does.
-        if head and head[1] and segments and not complete(segments[-1][1], bare):
+        # has its clue and its answer. A bare number cell always does, but for
+        # a misprinted 0.
+        if head and (head[1] or not head[0][0][0]) and segments and not complete(segments[-1][1], bare):
+            head = None
+        if head and head[1] and alone and numbered_later(head[0][0][0], lines_[i + 1:], direction, last, bare, top):
             head = None
         if head:
             lights, rest = head
-            last = lights[0][0]
+            last, alone = max(last, lights[0][0]), not rest
             segments.append((lights, [rest] if rest else []))
         elif segments:
             segments[-1][1].append(ln)
-    entries, unsplit = [], []
+    entries, unsplit, pointers = [], [], []
     for lights, lines in segments:
         clue, enum, printed = read_light(lines, bare)
+        if printed is None and len(lights) > 1 and enum:
+            printed = linked_slip(lines, enum)
+        if printed is None and clue and len(lights) == 1 and tftt.is_continuation_line(clue):
+            pointers.append((lights[0], clue))
         if printed is None:
             # A clue the blogger left unanswered (an empty answer cell) is
             # still a light: it stays, blank, or the grid loses its number.
@@ -441,6 +560,8 @@ def read_entries(rendered, bare=False, top=MOST_NUMBER):
             })
     tftt.one_entry_per_light(entries)
     tftt.trim_continuations(entries)
+    headed_by_pointer(entries, unsplit, pointers)
+    unsplit += stranded(above, {x["answer"] for x in [*entries, *unsplit]}, top) if entries else []
     return entries, unsplit
 
 
