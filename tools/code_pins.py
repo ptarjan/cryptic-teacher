@@ -207,4 +207,9 @@ STANDS = {
     # page's reading. So no read or join changes.
     "1c719d3476295d3e": "091804815e438dfb",  # the readKey: laptop_ocr.read_key, warm_first
     "bbdcdd6ad5744a5a": "52284f98c3f1cb89",  # file_gale_listener's join_key
+    # puzzle_integrity.check_extra_cells takes a text in a black square that says it is `black`, and checks a `dotted`
+    # line. Both keys come from rows typed by hand for a typed page, never from a scanned page's reading, and a mark
+    # without `black` is judged as before. So no read or join changes.
+    "1868fc1ca1981b18": "091804815e438dfb",  # the readKey: laptop_ocr.read_key, warm_first
+    "d378bcbebbec8f37": "52284f98c3f1cb89",  # file_gale_listener's join_key
 }

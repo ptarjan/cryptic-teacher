@@ -18,7 +18,8 @@
 holds the readers' whole answers, listener-<n>.<reader>.json (listed_puzzle). Where the readers cannot say a light's
 squares (they stand inside the clue, or a reader mistyped one), a row in data/listener_lists_eye.tsv gives them. The
 squares a page marks (outlined, printed in, shaded), on these pages and the other Listeners, are two rows in
-data/listener_marks_eye.tsv (MARKS_SEEN). Headings it prints among the clues to name zones of the grid are two rows in
+data/listener_marks_eye.tsv (MARKS_SEEN), and a dotted line that divides a grid's areas two in
+data/listener_dotted_eye.tsv (DOTTED_SEEN). Headings it prints among the clues to name zones of the grid are two rows in
 data/listener_headings_eye.tsv (HEADINGS_SEEN) and end the preamble.
 
 A <id> is <series>-<number>, <series>-<number>_<day> (two pages take the number), or <series>-<day>[a-z] (identified): the number is then the one printed on the page (--numbers,
@@ -3644,22 +3645,23 @@ def listed_light(clue, label):
 
 #: The squares a page marks, typed off the page: a row a reading, two a page. `squares` lists them by number, counted
 #: along the rows from 1, commas between: `12` is outlined, `12 "*"` has that printed in it, `12 shaded` is shaded,
-#: `12 "A" shaded` both.
+#: `12 "A" shaded` both, `12 "A" black` is a black square with that printed in it.
 MARKS_SEEN = Path(__file__).resolve().parent / "data" / "listener_marks_eye.tsv"
 SAYS_MARKED = re.compile(r"\b(?:outlined|heavily marked)\b", re.IGNORECASE)
 
 
-MARK = re.compile(r'\s*(\d+)(?:\s+"([^"\s]{1,3})")?(\s+shaded)?\s*(?:,|$)')
+MARK = re.compile(r'\s*(\d+)(?:\s+"([^"\s]{1,3})")?(?:\s+(shaded|(?<="\s)black))?\s*(?:,|$)')
 
 
 def read_marks(squares):
-    """{square number: its `text` and `shaded` keys} of one row's `squares`; ValueError where it is not such a list."""
+    """{square number: its `text`, `shaded` and `black` keys} of one row's `squares`; ValueError where it is not such a
+    list."""
     out, at = {}, 0
     while at < len(squares):
         m = MARK.match(squares, at)
         if not m or int(m[1]) in out:
             raise ValueError(f"not a list of marked squares, each once: {squares!r}")
-        out[int(m[1])] = {**({"text": m[2]} if m[2] else {}), **({"shaded": True} if m[3] else {})}
+        out[int(m[1])] = {**({"text": m[2]} if m[2] else {}), **({m[3]: True} if m[3] else {})}
         at = m.end()
     return out
 
@@ -3671,6 +3673,43 @@ def marked_squares(marks, cols, rows):
     if not all(1 <= n <= cols * rows for n in marks[0]):
         return None, "held: a marked square the grid has not"
     return [{"x": (n - 1) % cols, "y": (n - 1) // cols, **marks[0][n]} for n in sorted(marks[0])], None
+
+
+#: The dotted line a page divides its grid's areas with, typed off the page: a row a reading, two a page. `lines` lists
+#: its edges by the square's number, counted as in MARKS_SEEN: `12 below`, `12 right`. A solid stretch is a bar, and not
+#: listed.
+DOTTED_SEEN = Path(__file__).resolve().parent / "data" / "listener_dotted_eye.tsv"
+
+
+def read_dotted(lines):
+    """{(square number, "below" or "right")} of one row's `lines`; ValueError where it is not a list of such edges, each
+    once."""
+    edges = [re.fullmatch(r"\s*(\d+) (below|right)\s*", part) for part in lines.split(",")]
+    out = {(int(m[1]), m[2]) for m in edges if m}
+    if len(out) != len(edges):
+        raise ValueError(f"not a list of dotted edges, each once: {lines!r}")
+    return out
+
+
+def seen_dotted(path=DOTTED_SEEN):
+    """{page: [one reading's edges (read_dotted)]} of DOTTED_SEEN's rows that say who looked."""
+    out = collections.defaultdict(list)
+    for line in path.read_text(encoding="utf-8").splitlines()[1:]:
+        page, lines, who = line.split("\t")
+        if who.strip():
+            out[page].append(read_dotted(lines))
+    return dict(out)
+
+
+def dotted_rows(readings, cols, rows):
+    """(the puzzle's `dotted` of the readings (seen_dotted), None), or (None, why the page is held)."""
+    if len(readings) < 2 or any(r != readings[0] for r in readings):
+        return None, "held: the page prints a dotted line, and no two readings of which agree are typed"
+    if not all(1 <= n <= cols * rows for n, _ in readings[0]):
+        return None, "held: a dotted line at a square the grid has not"
+    drawn = {(False, False): ".", (True, False): "r", (False, True): "b", (True, True): "+"}
+    return ["".join(drawn[(n, "right") in readings[0], (n, "below") in readings[0]]
+                    for n in range(y * cols + 1, (y + 1) * cols + 1)) for y in range(rows)], None
 
 
 #: The headings a page prints among its clues to name zones of its grid, typed off the page: a row a reading, two a
@@ -4288,8 +4327,8 @@ def main(argv=None):
                             "version": gjr.VERSION, "whole": True, "wrote": True, "typed": True})
 
     def mark_page(pid, puzzle):
-        """Put the page's typed marks (MARKS_SEEN) and clue headings (HEADINGS_SEEN) on `puzzle`; why the page is
-        held, or None."""
+        """Put the page's typed marks (MARKS_SEEN), dotted line (DOTTED_SEEN) and clue headings (HEADINGS_SEEN) on
+        `puzzle`; why the page is held, or None."""
         if "headings" not in cache:
             cache["headings"] = seen_headings()
         if headings := cache["headings"].get(pid):
@@ -4297,6 +4336,13 @@ def main(argv=None):
             if why:
                 return why
             puzzle["preamble"] = preamble
+        if "dotted" not in cache:
+            cache["dotted"] = seen_dotted()
+        if dotted := cache["dotted"].get(pid):
+            lines, why = dotted_rows(dotted, puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"])
+            if why:
+                return why
+            puzzle["dotted"] = lines
         if "marks" not in cache:
             cache["marks"] = seen_marks()
         if not (marks := cache["marks"].get(pid)):

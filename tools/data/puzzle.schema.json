@@ -402,7 +402,7 @@
    }
   },
   "marked": {
-   "description": "Squares the paper marks, 0-based from the top left, each a white square listed once (tools/puzzle_integrity.py check_extra_cells). With neither `text` nor `shaded` the square is printed outlined or heavily ruled. `text` is what is printed inside it (never an answer letter), `shaded` a square printed shaded. The app and its print view draw them.",
+   "description": "Squares the paper marks, 0-based from the top left, each listed once and white unless it says `black` (tools/puzzle_integrity.py check_extra_cells). With neither `text` nor `shaded` the square is printed outlined or heavily ruled. `text` is what is printed inside it (never an answer letter), `shaded` a square printed shaded. `black` is a black square with `text` printed in it, and is never shaded. The app and its print view draw them.",
    "type": "array",
    "minItems": 1,
    "uniqueItems": true,
@@ -428,8 +428,20 @@
      },
      "shaded": {
       "const": true
+     },
+     "black": {
+      "const": true
      }
     }
+   }
+  },
+  "dotted": {
+   "description": "A dotted line the paper prints across the grid to divide its areas, in the form of `bars`: a string per row, a character per cell, \"r\" for the line on the cell's right, \"b\" for it below, \"+\" for both, \".\" for neither. It parts no lights, so it is never in `bars`: an edge is one or the other, and lies between two white squares (tools/puzzle_integrity.py dotted_faults). The app and its print view draw it.",
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "string",
+    "pattern": "^[.rb+]+$"
    }
   },
   "printed": {

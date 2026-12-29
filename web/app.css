@@ -373,6 +373,10 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
   font-size: max(8px, calc(var(--cellsize) * .28)); line-height: 1; color: var(--cellfg);
 }
 .cell.sel .mark { color: #1a1a1a; }
+.cell.block .mark {
+  inset: 0; display: flex; align-items: center; justify-content: center;
+  font-size: calc(var(--cellsize) * .7); color: var(--cellbg);
+}
 /* A letter the setter printed is given, not typed. */
 .cell.printed .letter { color: var(--numfg); font-weight: 400; }
 .cell.hl { background: var(--cell-hl); }
@@ -388,6 +392,9 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 .cell.sep-b { border-bottom: 3px solid var(--blockfill); }
 .cell.bar-r { border-right: 3px solid var(--blockfill); }
 .cell.bar-b { border-bottom: 3px solid var(--blockfill); }
+/* A dotted line that divides the grid's areas and parts no lights. */
+.cell.dot-r { border-right: 3px dotted var(--blockfill); }
+.cell.dot-b { border-bottom: 3px dotted var(--blockfill); }
 /* The bar sits inside its cell, so the 1px gap beside it would show as a grey line; a shadow paints the gap. */
 .cell:is(.sep-r, .bar-r) { box-shadow: 1px 0 0 var(--blockfill); }
 .cell:is(.sep-b, .bar-b) { box-shadow: 0 1px 0 var(--blockfill); }

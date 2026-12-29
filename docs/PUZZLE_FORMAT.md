@@ -804,15 +804,23 @@ tree.
   printed in the grid as `{x, y, letter}`; the app fills them in and locks them.
   Both must agree with the crossing entries' solutions
   (`tools/puzzle_integrity.py` `check_extra_cells`).
-- `marked` lists the white squares `{x, y}` the paper marks, each once; the app
+- `marked` lists the squares `{x, y}` the paper marks, each once; the app
   and its print view draw them. With neither key below the square is printed
   outlined or heavily ruled: `{"x": 0, "y": 0}`. `text` is the one to three
   characters printed inside it (an asterisk, a letter naming the square):
   `{"x": 1, "y": 0, "text": "*"}`. It is never an answer letter; answers come only
   from entries, and a letter the setter gives the solver is `printed`.
   `shaded: true` is a square printed shaded: `{"x": 2, "y": 0, "shaded": true}`.
-  A square may have both keys, and is then not outlined. Headings that name zones
+  A square may have both keys, and is then not outlined. All of these are white
+  squares. A black square with something printed in it (an arrow in a corner)
+  says so with `black: true`, always has a `text` and is never `shaded`:
+  `{"x": 0, "y": 0, "text": "↘", "black": true}`. Headings that name zones
   of the grid have no key: they go in the `preamble` as printed.
+- `dotted` is a dotted line the paper prints to divide the grid's areas, in the
+  form of `bars` (a string per row; `r`, `b`, `+`, `.`). It is drawn and nothing
+  else: it parts no lights, and nothing that finds or numbers lights reads it. An
+  edge that is a bar is in `bars` alone, and a dotted edge lies between two white
+  squares (`tools/puzzle_integrity.py` `dotted_faults`).
 
 ## Provenance: where the puzzle, its grid and its answers each came from
 

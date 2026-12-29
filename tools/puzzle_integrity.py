@@ -1357,9 +1357,33 @@ def entry_letters(puzzle):
     return out
 
 
+def dotted_faults(puzzle, white):
+    """What is wrong with the puzzle's `dotted` line, the squares of `white` being its white ones: rows of another shape
+    than the grid's, no line at all, or an edge that is the grid's own, a black square's or a bar."""
+    rows, cols, dotted = puzzle["dimensions"]["rows"], puzzle["dimensions"]["cols"], puzzle["dotted"]
+    if len(dotted) != rows or any(len(row) != cols for row in dotted):
+        return [f"`dotted` is not {rows} rows of {cols}"]
+    bars, out, edges = puzzle.get("bars") or [], [], 0
+    for y, row in enumerate(dotted):
+        for x, ch in enumerate(row):
+            for side, over, word in (("r", (x + 1, y), "right of"), ("b", (x, y + 1), "below")):
+                if ch not in (side, "+"):
+                    continue
+                edges += 1
+                if over[0] >= cols or over[1] >= rows:
+                    out.append(f"the dotted line {word} ({x}, {y}) is the grid's own edge")
+                elif (x, y) not in white or over not in white:
+                    out.append(f"the dotted line {word} ({x}, {y}) is not between two white squares")
+                elif y < len(bars) and bars[y][x:x + 1] in (side, "+"):
+                    out.append(f"the dotted line {word} ({x}, {y}) is a bar")
+    return out if edges else ["`dotted` has no line"]
+
+
 def check_extra_cells(puzzle, flags):
     """The squares that are not entries' own: `unclued` lights and `printed`
-    letters; and the `marked` squares, each of which is a white one. An unclued light lies on the board, one letter per square, no
+    letters; the `marked` squares, each a white one unless it says it is
+    `black`, and then a black one with a `text`; and the `dotted` line
+    (dotted_faults). An unclued light lies on the board, one letter per square, no
     square twice, and agrees with every answered entry it crosses; one with
     no solution is unsolved, and only its squares are checked. A printed
     letter sits on a white square, an entry's or an unclued light's, and is
@@ -1390,13 +1414,21 @@ def check_extra_cells(puzzle, flags):
     seen = set()
     for m in puzzle.get("marked") or []:
         at = m.get("x"), m.get("y")
-        if at not in letters or not (0 <= at[0] < cols and 0 <= at[1] < rows):
+        inside = 0 <= at[0] < cols and 0 <= at[1] < rows
+        if "black" in m:
+            if at in letters or not inside:
+                flags.append(("CELLS", pid, f"marked square ({at[0]}, {at[1]}) is not a black square"))
+            if "text" not in m or "shaded" in m:
+                flags.append(("CELLS", pid, f"marked black square ({at[0]}, {at[1]}) has more or less than a text"))
+        elif at not in letters or not inside:
             flags.append(("CELLS", pid, f"marked square ({at[0]}, {at[1]}) is not a white square"))
         if at in seen:
             flags.append(("CELLS", pid, f"marked square ({at[0]}, {at[1]}) is listed twice"))
         seen.add(at)
         if "text" in m and not str(m["text"] or "").strip():
             flags.append(("CELLS", pid, f"marked square ({at[0]}, {at[1]}) has an empty text"))
+    if "dotted" in puzzle:
+        flags.extend(("CELLS", pid, why) for why in dotted_faults(puzzle, letters))
     for p in puzzle.get("printed") or []:
         x, y, letter = p.get("x"), p.get("y"), p.get("letter")
         if (x, y) not in letters:

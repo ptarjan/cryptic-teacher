@@ -165,12 +165,63 @@ check("typed marks file their keys", why is None and body["marked"] == [
     {"x": 0, "y": 1, "text": "A", "shaded": True}, {"x": 1, "y": 1}])
 check("readings whose text differs hold it", "marks squares" in file_typed_pages.listed_puzzle(
     {"one": reader(), "two": reader()}, [], marks=[{1: {"text": "A"}}, {1: {"text": "B"}}])[1])
-for bad in ("1, 1", '1 "ABCD"', '1 ""', "1 tinted"):
+for bad in ("1, 1", '1 "ABCD"', '1 ""', "1 tinted", "1 black", '1 "A" shaded black'):
     try:
         file_typed_pages.read_marks(bad)
         check(f"a row of marks {bad!r} is refused", False)
     except ValueError:
         check(f"a row of marks {bad!r} is refused", True)
+
+# A black square may have a text printed in it, and says it is black; no other mark goes on one. (1, 0) of LISTED is black.
+arrow = {"x": 1, "y": 0, "text": "↘", "black": True}
+check("a text in a black square passes", mark_faults(arrow) == ([], []))
+check("a text in a black square that does not say so is flagged",
+      "not a white square" in str(mark_faults({"x": 1, "y": 0, "text": "↘"})[0]))
+check("a shaded black square is flagged", "than a text" in str(mark_faults({**arrow, "shaded": True})[0]))
+check("an outlined black square is flagged", "than a text" in str(mark_faults({"x": 1, "y": 0, "black": True})[0]))
+check("a white square said to be black is flagged", "not a black square" in str(mark_faults({**arrow, "x": 0})[0]))
+check("a black square off the board is flagged", "not a black square" in str(mark_faults({**arrow, "x": 99})[0]))
+check("black false is refused", "must be true" in str(mark_faults({**arrow, "black": False})[1]))
+check("a typed black square's keys", file_typed_pages.read_marks('1 "↘" black, 2') == {
+    1: {"text": "↘", "black": True}, 2: {}})
+
+# A dotted line is drawn between two white squares, never on a bar. LISTED's (2, 1) is over (2, 2), and right of it black.
+def dotted_faults(*rows, **keys):
+    """(the CELLS faults, the schema's faults) of LISTED with `dotted` as `rows`."""
+    flags, puzzle = [], {**LISTED, "dotted": list(rows), **keys}
+    pi.check_extra_cells(puzzle, flags)
+    return ([why for *_, why in flags],
+            [why for why in puzzle_schema.validate(puzzle_schema.order(puzzle)) if "dotted" in why])
+
+
+check("a dotted line passes", dotted_faults("....", "..b.", "....", "....") == ([], []))
+check("a dotted line beside a bar passes",
+      dotted_faults("....", "..b.", "....", "....", bars=["....", ".b..", "....", "...."])[0] == [])
+check("a dotted line on a bar is flagged", "is a bar" in str(
+    dotted_faults("....", "..b.", "....", "....", bars=["....", "..+.", "....", "...."])[0]))
+check("a dotted line beside a black square is flagged",
+      "two white squares" in str(dotted_faults("....", "..r.", "....", "....")[0]))
+check("a dotted line on the grid's edge is flagged",
+      "own edge" in str(dotted_faults("....", "....", "....", "...b")[0]))
+check("a dotted line of another shape is flagged", all("4 rows of 4" in str(dotted_faults(*rows)[0]) for rows in (
+    ("....", "..b.", "...."), ("....", "..b", "....", "...."))))
+check("no dotted line at all is flagged", "has no line" in str(dotted_faults(*["...."] * 4)[0]))
+check("another character is refused", "does not match" in str(dotted_faults("....", "..x.", "....", "....")[1]))
+
+edges = file_typed_pages.read_dotted("1 below, 2 right, 2 below")
+check("two agreeing readings give the dotted line",
+      file_typed_pages.dotted_rows([edges, edges], 2, 2) == (["b+", ".."], None))
+check("one reading of the line, two that differ, or a square off the grid hold the page", all(
+    file_typed_pages.dotted_rows(r, 2, 2)[0] is None and file_typed_pages.dotted_rows(r, 2, 2)[1].startswith("held")
+    for r in ([edges], [edges, {(1, "below")}], [{(5, "below")}] * 2)))
+for bad in ("", "1", "1 above", "1 below, 1 below", "1 below,"):
+    try:
+        file_typed_pages.read_dotted(bad)
+        check(f"a row of dotted edges {bad!r} is refused", False)
+    except ValueError:
+        check(f"a row of dotted edges {bad!r} is refused", True)
+check("every typed dotted line has two agreeing readings", all(
+    len(r) == 2 and r[0] == r[1] for r in file_typed_pages.seen_dotted().values()))
 
 heads = ["ZONE ONE, Across then Down."] * 2
 check("agreeing typed headings end the preamble, once", all(

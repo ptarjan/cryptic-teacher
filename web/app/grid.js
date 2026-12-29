@@ -25,6 +25,9 @@ import { esc } from "./text.js";
         const c = S.cells[y][x];
         if (!c) {
           div.className = "cell block";
+          // U+FE0E asks for the plain glyph: a phone draws a bare arrow as a coloured emoji.
+          const mark = (S.P.marked || []).find((m) => m.black && m.x === x && m.y === y);
+          if (mark) div.innerHTML = `<span class="mark">${esc(mark.text)}\uFE0E</span>`;
         } else {
           div.className = "cell" + (c.unclued ? " unclued" : "") + (c.printed ? " printed" : "") +
             (c.marked ? " marked" : "") +
@@ -56,15 +59,16 @@ import { esc } from "./text.js";
         grid.appendChild(div);
       }
     }
-    // A barred grid's bars: "r" on a cell is a bar on its right, "b" one below it, "+" both.
-    (S.P.bars || []).forEach((row, y) => {
+    // A barred grid's bars, and the dotted line a paper divides its areas with: "r" on a cell is one on its right, "b"
+    // one below it, "+" both.
+    [["bar", S.P.bars], ["dot", S.P.dotted]].forEach(([kind, rows]) => (rows || []).forEach((row, y) => {
       [...row].forEach((ch, x) => {
         const c = S.cells[y] && S.cells[y][x];
         if (!c || !c.el) return;
-        if (ch === "r" || ch === "+") c.el.classList.add("bar-r");
-        if (ch === "b" || ch === "+") c.el.classList.add("bar-b");
+        if (ch === "r" || ch === "+") c.el.classList.add(kind + "-r");
+        if (ch === "b" || ch === "+") c.el.classList.add(kind + "-b");
       });
-    });
+    }));
     // Word-separator marks. A barred grid has none, as a thick line there would read as a bar.
     if (!S.P.bars) S.entries.forEach((e) => {
       // A virtual lead's squares are its base's; an off-grid clue has none; a listed path has no one edge to mark.
