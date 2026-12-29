@@ -29,8 +29,9 @@ _REFERS = re.compile(r"(?:\b(?:see|with|and|or|to|of|from|like|by|in|for|plus|th
 
 #: A clue's count ("(5)", "(two words)") with two more words after it: no clue prints words after its count, so the words
 #: are another column's line (975-ish "(two notice a food short words). age at the end"). And a mark no clue prints: a control
-#: character or the VLM's "across the columns" note.
-_COUNT_THEN_WORDS = re.compile(r"\((?:\d+(?:[,\-\s]+\d+)*|(?:one|two|three|four|five|six|seven|eight|nine|ten)\s+words?)\)[.,;:]?\s+"
+#: character or the VLM's "across the columns" note. A count has at most two digits a part: "(1050)" is a
+#: number the clue itself prints.
+_COUNT_THEN_WORDS = re.compile(r"\((?:\d{1,2}(?:[,\-\s]+\d{1,2})*|(?:one|two|three|four|five|six|seven|eight|nine|ten)\s+words?)\)[.,;:]?\s+"
                                r"[A-Za-z]+\s+[A-Za-z]+")
 #: A parenthesis a count never holds (three words or more before its "words"), and a clue number after a
 #: sentence's end ("err. 3 A man who plays"): a neighbouring column's line between the words.

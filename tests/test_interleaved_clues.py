@@ -25,6 +25,7 @@ clean = {
     "7d": "Fish, see 23A for the other, and 9D too (5)",
     "8d": "Double (take two words)",
     "9d": "Famous female linguist.",
+    "26a": "(K) King (1050) in check in citadel",
 }
 check("clean clues not flagged", {}, fa.interleaved_clues(clean))
 
