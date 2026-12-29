@@ -120,6 +120,13 @@ with tempfile.TemporaryDirectory() as t:
     check("and is shared at a later refresh", (link_tree.refresh(main, tree, now=index_later()), shared(tree), held(tree), dirty(tree)),
           (1, 20, two, ""))
 
+    # Narrowed and widened again, git has written every puzzle out anew, and no commit says so.
+    git(tree, "sparse-checkout", "set", "--cone", "tools")
+    git(tree, "sparse-checkout", "disable")
+    check("a widened tree's puzzles are its own", shared(tree), 0)
+    check("and a refresh shares them all again",
+          (link_tree.refresh(main, tree, now=index_later(tree)), shared(tree), held(tree), dirty(tree)), (20, 20, two, ""))
+
     # The main checkout moves on between the copy of its index and the links.
     was, moved = link_tree.copy_index, added("moved")
 

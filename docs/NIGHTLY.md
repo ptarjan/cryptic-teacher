@@ -296,4 +296,7 @@ switch it off, set it to false: linked trees stay as they are and stay safe, new
 ones are written out whole. To be rid of the links, run
 `python3 tools/tree_sweep.py idle --hours 0 --force`, which removes every tree
 nothing is using or keeps work in, and `git config --unset core.trustctime`.
-`python3 tools/link_tree.py status TREE` says how much of a tree is its own.
+`python3 tools/link_tree.py status TREE` says how much of a tree is its own
+(`du` on one tree counts the shared files too). A tree is shared again once a
+day, and at once when a narrowed one is made whole; one left with over a quarter
+of its puzzles unshared is said in the job's log.

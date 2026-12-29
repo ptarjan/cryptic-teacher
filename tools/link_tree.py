@@ -47,12 +47,8 @@ import sys
 import time
 from pathlib import Path
 
-from json_merge import write_atomic
-
 SHARED = "puzzles"
-#: In a tree's git dir: its mtime is when its files were last linked. It holds the commit they were linked at
-#: and, NUL-separated, the puzzles that could not be shared then: the next refresh looks only at those and at
-#: what that commit and HEAD differ in. Empty, it looks at every puzzle.
+#: In a tree's git dir: its mtime is when its files were last linked. Without it a refresh is due at once.
 STAMP = "ct-linked"
 #: Every commit leaves the puzzles it changed twice on the disk, the main
 #: checkout's and the tree's (10,000 a day), so a reused tree is linked again
@@ -247,7 +243,7 @@ def fill(main, tree):
         # Nothing else is in the tree yet, so in the next second the index is newer than all it lists.
         time.sleep(1.01 - time.time() % 1)
         os.utime(git_path(tree, "--git-path", "index"))
-        mark(git_path(tree, "--absolute-git-dir") / STAMP, head_of(tree), ())
+        (git_path(tree, "--absolute-git-dir") / STAMP).touch()
     except BaseException:
         undo(tree)
         raise
@@ -278,28 +274,6 @@ def seen_as(st):
     return (st.st_mtime_ns, st.st_ino & 0xFFFFFFFF, st.st_size)
 
 
-def head_of(tree):
-    return git(tree, "rev-parse", "HEAD").strip()
-
-
-def mark(stamp, commit, owed):
-    write_atomic(stamp, b"\0".join([commit, *(os.fsencode(n) for n in sorted(owed))]), sync=False)
-
-
-def drifted(tree, stamp, head):
-    """The puzzles that may be in two files since the tree was last linked, or
-    None when that is not known and every puzzle may be."""
-    try:
-        base, *owed = stamp.read_bytes().split(b"\0")
-    except OSError:
-        return None
-    if not base or git(tree, "cat-file", "-t", os.fsdecode(base), check=False).strip() != b"commit":
-        return None
-    changed = git(tree, "diff-tree", "-r", "-z", "--name-only", "--no-renames", os.fsdecode(base), os.fsdecode(head),
-                  "--", SHARED).split(b"\0")
-    return {os.fsdecode(n) for n in [*changed, *owed] if n}
-
-
 def refresh(main, tree, now=None):
     """Share again each puzzle that the main checkout and the tree hold as the
     same blob in two files. How many were. The tree is at rest (its lease is held)."""
@@ -314,14 +288,9 @@ def refresh(main, tree, now=None):
     if git(tree, "config", "--type=bool", "--get", "core.sparseCheckout", check=False).strip() == b"true":
         return 0
     protected(tree)
-    head = head_of(tree)
-    names = drifted(tree, stamp, head)
-    if names is not None and not names:
-        mark(stamp, head, ())
-        return 0
     whole(main)
     ignore_ctime(main)
-    done, owed = [], set()
+    done, owed = [], 0
     with main_still(main, 0) as held:
         if not held:
             return 0   # the next run's
@@ -329,21 +298,24 @@ def refresh(main, tree, now=None):
         # every start, and what is left unshared costs only space until the next day's.
         stamp.touch()
         entries = tracked(tree)
-        names = set(entries) if names is None else names & entries.keys()
-        theirs, ours = settled(main, names), settled(tree, names)
-        for name in names:
+        # The inodes in the two indexes say which puzzles are in two files, not what was committed since the last
+        # link: a tree narrowed and widened again has every puzzle written anew, and no commit says so.
+        theirs, ours = settled(main, entries), settled(tree, entries)
+        for name in entries:
+            if name in theirs and name in ours and theirs[name][3] == ours[name][3]:
+                continue
             src, dst = f"{main}/{name}", f"{tree}/{name}"
             try:
                 st, own = os.lstat(src), os.lstat(dst)
             except OSError:
-                owed.add(name)
+                owed += 1
                 continue
             if st.st_ino == own.st_ino:
                 continue
             mode, blob, *seen = theirs.get(name, (None, None))
             # behind or ahead in the main checkout, or a file the tree has written since git last looked
             if (mode, blob) != entries[name] or seen_as(own) != ours.get(name, ())[2:]:
-                owed.add(name)
+                owed += 1
                 continue
             folder, _, base = dst.rpartition("/")
             part = f"{folder}/.{base}.{os.getpid()}.part"
@@ -354,7 +326,7 @@ def refresh(main, tree, now=None):
                     os.replace(part, dst)
                     done.append(name)
                 else:
-                    owed.add(name)
+                    owed += 1
             finally:
                 with contextlib.suppress(FileNotFoundError):
                     os.unlink(part)
@@ -367,7 +339,9 @@ def refresh(main, tree, now=None):
                 data=b"".join(os.fsencode(n) + b"\0" for n in wrong))
             print(f"link_tree: {len(wrong)} puzzle(s) were not what the main checkout's index said; written out", file=sys.stderr)
             done = [n for n in done if n not in set(wrong)]
-    mark(stamp, head, owed)
+    if owed * 4 > len(entries):
+        print(f"link_tree: {tree} is close to a whole checkout: {owed} of its {len(entries)} puzzles could not be shared",
+              file=sys.stderr)
     return len(done)
 
 

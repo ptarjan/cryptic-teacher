@@ -512,6 +512,8 @@ if [ "${CT_IN_WORKTREE:-0}" != 1 ] && [ "${CT_NO_WORKTREE:-0}" != 1 ]; then
       git -C "$_ct_tree" sparse-checkout set --cone .claude $CT_SPARSE >/dev/null 2>&1 ||
         echo "WORKTREE: sparse-checkout set failed in $_ct_tree — it stays as it is" >&2
     elif [ "$(git -C "$_ct_tree" config --worktree --get core.sparseCheckout 2>/dev/null)" = true ]; then
+      # git writes every puzzle out as the tree's own: without the stamp, this start's refresh shares them again.
+      rm -f "$(git -C "$_ct_tree" rev-parse --absolute-git-dir)/ct-linked"
       git -C "$_ct_tree" sparse-checkout disable >/dev/null 2>&1 || true
     fi
   }
