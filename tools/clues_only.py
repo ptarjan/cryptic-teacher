@@ -673,17 +673,17 @@ def fit_jigsaw(record, answers):
     dims = record["dimensions"]
     rows = record.get("grid") or record.get("bars")
     if rows:
-        placed, why = jigsaw_fit.fit_grid(given, rows, max_nodes=JIGSAW_BUDGET)
+        placed, why = jigsaw_fit.fit_grid(given, rows, max_nodes=JIGSAW_BUDGET, mirror=True)
         # More lights than answers and no way to fill them whole: some count of several parts
         # takes a light a part ("6 and 6" over two sixes), though one light could hold it all.
         if len(jigsaw_fit.slots(rows)) > len(given) and (why or len({p[0] for p in placed}) < len(given)):
-            placed, why = jigsaw_fit.fit_grid(given, rows, max_nodes=JIGSAW_BUDGET, cuts=_part_cuts(lights))
+            placed, why = jigsaw_fit.fit_grid(given, rows, max_nodes=JIGSAW_BUDGET, cuts=_part_cuts(lights), mirror=True)
             # One count can still cover two lights (cryptic-20752's WOODWARD, "8", is WOOD and WARD):
             # any answer may then be cut, and the fill must still be the only one.
             if why:
                 any_cut = {n: set(range(jigsaw_fit.MIN_LIGHT, len(w) - jigsaw_fit.MIN_LIGHT + 1))
                            for n, w in enumerate(given)}
-                placed, why = jigsaw_fit.fit_grid(given, rows, max_nodes=JIGSAW_BUDGET, cuts=any_cut)
+                placed, why = jigsaw_fit.fit_grid(given, rows, max_nodes=JIGSAW_BUDGET, cuts=any_cut, mirror=True)
         if why:
             return None, None, [f"the answers do not fit the printed grid one way: {why}"]
         off = [w for n, w in enumerate(given) if n not in {p[0] for p in placed}]
@@ -718,6 +718,14 @@ def fit_jigsaw(record, answers):
     return entries, parts, []
 
 
+def _mark_mirror(puzzle, record):
+    """`mirrorFill` on a jigsaw whose grid reads the same across and down
+    swapped: its answers say nothing of which way round they go."""
+    import jigsaw_fit
+    if record.get("grid") and jigsaw_fit.transposes(record["grid"]):
+        puzzle["mirrorFill"] = True
+
+
 def _jigsaw_build(record, answers):
     """(puzzle, problems): a book jigsaw filed as the grid puzzle its answers
     fit, unsolved, through file_penguin_puzzle.build like any book puzzle; it
@@ -741,6 +749,7 @@ def _jigsaw_build(record, answers):
     if record.get("preamble"):
         puzzle["preamble"] = record["preamble"]
     puzzle["_parts"] = parts
+    _mark_mirror(puzzle, record)
     return puzzle, []
 
 
@@ -843,6 +852,7 @@ def _printed_jigsaw_build(record, answers):
             e["clue"]["italics"] = printed["italics"]
     if record.get("bars"):
         puzzle["bars"] = record["bars"]
+    _mark_mirror(puzzle, record)
     return puzzle, []
 
 

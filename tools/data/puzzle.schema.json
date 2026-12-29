@@ -225,6 +225,10 @@
    "description": "The paper printed the clues with no grid numbers (lettered A to Z by answer, say), so the solver works out where each answer goes: a jigsaw, whether or not the preamble says so.",
    "const": true
   },
+  "mirrorFill": {
+   "description": "A jigsaw whose grid reads the same with across and down swapped: the mirror of this fill is equally right. The filed way round was chosen by rule (the alphabetically earlier across answers), not read from the paper.",
+   "const": true
+  },
   "looseClues": {
    "description": "Some lights have no clue printed at their own number (`clue.lines`): the page lists clue lines tied to no one light (`offGrid`), and which light each belongs to is for the solver to find (Listener 3115, 2523). The grid is checked as any other's (puzzle_integrity.check_loose judges the lines).",
    "const": true

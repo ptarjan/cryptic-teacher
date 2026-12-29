@@ -5,8 +5,8 @@
 #     python3 tests/test_printed_jigsaw.py
 #
 # A planted 7x5 jigsaw: six answers for seven lights, one of them ten letters
-# (linked across two downs), two clues under one letter. The ambiguous one is
-# a grid that reads the same with across and down swapped.
+# (linked across two downs), two clues under one letter. Then a grid that reads
+# the same with across and down swapped, where the mirror fill is no ambiguity.
 import os
 import sys
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -137,12 +137,23 @@ if not clues_only.fit_jigsaw(record, {"unplaced": ["ABCDEF", *ANSWERS[1:]]})[2]:
 if not clues_only.fit_jigsaw(misprinted, {"unplaced": [ANSWERS[0], "HIJKLM", *ANSWERS[2:]]})[2]:
     fails.append("two answers disagreeing with their counts passed on one misprint")
 
+# A grid that reads the same across and down swapped: a fill and its mirror are one, filed the alphabetical way and
+# marked; a second pair of fills (FGHIJ and KLMNO swapped with their crossing words) is still refused.
 square = [".....", ".#.#.", ".....", ".#.#.", "....."]
 both = ["ABCDE", "FGHIJ", "KLMNO", "APFQK", "CRHSM", "ETJUO"]
-record2, _ = held(square, both, "AFKACE")
-puzzle, _, problems = apply_solution.promote_clues_only(record2, {"unplaced": both})
-if puzzle or "more than one way" not in " ".join(problems or []):
-    fails.append(f"answers that fit two ways were not refused as such: {problems}")
+for order in (both, both[3:] + both[:3]):
+    record2, _ = held(square, order, "AFKACE")
+    puzzle, _, problems = apply_solution.promote_clues_only(record2, {"unplaced": order})
+    across = {entry_id(e): e for e in puzzle["entries"]} if puzzle else {}
+    entries = clues_only.fit_jigsaw(record2, {"unplaced": order})[2]
+    if problems or entries or puzzle.get("mirrorFill") is not True \
+            or clues_only.fit_jigsaw(record2, {"unplaced": order})[1]["1-across"][1] != "ABCDE":
+        fails.append(f"a fill and its mirror were not filed one way and marked: {problems or across}")
+# Two across answers with the same crossed letters change places: four fills on the square, two on the other grid.
+for grid, words in ((square, ["ABCDE", "AXCYE", "KLMNO", "APAQK", "CRCSM", "ETEUO"]),
+                    (GRID, ["ABCDEFG", "AXCYEZG", "OPQRSTU", "AVAHO", "CWCLQ", "EXEBS", "GYGCU"])):
+    if not clues_only.fit_jigsaw(held(grid, words, "ABCDEFG")[0], {"unplaced": words})[2]:
+        fails.append(f"answers with fills that are not each other's mirror were placed: {words}")
 
 if fails:
     print("FAIL test_printed_jigsaw:\n  " + "\n  ".join(fails))

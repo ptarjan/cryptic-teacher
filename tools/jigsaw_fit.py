@@ -389,6 +389,17 @@ def slots(grid):
     return out
 
 
+def transposes(grid):
+    """Whether a blocked grid reads the same with across and down swapped."""
+    return all(set(row) <= set(".#") for row in grid) and list(grid) == ["".join(col) for col in zip(*grid)]
+
+
+def _mirrored(lights, one, other):
+    """Whether two fills of a transposing grid's lights are each other's mirror."""
+    at = {(x, y, d): placed[:3] for (x, y, _, d), placed in zip(lights, other)}
+    return all(at[(y, x, DIRS[d == DIRS[0]])] == placed[:3] for (x, y, _, d), placed in zip(lights, one))
+
+
 def _unplaceable(words, lights):
     """"; ..." naming what cannot fill the grid for want of a light or an
     answer of its length, so a retry can tell the solver which answers to
@@ -561,7 +572,7 @@ def needs_sharing(words, grid):
     return total > sum(n for _, _, n, _ in slots(grid))
 
 
-def fit_grid(words, grid, max_nodes=DEFAULT_MAX_NODES, squeeze=False, share=False, cuts=None):
+def fit_grid(words, grid, max_nodes=DEFAULT_MAX_NODES, squeeze=False, share=False, cuts=None, mirror=False):
     """(placements, None) when the answers fill the printed grid's lights one
     way only, else (None, why). Every light takes one answer, crossings
     agreeing, no answer twice; an answer may take no light (a preamble can
@@ -587,7 +598,12 @@ def fit_grid(words, grid, max_nodes=DEFAULT_MAX_NODES, squeeze=False, share=Fals
     `share` (no preamble rule for the letters' excess) lets answers run into
     each other along a light (fit_shared) where they fill no way of the
     lights otherwise and have more letters than the lights have cells: the
-    one way such a grid can hold them all."""
+    one way such a grid can hold them all.
+
+    `mirror`: on a grid that reads the same with across and down swapped
+    (transposes) every fill has its mirror, so two fills that are each other's
+    are taken as one: the one whose across answers, in reading order, come
+    first alphabetically. Any other second fill is still refused."""
     words = ["".join(ch for ch in w.upper() if ch.isalpha()) for w in words]
     if not words or not all(words):
         return None, "an answer is missing"
@@ -646,7 +662,7 @@ def fit_grid(words, grid, max_nodes=DEFAULT_MAX_NODES, squeeze=False, share=Fals
 
     def walk():
         nodes[0] += 1
-        if len(found) > 1 or nodes[0] > max_nodes:
+        if len(found) > same or nodes[0] > max_nodes:
             return
         open_ = [k for k in range(len(lights)) if chosen[k] is None]
         if not open_:
@@ -684,7 +700,10 @@ def fit_grid(words, grid, max_nodes=DEFAULT_MAX_NODES, squeeze=False, share=Fals
             for c in set_:
                 del letter[c]
 
+    same = 2 if mirror and transposes(grid) else 1     # fills to look past before giving up
     walk()
+    if same == 2 and len(found) == 2 and nodes[0] <= max_nodes and _mirrored(lights, found[0][0], found[1][0]):
+        found = [min(found, key=lambda f: [t for t, light in zip(f[1], lights) if light[3] == "across"])]
     if len(found) > 1:
         return None, "the answers fill the printed grid more than one way"
     if nodes[0] > max_nodes:

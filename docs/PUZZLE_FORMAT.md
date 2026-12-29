@@ -689,7 +689,10 @@ tree.
   (`clues_only.misprinted_counts`) stays as printed: the answer is placed by the lights left
   over, and `source_rows.jigsaw_misprints` excuses that light's count.
   `clues_only.fit_jigsaw` places the solved answers on it and
-  refuses them unless they fill it one way. A clue of a lettered jigsaw keeps its
+  refuses them unless they fill it one way. On a grid that reads the same across and down
+  swapped, a fill and its mirror count as one: the alphabetically earlier across answers are
+  filed and the puzzle carries `mirrorFill`, since which way the paper printed it was not
+  read. A clue of a lettered jigsaw keeps its
   label, `(A) `, which is no part of its definition or wordplay.
 - `preambleReport` (puzzle level) is the special instructions of a puzzle whose
   printed wording we do not hold, in our own words: `{"from": "blog", "text", "url"}`
