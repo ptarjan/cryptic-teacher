@@ -576,6 +576,29 @@ check("and it stays on the light that prints the clue", "[('FGHIJ', [{'at': 17, 
       str([(e["solution"], e["clue"]["italics"]) for e in _filed["entries"] if e["clue"].get("italics")]))
 check("a jigsaw nobody typed has no page", "([], {})", str(andlit_azed.typed_list({})))
 
+# A printable copy whose bars are not found still carries its heading: file() looks there for a jigsaw.
+def _barless():
+    import io, pypdf
+    from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
+    writer = pypdf.PdfWriter()
+    page = writer.add_blank_page(595, 842)
+    font = DictionaryObject({NameObject("/Type"): NameObject("/Font"), NameObject("/Subtype"): NameObject("/Type1"),
+                             NameObject("/BaseFont"): NameObject("/Helvetica")})
+    page[NameObject("/Resources")] = DictionaryObject({NameObject("/Font"): DictionaryObject({NameObject("/F1"): font})})
+    stream = DecodedStreamObject()
+    stream.set_data(b"BT /F1 12 Tf 100 700 Td (Azed No. 1980 Jigsaw) Tj ET")
+    page[NameObject("/Contents")] = writer._add_object(stream)
+    out = io.BytesIO()
+    writer.write(out)
+    return andlit_azed.read_pdf(out.getvalue())
+
+
+_copy = _barless()
+check("a jigsaw with no bars found keeps its heading", "(None, 'Azed No. 1980 Jigsaw', True)",
+      str((_copy["grid"], _copy["title"], bool(andlit_azed.JIGSAW.search(_copy["title"])))))
+check("and is held on its bars", "(None, 'grid-unread', '')",
+      str(andlit_azed.jigsaw(1980, _copy, [], "https://example.com/a.pdf", datetime.date(2010, 5, 9), None)))
+
 if len(fails) == 0:
     print("all passed")
 else:

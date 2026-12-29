@@ -687,7 +687,8 @@ def read_pdf(data):
     number = int(m.group(1).replace(",", "")) if m else None
     found = read_bars(segments(ops)) or picture_bars(data)
     if not found:
-        return {"number": number, "preamble": "", "grid": None, "printed": {}, "lines": {}}
+        return {"number": number, "preamble": "", "title": title, "grid": None,
+                "printed": {}, "lines": {}}
     grid, xs, ys = found
     printed = {}
     for _p, x, y, size, t in runs:
