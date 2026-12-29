@@ -1758,6 +1758,20 @@ def printed_form(fgl, pid, laid, loose, typed, carried, notes, preamble):
     return puzzle, own, f"held: {why}" if why else None
 
 
+def pointers_to(clues, heads):
+    """`clues` ({light: clue}) with the number each linked tail's "See 21 down" gives its group's head made the head's
+    number in `heads` ({light: light}). The join tells a tail by that number (linked_across), so on a page whose own
+    numbers are not the grid's it must say the grid's: No 1989's 6 down, "See 21 down", was taken for no tail of the
+    light the grid numbers 26, and the link was moved to the unclued light across it."""
+    out = dict(clues)
+    for head, c in clues.items():
+        for tail in (c.get("group") or ())[1:]:
+            said = (clues.get(tail) or {}).get("text") or ""
+            if (m := POINTER.fullmatch(said)) and int(m.group(1)) == int(head.split("-")[0]):
+                out[tail] = {**clues[tail], "text": said[:m.start(1)] + heads[head].split("-")[0] + said[m.end(1):]}
+    return out
+
+
 def numbered_as_printed(puzzle, rows, to_usual, blank, numbers=None):
     """The joined `puzzle` (numbered as light_cells numbers `rows`) numbered as the page prints: each entry under its
     printed number (`to_usual`, printed_lights'), each light of `blank` it gives no number out of the entries into
@@ -1779,6 +1793,11 @@ def numbered_as_printed(puzzle, rows, to_usual, blank, numbers=None):
             entries.append({**e, "number": printed[lid],
                             **({"group": [under[g] for g in e["group"]]} if e.get("group") else {})})
     order = {"across": 0, "down": 1}
+    laid = {f"{e['number']}-{e['direction']}": e for e in puzzle["entries"]}
+    back = pointers_to({lid: {**e["clue"], "group": e.get("group")} for lid, e in laid.items()},
+                       {lid: under.get(lid, lid) for lid in laid})
+    entries = [{**e, "clue": {**e["clue"], "text": back[to_usual[f"{e['number']}-{e['direction']}"]]["text"]}}
+               if e["clue"].get("text") else e for e in entries]
     puzzle["entries"] = sorted(entries, key=lambda e: (order[e["direction"]], e["number"]))
     loose = [lid for lid in blank if lid not in printed]
     if any(len(cells[lid]) == 2 for lid in loose):  # a file that names its unnumbered runs names them all
@@ -5255,7 +5274,7 @@ def main(argv=None):
             mine_ = seen["own"]
             if numbered:  # the join numbers lights as light_cells does: the clues go to it so, and come back after
                 meant = {to_usual[k]: {**c, **({"group": [to_usual[g] for g in c["group"]]} if c.get("group") else {})}
-                         for k, c in meant.items() if k in to_usual}
+                         for k, c in pointers_to({k: c for k, c in meant.items() if k in to_usual}, to_usual).items()}
                 meant.update({lid: {"text": "", "noCluePrinted": True} for lid in blank})
                 mine_ = set()
             puzzle, verdict, why = listener_puzzle(fgl, {**laid, "clues": meant}, found_grids, readers, mine_,

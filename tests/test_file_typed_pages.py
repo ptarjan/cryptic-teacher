@@ -3088,6 +3088,30 @@ def test_a_numbered_grid_takes_a_linked_clue_s_count_over_all_its_lights_and_a_p
     assert typed.numbered_fit(fgl, rows, six, to_usual, "", proven={"9-across": 5})
 
 
+def test_a_linked_pointer_says_the_grids_number_in_the_join_and_the_printed_one_after():
+    """The page's 3 across is the grid's 4 across, and 1 across is unclued: a tail still saying "See 3" was re-pointed at
+    the unclued light across it."""
+    import file_gale_listener as fgl
+    have = {"1-across": 3, "1-down": 3, "4-across": 3}
+    to_usual = {"1-down": "1-down", "3-across": "4-across"}
+
+    def joined(clues):
+        meant = {to_usual[k]: {**c, **({"group": [to_usual[g] for g in c["group"]]} if c.get("group") else {})}
+                 for k, c in clues.items()}
+        return fgl.linked_across(have, {**meant, "1-across": {"text": "", "noCluePrinted": True}})[0]
+    clues = {"3-across": {"text": "Play", "enumeration": "6", "group": ["3-across", "1-down"]},
+             "1-down": {"text": "See 3 across"}}
+    assert joined(clues)["4-across"]["group"] == ["4-across", "1-across"]
+    laid = joined(typed.pointers_to(clues, to_usual))
+    assert laid["4-across"]["group"] == ["4-across", "1-down"] and laid["1-down"]["text"] == "See 4 across"
+    # a pointer at another light than its head is the page's own words
+    assert typed.pointers_to({**clues, "1-down": {"text": "See 5"}}, to_usual)["1-down"]["text"] == "See 5"
+    puzzle = {"entries": [{"number": 4, "direction": "across", "group": laid["4-across"]["group"], "clue": {"text": "Play"}},
+                          {"number": 1, "direction": "down", "clue": {"text": "See 4 across"}}]}
+    typed.numbered_as_printed(puzzle, ["...", "...", "..."], to_usual, [])
+    assert [(e["number"], e["clue"]["text"]) for e in puzzle["entries"]] == [(3, "Play"), (1, "See 3 across")]
+
+
 def test_a_link_s_tail_and_a_solution_proof_go_by_the_printed_numbers():
     puzzle = {"entries": [{"number": 1, "direction": "down", "group": ["1-down", "2-across"], "clue": {}}]}
     rows = ["....", ".b..", "....", "...."]
