@@ -390,8 +390,10 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
   stroke: var(--cellfg); stroke-width: 1px;
 }
 .cell.sel .stroke { stroke: #1a1a1a; }
+/* Fonts that hold every arrow: the page's own lacks some, and the browser then draws each from a different one. */
 .cell.block .mark {
   inset: 0; display: flex; align-items: center; justify-content: center;
+  font-family: "STIX Two Math", "Segoe UI Symbol", "Hiragino Sans", "DejaVu Sans", sans-serif;
   font-size: calc(var(--cellsize) * .7); color: var(--cellbg);
 }
 /* A letter the setter printed is given, not typed. */
