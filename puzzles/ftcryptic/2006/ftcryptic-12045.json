@@ -16,8 +16,41 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-29",
+  "check": "32 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "HAMLET",
+    "sure": 99,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "GAUGE",
+    "sure": 99,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "EARSHOT",
+    "sure": 97,
+    "flag": false
+   },
+   "22-down": {
+    "answer": "TISSUE",
+    "sure": 97,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "HEDGE",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,6 +63,30 @@
    "clue": {
     "text": "A village play",
     "enumeration": "6"
+   },
+   "solution": "HAMLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A village",
+      "at": 0,
+      "meaning": "a small rural settlement, usually one without a church"
+     },
+     {
+      "text": "play",
+      "at": 10,
+      "meaning": "a Shakespeare tragedy set in Denmark"
+     }
+    ],
+    "explanation": {
+     "surface": "The locals are putting on a drama on the green.",
+     "walkthrough": "'A village play' reads as one amateur production; cut it after 'village' and each part leads to the same word.",
+     "definitionFit": "One sense is a tiny country settlement; the other is Shakespeare's tragedy about the Danish prince."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "play"
+    }
    }
   },
   {
@@ -43,6 +100,58 @@
    "clue": {
     "text": "Buckled shoe lined with feathers for dances",
     "enumeration": "8"
+   },
+   "solution": "HOEDOWNS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dances",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "lined with",
+       "at": 13,
+       "note": "lined with says one piece has another on its inside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Buckled",
+         "at": 0,
+         "note": "buckled can mean bent out of shape, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "shoe",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "words": "feathers",
+       "at": 24,
+       "gives": "DOWN",
+       "note": "down is the soft, fine plumage of a bird"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fancy footwear with a soft lining is ready for the ballroom.",
+     "walkthrough": "'Buckled' seems to mean fastened with a buckle; here it means crumpled.",
+     "definitionFit": "These are lively American country gatherings with square sets and fiddle music."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Buckled"
+    }
    }
   },
   {
@@ -56,6 +165,48 @@
    "clue": {
     "text": "Mean fellow takes test to become a preacher",
     "enumeration": "9"
+   },
+   "solution": "MORALISER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a preacher",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 12,
+       "note": "takes says one piece receives another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mean fellow",
+       "at": 0,
+       "gives": "MISER",
+       "note": "someone mean with money is a miser"
+      },
+      {
+       "words": "test",
+       "at": 18,
+       "gives": "ORAL",
+       "note": "an oral is a spoken examination"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nasty man sits an exam to join the clergy.",
+     "walkthrough": "'Mean' suggests nasty, but it is the British sense of unwilling to spend money.",
+     "definitionFit": "Someone who lectures others on right and wrong is, in effect, preaching."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mean"
+    }
    }
   },
   {
@@ -69,6 +220,40 @@
    "clue": {
     "text": "A nymph confined to three choices",
     "enumeration": "4"
+   },
+   "solution": "ECHO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A nymph",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "confined to",
+       "at": 8,
+       "note": "confined to means kept within limits, so the answer lies inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "three choices",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mythical maiden has only a trio of options.",
+     "walkthrough": "In Greek myth she pined for Narcissus until only her voice was left.",
+     "definitionFit": "She is the mountain spirit of Greek myth who could only repeat what others said."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "confined"
+    }
    }
   },
   {
@@ -82,6 +267,46 @@
    "clue": {
     "text": "Some stairs outside an upper window",
     "enumeration": "8"
+   },
+   "solution": "FANLIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "upper window",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 12,
+       "note": "outside says one piece stands around another, enclosing it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Some stairs",
+       "at": 0,
+       "gives": "FLIGHT",
+       "note": "a set of stairs between two floors is a flight"
+      },
+      {
+       "words": "an",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A staircase climbs the exterior of a building, past a high window.",
+     "walkthrough": "'An' looks like the harmless article before 'upper window', but its two letters are needed.",
+     "definitionFit": "It is the small window set above a door, often semicircular with ribs like an open fan."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outside"
+    }
    }
   },
   {
@@ -95,6 +320,68 @@
    "clue": {
     "text": "Some learn (with no end of trouble) to become social workers",
     "enumeration": "8"
+   },
+   "solution": "ALMONERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "social workers",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to become",
+       "at": 36,
+       "note": "to become means to turn into something else, so the letters change into a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "with no",
+         "at": 12,
+         "note": "with no says something is missing, so it is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Some learn",
+         "at": 0
+        },
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "end of",
+           "at": 20,
+           "note": "the end of something is its finish, so only the closing letter is meant"
+          }
+         ],
+         "parts": [
+          {
+           "words": "trouble",
+           "at": 27
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain students train, very laboriously, for a caring profession.",
+     "walkthrough": "'No end of trouble' is an idiom for a great deal of trouble; take 'no' and 'end of' literally instead.",
+     "definitionFit": "This was the old title in Britain for hospital staff who looked after patients' welfare."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "end"
+    }
    }
   },
   {
@@ -114,6 +401,55 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LEADASTRAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put on wrong course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "model",
+       "at": 20,
+       "note": "to model is to shape or mould something, so the letters are formed into something new"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 40,
+         "note": "out says something leaves, so it is removed"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lasted a year",
+         "at": 26
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A fashion model, badly advised, spent twelve months in Asia.",
+     "walkthrough": "'Model' looks like a person, but it is an instruction to shape what follows.",
+     "definitionFit": "To tempt someone from the right path is to misdirect them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "model"
+    }
    }
   },
   {
@@ -127,6 +463,30 @@
    "clue": {
     "text": "Judge distance between the lines",
     "enumeration": "5"
+   },
+   "solution": "GAUGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Judge",
+      "at": 0,
+      "meaning": "a verb here: to estimate or assess"
+     },
+     {
+      "text": "distance between the lines",
+      "at": 6,
+      "meaning": "the lines are railway tracks, and the width separating the two rails has its own name"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone estimates how far apart two lines are.",
+     "walkthrough": "The clue reads as a single instruction; stop after 'Judge' and the rest is a second definition, about railways.",
+     "definitionFit": "To estimate something is one sense; the other is the width of a railway track, as in standard or narrow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lines"
+    }
    }
   },
   {
@@ -140,6 +500,65 @@
    "clue": {
     "text": "Believer is imprisoned in the Tower initially",
     "enumeration": "6"
+   },
+   "solution": "THEIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Believer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "imprisoned in",
+       "at": 12,
+       "note": "imprisoned in means locked up within, so one piece is held inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "the",
+         "at": 26
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "initially",
+           "at": 36,
+           "note": "initially means at the start, so only the opening letter is wanted"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Tower",
+           "at": 30
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "is",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person of faith is first locked up in London's old fortress.",
+     "walkthrough": "The Tower of London, a former royal prison, sets the scene, but only a little of its name is needed.",
+     "definitionFit": "It is someone who holds that a god exists, the opposite of an atheist."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tower"
+    }
    }
   },
   {
@@ -153,6 +572,41 @@
    "clue": {
     "text": "Sort of club's outing",
     "enumeration": "5"
+   },
+   "solution": "STRIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of club",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "'s",
+       "at": 12,
+       "gives": "S",
+       "note": "the letter after the apostrophe is used as it stands"
+      },
+      {
+       "words": "outing",
+       "at": 15,
+       "gives": "TRIP",
+       "note": "an outing is a short excursion, or trip"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Members of some society go on an excursion.",
+     "walkthrough": "The possessive 's' looks like mere grammar, but it is one of the pieces.",
+     "definitionFit": "The word goes before 'club' to name a venue where performers undress."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "club"
+    }
    }
   },
   {
@@ -166,6 +620,35 @@
    "clue": {
     "text": "You won't hear a sound out of it",
     "enumeration": "7"
+   },
+   "solution": "EARSHOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "You won't hear a sound out of it",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "You won't hear a sound out of it",
+       "at": 0,
+       "note": "'out of it' seems to mean 'coming from it'; read it instead as 'beyond it', of the range within which noises can be heard"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some object or creature stays completely silent.",
+     "walkthrough": "Looking for something silent is the natural first move, but the answer is a distance, not a thing that makes no noise.",
+     "definitionFit": "It is the range within which noise carries to a listener, so anything beyond that range goes unheard."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "out"
+    }
    }
   },
   {
@@ -179,6 +662,52 @@
    "clue": {
     "text": "Middle East needs a firm ruler",
     "enumeration": "7"
+   },
+   "solution": "MEASURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ruler",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "needs",
+       "at": 12,
+       "note": "needs says the first piece requires what comes next, so the pieces are joined in order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Middle East",
+       "at": 0,
+       "gives": "ME"
+      },
+      {
+       "words": "a",
+       "at": 18
+      },
+      {
+       "words": "firm",
+       "at": 20,
+       "gives": "SURE",
+       "note": "firm can mean certain or steady, as in a sure grip"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A troubled region calls for a strong leader.",
+     "walkthrough": "'Ruler' wants to be a monarch or an emir; it is the kind kept in a pencil case.",
+     "definitionFit": "A ruler is a marked strip for finding lengths, as a tape is."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "ruler"
+    }
    }
   },
   {
@@ -192,6 +721,45 @@
    "clue": {
     "text": "Works hard, no time for painting",
     "enumeration": "4"
+   },
+   "solution": "OILS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "painting",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "no",
+       "at": 12,
+       "note": "no says something is absent, so it is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Works hard",
+       "at": 0,
+       "gives": "TOILS",
+       "note": "to labour is to toil, so someone who works hard toils"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is too busy with their job to pick up a brush.",
+     "walkthrough": "'Painting' looks like an activity there is no time for, but here it is a noun, the work or its medium.",
+     "definitionFit": "A picture done in pigments bound with linseed, as opposed to watercolours, can be called by this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "painting"
+    }
    }
   },
   {
@@ -211,6 +779,49 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LIONTAMERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "men like Daniel",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "includes",
+       "at": 11,
+       "note": "includes says one piece contains another within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rugby team",
+       "at": 0,
+       "gives": "LIONS",
+       "note": "the British and Irish Lions are a touring rugby union side"
+      },
+      {
+       "words": "less exciting",
+       "at": 20,
+       "gives": "TAMER",
+       "note": "tame can mean dull, so less exciting is tamer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rugby side has picked some rather dull players of Daniel's sort.",
+     "walkthrough": "Daniel is the Old Testament prophet thrown into a den of big cats, who came out unharmed.",
+     "definitionFit": "Daniel spent a night among big cats without being mauled, much as these circus performers do."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Daniel"
+    }
    }
   },
   {
@@ -233,6 +844,59 @@
     "asPrinted": [
      "twin)"
     ]
+   },
+   "solution": "PAWNTICKET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Uncle's pledge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to house",
+       "at": 32,
+       "note": "to house means to give shelter to, so one piece has another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fortune",
+       "at": 24,
+       "gives": "PACKET",
+       "note": "a packet is British slang for a large sum of money"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unruly",
+         "at": 41,
+         "note": "unruly means disorderly, so the letters are put in a different order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "twin",
+         "at": 48
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A relative promises the money for a badly behaved sibling's accommodation.",
+     "walkthrough": "'Uncle' is old slang for a pawnbroker, and a 'pledge' is an item left with one as security for a loan.",
+     "definitionFit": "A pawnbroker, known as 'uncle', gives this slip as a promise that the item can be redeemed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Uncle's"
+    }
    }
   },
   {
@@ -246,6 +910,53 @@
    "clue": {
     "text": "Name fool's gold is given in island capital",
     "enumeration": "6"
+   },
+   "solution": "NASSAU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "island capital",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "is given",
+       "at": 17,
+       "note": "is given says a further piece is handed over, so it is added on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Name",
+       "at": 0,
+       "gives": "N"
+      },
+      {
+       "words": "fool",
+       "at": 5,
+       "gives": "ASS",
+       "note": "an ass is a foolish person"
+      },
+      {
+       "words": "gold",
+       "at": 12,
+       "gives": "AU",
+       "note": "Au is the chemical symbol for gold"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The local term for iron pyrites is used in an island's main city.",
+     "walkthrough": "Fool's gold is the mineral pyrite, but the phrase must be split into two separate pieces.",
+     "definitionFit": "It is the seat of government of the Bahamas, on New Providence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gold"
+    }
    }
   },
   {
@@ -259,6 +970,48 @@
    "clue": {
     "text": "One of the family runs into trouble",
     "enumeration": "7"
+   },
+   "solution": "BROTHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of the family",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 23,
+       "note": "into says one piece enters another and sits within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "trouble",
+       "at": 28,
+       "gives": "BOTHER",
+       "note": "bother is trouble or fuss"
+      },
+      {
+       "words": "runs",
+       "at": 18,
+       "gives": "R",
+       "note": "R is the cricket abbreviation for runs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A relative ends up in difficulties.",
+     "walkthrough": "'Runs into' reads as a single verb phrase; separate it, and 'runs' is the scoring unit in cricket.",
+     "definitionFit": "A male sibling is a relative, so he belongs to the household."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "runs"
+    }
    }
   },
   {
@@ -278,6 +1031,67 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "EYEOPENER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something startling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "meets",
+       "at": 35,
+       "note": "meets says one piece comes up against the next, so they are joined"
+      }
+     ],
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "EYE",
+       "indicators": [
+        {
+         "text": "heard",
+         "at": 22,
+         "note": "heard means a word is taken as it sounds, not as it is spelt"
+        }
+       ],
+       "parts": [
+        {
+         "words": "I",
+         "at": 20,
+         "gives": "I",
+         "note": "the pronoun I shares its sound with the organ of sight"
+        }
+       ]
+      },
+      {
+       "words": "Frank",
+       "at": 29,
+       "gives": "OPEN",
+       "note": "frank means candid, or open"
+      },
+      {
+       "words": "HM",
+       "at": 41,
+       "gives": "ER",
+       "note": "HM is Her Majesty, and ER stands for Elizabeth Regina, queen when this puzzle appeared"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is surprising gossip that a man called Frank will be presented to the Queen.",
+     "walkthrough": "'Frank' has a capital to pass as a man's name, but it is the adjective.",
+     "definitionFit": "A surprising revelation makes people stare, as if woken up suddenly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Frank"
+    }
    }
   },
   {
@@ -291,6 +1105,40 @@
    "clue": {
     "text": "Screeching South American missile",
     "enumeration": "8"
+   },
+   "solution": "STRIDENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Screeching",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "South",
+       "at": 11,
+       "gives": "S"
+      },
+      {
+       "words": "American missile",
+       "at": 17,
+       "gives": "TRIDENT",
+       "note": "Trident is an American submarine-launched nuclear missile"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rocket from Brazil or Argentina howls overhead.",
+     "walkthrough": "'South American' reads as one adjective; split it, and the weapon comes from the United States.",
+     "definitionFit": "A harsh, grating, shrill voice can be called this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "South"
+    }
    }
   },
   {
@@ -304,6 +1152,58 @@
    "clue": {
     "text": "Weekly period of duty has changed to protect king",
     "enumeration": "8"
+   },
+   "solution": "THURSDAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Weekly period",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to protect",
+       "at": 34,
+       "note": "to protect means to shield, so one piece is wrapped around another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "changed",
+         "at": 26,
+         "note": "changed means altered, so the letters take a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "duty has",
+         "at": 17
+        }
+       ]
+      },
+      {
+       "words": "king",
+       "at": 45,
+       "gives": "R",
+       "note": "R stands for Rex, the Latin for king"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The royal bodyguard's shift pattern has been altered.",
+     "walkthrough": "'Weekly period of duty' suggests a shift, but the definition ends before 'of'.",
+     "definitionFit": "It is a stretch of twenty-four hours that comes round once every seven days."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "duty"
+    }
    }
   },
   {
@@ -317,6 +1217,46 @@
    "clue": {
     "text": "A threesome attempt to get in it",
     "enumeration": "7"
+   },
+   "solution": "TRINITY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A threesome",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to get",
+       "at": 20,
+       "note": "to get says one piece acquires another, taking it inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "attempt",
+       "at": 12,
+       "gives": "TRY",
+       "note": "an attempt is a try"
+      },
+      {
+       "words": "in it",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Three people try to join in some activity.",
+     "walkthrough": "'In' looks like the signal for putting something inside, but it is itself part of the letters used.",
+     "definitionFit": "Any group of three can be called this, the best known being Father, Son and Holy Spirit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -330,6 +1270,55 @@
    "clue": {
     "text": "Name of station in Paris (Trois Halles, originally)",
     "enumeration": "6"
+   },
+   "solution": "GARETH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Name",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "station in Paris",
+       "at": 8,
+       "gives": "GARE",
+       "note": "gare is the French word for a railway station, as in Gare du Nord"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "originally",
+         "at": 40,
+         "note": "originally means at the start, so only the opening letters are wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Trois",
+         "at": 26
+        },
+        {
+         "words": "Halles",
+         "at": 32
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Paris railway stop used to be called Trois Halles.",
+     "walkthrough": "'Name of station' runs together on the surface, but the definition is only its first word.",
+     "definitionFit": "It is a man's first name, borne by the Welsh footballer Bale."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Name"
+    }
    }
   },
   {
@@ -343,6 +1332,31 @@
    "clue": {
     "text": "Paper used to make up lies?",
     "enumeration": "6"
+   },
+   "solution": "TISSUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Paper",
+      "at": 0,
+      "meaning": "a thin, soft kind, used for wrapping or for blowing the nose"
+     },
+     {
+      "text": "used to make up lies?",
+      "at": 6,
+      "meaning": "a web of falsehoods is said to be a fabric 'of lies', and this is the word for that fabric"
+     }
+    ],
+    "explanation": {
+     "surface": "A newspaper is accused of inventing its stories.",
+     "walkthrough": "'Paper' looks like a dishonest newspaper, but it is the soft, flimsy material.",
+     "definitionFit": "It is thin, soft sheet material, and a story full of falsehoods is called a '... of lies'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Paper"
+    }
    }
   },
   {
@@ -356,6 +1370,31 @@
    "clue": {
     "text": "Sit on the fence, or something similar",
     "enumeration": "5"
+   },
+   "solution": "HEDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sit on the fence",
+      "at": 0,
+      "meaning": "a verb phrase: to avoid committing yourself to either side"
+     },
+     {
+      "text": "or something similar",
+      "at": 18,
+      "meaning": "something similar to a fence: a boundary made of growing bushes"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is told to perch on a barrier of some kind.",
+     "walkthrough": "'Fence' does two different things: first it is part of an idiom about indecision, then it is a real garden barrier to be compared with.",
+     "definitionFit": "To avoid giving a straight answer is one sense; a row of bushes marking a boundary, like a fence, is the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fence"
+    }
    }
   },
   {
@@ -369,6 +1408,42 @@
    "clue": {
     "text": "Describes a special type that's wildly idealistic",
     "enumeration": "10"
+   },
+   "solution": "ITALICISED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Describes a special type",
+      "at": 0,
+      "note": "type here is printed lettering, and the answer is an adjective applied to one style of it"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wildly",
+       "at": 32,
+       "note": "wildly means in a disorderly way, so the letters are thrown into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "idealistic",
+       "at": 39
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "This is about a rare kind of person, full of impossible dreams.",
+     "walkthrough": "'Type' looks like a sort of person; it is the printer's sort, lettering on a page.",
+     "definitionFit": "Print set in sloping letters for emphasis is described by this word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "type"
+    }
    }
   },
   {
@@ -382,6 +1457,50 @@
    "clue": {
     "text": "Wise words from a daughter — before maturity!",
     "enumeration": "5"
+   },
+   "solution": "ADAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wise words",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 29,
+       "note": "before says one piece comes ahead of the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 16
+      },
+      {
+       "words": "daughter",
+       "at": 18,
+       "gives": "D"
+      },
+      {
+       "words": "maturity",
+       "at": 36,
+       "gives": "AGE",
+       "note": "maturity is being grown up, or of age"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A girl says something sensible beyond her years.",
+     "definitionFit": "It is a proverb, a traditional saying that carries good advice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "before"
+    }
    }
   },
   {
@@ -395,6 +1514,45 @@
    "clue": {
     "text": "Scrap left over? Not quite",
     "enumeration": "4"
+   },
+   "solution": "SPAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scrap",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Not quite",
+       "at": 17,
+       "note": "not quite says the word is incomplete, so it stops short of its last letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "left over",
+       "at": 6,
+       "gives": "SPARE",
+       "note": "something left over is surplus, or spare"
+      },
+      {
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether a leftover morsel remains.",
+     "walkthrough": "'Scrap left over' suggests a morsel of food, but this scrap is a fight.",
+     "definitionFit": "To box lightly or to argue is to have a scrap, a bout of fighting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Scrap"
+    }
    }
   },
   {
@@ -408,6 +1566,43 @@
    "clue": {
     "text": "Give up grain, we're told",
     "enumeration": "4"
+   },
+   "solution": "CEDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Give up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "CEDE",
+     "indicators": [
+      {
+       "text": "we're told",
+       "at": 15,
+       "note": "we're told means the word reaches us by ear, so it is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "grain",
+       "at": 8,
+       "gives": "SEED",
+       "note": "a grain of corn or wheat is a seed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dieters are advised to stop eating cereals.",
+     "walkthrough": "'Give up grain' sounds like dietary advice, but the definition stops at 'up'.",
+     "definitionFit": "To surrender territory or a right to someone else is to yield it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "grain"
+    }
    }
   },
   {
@@ -421,6 +1616,53 @@
    "clue": {
     "text": "Large deer strikes back, shows some spirit",
     "enumeration": "7"
+   },
+   "solution": "SPARKLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "some spirit",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 19,
+       "note": "back says to go in the opposite direction, so the letters are read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Large deer",
+         "at": 0,
+         "gives": "ELK",
+         "note": "an elk is the largest member of the deer family"
+        },
+        {
+         "words": "strikes",
+         "at": 11,
+         "gives": "RAPS",
+         "note": "to rap is to strike sharply, so strikes gives raps"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stag shows courage by fighting an attacker.",
+     "walkthrough": "'Strikes back' reads as retaliation, but the two words do separate jobs.",
+     "definitionFit": "Someone with vivacity, or liveliness of manner, has this quality."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -434,6 +1676,51 @@
    "clue": {
     "text": "Head girl inclined to get picked up",
     "enumeration": "7"
+   },
+   "solution": "GLEANED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "picked up",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Head",
+         "at": 0,
+         "note": "the head of something is its front or top, so only the opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "girl",
+         "at": 5
+        }
+       ]
+      },
+      {
+       "words": "inclined",
+       "at": 10,
+       "gives": "LEANED",
+       "note": "inclined can mean tilted to one side, so leaned"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The senior pupil at a school tends to attract admirers.",
+     "walkthrough": "'Head girl' is the chief prefect in a British school, and 'picked up' suggests a romantic encounter; neither sense is used.",
+     "definitionFit": "Gathering leftover corn after harvest, or collecting scraps of information, is picking things up bit by bit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Head"
+    }
    }
   },
   {
@@ -447,6 +1734,42 @@
    "clue": {
     "text": "Toothless old PM may be pictured here",
     "enumeration": "8"
+   },
+   "solution": "EDENTATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Toothless",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "old PM",
+       "at": 10,
+       "gives": "EDEN",
+       "note": "Anthony Eden was British prime minister from 1955 to 1957"
+      },
+      {
+       "words": "may be pictured here",
+       "at": 17,
+       "gives": "TATE",
+       "note": "the Tate is a group of British art galleries, where a portrait may hang"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A portrait shows a gummy former prime minister.",
+     "walkthrough": "'Toothless' seems to describe the prime minister, but it is the whole definition. Zoologists use the answer for anteaters, sloths and armadillos.",
+     "definitionFit": "It comes from the Latin for having had the teeth removed, and is used of animals such as anteaters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Toothless"
+    }
    }
   },
   {
@@ -460,6 +1783,51 @@
    "clue": {
     "text": "Annual holiday ends too soon",
     "enumeration": "6"
+   },
+   "solution": "YEARLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Annual",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "ends",
+         "at": 15,
+         "note": "ends points to where something finishes, so only the closing letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "holiday",
+         "at": 7
+        }
+       ]
+      },
+      {
+       "words": "too soon",
+       "at": 20,
+       "gives": "EARLY",
+       "note": "arriving too soon is arriving early"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The summer break is over before anyone is ready.",
+     "walkthrough": "'Annual holiday' belongs together on the surface, but the definition stops after its first word.",
+     "definitionFit": "Something annual happens once every twelve months."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ends"
+    }
    }
   }
  ]
