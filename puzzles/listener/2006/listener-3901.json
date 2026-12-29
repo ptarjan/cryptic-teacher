@@ -6,6 +6,13 @@
  "date": "2006-10-28",
  "preamble": "Titus Andronicus: An extra word appears in each clue and one letter from each should be read (if the first word, then the first letter, if the second word then the second letter, etc) to provide an instruction that solvers must follow in four lines, reflecting the theme. The reference is Chambers Dictionary (2003).",
  "preambleGrants": [],
+ "messages": [
+  {
+   "text": "READ THE FOURTH LETTER OF EACH CLUE IN ORDER",
+   "kind": "clue",
+   "order": "clues"
+  }
+ ],
  "dimensions": {
   "cols": 12,
   "rows": 12
@@ -33,8 +40,26 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-29",
+  "check": "36 entries, 90 crossings, 0 conflicts",
+  "looked": {
+   "26-across": {
+    "answer": "LEMONDAB",
+    "sure": 93,
+    "flag": false
+   },
+   "1-down": {
+    "answer": "SMART",
+    "sure": 93,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 3,
@@ -47,6 +72,64 @@
    "clue": {
     "text": "First part of play by new scholar in first outing having three extended parts",
     "enumeration": "10"
+   },
+   "solution": "TRIACTINAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "having three extended parts",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 34,
+       "note": "in tells you that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "first outing",
+       "at": 37,
+       "gives": "TRIAL",
+       "note": "a trial is a first run of something, to test it"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "First part of play",
+         "at": 0,
+         "gives": "ACTI",
+         "note": "the opening section of a drama is Act I, with a Roman numeral for one"
+        },
+        {
+         "words": "new",
+         "at": 22,
+         "gives": "N"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young academic makes a debut on stage in the opening act of a long drama.",
+     "walkthrough": "The spare word is 'scholar'. The two uses of 'first' are separate: one is an act of a drama, the other a test run.",
+     "definitionFit": "The word is used of something with three rays, such as a star-shaped sponge spicule."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outing"
+    },
+    "removedWord": "scholar",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "R",
+     "at": 32
+    }
    }
   },
   {
@@ -60,6 +143,64 @@
    "clue": {
     "text": "A native woman holds Monet ruined picture done over a short time",
     "enumeration": "9"
+   },
+   "solution": "MOMENTARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "done over a short time",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "holds",
+       "at": 15,
+       "note": "holds means has in its grasp, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A native woman",
+       "at": 0,
+       "gives": "MARY",
+       "note": "Mary is an old Australian and Pacific pidgin word for an Aboriginal or native woman"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "ruined",
+         "at": 27,
+         "note": "ruined means wrecked, so the letters it points at are broken up and rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Monet",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A local woman owns a damaged painting that Monet dashed off quickly.",
+     "walkthrough": "The spare word is 'picture'. 'Monet' is there for the letters of the name, not for the art.",
+     "definitionFit": "Something that lasts only an instant is over in a very brief time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Monet"
+    },
+    "removedWord": "picture",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "E",
+     "at": 40
+    }
    }
   },
   {
@@ -73,6 +214,72 @@
    "clue": {
     "text": "A foreign soldier, one casually takes his country's coin king's given out",
     "enumeration": "5"
+   },
+   "solution": "ANZAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A foreign soldier",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "takes",
+       "at": 32,
+       "note": "takes means picks up, so the next piece is added on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one",
+       "at": 19,
+       "gives": "AN",
+       "note": "the article an means one"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "given out",
+         "at": 64,
+         "note": "given out means handed away, so something is lost from the word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "his country's coin",
+         "at": 38,
+         "gives": "ZACK",
+         "note": "a zack is old Australian slang for a sixpence"
+        },
+        {
+         "words": "king's",
+         "at": 57,
+         "gives": "K",
+         "note": "K is the abbreviation for king, as in chess"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier abroad pockets a coin issued by the local king.",
+     "walkthrough": "The spare word is 'casually'. 'His country's' points back to the soldier: the coin is an Australian sixpence.",
+     "definitionFit": "The name covers troops of the Australian and New Zealand Army Corps, foreign to a British reader."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "coin"
+    },
+    "removedWord": "casually",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "A",
+     "at": 27
+    }
    }
   },
   {
@@ -86,6 +293,57 @@
    "clue": {
     "text": "It catches everything in its path — terrible danger to weaverbirds",
     "enumeration": "7"
+   },
+   "solution": "DRAGNET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It catches everything in its path",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "terrible",
+         "at": 36,
+         "note": "terrible means in a dreadful state, so the letters it points at are disordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "danger",
+         "at": 45
+        }
+       ]
+      },
+      {
+       "words": "to",
+       "at": 52,
+       "gives": "T",
+       "note": "T is the clipped form t' of the word to, as in older verse"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something sweeps up all before it and threatens small birds.",
+     "walkthrough": "The spare word is 'weaverbirds'. The clipped 'to' is an old poetic shortening, as in \"t'attempt\".",
+     "definitionFit": "It is a trawl pulled along the sea bed or over a field, sweeping up whatever it meets."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "danger"
+    },
+    "removedWord": "weaverbirds",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "D",
+     "at": 64
+    }
    }
   },
   {
@@ -99,6 +357,68 @@
    "clue": {
     "text": "Radio set's broken? What uncoordinated ass dropped valve?",
     "enumeration": "6"
+   },
+   "solution": "TRIODE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "valve",
+      "at": 51
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "broken",
+       "at": 12,
+       "note": "broken means in pieces, so the letters that remain are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "uncoordinated",
+         "at": 25,
+         "note": "uncoordinated means not working together, so the letters to be lost are not side by side"
+        },
+        {
+         "text": "dropped",
+         "at": 43,
+         "note": "dropped means let fall, so letters are lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Radio set's",
+         "at": 0,
+         "gives": "RADIOSETS"
+        },
+        {
+         "words": "ass",
+         "at": 39
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clumsy fool has let a component fall and the wireless no longer works.",
+     "walkthrough": "The spare word is 'What'. The three letters of 'ass' come out of 'Radio set's' from separate places.",
+     "definitionFit": "This electronic tube has three electrodes and was used to amplify signals in early wirelesses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ass"
+    },
+    "removedWord": "What",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "T",
+     "at": 23
+    }
    }
   },
   {
@@ -112,6 +432,47 @@
    "clue": {
     "text": "Hinged item which clasps attaché cases",
     "enumeration": "4"
+   },
+   "solution": "TACH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "item which clasps",
+      "at": 7
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "cases",
+       "at": 33,
+       "note": "cases means encloses, so the word it points at has something inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "attaché",
+       "at": 25,
+       "gives": "TACH"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hinge or catch keeps some businessman's document cases shut.",
+     "walkthrough": "The spare word is 'Hinged'. 'Attaché cases' reads as luggage, but 'cases' is a verb here.",
+     "definitionFit": "It is an old word, used in the Bible, for a fastening or buckle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cases"
+    },
+    "removedWord": "Hinged",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "H",
+     "at": 0
+    }
    }
   },
   {
@@ -124,6 +485,60 @@
    "length": 8,
    "clue": {
     "text": "Our hero, kind, properly English — Wellington? (8, two words)"
+   },
+   "solution": "IRONDUKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wellington",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "properly",
+         "at": 16,
+         "note": "properly means in the right way, so the letters it points at are to be put in correct order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Our",
+         "at": 0
+        },
+        {
+         "words": "kind",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "words": "English",
+       "at": 25,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A kindly and very correct English gentleman might be a man called Wellington.",
+     "walkthrough": "The spare word is 'hero'. Wellington is the general who beat Napoleon at Waterloo, not the boot or the city.",
+     "definitionFit": "This was the nickname of the first holder of the title, the British general and prime minister Arthur Wellesley."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "kind"
+    },
+    "removedWord": "hero",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "E",
+     "at": 5
+    }
    }
   },
   {
@@ -137,6 +552,50 @@
    "clue": {
     "text": "What afara trees in swamp use for breathing? Very good when end's promoted",
     "enumeration": "4"
+   },
+   "solution": "KNEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What afara trees in swamp use for breathing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "move",
+     "indicators": [
+      {
+       "text": "when end's promoted",
+       "at": 55,
+       "note": "promoted means moved up, so the final letter goes to an earlier place"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Very good",
+       "at": 45,
+       "gives": "KEEN",
+       "note": "keen is an informal word for excellent"
+      },
+      {
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Swamp trees survive by means of something that works very well when raised.",
+     "walkthrough": "The spare word is 'afara'. This is a botanical sense: some swamp trees, such as the swamp cypress, send up woody growths.",
+     "definitionFit": "It is a root growth that sticks up above the water of a swamp, letting air reach the tree's roots."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "promoted"
+    },
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "F",
+     "at": 6
+    }
    }
   },
   {
@@ -150,6 +609,57 @@
    "clue": {
     "text": "Outlandish gift given at New Year by Stephen French, right for one?",
     "enumeration": "7"
+   },
+   "solution": "ETRENNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gift given at New Year",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "for",
+       "at": 59,
+       "note": "for means in place of, so one letter is swapped with another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Stephen French",
+       "at": 37,
+       "gives": "ETIENNE",
+       "note": "Étienne is the French form of the name Stephen"
+      },
+      {
+       "words": "one",
+       "at": 63,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Stephen French hands someone an odd but suitable present in January.",
+     "walkthrough": "The spare word is 'Outlandish'. 'French' looks like a surname, but it tells you which language to put 'Stephen' into.",
+     "definitionFit": "This borrowed French word names a present exchanged on the first of January."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "French"
+    },
+    "removedWord": "Outlandish",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "O",
+     "at": 0
+    }
    }
   },
   {
@@ -163,6 +673,50 @@
    "clue": {
     "text": "Wiry creatures that are invading insects; our neighbourhood digs are affected",
     "enumeration": "7"
+   },
+   "solution": "GORDIUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wiry creatures that are invading insects",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "are affected",
+       "at": 65,
+       "note": "are affected means are changed by something, so the letters are altered in order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "our",
+       "at": 42
+      },
+      {
+       "words": "digs",
+       "at": 60
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A plague of thin insects has troubled lodgings in the local area.",
+     "walkthrough": "The spare word is 'neighbourhood'. The creatures are not insects: they invade insects.",
+     "definitionFit": "It is the genus of hairworms, long thread-like worms whose larvae live as parasites within insects."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "digs"
+    },
+    "removedWord": "neighbourhood",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "U",
+     "at": 53
+    }
    }
   },
   {
@@ -176,6 +730,54 @@
    "clue": {
     "text": "Rococo temple found in Greek Island with no cross",
     "enumeration": "4"
+   },
+   "solution": "NAOS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "temple found in",
+      "at": 7
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "with no",
+       "at": 36,
+       "note": "with no means lacking, so a letter is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Greek Island",
+       "at": 23,
+       "gives": "NAXOS",
+       "note": "Naxos is the largest island of the Cyclades"
+      },
+      {
+       "words": "cross",
+       "at": 44,
+       "gives": "X",
+       "note": "a letter X is shaped like a cross"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ornate shrine on an Aegean island lacks any Christian symbol.",
+     "walkthrough": "The spare word is 'Rococo'. The cross is the shape of a letter, not a religious object.",
+     "definitionFit": "This Greek word means a shrine, or the inner cell of one, where the god's statue stood."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cross"
+    },
+    "removedWord": "Rococo",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "R",
+     "at": 0
+    }
    }
   },
   {
@@ -188,6 +790,37 @@
    "length": 8,
    "clue": {
     "text": "Troutlike fish dover sole would go well with? (8, two words)"
+   },
+   "solution": "LEMONDAB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fish",
+      "at": 10,
+      "meaning": "a kind of flatfish, also called the smear-dab or lemon sole"
+     },
+     {
+      "text": "dover sole would go well with",
+      "at": 15,
+      "meaning": "a small amount of citrus juice is a usual addition to a plate of flatfish"
+     }
+    ],
+    "explanation": {
+     "surface": "A diner wonders which other fish would suit a plate of sole.",
+     "walkthrough": "The spare word is 'Troutlike'. The second reading takes the two words as a cook would: a touch of something sharp on the plate.",
+     "definitionFit": "One sense is a flatfish; the other is a small squeeze of citrus, the classic addition to a cooked sole."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "with"
+    },
+    "removedWord": "Troutlike",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "T",
+     "at": 0
+    }
    }
   },
   {
@@ -201,6 +834,46 @@
    "clue": {
     "text": "That there odd cowpat",
     "enumeration": "4"
+   },
+   "solution": "TATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cowpat",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "odd",
+       "at": 11,
+       "note": "odd means strange, so the letters it points at come in an unusual order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "That",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone points at a peculiar piece of dung in a field.",
+     "walkthrough": "The spare word is 'there'. The answer is a dialect word that Chambers gives.",
+     "definitionFit": "This is a dialect word for cattle dung, or for the coarse grass that grows where it has fallen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "odd"
+    },
+    "removedWord": "there",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "H",
+     "at": 6
+    }
    }
   },
   {
@@ -214,6 +887,64 @@
    "clue": {
     "text": "Cell-makers (of a kind) producing primal urges around end of organ",
     "enumeration": "6"
+   },
+   "solution": "GONADS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cell-makers (of a kind)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 47,
+       "note": "around means on both sides of, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "urges",
+       "at": 41,
+       "gives": "GOADS",
+       "note": "to goad someone is to urge them on"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end of",
+         "at": 54,
+         "note": "the end of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "organ",
+         "at": 61
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something in the body stirs basic desires near the tip of an organ.",
+     "walkthrough": "The spare word is 'primal'. 'Urges' looks like a noun meaning desires, but it is a verb. The cells are eggs and sperm.",
+     "definitionFit": "Testes and ovaries produce the body's sex cells."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "urges"
+    },
+    "removedWord": "primal",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "L",
+     "at": 39
+    }
    }
   },
   {
@@ -227,6 +958,65 @@
    "clue": {
     "text": "I'll instigate dreadful reactions in hopeless cretin",
     "enumeration": "7"
+   },
+   "solution": "INCITER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I'll instigate dreadful reactions in hopeless cretin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 34,
+       "note": "in tells you that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "hopeless",
+         "at": 37,
+         "note": "hopeless means useless or in a bad way, so the letters it points at are in disorder"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cretin",
+         "at": 46
+        }
+       ]
+      },
+      {
+       "words": "I'll",
+       "at": 0,
+       "gives": "I",
+       "note": "the speaker, I, is the part that counts; the rest is a shortened will"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A speaker boasts of provoking a foolish person into behaving badly.",
+     "walkthrough": "The spare word is 'dreadful'. The whole clue also describes a person who stirs others up.",
+     "definitionFit": "The speaker is a rabble-rouser, someone who provokes other people into acting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hopeless"
+    },
+    "removedWord": "dreadful",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "E",
+     "at": 17
+    }
    }
   },
   {
@@ -240,6 +1030,46 @@
    "clue": {
     "text": "You need extraordinary nerve for executing such plots",
     "enumeration": "5"
+   },
+   "solution": "ERVEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plots",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "extraordinary",
+       "at": 9,
+       "note": "extraordinary means out of the usual order, so the letters it points at are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nerve",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Only a very bold person could carry out conspiracies like these.",
+     "walkthrough": "The spare word is 'executing'. The plots are pieces of land, not conspiracies.",
+     "definitionFit": "It is the plural of a South African word, erf, for a piece of building land or a garden."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "plots"
+    },
+    "removedWord": "executing",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "T",
+     "at": 38
+    }
    }
   },
   {
@@ -253,6 +1083,55 @@
    "clue": {
     "text": "Made long speech — was boring without fine contrast",
     "enumeration": "9"
+   },
+   "solution": "PERORATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Made long speech",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 30,
+       "note": "without means lacking, so a letter is lost"
+      }
+     ],
+     "parts": [
+      {
+       "words": "was boring",
+       "at": 19,
+       "gives": "PERFORATED",
+       "note": "to bore through something is to make holes in it, so this verb means pierced"
+      },
+      {
+       "words": "fine",
+       "at": 38,
+       "gives": "F",
+       "note": "F is the abbreviation for fine, as on pencils"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dull speaker went on and on with no variety.",
+     "walkthrough": "The spare word is 'contrast'. 'Boring' follows on from the long speech, but here it is about making holes.",
+     "definitionFit": "To do this is to talk at length, or to sum up at the end of an address."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "boring"
+    },
+    "removedWord": "contrast",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "T",
+     "at": 50
+    }
    }
   },
   {
@@ -265,6 +1144,68 @@
    "length": 10,
    "clue": {
     "text": "Milton used this in his epic lady and gent's work about indisputable right (10, two words)"
+   },
+   "solution": "GRANDSTYLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Milton used this in his epic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 50,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "work",
+         "at": 45,
+         "note": "to work something is to shape or knead it, so the letters it points at are reshaped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lady",
+         "at": 29
+        },
+        {
+         "words": "gent's",
+         "at": 38,
+         "gives": "GENTS"
+        }
+       ]
+      },
+      {
+       "words": "right",
+       "at": 69,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Milton's great poem draws on a piece by a couple about an unquestionable entitlement.",
+     "walkthrough": "The spare word is 'indisputable'. The epic is Paradise Lost.",
+     "definitionFit": "The critic Matthew Arnold used this phrase for the lofty manner of poets such as Homer and the author of Paradise Lost."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "work"
+    },
+    "removedWord": "indisputable",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "E",
+     "at": 67
+    }
    }
   },
   {
@@ -278,6 +1219,41 @@
    "clue": {
     "text": "Rich fine and witty old fop",
     "enumeration": "5"
+   },
+   "solution": "SMART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fine",
+      "at": 5,
+      "meaning": "well dressed and elegant"
+     },
+     {
+      "text": "witty",
+      "at": 14,
+      "meaning": "quick and clever in reply"
+     },
+     {
+      "text": "old fop",
+      "at": 20,
+      "meaning": "an old noun for a dandy, a man who dresses showily"
+     }
+    ],
+    "explanation": {
+     "surface": "A wealthy dandy of past times was elegant and amusing.",
+     "walkthrough": "The spare word is 'Rich'. There are three definitions in a row, the last one an old noun.",
+     "definitionFit": "The word can mean elegantly dressed or quick with a clever reply, and was once a noun for a dandy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fine"
+    },
+    "removedWord": "Rich",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "R",
+     "at": 0
+    }
    }
   },
   {
@@ -291,6 +1267,65 @@
    "clue": {
     "text": "In West Indian headdress fellow's partly drunk tinnie in vindication",
     "enumeration": "8"
+   },
+   "solution": "JONCANOE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "West Indian headdress",
+      "at": 3
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 54,
+       "note": "in tells you that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fellow",
+       "at": 25,
+       "gives": "JOE",
+       "note": "Joe is an informal name for an ordinary man"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "partly drunk",
+         "at": 34,
+         "gives": "ON",
+         "note": "on is an old slang word for slightly tipsy"
+        },
+        {
+         "words": "tinnie",
+         "at": 47,
+         "gives": "CAN",
+         "note": "a tinnie is Australian slang for a tin of beer"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man in a carnival hat proves a point with a half-finished beer.",
+     "walkthrough": "The spare word is 'vindication'. The mask is linked to a boisterous Caribbean dance, also spelt John Canoe.",
+     "definitionFit": "This is the elaborate mask worn by dancers in a Christmas festival in Jamaica and nearby islands."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "partly"
+    },
+    "removedWord": "vindication",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "O",
+     "at": 66
+    }
    }
   },
   {
@@ -304,6 +1339,64 @@
    "clue": {
     "text": "A republican protecting a revolutionary belief no longer held out",
     "enumeration": "7"
+   },
+   "solution": "REACHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "no longer held out",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "protecting",
+       "at": 13,
+       "note": "protecting means shielding on all sides, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A republican",
+       "at": 0,
+       "gives": "RED",
+       "note": "red is the colour of the United States Republican Party, and so a name for its supporters"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 24,
+         "gives": "A"
+        },
+        {
+         "words": "revolutionary",
+         "at": 26,
+         "gives": "CHE",
+         "note": "Che Guevara was a leader of the Cuban revolution"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An opponent of monarchy guards a radical creed that others have given up.",
+     "walkthrough": "The spare word is 'belief'. 'No longer' tells you that the sense 'held out' is obsolete.",
+     "definitionFit": "To hold something out to a person was once a sense of the verb, as in passing it over; 'no longer' marks it as obsolete."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "held"
+    },
+    "removedWord": "belief",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "F",
+     "at": 45
+    }
    }
   },
   {
@@ -317,6 +1410,50 @@
    "clue": {
     "text": "Indian metric poetry form made to appear wrong",
     "enumeration": "12"
+   },
+   "solution": "INCRIMINATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "made to appear wrong",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "form",
+       "at": 21,
+       "note": "form is an instruction to shape something, so the letters it points at are moulded into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Indian",
+       "at": 0
+      },
+      {
+       "words": "metric",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A type of verse from India has been unfairly presented as faulty.",
+     "walkthrough": "The spare word is 'poetry'. 'Form' looks like a noun but is an instruction.",
+     "definitionFit": "Evidence of this kind makes a person seem guilty of a crime or fault."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "form"
+    },
+    "removedWord": "poetry",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "E",
+     "at": 16
+    }
    }
   },
   {
@@ -330,6 +1467,54 @@
    "clue": {
     "text": "Incentive for some repairing rust on vehicle?",
     "enumeration": "6"
+   },
+   "solution": "CARROT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Incentive for some",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 34,
+       "note": "on means attached to, so one piece is added to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "vehicle",
+       "at": 37,
+       "gives": "CAR",
+       "note": "a car is a motor vehicle"
+      },
+      {
+       "words": "rust",
+       "at": 29,
+       "gives": "ROT",
+       "note": "to rust is to decay, or rot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bonus tempts someone to fix the corroded bodywork of an old car.",
+     "walkthrough": "The spare word is 'repairing'. 'For some' hints at the donkey that is led on by the vegetable.",
+     "definitionFit": "A reward dangled to tempt someone is named after the vegetable held in front of a donkey, the opposite of the stick."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Incentive"
+    },
+    "removedWord": "repairing",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "A",
+     "at": 22
+    }
    }
   },
   {
@@ -342,6 +1527,54 @@
    "length": 12,
    "clue": {
     "text": "Major crime creating terror in minuscule baby (12, two words)"
+   },
+   "solution": "TRAINROBBERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Major crime",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "creating",
+       "at": 12,
+       "note": "creating means making something new, so the letters are made into something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "terror",
+       "at": 21
+      },
+      {
+       "words": "in",
+       "at": 28
+      },
+      {
+       "words": "baby",
+       "at": 41
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dreadful offence leaves a tiny child terrified.",
+     "walkthrough": "The spare word is 'minuscule'. British solvers will think of the Great one of 1963, when a gang held up a mail express.",
+     "definitionFit": "Holding up a railway express for its cash or mail is a serious offence, as in the famous British case of 1963."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "creating"
+    },
+    "removedWord": "minuscule",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "C",
+     "at": 36
+    }
    }
   },
   {
@@ -355,6 +1588,49 @@
    "clue": {
     "text": "Half nude, otherwise detailed by big runner?",
     "enumeration": "5"
+   },
+   "solution": "NANDU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "big runner",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "N AND U",
+     "indicators": [
+      {
+       "text": "detailed by",
+       "at": 21,
+       "note": "detailed means listed item by item, so the letters are named one at a time with a joining word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Half nude",
+       "at": 0,
+       "note": "two of the four letters of the word nude are half of it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A large athlete is described wearing very few clothes.",
+     "walkthrough": "The spare word is 'otherwise'. 'Detailed' means listed item by item, so the half is spelt out with a joining word.",
+     "definitionFit": "It is a rhea, a large South American bird that cannot fly but runs fast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "runner"
+    },
+    "removedWord": "otherwise",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "H",
+     "at": 13
+    }
    }
   },
   {
@@ -368,6 +1644,59 @@
    "clue": {
     "text": "West Indian fruit used in cake classics, etc",
     "enumeration": "4"
+   },
+   "solution": "AKEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "West Indian fruit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "used in",
+         "at": 18,
+         "note": "used in means forming a part of, so the letters are found within what follows"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cake",
+         "at": 26,
+         "gives": "AKE",
+         "note": "the letters are the last three of the word"
+        }
+       ]
+      },
+      {
+       "words": "etc",
+       "at": 41,
+       "gives": "E",
+       "note": "the first letter of etc carries on the run of letters begun in the word before it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tropical ingredient goes into traditional baking.",
+     "walkthrough": "The spare word is 'classics'. Once it is gone, 'cake' and 'etc' stand side by side, and the run of letters goes straight across the join.",
+     "definitionFit": "It is a tree fruit eaten in Jamaica with saltfish, and it has more than one spelling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "classics"
+    },
+    "removedWord": "classics",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "C",
+     "at": 37
+    }
    }
   },
   {
@@ -381,6 +1710,54 @@
    "clue": {
     "text": "A weapon (of wood) really slow male held",
     "enumeration": "6"
+   },
+   "solution": "LATHEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A weapon (of wood)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "held",
+       "at": 36,
+       "note": "held means gripped, so one piece is kept inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "slow",
+       "at": 26,
+       "gives": "LATE",
+       "note": "slow can mean behind time, as a clock may be, so late"
+      },
+      {
+       "words": "male",
+       "at": 31,
+       "gives": "HE",
+       "note": "he is a word for a male person or animal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sluggish man was carrying a wooden club.",
+     "walkthrough": "The spare word is 'really'. The more common spelling of the answer ends in I.",
+     "definitionFit": "It is a long heavy stick used by police in India."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "slow"
+    },
+    "removedWord": "really",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "L",
+     "at": 23
+    }
    }
   },
   {
@@ -394,6 +1771,47 @@
    "clue": {
     "text": "One multifoliate river plant",
     "enumeration": "4"
+   },
+   "solution": "ACER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plant",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "ACE",
+       "note": "an ace is the one in a pack of cards"
+      },
+      {
+       "words": "river",
+       "at": 17,
+       "gives": "R",
+       "note": "R is the abbreviation for river on maps"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A many-leaved plant grows by the water.",
+     "walkthrough": "The spare word is 'multifoliate'. 'River plant' looks like one phrase, but the two words do separate jobs.",
+     "definitionFit": "It is the genus of trees that includes the maples and the sycamore."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "river"
+    },
+    "removedWord": "multifoliate",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "U",
+     "at": 5
+    }
    }
   },
   {
@@ -407,6 +1825,82 @@
    "clue": {
     "text": "Ectotrophic plant small sweet doubly-tailless ass turns up eating",
     "enumeration": "8"
+   },
+   "solution": "KNOTWEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plant",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "eating",
+       "at": 59,
+       "note": "eating means taking in, so one piece swallows another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns up",
+         "at": 50,
+         "note": "turns up means goes upwards, so in a down entry the piece is read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "doubly-tailless",
+           "at": 30,
+           "note": "tailless means lacking its end, and doubly says to do that twice"
+          }
+         ],
+         "parts": [
+          {
+           "words": "ass",
+           "at": 46,
+           "gives": "DONKEY",
+           "note": "a donkey is an ass"
+          },
+          {
+           "gives": "EY"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "small sweet",
+       "at": 18,
+       "gives": "TWEE",
+       "note": "twee means small and sweet in a sentimental way"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strange donkey with no tail arrives and munches a pretty little plant.",
+     "walkthrough": "The spare word is 'Ectotrophic'. 'Small sweet' is one adjective, not a piece of confectionery.",
+     "definitionFit": "The name covers several species with jointed stems, one of them the invasive Japanese kind that gardeners dread."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "sweet"
+    },
+    "removedWord": "Ectotrophic",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "E",
+     "at": 0
+    }
    }
   },
   {
@@ -420,6 +1914,54 @@
    "clue": {
     "text": "There's endless noise, it seems, with nitrogen moving up in the intestines",
     "enumeration": "7"
+   },
+   "solution": "ENTERAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the intestines",
+      "at": 57
+     }
+    ],
+    "wordplay": {
+     "op": "move",
+     "indicators": [
+      {
+       "text": "moving up",
+       "at": 47,
+       "note": "moving up means rising, so in a down entry a letter goes nearer the top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "endless",
+       "at": 8,
+       "gives": "ETERNAL",
+       "note": "something endless is eternal"
+      },
+      {
+       "words": "nitrogen",
+       "at": 38,
+       "gives": "N",
+       "note": "N is the chemical symbol for nitrogen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gas rising in the gut makes a constant rumbling.",
+     "walkthrough": "The spare word is 'noise'. 'Endless' is not an instruction to cut a letter: it is a plain synonym.",
+     "definitionFit": "This medical adjective describes the gut, as in feeding by a tube."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "endless"
+    },
+    "removedWord": "noise",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "I",
+     "at": 18
+    }
    }
   },
   {
@@ -433,6 +1975,52 @@
    "clue": {
     "text": "Bread made by frenetically heartless \"gifted\" chap",
     "enumeration": "4"
+   },
+   "solution": "NAAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bread",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "heartless",
+       "at": 27,
+       "note": "heartless means lacking its centre, so the middle letters go"
+      }
+     ],
+     "parts": [
+      {
+       "words": "\"gifted\" chap",
+       "at": 37,
+       "gives": "NATHAN",
+       "note": "the man's name Nathan comes from the Hebrew for gift, which the quotation marks hint at"
+      },
+      {
+       "gives": "TH"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cruel but talented baker works in a frenzy to make a loaf.",
+     "walkthrough": "The spare word is 'frenetically'. The quotation marks round 'gifted' point to the meaning of a man's name.",
+     "definitionFit": "It is a flat loaf from India, baked in a clay oven."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "heartless"
+    },
+    "removedWord": "frenetically",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "N",
+     "at": 17
+    }
    }
   },
   {
@@ -446,6 +2034,54 @@
    "clue": {
     "text": "One swallowing in drink is using pot and brush?",
     "enumeration": "6"
+   },
+   "solution": "GLUING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "using pot and brush",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "swallowing",
+       "at": 4,
+       "note": "swallowing means taking in, so one piece has another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "drink",
+       "at": 18,
+       "gives": "GLUG",
+       "note": "a glug is a gulp of liquid from a bottle"
+      },
+      {
+       "words": "in",
+       "at": 15,
+       "gives": "IN",
+       "note": "the word in is used here just as it is written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone gulping down a drink has a teapot and a brush to hand.",
+     "walkthrough": "The spare word is 'One'. The pot and brush are for sticking things together, not for painting.",
+     "definitionFit": "Sticking things together may be done with adhesive from a container, spread on with bristles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pot"
+    },
+    "removedWord": "One",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "O",
+     "at": 0
+    }
    }
   },
   {
@@ -459,6 +2095,52 @@
    "clue": {
     "text": "Cows have these things that help steer head off backpackers",
     "enumeration": "6"
+   },
+   "solution": "UDDERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cows have these",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "head off",
+       "at": 39,
+       "note": "head off means that the top is removed, so the first letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "things that help steer",
+       "at": 16,
+       "gives": "RUDDERS",
+       "note": "rudders are used to steer boats and aircraft"
+      },
+      {
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A herd of cattle can turn walkers away from a field.",
+     "walkthrough": "The spare word is 'backpackers'. 'Steer' looks like another farm animal beside the cows, but it is a verb.",
+     "definitionFit": "These are the milk glands that hang beneath female cattle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "steer"
+    },
+    "removedWord": "backpackers",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "R",
+     "at": 57
+    }
    }
   },
   {
@@ -472,6 +2154,53 @@
    "clue": {
     "text": "A Scots mist has a fulvid brown colour",
     "enumeration": "5"
+   },
+   "solution": "MOCHA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "brown colour",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "has",
+       "at": 13,
+       "note": "has means owns, so one piece has another added to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A Scots mist",
+       "at": 0,
+       "gives": "MOCH",
+       "note": "moch is a Scots word for a damp, misty state of the air"
+      },
+      {
+       "words": "a",
+       "at": 17,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Damp weather in the Highlands takes on a dull tawny tint.",
+     "walkthrough": "The spare word is 'fulvid'. The weather word is a dialect one that needs Chambers.",
+     "definitionFit": "The coffee from Yemen, often mixed with chocolate, gives its name to this dark shade."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mist"
+    },
+    "removedWord": "fulvid",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "D",
+     "at": 24
+    }
    }
   },
   {
@@ -485,6 +2214,47 @@
    "clue": {
     "text": "A language of rustic Western Italy",
     "enumeration": "5"
+   },
+   "solution": "HINDI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A language",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "rustic",
+       "at": 14,
+       "gives": "HIND",
+       "note": "a hind is an old word for a farm worker or peasant"
+      },
+      {
+       "words": "Italy",
+       "at": 29,
+       "gives": "I",
+       "note": "I is the international vehicle code for Italy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Country people in part of Italy speak a tongue of their own.",
+     "walkthrough": "The spare word is 'Western'. 'Rustic' is a noun here, meaning a country person.",
+     "definitionFit": "It is one of the official tongues of India, spoken widely across the north."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rustic"
+    },
+    "removedWord": "Western",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "E",
+     "at": 25
+    }
    }
   },
   {
@@ -498,6 +2268,48 @@
    "clue": {
     "text": "Russian knot gave characteristic sound when soaring",
     "enumeration": "4"
+   },
+   "solution": "GNAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "knot",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "when soaring",
+       "at": 39,
+       "note": "soaring means going upwards, so in a down entry the piece is read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gave characteristic sound",
+       "at": 13,
+       "gives": "RANG",
+       "note": "a bell that did this rang"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A flying bird from Russia, called a knot, uttered its usual cry.",
+     "walkthrough": "The spare word is 'Russian'. A knot is also a wading bird, which makes the flight and the call look natural.",
+     "definitionFit": "This is a lump in wood, a word related to gnarled."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "knot"
+    },
+    "removedWord": "Russian",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "R",
+     "at": 0
+    }
    }
   }
  ]
