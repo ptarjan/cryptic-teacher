@@ -39,6 +39,11 @@ clue OCR and grids) runs on the desktop through tools/ocr_remote.py
 (read_remote), all but its whole-page Tesseract read; the filing runs
 here, and the whole read when the desktop is unset, busy or fails.
 
+Gale lacks some issues archive.org has. The puzzle's leaf of such an issue is
+saved beside Gale's pages as listener_<date>_<vol>_<no>_leaf_NNNN.jpg
+(lay_out_edition, run as tools/fetch_archive_org_editions.py gets a Listener;
+`gale_listener.py editions` for those already kept), and read like them.
+
 What a page gives is its clues: STORE/listener-N.json, the reading
 tools/archive_org_listener.py writes (clue text and count by light, the
 vote's blanks, the source). A puzzle file needs the grid and answers too,
@@ -52,6 +57,7 @@ import bisect
 import collections
 import datetime
 import difflib
+import gzip
 import hashlib
 import html
 import itertools
@@ -69,6 +75,7 @@ import archive_org_listener as al
 import file_archive_org_puzzles as fa
 import gale_inbox as gi
 import gale_read
+import json_merge
 import listener_puzzles as lp
 import media_manifest as mm
 import clue_text
@@ -3200,9 +3207,8 @@ def reading(m, row, verdict, laid):
         "name": f"Listener crossword No {row['number']:,}: {row['title']}",
         "setter": row.get("setter"),
         "date": row["date"].isoformat(),
-        "source": {"publisher": "The Times" if m.get("times") else "The Listener", "retrievedFrom": "gale",
-                   "file": m["file"],
-                   "url": (gi.DOC_URL if m.get("times") else DOC_URL).format(m["docId"]) if m.get("docId") else PORTAL},
+        "source": {"publisher": "The Times" if m.get("times") else "The Listener", "file": m["file"],
+                   **page_source(m["file"], m.get("docId"), m.get("times"))},
         "unfiled": "clues only: the grid and answers are still to be rebuilt",
         **({"preamble": preamble} if preamble else {}),
         **({"preambleWhy": preamble_why} if preamble_why else {}),
@@ -4076,6 +4082,77 @@ def lay_out_fetched(day, doc, data, report=False, saved=SAVED):
     return saved / name
 
 
+#: An archive.org Listener edition's name, and the saved page lay_out_edition cuts from it.
+EDITION = re.compile(r"listener_(19\d\d-\d\d-\d\d)_\d+_\d+")
+EDITION_LEAF = re.compile(rf"({EDITION.pattern})_leaf_(\d{{4}})\.jpg")
+#: A page with fewer clue counts than this prints no clue list (a contents page prints 0, a barred puzzle's 18 up).
+LEAF_COUNTS = 10
+
+
+def puzzle_leaf(doc, texts, number):
+    """The scan leaf of an archive.org Listener edition that prints puzzle `number`, or None: of the leaves kept
+    in its pages.json (`doc`), the one with the most clue counts, else the one headed "Crossword No. <number>" in
+    `texts` (each leaf's words; a numerical puzzle has no counts, and an issue may be read with none). Only the back
+    half is looked at: the contents page at the front names the crossword too."""
+    back = [h for h in doc["crossword_pages"] if h["leaf"] >= doc["leaves"] / 2]
+    best = max(back, key=lambda h: h.get("enums") or 0, default=None)
+    if best and (best.get("enums") or 0) >= LEAF_COUNTS:
+        return best["leaf"]
+    for h in back:
+        words = texts[h["leaf"]] if h["leaf"] < len(texts) else ""
+        # "Report on Crossword No. 196" is the past puzzle's; `number` is the issue's own.
+        if any(re.sub(r"\D", "", m) == str(number)
+               for m in re.findall(r"(?i)crossword\s+no\W{0,3}(\d(?:[,.\s]{0,2}\d)*)", words)):
+            return h["leaf"]
+    return None
+
+
+def lay_out_edition(d, store=STORE, saved=SAVED, idx=None, held=None):
+    """Save the puzzle page of the archive.org Listener edition kept in `d` (tools/fetch_archive_org_editions.py)
+    beside Gale's, where plan() finds it, when no saved page is its puzzle's: Gale lacks some issues. The name
+    carries the issue's date, which match() reads. `held` is saved_numbers(store), when the caller has it.
+    Returns (path or None, what was done)."""
+    import fetch_archive_org_editions as fe
+    d = Path(d)
+    if not (m := EDITION.fullmatch(d.name)):
+        return None, "no dated Listener edition"
+    row = by_date(index() if idx is None else idx, datetime.date.fromisoformat(m.group(1)))
+    if row is None:
+        return None, "no puzzle in the index for its date"
+    if row["number"] in (saved_numbers(store) if held is None else held):
+        return None, f"No {row['number']} has a saved page"
+    if not saved.parent.is_dir():
+        return None, f"No {row['number']} has no saved page, and {saved.parent} is not there to save one in"
+    texts = [t for _, _, t in fe.page_texts(gzip.decompress((d / "djvu.xml.gz").read_bytes()))]
+    leaf = puzzle_leaf(json.loads((d / "pages.json").read_text()), texts, row["number"])
+    if leaf is None:
+        return None, f"No {row['number']}: no kept leaf prints it"
+    data = (d / f"leaf_{leaf:04d}.jpg").read_bytes()
+    folder = saved / FETCHED
+    folder.mkdir(parents=True, exist_ok=True)
+    dest = folder / f"{d.name}_leaf_{leaf:04d}.jpg"
+    json_merge.write_atomic(dest, data)
+    return dest, f"No {row['number']}: saved {dest.name}"
+
+
+def lay_out_editions(root=None, out=sys.stdout):
+    """lay_out_edition for every Listener edition kept under `root`."""
+    root = Path(downloads.ARCHIVE_ORG if root is None else root)
+    idx, held = index(), saved_numbers()
+    for rel in sorted(mm.edition_rows()):
+        if EDITION.fullmatch(Path(rel).name):
+            _, said = lay_out_edition(root / rel, idx=idx, held=held)
+            if not said.endswith("has a saved page"):
+                print(f"{Path(rel).name}: {said}", file=out)
+
+
+def page_source(name, doc=None, times=False):
+    """{"retrievedFrom", "url"} of the saved page `name` (its Gale document `doc`): Gale, or archive.org's scan."""
+    if m := EDITION_LEAF.fullmatch(name):
+        return {"retrievedFrom": "archive.org", "url": fa.PAGE_URL.format(edition=m.group(1), leaf=int(m.group(3)))}
+    return {"retrievedFrom": "gale", "url": (gi.DOC_URL if times else DOC_URL).format(doc) if doc else PORTAL}
+
+
 def wanted(idx=None, store=STORE, root=ROOT):
     """[(date, number, report)] for tools/gale_fetch.py, earliest first:
     each printed puzzle neither filed nor read into a reading (its page, report
@@ -4173,7 +4250,11 @@ def main(argv=None):
     rd.add_argument("--store", type=Path, default=STORE)
     mt = sub.add_parser("match", help="which puzzle each file is")
     mt.add_argument("files", nargs="+", type=Path)
+    sub.add_parser("editions", help="save the page of each archive.org edition whose puzzle has none")
     a = ap.parse_args(argv)
+    if a.cmd == "editions":
+        lay_out_editions()
+        return 0
     if a.cmd == "match":
         idx = index(times=True)
         for f in a.files:

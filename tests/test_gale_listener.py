@@ -955,6 +955,42 @@ check("saved whole, under names the reader lists",
 check("the page's name gives its issue's puzzle; the report's names none", (2, None, None),
       (g.by_date(rows, g.gi.name_date(got.name, g.DATES))["number"], g.gi.name_date(rpt.name, g.DATES),
        g.name_number(rpt.name)))
+# An archive.org edition whose puzzle no saved page holds gives its puzzle's leaf, under a name the reader dates.
+import gzip
+def edition(name, leaves, hits):
+    d = Path(sys.argv[1]) / "editions" / name / name
+    d.mkdir(parents=True)
+    body = "".join(f'<OBJECT width="9" height="9"><LINE>{"".join(f"<WORD>{w}</WORD>" for w in t.split())}</LINE></OBJECT>'
+                   for t in leaves)
+    (d / "djvu.xml.gz").write_bytes(gzip.compress(f"<DjVuXML><BODY>{body}</BODY></DjVuXML>".encode()))
+    (d / "pages.json").write_text(json.dumps({"leaves": len(leaves), "crossword_pages": hits}))
+    for h in hits:
+        Image.new("RGB", (300, 200 + h["leaf"]), "white").save(d / f"leaf_{h['leaf']:04d}.jpg")
+    return d
+ed_saved, ed_store = Path(sys.argv[1]) / "ed_gale" / "Listener", Path(sys.argv[1]) / "ed_store"
+ed_store.mkdir()
+def lay(d, **kw):
+    return g.lay_out_edition(d, ed_store, ed_saved, rows, **kw)
+contents = "CROSSWORD No. 2 ... 99"
+counted = edition("listener_1930-04-09_3_65", [contents, "", "", "talk", "Across", "Report"],
+                  [{"leaf": 0, "enums": 0}, {"leaf": 4, "enums": 27}, {"leaf": 5, "enums": 1}])
+check("no folder to save in: said, nothing made", (None, False), (lay(counted)[0], ed_saved.parent.exists()))
+ed_saved.parent.mkdir()
+check("a number with a saved page is left alone", (None, "No 2 has a saved page"), lay(counted, held={2}))
+page = lay(counted)[0]
+check("the leaf with the clue counts, saved where the reader lists it",
+      (["listener_1930-04-09_3_65_leaf_0004.jpg"], (counted / "leaf_0004.jpg").read_bytes()),
+      ([q.name for q in g.page_files(ed_saved)], page.read_bytes()))
+check("its name gives the puzzle", 2, g.match(page, rows, read_title=False)["number"])
+check("its source is archive.org's leaf, a Gale page's Gale",
+      ({"retrievedFrom": "archive.org",
+        "url": "https://archive.org/details/listener_1930-04-09_3_65/page/n4/mode/1up"}, "gale"),
+      (g.page_source(page.name), g.page_source("GALE_GM2500000001.pdf", "GM2500000001")["retrievedFrom"]))
+leaves = [{"leaf": n} for n in (0, 2, 3)]
+check("a puzzle with no counts is found by its heading, not by the contents page", 3,
+      g.puzzle_leaf({"leaves": 4, "crossword_pages": leaves}, [contents, "", "", "Crossword No. 1, 335.\nBy"], 1335))
+check("the report on a past puzzle is not the issue's page", None,
+      g.puzzle_leaf({"leaves": 4, "crossword_pages": leaves}, [contents, "", "", "Report on Crossword No. 196"], 198))
 # The Guardian's Azed scans (tools/andlit_azed.py): ACROSS and DOWN level,
 # bare clue numbers, a gutter of ~50px a reader's words may bridge.
 def azed(down_y=100, down="DOWN", gutter=50, extra=()):

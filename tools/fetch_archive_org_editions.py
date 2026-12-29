@@ -1680,6 +1680,12 @@ class Run:
             append(self.out, "done.tsv", [item, name, DETECTOR_VERSION])
             record_done(self.out, item, name)
             log(f"  {name}: leaves {[h['leaf'] for h in hits]} {heads[:120]} ({time.monotonic() - t:.0f}s)")
+        if name.startswith("listener_"):
+            import gale_listener  # it imports this module
+            try:
+                log(f"  {name}: {gale_listener.lay_out_edition(Path(self.out, item, slug_of(item, name)))[1]}")
+            except OSError as e:
+                log(f"  {name}: its puzzle page not saved ({e}); `gale_listener.py editions` does it later")
         return True
 
 
