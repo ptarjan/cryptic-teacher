@@ -135,8 +135,25 @@ ITEMS = [["tls", n, "download", "gale/x", dates, guess] for n, dates, guess in (
 state = {}
 pr.note_gale(state, [{"paper": "tls", "key": d, "said": s, "at": T} for d, s in (("1990-01-12", "came"), ("1990-01-19", "none"))])
 pages = pr.of_pages(state, T, {"tls": {"6": "read"}}, pt.gale_paper, ITEMS,
-                    {"tls/1990-01-05", "tls/1990-01-19"}, {"tls/1990-01-26"})[0]
+                    {"tls/1990-01-05", "tls/1990-01-19"}, {"tls/1990-01-26"}, docs={})[0]
 assert pages == {"tls/download": {"tls-1": "line", "tls-2": "came", "tls-3": "nopage", "tls-4": "error", "tls-5": None}}, pages
-assert pr.of_pages(state, T + pr.READ_MAX, {}, pt.gale_paper, ITEMS, set(), set())[0]["tls/download"]["tls-2"] is None
+assert pr.of_pages(state, T + pr.READ_MAX, {}, pt.gale_paper, ITEMS, set(), set(), docs={})[0]["tls/download"]["tls-2"] is None
+# A page the downloader itself found no grid on says so at any age; one whose issue has another page with a grid does not.
+import json, tempfile
+from pathlib import Path
+with tempfile.TemporaryDirectory() as tmp:
+    rows = Path(tmp) / "editions.jsonl"
+    none = "no lattice on the pages of 1 candidate article or 3 scans either side of each"
+    rows.write_text("".join(json.dumps({"edition": e, "sources": [{"prod": "TLSH", "date": d, "how_page": h} for h in hows]}) + "\n"
+                            for e, d, hows in (("a", "1990-01-12", [none, none]), ("b", "1990-01-19", [none, None]))) + '{"how_page"')
+    bare = pr.gridless(pt.gale_paper, rows)
+assert bare == {"tls/1990-01-12"}, bare
+for age in (0, pr.READ_MAX):
+    assert pr.of_pages(state, T + age, {}, pt.gale_paper, ITEMS, set(), set(), bare, {})[0]["tls/download"]["tls-2"] == "nogrid"
+# An answer older than note_gale keeps is still in the lookup cache.
+old = {"TLSH/1990-01-05": {"why": pr.NO_ISSUE}, "TLSH/1990-01-12": {"why": "no crossword in the issue's contents"}, "TLSH/1990-01-19": {"doc": "X"}}
+said = pr.of_pages({}, T, {}, pt.gale_paper, ITEMS, set(), set(), set(), old)[0]["tls/download"]
+assert (said["tls-1"], said["tls-2"], said["tls-3"]) == ("noissue", "nopage", None), said
+assert {"nogrid", "noissue"} <= pr.SAYS.keys()
 assert pt.gale_paper("TLSH", "1990-01-05", "page-28") == "tls"
 print("ok")

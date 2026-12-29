@@ -912,6 +912,9 @@ That is why these are separate blocks. Two examples:
   grid is reconstructed here from those clues, and the answers are solved here
   by a model.
 
+A scan's grid rebuilt from its clues is `reconstructed` until somebody compares it with the printed grid, square by
+square; once they match it is the printed grid, and `gridOrigin` is set to `published`.
+
 **Read `solutions.origin` before trusting a grid:**
 
 | Value | Meaning |

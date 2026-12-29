@@ -22,6 +22,10 @@ HOUR = 3600
 HINTS, PAGES = ("answers", "hints"), ("download", "unlisted")
 MISSING = Path(os.environ.get("COVERAGE_STATE", HOME / ".cache" / "coverage_ledger")) / "missing.json"
 INBOX = HOME / ".cache" / "gale_inbox"
+#: A line an edition of Gale pages, each with what the search for its grid found.
+EDITIONS = HOME / ".cryptic-teacher" / "media-manifest" / "gale-editions.jsonl"
+#: What a kept lookup of a date the archive has no issue of says (gale_docs.lookup).
+NO_ISSUE = "Gale has no issue that day"
 #: Judgements, and a queue file, older than this say nothing about now.
 OLD = 3 * HOUR
 JOIN_MAX = 6 * HOUR      # how long "joins the queue when it is next made" explains one puzzle
@@ -47,8 +51,10 @@ SAYS = {
     "correct": "waiting for a clue to be corrected by hand from the page",
     "line": "in the archive download line",
     "came": "downloaded, to be read",
+    "nogrid": "downloaded, but the page shows no grid, so the rest of the issue is looked through for it",
     "error": "found, but the archive answers with an error and is asked again",
     "nopage": "asked for, and the archive lists no crossword in that issue",
+    "noissue": "printed on a date the archive holds no issue of, so waiting for another copy",
     "hand": "looked at by hand lately",
 }
 #: The kinds that hold only while their worker moves.
@@ -208,9 +214,55 @@ def requested(paper_of, path=None):
     return out
 
 
-def of_pages(state, now, where, paper_of, items=None, asked=None, parked=None):
+def gridless(paper_of, path=None):
+    """{"paper/date"} whose every page searched for its grid had none, by the downloader's own judgement (EDITIONS'
+    "how_page", an edition's last line)."""
+    pages = {}
+    try:
+        with (path or EDITIONS).open(encoding="utf-8") as lines:
+            for line in lines:
+                if '"no lattice on ' not in line and '"how_page"' not in line:
+                    continue
+                try:
+                    row = json.loads(line)
+                except ValueError:   # half written
+                    continue
+                pages[row["edition"]] = row["sources"]
+    except OSError:
+        return set()
+    out, seen = set(), set()
+    for s in (s for sources in pages.values() for s in sources if s.get("prod") and s.get("date")):
+        name = f"{paper_of(s['prod'], s['date'], s.get('kind'))}/{s['date']}"
+        (out if str(s.get("how_page") or "").startswith("no lattice on ") else seen).add(name)
+    return out - seen
+
+
+def cached(state, names, paper_of, docs=None, at=None):
+    """{name: "noissue" or "nopage"} of those of `names` whose kept lookup found nothing. note_gale forgets an answer in
+    time; the lookup cache does not, but it is big: a name is looked up in it once a count of the missing (`at`)."""
+    kept = state.setdefault("cached", {})
+    if at is None:
+        at = MISSING.stat().st_mtime
+    if kept.get("at") != at:
+        kept.clear()
+        kept.update(at=at, says={})
+    if names - kept["says"].keys():
+        if docs is None:
+            import gale_docs
+            docs = gale_docs.load()
+        kept["says"].update(dict.fromkeys(names))
+        for key, e in docs.items():
+            head, _, day = key.rpartition("/")
+            prod, _, kind = head.partition("/")
+            if e and "why" in e and kind != "report" and (name := f"{paper_of(prod, day, kind or None)}/{day}") in names:
+                kept["says"][name] = "noissue" if e["why"] == NO_ISSUE else "nopage"
+    return {n: kept["says"][n] for n in names if kept["says"].get(n)}
+
+
+def of_pages(state, now, where, paper_of, items=None, asked=None, parked=None, bare=None, docs=None):
     """of_hints for the download piles, of the nightly rows whose puzzle is in the same pile still (`where`:
-    pile_track.index). None before the first count that writes the rows."""
+    pile_track.index). None before the first count that writes the rows. `bare`: gridless; `docs`: the lookup cache."""
+    at = None if items is None else 0
     if items is None:
         try:
             items = json.loads(MISSING.read_text(encoding="utf-8"))["items"]
@@ -221,7 +273,8 @@ def of_pages(state, now, where, paper_of, items=None, asked=None, parked=None):
         except (OSError, ValueError):
             docs = ()
         asked, parked = requested(paper_of), {f"{paper_of(d['prod'], d['day'])}/{d['day']}" for d in docs}
-    out = collections.defaultdict(dict)
+        bare, docs = gridless(paper_of), None
+    out, unsaid = collections.defaultdict(dict), {}
     for series, key, pile, _, dates, guess in items:
         days = {str(key), *dates, *([guess] if guess else ())}
         if pile not in PAGES or any(where.get(series, {}).get(d, pile) != pile for d in days):
@@ -231,12 +284,19 @@ def of_pages(state, now, where, paper_of, items=None, asked=None, parked=None):
         if names & parked:
             why = "error"
         elif came := [at for what, at in filter(None, said) if what == "came"]:
-            why = "came" if now - max(came) < READ_MAX else None
+            why = "nogrid" if names & (bare or set()) else "came" if now - max(came) < READ_MAX else None
         elif any(s and s[0] == "none" for s in said):
             why = "nopage"
         else:
             why = "line" if names & asked else None
+        if why is None:
+            unsaid[series, pile, key] = names
         out[f"{series}/{pile}"][f"{series}-{key}"] = why
+    if unsaid:
+        says = cached(state, set().union(*unsaid.values()), paper_of, docs, at)
+        for (series, pile, key), names in unsaid.items():
+            why = "nogrid" if names & (bare or set()) else next((says[n] for n in sorted(names) if n in says), None)
+            out[f"{series}/{pile}"][f"{series}-{key}"] = why
     return dict(out), now
 
 
