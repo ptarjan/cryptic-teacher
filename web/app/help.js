@@ -4,7 +4,7 @@ import { $ } from "./dom.js";
 import { esc } from "./text.js";
 import { annOf, entryKey } from "./entry.js";
 import { pieceSold } from "./pieces.js";
-import { nux, NUX_LINES, nuxAsk, nuxPointsCheck } from "./newcomer.js";
+import { nuxAsk, nuxPointsCheck } from "./newcomer.js";
 import { currentEntry } from "./select.js";
 import { focusHidden } from "./typing.js";
 import { canCheck, fillAnswer, groupSolved, isEntrySolved } from "./check.js";
@@ -122,8 +122,7 @@ import { refreshAll } from "./open.js";
     // formulaAsks), so its pieces can be picked even when none of them has a question to ask.
     const fm = t.rung === "blocks" && at >= 0 && steps[at].formula && !isShown(e, "blocks") && !groupSolved(e)
       ? formulaHTML(e, steps[at].formula, true) : "";
-    // The words were tappable a moment ago, so the card says why they are not now. Not while they feed the wheel,
-    // nor while the tour holds back a question this step does have.
+    // The words were tappable a moment ago, so the card says why they are not now. Not while they feed the wheel.
     const noTaps = S.wheelOn !== entryKey(e) && !guessAsk(e, t.rung, t.step);
     // A right answer that led here still says so, as it does over a question.
     const carried = front && carriedFor(e, S.lastGuess, null)
@@ -234,7 +233,7 @@ import { refreshAll } from "./open.js";
     const key = e ? entryKey(e) : null;
     if (key === S.arrivedAt) return;
     S.arrivedAt = key;
-    if (!e || S.guessing || tourHoldsQuestions()) return;
+    if (!e || S.guessing) return;
     advanceLadder(e);
   }
   // What the panel remembers is keyed by clue ("1-down"), and every puzzle has a 1 down, so openPuzzle drops all
@@ -247,16 +246,11 @@ import { refreshAll } from "./open.js";
     disarmBlock(false);
     forgetWheels();
   }
-  // The tour's welcome and "these buttons are hints" lines are teaching the row, so no question is put over them.
-  function tourHoldsQuestions() {
-    const line = typeof nux === "number" ? NUX_LINES[nux] : null;
-    return !!line && (line.id === "welcome" || line.id === "ladder");
-  }
   // The step in front is never drawn as a paid "Show me" card while it has a free question. One rule where that
   // card is drawn, not a re-ask on every path that can leave nothing on the table: with no question up, the help
   // target is asked if it can be.
   export function standingQuestion(e) {
-    if (!e || S.guessing || groupSolved(e) || tourHoldsQuestions()) return null;
+    if (!e || S.guessing || groupSolved(e)) return null;
     if (S.wheelOn === entryKey(e)) return null;
     const t = helpTarget(e);
     if (!t || t.asked || !GUESSABLE[rungBase(t.rung)]) return null;

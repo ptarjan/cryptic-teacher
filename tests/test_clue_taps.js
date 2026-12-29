@@ -9,7 +9,7 @@
       the next render.
    3. typing: the answer can still be typed while the question is up, and a clue
       solved that way keeps its "no hints" star; a solved clue is not quizzed.
-   4. tour: nothing is asked while the newcomer's lines are up.
+   4. tour: a newcomer is asked too, on every line of it.
    5. wheel: letters and Backspace typed at the letter wheel are the wheel's.
    6. afresh: a question asked again has none of the old picks lit.
    7. behind: an open note hides the question, and "Back to" brings it back
@@ -76,11 +76,11 @@ if (e && other) {
   check(!u.asking(), "typing: nor when you come back to it");
 }
 
-// --- 4: while the tour teaches the row of hint buttons ("ct:nux" 0 and 1), nothing is asked over it ---
+// --- 4: a newcomer ("ct:nux" 0 and 1) can tap the words as anyone can: the tour's lines tell them to ---
 for (const line of ["0", "1"]) {
   const tour = open(line);
   tour.pick(e);
-  check(!tour.asking(), `tour: line ${line} holds the question back`);
+  check(tour.asking() && tour.tappable(), `tour: line ${line} asks the clue's question`);
 }
 
 // --- 5: Backspace typed at the wheel is the wheel's (tests/test_letter_wheel.js has what it does) ---

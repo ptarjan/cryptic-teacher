@@ -559,6 +559,8 @@ device is never handed back by another.
   - It is one document because `/` is what search engines hold: they ignore the
     fragment, so there is one home, and its words are there without script.
   - The home page loads no puzzle and writes no `ct:last`.
+- **The tour never holds a question back.** A newcomer's clue asks its first free
+  question at once, as anyone's does, and the tour lights the words to tap.
 - **The home page's parts are generated with the site** (`tools/page_home.py`):
   the easy puzzle to start on (`start_puzzle`, the easiest recent ordinary
   Gentle one with full hints) and "Latest puzzles". The hint example is written
