@@ -8,7 +8,9 @@ import _path  # puts tools/ on sys.path
 import os
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+import contextlib
 import copy
+import io
 import json
 import sys
 import tempfile
@@ -162,6 +164,97 @@ told = apply_solution.check_fill(puzzle(agree), {**agree, "5-across": "B/REA/D"}
 check("... and a cut means nothing on another puzzle", any("5 letters, grid wants 3" in w for w in told), told)
 held = apply_solution.with_split(puzzle(**meant, fullSquares=two), puzzle()["entries"][2], "B/REA/D")
 check("a cut answer is stored whole beside its split", (held["solution"], held["split"]) == ("BREAD", "B/REA/D"), held)
+
+# --- a complete fill files the squares it proves (full_squares.worked_out, apply_solution.main)
+DEFS = {"1-across": "Pet", "4-across": "Chop", "5-across": "Plot", "1-down": "Male swan", "2-down": "Cut down", "3-down": "Boy"}
+once = {"preambleGrants": [{**GRANT, "count": 1}]}
+blank = {"solutions": {"origin": "unsolved"}}
+
+
+def solve(p, answers=ANSWERS, defs=DEFS):
+    """(the puzzle filed or None, what was printed) when the fill `answers` lands on `p`, unwritten."""
+    filed, said = [], io.StringIO()
+    real = {k: getattr(apply_solution, k) for k in ("resolve_puzzle", "read_puzzle_file", "write_puzzle_file")}
+    apply_solution.resolve_puzzle, apply_solution.read_puzzle_file = lambda n: "x", lambda path: copy.deepcopy(p)
+    apply_solution.write_puzzle_file = lambda path, new, generator=None: filed.append(new) or path
+    try:
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(said):
+            to = Path(tmp) / "fill.json"
+            to.write_text(json.dumps({eid: {"answer": a, **({"definition": defs[eid]} if eid in defs else {})}
+                                      for eid, a in answers.items()}))
+            sys.argv = ["apply_solution.py", "1", "--fill", str(to), "--model", "test", "--no-reindex"]
+            with contextlib.suppress(SystemExit):
+                apply_solution.main()
+    finally:
+        for k, v in real.items():
+            setattr(apply_solution, k, v)
+    return (filed or [None])[0], said.getvalue()
+
+
+unsolved = puzzle({}, **once, **blank, fullSquares=[])
+now, said = solve(unsolved)
+check("a fill that makes as many clashes as the preamble counts files them", bool(now) and now["fullSquares"] == [CLASH], said)
+if now:
+    check("... with every answer", {full_squares.entry_id(e): e["solution"] for e in now["entries"]} == ANSWERS, said)
+    check("... which the checks of every write pass", not full_squares.problems(now), full_squares.problems(now))
+    check("the hint run that follows may keep them", full_squares.filed_by_fill(unsolved, now))
+    check("... and no others", not full_squares.filed_by_fill(unsolved, {**now, "fullSquares": [{**CLASH, "holds": "OA"}]}))
+for name, start, answers, defs, says in [
+        ("one wrong answer makes a clash too many", unsolved, {**ANSWERS, "3-down": "TAD"}, DEFS, "makes 2, the preamble says 1"),
+        ("a clash with no grant is refused as ever", puzzle({}, **blank), ANSWERS, DEFS, "crossing letters disagree"),
+        ("one clash and no count proves nothing", puzzle({}, **meant, **blank, fullSquares=[]), ANSWERS, DEFS, "does not say how many"),
+        ("a clashing answer needs its definition", unsolved, ANSWERS, {k: v for k, v in DEFS.items() if k != "1-down"},
+         "no definition is given for 1-down"),
+        ("a fill with a light left out proves nothing", unsolved, {k: v for k, v in ANSWERS.items() if k != "5-across"}, DEFS,
+         "5-across: no answer given"),
+        ("no clash at all is not the count", unsolved, agree, DEFS, "list the squares")]:
+    now, said = solve(start, answers, defs)
+    check(name, now is None and says in said, said)
+check("a puzzle with no grant is told of no proof", "not proved" not in solve(puzzle({}, **blank))[1])
+
+
+def grid(rows, downs, count=None, cuts=None):
+    """worked_out of a square grid of whole rows and columns: `cuts` gives an answer's parts, by entry id."""
+    lay, entries = {}, []
+    for way, lines in (("across", rows), ("down", downs)):
+        for i, line in enumerate(lines):
+            at = {"x": 0, "y": i} if way == "across" else {"x": i, "y": 0}
+            entries.append({"number": i + 1, "direction": way, "position": at, "length": len(rows), "solution": line})
+            lay[f"{i + 1}-{way}"] = (cuts or {}).get(f"{i + 1}-{way}") or list(line)
+    grants = [{**GRANT, **({"count": count} if count else {})}]
+    return full_squares.worked_out({"preambleGrants": grants, "entries": entries}, lay)
+
+
+def down(rows, change):
+    """The columns of `rows`, with the letters `change` ({(x, y): letter}) in place of theirs."""
+    return ["".join(change.get((x, y), rows[y][x]) for y in range(len(rows))) for x in range(len(rows))]
+
+
+def stepped(rows, squares):
+    return {(x, y): chr((ord(rows[y][x]) - 64) % 26 + 65) for x, y in squares}
+
+
+ROWS = ["STOAT", "HAZEL", "ARENA", "ROBIN", "PLANE"]
+near = stepped(ROWS, [(0, 0), (1, 1), (2, 1), (3, 2), (4, 3), (0, 4), (2, 4)])
+got, why = grid(ROWS, down(ROWS, near))
+check("clashes all one step apart need no count, Z next to A", len(got) == 7 and {"x": 2, "y": 1, "holds": "ZA"} in got, why)
+got, why = grid(ROWS, down(ROWS, {**near, (3, 0): "Q"}))
+check("... one more by another step is a wrong answer's", not got and "same steps apart" in why, why)
+got, why = grid(ROWS, down(ROWS, dict(list(near.items())[:5])))
+check("... and five prove nothing", not got and "the 5 clashes" in why, why)
+SIX = ["SECOND", "ATTAIN", "TIMBER", "RANDOM", "OFFICE", "WINTER"]
+got, why = grid(SIX, down(SIX, stepped(SIX, [(x, 0) for x in range(6)])))
+check("... nor do six that are one answer's", not got and "in several answers" in why, why)
+got, why = grid(ROWS, down(ROWS, {(0, 0): "X", (1, 0): "Q", (2, 0): "Y"}), count=3)
+check("an answer may clash more often than it agrees", len(got) == 3, why)
+got, why = grid(ROWS, down(ROWS, {(0, 0): "X", (1, 0): "Q", (2, 0): "Y", (3, 0): "Z"}), count=4)
+check("... but not nearly everywhere, whatever the count", not got and "1-across disagrees at 4 of its 5" in why, why)
+both = {"1-across": ["S", "TO", "O", "A", "T"], "2-down": ["TO", "A", "R", "O", "L"]}
+got, why = grid(ROWS, down(ROWS, {}), cuts=both)
+check("the same letters put in a square by both answers need no count", got == [{"x": 1, "y": 0, "holds": "TO"}], why)
+for count in (None, 1):
+    got, why = grid(ROWS, down(ROWS, {}), count, {**both, "1-across": ["S", "LACK", "O", "A", "T"], "2-down": ["B", "A", "R", "O", "L"]})
+    check(f"different runs in a square are refused, count {count} (listener-4291)", not got and "takes LACK and B" in why, why)
 
 # --- readers of crossings leave a listed square open
 check("a second look is shown no letter in a full square", second_look.pattern(good, good["entries"][1]) == "?XE",

@@ -9,6 +9,8 @@ square, a part a square.
 
 Crossings are compared in apply_solution.check_fill, which asks faults() here; the rest of the rules are problems(),
 asked of every write (puzzle_integrity.check_puzzle). A puzzle without the key gets nothing from this module.
+
+A person files the list (tools/hand_answers.py --squares), or a complete fill proves it (worked_out).
 """
 import re
 from collections import Counter
@@ -18,6 +20,9 @@ import provenance
 from groups import cells, entry_id
 
 KEY = "fullSquares"
+
+#: How many clashes must stand the same steps apart in the alphabet before that proves them (worked_out).
+SAME_STEP = 6
 
 
 def listed(puzzle):
@@ -126,7 +131,7 @@ def problems(puzzle):
         return out
     squares = puzzle[KEY]
     meant = [s for s in squares if "slip" not in s]
-    grants = [g for g in puzzle.get("preambleGrants") or [] if preamble_grants.FULL_SQUARES in g["grants"]]
+    grants = granted(puzzle)
     if (meant or not squares) and not grants:
         out.append(f"{KEY}: no words of the preamble say a square takes several letters (preambleGrants), and no slip of "
                    f"the paper's is given")
@@ -156,6 +161,99 @@ def problems(puzzle):
     return out + faults(puzzle, {c: {k: p for k, p in v.items() if p and k.startswith("unclued")} for c, v in held.items()})
 
 
+def granted(puzzle):
+    """The items of the preamble's reading that say squares take several letters."""
+    return [g for g in puzzle.get("preambleGrants") or [] if preamble_grants.FULL_SQUARES in g["grants"]]
+
+
+def _steps(a, b):
+    """How far apart two letters stand in the alphabet, Z next to A."""
+    return min((ord(a) - ord(b)) % 26, (ord(b) - ord(a)) % 26)
+
+
+def _unproved(counts, held, squares):
+    """Why the `squares` of `held` ({square: {entry id: its letters there}}) may be a wrong answer's, or None."""
+    runs = {c for c in squares if any(len(p) > 1 for p in held[c].values())}
+    for c in sorted(squares):
+        at = held[c]
+        if len(at) != 2 or len({eid.rpartition("-")[2] for eid in at}) != 2:
+            return f"cell {c} is not where one across and one down answer cross"
+        if c in runs and len(set(at.values())) > 1:
+            return (f"cell {c} takes {' and '.join(at.values())}: where an answer is cut is the fill's own choice, so "
+                    f"several letters in a square are proved only by the crossing answer putting the same ones there")
+    if counts:
+        if counts != {len(squares)}:
+            return f"the fill makes {len(squares)}, the preamble says {' and '.join(map(str, sorted(counts)))}"
+        for eid in sorted({e for c in squares for e in held[c]}):
+            mine = [c for c, at in held.items() if eid in at and len(at) > 1]
+            clashes = sum(len(set(held[c].values())) > 1 for c in mine)
+            if 2 * (len(mine) - clashes) < clashes:
+                return f"{eid} disagrees at {clashes} of its {len(mine)} crossings: that is a wrong answer's mark"
+        return None
+    clashing = squares - runs
+    if not clashing:
+        return None
+    if (len(clashing) < SAME_STEP or len({_steps(*held[c].values()) for c in clashing}) > 1
+            or set.intersection(*(set(held[c]) for c in clashing))):
+        return (f"the preamble does not say how many squares there are, and the {len(clashing)} clashes are not "
+                f"{SAME_STEP} or more, in several answers, whose two letters all stand the same steps apart in the alphabet")
+    return None
+
+
+def worked_out(puzzle, laid_in, defined=None):
+    """(the `fullSquares` a complete fill proves, why it proves none). ([], None) when the preamble grants none, the
+    puzzle lists its squares already, or nothing clashes. `laid_in`: entry id -> what its answer puts in each square
+    (laid). `defined`: the entry ids whose definition the fill gives; None: not asked, the answers are filed.
+
+    A wrong answer clashes too, so the clash and the grant together prove nothing: some fact the fill did not choose
+    must agree with it. Every light is answered, every clashing answer has its definition, every other crossing agrees,
+    each square is where one across and one down answer cross, and then either:
+
+      * the preamble COUNTS the squares and the fill makes exactly that many. One wrong answer adds its own clashes to
+        the setter's, so the count is passed; it fits only by clashing just as often as the right one, which leaves the
+        odds of an ordinary grid but for the setter's own squares, which check nothing. Several wrong answers fit only
+        if they hide as many clashes as they make, so none may look wrong by itself: an answer with more than two
+        clashes for each agreement is refused (listener-3725's BLET, right, has two for one).
+      * it does not count them, but at least SAME_STEP clashes, not all one answer's, ALL stand the same steps apart
+        in the alphabet (Listener 3660: neighbours, "don't always quite agree"). A wrong letter does so 8 times in
+        100, where it agrees by chance 6 in 100, so each crossing still checks its answers about as well as ever.
+      * or nothing clashes at all: both answers put the same several letters in the square.
+
+    With neither (Beelzebub 1190, "Where letters clash, enter both") an answer wrong in one letter looks just like
+    the setter's clash, and a person files the squares. So too where the two answers put different runs in a square
+    (Listener 4291, LACK across B): the fill cuts an answer where it likes, and a wrong one that is too long
+    can be cut to agree everywhere else."""
+    grants = granted(puzzle)
+    if not grants or puzzle.get(KEY):
+        return [], None
+    entries = puzzle["entries"]
+    held = {}
+    for e in entries:
+        got = laid_in.get(entry_id(e)) or []
+        if len(got) != e["length"] or not all(got):
+            return [], None     # not complete: that is said of the light itself
+        for c, part in zip(cells(e), got):
+            if held.setdefault(c, {}).setdefault(entry_id(e), part) != part:
+                return [], None
+    squares = {c for c, at in held.items() if len(set(at.values())) > 1 or any(len(p) > 1 for p in at.values())}
+    if not squares:
+        return [], None
+    why = _unproved({g["count"] for g in grants if "count" in g}, held, squares)
+    if not why and defined is not None and (bare := sorted({e for c in squares for e in held[c]} - set(defined))):
+        why = f"no definition is given for {', '.join(bare)}"
+    if why:
+        return [], why
+    return [{"x": x, "y": y, "holds": "".join(dict.fromkeys(held[x, y][eid] for eid in sorted(held[x, y], key=lambda i: i.endswith("-down"))))}
+            for x, y in sorted(squares, key=lambda c: (c[1], c[0]))], None
+
+
+def filed_by_fill(was, now):
+    """Whether the squares `now` lists are the ones its own answers prove, on a puzzle `was` that listed none: a solve
+    filed them (apply_solution). Anything else is a list somebody wrote."""
+    return (not was.get(KEY) and bool(now.get(KEY)) and was.get("preambleGrants") == now.get("preambleGrants")
+            and worked_out({**now, KEY: []}, {entry_id(e): parts(e) for e in now["entries"]})[0] == now[KEY])
+
+
 def carry(old, puzzle):
     """Keep the squares and splits of the file `old` on `puzzle`, a writer's fresh copy of the same grid, and give `[]`
     to an unsolved puzzle whose preamble was read as filling squares. A slip whose two answers now agree goes."""
@@ -171,8 +269,8 @@ def carry(old, puzzle):
         for e in puzzle["entries"]:
             if (o := was.get(entry_id(e))) and o.get("solution") == e.get("solution"):
                 e.setdefault("split", o["split"])
-    granted = any(preamble_grants.FULL_SQUARES in g["grants"] for g in puzzle.get("preambleGrants") or [])
-    if granted and KEY not in puzzle and not all(e.get("solution") for e in puzzle["entries"]):
+    grants = granted(puzzle)
+    if grants and KEY not in puzzle and not all(e.get("solution") for e in puzzle["entries"]):
         puzzle[KEY] = []
-    elif not granted and puzzle.get(KEY) == []:
+    elif not grants and puzzle.get(KEY) == []:
         del puzzle[KEY]

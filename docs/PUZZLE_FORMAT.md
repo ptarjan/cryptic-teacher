@@ -95,9 +95,12 @@ cut there (`tools/full_squares.py`, asked by `apply_solution.check_fill` and `pu
 - An answer that puts several letters in one square has `split`, `"DO/U/B/LE"`: a part a square, together its `solution`;
   `length` counts the squares.
 
-`tools/hand_answers.py --squares` files them, with the answers that need them, and reads a slip's page itself. A fill never
-lists a square: its clash is refused, and once the squares are listed the same fill passes, a cut answer given with its
-strokes. A writer's fresh copy of the same grid keeps both keys (`full_squares.carry`); a hint run may not change the list.
+`tools/hand_answers.py --squares` files them, with the answers that need them, and reads a slip's page itself. A complete
+fill also files the squares the setter meant, when `preambleGrants` has the item and the fill proves them
+(`full_squares.worked_out`): it makes exactly the `count` the preamble gives; or, with no count, six or more clashes, in several answers, all
+stand the same steps apart in the alphabet; or both answers put the same several letters in the square. Any other
+clash is refused, as is a square that takes different runs from its two answers (LACK across, B down): a person lists those, and
+then the same fill passes, a cut answer given with its strokes. A writer's fresh copy of the same grid keeps both keys (`full_squares.carry`); a hint run may not change the list.
 
 A puzzle whose printed grid is itself lopsided (not half-turn symmetric), confirmed from the page, files
 `asymmetric: true`: `tools/grid_halfturn.py` does not hold it, `tools/failed_inputs.py` releases a record held on

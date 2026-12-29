@@ -20,7 +20,8 @@ CAN be verified is self-consistency, mechanically and completely:
   * every answer's stated definition words of its clue, at one end of it
     (check_definitions), unless the hint on file proves the answer and files
     that definition (hint_proves)
-  * every crossing cell agreeing between its across and its down
+  * every crossing cell agreeing between its across and its down, but for the squares a preamble
+    says take several letters, where the whole fill proves which they are (full_squares.worked_out)
   * every answer the paper printed, where it printed some: a scan that kept
     half its answer grid is filled around them, never over them. Excepted: a
     scan's held set the whole fill shows to be another puzzle's grid
@@ -314,6 +315,15 @@ def check_fill(puzzle, fill):
             detail = ", ".join(f"{k}={v}" for k, v in sorted(occupants.items()))
             problems.append(f"cell {cell}: crossing letters disagree — {detail}")
     return cells, crossings, problems
+
+
+def find_squares(puzzle, fill, defs):
+    """(the squares of several letters the fill proves, [why it proves none]): full_squares.worked_out of a fill."""
+    opened = {**puzzle, full_squares.KEY: puzzle.get(full_squares.KEY) or []}   # so a cut answer is read as one
+    laid = {entry_id(e): full_squares.laid(opened, e, fill.get(entry_id(e)) or "", lambda a: as_held(puzzle, a))
+            for e in puzzle["entries"]}
+    squares, why = full_squares.worked_out(puzzle, laid, {eid for eid, d in defs.items() if str(d or "").strip()})
+    return squares, [f"{full_squares.KEY}: the clashes are not proved the setter's: {why}"] if why else []
 
 
 def with_split(puzzle, entry, raw):
@@ -1231,10 +1241,12 @@ def fill_problems(puzzle, fill, defs, asked=None, froms=(), deferred=None, kept=
         if asked is not None:
             known |= {entry_id(e) for e in puzzle["entries"]} - set(asked)
         kept = kept or {}
-        rest += check_hidden(puzzle, fill, defs, cells, kept.get("notHidden"), known)
-        rest += check_replaced(puzzle, fill, defs, cells, kept.get("notSwap"), known)
-        rest += check_anagram(puzzle, fill, defs, cells, kept.get("notCompound"), known)
-        rest += check_charade(puzzle, fill, defs, cells, kept.get("notCharade"), known)
+        full = full_squares.listed(puzzle)      # no crossing agrees there, so none checks a letter
+        agreed = {cell: at for cell, at in cells.items() if cell not in full}
+        rest += check_hidden(puzzle, fill, defs, agreed, kept.get("notHidden"), known)
+        rest += check_replaced(puzzle, fill, defs, agreed, kept.get("notSwap"), known)
+        rest += check_anagram(puzzle, fill, defs, agreed, kept.get("notCompound"), known)
+        rest += check_charade(puzzle, fill, defs, agreed, kept.get("notCharade"), known)
     return cells, crossings, rest + typo_problems, refused, middle, typos
 
 
@@ -1509,9 +1521,13 @@ PATCH_HOW = ("To mend entries: Edit the fill file, or Write <fill>.patch beside 
              '({"8-across": {"definition": "..."}}) and re-run; it is merged in (no script).')
 
 
-#: Said beside a refused clash on a puzzle with instructions; a fill never lists such a square itself.
-FULL_SQUARES_HOW = ("If the preamble says a square takes both letters where answers clash, the puzzle must list it in "
-                    "`fullSquares` first (tools/hand_answers.py --squares); a fill never does. If not, an answer is wrong.")
+#: Said beside a refused clash on a puzzle with instructions.
+FULL_SQUARES_HOW = (
+    "A clash is an answer that is wrong, unless the preamble says some squares take several letters. Then its reading must "
+    "grant `fullSquares` (preambleGrants; if it does not, withdraw and quote the words), and a complete fill, each answer "
+    "with its definition, files the squares itself. It must make as many as the preamble counts; with no count, six or "
+    "more clashes must all stand the same steps apart in the alphabet. If yours does neither, look for the wrong answer; "
+    "if every clue is sure, withdraw and list the squares: a person files them.")
 
 
 def print_view(pid):
@@ -1640,16 +1656,22 @@ def main():
         puzzle["symbols"] = True
     froms = {eid: held_letters(puzzle, frm, normalise) for eid, frm in given_froms.items()}
 
+    squares, unproved = find_squares(puzzle, fill, defs)
+    if squares:
+        puzzle[full_squares.KEY] = judged[full_squares.KEY] = squares
     deferred = [] if waiting is not None else None
     cells, crossings, rest, refused, middle, typos = fill_problems(
         judged, fill, defs, froms=froms, deferred=deferred,
         kept={"notHidden": rejects, "notSwap": unswapped, "notCompound": uncompounded, "notCharade": uncharaded,
               "notCut": uncut},
         claims=claims, aside=aside)
-    rest = unlaid + rest
+    rest = unlaid + unproved + rest
+    if squares and aside:
+        rest.append(f"{full_squares.KEY}: squares of several letters are filed with a complete fill only, not one that "
+                    f"leaves {', '.join(sorted(aside))} blank")
     retry = bool(provenance.model_partial(puzzle))
     # Another puzzle's answers are given up only for a whole fill: never a partial one.
-    mid = [] if retry or foreign or puzzle.get("looseClues") else partial_plan(puzzle, rest, refused, middle)
+    mid = [] if retry or foreign or squares or puzzle.get("looseClues") else partial_plan(puzzle, rest, refused, middle)
     left_out = sorted({*mid, *aside})
     problems = rest + refused
     if mid:
@@ -1672,7 +1694,9 @@ def main():
         print(PATCH_HOW)
         raise SystemExit(1)
 
-    print("all entries answered, all lengths right, every crossing agrees")
+    print("all entries answered, all lengths right, every crossing agrees"
+          + (f" but the {len(squares)} squares that take several letters, filed with it: "
+             + ", ".join(f"({s['x']}, {s['y']}) {s['holds']}" for s in squares) if squares else ""))
     if new := sorted(set(aside) - set(stored)):
         print(f"{', '.join(new)}: a crossing contradicts the answer read off the scan, but your answerTypo changes "
               f"more letters than it can prove, so neither word is filed: the rest is, that light is left blank "
