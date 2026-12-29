@@ -144,7 +144,7 @@ def mark_faults(*marked):
     """(the CELLS faults, the schema's faults) of LISTED with `marked`."""
     flags = []
     pi.check_extra_cells({**LISTED, "marked": list(marked)}, flags)
-    schema = puzzle_schema.validate({**LISTED, "marked": list(marked)})
+    schema = puzzle_schema.validate(puzzle_schema.order({**LISTED, "marked": list(marked)}))
     return [why for *_, why in flags], [why for why in schema if "marked" in why]
 
 
@@ -155,8 +155,8 @@ check("a square listed twice is flagged", "listed twice" in str(mark_faults(star
 check("an empty text is flagged", "empty text" in str(mark_faults({**starred, "text": " "})[0]))
 check("a printed mark off the board is flagged", "not a white square" in str(mark_faults({**starred, "x": 99})[0]))
 check("a shaded square off the board is flagged", "not a white square" in str(mark_faults({**tinted, "y": 99})[0]))
-check("a text over three characters is refused", mark_faults({**starred, "text": "ABCD"})[1])
-check("shaded false is refused", mark_faults({**tinted, "shaded": False})[1])
+check("a text over three characters is refused", "does not match" in str(mark_faults({**starred, "text": "ABCD"})[1]))
+check("shaded false is refused", "must be true" in str(mark_faults({**tinted, "shaded": False})[1]))
 
 row = file_typed_pages.read_marks('1 "*", 2 shaded, 3 "A" shaded, 4')
 body, why = file_typed_pages.listed_puzzle({"one": reader(), "two": reader()}, [], marks=[row, row])
