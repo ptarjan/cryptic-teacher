@@ -98,6 +98,26 @@ check(reserved.length > 5 && reserved.every((k) => open("/", { ["ct:" + k]: "1" 
   check(asked === 0, "the home page asks for no puzzle list");
 }
 
+// A newcomer seeing the home page is counted once ever, by name only, where the app sends its own counts.
+{
+  const seen = (saved, { home = true, regular = false } = {}) => {
+    const sent = [];
+    const ctx = { ctHome: home, CTReader: { when: (f) => f() }, Blob: class { constructor(parts) { this.parts = parts; } },
+      navigator: { sendBeacon: (url, blob) => { sent.push(url + " " + blob.parts.join("")); return true; } },
+      document: { documentElement: { classList: { contains: () => regular } } },
+      localStorage: { getItem: (k) => (k in saved ? saved[k] : null), setItem: (k, v) => { saved[k] = v; } } };
+    ctx.window = ctx;
+    vm.runInNewContext(script("ct-arrive"), ctx);
+    return sent;
+  };
+  const server = /SYNC_ENDPOINT = "([^"]+)"/.exec(fs.readFileSync(path.join(ROOT, "web/app/count.js"), "utf8"))[1];
+  const browser = {};
+  check(seen(browser).join() === server + "/e home-seen", "a newcomer on the home page is counted");
+  check(seen(browser).length === 0, "and not a second time");
+  check(!seen({}, { regular: true }).length && !seen({ "ct:nux": "null" }).length, "nor is someone who has been here before");
+  check(!seen({ "ct-internal": "1" }).length && !seen({}, { home: false }).length, "nor our own devices, nor the solver's page");
+}
+
 // Its words are in the page as served, and the title and the first-visit box lead to it.
 const front = /<main id="front">([\s\S]*?)<\/main>/.exec(html)[1];
 check(/How the hints work/.test(front) && !/class="[^"]*\bhidden\b/.test(front), "the home page's words need no script");

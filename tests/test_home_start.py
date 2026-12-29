@@ -44,8 +44,8 @@ idx = {"puzzles": [*odd, harder, unrated, easy]}
 
 check("the start is the easiest recent ordinary puzzle", B.start_puzzle(idx, TODAY) is easy)
 front = B.homepage_front(idx, TODAY)
-check("its button opens the solver and names the paper",
-      f'href="{B.BASE}/?p=quiptic-1413"' in front and "Guardian Quiptic No 1,413" in front)
+check("its button opens the solver with the walk and names the paper",
+      f'href="{B.BASE}/?p=quiptic-1413&amp;walk=1"' in front and "Guardian Quiptic No 1,413" in front)
 check("with none to offer there is no button", "<a" not in B.homepage_front({"puzzles": odd}, TODAY))
 page = (B.ROOT / "index.html").read_text(encoding="utf-8")
 check("index.html has the one place for it", len(re.findall(r"<!-- FRONT-START .*?<!-- FRONT-END -->", page, re.S)) == 1)

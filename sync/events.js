@@ -57,6 +57,12 @@
     "nux-start", "nux-skip",
     // Then one per tour line, named for its id in NUX_LINES (app.js), in tour order.
     "nux-ladder", "nux-free", "nux-score", "nux-done",
+    // How far the newcomers who met each first page get, the home page or the
+    // first-visit box over a puzzle: it was seen, its easy puzzles were opened,
+    // the walk through the hints began, a first answer went in. Once each per
+    // browser (arrived() in web/app/count.js).
+    "home-seen", "home-easy", "home-walk", "home-entry",
+    "box-seen", "box-easy", "box-walk", "box-entry",
     "open", "letter",
     "hint-indicators", "hint-definition", "hint-type",
     "hint-blocks", "hint-walkthrough", "hint-answer",

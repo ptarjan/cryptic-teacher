@@ -565,6 +565,14 @@ device is never handed back by another.
   the easy puzzle to start on (`start_puzzle`, the easiest recent ordinary
   Gentle one with full hints) and "Latest puzzles". The hint example is written
   by hand in `index.html`.
+- **Its easy puzzle opens with the walk through the hints begun** (`&walk=1`,
+  `nuxFromHome()` in `web/app/newcomer.js`): the same walk the first-visit box's
+  dialog starts, without the dialog. A Close button sits beside its sentence.
+  Whoever has begun or closed the walk before just gets the puzzle.
+- **Which first page works better is counted** by `arrived()` in
+  `web/app/count.js`: seen, easy puzzles opened, walk begun, first answer in,
+  each once per browser, named for whichever a newcomer met first (`home-…` or
+  `box-…` in `sync/events.js`). Only the names leave the browser.
 - Every page says what the site is in its header, in the same words in the app
   and on the static pages (`masthead()` in `tools/page_html.py`).
 - **In the app**, whichever puzzle a first visit opens on, `#tap-hint` sits

@@ -1,7 +1,7 @@
 import { S } from "./state.js";
 import { $, isTouchPrimary } from "./dom.js";
 import { esc, puzzleDate } from "./text.js";
-import { beacon } from "./count.js";
+import { arrived, beacon } from "./count.js";
 import { store } from "./store.js";
 import { entryId, fits, fitsGrid, fullAt, offGridEntries, partOf, savedSquare, squareOf, unheld } from "./entry.js";
 import { BY_ID, DATE_NUMBERED, displayNumber, INDEX, isDateNumbered } from "./ids.js";
@@ -527,6 +527,7 @@ import { isOffline, offlineFiles, offlineHas, offlineList, offlineRefresh, probe
       togglePicker(true);
       loadForQuery("");
       beacon("picker");
+      arrived("easy");
     };
     // The home-screen app's Puzzles tab (appnav.js) links to #picker from pages that are not the app.
     if (location.hash === "#picker") togglePicker(true);

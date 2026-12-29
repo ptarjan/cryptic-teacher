@@ -662,18 +662,23 @@ span.formula-chip:not(.got) { color: var(--muted); background: none; border: 1px
 /* The walk's sentence, beside the hole: the hole can be far from the panel, and one big enough for both would
    light nothing. It is the spotlight's child, so it paints over the scrim, and it flips above the hole near the
    foot of the window. */
-.spot-say {
+.spot-card {
   position: absolute; left: 0; top: 100%; margin: 8px 0 0;
-  min-width: 14em; max-width: 24em; padding: 7px 10px;
+  display: flex; align-items: center; gap: 10px;
+  box-sizing: border-box; width: min(24em, 100vw - 24px); padding: 7px 10px;
   border-radius: 8px; border-left: 2px solid var(--accent);
   background: var(--card); color: var(--fg);
   font-size: .85rem; line-height: 1.35; text-align: left;
   box-shadow: 0 2px 10px rgba(0,0,0,.35);
 }
-.spotlight.say-above .spot-say { top: auto; bottom: 100%; margin: 0 0 8px; }
+.spotlight.say-above .spot-card { top: auto; bottom: 100%; margin: 0 0 8px; }
 /* The newcomer's line (NUX_LINES in newcomer.js). While the spotlight says the sentence this node holds no
    words (sayIt), so the sentence is never in two places; this hides its empty box. */
 .nux.in-spot { display: none; }
+/* The walk's way out, beside its sentence. The rest of the scrim lets taps through; this takes them. */
+#spot-say { flex: 1; }
+.spot-card button, .nux-close { flex: none; min-height: 44px; padding: 0 14px; pointer-events: auto; }
+.nux.hidden + .nux-close, .nux.in-spot + .nux-close { display: none; }
 
 .nux {
   margin: 10px 0 0; padding: 2px 0 2px 10px;

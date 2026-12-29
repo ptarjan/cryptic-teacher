@@ -9,7 +9,7 @@ import { slipNote, tag } from "./entry.js";
 import { BY_ID, displayNumber, hasPage, INDEX, REPRINTS_OF } from "./ids.js";
 import { loadPuzzle, puzzleLoad } from "./index.js";
 import { isJigsaw, linkedClue, restoreState, savedProgress } from "./progress.js";
-import { nuxDraw, reportVisit } from "./newcomer.js";
+import { nuxDraw, nuxFromHome, reportVisit } from "./newcomer.js";
 import { forgetVotes } from "./votes.js";
 import { paper, paperable, setOnPaper } from "./paper.js";
 import { buildModel } from "./model.js";
@@ -206,6 +206,7 @@ import { burstState, celebrateParts, checkComplete } from "./celebrate.js";
     const panel = asked && tag(first) === asked ? $("hint-panel") : null;
     if (kept) movePage(kept.y, { smooth: false });
     else if (panel && isTouchPrimary()) movePage(panel, { block: "center", smooth: false });
+    nuxFromHome();
   }
 
   /* The view a tab leaves: the puzzle, the cell and direction under the cursor, and the scroll offset. A reload (the

@@ -1,7 +1,7 @@
 // Whether what is typed is right, and giving it away.
 import { S } from "./state.js";
 import { $, afterMotion, reduceMotion } from "./dom.js";
-import { beacon } from "./count.js";
+import { arrived, beacon } from "./count.js";
 import { solvedWith } from "./hints.js";
 import { entryId, entryKey, hasSolutions, holderOf, partOf, squareOf, unheld } from "./entry.js";
 import { saveState } from "./progress.js";
@@ -261,6 +261,7 @@ import { refreshAll } from "./open.js";
           S.guessing = null;
         }
         beacon("entry");
+        arrived("entry");
         if (viaType && !lit) { celebrateSolve(e); typedOne = true; }
       }
     });

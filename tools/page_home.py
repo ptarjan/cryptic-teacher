@@ -104,10 +104,10 @@ def start_puzzle(idx, today):
 
 
 def homepage_front(idx, today=None):
-    """The home page's main button."""
+    """The home page's main button. walk=1 begins the walk through the hints (nuxFromHome in web/app/newcomer.js)."""
     p = start_puzzle(idx, today or london_today())
     button = "" if not p else (
-        f'\n  <p class="front-start"><a class="cta" rel="nofollow" href="{solve_url(p["id"])}">Start with an easy one</a> '
+        f'\n  <p class="front-start"><a class="cta" rel="nofollow" href="{solve_url(p["id"])}&amp;walk=1">Start with an easy one</a> '
         f'<span class="muted">{esc(named(p))}</span></p>')
     return f"{FRONT_START}{button}\n  {FRONT_END}"
 

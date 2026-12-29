@@ -1,6 +1,6 @@
 import { S } from "./state.js";
 import { $ } from "./dom.js";
-import { beacon, SYNC_RESERVED } from "./count.js";
+import { arrived, beacon, SYNC_RESERVED } from "./count.js";
 import { store } from "./store.js";
 import { annOf, entryKey } from "./entry.js";
 import { piecesToSell } from "./pieces.js";
@@ -72,11 +72,15 @@ import { refreshAll } from "./open.js";
   // The first screen is the #tap-hint box above the puzzle, with the dialog behind its button.
   // typedYet hides the line once a letter is typed.
   let introOpen = false, typedYet = false;
+  // The home page's easy puzzle links here with &walk=1 (tools/page_home.py). Read once, as the page starts: opening
+  // the puzzle rewrites the address without it.
+  let fromHome = typeof location !== "undefined" && new URLSearchParams(location.search).has("walk");
 
   function nuxSeed(first) {
     if (nux !== undefined) return;
     nux = first ? 0 : null;
     store.set(NUX_KEY, nux);
+    if (first && !fromHome) arrived("seen", "box");
   }
 
   // Spends the current line, whichever it is: taking a hint or solving a clue is what every line asks for.
@@ -160,22 +164,52 @@ import { refreshAll } from "./open.js";
     if (!typedYet && /^[a-zA-Z]$/.test(ev.key)) { typedYet = true; nuxDraw(); }
   }
 
-  // Starting leaves the cursor on the ladder line, the one the dialog just promised. Skipping spends every line.
+  // Starting leaves the cursor on the ladder line, the one the dialog just promised.
+  function startWalk() {
+    introOpen = false;
+    nuxAdvance();
+    // The rung row was built before the walk began, so it carries no mark until it is redrawn.
+    refreshAll();
+    beacon("nux-start");
+    arrived("walk");
+    // On a phone the panel is below the fold.
+    const panel = $("hint-panel");
+    if (panel) movePage(panel, { block: "center" });
+  }
+
+  // Closing the dialog or the walk spends every line, so neither comes back.
+  function endWalk() {
+    introOpen = false;
+    nux = NUX_LINES.length;
+    store.set(NUX_KEY, nux);
+    // Takes the pulse off the step or word the walk was pointing at, too.
+    refreshAll();
+    beacon("nux-skip");
+  }
+
+  // The home page's easy puzzle begins the walk by itself, with no dialog. Whoever has begun or closed it before
+  // just gets the puzzle.
+  export function nuxFromHome() {
+    if (!fromHome) return;
+    fromHome = false;
+    if (nux !== 0) return;
+    arrived("easy", "home");
+    startWalk();
+  }
+
   export function bindWelcome() {
     const go = $("welcome-go"), skip = $("welcome-skip"), open = $("intro-open");
     if (!go) return;
     if (open) open.onclick = () => { introOpen = true; nuxDraw(); };
-    go.onclick = () => {
-      introOpen = false;
-      nuxAdvance();
-      // The rung row was built while the dialog was up, so it carries no mark until it is redrawn.
-      refreshAll();
-      beacon("nux-start");
-      // On a phone the panel is below the fold.
-      const panel = $("hint-panel");
-      if (panel) movePage(panel, { block: "center" });
-    };
-    if (skip) skip.onclick = () => { introOpen = false; nux = NUX_LINES.length; store.set(NUX_KEY, nux); nuxDraw(); beacon("nux-skip"); };
+    go.onclick = startWalk;
+    if (skip) skip.onclick = endWalk;
+    // Beside the walk's sentence, in whichever of its two places that is.
+    for (const close of [$("spot-close"), $("nux-close")]) {
+      if (!close) continue;
+      close.onclick = endWalk;
+      // Keeps the focus, and with it a phone's keyboard, where it is.
+      close.onmousedown = (ev) => ev.preventDefault();
+    }
   }
 
   // The tour gives the answer itself: the lesson here is where it goes and that typing it costs nothing.
@@ -326,10 +360,13 @@ import { refreshAll } from "./open.js";
     // The sentence sits beside the hole, not inside it: a hole stretched to reach the panel's line would light
     // most of a phone screen. Below the hole, unless the window ends too soon. The caption is measured because its
     // words and the hole's width both change its height.
-    const sayEl = $("spot-say");
-    sayIt($("nux"), sayEl, true);
+    sayIt($("nux"), $("spot-say"), true);
     spot.classList.remove("hidden");
-    const sayH = sayEl ? sayEl.offsetHeight + 8 : 0;
+    const card = $("spot-card");
+    const sayH = card ? card.offsetHeight + 8 : 0;
+    // It starts at the hole's left edge, moved back as far as it takes to stay in the window.
+    const room = (window.innerWidth || document.documentElement.clientWidth || 0) - 12;
+    if (card) card.style.setProperty("left", Math.round(Math.min(0, room - (card.offsetWidth || 0) - left)) + "px");
     spot.classList.toggle("say-above", bottom + sayH > (window.innerHeight || document.documentElement.clientHeight));
   }
 

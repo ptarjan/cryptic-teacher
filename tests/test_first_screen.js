@@ -88,6 +88,36 @@ for (const query of ["?p=" + ID, ""]) {
   back.stop();
 }
 
+// The home page's easy puzzle (&walk=1) opens with the walk begun: no box, no dialog, and a Close beside its sentence.
+const dw = boot({ query: "?p=" + ID + "&walk=1" });
+const rw = dw.registry;
+check(hidden(rw, "tap-hint") && hidden(rw, "welcome"), "from the home page: no box and no dialog");
+check(dw.storage["ct:nux"] === "1", "the walk is on its first line: " + dw.storage["ct:nux"]);
+rw["spot-close"].onclick();
+check(dw.storage["ct:nux"] === "2" && hidden(rw, "spotlight") && hidden(rw, "nux"), "Close ends it for good: " + dw.storage["ct:nux"]);
+global.flushTimers(3000);
+const steps = (dd) => names(dd).map(String).filter((n) => /^(home|box)-/.test(n)).join(" ");
+check(steps(dw) === "home-seen home-easy home-walk", "counted as the home page's: " + steps(dw));
+dw.stop();
+
+// Whoever has closed the walk, or was here before it, just gets the puzzle, and is not counted.
+for (const nux of ["2", "null"]) {
+  const again = boot({ query: "?p=" + ID + "&walk=1", storage: { "ct:nux": nux } });
+  global.flushTimers(3000);
+  check(again.storage["ct:nux"] === nux && hidden(again.registry, "tap-hint") && hidden(again.registry, "spotlight")
+    && steps(again) === "", "the walk does not begin again at " + nux + ": " + steps(again));
+  again.stop();
+}
+
+// The first-visit box counts its own, each step once however often it is taken.
+const db = boot({ query: "?p=" + ID });
+db.registry["easier-open"].onclick();
+db.registry["easier-open"].onclick();
+db.registry["welcome-go"].onclick();
+global.flushTimers(3000);
+check(steps(db) === "box-seen box-easy box-walk", "counted as the box's: " + steps(db));
+db.stop();
+
 check(errors.length === 0, "no console errors or exceptions: " + errors.slice(0, 3).join(" | "));
 d.stop(); d2.stop();
 console.error = realError;
