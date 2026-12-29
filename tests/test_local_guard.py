@@ -75,6 +75,7 @@ DENY += [
     "echo ${a:- #}; pytest", ". <(echo 'true; pytest -q')", "bash <(echo 'true; pytest -q')",
     'bash -c "$(cat <<E\npytest\nE\n)"', '$(cat <<E\npytest\nE\n)', "echo 'true; pytest -q' | tee x.sh",
     'x=\'true; pytest -q\'; bash -c "$x"', "find . -exec sh -c 'true; pytest -q' \\;",
+    'python3 -c "import os; os.system(\'true; pytest -q\')"',
 ]
 ALLOW += ['git commit -m "$(cat <<\'EOF\'\nit\'s (a fix\ntools/test_foo.py\nEOF\n)"']
 

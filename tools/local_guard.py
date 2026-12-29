@@ -69,7 +69,9 @@ WRAPPERS = {"env", "time", "nohup", "setsid", "sudo", "nice", "ionice",
             "command", "exec", "stdbuf", "xargs"}
 ALLOWED_PROGRAMS = {"git", "gh", "wake.sh", "track-job.sh"}
 SHELLS = {"bash", "sh", "zsh"}
-#: Programs that never run their quoted arguments as shell (git's exceptions are GIT_RUNS). Pythons too.
+#: Python code that can start a program, so its quoted text may be a command.
+PY_RUNS = re.compile(r"subprocess|\bsystem\b|popen|\bspawn|\bexec[lv]")
+#: Programs that never run their quoted arguments as shell (git's exceptions are GIT_RUNS; Python's, PY_RUNS).
 DATA_PROGRAMS = {"git", "gh", "wake.sh", "track-job.sh", "push_checked.sh", "grep", "egrep", "fgrep", "rg", "echo",
                  "printf", "cat", "head", "tail", "ls", "wc", "sed", "sort", "uniq", "cut", "tr", "jq", "cd", "true"}
 #: A git argument that makes git run a string.
@@ -469,7 +471,9 @@ def _keeps_quotes(seg):
         return not any(GIT_RUNS.match(a) for a in rest)
     if prog in ("echo", "printf", "cat") and seg.redirect:
         return False  # it may be writing a script
-    return prog in DATA_PROGRAMS or prog.startswith("prereset_") or bool(PYTHONS.match(prog))
+    if PYTHONS.match(prog):
+        return not PY_RUNS.search(seg.raw)
+    return prog in DATA_PROGRAMS or prog.startswith("prereset_")
 
 
 def _runs_text(seg):
