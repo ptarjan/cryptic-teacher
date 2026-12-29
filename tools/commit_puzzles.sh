@@ -62,6 +62,11 @@ ct_commit_puzzles() {  # ct_commit_puzzles <job>
       t="${p[1]#puzzles/}"
       t="clues_only/${t%%/*}/${p[1]##*/}"
       [[ " ${twins[*]} " == *" $t "* ]] && p+=("$t")
+      # A puzzle parked for want of a form is parked no more once filed: its row goes with it (puzzle_write.unpark).
+      t="${p[1]##*/}"
+      if git show HEAD:tools/data/form_parked.json 2>/dev/null | grep -cF "\"${t%.json}\":" >/dev/null; then
+        p+=(tools/data/form_parked.json)
+      fi
     fi
     if [[ "$line" == M* ]]; then
       upd+=("${p[1]}")

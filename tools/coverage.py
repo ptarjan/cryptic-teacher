@@ -188,7 +188,7 @@ def _causes():
         for source in (("trove",) if key == "canberra-reprint" else ("archive.org", "gale")):
             out[(source, key)] = Cause(owner, fix, recoverable, key == "refused-no-cause")
     out[("none", "no-form")] = Cause(
-        "tools/data/form_parked.json", "waiting for a new puzzle form: build the form, then delete the row",
+        "tools/data/form_parked.json", "waiting for a new puzzle form: build the form, then file the puzzle",
         False, False)
     out[("gale", "by-hand-only")] = Cause(
         "tools/gale_fetch.py", "only on Gale, not downloaded: tools/gale_fetch.py downloads it "

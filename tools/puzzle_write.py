@@ -323,6 +323,20 @@ def prepared(path, puzzle, generator=None, dry_run=False, awaits=True, yielded=N
     return puzzle
 
 
+FORM_PARKED = puzzle_paths.ROOT / "tools" / "data" / "form_parked.json"  # scan_queue reads it as its own
+
+
+def unpark(pid, path=None):
+    """Drop `pid`, now filed, from the puzzles parked for want of a form to show them in (form_parked.json): no puzzle is
+    both. True when it had a row; tools/commit_puzzles.sh commits the list with the puzzle."""
+    path = path or FORM_PARKED
+    parked = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    if parked.pop(pid, None) is None:
+        return False
+    write_atomic(path, json.dumps(parked, ensure_ascii=False, indent=1) + "\n")
+    return True
+
+
 def write_puzzle_file(path, puzzle, generator=None, dry_run=False, awaits=True):
     """Write `puzzle` and its shim; return the path written. Every mend and refusal is prepared()'s.
 
@@ -363,6 +377,8 @@ def write_puzzle_file(path, puzzle, generator=None, dry_run=False, awaits=True):
         import clues_only  # lazy: it imports this module
         if (waiting := clues_only.find(puzzle["id"])) is not None:
             waiting.unlink()
+        if held is None and puzzle_paths.PUZZLE_DIR == puzzle_paths.ROOT / "puzzles":
+            unpark(puzzle["id"])
         if held is None or (_CLUE_INDEX is not None
                             and _CLUE_INDEX_DIR[0] == puzzle_paths.PUZZLE_DIR):
             clue_index().add(puzzle["id"], puzzle)

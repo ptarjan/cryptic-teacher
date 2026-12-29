@@ -19,6 +19,7 @@ import file_gale_listener as f
 import gale_listener as g
 import page_progress
 import progress
+import puzzle_write
 import scan_queue
 
 
@@ -36,6 +37,15 @@ def test_no_parked_puzzle_is_filed():
                              check=True).stdout.split()
     filed = {Path(p).stem for p in tracked} | {p.stem for p in (ROOT / "puzzles").glob("*/*/*.json")}
     assert not sorted(set(listed) & filed), "filed, so no longer parked: delete from tools/data/form_parked.json"
+
+
+def test_filing_a_puzzle_drops_its_row():
+    assert puzzle_write.FORM_PARKED == scan_queue.FORM_PARKED
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "form_parked.json"
+        path.write_text(json.dumps({"listener-1": "a round grid", "listener-12": "sums"}, indent=1) + "\n")
+        assert puzzle_write.unpark("listener-1", path) and not puzzle_write.unpark("listener-1", path)
+        assert path.read_text() == '{\n "listener-12": "sums"\n}\n', path.read_text()
 
 
 def test_a_parked_page_is_not_read_again_unless_it_reports_on_another():

@@ -44,6 +44,21 @@ before=$(git rev-parse HEAD)
 tools/ci_commit.sh --staged "nothing"
 check "nothing staged commits nothing" "0 $before" "$? $(git rev-parse HEAD)"
 
+mkdir -p tools/data
+printf '{\n "x-3": "a round grid",\n "x-33": "sums"\n}\n' >tools/data/form_parked.json
+git add tools/data && git commit -q -m parked
+echo '{"id": "x-3"}' >puzzles/x/2017/x-3.json
+printf '{\n "x-33": "sums"\n}\n' >tools/data/form_parked.json
+git add puzzles
+tools/ci_commit.sh --staged "Daily x"
+check "a parked puzzle's commit drops its row" "puzzles/x/2017/x-3.json tools/data/form_parked.json " \
+      "$(git show --format= --name-only HEAD | tr '\n' ' ')"
+echo '{"id": "x-4"}' >puzzles/x/2017/x-4.json
+git add puzzles
+tools/ci_commit.sh --staged "Daily x"
+check "another puzzle's commit leaves the list alone" "puzzles/x/2017/x-4.json" "$(git show --format= --name-only HEAD)"
+before=$(git rev-parse HEAD)
+
 echo '{"id": "x-2"}' >puzzles/x-2.json
 tools/ci_commit.sh "Daily x" >/dev/null 2>&1
 check "a refusal of commit_puzzles.sh fails the call, committing nothing" "1 $before" "$? $(git rev-parse HEAD)"
