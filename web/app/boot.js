@@ -5,7 +5,7 @@ import { store } from "./store.js";
 import { resumeTiming } from "./clock.js";
 import { BY_ID, canonicalId, INDEX, IS_ID } from "./ids.js";
 import {
-  fetchWithin, listFull, loadForLink, loadPuzzle, loadStartedPuzzles, migrateSavedIds, unzipText
+  fetchServed, listFull, loadForLink, loadPuzzle, loadStartedPuzzles, migrateSavedIds
 } from "./index.js";
 import { pauseTiming } from "./progress.js";
 import { bindWelcome } from "./newcomer.js";
@@ -14,7 +14,7 @@ import { bindNotify, refreshNotify } from "./notify.js";
 import { keyboardUp } from "./select.js";
 import { toggleStats } from "./stats.js";
 import { bindPicker, bindPickerSearch, renderPicker, showPanel } from "./picker.js";
-import { adoptRow, at, openPuzzle, pointUrlAtPuzzle, shareUrl, showApp } from "./open.js";
+import { adoptRow, openPuzzle, pointUrlAtPuzzle, shareUrl, showApp } from "./open.js";
 import { offlineInit } from "./offline.js";
 import { autoUpdateInit } from "./update.js";
 import { bindSync, bindSyncPanel } from "./syncpanel.js";
@@ -230,18 +230,14 @@ import { bindKeys } from "./keys.js";
 
   // The puzzle the address names (?p=), or else the one played last, drawn from its own file before the rest of
   // the list has arrived. `fast.id` is set only when it was drawn; any miss (an old spelling of an id, a reprint,
-  // offline with nothing cached) leaves the normal boot to open it. The unversioned .gz is what sw.js serves
-  // network-first, cache when offline.
+  // offline with nothing cached) leaves the normal boot to open it. sw.js answers this from a held copy at once;
+  // the update check (update.js) swaps in a corrected one.
   const fast = { id: null };
   function fastOpen(done) {
     const raw = new URLSearchParams(location.search).get("p") || store.get("ct:last", null);
     if (!raw || !/^[A-Za-z0-9_.-]+$/.test(raw) || !window.fetch || location.hash) return done();
-    fetchWithin(at("puzzles/" + raw + ".js.gz"), { cache: "no-cache" })
-      .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.arrayBuffer(); })
-      .then(unzipText)
-      .then((text) => {
-        new Function("window", text)(window);
-        const puz = window.CRYPTIC_PUZZLES[raw];
+    fetchServed(raw)
+      .then((puz) => {
         if (!puz) return;
         BY_ID[raw] = { id: raw, number: puz.number, series: puz.series, name: puz.name, file: raw + ".js",
           ...(puz.setter ? { setter: puz.setter } : {}),

@@ -164,12 +164,28 @@ import { adoptRow, at } from "./open.js";
   // then waits forever. This gives up when no headers have arrived in `ms`, with a rejection as a dead network
   // gives. A body that is slow once the answer began is left alone.
   const NET_WAIT_MS = 8000;
-  export function fetchWithin(url, opts, ms) {
+  function fetchWithin(url, opts, ms) {
     const ctl = window.AbortController ? new AbortController() : null;
     if (!ctl) return window.fetch(url, opts);
     const timer = setTimeout(() => ctl.abort(), ms || NET_WAIT_MS);
     return window.fetch(url, { ...(opts || {}), signal: ctl.signal })
       .then((r) => { clearTimeout(timer); return r; }, (e) => { clearTimeout(timer); throw e; });
+  }
+
+  // A puzzle drawn from its own file before its row is known (fastOpen in boot.js). The unstamped address is what
+  // sw.js answers from a held copy, so what was served is kept: the update check compares it with the server's.
+  export const served = { url: "", text: "" };
+  export function fetchServed(id) {
+    const url = at("puzzles/" + id + ".js.gz");
+    return fetchWithin(url, { cache: "no-cache" })
+      .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.arrayBuffer(); })
+      .then(unzipText)
+      .then((text) => {
+        new Function("window", text)(window);
+        served.url = url;
+        served.text = text;
+        return window.CRYPTIC_PUZZLES[id];
+      });
   }
 
   // A puzzle file is fetched only when something needs its contents. puzzleLoad[id] is the queue of callbacks

@@ -2,11 +2,13 @@ import { $ } from "./dom.js";
 import { store } from "./store.js";
 import { pageLeaving } from "./sync.js";
 import { at, homeUrl } from "./open.js";
+import { served, unzipText } from "./index.js";
 
   /* Self-update. A Home Screen app is resumed from memory and may never navigate, so a deploy can take a long time
      to reach it. On launch, and when the app comes back to the front (at most every UPDATE_GAP_MS), it asks for a
      new sw.js and fetches the home HTML and head-live.json with cache "no-store", which sw.js lets through to the
-     network. A stamped asset (?v=<hash>) this page does not have, or a changed list, means a newer version.
+     network. A stamped asset (?v=<hash>) this page does not have, or a changed list, means a newer version. So does
+     a changed puzzle file, for the one this page drew from an unstamped address (served, in index.js).
      A reload loses nothing (progress is saved, keepView restores the view), but a solver mid-word should not see the
      grid vanish: after input in the last UPDATE_BUSY_MS a pill is shown, and the reload waits for a tap on it or
      for the app to be hidden and shown again. The reload first pushes any pending sync.
@@ -69,6 +71,17 @@ import { at, homeUrl } from "./open.js";
       if (recent || (busy && !fromVisible)) { pill(); return; }
       reloadNow();
     }
+    // The server's copy of the puzzle this page was served, when it is not the same one: a correction. A body that
+    // is no puzzle (a captive portal) is not one.
+    function correction() {
+      const { url, text } = served;
+      if (!url) return Promise.resolve(null);
+      return fetch(url, { cache: "no-store" })
+        .then((r) => (r.ok && !r.redirected ? r.arrayBuffer() : null))
+        .then((body) => body && Promise.resolve(unzipText(body))
+          .then((now) => (now !== text && now.includes("CRYPTIC_PUZZLES") ? { url, body } : null)))
+        .catch(() => null);
+    }
     function check() {
       if (checking || (navigator.onLine === false)) return;
       if (Date.now() - lastCheck < UPDATE_GAP_MS) return;
@@ -79,11 +92,12 @@ import { at, homeUrl } from "./open.js";
       const liveUrl = at("puzzles/idx/head-live.json"), homeAt = at("./");
       const live = fetch(liveUrl, { cache: "no-store" })
         .then((r) => (r.ok && !r.redirected ? r.text() : ""), () => "");
+      const puzzle = correction();
       fetch(homeAt, { cache: "no-store", credentials: "same-origin" })
         .then((r) => (r.ok && !r.redirected ? r.text() : ""))
-        .then((html) => live.then((text) => {
+        .then((html) => Promise.all([live, puzzle]).then(([text, fixed]) => {
           const now = mine();
-          let newer = false;
+          let newer = !!fixed;
           if (text && window.ctLiveText && text !== window.ctLiveText) newer = true;
           if (html && now.size) for (const s of theirs(html)) if (!now.has(s)) { newer = true; break; }
           if (newer && !found) {
@@ -91,6 +105,7 @@ import { at, homeUrl } from "./open.js";
             const entries = [];
             if (html) entries.push({ url: homeAt, body: html });
             if (text) entries.push({ url: liveUrl, body: text });
+            if (fixed) entries.push(fixed);
             adopted = adopt(entries);
           }
           apply(false);

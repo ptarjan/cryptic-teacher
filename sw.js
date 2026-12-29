@@ -2,7 +2,10 @@
    Offline caching covers same-origin GETs only; the sync Worker is another origin and is never touched here.
    - A STAMPED asset (?v=<content hash>, tools/stamp_assets.py) is CACHE-FIRST: its URL changes with its bytes,
      so a cached copy is never stale.
-   - An UNSTAMPED puzzle file is served from the puzzle cache if any stamp of it is held.
+   - An UNSTAMPED puzzle file (the direct open, fastOpen in web/app/boot.js) is served from the puzzle cache if any
+     stamp of it is held. The page then compares what it was served with the server's copy, and hands over a
+     corrected one the same way as below ("adopt"). The cache holds one copy of a puzzle: a newer stamp replaces
+     the older.
    - The home page and anything unstamped (head-live.json, the manifest) is STALE-WHILE-REVALIDATE, so a launch
      never waits on a slow or dead network. The page compares its stamps and its index with the server's
      (autoUpdateInit in web/app/update.js) and, before it reloads, hands over the copies it compared ("adopt"),
@@ -114,6 +117,17 @@ async function trimPuzzles(cache, keep) {
   }
 }
 
+// The held copies of a puzzle file whatever their stamps, oldest first.
+async function copiesOf(cache, req) {
+  const bare = req.url.split("?")[0];
+  return (await cache.keys(req, { ignoreSearch: true })).filter((k) => k.url.split("?")[0] === bare);
+}
+// Holds a puzzle file as its only copy. Put before the others go, so a failed write loses nothing.
+async function holdPuzzle(cache, req, res) {
+  await cache.put(req, res);
+  for (const k of await copiesOf(cache, req)) if (k.url !== req.url) await cache.delete(k);
+}
+
 // With no network, a stamp missing from the cache falls back to any other stamp of the same file: an old stylesheet
 // beats none. The held home page can name stamps that were dropped or never fetched. A renamed file has no other
 // stamp yet, so the held copy under its old name stands in.
@@ -125,8 +139,8 @@ async function cacheFirst(req, name) {
   let res;
   try { res = await fetchTimed(req); } catch (e) { res = null; }
   if (res && res.ok && !res.redirected) {
-    await cache.put(req, res.clone());
-    if (name === PUZZLES) await trimPuzzles(cache);
+    if (name === PUZZLES) { await holdPuzzle(cache, req, res.clone()); await trimPuzzles(cache); }
+    else await cache.put(req, res.clone());
     return res;
   }
   let older = await cache.match(req, { ignoreSearch: true });
@@ -178,14 +192,15 @@ async function staleWhileRevalidate(event, req, name, key, onFresh) {
   return held;
 }
 
-// A held puzzle file (any stamp of it) at once; the network answers only when none is held.
+// A held puzzle file (the newest of its stamps) at once; the network answers only when none is held.
 async function heldFirst(req) {
   const cache = await caches.open(PUZZLES);
-  const held = await cache.match(req, { ignoreSearch: true });
-  if (held) return held;   // freshness comes from the page's stamped saves
+  const newest = (await copiesOf(cache, req)).pop();
+  const held = newest && await cache.match(newest);
+  if (held) return held;   // the page checks it against the server (web/app/update.js)
   const res = await fetchTimed(req);
   if (res.ok && !res.redirected) {
-    await cache.put(req, res.clone());
+    await holdPuzzle(cache, req, res.clone());
     await trimPuzzles(cache);
   }
   return res;
@@ -238,8 +253,8 @@ self.addEventListener("fetch", (event) => {
 });
 
 // The page's messages. "precache": the assets it was loaded with. "save": a batch of puzzle files, answered on the
-// port with {done, failed, total}, and at the end {list, finished} too. "adopt": the home page and head-live.json
-// the update check fetched, answered on the port once written.
+// port with {done, failed, total}, and at the end {list, finished} too. "adopt": the home page, head-live.json and
+// corrected puzzle file the update check fetched, answered on the port once written.
 self.addEventListener("message", (event) => {
   const d = event.data || {};
   const port = event.ports && event.ports[0];
@@ -249,7 +264,7 @@ self.addEventListener("message", (event) => {
 });
 
 // Makes the copies the update check compared the held ones, so the reload boots on exactly what the check saw.
-// Only the home page and head-live.json are taken.
+// Only the home page, head-live.json and puzzle files are taken.
 async function adopt(entries, port) {
   const begun = ++writeSeq;
   const cache = await caches.open(SHELL);
@@ -257,7 +272,14 @@ async function adopt(entries, port) {
   for (const e of entries) {
     try {
       const url = new URL(e.url, SCOPE);
-      if (url.origin !== self.location.origin || typeof e.body !== "string") continue;
+      if (url.origin !== self.location.origin) continue;
+      if (isPuzzleFile(url)) {
+        const puzzles = await caches.open(PUZZLES);
+        await holdPuzzle(puzzles, new Request(url.href), new Response(e.body));
+        await trimPuzzles(puzzles);
+        continue;
+      }
+      if (typeof e.body !== "string") continue;
       const live = isIdxLive(url);
       if (!live && !isHome(url)) continue;
       const key = new Request(live ? url.origin + url.pathname : SCOPE);
@@ -317,7 +339,7 @@ async function savePuzzles(urls, port, drop, keep, wantList) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         const buf = await res.arrayBuffer();
         // Oversize: not saved, not an error (the puzzle still opens online).
-        if (buf.byteLength <= MAX_FILE_BYTES) await cache.put(req, new Response(buf, { headers: res.headers }));
+        if (buf.byteLength <= MAX_FILE_BYTES) await holdPuzzle(cache, req, new Response(buf, { headers: res.headers }));
       }
       done++;
     } catch (e) { failed++; }
