@@ -266,4 +266,7 @@ STANDS = {
     # light; the check returns at once for any other. So no read or join changes.
     "132a867a88c99fc6": "091804815e438dfb",  # the readKey: laptop_ocr.read_key, warm_first
     "2b24acf697df6f72": "52284f98c3f1cb89",  # file_gale_listener's join_key
+    # unclued_counts reads a count of one ("one further grid entry is unclued"); reached only by the same check.
+    "544c464da0980c75": "091804815e438dfb",  # the readKey: laptop_ocr.read_key, warm_first
+    "416cfebc13084a88": "52284f98c3f1cb89",  # file_gale_listener's join_key
 }

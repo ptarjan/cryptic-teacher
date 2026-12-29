@@ -18,7 +18,7 @@ LIGHTS = r"(?:lights?|words?|entry|entries|answers?)"
 #: entries are unclued").
 UNCLUED_COUNT = re.compile(rf"\b{COUNT}\s+(?:(?:other|remaining|thematic|symmetric(?:al)?|symmetrically[\s-]+"
                            rf"(?:placed|disposed|arranged|located))\s+)*un-?clued\s+{LIGHTS}\b|"
-                           rf"\b{COUNT}\s+(?:(?:further|other|remaining|grid)\s+)*{LIGHTS}\s+(?:are\s+|have\s+been\s+left\s+|have\s+)?(?:un-?clued\b|not\s+clued\b|no\s+clues?\b)",
+                           rf"\b{COUNT}\s+(?:(?:further|other|remaining|grid)\s+)*{LIGHTS}\s+(?:is\s+|are\s+|ha(?:s|ve)\s+been\s+left\s+|ha(?:s|ve)\s+)?(?:un-?clued\b|not\s+clued\b|no\s+clues?\b)",
                            re.IGNORECASE)
 #: A count of one direction's unclued lights ("the eight unclued Across lights").
 WAY_COUNT = re.compile(rf"\b{COUNT}\s+un-?clued\s+(across|down)\b", re.IGNORECASE)
