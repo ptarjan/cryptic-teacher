@@ -216,4 +216,9 @@ STANDS = {
     # asked only when a typed puzzle is filed or checked, never as a scan is read or joined. So no read or join changes.
     "9fc8fa2131243b27": "091804815e438dfb",  # the readKey: laptop_ocr.read_key, warm_first
     "106f1799a01d8379": "52284f98c3f1cb89",  # file_gale_listener's join_key
+    # A mark may be a `stroke` across a square: the typed marks table reads it and check_extra_cells refuses one in a
+    # black square. Marks come from rows typed by hand for a typed page, never from a scanned page's reading. So no read
+    # or join changes. (Each stands for the key the code had just before.)
+    "62b7b44e71288cff": "796825fc1f305c68",  # the readKey: laptop_ocr.read_key, warm_first
+    "716394cfb7e4b3f2": "4ba31879fae76710",  # file_gale_listener's join_key
 }

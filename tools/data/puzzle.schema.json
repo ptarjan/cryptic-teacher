@@ -402,7 +402,7 @@
    }
   },
   "marked": {
-   "description": "Squares the paper marks, 0-based from the top left, each listed once and white unless it says `black` (tools/puzzle_integrity.py check_extra_cells). With neither `text` nor `shaded` the square is printed outlined or heavily ruled. `text` is what is printed inside it (never an answer letter), `shaded` a square printed shaded. `black` is a black square with `text` printed in it, and is never shaded. The app and its print view draw them.",
+   "description": "Squares the paper marks, 0-based from the top left, each listed once and white unless it says `black` (tools/puzzle_integrity.py check_extra_cells). With none of `text`, `shaded` and `stroke` the square is printed outlined or heavily ruled. `text` is what is printed inside it (never an answer letter), `shaded` a square printed shaded, `stroke` a line printed across it from corner to corner, as the character it looks like. `black` is a black square with `text` printed in it, and is never shaded and has no stroke. The app and its print view draw them.",
    "type": "array",
    "minItems": 1,
    "uniqueItems": true,
@@ -428,6 +428,12 @@
      },
      "shaded": {
       "const": true
+     },
+     "stroke": {
+      "enum": [
+       "\\",
+       "/"
+      ]
      },
      "black": {
       "const": true

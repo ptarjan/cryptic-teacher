@@ -1424,7 +1424,7 @@ def check_extra_cells(puzzle, flags):
         if "black" in m:
             if at in letters or not inside:
                 flags.append(("CELLS", pid, f"marked square ({at[0]}, {at[1]}) is not a black square"))
-            if "text" not in m or "shaded" in m:
+            if "text" not in m or "shaded" in m or "stroke" in m:
                 flags.append(("CELLS", pid, f"marked black square ({at[0]}, {at[1]}) has more or less than a text"))
         elif at not in letters or not inside:
             flags.append(("CELLS", pid, f"marked square ({at[0]}, {at[1]}) is not a white square"))

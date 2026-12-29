@@ -39,6 +39,7 @@ function element() {
                  toggle: (c, want = !on.has(c)) => (want ? on.add(c) : on.delete(c)), contains: (c) => on.has(c) },
     addEventListener() {}, removeEventListener() {}, setAttribute() {}, removeAttribute() {}, getAttribute: () => null,
     appendChild(c) { this.children.push(c); return c; },
+    insertAdjacentHTML(_, html) { this.innerHTML += html; },
     insertBefore(c, at) { this.children.splice(at ? this.children.indexOf(at) : this.children.length, 0, c); return c; }, append() {}, remove() {}, focus() {}, blur() {}, scrollIntoView() {},
     querySelector(sel) { return parts[sel] || (parts[sel] = element()); }, closest: () => null, contains: () => false,
     querySelectorAll(sel) {

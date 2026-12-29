@@ -373,6 +373,12 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
   font-size: max(8px, calc(var(--cellsize) * .28)); line-height: 1; color: var(--cellfg);
 }
 .cell.sel .mark { color: #1a1a1a; }
+/* A line the paper prints across a square, corner to corner. */
+.cell .stroke {
+  position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+  stroke: var(--cellfg); stroke-width: 1px;
+}
+.cell.sel .stroke { stroke: #1a1a1a; }
 .cell.block .mark {
   inset: 0; display: flex; align-items: center; justify-content: center;
   font-size: calc(var(--cellsize) * .7); color: var(--cellbg);
@@ -1108,6 +1114,7 @@ html.ct-nopush #btn-notify { display: none; }
     margin: 0 auto 10px; break-inside: avoid; }
   .cell:is(.hl, .sel) { background: var(--cellbg); color: var(--cellfg); }
   .cell.sel .mark { color: var(--cellfg); }
+  .cell.sel .stroke { stroke: var(--cellfg); }
   .cell.unclued:is(.hl, .sel) { background: color-mix(in srgb, var(--cellbg) 78%, var(--blockfill)); }
   .cell.walk-point { outline: 0; box-shadow: none; }
   .cell.marked.walk-point { outline: 2px solid var(--cellfg); outline-offset: -3px; }

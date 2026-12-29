@@ -801,20 +801,25 @@ tree.
   shaded quotation running round a ring, lists its `cells` in reading order with
   its `solution` (and optionally an `enumeration` and a `note`); the app shows it
   shaded and lists it under Unclued. A light of one square is a square the page
-  boxes in on all four sides, in no entry (`tools/data/listener_boxed_eye.tsv`). `printed` holds the letters the setter
+  boxes in on all four sides, in no entry (`tools/data/listener_boxed_eye.tsv`); a
+  light none of whose squares is in an entry is drawn unshaded, and shaded only
+  where `marked` says so. `printed` holds the letters the setter
   printed in the grid as `{x, y, letter}`; the app fills them in and locks them.
   Both must agree with the crossing entries' solutions
   (`tools/puzzle_integrity.py` `check_extra_cells`).
 - `marked` lists the squares `{x, y}` the paper marks, each once; the app
-  and its print view draw them. With neither key below the square is printed
+  and its print view draw them. With none of the keys below the square is printed
   outlined or heavily ruled: `{"x": 0, "y": 0}`. `text` is the one to three
   characters printed inside it (an asterisk, a letter naming the square):
   `{"x": 1, "y": 0, "text": "*"}`. It is never an answer letter; answers come only
   from entries, and a letter the setter gives the solver is `printed`.
   `shaded: true` is a square printed shaded: `{"x": 2, "y": 0, "shaded": true}`.
-  A square may have both keys, and is then not outlined. All of these are white
-  squares. A black square with something printed in it (an arrow in a corner)
-  says so with `black: true`, always has a `text` and is never `shaded`:
+  `stroke` is a line printed across a square from corner to corner, written as the
+  character it looks like: `{"x": 3, "y": 3, "stroke": "\\"}` runs top left to
+  bottom right, `"/"` bottom left to top right. A square may have more than one of
+  these keys, and is then not outlined. All of these are white squares. A black
+  square with something printed in it (an arrow in a corner) says so with
+  `black: true`, always has a `text` and is never `shaded` or stroked:
   `{"x": 0, "y": 0, "text": "↘", "black": true}`. Headings that name zones
   of the grid have no key: they go in the `preamble` as printed.
 - `dotted` is a dotted line the paper prints to divide the grid's areas, in the

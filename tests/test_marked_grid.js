@@ -34,4 +34,16 @@ main(async () => {
   check(drawn.marks === "5" && drawn.last.includes("↘\uFE0E"),
     "a black square's text is drawn in it alone, as plain type: " + drawn.last);
   check(drawn.dots === "/0" && drawn.bars === "1/", "the dotted line is drawn under its square, and is no bar");
+  draw({ marked: [{ x: 0, y: 0, stroke: "\\" }] });
+  const struck = element("grid").children, wears = (el, cls) => el.className.split(" ").includes(cls);
+  check(struck[0].innerHTML.includes('x1="0" y1="0" x2="10" y2="10"') && !wears(struck[0], "marked")
+        && !/class="stroke"/.test(struck[1].innerHTML), "a stroke is drawn across its square alone, with no outline");
+  // The black square listed as a light of its own is boxed in; (1, 0) is crossed by an entry.
+  const light = (x, y, solution) => ({ cells: [{ x, y }], solution });
+  draw({ unclued: [light(2, 1, "F"), light(1, 0, "B")] });
+  const shown = element("grid").children.map((el) => wears(el, "unclued"));
+  check(!shown[5] && shown[1] && S.unclued[0][0].unclued && S.cells[1][2].el === element("grid").children[5],
+    "a square in no entry is drawn unshaded and can still be typed in: " + shown);
+  draw({ unclued: [light(2, 1, "F")], marked: [{ x: 2, y: 1, shaded: true }] });
+  check(wears(element("grid").children[5], "shaded"), "unless the paper shades it");
 });

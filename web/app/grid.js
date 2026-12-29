@@ -29,7 +29,7 @@ import { esc } from "./text.js";
           const mark = (S.P.marked || []).find((m) => m.black && m.x === x && m.y === y);
           if (mark) div.innerHTML = `<span class="mark">${esc(mark.text)}\uFE0E</span>`;
         } else {
-          div.className = "cell" + (c.unclued ? " unclued" : "") + (c.printed ? " printed" : "") +
+          div.className = "cell" + (c.unclued && !c.boxed ? " unclued" : "") + (c.printed ? " printed" : "") +
             (c.marked ? " marked" : "") +
             (c.shaded ? " shaded" : "");
           // A page that names its own squares (lightPaths) prints those names, not the entry numbers.
@@ -39,6 +39,12 @@ import { esc } from "./text.js";
           span.className = "letter";
           div.appendChild(span);
           if (c.mark) div.insertAdjacentHTML("beforeend", `<span class="mark">${esc(c.mark)}</span>`);
+          // Drawn as SVG, not a background, so that it prints.
+          if (c.stroke) {
+            const [y1, y2] = c.stroke === "/" ? [10, 0] : [0, 10];
+            div.insertAdjacentHTML("beforeend", `<svg class="stroke" viewBox="0 0 10 10" preserveAspectRatio="none" ` +
+              `aria-hidden="true"><line x1="0" y1="${y1}" x2="10" y2="${y2}" vector-effect="non-scaling-stroke"/></svg>`);
+          }
           c.el = div;
           div.addEventListener("mousedown", (ev) => { ev.preventDefault(); onCellClick(c); });
           // Only a touch whose finger did not move is a tap: scrolling over the grid must not change the

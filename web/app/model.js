@@ -46,13 +46,18 @@ import { refreshAll } from "./open.js";
       c.sol = c.sol || (u.solution ? u.solution[i] : null);
       return c;
     }));
-    (S.P.marked || []).forEach(({ x, y, text, shaded }) => {
+    // Squares in no entry (boxed in on all sides) are printed white: only `marked` shades them.
+    S.unclued.forEach((l) => {
+      if (l.every((c) => !c.across && !c.down)) l.forEach((c) => { c.boxed = true; });
+    });
+    (S.P.marked || []).forEach(({ x, y, text, shaded, stroke }) => {
       const c = S.cells[y] && S.cells[y][x];
       if (!c) return;
-      // A mark with neither key is an outline.
+      // A mark with none of these keys is an outline.
       if (text) c.mark = text;
       if (shaded) c.shaded = true;
-      if (!text && !shaded) c.marked = true;
+      if (stroke) c.stroke = stroke;
+      if (!text && !shaded && !stroke) c.marked = true;
     });
     // Nothing on the page says which squares these are.
     (S.P.fullSquares || []).forEach((f) => {

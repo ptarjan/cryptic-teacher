@@ -165,7 +165,14 @@ check("typed marks file their keys", why is None and body["marked"] == [
     {"x": 0, "y": 1, "text": "A", "shaded": True}, {"x": 1, "y": 1}])
 check("readings whose text differs hold it", "marks squares" in file_typed_pages.listed_puzzle(
     {"one": reader(), "two": reader()}, [], marks=[{1: {"text": "A"}}, {1: {"text": "B"}}])[1])
-for bad in ("1, 1", '1 "ABCD"', '1 ""', "1 tinted", "1 black", '1 "A" shaded black'):
+check("a typed stroke's key", file_typed_pages.read_marks('1 stroke \\, 2 shaded stroke /, 3') == {
+    1: {"stroke": "\\"}, 2: {"shaded": True, "stroke": "/"}, 3: {}})
+struck = {"x": 0, "y": 0, "stroke": "\\"}
+check("a square struck across passes", mark_faults(struck) == ([], []))
+check("a stroke that is no slash is refused", mark_faults({**struck, "stroke": "|"})[1] != [])
+check("a struck black square is flagged", "than a text" in str(mark_faults(
+    {"x": 1, "y": 0, "text": "*", "black": True, "stroke": "/"})[0]))
+for bad in ("1, 1", '1 "ABCD"', '1 ""', "1 tinted", "1 black", '1 "A" shaded black', "1 stroke", "1 stroke |"):
     try:
         file_typed_pages.read_marks(bad)
         check(f"a row of marks {bad!r} is refused", False)
