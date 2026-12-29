@@ -65,9 +65,17 @@ done
 
 common=$(git rev-parse --path-format=absolute --git-common-dir) || fail 1 "not a git repository"
 
+# lap: the seconds since the last lap, into $took.
+clock=${EPOCHREALTIME/[.,]/}
+lap() {
+  local now=${EPOCHREALTIME/[.,]/}
+  took=$(((now - clock) / 100000))
+  took="$((took / 10)).$((took % 10))s" clock=$now
+}
+
 # remote <git args>: git on master's side. Trees that share one clone share its hundreds of refs, and a fetch there reads
-# the commit of each (33 s of a 51 s fetch, the server's disk busy), checks what came against all of them, reads the whole
-# index, and loses the lock on origin/master to any other tree's fetch. So there it runs in a git folder of this tree's
+# the commit of each (33 s of a 51 s fetch, the server's disk busy), reads the whole index, and loses the lock on
+# origin/master to any other tree's fetch. So there it runs in a git folder of this tree's
 # own, holding one ref, master, over the clone's object store. A lone clone (a workflow's, often shallow) has none of that
 # and uses itself.
 own="" from=origin to=origin
@@ -89,11 +97,15 @@ if [ -n "$own" ] && seen=$(git rev-parse -q --verify refs/remotes/origin/master)
   remote update-ref refs/heads/master "$seen" >&2
 fi
 
-# fetch_master: $onto becomes master's tip.
+# fetch_master: $onto becomes master's tip. By fetch-pack, which `git fetch` runs too: it leaves out the walk of every
+# tree that came (up to 60 s of cold disk, while master moves on). The ref moves only once the whole pack is in, and
+# fetch-pack asks again for whatever no ref reaches, so a fetch cut short is made good by the next.
 fetch_master() {
+  local got
   if [ -n "$own" ]; then
-    remote fetch -q --no-tags "$from" +refs/heads/master:refs/heads/master >&2 &&
-      onto=$(remote rev-parse --verify refs/heads/master)
+    got=$(remote fetch-pack -q --thin --no-progress "$from" refs/heads/master) &&
+      onto=$(awk '$2 == "refs/heads/master" {print $1}' <<<"$got") && [ -n "$onto" ] &&
+      remote update-ref refs/heads/master "$onto" >&2
   else
     remote fetch -q origin master >&2 && onto=$(git rev-parse --verify FETCH_HEAD)
   fi
@@ -227,14 +239,6 @@ tell_held() {
 $held" ) >&2 || true
 }
 
-# lap: the seconds since the last lap, into $took.
-clock=${EPOCHREALTIME/[.,]/}
-lap() {
-  local now=${EPOCHREALTIME/[.,]/}
-  took=$(((now - clock) / 100000))
-  took="$((took / 10)).$((took % 10))s" clock=$now
-}
-
 # one_try: fetch, replay, fold, push. $why is what stopped it.
 one_try() {
   local times rc
@@ -257,6 +261,7 @@ one_try() {
 
 tip=$mine base=$since refused_on="" n=1
 tries="${PUSH_TRIES:-3}"
+lap; echo "push_checked: commit and checks $took" >&2
 take_turn
 lap; echo "push_checked: its turn after $took" >&2
 until one_try; do
@@ -268,8 +273,12 @@ exec 9>&-
 # git's own push notes this for a remote it knows by name. Not over a ref that moved meanwhile, which is newer.
 [ -z "$own" ] || git update-ref refs/remotes/origin/master "$out" "$seen" 2>/dev/null || true
 # --keep: edits in the tree stay, and where they are in files the push changed, the tree stays behind instead.
-[ "$out" = "$mine" ] || git reset -q --keep "$out" >&2 ||
-  echo "push_checked: pushed, but this tree has edits in the way and stays on $(git rev-parse --short HEAD)" >&2
+if [ "$out" != "$mine" ]; then
+  echo "push_checked: pushed $(git rev-parse --short "$out"); moving this tree to it" >&2
+  git reset -q --keep "$out" >&2 ||
+    echo "push_checked: this tree has edits in the way and stays on $(git rev-parse --short HEAD)" >&2
+  lap; echo "push_checked: tree moved in $took" >&2
+fi
 tell_held
 
 # Opt-in only, so burn and other automated callers never block: --wait or CI_WAIT=1.
