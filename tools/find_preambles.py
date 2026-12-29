@@ -107,7 +107,7 @@ def texts(pid):
 def page_picture(puzzle):
     """The archive.org page `puzzle` was read from, saved once under PAGES, or None."""
     url = (puzzle.get("source") or {}).get("url") or ""
-    leaf = re.search(r"/page/n(\d+)", url)
+    leaf = re.search(r"/page/(?:n|leaf)(\d+)", url)
     issue = guardian_notes.issue_of(url)
     if not leaf or not issue:
         return None

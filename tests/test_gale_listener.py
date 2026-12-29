@@ -989,7 +989,7 @@ check("saved once", (None, "No 2 has a saved page"), lay(counted))
 check("its name gives the puzzle", 2, g.match(page, rows, read_title=False)["number"])
 check("its source is archive.org's leaf, a Gale page's Gale",
       ({"retrievedFrom": "archive.org",
-        "url": "https://archive.org/details/listener_1930-04-09_3_65/page/n4/mode/1up"}, "gale"),
+        "url": "https://archive.org/details/listener_1930-04-09_3_65/page/leaf4/mode/1up"}, "gale"),
       (g.page_source(page.name), g.page_source("GALE_GM2500000001.pdf", "GM2500000001")["retrievedFrom"]))
 leaves = [{"leaf": n} for n in (0, 2, 3)]
 check("a puzzle with no counts is found by its heading, not by the contents page", 3,

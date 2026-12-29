@@ -4157,7 +4157,7 @@ def lay_out_editions(root=None, out=sys.stdout):
 def page_source(name, doc=None, times=False):
     """{"retrievedFrom", "url"} of the saved page `name` (its Gale document `doc`): Gale, or archive.org's scan."""
     if m := EDITION_LEAF.fullmatch(name):
-        return {"retrievedFrom": "archive.org", "url": fa.PAGE_URL.format(edition=m.group(1), leaf=int(m.group(3)))}
+        return {"retrievedFrom": "archive.org", "url": fa.LEAF_URL.format(edition=m.group(1), leaf=int(m.group(3)))}
     return {"retrievedFrom": "gale", "url": (gi.DOC_URL if times else DOC_URL).format(doc) if doc else PORTAL}
 
 

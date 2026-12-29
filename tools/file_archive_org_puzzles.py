@@ -419,6 +419,9 @@ SOURCE = downloads.ARCHIVE_ORG_SOURCE
 #: file ("May 28 1974, The Times, #59100, UK (en)"); the item alone opens
 #: whichever edition it chooses.
 PAGE_URL = "https://archive.org/details/{edition}/page/n{leaf}/mode/1up"
+#: The same page asked for by scan leaf, what pages.json and leaf_NNNN.jpg count. The reader's n{leaf} counts only
+#: the pages it shows, so on a scan opening with a colour card (the Listener's) it opens the page after.
+LEAF_URL = "https://archive.org/details/{edition}/page/leaf{leaf}/mode/1up"
 
 
 #: {edition dir as text: (its input_hash, pages.json's "url", its "edition")} of
