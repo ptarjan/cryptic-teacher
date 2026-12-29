@@ -3397,12 +3397,62 @@ def one_number_off(lengths, clues):
     return None if held_copies.misfit(lengths, moved) else (printed, light)
 
 
-def slip_row(printed, light, clue):
-    """The clue_number_wrong row of a clue (text, count) a Mephisto prints as `printed` for the light `light`."""
+#: A count at a clue's end with a part its reader could not read.
+PART_UNREAD = re.compile(r"\(([\d\s,\-]*\{\?\}[\d\s,\-]*)\)\s*$")
+
+
+INNER_COUNT = re.compile(r"\(\s*\d+(?:\s*[,\-]\s*\d+)*\s*\)")
+
+
+def rebuilt_counts(readings, lengths):
+    """Give each clue of `readings` ({reader: {light: (text, count)}}, changed in place) whose count has one part its
+    reader could not read, and another it could, the number that fills its light (`lengths`: {light: squares} of a
+    settled grid) where that is positive. {light: count} of those, which are not wholly the print's (countFrom "grid").
+    A clue a link's label opens fills the lights it names, its own way first. One with a second count in its words is
+    left: which lights each fills is not told."""
+    out = {}
+    for said in readings.values():
+        for light, (text, count) in said.items():
+            line = " ".join(filter(None, (text, count and f"({count})")))
+            if light not in lengths or not (m := PART_UNREAD.search(line)):
+                continue
+            words, named = unlabelled(light, line[:m.start()])
+            way = light.split("-")[1]
+            cells = [lengths.get(f"{n}-{way}", lengths.get(f"{n}-{'down' if way == 'across' else 'across'}"))
+                     for n in named] if named else [lengths[light]]
+            if None in cells or INNER_COUNT.search(words):
+                continue
+            parts = [p.strip() for p in re.split(r"([,\-])", m.group(1))]
+            read = [p for p in parts[::2] if p.isdigit()]
+            if not read or parts[::2].count("{?}") != 1 or len(read) + 1 != len(parts[::2]) \
+                    or (left := sum(cells) - sum(map(int, read))) <= 0:
+                continue
+            out[light] = "".join(str(left) if p == "{?}" else p for p in parts)
+            said[light] = line[:m.start()].rstrip(), out[light]
+    return out
+
+
+def misnumbered_across(lengths, clues):
+    """(printed, light) of the one clue of `clues` ({light: (text, count)}) the page prints under a number that has a
+    light the other way only, where one light of its own way has no clue and its count fills that; else None."""
+    missing, extra = set(lengths) - set(clues), set(clues) - set(lengths)
+    if len(missing) != 1 or len(extra) != 1:
+        return None
+    light, printed = missing.pop(), extra.pop()
+    number, way = printed.split("-")
+    count = clues[printed][1]
+    if light.endswith(way) and f"{number}-{'down' if way == 'across' else 'across'}" in lengths \
+            and count and sum(enumeration.counts(count)) == lengths[light]:
+        return printed, light
+    return None
+
+
+def slip_row(printed, light, clue, proof="two readers typed the grid alike"):
+    """The clue_number_wrong row of a clue (text, count) a page prints as `printed` for the light `light`."""
     line = " ".join(filter(None, (clue[0], clue[1] and f"({clue[1]})")))
     return [f"{printed.split('-')[0]} {line}", f"{light.split('-')[0]} {line}",
             (f"the page prints this clue as {printed}, where no light starts, and none for {light}, which its count fills; "
-             "two readers typed the grid alike")]
+             f"{proof}")]
 
 
 def mephisto_puzzle(gm, row, clues, alike, read_barred=None, typed=None, read_fitting=None, slips=None, path=None,
@@ -4847,7 +4897,7 @@ def main(argv=None):
 
     typed_by = {}  # {a Nation page: its readings, their labels in (settled drops those)}
 
-    def settle(pid, own=None, prints=None, alone=(), windows=()):
+    def settle(pid, own=None, prints=None, alone=(), windows=(), lengths=None):
         """settled() of the page's readers, its row noted and its differing lines printed; None when the page is held."""
         import clue_text
         import ocr_clues
@@ -4874,6 +4924,8 @@ def main(argv=None):
                 said.update({k: (bracketed_label(k, t), n) for k, (t, n) in said.items()})
             typed_by[pid] = {name: dict(said) for name, said in readings.items()}
         renumbered_twice(told_of.get(pid) or {}, readings)
+        if lengths:  # a settled grid's: the one part of a count its reader could not read
+            row["rebuiltCounts"] = rebuilt_counts(readings, lengths)
         for light in told_of.get(pid, {}).get("nocount") or ():
             for said in (*readings.values(), *looks.values()):
                 if light in said:
@@ -4999,11 +5051,18 @@ def main(argv=None):
         alone = set(unprinted_table().get(pid) or ())  # lights whose count alone is a whole line
         if other := page and page[1].get("read_as"):
             windows += window_lines(fa, page[0], other)
-        if not (got := settle(pid, own, lambda text: any(printed_in(w, text) for w in windows), alone, windows)):
+        lengths = {held_copies.light_of(e): e["length"] for e in copy_["entries"]}
+        if not (got := settle(pid, own, lambda text: any(printed_in(w, text) for w in windows), alone, windows, lengths)):
             return
         clues, by, alike, readers = got
         clues = moved_clues(pid, clues)
         by = renumbered_by(pid, by, clues)
+        slip = misnumbered_across(lengths, clues)
+        if slip:
+            printed, light = slip
+            clues = {light if k == printed else k: v for k, v in clues.items()}
+            by = renumbered({"clueNumber": {"printed": printed, "light": light}}, by)
+            alike = {light if k == printed else k for k in alike}
         clues = dash_counts(clues)
         clues, groups = link_groups(copy_, clues)
         if short := unclued_of_walled(fa.trove_solution_ocr.puzzle_grid(copy_), copy_, clues):
@@ -5024,6 +5083,13 @@ def main(argv=None):
         uncounted = uncounted_of(pid, meant)
         puzzle, why = held_copies.typed_copy(fa, copy_, meant, alike, like, unprinted, groups, uncounted,
                                               lambda k, text: shows_uncounted(k, text, second, windows, by.get(k, ())))
+        for e in (puzzle or {}).get("entries") or ():
+            if row.get("rebuiltCounts", {}).get(held_copies.light_of(e)) == e["clue"].get("enumeration") is not None:
+                e["clue"]["countFrom"] = "grid"
+        def numbered_slip():
+            if slip and args.file and row.get("result") == "filed":
+                sharded_table.update("clue_number_wrong", {f"{pid}/{light}": slip_row(
+                    printed, light, clues[light], "the grid is the one typed and read off the page")})
         if not why:
             printed_repeats(puzzle, by, pages[pid])
         said = {n: p for n, d in pages[pid].items() if (p := note_of(d / f"{stem_of[pid]}.note.txt").get("preamble"))}
@@ -5038,6 +5104,7 @@ def main(argv=None):
             if not why:
                 printed_back(puzzle, misprinted)
                 gale_page(pid, gts.TOOL if pdf else fa.TOOL, puzzle, {} if pdf else own, by)
+                numbered_slip()
                 if pdf and row["result"] == "filed":  # a whole row: the page is done, and its solution pages are looked for
                     gts.append_row({"file": pdf.name, "number": number, "date": copy_["date"][:10], "numberFrom": "citation",
                                     "version": gts.VERSION, "whole": True, "wrote": True, "typed": True})
@@ -5047,6 +5114,7 @@ def main(argv=None):
             return
         row["rows"] = len(held_copies.file_judged(fa, commit_of, fa.CACHE / "filed.jsonl", pid, copy_, puzzle, page, held, dated,
                                                   rows, args.file, row, True, by))
+        numbered_slip()
 
     def filed_page(pid):
         import ocr_clues
