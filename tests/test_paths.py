@@ -148,7 +148,7 @@ def mark_faults(*marked):
     return [why for *_, why in flags], [why for why in schema if "marked" in why]
 
 
-starred, tinted = {"x": 0, "y": 0, "text": "*"}, {"x": 1, "y": 0, "shaded": True}
+starred, tinted = {"x": 0, "y": 0, "text": "*"}, {"x": 1, "y": 1, "shaded": True}
 check("a square with a printed mark passes", mark_faults(starred) == ([], []))
 check("a shaded square passes", mark_faults(tinted) == ([], []))
 check("a square listed twice is flagged", "listed twice" in str(mark_faults(starred, {"x": 0, "y": 0, "shaded": True})[0]))
