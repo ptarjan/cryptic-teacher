@@ -142,6 +142,9 @@ for text, d, ans in (("Effect loners achieve to make blossoming possible", "blos
     check(f"a word that is no anagram is still refused: {ans}", "sits in the middle" in "".join(
         apply_solution.check_definitions(sp(text), {"15-across": d}, answers={"15-across": ans[:-1] + "Z"})))
 # tls-117 RHONE: five letters pass only as one whole word's anagram with an indicator on the other side.
+import lesson_checks
+real_indicators = lesson_checks._anagram_indicators
+lesson_checks._anagram_indicators = lambda: frozenset({"ANAGRAMMATICALLY"})  # the live list grows daily ("ELSE" joined it)
 rhone = "Horne-initially a French runner, and anagrammatically too"
 for what, text, ans, passes in (
         ("one word's anagram and its indicator", rhone, "RHONE", True),
@@ -153,6 +156,7 @@ for what, text, ans, passes in (
         ("four letters", "Mail for a French runner, and anagrammatically too", "LIMA", False)):
     said = "".join(apply_solution.check_definitions(sp(text), {"15-across": "French runner"}, answers={"15-across": ans}))
     check(f"a five-letter anagram beside a mid-clue definition: {what}", ("sits in the middle" in said) != passes)
+lesson_checks._anagram_indicators = real_indicators
 see = {**hw, "entries": [{**hw["entries"][0], "clue": {"text": "See 5"}}]}
 check("a See clue needs none", not apply_solution.check_definitions(see, {}))
 
