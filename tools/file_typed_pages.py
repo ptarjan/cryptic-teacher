@@ -3358,14 +3358,18 @@ def replaced_preamble(own, said, looked):
 
 def lost_print(puzzle, typings, preamble):
     """Why `puzzle` drops print the `typings` ({reader: {light: (text, count)}}) hold, or None: a mark of a clue (MARKS)
-    its filed text lacks, a typed line filed nowhere, or a light a label links that has no clue."""
+    its filed text lacks, a typed line filed nowhere, or a light a label links that has no clue. A label's number stands for
+    either light of it, unless it prints the way: No 1989's "(21, 6D)" is 6 down, with its clue, not the unclued 6 across."""
     filed = {f"{e['number']}-{e['direction']}": e["clue"].get("text") or "" for e in puzzle["entries"]}
     everywhere = [squashed(t) for t in (*filed.values(), preamble) if t]
     blank = {int(k.split("-")[0]) for k, t in filed.items() if not t.strip()}
     marks, lines, partners = set(), set(), set()
     for typing in typings.values():
         for light, (text, _) in typing.items():
-            partners.update(n for n in (int(k.split("-")[0]) for k in labelled(light, text)[1:]) if n in blank)
+            named = labelled(light, text)
+            lettered = re.findall(r"\d+([ADUBR]?)", LABEL.match(text).group(1)) if named else []
+            partners.update(n for k, letter in [*zip(named, lettered)][1:] if (n := int(k.split("-")[0])) in blank
+                            and not (letter in LETTERED and filed.get(k, "").strip()))
             words = squashed(unlabelled(light, text)[0])
             if light not in filed:
                 if words and not any(words in t for t in everywhere):

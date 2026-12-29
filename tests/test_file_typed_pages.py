@@ -2604,6 +2604,11 @@ def test_lost_print_names_marks_lines_and_linked_partners():
     assert "marks" in typed.lost_print(puzzle, {"a": {"1-across": ("Head of it*", "4")}}, None)
     assert "nowhere" in typed.lost_print(puzzle, {"a": {"9-down": ("Another clue", "4")}}, None)
     assert "partners" in typed.lost_print(puzzle, {"a": {"1-across": ("(1, 5D) Head of it", "4")}}, None)
+    # a 5 across with its clue does not stand for the blank 5 down, unless the label prints it is the 5 across
+    puzzle["entries"].append({"number": 5, "direction": "across", "clue": {"text": "See 1"}})
+    for label, lost in (("(1, 5D)", True), ("(1, 5)", True), ("(1, 5A)", False)):
+        why = typed.lost_print(puzzle, {"a": {"1-across": (f"{label} Head of it", "4")}}, None)
+        assert bool(why and "partners" in why) is lost, label
 
 
 def test_a_note_keeps_the_star_that_keys_a_footnote():
