@@ -15,8 +15,106 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-29",
+  "check": "28 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "3-down": {
+    "answer": "HARD",
+    "sure": 77,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "RATIONAL",
+    "sure": 96,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "CRICKETPAVILION",
+    "sure": 98,
+    "flag": false
+   },
+   "8-down": {
+    "answer": "DITTYBAG",
+    "sure": 98,
+    "flag": false
+   },
+   "9-down": {
+    "answer": "SOCKS",
+    "sure": 94,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "SATURATIONPOINT",
+    "sure": 98,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "LOCKANDKEY",
+    "sure": 98,
+    "flag": false
+   },
+   "13-down": {
+    "answer": "FIRSTSERVE",
+    "sure": 93,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "ADMIRAL",
+    "sure": 98,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "MANTUA",
+    "sure": 98,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "PARASITE",
+    "sure": 98,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "WAIST",
+    "sure": 89,
+    "flag": false
+   },
+   "21-down": {
+    "answer": "CANNES",
+    "sure": 98,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "ABLESEAMAN",
+    "sure": 97,
+    "flag": false
+   },
+   "24-down": {
+    "answer": "MAIN",
+    "sure": 99,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "PROCRASTINATION",
+    "sure": 99,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "DUSTER",
+    "sure": 96,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "PENNINES",
+    "sure": 99,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +127,12 @@
    "clue": {
     "text": "Shoots a lot of beasts.",
     "enumeration": "8"
+   },
+   "solution": "POTSHERD",
+   "annotationWithheld": {
+    "why": "Shoots a lot of beasts. (8): 'Shoots' gives POTS and 'a lot of beasts' gives HERD, which uses every word, and no word defines a piece of broken pottery",
+    "clue": "Shoots a lot of beasts.",
+    "answer": "POTSHERD"
    }
   },
   {
@@ -42,6 +146,40 @@
    "clue": {
     "text": "The P.O.'s clique for a drink.",
     "enumeration": "6"
+   },
+   "solution": "POSSET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a drink",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The P.O.'s",
+       "at": 0,
+       "gives": "POS",
+       "note": "P.O. is the abbreviation for Post Office, and the 's adds its S"
+      },
+      {
+       "words": "clique",
+       "at": 11,
+       "gives": "SET",
+       "note": "a set is a group of people who keep to themselves"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Post Office workers in a close little group go out for a drink.",
+     "definitionFit": "It is an old hot drink of milk curdled with ale or wine, once taken for colds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "clique"
+    }
    }
   },
   {
@@ -55,6 +193,60 @@
    "clue": {
     "text": "Lion made, perhaps, in rags.",
     "enumeration": "15"
+   },
+   "solution": "TATTERDEMALIONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lion made, perhaps, in rags",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "in means inside, so one part of the answer sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rags",
+       "at": 23,
+       "gives": "TATTERS",
+       "note": "tatters are torn scraps of cloth"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "perhaps",
+         "at": 11,
+         "note": "perhaps suggests that things could be otherwise, so the letters may be arranged another way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Lion made",
+         "at": 0,
+         "note": "these two words supply the letters to be rearranged"
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A toy lion may have been put together out of scraps of cloth.",
+     "walkthrough": "The whole clue has to serve as the definition too, and only 'in rags' really points to it, so the description is a loose one.",
+     "definitionFit": "They are people dressed in torn, shabby clothing, so 'in rags' describes them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Lion"
+    }
    }
   },
   {
@@ -68,6 +260,35 @@
    "clue": {
     "text": "Difficult — yet easy, really.",
     "enumeration": "4"
+   },
+   "solution": "HARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Difficult — yet easy, really",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Difficult — yet easy, really",
+       "at": 0,
+       "note": "the first word gives the meaning outright, and the rest is the setter's remark that such a clue is no trouble to solve"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A task looks tough but turns out to be simple.",
+     "walkthrough": "The clue talks about itself: the plain synonym is 'difficult', and the solver who sees that finds the clue easy.",
+     "definitionFit": "A task that is difficult is tough to do, though this clue is not."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "easy"
+    }
    }
   },
   {
@@ -81,6 +302,35 @@
    "clue": {
     "text": "Such dress was a bloomer.",
     "enumeration": "8"
+   },
+   "solution": "RATIONAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such dress was a bloomer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Such dress was a bloomer",
+       "at": 0,
+       "note": "bloomers were loose trousers for women, and Victorian reformers had a name for the sensible style of dress they belonged to"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wearing that outfit was an embarrassing mistake.",
+     "walkthrough": "'Bloomer' is British slang for a blunder, but here it is the garment, named after the American reformer Amelia Bloomer.",
+     "definitionFit": "Victorian campaigners put this word before 'dress' for practical women's clothing, such as bloomers worn for cycling."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bloomer"
+    }
    }
   },
   {
@@ -94,6 +344,42 @@
    "clue": {
     "text": "Hurried to detectives, in high form.",
     "enumeration": "6"
+   },
+   "solution": "RANCID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in high form",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Hurried",
+       "at": 0,
+       "gives": "RAN",
+       "note": "to have hurried is to have gone at a running pace, in the past tense"
+      },
+      {
+       "words": "detectives",
+       "at": 11,
+       "gives": "CID",
+       "note": "the CID is the Criminal Investigation Department, the detective branch of a British police force"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in excellent spirits has rushed off to the police.",
+     "walkthrough": "'In high form' sounds like cheerful good spirits; here 'high' is what a cook says of food that has gone off.",
+     "definitionFit": "Food described as high has begun to smell and taste bad, as stale fat or butter does."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "high"
+    }
    }
   },
   {
@@ -107,6 +393,12 @@
    "clue": {
     "text": "Order to add one's years.",
     "enumeration": "10"
+   },
+   "solution": "APPENDAGES",
+   "annotationWithheld": {
+    "why": "Order to add one's years. (10): 'Order to add' gives APPEND and 'one's years' gives AGES, which uses every word, and no word defines things that are attached",
+    "clue": "Order to add one's years.",
+    "answer": "APPENDAGES"
    }
   },
   {
@@ -126,6 +418,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CRICKETPAVILION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Originally a tent to pitch near by",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Originally a tent to pitch near by",
+       "at": 0,
+       "note": "one word of the building's name first meant a large tent, and the pitch is the strip of turf on which a match is played"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Campers once had a tent to put up in the neighbourhood.",
+     "walkthrough": "'Pitch' looks like putting up the tent; it is the playing strip at a sports ground, and the building stands near it.",
+     "definitionFit": "It is the clubhouse beside the playing area, where batsmen wait; the word for the building once meant a large tent."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pitch"
+    }
    }
   },
   {
@@ -139,6 +460,35 @@
    "clue": {
     "text": "Sailor's kit for the vocalist.",
     "enumeration": "8"
+   },
+   "solution": "DITTYBAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sailor's kit for the vocalist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sailor's kit for the vocalist",
+       "at": 0,
+       "note": "a seaman's small holdall for needles and thread has a name that could suggest something for carrying songs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaman's belongings are being handed to a singer.",
+     "walkthrough": "The vocalist comes in because the first part of the name is also a word for a short, simple song.",
+     "definitionFit": "Seamen kept sewing things and other small items in this holdall, whose name also suggests a singer's collection of songs."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "vocalist"
+    }
    }
   },
   {
@@ -152,6 +502,35 @@
    "clue": {
     "text": "Striking garments.",
     "enumeration": "5"
+   },
+   "solution": "SOCKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Striking garments",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Striking garments",
+       "at": 0,
+       "note": "striking can mean hitting, and the name of these garments is also a slang word for hits or punches"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some clothes are very eye-catching.",
+     "walkthrough": "'Striking' looks like eye-catching; take it as hitting.",
+     "definitionFit": "They are worn on the feet, and the same word means punches or hits hard."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Striking"
+    }
    }
   },
   {
@@ -171,6 +550,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "SATURATIONPOINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reached by anyone who is fully absorbed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Reached by anyone who is fully absorbed",
+       "at": 0,
+       "note": "absorbed can mean soaked up like a liquid, and there is a stage at which nothing more can be taken in"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person engrossed in a task has arrived somewhere.",
+     "walkthrough": "'Absorbed' suggests deep concentration; think of a sponge instead.",
+     "definitionFit": "It is the stage at which a substance, or a person, can take in no more."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "absorbed"
+    }
    }
   },
   {
@@ -184,6 +592,40 @@
    "clue": {
     "text": "Sheep from the West of England.",
     "enumeration": "4"
+   },
+   "solution": "EWES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sheep",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "from",
+       "at": 6,
+       "note": "from can show the source, so the letters are taken straight out of the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the West of England",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A flock comes from somewhere like Devon or Somerset.",
+     "walkthrough": "The West of England looks like a hint at a local breed, but the place matters only for its spelling.",
+     "definitionFit": "They are the females of the flock, the mothers of lambs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "West"
+    }
    }
   },
   {
@@ -207,6 +649,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LOCKANDKEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It is quite in keeping to be under them",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It is quite in keeping to be under them",
+       "at": 0,
+       "note": "keeping can mean safe custody, and the clue wants the things that a guarded object or prisoner is said to be under"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Being beneath certain people is entirely appropriate.",
+     "walkthrough": "'In keeping' normally means fitting or suitable; here it means being kept securely.",
+     "definitionFit": "Something held securely is said to be under these, the fastening and what opens it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "keeping"
+    }
    }
   },
   {
@@ -226,6 +697,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FIRSTSERVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Courtly help for the leading comer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Courtly help for the leading comer",
+       "at": 0,
+       "note": "courtly can mean of a tennis court, to help someone at table is to give out food, and a proverb says who gets attention soonest"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gallant gentleman assists whoever arrives in front.",
+     "walkthrough": "'Courtly' suggests knights and good manners; the court is for tennis. The proverb behind the rest is about early arrivals being attended to before others.",
+     "definitionFit": "In tennis it is the opening delivery of a point, and the words also recall the proverb about whoever arrives earliest."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Courtly"
+    }
    }
   },
   {
@@ -239,6 +739,35 @@
    "clue": {
     "text": "Being without vice he's promoted.",
     "enumeration": "7"
+   },
+   "solution": "ADMIRAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Being without vice he's promoted",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Being without vice he's promoted",
+       "at": 0,
+       "note": "vice can be the prefix on the title of a deputy, and an officer who loses that prefix has gone up a rank"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man of spotless morals is rewarded with a better job.",
+     "walkthrough": "'Vice' looks like wickedness. In the Royal Navy, dropping it from an officer's title marks a step up.",
+     "definitionFit": "In the navy this rank stands one above the officer whose title begins with 'vice'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "vice"
+    }
    }
   },
   {
@@ -252,6 +781,30 @@
    "clue": {
     "text": "Gown, in Italy.",
     "enumeration": "6"
+   },
+   "solution": "MANTUA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gown",
+      "at": 0,
+      "meaning": "a loose robe worn by women in the 17th and 18th centuries"
+     },
+     {
+      "text": "in Italy",
+      "at": 6,
+      "meaning": "a city in Lombardy, where Romeo is sent in exile"
+     }
+    ],
+    "explanation": {
+     "surface": "A dress is being worn on an Italian trip.",
+     "walkthrough": "The comma marks the join: one half is an old item of dress, the other a place on the map.",
+     "definitionFit": "The loose robe of the 17th and 18th centuries shares its spelling with a city in Lombardy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Gown"
+    }
    }
   },
   {
@@ -265,6 +818,12 @@
    "clue": {
     "text": "Pitch tents indeed.",
     "enumeration": "8"
+   },
+   "solution": "DECAMPED",
+   "annotationWithheld": {
+    "why": "Pitch tents indeed. (8): 'Pitch tents' gives CAMP, put in DEED by 'indeed', which uses every word, and no word defines having left in a hurry",
+    "clue": "Pitch tents indeed.",
+    "answer": "DECAMPED"
    }
   },
   {
@@ -278,6 +837,35 @@
    "clue": {
     "text": "It lives on the living.",
     "enumeration": "8"
+   },
+   "solution": "PARASITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It lives on the living",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It lives on the living",
+       "at": 0,
+       "note": "to live on something can mean to feed on it, and here the food is another creature that is still alive"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some mysterious thing goes on existing among the living.",
+     "walkthrough": "'Lives on' can suggest survival; here it means feeds on.",
+     "definitionFit": "A flea or a tapeworm is one, feeding on a host that is still alive."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "on"
+    }
    }
   },
   {
@@ -291,6 +879,39 @@
    "clue": {
     "text": "Men she changes to snare.",
     "enumeration": "6"
+   },
+   "solution": "ENMESH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "snare",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "changes",
+       "at": 8,
+       "note": "something that changes takes a different form, so these letters are put into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Men she",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman transforms men in order to trap them.",
+     "definitionFit": "To catch something in a net is to trap or entangle it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "changes"
+    }
    }
   },
   {
@@ -304,6 +925,42 @@
    "clue": {
     "text": "A person to beware as a lover.",
     "enumeration": "7"
+   },
+   "solution": "CAVEMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "as a lover",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "beware",
+       "at": 12,
+       "gives": "CAVE",
+       "note": "cave is Latin for beware, once a British schoolboys' warning that a teacher was coming"
+      },
+      {
+       "words": "person",
+       "at": 2,
+       "gives": "MAN",
+       "note": "a man is a person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is a dangerous choice for a romance.",
+     "walkthrough": "The Latin warning is best known from 'cave canem', beware of the dog. The definition is loose, naming only the role this type plays.",
+     "definitionFit": "The word is used of a wooer with rough, primitive manners, the sort who drags a partner off by the hair."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "beware"
+    }
    }
   },
   {
@@ -317,6 +974,35 @@
    "clue": {
     "text": "The middle distance.",
     "enumeration": "5"
+   },
+   "solution": "WAIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The middle distance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The middle distance",
+       "at": 0,
+       "note": "the middle can be a part of the body, and a tailor measures the distance round it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter or a runner has the middle distance in mind.",
+     "walkthrough": "The phrase belongs to landscapes and running races; here it is a matter for a tape measure.",
+     "definitionFit": "It is the narrow part of the body between ribs and hips, a person's middle, and also its measurement."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "distance"
+    }
    }
   },
   {
@@ -330,6 +1016,35 @@
    "clue": {
     "text": "Nice neighbour.",
     "enumeration": "6"
+   },
+   "solution": "CANNES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nice neighbour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Nice neighbour",
+       "at": 0,
+       "note": "Nice is a city on the French Riviera, and the clue wants another resort close to it on the same coast"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The person next door is pleasant.",
+     "walkthrough": "The capital letter at the start of the clue hides the fact that 'Nice' is a place name.",
+     "definitionFit": "This resort, famous for its film festival, lies along the French Riviera from Nice."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Nice"
+    }
    }
   },
   {
@@ -349,6 +1064,35 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ABLESEAMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Strictly speaking, this rating is here, as it were, disembodied",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Strictly speaking, this rating is here, as it were, disembodied",
+       "at": 0,
+       "note": "a rating is a sailor below officer rank, and the usual title of this one has 'bodied' in it, which is missing here"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mark or score seems to float about like a ghost.",
+     "walkthrough": "'Rating' suggests a score. The sailor's initials, AB, are commonly expanded with 'bodied', so the form without that part is 'disembodied'.",
+     "definitionFit": "This is a trained sailor in the merchant or Royal Navy, named here without the 'bodied' often put in the title."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rating"
+    }
    }
   },
   {
@@ -362,6 +1106,40 @@
    "clue": {
     "text": "A novelist in a most irritable mood.",
     "enumeration": "4"
+   },
+   "solution": "RITA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A novelist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 11,
+       "note": "in means inside, so the letters are found within the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a most irritable mood",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer of fiction is in a very bad temper.",
+     "walkthrough": "The novelist is little read now: it was the one-word pen name of Eliza Humphreys (1850-1938).",
+     "definitionFit": "It was the pen name of Eliza Humphreys, a popular writer of romantic fiction around 1900."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -375,6 +1153,30 @@
    "clue": {
     "text": "Principal German river.",
     "enumeration": "4"
+   },
+   "solution": "MAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Principal",
+      "at": 0,
+      "meaning": "chief, or most important"
+     },
+     {
+      "text": "German river",
+      "at": 10,
+      "meaning": "the river that flows through Frankfurt to join the Rhine"
+     }
+    ],
+    "explanation": {
+     "surface": "The most important river in Germany must be named.",
+     "walkthrough": "The clue reads as one phrase about the Rhine, but 'Principal' stands apart from the river.",
+     "definitionFit": "The word for chief or most important is also the name of the river that flows through Frankfurt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Principal"
+    }
    }
   },
   {
@@ -388,6 +1190,35 @@
    "clue": {
     "text": "It takes time illegally.",
     "enumeration": "15"
+   },
+   "solution": "PROCRASTINATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It takes time illegally",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "It takes time illegally",
+       "at": 0,
+       "note": "to take something illegally is to steal it, and a proverb names the habit that is the thief of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some process is slow and against the law.",
+     "walkthrough": "'Takes time' suggests slowness, but here it means stealing. The proverb comes from Edward Young's poem Night Thoughts.",
+     "definitionFit": "Putting things off is, according to the proverb, the thief of time."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "takes"
+    }
    }
   },
   {
@@ -401,6 +1232,34 @@
    "clue": {
     "text": "A slangy ensign.",
     "enumeration": "6"
+   },
+   "solution": "DUSTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A slangy ensign",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A slangy ensign",
+       "at": 0,
+       "note": "an ensign is a ship's flag, and sailors have a slang name for the red one flown by British merchant ships"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A junior officer uses a lot of slang.",
+     "walkthrough": "'Ensign' can be a junior officer, but here it is a flag, and the slang is the name sailors give it.",
+     "definitionFit": "British sailors call the Red Ensign, the merchant navy's flag, by this name, as if it were a cleaning cloth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ensign"
+    }
    }
   },
   {
@@ -414,6 +1273,35 @@
    "clue": {
     "text": "Range up and down North England.",
     "enumeration": "8"
+   },
+   "solution": "PENNINES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Range up and down North England",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Range up and down North England",
+       "at": 0,
+       "note": "range can be a noun, a line of hills, and these run north and south through that part of the country"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to roam all over the north of the country.",
+     "walkthrough": "'Range' reads as a verb, to wander; it is a noun, and 'up and down' suits both the hills and their line on the map.",
+     "definitionFit": "They are the chain of hills running from Derbyshire to the Scottish border, often called the backbone of the country."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Range"
+    }
    }
   }
  ]
