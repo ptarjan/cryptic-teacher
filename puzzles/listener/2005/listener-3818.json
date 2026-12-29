@@ -14,6 +14,9 @@
    "words": "only one of them refers to the answer in question, the other having been swapped with that of another clue. The swapped parts may be either the definitions or the wordplay, with equal numbers of each"
   }
  ],
+ "wordplaySwap": {
+  "within": "any"
+ },
  "dimensions": {
   "cols": 12,
   "rows": 12
@@ -41,8 +44,14 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-29",
+  "check": "36 entries, 88 crossings, 0 conflicts"
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -55,6 +64,20 @@
    "clue": {
     "text": "Founder of biblical kingdom redrafted memoirs to include end of adventure",
     "enumeration": "8"
+   },
+   "solution": "MEMOCARD",
+   "alteration": {
+    "from": "MEMORISE",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotationWithheld": {
+    "why": "Parsed, but not fileable: the preamble swaps definitions between clues, so 'Founder of biblical kingdom' in this clue defines another entry, and this one is defined by 'Remember' printed elsewhere. definitionSource is refused because DEFINITION_ELSEWHERE in tools/definitions.py does not match this preamble, and without it the displaced words fail linkVocab. Wordplay: ana{redrafted}([memoirs] + last{end of}([adventure]))",
+    "clue": "Founder of biblical kingdom redrafted memoirs to include end of adventure",
+    "answer": "MEMOCARD"
    }
   },
   {
@@ -68,6 +91,12 @@
    "clue": {
     "text": "Female sexual precociousness after university — a measure of brightness",
     "enumeration": "4"
+   },
+   "solution": "UNIT",
+   "annotationWithheld": {
+    "why": "Parsed, but not fileable: the preamble swaps definitions between clues, so 'Female sexual precociousness' in this clue defines another entry, and this one is defined by 'a metre, or a yard, perhaps' printed elsewhere. definitionSource is refused because DEFINITION_ELSEWHERE in tools/definitions.py does not match this preamble, and without it the displaced words fail linkVocab. Wordplay: [university]U +{after} [a measure of brightness]NIT",
+    "clue": "Female sexual precociousness after university — a measure of brightness",
+    "answer": "UNIT"
    }
   },
   {
@@ -81,6 +110,45 @@
    "clue": {
     "text": "Anaesthetise with drug — part of meal, we hear",
     "enumeration": "9"
+   },
+   "solution": "COCAINISE",
+   "wordplaySource": "4-down",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Anaesthetise with drug",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Messed up",
+       "at": 0,
+       "note": "messed up means thrown into disorder, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ciao",
+       "at": 11
+      },
+      {
+       "words": "since",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dose slipped into someone's dinner puts them under, or so the rumour goes.",
+     "walkthrough": "The meal in this clue is wordplay for a different answer; the letters here come from a greeting printed elsewhere.",
+     "definitionFit": "The drug is a coca extract once widely used by doctors and dentists to numb patients."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    }
    }
   },
   {
@@ -94,6 +162,41 @@
    "clue": {
     "text": "Herons and bitterns eat nuts daily, or worms, to begin with",
     "enumeration": "5"
+   },
+   "solution": "ARDEA",
+   "wordplaySource": "24-down",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Herons and bitterns",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "some",
+       "at": 30,
+       "note": "some means only a portion of the words that follow is wanted, a run of letters inside them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "drunkard Eastender",
+       "at": 35
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wading birds make nuts their daily diet, or start on worms.",
+     "walkthrough": "'Eat nuts daily, or worms' carries on the birds' story so smoothly that the definition seems longer than it is: it stops at 'bitterns'.",
+     "definitionFit": "This is the Latin name of the genus of large wading birds, used here for the family group."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "eat"
+    }
    }
   },
   {
@@ -107,6 +210,42 @@
    "clue": {
     "text": "Humble Earl dwelling in farm buildings",
     "enumeration": "6"
+   },
+   "solution": "BARNES",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "dwelling in",
+       "at": 12,
+       "note": "dwelling in means living inside, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "farm buildings",
+       "at": 24,
+       "gives": "BARNS",
+       "note": "barns are farm buildings for grain or animals"
+      },
+      {
+       "words": "Earl",
+       "at": 7,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A modest nobleman makes his home among the cowsheds.",
+     "walkthrough": "Thomas Barnes ran the London newspaper from 1817 to 1841. 'Humble' describes the earl here but defines some other answer.",
+     "definitionFit": "The displaced definition is 'famously edited The Times': this is Thomas, who ran the London newspaper from 1817 to 1841 and made it a national force."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Humble"
+    }
    }
   },
   {
@@ -120,6 +259,43 @@
    "clue": {
     "text": "Fake king entertained by American science graduate",
     "enumeration": "6"
+   },
+   "solution": "BLEARS",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "entertained by",
+       "at": 10,
+       "note": "entertained by means taken in as a guest, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "American science graduate",
+       "at": 25,
+       "gives": "BS",
+       "note": "BS is the American abbreviation for Bachelor of Science, which Britain writes BSc"
+      },
+      {
+       "words": "king",
+       "at": 5,
+       "gives": "LEAR",
+       "note": "Lear is the king in Shakespeare's tragedy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A science graduate from the States plays host to a royal impostor.",
+     "walkthrough": "'American' matters: a British science degree has an extra letter, BSc.",
+     "definitionFit": "The displaced definition is 'loses focus': eyes that go dim and watery no longer see sharply."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fake"
+    }
    }
   },
   {
@@ -133,6 +309,12 @@
    "clue": {
     "text": "Allow facial twitch, speech impediment",
     "enumeration": "4"
+   },
+   "solution": "LISP",
+   "annotationWithheld": {
+    "why": "Parsed, but not fileable: the preamble swaps wordplay between clues, and the part belonging to this entry is 'computer language', printed in another clue. That is a plain synonym, so as wordplay it fails singleLeaf, and as a second definition it is refused for not being in this clue",
+    "clue": "Allow facial twitch, speech impediment",
+    "answer": "LISP"
    }
   },
   {
@@ -146,6 +328,12 @@
    "clue": {
     "text": "Spoil wise sayings",
     "enumeration": "6"
+   },
+   "solution": "IMPAIR",
+   "annotationWithheld": {
+    "why": "Parsed, but not fileable alone: its definition 'Spoil' is in this clue and its wordplay is in the clue it was swapped with, whose own entry is withheld (a plain synonym, refused by singleLeaf). The wordplay sources must permute, so one half of the pair cannot be filed without the other. Wordplay: first{first third of}([important]) + [tune]AIR",
+    "clue": "Spoil wise sayings",
+    "answer": "IMPAIR"
    }
   },
   {
@@ -159,6 +347,68 @@
    "clue": {
     "text": "Desperate requests always galvanise one's generosity, initially",
     "enumeration": "10"
+   },
+   "solution": "ENTREATIES",
+   "wordplaySource": "26-down",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Desperate requests",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "nth",
+       "n": 6,
+       "indicators": [
+        {
+         "text": "sixth",
+         "at": 27,
+         "note": "sixth picks out one letter by counting along the word"
+        },
+        {
+         "text": "member",
+         "at": 41,
+         "note": "member means one of the letters that make up a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cabinet",
+         "at": 33
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "After reshuffle",
+         "at": 0,
+         "note": "a reshuffle changes the order, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "reinstate",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Urgent appeals always spur a person into giving.",
+     "walkthrough": "The wordplay is about a government reshuffle, but the 'cabinet' is only a word, and its 'member' one of its letters.",
+     "definitionFit": "These are earnest pleas made by people begging for something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Desperate"
+    }
    }
   },
   {
@@ -172,6 +422,36 @@
    "clue": {
     "text": "Go one better — apprehend East Europeans",
     "enumeration": "10"
+   },
+   "solution": "CATCHPOLES",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "apprehend",
+       "at": 16,
+       "gives": "CATCH",
+       "note": "to catch someone is to apprehend them"
+      },
+      {
+       "words": "East Europeans",
+       "at": 26,
+       "gives": "POLES",
+       "note": "Poles are people from Poland, in the east of Europe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Raise the stakes by arresting some people from the old Eastern bloc.",
+     "walkthrough": "The definition is an old term: in Britain these minor officers of the law made arrests, particularly for debt.",
+     "definitionFit": "The displaced definition is 'Constables': the word is an old name for petty officers of the law, particularly those who arrested debtors."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "apprehend"
+    }
    }
   },
   {
@@ -185,6 +465,41 @@
    "clue": {
     "text": "A final thought: European Union Party loses focus",
     "enumeration": "6"
+   },
+   "solution": "PSEUDO",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A final thought",
+       "at": 0,
+       "gives": "PS",
+       "note": "a PS is a postscript, something added after a letter is signed"
+      },
+      {
+       "words": "European Union",
+       "at": 17,
+       "gives": "EU"
+      },
+      {
+       "words": "Party",
+       "at": 32,
+       "gives": "DO",
+       "note": "a do is an informal British word for a party"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In closing, a political group in Brussels has drifted from its aims.",
+     "walkthrough": "'Loses focus' looks like an instruction to drop a middle letter, but it is a definition that belongs elsewhere.",
+     "definitionFit": "The displaced definition is 'Fake': something sham or pretended is described this way, often as a prefix to other words."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Party"
+    }
    }
   },
   {
@@ -198,6 +513,41 @@
    "clue": {
     "text": "A servant, I lather Bob roughly",
     "enumeration": "4"
+   },
+   "solution": "AIDE",
+   "wordplaySource": "5-down",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A servant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "crazy",
+       "at": 25,
+       "note": "crazy means deranged, so the letters are put out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "idea",
+       "at": 31
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A valet washes his employer's hair without much care.",
+     "walkthrough": "The 'Bob' and his soaping are wordplay for a different and longer answer.",
+     "definitionFit": "Someone employed as an assistant or helper serves the person they work for."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bob"
+    }
    }
   },
   {
@@ -211,6 +561,12 @@
    "clue": {
     "text": "Latvian computer language",
     "enumeration": "6"
+   },
+   "solution": "LETTIC",
+   "annotationWithheld": {
+    "why": "Parsed, but not fileable alone: its definition 'Latvian' is in this clue and its wordplay is in the clue it was swapped with, whose own entry is withheld (a plain synonym, refused by singleLeaf). The wordplay sources must permute, so one half of the pair cannot be filed without the other. Wordplay: [Allow]LET + [facial twitch]TIC",
+    "clue": "Latvian computer language",
+    "answer": "LETTIC"
    }
   },
   {
@@ -224,6 +580,12 @@
    "clue": {
     "text": "Oriental assassin plunging end of sword into famous architect",
     "enumeration": "6"
+   },
+   "solution": "INDIGO",
+   "annotationWithheld": {
+    "why": "Parsed, but not fileable: the preamble swaps definitions between clues, so 'Oriental assassin' in this clue defines another entry, and this one is defined by 'Deep blue' printed elsewhere. definitionSource is refused because DEFINITION_ELSEWHERE in tools/definitions.py does not match this preamble, and without it the displaced words fail linkVocab. Wordplay: ins{plunging}{into}([famous architect]INIGO, last{end of}([sword]))",
+    "clue": "Oriental assassin plunging end of sword into famous architect",
+    "answer": "INDIGO"
    }
   },
   {
@@ -237,6 +599,46 @@
    "clue": {
     "text": "Constables expose sexual preferences of leading pair of doctors",
     "enumeration": "5"
+   },
+   "solution": "OUTDO",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "expose sexual preferences of",
+       "at": 11,
+       "gives": "OUT",
+       "note": "to out someone is to reveal publicly that they are gay"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leading pair of",
+         "at": 40,
+         "note": "leading pair of asks for the first two letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "doctors",
+         "at": 56
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Police officers reveal the private lives of two senior medics.",
+     "walkthrough": "The 'leading pair of doctors' is two letters, not two people.",
+     "definitionFit": "The displaced definition is 'Go one better': to surpass a rival is to do something more or better than they did."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leading"
+    }
    }
   },
   {
@@ -250,6 +652,12 @@
    "clue": {
     "text": "Pony, try! Go about a metre, or a yard, perhaps!",
     "enumeration": "9"
+   },
+   "solution": "PROTOGYNY",
+   "annotationWithheld": {
+    "why": "Parsed, but not fileable: the preamble swaps definitions between clues, so 'a metre, or a yard, perhaps' in this clue defines another entry, and this one is defined by 'Female sexual precociousness' printed elsewhere. definitionSource is refused because DEFINITION_ELSEWHERE in tools/definitions.py does not match this preamble, and without it the displaced words fail linkVocab. Wordplay: ana{about}([Pony, try! Go])",
+    "clue": "Pony, try! Go about a metre, or a yard, perhaps!",
+    "answer": "PROTOGYNY"
    }
   },
   {
@@ -263,6 +671,12 @@
    "clue": {
     "text": "Cuts first third of important tune",
     "enumeration": "4"
+   },
+   "solution": "SAWS",
+   "annotationWithheld": {
+    "why": "Parsed, but not fileable: the preamble swaps wordplay between clues, and the part belonging to this entry is 'wise sayings', printed in another clue. That is a plain synonym, so as wordplay it fails singleLeaf, and as a second definition it is refused for not being in this clue",
+    "clue": "Cuts first third of important tune",
+    "answer": "SAWS"
    }
   },
   {
@@ -275,6 +689,44 @@
    "length": 8,
    "clue": {
     "text": "Examines records: Jump and Four Seasons (8, two words)"
+   },
+   "solution": "GYMSYEAR",
+   "alteration": {
+    "from": "LEAPYEAR",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Jump",
+       "at": 18,
+       "gives": "LEAP",
+       "note": "to leap is to jump"
+      },
+      {
+       "words": "Four Seasons",
+       "at": 27,
+       "gives": "YEAR",
+       "note": "spring, summer, autumn and winter together make up a year"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone goes through a pile of old LPs, from Van Halen to Vivaldi.",
+     "walkthrough": "The seasons are the real ones, not Vivaldi's concertos or the pop group. The entry then swaps its first half for another four-letter word.",
+     "definitionFit": "The displaced definition is 'it lasts one day longer than most': with 29 February added it has 366 days rather than 365."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "records"
+    }
    }
   },
   {
@@ -288,6 +740,35 @@
    "clue": {
     "text": "Remember extinct bird (British)?",
     "enumeration": "4"
+   },
+   "solution": "MOAB",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "extinct bird",
+       "at": 9,
+       "gives": "MOA",
+       "note": "the moa was a giant flightless bird of New Zealand"
+      },
+      {
+       "words": "British",
+       "at": 23,
+       "gives": "B"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Can you recall a vanished species from the British Isles?",
+     "walkthrough": "The bird was never British: the brackets hold a separate piece.",
+     "definitionFit": "The displaced definition is 'Founder of biblical kingdom': in Genesis he is Lot's son, ancestor of the people whose land lay east of the Dead Sea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "British"
+    }
    }
   },
   {
@@ -301,6 +782,69 @@
    "clue": {
     "text": "Queen, for one, follows cricket match — that's what rising at 3 am is all about!",
     "enumeration": "9"
+   },
+   "solution": "EARLINESS",
+   "wordplaySource": "9-down",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that's what rising at 3 am is all about",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in says that one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "rough",
+         "at": 18,
+         "note": "rough means choppy and disturbed, so the letters are stirred up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "seas",
+         "at": 24
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "capsizes",
+         "at": 6,
+         "note": "capsizes means overturns, so the letters are upset from their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Liner",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Her Majesty watches the Test, having got up in the small hours for it.",
+     "walkthrough": "'Capsizes' suggests turning a word upside down, but a plain reversal does not fit: the letters are upset more thoroughly.",
+     "definitionFit": "Getting up in the small hours is an extreme case of being ahead of the usual time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rising"
+    }
    }
   },
   {
@@ -314,6 +858,12 @@
    "clue": {
     "text": "Kind and good man famously edited The Times",
     "enumeration": "6"
+   },
+   "solution": "MODEST",
+   "annotationWithheld": {
+    "why": "Parsed, but not fileable: the preamble swaps definitions between clues, so 'famously edited The Times' in this clue defines another entry, and this one is defined by 'Humble' printed elsewhere. definitionSource is refused because DEFINITION_ELSEWHERE in tools/definitions.py does not match this preamble, and without it the displaced words fail linkVocab. Wordplay: [Kind]MODE + [good man]ST",
+    "clue": "Kind and good man famously edited The Times",
+    "answer": "MODEST"
    }
   },
   {
@@ -327,6 +877,44 @@
    "clue": {
     "text": "Messed up \"Ciao!\", since not well-mannered",
     "enumeration": "6"
+   },
+   "solution": "COARSE",
+   "wordplaySource": "10-across",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not well-mannered",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "COARSE",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 39,
+       "note": "we hear means a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "part of meal",
+       "at": 25,
+       "gives": "COURSE",
+       "note": "a course is one part of a meal, such as the starter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone says goodbye in bad Italian because they lack social graces.",
+     "walkthrough": "The Italian greeting here is wordplay for a different answer.",
+     "definitionFit": "Behaviour that is crude and vulgar lacks politeness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "since"
+    }
    }
   },
   {
@@ -339,6 +927,42 @@
    "length": 10,
    "clue": {
     "text": "Warren has more than one crazy idea (10, two words)"
+   },
+   "solution": "RABBITHOLE",
+   "wordplaySource": "25-across",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Warren has more than one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "roughly",
+       "at": 24,
+       "note": "roughly means without care or precision, so the letters are jumbled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I lather Bob",
+       "at": 11
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mr Warren is full of mad schemes.",
+     "walkthrough": "'Warren' looks like a man's name because it opens the clue with a capital; it is a network of burrows.",
+     "definitionFit": "A maze of burrows has many entrances dug by its long-eared residents."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Warren"
+    }
    }
   },
   {
@@ -352,6 +976,35 @@
    "clue": {
     "text": "Laid back clothing suitable for bars?",
     "enumeration": "4"
+   },
+   "solution": "DIAL",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 5,
+       "note": "back means in the opposite direction, so the letters are read from the end to the start"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Laid",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Casual wear is just the thing for an evening in the pub.",
+     "walkthrough": "'Laid back' looks like one phrase meaning relaxed; split it, and one word acts on the other.",
+     "definitionFit": "The displaced definition is 'instrument part': the face of a clock, gauge or meter carries the scale that is read."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Laid"
+    }
    }
   },
   {
@@ -365,6 +1018,12 @@
    "clue": {
     "text": "I prune tangled plant fibre",
     "enumeration": "6"
+   },
+   "solution": "UNRIPE",
+   "annotationWithheld": {
+    "why": "Parsed, but not fileable: the preamble swaps definitions between clues, so 'plant fibre' in this clue defines another entry, and this one is defined by 'not yet ready' printed elsewhere. definitionSource is refused because DEFINITION_ELSEWHERE in tools/definitions.py does not match this preamble, and without it the displaced words fail linkVocab. Wordplay: ana{tangled}([I prune])",
+    "clue": "I prune tangled plant fibre",
+    "answer": "UNRIPE"
    }
   },
   {
@@ -378,6 +1037,12 @@
    "clue": {
     "text": "Deep blue part of brain in jar",
     "enumeration": "5"
+   },
+   "solution": "NINJA",
+   "annotationWithheld": {
+    "why": "Parsed, but not fileable: the preamble swaps definitions between clues, so 'Deep blue' in this clue defines another entry, and this one is defined by 'Oriental assassin' printed elsewhere. definitionSource is refused because DEFINITION_ELSEWHERE in tools/definitions.py does not match this preamble, and without it the displaced words fail linkVocab. Wordplay: hid{part of}([brain in jar])",
+    "clue": "Deep blue part of brain in jar",
+    "answer": "NINJA"
    }
   },
   {
@@ -390,6 +1055,57 @@
    "length": 8,
    "clue": {
     "text": "Liner capsizes in rough seas — it's flashed up before television programmes (8, two words)"
+   },
+   "solution": "TESTRISE",
+   "alteration": {
+    "from": "TESTCARD",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "wordplaySource": "2-down",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it's flashed up before television programmes",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follows",
+       "at": 16,
+       "note": "follows says that what is named before it in the clue is placed behind what is named after it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cricket match",
+       "at": 24,
+       "gives": "TEST",
+       "note": "a Test is an international cricket match lasting up to five days"
+      },
+      {
+       "words": "Queen, for one",
+       "at": 0,
+       "gives": "CARD",
+       "note": "the queen is one of the picture cards in a pack"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shipping disaster interrupts the evening's viewing as a newsflash.",
+     "walkthrough": "Before all-day broadcasting, British channels showed a still picture of patterns for tuning the set. The entry then swaps its second half for another four-letter word.",
+     "definitionFit": "This still picture of patterns filled the screen when no broadcast was on, so viewers could adjust their sets."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flashed"
+    }
    }
   },
   {
@@ -403,6 +1119,62 @@
    "clue": {
     "text": "Settlement: one's upset the science of the crayfish",
     "enumeration": "10"
+   },
+   "solution": "ASTACOLOGY",
+   "wordplaySource": "21-down",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the science of the crayfish",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initial",
+         "at": 13,
+         "note": "initial asks for only the opening letter of the word beside it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Archbishop's",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 31,
+         "note": "upset means knocked into disorder, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "scatology",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in the colony is dismayed by research into freshwater shellfish.",
+     "walkthrough": "The definition is literal: the word comes from the Greek for a lobster or crayfish.",
+     "definitionFit": "The word joins the Greek for a lobster-like creature to the ending that means a field of study."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
    }
   },
   {
@@ -415,6 +1187,42 @@
    "length": 9,
    "clue": {
     "text": "Constant thought — tell it all over the place (9, two words)"
+   },
+   "solution": "FIXEDIDEA",
+   "wordplaySource": "22-down",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Constant thought",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Corrected",
+       "at": 0,
+       "gives": "FIXED",
+       "note": "to fix something is to put it right"
+      },
+      {
+       "words": "impression",
+       "at": 10,
+       "gives": "IDEA",
+       "note": "an idea can be a vague impression or notion"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone with one thing on their mind cannot stop blabbing about it.",
+     "walkthrough": "Each word of the definition matches one word of the answer, and the wordplay uses other senses of the same two words.",
+     "definitionFit": "An obsession stays in the mind and does not change."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Constant"
+    }
    }
   },
   {
@@ -427,6 +1235,20 @@
    "length": 8,
    "clue": {
     "text": "Gilbert & Sullivan include simply ludicrous instrument part (8, two words)"
+   },
+   "solution": "LEAPLIPS",
+   "alteration": {
+    "from": "GYMSLIPS",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotationWithheld": {
+    "why": "Parsed, but not fileable: the preamble swaps definitions between clues, so 'instrument part' in this clue defines another entry, and this one is defined by 'clothing suitable for bars?' printed elsewhere. definitionSource is refused because DEFINITION_ELSEWHERE in tools/definitions.py does not match this preamble, and without it the displaced words fail linkVocab. Wordplay: ins{include}([Gilbert & Sullivan]GS, ana{ludicrous}([simply]))",
+    "clue": "Gilbert & Sullivan include simply ludicrous instrument part (8, two words)",
+    "answer": "LEAPLIPS"
    }
   },
   {
@@ -440,6 +1262,41 @@
    "clue": {
     "text": "Staid uniform's ordered — it lasts one day longer than most",
     "enumeration": "6"
+   },
+   "solution": "AUDITS",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "ordered",
+       "at": 16,
+       "note": "ordered means put into an arrangement, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Staid",
+       "at": 0
+      },
+      {
+       "words": "uniform's",
+       "at": 6,
+       "gives": "U",
+       "note": "Uniform stands for U in the radio alphabet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drab outfit is sent for and proves unusually hard-wearing.",
+     "walkthrough": "'Uniform' looks like clothing, but it is one letter, from the alphabet used over the radio.",
+     "definitionFit": "The displaced definition is 'Examines records': an accountant who checks a company's books does this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "uniform's"
+    }
    }
   },
   {
@@ -453,6 +1310,52 @@
    "clue": {
     "text": "Archbishop's initial scatology upset poetic elements",
     "enumeration": "6"
+   },
+   "solution": "PAEONS",
+   "wordplaySource": "12-down",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "poetic elements",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Settlement",
+       "at": 0,
+       "gives": "PA",
+       "note": "a pa is a Maori fort or settlement in New Zealand"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 18,
+         "note": "upset means knocked into disorder, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one's",
+         "at": 12
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bishop's early toilet humour offends lovers of verse.",
+     "walkthrough": "The definition is a kind of metrical foot, four syllables of which one is long. 'Settlement' is the Maori word pa.",
+     "definitionFit": "Each is a metrical foot of one long and three short syllables, a building block of verse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "initial"
+    }
    }
   },
   {
@@ -466,6 +1369,41 @@
    "clue": {
     "text": "Corrected impression (not a big deal)",
     "enumeration": "6"
+   },
+   "solution": "LITTLE",
+   "wordplaySource": "15-down",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not a big deal",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "all over the place",
+       "at": 27,
+       "note": "all over the place means scattered in disorder, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tell it",
+       "at": 19
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's mistaken view was put right, and it hardly mattered.",
+     "walkthrough": "The brackets make the definition look like an aside.",
+     "definitionFit": "Something small or trivial is of no great importance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "deal"
+    }
    }
   },
   {
@@ -479,6 +1417,57 @@
    "clue": {
     "text": "Provide permanent support for some drunkard Eastender",
     "enumeration": "5"
+   },
+   "solution": "ENDOW",
+   "wordplaySource": "11-across",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Provide permanent support for",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "to begin with",
+       "at": 46,
+       "note": "to begin with asks for only the opening letter of each word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "eat",
+       "at": 20
+      },
+      {
+       "words": "nuts",
+       "at": 24
+      },
+      {
+       "words": "daily",
+       "at": 29
+      },
+      {
+       "words": "or",
+       "at": 36
+      },
+      {
+       "words": "worms",
+       "at": 39
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tipsy Londoner needs someone to hold them up for good.",
+     "walkthrough": "'Support' is financial: a gift of money whose income goes on for ever.",
+     "definitionFit": "To give a college or hospital a lasting income is to fund it for good."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "support"
+    }
    }
   },
   {
@@ -492,6 +1481,53 @@
    "clue": {
     "text": "After reshuffle, reinstate sixth cabinet member, eager and excited",
     "enumeration": "4"
+   },
+   "solution": "AGOG",
+   "wordplaySource": "18-across",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "eager and excited",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "initially",
+       "at": 54,
+       "note": "initially asks for only the opening letter of each word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "always",
+       "at": 19
+      },
+      {
+       "words": "galvanise",
+       "at": 26
+      },
+      {
+       "words": "one's",
+       "at": 36
+      },
+      {
+       "words": "generosity",
+       "at": 42
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sacked minister is thrilled to be back in government.",
+     "walkthrough": "The 'cabinet member' is not a politician but wordplay for a different answer.",
+     "definitionFit": "Someone all keyed up with anticipation is in this state."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cabinet"
+    }
    }
   },
   {
@@ -505,6 +1541,35 @@
    "clue": {
     "text": "Officer (Irish) not yet ready",
     "enumeration": "4"
+   },
+   "solution": "COIR",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Officer",
+       "at": 0,
+       "gives": "CO",
+       "note": "CO is the abbreviation for commanding officer"
+      },
+      {
+       "words": "Irish",
+       "at": 9,
+       "gives": "IR"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier from Dublin needs a few more minutes.",
+     "walkthrough": "'Irish' is not describing the officer: the brackets hold a separate piece.",
+     "definitionFit": "The displaced definition is 'plant fibre': it comes from the husk of the coconut and is used for matting and rope."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Officer"
+    }
    }
   }
  ]
