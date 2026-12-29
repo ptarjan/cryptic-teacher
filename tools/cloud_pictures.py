@@ -122,7 +122,8 @@ class Home:
             run(["git", "init", "-q", "--bare", str(self.dir)], check=True, capture_output=True, timeout=60)
 
     def git(self, *args, **how):
-        got = self.run(["git", "--git-dir", str(self.dir), *args], capture_output=True, text=True, timeout=600, **how)
+        got = self.run(["git", "--git-dir", str(self.dir), *args], stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                       text=True, timeout=600, **how)
         if got.returncode:
             said = (got.stderr or "").replace(self.name, "it").replace(self.name.split("/")[1], "it").strip()[-300:]
             raise (Raced if "rejected]" in (got.stderr or "") else OSError)(
