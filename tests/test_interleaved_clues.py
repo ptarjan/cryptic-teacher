@@ -55,7 +55,8 @@ check("the clue's own number", False, pi.names_a_light("37-down", {**own, "37-do
 for held in ("A boat, scene of final", "Vessel seen in boat, scene of final"):
     run_in = {"9-across": "Rebellion: it would 23A boat, scene of final", "23-across": held}
     check(f"a clue run in, beside {held!r}", False, pi.names_a_light("9-across", run_in, set(run_in)))
-for corrected, light6, want in ((said, "Furious with Port Corporation", 0), (None, "First to extract gunge", 1),
+# "Be first to arrive" holds the words after 21 down's "6D", so names_a_light refuses it and only the correction lets it pass.
+for corrected, light6, want in ((said, "Be first to arrive", 0), (None, "Be first to arrive", 1),
                                 (None, "Furious with Port Corporation", 0)):
     lights["6-down"] = light6
     pi.corrected_clue = lambda pid, lid, c=corrected: c if lid == "21-down" else None
