@@ -38,6 +38,7 @@ import puzzle_write
 import source_rows
 import puzzle_io
 import json
+import integrity_dates
 import part_checkout
 import puzzle_integrity as pi
 import quotes
@@ -241,7 +242,7 @@ def corpus():
     seen = set()
     # In CI a puzzle nothing was wrong with is read again when its file, its rows of the tables or the code moves.
     kept = _swept.Kept(f"puzzle_invariants-{SLICE}", {
-        "puzzle_io": {"read_puzzle_file"}, "puzzle_integrity": {"check_setter", "date_of"}, "series": {"of"},
+        "puzzle_io": {"read_puzzle_file"}, "puzzle_integrity": {"check_setter"}, "integrity_dates": {"dated_row"}, "series": {"of"},
         "check_source_answer_table": {"row_problems"}, "groups": {"entry_id", "is_pointer"}, "provenance": {"OCR_CHANNELS"},
         "validate_committed": {"edit_distance"},
         "validate_annotations": {"clue_row_disk_problems", "page_read", "web_page_read", "ocr_misread_edits", "OCR_MISREAD_EDITS"},
@@ -253,20 +254,20 @@ def corpus():
         seen.add(path.stem)
         key = kept.key(path, rows.rows_of(path.stem)) if kept.at else None
         if key in kept:
-            series, number, day, pid = kept.get(key)
-            held.append((series, number, day and datetime.date.fromisoformat(day), pid))
+            series, number, day, pid, jumbo = kept.get(key)
+            held.append((series, number, day and datetime.date.fromisoformat(day), pid, jumbo))
             rows.passed(path.stem)
             before += 1
             continue
         z, faults = puzzle_io.read_puzzle_file(path), len(flags) + len(astray)
         if (series_meta.of(z) or "cryptic") != series_of(path.stem):
             astray.append(z["id"])   # its series' other puzzles may be in another slice
-        held.append((series_meta.of(z), z["number"], pi.date_of(z), z["id"]))
+        held.append(integrity_dates.dated_row(z))
         pi.check_setter(z, flags)
         rows.take(path.stem, z)
         if len(flags) + len(astray) == faults and rows.found_right(path.stem):
-            series, number, day, pid = held[-1]
-            kept.put(key, [series, number, day and day.isoformat(), pid])
+            series, number, day, pid, jumbo = held[-1]
+            kept.put(key, [series, number, day and day.isoformat(), pid, jumbo])
     kept.save()
     pi.check_dates(held, flags)
     print(f"ASTRAY {astray[:5]}")

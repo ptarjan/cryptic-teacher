@@ -27,7 +27,7 @@ import reprints
 import series as series_meta
 import sharded_table
 from clue_index import MIN_CLUES, THRESHOLD, ClueIndex, clue_keys, known_copy
-from integrity_dates import check_dates, date_of, newest_today
+from integrity_dates import check_dates, date_of, dated_row, newest_today
 from puzzle_io import read_puzzle_view
 from puzzle_write import held_book_yields
 
@@ -107,8 +107,7 @@ def _findings(path, puzzle):
     flags = []
     check_filed(path, puzzle, flags)
     pid = puzzle["id"]
-    held = (series_meta.of(puzzle) or "cryptic", puzzle["number"], date_of(puzzle), pid)
-    row = (pid, puzzle_integrity.content_hash(puzzle), clue_keys(puzzle), held)
+    row = (pid, puzzle_integrity.content_hash(puzzle), clue_keys(puzzle), dated_row(puzzle))
     puzzle_integrity.check_puzzle(puzzle, _TODAY, flags)
     return flags, row
 
@@ -487,9 +486,7 @@ def _summary(path):
     """_one_file's cross-file row alone, for a file the run does not judge."""
     import puzzle_integrity  # lazy: it imports this module
     puzzle = read_puzzle_view(path)
-    pid = puzzle["id"]
-    return (pid, puzzle_integrity.content_hash(puzzle), clue_keys(puzzle),
-            (series_meta.of(puzzle) or "cryptic", puzzle["number"], date_of(puzzle), pid))
+    return puzzle["id"], puzzle_integrity.content_hash(puzzle), clue_keys(puzzle), dated_row(puzzle)
 
 
 def _neardups(conn, cached, files, paths, mine_rows):

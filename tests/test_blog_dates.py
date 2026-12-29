@@ -120,14 +120,19 @@ def ft_day(new, filed):
     except puzzle_integrity.RefusedWrite as e:
         said.append(str(e))
     (folder / f"ftcryptic-{new[0]}.json").write_text(json.dumps(puzzle(*new)))
+    for path in folder.iterdir():
+        path.unlink()   # the corpus check judges by its rows alone
     found = []
-    integrity_dates.check_dates([("ftcryptic", n, D.fromisoformat(d), f"ftcryptic-{n}") for n, d, _ in (new, *filed)], found)
+    integrity_dates.check_dates([integrity_dates.dated_row(puzzle(*one)) for one in (new, *filed)], found)
     return bool(said), bool(found)
 
 
 SAT, FRI = "2023-08-26", "2023-08-25"
 check("a jumbo is filed on the day of the prize numbered next", ft_day((17505, SAT, 23), [(17506, SAT, 15)]) == (False, False))
 check("...and the prize beside a jumbo filed first", ft_day((17506, SAT, 15), [(17505, SAT, 23)]) == (False, False))
+flags = []
+integrity_dates.check_dates([("ftcryptic", n, D(2023, 8, 26), f"ftcryptic-{n}") for n in (17505, 17506)], flags)
+check("a row that does not say it is a jumbo's is not one", [f[:2] for f in flags] == [("DATE", "ftcryptic-17506")])
 check("two ordinary puzzles share no day", ft_day((17505, SAT, 15), [(17506, SAT, 15)]) == (True, True))
 check("nor do two jumbos", ft_day((17505, SAT, 23), [(17506, SAT, 23)]) == (True, True))
 check("nor a jumbo and the puzzle before it", ft_day((17505, FRI, 23), [(17504, FRI, 15)]) == (True, True))

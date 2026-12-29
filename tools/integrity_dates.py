@@ -50,6 +50,11 @@ def is_jumbo(puzzle):
     return most is not None and ((puzzle.get("dimensions") or {}).get("rows") or 0) > most
 
 
+def dated_row(puzzle):
+    """What check_dates weighs a puzzle by, and the audit caches: (series, number, day, id, is_jumbo)."""
+    return series_meta.of(puzzle) or "cryptic", puzzle["number"], date_of(puzzle), puzzle["id"], is_jumbo(puzzle)
+
+
 def filed_jumbo(pid, day):
     """is_jumbo of the filed puzzle `pid`, dated `day`; read from HEAD where a sparse checkout leaves it out."""
     path = puzzle_paths.find(pid)
@@ -59,7 +64,7 @@ def filed_jumbo(pid, day):
     return bool(source) and is_jumbo(json.loads(source))
 
 
-def shares_day(below, above, jumbo=filed_jumbo):
+def shares_day(below, above, jumbo):
     """May `below` and `above`, each (number, day, id), have one date? Only a jumbo and the ordinary puzzle numbered
     next after it. `jumbo(id, day)` says whether a puzzle is one, asked only of a pair that could."""
     (a, da, first), (b, db, second) = below, above
@@ -72,11 +77,14 @@ def check_dates(held, flags):
     """A series' dates rise with its numbers: one puzzle per issue, numbered in
     the order they are printed. A later number dated on or before an earlier
     one is a date read off the wrong day, but for a jumbo's (shares_day). A series that renumbered
-    (series.py renumberedBelow) is checked one numbering at a time. `held` is (series, number, day, id)
-    per puzzle, the day a datetime.date or None."""
+    (series.py renumberedBelow) is checked one numbering at a time. `held` is a dated_row
+    per puzzle, the day a datetime.date or None; one without its last field is no jumbo. No puzzle is read here: the
+    audit runs where the others are not on disk and git has no network to fetch them."""
     import puzzle_integrity  # lazy: it imports this module
-    by_series = defaultdict(list)
-    for series, number, date, pid in held:
+    by_series, jumbos = defaultdict(list), set()
+    for series, number, date, pid, *jumbo in held:
+        if any(jumbo):
+            jumbos.add(pid)
         if not series_meta.is_book(series) and not series_meta.is_special(series, number):
             restart = series_meta.meta(series).get("renumberedBelow")
             run = (series, bool(restart and number < restart))
@@ -88,7 +96,7 @@ def check_dates(held, flags):
             flags.extend(weekday_flags(series, n, day, pid))
         for before, after in pairwise(dated):
             (a, da, _), (_b, db, pid) = before, after
-            if db <= da and not shares_day(before, after):
+            if db <= da and not shares_day(before, after, lambda who, _day: who in jumbos):
                 finding = f"dated {db}, not after {series}-{a}'s {da}"
                 if (pid, finding) not in puzzle_integrity.PUBLISHED_WRONG:
                     flags.append(("DATE", pid, finding))
