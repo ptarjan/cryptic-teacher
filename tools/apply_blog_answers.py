@@ -1020,7 +1020,9 @@ def judge(puzzle, rec, partial=False):
     With `partial`, a post that gives no line for a few lights is accepted:
     the lights missing from the fill are the ones to mark as left out."""
     fill, problems = blog_fill(puzzle, rec)
-    wrong = misread(puzzle, fill) if partial else set()
+    # A light the file answers is never left out as misread: its line is held to that answer below.
+    held = {entry_id(e) for e in puzzle["entries"] if (e.get("solution") or "").strip()}
+    wrong = misread(puzzle, fill) - held if partial else set()
     problems = problems + [f"{eid}: {fill[eid]} clashes with an answer across it" for eid in sorted(wrong)]
     fill = {k: v for k, v in fill.items() if k not in wrong}
     # The omitted lights are the ones whose line carries no answer of the
