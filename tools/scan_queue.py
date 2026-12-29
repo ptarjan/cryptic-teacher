@@ -1517,13 +1517,16 @@ def redo_requests():
     (12-04: 5,104 open there, 8 here). Derived from the repo's tables and the ledgers, so the re-read closes it
     on every machine."""
     import sharded_table
-    # By name, so the filers' static reach does not take in the annotation's modules.
-    waiting = set(importlib.import_module("shape_queue").pending())
-    ids = waiting & {k.split("/", 1)[0] for k in sharded_table.load("source_clue_wrong")}
+    ids = {k.split("/", 1)[0] for k in sharded_table.load("source_clue_wrong")}
     t = when(REDO_BEFORE)
-    asked = [{**r, "why": [HINT_REDO]} for r in open_requests() if r["id"] in waiting]
-    return asked + [{"id": i, "filer": f, "source": key, "why": [HINT_REDO], "requestedAt": REDO_BEFORE}
-            for i, (f, key, row) in _sorted_sources(sources())[0] if i in ids and read_before(row, t)]
+    asked = open_requests()
+    unread = [(i, f, key) for i, (f, key, row) in _sorted_sources(sources())[0] if i in ids and read_before(row, t)]
+    # Only these ids are looked up in the queue: judging the whole of it reads every puzzle it names.
+    # By name, so the filers' static reach does not take in the annotation's modules.
+    waiting = importlib.import_module("shape_queue").pending_of({r["id"] for r in asked} | {i for i, _, _ in unread})
+    return [{**r, "why": [HINT_REDO]} for r in asked if r["id"] in waiting] + [
+        {"id": i, "filer": f, "source": key, "why": [HINT_REDO], "requestedAt": REDO_BEFORE}
+        for i, f, key in unread if i in waiting]
 
 
 def all_open_requests():

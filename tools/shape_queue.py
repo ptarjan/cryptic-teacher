@@ -278,6 +278,12 @@ def pending():
     return _pending_cache["pending"]
 
 
+def pending_of(ids):
+    """pending() for these puzzle ids alone, reading no other puzzle: a caller with a few ids does not list the
+    folders of every series the queue names."""
+    return {pid: left for pid, want in _untried().items() if pid in ids and (left := _redone(pid, want))}
+
+
 def release(cause):
     """Put every row held for `cause` back in the queue as never tried: what it waited for (a rule, a form)
     is there. Returns the ids."""

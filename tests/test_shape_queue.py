@@ -239,6 +239,13 @@ check("releasing a cause names its rows", Q.release("link-phrase") == ["m-1#1a"]
 check("... and puts them back untried, the other cause's kept", Q.load_all() == [
     {"id": "m-1#1a", "reason": "x"}, {"id": "m-2#2d", "reason": "yy", "cause": "no-indicator"}])
 check("... so a run takes them", Q.pending() == {"m-1": {"1a": "x"}})
+# pending_of() judges the puzzles it is asked for alone: a sweep of the queue's puzzles lists their folders.
+Q.PATH.write_text(json.dumps([{"id": "m-1#1a", "reason": "x"}, {"id": "m-2#2d", "reason": "yy"}]))
+real_redone, judged = Q._redone, []
+Q._redone = lambda pid, want, puzzle=None: judged.append(pid) or real_redone(pid, want, puzzle)
+check("pending_of gives the asked puzzle's rows", Q.pending_of({"m-2", "m-3"}) == {"m-2": {"2d": "yy"}})
+check("... and judges no other puzzle", judged == ["m-2"])
+Q._redone = real_redone
 # flagged() judges one puzzle's own rows, from the puzzle in hand: it looks up no file, its own or another row's.
 def no_lookup(pid):
     raise AssertionError(f"flagged() looked up {pid}")
