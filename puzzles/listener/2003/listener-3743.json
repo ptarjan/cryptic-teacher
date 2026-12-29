@@ -24,6 +24,13 @@
    "words": "the extra letters arising from the remaining clues; in each of these, the wordplay leads to the defined answer (to be entered) plus the extra letter"
   }
  ],
+ "messages": [
+  {
+   "text": "THE GREAT AUK IS SADLY EXTINCT",
+   "kind": "extra",
+   "order": "clues"
+  }
+ ],
  "dimensions": {
   "cols": 13,
   "rows": 13
@@ -52,8 +59,26 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-29",
+  "check": "45 entries, 100 crossings, 0 conflicts",
+  "looked": {
+   "4-across": {
+    "answer": "GUILLEMOT",
+    "sure": 96,
+    "flag": false
+   },
+   "39-across": {
+    "answer": "LITTLEAUK",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -66,6 +91,66 @@
    "clue": {
     "text": "Chase about the centre of Ripon for a nail",
     "enumeration": "4"
+   },
+   "solution": "PICK",
+   "alteration": {
+    "from": "SPICK",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a nail",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 6,
+       "note": "about can mean surrounding, so one piece is wrapped round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Chase",
+       "at": 0,
+       "gives": "SICK",
+       "note": "to sick (or sic) a dog on someone is to set it to chase them"
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "the centre of",
+         "at": 12,
+         "note": "the centre of something is its mid-point, so only the letter standing there is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ripon",
+         "at": 26
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hurries round a Yorkshire cathedral city looking for a bit of ironmongery.",
+     "walkthrough": "Ripon is a small cathedral city in Yorkshire, there only for its middle letter. The word clued loses its first letter before it goes into the grid.",
+     "definitionFit": "Spick is an old word for a spike or metal fastener, surviving in 'spick and span'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Chase"
+    }
    }
   },
   {
@@ -79,6 +164,27 @@
    "clue": {
     "text": "See preamble",
     "enumeration": "9"
+   },
+   "solution": "GUILLEMOT",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "See preamble",
+       "at": 0,
+       "note": "the clue sends you to the puzzle's introduction, which says what sort of thing belongs here"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue only points to the preamble, so the word has to come from the crossing letters.",
+     "definitionFit": "This is a dark brown and white North Atlantic seabird that nests on cliff ledges, one of the two such birds placed unaltered in the grid."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -92,6 +198,54 @@
    "clue": {
     "text": "Once backward sailor set up",
     "enumeration": "6"
+   },
+   "solution": "ARREAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Once backward",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "sailor",
+         "at": 14,
+         "gives": "TAR",
+         "note": "tar is an old informal word for a seaman"
+        },
+        {
+         "gives": "T"
+        }
+       ],
+       "device": true
+      },
+      {
+       "words": "set up",
+       "at": 21,
+       "gives": "REAR",
+       "note": "to rear a building or monument is to erect it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaman who used to be shy has been framed.",
+     "walkthrough": "'Backward' looks like a reversal signal, but it belongs to the definition, with 'Once' marking an obsolete word. The spare letter is T.",
+     "definitionFit": "In older English this was an adverb meaning behind or to the rear; today only the noun for overdue debts is common."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "backward"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "T"
+    }
    }
   },
   {
@@ -105,6 +259,71 @@
    "clue": {
     "text": "Orderly concealed in outskirts of Tilbury",
     "enumeration": "4"
+   },
+   "solution": "TIDY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Orderly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "one piece sits within another, as something lies in its surroundings"
+      }
+     ],
+     "parts": [
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "outskirts of",
+         "at": 21,
+         "note": "the outskirts of a place are its edges, so take the first and last letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Tilbury",
+         "at": 34
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "concealed",
+         "at": 8,
+         "gives": "HID",
+         "note": "hid is the past tense of hide, so it means concealed"
+        },
+        {
+         "gives": "H"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hospital attendant is lying low on the edge of an Essex port.",
+     "walkthrough": "Tilbury is a port on the Thames in Essex. The spare letter is H.",
+     "definitionFit": "Both adjectives describe a room or a desk where everything is neat and in its place."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Orderly"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "H"
+    }
    }
   },
   {
@@ -118,6 +337,37 @@
    "clue": {
     "text": "The old follow Edmund's track of blood",
     "enumeration": "8"
+   },
+   "solution": "PERSUADE",
+   "alteration": {
+    "from": "PERSUE",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The old follow",
+      "at": 0,
+      "meaning": "an obsolete spelling of the verb meaning to chase or go after"
+     },
+     {
+      "text": "Edmund's track of blood",
+      "at": 15,
+      "meaning": "Edmund is the poet Edmund Spenser, who used this noun for the bloody trail of a wounded animal"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Edmund' is the usual nod to Edmund Spenser, whose spellings and rare words fill dictionaries. The word clued gains two letters before it goes into the grid.",
+     "definitionFit": "One sense is an antique form of the verb to chase, the other Spenser's hunting term for the trail left by a wounded beast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Edmund's"
+    }
    }
   },
   {
@@ -131,6 +381,66 @@
    "clue": {
     "text": "Local ones returning sank and stopped",
     "enumeration": "7"
+   },
+   "solution": "SNUBBED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stopped",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returning",
+         "at": 11,
+         "note": "returning means coming back, so what it applies to is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Local ones",
+         "at": 0,
+         "gives": "UNS",
+         "note": "un is a dialect form of 'one', as in 'a good 'un', so several are uns"
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "sank",
+         "at": 21,
+         "gives": "EBBED",
+         "note": "ebbed means receded or sank, as a tide does"
+        },
+        {
+         "gives": "E"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People from the area were on their way home when their boat went down and halted.",
+     "walkthrough": "'Local' marks a dialect word here, not a neighbour or a pub. The spare letter is E.",
+     "definitionFit": "To snub a rope or a moving boat is to check it suddenly, bringing it to a halt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Local"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "E"
+    }
    }
   },
   {
@@ -144,6 +454,54 @@
    "clue": {
     "text": "Foreign house about to decline",
     "enumeration": "4"
+   },
+   "solution": "CASA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Foreign house",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "about",
+       "at": 14,
+       "gives": "CA",
+       "note": "CA is an abbreviation of circa, meaning about"
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "to decline",
+         "at": 20,
+         "gives": "SAG",
+         "note": "to sag is to sink or fall away"
+        },
+        {
+         "gives": "G"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An overseas trading firm is on the point of going downhill.",
+     "walkthrough": "'About to' reads as one phrase, on the point of; split it, and 'about' stands alone. The spare letter is G.",
+     "definitionFit": "It is the ordinary word for a home in Spanish and Italian."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "G"
+    }
    }
   },
   {
@@ -157,6 +515,59 @@
    "clue": {
     "text": "Wrenching joint from Bishop in Spain",
     "enumeration": "6"
+   },
+   "solution": "SPRAIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wrenching joint",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 28,
+       "note": "one piece goes within the other, as a person might be in a country"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Spain",
+       "at": 31
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "Bishop",
+         "at": 21,
+         "gives": "RR",
+         "note": "RR stands for Right Reverend, the style of a bishop"
+        },
+        {
+         "gives": "R"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clergyman in Iberia supplies a twisted knee.",
+     "walkthrough": "The spare letter is R: the cleric's abbreviation has two of them and the answer needs only one.",
+     "definitionFit": "It names the injury caused by twisting the ligaments of an ankle or wrist."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Wrenching"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "R"
+    }
    }
   },
   {
@@ -170,6 +581,70 @@
    "clue": {
     "text": "Case of explosives for safe containing a diamond",
     "enumeration": "6"
+   },
+   "solution": "PETARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Case of explosives",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "containing",
+         "at": 28,
+         "note": "containing means holding inside, so this piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "parts": [
+          {
+           "words": "safe",
+           "at": 23,
+           "gives": "PETER",
+           "note": "peter is criminals' slang for a safe"
+          },
+          {
+           "gives": "E"
+          }
+         ],
+         "device": true
+        },
+        {
+         "words": "a",
+         "at": 39
+        }
+       ]
+      },
+      {
+       "words": "diamond",
+       "at": 41,
+       "gives": "D",
+       "note": "D is the abbreviation for diamonds in cards"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Burglars have a box of dynamite ready to blow open a strongroom with a gem in it.",
+     "walkthrough": "Only the 'a' goes into the safe; the 'diamond' stands after it. The spare letter is E.",
+     "definitionFit": "It was a container of gunpowder used to blow in gates and walls, remembered in the phrase about being hoist."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "diamond"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "E"
+    }
    }
   },
   {
@@ -183,6 +658,58 @@
    "clue": {
     "text": "Raptor to endure a high wind",
     "enumeration": "9"
+   },
+   "solution": "STANDGALE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Raptor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "to endure",
+         "at": 7,
+         "gives": "STAND",
+         "note": "to stand something is to bear or endure it"
+        },
+        {
+         "words": "a",
+         "at": 17
+        },
+        {
+         "words": "high wind",
+         "at": 19,
+         "gives": "GALE",
+         "note": "a gale is a very strong wind"
+        }
+       ]
+      },
+      {
+       "gives": "A"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A bird of prey faces having to put up with stormy weather.",
+     "walkthrough": "The spare letter is A, supplied by the clue's own 'a'.",
+     "definitionFit": "It is an old variant of 'staniel', a name for the kestrel, a small falcon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "high"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "A"
+    }
    }
   },
   {
@@ -196,6 +723,47 @@
    "clue": {
     "text": "River flowing through Barriomartin",
     "enumeration": "5"
+   },
+   "solution": "RADIO",
+   "alteration": {
+    "from": "RIO",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "River",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "flowing through",
+       "at": 6,
+       "note": "a river flowing through a place runs inside it, so look for a run of letters within the word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Barriomartin",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stream makes its way across a Spanish-sounding town.",
+     "walkthrough": "The place name exists only to carry the word. The word clued gains two letters before it goes into the grid.",
+     "definitionFit": "It is the Spanish and Portuguese word for a large natural stream, as in the Grande on the Texas border."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -209,6 +777,56 @@
    "clue": {
     "text": "Rage and passion without force",
     "enumeration": "5"
+   },
+   "solution": "IRADE",
+   "alteration": {
+    "from": "IRE",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 17,
+       "note": "without means lacking, so something is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "passion",
+       "at": 9,
+       "gives": "FIRE",
+       "note": "fire can mean ardour or passion"
+      },
+      {
+       "words": "force",
+       "at": 25,
+       "gives": "F",
+       "note": "F is the physics symbol for force"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is full of fury and ardour but never turns violent.",
+     "walkthrough": "The word clued gains two letters before it goes into the grid.",
+     "definitionFit": "Both are words for intense anger, the first now mainly literary."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "force"
+    }
    }
   },
   {
@@ -222,6 +840,83 @@
    "clue": {
     "text": "Constipated gents with temperature running quickly back",
     "enumeration": "9"
+   },
+   "solution": "STEGNOTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Constipated",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "running",
+         "at": 35,
+         "note": "running suggests liquid, unfixed movement, so the letters shift about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gents",
+         "at": 12
+        },
+        {
+         "op": "deletion",
+         "parts": [
+          {
+           "words": "temperature",
+           "at": 23,
+           "gives": "T",
+           "note": "T is the symbol for temperature"
+          },
+          {
+           "gives": "T"
+          }
+         ],
+         "device": true
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 51,
+         "note": "back tells you to read a piece in the opposite direction"
+        }
+       ],
+       "parts": [
+        {
+         "words": "quickly",
+         "at": 43,
+         "gives": "CITO",
+         "note": "cito is a Latin adverb for quickly, used in prescriptions"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Feverish men with bowel trouble are hurrying back from somewhere.",
+     "walkthrough": "'Gents' hints at the lavatory, but it is only letters. The Latin 'cito' is a prescription-writer's word. The spare letter is T.",
+     "definitionFit": "It is a medical adjective for something that stops the bowels or closes the pores."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "running"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "T"
+    }
    }
   },
   {
@@ -235,6 +930,60 @@
    "clue": {
     "text": "Eagerly desire old tree on Yorkshire river",
     "enumeration": "6"
+   },
+   "solution": "ASPIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eagerly desire",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 24,
+       "note": "on means next to or attached to, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "old tree",
+       "at": 15,
+       "gives": "ASP",
+       "note": "asp is an old name for the aspen, a kind of poplar"
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "Yorkshire river",
+         "at": 27,
+         "gives": "AIRE",
+         "note": "the Aire flows through Leeds in Yorkshire"
+        },
+        {
+         "gives": "A"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone longs for an ancient oak on the banks of a northern stream.",
+     "walkthrough": "The Aire is the river of Leeds, in northern England. The spare letter is A.",
+     "definitionFit": "To have a high ambition is to long keenly for something above you."
+    },
+    "features": {
+     "aptDefinition": false
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "A"
+    }
    }
   },
   {
@@ -248,6 +997,69 @@
    "clue": {
     "text": "Peasant from Uruguay — one lacking enterprise mostly",
     "enumeration": "6"
+   },
+   "solution": "RUSTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Peasant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Uruguay",
+         "at": 13,
+         "gives": "URU",
+         "note": "URU is the international sporting code for Uruguay"
+        },
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "mostly",
+           "at": 46,
+           "note": "mostly means not entirely, so the final letter is dropped"
+          }
+         ],
+         "parts": [
+          {
+           "words": "one lacking enterprise",
+           "at": 23,
+           "gives": "STICK",
+           "note": "a stick is a dull person without initiative"
+          },
+          {
+           "gives": "K"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "gives": "U"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A South American farm worker has very little ambition.",
+     "walkthrough": "The spare letter is U: the country's code has two of them and the answer needs only one.",
+     "definitionFit": "As a noun it means a country person, especially a simple or unsophisticated one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mostly"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "U"
+    }
    }
   },
   {
@@ -261,6 +1073,55 @@
    "clue": {
     "text": "Green's entering second distance run in Moscow?",
     "enumeration": "4"
+   },
+   "solution": "ERST",
+   "alteration": {
+    "from": "VERST",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "distance run in Moscow?",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "entering",
+       "at": 8,
+       "note": "entering means going in, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Green",
+       "at": 0,
+       "gives": "VERT",
+       "note": "vert is the heraldic name for green"
+      },
+      {
+       "words": "second",
+       "at": 17,
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An athlete called Green signs up for another long race in Russia.",
+     "walkthrough": "'Second distance run' reads as one race, but 'second' is a unit of time and the distance is a Russian measure. The word clued loses its first letter before it goes into the grid.",
+     "definitionFit": "It is an old Russian measure of length, a little over a kilometre."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Green's"
+    }
    }
   },
   {
@@ -274,6 +1135,58 @@
    "clue": {
     "text": "Exogamous brute ko'd rogue",
     "enumeration": "7"
+   },
+   "solution": "OUTBRED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exogamous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "rogue",
+       "at": 21,
+       "note": "a rogue animal is wild and out of control, so the letters are disordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "brute",
+       "at": 10
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "ko'd",
+         "at": 16
+        },
+        {
+         "gives": "K"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A thug who married outside the tribe knocked out a scoundrel.",
+     "walkthrough": "The spare letter is K, from the boxing abbreviation.",
+     "definitionFit": "Exogamy is marriage outside one's own group, so the offspring come from unrelated parents."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "rogue"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "K"
+    }
    }
   },
   {
@@ -287,6 +1200,55 @@
    "clue": {
     "text": "Spelaeologists affirm positively in Czechoslovakia",
     "enumeration": "8"
+   },
+   "solution": "CADAVERS",
+   "alteration": {
+    "from": "CAVERS",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spelaeologists",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 33,
+       "note": "one piece goes within the other, as people might be in a country"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Czechoslovakia",
+       "at": 36,
+       "gives": "CS",
+       "note": "CS was the international vehicle code for Czechoslovakia"
+      },
+      {
+       "words": "affirm positively",
+       "at": 15,
+       "gives": "AVER",
+       "note": "to aver is to declare something as true"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Underground explorers in a former European state are all saying yes.",
+     "walkthrough": "The country split in 1993, but its car registration code lives on in crosswords. The word clued gains two letters before it goes into the grid.",
+     "definitionFit": "These are people who explore potholes and underground passages, the informal name for students of such places."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -300,6 +1262,54 @@
    "clue": {
     "text": "Most of upright pines in the country",
     "enumeration": "4"
+   },
+   "solution": "ONES",
+   "alteration": {
+    "from": "HONES",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pines in the country",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Most of",
+       "at": 0,
+       "note": "most of a word is all but a little of it, so the last letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "upright",
+       "at": 8,
+       "gives": "HONEST",
+       "note": "an honest person is morally upright"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nearly all the tall conifers in a rural forest are standing.",
+     "walkthrough": "\"Pines\" wants to be trees; it is a verb, and 'in the country' marks it as dialect. The word clued loses its first letter before it goes into the grid.",
+     "definitionFit": "To hone is a dialect verb meaning to yearn or moan for something."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pines"
+    }
    }
   },
   {
@@ -313,6 +1323,59 @@
    "clue": {
     "text": "Line of verse he sculpted about Jerusalem",
     "enumeration": "6"
+   },
+   "solution": "SCAZON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Line of verse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "he sculpted",
+       "at": 14,
+       "gives": "SC",
+       "note": "SC is the abbreviation of Latin sculpsit, he carved it, put beside an artist's name"
+      },
+      {
+       "words": "about",
+       "at": 26,
+       "gives": "A"
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "Jerusalem",
+         "at": 32,
+         "gives": "ZION",
+         "note": "Zion is a biblical name for Jerusalem"
+        },
+        {
+         "gives": "I"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sculptor carved some poetry about a holy city.",
+     "walkthrough": "Artists signed engravings with the Latin 'sculpsit', often shortened. 'About' is no container here. The spare letter is I.",
+     "definitionFit": "It is a classical metre, a limping iambic verse whose final foot drags."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "I"
+    }
    }
   },
   {
@@ -325,6 +1388,27 @@
    "length": 9,
    "clue": {
     "text": "See preamble (9, two words)"
+   },
+   "solution": "LITTLEAUK",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "See preamble",
+       "at": 0,
+       "note": "the clue sends you to the puzzle's introduction, which says what sort of thing belongs here"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue only points to the preamble, so the phrase has to come from the crossing letters.",
+     "definitionFit": "This is a tiny black and white Arctic seabird, also called the dovekie, the other of the two such birds placed unaltered in the grid."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -338,6 +1422,36 @@
    "clue": {
     "text": "Scots tax restriction",
     "enumeration": "4"
+   },
+   "solution": "TENT",
+   "alteration": {
+    "from": "STENT",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scots tax",
+      "at": 0,
+      "meaning": "a Scots word for an assessment or levy on property"
+     },
+     {
+      "text": "restriction",
+      "at": 10,
+      "meaning": "a variant of 'stint', a limit on what is allowed"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The levy is a dictionary Scotticism, nothing to do with the surgical tube of the same spelling. The word clued loses its first letter before it goes into the grid.",
+     "definitionFit": "In Scotland it was a levy assessed on property, and as a form of 'stint' it means a limit."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -351,6 +1465,61 @@
    "clue": {
     "text": "Action on suspect in part of story",
     "enumeration": "6"
+   },
+   "solution": "PASSUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part of story",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 7,
+       "note": "in a down clue one piece rests on another, so they stand one above the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "Action",
+         "at": 0,
+         "gives": "PASS",
+         "note": "a pass is a movement or thrust, as made by a fencer or conjuror"
+        },
+        {
+         "gives": "S"
+        }
+       ],
+       "device": true
+      },
+      {
+       "words": "suspect",
+       "at": 10,
+       "gives": "SUS",
+       "note": "sus is slang for a suspect"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One chapter of a thriller has the police moving in on their man.",
+     "walkthrough": "The spare letter is S.",
+     "definitionFit": "It is a section or canto of a medieval narrative, as in the divisions of Piers Plowman."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Action"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "S"
+    }
    }
   },
   {
@@ -364,6 +1533,65 @@
    "clue": {
     "text": "Infectious disease invades edges of Clydesdale horse's rump",
     "enumeration": "8"
+   },
+   "solution": "CROUPADE",
+   "alteration": {
+    "from": "CROUPE",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "horse's rump",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "invades",
+       "at": 19,
+       "note": "to invade is to go into, so one piece enters another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "edges of",
+         "at": 27,
+         "note": "the edges of a word are its first and last letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Clydesdale",
+         "at": 36
+        }
+       ]
+      },
+      {
+       "words": "Infectious disease",
+       "at": 0,
+       "gives": "ROUP",
+       "note": "roup is a contagious breathing disease of poultry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A heavy draught animal has a nasty infection spreading over its hindquarters.",
+     "walkthrough": "A Clydesdale is a Scottish breed of heavy draught horse, there only for its outer letters. The word clued gains two letters before it goes into the grid.",
+     "definitionFit": "It is a variant of 'croup', the hindquarters of a horse behind the saddle."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -377,6 +1605,69 @@
    "clue": {
     "text": "Breaks off without a margin",
     "enumeration": "4"
+   },
+   "solution": "KERB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "margin",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "off",
+       "at": 7,
+       "note": "off can mean gone bad or wrong, so the letters are out of order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "without",
+           "at": 11,
+           "note": "without means lacking, so something is taken away"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Breaks",
+           "at": 0
+          },
+          {
+           "words": "a",
+           "at": 19
+          }
+         ]
+        },
+        {
+         "gives": "S"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something snaps cleanly away, leaving no border.",
+     "walkthrough": "'Breaks off' reads as snapping away, but the two words do separate jobs. The spare letter is S.",
+     "definitionFit": "It is the British spelling for the stone edging of a pavement, or any border."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "off"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "S"
+    }
    }
   },
   {
@@ -390,6 +1681,72 @@
    "clue": {
     "text": "Proceed round headless farm animal in country cart",
     "enumeration": "7"
+   },
+   "solution": "GAMBADO",
+   "alteration": {
+    "from": "GAMBO",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "country cart",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 8,
+       "note": "round means surrounding, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Proceed",
+       "at": 0,
+       "gives": "GO",
+       "note": "to go is to proceed"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "headless",
+         "at": 14,
+         "note": "headless means without a head, so the first letter is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "farm animal",
+         "at": 23,
+         "gives": "LAMB",
+         "note": "a lamb is a young sheep"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Drive past a decapitated sheep in a farm wagon.",
+     "walkthrough": "The word clued gains two letters before it goes into the grid.",
+     "definitionFit": "It is a simple farm vehicle, a term used in Wales and the west of England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -403,6 +1760,54 @@
    "clue": {
     "text": "Divine swallowing ice cut into cubes",
     "enumeration": "4"
+   },
+   "solution": "ICED",
+   "alteration": {
+    "from": "DICED",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cut into cubes",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "swallowing",
+       "at": 7,
+       "note": "swallowing means taking inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Divine",
+       "at": 0,
+       "gives": "DD",
+       "note": "DD is the degree of Doctor of Divinity, held by a clergyman"
+      },
+      {
+       "words": "ice",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A heavenly being gulps down frozen blocks for a drink.",
+     "walkthrough": "'Ice cut into cubes' reads as one phrase, but the ice is only letters. A divine is a clergyman. The word clued loses its first letter before it goes into the grid.",
+     "definitionFit": "Vegetables chopped into small square pieces are described this way in recipes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Divine"
+    }
    }
   },
   {
@@ -416,6 +1821,66 @@
    "clue": {
     "text": "In France he returned to market for yarn",
     "enumeration": "5"
+   },
+   "solution": "LISLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "yarn",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returned",
+         "at": 13,
+         "note": "returned means come back, so the piece is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "In France he",
+         "at": 0,
+         "gives": "IL",
+         "note": "il is the French pronoun for he"
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "market",
+         "at": 25,
+         "gives": "SALE",
+         "note": "a sale is an occasion or opportunity for selling goods, a market for them"
+        },
+        {
+         "gives": "A"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man across the Channel goes back to the stalls to buy some wool.",
+     "walkthrough": "The spare letter is A.",
+     "definitionFit": "It is a fine, smooth twisted cotton thread used for stockings, named after a French city."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "returned"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "A"
+    }
    }
   },
   {
@@ -429,6 +1894,54 @@
    "clue": {
     "text": "Separate old gold one draws out",
     "enumeration": "7"
+   },
+   "solution": "EDUCTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one draws out",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "Separate",
+         "at": 0,
+         "gives": "DEDUCT",
+         "note": "to deduct is to take away or separate off"
+        },
+        {
+         "gives": "D"
+        }
+       ],
+       "device": true
+      },
+      {
+       "words": "old gold",
+       "at": 9,
+       "gives": "OR",
+       "note": "or is gold in heraldry, a word from Old French"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone pulls ancient coins apart from the rest.",
+     "walkthrough": "The spare letter is D: the verb for 'Separate' has two of them and the answer needs only one.",
+     "definitionFit": "To educe is to bring forth or extract, and this is the agent or device that does it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Separate"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "D"
+    }
    }
   },
   {
@@ -442,6 +1955,54 @@
    "clue": {
     "text": "Chances for aged surgeon",
     "enumeration": "4"
+   },
+   "solution": "ODDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chances",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "aged",
+         "at": 12,
+         "gives": "OLD",
+         "note": "someone aged is old"
+        },
+        {
+         "gives": "L"
+        }
+       ],
+       "device": true
+      },
+      {
+       "words": "surgeon",
+       "at": 17,
+       "gives": "DS",
+       "note": "DS stands for dental surgeon"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly doctor still has opportunities.",
+     "walkthrough": "The surgeon here is a dentist. The spare letter is L.",
+     "definitionFit": "In betting and in ordinary speech this is the likelihood of something happening."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "surgeon"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "L"
+    }
    }
   },
   {
@@ -455,6 +2016,49 @@
    "clue": {
     "text": "Part of Chartres is very French",
     "enumeration": "6"
+   },
+   "solution": "TREADS",
+   "alteration": {
+    "from": "TRES",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "very French",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Part of",
+       "at": 0,
+       "note": "part of a word is only some of its letters, taken as they stand"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Chartres",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One quarter of a cathedral city is typically Gallic.",
+     "walkthrough": "\"Very French\" sounds like a description of a place; it asks for the French word for 'very'. The word clued gains two letters before it goes into the grid.",
+     "definitionFit": "It is the adverb a Parisian puts before 'bien' to strengthen it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "very"
+    }
    }
   },
   {
@@ -468,6 +2072,60 @@
    "clue": {
     "text": "Scots lawyer's reply \"Test one strand\"",
     "enumeration": "6"
+   },
+   "solution": "TRIPLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scots lawyer's reply",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "Test",
+         "at": 22,
+         "gives": "TRY",
+         "note": "to try something is to test it"
+        },
+        {
+         "gives": "Y"
+        }
+       ],
+       "device": true
+      },
+      {
+       "words": "one",
+       "at": 27,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "strand",
+       "at": 31,
+       "gives": "PLY",
+       "note": "a ply is a single strand of yarn or rope"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Edinburgh solicitor tells someone to examine a single thread of evidence.",
+     "walkthrough": "The spare letter is Y.",
+     "definitionFit": "In old Scottish court pleading, the pursuer made this third-round response to the defender's duply."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "strand"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "Y"
+    }
    }
   },
   {
@@ -481,6 +2139,58 @@
    "clue": {
     "text": "Forms of insects between moults in formal Roman art",
     "enumeration": "7"
+   },
+   "solution": "INSTARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Forms of insects between moults",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in",
+       "at": 32
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "formal",
+         "at": 35,
+         "gives": "SET",
+         "note": "set can mean fixed or formal, as in a set speech"
+        },
+        {
+         "gives": "E"
+        }
+       ],
+       "device": true
+      },
+      {
+       "words": "Roman art",
+       "at": 42,
+       "gives": "ARS",
+       "note": "ars is the Latin word for art"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Classical mosaics show bugs at various stages of growth.",
+     "walkthrough": "'Roman art' asks for the Latin word. The spare letter is E.",
+     "definitionFit": "These are the successive larval stages, each lasting from one shedding of the skin to the next."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Roman"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "E"
+    }
    }
   },
   {
@@ -494,6 +2204,59 @@
    "clue": {
     "text": "Former partner in rank wrecked one of two drums",
     "enumeration": "5"
+   },
+   "solution": "NAKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one of two drums",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wrecked",
+       "at": 23,
+       "note": "wrecked means smashed up, so the letters are broken and rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "Former partner",
+         "at": 0,
+         "gives": "EX",
+         "note": "an ex is a former husband, wife or lover"
+        },
+        {
+         "gives": "X"
+        }
+       ],
+       "device": true
+      },
+      {
+       "words": "rank",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old bandmate in the line-up smashed half of the percussion.",
+     "walkthrough": "The spare letter is X.",
+     "definitionFit": "It is a small medieval kettledrum, normally played as one of a pair."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "partner"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "X"
+    }
    }
   },
   {
@@ -507,6 +2270,36 @@
    "clue": {
     "text": "Grasses and small twigs",
     "enumeration": "7"
+   },
+   "solution": "RADICES",
+   "alteration": {
+    "from": "RICES",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Grasses",
+      "at": 0,
+      "meaning": "cereal plants of the paddy field, more than one kind"
+     },
+     {
+      "text": "small twigs",
+      "at": 12,
+      "meaning": "an old and dialect word for twigs or brushwood"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The twig sense is unrelated to the cereal: it is an old word kept in dialect. The word clued gains two letters before it goes into the grid.",
+     "definitionFit": "The plural covers kinds of cereal grown in paddies, and in dialect also bits of brushwood."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -520,6 +2313,82 @@
    "clue": {
     "text": "Ridicule one American raised in wild state",
     "enumeration": "8"
+   },
+   "solution": "SATIRIZE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ridicule",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 29,
+       "note": "one set of letters goes within another, as something lies in its surroundings"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wild",
+         "at": 32,
+         "note": "wild means out of control, so the letters are thrown about"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "parts": [
+          {
+           "words": "state",
+           "at": 37
+          },
+          {
+           "gives": "T"
+          }
+         ],
+         "device": true
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one",
+         "at": 9,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "American raised",
+         "at": 13,
+         "gives": "RIZ",
+         "note": "riz is an American dialect past tense of rise, used for raised"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People mock a Yank who grew up in the backwoods.",
+     "walkthrough": "'Raised' looks like a reversal in a down clue, but 'American raised' is a dialect verb form. The spare letter is T.",
+     "definitionFit": "To mock someone's follies in print or on stage is to hold them up to scorn."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "raised"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "T"
+    }
    }
   },
   {
@@ -533,6 +2402,58 @@
    "clue": {
     "text": "I note blemish in rare copy",
     "enumeration": "7"
+   },
+   "solution": "IMITANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rare copy",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I",
+       "at": 0
+      },
+      {
+       "words": "note",
+       "at": 2,
+       "gives": "MI",
+       "note": "mi is the third note of the sol-fa scale"
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "blemish",
+         "at": 7,
+         "gives": "TAINT",
+         "note": "a taint is a stain or blemish"
+        },
+        {
+         "gives": "I"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A collector spots a flaw in a scarce first edition.",
+     "walkthrough": "'Rare' is there because the word itself is seldom used, not because the copy is valuable. The spare letter is I.",
+     "definitionFit": "It is an uncommon noun for a counterfeit or something made to resemble another."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rare"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "I"
+    }
    }
   },
   {
@@ -546,6 +2467,61 @@
    "clue": {
     "text": "French are following harsh measures in forestry",
     "enumeration": "6"
+   },
+   "solution": "STERES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "measures in forestry",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 11,
+       "note": "following means coming next, so this piece is placed later"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "harsh",
+         "at": 21,
+         "gives": "STERN",
+         "note": "stern means strict, severe or harsh"
+        },
+        {
+         "gives": "N"
+        }
+       ],
+       "device": true
+      },
+      {
+       "words": "French are",
+       "at": 0,
+       "gives": "ES",
+       "note": "es is the French for are, as in 'tu es'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Parisians obey strict woodland regulations.",
+     "walkthrough": "'Harsh measures' reads as one phrase, but the measures are units. The spare letter is N.",
+     "definitionFit": "Each is a unit of one cubic metre, used for stacked timber."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "measures"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "N"
+    }
    }
   },
   {
@@ -559,6 +2535,50 @@
    "clue": {
     "text": "Gunnery staff give over old equipment",
     "enumeration": "7"
+   },
+   "solution": "INSTOCK",
+   "alteration": {
+    "from": "LINSTOCK",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gunnery staff",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "give over old",
+       "at": 14,
+       "gives": "LIN",
+       "note": "lin is an obsolete verb meaning to cease or give over"
+      },
+      {
+       "words": "equipment",
+       "at": 28,
+       "gives": "STOCK",
+       "note": "stock can mean the equipment or supplies kept for use"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Artillery crews hand in their worn-out kit.",
+     "walkthrough": "\"Staff\" wants to be personnel; it is a stick. The word clued loses its first letter before it goes into the grid.",
+     "definitionFit": "It was a forked pole holding a lighted match, with which a gunner fired a cannon from a safe distance."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "staff"
+    }
    }
   },
   {
@@ -572,6 +2592,59 @@
    "clue": {
     "text": "Constant unit calibre of structure with a pouch",
     "enumeration": "6"
+   },
+   "solution": "CAECAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of structure with a pouch",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Constant",
+         "at": 0,
+         "gives": "C",
+         "note": "C is a mathematical symbol for a constant"
+        },
+        {
+         "words": "unit",
+         "at": 9,
+         "gives": "ACE",
+         "note": "an ace is a single spot or unit, the one in cards or dice"
+        },
+        {
+         "words": "calibre",
+         "at": 14,
+         "gives": "CAL"
+        }
+       ]
+      },
+      {
+       "gives": "C"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A fixed standard of bore applies to a gun with a bag attached.",
+     "walkthrough": "The definition is an adjective, so it opens with 'of'. The spare letter is C.",
+     "definitionFit": "It is the adjective for the blind sac at the start of the large intestine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Constant"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "C"
+    }
    }
   },
   {
@@ -585,6 +2658,48 @@
    "clue": {
     "text": "Decently veils piece",
     "enumeration": "6"
+   },
+   "solution": "CADENT",
+   "alteration": {
+    "from": "CENT",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "piece",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "veils",
+       "at": 9,
+       "note": "to veil is to cover or conceal, so look within the letters of the word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Decently",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A modest woman covers up part of herself.",
+     "walkthrough": "\"Piece\" wants to be a fragment; it is a piece of money. The word clued gains two letters before it goes into the grid.",
+     "definitionFit": "It is a small coin, a hundredth of a dollar or euro, and coins are often called pieces."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "piece"
+    }
    }
   },
   {
@@ -598,6 +2713,59 @@
    "clue": {
     "text": "Move along shaft at end of tunnel",
     "enumeration": "5"
+   },
+   "solution": "RAVEL",
+   "alteration": {
+    "from": "TRAVEL",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Move along",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "shaft",
+       "at": 11,
+       "gives": "TRAVE",
+       "note": "a trave is a beam or crossbeam, a long shaft of timber"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "at end of",
+         "at": 17,
+         "note": "the end of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tunnel",
+         "at": 27
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Miners shuffle down a passage deep underground.",
+     "walkthrough": "'Shaft' and 'tunnel' together suggest a mine, but the first is a piece of timber. The word clued loses its first letter before it goes into the grid.",
+     "definitionFit": "To journey or go from place to place is to be in motion along a route."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shaft"
+    }
    }
   },
   {
@@ -611,6 +2779,54 @@
    "clue": {
     "text": "Princess crashed train",
     "enumeration": "4"
+   },
+   "solution": "RANI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Princess",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "crashed",
+       "at": 9,
+       "note": "crashed means smashed up, so the letters are thrown into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "train",
+         "at": 17
+        },
+        {
+         "gives": "T"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A royal lady drove a locomotive off the rails.",
+     "walkthrough": "The spare letter is T.",
+     "definitionFit": "It is the title of a Hindu queen or a rajah's wife."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "train"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "T"
+    }
    }
   },
   {
@@ -624,6 +2840,56 @@
    "clue": {
     "text": "Delay taking Queen in guessing game",
     "enumeration": "4"
+   },
+   "solution": "ORRA",
+   "alteration": {
+    "from": "MORRA",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "guessing game",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "taking",
+       "at": 6,
+       "note": "taking means receiving inside, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Delay",
+       "at": 0,
+       "gives": "MORA",
+       "note": "mora is a legal term for a delay"
+      },
+      {
+       "words": "Queen",
+       "at": 13,
+       "gives": "R",
+       "note": "R stands for Regina, Latin for queen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Put off capturing the strongest chess piece while playing charades.",
+     "walkthrough": "R is Regina, as in British royal ciphers. The word clued loses its first letter before it goes into the grid.",
+     "definitionFit": "In this old Italian pastime players shout the total of fingers they expect to be held up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Queen"
+    }
    }
   },
   {
@@ -637,6 +2903,68 @@
    "clue": {
     "text": "Letter returned about Branch Office sub",
     "enumeration": "4"
+   },
+   "solution": "BOAT",
+   "alteration": {
+    "from": "U-BOAT",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sub",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 16,
+       "note": "about can mean surrounding, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returned",
+         "at": 7,
+         "note": "returned means sent back, so the piece is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Letter",
+         "at": 0,
+         "gives": "TAU",
+         "note": "tau is a letter of the Greek alphabet"
+        }
+       ]
+      },
+      {
+       "words": "Branch Office",
+       "at": 22,
+       "gives": "BO",
+       "note": "BO is the abbreviation for branch office"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mail concerning the stand-in at a local bureau has been sent back.",
+     "walkthrough": "\"Sub\" suggests a stand-in or a newspaper editor; it is a naval vessel. The word clued loses its first letter before it goes into the grid.",
+     "definitionFit": "It is a German submarine, from Unterseeboot."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sub"
+    }
    }
   }
  ]
