@@ -231,4 +231,9 @@ STANDS = {
     # Nothing a scan is read or joined by changes. (Each stands for the key the code had just before.)
     "9bf4e9c3be9d4114": "091804815e438dfb",  # the readKey: laptop_ocr.read_key, warm_first
     "750403af4f0c72b4": "52284f98c3f1cb89",  # file_gale_listener's join_key
+    # Two typed Listener forms (alternate entries clued, numbers inside their lights), and a filed puzzle's numbersInside
+    # check. Both are asked only when a typed puzzle is filed or checked; no scanned page's reading sets either. So no
+    # read or join changes.
+    "a277f2e49383e380": "091804815e438dfb",  # the readKey: laptop_ocr.read_key, warm_first
+    "d34ad3af8d1ff33d": "52284f98c3f1cb89",  # file_gale_listener's join_key
 }

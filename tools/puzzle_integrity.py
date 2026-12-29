@@ -982,16 +982,43 @@ def route_names(route):
     return [w for w in re.findall(r"[^\W_]+", route or "") if w != "and"]
 
 
+#: The page's own word that an answer starts at the number, wherever in its light that stands ("Seventeen answers
+#: travel (are jumbled) before entry, starting in the numbered cell").
+NUMBERED_CELL = re.compile(r"\bstart(?:s|ing)?\s+(?:in|at)\s+the\s+numbered\s+(?:cell|square)\b", re.I)
+
+
+def numbers_inside(puzzle):
+    """The (number, direction, length) of each light of a `numbersInside` grid that "unclued" does not list: the number
+    of the entry laid on it where that is printed in one of its squares, else 0."""
+    at = {name: (y, x) for y, row in enumerate(puzzle["squareLabels"]) for x, name in enumerate(row) if name}
+    listed = {tuple((c["y"], c["x"]) for c in u.get("cells") or ()) for u in puzzle.get("unclued") or ()}
+    laid = {(e["position"]["y"], e["position"]["x"], e["direction"]): e["number"] for e in puzzle["entries"]}
+    out = []
+    for (_, way), cells in light_cells(grid_of(puzzle)).items():
+        if tuple(cells) not in listed:
+            n = laid.get((*cells[0], way))
+            out.append((n if at.get(str(n)) in cells else 0, way, len(cells)))
+    return sorted(out)
+
+
 def page_numbers_fault(puzzle):
     """Why `squareLabels` without `lightPaths` are not a page's printed numbers, or None. Such a grid prints numbers in
     squares that start no light (diagonals named by them): every label is a number, they run 1, 2, 3 ... in reading
-    order, and the preamble names each one set where no light starts."""
+    order, and the preamble names each one set where no light starts. With `numbersInside` the preamble has answers start
+    in the numbered cell (NUMBERED_CELL) instead, and some entry's number is past its first square; check_numbering then
+    holds each entry to a light its number is in (numbers_inside)."""
     names, size = puzzle["squareLabels"], puzzle.get("dimensions") or {}
     if len(names) != size.get("rows") or any(len(row) != size.get("cols") for row in names):
         return "squareLabels without lightPaths, not of the grid's size"
     at = {(y, x): name for y, row in enumerate(names) for x, name in enumerate(row) if name}
     if [at[c] for c in sorted(at)] != [str(n) for n in range(1, len(at) + 1)]:
         return "squareLabels without lightPaths: not the numbers 1, 2, 3 ... in reading order"
+    if puzzle.get("numbersInside"):
+        if not NUMBERED_CELL.search(puzzle.get("preamble") or ""):
+            return "numbersInside, and the preamble has no answer start in the numbered cell"
+        if all(names[e["position"]["y"]][e["position"]["x"]] == str(e["number"]) for e in puzzle["entries"]):
+            return "numbersInside, and every number is in its light's first square"
+        return None
     starts = {cells[0] for cells in light_cells(grid_of(puzzle)).values()}
     said = set(re.findall(r"\d+", puzzle.get("preamble") or ""))
     if lost := [at[c] for c in sorted(at) if c not in starts and at[c] not in said]:
@@ -1010,6 +1037,8 @@ def check_paths(puzzle, flags):
         flags.append(("PATHS", pid, why))
 
     way = puzzle.get("lightPaths")
+    if "numbersInside" in puzzle and (way or "squareLabels" not in puzzle):
+        bad("numbersInside is for squareLabels without lightPaths")
     if not way:
         if "squareLabels" in puzzle and (why := page_numbers_fault(puzzle)):
             bad(why)
@@ -1156,7 +1185,9 @@ def check_numbering(puzzle, flags):
     collision is the same defect restated, not a second one."""
     pid = puzzle["id"]
     stored = sorted(lights_of(puzzle))
-    if "squareLabels" in puzzle:
+    if "squareLabels" in puzzle and puzzle.get("numbersInside"):
+        derived = numbers_inside(puzzle)
+    elif "squareLabels" in puzzle:
         # The page's own numbers, some on squares that start no light (page_numbers_fault): each light takes the
         # number printed in its first square.
         names = puzzle["squareLabels"]

@@ -1014,6 +1014,54 @@ def test_a_preamble_writing_the_perimeter_leaves_its_lights_unclued():
         assert typed.printed_lights(rows, numbers, keys, preamble, [preamble, preamble])[2], (preamble, keys)
 
 
+def test_only_alternate_entries_clued_accounts_for_every_other_light():
+    rows = ["...", "...", "..."]
+    says = "Only alternate grid entries are clued. One unclued entry is a thematic word."
+    numbers, clued = {(0, 0): 1, (0, 2): 2, (2, 0): 3}, ["1-across", "3-across", "1-down", "2-down"]
+    _, blank, why = typed.printed_lights(rows, numbers, clued, says, [says, says])
+    assert why is None and sorted(blank) == ["2-down", "4-across"], (blank, why)
+    without = "One unclued entry is a thematic word."
+    second = {(0, 0): 1, (0, 2): 2, (1, 0): 3}  # the second row clued and the third not: not every other light
+    for nums, said in ((numbers, [without, without, without]), (numbers, [says, says, without]), (second, [says] * 3)):
+        assert "the preamble counts" in str(typed.printed_lights(rows, nums, clued, said[2], said[:2])[2]), (nums, said)
+
+
+def test_numbers_inside_their_lights_only_where_answers_start_in_the_numbered_cell():
+    import puzzle_integrity
+    rows = ["...", "...", "..."]
+    numbers = {(0, 0): 1, (0, 1): 2, (1, 1): 3, (1, 2): 4, (2, 0): 5}
+    clued = ["1-across", "3-across", "5-across", "1-down", "2-down", "4-down"]
+    says = "Two answers are jumbled before entry, starting in the numbered cell."
+    to_usual, blank, why = typed.printed_lights(rows, numbers, clued, says, [says, says])
+    assert why is None and blank == [] and to_usual["3-across"] == "4-across" and to_usual["4-down"] == "3-down", why
+    assert "does not start" in typed.printed_lights(rows, numbers, clued, "Solve.", [says, says])[2]
+    both = {**numbers, (1, 0): 3, (1, 1): 4, (1, 2): 5, (2, 0): 6}  # 3 and 4 across in one row
+    assert "does not start" in typed.printed_lights(
+        rows, both, ["1-across", "3-across", "4-across", "1-down", "2-down", "5-down"], says, [says, says])[2]
+    puzzle = {"id": "listener-1", "dimensions": {"cols": 3, "rows": 3}, "bars": rows, "preamble": says, "entries": [
+        {"number": int(k.split("-")[0]), "direction": k.split("-")[1], "length": 3, "position": {"x": x, "y": y},
+         "clue": {"text": k}, "solution": None}
+        for k, (y, x) in (("1-across", (0, 0)), ("4-across", (1, 0)), ("5-across", (2, 0)),
+                          ("1-down", (0, 0)), ("2-down", (0, 1)), ("3-down", (0, 2)))]}
+    typed.numbered_as_printed(puzzle, rows, to_usual, blank, numbers)
+    assert puzzle["numbersInside"] is True and puzzle["squareLabels"] == [["1", "2", ""], ["", "3", "4"], ["5", "", ""]]
+
+    def faults(p):
+        flags = []
+        puzzle_integrity.check_numbering(p, flags)
+        puzzle_integrity.check_paths(p, flags)
+        return flags
+    assert not faults(puzzle), faults(puzzle)
+    swapped = copy.deepcopy(puzzle)
+    for e in swapped["entries"]:
+        if e["direction"] == "across" and e["number"] in (3, 5):
+            e["number"] = 8 - e["number"]
+    plain = {k: v for k, v in puzzle.items() if k != "numbersInside"}
+    for wrong in (swapped, plain, {**puzzle, "preamble": "Solve."},
+                  {k: v for k, v in puzzle.items() if k != "squareLabels"}):
+        assert faults(wrong), wrong
+
+
 def test_a_diagonals_number_in_a_square_that_starts_no_light():
     """A printed number no light starts at is taken only where the preamble names a diagonal by it, and the puzzle then
     files every printed number in its square."""

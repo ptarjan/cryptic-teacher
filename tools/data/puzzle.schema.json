@@ -248,6 +248,10 @@
    "description": "Some lights do not run plainly across or down. `line`: a light runs from square to neighbouring square (backwards, up, diagonal, bent, spiral, off one edge and on at the opposite one). `listed`: the paper lists each light's squares. Only such a puzzle's entries may have `cells`, `label` or `route`, and it has `squareLabels` (tools/puzzle_integrity.py check_paths).",
    "enum": ["line", "listed"]
   },
+  "numbersInside": {
+   "description": "The page prints some clue numbers past the first square of their lights, because the answer starts there and is entered in another order: each entry's number is in one of its squares, and `squareLabels` has every number where it is printed (tools/puzzle_integrity.py numbers_inside).",
+   "const": true
+  },
   "squareLabels": {
    "description": "The squares' names as the paper gives them, a list per row with a string per column, \"\" for a square with none: shown in the grid instead of the numbers a grid's runs would give.",
    "type": "array",

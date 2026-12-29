@@ -1247,7 +1247,11 @@ PERIMETER_WRITTEN = re.compile(
     r"\b(?:quotation|message|phrase)\b[^.]{0,40}?\b(?:round|around|in)\s+the\s+perimeter\b"
     r"|\bperimeter\b[^.]{0,70}?\b(?:records|will\s+contain)\b"
     r"|\bperimeter,?\s+when\s+read\s+clockwise\b[^.]{0,120}?\bprovides\b"
+    r"|\bperimeter,?\s+read\s+(?:anti-?)?clockwise,?\s+gives\b"
     r"|\bcomplete\s+the\s+perimeter\b", re.I)
+
+#: Every other light has a clue, by the page's word: no count of its unclued lights it states can be the whole of them.
+ALTERNATE_CLUED = re.compile(r"\bonly\s+alternate\s+(?:grid\s+)?(?:entries|lights)\s+are\s+clued\b", re.I)
 
 
 def perimeter_lights(rows, lights, blank, preambles):
@@ -1261,10 +1265,34 @@ def perimeter_lights(rows, lights, blank, preambles):
     return edge if edge <= set(blank) else set()
 
 
+def alternate_lights(lights, blank, preambles):
+    """The ids `blank` where every preamble says only alternate entries are clued (ALTERNATE_CLUED) and they are every
+    other light of `lights` (light_cells') across, and every other one down, in reading order; else an empty set."""
+    if len(preambles) < 3 or not all(p and ALTERNATE_CLUED.search(p) for p in preambles):
+        return set()
+    for way in ("across", "down"):
+        run = [f"{n}-{d}" in blank for (n, d), _ in sorted(lights.items(), key=lambda item: item[1][0]) if d == way]
+        if any(a == b for a, b in zip(run, run[1:])):
+            return set()
+    return set(blank)
+
+
+def lights_holding(lights, cell, clued):
+    """{clue id: light_cells' id} where each clue of `clued` has the one light of its direction its number's square is in
+    (`cell`: {number: square}), and no two have the same; None where one has no light."""
+    out = {}
+    for key in clued:
+        n, way = key.split("-")
+        out[key] = next((f"{m}-{d}" for (m, d), cells in lights.items() if d == way and cell.get(int(n)) in cells), None)
+    return out if None not in out.values() and len(set(out.values())) == len(out) else None
+
+
 def printed_lights(rows, numbers, clued, preamble, preambles, page=None):
     """({printed light id: light_cells' id}, [light_cells' ids of the lights with no clue], None) of the typed grid `rows`
     numbered as `numbers` prints it, or (None, None, why not). The numbers run 1, 2, 3 ... in reading order, each stands
-    where a light starts, and each clue's light (`clued`: the ids typed, by the printed numbers) starts at its number.
+    where a light starts, and each clue's light (`clued`: the ids typed, by the printed numbers) starts at its number;
+    where every preamble has answers start "in the numbered cell" (puzzle_integrity.NUMBERED_CELL), the number may stand
+    anywhere in the light instead (lights_holding). Lights an "alternate entries" page leaves out are alternate_lights'.
     `page` (unclued_listed's): no reader, nor our reading, may have a line for a light left with no clue, and any count
     of unclued lights the preamble states must be theirs. A number no clue starts at is taken for an unclued light only
     where the page's rows of what was seen on the whole of it (data/listener_unclued_eye.tsv) are exactly the numbered
@@ -1289,7 +1317,13 @@ def printed_lights(rows, numbers, clued, preamble, preambles, page=None):
         else:
             to_usual[key] = lid
     if off:
-        return None, None, f"clues whose light does not start at their printed number: {sorted(off)}"
+        import puzzle_integrity
+        said = (preamble, *preambles)
+        inside = (lights_holding(lights, cell, clued)
+                  if len(said) >= 3 and all(p and puzzle_integrity.NUMBERED_CELL.search(p) for p in said) else None)
+        if not inside:
+            return None, None, f"clues whose light does not start at their printed number: {sorted(off)}"
+        to_usual = inside
     unused = set(cell) - {int(k.split("-")[0]) for k in to_usual}
     stray = {n for n in unused if not any((cell[n], d) in at for d in ("across", "down"))}
     if stray := sorted(stray - marker_numbers(preamble, cell)):
@@ -1308,7 +1342,8 @@ def printed_lights(rows, numbers, clued, preamble, preambles, page=None):
     if seen and (set(seen) != set(printed) or any(listed_between(typed, k) != (seen[k], False) for k in seen)):
         return None, None, (f"the rows of what was seen on the whole page are not the numbered lights with no clue "
                             f"({sorted(printed)}) and their places in the typed lists")
-    edge = perimeter_lights(rows, lights, blank, [preamble, *preambles])
+    edge = (perimeter_lights(rows, lights, blank, [preamble, *preambles])
+            or alternate_lights(lights, blank, [preamble, *preambles]))
     unsaid = [lid for lid in blank if lid not in edge]  # the lights still to be accounted for
     bare -= {key for key, lid in printed.items() if lid in edge}
     if preamble and unsaid and (why := miscounted_lights(preamble, unsaid, "have no clue")):
@@ -1347,12 +1382,15 @@ def numbered_as_printed(puzzle, rows, to_usual, blank, numbers=None):
     printed number (`to_usual`, printed_lights'), each light of `blank` it gives no number out of the entries into
     "unclued" as its cells, but a run of two, which is no light: with one, they are all "unnumberedRuns" too. Where
     `numbers` ({cell: printed number}) puts one in a square that starts no light (marker_numbers), the grid is filed
-    with every number in its square, "squareLabels"."""
+    with every number in its square, "squareLabels", and with "numbersInside" where a light's own is past its start."""
     import reconstruct_grid as rg
-    if set(numbers or ()) - {c[0] for c in rg.light_cells(rows).values()}:
-        puzzle["squareLabels"] = [[str(numbers.get((y, x), "")) for x in range(len(rows[0]))] for y in range(len(rows))]
     printed = {usual: int(key.split("-")[0]) for key, usual in to_usual.items()}
     cells = {f"{n}-{d}": c for (n, d), c in rg.light_cells(rows).items()}
+    inside = bool(numbers) and any(numbers.get(cells[usual][0]) != n for usual, n in printed.items())
+    if inside or set(numbers or ()) - {c[0] for c in cells.values()}:
+        puzzle["squareLabels"] = [[str(numbers.get((y, x), "")) for x in range(len(rows[0]))] for y in range(len(rows))]
+    if inside:
+        puzzle["numbersInside"] = True
     under = {usual: f"{n}-{usual.split('-')[1]}" for usual, n in printed.items()}
     entries = []
     for e in puzzle["entries"]:
