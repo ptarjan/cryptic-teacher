@@ -1123,17 +1123,28 @@ def parts_faults(puzzle):
 
 
 def note_faults(puzzle):
-    """What is wrong with `solutionNote`, an explanation the paper printed with a later puzzle: it stands only on a page
-    with no preamble, comes from a later number of the series, and is the print a COUNTS_ALTERED row quotes."""
+    """What is wrong with `solutionNote`, what the paper printed of the puzzle's counts with a later one: it stands only
+    where the page's own preamble does not say it, comes from a later number of the series, and is the print a
+    COUNTS_ALTERED row quotes. One that is the solved grid alone, a word of capitals a row, has the puzzle's own shape and
+    the letters of its answers."""
     note = puzzle.get("solutionNote")
     if not note:
         return []
-    out = ["solutionNote beside a preamble"] if puzzle.get("preamble") else []
+    out = ["solutionNote beside a preamble that says it"] if counts_altered(puzzle.get("id"), puzzle.get("preamble")) else []
     mine, theirs = (str(p or "").rpartition("-") for p in (puzzle.get("id"), note["page"]))
     if mine[0] != theirs[0] or not (mine[2].isdigit() and theirs[2].isdigit() and int(theirs[2]) > int(mine[2])):
         out.append(f"solutionNote from {note['page']}, no later number of this series")
     if not counts_altered(puzzle.get("id"), counts_said(puzzle)):
         out.append("solutionNote, but no row of listener_counts_altered.tsv quotes it")
+    rows, size = note["text"].split(), puzzle.get("dimensions") or {}
+    if len(rows) > 1 and all(re.fullmatch("[A-Z]{3,}", row) for row in rows):
+        if [len(row) for row in rows] != [size.get("cols")] * (size.get("rows") or 0):
+            out.append("solutionNote is a solved grid of another shape")
+        else:
+            out += [f"{entry_id(e)}: solution {e['solution']!r} is not the letters of the solved grid in solutionNote"
+                    for e in puzzle["entries"] if e.get("solution") and "position" in e
+                    and e["solution"] != "".join(rows[y][x] for y, x in light_cells(grid_of(puzzle)).get(
+                        (e["number"], e["direction"]), ()))]
     return out
 
 

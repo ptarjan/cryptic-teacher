@@ -1656,6 +1656,22 @@ def test_a_bar_our_reader_misread_gives_way_to_the_printed_solution_alone():
         typed.told_grids = was
 
 
+def test_what_the_paper_said_later_explains_the_counts_of_a_page_that_does_not():
+    was = typed.source_rows.counts_altered
+    typed.source_rows.counts_altered = lambda pid, said: rules("-2", "-2") if "ends come off" in (said or "") else None
+    try:
+        note = "[listener-9] The ends come off."
+        go = lambda *notes, preamble="Clues are normal.": typed.later_note(
+            {str(i): {"solution note": n} if n else {} for i, n in enumerate(notes)}, "listener-7", preamble)
+        assert go(note, note) == ({"page": "listener-9", "text": "The ends come off."}, None) and go(None, None) == (None, None)
+        # one reader, two who differ, no page named, words no row quotes, and a preamble that says it itself
+        for notes, kw in (((note, None), {}), ((note, note + " Now"), {}), ((note[13:],) * 2, {}),
+                          (("[listener-9] Well done.",) * 2, {}), ((note, note), {"preamble": "The ends come off."})):
+            assert go(*notes, **kw)[0] is None and go(*notes, **kw)[1].startswith("held: "), notes
+    finally:
+        typed.source_rows.counts_altered = was
+
+
 def test_every_row_of_the_altered_counts_table_parses_and_quotes_its_preamble():
     table = typed.source_rows._altered_rows(typed.source_rows.COUNTS_ALTERED)
     assert table and all(len(row["words"].split()) > 3 for row in table.values())

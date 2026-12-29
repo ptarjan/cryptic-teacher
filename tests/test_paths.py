@@ -529,8 +529,21 @@ check("a clue with no light, a light with no clue, a count under its light or an
         (LOST, "listener-1269", "[listener-1271] The answers lose letters."), (LOST, "listener-1269", NOTE.split("] ")[1]))))
 check("a one-square light that is part of a run, or a note from another page, is refused", all(spoilt(lone, change) for change in (
     lambda p: p.pop("oneSquareLights"), lambda p: p["entries"][2].update(length=1), lambda p: p.pop("squareLabels"),
-    lambda p: p["solutionNote"].update(page="listener-1268"), lambda p: p.update(preamble="Words."),
+    lambda p: p["solutionNote"].update(page="listener-1268"), lambda p: p.update(preamble=NOTE),
     lambda p: p["entries"].pop(1))))
+check("a note stands beside a preamble that does not say it", not spoilt(lone, lambda p: p.update(preamble="Words.")))
+
+ruled = pi.counts_altered
+pi.counts_altered = lambda pid, said: {"across": {-2}, "down": {-2}} if "ABC DEF" in (said or "") else None
+solved = {"id": "listener-7", "dimensions": {"rows": 2, "cols": 3}, "solutionNote": {"page": "listener-9", "text": "ABC DEF"},
+          "entries": [{"number": 1, "direction": "across", "position": {"x": 0, "y": 0}, "length": 3},
+                      {"number": 4, "direction": "across", "position": {"x": 0, "y": 1}, "length": 3}]}
+noted = lambda change: pi.note_faults((lambda p: (change(p), p)[1])(copy.deepcopy(solved)))
+check("a solved grid is a note where it has the puzzle's shape and its answers", noted(lambda p: None) == []
+      and noted(lambda p: p["entries"][0].update(solution="ABC")) == [])
+check("and is refused with another shape or another answer", all(map(noted, (
+    lambda p: p["dimensions"].update(rows=3), lambda p: p["entries"][0].update(solution="ABD")))))
+pi.counts_altered = ruled
 
 # Headings that list their clues are `clueGroups`, every light in one group.
 LIGHTS = ["1-across", "4-across", "5-across", "1-down", "2-down"]

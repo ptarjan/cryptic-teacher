@@ -13,7 +13,7 @@
                    beside it holds the clues that do print their light's number, and may be empty
     <id>.solution.grid  the bars as the printed solution shows them, for such a page that prints no grid
     <id>.note.txt  Listener: "title: ...", "setter: ...", "preamble: ..." (the preamble may run on to the file's end); for a
-                   page with no preamble the paper explains later, "solution note: [listener-1271] ..." (one_square_puzzle)
+                   page the paper explains later, "solution note: [listener-1271] ..." (later_note, one_square_puzzle)
 
 --lists DIR --listed N ...: Listener pages that print no diagram of lights but each light's list of squares. DIR
 holds the readers' whole answers, listener-<n>.<reader>.json (listed_puzzle). Where the readers cannot say a light's
@@ -1896,6 +1896,25 @@ def one_square_puzzle(fgl, laid, rows, numbers, pid, note):
     return lined(fgl.build(laid, rows), laid_out), None
 
 
+def later_note(notes, pid, preamble):
+    """(the `solutionNote` of page `pid`, or None, None) from the `notes` typed of it, or (None, why): what the paper said
+    of its counts with the solution, where its own print does not. Two readers type it alike, and a counts_altered row
+    quotes it."""
+    typed = [n["solution note"] for n in notes.values() if n.get("solution note")]
+    if not typed:
+        return None, None
+    if len(typed) < 2 or len({squashed(t) for t in typed}) > 1 or UNREAD.search(typed[0]):
+        return None, "held: a solution note wants two readers' typing alike"
+    if not (m := NOTE_PAGE.match(typed[0])):
+        return None, "held: the solution note does not open with its page"
+    if source_rows.counts_altered(pid, preamble):
+        return None, "held: a solution note on a page whose preamble says how its counts differ"
+    note = {"page": m.group(1), "text": m.group(2)}
+    if not source_rows.counts_altered(pid, source_rows.counts_said({"solutionNote": note})):
+        return None, "held: no row of listener_counts_altered.tsv quotes the solution note"
+    return note, None
+
+
 def printed_form(fgl, pid, laid, loose, typed, carried, notes, preamble, ours=()):
     """(puzzle, {its light: the printed light whose clue it has}, why) of a page in one of the forms above, or None for any
     other page. `typed` and `carried`: each reader's grid and numbers, `notes`: each one's typed note, `loose`: its
@@ -1904,7 +1923,8 @@ def printed_form(fgl, pid, laid, loose, typed, carried, notes, preamble, ours=()
     the lights it leaves unnumbered are not just those its preamble counts unclued (loose_numbering)."""
     import reconstruct_grid as rg
     whole = [t for n in notes.values() if (t := n.get("preamble")) and not UNREAD.search(t)]
-    note = [n["solution note"] for n in notes.values() if n.get("solution note")]
+    # beside a grid with no numbers typed the note only explains the counts of a page like any other (later_note)
+    note = [n["solution note"] for n in notes.values() if carried and n.get("solution note")]
     parted = TWO_CLUES.search(preamble or "") and HALVES.search(preamble or "")
     counted = loose and typed and carried and loose_numbering([*typed.values()][0], carried, laid["clues"], preamble)[1]
     opposite = OPPOSITE.search(preamble or "")
@@ -4434,7 +4454,7 @@ def shared_lights(shared, clues, cells):
 
 
 def listener_puzzle(fgl, reading, grids, readers, own=(), preambles=(), left=None, refused=None,
-                    runs=(), preamble=None):
+                    runs=(), preamble=None, later=None):
     """(puzzle, verdict, None) of the typed `reading` joined with the page's grids, or (None, verdict, why). A light is
     one printed with no clue only on the word of two readers, where our own reading laid none (`own`: the lights it has
     words for), and where join() takes it so (another clue cites it, the theme line names it) or the preamble itself
@@ -4481,6 +4501,8 @@ def listener_puzzle(fgl, reading, grids, readers, own=(), preambles=(), left=Non
         return None, verdict, f"held: typed clues on no light: {sorted(k for k, t in typed.items() if held_copies.words(t) in lost)}"
     if preamble:  # the rules for its counts are looked up by the puzzle's own preamble (source_rows.counts_altered)
         puzzle["preamble"] = preamble
+    if later:  # or by what the paper said later (later_note)
+        puzzle["solutionNote"] = later
     return puzzle, verdict, unwhole(fgl.fa, puzzle, unclued)
 
 
@@ -5442,7 +5464,12 @@ def main(argv=None):
         if why := unfiled_preamble(preamble, said, list(looked.values())):
             row["result"] = why
             return
-        solved, why = rows_solved(pid, by_row, laid["clues"], None if carried or loose else source_rows.counts_altered(pid, preamble))
+        later, why = later_note(notes, pid, preamble) if not (carried or loose) else (None, None)
+        if why:
+            row["result"] = why
+            return
+        ruled = source_rows.counts_altered(pid, source_rows.counts_said({"preamble": preamble, **({"solutionNote": later} if later else {})}))
+        solved, why = rows_solved(pid, by_row, laid["clues"], None if loose else ruled)
         if why:
             row["result"] = why
             return
@@ -5593,7 +5620,7 @@ def main(argv=None):
                 for k in tails:
                     laid["clues"].setdefault(k, {"text": "-", "ours": True})
 
-        altered_row = None if numbered else source_rows.counts_altered(pid, preamble)
+        altered_row = None if numbered else ruled
 
         def judge(page):
             rows_told, by_rule = None, {}
@@ -5601,6 +5628,9 @@ def main(argv=None):
                 rows_typed, to_usual, blank = numbered
                 cells = lengths_of(rows_typed)
                 altered, why = fit_by_numbers(fgl, pid, rows_typed, clues, to_usual, preamble, groups, proven, fgl.boxed_seen(pid))
+                if not why and (off := sorted(k for k, n in solved.items() if cells.get(to_usual[k]) != n)):
+                    why = f"held: the printed solution's entry does not fill the light of {off}"
+                by_rule = solved
                 if why:
                     return None, {}, why
                 found_grids = [{"grid": bar_grid(numbered_print), "fit": {"exact": True, "rows": rows_typed, "disagree": [],
@@ -5632,7 +5662,7 @@ def main(argv=None):
                 meant.update({lid: {"text": "", "noCluePrinted": True} for lid in blank})
                 mine_ = set()
             puzzle, verdict, why = listener_puzzle(fgl, {**laid, "clues": meant}, found_grids, readers, mine_,
-                                                   list(said.values()), left, refused, seen["runs"], preamble)
+                                                   list(said.values()), left, refused, seen["runs"], preamble, later)
             if not why and numbered:
                 links = [[to_usual[k] for k in g] for g in groups.values()]
                 if verdict.get("flipped") or verdict.get("cites") \

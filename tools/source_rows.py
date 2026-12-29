@@ -344,8 +344,8 @@ def count_waived(puzzle, light, counts, *cells):
 
 
 def counts_said(puzzle):
-    """The print a COUNTS_ALTERED row's words are looked for in: the preamble, or for a page that prints none its
-    `solutionNote`, opened by the page it stands on ("[listener-1271] The apparent mistakes ...")."""
+    """The print a COUNTS_ALTERED row's words are looked for in: the preamble, or the `solutionNote` of a page whose own
+    print does not say it, opened by the page it stands on ("[listener-1271] The apparent mistakes ...")."""
     note = (puzzle or {}).get("solutionNote")
     return f"[{note['page']}] {note['text']}" if note else (puzzle or {}).get("preamble")
 
@@ -355,8 +355,9 @@ def counts_said(puzzle):
 #: lights differ (`changed`, "-" where the preamble gives no number, "<=10" where it counts the answers altered and
 #: not those whose length that changes: "The answers to ten clues require modification"), the preamble's `words`, and
 #: who `looked` at the page. A row comes from the preamble, never from the differences measured: those are what tests it.
-#: Where the page has no preamble and the paper explains the counts with the solution, the words are those, after that
-#: page's id in square brackets (counts_said).
+#: Where the page does not say it and the paper explains the counts with the solution, the words are those, after that
+#: page's id in square brackets (counts_said); where it printed the solved grid and no word, they are the grid's rows of
+#: letters, which puzzle_integrity.note_faults holds to the puzzle's own.
 COUNTS_ALTERED = Path(__file__).resolve().parent / "data" / "listener_counts_altered.tsv"
 
 
