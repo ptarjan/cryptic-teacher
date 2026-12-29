@@ -108,7 +108,9 @@ The number of batches is 0 by default and read by the burn at every turn, so a c
 carries the same status words. A batch takes the first puzzles in the burn's order that need only this
 repository: no page image that must be read (but see "Page pictures") and no preamble to read a
 second time (`cloud_burn.home_only`). One with a cached blog post and all its answers goes without the post, which never leaves home: see
-"Who lands". One that lacks answers stays, as the post may give them. A puzzle held as its clues alone (`tools/clues_only.py`) is a solve like any other: the
+"Who lands". One that lacks answers stays only while the post's reader, run over it at the pick, would give some
+(`apply_blog_answers.would_file`): CI's next `solutions` run files those. Otherwise it is a solve like any other, and
+a change to the reader that lets it fill one makes that puzzle home's again. A puzzle held as its clues alone (`tools/clues_only.py`) is a solve like any other: the
 session has its record from the repository, searches the grid itself and hands back the same fill and hints, and home or
 the runner derives the grid from that fill again as it files it. Only those whose grid is made from a page kept
 at home stay (`clues_only.from_the_record`). When such a puzzle's preamble must be read before its hints, the session's fill is
@@ -137,8 +139,8 @@ and whether a reread may change an answer. A puzzle new in it joins the queue at
 at most; one that has nothing left to do leaves. A puzzle changed here and not on `master` yet is judged here.
 
 **What home starts meanwhile.** While batches are set, the burn starts a run at home only on a puzzle the cloud cannot do:
-something it needs is stored only at home. Those are a page image that must be read, a blog post when the puzzle lacks
-answers or a cloud result of it did not pass (or an index of the posts that does not read), a second reading of its preamble, a clue list whose grid is made
+something it needs is stored only at home. Those are a page image that must be read, a blog post that gives answers not
+filed yet or a cloud result of it did not pass (or an index of the posts that does not read), a second reading of its preamble, a clue list whose grid is made
 from a page here, and a conversation whose session is on this machine. A puzzle the launch checks refuse is brought to home
 too, for the record; if they let it by after all it is the cloud's (`cloud_lane.sh cloud_only`). All else waits for a batch, bags
 and hand requests too, the requests first. The pool's line says "N queued (M for home)", and once an hour the log says why:

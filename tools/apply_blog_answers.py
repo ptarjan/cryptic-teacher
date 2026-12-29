@@ -142,6 +142,17 @@ def held(series, year):
             yield path, puzzle
 
 
+def would_file(puzzle):
+    """Whether the filing run (daily-units.yml `solutions`, process with --partial), run now over the cached posts
+    with this code, would write answers into `puzzle`, a filed one of CACHE_SERIES. False is a post tried that gives
+    nothing more: the burn's cloud lane may then solve it (cloud_burn.home_only). Writes nothing."""
+    if (puzzle["id"].rsplit("-", 1)[0] not in CACHE_SERIES or (puzzle.get("solutions") or {}).get("partial")
+            or all((e.get("solution") or "").strip() for e in puzzle["entries"])):
+        return False
+    fills = [fill for fill, problems in (judge(puzzle, rec, True) for rec in cache_records(puzzle)) if not problems]
+    return bool(fills) and all(fill == fills[0] for fill in fills)
+
+
 def ungraded_solve(puzzle):
     """Whether every answer of `puzzle` is a model's, none printed by a source or graded by a copy."""
     guessed = provenance.model_answers(puzzle)

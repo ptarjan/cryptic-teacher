@@ -3,6 +3,7 @@
 import json
 import tempfile
 from pathlib import Path
+from unittest import mock
 
 import _path  # puts tools/ on sys.path
 import apply_blog_answers as a
@@ -27,7 +28,23 @@ BREAKS = ("<p><strong>ACROSS</strong><br />1 <strong>MEALY BUG</strong> *(a blue
           "2 <strong>ENVISAGE </strong>ENVy</p>")
 
 
+def tried():
+    """would_file: only a post that still gives answers keeps a puzzle waiting for the filing run."""
+    blank = {"id": "independent-1", "entries": [{}, {"solution": "A"}]}
+    fill = {"1-across": "A"}
+    for puzzle, verdict, want in (
+            (blank, (fill, []), True),
+            (blank, (fill, ["unmatched"]), False),
+            ({**blank, "solutions": {"partial": ["1-across"]}}, (fill, []), False),
+            ({**blank, "entries": [{"solution": "A"}]}, (fill, []), False),
+            ({**blank, "id": "everyman-1"}, (fill, []), False)):
+        with mock.patch.object(a, "cache_records", lambda p: [{}]), \
+             mock.patch.object(a, "judge", lambda p, rec, partial, verdict=verdict: verdict):
+            assert a.would_file(puzzle) is want, (puzzle, verdict)
+
+
 def main():
+    tried()
     for text, length, want in CASES:
         got = a.candidates(text, length)
         assert (got[0] if got else None) == want, (text, got, want)

@@ -430,8 +430,14 @@ class Choice(Case):
              mock.patch.object(corroborate, "_posts", {"ids": {"times-1": [7]}}):
             with mock.patch.object(cb, "solves", lambda pid: False):
                 self.assertIsNone(self.why(plain))   # its result is compared with the post here
+            # One that lacks answers is home's only while the reader of its post would fill it.
+            import apply_blog_answers
+            filed = {**plain, "id": "independent-1"}
             with mock.patch.object(cb, "solves", lambda pid: True):
-                self.assertIn("lacks answers", self.why(plain))   # the post here may give them
+                with mock.patch.object(apply_blog_answers, "would_file", lambda p: True):
+                    self.assertEqual(self.why(filed), cb.POST_GIVES)
+                with mock.patch.object(apply_blog_answers, "would_file", lambda p: False):
+                    self.assertIsNone(self.why(filed))   # tried: it gives no more
         self.assertIsNone(self.why({"entries": [{"annotation": {}}, {"annotation": {"x": 1}, "solution": "A"}]}))
         # A preamble nobody has read is read by the batch; a second reading, asked for here, is home's.
         report = {**plain, "preambleReport": {"from": "blog", "text": "Read me", "url": "https://x.test"}}

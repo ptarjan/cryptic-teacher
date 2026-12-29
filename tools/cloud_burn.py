@@ -80,6 +80,7 @@ worker_apply, hints on answers already held in apply_hints, and then both in wor
 import collections
 import contextlib
 import fcntl
+import hashlib
 import io
 import json
 import os
@@ -132,6 +133,8 @@ MEMO_S, REFUSED_S = 86400, 3600
 #: cloud_only). TOO_FEW is an older one, still in home_only.json: such a puzzle is the cloud's.
 REFUSES, NO_COLD = "the burn's own launch checks refuse it", "no cold solve of it is started now"
 BEGUN, TOO_FEW = "its conversation is at home", "too few are left for a batch"
+#: Of one whose answers the cached post gives and no run has filed yet (apply_blog_answers.would_file).
+POST_GIVES = "its blog post gives answers that are not filed yet"
 #: Of one with a blog post whose cloud result did not pass, or with kept work (push_kept): a session has no post to mend
 #: its answers by, so another would give the same ones again.
 POST_HOME = "what was made of it did not pass, and the blog post it is mended by is at home"
@@ -421,8 +424,12 @@ def home_only(pid):
     if corroborate.may_have_post(pid):
         if not corroborate.has_post(pid):
             return "the index of the blog posts its answers are compared with does not read"
-        if solves(pid):
-            return "it lacks answers, and a blog post at home may give them"
+        # The reader of the posts is tried on it here: one that lacks answers the post does not give is a solve like
+        # any other. A clue record has no file for the reader to fill.
+        if solves(pid) and (filed := puzzle_paths.find(pid)):
+            import apply_blog_answers
+            if apply_blog_answers.would_file(read_puzzle_file(filed) if said else puzzle):
+                return POST_GIVES
     if said:
         if said.get("page_unasked", True) or not said["scan"]:
             return None
@@ -600,8 +607,10 @@ def bagger(runs, queue):
     return bag
 
 
-#: Raised when home_only's answer changes for a puzzle: what was remembered under another rule is asked again.
-RULE = 10
+#: Raised when home_only's answer changes for a puzzle: what was remembered under another rule is asked again. A
+#: change to the code that reads the posts does so by itself, so a puzzle it can now fill is home's again.
+RULE = "11-" + hashlib.sha256(b"".join(Path(__file__).with_name(f"{name}.py").read_bytes()
+                                       for name in ("apply_blog_answers", "corroborate"))).hexdigest()[:8]
 
 
 def file_mark(pid):
