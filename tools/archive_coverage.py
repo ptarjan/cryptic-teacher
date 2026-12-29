@@ -90,7 +90,10 @@ CLASSES = [
     ("refused-no-cause", "read before refusals filed a cause; the next read stamps one",
      "the standing full pass re-reads it (bump REREAD_BEFORE in tools/ocr_full_pass.sh)", True, "tools/ocr_full_pass.sh"),
     ("write-refused", "read; the write path refused the puzzle", "see the ledger's refusedWrite", True, "tools/file_archive_org_puzzles.py"),
-    ("read-not-filed", "read whole, but no file for that date", "look at the ledger row", True, "tools/file_archive_org_puzzles.py"),
+    ("clue-checks", "read with every clue laid; the filer's clue checks hold it (a cut or a suspect word)",
+     "check the held words against the page, then type or re-read it", True, "tools/file_archive_org_puzzles.py"),
+    ("read-not-filed", "read and written by the filer, but its file is not on master",
+     "land it through the filing checks (tools/push_checked.sh), or see why they refused it", True, "tools/file_archive_org_puzzles.py"),
     ("no-crossword-found", "scanned; no crossword title found on any page we hold",
      ("mostly a title the scan misread, not a wrong page: the 1980s FT's two-line and beside-the-grid titles "
       "are read (scan_key), and the fetcher takes the FT unit trust page (DETECTOR_VERSION 6); left: scans "
@@ -239,7 +242,8 @@ def verdict_class(row, by_number):
     A row the filer has scanned but not read (no "inputs", its due_reason's
     "never read") is "not-read" while its scan holds a title; reading reads
     only the scan's titles, so one whose scan holds none is
-    "no-crossword-found", read or not."""
+    "no-crossword-found", read or not. A reading the filer kept off the
+    corpus files `unfiled`; with no clue blank, its clue checks hold it."""
     vs = row.get("verdicts") or []
     if not vs:
         return "not-read" if "inputs" not in row and (row.get("scan") or {}).get("puzzles") \
@@ -253,9 +257,9 @@ def verdict_class(row, by_number):
         return "clues-dont-fit" if "grid" in v else "no-grid"
     if v.get("refusedWrite") or v.get("writeFailed"):
         return "write-refused"
-    if v.get("blank"):
+    if v.get("blank") or v.get("unfiled"):  # `unfiled`: how many clues the reading left blank
         return "blank-clues"
-    return "read-not-filed"
+    return "clue-checks" if "unfiled" in v else "read-not-filed"
 
 
 def unfiled(paper, today, scanned=True, scans_as=None):

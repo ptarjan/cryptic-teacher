@@ -60,16 +60,25 @@ PLANS = {
     # Not on the site yet.
     "read": _plan("queued", "read", "running", SCANS),
     "reread": _plan("reread", "badread", "fix", SCANS),
-    "wrong-page": _plan("reread", "page", "fix", SCANS, "We have that day\u2019s paper, but not the page with this crossword."),
+    "wrong-page": _plan("reread", "page", "fix", SCANS, "We have pages of that day\u2019s paper, "
+                        "but the crossword was not found on them. They are looked at by eye, or the right page is asked for."),
     "mismatch": _plan("reread", "number", "fix", SCANS),
+    "clue-checks": _plan("reread", "badread", "fix", SCANS, "Every clue was read, but some words look cut or wrong. "
+                         "They are checked against the page."),
+    "landing": _plan("reread", "badread", "fix", SCANS, "It was read, but has not passed the last checks before it goes "
+                     "on the site."),
     "download": _plan("reread", "download", "next", SITE),
     "unlisted": _plan("reread", "page", "next", SITE, "The paper\u2019s contents list names no crossword that day. "
                       "The likely pages are tried next."),
     "grid": _plan("reread", "grid", "fix", SITE),
     "blog": _plan("reread", "grid", "fix", SITE, "A solvers\u2019 blog has the clues, but no grid that fits them yet."),
-    # Every Trove bucket: the Canberra Times series' own unread pages.
-    "reprint": _plan("reread", "badread", "fix", SCANS, "The Canberra Times\u2019 own page had gaps and is read again."),
-    "canberra": _plan("reread", "badread", "fix", SCANS, "Being reread from the Canberra Times, which reprinted it."),
+    # The Canberra Times series' own pages: read, and what stopped each (file_trove_puzzles.CAUSES).
+    "reprint": _plan("reread", "badread", "fix", SCANS, "The Canberra Times\u2019 page was read, but its grid and clues do "
+                     "not agree. Each is settled by hand."),
+    "clue-list": _plan("reread", "badread", "fix", SCANS, "The Canberra Times\u2019 clue list came out too broken to split "
+                       "into clues. It needs typing from the page."),
+    "canberra": _plan("reread", "page", "fix", SCANS, "The Canberra Times is thought to have reprinted it. "
+                      "That copy is still to be confirmed."),
     "own-page": _plan("reread", "badread", "fix", SITE, "On the paper\u2019s own page, clues and grid do not agree yet."),
     "found": _plan("reread", "download", "running", SITE, "A free copy was found. It is being added."),
     "copy": _plan("reread", "badread", "fix", SITE, "A free copy came out with a wrong clue list or grid."),
@@ -98,7 +107,8 @@ BUCKETS = {
         "not-read": "read", "downloaded": "read", "by-hand-only": "download", "not-listed": "unlisted",
         "not-fetched": "download", "fetch-failed": "download", "no-listing": "download",
         "no-crossword-found": "wrong-page", "quick-set": "wrong-page", "prize-heading": "wrong-page",
-        "read-not-filed": "mismatch", "filed-other-date": "mismatch", "number-date-mismatch": "mismatch"}.items()},
+        "read-not-filed": "landing", "clue-checks": "clue-checks",
+        "filed-other-date": "mismatch", "number-date-mismatch": "mismatch"}.items()},
     **{(s, c): "no-clues" for s in ("timesforthetimes", "bigdave44") for c in ("answers-only", "partial-post", "no-clue")},
     ("timesforthetimes", "filed"): "found", ("bigdave44", "filed"): "found",
     ("times-feed", "cached-not-filed"): "found", ("times-feed", "not-in-feed"): "no-clues",
@@ -108,7 +118,10 @@ BUCKETS = {
     **{("andlit", c): "no-clues" for c in ("not-text", "other-puzzle", "copy-of-another")},
     **{("andlit", c): "form" for c in ("form", "no-clue-list")},
     ("ft-pdf", "not-fetched"): "download", ("ft-pdf", "not-read"): "read",
-    ("trove", "canberra-reprint"): "canberra",
+    ("trove", "canberra-reprint"): "canberra", ("trove", "written-not-filed"): "landing",
+    **{("trove", c): "read" for c in ("not-read", "zones-arrived")},
+    **{("trove", c): "download" for c in ("zones-not-fetched", "zones-partial")},
+    **{("trove", c): "clue-list" for c in ("clues-dont-parse", "no-clue-lists")},
     ("none", "no-issue"): "no-issue", ("none", "no-issue-holiday"): "no-issue",
     ("none", "not-in-gale"): "not-in-gale", ("none", "reprint-page-missing"): "no-reprint-page",
     # A book whose text is not held and only a loan would show: lent books are not copied.

@@ -732,9 +732,13 @@ def page_number(row):
     """The puzzle number a Gale ledger row's page prints: its verdict's, else its scan's, else None. A row
     from before the Independent on Sunday's two series were split names its puzzle indysunday-N or
     beelzebub-N; only the number is read, never that id. Without the verdict's number a page whose puzzle
-    is filed was counted by its date's estimate, against a neighbour it says nothing of."""
+    is filed was counted by its date's estimate, against a neighbour it says nothing of. A number the filer
+    refused as not that date's is a misread one, and says nothing: the page goes by its date (a Sunday Times
+    of 1984 whose title read "12" stood for No 12 of 1925, and its own puzzle for one with no page)."""
     verdicts = row.get("verdicts") or []
     v = next((v for v in verdicts if v.get("id")), verdicts[0] if verdicts else {})
+    if v.get("cause") == "number-date-mismatch":
+        return None
     puzzles = (row.get("scan") or {}).get("puzzles") or []
     return next((n for n in (v.get("number"), puzzles[0].get("number") if puzzles else None)
                  if isinstance(n, int)), None)

@@ -171,6 +171,11 @@ spot a gap by hand. It reads caches and puzzle files only and takes seconds.
   not held that it printed counts under `cryptic` as `trove`/`canberra-reprint`. `book` counts each
   registered book's positions: the largest of its printed count, its estimated
   count and what its last read split.
+- **A page's puzzle** (`page_number`): the number it was read as, unless the filer refused that
+  number as not its date's; then the page counts for the puzzle its date estimates.
+- **Held is not misnumbered**: a page read whole is `clue-checks` (the filer's clue checks hold it),
+  `blank-clues` (the reading left some blank) or `read-not-filed` (written, not on master). Only
+  `filed-other-date` and `number-date-mismatch` are a wrong number or date.
 - **Buckets**: each missing puzzle is in exactly one `(source, cause)` bucket
   from `CAUSES`. Each bucket names its owning module and fix. The cause is
   read off the pipeline's own fields (a verdict's `cause`, `blank`, `grid`,

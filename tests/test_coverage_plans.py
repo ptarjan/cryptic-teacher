@@ -15,6 +15,9 @@ import progress as P
 assert _path
 for bucket in coverage.CAUSES:
     assert cp.plan_key(*bucket) in cp.PLANS, f"{bucket} has no plan"
+# A puzzle read and held is not one whose number is wrong.
+assert [cp.plan_key("gale", c) for c in ("clue-checks", "read-not-filed", "number-date-mismatch")] == ["clue-checks", "landing", "mismatch"]
+assert [cp.plan_key("trove", c) for c in ("no-grid", "clues-dont-parse", "not-read")] == ["reprint", "clue-list", "read"]
 # Out of the target: no free copy known. In it: anything with one, however hard to read.
 out = {b for b in coverage.CAUSES if cp.outside(*b)}
 assert {("none", "no-source"), ("book", "not-lendable"), ("book", "loan-only"), ("book", "no-credentials"),

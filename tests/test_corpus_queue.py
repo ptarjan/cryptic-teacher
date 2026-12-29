@@ -262,6 +262,10 @@ cases = [
     ({"verdicts": [{"number": 1, "pending": "no grid: the white cells span 14 rows"}]}, "no-grid"),
     ({"verdicts": [{"number": 1, "pending": "no grid: anything", "grid": "#..."}]}, "clues-dont-fit"),
     ({"verdicts": [{"number": 1, "id": "times-1", "blank": {"1-across": "readings differ"}}]}, "blank-clues"),
+    # Kept off the corpus: blank clues, or every clue laid and the clue checks hold it. Written: it is still to land.
+    ({"verdicts": [{"number": 1, "id": "times-1", "unfiled": 2}]}, "blank-clues"),
+    ({"verdicts": [{"number": 1, "id": "times-1", "unfiled": 0}]}, "clue-checks"),
+    ({"verdicts": [{"number": 1, "id": "times-1", "wrote": True}]}, "read-not-filed"),
     ({"verdicts": [{"number": 7, "id": "times-7"}]}, "filed-other-date"),
 ]
 for row, want in cases:

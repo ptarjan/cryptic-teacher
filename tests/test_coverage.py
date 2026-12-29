@@ -520,6 +520,9 @@ _docs.cache_clear()
 # A page's number is its verdict's, whatever series its old id names.
 assert cov.page_number({"verdicts": [{"id": "indysunday-954", "number": 954}], "scan": {"puzzles": [{"number": 12}]}}) == 954
 assert cov.page_number({"scan": {"puzzles": [{"number": 12}]}}) == 12 and cov.page_number({}) is None
+# A number refused as not its date's says nothing, the scan's own copy of it included.
+assert cov.page_number({"verdicts": [{"number": 12, "refused": "x", "cause": "number-date-mismatch"}],
+                        "scan": {"puzzles": [{"number": 12}]}}) is None
 
 # A numbered series' missing number whose estimated date is inside a Gale
 # archive's years is Gale's by hand, not "no source"; one near an archive.org

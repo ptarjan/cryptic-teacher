@@ -99,7 +99,7 @@ ITEMS = {"NationScans": "nation", "FinancialTimes": "ftcryptic", "TheGuardian": 
 FETCH_PAPERS = {p for pair in GALE.values() for p in pair if p} | set(KINDS.values())
 #: Where a puzzle the nightly map does not name is taken from: the unread pages, else the largest of these piles.
 FETCH = ("download", "unlisted", "wrong-page")
-READ = ("read", "reread", "wrong-page", "mismatch", "reprint")
+READ = ("read", "reread", "wrong-page", "mismatch", "clue-checks", "landing", "reprint", "clue-list")
 FILED = (*READ, "found", "copy", "own-page", "blog", "book", "grid", "form", "download", "unlisted", "unsorted")
 DEFAULTS = {"lookup": FETCH, "download": FETCH, "filed": FILED}
 
