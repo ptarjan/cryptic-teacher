@@ -23,7 +23,7 @@ def rescan(row):
         day = datetime.date.fromisoformat(str(row.get("edition", "")).rsplit("/", 1)[-1][:10])
     except ValueError:
         return False
-    return fa_titles.no_paper_between(day - datetime.timedelta(days=14), day) \\
+    return fa_titles.no_paper_between(day - datetime.timedelta(days=14), day) \
         and fa.scan_queue.read_before(row, fa.scan_queue.when(REREAD))
 
 
