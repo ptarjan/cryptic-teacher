@@ -76,6 +76,7 @@ import puzzle_paths
 import answer_typo
 import sharded_table
 import definitions
+import full_squares
 import preamble_grants
 import puzzle_schema
 from definitions import LOOKALIKES, definition_anywhere, definition_elsewhere, misplaced_definitions, misplaced_phrases
@@ -258,29 +259,42 @@ def check_fill(puzzle, fill):
         if not answer:
             problems.append(f"{entry_id(entry)}: {raw!r} has no letters in it")
             continue
-        if len(answer) != entry["length"]:
+        laid = full_squares.laid(puzzle, entry, raw, lambda a: as_held(puzzle, a))
+        if len(laid) != entry["length"]:
             hint = ""
             if len(answer) > entry["length"] and puzzle.get("preamble"):
                 hint = (". If the preamble drops letters from answers before entry, give the "
                         "letters entered as `answer` and the answer as the clue counts it as "
                         '`from`: {"answer": "FORCES", "from": "FORCEPS", "definition": ...}')
+            if full_squares.KEY in puzzle:
+                hint += '. Letters that share a square are cut a part a square: "DO/U/B/LE" over four'
             problems.append(
                 f"{entry_id(entry)}: {raw!r} is {len(answer)} letters, grid wants {entry['length']}{hint}")
             continue
         x, y = entry["position"]["x"], entry["position"]["y"]
-        for i, ch in enumerate(answer):
+        for i, ch in enumerate(laid):
             cell = (x + i, y) if entry["direction"] == "across" else (x, y + i)
             cells.setdefault(cell, {})[entry_id(entry)] = ch
 
     crossings = 0
+    full = full_squares.listed(puzzle)
+    if full_squares.KEY in puzzle:
+        problems += full_squares.faults(puzzle, cells)
     for cell, occupants in sorted(cells.items()):
         if len(occupants) < 2:
             continue
         crossings += 1
-        if len(set(occupants.values())) > 1:
+        if cell not in full and len(set(occupants.values())) > 1:
             detail = ", ".join(f"{k}={v}" for k, v in sorted(occupants.items()))
             problems.append(f"cell {cell}: crossing letters disagree — {detail}")
     return cells, crossings, problems
+
+
+def with_split(puzzle, entry, raw):
+    """`entry` holding the answer `raw`, and the cut it was given with when it puts several letters in a square."""
+    laid = full_squares.laid(puzzle, entry, raw, lambda a: as_held(puzzle, a))
+    out = {**{k: v for k, v in entry.items() if k != "split"}, "solution": "".join(laid)}
+    return {**out, "split": "/".join(laid)} if any(len(p) > 1 for p in laid) else out
 
 
 def check_off_grid(puzzle, fill):
@@ -709,7 +723,7 @@ def hint_proves(puzzle, eid, answer, definition=None):
         return False
     mine = dict(zip(groups.cells(entry), answer))
     if any(mine.get(cell, ch) != ch for other in puzzle["entries"] if other is not entry and other.get("solution")
-           for cell, ch in zip(groups.cells(other), other["solution"])):
+           for cell, ch in full_squares.single(puzzle, other)):
         return False
     entries = list(puzzle["entries"])
     entries[at] = {**entry, "solution": answer}
@@ -1147,6 +1161,9 @@ def fill_problems(puzzle, fill, defs, asked=None, froms=(), deferred=None, kept=
     middle = []
     refused = check_definitions(puzzle, defs, middle, deferred, fill, asked)
     rest += check_printed(puzzle, fill, [*typos, *aside]) + check_filed(puzzle, fill)
+    if full_squares.KEY in puzzle and not problems:
+        rest += full_squares.problems({**puzzle, "entries": [with_split(puzzle, e, fill[entry_id(e)])
+                                                             for e in puzzle["entries"]]})
     if froms:
         rest += check_cut(puzzle, fill, froms, cells, (kept or {}).get("notCut"))
     if not misplaced_definitions(puzzle):
@@ -1392,6 +1409,11 @@ PATCH_HOW = ("To mend entries: Edit the fill file, or Write <fill>.patch beside 
              '({"8-across": {"definition": "..."}}) and re-run; it is merged in (no script).')
 
 
+#: Said beside a refused clash on a puzzle with instructions; a fill never lists such a square itself.
+FULL_SQUARES_HOW = ("If the preamble says a square takes both letters where answers clash, the puzzle must list it in "
+                    "`fullSquares` first (tools/hand_answers.py --squares); a fill never does. If not, an answer is wrong.")
+
+
 def print_view(pid):
     """Make the copy of puzzle `pid` the run annotates (annotate_check.py --view) and print it.
     A process of its own: importing the checker here would make every checker edit a change
@@ -1539,6 +1561,8 @@ def main():
             print(f"  {p}")
         if len(problems) > 40:
             print(f"  ... and {len(problems) - 40} more")
+        if preamble_grants.stated(puzzle) and any("crossing letters disagree" in p for p in problems):
+            print(FULL_SQUARES_HOW)
         print(PATCH_HOW)
         raise SystemExit(1)
 
@@ -1600,6 +1624,11 @@ def main():
         # is then the one hint owed (annotate_check.to_write; with none missing the run takes the whole puzzle).
         if entry.get("solution") != new and (entry.get("solution") or retry):
             entry.pop("annotation", None)
+        if full_squares.KEY in puzzle:
+            split = with_split(puzzle, entry, fill[entry_id(entry)]).get("split")
+            entry.pop("split", None)
+            if split:
+                entry["split"] = split
         entry["solution"] = new
         frm = froms.get(entry_id(entry))
         if frm and frm != new:

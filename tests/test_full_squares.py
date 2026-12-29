@@ -1,0 +1,239 @@
+#!/usr/bin/env python3
+# Squares that take more than one letter (tools/full_squares.py): `fullSquares`, its preamble grant or the paper's
+# slip, and an answer cut by `split`. A clash stands only where the puzzle lists the square and somebody other than us
+# says so; a puzzle without the key is checked as before.
+#
+#     python3 tests/test_full_squares.py
+import _path  # puts tools/ on sys.path
+import os
+os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+import copy
+import json
+import sys
+import tempfile
+from pathlib import Path
+
+import apply_solution
+import cloud_burn
+import full_squares
+import hand_answers
+import preamble_grants
+import puzzle_integrity
+import puzzle_paths
+import puzzle_schema
+import puzzle_tags
+import second_look
+import shims
+import validate_committed
+from _check import detailed_got as check, fails
+
+PREAMBLE = "Where letters clash, enter both (Across then Down)."
+GRANT = {"grants": ["fullSquares"], "words": "Where letters clash, enter both"}
+#  C A T      1-down is COB, so it clashes with 4-across AXE in the first square of the second row.
+#  A X E
+#  B E D
+ANSWERS = {"1-across": "CAT", "4-across": "AXE", "5-across": "BED", "1-down": "COB", "2-down": "AXE", "3-down": "TED"}
+CLUES = {"1-across": ((0, 0), "Pet found in scatter"), "4-across": ((0, 1), "Chop with a new exercise"),
+         "5-across": ((0, 2), "Plot to sleep here"), "1-down": ((0, 0), "Male swan ate corn"),
+         "2-down": ((1, 0), "Cut down a tenth edition"), "3-down": ((2, 0), "Boy is one of the Kennedys")}
+CLASH = {"x": 0, "y": 1, "holds": "AO"}
+SLIP = {**CLASH, "slip": {"words": "The answers at 4 across and 1 down disagree in one square.",
+                          "url": "https://blog.example.com/p"}}
+
+
+def puzzle(answers=ANSWERS, preamble=PREAMBLE, solutions=None, **top):
+    entries = []
+    for eid, ((x, y), text) in CLUES.items():
+        n, d = eid.split("-")
+        cut = answers.get(eid)
+        entries.append({"number": int(n), "direction": d, "position": {"x": x, "y": y}, "length": 3,
+                        "clue": {"text": text, "enumeration": str(len((cut or "xxx").replace("/", "")))},
+                        **({"solution": cut.replace("/", "")} if cut else {}),
+                        **({"split": cut} if cut and "/" in cut else {})})
+    return puzzle_schema.order({
+        "id": "listener-1", "number": 1, "date": "2000-01-01", "setter": "Anon",
+        **({"preamble": preamble} if preamble else {}), "dimensions": {"cols": 3, "rows": 3},
+        "source": {"publisher": "Listener", "retrievedFrom": "newspaper", "acquiredBy": "tools/file_gale_listener.py",
+                   "acquiredOn": "2026-01-01", "gridOrigin": "published", "url": "https://example.com/1"},
+        "solutions": solutions or {"origin": "published"}, **top, "entries": entries})
+
+
+def wrong(p):
+    """What the whole-puzzle checks and the schema say of `p` (the gate of every write)."""
+    flags = []
+    puzzle_integrity.check_puzzle(p, puzzle_integrity.newest_today(), flags)
+    return " | ".join([what for _, _, what in flags] + puzzle_schema.validate(p))
+
+
+#: What the checks say of the little grid itself, clash or none: no rule here is about that.
+BASE = wrong(puzzle({**ANSWERS, "1-down": "CAB"}))
+
+
+def news(p):
+    return " | ".join(w for w in wrong(p).split(" | ") if w and w not in BASE.split(" | "))
+
+
+def passes(name, p):
+    check(name, not news(p), news(p))
+
+
+def refused(name, p, says):
+    check(name, says in news(p), news(p) or "nothing")
+
+
+meant = {"preambleGrants": [GRANT]}
+agree = {**ANSWERS, "1-down": "CAB"}
+
+# --- as before without the key
+got = news(puzzle())
+check("a clash without the key fails, in the words it always had",
+      got == "cell (0, 1): crossing letters disagree — 1-down=O, 4-across=A", got)
+refused("a grant alone lets no clash by", puzzle(**meant), "crossing letters disagree")
+refused("a split without the key fails", puzzle({**agree, "5-across": "B/REA/D"}), "has no fullSquares")
+
+# --- the setter meant it
+good = puzzle(**meant, fullSquares=[CLASH])
+passes("a listed clash the preamble grants passes", good)
+refused("a listed clash with no grant fails", puzzle(fullSquares=[CLASH]), "no words of the preamble")
+refused("another clash is still refused", puzzle({**ANSWERS, "3-down": "TAD"}, **meant, fullSquares=[CLASH]),
+        "cell (2, 1): crossing letters disagree")
+refused("a letter the square does not hold fails", puzzle(**meant, fullSquares=[{**CLASH, "holds": "AE"}]), "puts O there")
+refused("a letter no light uses fails", puzzle(**meant, fullSquares=[{**CLASH, "holds": "AOE"}]), "no light uses its E")
+refused("an idle square fails", puzzle(**meant, fullSquares=[CLASH, {"x": 1, "y": 1, "holds": "XY"}]), "nothing clashes")
+refused("a square off every light fails", puzzle(**meant, fullSquares=[CLASH, {"x": 7, "y": 1, "holds": "XY"}]),
+        "no light covers it")
+refused("a square listed twice fails", puzzle(**meant, fullSquares=[CLASH, {**CLASH, "holds": "OA"}]), "listed twice")
+counted = {"preambleGrants": [{**GRANT, "count": 2}]}
+refused("a wrong count fails", puzzle(**counted, fullSquares=[CLASH]), "the preamble says 2")
+two = [CLASH, {"x": 1, "y": 2, "holds": "REA"}]
+cut = {**ANSWERS, "5-across": "B/REA/D"}
+passes("the right count passes, a cut answer in it", puzzle(cut, **counted, fullSquares=two))
+refused("a cut in a square not listed fails", puzzle(cut, **meant, fullSquares=[CLASH]), "does not list the square")
+bad = puzzle(cut, **meant, fullSquares=two)
+next(e for e in bad["entries"] if "split" in e)["split"] = "BR/EAD"
+refused("a cut into another number of squares fails", bad, "cut into its 3 squares")
+half = {k: v for k, v in ANSWERS.items() if k != "1-down"}
+passes("a square whose crossing is not answered yet is not judged idle", puzzle(half, **meant, fullSquares=[CLASH]))
+for spoilt in ({**GRANT, "clues": ["across"]}, {**GRANT, "grants": ["fullSquares", "noDefinition"]}):
+    said = preamble_grants.problems(puzzle(preambleGrants=[spoilt]))
+    check("a grant for squares is an item of its own, with no clues", any("item of its own" in w for w in said), said)
+passes("a printed letter of a full square is one it holds",
+       puzzle(**meant, fullSquares=[CLASH], printed=[{"x": 0, "y": 1, "letter": "O"}]))
+refused("... and no other", puzzle(**meant, fullSquares=[CLASH], printed=[{"x": 0, "y": 1, "letter": "E"}]), "printed E")
+
+# --- [] on a puzzle not solved yet
+first = {"1-across": "CAT"}
+passes("[] passes on a puzzle not solved", puzzle(first, **meant, fullSquares=[]))
+refused("[] with no grant fails", puzzle(first, fullSquares=[]), "no words of the preamble")
+refused("[] on a solved puzzle fails", puzzle(agree, **meant, fullSquares=[]), "list the squares")
+check("[] outlives a write's prune", puzzle_schema.prune({"fullSquares": []}) == {"fullSquares": []})
+check("the browser is told of it", shims.browser_puzzle(puzzle(first, **meant, fullSquares=[])).get("fullSquares") == [])
+
+# --- the paper slipped
+passes("a slip between two sourced answers passes", puzzle(preamble=None, fullSquares=[SLIP]))
+passes("... its words may name the answers instead", puzzle(preamble=None, fullSquares=[
+    {**SLIP, "slip": {**SLIP["slip"], "words": "Azed has AXE crossing cob here, which cannot be"}}]))
+for words in ("There is a mistake somewhere in this grid", "4 across is wrong here", "The answers at 14 across and 1 down"):
+    refused(f"a slip whose words are {words!r} fails", puzzle(preamble=None, fullSquares=[
+        {**SLIP, "slip": {**SLIP["slip"], "words": words}}]), "name neither")
+for gone in ("words", "url"):
+    said = puzzle_schema.validate(puzzle(preamble=None, fullSquares=[
+        {**SLIP, "slip": {k: v for k, v in SLIP["slip"].items() if k != gone}}]))
+    check(f"a slip with no {gone} fails", any("fullSquares" in w and gone in w for w in said), said)
+model = {"origin": "model", "model": "claude-x", "date": "2026-01-01", "check": "6 entries", "printed": half}
+refused("a slip with a model's own answer fails", puzzle(preamble=None, solutions=model, fullSquares=[SLIP]),
+        "no source gave the answer at 1-down")
+for mark in ({"printed": ANSWERS}, {"graded": {"1-down": "fifteensquared"}}, {"hand": {"1-down": "2026-01-01"}}):
+    said = full_squares.problems(puzzle(preamble=None, solutions={**model, **mark}, fullSquares=[SLIP]))
+    check(f"... passes once solutions.{next(iter(mark))} vouches for it", not said, said)
+refused("a slip with a light left blank fails", puzzle(half, preamble=None, fullSquares=[SLIP]), "both entries answered")
+refused("a slip with a cut answer fails", puzzle({**ANSWERS, "4-across": "AA/X/E"}, preamble=None, fullSquares=[SLIP]),
+        "one letter each")
+
+# --- the fill: a clash refused as before; listed squares and a cut answer go through
+told = apply_solution.check_fill(puzzle(first, **meant, fullSquares=[]), ANSWERS)[2]
+check("a fill's clash is refused with []", any("disagree" in w for w in told), told)
+told = apply_solution.check_fill(puzzle(first, **meant, fullSquares=two), cut)
+check("a fill passes on squares listed first, its answer given cut", not told[2] and told[1] == 9, told[2])
+told = apply_solution.check_fill(puzzle(first, **meant, fullSquares=two), {**ANSWERS, "5-across": "BREAD"})[2]
+check("... uncut, it is told how to cut it", any("DO/U/B/LE" in w for w in told), told)
+told = apply_solution.check_fill(puzzle(agree), {**agree, "5-across": "B/REA/D"})[2]
+check("... and a cut means nothing on another puzzle", any("5 letters, grid wants 3" in w for w in told), told)
+held = apply_solution.with_split(puzzle(**meant, fullSquares=two), puzzle()["entries"][2], "B/REA/D")
+check("a cut answer is stored whole beside its split", (held["solution"], held["split"]) == ("BREAD", "B/REA/D"), held)
+
+# --- readers of crossings leave a listed square open
+check("a second look is shown no letter in a full square", second_look.pattern(good, good["entries"][1]) == "?XE",
+      second_look.pattern(good, good["entries"][1]))
+grid = puzzle_tags.grid_letters(puzzle(cut, **meant, fullSquares=two))
+check("the grid's letters are the squares'", (grid[0, 1], grid[1, 2], grid[2, 2]) == ("AO", "REA", "D"), grid)
+
+# --- a rewrite keeps them; a reading that grants them opens the list
+fresh = puzzle({**cut, "5-across": "BREAD"}, **meant)
+full_squares.carry(puzzle(cut, **meant, fullSquares=two), fresh)
+check("a writer's fresh copy keeps squares and cut",
+      fresh.get("fullSquares") == two and fresh["entries"][2].get("split") == "B/REA/D", fresh)
+mended = puzzle(agree, preamble=None)
+full_squares.carry(puzzle(preamble=None, fullSquares=[SLIP]), mended)
+check("a slip goes with the answer that made it", "fullSquares" not in mended)
+read = puzzle(first, **meant)
+full_squares.carry(puzzle(first), read)
+check("a granted reading leaves [] on an unsolved puzzle", read.get("fullSquares") == [])
+untouched = puzzle(agree)
+full_squares.carry(puzzle(agree), untouched)
+check("a puzzle without the key gains nothing", untouched == puzzle(agree))
+real = cloud_burn._at, cloud_burn._rel
+cloud_burn._rel = lambda pid, commit: pid
+cloud_burn._at = lambda commit, rel: copy.deepcopy(puzzle(first) if commit == "base" else read)
+check("a reading that opened the list is only a reading", cloud_burn.read_since("base", "listener-1"))
+cloud_burn._at, cloud_burn._rel = real
+real, errors = validate_committed.committed_top, []
+validate_committed.committed_top = lambda path: puzzle(**meant)
+validate_committed.check_hand_filed_unchanged(good, None, errors)
+validate_committed.committed_top = real
+check("a hint run may not list squares", any("fullSquares changed" in w for w in errors), errors)
+
+# --- the filing tool
+PAGE = "<p>Alas. The answers at <b>4 across</b> and 1 down disagree in one square.</p><p>Bye</p>"
+
+
+def lost(url):
+    raise OSError("404")
+
+
+check("a slip's sentence is found on its page", hand_answers.slip_unproved(SLIP, lambda url: PAGE) is None)
+check("... refused when the page lacks it", "does not say" in (hand_answers.slip_unproved(SLIP, lambda url: "<p>Bye</p>") or ""))
+check("... or cannot be read", "could not be fetched" in (hand_answers.slip_unproved(SLIP, lost) or ""))
+with tempfile.TemporaryDirectory() as tmp:
+    path = Path(tmp) / "listener-1.json"
+    real, puzzle_paths.find = puzzle_paths.find, lambda pid: path
+    real_write, hand_answers.write_puzzle_file = hand_answers.write_puzzle_file, \
+        lambda to, p: to.write_text(json.dumps(p))
+
+    def file(start, *lines, page=PAGE, squares=None):
+        path.write_text(json.dumps(start))
+        out = hand_answers.apply(hand_answers.parse("\n".join(lines)), write=True, get=lambda url: page,
+                                 squares={"listener-1": squares} if squares else None)
+        return out["refused"], json.loads(path.read_text())
+
+    no, now = file(puzzle(half, preamble=None), "listener-1 1D COB")
+    check("an answer that clashes is refused as before", bool(no) and "a crossing holds A" in no[0][1], no)
+    no, now = file(puzzle(half, preamble=None), "listener-1 1D COB", squares=[SLIP])
+    check("a slip and its answer are filed together",
+          not no and now.get("fullSquares") == [SLIP] and now["entries"][3].get("solution") == "COB", no)
+    no, now = file(puzzle(half, preamble=None), "listener-1 1D COB", squares=[SLIP], page="<p>Bye</p>")
+    check("... and neither when the page lacks the words", len(no) == 2 and "fullSquares" not in now, no)
+    start = puzzle({k: v for k, v in half.items() if k != "5-across"}, **meant)
+    next(e for e in start["entries"] if e["number"] == 5)["clue"]["enumeration"] = "5"
+    no, now = file(start, "listener-1 1D COB", "listener-1 5A B/REA/D", squares=two)
+    check("squares the setter meant are filed with a cut answer", not no and now["entries"][2].get("split") == "B/REA/D", no)
+    no, now = file(start, "listener-1 5A B/REA/D")
+    check("a cut answer needs its square listed", bool(no) and "solution" not in now["entries"][2], no)
+    no, now = file(start, squares=two)
+    check("squares alone are filed before the answers", not no and now.get("fullSquares") == two, no)
+    no, now = file(puzzle(half), squares=[CLASH])
+    check("... but not where the preamble does not say so", bool(no) and "fullSquares" not in now, no)
+    puzzle_paths.find, hand_answers.write_puzzle_file = real, real_write
+
+sys.exit(1 if fails else 0)

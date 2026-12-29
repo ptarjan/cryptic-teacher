@@ -358,6 +358,9 @@ def check_hand_filed_unchanged(puzzle, path, errors):
             "preambleGrants changed. It is the reading of the preamble, made and committed before the "
             "hints (tools/read_preamble.py): put it back. If it misreads the preamble, withdraw and quote "
             "the words it misreads")
+    if was.get("fullSquares") != puzzle.get("fullSquares"):
+        errors.append("fullSquares changed. The squares that take several letters are filed apart from the hints "
+                      "(tools/hand_answers.py --squares): put it back")
 
 
 def check_spelling_kept(puzzle, path, errors):

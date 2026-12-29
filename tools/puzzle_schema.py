@@ -14,7 +14,7 @@ obeys it (write_puzzle_file, the blog facts writers), and the validator
 refuses a file whose keys are out of that order.
 
 The rule: an absent key means empty. No puzzle file holds null, "", [] or {}
-as a value, except `preambleGrants: []` (EMPTY_LIST_MEANS); a clue the paper printed blank is `"clue": {"missing": true}`.
+as a value, except `preambleGrants: []` and `fullSquares: []` (EMPTY_LIST_MEANS); a clue the paper printed blank is `"clue": {"missing": true}`.
 prune() is how every write obeys it:
 puzzle_write.write_puzzle_file calls it, so a fetcher or an annotation that
 hands over `"setter": None` or `"indicators": []` writes no key at all.
@@ -45,8 +45,8 @@ def is_empty(v):
     return v is None or v == "" or v == [] or v == {}
 
 
-#: Keys whose empty list says something an absent key does not: `preambleGrants` [] is a preamble read and found to grant nothing, absent one not read yet.
-EMPTY_LIST_MEANS = frozenset({"preambleGrants"})
+#: Keys whose empty list says something an absent key does not: `preambleGrants` [] is a preamble read and found to grant nothing, absent one not read yet; `fullSquares` [] is a grid with full squares not found yet.
+EMPTY_LIST_MEANS = frozenset({"preambleGrants", "fullSquares"})
 
 
 def prune(value):

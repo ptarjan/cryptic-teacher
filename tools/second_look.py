@@ -71,6 +71,7 @@ import uuid
 from pathlib import Path
 
 import claude_call
+import full_squares
 import gitio
 import json_merge
 import provenance
@@ -141,10 +142,9 @@ def pattern(puzzle, entry):
     for o in puzzle["entries"]:
         if entry_id(o) == entry_id(entry):
             continue
-        sol = o.get("solution") or ""
-        for i, c in enumerate(cells(o)):
-            if i < len(sol) and sol[i].isalpha():
-                held.setdefault(c, sol[i].upper())
+        for c, ch in full_squares.single(puzzle, o):
+            if ch.isalpha():
+                held.setdefault(c, ch.upper())
     return "".join(held.get(c, "?") for c in cells(entry))
 
 

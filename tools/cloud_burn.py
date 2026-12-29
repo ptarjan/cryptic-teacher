@@ -1722,6 +1722,8 @@ def read_since(base, pid):
         was, now = _at(base, rel), _at("HEAD", rel)
     except UNREAD:
         return False
+    if now.get("fullSquares") == [] and "fullSquares" not in was:   # what a reading that grants it leaves (full_squares.carry)
+        del now["fullSquares"]
     return "preambleGrants" not in was and now.pop("preambleGrants", None) is not None and was == now
 
 

@@ -104,11 +104,11 @@
     "additionalProperties": false,
     "properties": {
      "grants": {
-      "description": "`noDefinition`: the clue may have no defining word. `letterStep`: its wordplay gains or loses letters no clue word moves. `buildsEntry`: its wordplay builds the altered form entered. `partnerClue`: the clue's printed text also holds the clue run together with it, whose entry (`wordplaySource` = this one) files the partner's words. `clueElsewhere`: the clue is wrongly numbered, so the whole clue of the entry is printed at the number of another entry this covers (its `wordplaySource` and `definitionSource` both name it). `numeralsAsFigures`: the entry is written with figures in place of Roman numerals, so its alteration may take a `numeral` step (on no other puzzle). `replacedWord`: the entry is another whole word than the answer clued, so its alteration may be a `replacement`. `replacedPart`: part of the answer gives way to other letters, a `deletion` then an `insertion`. `lettersAsDigits`: each letter is entered as its digit, a `letterValue` step (on no other puzzle). `definitionAnywhere`: the definition may sit in the middle of the clue. An op's name: the clue needs no indicator for that op.",
+      "description": "`noDefinition`: the clue may have no defining word. `letterStep`: its wordplay gains or loses letters no clue word moves. `buildsEntry`: its wordplay builds the altered form entered. `partnerClue`: the clue's printed text also holds the clue run together with it, whose entry (`wordplaySource` = this one) files the partner's words. `clueElsewhere`: the clue is wrongly numbered, so the whole clue of the entry is printed at the number of another entry this covers (its `wordplaySource` and `definitionSource` both name it). `numeralsAsFigures`: the entry is written with figures in place of Roman numerals, so its alteration may take a `numeral` step (on no other puzzle). `replacedWord`: the entry is another whole word than the answer clued, so its alteration may be a `replacement`. `replacedPart`: part of the answer gives way to other letters, a `deletion` then an `insertion`. `lettersAsDigits`: each letter is entered as its digit, a `letterValue` step (on no other puzzle). `definitionAnywhere`: the definition may sit in the middle of the clue. `fullSquares`: some squares take several letters (the puzzle's `fullSquares`); an item of its own, `count` then the number of squares. An op's name: the clue needs no indicator for that op.",
       "type": "array",
       "minItems": 1,
       "items": {
-       "enum": ["noDefinition", "letterStep", "buildsEntry", "partnerClue", "clueElsewhere", "numeralsAsFigures", "replacedWord", "replacedPart", "lettersAsDigits", "definitionAnywhere", "anagram", "hidden", "reversal", "first", "last", "homophone", "deletion", "container", "substitution"]
+       "enum": ["noDefinition", "letterStep", "buildsEntry", "partnerClue", "clueElsewhere", "numeralsAsFigures", "replacedWord", "replacedPart", "lettersAsDigits", "definitionAnywhere", "fullSquares", "anagram", "hidden", "reversal", "first", "last", "homophone", "deletion", "container", "substitution"]
       }
      },
      "clues": {
@@ -121,7 +121,7 @@
       }
      },
      "count": {
-      "description": "The most clues it covers, for a preamble that counts them without saying which.",
+      "description": "The most clues it covers, for a preamble that counts them without saying which; the squares, for `fullSquares`.",
       "type": "integer",
       "minimum": 1
      },
@@ -271,6 +271,35 @@
     "pattern": "^[.rb+]+$"
    },
    "description": "A barred grid's bars, absent on a blocked grid: a string per row, a character per cell, \"r\" for a bar on the cell's right, \"b\" for one below it, \"+\" for both, \".\" for neither. The outer edge is never marked."
+  },
+  "fullSquares": {
+   "description": "The squares that take more than one letter (tools/full_squares.py). [] is a preamble that says some do, on a puzzle not solved yet. Filed by tools/hand_answers.py --squares, never by a fill or an annotator.",
+   "type": "array",
+   "uniqueItems": true,
+   "items": {
+    "type": "object",
+    "required": ["x", "y", "holds"],
+    "additionalProperties": false,
+    "properties": {
+     "x": {"type": "integer", "minimum": 0},
+     "y": {"type": "integer", "minimum": 0},
+     "holds": {
+      "description": "Every letter the square takes, in the order the preamble gives, if it does.",
+      "type": "string",
+      "pattern": "^[A-Z0-9]{2,}$"
+     },
+     "slip": {
+      "description": "The paper's own two answers disagree in this square, which its preamble does not explain: a source's sentence that says so, naming both lights or both answers, and the page it is on (read by the filing tool). Absent where the setter meant the square to be full, which a `fullSquares` grant says.",
+      "type": "object",
+      "required": ["words", "url"],
+      "additionalProperties": false,
+      "properties": {
+       "words": {"type": "string", "minLength": 8},
+       "url": {"type": "string", "pattern": "^https?://"}
+      }
+     }
+    }
+   }
   },
   "source": {
    "$ref": "#/$defs/source"
@@ -694,6 +723,11 @@
      "description": "The letters the grid holds, A-Z: the answer, or what its `alteration` makes of it. Absent when the puzzle has no answers yet.",
      "type": "string",
      "minLength": 1
+    },
+    "split": {
+     "description": "The solution cut into its squares, when this light puts several letters in one: \"DO/U/B/LE\" over four squares. Only on a puzzle with `fullSquares`.",
+     "type": "string",
+     "pattern": "^[A-Z0-9]+(/[A-Z0-9]+)*$"
     },
     "solutionConfidence": {
      "description": "The letters are a model's likely fill, not the paper's.",

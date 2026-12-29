@@ -15,6 +15,7 @@ import deleted_paths  # the commit that last deleted a path; see tools/deleted_p
 import errata  # a paper's corrections in the preamble; see tools/errata.py
 import label_words  # the label words kept out of a leader's clue; see tools/label_words.py
 import leading_quote  # and no stray quote or leaked number at an OCR clue's start; see tools/leading_quote.py
+import full_squares  # squares that take several letters; see tools/full_squares.py
 import preamble_grants  # the special instructions held, printed or described; see tools/preamble_grants.py
 import provenance  # where each puzzle came from; see tools/provenance.py
 import punctuation  # the marks no print breaks; see tools/punctuation.py
@@ -293,6 +294,8 @@ def prepared(path, puzzle, generator=None, dry_run=False, awaits=True, yielded=N
     import clues_only  # lazy: it imports this module
     import grid_halfturn
     grid_halfturn.carry(prior, puzzle, clues_only.read(puzzle["id"]) if corpus and prior is None else None)
+    # So do the squares that take several letters, and the answers cut to fit them.
+    full_squares.carry(prior, puzzle)
     # Every object's keys in the schema's order, so no writer's order survives.
     puzzle = puzzle_schema.order(puzzle)
     puzzle = kept_held_clues(old, puzzle, kept)

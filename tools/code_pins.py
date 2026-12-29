@@ -121,4 +121,8 @@ STANDS = {
     # or join changes.
     "be1c137b6c460b5c": "7d58117a6e786072",  # the readKey: laptop_ocr.read_key, warm_first
     "bd51dbcc0137778c": "d946937a5ed42a1a",  # file_gale_listener's join_key
+    # Squares that take several letters (full_squares): each changed check takes its old path unless the puzzle holds
+    # `fullSquares` or an entry's `split`, which no scanned page's reading has. So no read or join changes.
+    "20be6b21633ba422": "9d7ad5e68fe29874",  # the readKey: laptop_ocr.read_key, warm_first
+    "a21850f6367a1deb": "4898aedefccb1d1a",  # file_gale_listener's join_key
 }

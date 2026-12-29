@@ -35,6 +35,7 @@ import copy
 import json
 import sys
 
+import full_squares
 import provenance
 import puzzle_schema
 import reopen_answers as R
@@ -124,9 +125,9 @@ def crossing_conflicts(puzzle):
     """The ids of the lights sharing a cell on which two answers disagree."""
     cell, bad = {}, set()
     for e in puzzle["entries"]:
-        for i, c in enumerate(S.cells(e)):
-            if i < len(e.get("solution") or "") and e["solution"][i].isalpha():
-                cell.setdefault(c, []).append((entry_id(e), e["solution"][i].upper()))
+        for c, ch in full_squares.single(puzzle, e):
+            if ch.isalpha():
+                cell.setdefault(c, []).append((entry_id(e), ch.upper()))
     for held in cell.values():
         if len({letter for _, letter in held} ) > 1:
             bad |= {eid for eid, _ in held}

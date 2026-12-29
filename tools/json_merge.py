@@ -209,7 +209,7 @@ def is_backlog(held):
 #: entry the merge leaves annotated. `preambleGrants` is one reading of the
 #: whole preamble (read_preamble.py): a second reading of the same words is
 #: another whole answer, not more rows, and the one on origin stands.
-ONE_VALUE = ("annotation", "annotationWithheld", "preambleGrants")
+ONE_VALUE = ("annotation", "annotationWithheld", "preambleGrants", "fullSquares")
 
 
 class Conflict(Exception):

@@ -25,6 +25,14 @@ print's answer, certain, which no reread, repair or merge changes or drops
 origin stays as it was; a model-solved file's solutions.printed takes the answer too. A linked answer's
 hint that no longer checks against a replaced light goes, so its leader is annotated again.
 
+    python3 tools/hand_answers.py --squares squares.json [--apply] [answers.txt]
+
+files the squares that take several letters (`fullSquares`, tools/full_squares.py): {"<puzzle id>": [{"x": 4, "y": 2,
+"holds": "AJ"}, ...]}, the puzzle's whole list. A square the paper got wrong carries `slip`, a source's sentence and the page
+it is on; the page is fetched here, and the square refused unless the sentence is on it. The answers of the same run are
+judged with the squares, so two that disagree there go in together. An answer that puts several letters in a square is
+given cut, a part a square: "listener-2242 1A DO/U/B/LE".
+
     python3 tools/hand_answers.py --grids typed --pages pages.tsv [--apply]
 
 files whole solution grids that readers typed off later pages: typed/<reader>/<number>.json holds {"grids": [{"caption",
@@ -68,15 +76,17 @@ from pathlib import Path
 
 import answer_typo
 import file_blog_puzzles
+import full_squares
 import provenance
 import puzzle_integrity
 import puzzle_paths
 import puzzle_write
+import web_clue_proof
 from puzzle_write import write_puzzle_file
 from puzzle_io import read_puzzle_file
 from groups import cells, entry_id, unaltered_answer
 
-LINE = re.compile(r"^(?P<id>[a-z]+-[\w.-]+)\s+(?P<num>\d+)\s*(?P<dir>[ADad]|across|down)\s+(?P<word>[A-Za-z][A-Za-z '\-]*)$", re.I)
+LINE = re.compile(r"^(?P<id>[a-z]+-[\w.-]+)\s+(?P<num>\d+)\s*(?P<dir>[ADad]|across|down)\s+(?P<word>[A-Za-z][A-Za-z '/\-]*)$", re.I)
 
 
 def parse(text):
@@ -90,7 +100,7 @@ def parse(text):
         if not m:
             raise ValueError(f"line {n}: {raw!r} is not '<puzzle id> <light> <ANSWER>'")
         d = "across" if m["dir"].lower() in ("a", "across") else "down"
-        out.append((m["id"].lower(), int(m["num"]), d, re.sub(r"[^A-Z]", "", m["word"].upper())))
+        out.append((m["id"].lower(), int(m["num"]), d, re.sub(r"[^A-Z/]", "", m["word"].upper())))
     return out
 
 
@@ -99,6 +109,11 @@ def drop_refuted(solutions, lid):
     refuted = solutions.get("refuted")
     if refuted and refuted.pop(lid, None) is not None and not refuted:
         del solutions["refuted"]
+
+
+def squared(word):
+    """The letters `word` puts in each square: cut at its strokes ("DO/U/B/LE"), else one a square."""
+    return word.split("/") if "/" in word else list(word)
 
 
 def fill(puzzle, number, direction, word, replace=False, today=None, together=(), blog=None):
@@ -110,16 +125,19 @@ def fill(puzzle, number, direction, word, replace=False, today=None, together=()
     light = next((e for e in puzzle["entries"] if e["number"] == number and e["direction"] == direction), None)
     if light is None:
         return f"no {number} {direction} in {puzzle['id']}"
-    if len(word) != light["length"]:
-        return f"{number} {direction} is {light['length']} long, {word} is {len(word)}"
+    laid, word = squared(word), word.replace("/", "")
+    if len(laid) != light["length"]:
+        return f"{number} {direction} is {light['length']} long, {word} is {len(laid)}"
+    if len(laid) != len(word) and full_squares.KEY not in puzzle:
+        return f"{word} puts several letters in a square, and {puzzle['id']} lists no such squares (--squares)"
     altered = unaltered_answer(light, word)
     if altered:
         return altered
     held = {}
     for e in puzzle["entries"]:
-        if e is not light and (e["number"], e["direction"]) not in together and e.get("solution") and len(e["solution"]) == e["length"]:
-            held.update(zip(cells(e), e["solution"].upper()))
-    clash = [(i, held[rc], ch) for i, (rc, ch) in enumerate(zip(cells(light), word)) if held.get(rc, ch) != ch]
+        if e is not light and (e["number"], e["direction"]) not in together and e.get("solution") and len(full_squares.parts(e)) == e["length"]:
+            held.update(full_squares.single(puzzle, e))
+    clash = [(i, held[rc], ch) for i, (rc, ch) in enumerate(zip(cells(light), laid)) if held.get(rc, ch) != ch]
     if clash:
         i, was, ch = clash[0]
         return f"{word} puts {ch} where a crossing holds {was} (letter {i + 1})"
@@ -127,6 +145,9 @@ def fill(puzzle, number, direction, word, replace=False, today=None, together=()
     if was and was != word and not replace:
         return f"{number} {direction} already holds {was} (--replace to take {word})"
     lid = entry_id(light)
+    light.pop("split", None)
+    if len(laid) != len(word):
+        light["split"] = "/".join(laid)
     if was != word:
         light["solution"] = word
         light.pop("annotation", None)
@@ -169,13 +190,13 @@ def clashing(puzzle, items):
     seen = {}
     for _, number, direction, word in items:
         light = next((e for e in puzzle["entries"] if e["number"] == number and e["direction"] == direction), None)
-        if light is None or len(word) != light["length"]:
+        if light is None or len(squared(word)) != light["length"]:
             continue  # fill words that refusal
         if (number, direction) in seen:
             return f"{number} {direction} is given twice"
         seen[(number, direction)] = None
-        for i, (rc, ch) in enumerate(zip(cells(light), word)):
-            if seen.setdefault(rc, (number, direction, ch))[2] != ch:
+        for i, (rc, ch) in enumerate(zip(cells(light), squared(word))):
+            if rc not in full_squares.listed(puzzle) and seen.setdefault(rc, (number, direction, ch))[2] != ch:
                 o = seen[rc]
                 return f"{number} {direction} puts {ch} where {o[0]} {o[1]} puts {o[2]} (letter {i + 1})"
     return None
@@ -244,9 +265,39 @@ def correct_model(puzzle, items):
     return puzzle, None
 
 
-def apply(rows, write=False, replace=False, post=None, model=False):
+def slip_unproved(square, get=None):
+    """Why the page of a slip does not carry its words, or None: the page is fetched and read here (`get`: a test's)."""
+    slip = square["slip"]
+    try:
+        page = " ".join(web_clue_proof.page_lines(web_clue_proof.fetch_page(slip["url"], get)))
+    except (OSError, ValueError) as err:
+        return f"the page {slip['url']} could not be fetched ({type(err).__name__}: {err}), so it proves nothing"
+    if not web_clue_proof.spans(page, web_clue_proof.key(slip["words"])):
+        return f"the page {slip['url']} does not say {slip['words']!r}"
+    return None
+
+
+def squares_fault(puzzle):
+    """Why `puzzle`'s full squares, and its answers in them, may not be filed, or None."""
+    import apply_solution
+    import puzzle_schema
+    if wrong := [p for p in puzzle_schema.validate(puzzle) if full_squares.KEY in p]:
+        return "; ".join(wrong)
+    answered = [e for e in puzzle["entries"] if e.get("solution")]
+    return "; ".join(full_squares.problems(puzzle) + apply_solution.check_fill(
+        {**puzzle, "entries": answered}, {entry_id(e): e["solution"] for e in answered})[2]) or None
+
+
+#: The place a puzzle's squares take among the lines of a run, beside its answers' (number, direction).
+SQUARES = ("squares", "")
+
+
+def apply(rows, write=False, replace=False, post=None, model=False, squares=None, get=None):
     """Fill `rows` (parse's); {"done": [...], "refused": [(row, why)]}. Each puzzle is written once, only
-    if every line of it was taken and the file's provenance findings gain none."""
+    if every line of it was taken and the file's provenance findings gain none. `squares` ({puzzle id: its
+    `fullSquares`}) go in with them, each puzzle's as a row of its own; `get` fetches a slip's page in a test."""
+    squares = squares or {}
+    rows = [*((pid, *SQUARES, f"{len(listed)} listed") for pid, listed in squares.items()), *rows]
     by_puzzle = {}
     for row in rows:
         by_puzzle.setdefault(row[0], []).append(row)
@@ -257,20 +308,23 @@ def apply(rows, write=False, replace=False, post=None, model=False):
             out["refused"] += [(r, f"{pid} is not filed") for r in items]
             continue
         puzzle = read_puzzle_file(path)
+        lines = [r for r in items if r[1:3] != SQUARES]
+        if pid in squares:
+            puzzle[full_squares.KEY] = squares[pid]
         before = set(provenance.check(puzzle))
         had_hand = bool(provenance.hand_lights(puzzle))
         failed = False
         was = {entry_id(e): e.get("solution") for e in puzzle["entries"]}
-        together = {(r[1], r[2]) for r in items} if replace else set()
-        mutual = clashing(puzzle, items) if replace else None
+        together = {(r[1], r[2]) for r in lines} if replace else set()
+        mutual = clashing(puzzle, lines) if replace else None
         if model:
-            puzzle, mutual = correct_model(puzzle, items)
+            puzzle, mutual = correct_model(puzzle, lines)
         if mutual:
             out["refused"] += [(r, mutual) for r in items]
             continue
         if post:
             adopt_writeup(puzzle, post)
-        for r in () if model else items:
+        for r in () if model else lines:
             why = fill(puzzle, r[1], r[2], r[3], replace, together=together, blog=post and post["blog"])
             if why:
                 out["refused"].append((r, why))
@@ -280,6 +334,9 @@ def apply(rows, write=False, replace=False, post=None, model=False):
                                if not any(r == x[0] for x in out["refused"])]
             continue
         why = post and writeup_detail(puzzle, post)
+        if not why and full_squares.KEY in puzzle:
+            why = squares_fault(puzzle) or "; ".join(
+                said for s in squares.get(pid) or () if "slip" in s for said in [slip_unproved(s, get)] if said)
         if why:
             out["refused"] += [(r, why) for r in items]
             continue
@@ -607,13 +664,14 @@ def main(argv=None):
     ap.add_argument("--blog-post", help="the URL of the one write-up these answers were read from: they are "
                                         "recorded as the blog's, not as read from the print (one puzzle a run)")
     ap.add_argument("--post-date", help="that post's date, YYYY-MM-DD")
+    ap.add_argument("--squares", help="a JSON file of the squares that take several letters, {puzzle id: [square, ...]}")
     ap.add_argument("--grids", help="a folder of typed solution grids, <reader>/<number>.json, filed whole (with --pages)")
     ap.add_argument("--bars", help="--grids: a folder of the barred grids' printed bars, <number>.json")
     ap.add_argument("--pages", help="--grids: a TSV of puzzle id, the page's date, the page's URL")
     ap.add_argument("--altered", help="--grids: a JSON file of the plain answers of lights altered before entry")
     args = ap.parse_args(argv)
-    if args.grids or args.pages or not args.file:
-        if not (args.grids and args.pages) or args.file or args.model or args.blog_post:
+    if args.grids or args.pages or not (args.file or args.squares):
+        if not (args.grids and args.pages) or args.file or args.squares or args.model or args.blog_post:
             print("hand_answers: give a file of answers, or --grids with --pages and nothing else", file=sys.stderr)
             return 2
         got = apply_grids(args.grids, [line.split("\t") for line in Path(args.pages).read_text().splitlines() if line],
@@ -624,15 +682,15 @@ def main(argv=None):
         for pid, why in got["refused"]:
             print(f"hand_answers: REFUSED {pid}: {why}", file=sys.stderr)
         return 1 if got["refused"] else 0
-    text = sys.stdin.read() if args.file == "-" else Path(args.file).read_text()
+    text = sys.stdin.read() if args.file == "-" else Path(args.file).read_text() if args.file else ""
     try:
         rows = parse(text)
     except ValueError as err:
         print(f"hand_answers: {err}", file=sys.stderr)
         return 2
     post = None
-    if args.model and (args.blog_post or args.replace):
-        print("hand_answers: --model goes with neither --replace nor --blog-post", file=sys.stderr)
+    if args.model and (args.blog_post or args.replace or args.squares):
+        print("hand_answers: --model goes with none of --replace, --blog-post and --squares", file=sys.stderr)
         return 2
     if args.blog_post:
         blog = file_blog_puzzles.blog_name(None, args.blog_post)
@@ -642,7 +700,8 @@ def main(argv=None):
                   file=sys.stderr)
             return 2
         post = {"blog": blog, "url": args.blog_post, "date": args.post_date}
-    got = apply(rows, write=args.apply, replace=args.replace, post=post, model=args.model)
+    got = apply(rows, write=args.apply, replace=args.replace, post=post, model=args.model,
+                squares=json.loads(Path(args.squares).read_text()) if args.squares else None)
     verb = "filed" if args.apply else "would file"
     for pid, n, d, word in got["done"]:
         print(f"hand_answers: {verb} {pid} {n} {d} {word}")

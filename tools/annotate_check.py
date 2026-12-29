@@ -103,6 +103,7 @@ import source_rows
 import puzzle_io
 import clue_types
 import definitions
+import full_squares
 import groups
 import mend_misprinted_clue
 import mend_run_on_clues
@@ -227,7 +228,7 @@ def is_blind(puzzle):
 # stuck, and not before. A whitelist, so a new top-level field stays hidden
 # until someone decides the run should see it.
 VIEW_KEYS = ("id", "number", "series", "name", "setter", "dimensions", "preamble",
-             "preambleReport", "preambleGrants", "themeClue", "cluesUnplaced", "sharedLights", "entries")
+             "preambleReport", "preambleGrants", "themeClue", "cluesUnplaced", "sharedLights", "fullSquares", "entries")
 
 
 def blog_due(puzzle):
@@ -538,7 +539,7 @@ def sent_back_view(puzzle, only):
     lights = apply_solution.reopened_lights(puzzle)
     if not lights:
         return {}
-    held = {cell: ch for e in puzzle["entries"] if e.get("solution") for cell, ch in zip(groups.cells(e), e["solution"])}
+    held = {cell: ch for e in puzzle["entries"] if e.get("solution") for cell, ch in full_squares.single(puzzle, e)}
     sent = provenance.solution_detail(puzzle)["reopened"]
     return {entry_id(e): f"no answer on file ({''.join(held.get(c, '-') for c in groups.cells(e))} from its crossings): "
                          f"{solve_packet.sent_back_line(puzzle, e, sent[entry_id(e)])}. Solve it, and give the word as "

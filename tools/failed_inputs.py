@@ -301,6 +301,8 @@ def puzzle_inputs(pid, held=None):
     # And a reading of the preamble that lets clues do without a definition or an indicator.
     if puzzle.get("preambleGrants"):
         inputs["preambleGrants"] = puzzle["preambleGrants"]
+    if puzzle.get("fullSquares"):
+        inputs["fullSquares"] = puzzle["fullSquares"]
     # A setter's slip filed since the failure is what lets its clue validate,
     # so the row is an input; absent, the hash is what it always was.
     slips = _setter_errors(*_stat(SETTER_ERROR)).get(pid)

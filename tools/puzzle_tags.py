@@ -21,6 +21,7 @@ import string
 from functools import lru_cache
 from pathlib import Path
 
+import full_squares
 import groups
 from groups import entry_id
 
@@ -211,12 +212,13 @@ def continuations(entries):
 
 def grid_letters(puzzle):
     """{(x, y): letter} for every white square, or None while any answer is
-    unknown. Each square once, however many lights cross it."""
-    grid = {}
+    unknown. Each square once, however many lights cross it (a full square's letters together)."""
+    grid, full = {}, full_squares.listed(puzzle)
     for e in puzzle["entries"]:
         if not e.get("solution"):
             return None
-        grid.update(zip(groups.cells(e), e["solution"]))
+        for c, part in zip(groups.cells(e), full_squares.parts(e)):
+            grid[c] = full.get(c, {}).get("holds", part)
     for light in puzzle.get("unclued", []):
         if "solution" not in light:
             return None
@@ -234,7 +236,7 @@ def pangram_tag(puzzle):
     grid = grid_letters(puzzle) if trusted_answers(puzzle) else None
     if not grid:
         return None
-    letters = list(grid.values())
+    letters = "".join(grid.values())
     least = min(letters.count(c) for c in string.ascii_uppercase)
     return pangram_key(least) if least else None
 

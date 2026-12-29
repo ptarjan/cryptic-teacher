@@ -53,6 +53,10 @@ LETTERS_AS_DIGITS = "lettersAsDigits"
 #: {alteration op: the one grant that lets a covered entry take it}.
 STEP_GRANTS = {"numeral": NUMERALS_AS_FIGURES, "letterValue": LETTERS_AS_DIGITS, "replacement": REPLACED_WORD}
 
+#: "Where letters clash, enter both" (Beelzebub 1190): squares take several letters, `count` of them where the preamble
+#: says how many. A fact of the grid, not of a clue (tools/full_squares.py).
+FULL_SQUARES = "fullSquares"
+
 GROUPS = ("across", "down")
 
 #: Preambles that say clues were run together (cryptic-21783: "clues to the pairs of across answers have been run together"):
@@ -327,6 +331,8 @@ def problems(puzzle):
             out.append(f"preambleGrants: {g.get('words')!r} is not words of the preamble; quote it verbatim")
         out += [f"preambleGrants: {c} is no clue of this puzzle"
                 for c in g.get("clues") or [] if c not in ids and c not in GROUPS]
+        if FULL_SQUARES in g["grants"] and (len(g["grants"]) > 1 or "clues" in g):
+            out.append(f"preambleGrants: `{FULL_SQUARES}` is about squares, not clues: an item of its own, with no `clues`")
         if "letters" in g and LETTER_STEP not in g["grants"]:
             out.append("preambleGrants: `letters` says which letters a letterStep moves, and this grants none")
     return out

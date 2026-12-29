@@ -205,6 +205,7 @@ import dashes
 import definitions
 import enumeration
 import errata
+import full_squares
 import grid_halfturn
 import groups  # linked answers
 import see_clue  # unheld_pointers: POINTER_UNHELD
@@ -717,7 +718,7 @@ def check_length(puzzle, checkable, flags):
     group_of = groups.group_of(puzzle.get("entries") or [])
     for e in checkable:
         eid, solution = entry_id(e), e["solution"]
-        if len(solution) != e.get("length"):
+        if len(full_squares.parts(e)) != e.get("length"):
             flags.append(("LENGTH", pid, (f"{eid}: {solution} is {len(solution)} letters, "
                                           f"grid wants {e.get('length')}")))
             continue
@@ -853,6 +854,8 @@ def check_unsolved_counts(puzzle, flags):
             continue
         if any(sum(enumeration.counts(side)) == length for side in enum.split(";")):
             continue
+        if full_squares.KEY in puzzle and sum(enumeration.counts(enum)) > length:
+            continue    # the letters over its cells share squares
         finding = (f"{eid}: clue says ({printed}) = {sum(enumeration.counts(enum))}, "
                    f"its light has {length} cells")
         if (pid, finding) in PUBLISHED_WRONG or (pid, finding) in UNLINKED_IN_SOURCE:
@@ -1155,7 +1158,7 @@ def entry_letters(puzzle):
     some entry covers ("" where none of its entries is answered)."""
     out = {}
     for e in puzzle.get("entries") or []:
-        pos, sol = e.get("position") or {}, e.get("solution") or ""
+        pos, sol = e.get("position") or {}, full_squares.parts(e)
         if not isinstance(pos.get("x"), int) or not isinstance(pos.get("y"), int):
             continue
         for i in range(e.get("length") or 0):
@@ -1174,7 +1177,7 @@ def check_extra_cells(puzzle, flags):
     the solution's letter there."""
     pid = puzzle.get("id")
     cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
-    letters = entry_letters(puzzle)
+    letters, full = entry_letters(puzzle), full_squares.listed(puzzle)
     for n, light in enumerate(puzzle.get("unclued") or [], 1):
         cells = [(c.get("x"), c.get("y")) for c in light.get("cells") or []]
         sol = light.get("solution") or ""
@@ -1190,7 +1193,7 @@ def check_extra_cells(puzzle, flags):
                 continue
             mine = sol[i] if i < len(sol) else ""
             theirs = letters.get((x, y))
-            if mine and theirs and mine != theirs:
+            if mine and theirs and mine != theirs and (x, y) not in full:
                 flags.append(("CELLS", pid, f"unclued light {n}: square ({x}, {y}) "
                               f"is {mine} but the entry crossing it has {theirs}"))
             if (x, y) not in letters or mine:
@@ -1200,7 +1203,7 @@ def check_extra_cells(puzzle, flags):
         if (x, y) not in letters:
             flags.append(("CELLS", pid, f"printed {letter} at ({x}, {y}) is not "
                           f"on a white square"))
-        elif letters[(x, y)] and letters[(x, y)] != letter:
+        elif letters[(x, y)] and letter not in full.get((x, y), {}).get("holds", letters[(x, y)]):
             flags.append(("CELLS", pid, f"printed {letter} at ({x}, {y}) but the "
                           f"solution there is {letters[(x, y)]}"))
 
@@ -1688,6 +1691,7 @@ def check_puzzle(puzzle, today, flags):
     check_apostrophes(puzzle, flags)
     check_cross(puzzle, checkable, flags)
     check_extra_cells(puzzle, flags)
+    flags += [("CELLS", puzzle.get("id"), why) for why in full_squares.problems(puzzle)]
     check_alterations(puzzle, flags)
     check_wordplay_sources(puzzle, flags)
     check_clue_sources(puzzle, flags)
