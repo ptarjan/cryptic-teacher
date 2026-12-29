@@ -415,7 +415,7 @@ out="$(tick)"
 check "files a cut-off widening left in a tick's narrow tree are removed" \
   "$(echo "$out" | grep -c 'removed 1 files left outside') $([ -e "$tk/puzzles" ] && echo yes || echo no)" "1 no"
 check "and the tree is clean, the file still tracked" \
-  "$(git -C "$tk" status --porcelain --untracked-files=no | wc -l | tr -d ' ') $(git -C "$tk" ls-files -t puzzles | cut -c1)" "0 S"
+  "$(git -C "$tk" status --porcelain --untracked-files=no | wc -l | tr -d ' ') $(git -C "$tk" ls-files -t puzzles | cut -c1 | sort -u)" "0 S"
 
 # 9. A tree whose making, or whose git, was killed: no index, an index git cannot read, the dead git's
 #    lock. Each is mended or made again, and the job runs; a commit origin/master lacks is never dropped for it.

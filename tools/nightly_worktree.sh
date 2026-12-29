@@ -497,7 +497,7 @@ if [ "${CT_IN_WORKTREE:-0}" != 1 ] && [ "${CT_NO_WORKTREE:-0}" != 1 ]; then
   # main checkout and the other trees are not narrowed.
   # Puzzles and the raw fetch caches are untracked or live in puzzles/, and a
   # sparse set never deletes an untracked file: nothing fetched is lost.
-  # A widening cut off halfway (a killed `sparse-checkout disable`) leaves files outside the cone while the
+  # A widening cut off halfway (a `disable` killed partway) leaves files outside the cone while the
   # list still reads narrow. Git then hashes each of them at every status and reset: 84k held a tick past its
   # 600 s limit (2026-12-29). Deleted unread, so a run killed partway has less to do next time. Only in a
   # tick's tree with nothing to salvage: it files nothing, and the reset would discard an edit there anyway.
