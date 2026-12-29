@@ -21,6 +21,7 @@ citation page naming its document.
 import datetime
 import json
 import os
+import contextlib
 import re
 import sys
 import time
@@ -69,9 +70,11 @@ DVI = re.compile(r"var dviResponse = (\{.*?\});\s*\n")
 
 
 class Gale:
-    """One portal session per product, asked one thing at a time."""
+    """One portal session per product, asked one thing at a time. `wire`: held for each request, not for the wait
+    before it, by a caller with other requests to the archive (gale_fetch.run)."""
 
-    def __init__(self, pace=PACE):
+    def __init__(self, pace=PACE, wire=None):
+        self.wire = wire or contextlib.nullcontext()
         self.pace, self.last, self.openers, self.pages, self.months = pace, 0.0, {}, {}, {}
         self.fixed, self.dvis, self.misdated, self.opened = {}, {}, [], 0
         self.glanced = {}  # (product, page record): whether its preview shows a grid (glance)
@@ -92,8 +95,9 @@ class Gale:
         time.sleep(max(0.0, self.last + self.pace - time.time()))
         wait = wait or 90
         try:
-            status, body, final = self.openers[prod](url, click_headers(self.pages[prod], url, xhr),
-                                                     verifies(url, PORTAL), wait)
+            with self.wire:
+                status, body, final = self.openers[prod](url, click_headers(self.pages[prod], url, xhr),
+                                                         verifies(url, PORTAL), wait)
             if status >= 400:
                 raise urllib.error.HTTPError(final, status, f"HTTP {status}", None, None)
             return body.decode("utf-8", "replace"), final
@@ -107,7 +111,9 @@ class Gale:
             raise ValueError(f"no {prod} session to preview a page in")
         time.sleep(max(0.0, self.last + PREVIEW_PACE - time.time()))
         try:
-            status, body, final = self.openers[prod](url, click_headers(self.pages[prod], url), verifies(url, PORTAL), 90)
+            with self.wire:
+                status, body, final = self.openers[prod](url, click_headers(self.pages[prod], url),
+                                                         verifies(url, PORTAL), 90)
             if status >= 400:
                 raise urllib.error.HTTPError(final, status, f"HTTP {status}", None, None)
             return body

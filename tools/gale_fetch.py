@@ -32,8 +32,10 @@ window: Gale's cap is per IP, not per archive.
 Only the archive's own answers are waited for in turn: each page is laid out
 and kept in a thread beside the next download (run's `beside`), delivered in
 another (push_soon), and the queue is planned again in a process beside both
-(Planner). A page without a grid is searched for by the downloading thread,
-as every request to the archive is made by it, one at a time and paced.
+(Planner). Dates are looked up in a thread of their own while the
+downloads keep their gaps (run's `looker`), and a page without a grid is
+searched for by the downloading thread. The two threads' requests to the
+archive are made one at a time (run's `wire`), each kind at its own pace.
 
 Pace (Pacer): GAP seconds between downloads, jittered, an occasional
 longer PAUSE, never more than WINDOW_MAX in WINDOW seconds.
@@ -82,6 +84,7 @@ import concurrent.futures
 import contextlib
 import datetime
 import errno
+import functools
 import http.client
 import json
 import os
@@ -166,10 +169,14 @@ NEXT_PLAN = 150
 #: The longest a plan keeps the other whole-set passes waiting (whole_set.turn).
 PLAN_HOLDS = 180
 #: Pages downloaded and not yet kept at which the next download waits for the oldest.
-AHEAD = 3
+AHEAD = 6
 #: The same until the first page is kept: a run on new code first copies it to the desktop, sixteen minutes on a busy
 #: host (2026-12-27), and the pages wait here meanwhile, ~2 MB each.
 AHEAD_FIRST = 30
+#: Rows looked up while the ones before them download: a date without a crossword takes a minute or more to look at (up
+#: to gale_docs.PREVIEWS previews), and with one lookup after another between the downloads they took over 40% of the time
+#: (2026-12-28), the archive's pace for downloads left unused.
+LOOK_AHEAD = 8
 #: Pages whose grid is being looked for on the scans round them, beside the other downloads.
 SEARCHES = 4
 #: The rows a reloaded run had left, for the next to start on while its own first plan is made; not after NEXT_KEEP s.
@@ -812,7 +819,7 @@ class Planner:
         self.next, self.asked = None, None
         self.late = 0  # plans in a row that ran out of time
         self.handed = NEXT_PLAN if self.rows else 0  # rows since the last plan; one an earlier run left is due at once
-        self.last, self.since = set(), set()
+        self.last, self.since = collections.deque(maxlen=1 + -(-LOOK_AHEAD // BATCH)), set()  # the batches run() still holds
 
     def moved(self):
         try:
@@ -821,7 +828,7 @@ class Planner:
             return None
 
     def begin(self):
-        self.asked, self.since = self.moved(), set(self.last)
+        self.asked, self.since = self.moved(), set().union(*self.last)
         self.next = self.pool.submit(self.plan)
 
     def adopt(self):
@@ -853,8 +860,8 @@ class Planner:
             if not self.late:  # a plan came, rows or none
                 break
         batch, self.rows = self.rows[:BATCH], self.rows[BATCH:]
-        self.last = {row_key(r) for r in batch}
-        self.since |= self.last
+        self.last.append({row_key(r) for r in batch})
+        self.since |= self.last[-1]
         self.handed += len(batch)
         self.save()
         return self.got, batch
@@ -1268,7 +1275,13 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
     def fresh_session():
         sessions.clear()
 
-    fetch = fetch or real_fetch
+    wire = threading.Lock()  # held for each request to the archive: a download and a lookup never ask at once
+    fetch_alone = fetch or real_fetch
+
+    def fetch(url):
+        with wire:
+            return fetch_alone(url)
+
     store = store or file_page
     plan_of = plan_of or (lambda got: plan(got, skip))
     tell = tell or (lambda text: alert(text, quiet=True))
@@ -1276,12 +1289,12 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
 
     def real_lookup(prod, day, *ask):
         nonlocal gale
-        gale = gale or gale_docs.Gale()
+        gale = gale or gale_docs.Gale(wire=wire)
         return look_up(prod, day, gale, *ask)
 
     def real_glance(prod, day, near):
         nonlocal gale
-        gale = gale or gale_docs.Gale()
+        gale = gale or gale_docs.Gale(wire=wire)
         try:
             game_soon()
             return gale_docs.glance(prod, day, near, gale)
@@ -1289,7 +1302,7 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
             log(f"{day}: preview of scan {near['page']}: {type(ex).__name__}: {ex}; downloading it to see")
             return True
 
-    glance = glance or (real_glance if fetch is real_fetch else lambda *near: True)
+    glance = glance or (real_glance if fetch_alone is real_fetch else lambda *near: True)
 
     def hold():
         """At the window's cap, wait out the window, then start a new one;
@@ -1315,6 +1328,7 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
         logs a session out now and then); refused again, it is Gale's limit:
         recorded, then one fresh-session download every PROBE_EVERY until
         one works. The body that came; raises Stop when none did."""
+        drop_ahead(failed=True)
         fresh_session()
         try:
             body = pdf_of(fetch, url, day, doc, text_of)
@@ -1423,6 +1437,49 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
     again, rest = [], []  # rows to try again, and those of the batch after them
     hands = concurrent.futures.ThreadPoolExecutor(1, thread_name_prefix="layout") if beside else None
 
+    looker = concurrent.futures.ThreadPoolExecutor(1, thread_name_prefix="lookups") if beside else None
+    ahead = {}  # row_key: the future of a row's lookup, made or waiting its turn in `looker`
+
+    def drop_ahead(failed=False):
+        """Take back the lookups not begun; after an archive error (`failed`) keep only those answered."""
+        for k, f in list(ahead.items()):
+            if f.cancel() or failed and not (f.done() and f.exception() is None):
+                del ahead[k]
+
+    def asked(ask, *args):
+        """`ask(*args)`, a question to the archive's lookup session, in the thread that has it: next, before any lookup waiting."""
+        if not looker:
+            return ask(*args)
+        drop_ahead()
+        return looker.submit(ask, *args).result()
+
+    def looked_up(prod, day, *ask):
+        """The row's lookup, made ahead (next_row) or now."""
+        f = ahead.pop(row_key((prod, day, None, *ask)), None)
+        return f.result() if f else asked(lookup_of, prod, day, *ask)
+
+    def next_row(todo):
+        """Which of `todo` to go on with: the first whose entry is known or looked up, else the first. The lookups of the
+        next LOOK_AHEAD rows are put in hand, but not while an error is being tried again."""
+        if not looker or dry or lookups_only or errors or outages:
+            return 0
+        room = LOOK_AHEAD if limit is None else min(LOOK_AHEAD, limit - n - len(jobs) - len(searches))
+        for prod, day, e, *ask in todo[:max(room, 0)]:
+            k = row_key((prod, day, e, *ask))
+            if e is None and k not in ahead:
+                ahead[k] = looker.submit(lookup_of, prod, day, *ask)
+        return next((i for i, r in enumerate(todo[:max(room, 0)])
+                     if r[2] is not None or row_key(r) in ahead and ahead[row_key(r)].done()), 0)
+
+    def top_up(todo):
+        """More of the plan's rows when few are left of a batch, so that the lookups go on over its end."""
+        nonlocal got
+        while looker and planner and not (dry or errors or outages) and len(todo) < LOOK_AHEAD and getattr(planner, "rows", None):
+            more, rows = planner()
+            got = got | more | mine | parked(broken, pacer.clock())
+            held = {row_key(r) for r in todo}
+            todo += [r for r in rows if row_key(r) not in held]
+
     downloading = [0.0]  # when the last download or lookup was about to start
     over = threading.Event()
 
@@ -1528,7 +1585,7 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
         """`job`'s page holds no grid: the pages grid_scans gives are tried, beside the next rows' downloads (advance),
         or at once while an error is being tried again."""
         nonlocal gale
-        gale = gale or gale_docs.Gale()
+        gale = gale or gale_docs.Gale(wire=wire)
         s = Search(job, grid_scans(job.prod, job.day, job.e, gale))
         searches.append(s)
         while s in searches and (errors or not hands):
@@ -1541,7 +1598,7 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
         try:
             found = bool(s.done and s.done.result())
             if not found:
-                s.near = next((near for near in s.scans if glance(job.prod, job.day, near)), None)
+                s.near = asked(lambda: next((near for near in s.scans if glance(job.prod, job.day, near)), None))
             if s.near and not found:
                 s.body = fetch_page(job.prod, job.day, s.near)
                 s.done = hands.submit(lattice_only, s.body) if hands else concurrent.futures.Future()
@@ -1590,6 +1647,7 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
     def count_error(ex, what):
         """Count archive error `ex` in the row of them, and whether none of that row was answered (offline)."""
         nonlocal errors, offline
+        drop_ahead(failed=True)
         began = offline if errors else pacer.clock()
         offline = began if unreachable(ex) else None
         errors += 1
@@ -1682,8 +1740,8 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
                 pacer.sleep(IDLE)
                 continue
             idle = 0
-            for i, row in enumerate(todo):
-                prod, day, e, *ask = row
+            todo = list(todo)
+            while todo:
                 if limit is not None and n + len(jobs) + len(searches) >= limit:
                     settle_all()
                     if n >= limit:
@@ -1693,8 +1751,11 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
                 if not errors:
                     settle_ready()
                 if again:  # a page before this one is to be tried again first
-                    rest = todo[i:]
+                    rest = todo
                     break
+                top_up(todo)
+                row = todo.pop(next_row(todo))
+                prod, day, e, *ask = row
                 if e is None:
                     if dry:
                         log(f"would look up {prod} {day}{' report' if ask[1:2] == [True] else ''}{' Listener article' if ask[2:] else ''}"
@@ -1702,16 +1763,17 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
                         continue
                     game_soon()
                     try:
-                        e = lookup_of(prod, day, *ask)
+                        e = looked_up(prod, day, *ask)
                         dir_cache._trim_heap()  # a miss reads the lookup cache for the neighbouring weeks' pages
                     except (urllib.error.URLError, http.client.HTTPException, OSError, ValueError, KeyError) as ex:
-                        if outage_of(ex) and day_alone(prod, day, ask, lookup_of, keep):
+                        if outage_of(ex) and day_alone(prod, day, ask, functools.partial(asked, lookup_of), keep):
                             log(f"{day}: Gale answers 5xx for this day alone; set aside")
                             continue
                         settle_kept()
                         again.append(row)
-                        rest = todo[i + 1:]
+                        rest = todo
                         if outage_of(ex):
+                            drop_ahead(failed=True)
                             outages += 1
                             log(f"{day}: lookup {type(ex).__name__}: {ex} (Gale outage {outages}/{len(OUTAGE_WAITS)})")
                             if outages > len(OUTAGE_WAITS):
@@ -1778,7 +1840,7 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
                     if errors or not hands:
                         settle(jobs[-1])
                 if again:
-                    rest = todo[i + 1:]
+                    rest = todo
                     break
             if dry:
                 return n, "dry run: one plan shown"
@@ -1796,6 +1858,8 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
             except Exception as ex:  # its row is planned again
                 log(f"{job.day} {job.doc}: not kept: {type(ex).__name__}: {ex}")
         over.set()
+        if looker:
+            looker.shutdown(cancel_futures=True)
         if hands:
             hands.shutdown()
             for t in _PUSHER:

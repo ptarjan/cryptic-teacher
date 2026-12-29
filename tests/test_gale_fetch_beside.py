@@ -4,7 +4,8 @@
 # them in turn: the same gaps and window, one request at a time, errors
 # counted in order, every page noted however the run ends? Do its planner,
 # the rows kept over a reload, the log read by its end and a request for one
-# page of an issue work?
+# page of an issue work? Are dates looked up beside the downloads, one at a
+# time and once each?
 #
 #     python3 tests/test_gale_fetch_beside.py
 #
@@ -148,7 +149,7 @@ assert isinstance(out, gf.Reload) and asked and noted == asked, (out, asked, not
 
 # 4. A page with no grid: its neighbours are asked for by the downloading thread, paced, and the one with the grid kept.
 real = gf.lattice_in, gf.lattice_only, gf.gale_docs.neighbour_entries, gf.gale_docs.Gale
-gf.gale_docs.Gale = lambda: None
+gf.gale_docs.Gale = lambda wire=None: None
 gf.gale_docs.neighbour_entries = lambda prod, day, e, gale: [{**e, "page": 19, "records": ["R19"], "how": "scan 19"}]
 gridless = ROWS[1][2]["doc"]
 bodies, kept = [], {}
@@ -376,4 +377,50 @@ index.write_text(json.dumps({"STHA/mephisto/1961-01-01": {"kind": "mephisto", "d
 assert gale_docs.export_mephisto(cache=index, out=export)
 os.utime(export, (1, 1))
 assert not gale_docs.export_mephisto(cache=index, out=export) and export.stat().st_mtime > 1
+
+# 9. Dates are looked up in turn beside the downloads: one lookup at a time, once each, a slow one keeping no known page
+#    waiting; one that gets a 5xx is asked again after the wait.
+MISSES = {ROWS[i][1] for i in range(0, 30, 3)}
+ENTRIES = {d: e for _, d, e in ROWS}
+
+
+def beside_lookups(outage=()):
+    """(run's result, the dates looked up, documents noted, the most lookups at once)."""
+    looked, answered, now, most, failing = [], {}, [0], [0], list(outage)
+
+    def lookup(prod, day, *ask):
+        now[0] += 1
+        most[0] = max(most[0], now[0])
+        try:
+            looked.append(day)
+            time.sleep(0.02)
+            if (prod, day) == gf.CONTROL:
+                raise http(503)
+            if day in failing:
+                failing.remove(day)
+                raise http(503)
+            answered[day] = {"why": "none"} if day in MISSES else ENTRIES[day]
+            return answered[day]
+        finally:
+            now[0] -= 1
+
+    def plan_of(got):
+        return [(p, d, e if i >= 28 else answered.get(d)) for i, (p, d, e) in enumerate(ROWS[:30])
+                if "why" not in answered.get(d, {}) and e["doc"] not in got]
+
+    out, _, _, noted, _, _ = go(limit=20, plan_of=plan_of, lookup_of=lookup, keep=lambda *a: None)
+    return out, looked, noted, most[0]
+
+
+wanted = {e["doc"] for _, d, e in ROWS[:30] if d not in MISSES}
+out, looked, noted, most = beside_lookups()
+assert out[0] == 20 and set(noted) == wanted and most == 1 and len(looked) == len(set(looked)), (out, looked, noted, most)
+hurt = ROWS[4][1]
+out, looked, noted, most = beside_lookups([hurt])
+assert out[0] == 20 and set(noted) == wanted and most == 1 and looked.count(hurt) == 2, (out, looked, noted, most)
+held = threading.Event()
+rows9 = [(p, d, None if i == 0 else e) for i, (p, d, e) in enumerate(ROWS[:4])]
+out, _, asked, _, _, _ = go(lambda i: (held.set() if i == 2 else None, PDF)[1], limit=4, plan_of=lambda g: rows9,
+                            lookup_of=lambda p, d, *a: held.wait(20) and ENTRIES[d])
+assert out[0] == 4 and asked[-1] == ROWS[0][2]["doc"], (out, asked)
 print("ok")
