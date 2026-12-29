@@ -3,7 +3,9 @@ import { $ } from "./dom.js";
 import { esc, localDay } from "./text.js";
 import { beacon } from "./count.js";
 import { stateKey, store } from "./store.js";
-import { buildLeaderOf, countedByLine, entryId, expandEntries, fitsGrid, offGridEntries, squareOf, tag } from "./entry.js";
+import {
+  buildLeaderOf, countedByLine, entryId, expandEntries, fits, fitsGrid, fullAt, offGridEntries, partOf, savedSquare, squareOf, tag
+} from "./entry.js";
 import { BY_ID, INDEX } from "./ids.js";
 import { loadPuzzle } from "./index.js";
 import { flushState, isJigsaw, savedProgress, writeState } from "./progress.js";
@@ -56,7 +58,7 @@ import { offlineHas } from "./offline.js";
           }
           for (let i = 0; i < e.length; i++) {
             const sq = squareOf(e, i);
-            if (!e.solution || !letters[sq] || letters[sq][0] !== e.solution[i]) solved = false;
+            if (!e.solution || !letters[sq] || !fits(savedSquare(letters[sq]).l, partOf(e, i), fullAt(puz, sq))) solved = false;
             at = Math.max(at, stamps[sq] || 0);
           }
         });

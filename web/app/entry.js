@@ -128,6 +128,28 @@ import { wholeWord } from "./blocks.js";
   // The key a save's `letters` and `letterAt` hold square i of an entry under.
   export const squareOf = (e, i) => (e.position.x + (e.direction === "across" ? i : 0)) + ","
     + (e.position.y + (e.direction === "across" ? 0 : i));
+  // ---------- squares that take several letters (`fullSquares`, docs/PUZZLE_FORMAT.md) ----------
+  // The item for the square under save key k: { x, y, holds, slip? }; undefined for any other square.
+  export const fullAt = (puz, k) => (puz.fullSquares || []).find((f) => f.x + "," + f.y === k);
+  // What an entry's answer puts in its square i: several letters where the answer is cut (`split`).
+  export const partOf = (e, i) => (e.split ? e.split.split("/")[i] : e.solution[i]);
+  // Whether the letters typed in a square are right. A square the setter filled needs all of its letters, in any
+  // order; one where the paper slipped takes either.
+  export function fits(typed, want, full) {
+    if (!full) return typed === want;
+    if (full.slip) return !!typed && [...typed].every((l) => full.holds.includes(l));
+    return [...typed].sort().join("") === [...full.holds].sort().join("");
+  }
+  // A square as a save holds it: "A", "A!" revealed, { l: "AJ", r: revealed } for several letters.
+  export const savedSquare = (v) => (v && typeof v === "object" ? v : { l: v ? v[0] : "", r: !!v && v.length > 1 });
+  // The line under the preamble about the paper's own slips: it names the lights, never the square.
+  export function slipNote(puz) {
+    return (puz.fullSquares || []).filter((f) => f.slip).map((f) => {
+      const at = puz.entries.filter((e) => Array.from({ length: e.length }, (_, i) => squareOf(e, i)).includes(f.x + "," + f.y))
+        .sort((a, b) => a.number - b.number).map((e) => `${e.number} ${e.direction}`);
+      return `The paper's answers at ${at.join(" and ")} disagree in one square; either letter is accepted.`;
+    }).join(" ");
+  }
   // Every square a solver can fill, as save keys: the lights, clued or not.
   function lightSquares(puz) {
     const sq = {};

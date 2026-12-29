@@ -75,13 +75,16 @@
   // otherwise the lexicographically larger wins — arbitrary, but the same
   // arbitrary choice on both sides, which is what stops the two ends of a sync
   // from disagreeing forever.
+  // A square of several letters (a puzzle's fullSquares) is { l: "AJ", r: revealed }: spelled here as one letter is.
+  const spelled = (v) => (isObj(v) ? v.l + (v.r ? "!" : "") : v);
   function pickLetter(av, at, bv, bt) {
     if (at !== bt) return at > bt ? av : bv;
     if (av === undefined) return bv;
     if (bv === undefined) return av;
-    const ar = av.length > 1, br = bv.length > 1;
+    const as = spelled(av), bs = spelled(bv);
+    const ar = isObj(av) ? !!av.r : as.length > 1, br = isObj(bv) ? !!bv.r : bs.length > 1;
     if (ar !== br) return ar ? av : bv;
-    return av >= bv ? av : bv;
+    return as >= bs ? av : bv;
   }
 
   // How long the solve took: the finished-puzzle summary in app.js quotes it,

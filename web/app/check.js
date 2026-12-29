@@ -3,11 +3,11 @@ import { S } from "./state.js";
 import { $, afterMotion, reduceMotion } from "./dom.js";
 import { beacon } from "./count.js";
 import { solvedWith } from "./hints.js";
-import { entryId, entryKey, hasSolutions, holderOf, squareOf, unheld } from "./entry.js";
+import { entryId, entryKey, hasSolutions, holderOf, partOf, squareOf, unheld } from "./entry.js";
 import { saveState } from "./progress.js";
 import { nuxAdvance } from "./newcomer.js";
 import { paperHides } from "./paper.js";
-import { currentLight, forEachCell } from "./model.js";
+import { currentLight, forEachCell, rightIn } from "./model.js";
 import { cellAt, currentEntry } from "./select.js";
 import { ANSWER_RUNG, showHint } from "./steps.js";
 import {
@@ -52,7 +52,7 @@ import { refreshAll } from "./open.js";
     list = list.filter((c) => !c.printed && c.sol);
     list.forEach((c) => {
       if (!c.letter) { blank++; return; }
-      if (c.letter !== c.sol) { c.wrong = true; wrong++; } else right++;
+      if (!rightIn(c, c.sol)) { c.wrong = true; wrong++; } else right++;
     });
     announceCheck(scope || "grid", wrong, right, blank);
     pulseCells(list);
@@ -158,7 +158,11 @@ import { refreshAll } from "./open.js";
     return out;
   }
 
-  function revealCell(c) { c.letter = c.sol; c.wrong = false; c.revealed = true; }
+  // `letters` is the light's own, which is what a square the paper slipped in shows.
+  function revealCell(c, letters) {
+    c.letter = c.full && c.full.slip && letters ? letters : c.sol;
+    c.wrong = false; c.revealed = true;
+  }
 
   // Reveal one letter, at any hint level. It does not advance the ladder, but it counts against the score.
   // letterTargets (ledger.js) says which letters, and also decides whether the button is offered.
@@ -168,7 +172,7 @@ import { refreshAll } from "./open.js";
     if (light && canCheck()) {
       if (!letterOffered(null)) return;
       const cSel = S.cells[S.cur.y][S.cur.x];
-      const target = cSel.letter !== cSel.sol ? cSel : light.find((c) => c.letter !== c.sol);
+      const target = !rightIn(cSel, cSel.sol) ? cSel : light.find((c) => !rightIn(c, c.sol));
       if (target) {
         revealCell(target);
         chargeLetter(target.x + "," + target.y);
@@ -189,7 +193,7 @@ import { refreshAll } from "./open.js";
       checkSolvedEntries(); refreshAll(); saveState();
       return;
     }
-    revealCell(cellAt(e, at));
+    revealCell(cellAt(e, at), partOf(e, at));
     chargeLetter(squareOf(e, at));
     checkSolvedEntries(); refreshAll(); saveState();
   }
@@ -210,7 +214,7 @@ import { refreshAll } from "./open.js";
       plan.pieces.forEach((i) => { if (!pieceCharged(e, i)) payPiece(e, i); settlePiece(e, i); });
     }
     showHint(e, ANSWER_RUNG);
-    entryCells(e).forEach(revealCell);
+    entryCells(e).forEach((c, i) => revealCell(c, partOf(e, i)));
     if (e.offGrid) { e.typed = e.solution; e.revealed = true; }
     checkSolvedEntries(); refreshAll(); saveState();
   }
@@ -223,7 +227,7 @@ import { refreshAll } from "./open.js";
   export function lettersRight(e) {
     if (!e.solution) return false;
     if (e.offGrid) return e.typed === e.solution || linesLit(e);
-    for (let i = 0; i < e.length; i++) if (cellAt(e, i).letter !== e.solution[i]) return false;
+    for (let i = 0; i < e.length; i++) if (!rightIn(cellAt(e, i), partOf(e, i))) return false;
     return true;
   }
   export function isEntrySolved(e) { return !paperHides() && lettersRight(e); }

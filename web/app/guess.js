@@ -352,7 +352,7 @@ import { refreshAll } from "./open.js";
       // A button, not a span: it moves the cursor to that square. data-i is the index in the entry, read by a
       // delegated click handler.
       return `<button type="button" class="${cls.join(" ")}" data-i="${idx}"
-        title="Jump to this square — ${title}">${c.letter ? esc(c.letter) : ""}</button>`;
+        title="Jump to this square — ${title}">${(c.letter || "").length > 1 ? `<span class="many">${esc(c.letter)}</span>` : esc(c.letter || "")}</button>`;
     });
     // Each word is its own flex row, so a long entry wraps between words before it wraps inside one. A hyphen or
     // apostrophe is drawn, not spaced, because it is a character of the answer.

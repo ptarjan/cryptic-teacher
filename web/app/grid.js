@@ -95,7 +95,10 @@ import { gridEntry, keyboardUp, onCellClick } from "./select.js";
     forEachCell((c) => {
       const el = c.el;
       if (!el) return;
-      el.querySelector(".letter").textContent = c.letter;
+      const span = el.querySelector(".letter");
+      span.textContent = c.letter;
+      // Several letters share the square's width.
+      if (S.P.fullSquares) span.style.fontSize = c.letter.length > 1 ? `calc(var(--cellsize) / ${c.letter.length})` : "";
       el.classList.toggle("wrong", !!c.wrong);
       el.classList.toggle("revealed", !!c.revealed);
       const inEntry = e && ((e.direction === "across" && c.y === e.position.y && c.x >= e.position.x && c.x < e.position.x + e.length)

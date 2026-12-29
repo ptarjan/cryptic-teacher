@@ -3,7 +3,7 @@ import { S } from "./state.js";
 import { stateKey, store } from "./store.js";
 import { hintSave, loadHints } from "./hints.js";
 import { IDLE_MS, timingStarted } from "./clock.js";
-import { entryId, fitsGrid, gridPrint } from "./entry.js";
+import { entryId, fitsGrid, gridPrint, savedSquare } from "./entry.js";
 import { syncPushSoon } from "./sync.js";
 import { applyPrinted, forEachCell } from "./model.js";
 import { gridDone } from "./check.js";
@@ -50,13 +50,15 @@ import { gridDone } from "./check.js";
     clearTimeout(S.saveTimer);
     writeState();
   }
+  // savedSquare (entry.js) reads it back.
+  const savedAs = (c) => (c.letter.length > 1 ? { l: c.letter, r: !!c.revealed } : c.letter + (c.revealed ? "!" : ""));
   export function writeState() {
     S.saveTimer = null;
     const now = Date.now();
     const prev = store.get(stateKey(), null) || {};
     const was = prev.letters || {};
     const letters = {};
-    forEachCell((c) => { if (c.letter && !c.printed) letters[c.x + "," + c.y] = c.letter + (c.revealed ? "!" : ""); });
+    forEachCell((c) => { if (c.letter && !c.printed) letters[c.x + "," + c.y] = savedAs(c); });
     // An off-grid clue's letters are held under its entry id, the whole answer in one value.
     const offIds = S.entries.filter((e) => e.offGrid).map(entryId);
     S.entries.forEach((e) => { if (e.offGrid && e.typed) letters[entryId(e)] = e.typed + (e.revealed ? "!" : ""); });
@@ -66,7 +68,7 @@ import { gridDone } from "./check.js";
     const letterAt = Object.assign({}, prev.letterAt);
     forEachCell((c) => {
       const k = c.x + "," + c.y;
-      if (letters[k] !== was[k]) letterAt[k] = now;
+      if (JSON.stringify(letters[k]) !== JSON.stringify(was[k])) letterAt[k] = now;
     });
     offIds.forEach((k) => { if (letters[k] !== was[k]) letterAt[k] = now; });
     // `updated` lets two devices be merged (sync/merge.js). It is written even with sync off, so turning sync on
@@ -108,7 +110,7 @@ import { gridDone } from "./check.js";
     if (s && s.letters) {
       forEachCell((c) => {
         const v = s.letters[c.x + "," + c.y];
-        if (v) { c.letter = v[0]; c.revealed = v.length > 1; }
+        if (v) { const { l, r } = savedSquare(v); c.letter = l; c.revealed = !!r; }
       });
     }
     S.entries.forEach((e) => {

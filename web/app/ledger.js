@@ -1,12 +1,12 @@
 import { S } from "./state.js";
 import { blocksAt, hintsBought, hintsGiven, hintsMissed, lettersRevealed, piecesPicked, revealsUsed } from "./hints.js";
 import { blockLetters, wholeWord } from "./blocks.js";
-import { annOf, entryId, entryKey, squareOf } from "./entry.js";
+import { annOf, entryId, entryKey, partOf, squareOf } from "./entry.js";
 import {
   blockPieces, lastPiece, paidPieces, pieceFree, pieceOut, pieceSold, piecesShown, pieceTaken
 } from "./pieces.js";
 import { saveState } from "./progress.js";
-import { currentLight } from "./model.js";
+import { currentLight, rightIn } from "./model.js";
 import { cellAt, cellInEntry, currentEntry } from "./select.js";
 import { groupSolved, isEntrySolved, revealLetter } from "./check.js";
 import { ANSWER_RUNG, isShown, rungBase, shownRungs, SPOTTING, typeOnScreen } from "./steps.js";
@@ -133,7 +133,7 @@ import { hintsCharged } from "./score.js";
   // A square is fixed when a completed crossing light holds it or a piece that is out names it. A fixed letter is
   // never offered, charged or counted, and the last blank square of a light is the Solution's, never a hint's.
   // Reveal letter's button, its target, its charge and Reveal answer's cap all read these.
-  const squareWrong = (e, i) => (e.offGrid ? e.typed[i] !== e.solution[i] : cellAt(e, i).letter !== e.solution[i]);
+  const squareWrong = (e, i) => (e.offGrid ? e.typed[i] !== e.solution[i] : !rightIn(cellAt(e, i), partOf(e, i)));
   function squareFixed(e, i) {
     if (!e.offGrid) {
       const c = cellAt(e, i);
@@ -150,6 +150,7 @@ import { hintsCharged } from "./score.js";
   // Where piece k sits in the answer, as [from, to), when its letters occur exactly once there; null otherwise and
   // for a piece that is the whole answer.
   function pieceSpan(e, k) {
+    if (e.split) return null;   // its letters are not its squares
     const b = blockPieces(e)[k], sol = wholeWord(e.solution);
     const g = b ? wholeWord(b.gives) : "";
     if (!g || !sol || g === sol) return null;
@@ -170,7 +171,7 @@ import { hintsCharged } from "./score.js";
     if (!sp) return false;
     for (let i = sp[0]; i < sp[1]; i++) {
       const c = cellAt(e, i);
-      if (c.letter !== e.solution[i] || c.revealed || squareOf(e, i) in lettersRevealed) return false;
+      if (!rightIn(c, partOf(e, i)) || c.revealed || squareOf(e, i) in lettersRevealed) return false;
     }
     return true;
   }
@@ -184,7 +185,7 @@ import { hintsCharged } from "./score.js";
   export function letterOffered(e) {
     if (e) return letterTargets(e).length > 0;
     const light = currentLight();
-    return !!light && light.filter((c) => c.letter !== c.sol).length >= 2;
+    return !!light && light.filter((c) => !rightIn(c, c.sol)).length >= 2;
   }
   // Records a revealed square. A second reveal of it is free.
   export function chargeLetter(square) { lettersRevealed[square] = 1; }

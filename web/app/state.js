@@ -18,6 +18,8 @@
     gridNumbers: true,     // false where the paper printed the grid unnumbered
     pick: null,            // the clue chosen off a jigsaw's list, or an off-grid clue
     linkedClueSpent: false,
+    adding: false,         // the next letter joins the one in its square (addLetter in typing.js)
+    typedAt: null,         // { x, y, cur }: the last square typed in, and where the cursor went from it
     timing: {},            // the solve clock, saved with the progress
     saveTimer: null,
     touchAnchor: null,     // touchstart position, to distinguish taps from scrolls

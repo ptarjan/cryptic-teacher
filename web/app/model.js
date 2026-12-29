@@ -1,6 +1,6 @@
 // The grid and entries of the open puzzle, built from its file.
 import { S } from "./state.js";
-import { buildLeaderOf, entryId, entryKey, expandEntries, offGridEntries } from "./entry.js";
+import { buildLeaderOf, entryId, entryKey, expandEntries, fits, offGridEntries, partOf } from "./entry.js";
 import { refreshAll } from "./open.js";
 
   export function forEachCell(fn) {
@@ -36,7 +36,7 @@ import { refreshAll } from "./open.js";
           (c.shares[e.direction] = c.shares[e.direction] || [c[e.direction]]).push(entryId(e));
         } else c[e.direction] = entryId(e);
         if (i === 0) c.num = c.num || e.number;
-        if (e.solution) c.sol = e.solution[i];
+        if (e.solution) c.sol = partOf(e, i);
       }
     });
     // Unclued lights own their squares as entries do, but are walked by their listed cells.
@@ -48,8 +48,17 @@ import { refreshAll } from "./open.js";
       c.sol = c.sol || (u.solution ? u.solution[i] : null);
       return c;
     }));
+    // Nothing on the page says which squares these are.
+    (S.P.fullSquares || []).forEach((f) => {
+      const c = S.cells[f.y][f.x];
+      c.full = f;
+      if (!f.slip) c.sol = f.holds;
+    });
     applyPrinted();
   }
+
+  // Whether what is typed in square c is right, where the light asking wants `letters` there.
+  export const rightIn = (c, letters) => fits(c.letter, letters, c.full);
 
   export function applyPrinted() {
     (S.P.printed || []).forEach(({ x, y, letter }) => {
@@ -84,4 +93,4 @@ import { refreshAll } from "./open.js";
     refreshAll();
   }
   // A square no source answered counts once it is filled.
-  export const uncluedSolved = () => S.unclued.every((l) => l.every((c) => (c.sol ? c.letter === c.sol : !!c.letter)));
+  export const uncluedSolved = () => S.unclued.every((l) => l.every((c) => (c.sol ? rightIn(c, c.sol) : !!c.letter)));

@@ -69,6 +69,10 @@ the site offers.
   off the solving path: paper mode, print, clear word and reset puzzle. Paper mode's
   own "Is it right?" shows under the grid only while it is on. The grid itself
   marks right, never wrong.
+- **"+ add letter"**, under the grid of a puzzle some of whose squares take several letters
+  (`fullSquares`, [PUZZLE_FORMAT.md](PUZZLE_FORMAT.md)): the next letter typed joins the one in its
+  square. Nothing says which squares those are. Where the paper's own answers disagree in a square,
+  a line under the preamble names the two lights, and either letter is right.
 - **Print** gives the title, grid and clues on their own, in black on white, with
   any letters already filled in. The browser's own Print command does the same.
 - A gentle score: clues solved with no hints, steps shown, steps worked out, and a single hint count (a revealed letter is a hint).

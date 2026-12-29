@@ -196,6 +196,7 @@ import { refreshAll } from "./open.js";
   // Every tap on the grid brings the clue into view, including one on the entry already selected: 1-across is
   // selected before you touch anything. placeHintPanel does nothing when the panel is already in view.
   export function onCellClick(c) {
+    S.typedAt = null;
     S.leadPick = null;
     if (!S.jigsaw) S.pick = null;
     if (S.cur.x === c.x && S.cur.y === c.y) {

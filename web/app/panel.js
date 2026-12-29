@@ -7,7 +7,7 @@ import { clueText } from "./marks.js";
 import { spotlightDraw } from "./newcomer.js";
 import { voteRowHTML, voteTarget, wireVotes } from "./votes.js";
 import { paperHides } from "./paper.js";
-import { currentLight } from "./model.js";
+import { currentLight, rightIn } from "./model.js";
 import { clueMarks, linesHTML } from "./clues.js";
 import { currentEntry } from "./select.js";
 import { focusHidden } from "./typing.js";
@@ -288,7 +288,7 @@ import { panelView, settleAsk } from "./panelview.js";
     ["hint-pattern", "hint-meter", "hint-body", "hint-vote"].forEach((id) => setHTML($(id), ""));
     setHTML($("hint-clue"), `<span class="entry-tag">Unclued</span>`);
     setButtons($("hint-track"), []);
-    const open = canCheck() && !paperHides() && light.some((c) => c.letter !== c.sol);
+    const open = canCheck() && !paperHides() && light.some((c) => !rightIn(c, c.sol));
     if (setHTML($("hint-escape"), open ? letterBtnHTML(null) : "") && open) {
       $("hx-letter").onclick = letterTap;
     }

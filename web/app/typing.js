@@ -26,10 +26,24 @@ import { refreshAll } from "./open.js";
     if (cellConfirmed(c)) { pulseCells([c]); advanceToGap(true); refreshAll(); return; }
     const overtype = !!c.letter;
     beacon("letter");
-    c.letter = ch; c.wrong = false; c.revealed = false;
+    const adding = S.adding && overtype;
+    c.letter = adding ? c.letter + ch : ch; c.wrong = false; c.revealed = false;
+    S.adding = false;
     checkSolvedEntries(true);
-    advanceToGap(overtype);
+    advanceToGap(overtype && !adding);
+    S.typedAt = { x: c.x, y: c.y, cur: S.cur.x + "," + S.cur.y };
     refreshAll(); saveState();
+  }
+
+  // The "add letter" key, on a puzzle some of whose squares take several (`fullSquares`): the next letter typed joins
+  // the one in the cursor's square. Typing has moved the cursor on, so it goes back to the square just typed in,
+  // unless one was tapped since (onCellClick).
+  export function addLetter() {
+    S.adding = !S.adding;
+    const at = S.typedAt;
+    if (S.adding && at && at.cur === S.cur.x + "," + S.cur.y) { S.cur.x = at.x; S.cur.y = at.y; }
+    keepKbd();
+    refreshAll();
   }
 
   export function clearCell(c) {
@@ -43,7 +57,8 @@ import { refreshAll } from "./open.js";
   export function backspace() {
     const c = S.cells[S.cur.y][S.cur.x];
     if (cellConfirmed(c)) { pulseCells([c]); moveInEntry(-1); refreshAll(); return; }
-    if (c && c.letter) clearCell(c);
+    if (c && c.letter.length > 1) { c.letter = c.letter.slice(0, -1); c.wrong = false; }
+    else if (c && c.letter) clearCell(c);
     else { moveInEntry(-1); clearCell(S.cells[S.cur.y][S.cur.x]); }
     refreshAll(); saveState();
   }

@@ -5,7 +5,7 @@ import { saveState } from "./progress.js";
 import { endPaper, paperHides, togglePaper, verifyPaper } from "./paper.js";
 import { currentLight } from "./model.js";
 import { gridEntry } from "./select.js";
-import { clearCell } from "./typing.js";
+import { addLetter, clearCell } from "./typing.js";
 import { entryCells } from "./check.js";
 import { refreshAll } from "./open.js";
 
@@ -31,6 +31,8 @@ import { refreshAll } from "./open.js";
     const menuEsc = (ev) => { if (ev.key === "Escape") { toggleMenu(false); $("menu-btn").focus(); } };
     $("menu-btn").addEventListener("keydown", menuEsc);
     $("puzzle-menu").addEventListener("keydown", menuEsc);
+    $("add-letter").onmousedown = (ev) => ev.preventDefault();   // the keyboard stays up
+    $("add-letter").onclick = addLetter;
     $("paper-done").onclick = () => { if (paperHides()) verifyPaper(); };
     $("paper-reveal").onclick = () => { if (paperHides()) endPaper(); };
     $("paper-toggle").onchange = () => togglePaper($("paper-toggle").checked);
