@@ -361,6 +361,39 @@ def hold_unchanged(base, new, pid):
     return dump_lines(out)
 
 
+def drop_unfit(base, new, pid):
+    """`new` (setter_error.json's text) without the rows of pid's withheld, unannotated
+    entries that fit no shape: a row's fodder may be a word only a block of the
+    annotation reads off the clue, so it falls with that annotation
+    (ftcryptic-11821 9-down, BUDDEN off "Buddenbrooks"). `base`'s row stays where
+    it fits. The source_*_wrong rows mend the clue or grid the file holds, hinted
+    or not, and are not judged here."""
+    import puzzle_paths
+    path = puzzle_paths.find(pid)
+    if path is None:
+        return new
+    puzzle = json.loads(path.read_text(encoding="utf-8"))
+    bare = {f"{e.get('number')}-{e.get('direction')}" for e in puzzle.get("entries") or []
+            if e.get("annotationWithheld") and not e.get("annotation")}
+    b, n = json.loads(base), json.loads(new)
+    keys = [k for k in n if k.partition("/")[0] == pid and k.partition("/")[2] in bare]
+    if not keys:
+        return new
+    from validate_annotations import setter_error_problems
+    out = dict(n)
+    for k in keys:
+        eid = k.partition("/")[2]
+        fits = [r for r in (n[k], b.get(k)) if r and not setter_error_problems(puzzle, eid, r)]
+        if fits:
+            out[k] = fits[0]
+        else:
+            del out[k]
+    if out == n:
+        return new
+    from json_merge import dump_lines
+    return dump_lines(out)
+
+
 def stage(*pids):
     """Several ids chain onto one another's result, so a batch commit holds every
     one's rows (staged one at a time, each would rebuild from HEAD and undo the last)."""
@@ -379,6 +412,8 @@ def stage(*pids):
             new = _merger(rel)(text, donor, pid)
             if _bound_rel(rel):
                 new = hold_unchanged(text, new, pid)
+            if rel.endswith("/setter_error.json"):
+                new = drop_unfit(text, new, pid)
             text = new
         if is_list(rel):
             text = drop_pruned(text, rel, set(pids))

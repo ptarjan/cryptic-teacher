@@ -77,6 +77,20 @@ class HoldUnchanged(unittest.TestCase):
         new = json.dumps({f"{PID}/9-across": NEW})
         self.assertEqual(json.loads(own_rows.hold_unchanged(base, new, PID)), {f"{PID}/9-across": OLD})
 
+    def test_withheld_entry_ships_no_row_that_fits_no_shape(self):
+        bare = {"number": 9, "direction": "across", "solution": "UNBEND",
+                "clue": {"text": 'Bend nu, part 1 of "Buddenbrooks"'}, "annotationWithheld": {"why": "w"}}
+        self.write([entry(8, "across", "a8"), bare])
+        key = f"{PID}/9-across"
+        block_only = ["Budden", "UNBEND", "evidence"]       # BUDDEN is read by no block now
+        fits = ["nu Bend", "UNBEND", "evidence"]
+        for base, new, want in (({}, {key: block_only}, {}),
+                                ({key: block_only}, {key: block_only}, {}),
+                                ({key: fits}, {key: block_only}, {key: fits}),
+                                ({}, {key: fits}, {key: fits})):
+            got = own_rows.drop_unfit(json.dumps(base), json.dumps(new), PID)
+            self.assertEqual(json.loads(got), want)
+
     def test_blog_disagree_is_not_bound(self):
         self.assertFalse(own_rows._bound_rel("tools/data/blog_disagree.json"))
         self.assertTrue(own_rows._bound_rel("tools/data/setter_error.json"))
