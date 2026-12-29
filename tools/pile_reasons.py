@@ -40,6 +40,7 @@ SAYS = {
     "blank": "hinted but for an answer no clue explains, and not asked for again",
     "notready": "waiting for their printed introduction, or of a kind we do not solve",
     "copy": "a copy of a puzzle that has its answers",
+    "misread": "a clue looks misread, page to be reread",
     "line": "in the archive download line",
     "came": "downloaded, to be read",
     "error": "found, but the archive answers with an error and is asked again",
@@ -100,6 +101,12 @@ def of_hints(state, now, facts=None, queue=None, failed=None, holds=None, solved
             return "blank"
         if fact.get("like_of"):
             return "copy"
+        found = (fact.get("cut") or {}).get("found")
+        if found:
+            import prereset_plan
+            # An answered puzzle with few doubtful clues is hinted all the same.
+            if pile == "answers" or prereset_plan.doubt_holds(found):
+                return "misread"
         joins[pid] = waits.get(pid, now)
         return "join" if now - joins[pid] < JOIN_MAX else None
     out = collections.defaultdict(dict)

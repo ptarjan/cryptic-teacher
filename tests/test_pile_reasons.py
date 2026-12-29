@@ -42,6 +42,17 @@ assert hints({}, holds={"tls-4": (DAY - datetime.timedelta(1), "x", True)})[0]["
 assert hints({}, made=T - pr.OLD - 1) is None and hints({}, queue=None) is None
 
 
+# A clue the cut judgement holds is a reason for an unanswered puzzle, and for an answered one only with more
+# doubts than a run withholds; a recorded reason comes first.
+cut = {"found": {"1-across": "x"}}
+many = {"found": dict.fromkeys(("1-across", "2-down", "3-across", "4-down"), "x")}
+held = {"tls-2": fact("tls", cut=cut), "tls-7": fact("tls", cut=cut), "tls-8": fact("tls", solved=True, cut=cut),
+        "tls-9": fact("tls", solved=True, cut=many)}
+assert pr.of_hints({}, T, (T, held, []), frozenset(), FAILED, {}, lambda pid: False)[0] == {
+    "tls/answers": {"tls-2": "tried", "tls-7": "misread"}, "tls/hints": {"tls-8": "join", "tls-9": "misread"}}
+assert "misread" not in pr.MOVING
+
+
 def piles(**more):
     return {"piles": {"tls/answers": {"n": 9, "work": T, "done": T, "until": T - 1, **more}}, "moves": [[T + 5, "tls/answers", 2]]}
 
