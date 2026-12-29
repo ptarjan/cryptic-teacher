@@ -977,6 +977,11 @@ def last_printed(series):
 #: (20 March 2016); its website, a week behind, ran 1361 on 27 March and 1363 on 3 April.
 SKIPPED_NUMBERS = {"indysunday": {1362}}
 
+#: Numbers whose issue's page we hold without their puzzle: only another print gives them, and a neighbouring
+#: day's held page (gale_cause's slack) is not theirs. The Independent's page of 26 February 1991 prints only
+#: Concise No 1362 (tools/gale_rejected.txt).
+NOT_ON_HELD_PAGE = {"independent": {1362}}
+
 
 def never_printed(led, series, read):
     """The numbers of `led` that never appeared: SKIPPED_NUMBERS, and those whose estimated date is past the paper's
@@ -1028,6 +1033,9 @@ def claim_numbered_sources(led, series, by_number):
                    key=lambda o: abs(o - day), default=None)
     for n in sorted(led.exists - led.filed):
         if n in led.claims and CAUSES[led.claims[n]].actionable:
+            continue
+        if n in NOT_ON_HELD_PAGE.get(series, ()):
+            led.claim(n, "gale", "by-hand-only")
             continue
         if n in read:
             led.claim(n, "gale", "page-held")
