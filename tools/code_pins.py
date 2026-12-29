@@ -256,4 +256,9 @@ STANDS = {
     # refused before, never refused anew, so the joins that stand hold; one refused so far waits for its next join.
     "a144ba0e9d30b2b3": "091804815e438dfb",  # the readKey: laptop_ocr.read_key, warm_first
     "c0619756af6f6bf4": "52284f98c3f1cb89",  # file_gale_listener's join_key
+    # puzzle_integrity also asks `clueGroups` (the page's own clue headings) to list every light once, and holds the numbers
+    # of `unnumbered` lights to reading order. Both keys are only ever on a puzzle filed from typed pages; the checks return
+    # at once for any other. So no read or join changes.
+    "7d92d87eed552abe": "091804815e438dfb",  # the readKey: laptop_ocr.read_key, warm_first
+    "a0162621664a5419": "52284f98c3f1cb89",  # file_gale_listener's join_key
 }

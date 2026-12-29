@@ -91,4 +91,22 @@ main(async () => {
   open(plain);
   check(element("clues-offgrid-h").textContent === "Off the grid" && rows().length === 1 && boxes(rows()[0])[0].maxLength === 3
     && !/clue-num/.test(rows()[0].innerHTML), "an off-grid clue is listed as before");
+
+  // Clues under the page's own headings (clueGroups), in its order.
+  const lists = () => ["across", "down"].map((d) => element("clues-" + d).children
+    .map((li) => (li.className === "line-heading" ? li.innerHTML
+      : (/clue-num">([^<]*)/.exec(li.innerHTML) || [])[1])).join(" "));
+  const headed = { ...plain, offGrid: [] };
+  open({ ...headed, clueGroups: [{ heading: "THEMATIC ACROSS", lights: ["4-across"] },
+    { heading: "ACROSS", lights: ["1-across", "5-across"] }, { heading: "DOWN", lights: ["1-down", "2-down", "3-down"] }] });
+  check(lists().join("|") === "4 ACROSS 1 5|1 2 3" && element("clues-across-h").textContent === "THEMATIC ACROSS"
+    && element("clues-down-h").textContent === "DOWN", "groups stand under their headings, the downs in their column: " + lists().join("|"));
+  open({ ...headed, clueGroups: [{ heading: "TURN 1", lights: ["1-down", "5-across", "2-down"] },
+    { heading: "TURN 2", lights: ["4-across", "1-across", "3-down"] }] });
+  check(lists().join("|") === "1d 5 2 TURN 2 4 1a 3|" && element("clues-down-section").classList.contains("hidden"),
+    "groups of both ways are one list, a number of two lights saying which: " + lists().join("|"));
+  check(S.entries.map((e) => e.number + e.direction[0]).join() === "1d,5a,2d,4a,1a,3d", "and Tab goes down that list");
+  open(headed);
+  check(lists().join("|") === "1 4 5|1 2 3" && element("clues-across-h").textContent === "Across"
+    && element("clues-down-h").textContent === "Down", "without them the lists are as before: " + lists().join("|"));
 });

@@ -4286,8 +4286,9 @@ def shape_values(readings):
     return {attribute: values[0] for attribute, values in readings.items()}, None
 
 
-#: The headings a page prints among its clues to name zones of its grid, typed off the page: a row a reading, two a
-#: page. `headings` is the text to end the preamble with, in the page's words.
+#: The headings a page prints among its clues, typed off the page: a row a reading, two a page. `headings` is each
+#: heading with the clues under it in the page's order ("THEMATIC ACROSS: 11, 13; ACROSS: 1, 9"), filed as `clueGroups`
+#: (headed_groups), or, for headings that name zones of the grid, the text to end the preamble with, in the page's words.
 HEADINGS_SEEN = Path(__file__).resolve().parent / "data" / "listener_headings_eye.tsv"
 
 
@@ -4308,6 +4309,34 @@ def headed_preamble(preamble, headings):
     if not preamble:
         return None, "held: typed clue headings, and no preamble to end with them"
     return preamble if preamble.endswith(headings[0]) else f"{preamble} {headings[0]}", None
+
+
+#: One heading of a headings text with the clues under it.
+HEADED = re.compile(r"\s*([^:;]*[^:;\s])\s*:\s*(\d+[ad]?(?:\s*,\s*\d+[ad]?)*)\s*")
+
+
+def headed_groups(text, lights):
+    """(the `clueGroups` a headings text lists, None), (None, why the page is held), or (None, None) for a text that lists
+    no clues. `lights` are the puzzle's light ids. A number that starts two of them takes the way its letter says ("26d"),
+    or the one its heading does ("THEMATIC ACROSS")."""
+    parts = [(part, HEADED.fullmatch(part)) for part in text.strip().rstrip(".").split(";")]
+    if not any(m for _, m in parts):
+        return None, None
+    out = []
+    for part, m in parts:
+        if not m:
+            return None, f"held: the typed headings list the clues under some, and not under {part.strip()!r}"
+        ways = {w for w in ("across", "down") if re.search(rf"\b{w}\b", m.group(1), re.IGNORECASE)}
+        listed = []
+        for ref in re.split(r"\s*,\s*", m.group(2)):
+            number = ref.rstrip("ad")
+            meant = {"a": {"across"}, "d": {"down"}}.get(ref[len(number):]) or (ways if len(ways) == 1 else {"across", "down"})
+            ids = [i for i in (f"{number}-across", f"{number}-down") if i in lights and i.split("-")[1] in meant]
+            if len(ids) != 1:
+                return None, f"held: the typed heading {m.group(1)!r} lists {ref}, which is {'two lights' if ids else 'no light'}"
+            listed += ids
+        out.append({"heading": m.group(1), "lights": listed})
+    return out, None
 
 
 def seen_marks(path=MARKS_SEEN):
@@ -4914,10 +4943,13 @@ def main(argv=None):
         if "headings" not in cache:
             cache["headings"] = seen_headings()
         if headings := cache["headings"].get(pid):
-            preamble, why = headed_preamble(puzzle.get("preamble"), headings)
+            agreed, why = headed_preamble(puzzle.get("preamble"), headings)
             if why:
                 return why
-            puzzle["preamble"] = preamble
+            listed, why = headed_groups(headings[0], {held_copies.light_of(e) for e in puzzle["entries"]})
+            if why:
+                return why
+            puzzle.update({"clueGroups": listed} if listed else {"preamble": agreed})
         if "dotted" not in cache:
             cache["dotted"] = seen_dotted()
         if dotted := cache["dotted"].get(pid):

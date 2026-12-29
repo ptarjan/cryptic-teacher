@@ -102,6 +102,7 @@ The flags, in the order they matter:
             tools/provenance.py and read from there, so this file does not hold
             a second copy of the list to fall out of step with the first.
   SHAPE     data that cannot be right whatever the puzzle says: no entries at all,
+            `clueGroups` that do not list every light once,
             a clue that is blank once its enumeration is removed, a puzzle whose
             clues are ALL blank — a grid with no puzzle in it, which no amount of
             per-clue forgiveness can be — a solution
@@ -194,7 +195,7 @@ import json
 import re
 import sys
 import time
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import timedelta
 from itertools import permutations, zip_longest
 from pathlib import Path
@@ -1135,6 +1136,19 @@ def note_faults(puzzle):
     if not counts_altered(puzzle.get("id"), counts_said(puzzle)):
         out.append("solutionNote, but no row of listener_counts_altered.tsv quotes it")
     return out
+
+
+def check_clue_groups(puzzle, flags):
+    """SHAPE: `clueGroups`, the page's own headings with the clues under each, that do not list every light once. The app
+    lists the clues by them, so a light left out would show no clue."""
+    if "clueGroups" not in puzzle:
+        return
+    lights = [entry_id(e) for e in puzzle.get("entries") or []]
+    listed = Counter(i for g in puzzle["clueGroups"] for i in g.get("lights") or ())
+    faults = [f"{i} is in no group" for i in lights if i not in listed]
+    faults += [f"{i} is listed {n} times" for i, n in listed.items() if n > 1]
+    faults += [f"{i} is no light of the puzzle" for i in listed if i not in lights]
+    flags += [("SHAPE", puzzle.get("id"), f"clueGroups: {why}") for why in faults]
 
 
 #: A preamble whose across answers pass over the grid's central column.
@@ -2157,6 +2171,7 @@ def check_puzzle(puzzle, today, flags):
     check_setter(puzzle, flags)
     check_provenance(puzzle, flags)
     check_paths(puzzle, flags)
+    check_clue_groups(puzzle, flags)
     check_grid(puzzle, flags)
     if not groups.has_paths(puzzle):  # a `lightPaths` puzzle's numbers are the page's: check_paths
         check_numbering(puzzle, flags)

@@ -14,8 +14,11 @@ import { refreshAll } from "./open.js";
     const { rows, cols } = S.P.dimensions;
     S.cells = Array.from({ length: rows }, () => Array(cols).fill(null));
     const DIR_ORDER = { across: 0, down: 1, offgrid: 2 };
+    // Clues under the page's own headings (clueGroups) go in its order, which Tab follows too; any other stands after.
+    const printed = (S.P.clueGroups || []).flatMap((g) => g.lights);
+    const place = (e) => (printed.indexOf(e.base || entryId(e)) + 1) || printed.length + 1;
     S.entries = expandEntries(S.P.entries).concat(offGridEntries(S.P)).sort((a, b) =>
-      DIR_ORDER[a.direction] - DIR_ORDER[b.direction] || a.number - b.number);
+      place(a) - place(b) || DIR_ORDER[a.direction] - DIR_ORDER[b.direction] || a.number - b.number);
     S.byId = {};
     S.entries.forEach((e) => { S.byId[entryId(e)] = e; });
     S.leaderOf = buildLeaderOf(S.entries);

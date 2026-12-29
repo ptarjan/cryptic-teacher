@@ -476,6 +476,30 @@
     }
    }
   },
+  "clueGroups": {
+   "description": "The headings a page prints over its clues where they are not a plain Across and Down (\"THEMATIC ACROSS\", \"ROTATION 1\"), in the page's order: each with the lights whose clues stand under it, in order. Every light of the puzzle is in one group, once (tools/puzzle_integrity.py check_clue_groups). The app and its print view list the clues this way.",
+   "type": "array",
+   "minItems": 2,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["heading", "lights"],
+    "properties": {
+     "heading": {
+      "type": "string",
+      "minLength": 1
+     },
+     "lights": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "string",
+       "pattern": "^[1-9][0-9]*-(across|down)$"
+      }
+     }
+    }
+   }
+  },
   "dotted": {
    "description": "A dotted line the paper prints across the grid to divide its areas, in the form of `bars`: a string per row, a character per cell, \"r\" for the line on the cell's right, \"b\" for it below, \"+\" for both, \".\" for neither. It parts no lights, so it is never in `bars`: an edge is one or the other, and lies between two white squares (tools/puzzle_integrity.py dotted_faults). The app and its print view draw it.",
    "type": "array",

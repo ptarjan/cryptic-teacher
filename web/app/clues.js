@@ -29,10 +29,20 @@ import { refreshAll } from "./open.js";
   const jigsawOrder = (list) => list.slice().sort((a, b) =>
     String(a.solution || "").localeCompare(String(b.solution || ""))
     || clueText(a).localeCompare(clueText(b)));
+  // The two columns of a puzzle whose page heads its clues its own way (clueGroups), a list of groups each: the groups
+  // wholly of down lights at the end of the page's order make the second, and there may be none.
+  function headedColumns(printed) {
+    const down = (g) => g.lights.every((id) => S.byId[id].direction === "down");
+    const at = Math.max(1, printed.findLastIndex((g) => !down(g)) + 1);
+    return { across: printed.slice(0, at), down: printed.slice(at) };
+  }
   export function renderClues() {
+    const headed = S.P.clueGroups && headedColumns(S.P.clueGroups);
     // Listed paths with nothing filed down are one list, as the page prints them.
-    const oneList = S.jigsaw || (!!S.P.lightPaths && !S.entries.some((e) => e.direction === "down"));
-    $("clues-across-h").textContent = oneList ? "Clues" : "Across";
+    const oneList = headed ? !headed.down.length
+      : S.jigsaw || (!!S.P.lightPaths && !S.entries.some((e) => e.direction === "down"));
+    $("clues-across-h").textContent = headed ? headed.across[0].heading : oneList ? "Clues" : "Across";
+    $("clues-down-h").textContent = headed && !oneList ? headed.down[0].heading : "Down";
     $("clues-down-section").classList.toggle("hidden", oneList);
     $("offgrid-section").classList.toggle("hidden", S.jigsaw || !(S.P.offGrid || []).length);
     $("offgrid-section").classList.toggle("loose", !!S.P.looseClues);
@@ -40,12 +50,25 @@ import { refreshAll } from "./open.js";
     ["across", "down", "offgrid"].forEach((dir) => {
       const ol = $("clues-" + dir);
       ol.innerHTML = "";
-      const list = S.jigsaw ? (dir === "across" ? jigsawOrder(S.entries) : [])
+      const column = headed && headed[dir], inColumn = column && new Set(column.flatMap((g) => g.lights));
+      const list = column ? S.entries.filter((e) => inColumn.has(e.base || entryId(e)))
+        : S.jigsaw ? (dir === "across" ? jigsawOrder(S.entries) : [])
         : S.entries.filter((e) => e.direction === dir);
+      // A column of both ways says which light it means where a number starts one of each.
+      const mixed = column && list.some((e) => e.direction !== list[0].direction);
+      const twoWay = (e) => mixed && S.byId[e.number + "-across"] && S.byId[e.number + "-down"];
       list.forEach((e) => {
+        const group = column && column.findIndex((g) => g.lights[0] === entryId(e));
+        if (group > 0) {  // the first group's heading is the column's own
+          const head = document.createElement("li");
+          head.className = "line-heading";
+          head.innerHTML = esc(column[group].heading);
+          ol.appendChild(head);
+        }
         const li = document.createElement("li");
         li.id = "clue-" + entryId(e);
-        const name = S.jigsaw || e.unnumbered ? "" : e.offGrid ? e.label : e.label || e.number;
+        const name = S.jigsaw || e.unnumbered ? "" : e.offGrid ? e.label
+          : e.label || e.number + (twoWay(e) ? e.direction[0] : "");
         li.innerHTML = (name ? `<span class="clue-num">${esc(name)}</span>` : "") +
           `<span class="clue-text"></span><span class="checkers"></span>`;
         // A line with neither an answer nor a count says nothing of what a box would take.

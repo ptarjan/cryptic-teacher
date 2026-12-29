@@ -836,6 +836,15 @@ tree.
   `black: true`, always has a `text` and is never `shaded` or stroked:
   `{"x": 0, "y": 0, "text": "↘", "black": true}`. Headings that name zones
   of the grid have no key: they go in the `preamble` as printed.
+- `clueGroups` is the page's own headings over its clues, where they are not a
+  plain Across and Down, in the page's order: `[{"heading": "THEMATIC ACROSS",
+  "lights": ["11-across", "13-across"]}, ...]`. Every light is in one group, once
+  (`tools/puzzle_integrity.py` `check_clue_groups`). The clue list, the print view and
+  Tab follow that order; groups of down lights alone at the end stand in the
+  second column. The filer writes it from two agreeing rows of
+  `tools/data/listener_headings_eye.tsv` whose text is `HEADING: 11, 13; HEADING:
+  1, 9, 26d` (`a` or `d` where a number starts both, unless the heading says
+  ACROSS or DOWN); headings with no clue numbers go in the `preamble`.
 - `dotted` is a dotted line the paper prints to divide the grid's areas, in the
   form of `bars` (a string per row; `r`, `b`, `+`, `.`). It is drawn and nothing
   else: it parts no lights, and nothing that finds or numbers lights reads it. An

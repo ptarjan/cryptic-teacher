@@ -435,4 +435,37 @@ check("a one-square light that is part of a run, or a note from another page, is
     lambda p: p["solutionNote"].update(page="listener-1268"), lambda p: p.update(preamble="Words."),
     lambda p: p["entries"].pop(1))))
 
+# Headings that list their clues are `clueGroups`, every light in one group.
+LIGHTS = ["1-across", "4-across", "5-across", "1-down", "2-down"]
+GROUPS = [{"heading": "THEMATIC ACROSS", "lights": ["4-across"]}, {"heading": "ACROSS", "lights": ["1-across", "5-across"]},
+          {"heading": "DOWN", "lights": ["1-down", "2-down"]}]
+headed = file_typed_pages.headed_groups
+check("headings over listed clues are groups, a heading's ACROSS or DOWN saying which light a number means",
+      headed("THEMATIC ACROSS: 4; ACROSS: 1, 5; DOWN: 1, 2.", LIGHTS) == (GROUPS, None))
+check("a letter says which light a number means",
+      headed("TURN 1: 1d, 5, 2; TURN 2: 4, 1a.", LIGHTS)[0][0]["lights"] == ["1-down", "5-across", "2-down"])
+check("headings with no clue numbers are none", headed(heads[0], LIGHTS) == (None, None))
+check("a number of two lights with nothing to say which, one of no light, and a list half typed hold the page", all(
+    headed(text, LIGHTS)[0] is None and headed(text, LIGHTS)[1].startswith("held")
+    for text in ("TURN 1: 1, 5, 2; TURN 2: 4, 1a.", "TURN 1: 1d, 5, 2; TURN 2: 9, 1a.", "TURN 1: 1d, 5, 2; TURN 2 4, 1a.")))
+
+
+def group_faults(printed):
+    """(the SHAPE faults, the schema's faults) of a puzzle of LIGHTS with `clueGroups` as `printed`."""
+    flags, puzzle = [], {"id": "headed-1", "clueGroups": printed, "entries": [
+        {"number": int(i.split("-")[0]), "direction": i.split("-")[1]} for i in LIGHTS]}
+    pi.check_clue_groups(puzzle, flags)
+    return ([why for *_, why in flags],
+            [why for why in puzzle_schema.validate(puzzle_schema.order(puzzle)) if "clueGroups" in why])
+
+
+check("groups of every light pass", group_faults(GROUPS) == ([], []))
+check("a light in no group is flagged", "2-down is in no group" in str(group_faults(
+    [*GROUPS[:2], {"heading": "DOWN", "lights": ["1-down"]}])[0]))
+check("a light in two groups is flagged", "4-across is listed 2 times" in str(group_faults(
+    [*GROUPS[:2], {"heading": "DOWN", "lights": ["1-down", "2-down", "4-across"]}])[0]))
+check("a group's light the puzzle lacks is flagged", "9-down is no light" in str(group_faults(
+    [*GROUPS, {"heading": "MORE", "lights": ["9-down"]}])[0]))
+check("a group with no heading is refused", group_faults([*GROUPS[:2], {"lights": ["1-down", "2-down"]}])[1] != [])
+
 sys.exit(1 if fails else 0)
