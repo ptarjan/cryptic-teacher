@@ -10,7 +10,7 @@
 #   - a bag is landed as one bagged run, without the puzzle of it that changed meanwhile;
 #   - a puzzle given back is next in the queue, once;
 #   - with batches set only home's puzzles start here, whatever becomes of the cloud's, and every one with none;
-#   - the runs home has no puzzle for are made up for in batches;
+#   - batches beyond the setting take up what the quota allows, whatever this machine's own width;
 #   - what a GitHub runner published (tools/cloud_landings.py) is settled in the ledgers here.
 #
 #     bash tests/test_cloud_lane.sh
@@ -469,12 +469,21 @@ check "one that rests leaves the queue" "$P-31 $P-33" "${queue[*]:$at}"
 # --- the cloud's width ---
 extra() { cloud_width; cat "$CLOUD_DIR/extra"; }
 CLOUD_GATE=1 CLOUD_HOME=(["$P-33"]=1 ["$P-32"]=refused) queue=(done "$P-31" "$P-32" "$P-33") at=1
-check "runs home has no puzzle for are batches more" "3" "$(wide=14 LIVE=0 extra)"   # 13 runs, 6 to a batch
-cloud_want; check "which the lane counts" 4 "$CLOUD_WANT"
-check "less those it runs" "2" "$(wide=14 LIVE=1 extra)"
-check "none when it is full" "0" "$(wide=4 LIVE=3 extra)"
-check "nor when this machine allows none" "0" "$(wide=0 WIDE_PACE=9 extra)"
-check "nor before it is known what is home's" "0" "$(wide=14 CLOUD_GATE="" extra)"
+( cloud_out() { echo "${OUT:-0}"; }
+  echo "2 1" >"$CLOUD_DIR/batches"; rm -f "$CLOUD_DIR/extra"
+  CLOUD_HOME=(["$P-31"]=1) queue=(done "$P-31") at=1
+  for n in {1..20}; do queue+=("x-$n"); done
+  check "what the quota allows beyond the setting is batches more" 1 "$(wide=1 WIDE_PACE=18 LIVE=0 extra)"   # 3 batches of 6 runs
+  cloud_want; check "which the lane counts" 3 "$CLOUD_WANT"
+  check "a width of this machine's holds none of them back" 1 "$(wide=0 WIDE_PACE=18 LIVE=0 extra)"
+  check "less what runs here" 0 "$(wide=9 WIDE_PACE=18 LIVE=6 extra)"
+  check "at most twice the setting, however far behind" 2 "$(wide=1 WIDE_PACE=1396 LIVE=0 extra)"
+  queue=(done "x-1" "x-2" "x-3") 
+  check "no more than the queue fills" 1 "$(wide=1 WIDE_PACE=1396 LIVE=0 extra)"
+  check "with those out counted" 2 "$(OUT=2 wide=1 WIDE_PACE=1396 LIVE=0 extra)"
+  check "none while the quota allows no run" 0 "$(wide=0 WIDE_PACE=0 LIVE=0 extra)"
+  check "nor before it is known what is home's" 0 "$(wide=1 WIDE_PACE=1396 LIVE=0 CLOUD_GATE="" extra)"
+  [ "$fails" -eq 0 ] ) || fails=$((fails + 1))
 echo 0 >"$CLOUD_DIR/batches"; echo 3 >"$CLOUD_DIR/extra"
 cloud_want; check "nor with the setting at 0" 0 "$CLOUD_WANT"
 queue=(done "$P-31" "$P-32") at=1
@@ -492,7 +501,7 @@ wide=1
   alert() { echo "$*" >>"$d/alerts"; }
   CLOUD_CUT_US=0 CLOUD_CUT_PID=""
   cloud_pick() { :; }
-  CLOUD_RUN_WIDTH=8   # else asked of the python3 above, which says nothing
+  CLOUD_RUN_WIDTH=8 CLOUD_MOST=2 CLOUD_SIZE=40   # else asked of the python3 above, which says nothing
   echo "1 2" >"$CLOUD_DIR/batches"; rm -f "$CLOUD_DIR/extra"
   cloud_tick 0 >/dev/null; wait "$CLOUD_CUT_PID"
   check "with none lent nothing is cut" no "$([ -e "$d/cut" ] && echo yes || echo no)"

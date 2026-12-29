@@ -31,8 +31,8 @@ times in a week with nothing landed rests a day between tries (Whose.resting).
 HOME TAKES EVERYTHING only while the setting is 0. That the cloud takes no work (not_taking) is said in the status, and
 the burn's alarm rings for an idle cloud with puzzles waiting.
 
-THE CLOUD'S WIDTH is the setting and, beside it, the batches that make up for the runs home has no puzzle of its own
-for: the file `extra`, written by cloud_lane.sh cloud_width (wanted).
+THE CLOUD'S WIDTH is the setting and, beside it, the batches that take up what the quota pace allows, to MOST_TIMES
+the setting at most: the file `extra`, written by cloud_lane.sh cloud_width (wanted).
 
 THE SESSION'S MODEL is a file beside it, `session`: "MODEL [once]", the model of a batch's own session, which only
 starts the runs, waits and reports (the runs name theirs). With `once` the next batch sent has it and the file is
@@ -106,6 +106,9 @@ OWED_BATCHES = 20
 #: Runs a batch's session has at once (tools/cloud_run.sh asks: `width`), so the cloud's capacity in the daily
 #: review is the batches wanted times this.
 RUN_WIDTH = 6
+#: The batches out at once, at most, as times the setting. The quota pace can ask for hundreds near a reset, while
+#: the setting is what the sessions, GitHub and the landings here have been seen to take.
+MOST_TIMES = 2
 #: How long a batch has. Its puzzles are free again after that, whatever became of it.
 HOURS = 3.0
 #: A batch leased but never sent (the burn was stopped between the two) is given back after this.
@@ -2007,6 +2010,10 @@ def apply_hints(folder, pids):
             print(f"  [{pid}] the cloud's hints were not written: {' '.join(why.split())[:300]}", flush=True)
 
 
+#: status()'s words when no more batches may be out, which tools/burn_log.py reads.
+AT_MOST = "the most the setting allows"
+
+
 def status(now=None):
     """The width log's words on the cloud, "" when nothing was out in the last hour."""
     now = now or time.time()
@@ -2020,6 +2027,8 @@ def status(now=None):
             f"{last.count('landed')} landed/h"]
     bits += [f"{last.count(k)} {words}/h" for k, words in (("not-landed", "not landed at home"), ("moved", "changed meanwhile"),
                                                           ("freed", "given back")) if k in last]
+    if want and want >= setting()[0] * MOST_TIMES:
+        bits.append(AT_MOST)
     why = want and not_taking()
     if why:
         bits.append(f"the cloud takes no work: {why}")
@@ -2079,6 +2088,8 @@ def main(argv):
         print(f"{len(leads)} results are the landing workflow's again: {' '.join(leads)}")
     elif cmd == "nightly":   # [--burn] ids: those the nightly runs itself (daily_update.sh)
         print(*nightly([a for a in args if a != "--burn"], "--burn" in args))
+    elif cmd == "sizes" and not args:   # cloud_lane.sh cloud_width's figures
+        print(RUN_WIDTH, MOST_TIMES, DEFAULT_SIZE)
     elif cmd == "width" and not args:
         print(RUN_WIDTH)
     elif cmd == "pick" and len(args) in (1, 2):

@@ -174,9 +174,12 @@ for more, then go as a small one. Hints written in the cloud that do not validat
 again. The status line then says "the cloud takes no work: WHY", and the burn's alarm rings for an idle cloud with puzzles
 waiting; home takes everything only when the setting is 0.
 
-The runs home may start and has no puzzle for are made up for in the cloud: one batch more for each six of them, or part of
-six, beside the setting (`cloud_lane.sh cloud_width`, the file `extra` of the state folder). It is the planner's width that
-is moved, so the quota is spent at the same pace. The field and blog backfills and the second look are home's as before: a batch has no job for them.
+When the quota pace allows more runs than go here and in the setting's batches, more batches go: one for each six runs,
+or part of six, up to twice the setting (`MOST_TIMES`) and no more than what is queued for the cloud fills
+(`cloud_lane.sh cloud_width`, the file `extra` of the state folder). This machine's memory and cores are no part of it.
+The pace alarm then goes by the batches: it rings when fewer are out than wanted with work waiting, or when the most
+allowed is not enough and the queue would last to the reset; and by the width here when home's own queue is held back.
+The field and blog backfills and the second look are home's as before: a batch has no job for them.
 
 **The nightly's arrivals.** `daily_update.sh` leaves a puzzle to the burn when the burn runs, the cloud takes work, and
 the puzzle is lent out or waits in the burn's queue (`.ct-runs/prereset_backfill/.queue`) as the cloud's

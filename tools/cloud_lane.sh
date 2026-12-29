@@ -15,7 +15,7 @@
 # While batches are set, a run starts here only on a puzzle that is home's (cloud_next, asked before every launch, and
 # cloud_only at it). Which those are tools/cloud_burn.py says for the whole queue in one python start beside the pool
 # (cloud_ask); the queue keeps every puzzle, home's moved to the front of it. What fails in the cloud, or on the way
-# there or back, is the cloud's again. The runs home has no puzzle for are made up for in batches (cloud_width).
+# there or back, is the cloud's again. Batches beyond the setting take up what the quota allows (cloud_width).
 # One that waits for code alone, answers to file or page pictures to cut, is nobody's until that is done (cloud_ready).
 #
 # With `cloud_burn.py land cloud` a GitHub runner checks and publishes the results first (tools/cloud_publish.sh),
@@ -45,6 +45,7 @@ CLOUD_SAID=""                 # what the log last said of it
 declare -A CLOUD_HOME=()      # the queue's puzzles that are home's, by the last answer, each with cloud_burn.py KINDS' word
 declare -A CLOUD_BACK=()      # not used: an older shell's, which a re-exec may hand over or take back
 CLOUD_RUN_WIDTH=""            # the runs a batch has at once (cloud_burn.py RUN_WIDTH)
+CLOUD_MOST="" CLOUD_SIZE=""   # batches out at most, as times the setting (MOST_TIMES), and puzzles a batch by default
 
 # How many batches are to be out, into CLOUD_WANT: the setting's, and with it those of cloud_width.
 cloud_want() {
@@ -57,18 +58,26 @@ cloud_want() {
   case "$more" in ''|*[!0-9]*) ;; *) CLOUD_WANT=$((CLOUD_WANT + more)) ;; esac
 }
 
-# The runs the planner allows here (`wide`) that have no puzzle of home's to run on, as batches more in the cloud: the
-# quota is the same wherever they are. In the file `extra`, which the filler and cloud_burn.py's status read too.
+# The runs the quota allows wherever they are (WIDE_PACE) that neither run here nor are in the setting's batches, as
+# batches more: in the file `extra`, which the filler and cloud_burn.py's status read too. The width here is no part of
+# it: this machine's memory and cores say nothing of the cloud's. All that are out stay within CLOUD_MOST times the
+# setting, and no more are asked for than what is queued for the cloud fills.
 cloud_width() {
-  local id free=$((${wide:-0} - $(pool_live))) more=0 was=0
+  local id base=0 size="" runs ready=0 room more=0 was=0
   [ ! -s "$CLOUD_DIR/extra" ] || read -r was <"$CLOUD_DIR/extra"
-  if [ "$CLOUD_GATE" = 1 ] && [ "$free" -gt 0 ] && cloud_open; then
-    for id in "${queue[@]:$at}"; do
-      case "${CLOUD_HOME[$id]:-}" in 1|whole) free=$((free - 1)) ;; esac
-      [ "$free" -gt 0 ] || break
-    done
-    [ -n "$CLOUD_RUN_WIDTH" ] || CLOUD_RUN_WIDTH=$(python3 tools/cloud_burn.py width)
-    [ "$free" -le 0 ] || more=$(((free + CLOUD_RUN_WIDTH - 1) / CLOUD_RUN_WIDTH))
+  if [ "$CLOUD_GATE" = 1 ] && cloud_open; then
+    [ -n "$CLOUD_MOST" ] || read -r CLOUD_RUN_WIDTH CLOUD_MOST CLOUD_SIZE <<<"$(python3 tools/cloud_burn.py sizes)"
+    read -r base size _ <"$CLOUD_DIR/batches"
+    runs=$((${WIDE_PACE:-0} - $(pool_live)))
+    [ "$runs" -le 0 ] || more=$(((runs + CLOUD_RUN_WIDTH - 1) / CLOUD_RUN_WIDTH - base))
+    [ "$more" -le $((base * (CLOUD_MOST - 1))) ] || more=$((base * (CLOUD_MOST - 1)))
+    if [ "$more" -gt 0 ]; then
+      for id in "${queue[@]:$at}"; do [ -n "${CLOUD_HOME[$id]:-}" ] || ready=$((ready + 1)); done
+      size=${size:-$CLOUD_SIZE}
+      room=$(($(cloud_out) + (ready + size - 1) / size - base))
+      [ "$more" -le "$room" ] || more=$room
+    fi
+    [ "$more" -gt 0 ] || more=0
   fi
   [ "$more" = "$was" ] || { echo "$more" >"$CLOUD_DIR/.extra" && mv "$CLOUD_DIR/.extra" "$CLOUD_DIR/extra"; }
 }

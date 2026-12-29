@@ -549,6 +549,32 @@ def lifted(minutes):
     return [x for x in during if "starved:" in x], len([x for x in after if "starved:" in x])
 check(lifted(25), ([], 0), "a hold is quiet, and under 30 minutes after it is not yet starved")
 check(lifted(35), ([], 1), "a hold is quiet, and 30 minutes idle after it is starved")
+# Behind pace: with the queue the cloud's it is the batches that are judged, whatever holds this machine's own width.
+def paced(out, want, need=1396, own=0, queued=1747, back=20, most=False, minutes=20):
+    log = B.Log()
+    got = []
+    width = f"width 3 (cap: memory 11, cpu 5, load 3, pressure 3, quota pace {need}) · weekly 29% now, 11.0h to its reset"
+    cap = ", the most the setting allows" if most else ""
+    for at in range(0, minutes + 1, 5):
+        t = T + 60 * at
+        got += log.feed(f"--- cloud: {out} of {want} batches out, 452 puzzles there, {back} back/h{cap} ---", t)
+        got += log.feed(f"--- pool of 3: 2 in flight (1 running), {queued} queued ({own} for home), next a-1 ---", t + 1)
+        got += log.feed(width, t + 2)
+    return [x for x in got if "behind pace" in x], log
+got = paced(12, 28)[0]
+check(["in the cloud: 12 of 28 batches out" in x and "pressure" not in x for x in got], [True],
+      "too few batches out is said of the cloud")
+check(paced(12, 28, minutes=10)[0], [], "not before it has lasted")
+check(paced(22, 28)[0], [], "batches that come and go are no alarm")
+check(paced(12, 28, need=60)[0], [], "nor fewer than wanted while those out keep the pace")
+check(["the most the setting allows" in x for x in paced(28, 28, most=True)[0]], [True],
+      "the cap on batches holding the pace is said")
+got, log = paced(28, 28, most=True, back=684)
+check(got, [], "too little queued to last the week is no alarm")
+check("runs out before" in " ".join(log.status(T + 1500, force=True)), True, "it is in the status line")
+check(["3 at once" in x and "limit: pressure" in x for x in paced(14, 14, own=86)[0]], [True],
+      "home's own queue held back still alarms")
+
 # The planner's own reasons: the chosen ones are holds, the machine's are not.
 import prereset_plan
 from _planner import WHY_CASES

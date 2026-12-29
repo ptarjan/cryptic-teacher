@@ -71,6 +71,7 @@ SHORT_S = 15 * 60          # far fewer runs than the width, or behind pace, this
 STARVED_S = 30 * 60        # live runs averaging under STARVED_SHARE of a planned width of STARVED_MIN or more ...
 STARVED_SHARE = 0.5        # ... over this long, with work queued the whole time: the launch loop is the bottleneck
 STARVED_MIN = 4            # (the same share of the cloud's runs, for the puzzles that wait for the cloud)
+BATCHES_SHARE = 0.75       # batches out under this share of those wanted are too few (they come and go all the time)
 #: The pool's line. "(N for home)" is there while the rest of the queue waits for the cloud (tools/cloud_lane.sh
 #: cloud_share): home is idle by design when it has none of its own. Those "being prepared" can start on neither side
 #: until the lane's own code is done with them (cloud_ready).
@@ -123,6 +124,12 @@ PHRASES = {
     "features": ("add clue features", "added clue features"),
     "messages": ("add hidden-letter messages", "added hidden-letter messages"),
 }
+
+
+def cloud_burn_width():
+    """The runs a cloud batch has at once."""
+    import cloud_burn
+    return cloud_burn.RUN_WIDTH
 
 
 def phrase(field):
@@ -258,6 +265,7 @@ class Log:
         self.unready = None       # (how many of the queue are being prepared, since when that has not fallen)
         self.share = None         # how many of the queue are home's, while the rest waits for the cloud
         self.cloud_hist = collections.deque()  # (time, runs going, runs wanted) in the cloud, of the last STARVED_S
+        self.batches = None       # (time, out, wanted, wanted is the most allowed, puzzles back an hour) of the cloud
         self.pool_steady = False  # the latest pool line came at the same width as the one before
         self.held = False         # the planner holds the burn at 0, the cloud lane too: an idle pool is meant
         self.pool_hist = collections.deque()   # (time, *pool) of the pool lines of the last STARVED_S
@@ -523,11 +531,7 @@ class Log:
             now, "unready", now - since >= STARVED_S and not self.stopping and not self.held,
             f"{n} queued puzzles wait to be prepared and none has been for {STARVED_S // 60} min (cloud_lane.sh cloud_ready)",
             [self.pool_raw] if self.pool_raw else [], "queued puzzles are being prepared again")
-        out += self.condition(
-            now, "pace", self.width is not None and self.need is not None and self.width < self.need and self.limit != "memory",
-            f"behind pace: {self.width} at once, {self.need} needed to spend the week by its reset"
-            + (f" (limit: {self.limit})" if self.limit else ""),
-            [self.width_raw] if self.width_raw else [], "back on pace", SHORT_S)
+        out += self.condition(now, "pace", *self.behind(now), "back on pace", SHORT_S)
         tw = self.tokens_window(now)
         out += self.condition(
             now, "tokens", bool(tw and tw[0] > TOKENS_PER_CLUE_MAX),
@@ -560,6 +564,44 @@ class Log:
             f"against {rate_t * 1000:.1f} points per 1000 clues before",
             self.last_meter, "cost per clue back to normal", COST_HOLD_S)
         return out
+
+    def lent(self, now):
+        """(runs going here, home's puzzles queued, the cloud's, batches out, wanted, at most, back an hour) while the
+        cloud takes work and both it and the pool have spoken; None otherwise."""
+        if self.share is None or not self.pool or not self.batches or now - self.batches[0] >= SHORT_S:
+            return None
+        return self.pool[1:] + self.batches[1:]
+
+    def runs_out(self, now):
+        """Whether what is queued is done before the week's reset at the rate the cloud brings it back: more runs at
+        once would then spend no more of the week."""
+        lent = self.lent(now)
+        return bool(lent and lent[-1] and self.week and self.queued / lent[-1] < self.week[1])
+
+    def behind(self, now):
+        """condition() arguments for the pace alarm: fewer runs than spend the week by its reset. While the cloud takes
+        work it is judged by the batches too: too few of those wanted out, or the most that may be out not enough with
+        work to last; and by home's width only when home has more of its own queued than it runs at once."""
+        ok = (False, "", [])
+        if self.width is None or self.need is None or self.stopping or self.held:
+            return ok
+        short = f"{self.need} needed to spend the week by its reset"
+        home = (self.width < self.need and self.limit != "memory",
+                f"behind pace: {self.width} at once, {short}" + (f" (limit: {self.limit})" if self.limit else ""),
+                [self.width_raw] if self.width_raw else [])
+        lent = self.lent(now)
+        if not lent:
+            return home
+        import cloud_burn
+        live, own, waiting, out, want, at_most, _ = lent
+        if self.need <= live + out * cloud_burn.RUN_WIDTH:
+            return ok
+        said = [x for x in (f"cloud: {self.cloud[1]}", self.pool_raw) if x]
+        if out < BATCHES_SHARE * want and waiting >= (want - out) * cloud_burn.RUN_WIDTH:
+            return True, f"behind pace in the cloud: {out} of {want} batches out, with {waiting} puzzles waiting for it", said
+        if at_most and self.need > live + want * cloud_burn.RUN_WIDTH and not self.runs_out(now):
+            return True, f"behind pace in the cloud: {out} of {want} batches out, the most the setting allows, {short}", said
+        return home if own > self.width else ok
 
     def starved(self, now):
         """condition() arguments for the starved alarm: over the last STARVED_S the pool lines (the first at
@@ -654,6 +696,9 @@ class Log:
         waiting = sum(self.wait_solution.values())
         if waiting:
             said.append(f"{waiting} more wait for their solutions")
+        lent = self.lent(now)
+        if lent and self.need and self.need > lent[0] + lent[3] * cloud_burn_width() and self.runs_out(now):
+            said.append("the queued work runs out before the week's quota does")
         slow = self.slowdown()
         if slow:
             said.append(slow)
@@ -732,6 +777,8 @@ class Log:
                 out, want, there = map(int, m.groups())
                 width = cloud_burn.RUN_WIDTH
                 self.cloud_hist.append((now, min(there, out * width), want * width))
+                back = re.search(r"(\d+) back/h", self.cloud[1])
+                self.batches = (now, out, want, cloud_burn.AT_MOST in self.cloud[1], int(back[1]) if back else 0)
                 while self.cloud_hist[0][0] < now - STARVED_S - 600:
                     self.cloud_hist.popleft()
             return []
