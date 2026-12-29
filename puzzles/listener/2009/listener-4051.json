@@ -14,6 +14,19 @@
    "words": "In all but nine clues, wordplay indicates the answer with an extra letter that is not entered in the grid"
   }
  ],
+ "messages": [
+  {
+   "text": "SPEAK TO ME TIME MONEY US AND THEM BRAIN DAMAGE",
+   "kind": "extra",
+   "order": "clues"
+  },
+  {
+   "text": "PINK FLOYD",
+   "kind": "misprint",
+   "order": "unordered",
+   "printed": true
+  }
+ ],
  "dimensions": {
   "cols": 13,
   "rows": 13
@@ -42,8 +55,14 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-29",
+  "check": "47 entries, 116 crossings, 0 conflicts"
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -56,6 +75,55 @@
    "clue": {
     "text": "Nation's flagship, or how to steer it?",
     "enumeration": "10"
+   },
+   "solution": "STATECRAFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "how to steer it",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Nation's",
+         "at": 0,
+         "gives": "STATES",
+         "note": "a nation is a state, and the possessive keeps its S"
+        },
+        {
+         "words": "flagship",
+         "at": 9,
+         "gives": "CRAFT",
+         "note": "a flagship is a vessel, so a craft"
+        }
+       ]
+      },
+      {
+       "gives": "S"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A country's leading naval vessel poses a question of seamanship.",
+     "walkthrough": "The 'it' to be steered is the nation, not the ship. The wordplay gives one spare S.",
+     "definitionFit": "Governing a country well is the skill of guiding it, like a helmsman at the wheel."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "steer"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "S"
+    }
    }
   },
   {
@@ -69,6 +137,65 @@
    "clue": {
     "text": "Bond — a man found in Costa Rica and Switzerland",
     "enumeration": "6"
+   },
+   "solution": "CROUCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bond",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 13,
+       "note": "found in tells you that one piece sits within the others"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Costa Rica",
+         "at": 22,
+         "gives": "CR",
+         "note": "CR is the international vehicle code for Costa Rica"
+        },
+        {
+         "words": "Switzerland",
+         "at": 37,
+         "gives": "CH",
+         "note": "CH is the vehicle code for Switzerland, from Confoederatio Helvetica"
+        }
+       ]
+      },
+      {
+       "words": "a man",
+       "at": 7,
+       "gives": "OU",
+       "note": "ou is a South African informal word for a man or chap, listed in Chambers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Agent 007 turns out to be a man at large in Central America and the Alps.",
+     "walkthrough": "'Bond' is a misprint for 'Bend', so the spy has no part in it.",
+     "definitionFit": "To bend low with the knees folded, once the misprinted O is put right as E."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bond"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "E",
+     "printed": "O",
+     "at": 1
+    }
    }
   },
   {
@@ -82,6 +209,82 @@
    "clue": {
     "text": "Look up to friend, but without a trace of envy — he's a naval officer",
     "enumeration": "7"
+   },
+   "solution": "ADMIRAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he's a naval officer",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "without",
+           "at": 23,
+           "note": "without tells you that something is to be taken away"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Look up to",
+           "at": 0,
+           "gives": "ADMIRE",
+           "note": "to look up to someone is to admire them"
+          },
+          {
+           "op": "first",
+           "indicators": [
+            {
+             "text": "a trace of",
+             "at": 31,
+             "note": "a trace is a tiny amount, here just the opening letter"
+            }
+           ],
+           "parts": [
+            {
+             "words": "envy",
+             "at": 42
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "words": "friend",
+         "at": 11,
+         "gives": "PAL",
+         "note": "a pal is a friend"
+        }
+       ]
+      },
+      {
+       "gives": "P"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Respect your pal in the navy ungrudgingly.",
+     "walkthrough": "The wordplay gives one spare P.",
+     "definitionFit": "This is a commander of a fleet, among the highest ranks at sea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trace"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "P"
+    }
    }
   },
   {
@@ -95,6 +298,68 @@
    "clue": {
     "text": "Large stream cut a cleft in rock",
     "enumeration": "4"
+   },
+   "solution": "RIVA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cleft in rock",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "cut",
+           "at": 13,
+           "note": "cut means shortened, so the word loses its last letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Large stream",
+           "at": 0,
+           "gives": "RIVER",
+           "note": "a river is a large stream"
+          },
+          {
+           "gives": "R"
+          }
+         ]
+        },
+        {
+         "words": "a",
+         "at": 17,
+         "gives": "A"
+        }
+       ]
+      },
+      {
+       "gives": "E"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A torrent has carved a fissure through stone.",
+     "walkthrough": "'Cut' reads as what the water did to the rock, but it trims the stream. The wordplay gives one spare E.",
+     "definitionFit": "Chambers gives this as a Scots word, used in Shetland, for a fissure in rock."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cut"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "E"
+    }
    }
   },
   {
@@ -107,6 +372,59 @@
    "length": 6,
    "clue": {
     "text": "Old faith at an end, long ago (6, two words)"
+   },
+   "solution": "OFYORE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "long ago",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Old",
+         "at": 0,
+         "gives": "O"
+        },
+        {
+         "words": "faith",
+         "at": 4,
+         "gives": "FAY",
+         "note": "fay is an archaic word for faith, as in 'by my fay'"
+        },
+        {
+         "words": "at an end",
+         "at": 10,
+         "gives": "ORE",
+         "note": "ore is an early spelling of o'er, meaning over or finished, seen in Shakespeare's 'ore-raught'"
+        }
+       ]
+      },
+      {
+       "gives": "A"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "An ancient religion died out in the distant past.",
+     "walkthrough": "The last piece needs an antique spelling of 'over'. The wordplay gives one spare A.",
+     "definitionFit": "Both are ways of saying in former times, one of them now rather poetic."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "faith"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "A"
+    }
    }
   },
   {
@@ -120,6 +438,54 @@
    "clue": {
     "text": "One who tightens or adjusts propeller; an aircraftsman",
     "enumeration": "7"
+   },
+   "solution": "SCREWER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who tightens or adjusts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "propeller",
+         "at": 28,
+         "gives": "SCREW",
+         "note": "a screw is a ship's or aircraft's propeller"
+        },
+        {
+         "words": "an aircraftsman",
+         "at": 39,
+         "gives": "ERK",
+         "note": "an erk is British air force slang for an aircraftsman"
+        }
+       ]
+      },
+      {
+       "gives": "K"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A mechanic in the air force is working on a plane.",
+     "walkthrough": "The propeller is not what gets adjusted: it starts the wordplay, which gives one spare K.",
+     "definitionFit": "Somebody turning a threaded fastener makes things tighter or alters their setting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "propeller"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "K"
+    }
    }
   },
   {
@@ -133,6 +499,43 @@
    "clue": {
     "text": "It's more honest to talk ineffectually",
     "enumeration": "6"
+   },
+   "solution": "WHITER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "more honest",
+      "at": 5
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "words": "talk ineffectually",
+       "at": 20,
+       "gives": "WHITTER",
+       "note": "to whitter, a variant of witter, is to chatter on to no effect"
+      },
+      {
+       "gives": "T"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Waffling is a more truthful way of speaking.",
+     "walkthrough": "The wordplay gives one spare T.",
+     "definitionFit": "Informally, 'white' can mean honourable or fair-dealing, and this is its comparative."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "honest"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "T"
+    }
    }
   },
   {
@@ -146,6 +549,69 @@
    "clue": {
     "text": "To God, observe no end of duty",
     "enumeration": "7"
+   },
+   "solution": "DEONTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of duty",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "To God",
+         "at": 0,
+         "gives": "DEO",
+         "note": "deo is Latin for 'to God', the dative of deus"
+        },
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "no end",
+           "at": 16,
+           "note": "no end tells you that a word is to lose its final letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "observe",
+           "at": 8,
+           "gives": "NOTICE",
+           "note": "to observe something is to notice it"
+          },
+          {
+           "gives": "E"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "gives": "O"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "The faithful are urged to keep up endless religious obligations.",
+     "walkthrough": "'No end of' looks like 'a great deal of', but only 'no end' belongs to the wordplay. It gives one spare O.",
+     "definitionFit": "This adjective, used in ethics and logic, concerns obligation and what one ought to do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "end"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "O"
+    }
    }
   },
   {
@@ -159,6 +625,47 @@
    "clue": {
     "text": "Perhaps baby is crankier every now and then?",
     "enumeration": "4"
+   },
+   "solution": "CAKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Perhaps baby",
+      "at": 0,
+      "note": "'perhaps' marks an example, and the example has one letter misprinted"
+     }
+    ],
+    "wordplay": {
+     "op": "alternate",
+     "indicators": [
+      {
+       "text": "every now and then",
+       "at": 25,
+       "note": "every now and then means at intervals, so letters are taken by turns"
+      }
+     ],
+     "parts": [
+      {
+       "words": "crankier",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The infant's temper may get worse from time to time.",
+     "walkthrough": "'baby' is a misprint for 'baba', the sponge soaked in rum syrup.",
+     "definitionFit": "A baba, once the misprinted Y is put right as A, is one example of a sweet baked treat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "baby"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "A",
+     "printed": "Y",
+     "at": 11
+    }
    }
   },
   {
@@ -172,6 +679,54 @@
    "clue": {
     "text": "The majority gossip in this language",
     "enumeration": "6"
+   },
+   "solution": "OSTYAK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this language",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "The majority",
+         "at": 0,
+         "gives": "MOST",
+         "note": "the majority means most"
+        },
+        {
+         "words": "gossip",
+         "at": 13,
+         "gives": "YAK",
+         "note": "to yak is to gossip or chatter"
+        }
+       ]
+      },
+      {
+       "gives": "M"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Most people round here use this tongue for tittle-tattle.",
+     "walkthrough": "The wordplay gives one spare M.",
+     "definitionFit": "It is the Ugric tongue, also called Khanty, spoken in western Siberia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gossip"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "M"
+    }
    }
   },
   {
@@ -185,6 +740,53 @@
    "clue": {
     "text": "Ignores shoddy airtight seals",
     "enumeration": "6"
+   },
+   "solution": "ORINGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "airtight seals",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "shoddy",
+       "at": 8,
+       "note": "shoddy means badly put together, so the letters are out of order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "Ignores",
+         "at": 0
+        },
+        {
+         "gives": "E"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone overlooks the poor gaskets on a container.",
+     "walkthrough": "The wordplay gives one spare E. The answer is normally written with a hyphen after its first letter.",
+     "definitionFit": "These are rubber loops, circular in section, that stop gas or fluid escaping from a joint."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ignores"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "E"
+    }
    }
   },
   {
@@ -198,6 +800,64 @@
    "clue": {
     "text": "Head of shipping — one who ties the labels on a packing box",
     "enumeration": "6"
+   },
+   "solution": "SAGGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a packing box",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "Head of",
+           "at": 0,
+           "note": "the head of a word is its opening letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "shipping",
+           "at": 8
+          }
+         ]
+        },
+        {
+         "words": "one who ties the labels on",
+         "at": 19,
+         "gives": "TAGGER",
+         "note": "a tagger is a person who attaches tags, or labels"
+        }
+       ]
+      },
+      {
+       "gives": "T"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "The dispatch manager personally tags the crates.",
+     "walkthrough": "The box is a potter's, not a haulier's. The wordplay gives one spare T.",
+     "definitionFit": "In a pottery, delicate ware is packed in this clay case to protect it in the kiln."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Head"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "T"
+    }
    }
   },
   {
@@ -211,6 +871,65 @@
    "clue": {
     "text": "Facial tic when worried about losing wife",
     "enumeration": "6"
+   },
+   "solution": "ETHNIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Facial",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "losing",
+       "at": 30,
+       "note": "losing tells you that something is to be dropped"
+      },
+      {
+       "text": "worried about",
+       "at": 16,
+       "note": "worried about suggests agitation, so the letters are disturbed"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "tic",
+         "at": 7
+        },
+        {
+         "words": "when",
+         "at": 11
+        }
+       ]
+      },
+      {
+       "words": "wife",
+       "at": 37,
+       "gives": "W"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A husband's face twitches at the thought of his marriage ending.",
+     "walkthrough": "'Facial' is a misprint for 'Racial', which separates it from the 'tic' it seems to describe.",
+     "definitionFit": "Both adjectives, once the misprinted F is put right as R, relate to a people sharing descent or culture."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Facial"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "R",
+     "printed": "F",
+     "at": 0
+    }
    }
   },
   {
@@ -224,6 +943,61 @@
    "clue": {
     "text": "Partners twice put together plots",
     "enumeration": "4"
+   },
+   "solution": "WEBS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plots",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "put together",
+         "at": 15,
+         "note": "put together tells you to join one piece to the next"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Partners",
+         "at": 0,
+         "gives": "WE",
+         "note": "W and E, west and east, are partners at the bridge table"
+        },
+        {
+         "words": "twice",
+         "at": 9,
+         "gives": "BIS",
+         "note": "bis is a Latin word for twice, used as a direction in music"
+        }
+       ]
+      },
+      {
+       "gives": "I"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Two associates have conspired on a couple of occasions.",
+     "walkthrough": "The partners are West and East at bridge, not conspirators. The wordplay gives one spare I.",
+     "definitionFit": "Intricate schemes are spoken of as being woven, like a spider's work."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Partners"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "I"
+    }
    }
   },
   {
@@ -237,6 +1011,62 @@
    "clue": {
     "text": "Tale woven on a Sunday in Kent",
     "enumeration": "7"
+   },
+   "solution": "LAETARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sunday in Kent",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "woven",
+         "at": 5,
+         "note": "woven means interlaced, so the letters are worked into a new pattern"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Tale",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "a",
+       "at": 14,
+       "gives": "A"
+      },
+      {
+       "words": "on",
+       "at": 11,
+       "gives": "RE",
+       "note": "re means on, in the sense of concerning"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A yarn is spun one weekend in the south-east of England.",
+     "walkthrough": "'Kent' is a misprint for 'Lent', so the English county drops out.",
+     "definitionFit": "This is the fourth Sunday of Lent, once the misprinted K is put right as L."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Kent"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "L",
+     "printed": "K",
+     "at": 26
+    }
    }
   },
   {
@@ -250,6 +1080,96 @@
    "clue": {
     "text": "Rook, king and a pawn move almost at random for grandmaster",
     "enumeration": "6"
+   },
+   "solution": "KARPOV",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "grandmaster",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "at random",
+       "at": 34,
+       "note": "at random means in no fixed order, so the letters are mixed"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "Rook",
+           "at": 0,
+           "gives": "R",
+           "note": "R is the chess notation for rook"
+          },
+          {
+           "words": "king",
+           "at": 6,
+           "gives": "K",
+           "note": "K is the chess notation for king"
+          },
+          {
+           "words": "a",
+           "at": 15,
+           "gives": "A"
+          },
+          {
+           "words": "pawn",
+           "at": 17,
+           "gives": "P",
+           "note": "P is the chess abbreviation for pawn"
+          },
+          {
+           "op": "deletion",
+           "indicators": [
+            {
+             "text": "almost",
+             "at": 27,
+             "note": "almost means not quite all, so the word stops one letter short"
+            }
+           ],
+           "parts": [
+            {
+             "words": "move",
+             "at": 22
+            },
+            {
+             "gives": "E"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "gives": "M"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A leading chess player shifts his pieces with hardly any plan.",
+     "walkthrough": "The wordplay gives one spare M.",
+     "definitionFit": "Anatoly, the Russian who was world chess champion from 1975 to 1985, held that title."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "move"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "M"
+    }
    }
   },
   {
@@ -263,6 +1183,60 @@
    "clue": {
     "text": "Towards the sea, two rivers overflow",
     "enumeration": "7"
+   },
+   "solution": "OUTPOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "overflow",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Towards the sea",
+         "at": 0,
+         "gives": "OUT",
+         "note": "out can mean towards the sea, as the tide goes out"
+        },
+        {
+         "words": "two rivers",
+         "at": 17,
+         "gives": "PO",
+         "note": "the first of the pair is the Po, in northern Italy"
+        },
+        {
+         "words": "two rivers",
+         "at": 17,
+         "gives": "URE",
+         "note": "the second is the Ure, in North Yorkshire"
+        }
+       ]
+      },
+      {
+       "gives": "E"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A pair of waterways burst their banks near the coast.",
+     "walkthrough": "The wordplay gives one spare E.",
+     "definitionFit": "Both can be a spilling forth, as of liquid or of feeling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "overflow"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "E"
+    }
    }
   },
   {
@@ -276,6 +1250,57 @@
    "clue": {
     "text": "Dare to argue — resistance is good!",
     "enumeration": "6"
+   },
+   "solution": "GEASON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dare",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "is",
+       "at": 27,
+       "note": "is equates two things, so one is written where the other stood"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to argue",
+       "at": 5,
+       "gives": "REASON",
+       "note": "to reason is to argue logically"
+      },
+      {
+       "words": "resistance",
+       "at": 16,
+       "gives": "R",
+       "note": "R is the symbol for electrical resistance"
+      },
+      {
+       "gives": "G"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rallying cry urges people to speak up and defy authority.",
+     "walkthrough": "'Dare' is a misprint for 'Rare', so no boldness is called for.",
+     "definitionFit": "An obsolete word, used by Spenser, for uncommon, once the misprinted D is put right as R."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "resistance"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "R",
+     "printed": "D",
+     "at": 0
+    }
    }
   },
   {
@@ -289,6 +1314,47 @@
    "clue": {
     "text": "Moles hiding in Flymo died",
     "enumeration": "4"
+   },
+   "solution": "MODI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Moles",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "hiding in",
+       "at": 6,
+       "note": "hiding in means concealed, so look at the letters running through the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Flymo died",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Garden pests sheltering inside a lawnmower met their end.",
+     "walkthrough": "'Moles' is a misprint for 'Modes'. Flymo is a British make of lawnmower, which adds to the garden scene.",
+     "definitionFit": "This Latin plural means ways or manners, once the misprinted L is put right as D."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Moles"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "D",
+     "printed": "L",
+     "at": 2
+    }
    }
   },
   {
@@ -302,6 +1368,69 @@
    "clue": {
     "text": "Pick apart first couple of pieces of music by new composer",
     "enumeration": "7"
+   },
+   "solution": "UNRAVEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pick apart",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "first couple of pieces of",
+           "at": 11,
+           "note": "the first couple of pieces of a word are its opening two letters"
+          }
+         ],
+         "parts": [
+          {
+           "words": "music",
+           "at": 37
+          }
+         ]
+        },
+        {
+         "words": "new",
+         "at": 46,
+         "gives": "N"
+        },
+        {
+         "words": "composer",
+         "at": 50,
+         "gives": "RAVEL",
+         "note": "Maurice Ravel was the French composer of Bolero"
+        }
+       ]
+      },
+      {
+       "gives": "M"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A critic savages the opening two works of an up-and-coming musician.",
+     "walkthrough": "The 'pieces' are letters, not compositions. The wordplay gives one spare M.",
+     "definitionFit": "To pick something apart is to undo it thread by thread, as with knitting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pieces"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "M"
+    }
    }
   },
   {
@@ -315,6 +1444,77 @@
    "clue": {
     "text": "Nanny perhaps sees senior nursing officer outside A and E",
     "enumeration": "6"
+   },
+   "solution": "SAANEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nanny perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "outside",
+         "at": 42,
+         "note": "outside tells you that one piece is wrapped round the rest"
+        }
+       ],
+       "parts": [
+        {
+         "words": "senior nursing officer",
+         "at": 19,
+         "gives": "SNO",
+         "note": "SNO is the abbreviation for senior nursing officer"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "A",
+           "at": 50,
+           "gives": "A"
+          },
+          {
+           "words": "and",
+           "at": 52,
+           "gives": "AN",
+           "note": "an is an old and dialect form of and"
+          },
+          {
+           "words": "E",
+           "at": 56,
+           "gives": "E"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "gives": "O"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A child's carer spots a top nurse near the casualty department.",
+     "walkthrough": "The nanny is a goat, not a child-minder. A and E is the emergency department of a British hospital. The wordplay gives one spare O.",
+     "definitionFit": "This is a Swiss breed of dairy goat, and a nanny is a female goat."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Nanny"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "O"
+    }
    }
   },
   {
@@ -327,6 +1527,83 @@
    "length": 10,
    "clue": {
     "text": "New hemp strings knotted — no good fisherman uses these (10, two words)"
+   },
+   "solution": "SHRIMPNETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fisherman uses these",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "knotted",
+       "at": 17,
+       "note": "knotted means tangled up, so the letters are twisted out of order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "New",
+           "at": 0,
+           "gives": "N"
+          },
+          {
+           "words": "hemp",
+           "at": 4
+          },
+          {
+           "op": "deletion",
+           "indicators": [
+            {
+             "text": "no",
+             "at": 27,
+             "note": "no tells you that something is missing and must be taken out"
+            }
+           ],
+           "parts": [
+            {
+             "words": "strings",
+             "at": 9
+            },
+            {
+             "gives": "G"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "gives": "N"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "spelling": "SHRIMP NETS",
+    "explanation": {
+     "surface": "An angler with any skill will not touch tangled new lines.",
+     "walkthrough": "'No good fisherman' is a false phrase: 'no good' belongs to the wordplay. It gives one spare N.",
+     "definitionFit": "A trawlerman after small crustaceans needs such fine-meshed gear."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "good"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "N"
+    }
    }
   },
   {
@@ -340,6 +1617,53 @@
    "clue": {
     "text": "A thin pod is cold, chilly and damp",
     "enumeration": "5"
+   },
+   "solution": "SCRAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A thin pod",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "is",
+       "at": 11,
+       "gives": "S",
+       "note": "is shortens to 's, giving S"
+      },
+      {
+       "words": "cold",
+       "at": 14,
+       "gives": "C",
+       "note": "C is the abbreviation for cold, as on a tap"
+      },
+      {
+       "words": "chilly and damp",
+       "at": 20,
+       "gives": "RAW",
+       "note": "raw describes weather that is chilly and damp"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A slender seed case feels clammy to the touch.",
+     "walkthrough": "'pod' is a misprint for 'sod', a piece of turf.",
+     "definitionFit": "Chambers has this as an Irish word for a strip of turf, once the misprinted P is put right as S."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pod"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "S",
+     "printed": "P",
+     "at": 7
+    }
    }
   },
   {
@@ -353,6 +1677,57 @@
    "clue": {
     "text": "A noble girl — heart is stirred!",
     "enumeration": "6"
+   },
+   "solution": "TRISHA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A noble girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "stirred",
+       "at": 24,
+       "note": "stirred means mixed round, so the letters change places"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "heart",
+         "at": 15
+        },
+        {
+         "gives": "E"
+        }
+       ],
+       "device": true
+      },
+      {
+       "words": "is",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An aristocratic young lady is deeply moved.",
+     "walkthrough": "The wordplay gives one spare E.",
+     "definitionFit": "This girl's name is a pet form of Patricia, from the Latin for noble."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stirred"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "E"
+    }
    }
   },
   {
@@ -366,6 +1741,80 @@
    "clue": {
     "text": "Head of tribe, close to Uluru, cultured eucalyptus",
     "enumeration": "5"
+   },
+   "solution": "TUART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "eucalyptus",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "Head of",
+           "at": 0,
+           "note": "the head of a word is its opening letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "tribe",
+           "at": 8
+          }
+         ]
+        },
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "close to",
+           "at": 15,
+           "note": "the close of a word is its end, so its final letter is wanted"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Uluru",
+           "at": 24
+          }
+         ]
+        },
+        {
+         "words": "cultured",
+         "at": 31,
+         "gives": "ARTY",
+         "note": "arty means having, or affecting, a taste for culture"
+        }
+       ]
+      },
+      {
+       "gives": "Y"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "An Aboriginal chief living near the great rock grew a gum tree.",
+     "walkthrough": "'Close to' looks like 'near', and Uluru, the great Australian rock, helps it along. The wordplay gives one spare Y.",
+     "definitionFit": "This is a gum tree native to Western Australia, valued for its timber."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "close"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "Y"
+    }
    }
   },
   {
@@ -382,6 +1831,54 @@
     "asPrinted": [
      "that"
     ]
+   },
+   "solution": "ECCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Look",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a coin",
+         "at": 6,
+         "gives": "ECU",
+         "note": "an ecu was an old French coin"
+        },
+        {
+         "words": "that that may be safely used across Europe",
+         "at": 13,
+         "gives": "CE",
+         "note": "the CE mark on a product shows that it meets European safety standards"
+        }
+       ]
+      },
+      {
+       "gives": "U"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Someone is shown a euro, good in many countries.",
+     "walkthrough": "The coin is not the euro, and the safety is that of toys and appliances. The wordplay gives one spare U.",
+     "definitionFit": "This is Latin for 'behold', a call to look at something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "coin"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "U"
+    }
    }
   },
   {
@@ -395,6 +1892,54 @@
    "clue": {
     "text": "They are used to keep flies away from food, and Indian gentlemen",
     "enumeration": "7"
+   },
+   "solution": "CHOWRIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They are used to keep flies away",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "food",
+         "at": 38,
+         "gives": "CHOW",
+         "note": "chow is slang for food"
+        },
+        {
+         "words": "Indian gentlemen",
+         "at": 48,
+         "gives": "SRIS",
+         "note": "Sri is an Indian title equivalent to Mr, here in the plural"
+        }
+       ]
+      },
+      {
+       "gives": "S"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Some devices protect both dinner and distinguished men in Delhi from insects.",
+     "walkthrough": "The wordplay gives one spare S.",
+     "definitionFit": "These are fly-whisks, traditionally made from a yak's tail."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "food"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "S"
+    }
    }
   },
   {
@@ -408,6 +1953,75 @@
    "clue": {
     "text": "Gunners are almost ready to demolish buildings",
     "enumeration": "4"
+   },
+   "solution": "RASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "demolish buildings",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Gunners",
+         "at": 0,
+         "gives": "RA",
+         "note": "RA stands for the Royal Artillery, the gunners of the British Army"
+        },
+        {
+         "words": "are",
+         "at": 8,
+         "gives": "A",
+         "note": "A is the abbreviation for are, the metric unit of a hundred square metres"
+        },
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "almost",
+           "at": 12,
+           "note": "almost means not quite all, so the word stops one letter short"
+          }
+         ],
+         "parts": [
+          {
+           "words": "ready",
+           "at": 19,
+           "gives": "SET",
+           "note": "set means ready, as in 'all set'"
+          },
+          {
+           "gives": "T"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "gives": "A"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "An artillery unit is about to flatten a town.",
+     "walkthrough": "'are' is a noun here, the unit of land area behind the hectare. The wordplay gives one spare A.",
+     "definitionFit": "This is an alternative spelling of raze, to level to the ground."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "are"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "A"
+    }
    }
   },
   {
@@ -421,6 +2035,60 @@
    "clue": {
     "text": "Is loving trouble concerning two partners?",
     "enumeration": "6"
+   },
+   "solution": "ADORES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is loving",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "trouble",
+         "at": 10,
+         "gives": "ADO",
+         "note": "ado means trouble or fuss"
+        },
+        {
+         "words": "concerning",
+         "at": 18,
+         "gives": "RE",
+         "note": "re means concerning"
+        },
+        {
+         "words": "two partners",
+         "at": 29,
+         "gives": "NS",
+         "note": "N and S, north and south, are partners at the bridge table"
+        }
+       ]
+      },
+      {
+       "gives": "N"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Might affection be the cause of a couple's difficulties?",
+     "walkthrough": "The partners sit opposite each other at bridge. The wordplay gives one spare N.",
+     "definitionFit": "Somebody who is loving another person worships them or cares deeply."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "partners"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "N"
+    }
    }
   },
   {
@@ -434,6 +2102,60 @@
    "clue": {
     "text": "One percent of a sum — fairly big one, note!",
     "enumeration": "5"
+   },
+   "solution": "TIYIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One percent of a sum",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "fairly big",
+         "at": 23,
+         "gives": "TIDY",
+         "note": "tidy can mean fairly big, as in 'a tidy sum'"
+        },
+        {
+         "words": "one",
+         "at": 34,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "note",
+         "at": 39,
+         "gives": "N"
+        }
+       ]
+      },
+      {
+       "gives": "D"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A tiny share of a large amount still comes to a decent banknote.",
+     "walkthrough": "The sum is a currency, that of Uzbekistan. The wordplay gives one spare D.",
+     "definitionFit": "The sum is the Uzbek currency unit, also spelt som, and it divides into a hundred of these."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sum"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "D"
+    }
    }
   },
   {
@@ -447,6 +2169,60 @@
    "clue": {
     "text": "A textural work of art about new face of a building",
     "enumeration": "8"
+   },
+   "solution": "FRONTAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "face of a building",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 23,
+         "note": "about can mean surrounding, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "A textural work of art",
+         "at": 0,
+         "gives": "FROTTAGE",
+         "note": "frottage is a picture made by rubbing over a textured surface, as Max Ernst did"
+        },
+        {
+         "words": "new",
+         "at": 29,
+         "gives": "N"
+        }
+       ]
+      },
+      {
+       "gives": "T"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "An artist's tactile piece depicts the recently restored facade.",
+     "walkthrough": "The wordplay gives one spare T.",
+     "definitionFit": "This is the facade, the side that looks on to the street."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "T"
+    }
    }
   },
   {
@@ -460,6 +2236,81 @@
    "clue": {
     "text": "Martial primarily wrote about Roman life in his knowing Epigrams",
     "enumeration": "7"
+   },
+   "solution": "WARLIKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Martial",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "primarily",
+         "at": 8,
+         "note": "primarily means at first, so opening letters are wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "wrote",
+         "at": 18
+        },
+        {
+         "words": "about",
+         "at": 24
+        },
+        {
+         "words": "Roman",
+         "at": 30
+        },
+        {
+         "words": "life",
+         "at": 36
+        },
+        {
+         "words": "in",
+         "at": 41
+        },
+        {
+         "words": "his",
+         "at": 44
+        },
+        {
+         "words": "knowing",
+         "at": 48
+        },
+        {
+         "words": "Epigrams",
+         "at": 56
+        }
+       ]
+      },
+      {
+       "gives": "H"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "The Latin poet's witty verses mostly described the Rome of his day.",
+     "walkthrough": "Martial was a Roman poet famous for his Epigrams, but here the word is an ordinary adjective. The wordplay gives one spare H.",
+     "definitionFit": "Both adjectives describe someone fond of fighting or things of a military kind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Martial"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "H"
+    }
    }
   },
   {
@@ -473,6 +2324,61 @@
    "clue": {
     "text": "They overcharge: \"jackets as worn by the Queen\"",
     "enumeration": "8"
+   },
+   "solution": "FLEECERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They overcharge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "as worn by",
+         "at": 26,
+         "note": "a garment worn by someone goes round them, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "jackets",
+         "at": 18,
+         "gives": "FLEECES",
+         "note": "fleeces are warm jackets"
+        },
+        {
+         "words": "the Queen",
+         "at": 37,
+         "gives": "ER",
+         "note": "ER stands for Elizabeth Regina, the Queen when the puzzle appeared"
+        }
+       ]
+      },
+      {
+       "gives": "E"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Some shops ask too much for coats with a royal connection.",
+     "walkthrough": "The wordplay gives one spare E.",
+     "definitionFit": "They swindle customers by making them pay too much, stripping them like shorn sheep."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "jackets"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "E"
+    }
    }
   },
   {
@@ -486,6 +2392,53 @@
    "clue": {
     "text": "Flotsam disrupted commercial shipping",
     "enumeration": "6"
+   },
+   "solution": "FLOTAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "commercial shipping",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disrupted",
+       "at": 8,
+       "note": "disrupted means thrown into disorder, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "Flotsam",
+         "at": 0
+        },
+        {
+         "gives": "M"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Floating wreckage gets in the way of cargo vessels.",
+     "walkthrough": "The wordplay gives one spare M.",
+     "definitionFit": "In Spanish use these are fleets of trading vessels, such as those that once crossed from Spain to the Americas."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disrupted"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "M"
+    }
    }
   },
   {
@@ -499,6 +2452,64 @@
    "clue": {
     "text": "Senate requiring Mussolini to accept end of \"Fascismo\"",
     "enumeration": "5"
+   },
+   "solution": "DOUCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Senate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to accept",
+       "at": 27,
+       "note": "to accept is to take in, so one piece receives another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mussolini",
+       "at": 17,
+       "gives": "DUCE",
+       "note": "Mussolini was known as il Duce, the leader"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end of",
+         "at": 37,
+         "note": "the end of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Fascismo",
+         "at": 45
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Roman politicians insist that the dictator admit his movement is over.",
+     "walkthrough": "'Senate' is a misprint for 'Sedate', so the Roman politics is all disguise.",
+     "definitionFit": "A Scots and northern word for sober or quiet, once the misprinted N is put right as D."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Senate"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "D",
+     "printed": "N",
+     "at": 2
+    }
    }
   },
   {
@@ -512,6 +2523,77 @@
    "clue": {
     "text": "Coax workmate to replace core members of team with old boy",
     "enumeration": "8"
+   },
+   "solution": "COLLOGUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coax",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "substitution",
+       "indicators": [
+        {
+         "text": "to replace",
+         "at": 14,
+         "note": "to replace is to swap one thing for another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "workmate",
+         "at": 5,
+         "gives": "COLLEAGUE",
+         "note": "a colleague is a workmate"
+        },
+        {
+         "op": "middle",
+         "indicators": [
+          {
+           "text": "core members of",
+           "at": 25,
+           "note": "the core members of a word are the letters at its centre"
+          }
+         ],
+         "parts": [
+          {
+           "words": "team",
+           "at": 41
+          }
+         ]
+        },
+        {
+         "words": "old boy",
+         "at": 51,
+         "gives": "OB",
+         "note": "OB is the abbreviation for old boy, a former pupil"
+        }
+       ]
+      },
+      {
+       "gives": "B"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Persuade a fellow employee to bring a former pupil into the squad.",
+     "walkthrough": "The wordplay gives one spare B.",
+     "definitionFit": "In an obsolete sense given by Chambers, this verb means to wheedle or flatter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "members"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "B"
+    }
    }
   },
   {
@@ -525,6 +2607,54 @@
    "clue": {
     "text": "Indication of quality equipment — take note!",
     "enumeration": "8"
+   },
+   "solution": "KITEMARK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Indication of quality",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "equipment",
+         "at": 22,
+         "gives": "KIT",
+         "note": "kit is equipment"
+        },
+        {
+         "words": "take note",
+         "at": 34,
+         "gives": "REMARK",
+         "note": "to remark something is to notice, or take note of, it"
+        }
+       ]
+      },
+      {
+       "gives": "R"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Pay attention, for here is a sign of really good gear.",
+     "walkthrough": "The wordplay gives one spare R.",
+     "definitionFit": "This symbol, a diamond-like badge, shows that a product has met British Standards."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "R"
+    }
    }
   },
   {
@@ -538,6 +2668,87 @@
    "clue": {
     "text": "An ill-educated person; one travels round about North Arkansas",
     "enumeration": "6"
+   },
+   "solution": "IGNARO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An ill-educated person",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one",
+         "at": 24,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "op": "container",
+         "indicators": [
+          {
+           "text": "round",
+           "at": 36,
+           "note": "round tells you that one piece surrounds the rest"
+          }
+         ],
+         "parts": [
+          {
+           "words": "travels",
+           "at": 28,
+           "gives": "GO",
+           "note": "to go is to travel; the clue's 'one travels' needs the verb without its ending"
+          },
+          {
+           "op": "charade",
+           "parts": [
+            {
+             "words": "about",
+             "at": 42,
+             "gives": "A"
+            },
+            {
+             "words": "North",
+             "at": 48,
+             "gives": "N"
+            },
+            {
+             "words": "Arkansas",
+             "at": 54,
+             "gives": "AR",
+             "note": "AR is the postal abbreviation for Arkansas"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "gives": "A"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "An unschooled wanderer tours part of the American South.",
+     "walkthrough": "The wordplay gives one spare A.",
+     "definitionFit": "This rare word for someone unlearned comes from a foolish old man in Spenser's Faerie Queene."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "A"
+    }
    }
   },
   {
@@ -551,6 +2762,76 @@
    "clue": {
     "text": "Rhenium, silver and neon are mixed with it to produce a chemical used for tests",
     "enumeration": "7"
+   },
+   "solution": "REAGENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a chemical used for tests",
+      "at": 54
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Rhenium",
+       "at": 0,
+       "gives": "RE",
+       "note": "Re is the chemical symbol for rhenium"
+      },
+      {
+       "words": "silver",
+       "at": 9,
+       "gives": "AG",
+       "note": "Ag is the chemical symbol for silver"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "are mixed with",
+         "at": 25,
+         "note": "are mixed with tells you that the letters are blended together"
+        }
+       ],
+       "parts": [
+        {
+         "words": "neon",
+         "at": 20,
+         "gives": "NE",
+         "note": "Ne is the chemical symbol for neon"
+        },
+        {
+         "op": "deletion",
+         "parts": [
+          {
+           "words": "it",
+           "at": 40
+          },
+          {
+           "gives": "I"
+          }
+         ],
+         "device": true
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chemist combines three elements to make a laboratory substance.",
+     "walkthrough": "The mixing is of chemical symbols, not substances. The wordplay gives one spare I.",
+     "definitionFit": "A chemist adds this substance to a sample to see what reaction it gives."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mixed"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "I"
+    }
    }
   },
   {
@@ -564,6 +2845,82 @@
    "clue": {
     "text": "Worship of goddess is tragically mistaken; it has no base",
     "enumeration": "7"
+   },
+   "solution": "SAKTISM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Worship of goddess",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "tragically",
+       "at": 22,
+       "note": "tragically suggests things going badly wrong, so the letters fall into disorder"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "is",
+           "at": 19,
+           "gives": "S",
+           "note": "is shortens to 's, giving S"
+          },
+          {
+           "op": "deletion",
+           "indicators": [
+            {
+             "text": "it has no",
+             "at": 43,
+             "note": "it has no tells you that something is to be taken away"
+            }
+           ],
+           "parts": [
+            {
+             "words": "mistaken",
+             "at": 33
+            },
+            {
+             "words": "base",
+             "at": 53,
+             "gives": "E",
+             "note": "e is the base of natural logarithms"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "gives": "N"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sad religious error rests on no foundation.",
+     "walkthrough": "The base is mathematical. The wordplay gives one spare N.",
+     "definitionFit": "This is the Hindu devotion to Shakti, the female divine power, often as the wife of Shiva."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "base"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "N"
+    }
    }
   },
   {
@@ -577,6 +2934,61 @@
    "clue": {
     "text": "Director takes a heavy blow; one that flattens",
     "enumeration": "6"
+   },
+   "solution": "IRONER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one that flattens",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "takes",
+         "at": 9,
+         "note": "takes tells you that one piece picks up the next alongside it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Director",
+         "at": 0,
+         "gives": "DIR"
+        },
+        {
+         "words": "a heavy blow",
+         "at": 15,
+         "gives": "ONER",
+         "note": "a oner is an informal word for a heavy blow, one that settles matters"
+        }
+       ]
+      },
+      {
+       "gives": "D"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A film-maker is knocked down by a powerful punch.",
+     "walkthrough": "What gets flattened is laundry, not a boxer. The wordplay gives one spare D.",
+     "definitionFit": "A person or machine pressing clothes makes the creases lie flat."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flattens"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "D"
+    }
    }
   },
   {
@@ -590,6 +3002,55 @@
    "clue": {
     "text": "Belgian biologist to supply food to an alien",
     "enumeration": "6"
+   },
+   "solution": "BORDET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Belgian biologist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "to supply food to",
+         "at": 18,
+         "gives": "BOARD",
+         "note": "to board someone is to provide them with meals"
+        },
+        {
+         "words": "an alien",
+         "at": 36,
+         "gives": "ET",
+         "note": "ET is an extraterrestrial, as in the Spielberg film"
+        }
+       ]
+      },
+      {
+       "gives": "A"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A scientist from Brussels must feed a visitor from space.",
+     "walkthrough": "The wordplay gives one spare A.",
+     "definitionFit": "Jules, who won the 1919 Nobel Prize for work on immunity, was a bacteriologist from Belgium."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "alien"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "A"
+    }
    }
   },
   {
@@ -603,6 +3064,46 @@
    "clue": {
     "text": "Japanese digs in to sashimi",
     "enumeration": "5"
+   },
+   "solution": "TOSAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Japanese digs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "in tells you to look inside the words for a run of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to sashimi",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diner from Tokyo tucks into a plate of raw fish.",
+     "walkthrough": "'digs' is a misprint for 'dogs', which removes the diner.",
+     "definitionFit": "These are large fighting animals bred in Japan, once the misprinted I is put right as O."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "digs"
+    },
+    "hiddenLetter": {
+     "kind": "misprint",
+     "letter": "O",
+     "printed": "I",
+     "at": 10
+    }
    }
   },
   {
@@ -616,6 +3117,61 @@
    "clue": {
     "text": "Gypsy must meet with this Catholic",
     "enumeration": "5"
+   },
+   "solution": "ROMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Catholic",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "meet with this",
+         "at": 11,
+         "note": "meet with tells you that the pieces come together side by side"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Gypsy",
+         "at": 0,
+         "gives": "ROM",
+         "note": "Rom is a word for a male Gypsy, or for the Gypsies as a people"
+        },
+        {
+         "words": "must",
+         "at": 6,
+         "gives": "MAN",
+         "note": "man is a Scots and dialect form of maun, meaning must"
+        }
+       ]
+      },
+      {
+       "gives": "M"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A traveller has an appointment with a churchgoer.",
+     "walkthrough": "'must' is itself a piece of the wordplay, which gives one spare M.",
+     "definitionFit": "Someone belonging to the church headed by the Pope is described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "must"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "M"
+    }
    }
   },
   {
@@ -629,6 +3185,64 @@
    "clue": {
     "text": "Moods shown by dizzy naive soprano",
     "enumeration": "5"
+   },
+   "solution": "VEINS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Moods",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "dizzy",
+         "at": 15,
+         "note": "dizzy suggests a spinning head, so the letters whirl round"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "parts": [
+          {
+           "words": "naive",
+           "at": 21
+          },
+          {
+           "gives": "A"
+          }
+         ],
+         "device": true
+        }
+       ]
+      },
+      {
+       "words": "soprano",
+       "at": 27,
+       "gives": "S",
+       "note": "S is the musical abbreviation for soprano"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A silly young singer goes through various emotional states.",
+     "walkthrough": "The wordplay gives one spare A.",
+     "definitionFit": "Both can be tones or frames of mind, as in 'in a lighter vein'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dizzy"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "A"
+    }
    }
   },
   {
@@ -642,6 +3256,54 @@
    "clue": {
     "text": "Loath party where one may eat free fruit",
     "enumeration": "4"
+   },
+   "solution": "UGLI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fruit",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Loath",
+         "at": 0,
+         "gives": "UG",
+         "note": "ug is a Scots and dialect word for loathing"
+        },
+        {
+         "words": "party where one may eat free",
+         "at": 6,
+         "gives": "LIG",
+         "note": "a lig is a slang word for a do offering free food and drink"
+        }
+       ]
+      },
+      {
+       "gives": "G"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Someone is unwilling to attend a do with complimentary healthy snacks.",
+     "walkthrough": "'free fruit' is a false phrase: 'free' belongs with the party. The wordplay gives one spare G.",
+     "definitionFit": "This is a citrus cross between grapefruit, orange and tangerine, first grown in Jamaica."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "free"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "G"
+    }
    }
   },
   {
@@ -655,6 +3317,69 @@
    "clue": {
     "text": "Lively appeal, not about to sound flat",
     "enumeration": "4"
+   },
+   "solution": "PLAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to sound flat",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Lively",
+       "at": 0,
+       "note": "lively means moving about briskly, so the letters jump around"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "not",
+           "at": 15,
+           "note": "not tells you that something is to be left out"
+          }
+         ],
+         "parts": [
+          {
+           "words": "appeal",
+           "at": 7
+          },
+          {
+           "gives": "A"
+          }
+         ]
+        },
+        {
+         "gives": "E"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spirited request is unlikely to come across as dull.",
+     "walkthrough": "'Flat' is neither dull nor off-key here. The wordplay gives one spare E.",
+     "definitionFit": "Chambers has this as making a flatter noise than a plop."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flat"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "E"
+    }
    }
   }
  ]
