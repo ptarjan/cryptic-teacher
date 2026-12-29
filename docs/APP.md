@@ -350,7 +350,13 @@ device is never handed back by another.
   that tab; the one-line carried result heads the next question. A pick (`tabPick`, session only, keyed by the current step) lapses
   when the next step opens or a question or the wheel appears. Picking a tab
   hides the question, so the clue's words stop being tappable until it is back
-  in front. The other panels stay in the DOM, hidden, so leak checks still
+  in front: a "Back to <step>" button under the note (`#hint-back`) does that and
+  keeps the picks, and so do the step's own tab and its blank Pieces chip.
+  The words never go dead in silence: a step with no question (`nextCardHTML`) says
+  "Nothing to tap in the clue for this step" over its button, and with every step
+  open the panel says to type the answer. `paintPicked` recolours words in place, so
+  it also updates `setHTML`'s remembered markup, or a question asked afresh keeps
+  the old picks lit. `tests/test_clue_taps.js` covers all of it. The other panels stay in the DOM, hidden, so leak checks still
   read them. Tabs never take focus, so the keyboard stays up.
 
 ### Highlighting

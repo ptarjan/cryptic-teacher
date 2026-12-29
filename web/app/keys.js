@@ -9,7 +9,7 @@ import { nuxTyped } from "./newcomer.js";
 import { clueIsPinned, currentEntry, scrollToHintPanel, standOn } from "./select.js";
 import { backspace, focusKbd, keepKbd, onKey, softKeyInput, typeLetter } from "./typing.js";
 import { groupSolved } from "./check.js";
-import { rulesOpen, rungAvailable } from "./steps.js";
+import { rulesOpen, rungAvailable, tabKeyOf, tabPick } from "./steps.js";
 import { ladderFor } from "./ladder.js";
 import { addRingLetter, ring, ringBackspace } from "./wheel.js";
 import { focusHint, guessAsk } from "./ask.js";
@@ -107,6 +107,8 @@ import { refreshAll } from "./open.js";
         if (!ann || !Number.isInteger(i) || pieceOut(e, i) || groupSolved(e)) return;
         if (!rungAvailable(e, ladderFor(e), "blocks")) return;
         const key = entryKey(e);
+        // As a tap on the step track does (setButtons): a note in front would hide the question this asks.
+        tabPick.delete(tabKeyOf(e));
         S.helpOn = { key, rung: "blocks", step: i };
         S.guessing = guessAsk(e, "blocks", i)
           ? { key, rung: "blocks", step: i, picked: [] } : null;

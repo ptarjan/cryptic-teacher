@@ -122,12 +122,27 @@ import { refreshAll } from "./open.js";
     // formulaAsks), so its pieces can be picked even when none of them has a question to ask.
     const fm = t.rung === "blocks" && at >= 0 && steps[at].formula && !isShown(e, "blocks") && !groupSolved(e)
       ? formulaHTML(e, steps[at].formula, true) : "";
+    // The words were tappable a moment ago, so the card says why they are not now. Not while they feed the wheel,
+    // nor while the tour holds back a question this step does have.
+    const noTaps = S.wheelOn !== entryKey(e) && !guessAsk(e, t.rung, t.step);
     // A right answer that led here still says so, as it does over a question.
     const carried = front && carriedFor(e, S.lastGuess, null)
       ? carriedResultHTML(S.lastGuess, stepName(S.lastGuess.rung)) : "";
     return `<div class="${front ? "hint-step guess" : "help-next"}" data-nonask>${carried}${
       at >= 0 ? `<span class="step-label">${stepNumber(steps, t.rung)} \u00b7 ${esc(steps[at].label)}</span>` : ""}
-      ${front ? foundIndicatorsHTML(e, steps, t.rung) : ""}${tellSlotHTML(e, t)}${fm}</div>`;
+      ${front ? foundIndicatorsHTML(e, steps, t.rung) : ""}${
+      noTaps ? `<p class="muted">Nothing to tap in the clue for this step.</p>` : ""}${tellSlotHTML(e, t)}${fm}</div>`;
+  }
+  // An open note is in front of a question, a chosen step or the letters: the way back to it. The question keeps
+  // its picks.
+  export const backHTML = (name) =>
+    `<p class="tell-row"><button id="hint-back" class="small help-show">Back to ${esc(name)}</button></p>`;
+  export function backTap() {
+    const e = currentEntry();
+    if (!e) return;
+    tabPick.delete(tabKeyOf(e));
+    focusHint("guess");
+    renderHintPanel();
   }
   // Each indicator is a unit of its own on the ledger, but one chip and one panel on screen: the panel lists every
   // indicator open so far under one heading, and while any is left the chip asks for the next one.

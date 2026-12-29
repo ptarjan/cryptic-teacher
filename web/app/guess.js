@@ -37,11 +37,18 @@ import { refreshAll } from "./open.js";
   }
 
   export function paintPicked(ask) {
+    const cls = (i) => "gw" + (S.guessing.picked.indexOf(i) >= 0 ? " on"
+      : (nuxPointsWord(ask, i, S.guessing.picked) ? " walk-point" : ""));
     ask.tokens.forEach((t, i) => {
       if (ask.known.indexOf(i) >= 0) return;
       const el = $("gw-" + i);
-      if (el) el.className = "gw" + (S.guessing.picked.indexOf(i) >= 0 ? " on"
-        : (nuxPointsWord(ask, i, S.guessing.picked) ? " walk-point" : ""));
+      if (el) el.className = cls(i);
+    });
+    // setHTML's remembered markup takes the change too (see repaintTell). Left behind, a question asked afresh
+    // comes out equal to it, the write is skipped and the old picks stay lit with nothing picked.
+    ["hint-clue", "hint-body"].forEach((id) => {
+      const box = $(id);
+      if (box._shown) box._shown = box._shown.replace(/(id="gw-(\d+)" class=")[^"]*/g, (m, a, i) => a + cls(+i));
     });
     // The help button names the pick.
     repaintTell();

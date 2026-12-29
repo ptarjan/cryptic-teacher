@@ -22,7 +22,8 @@ import {
 } from "./guess.js";
 import { setButtons, setHTML } from "./redraw.js";
 import {
-  currentAsk, drawHelpBar, foundIndicatorsHTML, helpTarget, nextCardHTML, showMeTap, stepName, tellSlotHTML
+  backHTML, backTap, currentAsk, drawHelpBar, foundIndicatorsHTML, helpTarget, nextCardHTML, showMeTap, stepName,
+  tellSlotHTML
 } from "./help.js";
 import { panelView, settleAsk } from "./panelview.js";
 
@@ -128,6 +129,8 @@ import { panelView, settleAsk } from "./panelview.js";
     else if (card && card.front) pendingHTML += focused(S.hintFocus === "guess", nextCardHTML(e, card.target, true));
     if (pendingHTML) bodyHTML += `<div class="hint-pending" role="tabpanel"${pendingFront ? "" : " hidden"}>${pendingHTML}</div>`;
     if (card && !card.front) bodyHTML += nextCardHTML(e, card.target, false);
+    if (view.back) bodyHTML += backHTML(view.back);
+    if (view.allOpen) bodyHTML += `<p class="muted">That’s every step. Type the answer when you have it.</p>`;
     return bodyHTML;
   }
 
@@ -177,6 +180,7 @@ import { panelView, settleAsk } from "./panelview.js";
   function bindPanel(ask) {
     // In the body, so a rewrite of the body replaced it.
     if ($("guess-tell")) $("guess-tell").onclick = showMeTap;
+    if ($("hint-back")) $("hint-back").onclick = backTap;
     bindQuestion(ask);
     const panel = $("hint-panel");
     wireVotes(panel, renderHintPanel);

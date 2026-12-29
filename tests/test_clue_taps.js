@@ -10,7 +10,12 @@
    3. typing: the answer can still be typed while the question is up, and a clue
       solved that way keeps its "no hints" star; a solved clue is not quizzed.
    4. tour: nothing is asked while the newcomer's lines are up.
-   5. wheel: letters and Backspace typed at the letter wheel are the wheel's. */
+   5. wheel: letters and Backspace typed at the letter wheel are the wheel's.
+   6. afresh: a question asked again has none of the old picks lit.
+   7. behind: an open note hides the question, and "Back to" brings it back
+      with its picks, as does the Pieces chip the question is about.
+   8. never silent: at every step of every clue the words take taps, or the
+      panel says why not and what to do. */
 "use strict";
 const { boot } = require("../tools/fake_dom.js");
 
@@ -94,6 +99,60 @@ for (const line of ["0", "1"]) {
     type("Backspace");
     check(tiles() === 2, `wheel: and Backspace takes the last one off: ${tiles()}`);
   }
+}
+
+// --- 6, 7, 8: a clue whose words stop taking taps says so (a reader, 12-29: "I couldn't tap anymore") ---
+{
+  const v = open();
+  const body = () => v.reg["hint-body"].innerHTML;
+  const firstWord = () => v.reg["gw-" + /id="gw-(\d+)"/.exec(v.reg["hint-clue"].innerHTML)[1]];
+  const tab = (re) => v.reg["hint-track"].children.find((b) => re.test(b.className || ""));
+  // "" or what is wrong: no taps to give and nothing said.
+  const silent = () => (v.tappable() || /id="gc-0"|class="ana-|Nothing to tap in the clue|That\u2019s every step|id="hint-back"/.test(body())
+    ? "" : JSON.stringify(v.app.S.guessing));
+
+  // A tap colours the word in place, so the question asked again must rewrite the line or the word stays lit.
+  v.pick(e);
+  firstWord().onclick();
+  check(v.app.S.guessing.picked.length === 1 && /\bon\b/.test(firstWord().className), "afresh: a tapped word is picked and lit");
+  const line = v.reg["hint-clue"], writes = line.writes;
+  tab(/\bcur\b/).onclick();
+  check(!v.app.S.guessing.picked.length && line.writes > writes && !/class="gw on"/.test(line.innerHTML),
+    `afresh: the step tapped again draws its words unlit (${line.writes - writes} writes)`);
+
+  const quiet = [], met = { card: 0, note: 0, chip: 0, done: 0 };
+  for (const c of cands) {
+    v.pick(c);
+    for (let n = 0; n < 20; n++) {
+      if (silent()) quiet.push(`${entryId(c)} step ${n}: ${silent()}`);
+      if (/Nothing to tap in the clue/.test(body())) met.card++;
+      if (/That\u2019s every step/.test(body())) met.done++;
+      const note = v.tappable() && tab(/\bopen\b/);
+      if (note) {
+        firstWord().onclick();
+        const picked = v.app.S.guessing.picked.join(), { rung, step } = v.app.S.guessing;
+        note.onclick();
+        if (v.tappable() || silent()) quiet.push(`${entryId(c)} step ${n}: behind its note`);
+        else {
+          v.reg["hint-back"].onclick();
+          if (!v.tappable() || v.app.S.guessing.picked.join() !== picked) quiet.push(`${entryId(c)} step ${n}: Back to`);
+          met.note++;
+        }
+        const pieces = rung === "blocks" && v.reg["hint-track"].children.find((b) => /\bopen\b.*\bblk\b/.test(b.className || ""));
+        if (pieces) {
+          pieces.onclick();
+          v.reg["hint-body"].listeners.click[0]({ target: { dataset: { piece: String(step) } } });
+          if (!v.tappable()) quiet.push(`${entryId(c)} step ${n}: its chip`);
+          met.chip++;
+        }
+        if (v.app.S.guessing.picked.length) v.app.S.guessing.picked.slice().forEach((i) => v.reg["gw-" + i].onclick());
+      }
+      if (!/id="guess-tell"/.test(body())) break;
+      v.reg["guess-tell"].onclick();
+    }
+  }
+  check(!quiet.length, `never silent: ${quiet.length} steps take no taps and say nothing: ${quiet.slice(0, 5).join("; ")}`);
+  check(Object.values(met).every((n) => n > 0), `never silent: every case was met: ${JSON.stringify(met)}`);
 }
 
 console.log(fails.length ? `${fails.length} FAILURE(S)` : "all passed");

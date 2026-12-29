@@ -176,7 +176,8 @@ import {
     // and their help button.
     const finished = groupSolved(e);
     const view = { key, steps, solved, finished, ask, silence: null, notes: [], track: [], question: null, card: null,
-                   wheel: false, pendingFront: false, tapping: false, offerFill: false };
+                   wheel: false, pendingFront: false, tapping: false, offerFill: false,
+                   back: null, allOpen: false };
     if (!ann) {
       // Three different silences: "not annotated yet" promises a ladder that is coming, but a redacted clue, or
       // one the paper printed blank, never gets one. clue.missing is written by the fetchers off has_words
@@ -216,6 +217,12 @@ import {
       // The current step still has its button, in a card of its own under the notes.
       view.card = { target, front: false };
     }
+    // The words of the clue take no taps behind a note, and none once every step is open: the panel says what is
+    // next. `back` names the tab the note is in front of.
+    if (!finished && !pendingFront && (ask || wheel || chosen)) {
+      view.back = ask || !wheel ? STEP_NAMES[rungBase(ask ? S.guessing.rung : chosen)] : "Letters";
+    }
+    view.allOpen = !finished && !solved && !ask && !wheel && !target;
     view.track = trackOf(e, ann, steps, { finished, pendingFront, ask, chosen, target, wheel });
     // Offered once the pieces are up, not only the whole ladder: a solver who has just assembled the answer should
     // not have to copy it in square by square.
