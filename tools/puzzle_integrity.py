@@ -2371,6 +2371,8 @@ def check_new_punctuation(old, new, flags):
 #: listener-778's "See 11-15" is (4) FROG and (4) MITE, its battle's two sides. Listener 1309 clues each food or drink
 #: by its region alone (its preamble), and prints "China" at (8) and at (5).
 PRINTED_TWICE = {"book-10093": ({"1-across", "25-across"},), "listener-778": ({"34-across", "35-across"},),
+                 # three unclued items print one pointer: "2 See preamble (two words)", and so 12 and 30
+                 "listener-4239": ({"2-across", "12-across", "30-across"},),
                  # clues are a poet's name alone: "2. Shakespeare", "8. Shakespeare", "29. Shakespeare"
                  "listener-1986": ({"2-down", "8-down", "29-down"}, {"19-down", "34-down"}),
                  "listener-1309": ({"32-down", "49-down"},),
