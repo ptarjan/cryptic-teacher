@@ -129,24 +129,25 @@ def without_copies(paths, renamed=None, reprints=None):
     and then says nothing of the puzzle held at the old one: it hides the book only when the two are a listed
     reprint pair (`reprints`, clue_index.REPRINTS) and the kept book is pointed nowhere itself. So no puzzle is
     hidden by a copy that is hidden too, and two books pointed at each other both stay."""
-    import series as series_meta
     renamed = read() if renamed is None else renamed
     held = {path.stem for path in paths}
+    return [path for path in paths
+            if not ((to := renamed.get(path.stem)) in held and _book_copy(path.stem, to, renamed, reprints))]
+
+
+def _book_copy(old, to, renamed, reprints=None):
+    """Whether the row old -> to says `old` is a book's print of the puzzle `to` (without_copies has the rule)."""
+    import series as series_meta
 
     def is_book(pid):
         return series_meta.is_book(series_meta.parse_id(pid)[0])
-
-    def listed(pair):
-        nonlocal reprints
-        if reprints is None:
-            from clue_index import REPRINTS
-            reprints = REPRINTS
-        return frozenset(pair) in reprints
-
-    def copy(pid):
-        to = renamed.get(pid)
-        return to in held and is_book(pid) and (not is_book(to) or (to not in renamed and listed((pid, to))))
-    return [path for path in paths if not copy(path.stem)]
+    if not is_book(old) or not is_book(to):
+        return is_book(old)
+    if to in renamed:
+        return False
+    if reprints is None:
+        from clue_index import REPRINTS as reprints
+    return frozenset((old, to)) in reprints
 
 
 def current(renamed, live):
@@ -168,10 +169,11 @@ def current(renamed, live):
     return out
 
 
-def reprinted_in(renamed, live):
+def reprinted_in(renamed, live, reprints=None):
     """{old id: the live id now} for each puzzle of a series that carries
     reprints (series.carries_reprints: a book, the Globe and Mail, the Canberra
-    Times) renamed to a puzzle of another series: it reprints that puzzle, so
+    Times) renamed to a puzzle of another series, and each book without_copies
+    hides behind another book: it reprints that puzzle, so
     its series still lists it and counts it at its own number
     (index_build.renamed_reprint_rows, coverage.held_numbers, coverage.trove).
     A rename within a series, or out of one that carries no reprints
@@ -182,7 +184,8 @@ def reprinted_in(renamed, live):
     for old, now in current(renamed, live).items():
         carrier = series_meta.parse_id(old)[0]
         if (series_meta.carries_reprints(carrier)
-                and series_meta.parse_id(now)[0] != carrier):
+                and (series_meta.parse_id(now)[0] != carrier
+                     or (renamed[old] == now and _book_copy(old, now, renamed, reprints)))):
             out[old] = now
     return out
 

@@ -76,6 +76,15 @@ def test_a_book_copy_of_a_live_book_is_hidden_for_a_listed_pair_only():
     assert shown(paper, "book-23005", "telegraph-19859") == ["telegraph-19859"], "a newspaper's needs no listing"
 
 
+def test_every_hidden_book_copy_keeps_a_reprint_row():
+    """The index counts a source as listed, or as a `reprints` row: a copy that is neither fails the whole build."""
+    pair, unlisted, paper = ("book-23185", "book-19005"), ("book-23186", "book-19006"), ("book-23005", "telegraph-19859")
+    rows, held = dict([pair, unlisted, paper]), [*pair, *unlisted, *paper]
+    live = shown(rows, *held, listed=[pair])
+    assert renamed_ids.reprinted_in(rows, set(live), {frozenset(pair)}) == dict([pair, paper])
+    assert set(held) - set(live) == {pair[0], paper[0]}
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
