@@ -51,7 +51,40 @@ ALLOW = [
 ]
 
 
+# Quoted text is data to the program that gets it (12-29: a `git log --grep "a\|b" -15` refused as unbounded).
+ALLOW += [
+    'git log --grep "a\\|b" --oneline -15', "git log --grep 'a;b' -5", 'git log --grep "a|b" -5 | head',
+    'git commit -m "fix the guard\ntools/test_foo.py now passes"', "git commit -m 'x; pytest'",
+    'git commit -m "$(cat <<\'EOF\'\nfix (the) guard\ntools/test_foo.py; pytest\nEOF\n)"',
+    "git commit -F - <<'EOF'\nfix\ntools/test_foo.py | pytest\nEOF\ngit status",
+    'tools/push_checked.sh -m "fix\npytest; done"', 'grep -E "a|pytest" tools/x.py', "rg 'x|pytest' docs 2>&1",
+    "echo 'run $(pytest) in CI'", 'git commit -m "say \\"; pytest"', "git status # ; pytest",
+    "git log \\\n -5", 'cd x && git log --grep "a|b" -3',
+]
+# What the shell does run, wherever it hides.
+DENY += [
+    'echo "$(pytest)"', 'git commit -m "x $(python3 -m pytest)"', 'git commit -m "`pytest`"',
+    'echo "$(echo "$(pytest)")"', 'echo "a $(true; pytest)"', "bash -c 'true; pytest'", 'sh -c "true && pytest"',
+    'bash -lc "true; pytest -q"', "eval 'true; pytest'", 'eval "pytest"', 'x="true; pytest -q"; eval "$x"',
+    "bash <<E\npytest\nE", "bash <<'E'\necho hi\npytest\nE", "cat <<E | bash\npytest\nE",
+    "echo 'true; pytest -q' | bash", "(echo 'true; pytest -q') | sh", 'bash <<< "true; pytest -q"',
+    "git commit -F - <<E\n$(pytest)\nE", "git commit -F - <<'E'\nmsg\nE\npytest",
+    'git log --grep "a|b" -5; pytest', 'grep "a;b" f && pytest', "(pytest)", "echo hi; (python3 -m pytest)",
+    'echo \\"; pytest', "echo 'a' \\' ; pytest", 'echo "a\\""; pytest', 'ssh host "true; pytest -q"',
+    'git rebase -x "true; pytest -q"', "cat > x.sh <<E\npytest\nE\nbash x.sh", "echo 'x; pytest",
+    "echo ${a:- #}; pytest", ". <(echo 'true; pytest -q')", "bash <(echo 'true; pytest -q')",
+    'bash -c "$(cat <<E\npytest\nE\n)"', '$(cat <<E\npytest\nE\n)', "echo 'true; pytest -q' | tee x.sh",
+    'x=\'true; pytest -q\'; bash -c "$x"', "find . -exec sh -c 'true; pytest -q' \\;",
+]
+ALLOW += ['git commit -m "$(cat <<\'EOF\'\nit\'s (a fix\ntools/test_foo.py\nEOF\n)"']
+
+
 class Guard(unittest.TestCase):
+    def test_refusal_names_the_part(self):
+        why = local_guard.verdict('git log --grep "a|b" -5 && timeout 60 pytest -q')
+        self.assertIn("refused part: `timeout 60 pytest -q`", why)
+        self.assertIn("Nothing in this command ran", local_guard.REASON)
+
     def test_denied(self):
         for c in DENY:
             self.assertTrue(local_guard.verdict(c), c)

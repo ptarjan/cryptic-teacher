@@ -30,6 +30,9 @@ What is refused (see `verdict`):
     show, add, commit, a bounded `git log -5 -- <file>` and the like.
   - in a linked worktree, a `git sparse-checkout` that brings in a whole paper
     of puzzles or all of them (see `sparse_verdict`).
+A command is split where the shell would split it (`_parse`): quoted text is
+data to the programs in DATA_PROGRAMS, and is split as if bare for any other,
+since it may run it. A command that will not parse is split at every operator.
 What stays allowed: node --check, ruff, git, gh, reads, tools/prereset_*,
 track-job.sh and wake.sh (track-job.sh --run is looked through: what it
 wraps is judged like any other command).
@@ -43,11 +46,11 @@ import sys
 import unroll_loops
 
 REASON = ("Paul: run it in CI, not on this box - push and let tests.yml (or a "
-          "workflow_dispatch) do it. Blocked by tools/local_guard.py: %s")
+          "workflow_dispatch) do it. Nothing in this command ran. Blocked by tools/local_guard.py: %s")
 
 SPARSE_REASON = ("`%s` fills this worktree with whole papers of puzzles, gigabytes the host does not have. Add only the "
                  "years you need: `python3 tools/tree_puzzles.py ID [ID ...]`, or `--year PAPER/YEAR` for a puzzle not "
-                 "in HEAD. Blocked by tools/local_guard.py.")
+                 "in HEAD. Nothing in this command ran. Blocked by tools/local_guard.py.")
 
 # Scripts that are heavy however they are called (--help is always fine).
 HEAVY = {
@@ -66,6 +69,13 @@ WRAPPERS = {"env", "time", "nohup", "setsid", "sudo", "nice", "ionice",
             "command", "exec", "stdbuf", "xargs"}
 ALLOWED_PROGRAMS = {"git", "gh", "wake.sh", "track-job.sh"}
 SHELLS = {"bash", "sh", "zsh"}
+#: Programs that never run their quoted arguments as shell (git's exceptions are GIT_RUNS). Pythons too.
+DATA_PROGRAMS = {"git", "gh", "wake.sh", "track-job.sh", "push_checked.sh", "grep", "egrep", "fgrep", "rg", "echo",
+                 "printf", "cat", "head", "tail", "ls", "wc", "sed", "sort", "uniq", "cut", "tr", "jq", "cd", "true"}
+#: A git argument that makes git run a string.
+GIT_RUNS = re.compile(r"^(-x.*|--exec(=.*)?|--extcmd(=.*)?|-c|config|foreach|run|filter-branch)$")
+#: Programs whose heredoc is a message or a document, never run.
+MESSAGE_TAKERS = {"git", "gh", "wake.sh", "track-job.sh", "push_checked.sh"}
 PYTHONS = re.compile(r"^python[\d.]*$")
 PUZZLE_SCAN = re.compile(
     r"(puzzles/\*\*|rglob\(|os\.walk\(|glob\.(?:i?glob)\()", re.IGNORECASE)
@@ -219,6 +229,8 @@ def _argv_verdict(argv, depth):
         return None
     prog = os.path.basename(argv[0])
     rest = argv[1:]
+    if prog == "eval":
+        return _command_verdict(" ".join(rest), depth + 1)
     if prog == "git":
         v = _git_verdict(rest)
         if v:
@@ -264,37 +276,321 @@ def _argv_verdict(argv, depth):
     return None
 
 
-def _command_verdict(cmd, depth=0):
-    if depth > 4:
-        return None
-    first = _strip(_tokens(cmd.lstrip()))[:1]
-    first = os.path.basename(first[0]) if first else ""
-    if first in ALLOWED_PROGRAMS and "<<" in cmd:
-        cmd = cmd.split("\n", 1)[0]  # a commit message body is prose, not commands
-    # A python that scans every puzzle: inline (-c), heredoc or stdin.
-    if (first not in ALLOWED_PROGRAMS and PUZZLE_SCAN.search(cmd)
-            and PUZZLE_WORD.search(cmd) and JSON_WORD.search(cmd)
-            and WILD_NAME.search(ELSEWHERE.sub("", cmd))
-            and re.search(r"python[\d.]*\s+(-\w*c\b|-\s|-$)|python[\d.]*.*<<", cmd)):
-        return ("python scanning every puzzles/**/*.json. To read ONE puzzle: "
-                "`python3 tools/puzzle_paths.py <id>` prints its file (then Read it), and "
-                "`python3 tools/annotate_check.py --show <id> 6-down ...` prints clues as filed. "
-                "For several ids, glob each file by name: glob.glob(f'puzzles/*/*/{i}.json')")
+class _Segment:
+    """One simple command, cut at the operators the shell itself would cut at."""
+
+    def __init__(self):
+        self.raw = ""       # as written, comments and continuations gone
+        self.text = ""      # raw with each substitution as `$_` and heredoc marks gone
+        self.subs = []      # bodies of its $(...) and backticks
+        self.bodies = []    # (body, delimiter was quoted) of its heredocs
+        self.redirect = False
+        self.piped = False  # its output feeds the next segment
+
+    def add(self, raw, text=None):
+        self.raw += raw
+        self.text += raw if text is None else text
+
+
+HEREDOC = re.compile(r"""<<(-?)[ \t]*((?:\\.|'[^'\n]*'|"[^"\n]*"|[^\s;|&()<>'"\\])+)""")
+SINGLE_QUOTED = re.compile(r"'[^']*'|\$'(?:\\.|[^'\\])*'", re.DOTALL)
+
+
+def _closing_tick(s, i):
+    """(body, end) of the backtick substitution opening at s[i]."""
+    j = i + 1
+    while j < len(s):
+        if s[j] == "\\":
+            j += 2
+        elif s[j] == "`":
+            return re.sub(r"\\([`\\$])", r"\1", s[i + 1:j]), j + 1
+        else:
+            j += 1
+    raise ValueError("unclosed backtick")
+
+
+def _substitution(s, i):
+    """(body or None for arithmetic, end) of the `$(` or backtick at s[i]."""
+    if s[i] == "`":
+        return _closing_tick(s, i)
+    if s.startswith("$((", i):
+        depth, j = 0, i + 1
+        while j < len(s):
+            depth += {"(": 1, ")": -1}.get(s[j], 0)
+            j += 1
+            if not depth:
+                inner = s[i + 3:j - 2]
+                if "$(" not in inner and "`" not in inner:
+                    return None, j
+                break
+    end = _parse(s, i + 2, closer=True)[1]
+    return s[i + 2:end - 1], end
+
+
+def _take_substitution(s, i, seg):
+    body, end = _substitution(s, i)
+    if body is None:
+        seg.add(s[i:end])
+    else:
+        seg.subs.append(body)
+        seg.add(s[i:end], "$_")
+    return end
+
+
+def _double_quoted(s, i, seg):
+    """Read the double-quoted string opening at s[i] into `seg`; return where it ends."""
+    seg.add('"')
+    i += 1
+    while i < len(s):
+        if s[i] == '"':
+            seg.add('"')
+            return i + 1
+        if s[i] == "\\":
+            seg.add(s[i:i + 2])
+            i += 2
+        elif s[i] == "`" or s.startswith("$(", i):
+            i = _take_substitution(s, i, seg)
+        else:
+            seg.add(s[i])
+            i += 1
+    raise ValueError("unclosed double quote")
+
+
+def _heredoc_body(s, i, dash, delim, closer):
+    """(body, end) of the heredoc whose body starts at s[i]."""
+    j = i
+    while j < len(s):
+        eol = s.find("\n", j)
+        eol = len(s) if eol < 0 else eol
+        line = s[j:eol].lstrip("\t") if dash else s[j:eol]
+        if line == delim:
+            return s[i:j], min(eol + 1, len(s))
+        if closer and line.startswith(delim + ")"):
+            return s[i:j], eol - len(line) + len(delim)
+        j = eol + 1
+    raise ValueError("unclosed heredoc")
+
+
+def _parse(s, i=0, closer=False):
+    """(segments, end) of the shell text at s[i:]; with `closer`, up to the `)` that closes a substitution.
+    Raises ValueError on what it cannot follow."""
+    segs, seg, pending, depth, word_start = [], _Segment(), [], 0, True
+
+    def cut(piped=False):
+        nonlocal seg
+        seg.piped = piped
+        segs.append(seg)
+        seg = _Segment()
+
+    while i < len(s):
+        c = s[i]
+        starts, word_start = word_start, c in " \t\n;|&()<>"
+        if c == "\\":
+            if s[i + 1:i + 2] == "\n":
+                word_start = starts
+            else:
+                seg.add(s[i:i + 2])
+            i += 2
+        elif c == "#" and starts and seg.raw.count("{") <= seg.raw.count("}"):  # not inside ${...}
+            end = s.find("\n", i)
+            i = len(s) if end < 0 else end
+        elif c == "'" or s.startswith("$'", i):
+            m = SINGLE_QUOTED.match(s, i)
+            if not m:
+                raise ValueError("unclosed single quote")
+            seg.add(m.group())
+            i = m.end()
+        elif c == '"':
+            i = _double_quoted(s, i, seg)
+        elif c == "`" or s.startswith("$(", i):
+            i = _take_substitution(s, i, seg)
+        elif s.startswith("<<<", i):
+            seg.add("<<<")
+            i += 3
+        elif s.startswith("<<", i):
+            m = HEREDOC.match(s, i)
+            if not m:
+                raise ValueError("heredoc with no delimiter")
+            word = m.group(2)
+            delim = re.sub(r"""\\(.)|['"]""", lambda q: q.group(1) or "", word)
+            pending.append((seg, m.group(1), delim, delim != word))
+            seg.add(m.group(), " ")
+            i = m.end()
+        elif c == "&" and (i and s[i - 1] in "<>" or s[i + 1:i + 2] == ">"):
+            seg.add(c)  # 2>&1, &>file
+            i += 1
+        elif c == "\n":
+            cut()
+            i += 1
+            for owner, dash, delim, quoted in pending:
+                body, i = _heredoc_body(s, i, dash, delim, closer)
+                owner.bodies.append((body, quoted))
+            pending = []
+        elif c in ";|&":
+            op = s[i:i + 2] if s[i:i + 2] in ("||", "&&", "|&", ";;") else c
+            cut(piped=op in ("|", "|&"))
+            i += len(op)
+        elif c == "(":
+            depth += 1
+            cut()
+            i += 1
+        elif c == ")":
+            if closer and not depth:
+                if pending:
+                    raise ValueError("heredoc with no body")
+                cut()
+                return segs, i + 1
+            depth -= 1
+            cut()
+            i += 1
+        else:
+            seg.redirect = seg.redirect or c == ">"
+            seg.add(c)
+            i += 1
+    if closer or pending:
+        raise ValueError("unclosed substitution or heredoc")
+    cut()
+    return segs, i
+
+
+def _program(seg):
+    """(program, arguments) of a segment, past `then`, `do` and the wrappers."""
+    argv = _tokens(seg.text)
+    while argv and argv[0] in LEADS:
+        argv = argv[1:]
+    argv = _strip(argv)
+    return (os.path.basename(argv[0]), argv[1:]) if argv else ("", [])
+
+
+def _keeps_quotes(seg):
+    """Whether the segment's program leaves its quoted text as text."""
+    prog, rest = _program(seg)
+    if prog == "git":
+        return not any(GIT_RUNS.match(a) for a in rest)
+    if prog in ("echo", "printf", "cat") and seg.redirect:
+        return False  # it may be writing a script
+    return prog in DATA_PROGRAMS or prog.startswith("prereset_") or bool(PYTHONS.match(prog))
+
+
+def _runs_text(seg):
+    """Whether the segment makes a shell run text from elsewhere in the command: a heredoc, a pipe, a variable."""
+    prog, rest = _program(seg)
+    if prog == "eval" or prog in ("source", ".") and any(a.startswith(("<", "/dev/")) for a in rest):
+        return True
+    if prog not in SHELLS:
+        return False
+    for i, a in enumerate(rest):
+        if re.match(r"^-[a-z]*c$", a):
+            return bool(seg.subs) or "$" in "".join(rest[i + 1:i + 2])
+    args, target = [], False
+    for a in rest:
+        if target:
+            target = False
+        elif re.match(r"^\d*[<>&]", a):
+            target = bool(re.match(r"^\d*(<<<|<|>>|>|&>)$", a))
+        elif not a.startswith("-"):
+            args.append(a)
+    return "-s" in rest or not args
+
+
+def _named(why, part):
+    """The refusal, naming the part of the command it is about (the innermost, once)."""
+    if "(refused part: " in why:
+        return why
+    part = " ".join(part.split())
+    return f"{why} (refused part: `{part[:200]}{'...' if len(part) > 200 else ''}`)"
+
+
+def _split_everywhere(text, depth):
+    """The verdict on `text` cut at every operator, quoted or not: for text that may be run."""
     # $(...) and backticks run too: judge their bodies as commands.
-    for sub in re.findall(r"\$\(([^()]*)\)|`([^`]*)`", cmd):
+    for sub in re.findall(r"\$\(([^()]*)\)|`([^`]*)`", text):
         for body in sub:
             if body:
                 v = _command_verdict(body, depth + 1)
                 if v:
                     return v
-    for seg in SPLIT.split(cmd):
+    for seg in SPLIT.split(text):
         seg = seg.strip().lstrip("({ ").strip()
         if not seg:
             continue
         v = _argv_verdict(_tokens(seg), depth)
         if v:
-            return v
+            return _named(v, seg)
     return None
+
+
+def _body_verdict(body, depth):
+    """The verdict on the $(...) and backticks the shell expands in an unquoted heredoc."""
+    i = 0
+    while i < len(body):
+        if body[i] == "\\":
+            i += 2
+        elif body[i] == "`" or body.startswith("$(", i):
+            try:
+                sub, i = _substitution(body, i)
+            except ValueError:
+                return _split_everywhere(body, depth)
+            if sub and (v := _command_verdict(sub, depth + 1)):
+                return v
+        else:
+            i += 1
+    return None
+
+
+def _segments_verdict(segs, depth, run_all, message):
+    """`run_all`: some shell here runs text from elsewhere, so no quoted text or heredoc is safe.
+    `message`: these are inside an argument to a program that only reads it."""
+    run_all = run_all or any(_runs_text(s) for s in segs)
+    keeps, downstream = [False] * len(segs), True
+    for i in reversed(range(len(segs))):
+        keeps[i] = not run_all and _keeps_quotes(segs[i]) and (not segs[i].piped or downstream)
+        downstream = keeps[i]
+    for seg, data in zip(segs, keeps):
+        v = _argv_verdict(_tokens(seg.text.strip().lstrip("{ ")), depth)
+        if v:
+            return _named(v, seg.raw)
+        if not data and (v := _split_everywhere(seg.raw, depth)):
+            return v
+        for sub in seg.subs:
+            if v := _command_verdict(sub, depth + 1, run_all, data):
+                return v
+        prog = _program(seg)[0]
+        for body, quoted in seg.bodies:
+            prose = data and (prog in MESSAGE_TAKERS or prog == "cat" and message and not seg.piped)
+            if not prose:
+                v = _split_everywhere(body, depth)
+            elif not quoted:
+                v = _body_verdict(body, depth)
+            if v:
+                return v
+    return None
+
+
+def _command_verdict(cmd, depth=0, run_all=False, message=False):
+    if depth > 4:
+        return None
+    first = _strip(_tokens(cmd.lstrip()))[:1]
+    first = os.path.basename(first[0]) if first else ""
+    try:
+        segs = _parse(cmd)[0]
+    except (ValueError, RecursionError):
+        segs = None
+        if first in ALLOWED_PROGRAMS and "<<" in cmd:
+            cmd = cmd.split("\n", 1)[0]  # a commit message body is prose, not commands
+    # A python that scans every puzzle: inline (-c), heredoc or stdin.
+    if (first not in ALLOWED_PROGRAMS and PUZZLE_SCAN.search(cmd)
+            and PUZZLE_WORD.search(cmd) and JSON_WORD.search(cmd)
+            and WILD_NAME.search(ELSEWHERE.sub("", cmd))
+            and (run := re.search(r"python[\d.]*\s+(-\w*c\b|-\s|-$)|python[\d.]*.*<<", cmd))):
+        return _named("python scanning every puzzles/**/*.json. To read ONE puzzle: "
+                      "`python3 tools/puzzle_paths.py <id>` prints its file (then Read it), and "
+                      "`python3 tools/annotate_check.py --show <id> 6-down ...` prints clues as filed. "
+                      "For several ids, glob each file by name: glob.glob(f'puzzles/*/*/{i}.json')",
+                      cmd[run.start():].split("\n", 1)[0])
+    if segs is None:
+        return _split_everywhere(cmd, depth)
+    return _segments_verdict(segs, depth, run_all, message)
 
 
 def verdict(command):
