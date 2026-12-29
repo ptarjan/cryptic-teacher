@@ -75,6 +75,10 @@ class Case(unittest.TestCase):
         self.addCleanup(env.stop)
         os.environ.pop("CT_BURN_RUNS", None)
         cb.root().mkdir()
+        # No puzzle here is on file: file_mark must not list the real folders for it.
+        unfiled = mock.patch.object(puzzle_paths, "find_listed", lambda pid: None)
+        unfiled.start()
+        self.addCleanup(unfiled.stop)
         out = contextlib.redirect_stdout(io.StringIO())
         self.said = out.__enter__()
         self.addCleanup(out.__exit__, None, None, None)
