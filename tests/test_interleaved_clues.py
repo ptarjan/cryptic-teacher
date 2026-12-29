@@ -67,7 +67,8 @@ for corrected, light6, want in ((said, "Be first to arrive", 0), (None, "Be firs
     check(f"the gate's flags with the correction {corrected!r}", want, len(flags))
 # A typed page's clue that two readings of the page agree on and a closer look reads the same (file_typed_pages
 # printed_repeats): the number it prints names a light (sundaytimes-1256 2d).
-typed = {"2-down": "Just fancy a composite 20D as a bogy.", "20-down": "He married a real beauty."}
+# 20 down holds the words "as a" after "20D", so names_a_light refuses the clue and only the closer look lets it pass.
+typed = {"2-down": "Just fancy a composite 20D as a bogy.", "20-down": "Such as a real beauty."}
 pi.corrected_clue = lambda pid, lid: None
 for by, texts, want in ((["sonnet", "eye"], typed, set()), (["sonnet"], typed, {"2-down"}),
                         (["sonnet", "eye"], {"2-down": typed["2-down"]}, {"2-down"})):

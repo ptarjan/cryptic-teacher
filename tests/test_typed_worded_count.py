@@ -30,9 +30,9 @@ def test_a_count_printed_inside_a_note_on_the_words():
         clues, why = held.typed_clues([path])
     assert why is None
     text, count = clues["1-across"]
-    assert count == "4,7" and text.startswith("Work for a printer (two words") and text.endswith("4, 7)")
+    assert count == "4,7" and text == "Work for a printer (two words)"
     assert held.misfit({"1-across": 11}, {"1-across": (text, count)}) is None
-    assert clues["9-across"][1] == "11,4" and clues["9-across"][0].endswith("11, 4)")
+    assert clues["9-across"] == ("A belle (two words)", "11,4")
     assert clues["2-down"] == ("A plain one (two words)", None)
 
 
@@ -48,7 +48,7 @@ def test_a_words_note_with_its_count_set_any_way():
         plain, _ = held.typed_clues([path])
     assert why is None
     assert [c for _, c in clues.values()] == list(notes.values())
-    assert clues["3-across"][0].startswith("A body (two words") and clues["3-across"][0].endswith("4 4)")  # the note stays
+    assert clues["3-across"][0] == "A body (two words)"  # the words stay, the figures are the count
     assert [c for _, c in plain.values()] == [None, None, None]
 
 
