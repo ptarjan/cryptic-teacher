@@ -16,8 +16,46 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-29",
+  "check": "32 entries, 64 crossings, 0 conflicts",
+  "looked": {
+   "5-down": {
+    "answer": "SOCKS",
+    "sure": 97,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "PUTIN",
+    "sure": 98,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "DECORATED",
+    "sure": 97,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "HORSETAIL",
+    "sure": 97,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "POLICEMAN",
+    "sure": 97,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "PACIFIC",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,10 +69,79 @@
     "text": "Party official, one without love, forged paper, the cheeky little twerp",
     "enumeration": "14"
    },
+   "solution": "WHIPPER",
    "group": [
     "1-across",
     "5-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the cheeky little twerp",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Party official",
+       "at": 0,
+       "gives": "WHIP",
+       "note": "a whip is the member of a parliamentary party who keeps its MPs in line"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "without",
+         "at": 20,
+         "note": "without means lacking, so something is taken away from the word beside it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one",
+         "at": 16,
+         "gives": "PERSON",
+         "note": "one can mean an individual, a person"
+        },
+        {
+         "words": "love",
+         "at": 28,
+         "gives": "O",
+         "note": "love is a score of nil in tennis, written O"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "forged",
+         "at": 34,
+         "note": "forged means falsified or beaten into a new shape, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "paper",
+         "at": 41
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A loveless party functionary with fake documents is dismissed as an impudent nobody.",
+     "walkthrough": "The commas make a list of insults about one official, but each phrase hands over its own piece.",
+     "definitionFit": "It is a dated word for a young, insignificant person who is presumptuous or impertinent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "love"
+    }
+   }
   },
   {
    "number": 1,
@@ -47,6 +154,50 @@
    "clue": {
     "text": "White singer that isn't sick in hospital?",
     "enumeration": "7"
+   },
+   "solution": "WILLARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "White singer that isn't",
+      "at": 0,
+      "note": "a singer whose surname is White but who is not a white man"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 29,
+       "note": "in shows that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hospital",
+       "at": 32,
+       "gives": "WARD",
+       "note": "a ward is a section of a hospital, standing here for the hospital itself"
+      },
+      {
+       "words": "sick",
+       "at": 24,
+       "gives": "ILL",
+       "note": "ill means sick"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pale vocalist is in perfect health, yet has been admitted for treatment.",
+     "walkthrough": "'Isn't' seems to belong with 'sick', but it goes with 'White': Sir Willard White is a Black bass-baritone born in Jamaica.",
+     "definitionFit": "Sir Willard White, the Jamaican-born bass-baritone, has White as his surname but is Black."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "White"
+    }
    }
   },
   {
@@ -60,6 +211,41 @@
    "clue": {
     "text": "Setter's incomplete objective",
     "enumeration": "9"
+   },
+   "solution": "IMPARTIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "objective",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Setter's",
+       "at": 0,
+       "gives": "IM",
+       "note": "the setter of the puzzle speaks as 'I', so 'setter is' becomes I'm"
+      },
+      {
+       "words": "incomplete",
+       "at": 9,
+       "gives": "PARTIAL",
+       "note": "partial means existing only in part"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The person compiling the crossword has not reached the goal.",
+     "walkthrough": "'Objective' looks like a noun, a goal, but the definition is the adjective.",
+     "definitionFit": "A judge who is objective is fair and takes neither side."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "objective"
+    }
    }
   },
   {
@@ -73,6 +259,47 @@
    "clue": {
     "text": "Article in movie causes terror",
     "enumeration": "5"
+   },
+   "solution": "PANIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "terror",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in shows that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "movie",
+       "at": 11,
+       "gives": "PIC",
+       "note": "pic is short for picture, a film"
+      },
+      {
+       "words": "Article",
+       "at": 0,
+       "gives": "AN",
+       "note": "an is the indefinite article"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A prop used in a film frightens the audience.",
+     "definitionFit": "Each is a feeling of sudden, overwhelming fear."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Article"
+    }
    }
   },
   {
@@ -86,6 +313,58 @@
    "clue": {
     "text": "Record holder gets fresh air with dog and another animal",
     "enumeration": "9"
+   },
+   "solution": "RADIOGRAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Record holder",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "fresh",
+         "at": 19,
+         "note": "fresh means new, so the letters are put into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "air",
+         "at": 25,
+         "note": "these letters are used as printed"
+        },
+        {
+         "words": "dog",
+         "at": 34,
+         "note": "these letters are used as printed"
+        }
+       ]
+      },
+      {
+       "words": "another animal",
+       "at": 42,
+       "gives": "RAM",
+       "note": "a ram is a male sheep"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A champion athlete goes for a healthy walk with two pets.",
+     "walkthrough": "'Record holder' sounds like a champion, but the records are vinyl ones, kept in a piece of furniture.",
+     "definitionFit": "It is an old piece of furniture combining a wireless and a gramophone, so discs were kept and played in it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Record"
+    }
    }
   },
   {
@@ -98,7 +377,8 @@
    "length": 7,
    "clue": {
     "text": "See 1A."
-   }
+   },
+   "solution": "SNAPPER"
   },
   {
    "number": 5,
@@ -111,6 +391,30 @@
    "clue": {
     "text": "Beats' footwear?",
     "enumeration": "5"
+   },
+   "solution": "SOCKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beats",
+      "at": 0,
+      "meaning": "an informal verb for hits or punches hard"
+     },
+     {
+      "text": "footwear",
+      "at": 7,
+      "meaning": "garments worn on the feet, inside shoes"
+     }
+    ],
+    "explanation": {
+     "surface": "Kerouac and his friends have their own style of shoes.",
+     "walkthrough": "The capital and the apostrophe suggest the Beat writers; ignore both and 'beats' is a verb.",
+     "definitionFit": "To sock someone is to punch them, and the plural noun is what you wear inside your shoes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Beats"
+    }
    }
   },
   {
@@ -130,6 +434,55 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "APRILFOOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a sucker on the first",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "homophone",
+       "spelt": "APRIL",
+       "indicators": [
+        {
+         "text": "Sound of",
+         "at": 0,
+         "note": "the sound of something is how it is heard, so the spelling may differ"
+        }
+       ],
+       "parts": [
+        {
+         "words": "primate on stream",
+         "at": 9,
+         "gives": "APERILL",
+         "note": "an ape is a primate and a rill is a small stream"
+        }
+       ]
+      },
+      {
+       "words": "a sweet",
+       "at": 28,
+       "gives": "FOOL",
+       "note": "a fool is a pudding of crushed fruit and cream; sweet is a British word for dessert"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monkey howls by a brook as someone is handed a lollipop.",
+     "walkthrough": "After 'sweet', a 'sucker' looks like a lollipop, but it is a gullible person, and 'the first' is a date.",
+     "definitionFit": "A sucker is a dupe, and the first of the month is when these victims of practical jokes are caught."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sucker"
+    }
    }
   },
   {
@@ -143,6 +496,30 @@
    "clue": {
     "text": "Insert national leader",
     "enumeration": "5"
+   },
+   "solution": "PUTIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Insert",
+      "at": 0,
+      "meaning": "to insert something is to place it inside"
+     },
+     {
+      "text": "national leader",
+      "at": 7,
+      "meaning": "the man who has dominated Russian politics since 2000, as president or prime minister"
+     }
+    ],
+    "explanation": {
+     "surface": "A newspaper supplement covers a head of state.",
+     "walkthrough": "'Insert' gives a two-word verb phrase, which is run together to make the surname.",
+     "definitionFit": "To insert is to place inside, and Vladimir became president of Russia in 2000."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Insert"
+    }
    }
   },
   {
@@ -156,6 +533,47 @@
    "clue": {
     "text": "Danger signal to court: get rid of tall tree",
     "enumeration": "7"
+   },
+   "solution": "REDWOOD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tall tree",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Danger signal",
+       "at": 0,
+       "gives": "RED",
+       "note": "red is the colour of warning lights and flags"
+      },
+      {
+       "words": "to court",
+       "at": 14,
+       "gives": "WOO",
+       "note": "to woo is to seek someone's love"
+      },
+      {
+       "words": "get rid of",
+       "at": 24,
+       "gives": "D",
+       "note": "d is short for dele, the printers' instruction to delete something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lawyers warn the judge that a towering trunk must be felled.",
+     "walkthrough": "'Court' looks like the place where judges sit, but it is a verb. The last piece is a proofreader's mark.",
+     "definitionFit": "This Californian conifer is the tallest species in the world."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "court"
+    }
    }
   },
   {
@@ -169,6 +587,59 @@
    "clue": {
     "text": "Nil return about climbing plant?",
     "enumeration": "5"
+   },
+   "solution": "LUPIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "plant",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 11,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "return",
+         "at": 4,
+         "note": "return means going back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Nil",
+         "at": 0,
+         "note": "these three letters are used just as they are printed"
+        }
+       ]
+      },
+      {
+       "words": "climbing",
+       "at": 17,
+       "gives": "UP",
+       "note": "climbing means going upwards"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gardener gets nothing back from money spent on a creeper.",
+     "walkthrough": "'Climbing plant' wants to be the definition, but only 'plant' is: the one meant here stands upright in spikes and does not climb.",
+     "definitionFit": "It is a garden flower of the pea family, with tall spikes of blossom."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "climbing"
+    }
    }
   },
   {
@@ -182,6 +653,30 @@
    "clue": {
     "text": "14th century style with medal",
     "enumeration": "9"
+   },
+   "solution": "DECORATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "14th century style",
+      "at": 0,
+      "meaning": "English Gothic architecture of about 1290 to 1350 is known by this name, for its rich window tracery"
+     },
+     {
+      "text": "with medal",
+      "at": 19,
+      "meaning": "someone given a medal for bravery or service has been honoured in this way"
+     }
+    ],
+    "explanation": {
+     "surface": "A medieval fashion is worn with a military honour.",
+     "walkthrough": "The first half is an architectural label, the middle period of English Gothic, between Early English and Perpendicular.",
+     "definitionFit": "It names the ornate middle phase of English Gothic building, and also describes a soldier who has been awarded an honour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "medal"
+    }
    }
   },
   {
@@ -195,6 +690,52 @@
    "clue": {
     "text": "A model, fantastic bird, gets bills, which is very bad",
     "enumeration": "9"
+   },
+   "solution": "ATROCIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "which is very bad",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A"
+      },
+      {
+       "words": "model",
+       "at": 2,
+       "gives": "T",
+       "note": "the Model T was Henry Ford's famous early car"
+      },
+      {
+       "words": "fantastic bird",
+       "at": 9,
+       "gives": "ROC",
+       "note": "the roc is the gigantic bird of the Sinbad stories in the Arabian Nights"
+      },
+      {
+       "words": "bills",
+       "at": 30,
+       "gives": "IOUS",
+       "note": "bills are debts to be paid, like notes promising payment (I owe you)"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gorgeous fashion model is dismayed to be sent invoices.",
+     "walkthrough": "'Fantastic' has its literal sense, belonging to fantasy, and the 'bills' have nothing to do with beaks.",
+     "definitionFit": "Something this dreadful is appalling or extremely wicked."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fantastic"
+    }
    }
   },
   {
@@ -208,6 +749,48 @@
    "clue": {
     "text": "Tongue of official in good form",
     "enumeration": "5"
+   },
+   "solution": "LINGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tongue",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "in shows that one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "official",
+       "at": 10,
+       "gives": "LINO",
+       "note": "a lino is football slang for a linesman, the match official who now is called an assistant referee"
+      },
+      {
+       "words": "good form",
+       "at": 22,
+       "gives": "G",
+       "note": "the short form of good is G"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An official's tongue is healthy, or he is talking fluently.",
+     "walkthrough": "'In good form' looks like a remark on fitness; 'form' here points to the shortened form of 'good'.",
+     "definitionFit": "A tongue is a language, and this is an informal word for one, especially an unfamiliar one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "form"
+    }
    }
   },
   {
@@ -221,6 +804,52 @@
    "clue": {
     "text": "Dehumidifier prescribed by doctor? That's right",
     "enumeration": "5"
+   },
+   "solution": "DRIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dehumidifier",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "prescribed by",
+       "at": 13,
+       "note": "prescribed can be read literally as 'written before', so the piece it names is written first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "doctor",
+       "at": 27,
+       "gives": "DR"
+      },
+      {
+       "words": "That's",
+       "at": 35,
+       "gives": "IE",
+       "note": "i.e., short for the Latin id est, means that is"
+      },
+      {
+       "words": "right",
+       "at": 42,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient confirms that the medic ordered a machine for damp air.",
+     "walkthrough": "'That's right' sounds like a plain yes, but it is split into two separate abbreviations.",
+     "definitionFit": "A dehumidifier takes moisture out of the air, so it makes a room less damp."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
    }
   },
   {
@@ -234,6 +863,74 @@
    "clue": {
     "text": "A lot of gas in cereal united by cardinal",
     "enumeration": "9"
+   },
+   "solution": "RICHELIEU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cardinal",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 13,
+         "note": "in shows that one piece sits inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cereal",
+         "at": 16,
+         "gives": "RICE",
+         "note": "rice is a cereal crop"
+        },
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "A lot of",
+           "at": 0,
+           "note": "a lot of something is most of it but not all, so the end is dropped"
+          }
+         ],
+         "parts": [
+          {
+           "words": "gas",
+           "at": 9,
+           "gives": "HELIUM",
+           "note": "helium is the light gas used in balloons"
+          },
+          {
+           "gives": "UM"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "united",
+       "at": 23,
+       "gives": "U",
+       "note": "U is the abbreviation for united, as in football club names"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A churchman blends fizzy bubbles into breakfast.",
+     "walkthrough": "The definition gives no hint of nationality or period: this one served Louis XIII of France.",
+     "definitionFit": "He was the French churchman and statesman who was chief minister to Louis XIII."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cardinal"
+    }
    }
   },
   {
@@ -247,6 +944,59 @@
    "clue": {
     "text": "Unwilling to interrupt, rendering of creed having changed?",
     "enumeration": "9"
+   },
+   "solution": "RECLOTHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "having changed",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to interrupt",
+       "at": 10,
+       "note": "to interrupt is to break into something, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "rendering of",
+         "at": 24,
+         "note": "a rendering is a version or interpretation, so the letters appear in a different arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "creed",
+         "at": 37
+        }
+       ]
+      },
+      {
+       "words": "Unwilling",
+       "at": 0,
+       "gives": "LOTH",
+       "note": "loth, also spelt loath, means reluctant"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A polite worshipper will not break into the recital of a revised statement of faith.",
+     "walkthrough": "'Having changed' seems to describe the creed; it is about someone who has put on different garments.",
+     "definitionFit": "To change can mean to put on different garments, so someone who has changed is dressed afresh."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "changed"
+    }
    }
   },
   {
@@ -266,6 +1016,49 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CONGEREEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Slippery customer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "given",
+       "at": 18,
+       "note": "given means supplied with, so the next piece is added on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "leave to leave",
+       "at": 24,
+       "gives": "CONGE",
+       "note": "a congé is formal permission to depart"
+      },
+      {
+       "words": "dance",
+       "at": 39,
+       "gives": "REEL",
+       "note": "a reel is a lively Scottish or Irish dance"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shifty client is allowed to walk out of the ball.",
+     "walkthrough": "'Leave' has two senses in a row: permission, then departure.",
+     "definitionFit": "This long sea fish has a smooth, scaleless body that is hard to grip."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "customer"
+    }
    }
   },
   {
@@ -279,6 +1072,31 @@
    "clue": {
     "text": "Weed to discourage flies?",
     "enumeration": "9"
+   },
+   "solution": "HORSETAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Weed",
+      "at": 0,
+      "meaning": "a persistent wild plant with jointed stems, also called mare's tail by gardeners"
+     },
+     {
+      "text": "to discourage flies?",
+      "at": 5,
+      "meaning": "read as two words, it is what a grazing animal swishes to keep insects away"
+     }
+    ],
+    "explanation": {
+     "surface": "A gardener grows a wild plant as an insect repellent.",
+     "walkthrough": "The question mark warns that the second half needs the word split in two.",
+     "definitionFit": "It is a stubborn garden plant, and split in two it names the fly whisk that nature gives an animal in a field."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Weed"
+    }
    }
   },
   {
@@ -292,6 +1110,35 @@
    "clue": {
     "text": "Beat guy who can give you the time?",
     "enumeration": "9"
+   },
+   "solution": "POLICEMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beat guy who can give you the time?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Beat guy who can give you the time?",
+       "at": 0,
+       "note": "a beat is also the regular round someone walks on duty, and an old music-hall song advises asking such a person if you want to know the time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hip fellow of the Beat generation has a moment to spare for you.",
+     "walkthrough": "'Beat' suggests Kerouac or a drummer keeping time, but it is a patrol route. The song is 'Ask a P'liceman', a British music-hall favourite.",
+     "definitionFit": "A constable walks a beat, and is traditionally the one to ask for the time in the street."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Beat"
+    }
    }
   },
   {
@@ -305,6 +1152,30 @@
    "clue": {
     "text": "Not wanting war at sea",
     "enumeration": "7"
+   },
+   "solution": "PACIFIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not wanting war",
+      "at": 0,
+      "meaning": "peace-loving, opposed to fighting"
+     },
+     {
+      "text": "at sea",
+      "at": 16,
+      "meaning": "on the largest ocean in the world, which lies between Asia and the Americas"
+     }
+    ],
+    "explanation": {
+     "surface": "A navy hopes to avoid a battle on the waves.",
+     "walkthrough": "It reads as one phrase about naval peace; cut it before 'at'. The second part is loose, as it gives only a place at sea.",
+     "definitionFit": "The adjective means peaceful, and the same word names the ocean that Magellan found calm."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sea"
+    }
    }
   },
   {
@@ -318,6 +1189,47 @@
    "clue": {
     "text": "Ghastly old place kept within cover",
     "enumeration": "5"
+   },
+   "solution": "LURID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ghastly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "kept within",
+       "at": 18,
+       "note": "kept within means held inside, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cover",
+       "at": 30,
+       "gives": "LID",
+       "note": "a lid is the cover of a pot or box"
+      },
+      {
+       "words": "old place",
+       "at": 8,
+       "gives": "UR",
+       "note": "Ur was an ancient city of Mesopotamia"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A horrible ancient house is hidden from view.",
+     "definitionFit": "Both can describe something sensational and horrifying, or an unnaturally pale, sickly glow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "place"
+    }
    }
   },
   {
@@ -331,6 +1243,49 @@
    "clue": {
     "text": "Benin was where we lived during time of light",
     "enumeration": "7"
+   },
+   "solution": "DAHOMEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Benin was",
+      "at": 0,
+      "note": "what the West African country of Benin was called until 1975"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "during",
+       "at": 25,
+       "note": "during means in the course of, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "time of light",
+       "at": 32,
+       "gives": "DAY",
+       "note": "day is the time when it is light"
+      },
+      {
+       "words": "where we lived",
+       "at": 10,
+       "gives": "HOME",
+       "note": "home is the place where people live"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An expatriate family remembers sunny years in West Africa.",
+     "walkthrough": "The definition stops at 'was': the country's former name is wanted.",
+     "definitionFit": "The West African state changed its name to Benin in 1975, fifteen years after independence from France."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "was"
+    }
    }
   },
   {
@@ -344,6 +1299,43 @@
    "clue": {
     "text": "18s heard in woodland",
     "enumeration": "5"
+   },
+   "solution": "COPSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "woodland",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "COPSE",
+     "indicators": [
+      {
+       "text": "heard",
+       "at": 4,
+       "note": "heard means a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "18s",
+       "at": 0,
+       "gives": "COPS",
+       "note": "18 refers to the answer at 18 across, and this is an informal plural for people of that kind"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Noises made by some unidentified things carry through the trees.",
+     "walkthrough": "The number stands for the answer to 18 across, not 18 down; the informal word for it is wanted, in the plural.",
+     "definitionFit": "It is a small group of trees, often one cut back regularly for timber."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heard"
+    }
    }
   },
   {
@@ -357,6 +1349,43 @@
    "clue": {
     "text": "Hymn to farm labourer heard in Mexico",
     "enumeration": "5"
+   },
+   "solution": "PAEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hymn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "PAEAN",
+     "indicators": [
+      {
+       "text": "heard in Mexico",
+       "at": 22,
+       "note": "heard means a word is taken as it sounds, not as it is spelt, and the place tells you whose word it is"
+      }
+     ],
+     "parts": [
+      {
+       "words": "farm labourer",
+       "at": 8,
+       "gives": "PEON",
+       "note": "a peon is a farm worker in Latin America"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A song praising field workers is sung south of the American border.",
+     "walkthrough": "'In Mexico' is there because the word for the labourer is Spanish American.",
+     "definitionFit": "It is a song of praise or triumph, sung in ancient Greece to Apollo."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hymn"
+    }
    }
   },
   {
@@ -377,10 +1406,46 @@
      }
     ]
    },
+   "solution": "TWENTIETH",
    "group": [
     "23-across",
     "27-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it's no longer with us",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "played",
+       "at": 19,
+       "note": "played means toyed with, so the letters are moved about into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tyne tune twitcher",
+       "at": 0,
+       "note": "these three words supply all sixteen letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A birdwatcher from Newcastle performed a local song that has since been lost.",
+     "walkthrough": "'No longer with us' usually means that a person has died; here it is a stretch of time that has ended. The Tyne is Newcastle's river, and a twitcher is a keen birdwatcher.",
+     "definitionFit": "That hundred-year period ended in 2000, so by the time of this 2005 puzzle it was in the past."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "played"
+    }
+   }
   },
   {
    "number": 23,
@@ -400,10 +1465,57 @@
      }
     ]
    },
+   "solution": "TOPSY",
    "group": [
     "23-down",
     "24-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Confused way to tout two youth leaders with RSVP",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Confused way to",
+       "at": 0,
+       "note": "confused means mixed up, so the letters are treated in a muddled way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tout",
+       "at": 16,
+       "note": "these letters are used as printed"
+      },
+      {
+       "words": "two youth leaders",
+       "at": 21,
+       "gives": "YY",
+       "note": "the leader of the word youth is its first letter, Y, and two of them are wanted"
+      },
+      {
+       "words": "RSVP",
+       "at": 44,
+       "note": "these letters are used as printed"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Somebody makes a muddle of canvassing two scout leaders for replies to an invitation.",
+     "walkthrough": "The whole clue is also the definition: canvassing people in this muddled manner is what the answer describes.",
+     "definitionFit": "Doing something in a muddled manner is doing it upside down, with everything in disorder."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leaders"
+    }
+   }
   },
   {
    "number": 24,
@@ -415,7 +1527,8 @@
    "length": 5,
    "clue": {
     "text": "See 23D."
-   }
+   },
+   "solution": "TURVY"
   },
   {
    "number": 25,
@@ -434,6 +1547,48 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FEESIMPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "absolute interest",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "for",
+       "at": 6,
+       "note": "for joins the payment to the thing it buys, so the two pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Money",
+       "at": 0,
+       "gives": "FEE",
+       "note": "a fee is a sum of money paid for a service"
+      },
+      {
+       "words": "herb",
+       "at": 10,
+       "gives": "SIMPLE",
+       "note": "a simple is an old word for a medicinal herb"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Buying cannabis with cash provokes total fascination.",
+     "walkthrough": "'Interest' is the legal kind, a right in property, and 'absolute' means that the right has no conditions on it.",
+     "definitionFit": "In property law this is full, unconditional ownership of land, the greatest interest anyone can hold."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "interest"
+    }
    }
   },
   {
@@ -447,6 +1602,41 @@
    "clue": {
     "text": "Back number to strengthen defence",
     "enumeration": "5"
+   },
+   "solution": "REARM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to strengthen defence",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Back",
+       "at": 0,
+       "gives": "REAR",
+       "note": "the rear is the back part of something"
+      },
+      {
+       "words": "number",
+       "at": 5,
+       "gives": "M",
+       "note": "M is the Roman numeral for 1000"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A manager backs the defender's shirt number to shore up the side.",
+     "walkthrough": "'Back number' suggests an old magazine issue or a defender's shirt; it is two words, each with its own job.",
+     "definitionFit": "A country that equips itself again with weapons is building up its military protection."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Back"
+    }
    }
   },
   {
@@ -459,7 +1649,8 @@
    "length": 7,
    "clue": {
     "text": "See 23"
-   }
+   },
+   "solution": "CENTURY"
   },
   {
    "number": 28,
@@ -472,6 +1663,78 @@
    "clue": {
     "text": "See conference place (unfinished) before you begin allegiance",
     "enumeration": "7"
+   },
+   "solution": "LOYALTY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "allegiance",
+      "at": 51
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 34,
+       "note": "before says that what has been built so far stands in front of what follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "See",
+       "at": 0,
+       "gives": "LO",
+       "note": "lo is an old word telling someone to look"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "unfinished",
+         "at": 22,
+         "note": "unfinished means the end is missing, so the last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "conference place",
+         "at": 4,
+         "gives": "YALTA",
+         "note": "Yalta in Crimea is where Churchill, Roosevelt and Stalin met in February 1945"
+        },
+        {
+         "gives": "A"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "begin",
+         "at": 45,
+         "note": "to begin is to start, so only the opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "you",
+         "at": 41
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Inspect the half-built convention centre before you pledge your support.",
+     "definitionFit": "Both mean faithful support for a ruler, country or cause."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "See"
+    }
    }
   }
  ]
