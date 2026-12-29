@@ -883,33 +883,46 @@ def _letters_checked(node):
             and all(map(_letters_checked, wordplay.parts_of(node))))
 
 
+def clue_lights(puzzle, entry):
+    """The entries the clue on `entry` fills, in order: its group's, else itself; None when one is not there."""
+    by_id = {entry_id(e): e for e in puzzle["entries"]}
+    lights = [by_id.get(i) for i in entry.get("group") or [entry_id(entry)]]
+    return lights if all(lights) else None
+
+
 def hint_proves(puzzle, eid, answer, definition=None):
-    """Whether the hint on file for `eid` proves `answer`: its wordplay (an op, none of UNPROVING_OPS) passes
-    the hints' own check with that answer in the grid, its spelling is that answer at the light's length (a
-    light already holding it may have dropped the spelling, puzzle_schema.drop_carried_spellings), and every
-    filled crossing agrees. A double or cryptic definition has no such wordplay. With `definition`, the hint
-    must also file that very definition. Linked and altered lights are never proved."""
+    """Whether the hint on file for `eid` proves `answer`, the whole of its clue's (every light of a linked
+    one, a clue's two answers together): its wordplay (an op, none of UNPROVING_OPS) passes the hints' own
+    check with that answer in the grid, its spelling is that answer at the lights' length (lights already
+    holding it may have dropped the spelling, puzzle_schema.drop_carried_spellings), and every filled
+    crossing agrees. A double or cryptic definition has no such wordplay. With `definition`, the hint must
+    also file that very definition. Altered lights are never proved."""
     import validate_annotations
-    at = next((i for i, e in enumerate(puzzle["entries"]) if entry_id(e) == eid), None)
-    if at is None:
+    entry = next((e for e in puzzle["entries"] if entry_id(e) == eid), None)
+    if entry is None:
         return False
-    entry = puzzle["entries"][at]
+    lights = clue_lights(puzzle, entry)
     ann = entry.get("annotation") if isinstance(entry.get("annotation"), dict) else {}
     tree = ann.get("wordplay")
     answer = as_held(puzzle, answer or "")
     if (not isinstance(tree, dict) or not tree.get("op") or not _letters_checked(tree)
-            or entry.get("alteration") or len(entry.get("group") or []) > 1
-            or len(answer) != entry["length"]
-            or as_held(puzzle, ann.get("spelling") or entry.get("solution") or "") != answer):
+            or not lights or any(x.get("alteration") for x in lights)):
+        return False
+    shares = groups.answer_shares(lights, answer, lambda s: as_held(puzzle, s))
+    held = "".join(x.get("solution") or "" for x in lights) if all(x.get("solution") for x in lights) else ""
+    if shares is None or as_held(puzzle, ann.get("spelling") or held) != answer:
         return False
     if definition is not None and _fold(definition) not in {_fold(d["text"]) for d in ann.get("definitions") or []}:
         return False
-    mine = dict(zip(groups.cells(entry), answer))
-    if any(mine.get(cell, ch) != ch for other in puzzle["entries"] if other is not entry and other.get("solution")
+    mine, ids = {}, {entry_id(x): share for x, share in zip(lights, shares)}
+    for x, share in zip(lights, shares):
+        if any(mine.setdefault(cell, ch) != ch for cell, ch in zip(groups.cells(x), share)):
+            return False
+    if any(mine.get(cell, ch) != ch for other in puzzle["entries"]
+           if entry_id(other) not in ids and other.get("solution")
            for cell, ch in full_squares.single(puzzle, other)):
         return False
-    entries = list(puzzle["entries"])
-    entries[at] = {**entry, "solution": answer}
+    entries = [{**e, "solution": ids[entry_id(e)]} if entry_id(e) in ids else e for e in puzzle["entries"]]
     errors = validate_annotations.validate_puzzle({**puzzle, "entries": entries})[1]
     tag = f"{entry['number']}{'A' if entry['direction'] == 'across' else 'D'}:"
     return not any(e.startswith(tag) for e in errors)
@@ -927,19 +940,25 @@ def blank_note(ids, aside=()):
 
 def file_proven(puzzle):
     """File, in place, the answer of every blank light of a model's partial solve (solutions.partial) whose
-    hint proves it (hint_proves): entry id -> answer filed. apply_annotations calls it on every write."""
-    filed = {}
+    clue's hint proves it (hint_proves), every light of the clue together: entry id -> answer filed.
+    apply_annotations calls it on every write."""
+    filed, proven = {}, set()
     for eid in provenance.model_partial(puzzle):
         entry = next(e for e in puzzle["entries"] if entry_id(e) == eid)
         ann = entry.get("annotation")
         answer = as_held(puzzle, (ann.get("spelling") or "") if isinstance(ann, dict) else "")
         if hint_proves(puzzle, eid, answer):
-            entry["solution"] = filed[eid] = answer
-            entry.pop(WITHHELD, None)
+            lights = clue_lights(puzzle, entry)
+            shares = groups.answer_shares(lights, answer, lambda s: as_held(puzzle, s))
+            proven.add(eid)
+            for light, share in zip(lights, shares):
+                if not light.get("solution"):
+                    light["solution"] = filed[entry_id(light)] = share
+                    light.pop(WITHHELD, None)
     if filed:
         # The spelling that proved the answer is derived now; a write refuses one stored (format_problems).
         for _, held, ann in list(puzzle_schema.derived_spellings(puzzle)):
-            if entry_id(held) in filed:
+            if entry_id(held) in proven:
                 del ann["spelling"]
         solutions = puzzle["solutions"]
         left = [i for i in solutions["partial"] if i not in filed]
@@ -1048,7 +1067,8 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
             # the preamble puts the definition anywhere in the clue; it was found verbatim above
             if preamble_grants.allows(puzzle, preamble_grants.DEFINITION_ANYWHERE, eid):
                 mid_clue.append(eid)
-        elif hint_proves(puzzle, eid, (answers or {}).get(eid), definitions[eid]):
+        elif hint_proves(puzzle, eid, "".join((answers or {}).get(i) or "" for i in entry.get("group") or [eid]),
+                         definitions[eid]):
             pass
         else:
             if middle is not None:

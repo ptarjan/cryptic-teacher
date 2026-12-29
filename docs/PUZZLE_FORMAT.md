@@ -908,7 +908,9 @@ Other fields:
 - `annotationWithheld` is `{why, clue, answer?, recheck?}`: the run's reason, the clue text and the answer it was withheld against. `recheck` (tools/recheck_withheld.py) is a short reason the clue is due again though nothing changed (the page scan is now shown; a write that files or changes the puzzle's `preamble` sets it on the standing notes, puzzle_write.recheck_for_preamble); withheld_stands is False while it is there, and a run that withholds the clue again writes a fresh record without it. The note stands (puzzle_io.withheld_stands) only while both still match the entry; one with no `answer` stands on the clue text alone. A light sent back (`solutions.reopened`) that a bag of clues did not answer carries one, with `recheck`: its puzzle joins no bag then and is solved by itself, which drops it (`tools/reopen_answers.py --alone`).
 - `solutions.partial` lists the lights left blank in the file: a blog write-up that omitted them, or a
   model solve (`tools/apply_solution.py`, `partial_plan`) whose only refusals were one or two mid-clue
-  definitions. The other answers are filed; a model's blank light is also `annotationWithheld`, and the
+  definitions. A blank light is filed once its hint proves the clue's whole answer, every light it fills together
+  (two answers of one clue, a linked answer); until then the hint is checked against the filled ones.
+  The other answers are filed; a model's blank light is also `annotationWithheld`, and the
   index row's `modelPartial` has the solve queue offer the blank lights once more (the packet shows the
   filed answers as the crossing pattern; a retry that changes one is refused; the solve ledger stops a
   second try on the same inputs), a puzzle hinted whole included, behind every puzzle with no hints. Not a

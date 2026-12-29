@@ -768,14 +768,16 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
             errors += redacted_span_errors(tag, ann, clue)
 
         # What letters must the wordplay produce?
-        if e.get("group"):
-            target_letters = "".join(held_letters(puzzle, (by_id.get(gid) or {}).get("solution") or "", letters)
-                                     for gid in e["group"])
-        else:
-            target_letters = held_letters(puzzle, e.get("solution"), letters)
+        lights = [by_id.get(gid) or {} for gid in e.get("group") or ()] or [e]
+        filled = [held_letters(puzzle, x.get("solution") or "", letters) for x in lights]
         ans_letters = held_letters(puzzle, ann.get("answer"), letters)
+        target_letters = "".join(filled)
         if target_letters and ans_letters != target_letters:
-            errors.append(f"{tag}: answer '{ann.get('answer')}' != grid solution {target_letters}")
+            # A linked answer with a light still blank (solutions.partial): the answer fills every light and
+            # agrees with each filled one.
+            if all(filled) or groups.answer_shares(
+                    lights, ans_letters, lambda s: held_letters(puzzle, s, letters)) is None:
+                errors.append(f"{tag}: answer '{ann.get('answer')}' != grid solution {target_letters}")
 
         # A wordplay swapped into another clue (wordplaySource) is read against that clue,
         # with that clue's own definition as the words it leaves: `wann` and `wc` are the

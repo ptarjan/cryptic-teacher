@@ -344,6 +344,23 @@ def leaders(entries):
     return {entry_id(e): e["group"] for e in entries if e.get("group")}
 
 
+def answer_shares(lights, letters, held):
+    """The part of `letters`, the answer of one clue, that each of `lights` (its group's entries, in order)
+    takes, or None when it does not fill them: a length that is not theirs together, or a filled light holding
+    other letters. A blank light's share is what the answer puts there, so a clue whose lights are only partly
+    filled (two answers of its own, its definition mid-clue) is still read whole. `held` reads a solution as
+    the letters its cells hold."""
+    if len(letters) != sum(x.get("length") or 0 for x in lights):
+        return None
+    shares, at = [], 0
+    for x in lights:
+        share, at = letters[at:at + x["length"]], at + x["length"]
+        if x.get("solution") and held(x["solution"]) != share:
+            return None
+        shares.append(share)
+    return shares
+
+
 def self_clued(holder):
     """The lights of holder's group that are answers of their own too
     (`selfClued`): not its continuations."""
