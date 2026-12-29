@@ -110,6 +110,7 @@ import mend_run_on_clues
 import repairs
 repairs.load_menders()  # tools/check_chain.py loads this module, and what it will run, before it forks
 from mend_common import seen_as
+import paper_notes
 import preamble_grants
 import provenance
 import puzzle_schema
@@ -228,7 +229,8 @@ def is_blind(puzzle):
 # stuck, and not before. A whitelist, so a new top-level field stays hidden
 # until someone decides the run should see it.
 VIEW_KEYS = ("id", "number", "series", "name", "setter", "dimensions", "preamble",
-             "preambleReport", "preambleGrants", "themeClue", "cluesUnplaced", "sharedLights", "fullSquares", "entries")
+             "preambleReport", "paperErrorNote",
+             "preambleGrants", "themeClue", "cluesUnplaced", "sharedLights", "fullSquares", "entries")
 
 
 def blog_due(puzzle):
@@ -612,6 +614,8 @@ def write_view(path):
     view = {k: top[k] for k in VIEW_KEYS if k in top and k != "entries"}
     if report := view.get("preambleReport"):
         view["preambleReport"] = {"is": preamble_grants.REPORT_NOTE[report["from"]], "text": report["text"]}
+    if note := view.get("paperErrorNote"):
+        view["paperErrorNote"] = {"is": paper_notes.IS, "text": note}
     if (puzzle.get("source") or {}).get("retrievedFrom"):
         view["source"] = {"retrievedFrom": puzzle["source"]["retrievedFrom"]}
     # A run that started on the whole puzzle stays on it; one that started on

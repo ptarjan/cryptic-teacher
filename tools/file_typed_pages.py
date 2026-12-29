@@ -5509,8 +5509,7 @@ def main(argv=None):
                                        for n, d in pages[pid].items()})
                 printed_repeats(puzzle, by, pages[pid])
                 if preamble:
-                    miscount = numbered and unclued_miscount.ROWS.get(pid)
-                    puzzle["preamble"] = unclued_miscount.noted(miscount, preamble) if miscount else preamble
+                    puzzle["preamble"] = preamble
                 why = mark_page(pid, puzzle) or lost_print(puzzle, typings, preamble)
             if not why:
                 result, _ = write_checked(fgl.TOOL, "listener", puzzle, False, dict(dates))

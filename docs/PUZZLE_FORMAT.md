@@ -620,7 +620,7 @@ tree.
   `tools/data/preambles.json` (`tools/file_preambles.py`).
   Where the paper miscounts its own unclued lights, `tools/data/unclued_count_wrong.json`
   (`tools/unclued_miscount.py`) takes a row only if the printed solution, quoted with its page, answers
-  exactly the lights with no clue, that many; the filed preamble then ends with the miscount in brackets.
+  exactly the lights with no clue, that many; the preamble stays as printed and `paperErrorNote` tells the miscount.
 - `preambleGrants` (puzzle level) is what the preamble lets clues leave out, one item per statement:
   `grants` (`noDefinition`, `letterStep`, `buildsEntry`, `partnerClue` (the clue's text also holds the clue run
   together with it, filed by the entry whose `wordplaySource` is this one: those words, and the stretch between them and
@@ -716,6 +716,15 @@ tree.
   filed and the puzzle carries `mirrorFill`, since which way the paper printed it was not
   read. A clue of a lettered jigsaw keeps its
   label, `(A) `, which is no part of its definition or wordplay.
+- `paperErrorNote` (puzzle level) is our words for something the paper got wrong: a
+  bar misprinted, another puzzle's grid, a count its preamble miscounts. The solver
+  and the static page show it under the preamble, marked as ours, and a hint or solve
+  run is told it is a fact about the puzzle, not an instruction of the paper's. It is
+  not a preamble: it grants nothing, ends no `awaitsPreamble`, and the `preamble`
+  stays as printed. `write_puzzle_file` sets it from `tools/paper_notes.py` (a row of
+  `tools/data/paper_error_notes.json`, `{"<id>": "<note>"}`, or the sentence a row of
+  `unclued_count_wrong.json` makes), so a filer passes nothing: add the row before
+  filing.
 - `preambleReport` (puzzle level) is the special instructions of a puzzle whose
   printed wording we do not hold, in our own words: `{"from": "blog", "text", "url"}`
   (as a solver's blog describes them; the page credits and links the post) or

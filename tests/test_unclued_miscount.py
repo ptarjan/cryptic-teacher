@@ -19,6 +19,4 @@ for what, change in [("no quote", {"quote": ""}), ("a count not of the lights", 
                      ("a crossing that disagrees", {"lights": {"0.0.across": "CAT", "0.0.down": "DOG"}})]:
     check(f"{what} is refused", unclued_miscount.unproven({**ROW, **change}, GRID, BLANK))
 check("the checks read the true words", unclued_miscount.mended(ROW, "The 1 unclued words.") == "The 2 unclued words.")
-check("the filed preamble keeps the print and notes the miscount",
-      unclued_miscount.noted(ROW, "The 1 unclued words.").startswith("The 1 unclued words. [The paper prints"))
 sys.exit(1 if fails else 0)

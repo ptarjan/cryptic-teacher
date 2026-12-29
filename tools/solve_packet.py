@@ -18,6 +18,7 @@ import argparse
 
 import clue_text
 import clues_only
+import paper_notes
 import groups
 import known_grids
 import puzzle_paths
@@ -53,11 +54,13 @@ def label(entry):
 def preamble_lines(puzzle):
     """The paper's preamble, verbatim, as packet lines (none when the puzzle has none): a
     misprint, jumbled or themed puzzle cannot be solved without the rules it prints."""
-    text = (puzzle.get("preamble") or "").strip()
-    if not text:
-        return []
-    return ["PREAMBLE (the paper's own instructions, verbatim; they govern how the clues "
-            "and answers work):", text, ""]
+    out = []
+    if text := (puzzle.get("preamble") or "").strip():
+        out += ["PREAMBLE (the paper's own instructions, verbatim; they govern how the clues "
+                "and answers work):", text, ""]
+    if note := puzzle.get("paperErrorNote"):
+        out += [f"NOTE ({paper_notes.IS}):", note, ""]
+    return out
 
 
 def line_lines(puzzle):

@@ -215,6 +215,7 @@ import groups  # linked answers
 import see_clue  # unheld_pointers: POINTER_UNHELD
 import leading_quote
 import ocr_clues
+import paper_notes
 import preamble_grants
 import provenance
 import punctuation
@@ -1129,6 +1130,15 @@ def note_faults(puzzle):
     return out
 
 
+def paper_note_faults(puzzle):
+    """What is wrong with `paperErrorNote`: it is the note paper_notes has for the puzzle, and a puzzle with one
+    carries it."""
+    want = paper_notes.of(puzzle.get("id"))
+    if puzzle.get("paperErrorNote") == want:
+        return []
+    return [f"paperErrorNote is {puzzle.get('paperErrorNote')!r}, where tools/paper_notes.py gives {want!r}"]
+
+
 def check_clue_groups(puzzle, flags):
     """SHAPE: `clueGroups`, the page's own headings with the clues under each, that do not list every light once. The app
     lists the clues by them, so a light left out would show no clue."""
@@ -1158,7 +1168,7 @@ def check_paths(puzzle, flags):
         flags.append(("PATHS", pid, why))
 
     way = puzzle.get("lightPaths")
-    for why in (*parts_faults(puzzle), *no_number_faults(puzzle), *lone_faults(puzzle), *note_faults(puzzle)):
+    for why in (*parts_faults(puzzle), *no_number_faults(puzzle), *lone_faults(puzzle), *note_faults(puzzle), *paper_note_faults(puzzle)):
         bad(why)
     if "numbersInside" in puzzle and (way or "squareLabels" not in puzzle):
         bad("numbersInside is for squareLabels without lightPaths")

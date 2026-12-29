@@ -30,6 +30,9 @@ got = body(preambleReport={"from": "answers", "text": "All rivers."})
 check("our own report says so", "worked them out from the answers" in got and "All rivers." in got, got)
 got = body(preamble="Printed words.", preambleReport=REPORT)
 check("the report wins, as in the solver", "The theme is rivers." in got and "Printed words." not in got, got)
+got = body(preamble="Printed words.", paperErrorNote="A bar is <missing>.")
+check("our note of the paper's error, marked ours, beside the printed preamble",
+      "Printed words." in got and "not the paper's words): A bar is &lt;missing&gt;." in got, got)
 check("nothing without either", "s-preamble" not in body())
 
 raise SystemExit(1 if fails else 0)

@@ -1,7 +1,7 @@
 // Opening a puzzle: its address, its heading and the first draw.
 import { S } from "./state.js";
 import { $, isTouchPrimary } from "./dom.js";
-import { esc, puzzleDate, preambleReportHTML } from "./text.js";
+import { esc, puzzleDate, preambleReportHTML, paperErrorNoteHTML } from "./text.js";
 import { beacon } from "./count.js";
 import { store } from "./store.js";
 import { loadHints } from "./hints.js";
@@ -276,6 +276,8 @@ import { burstState, celebrateParts, checkComplete } from "./celebrate.js";
     if (S.P.preambleReport) $("puzzle-preamble").innerHTML = preambleReportHTML(S.P.preambleReport);
     else $("puzzle-preamble").textContent = S.P.preamble || "";
     $("puzzle-preamble").classList.toggle("hidden", !(S.P.preamble || S.P.preambleReport));
+    $("puzzle-paper-error").innerHTML = S.P.paperErrorNote ? paperErrorNoteHTML(S.P.paperErrorNote) : "";
+    $("puzzle-paper-error").classList.toggle("hidden", !S.P.paperErrorNote);
     $("puzzle-slip").textContent = slipNote(S.P);
     $("puzzle-slip").classList.toggle("hidden", !slipNote(S.P));
     $("add-letter").classList.toggle("hidden", !S.P.fullSquares);

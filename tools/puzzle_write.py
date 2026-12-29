@@ -16,6 +16,7 @@ import deleted_paths  # the commit that last deleted a path; see tools/deleted_p
 import errata  # a paper's corrections in the preamble; see tools/errata.py
 import label_words  # the label words kept out of a leader's clue; see tools/label_words.py
 import leading_quote  # and no stray quote or leaked number at an OCR clue's start; see tools/leading_quote.py
+import paper_notes  # our note of what the paper got wrong; see tools/paper_notes.py
 import full_squares  # squares that take several letters; see tools/full_squares.py
 import preamble_grants  # the special instructions held, printed or described; see tools/preamble_grants.py
 import provenance  # where each puzzle came from; see tools/provenance.py
@@ -206,6 +207,11 @@ def prepared(path, puzzle, generator=None, dry_run=False, awaits=True, yielded=N
         row = PREAMBLE_ROWS.get(puzzle["id"], {})
         puzzle = {**puzzle, **{k: row[k] for k in ("preamble", "preambleReport", "themeClue", "preambleGrants")
                                if row.get(k) and not puzzle.get(k)}}
+    # Our note of the paper's error is paper_notes' alone.
+    if corpus:
+        puzzle = {k: v for k, v in puzzle.items() if k != "paperErrorNote"}
+        if note := paper_notes.of(puzzle["id"]):
+            puzzle["paperErrorNote"] = note
     # A printed wording replaces a description of it.
     if puzzle.get("preamble"):
         puzzle.pop("preambleReport", None)

@@ -449,6 +449,13 @@ def special_instructions(puz):
     return []
 
 
+def paper_error_note(puz):
+    """`paperErrorNote`, labelled as the solver labels it (web/app/text.js paperErrorNoteHTML)."""
+    if not (note := puz.get("paperErrorNote")):
+        return []
+    return [f'<p class="s-preamble"><b>Our note on a mistake in the paper</b> (not the paper\'s words): {esc(note)}</p>']
+
+
 def answers_note(puz, paper):
     # A page that prints answers has to say where the answers came from. For a
     # prize puzzle solved here before the paper published its key, the answers
@@ -604,6 +611,7 @@ def puzzle_page(puz, meta, prev_p, next_p):
         '<main class="static-main">',
         *page_opening(n, puz, row, entry_id(entries[0]) if entries else None),
         *special_instructions(puz),
+        *paper_error_note(puz),
         *answers_note(puz, n.paper),
         *how_to_read(puz, annotated),
         *source_line(puz),

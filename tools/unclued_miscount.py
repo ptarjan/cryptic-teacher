@@ -4,15 +4,15 @@ data/unclued_count_wrong.json, one row per puzzle id: "says" the preamble's word
 with the real number, "solution" the id of the page the solution is printed on, "quote" what that page prints, and
 "lights" every light with no clue, by the cell it starts at ("row.column.direction", from 0), with the answer the
 printed solution has there. The row is taken only when those lights are exactly the grid's lights with no clue, as
-many as "true" counts, each answer fills its light and the crossings agree. Anything else stays held.
+many as "true" counts, each answer fills its light and the crossings agree. Anything else stays held. The preamble is filed as
+printed: paper_notes tells the miscount beside it.
 """
-import json
 import re
-from pathlib import Path
 
+import paper_notes
 import reconstruct_grid
 
-ROWS = json.loads((Path(__file__).parent / "data" / "unclued_count_wrong.json").read_text(encoding="utf-8"))
+ROWS = paper_notes.MISCOUNTS
 
 
 def mended(row, text):
@@ -41,7 +41,3 @@ def unproven(row, grid, blank):
                 return f"{answer} disagrees with a crossing answer"
     return None
 
-
-def noted(row, preamble):
-    """The preamble as filed: as printed, then the miscount in brackets."""
-    return f"{preamble} [The paper prints “{row['says']}”; its printed solution has {row['true']}.]"
