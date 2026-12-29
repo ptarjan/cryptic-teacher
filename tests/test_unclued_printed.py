@@ -79,8 +79,9 @@ broken("BLACK", lambda p: p.__setitem__("unclued", [{"cells": own, "solution": e
 broken("WRONG", lambda p: p["printed"][1].__setitem__(
     "letter", "Z" if e["solution"][0] != "Z" else "Y"))
 broken("UNSOLVED", lambda p: p["unclued"][0].pop("solution") and p["printed"].pop(0))
-broken("SHAPE", lambda p: p["unclued"][0].__setitem__("cells", own[:1]) or
+broken("LONE", lambda p: p["unclued"][0].__setitem__("cells", own[:1]) or
        p["unclued"][0].__setitem__("solution", e["solution"][0]))
+broken("EMPTY", lambda p: p["unclued"][0].pop("solution") and p["unclued"][0].__setitem__("cells", []))
 
 same("a puzzle with an unclued light over a black square and printed letters is written",
      f"GOOD {out['GOOD']}", "GOOD accepted")
@@ -92,7 +93,8 @@ has("BLACK", "is not on a white square", "a printed letter on a black square is 
 has("WRONG", "but the solution there is", "a printed letter that is not the solution is refused")
 same("an unclued light with no solution files unsolved",
      f"UNSOLVED {out['UNSOLVED']}", "UNSOLVED accepted")
-has("SHAPE", "SCHEMA", "an unclued light of one square fails the schema")
+has("LONE", "is not boxed in on all four sides", "an unclued light of one square not boxed in is refused")
+has("EMPTY", "SCHEMA", "an unclued light of no squares fails the schema")
 
 # An unclued light checks the entries it crosses: a grid whose clued entries
 # alone fall under the checked-cell floor passes once the light is counted.
