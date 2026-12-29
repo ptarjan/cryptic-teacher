@@ -41,7 +41,7 @@ here, and the whole read when the desktop is unset, busy or fails.
 
 Gale lacks some issues archive.org has. The puzzle's leaf of such an issue is
 saved beside Gale's pages as listener_<date>_<vol>_<no>_leaf_NNNN.jpg
-(lay_out_edition, run as tools/fetch_archive_org_editions.py gets a Listener;
+(lay_out_edition, run as tools/edition_queue.py has fetched a Listener;
 `gale_listener.py editions` for those already kept), and read like them.
 
 What a page gives is its clues: STORE/listener-N.json, the reading
@@ -4000,14 +4000,14 @@ def current(p, row, waiting=()):
 
 
 def due_reason(row):
-    """Why plan reads a page again, given its last ledger row (None: never
-    read): "never read (Gale fetch)"; MISNUMBERED for one numbered by its
+    """Why plan reads a page again, given its last ledger row (None or
+    UNREAD: never read): "never read (Gale fetch)"; MISNUMBERED for one numbered by its
     title read, or by nothing, while CITED was shadowed (CITE_FIX); fa's "refused no-reading-parses before
     its fix" for one that ended UNPARSED before CLUES_FIX (PARAGRAPHS until
     then), SHORT for one whose clue list came out short before it (reasons
     tools/edition_queue.py plans with blanket rereads off); else the
     blanket "version changed"."""
-    if not row:
+    if not row or row.get("version") == UNREAD:
         return "never read (Gale fetch)"
     if PARAGRAPHS <= (row.get("version") or 0) < CITE_FIX and "how" in row and row["how"] in ("title read", None):
         return MISNUMBERED
@@ -4087,6 +4087,8 @@ EDITION = re.compile(r"listener_(19\d\d-\d\d-\d\d)_\d+_\d+")
 EDITION_LEAF = re.compile(rf"({EDITION.pattern})_leaf_(\d{{4}})\.jpg")
 #: A page with fewer clue counts than this prints no clue list (a contents page prints 0, a barred puzzle's 18 up).
 LEAF_COUNTS = 10
+#: The "version" of a ledger row written as a page is saved, before any read.
+UNREAD = 0
 
 
 def puzzle_leaf(doc, texts, number):
@@ -4109,10 +4111,11 @@ def puzzle_leaf(doc, texts, number):
 
 def lay_out_edition(d, store=STORE, saved=SAVED, idx=None, held=None):
     """Save the puzzle page of the archive.org Listener edition kept in `d` (tools/fetch_archive_org_editions.py)
-    beside Gale's, where plan() finds it, when no saved page is its puzzle's: Gale lacks some issues. The name
+    beside Gale's, with its ledger row, when no saved page is its puzzle's: Gale lacks some issues. The name
     carries the issue's date, which match() reads. `held` is saved_numbers(store), when the caller has it.
     Returns (path or None, what was done)."""
     import fetch_archive_org_editions as fe
+    import scan_queue
     d = Path(d)
     if not (m := EDITION.fullmatch(d.name)):
         return None, "no dated Listener edition"
@@ -4132,6 +4135,11 @@ def lay_out_edition(d, store=STORE, saved=SAVED, idx=None, held=None):
     folder.mkdir(parents=True, exist_ok=True)
     dest = folder / f"{d.name}_leaf_{leaf:04d}.jpg"
     json_merge.write_atomic(dest, data)
+    # The filer finds a page through its ledger row alone, so it has one before plan() has it read.
+    sha = hashlib.sha256(data).hexdigest()
+    scan_queue.append(store / LEDGER, [{"sha": sha, "file": dest.name, "version": UNREAD, "number": row["number"],
+                                        "how": "file name date", "why": "saved, not read yet", "reports": []}])
+    mm.record(LEDGER_MANIFEST, store / LEDGER, sha=sha, number=row["number"], reports=[])
     return dest, f"No {row['number']}: saved {dest.name}"
 
 

@@ -6214,10 +6214,20 @@ class _FetchPool:
     def drop_stopped_fetches(self):
         self.fetches = unchanged(self.fetches, [u for u in self.fetches if u["paper"] not in self.stopped])
 
+    def save_listener_page(self, item):
+        """The puzzle page of a fetched Listener issue, saved beside Gale's when Gale has none (its own item: one
+        edition, of its name). Here, not in the fetch unit, which loads none of the queue's readers."""
+        try:
+            log(f"  {item}: {gale_listener.lay_out_edition(Path(fetch_ao.downloads.ARCHIVE_ORG, item, item))[1]}")
+        except OSError as e:
+            log(f"  {item}: its puzzle page not saved ({e}); `gale_listener.py editions` does it later")
+
     def fetch_ended(self, unit, rc):
         """A fetch unit ended with `rc`: its source's outages, its pool narrowed on a 429, the source stopped for the run."""
         src = unit["paper"]
         self.outages[src] = self.outages[src] + 1 if rc == 5 else 0
+        if src == "archive.org" and rc in (EXITS["fetched"], EXITS["throttled"]) and unit.get("item", "").startswith("listener_"):
+            self.save_listener_page(unit["item"])
         if rc == 6 and self.pools[f"fetch {src}"] > 1:
             self.pools[f"fetch {src}"] -= 1
             log(f"{src}: answered 429; at most {self.pools[f'fetch {src}']} fetches at once from now on")

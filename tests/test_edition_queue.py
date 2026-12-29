@@ -2489,6 +2489,17 @@ check("a 429 lowers the pool; FETCH_OUTAGES down in a row stop the source for th
       ("at most 1 fetches at once" in err.getvalue(), "no more fetches this run" in err.getvalue(),
        "start fetch e5" in log.read_text()))
 
+# A fetched Listener issue's puzzle page is saved for the reader; a failed fetch's, or another paper's, is not.
+pool, laid = eq._FetchPool(), []
+pool.outages, pool.pools, pool.stopped = {"archive.org": 0}, {"fetch archive.org": 1}, set()
+kept_lay, eq.gale_listener.lay_out_edition = eq.gale_listener.lay_out_edition, lambda d: laid.append(d.name) or (None, "said")
+with contextlib.redirect_stderr(io.StringIO()):
+    for item, rc in (("listener_a", 0), ("listener_b", 1), ("listener_c", 6), ("NewsUK", 0)):
+        pool.fetch_ended({"paper": "archive.org", "item": item, "rel": item}, rc)
+    pool.fetch_ended({"paper": "archive.org", "group": "g", "rel": "_group_g"}, 0)
+eq.gale_listener.lay_out_edition = kept_lay
+check("a fetched Listener's page is laid out", ["listener_a", "listener_c"], laid)
+
 # A slow fetch plan holds no read back: the first plan's reads start before it is made.
 log.unlink(missing_ok=True)
 fake(default=0.3, ends=False)

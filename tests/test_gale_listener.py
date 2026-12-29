@@ -981,6 +981,11 @@ page = lay(counted)[0]
 check("the leaf with the clue counts, saved where the reader lists it",
       (["listener_1930-04-09_3_65_leaf_0004.jpg"], (counted / "leaf_0004.jpg").read_bytes()),
       ([q.name for q in g.page_files(ed_saved)], page.read_bytes()))
+check("its ledger row names it at once, and it is still read",
+      ([(page.name, 2)], [(page.name, "never read (Gale fetch)")]),
+      ([(e["file"], e["number"]) for e in g.load_ledger(ed_store).values()],
+       [(u["rel"], u["reason"]) for u in g.plan(ed_saved, ed_store)]))
+check("saved once", (None, "No 2 has a saved page"), lay(counted))
 check("its name gives the puzzle", 2, g.match(page, rows, read_title=False)["number"])
 check("its source is archive.org's leaf, a Gale page's Gale",
       ({"retrievedFrom": "archive.org",
