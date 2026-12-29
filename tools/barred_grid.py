@@ -28,6 +28,9 @@ from_counts() is the same search without the answers: the clue numbers and
 the printed letter counts, with whatever else the page gives (cell numbers,
 black squares, the picture's own bars). Numbers and counts alone leave tens
 to thousands of grids for most puzzles; the picture settles most of them.
+
+between() is that search held to what two blind readings of the picture agree
+on, for a grid they read differently.
 """
 import json
 import math
@@ -564,6 +567,61 @@ def from_counts(lights, size, printed=None, black=(), seen=None, linked=(), max_
         elif close:
             out["status"] = "several"
     return out
+
+
+def between(lights, size, readings, cap=20, max_nodes=MAX_NODES):
+    """The barred grid that two or more blind readings of one picture and its
+    clue list leave: every side the readings agree on is held to, and the
+    numbers and counts decide the rest.
+
+    lights    from_counts' [(number, direction, count)].
+    readings  the puzzle format's rows, one per reading, black squares none.
+
+    Returns {"status", "rows", "remaining", "grids", "half_turn", "is_reading", "alone", "why"}:
+      status      "settled": one grid holds every agreed side, number and
+                  count, no half turn assumed, and a half turn leaves it alone.
+                  "look": one grid does and it has no half turn. One wrong
+                  count is met by moving one bar beside an unchecked square,
+                  which breaks the half turn, so the picture must bear it out.
+                  "several", "none", "stopped", "unusable" as from_counts.
+      rows        the one grid; a run of two squares every reading leaves
+                  open and the list does not number is left open as read.
+      grids       every grid that fits, up to `cap`: where they differ is
+                  where to look at the picture.
+      is_reading  which readings the one grid is, side for side.
+      alone       whether it is also the only half-turn grid that prints the
+                  list with no reading heard at all.
+
+    This is a proof from the page only as far as the agreed sides are right:
+    a reading is never followed for being nearest, and two readings wrong
+    alike leave a list no grid prints."""
+    cols, rows = shape(size)
+    n = cols * rows
+    out = {"status": "unusable", "rows": None, "remaining": 0, "grids": [], "half_turn": None,
+           "is_reading": [], "alone": False, "why": None}
+    slots, out["why"] = _slots(lights, cols, rows)
+    if out["why"]:
+        return out
+    if any(len(read) != rows or any(len(row) != cols or set(row) - set("rb+.") for row in read) for read in readings):
+        return {**out, "why": f"a reading is not {cols} by {rows}"}
+    votes = [_cost(read, cols, rows) for read in readings]
+    seen = {side: price for side, price in votes[0].items() if all(vote[side] == price for vote in votes)}
+    got = _Walk(slots, cols, rows, cost=seen, limit=0, cap=cap, max_nodes=max_nodes).run()
+    grids = []
+    for _, _, sides, _ in got.found:
+        # An agreed side the walk shut for nothing is inside a run of two the page leaves unnumbered.
+        grids.append([_Walk.OPEN if seen.get(side) == (0, 1) else shut for side, shut in enumerate(sides)])
+    out.update(remaining=len(grids), grids=[_rows(sides, (), cols, rows) for sides in grids])
+    if got.over or len(grids) != 1:
+        return {**out, "status": "stopped" if got.over else "several" if grids else "none"}
+    sides, = grids
+    turned = all(sides[c] == sides[n - 2 - c] for c in range(n - 1) if (c + 1) % cols) and \
+        all(sides[n + c] == sides[2 * n - 1 - cols - c] for c in range(n - cols))
+    free = _Walk(slots, cols, rows, turn=True, max_nodes=max_nodes).run() if turned else None
+    return {**out, "status": "settled" if turned else "look", "rows": out["grids"][0], "half_turn": turned,
+            "is_reading": [i for i, read in enumerate(readings) if tuple(read) == out["grids"][0]],
+            "alone": bool(free and len(free.found) == 1 and not free.stopped),
+            "why": None if turned else "the one grid that fits has no half turn"}
 
 
 #: How far one settle_sizes() call goes: squares tried over every size and every reading of the counts.

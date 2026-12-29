@@ -202,4 +202,20 @@ spent = bg.settle_sizes(answered, SIZES[:2])["nodes"]
 check("nor one that found the grid and stopped at a later size", settled(answered, max_nodes=spent + 1), ("stopped", *NOT))
 check("a size the grid is not of fits none", bg.settle_sizes(answered, [(12, 12)])["status"], "none")
 check("a light with no number is no list", bg.settle_sizes([(None, "down", 4, None), *answered], SIZES)["status"], "unusable")
+# between(): two blind readings of No 2979, each wrong at sides the other has
+# right. What they agree on, the numbers and the counts leave its one grid.
+def reread(*flips):
+    shut = {side for side, vote in sides(G2979, flipped=flips).items() if vote == 1}
+    return ["".join(".rb+"[((y, x, "r") in shut) + 2 * ((y, x, "b") in shut)] for x in range(12)) for y in range(12)]
+
+
+one, other = reread((2, 3, "r"), (5, 5, "b")), reread((9, 5, "r"), (0, 6, "r"))
+joined = bg.between(turned, 12, [one, other])
+check("two readings wrong at different sides leave the one grid", (joined["status"], joined["rows"], joined["is_reading"]), ("settled", G2979, []))
+check("and it says which reading was right", bg.between(turned, 12, [list(G2979), other])["is_reading"], [0])
+alike = bg.between(turned, 12, [one, one])
+check("two readings wrong alike print no such list", (alike["status"], alike["rows"]), ("none", None))
+miscounted = [(n, d, c + 1 if (n, d) == (1, "down") else c) for n, d, c in turned]
+check("a wrong count settles nothing", bg.between(miscounted, 12, [one, other])["status"] in ("none", "look"), True)
+check("a reading of another size is no reading", bg.between(turned, 12, [one, other[:-1]])["status"], "unusable")
 sys.exit(len(fails))
