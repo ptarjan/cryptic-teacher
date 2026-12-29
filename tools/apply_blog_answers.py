@@ -323,7 +323,7 @@ def genius_records(puzzle):
 
 #: The series whose write-ups are on fifteensquared and so in the post cache on the
 #: media disk (downloads.FIFTEENSQUARED), read here with no request.
-CACHE_SERIES = ("ftcryptic", "cryptic", "independent", "genius")
+CACHE_SERIES = ("ftcryptic", "cryptic", "independent", "indysunday", "genius")
 _NUMBER = re.compile(r"(\d{1,2},\d{3}|\d+)")
 _TITLE_SERIES = (
     ("ftcryptic", re.compile(r"\bfinancial\s+times\b", re.I)),
@@ -372,8 +372,12 @@ def post_rows(body):
     """The readings of one post's answers, each a list of (direction, number, text):
     its tables, then corroborate.blog_rows' bold answers, then its <br> lines (the
     FT's), whole and cut at the first dash, then clue lines each followed by an
-    answer line (answer_lines). Empty readings are left out."""
+    answer line (answer_lines). A post that heads its Down clues and not the Across ones
+    above them is read as if it did. Empty readings are left out."""
     import corroborate
+    ways = {m.group(1).lower() for m in HEADED.finditer(body)}
+    if ways == {"down"}:
+        body = "<p>ACROSS</p>" + body
     cut = [(d, n, text.split(" – ")[0] if text.count(" – ") else "")
            for d, n, text in break_lines(body, linked=True)]
     bold = [(d, n, a) for (n, d), found in corroborate.blog_rows(body) for a in found]
@@ -531,6 +535,8 @@ DELETION = re.compile(r"\([a-z]+\)")
 PIECE = re.compile(r"(?<![A-Za-z'’])[A-Z](?:[A-Z.]*[A-Z])?\.?(?![A-Za-z])")
 LOWER_ANSWER = re.compile(r"^((?:[A-Za-z'’]+ ?){1,5}?)\s*(?:[–—]|\s-\s)")
 LEADING = re.compile(r"^[\s\[\]()+A-Z'’,\-]+")
+#: A heading that stands alone between two tags: "<strong>Down:</strong>".
+HEADED = re.compile(r">\s*(across|down)\s*:?\s*<", re.I)
 #: The place of a light in the blogger's solving order, put before its answer: "(16) FLATFORD MILL".
 SOLVING_ORDER = re.compile(r"^\(\d{1,2}\)\s*(?=[A-Z]{2})")
 
@@ -609,7 +615,8 @@ def table_lines(html_text, last_only=False):
             direction = token.group("dir").lower()
             continue
         cells = [(k.lower(), c) for k, c in CELL.findall(token.group("row"))]
-        if len(cells) == 1 or (cells and cells[0][0] == "h"):
+        if len(cells) == 1 or (cells and (cells[0][0] == "h" or HEADED.fullmatch(f">{cell_text(cells[0][1])}<")
+                                          and not any(cell_text(c) for _k, c in cells[1:]))):
             head = cell_text(cells[0][1]).lower()
             if head.startswith("across"):
                 direction = "across"
@@ -637,6 +644,11 @@ NUMBERED_LINE = re.compile(r"^(\d{1,2})\s*(?:ac|dn|a|d|across|down)?\s*[.:)\-–
 #: "28,7 FINGAL": one answer spread over the lights numbered 28 and 7.
 LINKED_LINE = re.compile(
     r"^(\d{1,2})((?:\s*,\s*\d{1,2})+)\s*(?:ac|dn|a|d|across|down)?\s*[.:)\-–]?\s+(.+)$", re.I)
+
+
+#: A numbered clue, the lights it is linked to after a slash: "10/15 Six stories...". Its answer is
+#: put on the first light, and split_linked spreads it.
+LINKED_CLUE = re.compile(r"^(\d{1,2})(?:\s*/\s*\d{1,2})*\s*[.:)]?\s+\S")
 
 
 def break_lines(html_text, linked=False):
@@ -670,9 +682,11 @@ def break_lines(html_text, linked=False):
 def answer_lines(html_text):
     """[(direction, number, text)] from a post that prints each numbered clue (ending
     in its enumeration) on one line and the answer, then its parsing, on the next:
-    "1 Spray it over again (11)<br />VARIEGATION – anagram of IT OVER AGAIN"."""
+    "1 Spray it over again (11)<br />VARIEGATION – anagram of IT OVER AGAIN". A clue
+    without its enumeration counts when the line under it is one answer, all bold capitals."""
     direction, rows, pending, length = None, [], None, None
-    lines = [t for t in map(cell_text, ptt.BREAKS.split(ptt.DELETED.sub("", html_text))) if t]
+    pieces = [(t, piece) for piece in ptt.BREAKS.split(ptt.DELETED.sub("", html_text)) if (t := cell_text(piece))]
+    lines = [t for t, _piece in pieces]
     for at, plain in enumerate(lines):
         head = plain.lower().rstrip(":")
         # DOWN and ACROSS are answers too, under a clue still waiting for one.
@@ -685,6 +699,10 @@ def answer_lines(html_text):
         if m and direction and ENUMERATION.search(plain):
             pending = (direction, int(m.group(1)))
             length = sum(map(int, re.findall(r"\d+", ENUMERATION.search(plain).group(0))))
+        elif (direction and not pending and (m := LINKED_CLUE.match(plain)) and at + 1 < len(pieces)
+              and lines[at + 1].isupper() and (bold := BOLD.search(pieces[at + 1][1]))
+              and cell_text(bold.group(2)) == lines[at + 1]):
+            pending = (direction, int(m.group(1)))
         elif pending:
             rows.append((*pending, plain))
             pending = None
@@ -755,6 +773,29 @@ def prose_fill(puzzle, fill, prose):
                 progress = True
         if not progress:
             return
+
+
+def capitals_fill(puzzle, fill, lines):
+    """Fill a light whose line spells its answer in the capitals of its wordplay, set apart
+    by spaces, brackets or lower case ("CAP (T) A IN", "eaST ARgues", "VA(1)N"): the first
+    capitals of the line, as many as the light is long, a figure 1 being an I. They must
+    agree with every letter the answered crossing lights give, two or more of them."""
+    cells = {}
+    for e in puzzle["entries"]:
+        if entry_id(e) in fill:
+            for spot, ch in zip(groups.cells(e), fill[entry_id(e)]):
+                cells.setdefault(spot, ch)
+    for e in puzzle["entries"]:
+        eid = entry_id(e)
+        if eid in fill:
+            continue
+        known = [cells.get(s) for s in groups.cells(e)]
+        for text in lines.get((e["number"], e["direction"]), ()):
+            word = re.sub(r"[^A-Z]", "", text.replace("1", "I"))[:e["length"]]
+            if (len(word) == e["length"] and sum(k is not None for k in known) >= 2
+                    and all(k is None or k == c for k, c in zip(known, word))):
+                fill[eid] = word
+                break
 
 
 _LEXICON = []
@@ -885,6 +926,7 @@ def blog_fill(puzzle, rec, prefer_held=False):
     # post is wrong at that light ("DISORDERDD").
     strict = rec.get("blog") in ("bigdave44", "fifteensquared")
     for derive in (lambda: prose_fill(puzzle, fill, prose),
+                   lambda: strict and capitals_fill(puzzle, fill, by_key),
                    lambda: repair_fill(puzzle, fill, typed),
                    lambda: cross_fill(puzzle, fill)):
         derive()
@@ -964,13 +1006,13 @@ def annotation_clash(puzzle, fill):
     return ""
 
 
-def lone_clasher(puzzle, fill):
-    """The one light that is in every crossing clash, when there are two or more:
-    its line was read wrong ("AEgIS - being GI in SEA rev" as GISEA), and the
-    lights across it agree with each other. Else None."""
+def misread(puzzle, fill):
+    """The lights whose lines were read wrong. With two or more clashes, the one light in
+    all of them ("AEgIS - being GI in SEA rev" as GISEA): the lights across it agree with
+    each other. With one clash, both its lights: nothing says which was misread."""
     pairs = [set(pair) for pair in clashes(puzzle, fill)]
-    shared = set.intersection(*pairs) if len(pairs) > 1 else set()
-    return shared.pop() if len(shared) == 1 else None
+    shared = set.intersection(*pairs) if pairs else set()
+    return shared if len(pairs) == 1 or len(shared) == 1 else set()
 
 
 def judge(puzzle, rec, partial=False):
@@ -978,10 +1020,9 @@ def judge(puzzle, rec, partial=False):
     With `partial`, a post that gives no line for a few lights is accepted:
     the lights missing from the fill are the ones to mark as left out."""
     fill, problems = blog_fill(puzzle, rec)
-    misread = lone_clasher(puzzle, fill) if partial else None
-    if misread:
-        problems = problems + [f"{misread}: {fill[misread]} clashes with every answer across it"]
-        fill = {k: v for k, v in fill.items() if k != misread}
+    wrong = misread(puzzle, fill) if partial else set()
+    problems = problems + [f"{eid}: {fill[eid]} clashes with an answer across it" for eid in sorted(wrong)]
+    fill = {k: v for k, v in fill.items() if k not in wrong}
     # The omitted lights are the ones whose line carries no answer of the
     # right length (the blog blanks it) or that have no line at all.
     if problems and not (partial and len(problems) <= omitted_limit(puzzle)

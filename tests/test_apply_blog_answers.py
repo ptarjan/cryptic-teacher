@@ -212,9 +212,9 @@ def main():
         {"number": 1, "direction": "across", "length": 3, "position": {"x": 0, "y": 0}},
         {"number": 1, "direction": "down", "length": 3, "position": {"x": 0, "y": 0}},
         {"number": 2, "direction": "down", "length": 3, "position": {"x": 2, "y": 0}}]}
-    assert a.lone_clasher(three, {"1-across": "GIS", "1-down": "TOE", "2-down": "ANT"}) == "1-across"
-    assert a.lone_clasher(three, {"1-across": "TIS", "1-down": "TOE", "2-down": "ANT"}) is None   # a tie
-    assert a.lone_clasher(three, {"1-across": "TEA", "1-down": "TOE", "2-down": "ANT"}) is None
+    assert a.misread(three, {"1-across": "GIS", "1-down": "TOE", "2-down": "ANT"}) == {"1-across"}
+    assert a.misread(three, {"1-across": "TIS", "1-down": "TOE", "2-down": "ANT"}) == {"1-across", "2-down"}   # a tie
+    assert a.misread(three, {"1-across": "TEA", "1-down": "TOE", "2-down": "ANT"}) == set()
     print("ok   apply_blog_answers reads two-row tables, a Jumbo's omissions and fodder lines")
 
     # The cached fifteensquared posts: a title names the series and the exact number.
@@ -224,13 +224,32 @@ def main():
                         ("Guardian 23,914 by Brummie &#8211; Pretty tough", ("cryptic", 23914)),
                         ("Independent 6256 / Phi", ("independent", 6256)),
                         ("Guardian Quiptic 1,234 by Pipeline", None),
-                        ("Independent on Sunday 123 by Cyclops", None),
+                        ("Independent on Sunday 1,123 by Cyclops", ("indysunday", 1123)),
+                        ("Independent 26 November", None),
                         ("Starting today - the Financial Times crossword", None)]:
         assert a.title_key(title) == want, (title, a.title_key(title), want)
     # A line of clue then a line of answer (the FT's, the Independent's older posts).
     post = ("<p>ACROSS<br />1 Spray it over again (3)<br />ABC &#8211; anagram</p>"
             "<p>DOWN<br />2 Not a clue<br />x<br />1 Tree (3)<br />ADE &#8211; hmm</p>")
     assert a.answer_lines(post) == [("across", 1, "ABC – anagram"), ("down", 1, "ADE – hmm")], a.answer_lines(post)
+    # A clue with no enumeration, its answer alone in bold capitals on the next line.
+    post = ("<p><strong>Across</strong></p><p>1 Made-up clue<br /><strong>TEA</strong><br />A charade.</p>"
+            "<p>4/2 Another made-up clue<br /><strong>GREEN TEA</strong><br />2 of these</p>"
+            "<p>5 A note with no answer<br />then more prose</p>")
+    assert a.answer_lines(post) == [("across", 1, "TEA"), ("across", 4, "GREEN TEA")], a.answer_lines(post)
+    # Down headed and Across not, and a heading in the first of a table row's cells.
+    table = ("<table><tr><td>1</td><td><b>TEA</b></td></tr>"
+             "<tr><td>Down:</td><td><b> </b></td><td></td></tr><tr><td>1</td><td><b>TOE</b></td></tr></table>")
+    assert a.post_rows(table)[0] == [("across", 1, "TEA"), ("down", 1, "TOE")], a.post_rows(table)
+    # Capitals spread through the wordplay answer a light only where two crossings agree and they make a word.
+    spread = {"entries": [
+        {"number": 1, "direction": "across", "length": 3, "position": {"x": 0, "y": 0}},
+        {"number": 1, "direction": "down", "length": 3, "position": {"x": 0, "y": 0}},
+        {"number": 2, "direction": "down", "length": 3, "position": {"x": 2, "y": 0}}]}
+    lines = [("across", 1, "a caT EAts"), ("down", 1, "TOE"), ("down", 2, "ANT")]
+    assert a.blog_fill(spread, {"blog": "fifteensquared", "rows": lines})[0].get("1-across") == "TEA"
+    for other in ([("across", 1, "a caT OAts"), *lines[1:]], lines[:2]):
+        assert "1-across" not in a.blog_fill(spread, {"blog": "fifteensquared", "rows": other})[0], other
     # Only a post inside the window of the puzzle's date answers it; the first reading
     # that passes judge() stands for the post, and no request is made.
     puz = {"id": "ftcryptic-77", "number": 77, "date": "2020-01-10", "dimensions": {"cols": 3, "rows": 3},

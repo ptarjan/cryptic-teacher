@@ -196,12 +196,15 @@ BIGDAVE_SERIES = (
     (re.compile(r"telegraph", re.IGNORECASE), "telegraph"),
 )
 NUMBER = re.compile(r"(\d{1,2},\d{3}|\d+)")
+#: A date in a title: "26 November", "18-Apr-2015", "18.02.08". Its day is no puzzle number.
+DAY = re.compile(r"\b\d{1,2}(?:(?:st|nd|rd|th)?[ -](?:" + "|".join(m if len(m) == 3 else f"{m[:3]}|{m}" for m in MONTHS)
+                 + r")\b(?:[ ,-]+(?:19|20)\d\d\b(?!,))?|([./])\d{1,2}\1(?:\d{4}|\d{2})\b)", re.IGNORECASE)
 
 
 def blog_puzzle_id(title, table=BLOG_SERIES):
     """Our puzzle id for a blog post's title, or None when it is not one of our
-    series. The number is the first one after the series name."""
-    title = html.unescape(title or "")
+    series. The number is the first one after the series name that is no part of a date."""
+    title = DAY.sub(" ", html.unescape(title or ""))
     for pattern, series in table:
         m = pattern.search(title)
         if m:

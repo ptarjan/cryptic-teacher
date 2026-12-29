@@ -182,6 +182,9 @@ print("TITLES", c.blog_puzzle_id("Guardian Quiptic 1,357 by Hectence"),
       c.blog_puzzle_id("QC1575", c.TIMES_SERIES),
       c.blog_puzzle_id("Sunday Times 4589", c.TIMES_SERIES),
       c.blog_puzzle_id("Mephisto 2958", c.TIMES_SERIES))
+print("DATED", *[c.blog_puzzle_id(t) for t in (
+    "Independent 26 November", "Independent 18.02.08 by Dac", "Independent Sat 14-Mar-2015 8865 Tyrus",
+    "Independent on Sunday 1038 by Quixote, 3 Jan 2010", "Everyman 3,906/22 August")])
 print("BIGDAVE", *[c.blog_puzzle_id(t, c.BIGDAVE_SERIES) for t in (
     "Daily Telegraph 29673", "Toughie\xa0443", "Sunday Telegraph-3151", "Sunday Toughie 1",
     "Double Toughie 100004", "NTSPP – 489", "Rookie Corner 052", "MPP 105")])
@@ -324,6 +327,8 @@ try:
          field('LINKED'), '0')
     same('blog titles name our puzzles, and only ours',
          field('TITLES'), 'quiptic-1357 indysunday-1127 None timesquick-1575 sundaytimes-4589 mephisto-2958')
+    same('the day of a date in a title is no puzzle number',
+         field('DATED'), 'None None independent-8865 indysunday-1038 everyman-3906')
     same("bigdave44 titles name the Telegraph's four, and no reader's puzzle",
          field('BIGDAVE'), 'telegraph-29673 toughie-443 sundaytel-3151 sundaytough-1 None None None None')
     same("the Times blog's Club and TLS titles name ours",

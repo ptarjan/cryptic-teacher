@@ -232,7 +232,7 @@ jobs:
           mkdir -p ~/.cache/cryptic-teacher/tftt
           months() { find ~/.cache/cryptic-teacher/tftt -type f | wc -l; }
           had=$(months)
-          for series in ftcryptic independent cryptic genius timesjumbo; do
+          for series in ftcryptic independent indysunday cryptic genius timesjumbo; do
             rc=0
             PYTHONUNBUFFERED=1 python3 tools/apply_blog_answers.py --series "$series" --partial --no-reindex || rc=$?
             bash tools/ci_unit_rc.sh "apply_blog_answers.py --series $series" "$rc" || failed="$failed apply_blog_answers:$series"
