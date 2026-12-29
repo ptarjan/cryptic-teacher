@@ -28,11 +28,13 @@ read them all once.
 """
 import argparse
 import contextlib
+import datetime
 import fnmatch
 import hashlib
 import importlib
 import json
 import os
+import re
 import sys
 import threading
 import time
@@ -67,6 +69,11 @@ TROVE_TITLES = "trove-titles"
 #: (edition_rows). A row with no "files" (an older one) is filled once off
 #: the disk and appended.
 ARCHIVE_EDITIONS = "archiveorg-editions"
+#: The SSD mirror of done.tsv for the out root on the media disk: {"item",
+#: "edition", "version", "at"} a row. fetch_archive_org_editions appends one as it appends to done.tsv
+#: (record_done); `python3 tools/media_manifest.py build archiveorg-done`
+#: copies done.tsv once.
+IA_DONE = "archiveorg-done"
 #: The Trove search listings' print dates, one row a hit:
 #: {"article": id, "date": "Thursday 11 December 1980", "at"}, in index
 #: order (downloads.TROVE/index/<year>.jsonl, oldest year first).
@@ -162,17 +169,39 @@ def record_edition(d):
     return files
 
 
+def edition_date(name):
+    """The ISO date archive.org edition `name` gives itself, or None."""
+    m = re.match(r"([A-Z][a-z]{2}) (\d{2}) (\d{4}),", name)
+    if m:
+        try:
+            return datetime.date(*time.strptime(" ".join(m.groups()), "%b %d %Y")[:3]).isoformat()
+        except ValueError:
+            return None
+    m = re.search(r"(\d{4}-\d{2}-\d{2})", name)
+    return m.group(1) if m else None
+
+
+def slug_of(item, name):
+    """The dir name under downloads.ARCHIVE_ORG/<item> that edition `name` is kept in."""
+    if name == item:
+        return item
+    date = edition_date(name)
+    issue = re.search(r"#(\d+)", name)
+    if date:
+        return date + ("_" + issue.group(1) if issue else "")
+    return re.sub(r"[^A-Za-z0-9_.-]+", "_", name).strip("_")
+
+
 def edition_folders(pattern):
     """Full paths of the edition dirs whose item, dir name or "<item>/<dir>"
     matches glob `pattern`, off the manifests alone: the media disk is never
     touched. ARCHIVE_EDITIONS and GALE_EDITIONS name an edition's dir; the
-    fetcher's IA_DONE names the item and archive.org edition of every fetch,
+    fetcher's rows in IA_DONE name the item and archive.org edition of every fetch,
     which holds the ones fetched before ARCHIVE_EDITIONS was appended to
     (every Listener issue, listener_<date>_...)."""
-    import fetch_archive_org_editions as fetcher
     rels = {r["edition"] for name in (ARCHIVE_EDITIONS, GALE_EDITIONS) for r in each_row(name) if "edition" in r}
-    rels |= {f"{r['item']}/{fetcher.slug_of(r['item'], r['edition'])}"
-             for r in each_row(fetcher.IA_DONE) if "item" in r}
+    rels |= {f"{r['item']}/{slug_of(r['item'], r['edition'])}"
+             for r in each_row(IA_DONE) if "item" in r}
     return sorted(str(downloads.ARCHIVE_ORG / rel) for rel in rels
                   if any(fnmatch.fnmatchcase(s, pattern) for s in (rel, *rel.split("/", 1))))
 
@@ -564,7 +593,6 @@ def edited_recently(posts_dir, post, today=None):
     """Is `post`, a row the blog just served, under REFRESH_DAYS old and
     different in title or content from the copy cached? The row is already in
     hand, so a refresh costs a read of one cached file and no request."""
-    import datetime
     today = today or datetime.date.today()
     try:
         age = today - datetime.date.fromisoformat((post.get("date") or "")[:10])
@@ -736,7 +764,6 @@ def folder_files(name, folder, pattern="*"):
     """{file name: its row} of the files in `folder` matching `pattern`: off
     manifest `name` when the folder is on the media disk, never a listing of
     it; a folder elsewhere (a test's) is globbed, see _glob_off_media."""
-    import fnmatch
     if not on_media(folder):
         return _glob_off_media(folder, pattern)
     return {k: r for k, r in sorted(latest(name, "key").items()) if fnmatch.fnmatch(k, pattern)}

@@ -54,11 +54,14 @@ const { EVENTS, LADDER, ROOT, assert, beacons, clueText, defTexts, entryId, ev, 
   const squares = new Set();
   const walk = (e, f) => {
     for (let i = 0; i < e.length; i++) {
-      f(e.direction === "across" ? e.position.x + i : e.position.x,
+      if (e.cells) f(e.cells[i].x, e.cells[i].y, i);  // a light that runs its own way
+      else f(e.direction === "across" ? e.position.x + i : e.position.x,
         e.direction === "across" ? e.position.y : e.position.y + i, i);
     }
   };
-  puz.entries.forEach((e) => walk(e, (x, y) => squares.add(x + "," + y)));
+  // The grid is finished when its unclued runs are right too: a ring or a row the paper gives no clue for.
+  const runs = [...puz.entries, ...(puz.unclued || []).map((u) => ({ ...u, length: u.cells.length }))];
+  runs.forEach((e) => walk(e, (x, y) => squares.add(x + "," + y)));
 
   // Filled square by square, the way a solver does it, so the moment of
   // completion is the moment the LAST light square gets its letter — which is
@@ -72,12 +75,12 @@ const { EVENTS, LADDER, ROOT, assert, beacons, clueText, defTexts, entryId, ev, 
   global.window.pageYOffset = 0; global.window.scrolls.length = 0;
   const filled = new Set();
   let fired = 0;
-  for (const e of puz.entries) {
+  for (const e of runs) {
     walk(e, (x, y, i) => {
       const k = x + "," + y;
       if (filled.has(k)) return;
       cellAt(x, y).listeners.mousedown[0]({ preventDefault() {} });
-      kd(ev(e.solution[i]));
+      kd(ev(e.solution ? e.solution[i] : "A"));
       filled.add(k);
       const done = filled.size === squares.size;
       if (!box.classList.contains("hidden")) fired++;

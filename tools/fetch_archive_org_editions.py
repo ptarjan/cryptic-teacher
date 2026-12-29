@@ -150,6 +150,7 @@ import dir_cache
 import downloads
 import http_fetch
 import media_manifest
+from media_manifest import IA_DONE, edition_date, slug_of
 
 #: The tools modules a queue unit's fetch_unit may load, loaded as the unit
 #: starts (under the queue's code lock, edition_queue.snapshot), so none is
@@ -640,27 +641,6 @@ def editions_of(meta):
     return sorted(names, key=lambda n: (edition_date(n) or "", n))
 
 
-def edition_date(name):
-    m = re.match(r"([A-Z][a-z]{2}) (\d{2}) (\d{4}),", name)
-    if m:
-        try:
-            return datetime.date(*time.strptime(" ".join(m.groups()), "%b %d %Y")[:3]).isoformat()
-        except ValueError:
-            return None
-    m = re.search(r"(\d{4}-\d{2}-\d{2})", name)
-    return m.group(1) if m else None
-
-
-def slug_of(item, name):
-    if name == item:
-        return item
-    date = edition_date(name)
-    issue = re.search(r"#(\d+)", name)
-    if date:
-        return date + ("_" + issue.group(1) if issue else "")
-    return re.sub(r"[^A-Za-z0-9_.-]+", "_", name).strip("_")
-
-
 def page_texts(xml_bytes):
     """[(width, height, text)] per scan leaf, from a djvu.xml; a leaf it has
     no OBJECT for (a colour card) is (0, 0, "")."""
@@ -831,11 +811,6 @@ def _load_done_listed(out):
     return done
 
 
-#: The SSD mirror of done.tsv for the out root on the media disk: {"item",
-#: "edition", "version", "at"} a row. Run appends one as it appends to done.tsv
-#: (record_done); `python3 tools/media_manifest.py build archiveorg-done`
-#: copies done.tsv once.
-IA_DONE = "archiveorg-done"
 #: The SSD memo of each edition's pages.json as stale() reads it:
 #: {"edition": "<item>/<edition dir>", "files": its archiveorg-editions
 #: "files" when read, "pages": page_summary (None: no pages.json), "at"}.
