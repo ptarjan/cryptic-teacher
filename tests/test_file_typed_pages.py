@@ -1009,7 +1009,10 @@ def test_a_preamble_writing_the_perimeter_leaves_its_lights_unclued():
     says = "A quotation runs round the perimeter."
     to_usual, blank, why = typed.printed_lights(rows, numbers, ["4-across", "2-down"], says, [says, says])
     assert why is None and sorted(blank) == ["1-across", "1-down", "3-down", "5-across"], (blank, why)
+    runs = "An apt perimeter quotation runs from cell 3 to cell 1."  # No 3899's words
+    assert sorted(typed.printed_lights(rows, numbers, ["4-across", "2-down"], runs, [runs, runs])[1]) == sorted(blank)
     for preamble, keys in (("The perimeter is shaded.", ["4-across", "2-down"]),
+                           ("Highlight the perimeter quotation.", ["4-across", "2-down"]),
                            (says, ["1-across", "4-across", "2-down"])):  # a perimeter light is clued: not all are unsaid
         assert typed.printed_lights(rows, numbers, keys, preamble, [preamble, preamble])[2], (preamble, keys)
 

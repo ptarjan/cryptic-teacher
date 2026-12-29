@@ -1255,6 +1255,7 @@ PERIMETER_WRITTEN = re.compile(
     r"|\bperimeter\b[^.]{0,70}?\b(?:records|will\s+contain)\b"
     r"|\bperimeter,?\s+when\s+read\s+clockwise\b[^.]{0,120}?\bprovides\b"
     r"|\bperimeter,?\s+read\s+(?:anti-?)?clockwise,?\s+gives\b"
+    r"|\bperimeter\s+(?:quotation|message|phrase)\s+runs\b"
     r"|\bcomplete\s+the\s+perimeter\b", re.I)
 
 #: Every other light has a clue, by the page's word: no count of its unclued lights it states can be the whole of them.
