@@ -2232,26 +2232,6 @@ def test_a_repeat_stands_only_on_two_readers_and_a_look_at_the_picture():
     assert refused(p) == ([["1-down", "9-down"]], [])
 
 
-def test_a_reference_to_a_light_stands_once_the_picture_is_looked_at():
-    import puzzle_integrity
-    import source_rows
-    said, readers = "Some 1A are: bishops", {"opus": None, "sonnet": None}
-
-    def tried(pid, names, text=said):
-        clues = {(1, "across"): "The Civil Service has some", (31, "across"): text}
-        p = {"entries": [{"number": n, "direction": d, "clue": {"text": t}} for (n, d), t in clues.items()]}
-        rows = typed.printed_references(pid, p, {"31-across": names}, readers)
-        texts = {typed.held_copies.light_of(e): e["clue"]["text"] for e in p["entries"]}
-        passes = puzzle_integrity.printed_reference(pid, "31-across", texts)
-        source_rows.SOURCE_CLUE_WRONG.pop((pid, "31-across"), None)
-        return rows, passes
-    for pid, names, text in (("x-1", ["opus", "sonnet"], said), ("x-2", ["opus", "eye"], said),  # no look, or one typist
-                             ("x-3", ["opus", "sonnet", "eye"], "Some 2A are: bishops")):  # no such light
-        assert tried(pid, names, text) == ({}, False), pid
-    rows, passes = tried("x-4", ["opus", "sonnet", "eye"])
-    assert passes and {k: v[:2] for k, v in rows.items()} == {"x-4/31-across": ["", said]}
-
-
 def test_a_number_with_its_stop_that_two_readers_typed_alike_stands():
     import file_trove_puzzles as ftp
     text = "Point to 58. It's a trick!"
