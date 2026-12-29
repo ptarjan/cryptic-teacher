@@ -1943,14 +1943,14 @@ def replacement_steps(before, after):
     return None
 
 
-def steps_for(before, after, allowed, replace=False, whole=False):
+def steps_for(before, after, allowed, replace=False, whole=False, ops=None):
     """The one alteration step of an op the preamble allows that turns
     `before` into `after`, or None. With `replace` (the preamble says the
     wordplay builds the entry, preamble_grants BUILDS_ENTRY, or puts other letters
     for part of the answer, REPLACED_PART) and deletion and insertion both
     allowed, a replaced run of letters is a deletion then an insertion when no
-    single step fits."""
-    ops = puzzle_integrity.ALTERATION_OPS
+    single step fits. `ops` is the puzzle's own reading of them (puzzle_integrity.alteration_ops)."""
+    ops = ops or puzzle_integrity.ALTERATION_OPS
     # Two words of one length sharing few places are two words, not a word with letters changed (DEPART, ARRIVE).
     if whole and len(before) == len(after) and 2 * sum(a == b for a, b in zip(before, after)) < len(before) \
             and sorted(before) != sorted(after) and ops["replacement"](before, after):

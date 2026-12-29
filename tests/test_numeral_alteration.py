@@ -113,6 +113,16 @@ same("a part kept shows the part replaced", steps("BRIG", "RIUMBR", every, repla
 same("a fill is offered letterValue only under the grant",
      ["letterValue" in pi.fill_ops({"preambleGrants": g}, "1-across") for g in (AS_DIGITS, [])], [True, False])
 
+# A=1 ... Z=26 with a figure to a square (listener-2211): only where the preamble says positions.
+POSITIONS = ("The answers are to be inserted by substituting for each letter its numerical position in the "
+             "alphabet (A = 1, Z = 26).")
+same("that wording states digits", source_rows.digits_stated({"preamble": POSITIONS}), True)
+positional = pi.alteration_ops({"preamble": POSITIONS})["letterValue"]
+same("each letter is its position", positional("NAZ", "14126"), True)
+same("a wrong figure is refused", positional("NAZ", "14125"), False)
+same("without the wording, one figure stands for one letter",
+     pi.alteration_ops({"preamble": PRE})["letterValue"]("NAZ", "14126"), False)
+
 if fails:
     print(f"{len(fails)} failed")
     sys.exit(1)

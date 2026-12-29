@@ -233,7 +233,7 @@ from apply_solution import (
     off_board,
 )
 from group_repair import PER_LIGHT_ENUMERATION, group_orders, prints_own_count
-from source_rows import PRINTED_COUNT_WRONG, count_lights, clue_rivals, corrected_clue, duplicated_clues, printed_count_wrong, is_grid_answer, digits_waived, held_letters, symbols_waived, counts_waived, grid_alphabet, SYMBOL_NAMES, source_clue
+from source_rows import PRINTED_COUNT_WRONG, count_lights, clue_rivals, corrected_clue, duplicated_clues, printed_count_wrong, is_grid_answer, digits_waived, held_letters, symbols_waived, counts_waived, grid_alphabet, SYMBOL_NAMES, source_clue, ALPHABET_POSITIONS
 from source_rows import SOURCE_ANSWER_WRONG, number_clues
 from puzzle_io import clued, has_words, is_continuation, puzzle_is_solved
 from puzzle_io import read_puzzle_file as read_puzzle_file, read_puzzle_view as read_puzzle_view  # re-exported
@@ -1445,6 +1445,11 @@ def _letter_values(before, after):
         and len(set(zip(before, after))) == len(set(before))
 
 
+def _alphabet_positions(before, after):
+    """`after` is each letter of `before` as its place in the alphabet, run together (Listener 2211: ABJ as 1210)."""
+    return bool(re.fullmatch("[A-Z]+", before)) and after == "".join(str(ord(c) - ord("A") + 1) for c in before)
+
+
 #: Each op of an entry's alteration: does it turn `before` into `after`? Both A-Z (but for `symbol`,
 #: `numeral` and `letterValue`, whose `after` holds the symbols or digits of a puzzle that waives them).
 #: The one list of ops: the schema's alterationOp enum is checked against it
@@ -1504,9 +1509,18 @@ def fill_ops(puzzle, eid):
     return {op for op in ALTERATION_OPS if op not in DIGIT_OPS or states_digit_op(puzzle, op, eid)}
 
 
+def alteration_ops(puzzle):
+    """ALTERATION_OPS as `puzzle` reads them: where its instructions give each letter its place in the alphabet
+    (source_rows.ALPHABET_POSITIONS), a `letterValue` step is that and nothing else."""
+    if ALPHABET_POSITIONS.search(preamble_grants.stated(puzzle or {})):
+        return {**ALTERATION_OPS, "letterValue": _alphabet_positions}
+    return ALTERATION_OPS
+
+
 def check_alterations(puzzle, flags):
     """Each entry's `alteration` turns its `from` into its `solution`, step by step."""
     pid = puzzle.get("id")
+    ops = alteration_ops(puzzle)
     values = {}   # letter -> the digit the first letterValue step met gives it
     for e in puzzle.get("entries") or []:
         alt = e.get("alteration")
@@ -1536,7 +1550,7 @@ def check_alterations(puzzle, flags):
             after = e["solution"] if last else step["gives"]
             keep = symbols_waived(puzzle) or step.get("op") in DIGIT_OPS
             after = grid_alphabet(puzzle).sub("", str(after).upper()) if keep else held_letters(puzzle, after, _alpha)
-            op = ALTERATION_OPS.get(step.get("op"))
+            op = ops.get(step.get("op"))
             if step.get("op") == "replacement" and not replaces_word(puzzle, where):
                 flags.append(("ALTERED", pid, (f"{where}: step {n} is a `replacement`, but the preamble does "
                               f"not say the answer is replaced by another word")))
@@ -1549,7 +1563,7 @@ def check_alterations(puzzle, flags):
                 flags.append(("ALTERED", pid, (f"{where}: step {n} {step.get('op')!r} does "
                               f"not turn {word} into {after}")))
                 break
-            if step["op"] == "letterValue":
+            if step["op"] == "letterValue" and ops is ALTERATION_OPS:
                 off = sorted({f"{a}={d}, elsewhere {values[a]}" for a, d in zip(word, after) if values.setdefault(a, d) != d})
                 if off:
                     flags.append(("ALTERED", pid, f"{where}: one letter is one digit throughout, not {'; '.join(off)}"))
@@ -1738,7 +1752,8 @@ def check_preamble(puzzle, flags):
 def check_digits(puzzle, flags):
     """`digits: true` is the digits waiver: squares may hold a digit. It is
     a bool, is not a numerical's (those are all digits already), and is stale
-    when no solution holds a digit."""
+    when the puzzle has solutions and none holds a digit (one still unsolved
+    may be flagged ahead of its fill, Listener 3069)."""
     if "digits" not in puzzle:
         return
     pid = puzzle.get("id")
@@ -1746,7 +1761,8 @@ def check_digits(puzzle, flags):
         flags.append(("SHAPE", pid, f"digits is true or absent, never {puzzle['digits']!r}"))
     elif puzzle.get("numeric") is True:
         flags.append(("SHAPE", pid, "digits beside numeric: a numerical's squares are all digits already"))
-    elif not any(re.search(r"[0-9]", e.get("solution") or "") for e in puzzle.get("entries") or []):
+    elif any(e.get("solution") for e in puzzle.get("entries") or []) \
+            and not any(re.search(r"[0-9]", e.get("solution") or "") for e in puzzle.get("entries") or []):
         flags.append(("SHAPE", pid, "digits: true but no solution holds a digit: drop the flag"))
 
 

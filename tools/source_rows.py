@@ -196,6 +196,10 @@ def digits_waived(puzzle):
     return (puzzle or {}).get("digits") is True
 
 
+#: Each letter written as its place in the alphabet, A=1 to Z=26 (Listener 2211: J is 1 and 0, in two squares).
+_POSITIONS = r"\bsubstituting\s+for\s+each\s+letter\s+its\s+numerical\s+position\s+in\s+the\s+alphabet\b"
+ALPHABET_POSITIONS = re.compile("(?i)" + _POSITIONS)
+
 #: A preamble that says squares hold figures ("the missing letters must be entered figuratively", Genius 204;
 #: "figures must be substituted for any of the following Roman numerals", Listener 1313;
 #: "entered the numerical equivalents of the letters of the solutions", Listener 834).
@@ -204,6 +208,7 @@ DIGITS_STATED = re.compile(
     r"|\b(?:squares?|cells?|entries|answers|solutions)\s+(?:contain|hold|have|take)\s+(?:digits?|numerals?|figures?)\b"
     r"|\bfigures\s+must\s+be\s+substituted\s+for\b"
     r"|\b(?:numerical|numeric)\s+equivalents?\s+of\s+(?:the|their|its|all)\s+letters\b"
+    r"|" + _POSITIONS +
     # A 6x6 Playfair square holds 36 characters: the 26 letters and the ten digits.
     r"|\bPlayfair\b[^\n]{0,200}?\b6\s*(?:[x\u00d7]|by)\s*6\b")
 
@@ -283,7 +288,9 @@ COUNTS_STATED = re.compile(
     r"[^.:;]{0,100}?\b(?:excluding|exclusive of)\s+(?:the|an?|any|one)\s+(?:\w+\s+){0,2}?(?:words?|syllables?|letters?)\b"
     # or that the title tells how an answer changes on its way into the diagram (Listener 1387, "No N.E.W.S. from
     # Abroad": the printed solution has seven squares for its Canada (12))
-    r"|\blights?\b[^.]{0,80}?\bentered\b[^.]{0,40}?\bin accordance with the instructions?\s+(?:\w+\s+){0,2}?(?:in|by) the title\b")
+    r"|\blights?\b[^.]{0,80}?\bentered\b[^.]{0,40}?\bin accordance with the instructions?\s+(?:\w+\s+){0,2}?(?:in|by) the title\b"
+    # or that the count is of a hidden word taken out before entry (Listener 2201)
+    r"|\bnumbers\s+after\s+clues\s+indicate\s+the\s+lengths\s+of\s+hidden\s+words\s+to\s+be\s+discarded\b")
 
 
 def counts_waived(puzzle):

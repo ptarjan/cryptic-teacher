@@ -119,6 +119,7 @@ assert rc == 1 and puzzle is None and "went unread" in said[-1], said
 for text, waived in (("Some of the enumerations are wrong.", True), ("Wrong counts are given for six clues.", True),
                      ("The lights belong to the clues and are to be entered in the diagram in accordance with the "
                       "instruction implied in the title.", True),
+                     ("Numbers after clues indicate the lengths of hidden words to be discarded.", True),
                      ("Clues are to be read in accordance with the instruction in the title.", False),
                      ("Each across clue contains a misprint in the definition.", False),
                      ("Numbers in brackets are the lengths of the entries.", False)):

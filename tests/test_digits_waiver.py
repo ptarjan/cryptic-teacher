@@ -69,6 +69,9 @@ same("flag with no preamble passes", flags, [])
 stale = with_(digits=True, preamble=PRE, entries=[entry(1, "FIRST", 0, 0)], dimensions={"cols": 5, "rows": 1})
 flags, _ = shape_flags(stale)
 same("flag with no digit solution is stale", len(flags) == 1 and "drop the flag" in flags[0][2], True)
+unsolved = with_(digits=True, preamble=PRE, entries=[{**entry(1, "FIRST", 0, 0), "solution": ""}],
+                 dimensions={"cols": 5, "rows": 1})
+same("an unsolved puzzle may be flagged ahead of its fill", shape_flags(unsolved)[0], [])
 flags, _ = shape_flags(with_(digits=False, preamble=PRE))
 same("digits is true or absent", len(flags) == 1, True)
 

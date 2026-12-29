@@ -324,6 +324,12 @@ check("a cipher's alphabet in order promises no message", True, not hm.device_ki
 check("misprints that spell a phrase still do", True, hm.device_kinds(
     "Each clue contains a misprint; the correct letters, in clue order, spell a phrase.") == ["misprint"])
 
+# "the 26 letters of the alphabet" explains a pangram (listener-4082).
+check("the 26 letters of the alphabet promise no message", True, not hm.device_kinds(
+    "The grid contains all 26 letters of the alphabet."))
+check("26 letters that spell something still do", True, bool(hm.device_kinds(
+    "The 26 letters omitted from the answers, in clue order, spell a phrase.")))
+
 if fails:
     raise SystemExit(1 if fails else 0)
 print("all hidden-message checks passed")

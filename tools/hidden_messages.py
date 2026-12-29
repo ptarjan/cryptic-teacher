@@ -358,6 +358,8 @@ READ_TOGETHER = re.compile(
     r"|\b(these|such|the|discarded|extra|superfluous|additional|omitted|surplus)\s+"
     r"((\d+|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|"
     r"sixteen|seventeen|eighteen|nineteen|twenty)\s+)?(letters|omissions)\b"
+    # not "the 26 letters of the alphabet", which explains a pangram (listener-4082)
+    r"(?!(?<=\b26 letters)\s+of\s+the\s+alphabet\b)"
     r"|\bsuperfluous\s+material\b"
     r"|\bfirst\s+letters\b|\bthese\s+(spell|form|give|generate|indicate|suggest|can)\b"
     r"|" + SPELLS, re.I)
