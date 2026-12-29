@@ -1665,7 +1665,9 @@ def unnumbered_puzzle(fgl, laid, rows, lines, numbers, preamble):
     said = {int(n) for n in puzzle_integrity.UNNUMBERED_CLUES.findall(preamble)}
     if said != {len(lines)} or len(rest) != len(lines):
         return None, {}, f"{len(rest)} lights with no clue and {len(lines)} clue lines, where the preamble counts {sorted(said)}"
-    counts = sorted(sum(enumeration.counts(line["clue"].get("enumeration") or "")) for line in lines)
+    # a count that withholds its breaks, "(7, two words)", stays in the text (enumeration.worded)
+    counts = sorted(sum(enumeration.counts(line["clue"].get("enumeration") or ""))
+                    or (enumeration.worded(line["clue"]["text"]) or (0,))[0] for line in lines)
     if counts != sorted(size for *_, size in rest):
         return None, {}, "the lengths of the lights with no clue are not the counts of the clue lines"
     puzzle, last = fgl.build({**laid, "clues": given}, rows), max(numbers.values())
@@ -2882,6 +2884,28 @@ def printed_repeats(puzzle, by, readers):
         names = set(by.get(light) or ())
         if light in shared and len(names & set(readers)) >= 2 and names - set(readers):
             e["clue"]["printedRepeat"] = True
+
+
+def printed_references(pid, puzzle, by, readers, own=()):
+    """{"<id>/<light>": row}: a source_clue_wrong row, live for this run from here, for each clue with a number inside it that
+    names a light by number and direction ("Some 1A are: ..."), which is what lets the write gate tell the setter's own
+    reference from a neighbour's clue number (puzzle_integrity.printed_reference). Only on what printed_repeats asks: two
+    readers or more who typed the clue alike, and a closer look off the page picture that read it the same. `own`: our
+    reading's {light: (text, count)}, the words the row corrects."""
+    import interleaved
+    from puzzle_integrity import printed_reference
+    texts = {held_copies.light_of(e): t for e in puzzle["entries"] if (t := (e.get("clue") or {}).get("text"))}
+    numbered = {k for k, why in interleaved.interleaved_clues(texts).items() if why.startswith("holds a clue number inside its text")}
+    seen = [e for e in puzzle["entries"] if (light := held_copies.light_of(e)) in numbered
+            and len(set(by.get(light) or ()) & set(readers)) >= 2 and set(by[light]) - set(readers)
+            and printed_reference(pid, light, texts, texts[light])]
+    was = [{**e, "clue": {"text": (dict(own).get(held_copies.light_of(e)) or ("",))[0]}} for e in seen]
+    served = {f"{pid}/{held_copies.light_of(e)}": e["clue"]["text"] for e in was}
+    rows = held_copies.scan_rows(pid, {"entries": [{**e, "clue": {}} for e in seen]}, {"entries": seen}, by)
+    rows = {key: [served[key], *row[1:]] for key, row in rows.items()}
+    for key, row in rows.items():
+        source_rows.SOURCE_CLUE_WRONG[tuple(key.split("/", 1))] = tuple(row)
+    return rows
 
 
 def worded_misfit(puzzle):
@@ -4803,6 +4827,7 @@ def main(argv=None):
             row["result"] = why
             return
         printed_repeats(puzzle, by, pages[pid])
+        references = printed_references(pid, puzzle, by, pages[pid], own)
         stem = stem_of[pid]
         if why := (typed_preamble(puzzle, pages[pid], looks_of.get(stem, {}), stem) or unfiled_lines(puzzle, pages[pid], stem)
                    or held_copies.refused_write(pid, puzzle)):
@@ -4811,7 +4836,7 @@ def main(argv=None):
         row["result"], wrote = write_checked(tool, series, puzzle, args.file, dated_of(series))
         shown[pid] = wrote or puzzle
         if row["result"] == "filed":
-            new = typed_record(pid, own, wrote, by)
+            new = {**references, **typed_record(pid, own, wrote, by)}
             sharded_table.update("source_clue_wrong", new)
             row["rows"] = len(new)
 
@@ -5248,6 +5273,7 @@ def main(argv=None):
                 printed_twice(puzzle, {n: held_copies.typed_clues([d / f"{stem_of[pid]}.txt"])[0] or {}
                                        for n, d in pages[pid].items()})
                 printed_repeats(puzzle, by, pages[pid])
+                printed_references(pid, puzzle, by, pages[pid], own)
                 if preamble:
                     puzzle["preamble"] = preamble
                 why = mark_page(pid, puzzle) or lost_print(puzzle, typings, preamble)

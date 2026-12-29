@@ -7,7 +7,7 @@ import copy
 import os
 import sys
 
-from _check import indented as check, fails
+from _check import detailed_below as check, fails
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
 import apply_solution
@@ -398,10 +398,13 @@ check("lights with no number take the numbers after the last printed one", bare 
       and [(e["number"], e["direction"], e.get("unnumbered", False)) for e in bare["entries"]] == [
           (1, "across", False), (2, "across", False), (3, "across", True), (1, "down", False), (4, "down", True), (5, "down", True)]
       and paths(bare) == [] and numbering(bare) == [], str((why, bare and (paths(bare), numbering(bare)))))
+WORDED = [*FREE[:2], {"clue": {"text": "g (3, two words)"}}]
+check("a count in words is read off its line", file_typed_pages.unnumbered_puzzle(Fgl, clued(NUMBERED), OPEN, WORDED, FEW, COUNTED)[0])
 check("another count of lines, in the preamble or the list, or other lengths, is refused", all(
     file_typed_pages.unnumbered_puzzle(Fgl, clued(NUMBERED), OPEN, lines, FEW, told)[2] for lines, told in (
         (FREE, COUNTED.replace("3", "4")), (FREE[:2], COUNTED), (FREE[:2], COUNTED.replace("3", "2")),
-        ([*FREE[:2], {"clue": {"text": "g", "enumeration": "4"}}], COUNTED))))
+        ([*FREE[:2], {"clue": {"text": "g", "enumeration": "4"}}], COUNTED),
+        ([*FREE[:2], {"clue": {"text": "g (4, two words)"}}], COUNTED))))
 check("an unnumbered light out of its place, without its flag, or on another page is refused", all(spoilt(bare, change) for change in (
     lambda p: p["entries"][4].update(number=5) or p["entries"][5].update(number=4), lambda p: p["entries"][2].pop("unnumbered"),
     lambda p: p["entries"][0].update(unnumbered=True), lambda p: p["offGrid"].pop(), lambda p: p.pop("looseClues"),
