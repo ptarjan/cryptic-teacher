@@ -16,6 +16,8 @@ from pathlib import Path
 
 import _path  # puts tools/ on sys.path
 import apply_solution
+import puzzle_integrity
+import source_rows
 import clue_text
 import clues_only
 import puzzle_schema
@@ -112,6 +114,28 @@ if problems or sorted(e["length"] for e in entries or []) != [3, 6, 6, 13]:
 # One answer under two letters keeps both in its label, "(A,J) ", and neither is part of its definition.
 if clue_text.LETTER_LABEL.sub("", "(A,J) Planted clue") != "Planted clue":
     fails.append("a two-letter label is read as part of the clue")
+
+# A misprinted count: nothing fills a count's length in the grid, so the one clue whose count is wrong is placed by
+# the lights left over and their crossings.
+counts = lambda rec, at, n: rec["clues"]["unplaced"][at].update(length=n, clue={**rec["clues"]["unplaced"][at]["clue"], "enumeration": str(n)})
+misprinted, _ = held(GRID, ANSWERS, LABELS)
+counts(misprinted, 0, 6)
+puzzle, _, problems = apply_solution.promote_clues_only(misprinted, fill)
+if problems or clues_only.misprinted_counts(misprinted) != 1:
+    fails.append(f"a count the grid proves misprinted refused its jigsaw: {problems}")
+else:
+    ran = {**puzzle, "entries": [{**e, "solution": want[entry_id(e)]} for e in puzzle["entries"]]}
+    if source_rows.jigsaw_misprints(ran) != {"1-across"}:
+        fails.append(f"the filed puzzle does not excuse its misprinted light alone: {source_rows.jigsaw_misprints(ran)}")
+    flags = []
+    puzzle_integrity.check_length(ran, ran["entries"], flags)
+    if any("1-across" in str(f) for f in flags):
+        fails.append(f"the integrity check refuses the misprinted count: {flags}")
+# Counts that match the grid excuse no answer of another length, and one misprint does not excuse two.
+if not clues_only.fit_jigsaw(record, {"unplaced": ["ABCDEF", *ANSWERS[1:]]})[2]:
+    fails.append("an answer of the wrong length was placed where the counts match the grid")
+if not clues_only.fit_jigsaw(misprinted, {"unplaced": [ANSWERS[0], "HIJKLM", *ANSWERS[2:]]})[2]:
+    fails.append("two answers disagreeing with their counts passed on one misprint")
 
 square = [".....", ".#.#.", ".....", ".#.#.", "....."]
 both = ["ABCDE", "FGHIJ", "KLMNO", "APFQK", "CRHSM", "ETJUO"]

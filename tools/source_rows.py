@@ -3,6 +3,7 @@
 
 Model layer: nothing here writes."""
 
+import collections
 import functools
 import json
 import re
@@ -705,6 +706,23 @@ def _seen_texts():
 def seen_print(text):
     """Whether the clue `text`, letter for letter, was seen printed on a scan (PRINTED_LETTERS)."""
     return (text or "") in _seen_texts()
+
+
+def jigsaw_misprints(puzzle):
+    """The entry ids of a jigsaw whose printed count its own grid proves
+    misprinted: every light has one clue and one count, and these, whose counts
+    are not their lengths, are exactly as many as the lengths no count is left
+    to fill (clues_only.misprinted_counts). No row names them: the file shows
+    it. A jigsaw whose counts do match the lights excuses none."""
+    entries = puzzle.get("entries") or []
+    if not puzzle.get("cluesUnplaced") or any(e.get("group") or e.get("alteration") for e in entries):
+        return set()
+    said = {entry_id(e): sum(enumeration.counts(e["clue"].get("enumeration"))) for e in entries}
+    if not all(said.values()):
+        return set()
+    off = {entry_id(e) for e in entries if said[entry_id(e)] != e.get("length")}
+    short = collections.Counter(e.get("length") for e in entries) - collections.Counter(said.values())
+    return off if len(off) == sum(short.values()) else set()
 
 
 def printed_count_wrong(pid, eid, printed):

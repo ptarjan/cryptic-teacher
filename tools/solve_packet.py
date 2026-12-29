@@ -254,6 +254,9 @@ def jigsaw_packet(record):
               "lights: give it whole. An answer the instruction enters off the grid "
               "takes no light: give it too, exactly its count long."),
              "\nCLUES"]
+    if wrong := clues_only.misprinted_counts(record):
+        lines.insert(-1, (f"{wrong} of the printed counts is misprinted: the grid's lights do not match them. "
+                          "Answer what each clue gives, whatever its count says."))
     if any(clue_text.LETTER_LABEL.match(c["clue"].get("text") or "") for c in record["clues"]["unplaced"]):
         lines.insert(-1, ("A bracketed letter opening a clue, \"(A) \", is the paper's label for it (the preamble says "
                           "what it stands for), no part of its definition or wordplay."))

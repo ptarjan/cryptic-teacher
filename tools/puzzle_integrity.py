@@ -233,7 +233,7 @@ from apply_solution import (
     off_board,
 )
 from group_repair import PER_LIGHT_ENUMERATION, group_orders, prints_own_count
-from source_rows import PRINTED_COUNT_WRONG, count_lights, clue_rivals, corrected_clue, duplicated_clues, printed_count_wrong, is_grid_answer, digits_waived, held_letters, symbols_waived, counts_waived, grid_alphabet, SYMBOL_NAMES, source_clue, ALPHABET_POSITIONS
+from source_rows import PRINTED_COUNT_WRONG, count_lights, clue_rivals, corrected_clue, duplicated_clues, printed_count_wrong, is_grid_answer, digits_waived, held_letters, symbols_waived, counts_waived, grid_alphabet, jigsaw_misprints, SYMBOL_NAMES, source_clue, ALPHABET_POSITIONS
 from source_rows import SOURCE_ANSWER_WRONG, number_clues
 from puzzle_io import clued, has_words, is_continuation, puzzle_is_solved
 from puzzle_io import read_puzzle_file as read_puzzle_file, read_puzzle_view as read_puzzle_view  # re-exported
@@ -719,6 +719,7 @@ def check_length(puzzle, checkable, flags):
     pid = puzzle["id"]
     by_id = {entry_id(e): e for e in puzzle.get("entries") or []}
     group_of = groups.group_of(puzzle.get("entries") or [])
+    misprints = jigsaw_misprints(puzzle)
     for e in checkable:
         eid, solution = entry_id(e), e["solution"]
         if len(full_squares.parts(e)) != e.get("length"):
@@ -727,7 +728,7 @@ def check_length(puzzle, checkable, flags):
             continue
 
         # The paper says its counts are not the lights' (counts_waived): the grid length above holds.
-        if counts_waived(puzzle):
+        if counts_waived(puzzle) or eid in misprints:
             continue
 
         # A continuation leg ("See 23") carries no count of its own; its length
@@ -842,9 +843,10 @@ def check_unsolved_counts(puzzle, flags):
         return
     entries = puzzle.get("entries") or []
     group_of = groups.group_of(entries)
+    misprints = jigsaw_misprints(puzzle)
     for e in entries:
         eid, length = entry_id(e), e.get("length")
-        if e.get("solution") or not isinstance(length, int):
+        if eid in misprints or e.get("solution") or not isinstance(length, int):
             continue
         if len(group_of.get(eid) or [eid]) > 1 or e.get("alteration"):
             continue

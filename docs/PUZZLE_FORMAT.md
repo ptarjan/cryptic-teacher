@@ -685,7 +685,10 @@ tree.
   run is due again.
 - `grid` (clues-only records only) is the blank diagram a jigsaw's paper printed,
   rows of `.` and `#`; `bars` on such a record is a barred diagram's, as on a grid
-  puzzle (an Azed Jigsaw). `clues_only.fit_jigsaw` places the solved answers on it and
+  puzzle (an Azed Jigsaw). A printed count the grid's light lengths prove misprinted
+  (`clues_only.misprinted_counts`) stays as printed: the answer is placed by the lights left
+  over, and `source_rows.jigsaw_misprints` excuses that light's count.
+  `clues_only.fit_jigsaw` places the solved answers on it and
   refuses them unless they fill it one way. A clue of a lettered jigsaw keeps its
   label, `(A) `, which is no part of its definition or wordplay.
 - `preambleReport` (puzzle level) is the special instructions of a puzzle whose

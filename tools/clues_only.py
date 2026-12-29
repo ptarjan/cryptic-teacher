@@ -631,6 +631,22 @@ def _part_cuts(lights):
             for n, light in enumerate(lights) if light["clue"].get("enumeration")}
 
 
+def misprinted_counts(record):
+    """How many of a jigsaw's printed counts the printed diagram proves wrong:
+    the lights whose length no count is left to fill. 0 unless every clue has a
+    count and takes one light."""
+    import collections
+    import jigsaw_fit
+    rows = record.get("grid") or record.get("bars")
+    counts = [c.get("length") for c in record["clues"]["unplaced"]]
+    if not rows or not all(counts):
+        return 0
+    lengths = [n for _, _, n, _ in jigsaw_fit.slots(rows)]
+    if len(lengths) != len(counts):
+        return 0
+    return sum((collections.Counter(lengths) - collections.Counter(counts)).values())
+
+
 def fit_jigsaw(record, answers):
     """(entries, part by entry id, problems) for a jigsaw: the grid its answers
     (`answers["unplaced"]`, letters, in the printed order) interlock in
@@ -647,10 +663,13 @@ def fit_jigsaw(record, answers):
     lights, given = record["clues"]["unplaced"], answers.get("unplaced") or []
     if len(given) != len(lights):
         return None, None, [f"{len(given)} answers for {len(lights)} jigsaw clues"]
-    for n, (light, word) in enumerate(zip(lights, given), 1):
-        if light.get("length") and light["length"] != len(word):
-            return None, None, [f"clue {n}'s answer {word} is {len(word)} letters; "
-                                f"its enumeration says {light['length']}"]
+    off = [(n, light, word) for n, (light, word) in enumerate(zip(lights, given), 1)
+           if light.get("length") and light["length"] != len(word)]
+    # A misprinted count is excused only where the grid's lights prove there is one, and no more often.
+    if off and len(off) != misprinted_counts(record):
+        n, light, word = off[0]
+        return None, None, [f"clue {n}'s answer {word} is {len(word)} letters; "
+                            f"its enumeration says {light['length']}"]
     dims = record["dimensions"]
     rows = record.get("grid") or record.get("bars")
     if rows:
@@ -796,6 +815,7 @@ def _printed_jigsaw_build(record, answers):
     from file_penguin_puzzle import separators
     from groups import entry_id
     from source_rows import printed_count_wrong
+    import enumeration
     entries, parts, problems = fit_jigsaw(record, answers)
     if problems:
         return None, problems
@@ -809,7 +829,10 @@ def _printed_jigsaw_build(record, answers):
         if len(ids) > 1:
             grouped.update({i: ids for i in ids})
         if said := by_id[ids[0]]["enumeration"]:
-            seps.update(separators(ids, by_id, printed_count_wrong(record["id"], ids[0], said) or said))
+            meant = printed_count_wrong(record["id"], ids[0], said) or said
+            # A misprinted count (misprinted_counts) says nothing of where its answer's words break.
+            if len(ids) > 1 or sum(enumeration.counts(meant)) == by_id[ids[0]]["length"]:
+                seps.update(separators(ids, by_id, meant))
     puzzle = {key: record[key] for key in ("id", "number", "setter", "date", "year", "preamble") if record.get(key)}
     puzzle.update({"cluesUnplaced": True, "dimensions": record["dimensions"],
                    "source": {"url": record["source"]["url"], "gridOrigin": "published"},
