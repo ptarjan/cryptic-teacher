@@ -154,8 +154,74 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-29",
+  "check": "57 entries, 93 crossings, 0 conflicts",
+  "reopened": {
+   "27-down": "RAH"
+  },
+  "looked": {
+   "25-across": {
+    "answer": "TYRE",
+    "sure": 77,
+    "flag": false
+   },
+   "36-across": {
+    "answer": "BOLE",
+    "sure": 96,
+    "flag": false
+   },
+   "39-across": {
+    "answer": "ELM",
+    "sure": 97,
+    "flag": false
+   },
+   "42-across": {
+    "answer": "SERAI",
+    "sure": 80,
+    "flag": false
+   },
+   "43-across": {
+    "answer": "SALTS",
+    "sure": 95,
+    "flag": false
+   },
+   "49-across": {
+    "answer": "DATE",
+    "sure": 80,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "NEATH",
+    "sure": 92,
+    "flag": false
+   },
+   "11-down": {
+    "answer": "NESS",
+    "sure": 95,
+    "flag": false
+   },
+   "27-down": {
+    "answer": "RAH",
+    "sure": 68,
+    "flag": true
+   },
+   "29-down": {
+    "answer": "LAP",
+    "sure": 94,
+    "flag": false
+   },
+   "47-down": {
+    "answer": "NOB",
+    "sure": 92,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "unclued": [
   {
    "cells": [
@@ -685,7 +751,8 @@
    "length": 9,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "SWINSTEAD"
   },
   {
    "number": 8,
@@ -698,6 +765,42 @@
    "clue": {
     "text": "Still in Shakespeare, perhaps, but I could lie in either direction",
     "enumeration": "3"
+   },
+   "solution": "ENE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Still in Shakespeare, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "palindrome",
+     "indicators": [
+      {
+       "text": "I could lie in either direction",
+       "at": 35,
+       "note": "something that lies the same in either direction reads alike forwards and backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Still in Shakespeare, perhaps",
+       "at": 0,
+       "gives": "ENE",
+       "note": "these definition words give the whole answer, and the answer is itself the palindrome: it reads the same from either end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A motionless figure in a Shakespeare play might be telling untruths whichever way it faces.",
+     "walkthrough": "'Still' is the adverb, not the adjective. The three letters also abbreviate a compass point, a second glance at 'direction'.",
+     "definitionFit": "An old spelling of e'en, the poetic short form of 'even', which could mean 'still' or 'yet'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Still"
+    }
    }
   },
   {
@@ -711,6 +814,41 @@
    "clue": {
     "text": "Proclamation of the morning in official Chinese",
     "enumeration": "5"
+   },
+   "solution": "AMBAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "official Chinese",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the morning",
+       "at": 16,
+       "gives": "AM",
+       "note": "AM is the abbreviation for ante meridiem, before noon"
+      },
+      {
+       "words": "Proclamation",
+       "at": 0,
+       "gives": "BAN",
+       "note": "a ban was originally a public proclamation, as in marriage banns"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A morning announcement is made in the state language of China.",
+     "walkthrough": "'Official' is the noun here and 'Chinese' the adjective describing that person, not the name of a language.",
+     "definitionFit": "This was the title of a resident representative of the Chinese imperial government in a dependency such as Tibet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "official"
+    }
    }
   },
   {
@@ -724,6 +862,52 @@
    "clue": {
     "text": "Thus ends the declaration — this means war!",
     "enumeration": "5"
+   },
+   "solution": "SWORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this means war",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "ends",
+         "at": 5,
+         "note": "a word ends with its final letter, so only that letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Thus",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "the declaration",
+       "at": 10,
+       "gives": "WORD",
+       "note": "a word can be a declaration or promise, as in giving one's word"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An announcement closes by stating that hostilities have begun.",
+     "walkthrough": "'Means' does not say 'signifies' here: read it as the noun, a means of doing something.",
+     "definitionFit": "A blade is a means of waging war, and by extension it stands for military force itself."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "means"
+    }
    }
   },
   {
@@ -737,6 +921,36 @@
    "clue": {
     "text": "Was John Worthing's luggage ——— in the rush?",
     "enumeration": "8"
+   },
+   "solution": "STAMPEDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the rush",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "STAMPED E",
+     "parts": [
+      {
+       "words": "Was John Worthing's luggage",
+       "at": 0,
+       "note": "John Worthing in Wilde's The Importance of Being Earnest calls himself Ernest in town, so his bags might carry that initial"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody wonders what became of a stage character's bags in all the hurry.",
+     "walkthrough": "The dash leaves a gap for the solver to fill. The famous luggage in Wilde's play is the handbag in which Worthing was found as a baby.",
+     "definitionFit": "A headlong charge of cattle or of a panicking crowd is a rush."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "rush"
+    }
    }
   },
   {
@@ -750,6 +964,48 @@
    "clue": {
     "text": "Models will please not bend",
     "enumeration": "3"
+   },
+   "solution": "SIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Models will",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not",
+       "at": 19,
+       "note": "not having something means going without it, so it is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "please",
+       "at": 12,
+       "gives": "SUIT",
+       "note": "to suit someone is to please them"
+      },
+      {
+       "words": "bend",
+       "at": 23,
+       "gives": "U",
+       "note": "a U-bend is a pipe bent in the shape of that letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fashion mannequins politely refuse to stoop.",
+     "walkthrough": "'Please' is a verb to be replaced, not a polite request, and 'bend' is the plumber's.",
+     "definitionFit": "Artists' models pose for painters, so this is what they will do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "please"
+    }
    }
   },
   {
@@ -763,6 +1019,48 @@
    "clue": {
     "text": "Blunder in Paris seen in U.S. gathering",
     "enumeration": "5"
+   },
+   "solution": "BEVUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Blunder",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "U.S. gathering",
+       "at": 25,
+       "gives": "BEE",
+       "note": "a bee is an American social gathering for shared work, such as a quilting or spelling bee"
+      },
+      {
+       "words": "in Paris seen",
+       "at": 8,
+       "gives": "VU",
+       "note": "the French for 'seen' is vu"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An American crowd witnesses a faux pas in the French capital.",
+     "walkthrough": "'In Paris' tells you to put 'seen' into French, though it also hints that the whole answer was borrowed from that language.",
+     "definitionFit": "English borrowed this French noun for a mistake or slip."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Paris"
+    }
    }
   },
   {
@@ -776,6 +1074,41 @@
    "clue": {
     "text": "'E's involved in work of cleaning feet",
     "enumeration": "7"
+   },
+   "solution": "CHOREES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "feet",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "work of cleaning",
+       "at": 17,
+       "gives": "CHORE",
+       "note": "a chore is a piece of housework, such as cleaning"
+      },
+      {
+       "words": "'E's",
+       "at": 0,
+       "gives": "ES",
+       "note": "the clue's own letters are taken as they stand, without the apostrophes"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dropped-aitch Cockney is busy washing somebody's toes.",
+     "walkthrough": "The feet are metrical ones, found in verse. 'Cleaning feet' tempts you to keep together two words that belong to different halves.",
+     "definitionFit": "Each is a trochee, a metrical unit of one long and one short syllable in classical verse."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "feet"
+    }
    }
   },
   {
@@ -789,6 +1122,48 @@
    "clue": {
     "text": "As the Scots judge the City, Shakespeare's dreadful without it",
     "enumeration": "6"
+   },
+   "solution": "DECERN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As the Scots judge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without it",
+       "at": 52,
+       "note": "without can mean outside, the opposite of within, so one piece stands outside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Shakespeare's dreadful",
+       "at": 29,
+       "gives": "DERN",
+       "note": "dern is an old word, used by Shakespeare, for something dark, solemn or dread"
+      },
+      {
+       "words": "the City",
+       "at": 19,
+       "gives": "EC",
+       "note": "EC is the postal district of the City of London, its financial quarter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In Scottish opinion, Shakespeare is terrible if London is taken away.",
+     "walkthrough": "'Without' suggests that something is missing, but it has its old sense of 'outside'.",
+     "definitionFit": "In Scots law this verb means to give a judicial decree."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   },
   {
@@ -802,6 +1177,51 @@
    "clue": {
     "text": "Narrow rocky ravines having no peer",
     "enumeration": "4"
+   },
+   "solution": "NEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Narrow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "having no",
+       "at": 21,
+       "note": "having no such thing means it must be taken away"
+      },
+      {
+       "text": "rocky",
+       "at": 7,
+       "note": "rocky means unsteady or shaken about, so the letters are disturbed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ravines",
+       "at": 13
+      },
+      {
+       "words": "peer",
+       "at": 31,
+       "gives": "VIS",
+       "note": "Vis is an abbreviation for Viscount, a member of the British nobility"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some tight, stony gorges are without equal.",
+     "walkthrough": "'Narrow' looks like one more adjective for the ravines, but it stands alone. The peer is a titled one, not an equal.",
+     "definitionFit": "Both describe something achieved by a small margin, such as a close escape or a tight miss."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "peer"
+    }
    }
   },
   {
@@ -815,6 +1235,43 @@
    "clue": {
     "text": "The root of smallest range, we hear",
     "enumeration": "4"
+   },
+   "solution": "NEEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The root",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "NEEP",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 28,
+       "note": "we hear signals that a word is taken by its sound, not its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "smallest range",
+       "at": 12,
+       "gives": "NEAP",
+       "note": "a neap tide has the smallest range between high and low water"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "We are told about the origin of a very short line of hills.",
+     "walkthrough": "The range is that of the tides, between high and low water, not mountains or distance.",
+     "definitionFit": "Scots call a turnip this, and a turnip is an edible root."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "range"
+    }
    }
   },
   {
@@ -828,6 +1285,30 @@
    "clue": {
     "text": "Port tube",
     "enumeration": "4"
+   },
+   "solution": "TYRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Port",
+      "at": 0,
+      "meaning": "this was an ancient Phoenician harbour city, now in Lebanon"
+     },
+     {
+      "text": "tube",
+      "at": 5,
+      "meaning": "an inflatable rubber ring fitted round a wheel"
+     }
+    ],
+    "explanation": {
+     "surface": "It might be a pipe for passing the fortified wine.",
+     "walkthrough": "The port is a place, not a drink or the left side of a ship.",
+     "definitionFit": "The word names a Phoenician harbour city, and is also the British spelling for the air-filled rubber ring round a wheel."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Port"
+    }
    }
   },
   {
@@ -841,6 +1322,42 @@
    "clue": {
     "text": "Can't bear returning in Greenland I",
     "enumeration": "4"
+   },
+   "solution": "ETAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Greenland I",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returning",
+       "at": 11,
+       "note": "returning means going back, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Can't bear",
+       "at": 0,
+       "gives": "HATE",
+       "note": "to say you can't bear something is to say you hate it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in the Arctic dreads the thought of going home.",
+     "walkthrough": "The definition is spoken by the place itself: 'in Greenland, I'.",
+     "definitionFit": "This settlement in the far north-west was a base for polar expeditions and speaks here as 'I'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bear"
+    }
    }
   },
   {
@@ -854,6 +1371,40 @@
    "clue": {
     "text": "I'm pleading to air oxen in shambles",
     "enumeration": "9"
+   },
+   "solution": "EXORATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I'm pleading",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in shambles",
+       "at": 25,
+       "note": "in shambles means in a chaotic mess, so the letters are thoroughly mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to air oxen",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone begs for cattle to be let out of a slaughterhouse into the fresh air.",
+     "walkthrough": "A shambles was once a slaughterhouse, which is why the oxen seem at home there.",
+     "definitionFit": "This rare noun means an entreaty, an attempt to win someone over by begging."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shambles"
+    }
    }
   },
   {
@@ -866,7 +1417,8 @@
    "length": 8,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "PHILIPPI"
   },
   {
    "number": 35,
@@ -879,6 +1431,48 @@
    "clue": {
     "text": "English junket is nothing to what may be French",
     "enumeration": "5"
+   },
+   "solution": "BEANO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "English junket",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 26,
+       "note": "one piece is added to the other, so they stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "what may be French",
+       "at": 29,
+       "gives": "BEAN",
+       "note": "a French bean is a common green vegetable"
+      },
+      {
+       "words": "nothing",
+       "at": 18,
+       "gives": "O",
+       "note": "O looks like a zero, or nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pudding from England cannot compare with one that might come from France.",
+     "walkthrough": "Junket is a milk pudding, but here it means a festive outing. This British slang word began as a short form of 'beanfeast', a works party.",
+     "definitionFit": "A rowdy party or works outing is a junket, and this slang word for it is a British one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "junket"
+    }
    }
   },
   {
@@ -892,6 +1486,29 @@
    "clue": {
     "text": "Red clay wall's recess",
     "enumeration": "4"
+   },
+   "solution": "BOLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Red clay",
+      "at": 0,
+      "meaning": "a soft reddish earth, coloured by iron oxide and once used as a pigment"
+     },
+     {
+      "text": "wall's recess",
+      "at": 9,
+      "meaning": "in Scotland, a small unglazed opening or cupboard-like niche in a wall"
+     }
+    ],
+    "explanation": {
+     "surface": "There is a niche in a wall built of reddish earth.",
+     "walkthrough": "The second sense is Scottish. Neither is the commonest meaning of the word, which is the trunk of a tree.",
+     "definitionFit": "One spelling covers a reddish iron-rich earth and, in Scots, a niche or small opening in masonry."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -905,6 +1522,45 @@
    "clue": {
     "text": "Omit the end of a tragedy from Shakespeare",
     "enumeration": "3"
+   },
+   "solution": "LET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Omit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "the end of",
+       "at": 5,
+       "note": "the end of something is its closing part, here the second half"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a tragedy from Shakespeare",
+       "at": 16,
+       "gives": "HAMLET",
+       "note": "Hamlet is one of Shakespeare's tragedies"
+      },
+      {
+       "gives": "HAM"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The final scene of a Shakespeare play is to be cut.",
+     "walkthrough": "'Omit' sounds like an instruction to remove something, but nothing is removed. The sense is Shakespeare's own, so his name helps twice.",
+     "definitionFit": "Shakespeare uses this short verb in the old sense of leaving something out or forbearing to do it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Omit"
+    }
    }
   },
   {
@@ -918,6 +1574,35 @@
    "clue": {
     "text": "Wood for the witch's broom?",
     "enumeration": "3"
+   },
+   "solution": "ELM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wood for the witch's broom?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Wood for the witch's broom?",
+       "at": 0,
+       "note": "a tree whose name can follow 'witch' or 'wych'; a witch's broom is also a dense tuft of twigs growing on a diseased tree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "What timber does a sorceress choose for her flying stick?",
+     "walkthrough": "The pun is on 'witch', which is also a spelling of 'wych', an old word for a pliant tree.",
+     "definitionFit": "The witch (or wych) variety is a well-known European tree, so its timber would suit a sorceress."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "witch's"
+    }
    }
   },
   {
@@ -931,6 +1616,35 @@
    "clue": {
     "text": "Being unfurnished it's no place for wives!",
     "enumeration": "5"
+   },
+   "solution": "SERAI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Being unfurnished it's no place for wives!",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Being unfurnished it's no place for wives!",
+       "at": 0,
+       "note": "one word names both a bare inn for Eastern caravans and, loosely, a sultan's palace with its harem"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A house without furniture will not do for married women.",
+     "walkthrough": "Travellers brought their own bedding to such an inn. The word was also used for a seraglio, which would indeed be a place for wives.",
+     "definitionFit": "A caravan inn offered bare rooms with no furnishings, unlike the harem palace that shares its name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wives"
+    }
    }
   },
   {
@@ -944,6 +1658,30 @@
    "clue": {
     "text": "I revive old tarpaulins",
     "enumeration": "5"
+   },
+   "solution": "SALTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I revive",
+      "at": 0,
+      "meaning": "strong-smelling crystals are held under the nose of someone who has fainted"
+     },
+     {
+      "text": "old tarpaulins",
+      "at": 9,
+      "meaning": "tarpaulin is an old nickname for a sailor, and these are experienced ones"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone restores worn-out waterproof sheets.",
+     "walkthrough": "A tarpaulin was once a sailor as well as a sheet, and gives us the short form 'tar'.",
+     "definitionFit": "Smelling crystals bring round someone who has fainted, and seasoned sailors were once called tarpaulins."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "tarpaulins"
+    }
    }
   },
   {
@@ -957,6 +1695,47 @@
    "clue": {
     "text": "Ancient craft before long will become something crusty",
     "enumeration": "5"
+   },
+   "solution": "ARGOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "something crusty",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 14,
+       "note": "before says that one piece stands ahead of the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ancient craft",
+       "at": 0,
+       "gives": "ARGO",
+       "note": "the Argo was the ship in which Jason sought the Golden Fleece"
+      },
+      {
+       "words": "long",
+       "at": 21,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old boat will soon be covered with a hard coating.",
+     "walkthrough": "'Before long' reads as 'soon', but its two words do separate jobs.",
+     "definitionFit": "This is the hard deposit, or tartar, that forms a crust inside wine vessels."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "craft"
+    }
    }
   },
   {
@@ -969,7 +1748,8 @@
    "length": 6,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "ATHENS"
   },
   {
    "number": 48,
@@ -982,6 +1762,47 @@
    "clue": {
     "text": "A princely fellow, I leave a queen's attendant",
     "enumeration": "3"
+   },
+   "solution": "RAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A princely fellow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "leave",
+       "at": 21,
+       "note": "to leave is to go away, so something departs from the word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a queen's attendant",
+       "at": 27,
+       "gives": "IRAS",
+       "note": "Iras waits on Cleopatra in Shakespeare's Antony and Cleopatra"
+      },
+      {
+       "words": "I",
+       "at": 19,
+       "gives": "I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A royal gentleman says goodbye to a lady-in-waiting.",
+     "walkthrough": "The queen is Cleopatra, whose two waiting women are Charmian and Iras.",
+     "definitionFit": "In Ethiopia this title was held by a prince or a great noble."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leave"
+    }
    }
   },
   {
@@ -995,6 +1816,35 @@
    "clue": {
     "text": "Reckon it's often made by Americans for dessert",
     "enumeration": "4"
+   },
+   "solution": "DATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reckon",
+      "at": 0,
+      "meaning": "to work out how old something is"
+     },
+     {
+      "text": "it's often made by Americans",
+      "at": 7,
+      "meaning": "an arrangement to go out with someone romantically, a term that came from the United States"
+     },
+     {
+      "text": "for dessert",
+      "at": 36,
+      "meaning": "a sweet brown fruit from a palm tree, often eaten after a meal"
+     }
+    ],
+    "explanation": {
+     "surface": "Apparently people in the United States like to cook this pudding.",
+     "walkthrough": "'Reckon' looks like 'I suppose', but it is one of three separate definitions.",
+     "definitionFit": "The word covers working out something's age, a romantic appointment in American usage, and a sweet palm fruit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "made"
+    }
    }
   },
   {
@@ -1008,6 +1858,54 @@
    "clue": {
     "text": "Peeler from Portofino seen here before wives get back",
     "enumeration": "6"
+   },
+   "solution": "SBIRRO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Peeler from Portofino seen here",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "get back",
+       "at": 45,
+       "note": "to get back is to return, so the run of letters is read from its far end"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "before",
+         "at": 32,
+         "gives": "OR",
+         "note": "or is an archaic word for before, as in 'or ever'"
+        },
+        {
+         "words": "wives",
+         "at": 39,
+         "gives": "RIBS",
+         "note": "a rib is an old jocular word for a wife, from the story of Eve being made from Adam's"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Italian with a potato knife is spotted before the women come home.",
+     "walkthrough": "'Peeler' is old British slang for a policeman, after Sir Robert Peel, who founded London's force. Portofino is there only to make this one Italian.",
+     "definitionFit": "This is an Italian word for a police officer, and Portofino is an Italian resort."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Peeler"
+    }
    }
   },
   {
@@ -1021,6 +1919,42 @@
    "clue": {
     "text": "No old trout, he drinks in pub and bistro",
     "enumeration": "6"
+   },
+   "solution": "ALEVIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No old trout",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "he drinks in pub",
+       "at": 14,
+       "gives": "ALE",
+       "note": "ale is what a man might drink in a pub"
+      },
+      {
+       "words": "bistro",
+       "at": 35,
+       "gives": "VIN",
+       "note": "vin, French for wine, is what he would drink in a bistro"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man who is no cantankerous old woman enjoys himself in bars and French restaurants.",
+     "walkthrough": "'Old trout' is a British insult for an unpleasant old woman, but here the fish is meant. 'Drinks' serves both the pub and the bistro.",
+     "definitionFit": "A newly hatched fish still carrying its yolk sac is a very young trout or salmon, certainly not an old one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "trout"
+    }
    }
   },
   {
@@ -1034,6 +1968,40 @@
    "clue": {
     "text": "I can't obscure the clown I once was",
     "enumeration": "5"
+   },
+   "solution": "ANTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the clown I once was",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "obscure",
+       "at": 8,
+       "note": "to obscure something is to disguise it, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I can't",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A former circus performer finds it impossible to hide his past.",
+     "walkthrough": "'Once' marks an old sense: the word now usually means a silly prank.",
+     "definitionFit": "This was formerly a noun for a buffoon or grotesque performer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "obscure"
+    }
    }
   },
   {
@@ -1047,6 +2015,31 @@
    "clue": {
     "text": "Down under — to the man from Rhyl?",
     "enumeration": "5"
+   },
+   "solution": "NEATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Down under",
+      "at": 0,
+      "meaning": "a poetic short form of a word meaning below, usually printed with an apostrophe"
+     },
+     {
+      "text": "to the man from Rhyl",
+      "at": 13,
+      "meaning": "a town in South Wales, which lies far down the map from Rhyl on the north Welsh coast"
+     }
+    ],
+    "explanation": {
+     "surface": "What does Australia mean to a Welshman?",
+     "walkthrough": "Rhyl is a seaside resort in North Wales, so the clue wants a Welsh place name, not Australia.",
+     "definitionFit": "It is a poetic word for 'below', and also a South Wales town, a long way down the map from Rhyl."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Down"
+    }
    }
   },
   {
@@ -1060,6 +2053,55 @@
    "clue": {
     "text": "One who decides premium loses heart in perplexity",
     "enumeration": "6"
+   },
+   "solution": "UMPIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who decides",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in perplexity",
+       "at": 36,
+       "note": "in perplexity means in a confused state, so the letters are muddled"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "loses heart",
+         "at": 24,
+         "note": "to lose heart is to give up what lies at the very centre"
+        }
+       ],
+       "parts": [
+        {
+         "words": "premium",
+         "at": 16
+        },
+        {
+         "gives": "M"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The person setting an insurance charge becomes discouraged and confused.",
+     "walkthrough": "'One who decides premium' sounds like an insurance assessor, but the definition stops at 'decides'.",
+     "definitionFit": "An official in cricket or tennis gives the rulings during play."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "premium"
+    }
    }
   },
   {
@@ -1073,6 +2115,48 @@
    "clue": {
     "text": "Compute sum in coppers to produce heaviness",
     "enumeration": "6"
+   },
+   "solution": "SADDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to produce heaviness",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "coppers",
+       "at": 15,
+       "gives": "SEN",
+       "note": "a sen is a Japanese or Malaysian coin of very low value, so it can serve as small change"
+      },
+      {
+       "words": "Compute sum",
+       "at": 0,
+       "gives": "ADD",
+       "note": "to add is to work out a sum"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Counting up a pile of small change makes for a weighty total.",
+     "walkthrough": "The heaviness is of heart, not of a pocket full of coins.",
+     "definitionFit": "Heaviness is an old word for grief, so to cause it is to make someone sorrowful."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heaviness"
+    }
    }
   },
   {
@@ -1086,6 +2170,58 @@
    "clue": {
     "text": "What could be best outside before a water-ice?",
     "enumeration": "6"
+   },
+   "solution": "SORBET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a water-ice",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 19,
+       "note": "outside means that one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "What could be",
+         "at": 0,
+         "note": "what could be suggests another possible form, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "best",
+         "at": 14
+        }
+       ]
+      },
+      {
+       "words": "before",
+       "at": 27,
+       "gives": "OR",
+       "note": "or is an archaic word for before, as in 'or ever'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders what would go down well in the open air ahead of a frozen dessert.",
+     "walkthrough": "'Before' does not set the order here: it is replaced by an old word with the same meaning.",
+     "definitionFit": "Both name a frozen dessert of sweetened fruit juice, made without cream."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "before"
+    }
    }
   },
   {
@@ -1099,6 +2235,40 @@
    "clue": {
     "text": "Prove Spenser's rite is wrong",
     "enumeration": "4"
+   },
+   "solution": "TRIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prove Spenser's",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "is wrong",
+       "at": 21,
+       "note": "something wrong is out of order, so the letters need rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rite",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You are asked to show that a poet's ceremony is mistaken.",
+     "walkthrough": "Edmund Spenser, the Elizabethan poet, is often named to signal an archaic spelling.",
+     "definitionFit": "To prove once meant to test, and this is how Edmund Spenser spelt 'try'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Prove"
+    }
    }
   },
   {
@@ -1112,6 +2282,41 @@
    "clue": {
     "text": "Draw on every old practice",
     "enumeration": "6"
+   },
+   "solution": "ALLURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Draw on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "every",
+       "at": 8,
+       "gives": "ALL",
+       "note": "every one of a group is all of them"
+      },
+      {
+       "words": "old practice",
+       "at": 14,
+       "gives": "URE",
+       "note": "ure is an obsolete word for use or practice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist sketches over each piece of former work.",
+     "walkthrough": "To 'draw on' here has nothing to do with pencils: it means to lead someone forward.",
+     "definitionFit": "To entice someone is to draw them on by attraction."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Draw"
+    }
    }
   },
   {
@@ -1125,6 +2330,41 @@
    "clue": {
     "text": "Three in one good light",
     "enumeration": "7"
+   },
+   "solution": "BENELUX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Three in one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "good",
+       "at": 13,
+       "gives": "BENE",
+       "note": "bene is Latin and Italian for well, as in 'nota bene'"
+      },
+      {
+       "words": "light",
+       "at": 18,
+       "gives": "LUX",
+       "note": "lux is Latin for light, and a unit of illumination"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A single fine lamp does the work of a trio.",
+     "walkthrough": "'Three in one' suggests the Trinity or a triple lamp, but the three are neighbouring countries.",
+     "definitionFit": "Belgium, the Netherlands and Luxembourg are three countries joined in one economic union."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Three"
+    }
    }
   },
   {
@@ -1138,6 +2378,31 @@
    "clue": {
     "text": "The point of many an abstract idea",
     "enumeration": "4"
+   },
+   "solution": "NESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The point",
+      "at": 0,
+      "meaning": "a headland or cape, often part of a place name"
+     },
+     {
+      "text": "of many an abstract idea",
+      "at": 10,
+      "meaning": "a suffix that turns adjectives such as 'kind' or 'sad' into abstract nouns"
+     }
+    ],
+    "explanation": {
+     "surface": "A great deal of theoretical thinking has some purpose.",
+     "walkthrough": "The point is one on a map. The same letters are also the tail end of many abstract nouns.",
+     "definitionFit": "A headland is a point of land, and as a suffix the same letters form abstract nouns from adjectives."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "point"
+    }
    }
   },
   {
@@ -1150,7 +2415,8 @@
    "length": 5,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "SCONE"
   },
   {
    "number": 13,
@@ -1163,6 +2429,42 @@
    "clue": {
     "text": "A sign Scotch mist is lifting",
     "enumeration": "4"
+   },
+   "solution": "WORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sign",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "is lifting",
+       "at": 19,
+       "note": "lifting means going up, so in a down entry the letters are read from the bottom"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Scotch mist",
+       "at": 7,
+       "gives": "DROW",
+       "note": "drow is a Scots ... for a drizzling mist"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is reason to think the Highland weather is clearing.",
+     "walkthrough": "The mist is a genuine Scots term, not the whisky drink or the British catchphrase for something imagined.",
+     "definitionFit": "In language a unit of meaning, written or spoken, is a sign standing for a thing or idea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sign"
+    }
    }
   },
   {
@@ -1176,6 +2478,52 @@
    "clue": {
     "text": "Cell-like elements found in 50% of dicotyledons",
     "enumeration": "6"
+   },
+   "solution": "CYTOID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cell-like",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "elements found in",
+       "at": 10,
+       "note": "the elements of something are its separate parts, which can be put together in another order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "50% of",
+         "at": 28,
+         "note": "50% of a word is half of it, here the opening half"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dicotyledons",
+         "at": 35
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Half of a large group of plants contain tiny structures resembling cells.",
+     "walkthrough": "Dicotyledons are plants with two seed leaves, but only the spelling of the word matters.",
+     "definitionFit": "The prefix cyto- refers to biological cells, and the ending -oid means 'resembling'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "elements"
+    }
    }
   },
   {
@@ -1189,6 +2537,41 @@
    "clue": {
     "text": "Water Board makes it safe for ingestion",
     "enumeration": "7"
+   },
+   "solution": "EATABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "safe for ingestion",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Water",
+       "at": 0,
+       "gives": "EA",
+       "note": "ea is a dialect word for a river or stream, long used in crosswords for water"
+      },
+      {
+       "words": "Board",
+       "at": 6,
+       "gives": "TABLE",
+       "note": "a board is an old word for a dining table, as in 'bed and board'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The local utility company purifies what comes out of the tap.",
+     "walkthrough": "A Water Board was a British public body supplying water, but here the two words are treated separately.",
+     "definitionFit": "Food that is fit to be consumed can be swallowed without harm."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Board"
+    }
    }
   },
   {
@@ -1202,6 +2585,41 @@
    "clue": {
     "text": "What's maenad twining in her hair?",
     "enumeration": "6"
+   },
+   "solution": "ANADEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What's maenad twining in her hair?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "twining",
+       "at": 14,
+       "note": "twining means twisting together, so the letters are twisted into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "maenad",
+       "at": 7
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A frenzied follower of Bacchus is decorating her locks.",
+     "walkthrough": "The whole clue serves as the definition, and part of it is the wordplay too. Maenads were the wild female followers of Bacchus.",
+     "definitionFit": "This is a wreath or garland for the head, just what a female reveller of Bacchus would wear."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "twining"
+    }
    }
   },
   {
@@ -1215,6 +2633,48 @@
    "clue": {
     "text": "In black and white, the very thing felt for",
     "enumeration": "6"
+   },
+   "solution": "PITIED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "felt for",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "black and white",
+       "at": 3,
+       "gives": "PIED",
+       "note": "pied means having two colours, often black and white, as in a pied wagtail"
+      },
+      {
+       "words": "the very thing",
+       "at": 20,
+       "gives": "IT",
+       "note": "it can mean exactly what is wanted, as in 'that's it'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody groped about for just the right object in a monochrome setting.",
+     "walkthrough": "'In black and white' usually means 'in print', and 'felt for' suggests groping in the dark; neither sense is wanted.",
+     "definitionFit": "To have felt for someone is to have had compassion for them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "felt"
+    }
    }
   },
   {
@@ -1228,6 +2688,43 @@
    "clue": {
     "text": "Low relation turns up",
     "enumeration": "3"
+   },
+   "solution": "MOO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Low",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turns up",
+       "at": 13,
+       "note": "to turn up is to go upwards, so in a down entry the letters are read from the bottom"
+      }
+     ],
+     "parts": [
+      {
+       "words": "relation",
+       "at": 4,
+       "gives": "OOM",
+       "note": "oom is the Afrikaans word for uncle"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A disreputable member of the family arrives.",
+     "walkthrough": "'Low' looks like an insult to the relation, but it is a verb describing the noise of cattle.",
+     "definitionFit": "To low is to make the sound of a cow."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Low"
+    }
    }
   },
   {
@@ -1254,6 +2751,48 @@
    "clue": {
     "text": "Miner's bed is hard — I got out",
     "enumeration": "4"
+   },
+   "solution": "SILL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Miner's bed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "got out",
+       "at": 24,
+       "note": "got out means left, so something is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "is hard",
+       "at": 12,
+       "gives": "ISILL",
+       "note": "ill can mean hard or difficult, as in 'ill to please', and 'is' stands as printed"
+      },
+      {
+       "words": "I",
+       "at": 22,
+       "gives": "I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pit worker rises because his mattress is uncomfortable.",
+     "walkthrough": "The bed is a layer of rock, not something to sleep in.",
+     "definitionFit": "Miners use this word for a bed or stratum of rock."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bed"
+    }
    }
   },
   {
@@ -1267,6 +2806,30 @@
    "clue": {
     "text": "A Scot's jumped round",
     "enumeration": "3"
+   },
+   "solution": "LAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A Scot's jumped",
+      "at": 0,
+      "meaning": "a Scots past tense of the verb 'leap'"
+     },
+     {
+      "text": "round",
+      "at": 16,
+      "meaning": "one circuit of a track"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone from Scotland leapt about.",
+     "walkthrough": "'Round' looks like an adverb telling where the Scot jumped, but it is a noun.",
+     "definitionFit": "In Scots it is an old past tense of 'leap', and in racing it is a single circuit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    }
    }
   },
   {
@@ -1279,7 +2842,8 @@
    "length": 7,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "EPHESUS"
   },
   {
    "number": 32,
@@ -1292,6 +2856,41 @@
    "clue": {
     "text": "May be heard after having died on board",
     "enumeration": "4"
+   },
+   "solution": "SOBS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "May be heard after",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "on board",
+       "at": 31,
+       "gives": "SS",
+       "note": "on board means in a ship, that is, in an SS (steamship)"
+      },
+      {
+       "words": "having died",
+       "at": 19,
+       "gives": "OB",
+       "note": "ob. is short for the Latin obiit, meaning died"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "After a death at sea, some noise might still reach the listener.",
+     "walkthrough": "'After' completes the thought of the definition: these are the noises that follow a death.",
+     "definitionFit": "Mourners weep noisily, so such sounds may be heard after a death."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "board"
+    }
    }
   },
   {
@@ -1305,6 +2904,40 @@
    "clue": {
     "text": "I'll decay to pure old dust as before",
     "enumeration": "7"
+   },
+   "solution": "POULDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dust as before",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "I'll decay to",
+       "at": 0,
+       "note": "to decay is to break up, so the letters fall apart and settle in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pure old",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A speaker reflects that the body will crumble into the earth it came from.",
+     "walkthrough": "'As before' marks an obsolete spelling and is not part of the burial-service thought of returning to dust.",
+     "definitionFit": "This is an obsolete spelling of 'powder', which is a fine dust."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "before"
+    }
    }
   },
   {
@@ -1318,6 +2951,42 @@
    "clue": {
     "text": "Greedily swallow up what won't sell in bookshop",
     "enumeration": "4"
+   },
+   "solution": "PLUG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "what won't sell in bookshop",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 17,
+       "note": "in a down entry, up means the letters are read from the bottom"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Greedily swallow",
+       "at": 0,
+       "gives": "GULP",
+       "note": "to gulp is to swallow hastily or greedily"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hungry reader devours the unsold stock.",
+     "walkthrough": "'Swallow up' looks like one phrase, but the two words do different jobs.",
+     "definitionFit": "In old American book-trade slang, this was a volume that nobody would buy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -1331,6 +3000,48 @@
    "clue": {
     "text": "Glory of a ring in bark",
     "enumeration": "5"
+   },
+   "solution": "BOAST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Glory",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bark",
+       "at": 19,
+       "gives": "BAST",
+       "note": "bast is the inner bark of a tree, used for fibre"
+      },
+      {
+       "words": "a ring",
+       "at": 9,
+       "gives": "O",
+       "note": "the letter O is shaped like a ring"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is splendour in a circular mark on a tree trunk.",
+     "walkthrough": "'Glory' is to be read as a verb, or as the thing one is proud of, not as splendour.",
+     "definitionFit": "To glory in something is to brag about it with pride."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bark"
+    }
    }
   },
   {
@@ -1344,6 +3055,48 @@
    "clue": {
     "text": "What the public should know without hesitation is outlandish",
     "enumeration": "6"
+   },
+   "solution": "EXOTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "outlandish",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 28,
+       "note": "without means lacking, so something is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "What the public should know",
+       "at": 0,
+       "gives": "EXOTERIC",
+       "note": "exoteric means suitable for the general public, the opposite of esoteric"
+      },
+      {
+       "words": "hesitation",
+       "at": 36,
+       "gives": "ER",
+       "note": "er is a sound made when hesitating"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Whatever people ought to be told straight away is quite bizarre.",
+     "walkthrough": "'Without hesitation' reads as 'at once', but it is an instruction to remove something.",
+     "definitionFit": "Outlandish first meant foreign, and so strange or striking."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outlandish"
+    }
    }
   },
   {
@@ -1357,6 +3110,44 @@
    "clue": {
     "text": "Heartland — there eland and I play the goat",
     "enumeration": "4"
+   },
+   "solution": "TAHR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the goat",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "and I play",
+       "at": 24,
+       "note": "to play is to move about freely: the answer, 'I', joins the other animal and together their letters are shuffled to make a longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Heartland",
+       "at": 0
+      },
+      {
+       "words": "eland",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In the middle of the country, an antelope and I act foolishly.",
+     "walkthrough": "The answer itself is the 'I' of the clue: with 'eland' it can be rearranged as 'Heartland'.",
+     "definitionFit": "This is a wild, shaggy Himalayan animal related to sheep and domestic goats."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "goat"
+    }
    }
   },
   {
@@ -1370,6 +3161,40 @@
    "clue": {
     "text": "Lease out what's left after recent fire",
     "enumeration": "5"
+   },
+   "solution": "EASLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "what's left after recent fire",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 6,
+       "note": "out can mean wrong or out of place, so the letters are disordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lease",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The landlord should rent whatever survived the blaze.",
+     "walkthrough": "'Lease out' looks like one instruction from the property trade, but the words do separate jobs.",
+     "definitionFit": "This is a dialect word for hot ashes, the remains of something that has just burned."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Lease"
+    }
    }
   },
   {
@@ -1383,6 +3208,49 @@
    "clue": {
     "text": "Degraded but Roman? No, I'll bear the stripes",
     "enumeration": "3"
+   },
+   "solution": "ABA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I'll bear the stripes",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "No",
+       "at": 20,
+       "note": "no says that something is not wanted, so it is removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Degraded",
+       "at": 0,
+       "gives": "ABASED",
+       "note": "abased means lowered or degraded"
+      },
+      {
+       "words": "but Roman",
+       "at": 9,
+       "gives": "SED",
+       "note": "the Latin for 'but' is sed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A disgraced soldier denies being from Rome but agrees to be whipped.",
+     "walkthrough": "The stripes are woven, not left by a whip or worn by a sergeant.",
+     "definitionFit": "This is a coarse Arab cloth, or a garment made from it, often with a striped pattern."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stripes"
+    }
    }
   },
   {
@@ -1396,6 +3264,42 @@
    "clue": {
     "text": "What yields oil may be brightened up",
     "enumeration": "3"
+   },
+   "solution": "TIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What yields oil",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 34,
+       "note": "in a down entry, up means the letters are read from the bottom"
+      }
+     ],
+     "parts": [
+      {
+       "words": "brightened",
+       "at": 23,
+       "gives": "LIT",
+       "note": "lit means given light, and so made brighter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An oil well might look better for a lick of paint.",
+     "walkthrough": "'Brightened up' looks like one phrase, but 'up' has a separate job.",
+     "definitionFit": "This is another name for sesame, whose seeds are pressed for cooking oil."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -1409,6 +3313,31 @@
    "clue": {
     "text": "Knave or one better",
     "enumeration": "3"
+   },
+   "solution": "NOB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Knave",
+      "at": 0,
+      "meaning": "in the card game cribbage, the jack of the same suit as the card turned up, worth a point"
+     },
+     {
+      "text": "one better",
+      "at": 9,
+      "meaning": "slang for a person of wealth or high social standing"
+     }
+    ],
+    "explanation": {
+     "surface": "Is he a rogue, or can he go one up on that?",
+     "walkthrough": "In cribbage the holder of the right jack scores 'one for his ...'. 'Better' is a noun here, as in 'one's betters'.",
+     "definitionFit": "It is the scoring jack in cribbage, and also slang for someone of superior rank."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "better"
+    }
    }
   }
  ]
