@@ -8,7 +8,8 @@ import annotation
 from annotation import assembly, wordplay_letters
 from hidden_messages import block_letters
 
-from validate_base import types_of, letters
+from az_letters import letters
+from validate_base import types_of
 from validate_anagram import multiset_diff
 
 # Mechanisms where the blocks legitimately do not add up to the answer: a

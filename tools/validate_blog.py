@@ -10,7 +10,8 @@ from source_rows import load_source_table
 from puzzle_io import blog_facts_for
 from groups import entry_id
 
-from validate_base import types_of, letters
+from az_letters import letters
+from validate_base import types_of
 from validate_anagram import multiset_diff
 from validate_definition import LINKING_WORDS
 

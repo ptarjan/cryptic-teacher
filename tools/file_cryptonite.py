@@ -67,7 +67,7 @@ import puzzle_paths
 import reconstruct_grid as rg
 import series as series_meta
 from fetch_puzzle import puzzle_path
-from validate_base import letters  # an answer's A-Z, accents folded
+from az_letters import letters  # an answer's A-Z, accents folded
 
 TOOL = "tools/file_cryptonite.py"
 URL = "https://github.com/aviaefrat/cryptonite"

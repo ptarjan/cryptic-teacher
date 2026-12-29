@@ -3,7 +3,8 @@
 Moved out of validate_annotations.py unchanged; that module re-exports every name here.
 """
 
-from validate_base import types_of, letters
+from az_letters import letters
+from validate_base import types_of
 
 SOUND_TYPES = ("homophone", "spoonerism")
 

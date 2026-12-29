@@ -14,7 +14,7 @@ import source_rows
 import apply_solution
 import puzzle_integrity
 import annotation
-import validate_base
+import az_letters
 from _check import got_want_below as same, fails
 
 
@@ -34,10 +34,10 @@ flags = []
 puzzle_integrity.check_digits(bare, flags)
 same("flag without preamble passes the check", flags, [])
 same("as_held keeps figures", apply_solution.as_held(bare, "127 Hours"), "127HOURS")
-same("held_letters keeps figures", source_rows.held_letters(bare, "127 Hours", validate_base.letters), "127HOURS")
+same("held_letters keeps figures", source_rows.held_letters(bare, "127 Hours", az_letters.letters), "127HOURS")
 plain = puzzle(entry("HOURS"))
 same("no flag: figures stripped", apply_solution.as_held(plain, "127 Hours"), "HOURS")
-same("no flag: held_letters is letters", source_rows.held_letters(plain, "127 Hours", validate_base.letters), "HOURS")
+same("no flag: held_letters is letters", source_rows.held_letters(plain, "127 Hours", az_letters.letters), "HOURS")
 same("no flag: a digit solution is refused", source_rows.is_grid_answer("127HOURS", plain), False)
 same("spacing counts a figure as a square", annotation.spaced("127HOURS", {
     "solution": "127HOURS", "clue": {"text": "c", "enumeration": "3,5"}}), "127 HOURS")

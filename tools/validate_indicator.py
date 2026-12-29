@@ -10,7 +10,8 @@ import definitions
 from annotation import whole_anagram
 from find_answer_leaks import _run, named, pieces_of, says
 
-from validate_base import TYPE_NAMES, types_of, indicator_texts, letters, words_of
+from az_letters import letters
+from validate_base import TYPE_NAMES, types_of, indicator_texts, words_of
 from validate_link import link_vocabulary
 from validate_definition import DEFINITION_STOPWORDS
 

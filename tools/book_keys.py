@@ -61,7 +61,7 @@ import book_queue
 import clue_text
 import puzzle_paths
 import reprints
-from validate_base import letters as _letters
+from az_letters import letters as _letters
 from puzzle_io import read_puzzle_file
 from groups import entry_id
 

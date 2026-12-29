@@ -456,7 +456,7 @@ const hintWord = (n) => n + (n === 1 ? " hint" : " hints");
   const L = t.L;
   const bare = (x) => String(x || "").toUpperCase().replace(/[^A-Z]/g, "");
   {
-    // An accented letter is its plain letter, as in tools/validate_base.letters: the whole-answer anagram is found.
+    // An accented letter is its plain letter, as in tools/az_letters.letters: the whole-answer anagram is found.
     const g = { fodder: "CAFÉ", gives: "FACE" }, h = { fodder: "ABC", gives: "CAB" };
     check(L.ringAnagram({ answer: "XXXX", assembly: { anagrams: [h, g] } }) === g, "ringAnagram: CAFÉ is four letters, the longer fodder");
   }

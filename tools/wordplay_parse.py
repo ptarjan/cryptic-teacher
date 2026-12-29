@@ -7,7 +7,7 @@ here imports it. A test that patches a name moved here patches it here: the func
 import html
 import re
 
-import validate_base
+import az_letters
 
 # Expression name -> stored op.
 OPS = {"ana": "anagram", "rev": "reversal", "ins": "container", "del": "deletion",
@@ -37,8 +37,8 @@ class WordplayError(ValueError):
     """A parse or evaluation failure, worded for the model to act on."""
 
 
-#: A-Z, accents folded (É is E), everything else dropped: validate_base owns it.
-letters = validate_base.letters
+#: A-Z, accents folded (É is E), everything else dropped: az_letters owns it.
+letters = az_letters.letters
 
 
 def parts_of(node):

@@ -117,4 +117,8 @@ STANDS = {
     # printed (noCluePrinted), which a stored page reading never carries. So no read or join changes.
     "106cceed928f2a95": "7d58117a6e786072",  # the readKey: laptop_ocr.read_key, warm_first
     "369d7b9a12fe1f49": "d946937a5ed42a1a",  # file_gale_listener's join_key
+    # validate_base.letters moved to az_letters.letters, the same definitions under another module's name. So no read
+    # or join changes.
+    "be1c137b6c460b5c": "7d58117a6e786072",  # the readKey: laptop_ocr.read_key, warm_first
+    "bd51dbcc0137778c": "d946937a5ed42a1a",  # file_gale_listener's join_key
 }

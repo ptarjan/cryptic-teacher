@@ -11,7 +11,8 @@ import wordplay
 import annotation
 import definitions
 
-from validate_base import letters, words_of, spelled_by_pieces
+from az_letters import letters
+from validate_base import words_of, spelled_by_pieces
 from validate_link import link_vocabulary, redo_vocabulary
 from validate_shape_base import _walk, _clue_words, CONNECTIVE_WORDS, _accounted_words
 from validate_shape_ops import (

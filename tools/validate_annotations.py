@@ -113,8 +113,9 @@ from puzzle_paths import (  # one glob, one id resolver
 
 # ruff: noqa: F401
 # The moved checks: every name that used to live here is still validate_annotations.X.
+from az_letters import letters
 from validate_base import (
-    ROOT, TYPE_NAMES, types_of, indicator_texts, check_type, is_authored, _load_words, WORDS, letters,
+    ROOT, TYPE_NAMES, types_of, indicator_texts, check_type, is_authored, _load_words, WORDS,
     _starts, _whole_word, words_of,
 )
 from validate_walkthrough import (

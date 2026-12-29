@@ -9,7 +9,8 @@ import groups
 import provenance
 from groups import entry_id
 
-from validate_base import types_of, letters
+from az_letters import letters
+from validate_base import types_of
 
 # A cold solve's answer its own annotator would not stand behind. Every answer
 # an official key later overturned had one of two marks on it, and every fill

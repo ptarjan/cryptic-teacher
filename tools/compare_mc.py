@@ -29,7 +29,7 @@ import re
 import statistics
 import site_words  # needs the sys.path line above
 import clue_types
-from validate_base import letters as _whole_word
+from az_letters import letters as _whole_word
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MC_DIR = ROOT / "tools" / "data" / "minutecryptic"

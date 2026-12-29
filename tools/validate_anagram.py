@@ -12,7 +12,8 @@ from source_rows import load_source_table
 from find_answer_leaks import light_solutions
 from groups import entry_id
 
-from validate_base import ROOT, types_of, letters
+from az_letters import letters
+from validate_base import ROOT, types_of
 from validate_walkthrough import MAX_CRYPTIC_DEFINITIONS
 
     # Deliberately NOT checked: -LY (plenty of adverbs don't end in -ly: "always"),

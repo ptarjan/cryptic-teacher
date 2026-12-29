@@ -10,7 +10,7 @@ scan). Both give [letters corrected, evidence]; the row filed is
 import corroborate
 import source_rows
 from groups import entry_id
-from validate_base import letters
+from az_letters import letters
 
 # A key's misprint is a slipped letter or two; more is a different answer.
 TYPO_LETTERS = 2

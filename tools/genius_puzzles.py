@@ -43,7 +43,7 @@ import sys
 import urllib.error
 from pathlib import Path
 import enumeration
-from validate_base import letters  # an answer's A-Z, accents folded
+from az_letters import letters  # an answer's A-Z, accents folded
 import fetch_fifteensquared as fsq
 import file_blog_puzzles
 import filing

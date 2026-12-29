@@ -54,7 +54,7 @@ from puzzle_io import enumeration_separators, flatten_clue, has_words, read_puzz
 from fetch_wayback import maybe_gunzip  # shared Wayback plumbing
 import series as series_meta  # puzzle_id(), default_setter(), day_count_number()
 from groups import entry_id
-from validate_base import letters  # an answer's A-Z, accents folded
+from az_letters import letters  # an answer's A-Z, accents folded
 
 URL = "https://metro.co.uk/puzzles/cryptic-crossword/"
 SERIES = "metro"

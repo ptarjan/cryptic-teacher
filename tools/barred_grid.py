@@ -33,7 +33,7 @@ import json
 import math
 from collections import defaultdict
 from itertools import product
-from validate_base import letters  # an answer's A-Z, accents folded
+from az_letters import letters  # an answer's A-Z, accents folded
 
 SIZE = 12
 

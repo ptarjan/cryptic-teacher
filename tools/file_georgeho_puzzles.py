@@ -50,7 +50,7 @@ import series as series_meta
 import times_grids as tg
 from fetch_puzzle import puzzle_path
 from puzzle_io import read_puzzle_file
-from validate_base import letters  # an answer's A-Z, accents folded
+from az_letters import letters  # an answer's A-Z, accents folded
 
 
 TOOL = "tools/file_georgeho_puzzles.py"

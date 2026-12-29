@@ -57,7 +57,7 @@ import media_manifest as mm
 import mtime_cache
 import puzzle_paths
 import series as series_meta
-from validate_base import letters as _letters
+from az_letters import letters as _letters
 from fetch_common import span
 from fetch_puzzle import puzzle_files, puzzle_path
 from puzzle_write import write_puzzle_file

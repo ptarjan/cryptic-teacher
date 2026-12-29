@@ -44,7 +44,7 @@ The mark is shown beside the explanation, which a solver opens only once the
 clue is solved or revealed: it would hint that the definition is a pun.
 """
 import re
-from validate_base import letters as _letters
+from az_letters import letters as _letters
 
 TIGHT = 0.5
 

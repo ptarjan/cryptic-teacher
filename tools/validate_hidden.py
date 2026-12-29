@@ -7,7 +7,8 @@ import functools
 import re
 from annotation import assembly
 
-from validate_base import types_of, indicator_texts, letters, words_of
+from az_letters import letters
+from validate_base import types_of, indicator_texts, words_of
 from validate_link import joints
 
 # A word, with any apostrophe or hyphen inside it: "friend's" and

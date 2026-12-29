@@ -10,7 +10,8 @@ import re
 from pathlib import Path
 
 import wordplay
-from validate_base import indicator_texts, letters, _starts, words_of
+from az_letters import letters
+from validate_base import indicator_texts, _starts, words_of
 
 # A link word stands in for an equals sign. CORE_LINKS states the rule: it may
 # assert equivalence (is, are, 's), derivation (gives, makes, becomes, yields,

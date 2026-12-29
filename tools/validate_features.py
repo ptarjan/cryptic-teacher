@@ -8,7 +8,8 @@ import annotation
 import definitions
 import quotes
 
-from validate_base import indicator_texts, WORDS, letters, _whole_word, words_of, spelled_by_pieces
+from az_letters import letters
+from validate_base import indicator_texts, WORDS, _whole_word, words_of, spelled_by_pieces
 from validate_walkthrough import FILLER_WORDS
 
 # A clue may hide its answer across the join between its own words and another

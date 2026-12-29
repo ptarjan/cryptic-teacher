@@ -56,7 +56,7 @@ import sys
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
-from validate_base import letters  # an answer's A-Z, accents folded
+from az_letters import letters  # an answer's A-Z, accents folded
 import enumeration  # a clue's printed counts; tools/enumeration.py
 import fetch_common  # the command line the daily fetchers share
 from reconstruct_grid import grid_of, light_cells, lights_from_grid, lights_of

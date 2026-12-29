@@ -14,7 +14,7 @@ from _check import plain as check, fails
 TOOLS = Path(__file__).resolve().parent.parent / "tools"
 TABLE = "tools/data/layers.json"
 #: The exceptions listed, those of deleted files included. Lower it with each one removed; never raise it.
-CEILING = 186
+CEILING = 183
 
 
 def imported(text):

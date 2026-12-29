@@ -75,7 +75,7 @@ import gitio
 import json_merge
 import provenance
 import puzzle_paths
-from validate_base import letters  # an answer's A-Z, accents folded
+from az_letters import letters  # an answer's A-Z, accents folded
 from groups import cells, entry_id, leader_of
 
 ROOT = Path(__file__).resolve().parent.parent

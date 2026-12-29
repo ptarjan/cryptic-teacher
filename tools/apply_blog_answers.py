@@ -50,7 +50,7 @@ import fetch_wp_blog
 import lean_tables
 import parse_timesforthetimes as ptt
 import provenance
-from validate_base import letters as _letters
+from az_letters import letters as _letters
 from puzzle_write import write_puzzle_file
 from index_build import reindex_from_deploy_once
 from puzzle_io import read_puzzle_file

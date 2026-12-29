@@ -220,7 +220,7 @@ import redaction
 import style_profile
 import reprints
 import series as series_meta
-import validate_base
+import az_letters
 import wordplay
 from apply_solution import (
     check_fill,
@@ -1480,7 +1480,7 @@ def check_definition_sources(puzzle, flags):
                       f"permute the sourced entries: each is some entry's source exactly once"))
 
 
-_alpha = validate_base.letters
+_alpha = az_letters.letters
 
 
 #: A clue that sends the solver to the preamble: "See preamble", "(see the

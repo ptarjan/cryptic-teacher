@@ -57,8 +57,8 @@ from fetch_puzzle import puzzle_files  # one glob, one reader, one puzzles/ for 
 from puzzle_io import blog_facts_for, read_puzzle_view  # one glob, one reader, one puzzles/ for every tool
 from shims import blog_annotation, with_blog_facts  # one glob, one reader, one puzzles/ for every tool
 import puzzle_paths
-import validate_base
-from validate_base import letters  # an answer's A-Z, accents folded
+import az_letters
+from az_letters import letters  # an answer's A-Z, accents folded
 from groups import entry_id
 
 REPO = Path(__file__).resolve().parent.parent
@@ -175,7 +175,7 @@ def hidden_span(clue, fragment, answer):
     """
     fs, fe = span_of(clue, fragment)
     letters = [i for i in range(fs, fe) if clue[i].isalpha()]
-    want = validate_base.letters(answer)
+    want = az_letters.letters(answer)
     if not want:                # an answer of digits hides no letters
         raise SystemExit(f"og card: {answer!r} has no letters to find in {fragment!r}")
     for k in range(len(letters) - len(want) + 1):
