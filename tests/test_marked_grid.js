@@ -2,40 +2,36 @@
 
      node tests/test_marked_grid.js
 
-   cryptic-30066 with a text in a black square and a dotted line under a white one: each is drawn there and nowhere
-   else, and without the keys the grid has neither. */
+   A 3x2 grid whose last square is black: a text in that square and a dotted line under the first one are each drawn
+   there and nowhere else, and without the keys the grid has neither. */
 "use strict";
-const { boot } = require("../tools/fake_dom.js");
-const { plain: check, fails } = require("./_check.js");
+const { app, element } = require("./_app.js");
+const { main, plain: check } = require("./_check.js");
 
-const { registry, app } = boot({ query: "?p=cryptic-30066", storage: { "ct:nux": "9" },
-                                 expose: ["S", "buildModel", "renderGrid"] });
-const { S } = app;
-const { cols, rows } = S.P.dimensions;
-const squares = Array.from({ length: cols * rows }, (_, i) => ({ x: i % cols, y: Math.floor(i / cols) }));
-const black = squares.find(({ x, y }) => !S.cells[y][x]);
-const white = squares.find(({ x, y }) => y + 1 < rows && S.cells[y][x] && S.cells[y + 1][x]);
-const at = ({ x, y }) => y * cols + x;
+const across = (number, y, solution) => ({ number, direction: "across", position: { x: 0, y }, length: solution.length,
+                                           solution, clue: { text: "A clue" } });
+const PUZZLE = { id: "test-1", dimensions: { cols: 3, rows: 2 }, bars: [".r.", "..."],
+                 entries: [across(1, 0, "ABC"), across(2, 1, "DE")] };
 
-function draw(keys) {
-  Object.assign(S.P, keys);
-  app.buildModel();
-  app.renderGrid();
-  const cells = registry.grid.children;
-  const where = (test) => cells.map((el, i) => (test(el) ? i : -1)).filter((i) => i >= 0).join();
-  return { text: cells[at(black)].innerHTML, marks: where((el) => /class="mark"/.test(el.innerHTML)),
-           dots: where((el) => el.classList.contains("dot-b")), bars: where((el) => el.classList.contains("bar-b")) };
-}
+main(async () => {
+  const { S } = await app("state"), { buildModel } = await app("model"), { renderGrid } = await app("grid");
+  function draw(keys) {
+    S.P = { ...PUZZLE, ...keys };
+    S.cur = { x: 0, y: 0, dir: "across" };
+    buildModel();
+    const cells = element("grid").children = [];
+    renderGrid();
+    const where = (test) => cells.map((el, i) => (test(el) ? i : -1)).filter((i) => i >= 0).join();
+    const wearing = (cls) => where((el) => el.classList.contains(cls));
+    return { size: cells.length, last: cells[5].innerHTML, marks: where((el) => /class="mark"/.test(el.innerHTML)),
+             dots: [wearing("dot-r"), wearing("dot-b")].join("/"), bars: [wearing("bar-r"), wearing("bar-b")].join("/") };
+  }
 
-const bare = draw({});
-check(bare.marks === "" && bare.dots === "", "a grid with neither key draws neither");
-const row = ".".repeat(cols);
-const drawn = draw({
-  marked: [{ ...black, text: "↘", black: true }],
-  dotted: Array.from({ length: rows }, (_, y) => (y === white.y ? row.slice(0, white.x) + "b" + row.slice(white.x + 1) : row)),
+  const bare = draw({});
+  check(bare.size === 6 && bare.marks === "" && bare.dots === "/" && bare.bars === "1/",
+    "a grid with neither key draws its bars alone: " + JSON.stringify(bare));
+  const drawn = draw({ marked: [{ x: 2, y: 1, text: "↘", black: true }], dotted: ["b..", "..."] });
+  check(drawn.marks === "5" && drawn.last.includes("↘\uFE0E"),
+    "a black square's text is drawn in it alone, as plain type: " + drawn.last);
+  check(drawn.dots === "/0" && drawn.bars === "1/", "the dotted line is drawn under its square, and is no bar");
 });
-check(drawn.marks === String(at(black)) && drawn.text.includes("↘\uFE0E"),
-  "a black square's text is drawn in it alone, as plain type: " + drawn.text);
-check(drawn.dots === String(at(white)) && drawn.bars === "", "the dotted line is drawn under its square, and is no bar");
-
-process.exit(fails.length ? 1 : 0);
