@@ -35,8 +35,79 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-29",
+  "check": "57 entries, 64 crossings, 0 conflicts",
+  "reopened": {
+   "7-down": "RED"
+  },
+  "looked": {
+   "14-across": {
+    "answer": "ELOI",
+    "sure": 77,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "EST",
+    "sure": 96,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "REAP",
+    "sure": 85,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "LEH",
+    "sure": 80,
+    "flag": false
+   },
+   "40-across": {
+    "answer": "HAT",
+    "sure": 93,
+    "flag": false
+   },
+   "46-across": {
+    "answer": "DOP",
+    "sure": 95,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "EFT",
+    "sure": 30,
+    "flag": true
+   },
+   "9-down": {
+    "answer": "NULL",
+    "sure": 82,
+    "flag": false
+   },
+   "10-down": {
+    "answer": "DSO",
+    "sure": 92,
+    "flag": false
+   },
+   "12-down": {
+    "answer": "PITCH",
+    "sure": 73,
+    "flag": false
+   },
+   "39-down": {
+    "answer": "DIOR",
+    "sure": 97,
+    "flag": false
+   },
+   "48-down": {
+    "answer": "KANT",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "unclued": [
   {
    "cells": [
@@ -707,6 +778,53 @@
    "clue": {
     "text": "Where in equatorial Africa it becomes crazy after daybreak",
     "enumeration": "4"
+   },
+   "solution": "IPPY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where in equatorial Africa",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "it becomes",
+       "at": 27,
+       "note": "it becomes says the place turns into a longer word once something is added, so work back from that word"
+      },
+      {
+       "text": "after",
+       "at": 44,
+       "note": "after means standing behind an extra piece, so that front piece must be taken away to leave the place"
+      }
+     ],
+     "parts": [
+      {
+       "words": "crazy",
+       "at": 38,
+       "gives": "DIPPY",
+       "note": "dippy is slang for crazy"
+      },
+      {
+       "words": "daybreak",
+       "at": 50,
+       "gives": "D",
+       "note": "the break, or start, of the word day is D"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some African settlement goes wild each morning once the sun is up.",
+     "walkthrough": "The place, put behind the start of 'day', makes a slang word for crazy. It is a small town in the Central African Republic.",
+     "definitionFit": "Ippy is a town in the Central African Republic, close to the equator."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "daybreak"
+    }
    }
   },
   {
@@ -720,6 +838,34 @@
    "clue": {
     "text": "Protector for those seeking to make impressions",
     "enumeration": "4"
+   },
+   "solution": "ELOI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Protector for those seeking to make impressions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Protector for those seeking to make impressions",
+       "at": 0,
+       "note": "the protector is a patron saint, and the impressions are cut or stamped in metal by engravers and goldsmiths"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The impressions are not social ones: they are made in metal. The saint is also known as Eligius.",
+     "definitionFit": "Saint Eloi (Eligius) is the patron of goldsmiths, engravers and other metalworkers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "impressions"
+    }
    }
   },
   {
@@ -733,6 +879,29 @@
    "clue": {
     "text": "Latin is added for maximum effect",
     "enumeration": "3"
+   },
+   "solution": "EST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Latin is",
+      "at": 0,
+      "meaning": "the Latin word for 'is', third person singular, as in 'id' followed by it"
+     },
+     {
+      "text": "added for maximum effect",
+      "at": 9,
+      "meaning": "a suffix that turns an adjective into its superlative, the maximum degree"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Is' looks like the verb of the sentence, but it is the word to translate. The maximum effect is grammatical.",
+     "definitionFit": "It is the Latin verb meaning 'is', and the suffix that makes a superlative, as in 'greatest'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "is"
+    }
    }
   },
   {
@@ -746,6 +915,40 @@
    "clue": {
     "text": "A pass degree is not very inspiring",
     "enumeration": "4"
+   },
+   "solution": "COLD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not very inspiring",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A pass",
+       "at": 0,
+       "gives": "COL",
+       "note": "a col is a pass between mountains"
+      },
+      {
+       "words": "degree",
+       "at": 7,
+       "gives": "D"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A university qualification without honours fails to impress anybody.",
+     "walkthrough": "'A pass degree' is an ordinary degree without honours; cut the phrase in two and the pass is in the mountains.",
+     "definitionFit": "Something that leaves people unmoved or without enthusiasm, as in 'it left me cold'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pass"
+    }
    }
   },
   {
@@ -759,6 +962,44 @@
    "clue": {
     "text": "Sounds like slush but it comes out in the wash",
     "enumeration": "4"
+   },
+   "solution": "OUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it comes out in the wash",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "OUSE",
+     "indicators": [
+      {
+       "text": "Sounds like",
+       "at": 0,
+       "note": "sounds like means that a word is to be spoken, and its sound written with another spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "slush",
+       "at": 12,
+       "gives": "OOZE",
+       "note": "ooze is soft wet mud or slush"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something muddy is removed from the clothes by laundering.",
+     "walkthrough": "'The wash' has lost its capital letter: the Wash is a large bay on the east coast of England, where this river meets the sea.",
+     "definitionFit": "The Great Ouse is an English river that flows out into the Wash, a bay of the North Sea."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wash"
+    }
    }
   },
   {
@@ -772,6 +1013,47 @@
    "clue": {
     "text": "A clot needing oil to dispel",
     "enumeration": "3"
+   },
+   "solution": "ASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A clot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "needing",
+       "at": 7,
+       "note": "needing means lacking, so something is missing from the longer word and has to be left off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to dispel",
+       "at": 19,
+       "gives": "ASSOIL",
+       "note": "assoil is an old word that Spenser used for to dispel"
+      },
+      {
+       "words": "oil",
+       "at": 15,
+       "note": "these letters are the ones the longer word has and the entry lacks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A blockage has to be loosened with a dose of lubricant.",
+     "walkthrough": "The clot is British slang for a stupid person, not a lump of blood.",
+     "definitionFit": "Clot and ass are both informal words for a stupid person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "clot"
+    }
    }
   },
   {
@@ -785,6 +1067,59 @@
    "clue": {
     "text": "Bad collapse — circle gone — in the theatre!",
     "enumeration": "7"
+   },
+   "solution": "SCALPEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the theatre",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Bad",
+       "at": 0,
+       "note": "bad can mean spoiled or faulty, so the letters are put into a wrong order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "gone",
+         "at": 22,
+         "note": "gone means departed, so a piece is taken out before the rest is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "collapse",
+         "at": 4
+        },
+        {
+         "words": "circle",
+         "at": 15,
+         "gives": "O",
+         "note": "a circle is the shape of the letter O"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Part of the auditorium has fallen down during a disastrous evening at the playhouse.",
+     "walkthrough": "The circle looks like the balcony of a playhouse, but the theatre is the surgical kind.",
+     "definitionFit": "A surgeon's knife is found in use in an operating theatre."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "theatre"
+    }
    }
   },
   {
@@ -798,6 +1133,30 @@
    "clue": {
     "text": "To shave badly is to leave stubble",
     "enumeration": "4"
+   },
+   "solution": "REAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To shave badly",
+      "at": 0,
+      "meaning": "Shakespeare uses the harvest verb of a chin in Henry IV Part 1, where a newly cut beard looks like a stubble-land"
+     },
+     {
+      "text": "to leave stubble",
+      "at": 18,
+      "meaning": "to cut a field of corn, so that only the short stalks stand"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Hotspur's lord in Henry IV Part 1 has a chin 'new reap'd' that 'show'd like a stubble-land at harvest-home'; stubble suits both chin and field.",
+     "definitionFit": "Harvesting corn leaves stubble in the field, and Shakespeare applies the same verb to a roughly cut beard."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stubble"
+    }
    }
   },
   {
@@ -811,6 +1170,41 @@
    "clue": {
     "text": "Fish that produces gas — disgusting!",
     "enumeration": "4"
+   },
+   "solution": "OPAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "gas",
+       "at": 19,
+       "gives": "O",
+       "note": "O is the chemical symbol for the gas oxygen"
+      },
+      {
+       "words": "disgusting",
+       "at": 25,
+       "gives": "PAH",
+       "note": "pah is an exclamation of disgust"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some seafood has an unpleasant effect on the digestion.",
+     "walkthrough": "The dash and exclamation mark matter: 'disgusting!' is something a person exclaims.",
+     "definitionFit": "The opah, or kingfish, is a large brightly coloured sea fish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gas"
+    }
    }
   },
   {
@@ -824,6 +1218,34 @@
    "clue": {
     "text": "Asiatic wool mart, cashmere, of course",
     "enumeration": "3"
+   },
+   "solution": "LEH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Asiatic wool mart, cashmere, of course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Asiatic wool mart, cashmere, of course",
+       "at": 0,
+       "note": "cashmere names the goods and also, in its old spelling, the region where this trading town stands"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Cashmere is an old spelling of Kashmir, so the clue names both the wool and the place.",
+     "definitionFit": "Leh, the chief town of Ladakh in the old state of Kashmir, was a caravan centre for the wool trade."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cashmere"
+    }
    }
   },
   {
@@ -837,6 +1259,48 @@
    "clue": {
     "text": "Surprise. Gentile about fifty-fifty!",
     "enumeration": "5"
+   },
+   "solution": "GOLLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Surprise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 18,
+       "note": "about can mean surrounding, so one piece is wrapped round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Gentile",
+       "at": 10,
+       "gives": "GOY",
+       "note": "goy is a Jewish word for a Gentile"
+      },
+      {
+       "words": "fifty-fifty",
+       "at": 24,
+       "gives": "LL",
+       "note": "L is the Roman numeral for fifty, and here there are two of them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A non-Jewish person is unexpectedly willing to share things equally.",
+     "walkthrough": "'Fifty-fifty' looks like an equal share, but it is a pair of Roman numerals.",
+     "definitionFit": "Golly is an exclamation that expresses surprise."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fifty-fifty"
+    }
    }
   },
   {
@@ -850,6 +1314,47 @@
    "clue": {
     "text": "Sweet nothings? Partly bitter",
     "enumeration": "3"
+   },
+   "solution": "OES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sweet nothings",
+      "at": 0,
+      "note": "a nothing is a round O, and here there is more than one of them"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Partly",
+       "at": 16,
+       "note": "partly means only some of a word is wanted, a run of letters from within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bitter",
+       "at": 23,
+       "gives": "SLOES",
+       "note": "sloes are blackthorn fruits, known for their bitter taste"
+      },
+      {
+       "gives": "SL"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lovers' whispered endearments have a slightly sour edge.",
+     "walkthrough": "The nothings are noughts, each written as a letter O. Shakespeare uses this old plural for small round things.",
+     "definitionFit": "Oes is an old plural of the letter O, the shape of nothing; 'sweet' is there for the lovers' phrase."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "nothings"
+    }
    }
   },
   {
@@ -863,6 +1368,41 @@
    "clue": {
     "text": "Sol and a mirage give a feeling of hopelessness",
     "enumeration": "5"
+   },
+   "solution": "GLOOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a feeling of hopelessness",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Sol",
+       "at": 0,
+       "gives": "G",
+       "note": "sol is the fifth note of the scale, which is G in the scale of C"
+      },
+      {
+       "words": "a mirage",
+       "at": 8,
+       "gives": "LOOM",
+       "note": "a loom is the magnified, indistinct appearance of something seen through haze, a kind of mirage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The sun and a false vision of water bring a desert traveller to despair.",
+     "walkthrough": "Sol suggests the sun beating down on the desert, but it is the note of the musical scale.",
+     "definitionFit": "Gloom is low spirits or despondency, when nothing seems likely to improve."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sol"
+    }
    }
   },
   {
@@ -876,6 +1416,42 @@
    "clue": {
     "text": "A moped — from which we descended?",
     "enumeration": "6"
+   },
+   "solution": "APEDOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A moped — from which we descended?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "from which we descended",
+       "at": 10,
+       "note": "descended from means derived from, so the letters printed before it are the source and are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A moped",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Riders get off their small motorised bicycle.",
+     "walkthrough": "'Descended' suggests getting off the machine. Read as evolution, the whole clue also describes the answer, the state our ancestors were in.",
+     "definitionFit": "This is the state of being an ape, the condition from which human beings are popularly said to have evolved."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "descended"
+    }
    }
   },
   {
@@ -889,6 +1465,41 @@
    "clue": {
     "text": "Eastern part slave for one of the singers",
     "enumeration": "8"
+   },
+   "solution": "CHOIRBOY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one of the singers",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Eastern part",
+       "at": 0,
+       "gives": "CHOIR",
+       "note": "in a church the choir is traditionally at the eastern end"
+      },
+      {
+       "words": "slave",
+       "at": 13,
+       "gives": "BOY",
+       "note": "boy was once used, offensively, for a male slave or servant of any age"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An opera company casts someone as an oriental captive.",
+     "walkthrough": "The 'Eastern part' is not a stage role: churches are laid out with the altar at the east.",
+     "definitionFit": "A young chorister sings in a church, as one member of a group."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    }
    }
   },
   {
@@ -902,6 +1513,51 @@
    "clue": {
     "text": "Where in China 4 turns up",
     "enumeration": "5"
+   },
+   "solution": "NANPU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where in China",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "4",
+       "at": 15,
+       "gives": "NAN",
+       "note": "the figure sends the solver to the answer at 4 Down"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turns",
+         "at": 17,
+         "note": "turns means goes round the other way, so a piece is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "up",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Out in the East, a group of four people unexpectedly appears.",
+     "walkthrough": "'Turns up' looks like one verb meaning appears; only the first word is an instruction.",
+     "definitionFit": "Nanpu is a Chinese place name, answering the question 'where?'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    }
    }
   },
   {
@@ -915,6 +1571,53 @@
    "clue": {
     "text": "One who makes smoke signals? Needs to know, anyway — and remains of fire!",
     "enumeration": "6"
+   },
+   "solution": "SIWASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who makes smoke signals",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "anyway",
+         "at": 44,
+         "note": "anyway is read as any way, so the letters may come in any order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to know",
+         "at": 35,
+         "gives": "WIS",
+         "note": "wis is a mock-archaic verb meaning to know"
+        }
+       ]
+      },
+      {
+       "words": "remains of fire",
+       "at": 57,
+       "gives": "ASH",
+       "note": "ash is what remains when a fire has burnt out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person signalling from a hilltop has to understand the code and tend a bonfire.",
+     "walkthrough": "The smoke signals are those of old Westerns. 'Siwash', from Chinook jargon, is now considered an offensive term.",
+     "definitionFit": "Siwash is a dated name for a Native American of the northern Pacific coast, linked here with smoke signals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "anyway"
+    }
    }
   },
   {
@@ -930,6 +1633,40 @@
     "asPrinted": [
      "abbr.)"
     ]
+   },
+   "solution": "OSP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Died without issue",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "in says the entry lies within the words that come next, as a run of neighbouring letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "duel with Prospero (3, abbr",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody childless was killed while fighting Shakespeare's magician.",
+     "walkthrough": "The abbreviation is from genealogy: 'obiit sine prole' is Latin for 'died without offspring'.",
+     "definitionFit": "It is short for the Latin 'obiit sine prole', used in family trees for someone who died childless."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "issue"
+    }
    }
   },
   {
@@ -943,6 +1680,48 @@
    "clue": {
     "text": "Where in a way one might get the (German) bird?",
     "enumeration": "6"
+   },
+   "solution": "REHDEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "in a way one might get",
+       "at": 6,
+       "note": "in a way one might get says that some arrangement of the letters will produce the place"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the (German)",
+       "at": 29,
+       "gives": "DER",
+       "note": "der is a German word for the"
+      },
+      {
+       "words": "bird",
+       "at": 42,
+       "gives": "HEN",
+       "note": "a hen is a female bird"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An actor in Germany wonders where an audience might hiss a performance.",
+     "walkthrough": "To 'get the bird' is to be hissed off a stage. 'Where' stands for a place, as it does in two other clues here.",
+     "definitionFit": "Rehden is a small place in Lower Saxony, Germany, so it answers the question 'where?'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bird"
+    }
    }
   },
   {
@@ -956,6 +1735,30 @@
    "clue": {
     "text": "The dignity of cardinal embodies a crown",
     "enumeration": "3"
+   },
+   "solution": "HAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The dignity of cardinal",
+      "at": 0,
+      "meaning": "a cardinal's rank is known by the red headgear the Pope gives him"
+     },
+     {
+      "text": "embodies a crown",
+      "at": 24,
+      "meaning": "the crown is the top part of this item of headgear"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The crown is not royal: it is the part that covers the top of the head.",
+     "definitionFit": "The red hat stands for a cardinal's rank, and the top section of any hat is its crown."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "crown"
+    }
    }
   },
   {
@@ -969,6 +1772,40 @@
    "clue": {
     "text": "Slave in times nearly past",
     "enumeration": "4"
+   },
+   "solution": "ESNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Slave",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "in says the entry lies within the words that come next, as a run of neighbouring letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "times nearly past",
+       "at": 9
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A person in bondage lives in an age that is almost over.",
+     "walkthrough": "'Past' also gives a fair hint that the word is a historical one.",
+     "definitionFit": "An esne was a domestic slave in Anglo-Saxon England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "times"
+    }
    }
   },
   {
@@ -982,6 +1819,47 @@
    "clue": {
     "text": "A sort of sketch or, alternatively, a sort of sketch",
     "enumeration": "6"
+   },
+   "solution": "MEMOIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a sort of sketch",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "alternatively",
+       "at": 21,
+       "note": "alternatively means in another way, so the letters are given another arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A sort of sketch",
+       "at": 0,
+       "gives": "MIME",
+       "note": "a mime is a short piece acted without words, a sort of comic or dramatic sketch"
+      },
+      {
+       "words": "or",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist wavers between two drawings that turn out to be the same.",
+     "walkthrough": "The same phrase has two meanings: one sketch is performed on stage and the other is written.",
+     "definitionFit": "A memoir can be a short biographical sketch of someone's life."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sketch"
+    }
    }
   },
   {
@@ -995,6 +1873,34 @@
    "clue": {
     "text": "Cape brandy in a copper cup for a bob",
     "enumeration": "3"
+   },
+   "solution": "DOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cape brandy",
+      "at": 0,
+      "meaning": "a cheap South African brandy, from the Cape"
+     },
+     {
+      "text": "a copper cup",
+      "at": 15,
+      "meaning": "in diamond cutting, the small copper cup that holds the stone"
+     },
+     {
+      "text": "a bob",
+      "at": 32,
+      "meaning": "an old word for a curtsy, or bob"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "There are three definitions here. The bob is a curtsy, not the old British shilling that the drink seems to cost.",
+     "definitionFit": "Dop is a South African brandy, a diamond-cutter's copper cup and an obsolete word for a curtsy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bob"
+    }
    }
   },
   {
@@ -1008,6 +1914,47 @@
    "clue": {
     "text": "Spenserian pigment — not obtainable from dealer!",
     "enumeration": "5"
+   },
+   "solution": "OAKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spenserian pigment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "not obtainable from",
+       "at": 21,
+       "note": "not obtainable from tells you the supplier is wrong, so one timber in the word has to give way to another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dealer",
+       "at": 41
+      },
+      {
+       "gives": "DEAL"
+      },
+      {
+       "gives": "OAK"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old poet's paint cannot be bought from any merchant.",
+     "walkthrough": "Deal is softwood timber, so a 'dealer' could be taken as a source of that wood; this pigment appears to come from another tree.",
+     "definitionFit": "Oaker is Edmund Spenser's spelling of ochre, the yellow or red earth pigment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "dealer"
+    }
    }
   },
   {
@@ -1021,6 +1968,45 @@
    "clue": {
     "text": "Almost afraid in Canada!",
     "enumeration": "4"
+   },
+   "solution": "ERIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Canada",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Almost",
+       "at": 0,
+       "note": "almost means not quite the whole word, so one letter at an edge is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "afraid",
+       "at": 7,
+       "gives": "EERIE",
+       "note": "eerie, in Scots use, means timorous or afraid"
+      },
+      {
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A visitor to North America comes close to being scared.",
+     "walkthrough": "'Eerie' usually describes what frightens you, but in Scots it can describe the frightened person.",
+     "definitionFit": "Lake Erie lies partly in Canada, on the border between Ontario and the United States."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "afraid"
+    }
    }
   },
   {
@@ -1034,6 +2020,49 @@
    "clue": {
     "text": "Barbs that nettle from China — America's in a state!",
     "enumeration": "4"
+   },
+   "solution": "RAMI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Barbs that nettle from China",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 41,
+       "note": "in tells you that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a state",
+       "at": 44,
+       "gives": "RI",
+       "note": "RI is the abbreviation for the state of Rhode Island"
+      },
+      {
+       "words": "America's",
+       "at": 31,
+       "gives": "AM",
+       "note": "Am. is an abbreviation for America"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Chinese insults are upsetting people in the United States.",
+     "walkthrough": "'In a state' suggests being upset, but the state is one of the fifty. The nettle is a real plant.",
+     "definitionFit": "Rami, or ramie, is a plant of the nettle family from China, grown for its fibre."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "nettle"
+    }
    }
   },
   {
@@ -1047,6 +2076,49 @@
    "clue": {
     "text": "The spirit's very bad — stick by the beer!",
     "enumeration": "3"
+   },
+   "solution": "IMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The spirit's very bad",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 30,
+       "note": "by means next to, so the longer word is the entry with an extra piece standing alongside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stick",
+       "at": 24,
+       "gives": "IMPALE",
+       "note": "to impale is to stick something on a point"
+      },
+      {
+       "words": "the beer",
+       "at": 33,
+       "gives": "ALE",
+       "note": "ale is a kind of beer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drinker is warned off the whisky and told to keep to the bitter.",
+     "walkthrough": "The spirit is not a drink but a little demon. Put beside the beer, it makes a word meaning stick.",
+     "definitionFit": "An imp is a small devil or wicked spirit."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spirit's"
+    }
    }
   },
   {
@@ -1060,6 +2132,49 @@
    "clue": {
     "text": "A note preceding a tax is pointed (or pointless)",
     "enumeration": "4"
+   },
+   "solution": "TIPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pointed (or pointless)",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "preceding",
+       "at": 7,
+       "note": "preceding means going before, so one piece stands in front of the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A note",
+       "at": 0,
+       "gives": "TI",
+       "note": "ti is the seventh note of the scale in tonic sol-fa"
+      },
+      {
+       "words": "a tax",
+       "at": 17,
+       "gives": "PT",
+       "note": "PT is the abbreviation for purchase tax, charged in Britain from 1940 to 1973"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A comment made ahead of a new duty is either sharp or useless.",
+     "walkthrough": "The word can mean either given a point or having had the point removed, so the opposites in the definition are both true.",
+     "definitionFit": "Tipt is an old spelling of tipped, which can mean supplied with a tip or having the tip taken off."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pointless"
+    }
    }
   },
   {
@@ -1073,6 +2188,47 @@
    "clue": {
     "text": "Girl who is married within two years",
     "enumeration": "3"
+   },
+   "solution": "AMY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girl",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "within",
+       "at": 20,
+       "note": "within means inside, so one piece goes between the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "two years",
+       "at": 27,
+       "gives": "AY",
+       "note": "one year is A, for the Latin annus or anno, and the other is Y, for year"
+      },
+      {
+       "words": "married",
+       "at": 12,
+       "gives": "M"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman will have a husband before two years have passed.",
+     "walkthrough": "The two years are abbreviated differently, one in Latin and one in English.",
+     "definitionFit": "Amy is a girl's name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "years"
+    }
    }
   },
   {
@@ -1086,6 +2242,40 @@
    "clue": {
     "text": "Inane girl at heart",
     "enumeration": "3"
+   },
+   "solution": "NAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "girl",
+      "at": 6
+     }
+    ],
+    "wordplay": {
+     "op": "middle",
+     "indicators": [
+      {
+       "text": "at heart",
+       "at": 11,
+       "note": "at heart means in the centre, so only the inner letters are wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Inane",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman is basically rather silly.",
+     "walkthrough": "The definition stands in the middle of the clue, between the word used and its instruction.",
+     "definitionFit": "Nan is a girl's name, a pet form of Anne or Nancy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heart"
+    }
    }
   },
   {
@@ -1099,6 +2289,46 @@
    "clue": {
     "text": "In which to have a dip with a dog?",
     "enumeration": "4"
+   },
+   "solution": "AIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In which to have a dip",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 23,
+       "note": "with means accompanied by something, so the dog is the entry plus an extra piece, which must be taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a dog",
+       "at": 28,
+       "gives": "AIREDALE",
+       "note": "an Airedale is a large breed of terrier"
+      },
+      {
+       "gives": "DALE"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A swimmer looks for a pool where a pet can join in.",
+     "walkthrough": "A dale is itself a dip in the land; the river with its dale names the terrier.",
+     "definitionFit": "The Aire is a river in Yorkshire, England, so a swimmer could take a dip there."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "dip"
+    }
    }
   },
   {
@@ -1112,6 +2342,42 @@
    "clue": {
     "text": "Card-players in the National Gallery? The style isn't exactly the same!",
     "enumeration": "4"
+   },
+   "solution": "MAES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Card-players in the National Gallery",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "The style isn't exactly",
+       "at": 38,
+       "note": "the style isn't exactly says the arrangement differs, so the letters stay but their order changes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the same",
+       "at": 62,
+       "gives": "SAME",
+       "note": "the word itself supplies the letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Visitors to a London museum play a game by slightly different rules.",
+     "walkthrough": "The players are in a picture. The clue names the painting by its artist, as people speak of 'a Rembrandt'.",
+     "definitionFit": "Nicolaes Maes was a Dutch painter, to whom a picture of card-players in London's National Gallery was attributed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Card-players"
+    }
    }
   },
   {
@@ -1138,6 +2404,44 @@
    "clue": {
     "text": "Got that fed-up feeling? Call this number!",
     "enumeration": "3"
+   },
+   "solution": "ATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Got that fed-up feeling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ATE",
+     "indicators": [
+      {
+       "text": "Call",
+       "at": 25,
+       "note": "call means say it out loud, so the word is taken by its sound and spelt another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "this number",
+       "at": 30,
+       "gives": "EIGHT",
+       "note": "the number is eight, the number of the clue itself"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An advertisement offers a telephone helpline to people who are bored.",
+     "walkthrough": "The number to call is that of the clue, 8 Down. 'Fed-up' is to be taken literally, as full of food.",
+     "definitionFit": "Someone who ate took in food, and so came to feel fed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fed-up"
+    }
    }
   },
   {
@@ -1151,6 +2455,29 @@
    "clue": {
     "text": "A kink amounting to nothing",
     "enumeration": "4"
+   },
+   "solution": "NULL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A kink",
+      "at": 0,
+      "meaning": "a small loop or twist in a thread, a rare noun in the dictionary"
+     },
+     {
+      "text": "amounting to nothing",
+      "at": 7,
+      "meaning": "having no value or effect, as in the legal phrase with void"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The first meaning is a rare one: a kink or loop in cloth.",
+     "definitionFit": "A null is a kink in a woven thread, and the adjective null means having no value."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "kink"
+    }
    }
   },
   {
@@ -1164,6 +2491,30 @@
    "clue": {
     "text": "An award for highland bull",
     "enumeration": "3"
+   },
+   "solution": "DSO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An award",
+      "at": 0,
+      "meaning": "a British military decoration for officers, given for distinguished service"
+     },
+     {
+      "text": "highland bull",
+      "at": 13,
+      "meaning": "a Himalayan cross between a yak and a cow, spelt in several ways"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The highlands are the Himalayas, not Scotland. The hybrid is also spelt zo, zho and dzo.",
+     "definitionFit": "DSO is the Distinguished Service Order, and a dso is a yak-cow hybrid kept in the Himalayas."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "highland"
+    }
    }
   },
   {
@@ -1177,6 +2528,45 @@
    "clue": {
     "text": "Tax takes up more than half the parliamentary term",
     "enumeration": "4"
+   },
+   "solution": "SESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tax",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "takes up more than half",
+       "at": 4,
+       "note": "takes up more than half says that over half of a word is used, counted from its beginning"
+      }
+     ],
+     "parts": [
+      {
+       "words": "parliamentary term",
+       "at": 32,
+       "gives": "SESSION",
+       "note": "a session is the period for which Parliament sits"
+      },
+      {
+       "gives": "ION"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Members spend most of their time at Westminster debating revenue.",
+     "walkthrough": "The clue gives a rough fraction rather than an exact one: four letters of the seven are used.",
+     "definitionFit": "Sess is an old spelling of cess, a tax or local rate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "term"
+    }
    }
   },
   {
@@ -1190,6 +2580,30 @@
    "clue": {
     "text": "To carry on business regardless of a 'closed shop' is 'black'",
     "enumeration": "5"
+   },
+   "solution": "PITCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To carry on business regardless of a 'closed shop'",
+      "at": 0,
+      "meaning": "to set up a stall in the open street, where no shop is needed"
+     },
+     {
+      "text": "'black'",
+      "at": 54,
+      "meaning": "a dark tarry substance that is a byword for blackness"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "A 'closed shop' admits only union members and 'black' work is boycotted by unions, but here the trader simply has a stall.",
+     "definitionFit": "A street trader can pitch a stall without a shop, and pitch is proverbially black."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "shop"
+    }
    }
   },
   {
@@ -1203,6 +2617,45 @@
    "clue": {
     "text": "A series of wires held with a thread",
     "enumeration": "5"
+   },
+   "solution": "HEALD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A series of wires",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "thread",
+       "at": 30,
+       "note": "thread is what one thing does when it is passed through another, so a piece goes inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "held",
+       "at": 18,
+       "note": "these letters are used exactly as printed"
+      },
+      {
+       "words": "a",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Several cables are tied together with a length of cotton.",
+     "walkthrough": "The definition refers to weaving, so 'thread' suits the surface as well as giving an instruction.",
+     "definitionFit": "A heald, or heddle, is a set of wires in a loom through which the warp passes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "thread"
+    }
    }
   },
   {
@@ -1216,6 +2669,42 @@
    "clue": {
     "text": "A cur has salary sent back",
     "enumeration": "3"
+   },
+   "solution": "YAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A cur",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "sent back",
+       "at": 17,
+       "note": "sent back means returned, so a piece is read from its end to its beginning"
+      }
+     ],
+     "parts": [
+      {
+       "words": "salary",
+       "at": 10,
+       "gives": "PAY",
+       "note": "pay is another word for a salary"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A despicable person returns the wages.",
+     "definitionFit": "Yap is a dialect word for a cur, a noisy mongrel dog."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "cur"
+    }
    }
   },
   {
@@ -1229,6 +2718,45 @@
    "clue": {
     "text": "Shortened print in oil colours or petroleous paint",
     "enumeration": "4"
+   },
+   "solution": "OLEO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "petroleous paint",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Shortened",
+       "at": 0,
+       "note": "shortened means cut down, so the end of a longer word is left off"
+      }
+     ],
+     "parts": [
+      {
+       "words": "print in oil colours",
+       "at": 10,
+       "gives": "OLEOGRAPH",
+       "note": "an oleograph is a print made in oil colours to imitate a painting"
+      },
+      {
+       "gives": "GRAPH"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A studio can supply either a small picture or some oily pigment.",
+     "walkthrough": "The letters can also be found in a row inside 'petroleous', a further hint from the setter.",
+     "definitionFit": "Oleo comes from the Latin for oil, so it suggests an oil-based colour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Shortened"
+    }
    }
   },
   {
@@ -1242,6 +2770,48 @@
    "clue": {
     "text": "A brief gamble upsets the City price",
     "enumeration": "4"
+   },
+   "solution": "SPEC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A brief gamble",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "upsets",
+       "at": 15,
+       "note": "upsets means disturbs the order, so the pieces change places from the way the clue prints them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "price",
+       "at": 31,
+       "gives": "SP",
+       "note": "SP is the abbreviation for starting price, the final odds on a horse"
+      },
+      {
+       "words": "the City",
+       "at": 22,
+       "gives": "EC",
+       "note": "EC is the postal district of the City of London"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A short speculation disturbs the London stock market.",
+     "walkthrough": "The City is London's financial district. 'Brief' shows that the definition wants a shortened word.",
+     "definitionFit": "Spec is short for speculation, a financial gamble."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "price"
+    }
    }
   },
   {
@@ -1255,6 +2825,51 @@
    "clue": {
     "text": "Frame for a piece of glass and wood",
     "enumeration": "4"
+   },
+   "solution": "SASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Frame",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "a piece of",
+         "at": 10,
+         "note": "a piece of means only a part is wanted, here as little as a single letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "glass",
+         "at": 21
+        }
+       ]
+      },
+      {
+       "words": "wood",
+       "at": 31,
+       "gives": "ASH",
+       "note": "ash is a tree and its timber"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A carpenter makes a surround for a window pane.",
+     "walkthrough": "The whole clue also describes the object, since it holds glass and is usually made of wood.",
+     "definitionFit": "A sash is the frame that holds the glass in a window."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "piece"
+    }
    }
   },
   {
@@ -1268,6 +2883,46 @@
    "clue": {
     "text": "Cabinet is mostly occupied by this foreign relation",
     "enumeration": "3"
+   },
+   "solution": "OOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "foreign relation",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "is mostly occupied by this",
+       "at": 8,
+       "note": "is mostly occupied by this says that the entry fills most of a word, as a run within it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cabinet",
+       "at": 0,
+       "gives": "ROOM",
+       "note": "a cabinet is, in an old sense, a small private room"
+      },
+      {
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ministers spend most of their time discussing diplomacy.",
+     "walkthrough": "The surface suggests politics, but the relation is a member of a family.",
+     "definitionFit": "Oom is the Afrikaans word for uncle, so he is a relation in a foreign language."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "relation"
+    }
    }
   },
   {
@@ -1281,6 +2936,48 @@
    "clue": {
     "text": "Anyone can be upper-class if well-spoken, and without calling for effort",
     "enumeration": "3"
+   },
+   "solution": "YOU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Anyone",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 46,
+       "note": "without can mean outside, so one piece stands beyond the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "calling for effort",
+       "at": 54,
+       "gives": "YO",
+       "note": "yo is a cry that calls for effort"
+      },
+      {
+       "words": "upper-class",
+       "at": 14,
+       "gives": "U",
+       "note": "U is the abbreviation for upper-class, as in 'U and non-U'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Good speech lets a person pass for an aristocrat with no trouble.",
+     "walkthrough": "'Well-spoken' adds a second hint: spoken, the answer sounds the same as the letter U.",
+     "definitionFit": "You can be used for people in general, as in 'you never can tell'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   },
   {
@@ -1294,6 +2991,45 @@
    "clue": {
     "text": "Former tropical possession short of Capricorn",
     "enumeration": "3"
+   },
+   "solution": "GOA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Former tropical possession",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "short of",
+       "at": 27,
+       "note": "short of means not quite reaching the full length, so a word loses its last letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Capricorn",
+       "at": 36,
+       "gives": "GOAT",
+       "note": "the zodiac sign Capricorn is represented by a goat"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old colony lies just north of a line on the globe.",
+     "walkthrough": "'Tropical' and 'Capricorn' suggest the Tropic of Capricorn, but only the sign of the zodiac is needed.",
+     "definitionFit": "Goa was a Portuguese possession in India until December 1961, a few months before this puzzle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Capricorn"
+    }
    }
   },
   {
@@ -1307,6 +3043,43 @@
    "clue": {
     "text": "Where one can't escape the Blue Danube can give hydrophobia!",
     "enumeration": "6"
+   },
+   "solution": "SERBIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where one can't escape the Blue Danube",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "can give",
+       "at": 39,
+       "note": "can give means may produce, so the letters can be made into something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hydrophobia",
+       "at": 48,
+       "gives": "RABIES",
+       "note": "rabies is another name for hydrophobia"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Endless Strauss waltzes are enough to put a person off water.",
+     "walkthrough": "The Blue Danube looks like the waltz, and the place like Vienna, but the river itself is meant.",
+     "definitionFit": "The river Danube flows through Serbia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Danube"
+    }
    }
   },
   {
@@ -1320,6 +3093,47 @@
    "clue": {
     "text": "River in poetical India quite definitely",
     "enumeration": "6"
+   },
+   "solution": "INDEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "quite definitely",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 6,
+       "note": "in tells you that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "poetical India",
+       "at": 9,
+       "gives": "IND",
+       "note": "Ind is a poetic name for India"
+      },
+      {
+       "words": "River",
+       "at": 0,
+       "gives": "DEE",
+       "note": "the Dee is a river, one of several in Britain"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stretch of water has certainly been celebrated in eastern verse.",
+     "definitionFit": "Indeed is used to confirm something with emphasis, much like 'certainly'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "River"
+    }
    }
   },
   {
@@ -1333,6 +3147,53 @@
    "clue": {
     "text": "A group of members out on a limb who take on a Liberal",
     "enumeration": "5"
+   },
+   "solution": "WHORL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A group of members out on a limb",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 42,
+       "note": "on means attached to, so one piece is joined to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "who",
+       "at": 33
+      },
+      {
+       "words": "take",
+       "at": 37,
+       "gives": "R",
+       "note": "R stands for the Latin recipe, meaning take, as written on prescriptions"
+      },
+      {
+       "words": "a Liberal",
+       "at": 45,
+       "gives": "L",
+       "note": "L is the abbreviation for Liberal, a member of the British political party"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some isolated politicians give a job to a member of a rival party.",
+     "walkthrough": "The members are leaves or petals, and the limb is a stem or branch, not a risky political position.",
+     "definitionFit": "In botany a whorl is a ring of leaves or other parts growing round a stem at one level."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "members"
+    }
    }
   },
   {
@@ -1346,6 +3207,58 @@
    "clue": {
     "text": "Although lacking a name the 'Rum-runner' has another showing",
     "enumeration": "5"
+   },
+   "solution": "RERUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "another showing",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Rum",
+       "at": 29,
+       "note": "rum can mean odd or strange, so the letters take a strange order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Although lacking",
+         "at": 0,
+         "note": "although lacking means that something is missing, so a piece is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "runner",
+         "at": 33
+        },
+        {
+         "words": "a name",
+         "at": 17,
+         "gives": "N",
+         "note": "N is the abbreviation for name"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An anonymous film about smugglers is back in the cinemas.",
+     "walkthrough": "The hyphen joins 'Rum' to 'runner' to suggest a smuggler; undo it and the first word means odd.",
+     "definitionFit": "A rerun is a repeat broadcast or screening of a programme or film."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rum-runner"
+    }
    }
   },
   {
@@ -1359,6 +3272,34 @@
    "clue": {
     "text": "Christian who demonstrated the mystique of creation",
     "enumeration": "4"
+   },
+   "solution": "DIOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Christian who demonstrated the mystique of creation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Christian who demonstrated the mystique of creation",
+       "at": 0,
+       "note": "Christian is a forename, and the creations are clothes shown on the catwalk"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It reads as a theologian explaining Genesis; the creations are haute couture.",
+     "definitionFit": "Christian Dior was the French fashion designer who launched the New Look in 1947."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Christian"
+    }
    }
   },
   {
@@ -1372,6 +3313,49 @@
    "clue": {
     "text": "Since having a paunch they can't see their feet!",
     "enumeration": "5"
+   },
+   "solution": "APODS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "they can't see their feet",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "having",
+       "at": 6,
+       "note": "having means possessing or holding, so one piece contains another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Since",
+       "at": 0,
+       "gives": "AS",
+       "note": "as can mean since or because"
+      },
+      {
+       "words": "a paunch",
+       "at": 13,
+       "gives": "POD",
+       "note": "pod is a dialect word for a paunch"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Portly people are too fat to look down at their own shoes.",
+     "walkthrough": "They cannot see their feet for a better reason than fatness: they have none.",
+     "definitionFit": "Apods are creatures without feet, so they have no feet to see."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "feet"
+    }
    }
   },
   {
@@ -1385,6 +3369,58 @@
    "clue": {
     "text": "The nemesia is out of place at a locale for biennial awards",
     "enumeration": "5"
+   },
+   "solution": "NEMEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a locale for biennial awards",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 15,
+       "note": "out means removed, so some letters leave the longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nemesia",
+       "at": 4,
+       "note": "a nemesia is a garden plant, and its name is used as printed"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "of place",
+         "at": 19,
+         "note": "out of place also says that the small word is not in its proper order, so it is found backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "is",
+         "at": 12,
+         "note": "these two letters are used as printed"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The wrong flower has been put on show at a regular prize-giving.",
+     "walkthrough": "In 'out of place', the letters of 'is' leave the flower and also stand there the wrong way round.",
+     "definitionFit": "Nemea in Greece held the Nemean games every two years, with wreaths as prizes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nemesia"
+    }
    }
   },
   {
@@ -1398,6 +3434,57 @@
    "clue": {
     "text": "Sober in Glasgow — yet all those 'Nights' nearly doubled!",
     "enumeration": "3"
+   },
+   "solution": "MIM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sober in Glasgow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "nearly",
+       "at": 42,
+       "note": "nearly means not quite complete, so the last letter is missing"
+      }
+     ],
+     "parts": [
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "doubled",
+         "at": 49,
+         "note": "doubled means the same piece is written twice"
+        }
+       ],
+       "parts": [
+        {
+         "words": "all those 'Nights'",
+         "at": 23,
+         "gives": "MI",
+         "note": "the Arabian Nights number a thousand and one, MI in Roman numerals"
+        }
+       ]
+      },
+      {
+       "gives": "I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Scot has stayed off the drink in spite of a great many evenings out.",
+     "walkthrough": "The 'Nights' are the Arabian ones, counted in Roman numerals. The Glasgow label says that the answer is a Scots word.",
+     "definitionFit": "Mim is a Scots word meaning prim, demure or sober in manner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Nights"
+    }
    }
   },
   {
@@ -1411,6 +3498,30 @@
    "clue": {
     "text": "A sloping face displays the critical reasoner",
     "enumeration": "4"
+   },
+   "solution": "KANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sloping face",
+      "at": 0,
+      "meaning": "a slanting surface or edge, more often spelt with a C"
+     },
+     {
+      "text": "the critical reasoner",
+      "at": 24,
+      "meaning": "the German philosopher who wrote the Critique of Pure Reason"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Critical' and 'reasoner' point to the title 'Critique of Pure Reason'.",
+     "definitionFit": "Immanuel Kant wrote the Critique of Pure Reason, and kant is a variant of cant, a slope."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "critical"
+    }
    }
   },
   {
@@ -1424,6 +3535,41 @@
    "clue": {
     "text": "A contemptible fool gets money back",
     "enumeration": "3"
+   },
+   "solution": "NIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A contemptible fool",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 31,
+       "note": "back means in the reverse direction, so a piece is read from its end to its beginning"
+      }
+     ],
+     "parts": [
+      {
+       "words": "money",
+       "at": 25,
+       "gives": "TIN",
+       "note": "tin is slang for money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An idiot who does not deserve it receives a refund.",
+     "definitionFit": "Nit is an informal word for a stupid person, short for nitwit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -1437,6 +3583,49 @@
    "clue": {
     "text": "A ruler in his own right",
     "enumeration": "3"
+   },
+   "solution": "ROI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A ruler",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "in says the entry lies within a word, as a run of neighbouring letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "his own right",
+       "at": 11,
+       "gives": "DROIT",
+       "note": "droit is the French for right, the word this ruler would use in his own language"
+      },
+      {
+       "gives": "D"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch reigns by personal entitlement, not through marriage.",
+     "walkthrough": "'His own' is about language: the ruler is French, so his word for a right is French too.",
+     "definitionFit": "Roi is the French word for king."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "right"
+    }
    }
   }
  ]
