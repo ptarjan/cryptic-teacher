@@ -245,4 +245,10 @@ STANDS = {
     # clueless lights in puzzle_integrity.py, rows in the Listener tables looked up by puzzle id): asked when a typed
     # puzzle is filed or checked, never of a scanned page's own reading. So no read or join changes.
     "c522d38a927a1c44": "091804815e438dfb",  # the readKey: laptop_ocr.read_key, warm_first
+    # puzzle_integrity.PRINTED_TWICE gains the clue Listener 3778 prints under two lights, and check_paths a step over an
+    # ignored column of a puzzle with `lightPaths`: both judge a typed puzzle by its id or its own paths. The rest that
+    # moved loads less for the same answers (ocr_clues.word_counts are clue_lm's words without its pairs; the ledgers' and
+    # the clue store's `only`, `numbers`, `keep`). So no read or join changes.
+    "fb991da65769a280": "091804815e438dfb",  # the readKey: laptop_ocr.read_key, warm_first
+    "86f24eb003798f1b": "52284f98c3f1cb89",  # file_gale_listener's join_key
 }
