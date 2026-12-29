@@ -335,12 +335,12 @@ def test_a_linked_label_typed_as_printed_reads_as_the_bracketed_one():
         assert held.typed_clues([a]) == held.typed_clues([b])
 
 
-if __name__ == "__main__":
-    import _calls
-    _calls.run(globals())
-
-
 def test_a_side_letter_typed_against_its_number_opens_the_clue():
     assert held.apart("A 12R Subversion in Rumania (4)") == "A 12 R. Subversion in Rumania (4)"
     assert held.TYPED.match(held.apart("D 7R. True (4)")).groups() == ("D", "7", "R. True (4)")
     assert held.apart("A 12 Rum (3)") == "A 12 Rum (3)" and held.apart("A 12Rum (3)") == "A 12Rum (3)"
+
+
+if __name__ == "__main__":
+    import _calls
+    _calls.run(globals())

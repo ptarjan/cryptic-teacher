@@ -3021,11 +3021,6 @@ def test_two_readings_or_a_duplicate_at_a_light_still_hold_the_page():
         assert typed.split_shared(folders, "listener-9", root / "out") == (folders, {})
 
 
-if __name__ == "__main__":
-    for name, fn in list(globals().items()):
-        if name.startswith("test_"):
-            fn()
-    print(json.dumps("ok"))
 def test_a_numbered_grid_takes_a_linked_clue_s_count_over_all_its_lights_and_a_proven_count():
     fgl = SimpleNamespace(order=str, unlit=lambda rows: [], stray_bar=lambda rows: None)
     rows, to_usual = [".....", "#####", "....."], {"7-across": "1-across", "9-across": "2-across"}
@@ -3180,3 +3175,10 @@ def test_the_ledgers_are_parsed_for_the_asked_pages_alone():
             assert not [text for text in parsed if '"b"' in text], "a row of no asked page was parsed"
             parsed.clear()
             assert typed.day_rows(fa, []) == {} and not parsed
+
+
+if __name__ == "__main__":
+    for name, fn in list(globals().items()):
+        if name.startswith("test_"):
+            fn()
+    print(json.dumps("ok"))

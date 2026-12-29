@@ -34,6 +34,14 @@ def uncalled(source):
     return [t for t in tests if t not in named]
 
 
+def late(source):
+    """The tests `source` defines below its `if __name__ == "__main__":` block, which runs before they are there."""
+    body = ast.parse(source).body
+    at = next((n.lineno for n in body if isinstance(n, ast.If) and "__main__" in ast.dump(n.test)), None)
+    return [n.name for n in body if at and n.lineno > at and isinstance(n, (ast.FunctionDef, ast.ClassDef))
+            and n.name.lower().startswith("test")]
+
+
 def silent(source):
     """Does `source` count failures in _check's `fails` and then never exit on them?"""
     tree = ast.parse(source)
@@ -49,6 +57,11 @@ class Called(unittest.TestCase):
         self.assertGreater(len(files), 300)
         dead = {f.name: u for f in files if (u := uncalled(f.read_text(encoding="utf-8")))}
         self.assertEqual(dead, {}, "end each with `if __name__ == \"__main__\": _calls.run(globals())` (tests/_calls.py)")
+
+    def test_no_test_stands_below_the_block_that_runs_them(self):
+        found = {f.name: u for f in sorted(HERE.glob("test_*.py")) if (u := late(f.read_text(encoding="utf-8")))}
+        self.assertEqual(found, {}, "move the `if __name__ == \"__main__\":` block to the file's end")
+        self.assertEqual(late("def test_a(): pass\nif __name__ == '__main__':\n    test_a()\ndef test_b(): pass\n"), ["test_b"])
 
     def test_every_file_exits_on_its_failures(self):
         self.assertEqual([f.name for f in sorted(HERE.glob("test_*.py")) if silent(f.read_text(encoding="utf-8"))], [],
