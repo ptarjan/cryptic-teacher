@@ -20,6 +20,10 @@ A tree whose puzzles are the main checkout's own files (tools/link_tree.py) is
 until the disk is under the small footprint's floor (tools/footprint.py): only
 UNUSED_DAYS does. Removing one unlinks names; the main checkout keeps its files.
 
+The worktrees no job made (an agent's, a leased one) are not removed here, but
+shrink_idle() (the same hourly pass) drops the puzzle folders of each that is
+clean and was not used for SHRINK_HOURS: `tools/tree_puzzles.py --shrink`.
+
 The safety rule is nightly_worktree.sh's CT_REMOVE_TREE one, plus a guard for
 fetched data: a tree goes only when
   * its lease lock (.<name>.tree.lock in the main checkout) is free (flock -n),
@@ -43,6 +47,7 @@ from pathlib import Path
 import footprint
 import gitio
 import link_tree
+import tree_puzzles
 
 #: Ignored paths a tree makes again by itself: the share symlinks
 #: nightly_worktree.sh adds, python bytecode, what ct_generated writes
@@ -72,6 +77,12 @@ UNUSED_DAYS = 3
 #: The filesystem is short of space with less free than either of these.
 LOW_FREE_FRACTION = 0.15
 LOW_FREE_BYTES = 40 * 1024 ** 3
+
+#: A worktree no job made keeps its puzzle folders this long after its last use.
+SHRINK_HOURS = 1
+
+#: The longest one narrowing may take: 5 GB took over a minute on a quiet disk, and one cut short has to be finished later.
+SHRINK_LIMIT_S = 1800
 
 #: Written in a tree's git dir by nightly_worktree.sh at the start of each run.
 STAMP = "ct-last-run"
@@ -185,6 +196,40 @@ def sweep_idle(main, root, hours=IDLE_HOURS, log=print, dry=False, now=None, for
                    if d.is_dir() and not d.is_symlink() and (d / ".git").is_file()
                    and now - last_run(main, d) > (unused if not force and spared(root, d.name) else hours) * 3600)
     return sweep(main, root, names, log=log, dry=dry, force=True)
+
+
+def last_used(gitdir, tree):
+    """When git last wrote anything of a worktree (its index, HEAD or sparse set), or its folder changed."""
+    times = [gitdir / "index", gitdir / "HEAD", gitdir / "logs" / "HEAD", gitdir / "info" / "sparse-checkout", tree]
+    return max((p.stat().st_mtime for p in times if p.exists()), default=time.time())
+
+
+def shrink_idle(main, log=print, now=None, limit=SHRINK_LIMIT_S):
+    """Take the puzzle folders out of each worktree of `main` that no job made, that is clean and that was not used
+    for SHRINK_HOURS. A job's tree (nightly_worktree.sh: it has a STAMP or a lease lock) sets its own folders and is
+    left alone. Returns the trees narrowed."""
+    now = time.time() if now is None else now
+    rows = gitio.out("worktree", "list", "--porcelain", "-z", repo=main).split("\0")
+    done = []
+    for tree in (Path(r[len("worktree "):]) for r in rows if r.startswith("worktree ")):
+        if not (tree / ".git").is_file() or (Path(main) / f".{tree.name}.tree.lock").exists():
+            continue
+        try:
+            gitdir = tree_puzzles.git_dirs(tree)[0]
+            if ((gitdir / STAMP).exists() or now - last_used(gitdir, tree) <= SHRINK_HOURS * 3600
+                    or not tree_puzzles.sparse(tree)):
+                continue
+            if not (gitdir / tree_puzzles.MARK).exists() and not any(map(tree_puzzles.of_puzzles, tree_puzzles.patterns(tree))):
+                continue
+            if tree_puzzles.changes(tree, "."):
+                log(f"tree_sweep: not shrinking {tree.name}: it has uncommitted work")
+                continue
+            if dropped := tree_puzzles.shrink(tree, limit=limit):
+                log(f"tree_sweep: {tree.name} is idle, dropped {' '.join(dropped)}")
+            done.append(tree.name)
+        except (tree_puzzles.Refused, OSError) as e:   # one bad tree must not keep the rest
+            log(f"tree_sweep: could not shrink {tree.name}: {e}")
+    return done
 
 
 def worktree_root():

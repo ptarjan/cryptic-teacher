@@ -28,6 +28,8 @@ What is refused (see `verdict`):
     every ref, a pickaxe, a glob pathspec or a log with no bound reads GBs
     and trips the disk-reread alarm. Git itself stays allowed: status, diff,
     show, add, commit, a bounded `git log -5 -- <file>` and the like.
+  - in a linked worktree, a `git sparse-checkout` that brings in a whole paper
+    of puzzles or all of them (see `sparse_verdict`).
 What stays allowed: node --check, ruff, git, gh, reads, tools/prereset_*,
 track-job.sh and wake.sh (track-job.sh --run is looked through: what it
 wraps is judged like any other command).
@@ -42,6 +44,10 @@ import unroll_loops
 
 REASON = ("Paul: run it in CI, not on this box - push and let tests.yml (or a "
           "workflow_dispatch) do it. Blocked by tools/local_guard.py: %s")
+
+SPARSE_REASON = ("`%s` fills this worktree with whole papers of puzzles, gigabytes the host does not have. Add only the "
+                 "years you need: `python3 tools/tree_puzzles.py ID [ID ...]`, or `--year PAPER/YEAR` for a puzzle not "
+                 "in HEAD. Blocked by tools/local_guard.py.")
 
 # Scripts that are heavy however they are called (--help is always fine).
 HEAVY = {
@@ -128,6 +134,74 @@ def _git_verdict(rest):
         return f"git {sub} with a glob pathspec ({' '.join(after)}) walks all history: name the file exactly"
     if sub in ("log", "rev-list") and not any(GIT_BOUND.search(a) for a in revs):
         return f"git {sub} with no -n/--since/range bound walks all history: add -n N"
+    return None
+
+
+#: Shell words a command can follow.
+LEADS = {"do", "then", "else", "elif", "if", "while", "until", "{", "!"}
+
+
+def _commands(command):
+    """The simple commands of `command` as word lists, quoted text kept in one word, heredoc bodies left out."""
+    command = re.sub(r"(<<-?\s*(['\"]?)(\w+)\2[^\n]*)\n(?:.*?\n)??[ \t]*\3(?=\n|$)", r"\1", command, flags=re.DOTALL)
+    lex = shlex.shlex(command.replace("\\\n", " "), posix=True, punctuation_chars=";|&()\n")
+    lex.whitespace, lex.commenters, lex.whitespace_split = " \t\r", "", True
+    try:
+        words = list(lex)
+    except ValueError:
+        return [_tokens(seg) for seg in SPLIT.split(command)]
+    out = [[]]
+    for w in words:
+        if w and not w.strip(";|&()\n"):
+            out.append([])
+        else:
+            out[-1].append(w)
+    return out
+
+
+def _whole_paper(arg):
+    """Whether a sparse-checkout argument names puzzles/ or a paper with no year."""
+    parts = [x for x in arg.split("/") if x not in ("", ".")]
+    return parts[:1] == ["puzzles"] and (len(parts) < 3 or re.search(r"[*?\[{]", parts[2]) is not None)
+
+
+def _in_linked_tree(where):
+    """Whether `where` is in an agent's or a leased tree. A folder that is not there yet, or that only the shell can
+    name, is taken for one: the main checkout is never sparse."""
+    import tree_puzzles
+    if not os.path.isdir(where):
+        return True
+    try:
+        return tree_puzzles.linked(where)
+    except (tree_puzzles.Refused, OSError):
+        return False
+
+
+def sparse_verdict(command, cwd, depth=0):
+    """Why `command`, run in `cwd`, would fill a worktree with whole papers of puzzles, or None."""
+    if "sparse-checkout" not in command or depth > 4:
+        return None
+    for argv in _commands(command):
+        while argv and argv[0] in LEADS:
+            argv = argv[1:]
+        argv = _strip(argv)
+        if not argv:
+            continue
+        prog, rest = os.path.basename(argv[0]), argv[1:]
+        if prog == "cd" and rest:
+            cwd = os.path.join(cwd, os.path.expanduser(rest[-1]))
+        elif prog in SHELLS and "-c" in rest[:-1]:
+            if why := sparse_verdict(rest[rest.index("-c") + 1], cwd, depth + 1):
+                return why
+        elif prog == "git" and "sparse-checkout" in rest:
+            at = rest.index("sparse-checkout")
+            where, (sub, *args) = cwd, rest[at + 1:] or [""]
+            for flag, value in zip(rest[:at], rest[1:at]):
+                if flag == "-C":
+                    where = os.path.join(where, os.path.expanduser(value))
+            wide = sub == "disable" or sub in ("add", "set") and any(_whole_paper(a) for a in args)
+            if wide and _in_linked_tree(where):
+                return SPARSE_REASON % " ".join(["git sparse-checkout", sub, *args])
     return None
 
 
@@ -240,12 +314,13 @@ def main():
     # A hint run's (CT_TASK_PUZZLE: tools/puzzle_worker.sh) loop over literal words, written out:
     # the CLI refuses the loop's variable, and checks the plain commands one by one.
     plain = unroll_loops.unroll(command) if os.environ.get("CT_TASK_PUZZLE") else None
-    why = verdict(command) or (plain and verdict(plain))
+    heavy = verdict(command) or (plain and verdict(plain))
+    why = REASON % heavy if heavy else sparse_verdict(command, data.get("cwd") or os.getcwd())
     if why:
         print(json.dumps({"hookSpecificOutput": {
             "hookEventName": "PreToolUse",
             "permissionDecision": "deny",
-            "permissionDecisionReason": REASON % why}}))
+            "permissionDecisionReason": why}}))
     elif plain:
         # No permissionDecision: an "allow" here would skip the check.
         print(json.dumps({"hookSpecificOutput": {

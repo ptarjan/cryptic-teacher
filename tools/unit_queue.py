@@ -495,7 +495,8 @@ def start_idle_sweep(logfile):
 def sweep_idle_trees():
     """Drop every job tree (not only this queue's) whose job has not run for
     tree_sweep.UNUSED_DAYS, or for IDLE_HOURS while the disk is short of space
-    (tree_sweep.disk_low). At most hourly."""
+    (tree_sweep.disk_low), and the puzzle folders of the agents' and leased trees
+    nobody has used for tree_sweep.SHRINK_HOURS. At most hourly."""
     import tree_sweep
     stamp = STATE / "idle_sweep.stamp"
     root = Path(tree_sweep.worktree_root())
@@ -508,6 +509,10 @@ def sweep_idle_trees():
         stamp.touch()
         tree_sweep.sweep_idle(main_checkout(), root, log=log)
     except (OSError, subprocess.SubprocessError) as e:  # a failed sweep must never fail the tick
+        log(f"tree_sweep: {e}")
+    try:
+        tree_sweep.shrink_idle(main_checkout(), log=log)
+    except (OSError, subprocess.SubprocessError) as e:
         log(f"tree_sweep: {e}")
 
 
