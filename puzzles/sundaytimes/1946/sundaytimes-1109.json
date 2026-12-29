@@ -15,8 +15,95 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-29",
+  "check": "26 entries, 58 crossings, 0 conflicts",
+  "reopened": {
+   "18-down": "FORMER",
+   "24-across": "TEST"
+  },
+  "looked": {
+   "7-down": {
+    "answer": "GRINLINGGIBBONS",
+    "sure": 98,
+    "flag": false
+   },
+   "10-across": {
+    "answer": "FREETRANSLATION",
+    "sure": 98,
+    "flag": false
+   },
+   "10-down": {
+    "answer": "FRENCHPOLISH",
+    "sure": 98,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "STERNUM",
+    "sure": 98,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "EMOLUMENT",
+    "sure": 96,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "PENANCE",
+    "sure": 99,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "ELEANOR",
+    "sure": 98,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "FLOGGED",
+    "sure": 96,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "FORMER",
+    "sure": 62,
+    "flag": true
+   },
+   "19-across": {
+    "answer": "LIGHTYEAR",
+    "sure": 98,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "TIDAL",
+    "sure": 98,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "UMBRA",
+    "sure": 97,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "STANDONCEREMONY",
+    "sure": 98,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "ASHLARS",
+    "sure": 95,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "TASK",
+    "sure": 20,
+    "flag": true
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +116,43 @@
    "clue": {
     "text": "The change from 24 must stand.",
     "enumeration": "4"
+   },
+   "solution": "STET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "must stand",
+      "at": 19,
+      "note": "a proof-reader's instruction that something crossed out is to be kept"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "The change from",
+       "at": 0,
+       "note": "a change from one thing makes another, so the letters that follow are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "24",
+       "at": 16,
+       "gives": "TEST",
+       "note": "24 points to the answer at 24 across, a word for a trial or examination"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some alteration made since the twenty-fourth has to be left as it is.",
+     "walkthrough": "The number is a light in the grid, so 24 across is needed first; its own clue only points back here.",
+     "definitionFit": "It is the proof-reader's mark, Latin for 'let it stand', written beside words that are to be kept after all."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "24"
+    }
    }
   },
   {
@@ -51,7 +175,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "THELOOKINGGLASS"
   },
   {
    "number": 3,
@@ -64,6 +189,51 @@
    "clue": {
     "text": "This singer has not risen to trivial laughter.",
     "enumeration": "9"
+   },
+   "solution": "TITTERTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This singer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "trivial laughter",
+       "at": 29,
+       "gives": "TITTER",
+       "note": "a silly, half-suppressed giggle"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "risen",
+         "at": 20,
+         "note": "in a down clue something that has risen goes up the grid, so it is read from the bottom"
+        }
+       ],
+       "parts": [
+        {
+         "words": "not",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A performer is too dignified to stoop to giggling.",
+     "walkthrough": "'Not risen' looks like one phrase, but the little word 'not' is itself what rises. The singer is Frank, an English tenor well known in the 1920s and 1930s.",
+     "definitionFit": "Frank Titterton was an English tenor popular on records and radio between the wars."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "not"
+    }
    }
   },
   {
@@ -84,10 +254,38 @@
      }
     ]
    },
+   "solution": "THROUGH",
    "group": [
     "4-across",
     "2-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In which a human pawn achieves royal status",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In which a human pawn achieves royal status",
+       "at": 0,
+       "note": "think of a children's book laid out as a game of chess, where a girl begins as a pawn and is crowned on the eighth square"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Human pawn' suggests somebody being manipulated, but the pawn is a real chess piece: the heroine is Alice, and the royal status is promotion to queen.",
+     "definitionFit": "In Lewis Carroll's sequel, Alice joins a giant chess game as a white pawn and becomes a queen at the end."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pawn"
+    }
+   }
   },
   {
    "number": 5,
@@ -100,6 +298,12 @@
    "clue": {
     "text": "Bohemian martyr with possibilities.",
     "enumeration": "7"
+   },
+   "solution": "HUSSIFS",
+   "annotationWithheld": {
+    "why": "Bohemian martyr with possibilities: HUSS (the martyr) + IFS (possibilities) uses every word, and no word defines the answer, a sewing kit",
+    "clue": "Bohemian martyr with possibilities.",
+    "answer": "HUSSIFS"
    }
   },
   {
@@ -113,6 +317,46 @@
    "clue": {
     "text": "Order a laugh in Nebraska.",
     "enumeration": "5"
+   },
+   "solution": "OMAHA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in Nebraska",
+      "at": 14,
+      "note": "the clue names only the state, and what is wanted is a place there"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Order",
+       "at": 0,
+       "gives": "OM",
+       "note": "OM is the abbreviation for the Order of Merit, a British honour"
+      },
+      {
+       "words": "a",
+       "at": 6
+      },
+      {
+       "words": "laugh",
+       "at": 8,
+       "gives": "HA",
+       "note": "ha is the written sound of a laugh"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in the American Midwest is asking to be supplied with some fun.",
+     "walkthrough": "'Order' reads as a verb, asking for something to be sent, but it is a noun: the Order of Merit.",
+     "definitionFit": "It is the largest city of that American state, standing on the Missouri River."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Order"
+    }
    }
   },
   {
@@ -132,6 +376,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "GRINLINGGIBBONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He made his mark as a carver of wrens",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "He made his mark as a carver of wrens",
+       "at": 0,
+       "note": "the wrens are not birds but buildings by the architect Sir Christopher, and the man wanted carved the woodwork in them"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The picture is of a man whittling little birds. A 'Wren' can be a building by Sir Christopher Wren, architect of St Paul's Cathedral in London.",
+     "definitionFit": "He was the master woodcarver whose limewood foliage decorates St Paul's Cathedral and other buildings by Christopher Wren."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wrens"
+    }
    }
   },
   {
@@ -145,6 +417,41 @@
    "clue": {
     "text": "How they spoil spirit on the Border,",
     "enumeration": "6"
+   },
+   "solution": "MARGIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the Border",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "How they spoil",
+       "at": 0,
+       "gives": "MAR",
+       "note": "to mar is to spoil or damage something"
+      },
+      {
+       "words": "spirit",
+       "at": 15,
+       "gives": "GIN",
+       "note": "gin is a strong alcoholic spirit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People near the frontier are ruining everyone's morale.",
+     "walkthrough": "'Spirit' suggests morale, but it is one to drink. The capital on 'Border' suggests the country between England and Scotland; an ordinary edge is all that is wanted.",
+     "definitionFit": "Both words name the strip along the edge of something, such as a page."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spirit"
+    }
    }
   },
   {
@@ -158,6 +465,12 @@
    "clue": {
     "text": "Bury me with my private journal.",
     "enumeration": "12"
+   },
+   "solution": "INTERMEDIARY",
+   "annotationWithheld": {
+    "why": "Bury me with my private journal: INTER + ME + DIARY uses every word, and no word defines the answer, a go-between",
+    "clue": "Bury me with my private journal.",
+    "answer": "INTERMEDIARY"
    }
   },
   {
@@ -177,6 +490,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FREETRANSLATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does one construe it as meaning that there is no charge?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does one construe it as meaning that there is no charge?",
+       "at": 0,
+       "note": "to construe is to turn a passage into another language, and 'no charge' suggests the word for such a version when it is not literal"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Construe' is the old schoolroom word for putting Latin into English. 'No charge' plays on the adjective for a loose version, which also means costing nothing.",
+     "definitionFit": "It is a loose, not word-for-word, rendering from another language, and its first word can also mean costing nothing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "charge"
+    }
    }
   },
   {
@@ -196,6 +537,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FRENCHPOLISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shiny alliance between France and the Poles",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Shiny alliance between France and the Poles",
+       "at": 0,
+       "note": "set the adjectives for the two nations side by side, and they name a glossy treatment for furniture"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The surface is diplomatic, but 'Shiny' is the clue to the real subject: a shellac finish for wood. The second nationality is spelt just like the word for a gloss.",
+     "definitionFit": "It is a shellac varnish that gives furniture a high gloss, and its two words are also the adjectives for the two nations."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "alliance"
+    }
    }
   },
   {
@@ -209,6 +578,50 @@
    "clue": {
     "text": "Pen it she would not.",
     "enumeration": "5"
+   },
+   "solution": "ELOPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pen it she would not",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "it",
+       "at": 4,
+       "note": "'it' stands for the entry itself, which the opening word is written in front of; so that opening word comes off the longer name"
+      }
+     ],
+     "parts": [
+      {
+       "words": "she",
+       "at": 7,
+       "gives": "PENELOPE",
+       "note": "Penelope was the faithful wife of Odysseus, who kept her suitors waiting for years"
+      },
+      {
+       "words": "Pen",
+       "at": 0,
+       "gives": "PEN",
+       "note": "the three letters are used just as they are printed"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A woman refuses to put something down in writing.",
+     "walkthrough": "Read it as 'put Pen before it and you have a woman who would not do it'. The woman refused every suitor while her husband was away after the Trojan War.",
+     "definitionFit": "Running off with a lover is what Penelope, loyal to the absent Odysseus, refused to do."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Pen"
+    }
    }
   },
   {
@@ -222,6 +635,12 @@
    "clue": {
     "text": "There is a division in the grille.",
     "enumeration": "9"
+   },
+   "solution": "GRISAILLE",
+   "annotationWithheld": {
+    "why": "There is a division in the grille: IS + A dividing GRILLE is the whole wordplay, and no word defines the answer, a painting in shades of grey",
+    "clue": "There is a division in the grille.",
+    "answer": "GRISAILLE"
    }
   },
   {
@@ -241,6 +660,12 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "CAKETIN",
+   "annotationWithheld": {
+    "why": "Can the dog be upset inside?: TIKE (dog) upset inside CAN gives the letters, but 'Can' would have to be both the container and the only definition",
+    "clue": "Can the dog be upset inside?",
+    "answer": "CAKETIN"
    }
   },
   {
@@ -254,6 +679,34 @@
    "clue": {
     "text": "In spite of its name, it is not a back bone.",
     "enumeration": "7"
+   },
+   "solution": "STERNUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In spite of its name, it is not a back bone",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In spite of its name, it is not a back bone",
+       "at": 0,
+       "note": "the bone wanted is at the front of the body, though its name opens with the word for the rear of a ship"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Reading 'back bone' as one word leads to the spine. The point is that the name begins with a word for a ship's back end, while the bone is at the front.",
+     "definitionFit": "It is the breastbone, at the front of the chest, although its name starts like the rear part of a ship."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -267,6 +720,33 @@
    "clue": {
     "text": "Labour's reward.",
     "enumeration": "9"
+   },
+   "solution": "EMOLUMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Labour's reward",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Labour's reward",
+       "at": 0,
+       "note": "labour here is work in general, and the reward is what a worker receives for it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The capital, there only because it opens the clue, suggests Britain's Labour Party, which won the 1945 election. It is ordinary work that is being rewarded.",
+     "definitionFit": "It is a formal word for the salary or fee somebody earns by working."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Labour's"
+    }
    }
   },
   {
@@ -280,6 +760,32 @@
    "clue": {
     "text": "\"Quoth he, 'The man hath —— done, And —— more will do'\" (Coleridge).",
     "enumeration": "7"
+   },
+   "solution": "PENANCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Quoth he, 'The man hath —— done, And —— more will do'\" (Coleridge)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Quoth he, 'The man hath —— done, And —— more will do'\" (Coleridge)",
+       "at": 0,
+       "note": "one word fills both gaps in these lines from The Rime of the Ancient Mariner, about a sailor paying for having shot an albatross"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This is a quotation to complete, a common kind of clue in older British puzzles, with no wordplay. The lines are spoken by one of two spirit voices about the Ancient Mariner.",
+     "definitionFit": "The missing word is the suffering by which the Ancient Mariner atones for killing the albatross."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -293,6 +799,34 @@
    "clue": {
     "text": "She might well be called the \"cross\" queen.",
     "enumeration": "7"
+   },
+   "solution": "ELEANOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She might well be called the \"cross\" queen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She might well be called the \"cross\" queen",
+       "at": 0,
+       "note": "the crosses are stone monuments that Edward I put up in memory of his wife, one at each place where her coffin rested overnight"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Cross' suggests a bad-tempered monarch. The crosses are memorials along the route of a royal funeral to London in 1290; Charing Cross takes its name from one.",
+     "definitionFit": "Edward I set up a line of stone crosses in memory of his queen, Eleanor of Castile."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cross"
+    }
    }
   },
   {
@@ -306,6 +840,34 @@
    "clue": {
     "text": "Given a cat stroke, perhaps.",
     "enumeration": "7"
+   },
+   "solution": "FLOGGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Given a cat stroke, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Given a cat stroke, perhaps",
+       "at": 0,
+       "note": "the cat is the cat-o'-nine-tails, a whip once used for punishment, and the stroke is a blow from it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The picture is of petting a cat. This 'cat' is the knotted whip once used to punish sailors, and its stroke is anything but gentle.",
+     "definitionFit": "Someone punished with the cat-o'-nine-tails was whipped, receiving strokes of the lash."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cat"
+    }
    }
   },
   {
@@ -338,6 +900,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LIGHTYEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Twelvemonth when time would not hang heavy?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Twelvemonth when time would not hang heavy?",
+       "at": 0,
+       "note": "a twelvemonth is an old word for a stretch of 365 days, and what is not heavy is the opposite in weight"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Time 'hangs heavy' when someone is bored, so the clue asks for twelve months of the opposite weight. The phrase is really a distance used by astronomers.",
+     "definitionFit": "Taken literally, the astronomers' unit of distance would be twelve months that weigh little, so time could not hang heavy."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "heavy"
+    }
    }
   },
   {
@@ -351,6 +941,34 @@
    "clue": {
     "text": "Does this sort of stream suffer from bores?",
     "enumeration": "5"
+   },
+   "solution": "TIDAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does this sort of stream suffer from bores?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Does this sort of stream suffer from bores?",
+       "at": 0,
+       "note": "a bore can be a steep wave that rushes up a river from the sea, as on the Severn in the west of England"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The picture is of a stream plagued by tedious people. A 'bore' is also the wave that the incoming sea sends up an estuary such as the Severn's.",
+     "definitionFit": "Rivers affected by the rise and fall of the sea are the ones up which a bore, a surging wave, can travel."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bores"
+    }
    }
   },
   {
@@ -364,6 +982,34 @@
    "clue": {
     "text": "Quite a shady aspect of the sun.",
     "enumeration": "5"
+   },
+   "solution": "UMBRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Quite a shady aspect of the sun",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Quite a shady aspect of the sun",
+       "at": 0,
+       "note": "shady is meant literally: the word wanted is used by astronomers for the darkest part of a shadow or of a sunspot"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Shady' suggests something disreputable, but it means literally dark, an odd thing to find in the sun.",
+     "definitionFit": "Astronomers use this Latin word for the dark centre of a sunspot, and for the full shadow in a solar eclipse."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "shady"
+    }
    }
   },
   {
@@ -387,6 +1033,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "STANDONCEREMONY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "There would be no seats for the parade for those who observe such convention",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "There would be no seats for the parade for those who observe such convention",
+       "at": 0,
+       "note": "having no seats means being on one's feet, and a parade is a formal occasion; together they suggest an idiom for being very formal"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The parade is a formal event watched without a chair. The familiar idiom usually turns up with 'don't', telling a guest to relax.",
+     "definitionFit": "People who insist on formal manners do this, and taken literally it means being on one's feet at a formal event."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "seats"
+    }
    }
   },
   {
@@ -400,6 +1074,34 @@
    "clue": {
     "text": "Building blocks — made on the square.",
     "enumeration": "7"
+   },
+   "solution": "ASHLARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Building blocks — made on the square",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Building blocks — made on the square",
+       "at": 0,
+       "note": "the blocks are stones for walls, and 'on the square' describes the right-angled shape they are cut to"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'On the square' is a phrase for honest dealing, and for being a Freemason. Here it is literal: a mason cuts these stones with true right angles.",
+     "definitionFit": "They are stones cut by a mason into squared blocks, used for building or facing walls."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "square"
+    }
    }
   },
   {
