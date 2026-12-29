@@ -123,6 +123,36 @@ same("a wrong figure is refused", positional("NAZ", "14125"), False)
 same("without the wording, one figure stands for one letter",
      pi.alteration_ops({"preamble": PRE})["letterValue"]("NAZ", "14126"), False)
 
+# Every letter as its number in the alphabet, in Roman numerals (listener-1833) or to a base (listener-2404).
+
+
+def numbered(system, pairs, words="each letter is its number", **over):
+    p = {"id": "x-1", "preamble": "Here each letter is its number.", "lettersAsNumbers": {"in": system, "words": words},
+         "entries": [{"number": n, "direction": "across", "length": len(entered), "solution": entered,
+                      "position": {"x": 0, "y": n},
+                      **({"alteration": {"from": word, "steps": [{"op": "letterValue"}]}} if word else {})}
+                     for n, (word, entered) in enumerate(pairs, 1)], **over}
+    if system != "roman":
+        p.setdefault("digits", True)
+    out = []
+    pi.check_alterations(p, out)
+    pi.check_letters_as_numbers(p, out)
+    return [f[0] for f in out]
+
+
+same("Roman numerals spell each letter", numbered("roman", [("GARNET", "VIIIXVIIIXIVVXX"), ("TIZ", "XXIXXXVI")]), [])
+same("base 3 spells each letter", numbered(3, [("BANG", "2111221"), ("BEEN", "21212112"), ("WAGE", "21212112")]), [])
+same("base 10 is the plain number", numbered(10, [("NAZ", "14126")]), [])
+same("a wrong numeral is refused", numbered("roman", [("GARNET", "VIIIXVIIIXIVVXXI")]), ["ALTERED"])
+same("a word entered in letters is refused", numbered("roman", [(None, "XIX")]), ["ALTERED"])
+same("the other numbering is refused", numbered(3, [("BANG", "IIIXIVVII")]), ["ALTERED"])
+same("words the preamble does not print are refused", numbered("roman", [("A", "I")], words="as Greek"), ["SHAPE"])
+same("a base needs the digits waiver", numbered(3, [("A", "1")], digits=False), ["SHAPE"])
+same("no attribute, no Roman spelling", altered([("GAG", "VIIIVII")], "letterValue", AS_DIGITS), ["1-across"])
+roman = {"lettersAsNumbers": {"in": "roman", "words": "w"}}
+same("a fill is read as that step", steps("ADA", "IIVI", pi.fill_ops(roman, "1-across"), ops=pi.alteration_ops(roman)),
+     [{"op": "letterValue"}])
+
 if fails:
     print(f"{len(fails)} failed")
     sys.exit(1)

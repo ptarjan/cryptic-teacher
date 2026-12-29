@@ -1,3 +1,4 @@
+import { S } from "./state.js";
 import { esc, escClue, LIST_SEP } from "./text.js";
 
   // ---------- the walkthrough's steps, read off the wordplay tree ----------
@@ -225,7 +226,13 @@ import { esc, escClue, LIST_SEP } from "./text.js";
 
   // An alteration step's op as the solver reads it: its own name (alterationOp in tools/data/puzzle.schema.json),
   // but for one whose name alone says nothing.
-  export const alterationWords = (op) => ({ numeral: "Roman numerals written as figures", letterValue: "each letter written as its digit" }[op] || op);
+  export const alterationWords = (op) => ({ numeral: "Roman numerals written as figures", letterValue: letterValueWords() }[op] || op);
+  // `lettersAsNumbers`: the numbering the preamble gives every letter.
+  function letterValueWords() {
+    const numbers = S.P && S.P.lettersAsNumbers;
+    if (!numbers) return "each letter written as its digit";
+    return `each letter written as its number in the alphabet, in ${numbers.in === "roman" ? "Roman numerals" : `base ${numbers.in}`}`;
+  }
 
   // "Entered as SAPIR: RIPAS → reversal → SAPIR": the one place the walkthrough shows the entered form.
   export function enteredHTML(ann) {

@@ -1825,6 +1825,24 @@ def _alphabet_positions(before, after):
     return bool(re.fullmatch("[A-Z]+", before)) and after == "".join(str(ord(c) - ord("A") + 1) for c in before)
 
 
+def letter_number(letter, system):
+    """A letter's place in the alphabet as `lettersAsNumbers.in` writes it: "roman" (T is XX) or a base (3: T is 202)."""
+    n = ord(letter) - ord("A") + 1
+    if system == "roman":
+        return "X" * (n // 10) + ("", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX")[n % 10]
+    digits = ""
+    while n:
+        n, last = divmod(n, system)
+        digits = str(last) + digits
+    return digits
+
+
+def _as_numbers(system):
+    """The `letterValue` op of a puzzle whose `lettersAsNumbers` writes numbers in `system`."""
+    return lambda before, after: bool(re.fullmatch("[A-Z]+", before)) \
+        and after == "".join(letter_number(c, system) for c in before)
+
+
 #: Each op of an entry's alteration: does it turn `before` into `after`? Both A-Z (but for `symbol`,
 #: `numeral` and `letterValue`, whose `after` holds the symbols or digits of a puzzle that waives them).
 #: The one list of ops: the schema's alterationOp enum is checked against it
@@ -1874,7 +1892,10 @@ DIGIT_OPS = ("numeral", "letterValue")
 
 
 def states_digit_op(puzzle, op, eid):
-    """Whether the puzzle's preambleGrants lets entry `eid` take the digit-writing step `op`."""
+    """Whether the puzzle's preambleGrants lets entry `eid` take the digit-writing step `op`. A puzzle that files
+    `lettersAsNumbers` quotes there the preamble's words for it (check_letters_as_numbers), and needs no grant."""
+    if op == "letterValue" and (puzzle or {}).get("lettersAsNumbers"):
+        return True
     return preamble_grants.allows(puzzle, preamble_grants.STEP_GRANTS[op], eid)
 
 
@@ -1886,7 +1907,11 @@ def fill_ops(puzzle, eid):
 
 def alteration_ops(puzzle):
     """ALTERATION_OPS as `puzzle` reads them: where its instructions give each letter its place in the alphabet
-    (source_rows.ALPHABET_POSITIONS), a `letterValue` step is that and nothing else."""
+    (source_rows.ALPHABET_POSITIONS), or the puzzle files `lettersAsNumbers`, a `letterValue` step is that and
+    nothing else."""
+    numbers = (puzzle or {}).get("lettersAsNumbers")
+    if isinstance(numbers, dict):
+        return {**ALTERATION_OPS, "letterValue": _as_numbers(numbers["in"])}
     if ALPHABET_POSITIONS.search(preamble_grants.stated(puzzle or {})):
         return {**ALTERATION_OPS, "letterValue": _alphabet_positions}
     return ALTERATION_OPS
@@ -2141,6 +2166,24 @@ def check_digits(puzzle, flags):
         flags.append(("SHAPE", pid, "digits: true but no solution holds a digit: drop the flag"))
 
 
+def check_letters_as_numbers(puzzle, flags):
+    """`lettersAsNumbers`: every letter of every answer is entered as its number in the alphabet, in Roman numerals
+    or to a base. Its `words` stand in the preamble, and each solved entry ends on a `letterValue` step."""
+    if "lettersAsNumbers" not in puzzle:
+        return
+    pid = puzzle.get("id")
+    numbers = puzzle["lettersAsNumbers"]
+    if " ".join(numbers["words"].split()) not in " ".join((puzzle.get("preamble") or "").split()):
+        flags.append(("SHAPE", pid, "lettersAsNumbers: its `words` are not in the preamble"))
+    if numbers["in"] != "roman" and puzzle.get("digits") is not True:
+        flags.append(("SHAPE", pid, "lettersAsNumbers in a base: the squares hold digits, so file digits: true"))
+    for e in puzzle.get("entries") or []:
+        steps = (e.get("alteration") or {}).get("steps") or [{}]
+        if e.get("solution") and steps[-1].get("op") != "letterValue":
+            flags.append(("ALTERED", pid, (f"{e.get('number')}-{e.get('direction')}: lettersAsNumbers, but its answer "
+                                           "is not entered by a `letterValue` step")))
+
+
 def check_asymmetric(puzzle, flags):
     """`asymmetric: true` says the printed grid is lopsided, confirmed from the
     page. It is a bool, and stale when the grid is half-turn symmetric."""
@@ -2276,6 +2319,7 @@ def check_puzzle(puzzle, today, flags):
     check_loose(puzzle, flags)
     check_preamble(puzzle, flags)
     check_digits(puzzle, flags)
+    check_letters_as_numbers(puzzle, flags)
     check_numeric(puzzle, flags)
     check_symbols(puzzle, flags)
     check_past_answers(puzzle, flags)

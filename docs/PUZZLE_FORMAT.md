@@ -78,6 +78,13 @@ clue's own list (`D 6 (6U) A dimwit ... (5)`), and the light's `cells` run from 
 
 An `alteration` step `replacement` puts a whole other word in the clue's word's place (Genius 105's other partner of a pairing, 212's switched word); `check_alterations` accepts it only where the preamble, printed or reported (`preambleReport`), says so (`puzzle_integrity.replaces_word`: known wording, or a `replacedWord` grant). A linked answer with an altered light is counted light by light: the altered one by its `alteration.from`, the rest by their cells. An `alteration` step `numeral` writes each Roman numeral in the word as its value, in figures, and O as 0 (Listener 1313: SMILING as S10001501NG): a run of IVXLCDM may be cut into any consecutive well-formed numerals. It stands only on an entry the puzzle's `preambleGrants` gives `numeralsAsFigures` (`puzzle_integrity.states_numerals`); the preamble's wording alone grants nothing. `apply_solution` files `digits: true` itself when the preamble says figures are entered or states a 6x6 Playfair square (`source_rows.digits_stated`) and the fill holds a digit.
 
+`lettersAsNumbers`: `{"in": "roman", "words": "..."}` where the preamble has every letter of every answer entered as its
+number in the alphabet, over as many squares as the number takes. `in` is `roman` (Listener 1833: GARNET as
+VIIIXVIIIXIVVXX) or the base, 2 to 10 (Listener 2404, base 3: BANG as 2111221); `words` are the preamble's own. Each
+solved entry then ends on a `letterValue` step, checked letter by letter against that numbering, with no grant needed; a
+base also needs `digits: true`. The hints name the numbering. A letter given one arbitrary digit is the `lettersAsDigits`
+grant, not this.
+
 A themed puzzle whose preamble says squares hold printed keyboard symbols files `symbols: true`, the same
 waiver for the characters of `source_rows.SYMBOL_NAMES` (not any character). `apply_solution` sets it itself
 when the preamble's words say so (`source_rows.SYMBOLS_STATED`) and the fill holds a symbol; an entry whose

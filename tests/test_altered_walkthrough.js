@@ -18,7 +18,7 @@ const { walkthroughNames } = require("../tools/smoke/clue_checks.js");
 
 const { plain: check, fails } = require("./_check.js");
 
-const expose = ["S", "annOf", "ladderFor", "showHint", "refreshAll", "formulaOf", "buildingBlocks", "typeItLine"];
+const expose = ["S", "annOf", "ladderFor", "showHint", "refreshAll", "formulaOf", "buildingBlocks", "typeItLine", "alterationWords"];
 
 function open(id) {
   const d = boot({ query: "?p=" + id, storage: { "ct:nux": "9" }, expose });
@@ -86,6 +86,17 @@ const text = (html) => {
     check(pieces > 0 && body.lastIndexOf('<p class="wp-source">') < pieces,
       `${key}: the walkthrough says where the clue is before quoting it: ${text(body)}`);
     check(text(body).includes("(one of the clues the preamble says are wrongly numbered)"), `${key}: the reason is worded for this preamble`);
+  });
+}
+
+{
+  // Each letter entered as its number: the hint names the numbering the preamble gives (`lettersAsNumbers`).
+  const { L } = open("listener-1313");
+  [[undefined, "each letter written as its digit"],
+    [{ in: "roman" }, "each letter written as its number in the alphabet, in Roman numerals"],
+    [{ in: 3 }, "each letter written as its number in the alphabet, in base 3"]].forEach(([numbers, said]) => {
+    L.S.P.lettersAsNumbers = numbers;
+    check(L.alterationWords("letterValue") === said, `${JSON.stringify(numbers)} is worded: ${L.alterationWords("letterValue")}`);
   });
 }
 
