@@ -546,6 +546,7 @@ def build(rec, row, series, date, setter, typed=None, pairs=False, loose_counts=
         "bars": list(row["grid"]) if barred else None,
         # A lopsided grid the post pictures is the paper's own; carry() drops the mark on a symmetric one.
         **({"asymmetric": True} if pictured else {}),
+        **({"cluesUnplaced": True} if rec.get("cluesUnplaced") else {}),
         "source": {"url": rec["link"]},
         # The blog's own name: "timesforthetimes", "bigdave44".
         "solutions": ({"origin": "unsolved"} if unsolved else

@@ -65,6 +65,9 @@ GENERATOR = "tools/ft_puzzles.py"
 PLAUSIBLE = (22, 34)
 #: A holiday jumbo runs under the weekday number and title (18,562): more lights than any 15x15 holds.
 JUMBO = (tg.MOST_LIGHTS_15 + 1, tg.MOST_LIGHTS_23)
+#: The most lights an FT holiday jumbo is known to print at 23x23: the grid 17,286's post pictures. Its own bound,
+#: because tg.MOST_LIGHTS_23 also decides which Times Jumbos are 27x27, and those overlap it.
+FT_JUMBO_MOST = 72
 #: No clue number passes these: a number above is the blogger's prose.
 MOST_NUMBER, MOST_NUMBER_JUMBO = 40, 80
 SATURDAY = 5
@@ -73,11 +76,12 @@ SATURDAY = 5
 #: "Financial Times 18480 Mudd", "Financial Times by Gozo 13,975". The FT Weekend's Sunday and Jumbo puzzles are
 #: their own numbering and sit in their own categories.
 NUMBER = re.compile(r"\b(\d{1,2},\d{3}|\d{4,5})\b")
-OTHER_PUZZLE = re.compile(r"\b(?:sunday|jumbo|weekend|polymath|genius)\b", re.IGNORECASE)
+#: A jumbo of the weekday numbering says so: "FT 17,823 Jumbo crossword by Buccaneer".
+OTHER_PUZZLE = re.compile(r"\b(?:sunday|(?<!\b\d\d,\d{3} )jumbo|weekend|polymath|genius)\b", re.IGNORECASE)
 #: A hyphen between letters is part of the name ("Glow-worm"); any other
 #: closes it ("Mudd - Ups and downs", "Sat 27-June-2015"), as does a double space.
 #: A comma may stand before the "by" ("16,570, by DOGBERRY.").
-SETTER = re.compile(r"\d(?:,(?=\s*by\b))?[\s\-–—:/]*(?:by|from|/|[\-–—:])?\s*"
+SETTER = re.compile(r"\d(?:,(?=\s*by\b))?[\s\-–—:/]*(?:Jumbo crossword\s+)?(?:(?:[Ss]et )?by|from|/|[\-–—:])?\s*"
                     r"([A-Za-z](?:[\w'’. ]|(?<=[A-Za-z])-(?=[A-Za-z]))*?)\s*"
                     r"(?:(?<![A-Za-z])-|-(?![A-Za-z])|[–—:(]|\s{2}|$)")
 #: A title naming the setter before the number: "Financial Times by Gozo 13,975".
@@ -338,15 +342,19 @@ def wrapped_answer(lines, enum, clue):
     return None
 
 
+#: An answer of three letters or more, a dash and then its parse in words.
+MISCOUNTED = re.compile(r"[A-Z][A-Z'’\- ]+[A-Z] [–—] (?=[a-z])")
+
+
 def complete(lines, bare=False):
     """Has this light its clue and its answer? A "See N" has no answer. One
     answered with a word the clue does not count (18448's 1 down, "(8)" over
-    STEEPLE) has all the post gives it."""
+    STEEPLE; 17286's "(2,4,5)" over "IN THE EVENT – anagram") has all the post gives it."""
     clue, enum, answer = read_light(lines, bare)
     if not clue:
         return False
     return (answer is not None or bool(tftt.is_continuation_line(clue))
-            or bool(enum) and any(tftt.ENUM.search(a) and WHOLE_ANSWER.fullmatch(b.strip())
+            or bool(enum) and any(tftt.ENUM.search(a) and (WHOLE_ANSWER.fullmatch(b.strip()) or MISCOUNTED.match(b))
                                   for a, b in itertools.pairwise(lines)))
 
 
@@ -573,8 +581,45 @@ def read_entries(rendered, bare=False, top=MOST_NUMBER):
     tftt.one_entry_per_light(entries)
     tftt.trim_continuations(entries)
     headed_by_pointer(entries, unsplit, pointers)
+    by_letter = lettered(above)
+    entries += by_letter[0]
+    unsplit += by_letter[1]
     unsplit += stranded(above, {x["answer"] for x in [*entries, *unsplit]}, top) if entries else []
     return entries, unsplit
+
+
+#: An alphabetical clue, "A Bandmaster Louis as TV quiz host (9,9)", and the lights that head the answer under it,
+#: "1a,1d ALEXANDER ARMSTRONG – ...".
+LETTERED_CLUE = re.compile(r"([A-Z])\s+(\S.*)")
+LETTERED_LIGHTS = re.compile(r"((?:\d{1,2}[ad]\s*,\s*)*\d{1,2}[ad])\s+(?=[A-Z])")
+
+
+def lettered(lines):
+    """(entries, unsplit) of the clues an alphabetical puzzle prints by letter alone, one for each of A to Z in
+    order, whose lights only the blogger's answers name (ftcryptic-17286); none of them unless all 26 are there.
+    Each clue keeps its letter as its label, "(A) " (clue_text.LETTER_LABEL)."""
+    entries, unsplit, want = [], [], ord("A")
+    for ln, under in itertools.pairwise(lines):
+        clue, heads, enum = LETTERED_CLUE.fullmatch(ln.strip()), LETTERED_LIGHTS.match(under), tftt.ENUM.search(ln)
+        if not (clue and heads and enum and ord(clue[1]) == want):
+            continue
+        count = enum[1].strip()
+        printed = tftt.answer_by_enum(under[heads.end():], count)
+        if not printed:
+            return [], []
+        lights = [(int(n), tftt.DIRECTION_OF[d]) for n, d in re.findall(r"(\d+)([ad])", heads[1])]
+        text = f"({clue[1]}) {tidy(clue[2])}"
+        pieces = tftt.link_pieces(lights, printed, count) if len(lights) > 1 else [(lights[0], printed)]
+        if pieces is None:
+            unsplit.append({"lights": [list(x) for x in lights], "answer": re.sub(r"[^A-Z]", "", printed),
+                            "answer_printed": printed, "clue": text, "enumeration": count})
+        for i, ((n, d), letters) in enumerate(pieces or ()):
+            # The leader's direction is said: 1 across runs on into 1 down.
+            entries.append({"number": n, "direction": d, "answer": re.sub(r"[^A-Z]", "", letters),
+                            "clue": text if i == 0 else f"See {lights[0][0]} {lights[0][1]}",
+                            "enumeration": count if i == 0 else None})
+        want += 1
+    return (entries, unsplit) if want > ord("Z") else ([], [])
 
 
 light_count = tg.light_count
@@ -582,7 +627,8 @@ light_count = tg.light_count
 
 def plausible(rec):
     """Has this record the lights of a weekday grid, or of a holiday jumbo?"""
-    return any(lo <= light_count(rec) <= hi for lo, hi in (PLAUSIBLE, JUMBO))
+    jumbo = (JUMBO[0], FT_JUMBO_MOST) if rec["series"] == CATEGORY else JUMBO
+    return any(lo <= light_count(rec) <= hi for lo, hi in (PLAUSIBLE, jumbo))
 
 
 def parse_post(post, category_id):
@@ -604,6 +650,8 @@ def parse_post(post, category_id):
     }
     if unsplit:
         rec["unsplit"] = unsplit
+    if any(clue_text.LETTER_LABEL.match(e["clue"] or "") for e in [*entries, *unsplit]):
+        rec["cluesUnplaced"] = True  # the paper printed those clues by letter, with no light
     if pictures := post_pictures.urls(post["content"]["rendered"]):
         rec["pictures"] = pictures
     return rec

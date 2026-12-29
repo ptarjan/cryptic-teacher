@@ -234,6 +234,23 @@ print("GLUED", show(paragraphs("DOWN", *(x for n in range(1, 18) for x in (f"{n}
 print("ZERO", answers(table(["ACROSS"], ["18", "CARP", "Complain about (4)"], ["0", "SORE", "Sensitive (4)"],
     ["21", "PUT", "Place (3)"])))
 print("WRONGLENGTH", answers(paragraphs("DOWN", "1 Like a rash (8)", "STEEPLE", "2 Sensitive (4)", "SORE")))
+print("MISCOUNTED", answers(paragraphs("DOWN", "1 The outcome, turning out (2,4,5)", "IN THE EVENT – anagram of something",
+    "2 Sensitive (4)", "SORE")))
+by_letter = [x for i in range(26) for x in (f"{chr(65 + i)} Complain about (4)", f"{i + 1}{'ad'[i % 2]} CARP – a fish")]
+by_letter[0:2] = ["A Complain about sensitive (4,4)", "1a,1d CARP SORE – a fish"]
+def lettered_post(rows, title="FT Christmas Crossword No 17,286 Set by Gozo"):
+    rec = F.parse_post({"id": 1, "date": "2022-12-24T00:00:00", "categories": [6], "title": {"rendered": title},
+                        "content": {"rendered": paragraphs(*rows, "ACROSS", "30 Place (3)", "PUT", "DOWN", "31 Place (3)", "PUT")}}, 6)
+    first = [f"{e['number']}{e['direction'][0]}={e['answer']}|{e['clue']}" for e in rec["entries"] if e["number"] in (1, 2)]
+    return rec["setter"], len(rec["entries"]), rec.get("cluesUnplaced"), first
+print("LETTERED", lettered_post(by_letter))
+print("LETTERSHORT", lettered_post(by_letter[:-2])[1:3])
+print("JUMBOTITLE", lettered_post([], "FT 17,823 Jumbo crossword by Buccaneer")[0],
+      F.parse_post({"id": 1, "date": "2022-12-24T00:00:00", "categories": [6], "title": {"rendered": "Jumbo 12 by Gozo"},
+                    "content": {"rendered": ""}}, 6))
+of = lambda series, n: {"series": series, "entries": [{}] * n}
+print("BOUNDS", [F.plausible(of(s, n)) for s, n in (("FT", 72), ("FT", 73), ("independent", 72))],
+      F.tg.size(of("FT", 72)), F.tg.size(of("timesjumbo", 90)))
 print("NUMBERPROSE", answers(table(["DOWN"], ["2", "CARP", "Complain about (4)"], ["3", "MASSIF", "Range (6)"],
     ["", "", "12 MIDNIGHT + MASS"], ["4", "SORE", "Sensitive (4)"], ["5", "PUT", "Place (3)"])))
 print("PREAMBLE", groups(paragraphs("Thanks to the setter.", "10. Endlessly in quest underwater (3,6) SEA URCHIN",
@@ -405,6 +422,22 @@ check('a light numbered 0 keeps it for the grid to number (ftcryptic-15393)',
 check('an answer of the wrong length ends its light, unread (ftcryptic-18448)',
       '1d= 2d=SORE',
       field('WRONGLENGTH'))
+check('an answer of the wrong length with its parse on the line ends its light too (ftcryptic-17286)',
+      '1d= 2d=SORE',
+      field('MISCOUNTED'))
+check('clues printed by letter take their lights from the answers, and stay unplaced (ftcryptic-17286)',
+      "('Gozo', 29, True, ['1a=CARP|(A) Complain about sensitive (4,4)', '1d=SORE|See 1 across', "
+      "'2d=CARP|(B) Complain about (4)'])",
+      field('LETTERED'))
+check('a run of letters short of Z is not an alphabetical puzzle',
+      '(2, None)',
+      field('LETTERSHORT'))
+check('a jumbo in the weekday numbering is read, any other jumbo is not (ftcryptic-17823)',
+      'Buccaneer None',
+      field('JUMBOTITLE'))
+check('an FT jumbo of 72 lights is a 23x23 (ftcryptic-17286), and a Times one of 90 still a 27x27',
+      '[True, False, False] 23 27',
+      field('BOUNDS'))
 check('prose that opens with a number is no light when lower ones follow (ftcryptic-17102)',
       '2d=CARP 3d=MASSIF 4d=SORE 5d=PUT',
       field('NUMBERPROSE'))
