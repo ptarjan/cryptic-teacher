@@ -16,8 +16,46 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-29",
+  "check": "32 entries, 64 crossings, 0 conflicts, agrees with the 18 answers the paper printed",
+  "printed": {
+   "1-across": "HOSTESS",
+   "1-down": "HATBAND",
+   "4-down": "SCATTERED",
+   "5-across": "ARCLAMP",
+   "8-down": "PREENED",
+   "9-across": "TRIAD",
+   "10-across": "ASTROLABE",
+   "11-across": "ANTARCTIC",
+   "12-across": "OCEAN",
+   "14-down": "STATESMAN",
+   "16-down": "PORTRAYAL",
+   "18-across": "BYSTANDER",
+   "18-down": "BUGGING",
+   "19-across": "EMMET",
+   "20-down": "TARGETS",
+   "21-across": "GLOVE",
+   "26-across": "ABUSE",
+   "27-across": "GIRONDE"
+  },
+  "looked": {
+   "2-down": {
+    "answer": "SHIFTLESS",
+    "sure": 96,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "SPIKE",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -31,7 +69,76 @@
     "text": "Party-giver rebuffed groups in incomplete footwear",
     "enumeration": "7"
    },
-   "solution": "HOSTESS"
+   "solution": "HOSTESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Party-giver",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 28,
+       "note": "in places one piece of the wordplay inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "incomplete",
+         "at": 31,
+         "note": "something incomplete lacks a part, so a word here is a letter short"
+        }
+       ],
+       "parts": [
+        {
+         "words": "footwear",
+         "at": 42,
+         "gives": "HOSE",
+         "note": "hose is a word for stockings or socks, worn on the feet"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "rebuffed",
+         "at": 12,
+         "note": "rebuffed means driven back, so a word is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "groups",
+         "at": 21,
+         "gives": "SETS",
+         "note": "sets are groups of things that belong together"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone throwing a party snubs several cliques while missing a shoe.",
+     "walkthrough": "'Footwear' suggests shoes, but trimming those leads nowhere: think of stockings.",
+     "definitionFit": "A woman who gives a party receives and entertains the guests."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "rebuffed"
+    }
+   }
   },
   {
    "number": 1,
@@ -45,7 +152,52 @@
     "text": "Design of bath with tile element?",
     "enumeration": "7"
    },
-   "solution": "HATBAND"
+   "solution": "HATBAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tile element",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Design of",
+         "at": 0,
+         "note": "a design is an arrangement, so letters are to be arranged afresh"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bath",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "words": "with",
+       "at": 15,
+       "gives": "AND",
+       "note": "with means and, joining one thing to another"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bathroom is planned with ceramic tiling as a feature.",
+     "walkthrough": "The bathroom is a decoy: 'tile' is old slang for a hat.",
+     "definitionFit": "The ribbon round the crown is one part of a hat, and 'tile' is old slang for a hat."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tile"
+    }
+   }
   },
   {
    "number": 2,
@@ -58,6 +210,31 @@
    "clue": {
     "text": "Nude and unemployable?",
     "enumeration": "9"
+   },
+   "solution": "SHIFTLESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nude",
+      "at": 0,
+      "meaning": "read this as having no slip or simple dress on"
+     },
+     {
+      "text": "unemployable",
+      "at": 9,
+      "meaning": "read this as unable to get a spell of duty at work, or too lazy to be hired"
+     }
+    ],
+    "explanation": {
+     "surface": "Somebody with no clothes on has no hope of landing a job.",
+     "walkthrough": "One noun supplies both senses: a loose undergarment, and a period of work in a factory.",
+     "definitionFit": "A shift is both a simple garment and a spell of work, so being without one leaves you undressed or idle."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Nude"
+    }
    }
   },
   {
@@ -78,10 +255,62 @@
      }
     ]
    },
+   "solution": "ELDER",
    "group": [
     "3-down",
     "14-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Politician",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "receiving",
+       "at": 38,
+       "note": "receiving means taking in, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "vigorously",
+         "at": 26,
+         "note": "vigorously suggests energetic movement, so letters are shaken about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "later assented",
+         "at": 11
+        }
+       ]
+      },
+      {
+       "words": "money",
+       "at": 48,
+       "gives": "M",
+       "note": "M is an abbreviation for money, as in the economists' M1 and M3"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An MP eventually agreed with enthusiasm once the cash arrived.",
+     "walkthrough": "The surface hints at bribery, but 'later assented' is there only for its letters.",
+     "definitionFit": "This is an experienced and respected senior figure in public life, often retired from office."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "assented"
+    }
+   }
   },
   {
    "number": 4,
@@ -95,7 +324,58 @@
     "text": "Ran off, frightened about core of battery",
     "enumeration": "9"
    },
-   "solution": "SCATTERED"
+   "solution": "SCATTERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ran off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 20,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "frightened",
+       "at": 9,
+       "gives": "SCARED",
+       "note": "scared means afraid"
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "core of",
+         "at": 26,
+         "note": "the core of something is its centre, so only the central letters are wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "battery",
+         "at": 34
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody fled, alarmed by what was inside a battery.",
+     "walkthrough": "'About' looks like the cause of the fear, but it shows where one piece goes.",
+     "definitionFit": "A crowd that ran off in all directions dispersed in this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
+   }
   },
   {
    "number": 5,
@@ -115,7 +395,55 @@
      }
     ]
    },
-   "solution": "ARCLAMP"
+   "solution": "ARCLAMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the light",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "finally",
+         "at": 9,
+         "note": "finally points to the end of a word, so only its closing letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rigger",
+         "at": 2
+        }
+       ]
+      },
+      {
+       "words": "fix",
+       "at": 20,
+       "gives": "CLAMP",
+       "note": "to clamp something is to fasten it firmly in place"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A workman at last gets round to repairing a broken lamp.",
+     "walkthrough": "'Fix' looks like 'repair', but here it means fasten.",
+     "definitionFit": "It is a bright lamp whose glow comes from an electric discharge between two electrodes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fix"
+    }
+   }
   },
   {
    "number": 5,
@@ -128,6 +456,48 @@
    "clue": {
     "text": "Father avoids over-excited caper",
     "enumeration": "5"
+   },
+   "solution": "ANTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "caper",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "avoids",
+       "at": 7,
+       "note": "avoids means keeps away from, so some letters are left out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "over-excited",
+       "at": 14,
+       "gives": "FRANTIC",
+       "note": "frantic means wildly agitated"
+      },
+      {
+       "words": "Father",
+       "at": 0,
+       "gives": "FR",
+       "note": "Fr is the abbreviation for Father, a priest's title"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dad steers clear of some wild prank.",
+     "walkthrough": "'Over-excited caper' reads as one phrase; the two words do separate jobs.",
+     "definitionFit": "Each is a playful or silly prank."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Father"
+    }
    }
   },
   {
@@ -148,10 +518,45 @@
      }
     ]
    },
+   "solution": "CROCODILE",
    "group": [
     "6-down",
     "24-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "false emotion",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Line of children",
+       "at": 0,
+       "gives": "CROCODILE",
+       "note": "in Britain, schoolchildren walking in pairs in a long line are called after a large reptile"
+      },
+      {
+       "words": "produces opening",
+       "at": 17,
+       "gives": "TEARS",
+       "note": "tears, rhyming with 'bears', means rips a hole in something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A queue of youngsters prompts a show of insincere feeling.",
+     "walkthrough": "The second part is said differently in the answer from the way it is said in the wordplay.",
+     "definitionFit": "It is an insincere show of grief, from the old belief that the reptile wept while eating its prey."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "opening"
+    }
+   }
   },
   {
    "number": 7,
@@ -164,6 +569,48 @@
    "clue": {
     "text": "Knowing there's fighting in A & E",
     "enumeration": "5"
+   },
+   "solution": "AWARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Knowing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "note": "in places one piece of the wordplay inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A & E",
+       "at": 28,
+       "gives": "AE",
+       "note": "take just the two letters; as a phrase it is accident and emergency, a British hospital's emergency room"
+      },
+      {
+       "words": "there's fighting",
+       "at": 8,
+       "gives": "WAR",
+       "note": "war is armed conflict"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has heard about a brawl in a hospital's emergency department.",
+     "walkthrough": "The hospital department matters only for its two initials.",
+     "definitionFit": "Someone knowing about a matter is conscious of it or informed about it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "A"
+    }
    }
   },
   {
@@ -178,7 +625,57 @@
     "text": "Cleaned and offered up (but not second time)",
     "enumeration": "7"
    },
-   "solution": "PREENED"
+   "solution": "PREENED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cleaned",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "but not",
+       "at": 24,
+       "note": "but not means except for, so some letters are left out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "offered up",
+       "at": 12,
+       "gives": "PRESENTED",
+       "note": "presented means put forward or handed over"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "second",
+         "at": 32,
+         "gives": "S"
+        },
+        {
+         "words": "time",
+         "at": 39,
+         "gives": "T"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something was washed and served, though never on a repeat occasion.",
+     "walkthrough": "'Second time' looks like 'another occasion', but the two words are separate items.",
+     "definitionFit": "A bird that has done this has tidied its feathers with its beak."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "second"
+    }
+   }
   },
   {
    "number": 9,
@@ -192,7 +689,48 @@
     "text": "Type of jazz involving one group of three notes",
     "enumeration": "5"
    },
-   "solution": "TRIAD"
+   "solution": "TRIAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "group of three notes",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "involving",
+       "at": 13,
+       "note": "involving means including, so one piece takes another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Type of jazz",
+       "at": 0,
+       "gives": "TRAD",
+       "note": "trad is short for traditional jazz, revived in Britain in the 1950s"
+      },
+      {
+       "words": "one",
+       "at": 23,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A style of jazz is built on a single three-note group.",
+     "walkthrough": "'Type of jazz' looks like the definition, but it is only the outer part of the wordplay.",
+     "definitionFit": "In music this is a chord of three notes, such as C, E and G."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
+   }
   },
   {
    "number": 10,
@@ -206,7 +744,56 @@
     "text": "Navigational device with a flashing light seen around US city",
     "enumeration": "9"
    },
-   "solution": "ASTROLABE"
+   "solution": "ASTROLABE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Navigational device",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 25
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "seen around",
+         "at": 42,
+         "note": "seen around means surrounding, so one piece goes outside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "flashing light",
+         "at": 27,
+         "gives": "STROBE",
+         "note": "a strobe gives rapid bright flashes, as at a disco"
+        },
+        {
+         "words": "US city",
+         "at": 54,
+         "gives": "LA",
+         "note": "LA is the usual short form of Los Angeles"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A navigation aid has a beacon that has been spotted all over an American city.",
+     "definitionFit": "Early sailors used this instrument to measure the height of the sun and stars and so work out their latitude."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "around"
+    }
+   }
   },
   {
    "number": 11,
@@ -230,7 +817,41 @@
    "group": [
     "11-across",
     "12-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No nice cataract tumbling into this?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "tumbling",
+       "at": 17,
+       "note": "tumbling means falling over and over, so letters are thrown into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "No nice cataract",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "An unpleasant waterfall might be plunging into some body of water.",
+     "walkthrough": "The whole clue doubles as the definition: 'this' stands for the answer, a place where any falling water or ice would be far from pleasant.",
+     "definitionFit": "This is the freezing sea around the South Pole, where anything pouring in would be bleak rather than nice."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "tumbling"
+    }
+   }
   },
   {
    "number": 12,
@@ -256,6 +877,58 @@
    "clue": {
     "text": "Speech disposing of a dead fashion",
     "enumeration": "5"
+   },
+   "solution": "DRESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fashion",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "disposing of",
+       "at": 7,
+       "note": "disposing of means getting rid of, so letters are thrown out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Speech",
+       "at": 0,
+       "gives": "ADDRESS",
+       "note": "an address is a formal talk to an audience"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 20,
+         "gives": "A"
+        },
+        {
+         "words": "dead",
+         "at": 22,
+         "gives": "D",
+         "note": "D is the abbreviation for dead or died"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A talk brings an outdated style to an end.",
+     "walkthrough": "'Dead fashion' reads as one phrase, a style nobody wears now; split it, and the two words do different jobs.",
+     "definitionFit": "Both are general words for clothing and its style, as in a history of costume."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dead"
+    }
    }
   },
   {
@@ -282,6 +955,44 @@
    "clue": {
     "text": "Errand spoiled with imp getting rebuke",
     "enumeration": "9"
+   },
+   "solution": "REPRIMAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rebuke",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "spoiled",
+       "at": 7,
+       "note": "spoiled means ruined, so the original order of letters is wrecked"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Errand",
+       "at": 0
+      },
+      {
+       "words": "imp",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mischievous child ruins an errand and gets told off.",
+     "walkthrough": "The indicator stands between the two words it affects: 'with imp' adds the second to the first.",
+     "definitionFit": "Each is a telling-off, a formal expression of disapproval."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spoiled"
+    }
    }
   },
   {
@@ -296,7 +1007,48 @@
     "text": "Illumination seen in opening performance",
     "enumeration": "9"
    },
-   "solution": "PORTRAYAL"
+   "solution": "PORTRAYAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "performance",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "seen in",
+       "at": 13,
+       "note": "seen in means visible inside, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "opening",
+       "at": 21,
+       "gives": "PORTAL",
+       "note": "a portal is a doorway or entrance"
+      },
+      {
+       "words": "Illumination",
+       "at": 0,
+       "gives": "RAY",
+       "note": "a ray is a beam of light"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The lights are noticed on a show's first night.",
+     "walkthrough": "'Opening performance' looks like a first night, but the two words must be split.",
+     "definitionFit": "An actor's performance of a role is a depiction of that character."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "opening"
+    }
+   }
   },
   {
    "number": 17,
@@ -309,6 +1061,71 @@
    "clue": {
     "text": "Look up — verminous creature going round quiet, cheap accommodation",
     "enumeration": "9"
+   },
+   "solution": "ALMSHOUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cheap accommodation",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 5,
+         "note": "in a down clue, up means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Look",
+         "at": 0,
+         "gives": "LA",
+         "note": "la is an old exclamation meaning look!"
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "going round",
+         "at": 29,
+         "note": "going round means circling, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "verminous creature",
+         "at": 10,
+         "gives": "MOUSE",
+         "note": "a mouse is a small rodent treated as a household pest"
+        },
+        {
+         "words": "quiet",
+         "at": 41,
+         "gives": "SH",
+         "note": "sh is a call for silence"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Watch out for a rat scuttling about in quiet, low-cost lodgings.",
+     "walkthrough": "'Quiet' most often gives P in crosswords; here it is the sound made with a finger to the lips.",
+     "definitionFit": "It is a charitable home where poor or elderly people live for little or no rent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Look"
+    }
    }
   },
   {
@@ -323,7 +1140,67 @@
     "text": "Non-upper-class customer takes in display, one just looking",
     "enumeration": "9"
    },
-   "solution": "BYSTANDER"
+   "solution": "BYSTANDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one just looking",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "takes in",
+       "at": 25,
+       "note": "takes in means absorbs, so one piece ends up inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Non",
+         "at": 0,
+         "note": "non means not, so something is to be left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "customer",
+         "at": 16,
+         "gives": "BUYER",
+         "note": "a buyer is someone who purchases from a shop"
+        },
+        {
+         "words": "upper-class",
+         "at": 4,
+         "gives": "U",
+         "note": "U is a British label for upper-class speech and manners"
+        }
+       ]
+      },
+      {
+       "words": "display",
+       "at": 34,
+       "gives": "STAND",
+       "note": "a stand is where goods are shown, as at a trade fair"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A common shopper admires a shop display but is only browsing.",
+     "walkthrough": "'Just looking' is what a browsing shopper says to an assistant; here it means watching without taking part.",
+     "definitionFit": "Such a person watches an event without being involved in it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "looking"
+    }
+   }
   },
   {
    "number": 18,
@@ -337,7 +1214,30 @@
     "text": "Annoying espionage activity",
     "enumeration": "7"
    },
-   "solution": "BUGGING"
+   "solution": "BUGGING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Annoying",
+      "at": 0,
+      "meaning": "irritating or pestering somebody"
+     },
+     {
+      "text": "espionage activity",
+      "at": 9,
+      "meaning": "planting hidden microphones to listen in on people"
+     }
+    ],
+    "explanation": {
+     "surface": "Spies are up to something irritating.",
+     "walkthrough": "'Annoying' appears to describe the spying, but it is a separate definition.",
+     "definitionFit": "To bug people is to pester them, and to bug a room is to hide a listening device there."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Annoying"
+    }
+   }
   },
   {
    "number": 19,
@@ -351,7 +1251,41 @@
     "text": "Those vulgar people encountered a tourist",
     "enumeration": "5"
    },
-   "solution": "EMMET"
+   "solution": "EMMET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a tourist",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Those vulgar people",
+       "at": 0,
+       "gives": "EM",
+       "note": "'em is the casual, dropped-h way of saying 'them'"
+      },
+      {
+       "words": "encountered",
+       "at": 20,
+       "gives": "MET",
+       "note": "met means came across someone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some coarse folk ran into a holidaymaker.",
+     "walkthrough": "'Vulgar' describes the way the word is said, not the people. The answer is a Cornish dialect word, originally meaning an ant.",
+     "definitionFit": "In Cornwall, in south-west England, locals use this mildly rude name for holiday visitors."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "vulgar"
+    }
+   }
   },
   {
    "number": 20,
@@ -365,7 +1299,40 @@
     "text": "The missions a sailor receives",
     "enumeration": "7"
    },
-   "solution": "TARGETS"
+   "solution": "TARGETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The missions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a sailor",
+       "at": 13,
+       "gives": "TAR",
+       "note": "tar is an old informal word for a seaman"
+      },
+      {
+       "words": "receives",
+       "at": 22,
+       "gives": "GETS",
+       "note": "gets means is given or obtains"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A seaman is handed his orders.",
+     "definitionFit": "A mission is an aim one sets out to achieve, so several are goals or objectives."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "missions"
+    }
+   }
   },
   {
    "number": 21,
@@ -389,7 +1356,35 @@
    "group": [
     "21-across",
     "23-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What one gets if given a big hand?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What one gets if given a big hand",
+       "at": 0,
+       "note": "a big hand is usually loud applause, but here take it literally: a hand of large size, which needs help with what it wears"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A performer wonders what follows warm applause.",
+     "walkthrough": "'Given' points to being born with, not to an audience clapping.",
+     "definitionFit": "The tool widens the fingers of tight handwear, so somebody with large hands would want one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "hand"
+    }
+   }
   },
   {
    "number": 22,
@@ -402,6 +1397,45 @@
    "clue": {
     "text": "British abandoning Boundary Commission",
     "enumeration": "5"
+   },
+   "solution": "ORDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Commission",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "abandoning",
+       "at": 8,
+       "note": "abandoning means leaving, so something departs from a word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Boundary",
+       "at": 19,
+       "gives": "BORDER",
+       "note": "a border is the line dividing two countries"
+      },
+      {
+       "gives": "B"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The UK pulls out of the body that settles frontiers.",
+     "walkthrough": "'Boundary Commission' is a real British body that redraws parliamentary constituencies; here its two words are split.",
+     "definitionFit": "To commission a piece of work is to request that it be made or supplied."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Commission"
+    }
    }
   },
   {
@@ -414,7 +1448,8 @@
    "length": 9,
    "clue": {
     "text": "See 21A."
-   }
+   },
+   "solution": "STRETCHER"
   },
   {
    "number": 23,
@@ -427,6 +1462,30 @@
    "clue": {
     "text": "Point lace",
     "enumeration": "5"
+   },
+   "solution": "SPIKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Point",
+      "at": 0,
+      "meaning": "a sharp tip, as on a railing"
+     },
+     {
+      "text": "lace",
+      "at": 6,
+      "meaning": "to add alcohol or a drug to a drink"
+     }
+    ],
+    "explanation": {
+     "surface": "It looks like a type of decorative needlework.",
+     "walkthrough": "Point lace is a real fabric, made with a needle; here the words are two separate definitions.",
+     "definitionFit": "A sharp tip is one sense, and to slip alcohol into someone's drink is the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lace"
+    }
    }
   },
   {
@@ -439,7 +1498,8 @@
    "length": 5,
    "clue": {
     "text": "See 6 down"
-   }
+   },
+   "solution": "TEARS"
   },
   {
    "number": 25,
@@ -452,6 +1512,40 @@
    "clue": {
     "text": "Mind if yen is laid out in redress",
     "enumeration": "9"
+   },
+   "solution": "INDEMNIFY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "redress",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "laid out",
+       "at": 15,
+       "note": "laid out means arranged, so letters are set down in a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mind if yen",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone objects to Japanese money being spent on compensation.",
+     "walkthrough": "'Laid out' suggests money spent, helped by 'yen', but it describes what happens to the letters.",
+     "definitionFit": "Used as verbs, both mean to compensate someone for a loss or wrong."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "yen"
+    }
    }
   },
   {
@@ -466,7 +1560,48 @@
     "text": "Denigrate country enthralled by one of its presidents",
     "enumeration": "5"
    },
-   "solution": "ABUSE"
+   "solution": "ABUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Denigrate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "enthralled by",
+       "at": 18,
+       "note": "enthralled by means held captive by, so one piece is gripped inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one of its presidents",
+       "at": 32,
+       "gives": "ABE",
+       "note": "Abe is the familiar short name of Abraham Lincoln"
+      },
+      {
+       "words": "country",
+       "at": 10,
+       "gives": "US",
+       "note": "US is the abbreviation for the United States"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Run down a nation that is spellbound by its own leader.",
+     "walkthrough": "'Its' refers back to 'country', so the leader must have governed that same nation.",
+     "definitionFit": "To denigrate people is to insult them or speak of them in a harsh, demeaning way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "enthralled"
+    }
+   }
   },
   {
    "number": 27,
@@ -480,7 +1615,48 @@
     "text": "Chap runs into French author in part of France",
     "enumeration": "7"
    },
-   "solution": "GIRONDE"
+   "solution": "GIRONDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part of France",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "runs into",
+       "at": 5,
+       "note": "runs into means enters, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "French author",
+       "at": 15,
+       "gives": "GIDE",
+       "note": "Andre Gide was a French novelist who won the Nobel Prize in 1947"
+      },
+      {
+       "words": "Chap",
+       "at": 0,
+       "gives": "RON",
+       "note": "Ron is a man's name, standing for any chap"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man bumps into a novelist somewhere in France.",
+     "walkthrough": "'Runs' often gives R in crosswords, but here it belongs with 'into'.",
+     "definitionFit": "It is a department in south-west France, containing Bordeaux."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "runs"
+    }
+   }
   },
   {
    "number": 28,
@@ -493,6 +1669,48 @@
    "clue": {
     "text": "More than one bridge opponent in contest pays attention",
     "enumeration": "7"
+   },
+   "solution": "LISTENS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pays attention",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 30,
+       "note": "in places one piece of the wordplay inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "contest",
+       "at": 33,
+       "gives": "LISTS",
+       "note": "the lists were the arena for a jousting tournament, and so any scene of combat"
+      },
+      {
+       "words": "More than one bridge opponent",
+       "at": 0,
+       "gives": "EN",
+       "note": "bridge players are named after compass points; E and N are East and North, who sit on opposing sides"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Several card players at a tournament concentrate hard.",
+     "walkthrough": "East and North are never partners at bridge, since North plays with South and East with West.",
+     "definitionFit": "Someone who does this concentrates on what is being said."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "contest"
+    }
    }
   }
  ]
