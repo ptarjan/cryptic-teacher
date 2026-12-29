@@ -63,6 +63,9 @@ The flags, in the order they matter:
             with it. Reported once per puzzle, at the first light where the two
             lists diverge, because a single wrong number is usually the root
             cause and everything after it is the same defect restated.
+  PATHS     a puzzle whose lights follow their own squares (`lightPaths`) whose
+            `cells`, `route`, labels or `squareLabels` disagree with each other
+            or with the page: check_paths.
   CROSS     two entries that share a grid cell and disagree about its letter. One
             wrong answer normally breaks three or four of these, so a clean sheet
             is real evidence the fill is the paper's and not a mangling of it.
@@ -252,7 +255,7 @@ from reconstruct_grid import grid_of, light_cells, lights_from_grid, lights_of, 
 # The flags, in the order they are reported. One tuple, read by both the
 # per-finding listing and the tally, so a check cannot be added to one and
 # missed from the other.
-FLAGS = ("LENGTH", "ORDER", "APOSTROPHE", "CROSS", "CELLS", "ALTERED", "SWAPPED", "GRID", "NUMBER", "DATE", "SETTER", "SHAPE", "PROV", "QUOTE", "CURLY", "LIGATURE", "MACROMAN", "DASH", "LEAD", "FILED", "NEARDUP", "REPRINT", "COUNT", "POINTER_UNHELD")
+FLAGS = ("LENGTH", "ORDER", "APOSTROPHE", "CROSS", "CELLS", "PATHS", "ALTERED", "SWAPPED", "GRID", "NUMBER", "DATE", "SETTER", "SHAPE", "PROV", "QUOTE", "CURLY", "LIGATURE", "MACROMAN", "DASH", "LEAD", "FILED", "NEARDUP", "REPRINT", "COUNT", "POINTER_UNHELD")
 
 # No cryptic crossword in this corpus predates the Guardian's, which began in 1929.
 # A date below this is a page the publisher mis-filed or a fetcher that lost one,
@@ -951,6 +954,85 @@ def check_group_order(puzzle, flags):
             + "".join(by_id[m].get("solution") or "" for m in by_id[lead]["group"])
             + f"; its words are in the order {' + '.join(order)}")))
 
+def route_names(route):
+    """The square names a `route` lists, in order: "27-49-47-10" is 27, 49, 47, 10."""
+    return re.findall(r"[^\W_]+", route or "")
+
+
+def check_paths(puzzle, flags):
+    """PATHS: a puzzle whose lights follow their own squares (`lightPaths`, docs/PUZZLE_FORMAT.md). Its `cells` are
+    held to what the page prints: a `line` light runs from each square to a neighbour (the edges join), a `listed`
+    one is the squares its `route` names. The squares' names are the page's (`squareLabels`), so they stand in for
+    the numbering check. Without `lightPaths` no entry has `cells`, `label` or `route`."""
+    pid, entries = puzzle.get("id"), puzzle.get("entries") or []
+
+    def bad(why):
+        flags.append(("PATHS", pid, why))
+
+    way = puzzle.get("lightPaths")
+    if not way:
+        if "squareLabels" in puzzle:
+            bad("squareLabels without lightPaths")
+        for e in entries:
+            for key in ("cells", "label", "route"):
+                if key in e:
+                    bad(f"{entry_id(e)}: {key} without lightPaths")
+        return
+    if not any(e.get("cells") for e in entries):
+        bad(f"lightPaths {way!r}, but no entry has cells")
+    cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
+    names = puzzle.get("squareLabels")
+    if not names or len(names) != rows or any(len(row) != cols for row in names):
+        bad(f"lightPaths needs squareLabels of {rows} rows of {cols}")
+        return
+    if way == "listed":
+        counted = defaultdict(int)
+        for row in names:
+            for name in row:
+                counted[name] += 1
+        if twice := sorted(n for n, k in counted.items() if n and k > 1):
+            bad(f"squareLabels names two squares {twice[0]!r}")
+    labels = [e.get("label") for e in entries]
+    if any(labels) and not all(labels):
+        bad("some entries have a label and some none")
+    if len({x for x in labels if x}) != len([x for x in labels if x]):
+        bad("two entries have one label")
+    for e in entries:
+        eid, listed = entry_id(e), e.get("cells")
+        squares = groups.cells(e)
+        if off := [(x, y) for x, y in squares if not (0 <= x < cols and 0 <= y < rows)]:
+            bad(f"{eid}: square {off[0]} is off the {cols}x{rows} grid")
+            continue
+        start = (e["position"]["x"], e["position"]["y"])
+        if listed and (squares[0] != start or len(squares) != e["length"]):
+            bad(f"{eid}: position and length are not the first of its cells and their number")
+        if way == "line":
+            if "route" in e:
+                bad(f"{eid}: a route belongs to lightPaths 'listed'")
+            if listed:
+                if groups.straight(squares) == e["direction"] and squares[0] == min(squares):
+                    bad(f"{eid}: cells that are just the plain run: drop them")
+                if len(set(squares)) != len(squares):
+                    bad(f"{eid}: a line passes a square twice")
+                for (x, y), (u, v) in zip(squares, squares[1:]):
+                    step = ((u - x) % cols, (v - y) % rows)
+                    if step == (0, 0) or step[0] not in (0, 1, cols - 1) or step[1] not in (0, 1, rows - 1):
+                        bad(f"{eid}: ({x}, {y}) to ({u}, {v}) is no step to a neighbouring square")
+            # The light's name (its label less the direction letters after the number) is printed where it starts,
+            # or at the far end of a straight run (read from there backwards).
+            name = re.sub(r"(?<=\d)[A-Za-z]+$", "", e["label"]) if e.get("label") else str(e["number"])
+            ends = [squares[0], squares[-1]] if groups.straight(squares) else [squares[0]]
+            if all(names[y][x] != name for x, y in ends):
+                bad(f"{eid}: {name!r} is not printed at its first square")
+        elif not listed or not e.get("route"):
+            bad(f"{eid}: a listed light has both its cells and its route")
+        else:
+            said = route_names(e["route"])
+            held = [names[y][x] for x, y in squares]
+            if said != held:
+                bad(f"{eid}: route {e['route']!r} is not its cells, which are {'-'.join(held)}")
+
+
 def check_grid(puzzle, flags):
     """The grid the entries describe, from tools/apply_solution.py — the same
     check that gates a model fill before it is written. It is asked of the whole
@@ -1216,8 +1298,7 @@ def entry_letters(puzzle):
         pos, sol = e.get("position") or {}, full_squares.parts(e)
         if not isinstance(pos.get("x"), int) or not isinstance(pos.get("y"), int):
             continue
-        for i in range(e.get("length") or 0):
-            cell = (pos["x"] + i, pos["y"]) if e.get("direction") == "across" else (pos["x"], pos["y"] + i)
+        for i, cell in enumerate(groups.cells(e) if e.get("length") else []):
             letter = sol[i] if len(sol) == e["length"] else ""
             out[cell] = out.get(cell) or letter
     return out
@@ -1735,8 +1816,10 @@ def check_puzzle(puzzle, today, flags):
     check_quick_for_cryptic(puzzle, flags)
     check_setter(puzzle, flags)
     check_provenance(puzzle, flags)
+    check_paths(puzzle, flags)
     check_grid(puzzle, flags)
-    check_numbering(puzzle, flags)
+    if not groups.has_paths(puzzle):  # a `lightPaths` puzzle's numbers are the page's: check_paths
+        check_numbering(puzzle, flags)
     check_length(puzzle, checkable, flags)
     check_unsolved_counts(puzzle, flags)
     check_semicolon_counts(puzzle, flags)

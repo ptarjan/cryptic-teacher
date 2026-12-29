@@ -233,6 +233,16 @@
    "description": "Answers run into each other along a light, sharing the cells where they overlap (a jigsaw whose answers have more letters than its lights have cells: Genius No 267, jigsaw_fit.fit_shared). Two entries of one direction may then share cells, neither inside the other, and each entry is numbered at its own first cell.",
    "const": true
   },
+  "lightPaths": {
+   "description": "Some lights do not run plainly across or down. `line`: a light runs from square to neighbouring square (backwards, up, diagonal, bent, spiral, off one edge and on at the opposite one). `listed`: the paper lists each light's squares. Only such a puzzle's entries may have `cells`, `label` or `route`, and it has `squareLabels` (tools/puzzle_integrity.py check_paths).",
+   "enum": ["line", "listed"]
+  },
+  "squareLabels": {
+   "description": "The squares' names as the paper gives them, a list per row with a string per column, \"\" for a square with none: shown in the grid instead of the numbers a grid's runs would give.",
+   "type": "array",
+   "minItems": 1,
+   "items": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+  },
   "dimensions": {
    "type": "object",
    "required": [
@@ -728,6 +738,30 @@
      "description": "Cells in this light (a linked answer's other lights are separate entries).",
      "type": "integer",
      "minimum": 1
+    },
+    "cells": {
+     "description": "A light of a puzzle with `lightPaths`: its squares, 0-based, in the order its solution is written, `position` the first and `length` their number. A square may come twice where the paper lists it twice.",
+     "type": "array",
+     "minItems": 2,
+     "items": {
+      "type": "object",
+      "required": ["x", "y"],
+      "additionalProperties": false,
+      "properties": {
+       "x": {"type": "integer", "minimum": 0},
+       "y": {"type": "integer", "minimum": 0}
+      }
+     }
+    },
+    "label": {
+     "description": "A `lightPaths` light's name as printed by its clue (`a`, `17u`), shown instead of its number and direction.",
+     "type": "string",
+     "minLength": 1
+    },
+    "route": {
+     "description": "`lightPaths` `listed`: the paper's list of the light's squares by their `squareLabels` names, as printed, shown after the clue.",
+     "type": "string",
+     "minLength": 1
     },
     "clue": {
      "$ref": "#/$defs/clue"

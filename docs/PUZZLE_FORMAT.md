@@ -53,6 +53,16 @@ is an entry). `puzzle_integrity.unnumbered_fault` refuses a listed run that is n
 either rule for a long one, or is on a grid with neither bars nor black squares (a blocked grid with such a run lists it
 too, and has no `bars`).
 
+A puzzle whose lights do not all run plainly across or down (`puzzle_integrity.check_paths`):
+
+- `lightPaths`: `line` (a light runs from square to neighbouring square: backwards, up, diagonal, bent, or off one edge and on at the opposite one) or `listed` (the paper lists each light's squares). Without it no entry has `cells`, `label` or `route`.
+- entry `cells`: the light's squares `{x, y}` in the order its `solution` is written; `position` is the first, `length` their number. `direction` stays `across` or `down` (right to left is `across`, upward is `down`; where lights have no direction all are `across`, numbered 1, 2, 3 in the paper's clue order). A `listed` light has its `cells` even where they are a plain run.
+- `squareLabels`: the squares' names as the paper gives them, `rows` lists of `cols` strings, `""` for none.
+- entry `label`: the light's name as printed by the clue, on every entry or on none.
+- entry `route`: `listed` only, the paper's list of squares as printed.
+
+`cells` holds only what the paper tells the solver: where the solver must find that a word goes in backwards, the entry is plain, with an `alteration` op `reversal`.
+
 An `alteration` step `replacement` puts a whole other word in the clue's word's place (Genius 105's other partner of a pairing, 212's switched word); `check_alterations` accepts it only where the preamble, printed or reported (`preambleReport`), says so (`puzzle_integrity.replaces_word`: known wording, or a `replacedWord` grant). A linked answer with an altered light is counted light by light: the altered one by its `alteration.from`, the rest by their cells. An `alteration` step `numeral` writes each Roman numeral in the word as its value, in figures, and O as 0 (Listener 1313: SMILING as S10001501NG): a run of IVXLCDM may be cut into any consecutive well-formed numerals. It stands only on an entry the puzzle's `preambleGrants` gives `numeralsAsFigures` (`puzzle_integrity.states_numerals`); the preamble's wording alone grants nothing. `apply_solution` files `digits: true` itself when the preamble says figures are entered or states a 6x6 Playfair square (`source_rows.digits_stated`) and the fill holds a digit.
 
 A themed puzzle whose preamble says squares hold printed keyboard symbols files `symbols: true`, the same

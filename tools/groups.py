@@ -156,9 +156,43 @@ def unaltered_answer(e, word):
 
 
 def cells(e):
-    """The (x, y) squares entry e covers, in order."""
+    """The (x, y) squares entry e covers, in order: the ones it lists (`cells`, a light of a puzzle with
+    `lightPaths`), else its plain run across or down from `position`."""
+    if e.get("cells"):
+        return [(c["x"], c["y"]) for c in e["cells"]]
     x, y = e["position"]["x"], e["position"]["y"]
     return [(x + i, y) if e["direction"] == "across" else (x, y + i) for i in range(e["length"])]
+
+
+def has_paths(puzzle):
+    """Whether any light of the puzzle may follow its own squares."""
+    return bool(puzzle.get("lightPaths"))
+
+
+def straight(squares):
+    """"across" or "down" when the squares are one line, each next to the one before, going one way (either way)
+    without wrapping; else None."""
+    steps = {(b[0] - a[0], b[1] - a[1]) for a, b in zip(squares, squares[1:])}
+    if len(steps) != 1:
+        return None
+    return {(1, 0): "across", (-1, 0): "across", (0, 1): "down", (0, -1): "down"}.get(steps.pop())
+
+
+def unturned(puzzle):
+    """A copy of a puzzle with `lightPaths` in which each listed light is the plain run over the same squares, for
+    the checks of a grid's runs; None when a light is no straight run (bent, diagonal, wrapped, listed out of line)."""
+    entries = []
+    for e in puzzle.get("entries") or []:
+        if e.get("cells"):
+            squares = cells(e)
+            way = straight(squares)
+            if not way:
+                return None
+            x, y = min(squares)
+            e = {k: v for k, v in e.items() if k != "cells"}
+            e.update(direction=way, position={"x": x, "y": y}, length=len(squares))
+        entries.append(e)
+    return {**puzzle, "entries": entries}
 
 
 def holders(e):

@@ -361,8 +361,7 @@ def apply(rows, write=False, replace=False, post=None, model=False, squares=None
 
 def squares(entry):
     """The (x, y) of each square of `entry`."""
-    x, y = entry["position"]["x"], entry["position"]["y"]
-    return [(x + i, y) if entry["direction"] == "across" else (x, y + i) for i in range(entry["length"])]
+    return cells(entry)
 
 
 def bars_fault(puzzle, bars):

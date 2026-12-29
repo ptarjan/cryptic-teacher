@@ -196,6 +196,7 @@ def block_out1():
         # A wordplaySource naming the entry itself (and no preamble to swap by).
         "SWAPPED": ("cryptic-24104", lambda p, by: by["1-across"].update(wordplaySource="1-across")),
         "GRID": ("cryptic-24104", off_board),
+        "PATHS": ("cryptic-24104", lambda p, by: by["1-across"].update(label="a")),
         "POINTER_UNHELD": ("cryptic-24447", unheld_pointer),
         "NUMBER": ("cryptic-24104", lambda p, by: by["30-across"].update(number=31)),
         "SETTER": ("cryptic-24104", lambda p, by: p.update(setter="Unknown")),

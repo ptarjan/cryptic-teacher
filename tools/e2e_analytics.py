@@ -21,6 +21,7 @@ import os
 import re
 import sys
 
+import groups
 import kv
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -140,9 +141,8 @@ def solve(page):
     want = {}
     for e in p["entries"]:
         sol = (e.get("solution") or "").upper()
-        for i, ch in enumerate(sol):
-            x, y = e["position"]["x"], e["position"]["y"]
-            want[(x + i, y) if e["direction"] == "across" else (x, y + i)] = ch
+        for at, ch in zip(groups.cells(e), sol):
+            want[at] = ch
     squares = page.locator("#grid .cell")
     for (x, y), ch in sorted(want.items(), key=lambda kv: (kv[0][1], kv[0][0])):
         squares.nth(y * cols + x).click()

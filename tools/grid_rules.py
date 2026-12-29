@@ -10,6 +10,7 @@ anything that needs one to compare against.
 Usage:  python3 tools/grid_rules.py [puzzle-number]   # check a real grid passes
 """
 import sys
+import groups
 from puzzle_paths import resolve_puzzle  # one id resolver, one reader
 from puzzle_io import read_puzzle_file  # one id resolver, one reader
 
@@ -25,9 +26,7 @@ def mask(puz):
     cols, rows = puz["dimensions"]["cols"], puz["dimensions"]["rows"]
     white = [[False] * cols for _ in range(rows)]
     for e in puz["entries"]:
-        x, y = e["position"]["x"], e["position"]["y"]
-        for i in range(e["length"]):
-            cx, cy = (x + i, y) if e["direction"] == "across" else (x, y + i)
+        for cx, cy in groups.cells(e):
             white[cy][cx] = True
     for light in puz.get("unclued") or []:
         for c in light["cells"]:

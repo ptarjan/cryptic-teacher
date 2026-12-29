@@ -54,6 +54,7 @@ from az_letters import letters as _letters
 from puzzle_write import write_puzzle_file
 from index_build import reindex_from_deploy_once
 from puzzle_io import read_puzzle_file
+import groups
 from groups import entry_id, unaltered_answer
 
 API = "https://timesforthetimes.co.uk/wp-json/wp/v2/posts"
@@ -440,8 +441,7 @@ def unchecked_dissent(puzzle, fill, cells, sure=90):
         rec = looked.get(eid) or {}
         if rec.get("answer") != mine or rec.get("sure", 0) < sure:
             continue
-        x, y = e["position"]["x"], e["position"]["y"]
-        spots = [(x + i, y) if e["direction"] == "across" else (x, y + i) for i in range(len(mine))]
+        spots = groups.cells(e)[:len(mine)]
         if all(len(cells.get(spot, {})) < 2 for spot, m, t in zip(spots, mine, theirs) if m != t):
             out.append(eid)
     return out
@@ -697,14 +697,12 @@ def cross_fill(puzzle, fill):
     cells = {}
     for e in puzzle["entries"]:
         if entry_id(e) in fill:
-            x, y = e["position"]["x"], e["position"]["y"]
-            for i, ch in enumerate(fill[entry_id(e)]):
-                cells.setdefault((x + i, y) if e["direction"] == "across" else (x, y + i), ch)
+            for spot, ch in zip(groups.cells(e), fill[entry_id(e)]):
+                cells.setdefault(spot, ch)
     for e in puzzle["entries"]:
         if entry_id(e) in fill:
             continue
-        x, y = e["position"]["x"], e["position"]["y"]
-        spots = [(x + i, y) if e["direction"] == "across" else (x, y + i) for i in range(e["length"])]
+        spots = groups.cells(e)
         if all(s in cells for s in spots):
             fill[entry_id(e)] = "".join(cells[s] for s in spots)
 
@@ -727,17 +725,15 @@ def prose_fill(puzzle, fill, prose):
         cells = {}
         for e in puzzle["entries"]:
             if entry_id(e) in fill:
-                x, y = e["position"]["x"], e["position"]["y"]
-                for i, ch in enumerate(fill[entry_id(e)]):
-                    cells.setdefault((x + i, y) if e["direction"] == "across" else (x, y + i), ch)
+                for spot, ch in zip(groups.cells(e), fill[entry_id(e)]):
+                    cells.setdefault(spot, ch)
         progress = False
         for e in puzzle["entries"]:
             eid = entry_id(e)
             text = prose.get(eid)
             if eid in fill or not text:
                 continue
-            x, y = e["position"]["x"], e["position"]["y"]
-            spots = [(x + i, y) if e["direction"] == "across" else (x, y + i) for i in range(e["length"])]
+            spots = groups.cells(e)
             known = [cells.get(s) for s in spots]
             fixed = sum(k is not None for k in known)
             words = WORDS.findall(text)
@@ -788,16 +784,14 @@ def repair_fill(puzzle, fill, typed):
         cells = {}
         for e in puzzle["entries"]:
             if entry_id(e) in fill:
-                x, y = e["position"]["x"], e["position"]["y"]
-                for i, ch in enumerate(fill[entry_id(e)]):
-                    cells.setdefault((x + i, y) if e["direction"] == "across" else (x, y + i), ch)
+                for spot, ch in zip(groups.cells(e), fill[entry_id(e)]):
+                    cells.setdefault(spot, ch)
         progress = False
         for e in puzzle["entries"]:
             eid = entry_id(e)
             if eid in fill or not typed.get(eid):
                 continue
-            x, y = e["position"]["x"], e["position"]["y"]
-            spots = [(x + i, y) if e["direction"] == "across" else (x, y + i) for i in range(e["length"])]
+            spots = groups.cells(e)
             known = [cells.get(s) for s in spots]
             word, size = typed[eid], e["length"]
             if not 1 <= abs(len(word) - size) <= 2 or sum(k is not None for k in known) * 2 < size:

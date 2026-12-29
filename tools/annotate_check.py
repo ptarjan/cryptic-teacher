@@ -379,8 +379,7 @@ def grid_rows(puzzle):
             continue
         # A numerical puzzle's squares hold digits (puzzle["numeric"]).
         letters = source_rows.grid_alphabet(puzzle).sub("", (e.get("solution") or "").upper())
-        for i in range(e.get("length") or len(letters)):
-            cx, cy = (x + i, y) if e.get("direction") == "across" else (x, y + i)
+        for i, (cx, cy) in enumerate(groups.cells({**e, "length": e.get("length") or len(letters)})):
             if cy < rows and cx < cols:
                 c = letters[i] if i < len(letters) else "-"
                 if grid[cy][cx] in (".", "-"):

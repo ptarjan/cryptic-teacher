@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+# A puzzle whose lights follow their own squares (`lightPaths`): puzzle_integrity.check_paths passes a right one and
+# refuses a wrong copy, the grid and fill checks read its `cells`, and no other puzzle may carry the keys.
+#
+#     python3 tests/test_paths.py
+import copy
+import os
+import sys
+
+from _check import indented as check, fails
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+import apply_solution
+import groups
+import puzzle_integrity as pi
+
+
+def entry(cells, solution, **keys):
+    return {"direction": "across", "length": len(cells), "position": {"x": cells[0][0], "y": cells[0][1]},
+            "cells": [{"x": x, "y": y} for x, y in cells], "clue": {"text": "A clue"}, "solution": solution, **keys}
+
+
+# Two listed lights of a 4x4 sharing their first square, as a page listing "(a) (1-7-14-12)" prints them.
+LISTED = {"id": "listed-1", "dimensions": {"cols": 4, "rows": 4}, "lightPaths": "listed",
+          "squareLabels": [[str(4 * y + x + 1) for x in range(4)] for y in range(4)],
+          "entries": [entry([(0, 0), (2, 1), (1, 3), (3, 2)], "POST", number=1, label="a", route="1-7-14-12"),
+                      entry([(0, 0), (1, 1), (2, 2), (3, 3)], "PLUM", number=2, label="b", route="1-6-11-16")]}
+
+# A bent light and one running off the right edge back in at the left.
+LINE = {"id": "line-1", "dimensions": {"cols": 4, "rows": 4}, "lightPaths": "line",
+        "squareLabels": [["1", "", "", ""], ["", "", "", ""], ["", "", "", "2"], ["", "", "", ""]],
+        "entries": [entry([(0, 0), (1, 0), (1, 1), (2, 1)], "PATH", number=1),
+                    entry([(3, 2), (0, 2), (1, 2)], "RUN", number=2)]}
+
+
+def paths(puzzle):
+    flags = []
+    pi.check_paths(puzzle, flags)
+    return [why for _, _, why in flags]
+
+
+def changed(puzzle, mutate):
+    p = copy.deepcopy(puzzle)
+    mutate(p, p["entries"][0], p["entries"][1])
+    return p
+
+
+def refuses(puzzle, what, needle, mutate):
+    said = paths(changed(puzzle, mutate))
+    check(f"refuses {what}", any(needle in why for why in said))
+    if not any(needle in why for why in said):
+        print(f"    said {said}", file=sys.stderr)
+
+
+for p in (LISTED, LINE):
+    check(f"{p['id']} passes check_paths", paths(p) == [])
+    check(f"{p['id']} has a coherent grid", apply_solution.check_geometry(p) == [])
+
+refuses(LISTED, "the keys without lightPaths", "without lightPaths", lambda p, a, b: p.pop("lightPaths"))
+refuses(LISTED, "lightPaths with no cells", "no entry has cells",
+        lambda p, a, b: (a.pop("cells"), b.pop("cells")))
+refuses(LISTED, "labels of the wrong shape", "needs squareLabels", lambda p, a, b: p["squareLabels"].pop())
+refuses(LISTED, "one name on two squares", "names two squares",
+        lambda p, a, b: p["squareLabels"][1].__setitem__(0, "1"))
+refuses(LISTED, "a label on only some entries", "some entries have a label", lambda p, a, b: b.pop("label"))
+refuses(LISTED, "one label twice", "two entries have one label", lambda p, a, b: b.update(label="a"))
+refuses(LISTED, "a square off the board", "is off the 4x4 grid", lambda p, a, b: a["cells"][1].update(x=4))
+refuses(LISTED, "a length that is not the cells'", "position and length", lambda p, a, b: a.update(length=3))
+refuses(LISTED, "a light with no route", "both its cells and its route", lambda p, a, b: a.pop("route"))
+refuses(LISTED, "a route with one number changed", "is not its cells", lambda p, a, b: a.update(route="1-7-15-12"))
+refuses(LINE, "a route on a line", "belongs to lightPaths 'listed'", lambda p, a, b: a.update(route="1"))
+refuses(LINE, "cells that are the plain run", "just the plain run",
+        lambda p, a, b: a.update(entry([(0, 0), (1, 0), (2, 0), (3, 0)], "PATH")))
+refuses(LINE, "a square twice in a line", "passes a square twice",
+        lambda p, a, b: a["cells"][3].update(x=1, y=0))
+refuses(LINE, "a jump", "no step to a neighbouring square", lambda p, a, b: a["cells"][3].update(x=3, y=3))
+refuses(LINE, "a number not printed where the light starts", "is not printed at its first square",
+        lambda p, a, b: a.update(number=3))
+
+# Without lightPaths the same entries are refused, and a light on a plain puzzle still runs straight.
+plain = changed(LISTED, lambda p, a, b: (p.pop("lightPaths"), p.pop("squareLabels")))
+check("an unflagged puzzle with cells fails", bool(paths(plain)))
+check("a light without cells is the plain run",
+      groups.cells({"direction": "down", "position": {"x": 1, "y": 0}, "length": 3}) == [(1, 0), (1, 1), (1, 2)])
+
+held, crossed, problems = apply_solution.check_fill(LISTED, {"1-across": "POST", "2-across": "PLUM"})
+check("a fill is laid along the listed squares",
+      problems == [] and [held[at] for at in [(0, 0), (2, 1), (1, 3), (3, 2)]] == list("POST"))
+_, _, problems = apply_solution.check_fill(LISTED, {"1-across": "POST", "2-across": "SLUM"})
+check("two letters for the shared square are refused", bool(problems))
+# A light listing one square twice needs the same letter both times.
+twice = changed(LISTED, lambda p, a, b: a["cells"][3].update(x=0, y=0))
+_, _, problems = apply_solution.check_fill(twice, {"1-across": "POST"})
+check("two letters in one light's repeated square are refused", any("passes it twice" in why for why in problems))
+
+sys.exit(1 if fails else 0)

@@ -118,6 +118,7 @@ import random
 import sys
 from pathlib import Path
 
+import groups
 from fetch_puzzle import read_puzzle_file, resolve_puzzle
 
 WHITE, BLACK = True, False
@@ -1268,9 +1269,7 @@ def grid_of(puzzle):
     cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
     white = [[False] * cols for _ in range(rows)]
     for e in puzzle["entries"]:
-        x, y = e["position"]["x"], e["position"]["y"]
-        for i in range(e["length"]):
-            cx, cy = (x + i, y) if e["direction"] == "across" else (x, y + i)
+        for cx, cy in groups.cells(e):
             if 0 <= cx < cols and 0 <= cy < rows:
                 white[cy][cx] = True
     if puzzle.get("bars"):

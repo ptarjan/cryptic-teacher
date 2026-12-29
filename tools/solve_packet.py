@@ -24,6 +24,7 @@ import puzzle_paths
 import nation_key  # the setters' printed notes for a Nation puzzle
 from fetch_puzzle import resolve_puzzle
 from puzzle_io import read_puzzle_view
+import groups
 from groups import entry_id
 from provenance import model_partial, partial_lights, printed_answers
 
@@ -32,9 +33,7 @@ def crossing_map(entries):
     """entry id -> [(my position, other entry id, its position)], 1-based."""
     cells = {}
     for e in entries:
-        x, y = e["position"]["x"], e["position"]["y"]
-        for i in range(e["length"]):
-            cell = (x + i, y) if e["direction"] == "across" else (x, y + i)
+        for i, cell in enumerate(groups.cells(e)):
             cells.setdefault(cell, []).append((entry_id(e), i))
     cross = {}
     for occupants in cells.values():

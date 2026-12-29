@@ -115,6 +115,10 @@ def off_board(entry, cols, rows):
     pos = entry.get("position") or {}
     x, y = pos.get("x"), pos.get("y")
     length, direction = entry.get("length"), entry.get("direction")
+    if entry.get("cells"):
+        out = [(cx, cy) for cx, cy in groups.cells(entry)
+               if cx < 0 or cy < 0 or (cols and cx >= cols) or (rows and cy >= rows)]
+        return (f"{entry_id(entry)}: square {out[0]} is off a {cols}x{rows} grid") if out else None
     if not all(isinstance(v, int) for v in (x, y, length)):
         return None             # not placed at all, which check_geometry reports
     far_x, far_y = (x + length - 1, y) if direction == "across" else (x, y + length - 1)
@@ -149,6 +153,11 @@ def check_geometry(puzzle):
         grid_fill applies to a grid we author ourselves. Imported rather than
         restated: one number, whether the grid arrived from a paper or from us.
 
+    A puzzle with `lightPaths` is asked these of its lights turned back into
+    plain runs (groups.unturned); where one bends or jumps the rules about runs
+    cannot apply, and only that every square is on the board is asked. Its
+    numbers are the page's (puzzle_integrity.check_paths).
+
     Fill-independent on purpose. An unsolved puzzle has a grid too, and the
     model-solve gate has to settle whether the grid is real BEFORE it weighs a
     fill against it — a fill checked against an incoherent grid proves nothing.
@@ -158,6 +167,12 @@ def check_geometry(puzzle):
     cols, rows = dims.get("cols"), dims.get("rows")
     if not cols or not rows:
         problems.append("the puzzle states no grid dimensions")
+
+    if groups.has_paths(puzzle):
+        plain = groups.unturned(puzzle)
+        if plain is None:
+            return problems + [off for e in puzzle.get("entries") or [] if (off := off_board(e, cols, rows))]
+        puzzle = plain
 
     placed, cells, starts = [], defaultdict(list), defaultdict(list)
     for entry in puzzle.get("entries") or []:
@@ -205,7 +220,7 @@ def check_geometry(puzzle):
         problems.append("sharedLights, but no two lights of one direction share a cell")
 
     for cell, here in sorted(starts.items()):
-        if len({e.get("number") for e in here}) > 1:
+        if not groups.has_paths(puzzle) and len({e.get("number") for e in here}) > 1:
             detail = ", ".join(f"{entry_id(e)} is numbered {e.get('number')}"
                                for e in sorted(here, key=lambda e: entry_id(e)))
             problems.append(f"cell {cell}: one square, {len(here)} clue "
@@ -273,10 +288,10 @@ def check_fill(puzzle, fill):
             problems.append(
                 f"{entry_id(entry)}: {raw!r} is {len(answer)} letters, grid wants {entry['length']}{hint}")
             continue
-        x, y = entry["position"]["x"], entry["position"]["y"]
-        for i, ch in enumerate(laid):
-            cell = (x + i, y) if entry["direction"] == "across" else (x, y + i)
-            cells.setdefault(cell, {})[entry_id(entry)] = ch
+        for cell, ch in zip(groups.cells(entry), laid):
+            held = cells.setdefault(cell, {}).setdefault(entry_id(entry), ch)
+            if held != ch:
+                problems.append(f"cell {cell}: {entry_id(entry)} passes it twice, with {held} and {ch}")
 
     crossings = 0
     full = full_squares.listed(puzzle)
@@ -904,9 +919,7 @@ def check_hidden(puzzle, fill, defs, cells, rejects=None, skip=()):
         size, at = len(answer), text.find(d) if d else -1
         if eid in skip or size < 4 or size != entry["length"] or at < 0:
             continue
-        x, y = entry["position"]["x"], entry["position"]["y"]
-        across = entry["direction"] == "across"
-        checked = [len(cells.get((x + i, y) if across else (x, y + i), ())) > 1 for i in range(size)]
+        checked = [len(cells.get(at, ())) > 1 for at in groups.cells(entry)]
         outside = (text[:at], text[at + len(d):])
         for part in (text,) if all(map(_only_links, outside)) else outside:
             words = re.findall(r"[a-z]+", part.replace("'", ""))
@@ -960,14 +973,13 @@ def check_replaced(puzzle, fill, defs, cells, rejects=None, skip=()):
             continue
         out = {w[0].upper() for w in re.findall(r"[a-z]+", m[1].replace("'", "") if m else "")
                if w not in ("a", "the", "of", "in", "first")}
-        x, y = entry["position"]["x"], entry["position"]["y"]
-        across = entry["direction"] == "across"
+        spots = groups.cells(entry)
         kept = {held_letters(puzzle, w, normalise) for w in re.split(r"[,/]", str((rejects or {}).get(eid) or ""))}
         rivals = []
         for i, letter in enumerate(answer):
             into = ("ABCDEFGHIJKLMNOPQRSTUVWXYZ" if letter in out
                     else {"L": "R", "R": "L"}.get(letter, "") if sides else "")
-            if not into or len(cells.get((x + i, y) if across else (x, y + i), ())) > 1:
+            if not into or len(cells.get(spots[i], ())) > 1:
                 continue
             if lexicon is None:
                 path = Path(__file__).resolve().parent / "data" / "lexicon.tsv"
@@ -1022,9 +1034,7 @@ def check_anagram(puzzle, fill, defs, cells, rejects=None, skip=()):
             by_letters = defaultdict(list)
             for w in lexicon:
                 by_letters["".join(sorted(w))].append(w)
-        x, y = entry["position"]["x"], entry["position"]["y"]
-        across = entry["direction"] == "across"
-        checked = [len(cells.get((x + i, y) if across else (x, y + i), ())) > 1 for i in range(len(answer))]
+        checked = [len(cells.get(at, ())) > 1 for at in groups.cells(entry)]
         kept = {held_letters(puzzle, w, normalise) for w in re.split(r"[,/]", str((rejects or {}).get(eid) or ""))}
         rivals = set()
         for k in range(3, len(answer) - 2):
@@ -1083,9 +1093,7 @@ def check_charade(puzzle, fill, defs, cells, rejects=None, skip=()):
         # Under six letters, chance spellings are most of what it finds.
         if eid in skip or size < 6 or size != entry["length"] or not d or d not in text:
             continue
-        x, y = entry["position"]["x"], entry["position"]["y"]
-        across = entry["direction"] == "across"
-        checked = [len(cells.get((x + i, y) if across else (x, y + i), ())) > 1 for i in range(size)]
+        checked = [len(cells.get(at, ())) > 1 for at in groups.cells(entry)]
         breaks = [int(n) for n in re.findall(r"\d+", str(clue.get("enumeration") or ""))]
         if all(checked) or sum(breaks) != size:
             continue
@@ -1131,9 +1139,7 @@ def check_cut(puzzle, fill, froms, cells, rejects=None):
         cuts = {whole[:i] + whole[i + gone:] for i in range(size + 1)}
         if answer in cuts or not all(c in left for c in answer):    # one cut already, or no plain deletion
             continue
-        x, y = entry["position"]["x"], entry["position"]["y"]
-        across = entry["direction"] == "across"
-        checked = [len(cells.get((x + i, y) if across else (x, y + i), ())) > 1 for i in range(size)]
+        checked = [len(cells.get(at, ())) > 1 for at in groups.cells(entry)]
         kept = {held_letters(puzzle, w, normalise) for w in re.split(r"[,/]", str((rejects or {}).get(eid) or ""))}
         rivals = sorted(w for w in cuts - kept if w in wordplay._lexicon_words()
                         and not any(c and a != b for a, b, c in zip(w, answer, checked)))

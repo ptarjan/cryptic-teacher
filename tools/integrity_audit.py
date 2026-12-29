@@ -177,7 +177,7 @@ def judge_listed(files):
     _judge([puzzle_paths.PUZZLE_DIR.parent / name for name in files], files)
 
 
-_OFF_BOARD = re.compile(r": \d+ cells (?:across|down) from \(")
+_OFF_BOARD = re.compile(r": (?:\d+ cells (?:across|down) from \(|square \(-?\d+, -?\d+\) is off a )")
 
 
 def _forgiven(flag):
