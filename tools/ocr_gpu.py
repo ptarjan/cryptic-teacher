@@ -40,8 +40,9 @@ Units use it while BOX/use.json names a "host" (install_sessions,
 edition_queue). Whatever the server does not answer (absent, busy, talk, too
 big, another version) the unit runs on its own CPU session at once.
 The worker holds at most CARD_BUDGET_MB of card memory (an arena limit a
-model, CARD_MODELS), starts only with CARD_START_MB free, and runs one input at
-a time, each as the unit sent it (none merged or split).
+model, CARD_MODELS), starts only with CARD_START_MB free, and makes one run at
+a time: the request waiting longest, and with it the waiting lines padded to the
+same width for the same recogniser (lines_fit; a run costs the same whatever its size).
 A unit whose turn would come after its own processor's run would end is told busy.
 Between runs its arenas keep what they took while the card has room (Arenas); status gives "kept" and "kept_s",
 the runs that did and their time, beside "runs" and "run_s".
@@ -60,7 +61,6 @@ import io
 import json
 import math
 import os
-import queue
 import socket
 import subprocess
 import sys
@@ -476,16 +476,19 @@ RELEASE_S = 10
 #: Largest inputs sent: the detector's pixels, the recogniser's lines x width.
 DET_PIXELS = 2048 * 2048
 REC_COLUMNS = 6 * 2000
-#: Requests inside the worker (the one running and those waiting) before it answers busy, at the most: it says busy
-#: sooner when a unit's turn would come later than the unit's own run would end (CardServer.turn_s).
+#: Runs inside the worker (the one running and those waiting; requests that join one count once) before it answers busy,
+#: at the most: it says busy sooner when a unit's turn would come later than the unit's own run would end
+#: (CardServer.turn_s).
 CARD_QUEUE = 6
 #: Processor seconds one thread takes for a million input pixels of each model (proof samples read on the card and on
 #: one thread in turn, load 30 on 28 threads, 2026-12-26): what a unit's own run would take.
 CPU_S_PER_MPX = {"ch_PP-OCRv4_det_infer.onnx": 1.3, "ch_PP-OCRv4_rec_infer.onnx": 9.8,
                  "en_PP-OCRv5_rec_mobile_infer.onnx": 6.6}
-#: An input the unit's own thread reads sooner than this is not sent: the server spent 0.54 processor seconds on a
-#: run at the mean, whatever its size, so a small one costs more processor time on the card than off it.
-MIN_CARD_S = 1.0
+#: An input the unit's own thread reads sooner than this is not sent: the server spends about 0.3 processor seconds on
+#: a run whatever its size (25 repeats each of 1 x 320 to 6 x 1200, 2026-12-29; 0.36 at the mean of its real runs), so
+#: a smaller one costs as much processor time on the card as off it. The commonest batch, 6 lines of 320, is 0.9 (v4)
+#: and 0.61 (v5).
+MIN_CARD_S = 0.6
 CONNECT_S = 0.5
 REPLY_S = 15
 MAX_BYTES = 64 << 20
@@ -579,50 +582,60 @@ class Sessions:
         self.addr = (host, int(port))
         self.lock = threading.Lock()
         self.idle, self.refused = [], set()
-        self.down_until = self.answered = 0.0
+        self.down_until = 0.0
         self.talk = (-1.0, False)
         self.why = None
 
-    def serving(self):
-        """True while the card answered in the last seconds (ocr_parallel then leaves a batch whole)."""
-        return time.monotonic() - self.answered < 2
-
     def plan(self, sess, output_names, feed, run_options):
         """(model path, the input) of a run the card may make, or None."""
-        path = str(getattr(sess, "_model_path", "") or "")
-        name = os.path.basename(path)
-        if name not in CARD_MODELS or name in self.refused or run_options is not None or len(feed) != 1:
+        if run_options is not None or len(feed) != 1:
             return None
         x = next(iter(feed.values()))
+        path = self.fits(sess, x)
+        if path is None:
+            return None
+        if output_names is not None and list(output_names) != [o.name for o in sess.get_outputs()]:
+            return None
+        if own_s(os.path.basename(path), x.shape) < MIN_CARD_S:
+            count(small=1)
+            return None
+        return path, x
+
+    def fits(self, sess, x):
+        """The model's path when the card has the model and room for an input like `x`, or None."""
+        path = str(getattr(sess, "_model_path", "") or "")
+        name = os.path.basename(path)
+        if name not in CARD_MODELS or name in self.refused:
+            return None
         if getattr(x, "ndim", 0) != 4 or x.shape[1] != 3 or str(x.dtype) != "float32":
             return None
         n, _, h, w = x.shape
         if (n * h * w > DET_PIXELS) if "_det_" in name else (n * w > REC_COLUMNS):
             return None
-        if sess.get_providers() != ["CPUExecutionProvider"]:
+        return path if sess.get_providers() == ["CPUExecutionProvider"] else None
+
+    def resting(self):
+        """Why the card is not asked now ("off", "absent"), or None."""
+        if time.monotonic() - self.talk[0] > 0.5:
+            self.talk = (time.monotonic(), CARD_OFF.exists() or not USE.exists() or talking())
+        return "off" if self.talk[1] else "absent" if time.monotonic() < self.down_until else None
+
+    def whole(self, sess, x):
+        """The card's outputs for the batch `x` in one piece, or None: ocr_parallel asks before it splits a batch."""
+        path = self.fits(sess, x)
+        if path is None or own_s(os.path.basename(path), x.shape) < MIN_CARD_S:
             return None
-        if output_names is not None and list(output_names) != [o.name for o in sess.get_outputs()]:
-            return None
-        if own_s(name, x.shape) < MIN_CARD_S:
-            count(small=1)
-            return None
-        return path, x
+        return self.run(sess, None, {"x": x})
 
     def run(self, sess, output_names, feed, run_options=None):
         got = self.plan(sess, output_names, feed, run_options)
         if got is None:
             return None
-        if time.monotonic() - self.talk[0] > 0.5:
-            self.talk = (time.monotonic(), CARD_OFF.exists() or not USE.exists() or talking())
-        if self.talk[1]:
-            self.why = "off"
-        elif time.monotonic() < self.down_until:
-            self.why = "absent"
-        else:
+        self.why = self.resting()
+        if self.why is None:
             t = time.process_time()
             out, self.why = self.ask(*got)
             if out is not None:
-                self.answered = time.monotonic()
                 count(gpu=1, gpu_cpu_s=time.process_time() - t)
                 return out
         count(cpu=1, **{self.why: 1})
@@ -711,7 +724,7 @@ def install_sessions():
     import atexit
     atexit.register(save_stats)
     import ocr_parallel
-    ocr_parallel.REMOTE = client.serving
+    ocr_parallel.WHOLE = client.whole
     return client
 
 
@@ -752,22 +765,34 @@ class Pacer:
         self.next_at = self.clock() + max(min(MAX_GAP_S, took * (1 - d) / d), MIN_PERIOD_S - took)
 
 
+def lines_fit(a, b, held):
+    """True when request `b` can be read in one run with `a`, which holds `held` lines by now: both of one recogniser,
+    their lines padded to the same height and width. A line's reading depends on the width it is padded to, never on
+    the lines beside it (1,359 real lines read alone and joined by 2, 3 and 6 requests on the card, 2026-12-29: none
+    read otherwise), so only the line count grows, up to the widest input one request may bring."""
+    return ("_rec_" in a["name"] and a["name"] == b["name"] and a["shape"][1:] == b["shape"][1:]
+            and (held + b["shape"][0]) * b["shape"][3] <= REC_COLUMNS)
+
+
 class CardServer:
-    """The units' requests, run one at a time by `run(model, x)` -> the outputs, of `models` {name: hash}; `duty()` is
-    the load's cap. One thread (drive) makes every run."""
+    """The units' requests, run by `run(model, x)` -> the outputs, of `models` {name: hash}; `duty()` is the load's cap.
+    One thread (drive) makes every run, one at a time; a run takes the request waiting longest and those behind it whose
+    lines fit beside its own (lines_fit), as a run costs the same whatever its size."""
 
     def __init__(self, run, models, pacer=None, off=card_off, duty=load_cap, version=VERSION):
         self.run, self.models, self.off, self.duty, self.version = run, models, off, duty, version
         self.pacer = pacer or Pacer()
-        self.lock, self.jobs, self.runner = threading.Lock(), queue.Queue(), None
-        self.inside, self.failed, self.memory = 0, 0, {}
+        self.lock, self.runner = threading.Lock(), None
+        self.asked = threading.Condition(self.lock)
+        self.waiting, self.running = [], 0  # the requests not begun, in turn; 1 while a run is made
+        self.failed, self.memory = 0, {}
         self.ran_at, self.run_avg = -math.inf, 0.0
         self.stopping = False  # winding down to leave: no new request is taken
         self.lap, self.batches, self.lap_at = collections.Counter(), collections.Counter(), time.monotonic()
         self.reset()
 
     def reset(self):
-        self.tally = {"runs": 0, "busy": 0, "late": 0, "refused": 0, "run_s": 0.0, "kept": 0, "kept_s": 0.0}
+        self.tally = {"runs": 0, "joined": 0, "busy": 0, "late": 0, "refused": 0, "run_s": 0.0, "kept": 0, "kept_s": 0.0}
         self.since, self.cpu0 = time.monotonic(), time.process_time()
 
     def note(self, key, n=1):
@@ -790,12 +815,37 @@ class CardServer:
         sizes = ", ".join(f"{k} x{n}" for k, n in sorted(batches.items())) or "none"
         mem = self.memory
         each = f"{1000 * lap['run_s'] / lap['runs']:.0f}" if lap["runs"] else "-"
-        return (f"last {secs:.0f} s: requests {lap['runs']} (busy {lap['busy']}, {lap['late']} of them for a long "
+        return (f"last {secs:.0f} s: requests {lap['runs'] + lap['joined']} in {lap['runs']} runs (busy {lap['busy']}, {lap['late']} of them for a long "
                 f"wait, refused {lap['refused']}, "
                 f"arenas kept {lap['kept']}), {each} ms a run, "
                 f"batches {sizes}; load {self.pacer.level:.3f} of cap {self.duty()}, ran "
                 f"{100 * lap['run_s'] / secs:.0f}% of the time; card used {mem.get('used_mb')} MB (rise "
                 f"{mem.get('peak_rise_mb')}), free {mem.get('free_mb')} MB; power max {peak} W")
+
+    @property
+    def inside(self):
+        """Requests taken and not yet answered, those of the run being made counted once."""
+        return len(self.waiting) + self.running
+
+    @staticmethod
+    def take_run(waiting):
+        """The requests of the next run, taken out of `waiting`."""
+        first, held, got, rest = waiting[0], 0, [], []
+        for job in waiting:
+            if job is first or lines_fit(first, job, held):
+                got.append(job)
+                held += job["shape"][0]
+            else:
+                rest.append(job)
+        waiting[:] = rest
+        return got
+
+    def ahead(self, job):
+        """How many runs come before the one `job` would be in, asked now."""
+        waiting, n = self.waiting + [job], self.running
+        while not any(one is job for one in self.take_run(waiting)):
+            n += 1
+        return n
 
     def turn_s(self, ahead):
         """Seconds until a request made now is answered, with `ahead` before it: runs as long as the latest ones,
@@ -812,25 +862,26 @@ class CardServer:
         name = head.get("model")
         if self.models.get(name) != head.get("sha"):
             return {"refuse": f"{name} is not loaded here, or another file", "unserved": True}, []
+        shape = head.get("shape")
+        if not (isinstance(shape, list) and len(shape) == 4 and all(type(d) is int and d > 0 for d in shape)
+                and 4 * math.prod(shape) == len(data)):
+            return {"refuse": "the shape is not the data's"}, []
+        job = {"name": name, "data": data, "shape": shape, "done": threading.Event(), "out": []}
         with self.lock:
             # An idle card takes it whatever the estimate, which also keeps run_avg current.
-            late = self.inside > 0 and "cpu_s" in head and self.turn_s(self.inside) > head["cpu_s"]
-            if self.stopping or late or self.inside >= CARD_QUEUE:
+            ahead = self.ahead(job)
+            late = ahead > 0 and "cpu_s" in head and self.turn_s(ahead) > head["cpu_s"]
+            if self.stopping or late or ahead >= CARD_QUEUE:
                 self.note("busy")
                 self.note("late", int(late))
                 return {"busy": True}, []
-            self.inside += 1
+            self.waiting.append(job)
+            self.asked.notify()
             if self.runner is None:
                 self.runner = threading.Thread(target=self.drive, daemon=True)
                 self.runner.start()
-        try:
-            job = {"name": name, "data": data, "shape": head.get("shape"), "done": threading.Event(), "out": []}
-            self.jobs.put(job)
-            job["done"].wait()
-            return job["reply"], job["out"]
-        finally:
-            with self.lock:
-                self.inside -= 1
+        job["done"].wait()
+        return job["reply"], job["out"]
 
     def drive(self):
         try:
@@ -843,52 +894,74 @@ class CardServer:
     def step(self):
         """One turn of the card: the gap, then the request waiting longest, if any."""
         self.pacer.before()
-        if not self.jobs.empty():
+        if self.waiting:
             self.pacer.request()
         self.pacer.move(self.duty(), self.stopping)
-        try:
-            job = self.jobs.get(timeout=IDLE_WAIT)
-        except queue.Empty:
+        with self.lock:
+            if not self.waiting:
+                self.asked.wait(IDLE_WAIT)
+            jobs = self.take_run(self.waiting) if self.waiting else []
+            self.running = int(bool(jobs))
+        if not jobs:
             if getattr(self.run, "kept", None) and time.monotonic() - self.ran_at > RELEASE_S:
                 self.run.release()
             return
         self.pacer.request()
-        why = self.off()
-        if why and not soft(why):  # nothing more on the card
-            job["reply"] = {"error": why}
-            job["done"].set()
-            return
-        name = job["name"]
+        try:
+            why = self.off()
+            if why and not soft(why):  # nothing more on the card
+                for job in jobs:
+                    job["reply"] = {"error": why}
+                return
+            self.make(jobs)
+        finally:
+            with self.lock:
+                self.running = 0
+            for job in jobs:
+                job.setdefault("reply", {"error": "the run did not finish"})
+                job["done"].set()
+
+    def make(self, jobs):
+        """One run of `jobs`' lines together, each job given its own lines of the outputs."""
+        import numpy as np
+        name, made = jobs[0]["name"], False
         t = time.monotonic()
         try:
-            import numpy as np
-            x = np.frombuffer(job["data"], dtype=np.float32).reshape(job["shape"])
+            parts = [np.frombuffer(job["data"], dtype=np.float32).reshape(job["shape"]) for job in jobs]
+            x = parts[0] if len(parts) == 1 else np.concatenate(parts)
             out = self.run(name, x)
+            if len(jobs) > 1 and any(a.shape[0] != x.shape[0] for a in out):
+                raise ValueError("an output without a row for each line")
         except Exception as e:  # any raise (the arena's limit among them): the unit runs it on its CPU, the log says why
             self.failed += 1
-            self.note("refused")
-            say(f"run of {name} {job['shape']} failed: {type(e).__name__}: {str(e)[:300]}")
+            self.note("refused", len(jobs))
+            say(f"run of {name} {[job['shape'] for job in jobs]} failed: {type(e).__name__}: {str(e)[:300]}")
             if self.failed >= 20:
                 say("exiting: 20 runs in a row failed")
                 os._exit(1)
-            job["reply"] = {"refuse": type(e).__name__}
+            for job in jobs:
+                job["reply"] = {"refuse": type(e).__name__}
         else:
-            self.failed = 0
+            made, self.failed = True, 0
             self.note("runs")
+            self.note("joined", len(jobs) - 1)
             self.batches[f"{'det' if '_det_' in name else 'rec'} n={x.shape[0]}"] += 1
-            job["out"], job["reply"] = out, {"shapes": [list(a.shape) for a in out]}
+            at = 0
+            for job in jobs:
+                n = job["shape"][0]
+                job["out"] = out if len(jobs) == 1 else [a[at:at + n] for a in out]
+                job["reply"] = {"shapes": [list(a.shape) for a in job["out"]]}
+                at += n
         finally:
             took = time.monotonic() - t
             self.ran_at = t + took
-            if job.get("out"):
+            if made:
                 self.run_avg = 0.8 * self.run_avg + 0.2 * took if self.run_avg else took
             self.note("run_s", took)
-            if job.get("out") and getattr(self.run, "last_kept", False):
+            if made and getattr(self.run, "last_kept", False):
                 self.note("kept")
                 self.note("kept_s", took)
             self.pacer.after(took)
-            job.setdefault("reply", {"error": "the run did not finish"})
-            job["done"].set()
 
     def handle(self, conn):
         try:

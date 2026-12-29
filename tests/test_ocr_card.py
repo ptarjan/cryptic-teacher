@@ -102,11 +102,11 @@ check("a run is the card's answer byte for byte", card_run(REC, x)[0].tobytes(),
 check("its shape kept", (2, 48, 320), got and got[0].shape)
 big = batch(1800, 6)
 check("a wide batch too", card_run(REC, big)[0].tobytes(), client.run(rec, None, {"x": big})[0].tobytes())
-check("the client says the card is serving", True, client.serving())
 check("one short word stays on the CPU", None, client.run(rec, None, {"x": batch(96, 1)}))
 G.MIN_CARD_S, small = MIN_CARD_S, G._STATS["small"]
 check("an input the unit reads itself in under MIN_CARD_S is not sent", None, client.run(rec, None, {"x": x}))
 check("and is counted", 1, G._STATS["small"] - small)
+check("the commonest batch, 6 lines of 320, is sent", True, client.run(rec, None, {"x": batch(320, 6)}) is not None)
 check("a longer one is sent", True, client.run(rec, None, {"x": batch(900, 6)}) is not None)
 G.MIN_CARD_S = 0.05
 check("past the recogniser's widest stays on the CPU", None, client.run(rec, None, {"x": batch(2100, 6)}))
@@ -117,23 +117,43 @@ check("run options stay on the CPU", None, client.run(rec, None, {"x": x}, objec
 check("a session not on the CPU is left alone", None,
       client.run(Session(REC, ["CUDAExecutionProvider"]), None, {"x": x}))
 
-server.inside = G.CARD_QUEUE
+
+
+def queued(n, w=640):
+    """n requests waiting in the server, none of which another can join (each of its own width)."""
+    return [{"name": REC, "shape": [2, 3, 48, w + 8 * k]} for k in range(n)]
+
+
+class Held(G.CardServer):
+    """The server with `others` standing before every new request."""
+    others = []
+
+    def ahead(self, job):
+        self.waiting, was = self.others + self.waiting, self.waiting
+        try:
+            return super().ahead(job)
+        finally:
+            self.waiting = was
+
+
+server.__class__ = Held
+server.others = queued(G.CARD_QUEUE)
 check("a full queue leaves the run to the CPU at once", (None, "busy"), (client.run(rec, None, {"x": x}), client.why))
-server.inside = 0
+server.others = []
 check("and asks again the next time", True, client.run(rec, None, {"x": x}) is not None)
 
 # A unit is told busy when its turn would come after its own run would end.
 own = G.CPU_S_PER_MPX[REC] * 2 * 48 * 320 / 1e6  # what the unit says its processor would take
-server.inside, server.run_avg = 2, own
+server.others, server.run_avg = queued(2), own
 before = server.stats()["late"]
 check("a turn later than the unit's own run is busy", (None, "busy"), (client.run(rec, None, {"x": x}), client.why))
 check("and counted as a long wait", 1, server.stats()["late"] - before)
 server.run_avg = own / 10
 check("a sooner one is taken", True, client.run(rec, None, {"x": x}) is not None)
-server.inside, server.run_avg = 0, own * 9
+server.others, server.run_avg = [], own * 9
 check("an idle card takes it whatever the average", True, client.run(rec, None, {"x": x}) is not None)
 check("and the average follows the run just made", True, own * 7 < server.run_avg < own * 8)
-server.inside, server.run_avg = 0, 0.0
+server.run_avg = 0.0
 (tmp / "d" / "voice-talk").touch()
 client.talk = (-1.0, False)
 check("in a talk the unit does not ask", (None, "off"), (client.run(rec, None, {"x": x}), client.why))
@@ -184,9 +204,31 @@ made = G.install_sessions()
 check("with it a run goes to the card", card_run(REC, x)[0].tobytes(), Inference(REC).run(None, {"x": x})[0].tobytes())
 check("what the card does not take runs as before", ["cpu"], Inference(REC).run(None, {"x": batch(96, 1)}))
 check("installed once", True, G.install_sessions() is made)
-check("a batch is not split while the card serves", True, ocr_parallel.elsewhere())
-made.answered = 0
-check("and is again when it stops", False, ocr_parallel.elsewhere())
+
+
+class Wrapped:  # RapidOCR's own session class: the batch's lines are shared between threads where cores are idle
+    def __init__(self):
+        self.session = Inference(REC)
+
+    def __call__(self, rows):
+        shapes.append(rows.shape)
+        return [rows.mean(axis=1)]
+
+
+shapes = []
+ocr_parallel.install_rows(Wrapped)
+take, ocr_parallel.take = ocr_parallel.take, lambda want: [os.open(os.devnull, os.O_RDONLY) for _ in range(want)]
+six = batch(320, 6)
+G.MIN_CARD_S = MIN_CARD_S
+check("a batch goes to the card in one piece", (card_run(REC, six)[0].tobytes(), []),
+      (Wrapped()(six)[0].tobytes(), shapes))
+Wrapped()(batch(320, 2))
+check("one under the floor is split as before", [(1, 3, 48, 320)] * 2, shapes)
+shapes.clear()
+made.talk = (time.monotonic() + 60, True)
+Wrapped()(six)
+check("and so is any while the card is off", 6, sum(s[0] for s in shapes) if len(shapes) > 1 else None)
+G.MIN_CARD_S, ocr_parallel.take = 0.05, take
 G.USE.unlink()
 made.talk = (-1.0, False)
 check("use.json gone: every unit is back on its CPU", ["cpu"], Inference(REC).run(None, {"x": x}))
@@ -250,6 +292,49 @@ G.USE.write_text(json.dumps({"load": 0.4}))
 check("a cap as set", 0.4, G.load_cap())
 G.USE.write_text(kept)
 
+# Waiting requests of one recogniser and one width are one run, each answered with its own lines.
+def job(n, w, name=REC):
+    return {"name": name, "shape": [n, 3, 48, w]}
+
+
+first, other, second, det = job(6, 320), job(6, 328), job(2, 320), job(1, 320, DET)
+waiting = [first, det, other, second, job(1, 320, "en_PP-OCRv5_rec_mobile_infer.onnx")]
+check("the next run takes the first and those of its width", [first, second], G.CardServer.take_run(waiting))
+check("the rest keep their order", [det, other], waiting[:2])
+check("detector pages are never joined", 1, len(G.CardServer.take_run([det, job(1, 320, DET)])))
+check("nor past the widest input", G.REC_COLUMNS // (6 * 320), len(G.CardServer.take_run([job(6, 320) for _ in range(9)])))
+gate, runs = threading.Event(), []
+
+
+def held_run(name, a):
+    runs.append(a.shape)
+    gate.wait(5)
+    return card_run(name, a)
+
+
+joining = G.CardServer(held_run, MODELS, pacer=quick(), off=lambda: None, duty=lambda: 1.0)
+client = G.Sessions("127.0.0.1", listen(joining))
+inputs = [batch(640, 3), batch(320, 6), batch(320, 2), batch(328, 4)]
+answers = {}
+asks = []
+for k, a in enumerate(inputs):
+    asks.append(threading.Thread(target=lambda k=k, a=a: answers.update({k: client.run(rec, None, {"x": a})})))
+    asks[-1].start()
+    until = time.monotonic() + 5
+    while joining.inside < k + 1 and time.monotonic() < until:
+        time.sleep(0.01)
+check("a request that joins one waiting has only the run before it", 1, joining.ahead(job(1, 320)))
+check("one that cannot stands behind them all", 3, joining.ahead(job(1, 400)))
+gate.set()
+for one in asks:
+    one.join()
+check("four requests, three runs", [(3, 3, 48, 640), (8, 3, 48, 320), (4, 3, 48, 328)], runs)
+check("each has its own lines byte for byte", [card_run(REC, a)[0].tobytes() for a in inputs],
+      [answers[k][0].tobytes() for k in range(4)])
+check("the counts say so", (3, 1), (joining.stats()["runs"], joining.stats()["joined"]))
+check("a shape that is not the data's is refused", "refuse", next(iter(joining.answer(
+    {"v": G.VERSION, "model": REC, "sha": MODELS[REC], "shape": [2, 3, 48, 320]}, bytearray(8))[0])))
+
 # With nothing asked the card idles; a normal stop takes nothing new.
 runs = []
 idle = G.CardServer(lambda n, a: runs.append(a.shape) or card_run(n, a), MODELS, pacer=quick(), off=lambda: None,
@@ -260,7 +345,7 @@ time.sleep(0.5)
 check("the answer is the request's own", card_run(REC, x)[0].tobytes(), got[0].tobytes())
 check("one request is one run", [(2, 3, 48, 320)], runs)
 line = idle.line()
-check("the interval line counts it", True, all(w in line for w in ("requests 1", "rec n=2 x1", "cap 0.5")))
+check("the interval line counts it", True, all(w in line for w in ("requests 1 in 1 runs", "rec n=2 x1", "cap 0.5")))
 idle.stopping = True
 check("winding down, a new request is the CPU's", (None, "busy"), (client.run(rec, None, {"x": x}), client.why))
 time.sleep(0.3)

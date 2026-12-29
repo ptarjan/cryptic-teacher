@@ -321,13 +321,10 @@ def run_rows(run, batch, extra):
     return [np.concatenate(column) for column in zip(*out)]
 
 
-#: Set by ocr_gpu.install_sessions: true while the card server makes the model runs. A batch then stays whole (split, it
-#: is several small runs for the card and nothing gained on a core).
-REMOTE = None
-
-
-def elsewhere():
-    return REMOTE is not None and REMOTE()
+#: Set by ocr_gpu.install_sessions: whole(session, batch) is the card's outputs for the batch in one piece, or None (too small for it, busy,
+#: away). Asked before a batch is split, as each of its parts alone is under the card's floor; and whether or not the
+#: card has just answered, as with every batch split nothing is sent and so nothing answers.
+WHOLE = None
 
 
 def install_rows(session_class):
@@ -338,10 +335,13 @@ def install_rows(session_class):
         return
 
     def call(self, batch):
-        if (os.environ.get("CT_OCR_PARALLEL") == "0" or getattr(_LOCAL, "busy", False) or elsewhere()
+        if (os.environ.get("CT_OCR_PARALLEL") == "0" or getattr(_LOCAL, "busy", False)
                 or getattr(batch, "ndim", 0) != 4 or len(batch) < 2
                 or self.session.get_providers() != ["CPUExecutionProvider"]):
             return original(self, batch)
+        out = WHOLE(self.session, batch) if WHOLE is not None else None
+        if out is not None:
+            return out
         held = take(min(MAX_EXTRA, len(batch) - 1))
         if not held:
             return original(self, batch)
@@ -497,7 +497,7 @@ def install():
     original = cls.__call__
 
     def call(self, img_list, return_word_box=False):
-        if os.environ.get("CT_OCR_PARALLEL") == "0" or elsewhere():
+        if os.environ.get("CT_OCR_PARALLEL") == "0":
             return original(self, img_list, return_word_box)
         if not isinstance(img_list, (list, tuple)) or len(img_list) <= self.rec_batch_num:
             return original(self, img_list, return_word_box)
