@@ -50,6 +50,20 @@ check("with none to offer there is no button", "<a" not in B.homepage_front({"pu
 page = (B.ROOT / "index.html").read_text(encoding="utf-8")
 check("index.html has the one place for it", len(re.findall(r"<!-- FRONT-START .*?<!-- FRONT-END -->", page, re.S)) == 1)
 
+
+def refused(text):
+    """Whether copy about the whole site may not say this, in a collection of three papers."""
+    three = {"puzzles": [easy, harder, row("listener", 4800, "2026-12-20", 0.9)]}
+    try:
+        B.assert_names_all_papers("the test's copy", text, three)
+    except SystemExit:
+        return True
+    return False
+
+
+check("copy that names one paper of several is refused", refused("Hints for the Listener's crossword"))
+check("a script's addEventListener names no paper", not refused("window.addEventListener('hashchange', f)"))
+
 crumbs = [("Cryptic Teacher", "/"), ("Learn", "/learn/")]
 head = page_html.masthead(crumbs)
 check("a generated page's title and first crumb link the home page", head.count(f'href="{B.BASE}/#home"') == 2)

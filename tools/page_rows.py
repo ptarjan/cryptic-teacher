@@ -4,6 +4,7 @@ Part of tools/build_seo_pages.py, which imports every name here.
 """
 
 import json
+import re
 from datetime import date
 
 import series as series_meta  # what each series IS; see tools/series.py
@@ -135,7 +136,8 @@ def assert_names_all_papers(where, text, idx):
     claim about all of it, and a wrong one the moment a second paper lands.
     """
     present = {publisher(p) for p in idx["puzzles"] if p.get("hasSolutions")}
-    named = {n for n in present if n in text}
+    # Whole words: a script's addEventListener names no Listener.
+    named = {n for n in present if re.search(rf"\b{re.escape(n)}\b", text)}
     if named and named != present:
         raise SystemExit(
             f"{where}: names {sorted(named)} but the collection also holds "
