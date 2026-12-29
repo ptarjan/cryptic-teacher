@@ -24,7 +24,7 @@ HOLDS = {"tls-4": (DAY, "blank clue", True)}
 
 
 def hints(state, now=T, queue=frozenset({"tls-1", "tls-5"}), failed=FAILED, holds=HOLDS, made=T):
-    return pr.of_hints(state, now, (made, FACTS, ["genius-7"]), queue, failed, holds, lambda pid: False)
+    return pr.of_hints(state, now, (made, FACTS, ["genius-7"]), queue, failed, holds, lambda pid: False, {})
 
 
 state = {}
@@ -43,13 +43,18 @@ assert hints({}, made=T - pr.OLD - 1) is None and hints({}, queue=None) is None
 
 
 # A clue the cut judgement holds is a reason for an unanswered puzzle, and for an answered one only with more
-# doubts than a run withholds; a recorded reason comes first.
+# doubts than a run withholds, or with a neighbour's words run into a clue unless it owes others alone; a page asked for
+# again is one too, and a recorded reason comes first.
 cut = {"found": {"1-across": "x"}}
 many = {"found": dict.fromkeys(("1-across", "2-down", "3-across", "4-down"), "x")}
+splice = {"found": {}, "spliced": {"9-down": "x"}}
 held = {"tls-2": fact("tls", cut=cut), "tls-7": fact("tls", cut=cut), "tls-8": fact("tls", solved=True, cut=cut),
-        "tls-9": fact("tls", solved=True, cut=many)}
-assert pr.of_hints({}, T, (T, held, []), frozenset(), FAILED, {}, lambda pid: False)[0] == {
-    "tls/answers": {"tls-2": "tried", "tls-7": "misread"}, "tls/hints": {"tls-8": "join", "tls-9": "misread"}}
+        "tls-9": fact("tls", solved=True, cut=many), "tls-10": fact("tls", solved=True, cut=splice),
+        "tls-11": fact("tls", solved=True, apart=True), "tls-12": fact("tls", solved=True, cut=splice, apart=True)}
+assert pr.of_hints({}, T, (T, held, []), frozenset(), FAILED, {}, lambda pid: False,
+                   {"tls-11": "scan"})[0] == {
+    "tls/answers": {"tls-2": "tried", "tls-7": "misread"}, "tls/hints": {
+        "tls-8": "join", "tls-9": "misread", "tls-10": "misread", "tls-11": "scan", "tls-12": "join"}}
 assert "misread" not in pr.MOVING
 
 

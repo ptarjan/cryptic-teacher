@@ -454,26 +454,23 @@ def reannotate_tier(rows, annotate_blocked=(), only=(), taken=()):
     re-annotation list (tools/shape_queue.py), round-robin like the rest. They
     already show a hint, so every un-hinted puzzle and every partly hinted one
     goes ahead of them; newest_first keeps them behind, whatever order they
-    come in."""
+    come in. One that is no cryptic (`style`) is on the list for a clue it owes like any other, and is hinted like
+    any other: round_robin puts it last."""
     import shape_queue
     ids = shape_queue.puzzle_ids()
     return round_robin([p for p in rows if p["id"] in ids and p["annotated"] and p["id"] not in taken
-                        and p["id"] not in annotate_blocked and not p.get("style")
+                        and p["id"] not in annotate_blocked
                         and not p.get("awaitsPreamble") and not p.get("numeric")
                         and series.is_cryptic(p["series"])
                         and (not only or p["series"] in only)])
 
 
 def misread_lights(puzzle):
-    """The entry ids of `puzzle` a re-read of its scan is about: each clue a source_clue_wrong row
-    corrects (the "printedClue" requests) and each that looks cut short (the "clueCutShort" ones)."""
+    """The entry ids of `puzzle` whose held text is still in doubt: it looks cut short, or a neighbour's words are run into
+    it. One a source_clue_wrong row corrects is not: the row is its printed reading, though the re-read asked with it stays
+    open for as long as nobody reads that page (12-29: ten redos had waited on one since 12-04)."""
     import clue_cutoff
-    import sharded_table
-    pid = puzzle["id"]
-    shard = sharded_table.folder("source_clue_wrong") / f"{sharded_table.shard_of(pid)}.json"
-    rows = json.loads(shard.read_text(encoding="utf-8")) if shard.is_file() else {}
-    corrected = {k.partition("/")[2] for k in rows if k.partition("/")[0] == pid} - clue_cutoff.read_from_page(puzzle)
-    return corrected | set(clue_cutoff.suspects(puzzle))
+    return {*clue_cutoff.suspects(puzzle), *clue_cutoff.spliced_lights(puzzle)}
 
 
 #: More clues in doubt than this and the puzzle waits whole for its re-read: a page read wrong, not a clue.
@@ -518,6 +515,27 @@ def stands_apart(puzzle, lights=misread_lights):
     return not {x for d in due for x in (d, *linked.get(d, ()))} & lights(puzzle)
 
 
+def cut_holds(why, answered, apart):
+    """Whether clue_cutoff.gate's finding `why` keeps a puzzle out of the queue. One that owes only clues not in doubt
+    (`apart`: stands_apart) waits for no other clue, only when no re-read can mend it; an answered one, or a cold solve
+    let go, waits on doubt_holds; any other on one clue."""
+    import clue_cutoff
+    if apart:
+        return "*" in why and not clue_cutoff.is_splice(why["*"])
+    return doubt_holds(why) if answered else True
+
+
+def owes_apart(pid, lights=misread_lights, judged=None):
+    """stands_apart of the puzzle `pid`, off its file or as a runner found it; False of one that does not read."""
+    import puzzle_paths
+    if judged is not None:
+        return judged.says(pid, "apart")
+    try:
+        return stands_apart(json.loads(puzzle_paths.find_listed(pid).read_text(encoding="utf-8")), lights)
+    except (AttributeError, KeyError, TypeError, OSError, ValueError, SystemExit):
+        return False
+
+
 def redo_apart(requests, rows, lights=misread_lights, known=frozenset(), judged=None):
     """The redo and partly hinted puzzles that need not wait for a re-read of their scan: a redo writes only the clues
     it owes, so it waits when one of those (or a light linked to it) is in doubt, not when another
@@ -539,12 +557,8 @@ def redo_apart(requests, rows, lights=misread_lights, known=frozenset(), judged=
     owing = {r["id"] for r in rows if not r["annotated"]}
     with puzzle_paths.listed_once():   # each series listed once, not its year folders stat'd again an id
         for pid in (shape_queue.puzzle_ids() | ({r["id"] for r in requests} & owing)) - held - known:
-            try:
-                if (judged.says(pid, "apart") if judged is not None else
-                        stands_apart(json.loads(puzzle_paths.find_listed(pid).read_text(encoding="utf-8")), lights)):
-                    out.add(pid)
-            except (AttributeError, KeyError, TypeError, OSError, ValueError, SystemExit):
-                continue
+            if owes_apart(pid, lights, judged):
+                out.add(pid)
     return out
 
 
@@ -1366,9 +1380,8 @@ def plan_backlog(annotate_blocked, solve_blocked, rows, known=frozenset(), began
     cut = best_effort("clue cut-short gate", lambda: memo_gate(clue_cutoff, ids) if judged is None else
                       clue_cutoff.gate(ids, log=CUT_SHORT_LOG, judged=judged.cut()),
                       clue_cutoff.held_only(ids), 0.5)
-    # "*": no re-read can mend the puzzle, whichever clue is in doubt
-    # an answered puzzle, or a cold solve let go, waits only on doubt_holds
-    cut = {pid: why for pid, why in cut.items() if (doubt_holds(why) if pid in whole or pid in free else pid not in apart or "*" in why)}
+    cut = {pid: why for pid, why in cut.items()
+           if cut_holds(why, pid in whole or pid in free, pid in apart or owes_apart(pid, judged=judged))}
     if cut:
         todo = [p for p in todo if p["id"] not in cut]
         queued -= set(cut)

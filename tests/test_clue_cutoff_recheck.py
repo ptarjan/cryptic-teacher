@@ -42,5 +42,10 @@ check("a mark written against another text is stale", spliced(clue="Other", rech
 check("a repeated clue is in doubt on both lights", repeated(), {"1-down", "2-down"})
 check("only the marked light is let go", repeated(recheck="the page scan is now shown"), {"2-down"})
 
+why = clue_cutoff.clue_why
+check("printed short forms are no scraps", [why("with 22 ac. A fantasy for June 24/25th", None, True),
+      why("Inns, e.g., might be where you'd find him in olden days", "6", True)], [None, None])
+check("scraps still are", bool(why("Ac th fantasy for June", "6", True)), True)
+
 print("FAIL" if fails else "ok")
 sys.exit(1 if fails else 0)

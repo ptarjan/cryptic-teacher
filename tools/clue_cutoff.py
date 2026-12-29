@@ -114,6 +114,10 @@ def _letters(enum):
 GREEK = re.compile(r"[\u0370-\u03ff\u1f00-\u1fff]+")
 
 
+#: Short forms the paper prints that are no scraps of a word: "24/25th", "22 ac.", "e.g." (telegraph-8787, telegraph-8260).
+_ABBREVIATED = re.compile(r"(?i)\b\d+(?:st|nd|rd|th)\b|\b\d+\s*(?:ac|dn)\b|\be\.\s?g\b|\bi\.\s?e\b")
+
+
 def clue_why(text, enum, ocr=False):
     """Why this clue looks cut short or garbled, or None. Never for an empty,
     short or "See N" clue: those are legitimate."""
@@ -130,6 +134,7 @@ def clue_why(text, enum, ocr=False):
     if ocr:
         lex = lexicon()
         # A word printed in Greek (listener-10's Homer) is in no English lexicon and is no misreading.
+        tokens = re.findall(r"[^\W\d_]+(?:['’-][^\W\d_]+)*", _ABBREVIATED.sub(" ", text))
         tokens = [t for t in tokens if "'" not in t and "’" not in t and not GREEK.fullmatch(t)]
         scraps = [t for t in tokens if len(t) <= 2 and t.lower() not in SHORT_OK and not t.isupper()]
         unknown = [t for t in tokens if len(t) >= 3 and t.islower()
@@ -352,6 +357,15 @@ def asks_for_page(item):
 _SPELT_OPEN = re.compile(r"\(\s*(?:two|three|four|five|six|seven|eight)\b", re.I)
 
 
+#: How gate's "*" of a splice opens; its other "*" is unfixable()'s.
+SPLICE = "a neighbouring clue's words are spliced into "
+
+
+def is_splice(why):
+    """Whether gate's reason `why` for a whole puzzle is of a splice, which a mended text lifts."""
+    return why.startswith(SPLICE)
+
+
 def spliced_lights(puzzle):
     """{entry id: why} of the clues whose text closes on a spelled word count with a neighbour's words inside it
     (file_archive_org_puzzles.count_spliced): OCR spliced pieces of the clues beside it. Nothing is stored: the
@@ -474,8 +488,8 @@ def gate(pids, read=None, log=None, judged=None):
             if not found and not spliced:
                 continue
             flagged[pid] = found
-            if spliced:  # the whole puzzle waits (prereset_plan.doubt_holds); the reread is asked, a mended text lifts it
-                flagged[pid] = {**found, "*": "a neighbouring clue's words are spliced into " + ", ".join(spliced)}
+            if spliced:  # the whole puzzle waits (prereset_plan.cut_holds); the reread is asked, a mended text lifts it
+                flagged[pid] = {**found, "*": SPLICE + ", ".join(spliced)}
             if ocr:
                 scan_queue.request_reread(puzzle if read else _reload(paths[pid]) if judged is None
                                           else {"id": pid, "source": {"retrievedFrom": row["channel"]}}, shown, ["clueCutShort"])

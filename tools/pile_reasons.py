@@ -41,6 +41,9 @@ SAYS = {
     "notready": "waiting for their printed introduction, or of a kind we do not solve",
     "copy": "a copy of a puzzle that has its answers",
     "misread": "a clue looks misread, page to be reread",
+    "scan": "waiting for the scan reader to read their page again",
+    "solution": "waiting for the scan reader to read their solution page again",
+    "correct": "waiting for a clue to be corrected by hand from the page",
     "line": "in the archive download line",
     "came": "downloaded, to be read",
     "error": "found, but the archive answers with an error and is asked again",
@@ -74,7 +77,20 @@ def is_solved(pid):
     return bool(path and puzzle_io.puzzle_is_solved(json.loads(path.read_text(encoding="utf-8"))))
 
 
-def of_hints(state, now, facts=None, queue=None, failed=None, holds=None, solved=is_solved):
+def of_rereads(facts):
+    """{id: kind} of the puzzles of `facts` prereset_plan.plan_backlog leaves out for a page, by its own rules."""
+    import burn_facts
+    import clue_cutoff
+    import prereset_plan as plan
+    import scan_queue
+    judged = burn_facts.Judged({"commit": None, "at": None, "whole": {}}, facts)
+    rows, asked = judged.rows(), scan_queue.open_requests()
+    out = dict.fromkeys({r["id"] for r in asked} - plan.redo_apart(asked, rows, judged=judged) - plan.clue_doubts(asked, rows), "scan")
+    out |= dict.fromkeys(plan.reread_waiting(rows, plan.requested(rows), change=judged.may_change), "solution")
+    return out | dict.fromkeys([*clue_cutoff.unfixable(), *scan_queue.by_hand(scan_queue.BY_HAND)], "correct")
+
+
+def of_hints(state, now, facts=None, queue=None, failed=None, holds=None, solved=is_solved, rereads=None):
     """({pile: {id: kind, None for no reason}}, when that was so), or None when what it goes by is missing or old."""
     if facts is None:
         import failed_inputs
@@ -84,6 +100,8 @@ def of_hints(state, now, facts=None, queue=None, failed=None, holds=None, solved
     at, facts, left = facts
     if queue is None or now - at > OLD:
         return None
+    if rereads is None:
+        rereads = of_rereads(facts)
     today, waits, joins = datetime.date.fromtimestamp(now), state.get("joining", {}), {}
 
     def kind(pid, fact, pile):
@@ -101,11 +119,15 @@ def of_hints(state, now, facts=None, queue=None, failed=None, holds=None, solved
             return "blank"
         if fact.get("like_of"):
             return "copy"
-        found = (fact.get("cut") or {}).get("found")
-        if found:
+        if pid in rereads:
+            return rereads[pid]
+        cut = fact.get("cut") or {}
+        if cut.get("found") or cut.get("spliced"):
+            import clue_cutoff
             import prereset_plan
-            # An answered puzzle with few doubtful clues is hinted all the same.
-            if pile == "answers" or prereset_plan.doubt_holds(found):
+            # As clue_cutoff.gate says it. An answered puzzle with few doubtful clues is hinted all the same.
+            why = {**cut.get("found", {}), **({"*": clue_cutoff.SPLICE} if cut.get("spliced") else {})}
+            if prereset_plan.cut_holds(why, pile == "hints", fact.get("apart")):
                 return "misread"
         joins[pid] = waits.get(pid, now)
         return "join" if now - joins[pid] < JOIN_MAX else None

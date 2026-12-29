@@ -154,7 +154,15 @@ AC.sharded_table.DATA = data
 SHARD_PATH.write_text(json.dumps({f"{pid}/1-across": ["shown", "printed", "OCR misread: test"]}))
 cut = clue_cutoff.suspects
 clue_cutoff.suspects = lambda puzzle: {"2-down": "garbled"}
-check("the lights a re-read is about", {"1-across", "2-down"}, P.misread_lights({"id": pid}))
+spliced = clue_cutoff.spliced_lights
+clue_cutoff.spliced_lights = lambda puzzle: {"5-down": "a neighbour's words"}
+check("the lights in doubt, not one a row corrects", {"2-down", "5-down"}, P.misread_lights({"id": pid}))
+clue_cutoff.spliced_lights = spliced
+splice, dead = {"*": clue_cutoff.SPLICE + "5-down"}, {"*": "2026-11-03 reread left it unmended"}
+check("what a doubted clue holds: a splice all but a redo of another clue, a page past mending everything",
+      [True, False, True, True, False, True],
+      [P.cut_holds(splice, True, False), P.cut_holds(splice, True, True), P.cut_holds(dead, True, True),
+       P.cut_holds({"1-across": "x"}, False, False), P.cut_holds({"1-across": "x"}, True, False), P.cut_holds(dead, True, False)])
 clue_cutoff.suspects = cut
 redo = tmp / "redo.json"
 redo.write_text(json.dumps({"id": pid, "entries": [
