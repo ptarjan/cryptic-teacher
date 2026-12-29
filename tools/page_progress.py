@@ -186,16 +186,24 @@ def outside_section(splits):
     why = collections.Counter()
     for sp in splits.values():
         why.update(sp.absent)
+    parked = why.pop("no-form", 0)  # said apart: a free copy of these may well be held
     reasons = "".join(f"<li><b>{n:,}</b> {esc(coverage_plans.PLANS[key].text)}</li>" for key, n in why.most_common())
     rows = "".join(f"<tr><td>{esc(series_name(s))}</td><td>{n:,}</td></tr>"
                    for s, n in sorted(out.items(), key=lambda kv: -kv[1]))
     more = sum(out.values())
     target = sum(sp.target for sp in splits.values())
     left = target - sum(sp.hinted for sp in splits.values())
-    return ("<h2>Not in our target: no free source found</h2>"
-            f"<p><b>{more:,}</b> more puzzles were printed, but we know of no free copy of them. "
-            f"Counting them, {left + more:,} of all {target + more:,} puzzles we know of are still missing. "
-            f'{coverage_plans.OUTSIDE_PLAN}</p><ul class="piles">{reasons}</ul>'
+    said = []
+    if more > parked:
+        said.append(f"<b>{more - parked:,}</b> more puzzles were printed, but we know of no free copy of them.")
+    if parked:
+        said.append(f"<b>{parked:,}</b> {'more ' if said else ''}wait for a new puzzle form on this site "
+                    "(number puzzles, round grids and so on).")
+    said.append(f"Counting them, {left + more:,} of all {target + more:,} puzzles we know of are still missing.")
+    if more > parked:
+        said.append(coverage_plans.OUTSIDE_PLAN)
+    return (f"<h2>Not in our target{'' if parked else ': no free source found'}</h2>"
+            f'<p>{" ".join(said)}</p><ul class="piles">{reasons}</ul>'
             f'<table class="progress-table"><tr><th>Paper</th><th>Puzzles</th></tr>{rows}</table>')
 
 

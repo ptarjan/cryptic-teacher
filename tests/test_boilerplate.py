@@ -68,6 +68,8 @@ for text, want in PART:
     check(f"instructions kept: {want[:40]}", got == want, got)
 
 KEEP = [
+    # listener-1815: "29 Ac." and "47 Ac." cite two entries, not two clue openings.
+    'Thirteen items of food or drink are clued (in italics) simply by the name of the area in which they are normally found. Chambers’s Dictionary, Mid-Century Version, is recommended, but does not give 29 Ac. or the form used at 47 Ac. An accent should be ignored. The unchecked letters of the thirteen items can form the following: OOH! ONE JUICE I RUE!',
     # Listener and Azed-style instructions.
     "Solvers must highlight in the grid a name that will explain their experience in entering "
     "the answers to the across clues; down answers are entered normally. Chambers Dictionary "
@@ -142,6 +144,11 @@ check("the write gate refuses boilerplate left in a preamble", bool(flags), flag
 flags = []
 puzzle_integrity.check_preamble({"id": "x", "preamble": KEEP[0]}, flags)
 check("the write gate passes instructions", not flags, flags)
+initials = ("ONE prize of a £5 Premium Bond will be awarded to the sender of the first correct solution opened. "
+            "Envelopes to London, E.C.4, not later than Thursday.")
+left = boilerplate.strip(initials)
+check("initials are not split into two sentences", left and "E.C.4" in left and "Premium" not in left, left)
+check("glued sentences are still split", len(boilerplate._sentences("Fill the grid.Solvers must not.")) == 2)
 if fails:
     raise SystemExit(len(fails))
 print("all boilerplate checks passed")

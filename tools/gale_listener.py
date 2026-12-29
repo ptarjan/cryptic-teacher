@@ -2605,12 +2605,16 @@ def read_page(img, key, lengths=None, keep=None):
         verdict["theme"] = theme
     if laid and (marked := marked_lights(words, laid)):
         verdict["marked"] = marked
-    if laid and (text := page_preamble(img, words)):
-        verdict["preamble"] = text
+    if laid:
+        why = {}
+        if text := page_preamble(img, words, why):
+            verdict["preamble"] = text
+        # Why none is filed: "empty" alone says the page prints none (file_gale_listener holds on the rest).
+        verdict["preambleWhy"] = "text" if text else why.get("why") or "disagree"
     return verdict, laid
 
 
-def page_preamble(img, words):
+def page_preamble(img, words, why=None):
     """The setter's preamble the page prints, word for word where two OCR engines agree (gale_preamble), else None:
     the readers' words as voted on, and a Tesseract read of just the crop the RapidOCR readers find it in (a
     cheap CPU read; no crop read without the page's image)."""
@@ -2625,7 +2629,7 @@ def page_preamble(img, words):
         box = tuple(max(0, int(v)) for v in box)
         found = read_words_safe(img.crop(box), "times")
         return [(a + box[0], b + box[1], c + box[0], d + box[1], t) for a, b, c, d, t in found]
-    return gale_preamble.preamble(readings, crop_words if img is not None else None, img=img)
+    return gale_preamble.preamble(readings, crop_words if img is not None else None, why=why, img=img)
 
 
 #: A theme line names at least this many lights...
@@ -3176,6 +3180,7 @@ def reading(m, row, verdict, laid):
     alts = verdict.pop("alternatives", None)
     alike = verdict.get("asPrinted", {})
     preamble = verdict.pop("preamble", None)
+    preamble_why = verdict.pop("preambleWhy", None)
     suspects = {lid: s for lid, (t, _, _) in laid.items() if t and (s := ocr_clues.suspect(t, printed=alike.get(lid, ())))}
     if suspects:
         verdict["suspect"] = {lid: [tok for tok, _ in s] for lid, s in suspects.items()}
@@ -3195,6 +3200,7 @@ def reading(m, row, verdict, laid):
                    "url": (gi.DOC_URL if m.get("times") else DOC_URL).format(m["docId"]) if m.get("docId") else PORTAL},
         "unfiled": "clues only: the grid and answers are still to be rebuilt",
         **({"preamble": preamble} if preamble else {}),
+        **({"preambleWhy": preamble_why} if preamble_why else {}),
         "verdict": verdict,
         "clues": {lid: {"text": t, "enumeration": e, **({"asPrinted": alike[lid]} if lid in alike else {}),
                         **({"group": grp} if grp else {})}
@@ -3286,7 +3292,7 @@ def read_one(p, h, idx, rows, store, out=sys.stdout, reader=read_file, before=No
     import scan_queue
     entry = {"file": p.name, "version": VERSION, "listFix": LIST_FIX, "joinFix": JOIN_FIX, "flipFix": FLIP_FIX, "headFix": HEAD_FIX,
              "gapFix": GAP_FIX, "colFix": COL_FIX, "susFix": SUS_FIX, "lostFix": LOST_FIX, "fillFix": FILL_FIX, "cropFix": CROP_FIX, "enumFix": ENUM_FIX, "ownFix": OWN_FIX, "blockFix": BLOCK_FIX, "ruleFix": RULE_FIX, "paraFix": PARA_FIX,
-             "noteFix": NOTE_FIX,
+             "noteFix": NOTE_FIX, "preambleFix": PREAMBLE_FIX,
              "readOn": datetime.datetime.now().astimezone().date().isoformat()}
     m = None
     failed = False
@@ -3349,6 +3355,11 @@ def read_one(p, h, idx, rows, store, out=sys.stdout, reader=read_file, before=No
                                                  ensure_ascii=False) + "\n")
                     entry["reading"] = dest.name
                     mm.record(READINGS_MANIFEST, dest, number=m["number"])
+                elif "preambleWhy" not in old and "preambleWhy" in verdict:
+                    # The fuller reading stays, and takes what this one saw of the preamble.
+                    kept = reading(m, rows[m["number"]], verdict, laid)
+                    old.update({k: kept[k] for k in ("preamble", "preambleWhy") if k in kept})
+                    write_whole(dest, json.dumps(old, indent=1, ensure_ascii=False) + "\n")
     scan_queue.append(store / LEDGER, [{"sha": h, **entry}])
     mm.record(LEDGER_MANIFEST, store / LEDGER, sha=h, number=entry.get("number"), reports=entry.get("reports") or [])
     print(f"{p.name}: " + (f"No {m['number']} ({m['how']}), " if m["number"] is not None else "")
@@ -3462,7 +3473,8 @@ def plan(inbox=SAVED, store=STORE):
         if d:
             docs[d] = max((docs[d], row) if d in docs else (row,),
                           key=lambda r: (r.get("version") == VERSION, r.get("version") or 0))
-    todo, seen = {}, set()
+    todo, seen, parked = {}, set(), parked_numbers()
+    waiting = preamble_waiting(store)
     for p in sorted(page_files(inbox), key=lambda p: (gi.name_date(p.name, DATES) is None, bool(COPY.search(p.name)),
                                                       p.parent != Path(inbox), p.name)):
         d = doc_of(p.name)
@@ -3473,7 +3485,7 @@ def plan(inbox=SAVED, store=STORE):
         else:
             seen.add(d)
             row = docs.get(d)
-        if not current(p, row):
+        if not current(p, row, waiting) and not (parked_page(row, parked) and due_reason(row) != MISNUMBERED):
             todo[p] = row
     # A Times page first in its rank: ~85 modern pages that may file whole, not behind ~2,850 of the
     # magazine's never read (their mtimes all earlier).
@@ -3492,7 +3504,7 @@ def plan(inbox=SAVED, store=STORE):
                                  or (p.name in block_fix_names() and (row or {}).get("blockFix", 0) < BLOCK_FIX)
                                  or (p.name in rule_fix_names() and (row or {}).get("ruleFix", 0) < RULE_FIX)
                                  or (p.name in para_fix_names() and (row or {}).get("paraFix", 0) < PARA_FIX)
-                                 or note_fix_due(row))
+                                 or note_fix_due(row) or preamble_fix_due(row, waiting))
                        and not is_times(p) else TIMES_REREAD) if (row or {}).get("version") == VERSION
                    else due_reason(row))
                   for p, row in todo.items()),
@@ -3902,7 +3914,37 @@ def own_fix_names():
     return _OWN_FIX_NAMES
 
 
-def current(p, row):
+#: Bumped when the preamble reader changes what it can say of a page. Only the pages of numbers the filer holds
+#: with no word on their preamble (file_gale_listener's "preambleUnread": read before the reading kept one) are read
+#: again.
+PREAMBLE_FIX = 1
+
+
+def preamble_waiting(store):
+    """{number} of the puzzles file_gale_listener holds until their page's preamble is looked for."""
+    return {int(n) for n, v in (read_json(store / "filed.json") or {}).items()
+            if isinstance(v, dict) and v.get("preambleUnread")}
+
+
+def preamble_fix_due(row, waiting):
+    """Whether last ledger `row` is of a number in `waiting`, read before PREAMBLE_FIX."""
+    return (row or {}).get("preambleFix", 0) < PREAMBLE_FIX and (row or {}).get("number") in waiting
+
+
+def parked_numbers():
+    """{No} of the Listeners parked for their form (scan_queue.FORM_PARKED)."""
+    import scan_queue
+    return {int(i.rpartition("-")[2]) for i in scan_queue.by_hand(scan_queue.FORM_PARKED) if i.startswith(lp.SERIES + "-")}
+
+
+def parked_page(row, parked):
+    """Whether a page last ledgered `row` is not to be read again: its own puzzle is `parked` and it prints no
+    other puzzle's solution but a parked one's. A page never read has no row: what it prints is not known."""
+    row = row or {}
+    return row.get("number") in parked and set(row.get("reports") or ()) <= parked
+
+
+def current(p, row, waiting=()):
     """Whether the saved page `p`, last ledgered `row`, is read at this
     VERSION, and a Times page's under these TIMES_CUTS, and (a page LIST_FIX
     changes) at LIST_FIX."""
@@ -3923,7 +3965,7 @@ def current(p, row):
             and not (row.get("blockFix", 0) < BLOCK_FIX and p.name in block_fix_names())
             and not (row.get("ruleFix", 0) < RULE_FIX and p.name in rule_fix_names())
             and not (row.get("paraFix", 0) < PARA_FIX and p.name in para_fix_names())
-            and not note_fix_due(row))
+            and not note_fix_due(row) and not preamble_fix_due(row, waiting))
 
 
 def due_reason(row):
@@ -3960,7 +4002,7 @@ def read_unit(name, inbox=SAVED, store=STORE, reader=read_file, out=sys.stdout, 
         if not mine:
             return "busy"
         before = load_ledger(store).get(h)
-        if current(p, before):
+        if current(p, before, preamble_waiting(store)):
             return "current"
         idx = index(times=is_times(p))
         entry = read_one(p, h, idx, {r["number"]: r for r in idx}, store, out, reader, before=before)
@@ -4068,10 +4110,10 @@ def filed_numbers(root=ROOT):
 
 
 def to_save(idx, store=STORE, root=ROOT):
-    """The printed puzzles neither filed nor read into a reading, earliest first
-    (a page read with none kept is wanted still; tools/gale_fetch.py passes
-    over a document it already got)."""
-    held = filed_numbers(root) | reading_numbers(store)
+    """The printed puzzles neither filed nor read into a reading nor parked for
+    their form, earliest first (a page read with none kept is wanted still;
+    tools/gale_fetch.py passes over a document it already got)."""
+    held = filed_numbers(root) | reading_numbers(store) | parked_numbers()
     return [r for r in idx if printed(r) and r["number"] not in held]
 
 
@@ -4094,7 +4136,7 @@ def report_lookups(idx, store=STORE, root=ROOT):
     """The rows whose report page is wanted, earliest first: every saved
     puzzle and every one still to save whose report page is not saved."""
     saved, solved = saved_numbers(store), solutions(store)  # once: per row it re-read the ledger ~3,000 times
-    want = {r["number"] for r in to_save(idx, store, root)} | saved
+    want = ({r["number"] for r in to_save(idx, store, root)} | saved) - parked_numbers()
     return [r for r in idx if printed(r) and r["number"] in want - solved]
 
 

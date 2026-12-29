@@ -1129,7 +1129,8 @@ def main(argv=None):
     # The split can move; a held puzzle keeps its number (number_puzzles).
     renumber(args.identifier, puzzles, puzzle_dir, clues_only_dir(puzzle_dir, work))
     quality = {p["book_number"]: q for p, q in zip(puzzles, quality_rows)}
-    quick = book_queue.quick_positions(args.identifier)
+    # books.json's range, and the sections the book's own pages call quick.
+    quick = book_queue.quick_positions(args.identifier) | {p["book_number"] for p in puzzles if p.get("quick")}
     puzzles = [p for p in puzzles if p["book_number"] not in quick]
     if args.only:
         puzzles = [p for p in puzzles if p["book_number"] in set(args.only)]

@@ -63,10 +63,11 @@ CLAUSE = re.compile(
 
 
 #: A clue's opening inside running text: its number, no stop, then its first word, capitalised ("followers of a 29 7 A
-#: condition of"; "29 7A condition", the space lost). "1 across", "8 Down" and a date ("24 April") are a note's own words.
+#: condition of"; "29 7A condition", the space lost). "1 across", "8 Down", their abbreviations ("does not give 29 Ac.
+#: or the form used at 47 Ac.", listener-1815) and a date ("24 April") are a note's own words.
 OPENING = re.compile(
     r"(?:^|(?<=[a-z,] )|(?<=(?<![\d.,])\d )|(?<=(?<![\d.,])\d\d ))[1-9]\d?"
-    r"(?:\s+(?!(?i:across|down|january|february|march|april|may|june|july|august|september|october|november|december)\b)"
+    r"(?:\s+(?!(?i:across|acr|ac|down|dn|january|february|march|april|may|june|july|august|september|october|november|december)\b)"
     r"(?=[A-Z][a-z]|[AI] [a-z])|(?<=\d \d)(?=A [a-z])|(?<=\d \d\d)(?=A [a-z]))")
 #: A clue's count, "(7)" or "(3,4)".
 COUNT = re.compile(r"\(\d{1,2}(?:\s?[,–-]\s?\d{1,2})*\)")
@@ -80,7 +81,8 @@ def scraps(text):
 
 
 def _sentences(text):
-    return [s for s in re.split(r"(?<=[.!?])\s*(?=[A-Z])", text) if s.strip()]
+    # a stop glued to the next capital ends a sentence, but not an initial's ("E.C.4" is filed as printed)
+    return [s for s in re.split(r"(?<=[.!?])(?:\s+|(?<!\b[A-Z]\.))(?=[A-Z])", text) if s.strip()]
 
 
 def find(preamble):

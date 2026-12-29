@@ -3721,6 +3721,10 @@ def bracket_reopened(text, readings):
 PHONE_IN = re.compile(r"(?<![\d.\-])(?:\+\s?44[\s-]?\(?0?\)?|\(?0)\d{2,4}\)?[\s-]?\d{3,4}[\s-]?\d{3,4}(?!\d)")
 
 
+#: "[R]" or "[B]" opening a clue: the label a print sets before a light entered reversed or backwards.
+SIDE_BRACKET = re.compile(r"^\[(?:R|B)\]")
+
+
 def phone_in(text):
     """The telephone number `text` holds (PHONE_IN), or None."""
     return next((m.group() for m in PHONE_IN.finditer(text or "") if len(re.sub(r"\D", "", m.group())) >= 9), None)
@@ -3732,7 +3736,8 @@ def bled(text, printed=()):
     the page's own words (PAGE_TEXT), a list's heading (HEADING_IN), a
     bracket it never closes or opened (unpaired: a speck, or a count torn
     off) unless `printed` (the clue's asPrinted) keeps it, or a square
-    bracket or brace (a misread count or speck) no crop was seen to print. No OCR filer writes such a
+    bracket or brace (a misread count or speck) no crop was seen to print, a SIDE_BRACKET the clue's asPrinted keeps
+    apart. No OCR filer writes such a
     clue (scan_queue.file_puzzle)."""
     text = text or ""
     # A number the clue's asPrinted keeps ("24" of "24 English trees": a reference to a light) is the clue's own words.
@@ -3758,7 +3763,7 @@ def bled(text, printed=()):
     k = unpaired(text)
     if k is not None and holding(text, k) not in printed:
         return f"holds a bracket it never pairs: {text[max(0, k - 12):k + 12].strip()!r}"
-    m = re.search(r"[\[\]{}]", text)
+    m = re.search(r"[\[\]{}]", SIDE_BRACKET.sub(lambda g: "   " if g.group() in printed else g.group(), text))
     import source_rows  # not at the top: source_rows' imports come back round to this module
     # a square bracket a crop was seen to print (No 431's "[Chambers '88 not '93]") is the clue's own
     if m and not source_rows.seen_print(text):

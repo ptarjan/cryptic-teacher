@@ -1158,6 +1158,21 @@ def build(reading, rows, page=None, runs=()):
     return puzzle
 
 
+def preamble_hold(reading):
+    """Why a puzzle with no preamble may not be filed off `reading`, or None: the reading says its page prints none
+    (gale_listener's "preambleWhy" "empty")."""
+    why = reading.get("preambleWhy")
+    if why == "empty":
+        return None
+    if why is None:
+        return "preamble: not looked for on its page, so whether it prints one is unknown"
+    if why == "text":
+        return "preamble: the one read off the page is not on the puzzle"
+    if why in ("anchor", "geometry"):
+        return f"preamble: the reader could not find where it would stand ({why}), so whether one is printed is unknown"
+    return f"preamble: the page prints one the two OCR engines do not read alike ({why})"
+
+
 def held_rows(puzzle):
     """build()'s rows back off a filed puzzle: its "bars" (or open rows), a
     cell in no entry a block, its unnumbered runs of two shut."""
@@ -1518,6 +1533,14 @@ def join_one(reading, grids, reports, read_letters, read_probs=None, read_strips
 REPORT_NEAR, REPORT_WORDS = 0.7, 0.25
 
 
+def inked_rows(grid, starts):
+    """A filled `grid`'s rows with a bar on every side lg.inked() finds, and every run of two shut but one starting
+    at a cell of `starts`; its own rows when its sides were not measured."""
+    if not grid.get("sides"):
+        return grid["rows"]
+    return lg.closed(lg.with_bars(grid["rows"], dict.fromkeys(lg.inked(grid), True)), 3, starts)
+
+
 def report_join(rows, reports, read_letters, read_probs=None, number=None, read_strips=None, ask=None):
     """(verdict items, {light id: word or None} read off the report or None,
     {light id: word} of those filing as published or None) for the grid
@@ -1538,6 +1561,14 @@ def report_join(rows, reports, read_letters, read_probs=None, number=None, read_
     found = None
     if scored and scored[0][0] >= REPORT_AGREE:
         found = scored[0], read_letters(reports[scored[0][1]], lts)
+    if found is None:
+        # A small filled grid prints its bars under BAR_RATIO thin rules (No 123's at 1.2-1.75 of them), but still
+        # apart from its plain sides: its inked sides, with the puzzle's unnumbered runs shut as fit() shuts them.
+        starts = {cells[0] for cells in lts.values()}
+        inked = sorted(((agreement(rows, inked_rows(r["grid"], starts)), i) for i, r in enumerate(reports)),
+                       reverse=True)
+        if inked and inked[0][0] >= REPORT_AGREE:
+            found = inked[0], read_letters(reports[inked[0][1]], lts)
     for a, i in near if found is None else ():
         read = read_letters(reports[i], lts)
         took = answers(lts, crossed(lts, read["letters"], read["full"]), read["full"])
@@ -2013,7 +2044,15 @@ def run(store=gl.STORE, inbox=gl.SAVED, puzzles=None, write=True, out=sys.stdout
             if puzzles or whole:
                 path = Path(puzzles) / f"{puzzle['id']}.json" if puzzles else puzzle_path(SERIES, n)
                 held = path.exists() and not fa.improves(puzzle, path, tool=TOOL)
-                if held:
+                if path.exists() and not puzzle.get("preamble"):
+                    # A preamble the held file holds is never lost to a reading without one.
+                    if note := json.loads(path.read_text()).get("preamble"):
+                        puzzle["preamble"] = note
+                if not path.exists() and not puzzle.get("preamble") and whole and (why := preamble_hold(reading)):
+                    verdict["lacks"] = why
+                    if reading.get("preambleWhy") is None:
+                        verdict["preambleUnread"] = True
+                elif held:
                     # A held file this reading does not replace takes its
                     # corrected clue words (fa.corrected_clues).
                     old = json.loads(path.read_text())
@@ -2082,9 +2121,11 @@ def refused_now(store=gl.STORE, inbox=gl.SAVED, limit=None, cache=GRIDS):
     key = join_key()
     ledger = gl.read_json(store / LEDGER) or {}
     where = {p.name for p in gl.page_files(inbox)}
-    pages = None
+    pages, parked = None, gl.parked_numbers()
     out = {"ready": [], "unfound": [], "away": []}
     for k in sorted(ledger, key=int):
+        if int(k) in parked:
+            continue
         v = ledger[k]
         # A refused number is one the join found lacking (lacks) or the write gate refused (refusedWrite, which
         # carries no "lacks": Nos 3104, 3697, 3708, 3928 stayed refused "ends in its enumeration" after ENUM_FIX).

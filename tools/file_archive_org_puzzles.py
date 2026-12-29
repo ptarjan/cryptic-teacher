@@ -6089,29 +6089,42 @@ def sunday_page_reads(d, leaf):
 IOS_CONCISE_HEADING = re.compile(r"^\W*(?:the\s*)?(?:concise|quick)\s*cr[o0]ss", re.IGNORECASE)
 
 
-def ios_heading_kind(d, hit):
+#: A heading line naming a crossword and no kind of its own: the search over a title box (`over`) stops at it.
+CROSSWORD_HEADING = re.compile(r"cr[o0]ss[\W_]{0,3}w[o0]rd\b", re.IGNORECASE)
+
+
+def ios_heading_kind(d, hit, over=False):
     """"concise", "prize" or "beelzebub": the kind of the heading `hit` (a scan() title: its leaf and box) of Gale
     Independent on Sunday edition directory `d` is printed under, as every page reader's cached whole-page read
     (never made here) gives its line; None where a reader has none cached, none reads a known heading there, or the
     readers that do disagree. A page prints up to three puzzles (the Prize cryptic, the barred Beelzebub, the
     Concise) and each is its own puzzle whatever number it takes: the heading, not the shared title match, says
-    which this is."""
+    which this is. With `over` (the daily Independent, whose cited title's box is the ACROSS heading with the
+    caption far over it) the line is the nearest one on or above the box in its column that heads a crossword."""
     reads = sunday_page_reads(d, hit.get("leaf"))
     box = hit.get("box")
+    if over and not reads:
+        # A page read grid first keeps only its windows' words ("_page.<reader>.gf.json"); they hold the headings.
+        try:
+            reads = [json.loads((CROPS / "titles" / f"{d.parent.name}_{d.name}_{hit.get('leaf')}_page.{reader_key(w)}.gf.json")
+                                .read_text())["words"] for w in PAGE_READERS]
+        except (OSError, ValueError, KeyError, TypeError):
+            return None
     if not reads or not box or len(box) != 4:
         return None
     kinds = set()
     for words in reads:
         found = None
-        for ws in printed_lines(words):
-            lb = box_of(ws)
-            if lb[2] < box[0] - 10 or lb[0] > box[2] + 10 or lb[3] < box[1] - 10 or lb[1] > box[3] + 10:
+        lines = [(box_of(ws), " ".join(str(w[4]) for w in ws)) for ws in printed_lines(words)]
+        if over:
+            lines.sort(key=lambda line: -line[0][1])
+        for lb, text in lines:
+            if lb[2] < box[0] - 10 or lb[0] > box[2] + 10 or (not over and lb[3] < box[1] - 10) or lb[1] > box[3] + 10:
                 continue
-            text = " ".join(str(w[4]) for w in ws)
             found = ("concise" if IOS_CONCISE_HEADING.match(text) else
                      "beelzebub" if IOS_BEELZEBUB_LINE.match(text) or IOS_HEAD_BEELZEBUB.search(text) else
                      "prize" if IOS_HEAD_PRIZE.match(text) else None)
-            if found:
+            if found or (over and CROSSWORD_HEADING.search(text)):
                 break
         kinds.add(found)
     return next(iter(kinds)) if len(kinds) == 1 else None
@@ -19659,6 +19672,10 @@ def _read_window_routed(d, found, hit, solutions, vlm_for, alt, alts, lent=None,
         # from the page only where no held indysunday file has its number (prize_route), else the held copy wins.
         if heading == "prize" and filing_series(paper) != GALE_INDY_SUNDAY.series:
             return refuse(verdict, "prize-heading", "the page's heading is the Prize Crossword's, not the Beelzebub's"), None
+    # The daily Independent's too: 26 Feb 1991 prints only "CONCISE CROSSWORD No. 1362", cited as that day's number.
+    if paper.key == GALE_INDEPENDENT.key and ios_heading_kind(d, hit, over=True) == "concise":
+        verdict["heading"] = "concise"
+        return refuse(verdict, "quick-set", "the page's heading is the Concise Crossword's, not the cryptic's"), None
     if (sunday and quick_set(parsed)) or concise_gale(paper, parsed):
         return refuse(verdict, "quick-set", "the clue list is the straightforward (Quickie) set, not the cryptic"), None
     verdict["readings"] = list(order)

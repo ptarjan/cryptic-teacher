@@ -226,6 +226,14 @@ def check_geometry(puzzle):
             problems.append(f"cell {cell}: one square, {len(here)} clue "
                             f"numbers — {detail}")
 
+    # An unclued light listed as a straight run is a light an entry can cross.
+    unclued = set()
+    for light in puzzle.get("unclued") or []:
+        run = [(c.get("x"), c.get("y")) for c in light.get("cells") or []]
+        for way, i, j in (("across", 0, 1), ("down", 1, 0)):
+            if len(run) > 1 and all(c[j] == run[0][j] and c[i] == run[0][i] + k for k, c in enumerate(run)):
+                unclued.update((c, way) for c in run)
+
     for entry in placed:
         if entry["length"] < 2:
             continue
@@ -235,7 +243,8 @@ def check_geometry(puzzle):
             o["direction"] != entry["direction"]
             for i in range(entry["length"])
             for o in cells[(x + i, y) if across else (x, y + i)])
-        if not crossed:
+        if not crossed and not any(((x + i, y) if across else (x, y + i), "down" if across else "across") in unclued
+                                   for i in range(entry["length"])):
             problems.append(f"{entry_id(entry)}: {entry['length']} cells "
                             f"{entry['direction']} from ({x},{y}), crossing nothing")
 

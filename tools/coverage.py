@@ -187,6 +187,9 @@ def _causes():
             continue  # ("none", "no-source") below
         for source in (("trove",) if key == "canberra-reprint" else ("archive.org", "gale")):
             out[(source, key)] = Cause(owner, fix, recoverable, key == "refused-no-cause")
+    out[("none", "no-form")] = Cause(
+        "tools/data/form_parked.json", "waiting for a new puzzle form: build the form, then delete the row",
+        False, False)
     out[("gale", "by-hand-only")] = Cause(
         "tools/gale_fetch.py", "only on Gale, not downloaded: tools/gale_fetch.py downloads it "
         "and the full pass files it", True, False)
@@ -409,7 +412,8 @@ def no_source(ledgers):
         if led.unit not in ("print dates", "numbers"):
             continue
         keys = {k for k in led.exists | led.filed if isinstance(k, int) or re.fullmatch(r"\d{4}-\d\d-\d\d", str(k))}
-        lost = {k for k in keys - led.filed if coverage_plans.outside(*led.claims.get(k, ("none", "no-source")))}
+        lost = {k for k in keys - led.filed if coverage_plans.outside(*led.claims.get(k, ("none", "no-source")))
+                and led.claims.get(k) != ("none", "no-form")}
         if lost:
             runs = runs_of(keys, lost)
             out[s] = {"unit": led.unit, "count": len(lost), "runs": runs}
@@ -1262,7 +1266,19 @@ def collect(today=None):
     ledgers["book"] = books()
     lap("books")
     claim_discovered(ledgers)
+    claim_parked(ledgers)
     return ledgers
+
+
+def claim_parked(ledgers):
+    """Claim each missing puzzle parked for its form (scan_queue.FORM_PARKED) as ("none", "no-form"), over any
+    other claim: no page or new source files it. One filed is not missing, so claims nothing."""
+    import scan_queue
+    for pid in scan_queue.by_hand(scan_queue.FORM_PARKED):
+        series, n = series_meta.parse_id(pid)
+        led = ledgers.get(series)
+        if led is not None and n in led.exists and n not in led.filed:
+            led.claims[n] = ("none", "no-form")
 
 
 def claim_discovered(ledgers):

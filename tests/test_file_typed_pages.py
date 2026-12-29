@@ -149,18 +149,46 @@ def test_a_label_beside_the_number_that_one_typing_leaves_off_is_no_difference()
             ("35-down", "-s. ", "Trou profond, de science c'est un homme très savant"),  # 723
             ("44-down", "(R) ", "Social formality? Get cracking")):  # 2311
         kept, left = {light: (label + words, "5")}, {light: (words, "5")}
-        clues, _, _, lines = settled(kept, left, looks={"tess": kept})
+        # one typing's word for a label is not enough; two that set it alike keep it, one that leaves it off or no
+        clues, _, _, lines = settled(kept, left, own=left)
         assert not lines and clues[light][0] == words, (light, lines)
+        clues, _, _, lines = settled(kept, left, looks={"tess": kept})
+        assert not lines and clues[light][0] == label + words, (light, lines)
         assert settled(kept, {light: (words + " now", "5")})[3]
     # 1946: a lone "R." where the page sets it on other lights too
     others = {f"{n}-across": ("R. Wingless following", "3") for n in (18, 26, 35)}
     kept = {**others, "38-across": ("R. Order the child to sprout", "3")}
     left = {**others, "38-across": ("Order the child to sprout", "3")}
-    assert settled(kept, left)[0]["38-across"][0] == "Order the child to sprout"
+    assert settled(kept, left, own=left)[0]["38-across"][0] == "Order the child to sprout"
+    assert settled(kept, left, looks={"tess": kept})[0]["38-across"][0] == "R. Order the child to sprout"
     # the same letters as words of the clue: an initial, a clergyman, "or so"
     for words, rest in (("R. Burns wrote it", "Burns wrote it"), ("Rev. Spooner said it", "Spooner said it"),
                         ("or so they say", "so they say"), ("and 2 more besides", "more besides")):
         assert settled({"1-down": (words, "5")}, {"1-down": (rest, "5")})[3], words
+
+
+def test_a_label_set_with_a_dash_or_a_short_list_name_is_kept_and_no_look_rewrites_it():
+    words = "Cry of the hurn?"
+    others = {f"{n}-across": ("R. Wingless following", "3") for n in (18, 26, 35)}
+    for label in ("\u20144Ac. ", "R\u201443R. ", "and 5dn R. ", "R. and 12 R. ", "-44D. ", "B-7D. "):
+        bare = {**others, "10-across": (words, "5")}
+        kept = {**others, "10-across": (label + words, "5")}
+        looks = {"eye": {"10-across": (label + words, "5")}, "opus-look": {"10-across": ("(10, 43) " + words, "5")}}
+        clues, _, _, lines = settled(bare, kept, looks=looks, own=bare)
+        assert not lines and clues["10-across"][0] == label + words, (label, lines, clues.get("10-across"))
+        # printed once only: left off, and a look's own bracketed rendering of it is no print
+        looks = {"opus-look": looks["opus-look"]}
+        assert settled(bare, kept, looks=looks, own=bare)[0]["10-across"][0] == words, label
+    # two typings set one label, two another: looked at, not chosen
+    a, b = {"10-across": ("-44D. " + words, "5")}, {"10-across": ("-41D. " + words, "5")}
+    assert settled(a, b, looks={"x": a, "y": b})[3]
+
+
+def test_a_light_number_a_clue_cites_stays_as_printed():
+    reading = {"clues": {}, "number": 1}
+    clues = {"40-across": ("See 38. Length about a bawbee", "5"), "38-across": ("Small coin", "4")}
+    laid = typed.listener_reading(reading, clues, {"40-across"})["clues"]
+    assert laid["40-across"]["asPrinted"] == ["38"]
 
 
 def test_one_reader_is_held_unless_ours_bears_him_out_or_asked():
@@ -861,8 +889,11 @@ def test_a_label_s_tails_are_accounted_for_where_each_is_a_light_and_the_count_i
     laid = typed.listener_reading({"clues": {"27-down": {"text": ""}}}, clues, set(), cells)["clues"]
     assert laid["20-down"]["group"] == ["20-down", "44-down", "27-down"]
     assert laid["44-down"] == laid["27-down"] == {"text": "See 20D.", "ours": True}
-    for count in ("8", None):  # a count that is not the group's cells, or none: the tails are left
-        assert set(typed.listener_reading({"clues": {}}, {"20-down": (clues["20-down"][0], count)}, set(), cells)["clues"]) == {"20-down"}
+    # a count that is not the group's cells: the tails are left
+    assert set(typed.listener_reading({"clues": {}}, {"20-down": (clues["20-down"][0], "8")}, set(), cells)["clues"]) == {"20-down"}
+    # no count to contradict the label, and no line for either further light: the print's link stands (listener-97)
+    laid = typed.listener_reading({"clues": {}}, {"20-down": (clues["20-down"][0], None)}, set(), cells)["clues"]
+    assert laid["20-down"]["group"] == ["20-down", "44-down", "27-down"] and laid["44-down"] == {"text": "See 20D.", "ours": True}
     lacks = {k: v for k, v in cells.items() if k != "27-down"}  # a number that is no light
     assert set(typed.listener_reading({"clues": {}}, clues, set(), lacks)["clues"]) == {"20-down"}
 
@@ -925,8 +956,9 @@ def test_a_label_left_on_the_words_links_where_the_count_is_theirs():
     cells = {"40-across": 2, "36-across": 2, "34-down": 3, "25-down": 2}
     clues = {"40-across": ("(R) and 36 (R). He had a musical afternoon", "4"), "34-down": ("(34, 25 (R)) One of them", "5")}
     laid = typed.listener_reading({"clues": {}}, clues, set(), cells)["clues"]
-    assert laid["40-across"]["group"] == ["40-across", "36-across"] and laid["40-across"]["text"] == "(R) He had a musical afternoon"
-    assert laid["34-down"]["group"] == ["34-down", "25-down"] and laid["34-down"]["text"] == "One of them"
+    # an "(R)" the group cannot say keeps its label in the words (lost_print holds a puzzle that drops one)
+    assert laid["40-across"]["group"] == ["40-across", "36-across"] and laid["40-across"]["text"] == clues["40-across"][0]
+    assert laid["34-down"]["group"] == ["34-down", "25-down"] and laid["34-down"]["text"] == clues["34-down"][0]
 
 
 def test_a_told_barred_grid_leaves_its_unnumbered_runs_of_two():
@@ -993,9 +1025,12 @@ def test_with_no_count_a_label_stands_where_our_group_names_the_same_lights():
     # a hyphened label names its lights and stays in the text
     assert laid["4-down"]["text"] == clues["4-down"][0] and laid["4-down"]["group"] == ["4-down", "32-down"]
     assert laid["32-down"] == {"text": "See 4D.", "ours": True}
-    for group in (None, ["6-down", "31-down"], ["6-down", "30-down", "4-down"]):  # ours names other lights, or none
+    for group in (["6-down", "31-down"], ["6-down", "30-down", "4-down"]):  # ours names other lights
         other = typed.listener_reading({"clues": {"6-down": {"text": "Tne", "group": group}}}, clues, set(), cells)["clues"]
         assert "30-down" not in other and "group" not in other["6-down"]
+    # ours links nothing (its reader lost the head): the label both typings set says it (listener-97)
+    lost = typed.listener_reading({"clues": {"6-down": {"text": "Tne"}}}, clues, set(), cells)["clues"]
+    assert lost["6-down"]["group"] == ["6-down", "30-down"] and lost["30-down"] == {"text": "See 6D.", "ours": True}
 
 
 def test_a_count_printed_with_stops_or_spaces_is_read_as_printed():
@@ -1606,6 +1641,22 @@ def test_a_light_one_reading_types_twice_is_a_clue_left_over():
         assert held.typed_twice(path) == ["1-across"]
 
 
+def test_a_typed_clue_that_would_land_nowhere_holds_the_page():
+    """Listener 1110: a clue numbered "18A" must not vanish because its reader's other lines, or another reader, file."""
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "c.txt"
+        for line in ("A 18A Pull by the ears (5)", "A 18A-19B. Pull by the ears (5)", "18 Pull by the ears (5)"):
+            path.write_text(f"A 18 Scotland (6)\n{line}\n")
+            assert "lands on no light" in held.vanishing(path), line
+        path.write_text("A 18 Scotland (6)\nA 18 Pull by the ears (5)\n")
+        assert held.vanishing(path) == "a reading has two clues for ['18-across']"
+        moved = {("18-across", held.words("Pull by the ears")): "19-across"}
+        assert held.vanishing(path, moved) is None
+        for text in ("A 18 Scotland (6)\n\nD 1 & 4 Russia (5)\nD 2 Twice (4)\nD 2 Twice (4)\n", "CUT: no foot\nA 18A Lost (5)\n"):
+            path.write_text(text)
+            assert held.vanishing(path) is None, text
+
+
 def test_a_page_with_no_reading_of_ours_is_noted_once_and_gets_no_rows():
     wrote = {"entries": [{"number": 1, "direction": "across", "clue": {"text": "Typed words", "enumeration": "5"}}]}
     by = {"1-across": ["sonnet", "opus"]}
@@ -2054,22 +2105,6 @@ def test_a_told_group_drops_the_see_our_misread_one_laid():
                      "11-down": {"text": "See 9D.", "ours": True}}
 
 
-def test_a_typed_clue_that_would_land_nowhere_holds_the_page():
-    """Listener 1110: a clue numbered "18A" must not vanish because its reader's other lines, or another reader, file."""
-    with tempfile.TemporaryDirectory() as tmp:
-        path = Path(tmp) / "c.txt"
-        for line in ("A 18A Pull by the ears (5)", "A 18A-19B. Pull by the ears (5)", "18 Pull by the ears (5)"):
-            path.write_text(f"A 18 Scotland (6)\n{line}\n")
-            assert "lands on no light" in held.vanishing(path), line
-        path.write_text("A 18 Scotland (6)\nA 18 Pull by the ears (5)\n")
-        assert held.vanishing(path) == "a reading has two clues for ['18-across']"
-        moved = {("18-across", held.words("Pull by the ears")): "19-across"}
-        assert held.vanishing(path, moved) is None
-        for text in ("A 18 Scotland (6)\n\nD 1 & 4 Russia (5)\nD 2 Twice (4)\nD 2 Twice (4)\n", "CUT: no foot\nA 18A Lost (5)\n"):
-            path.write_text(text)
-            assert held.vanishing(path) is None, text
-
-
 def test_a_number_the_page_prints_twice_sends_the_second_clue_to_its_own_light(tmp_path=None):
     with tempfile.TemporaryDirectory() as d:
         f = Path(d) / "x.txt"
@@ -2098,6 +2133,27 @@ def test_a_mephisto_whose_bars_misread_takes_the_grid_the_numbers_and_counts_set
     light = next(iter(clues))
     wrong = {**clues, light: (clues[light][0], "12")}
     assert typed.counted_bars(wrong, [found]) is None
+
+
+def test_label_with_no_count_links_a_partner_the_list_prints_no_line_for():
+    clues = {"20-across": ("(20, 24) rev. Charade.", None)}
+    cells = {"20-across": 4, "24-across": 4, "24-down": 5}
+    laid = {"20-across": {"text": clues["20-across"][0], "enumeration": None}}
+    typed.label_tails(laid, {"24-across": {"text": ""}}, clues, cells)
+    assert laid["20-across"]["group"] == ["20-across", "24-across"]
+    assert laid["20-across"]["text"].startswith("rev. Charade")
+    assert laid["24-across"]["text"] == "See 20A."
+
+
+def test_grouped_label_with_a_side_letter_stays_in_the_words():
+    for clues, cells in (({"6-down": ("(6U-30). How the river flows.", None), "30-down": ("See 6.", None)},
+                          {"6-down": 4, "30-down": 4}),
+                         ({"42-down": ("(42, 13U) Limits.", "8")}, {"42-down": 4, "13-down": 4})):
+        head = next(iter(clues))
+        laid = {k: {"text": t, "enumeration": c} for k, (t, c) in clues.items()}
+        typed.label_tails(laid, {}, clues, cells)
+        assert laid[head]["group"][0] == head and len(laid[head]["group"]) == 2
+        assert laid[head]["text"] == clues[head][0]
 
 
 def test_a_tail_line_that_repeats_its_label_is_no_second_head():
@@ -2150,6 +2206,52 @@ def test_a_note_keeps_the_star_that_keys_a_footnote():
             assert typed.note_of(path) == {"preamble": said}
 
 
+def test_a_label_marking_a_light_reversed_stays_in_the_words():
+    for text, cells in (("(32R & 10R) About fifty.", {"32-down": 4, "10-down": 4}),
+                        ("(32 & 4 (R)) Might make one go dead asleep.", {"32-down": 4, "4-down": 4})):
+        clues = {"32-down": (text, "8")}
+        laid = {"32-down": {"text": text, "enumeration": "8"}}
+        typed.label_tails(laid, {}, clues, cells)
+        assert laid["32-down"]["text"] == text
+
+
+def test_a_partner_neither_the_list_nor_our_reading_clues_is_linked():
+    clues = {"20-across": ("(20, 24) rev. Charade.", None)}
+    cells = {"20-across": 4, "24-across": 4}
+    for own in ({}, {"24-across": {"text": None}}):
+        laid = {"20-across": {"text": clues["20-across"][0], "enumeration": None}}
+        typed.label_tails(laid, own, clues, cells)
+        assert laid["20-across"]["group"] == ["20-across", "24-across"]
+    laid = {"20-across": {"text": clues["20-across"][0], "enumeration": None}}
+    typed.label_tails(laid, {"24-across": {"text": "A clue of its own"}}, clues, cells)
+    assert "group" not in laid["20-across"]
+
+
+def test_a_replace_carries_a_preamble_sentence_the_filed_one_dropped():
+    lost = "All but six of the clues are normal. Solutions are to be entered as they stand."
+    whole = lost.replace("normal. ", "normal. With one exception, the definitions are offered with complements (sic). ")
+    said = {"opus": whole, "sonnet": whole}
+    assert typed.replaced_preamble(lost, said, {}) == (whole, None)
+    assert typed.replaced_preamble(whole, said, {}) == (whole, None)
+    # the typings differ: the filed one stays and the page is held
+    preamble, why = typed.replaced_preamble(lost, {"opus": whole, "sonnet": whole.replace("sic", "sick")}, {})
+    assert preamble == lost and why.startswith("held: the preamble typed by")
+
+
+def test_a_replace_copies_a_leading_apostrophe_the_filed_clue_dropped():
+    was = {"entries": [{"number": 45, "direction": "down", "clue": {"text": "Taint up to missing the Trophy."}}]}
+    new = {"entries": [{"number": 45, "direction": "down", "clue": {"text": "'Taint up to missing the Trophy."}}]}
+    out, changed = typed.replaced(was, new, lambda a, b: (0, 0))
+    assert out["entries"][0]["clue"]["text"] == "'Taint up to missing the Trophy." and len(changed) == 1
+
+
+def test_a_reversed_marker_opening_a_clue_is_no_bled_bracket():
+    import ocr_clues
+    assert ocr_clues.bled("[R] The lowest variety of birds.", ["[R]"]) is None
+    assert ocr_clues.bled("[R] The lowest variety of birds.")
+    assert ocr_clues.bled("The lowest [R] variety of birds.", ["[R]"])
+
+
 def test_a_page_is_made_under_the_typed_puzzles_series():
     """An Independent on Sunday page numbers its Quixote and its Beelzebub alike: built as the paper files by default,
     the typed Quixote was beelzebub-958 and was written over it."""
@@ -2185,6 +2287,81 @@ def test_a_filed_puzzle_of_another_series_or_with_other_clues_is_not_replaced():
                 assert got[0] == got[1] and why in got[0], got
             assert held.refused_write("indysunday-958", puzzle("indysunday-958", "Filed words")) is None
             assert held.refused_write("indysunday-960", puzzle("indysunday-960", "New words")) is None
+
+
+def test_label_lines_reads_only_labels_that_name_a_light():
+    text = "1-across\tEncountered following (6,7)\n\n26-down\tT\u2019 wangling instrument? (6)\n"
+    assert typed.label_lines(text) == ("A 1 Encountered following (6,7)\nD 26 T\u2019 wangling instrument? (6)\n", None)
+    for bad in ("A\tLettered (4)", "7\tBare number (4)", "unnumbered-1\tNo label (4)", "iv\tRoman (4)",
+                "26-down-2\tSecond under one label (6)", "1-across Missing tab (4)",
+                "1-across\tOne (3)\n1-across\tTwo (3)"):
+        lines, why = typed.label_lines("2-down\tFine (4)\n" + bad)
+        assert lines is None and why, bad
+
+
+def test_from_labels_refuses_an_id_whole_and_keeps_the_note():
+    with tempfile.TemporaryDirectory() as tmp:
+        src, out = Path(tmp) / "in", Path(tmp) / "out"
+        for reader, second in (("opus", "a\tLettered (4)\n"), ("sonnet", "2-down\tFine (4)\n")):
+            (src / reader).mkdir(parents=True)
+            (src / reader / "listener-1.txt").write_text(second)
+            (src / reader / "listener-2.txt").write_text("1-across\tWord (4)\n")
+            (src / reader / "listener-2.note.txt").write_text("preamble: As printed.\n")
+        refused = typed.from_labels([src], out)
+        assert list(refused) == ["listener-1"] and "names no light" in refused["listener-1"]
+        assert not list(out.glob("*/listener-1.txt"))
+        assert (out / "sonnet" / "listener-2.txt").read_text() == "A 1 Word (4)\n"
+        assert typed.note_of(out / "opus" / "listener-2.note.txt")["preamble"] == "As printed."
+
+
+def test_printed_numbers_grid():
+    """A typed grid carrying its printed numbers, its unclued lights unnumbered: the clues are carried to light_cells'
+    numbers for the join and back, and the numbering gate takes the lights listed whole in "unclued", nothing else."""
+    import puzzle_integrity
+    rows = ["...", "...", "..."]
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp, "a.numbers")
+        assert typed.numbers_of(path) is None
+        path.write_text("1 0 1\n2 0 2\n3 1 0\n4 2 0\n")
+        numbers = typed.numbers_of(path)
+        assert numbers == {(0, 1): 1, (0, 2): 2, (1, 0): 3, (2, 0): 4}
+        for bad in ("1 0\n", "1 0 1\n2 0 1\n", "x 0 1\n"):
+            path.write_text(bad)
+            assert typed.numbers_of(path) is None, bad
+    clued = ["3-across", "4-across", "1-down", "2-down"]
+    says = "The two unclued lights are a pair."
+    to_usual, blank, why = typed.printed_lights(rows, numbers, clued, says, [says, says])
+    assert why is None and to_usual == {"1-down": "2-down", "2-down": "3-down", "3-across": "4-across", "4-across": "5-across"}
+    assert blank == ["1-across", "1-down"], blank
+    for nums, keys, preamble, said in (
+            (numbers, clued, "Solve.", [says, says]), (numbers, clued, says, [says]),
+            (numbers, clued, "The three unclued lights are a set.", [says, says]),
+            (numbers, clued[1:], says, [says, says]), (numbers, clued + ["9-down"], says, [says, says]),
+            ({**numbers, (2, 0): 5}, clued, says, [says, says]),
+            ({(0, 1): 2, (0, 2): 1, (1, 0): 3, (2, 0): 4}, clued, says, [says, says])):
+        assert typed.printed_lights(rows, nums, keys, preamble, said)[2], (nums, keys, preamble)
+    entries = [{"number": int(k.split("-")[0]), "direction": k.split("-")[1], "length": 3,
+                "position": {"x": x, "y": y}, "clue": {"text": k}, "solution": None}
+               for k, (y, x) in (("1-across", (0, 0)), ("4-across", (1, 0)), ("5-across", (2, 0)),
+                                 ("1-down", (0, 0)), ("2-down", (0, 1)), ("3-down", (0, 2)))]
+    puzzle = {"id": "listener-1", "dimensions": {"cols": 3, "rows": 3}, "bars": rows, "entries": entries}
+    typed.numbered_as_printed(puzzle, rows, to_usual, blank)
+    assert [(e["number"], e["direction"], e["clue"]["text"]) for e in puzzle["entries"]] == [
+        (3, "across", "4-across"), (4, "across", "5-across"), (1, "down", "2-down"), (2, "down", "3-down")]
+    assert [len(u["cells"]) for u in puzzle["unclued"]] == [3, 3]
+    flags = []
+    puzzle_integrity.check_numbering(puzzle, flags)
+    assert not flags, flags
+    for broken in ({**puzzle, "unclued": puzzle["unclued"][:1]}, {k: v for k, v in puzzle.items() if k != "unclued"},
+                   {**puzzle, "entries": [{**puzzle["entries"][0], "number": 9}, *puzzle["entries"][1:]]}):
+        flags = []
+        puzzle_integrity.check_numbering(broken, flags)
+        assert flags, broken
+    # an entry crossing unclued lights alone crosses something; with them unlisted it does not
+    import apply_solution
+    lone = {**puzzle, "entries": puzzle["entries"][2:3]}
+    assert not any("crossing nothing" in f for f in apply_solution.check_geometry(lone))
+    assert any("crossing nothing" in f for f in apply_solution.check_geometry({**lone, "unclued": []}))
 
 
 if __name__ == "__main__":

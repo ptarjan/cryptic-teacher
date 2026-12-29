@@ -32,4 +32,20 @@ codes = {}
 check("a speck above the profile", "Locum", pp.section_byline("139: ae\nLocum: Geoff Adams\n" + PROSE, codes))
 check("a byline on two lines", "Myops", pp.section_byline("The Wee Stinker by\nMyops\n" + PROSE, codes))
 
+# The Herald books' Locum section page says its puzzles are quirky quicks, the line broken mid-phrase or not.
+LOCUM = "Locum: Geoff Adams\n" + PROSE + "\nresponsible for every quirky quick\ncrossword in The Herald since"
+check("a quick section's page is known", True, bool(pp.QUICK_SECTION_RE.search(LOCUM)))
+check("broken between the two words", True, bool(pp.QUICK_SECTION_RE.search("every quirky\nquick crossword")))
+check("another section's page is not", False, bool(pp.QUICK_SECTION_RE.search("Myops: John McKie\n" + PROSE)))
+
+PAGE = "1\nACROSS\n" + CLUES + "\nDOWN\n" + CLUES
+pages = ["Myops: John McKie\n" + PROSE, PAGE, "g\n", LOCUM, PAGE, "g\n", "Myops: John McKie\n" + PROSE, PAGE, "g\n"]
+saved = pp.load_leaves, pp.find_puzzle_range
+pp.load_leaves, pp.find_puzzle_range = lambda path: pages, lambda leaves: (0, len(leaves))
+try:
+    got = [(p["setter"], p.get("quick", False)) for p in pp.parse_book(None)]
+finally:
+    pp.load_leaves, pp.find_puzzle_range = saved
+check("only the quick section's puzzles are marked", [("Myops", False), ("Locum", True), ("Myops", False)], got)
+
 sys.exit(1 if fails else 0)

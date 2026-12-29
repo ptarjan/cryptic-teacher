@@ -59,6 +59,11 @@ check("the 11-19 side copy's too", scan_queue.solution_notes(copy_1119))
 check("clues are not", not scan_queue.solution_notes(puzzle(
     "Tune worth endless trouble for inexperienced teacher.", "Rev. of 33", "Rev. of 28", "Rev. of 32", "Rev. of 5",
     "A T-shirt for the X-ray department.", "Agreed with a point conveyed to the editor.")))
+check("a clue's own leading or pointed \"rev.\" is no note", not scan_queue.solution_notes(puzzle(
+    "See 19 rev.", "*** rev. Spotted.", "rev. Characteristic of an emperor's ablutions.", "rev. A charade.",
+    "* rev. ‘Where breathes the wind’.", "See 9 down rev.")))
+check("a column's \"rev.\" after its letters, or before them, still is", scan_queue.solution_notes(puzzle(
+    "TELL-EP. rev.: 5:", "A-P-GO rev.-EAN:", "rev. EAN:", "SEA rev.", "rev. of TAR in", "DIET-T:")))
 verdict = {}
 import local_mirror
 local_mirror.check = lambda: None

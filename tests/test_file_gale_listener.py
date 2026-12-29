@@ -304,11 +304,18 @@ TEXT = {"1-across": "Playing piece", "5-across": "Region", "6-across": "Back par
         "1-down": "Postcard", "2-down": "Zone", "3-down": "At the back", "4-down": "Throw like a missile"}
 def reading(n, texts):
     return {"id": f"listener-{n}", "number": n, "series": "listener", "name": f"Listener crossword No {n}: Test",
-            "date": "1930-04-02", "source": {"url": f"https://go.gale.com/ps/retrieve.do?docId=GALE%7CGM{n}"},
+            "date": "1930-04-02", "source": {"url": f"https://go.gale.com/ps/retrieve.do?docId=GALE%7CGM{n}"}, "preambleWhy": "empty",
             "clues": {k: {"text": t, "enumeration": None} for k, t in texts.items()}}
 (store / "listener-1.json").write_text(json.dumps(reading(1, TEXT)))
 (store / "listener-2.json").write_text(json.dumps(reading(2, TEXT)))
 (store / "listener-3.json").write_text(json.dumps(reading(3, {**TEXT, "5-across": "", "2-down": TEXT["4-down"]})))
+# A page whose preamble is not on the puzzle holds it; one that prints none files.
+check("a page that prints no preamble files without one", None, f.preamble_hold({"preambleWhy": "empty"}))
+for why, says in ((None, "not looked for"), ("disagree", "do not read alike"), ("guard", "do not read alike"),
+                  ("rapid", "do not read alike"), ("anchor", "could not find"), ("geometry", "could not find"),
+                  ("text", "not on the puzzle")):
+    check(f"one whose preamble is {why} is held, and says so", True,
+          says in (f.preamble_hold({"preambleWhy": why} if why else {}) or ""))
 exact = {"rows": OPEN, "shortest": 2, "exact": True}
 pages = {"p1.pdf": [{"grid": grid, "fit": exact}],
          "p2.pdf": [{"grid": grid, "fit": {**exact, "exact": False}}],
@@ -917,4 +924,14 @@ for typed in (True, False):  # two readers, or one
     p, v, _ = f.join({**page_read, "typed": typed}, [sq_grid], [], read_letters)
     check(f"a typed one is held for its count, not blanked (typed={typed})", (None, "grid: the grid's lights are not the clue list's: count disagrees for 4-down"),
           (p, v.get("lacks")))
+# run() holds that page and writes nothing; the same reading saying none is printed files.
+silent = {k: v for k, v in reading(1, TEXT).items() if k != "preambleWhy"}
+for read, held in ((silent, True), (reading(1, TEXT), False)):
+    there = tmp / f"preamble-{held}"
+    there.mkdir()
+    (store / "listener-1.json").write_text(json.dumps(read))
+    v = f.run(store, inbox, there, grids_of=grids_seen, read_letters=read_letters, read_probs=probs_of,
+              reports_to=printed, numbers=[1], out=io.StringIO())[1]
+    check(f"run() holds a puzzle whose preamble was not looked for ({held=})", (held, held),
+          (str(v.get("lacks")).startswith("preamble:"), not list(there.rglob("listener-1.json"))))
 sys.exit(1 if fails else 0)

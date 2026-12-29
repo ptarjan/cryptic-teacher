@@ -1083,6 +1083,21 @@ def unnumbered_fault(puzzle):
     return None
 
 
+def unclued_unnumbered(puzzle):
+    """The (number, direction, length) of a grid whose unclued lights the page leaves unnumbered: every light of the grid
+    is an entry or is listed whole, cell for cell, in "unclued", and the numbers run in reading order over the cells an
+    entry's light starts at alone. None where "unclued" lists no whole light."""
+    listed = {tuple((c["y"], c["x"]) for c in u.get("cells") or ()) for u in puzzle.get("unclued") or ()}
+    if not listed:
+        return None
+    lights = light_cells(grid_of(puzzle))
+    clued = [(d, cells) for (_, d), cells in lights.items() if tuple(cells) not in listed]
+    if len(clued) == len(lights):
+        return None
+    at = {c: k for k, c in enumerate(sorted({cells[0] for _, cells in clued}), 1)}
+    return sorted((at[cells[0]], d, len(cells)) for d, cells in clued)
+
+
 def check_numbering(puzzle, flags):
     """Clue numbers as a pure function of the grid, against the numbers stored.
 
@@ -1114,6 +1129,9 @@ def check_numbering(puzzle, flags):
             flags.append(("NUMBER", pid, why))
             return
         derived = sorted(lights_from_grid(grid_of(puzzle)))
+        # A file that names its unnumbered runs names them all: "unclued" alone does not stand in for one it leaves out.
+        if derived != stored and "unnumberedRuns" not in puzzle and unclued_unnumbered(puzzle) == stored:
+            return
     if derived == stored:
         return
 
@@ -2229,6 +2247,8 @@ def check_new_punctuation(old, new, flags):
 #: listener-778's "See 11-15" is (4) FROG and (4) MITE, its battle's two sides. Listener 1309 clues each food or drink
 #: by its region alone (its preamble), and prints "China" at (8) and at (5).
 PRINTED_TWICE = {"book-10093": ({"1-across", "25-across"},), "listener-778": ({"34-across", "35-across"},),
+                 # clues are a poet's name alone: "2. Shakespeare", "8. Shakespeare", "29. Shakespeare"
+                 "listener-1986": ({"2-down", "8-down", "29-down"}, {"19-down", "34-down"}),
                  "listener-1309": ({"32-down", "49-down"},),
                  # clues are countries alone, "7, 64, 74. Australia (9) (6) (6)": each light an answer of its own
                  "listener-1387": ({"7-across", "64-across", "74-across"},

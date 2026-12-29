@@ -589,6 +589,11 @@ def section_byline(leaf: str, codes: dict[str, str]) -> str | None:
     return None
 
 
+#: A section page saying its group is the book's quick crosswords (the Herald books' Locum: "every quirky quick
+#: crossword in The Herald"): plain definitions, not cryptics.
+QUICK_SECTION_RE = re.compile(r"\bquirky\s+quick", re.IGNORECASE)
+
+
 def find_content_start(lines: list[str]) -> tuple[int, str]:
     """Skip leading noise (page-number/grid bleed) on a clue leaf to find
     where real clue content begins. Returns (index, mode).
@@ -1420,12 +1425,14 @@ def parse_book(text_path: Path) -> list[dict]:
     for i in range(end):
         byline = None if i in clue_set else section_byline(leaves[i], codes)
         if byline:
-            sections.append((i, byline))
-    return [
-        build_puzzle(seq, clue_idx, trailing, leaves,
-                     next((b for i, b in reversed(sections) if i < clue_idx), None))
-        for seq, (clue_idx, trailing) in enumerate(groups, start=1)
-    ]
+            sections.append((i, byline, bool(QUICK_SECTION_RE.search(leaves[i]))))
+    puzzles = []
+    for seq, (clue_idx, trailing) in enumerate(groups, start=1):
+        byline, quick = next(((b, q) for i, b, q in reversed(sections) if i < clue_idx), (None, False))
+        puzzles.append(build_puzzle(seq, clue_idx, trailing, leaves, byline))
+        if quick:
+            puzzles[-1]["quick"] = True
+    return puzzles
 
 
 def _clue_stats(clues: list[dict]) -> dict:

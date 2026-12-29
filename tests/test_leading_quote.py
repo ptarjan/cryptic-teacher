@@ -49,6 +49,8 @@ CASES = [
     ("elision 'Zine", "'Zine on web covering oxygen generator", "'Zine on web covering oxygen generator"),
     ("dropped h, capital vowel", "'Orrible situation", "'Orrible situation"),
     ("dropped h, lower case", "'ampshire town as before", "'ampshire town as before"),
+    ("elision 'Twixt", "'Twixt roof and floor", "'Twixt roof and floor"),
+    ("elision 'Mid", "'Mid the corn", "'Mid the corn"),
     ("no quote", "5 Covered with a coat", "5 Covered with a coat"),
     ("a lone quote", '"', '"'),
 ]

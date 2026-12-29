@@ -561,13 +561,18 @@ def held_words(path):
 SOLUTION_NOTE = re.compile(r"\b[A-Z]+(?:-[A-Z]+){2,}\b|\b[A-Z]{1,4}-[A-Z]+[.,;:]|(?i:\banag\b|\brev\.(?!\s*of\b)|&\s*lit\b)")
 
 
+#: A "rev." a clue prints itself (its answer goes in backwards), no note's: at its head, after any marks ("*** rev.
+#: Spotted."), or in a pointer ("See 19 rev.").
+PRINTED_REV = re.compile(r"^[\W_]*rev\.(?=\s+[‘“'\"(]?[A-Z](?:[a-z]|\s))|(?i:\bsee\s+\d{1,2}(?:\s*(?:across|down|ac|dn|a|d))?\.?\s+rev\b\.?)")
+
+
 def solution_notes(puzzle):
     """The clue texts of `puzzle` that are solution notes, where they are a third of its clues or more (and four), else
     []: the reading took a solution column for the clue lists (the Sunday Times pages of 1978-08-13 and 11-19, whose
     side copies hold the Mephisto notes)."""
     texts = [((e.get("clue") or {}).get("text") or "").strip() for e in puzzle.get("entries") or ()]
     texts = [t for t in texts if t]
-    notes = [t for t in texts if SOLUTION_NOTE.search(t)]
+    notes = [t for t in texts if SOLUTION_NOTE.search(PRINTED_REV.sub(" ", t))]
     return notes if len(notes) >= 4 and 3 * len(notes) >= len(texts) else []
 
 
@@ -1243,6 +1248,11 @@ BY_HAND = Path(__file__).resolve().parent / "data" / "reread_by_hand.json"
 #: A request for this alone is never open, held or not: the hand correction of its puzzle is the work it asked for.
 #: The rows stay in the lists (requests() would bring a deleted one back from the shared copy).
 HAND_ONLY_WHY = "glued clue"
+
+
+#: {puzzle id: why} of the puzzles parked because the site cannot show their form: counted apart (tools/coverage.py)
+#: and their pages not asked for again (tools/gale_listener.py).
+FORM_PARKED = Path(__file__).resolve().parent / "data" / "form_parked.json"
 
 
 @functools.lru_cache(maxsize=4)
