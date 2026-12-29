@@ -571,9 +571,21 @@ def bagger(runs, queue):
 RULE = 10
 
 
+def file_mark(pid):
+    """A cheap mark of `pid`'s file as this tree has it, its size and time of writing: "" for none."""
+    import clues_only
+    import puzzle_paths
+    try:
+        stat = (puzzle_paths.find_listed(pid) or clues_only.path_for(pid)).stat()
+    except UNREAD:
+        return ""
+    return f"{stat.st_size}:{stat.st_mtime_ns}"
+
+
 class Whose:
     """Whose each puzzle of the queue is: the one rule the picks, the burn's launch gate and `count` share.
-    What home_only said is remembered in home_only.json, {id: [until, why, RULE]}, "" for the cloud's."""
+    What home_only said is remembered in home_only.json, {id: [until, why, RULE, file_mark]}, "" for the cloud's: it
+    holds while the file is as it was when asked."""
 
     def __init__(self, now=None):
         self.now = now or time.time()
@@ -600,7 +612,7 @@ class Whose:
 
     def _read(self):
         try:
-            return {k: v for k, v in json.loads((root() / "home_only.json").read_text()).items() if v[0] > self.now and v[2:] == [RULE] and v[1] != TOO_FEW}
+            return {k: v for k, v in json.loads((root() / "home_only.json").read_text()).items() if v[0] > self.now and v[2:3] == [RULE] and v[1] != TOO_FEW}
         except (OSError, ValueError):
             return {}
 
@@ -613,6 +625,8 @@ class Whose:
         import kept_fill
         if (pid in self.refused or kept_fill.kept(pid)) and corroborate.may_have_post(pid):
             return POST_HOME
+        if pid in self.memo and self.memo[pid][3:] != [file_mark(pid)]:
+            del self.memo[pid]
         return ("" if self.lends_picture(pid) else self.memo[pid][1]) if pid in self.memo else None
 
     def lends_picture(self, pid):
@@ -621,16 +635,17 @@ class Whose:
 
     def ask(self, pid):
         """home_only's answer, "" for the cloud's, asked now and remembered."""
+        mark = file_mark(pid)   # before the read: a file written meanwhile is asked about again
         try:
             why = home_only(pid) or ""
         except UNREAD as e:
             why = f"unread: {type(e).__name__}"
-        self.note([pid], why, REFUSED_S if why == UNREAD_PREAMBLE else MEMO_S)
+        self.note([pid], why, REFUSED_S if why == UNREAD_PREAMBLE else MEMO_S, mark)
         return "" if self.lends_picture(pid) else why
 
-    def note(self, pids, why, secs):
+    def note(self, pids, why, secs, mark=None):
         for pid in pids:
-            self.memo[pid] = self.new[pid] = [int(self.now + secs), why, RULE]
+            self.memo[pid] = self.new[pid] = [int(self.now + secs), why, RULE, file_mark(pid) if mark is None else mark]
 
     def save(self):
         if self.new:

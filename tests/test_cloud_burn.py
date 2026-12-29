@@ -562,8 +562,21 @@ class Choice(Case):
 
     def test_what_was_remembered_under_another_rule_is_asked_again(self):
         until = time.time() + 999
-        (cb.root() / "home_only.json").write_text(json.dumps({"times-1": [until, "old"], "times-2": [until, "now", cb.RULE]}))
-        self.assertEqual([cb.Whose().known(p) for p in ("times-1", "times-2")], [None, "now"])
+        (cb.root() / "home_only.json").write_text(json.dumps({"times-1": [until, "old"], "times-2": [until, "now", cb.RULE, ""],
+                                                              "times-3": [until, "unmarked", cb.RULE]}))
+        self.assertEqual([cb.Whose().known(p) for p in ("times-1", "times-2", "times-3")], [None, "now", None])
+
+    def test_what_is_remembered_holds_while_the_file_is_as_it_was(self):
+        path = self.dir / "times-1.json"
+        path.write_text("{}")
+        with mock.patch.object(puzzle_paths, "find_listed", lambda pid: path):
+            whose = cb.Whose()
+            with mock.patch.object(cb, "home_only", lambda pid: "why"):
+                whose.ask("times-1")
+            whose.save()
+            self.assertEqual(cb.Whose().known("times-1"), "why")
+            path.write_text('{"filled": 1}')
+            self.assertIsNone(cb.Whose().known("times-1"))
 
     def test_an_unread_preamble_is_asked_about_again_within_the_hour(self):
         whose = cb.Whose()
