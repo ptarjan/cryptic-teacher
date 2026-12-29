@@ -22,7 +22,8 @@ DENY = [
     "python3 tools/difficulty.py --validate", "python3 tools/requeue_drift.py --write",
     "python3 tools/series_health.py", "bash tools/coverage.sh",
     "git log --oneline -3 --all -- \"*indysunday-1274*\"", "git log --all -3", "git log -S foo -5",
-    "git log -3 -- 'puzzles/*/x*.json'", "git log --oneline", "git -C . log --follow -5 -- f",
+    "git log -3 -- 'puzzles/*/x*.json'", "git log -5 -- tools/x.py", "git log -1 -- f",
+    "git log --oneline -3 --name-status -- f.json", "git log -5 tools/x.py", "git log --until=2.days -- f", "git log --oneline", "git -C . log --follow -5 -- f",
     "git rev-list --all", "git merge-base --is-ancestor a b", "git log -G foo --max-count=2",
     "git log | pytest", "echo hi; pytest", "timeout 60 pytest", "env A=1 nohup pytest",
     "bash -c 'python3 -m pytest'", "echo $(python3 -m pytest)",
@@ -39,7 +40,7 @@ ALLOW = [
     " glob.glob(\"puzzles/*/*/\"+i+\".json\")+glob.glob(\"tools/_puzzle_\"+i+\".json\")'",
     "python3 -c \"import glob; glob.glob('puzzles/times/**/times-%s.json'%i, recursive=True)\"",
     "python3 -c \"import glob; glob.glob('tools/data/**/*held*', recursive=True); open('puzzles/x/x-1.json')\"",
-    "", "ls", "git status", "git log -5 -- tools/x.py", "git log --oneline -3 --name-status -- f.json",
+    "", "ls", "git status", "git log --since=3.days -5 -- tools/x.py", "git log origin/master..HEAD -- f.json",
     "git log -n 3", "git log origin/master..HEAD --oneline", "git diff HEAD~1", "git show abc:tools/x.py",
     "git blame tools/x.py", "git log --since=2.days -- tools/x.py", "git --no-pager log -1", "git commit -m 'run pytest in CI'",
     "git commit -F - <<'EOF'\nfix\npytest\nEOF",
@@ -116,6 +117,10 @@ class Guard(unittest.TestCase):
     def test_no_media_disk_set(self):
         with mock.patch.dict(os.environ, {"CT_MEDIA_ROOT": ""}):
             self.assertIsNone(local_guard.media_verdict("find / -name x", ROOT))
+
+    def test_log_with_a_path_names_the_bounded_command(self):
+        why = local_guard.verdict("git -C . log -5 --format=%h -- tools/x.py")
+        self.assertIn("`git -C . log --since=3.days -5 --format=%h -- tools/x.py`", why)
 
     def test_refusal_names_the_part(self):
         why = local_guard.verdict('git log --grep "a|b" -5 && timeout 60 pytest -q')

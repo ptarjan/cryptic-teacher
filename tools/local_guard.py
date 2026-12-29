@@ -27,7 +27,8 @@ What is refused (see `verdict`):
   - git history walks (see `_git_verdict`): the repo is 8+ GB, so a walk of
     every ref, a pickaxe, a glob pathspec or a log with no bound reads GBs
     and trips the disk-reread alarm. Git itself stays allowed: status, diff,
-    show, add, commit, a bounded `git log -5 -- <file>` and the like.
+    show, add, commit, a bounded `git log -5` or `git log --since=3.days -- <file>`
+    and the like. With a path, -n bounds nothing: git walks on for the matches.
   - in a linked worktree, a `git sparse-checkout` that brings in a whole paper
     of puzzles or all of them (see `sparse_verdict`).
   - a walk of the media disk (the local config's media_root): find, bfs, fd, du,
@@ -132,6 +133,14 @@ GIT_WIDE = re.compile(r"^(--all|--branches(=.*)?|--remotes(=.*)?|--tags(=.*)?|--
 #: A bound on how far a log/rev-list walks.
 GIT_BOUND = re.compile(r"^(-\d+|-n\d*|--max-count(=.*)?|--since(=.*)?|--after(=.*)?"
                        r"|--until(=.*)?|--before(=.*)?)$|\.\.")
+#: With a path, -n does not stop the walk (it goes on for the Nth match): only a
+#: start date or a revision range does.
+GIT_PATH_BOUND = re.compile(r"^(--since(=.*)?|--after(=.*)?|\^.+)$|\.\.")
+#: A word git reads as a path although no "--" says so.
+GIT_PATHISH = re.compile(r"\.[A-Za-z]\w{0,5}$|/$|^(\.|docs|evidence|puzzles|sync|tests|tools|web)(/|$)")
+#: Options whose next word is a value, not a path.
+GIT_VALUED = {"--grep", "--author", "--committer", "--format", "--pretty", "--date", "-n",
+              "--max-count", "--since", "--after", "--until", "--before"}
 
 
 def _git_verdict(rest):
@@ -153,6 +162,15 @@ def _git_verdict(rest):
     after = args[args.index("--") + 1:] if "--" in args else []
     if any(re.search(r"[*?\[]", p) for p in after):
         return f"git {sub} with a glob pathspec ({' '.join(after)}) walks all history: name the file exactly"
+    paths = after or [a for n, a in enumerate(revs) if not a.startswith("-")
+                      and ".." not in a and GIT_PATHISH.search(a)
+                      and not (n and revs[n - 1] in GIT_VALUED)]
+    if paths and sub in ("log", "rev-list", "shortlog", "whatchanged"):
+        if any(GIT_PATH_BOUND.search(a) for a in revs):
+            return None
+        fixed = ["git", *rest[:i + 1], "--since=3.days", *args]
+        return (f"git {sub} with a path walks all history hunting matches, which -n does not "
+                f"bound: run `{' '.join(shlex.quote(a) for a in fixed)}`")
     if sub in ("log", "rev-list") and not any(GIT_BOUND.search(a) for a in revs):
         return f"git {sub} with no -n/--since/range bound walks all history: add -n N"
     return None
