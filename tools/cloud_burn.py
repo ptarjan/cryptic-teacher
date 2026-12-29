@@ -44,6 +44,7 @@ PAGE PICTURES. A puzzle whose run reads its page is home's, unless the file `pic
 then lent with the cut pictures of that page, in a private repository (cloud_pictures.py).
 
     python3 tools/cloud_burn.py pictures [off | all | ID...]   # print the setting, or write it
+    ids | python3 tools/cloud_burn.py cut                      # cut those of a queue ahead of the pick (cut_pictures)
 
 ONE HOLDER. A puzzle lent out has a lease, the file lease/<id> in the same folder ("<epoch it ends> <batch>
 <the id its result comes under>"), made with O_EXCL under one lock, so two batches never hold one puzzle. Whoever starts a run at home asks
@@ -137,6 +138,10 @@ POST_HOME = "what was made of it did not pass, and the blog post it is mended by
 #: One that reads its page is the cloud's where the setting `pictures` lends its pictures (lends_picture), but not when
 #: they could not be cut or sent.
 PAGE, NO_PICTURE = "it has a page image to read", "its page pictures could not be cut or sent for a cloud run"
+#: Such a one until `cut` has cut them: a batch that cut its own took 17 minutes to go, with every later pick behind it.
+NOT_CUT = "its page pictures are not cut yet"
+#: Seconds one `cut` starts new ones for. The next takes the queue as it is by then.
+CUT_S = 600
 #: Seconds one answer to the launch gate may read puzzles for. What it did not reach is the cloud's until the next.
 HOME_S = 60
 #: A batch has brought nothing when SLOW times the slowest first result of the last JUDGED batches is past (12-24: 3
@@ -460,6 +465,34 @@ def picture_setting():
         return set()
 
 
+def cut_files():
+    """{id: the files of its cut page pictures}, as cut_pictures left them. One may have been cleared away since."""
+    try:
+        return json.loads((root() / "cut.json").read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+def cut_pictures(queue):
+    """Cut the page pictures of what `queue` holds to be lent with them, in its order, ahead of the pick that takes it.
+    Home may start one meanwhile. Returns how many were cut."""
+    import cloud_pictures
+    whose, end, n = Whose(), time.monotonic() + CUT_S, 0
+    for pid in dict.fromkeys(queue):
+        if time.monotonic() > end:
+            break
+        if whose.known(pid) != NOT_CUT or leased(pid):
+            continue
+        if files := cloud_pictures.pictures(pid):
+            whose.cut[pid] = [str(f) for f in files]
+            _replace(root() / "cut.json", json.dumps({p: f for p, f in whose.cut.items() if os.path.exists(f[0])}))
+            n += 1
+        else:
+            whose.note([pid], NO_PICTURE, MEMO_S)
+            whose.save()
+    return n
+
+
 def solves(pid):
     """Whether the run on `pid` solves it cold first, as the burn's launch asks (needs_solve)."""
     if fact(pid) and not ledgers_own(pid):
@@ -595,7 +628,7 @@ class Whose:
         self.now = now or time.time()
         self.runs = Path(os.environ.get("CT_BURN_RUNS") or os.devnull)
         self.memo, self.new = self._read(), {}
-        self.pictures = picture_setting()
+        self.pictures, self.cut = picture_setting(), cut_files()
         self.tries = {}   # {id: [how often it was sent since it last landed or changed, when last]}
         self.refused = set()   # the ids whose last result did not pass here
         for r in log_rows():
@@ -631,7 +664,14 @@ class Whose:
             return POST_HOME
         if pid in self.memo and self.memo[pid][3:] != [file_mark(pid)]:
             del self.memo[pid]
-        return ("" if self.lends_picture(pid) else self.memo[pid][1]) if pid in self.memo else None
+        return self._told(pid) if pid in self.memo else None
+
+    def _told(self, pid):
+        """What is remembered of `pid`, but for one lent with its pictures: "" once those are cut."""
+        if not self.lends_picture(pid):
+            return self.memo[pid][1]
+        files = self.cut.get(pid)
+        return "" if files and all(os.path.exists(f) for f in files) else NOT_CUT
 
     def lends_picture(self, pid):
         """Whether `pid`, home's for the page its run reads, is lent with the pictures of it."""
@@ -645,7 +685,7 @@ class Whose:
         except UNREAD as e:
             why = f"unread: {type(e).__name__}"
         self.note([pid], why, REFUSED_S if why == UNREAD_PREAMBLE else MEMO_S, mark)
-        return "" if self.lends_picture(pid) else why
+        return self._told(pid)
 
     def note(self, pids, why, secs, mark=None):
         for pid in pids:
@@ -1977,6 +2017,15 @@ def main(argv):
         if args:
             _replace(root() / "pictures", " ".join([] if args == ["off"] else args) + "\n")
         print("lent with their page pictures: " + (" ".join(sorted(picture_setting())) or "none"))
+    elif cmd == "cut" and not args:
+        with open(root() / "cut.lock", "a") as f:   # one at a time, also past a reload of the burn
+            try:
+                fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                return 0
+            since = time.monotonic()
+            if n := cut_pictures(sys.stdin.read().split()):
+                print(f"cloud: the page pictures of {n} puzzles were cut in {time.monotonic() - since:.0f} s")
     elif cmd == "land" and len(args) <= 1:
         import cloud_landings
         if args:

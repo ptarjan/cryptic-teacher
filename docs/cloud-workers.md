@@ -83,7 +83,8 @@ python3 tools/cloud_burn.py pictures all         # or the ids of a few
 python3 tools/cloud_burn.py pictures off
 ```
 
-It then goes with the cut pictures of its page (`tools/cloud_pictures.py`). They may not be public, so they are in a
+It then goes with the cut pictures of its page (`tools/cloud_pictures.py`), once they are cut: `cloud_burn.py cut` does
+that beside the pool, in the queue's order, and until then the puzzle is home's. They may not be public, so they are in a
 private repository, which the routine clones beside this one. Home's file `pictures-repo`, in the folder of the settings, names it; no
 file, log or message here does. That repository holds the pictures of what is out now and nothing else, as one commit replaced whole: each poll takes out what has come home. GitHub is
 asked before every push whether it is private, and nothing is pushed on any answer but yes. A puzzle whose pictures

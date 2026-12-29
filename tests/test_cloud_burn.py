@@ -779,11 +779,33 @@ class Pictures(Case):
             return [cb.Whose().known(f"times-{n}") for n in (1, 2, 3)]
         self.assertEqual(whose(), [cb.PAGE, cb.PAGE, cb.BEGUN])
         cb.main(["pictures", "times-1"])
-        self.assertEqual(whose(), ["", cb.PAGE, cb.BEGUN])
+        self.assertEqual(whose(), [cb.NOT_CUT, cb.PAGE, cb.BEGUN])
         cb.main(["pictures", "all"])
-        self.assertEqual(whose(), ["", "", cb.BEGUN])
+        self.assertEqual(whose(), [cb.NOT_CUT, cb.NOT_CUT, cb.BEGUN])
         cb.main(["pictures", "off"])
         self.assertEqual(whose(), [cb.PAGE, cb.PAGE, cb.BEGUN])
+
+    def test_a_pick_takes_only_what_is_cut_already(self):
+        """2026-12-29: two batches cut their own, 64 puzzles, and nothing else went to the cloud for 17 minutes."""
+        def cut(pid):
+            asked.append(pid)
+            path = self.dir / f"{pid}.png"
+            path.write_bytes(b"")
+            return [] if pid == "times-2" else [path]
+        asked, ids = [], ["times-1", "times-2", "times-3", "times-4"]
+        self.remember(*ids[:3])
+        self.remember("times-4", why="")
+        cb.main(["pictures", "all"])
+        self.lend("batch-z", "times-3")
+        with mock.patch.object(cloud_pictures, "pictures", cut):
+            self.assertEqual(cb.cut_pictures(ids), 1)
+            self.assertEqual(asked, ["times-1", "times-2"])   # not one that is out, nor one that needs none
+            self.assertEqual([cb.Whose().known(p) for p in ids], ["", cb.NO_PICTURE, cb.NOT_CUT, ""])
+            self.assertEqual(cb.cut_pictures(ids), 0)
+            (self.dir / "times-1.png").unlink()   # cleared away to make room
+            self.assertEqual(cb.Whose().known("times-1"), cb.NOT_CUT)
+            self.assertEqual(cb.cut_pictures(ids), 1)
+        self.assertEqual(asked, ["times-1", "times-2", "times-1"])
 
     def test_the_session_is_told_whose_pictures_it_has(self):
         self.remember("times-1")

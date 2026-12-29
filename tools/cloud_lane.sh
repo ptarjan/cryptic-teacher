@@ -34,6 +34,8 @@ CLOUD_LOOK_MAX="${CLOUD_LOOK_MAX:-32}"       # and at their second look, a call 
 CLOUD_ASK_SECS="${CLOUD_ASK_SECS:-300}"      # how often it is asked again whose the queue's puzzles are
 CLOUD_POLL_US=0 CLOUD_PICK_US=0 CLOUD_SAY_US=0 CLOUD_ASK_US=0
 CLOUD_POLL_PID=""
+CLOUD_CUT_SECS="${CLOUD_CUT_SECS:-60}"       # how often the queue is looked through for page pictures to cut
+CLOUD_CUT_US=0 CLOUD_CUT_PID=""
 CLOUD_FILLING="" CLOUD_FILL_PID=""   # what picks and sends beside the pool, a re-exec of its shell included
 declare -A CLOUD_SKIPPED=()   # ids the launch passed over because they were lent out, since the last pick
 CLOUD_GATE=""                 # 1: it is known which puzzles are home's; "" (0 from an older shell): not yet
@@ -607,6 +609,14 @@ cloud_tick() {   # stop
     CLOUD_POLL_US=$now
     ( tools/low_cpu.sh python3 tools/cloud_burn.py poll ) 9>&- &
     CLOUD_POLL_PID=$!
+  fi
+  # The page pictures of what will be lent with them. They take minutes a batch, so a pick takes only what is cut.
+  if [ -s "$CLOUD_DIR/pictures" ] && [ "$CLOUD_WANT" != 0 ] && [ "$at" -lt "${#queue[@]}" ] && cloud_open &&
+     [ $((now - CLOUD_CUT_US)) -ge $((CLOUD_CUT_SECS * 1000000)) ] &&
+     { [ -z "$CLOUD_CUT_PID" ] || ! kill -0 "$CLOUD_CUT_PID" 2>/dev/null; }; then
+    CLOUD_CUT_US=$now
+    ( printf '%s\n' "${queue[@]:$at}" | CT_BURN_RUNS="$RUNS" python3 tools/cloud_burn.py cut ) 9>&- &
+    CLOUD_CUT_PID=$!
   fi
   if [ $((now - CLOUD_SAY_US)) -ge $((CLOUD_SAY_SECS * 1000000)) ]; then
     CLOUD_SAY_US=$now

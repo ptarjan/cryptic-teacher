@@ -477,7 +477,17 @@ queue=(done "$P-31" "$P-32") at=1
 check "then any puzzle starts here" "0 $P-31 $P-32" "$(next)"
 cloud_only "$P-32"; check "at its launch too" 1 "$?"
 wide=1
-# --- published by a runner -----------------------------------------------------------
+# --- the page pictures ---
+( python3() { [ "$2" != cut ] || cat >"$d/cut"; }
+  cloud_pick() { :; }
+  echo "1 2" >"$CLOUD_DIR/batches"; rm -f "$CLOUD_DIR/extra"
+  cloud_tick 0 >/dev/null; [ -z "$CLOUD_CUT_PID" ]; check "with none lent nothing is cut" 0 "$?"
+  echo all >"$CLOUD_DIR/pictures"
+  cloud_tick 0 >/dev/null; wait "$CLOUD_CUT_PID"
+  check "those of what is queued are cut beside the pool" "$P-31 $P-32" "$(xargs <"$d/cut")"
+  [ "$fails" -eq 0 ] ) || fails=$((fails + 1))
+rm -f "$CLOUD_DIR/pictures"; echo 0 >"$CLOUD_DIR/batches"; echo 3 >"$CLOUD_DIR/extra"
+# --- published by a runner-----------------------------------------------------------
 worker_settle_clean() { echo "settled $*" >>"$d/calls"; }
 : >"$d/calls"
 printf '%s\n' "$P-7" "$P-8" >"$CLOUD_DIR/published"
