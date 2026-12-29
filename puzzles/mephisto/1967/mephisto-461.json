@@ -29,8 +29,51 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-29",
+  "check": "38 entries, 82 crossings, 0 conflicts",
+  "looked": {
+   "3-down": {
+    "answer": "YET",
+    "sure": 90,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "ANTEMERIDIAN",
+    "sure": 96,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "DATE",
+    "sure": 97,
+    "flag": false
+   },
+   "9-down": {
+    "answer": "FRAILS",
+    "sure": 88,
+    "flag": false
+   },
+   "26-down": {
+    "answer": "GRIND",
+    "sure": 93,
+    "flag": false
+   },
+   "30-down": {
+    "answer": "WIGS",
+    "sure": 96,
+    "flag": false
+   },
+   "33-down": {
+    "answer": "VAN",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -42,6 +85,49 @@
    "length": 11,
    "clue": {
     "text": "Worried and weary? Yes. Then to-morrow will do (11. Three words)"
+   },
+   "solution": "NEWYEARSDAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Then to-morrow will do",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Worried",
+       "at": 0,
+       "note": "worried means harassed or agitated, so the letters it points at are thrown out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "and",
+       "at": 8
+      },
+      {
+       "words": "weary",
+       "at": 12
+      },
+      {
+       "words": "Yes",
+       "at": 19
+      }
+     ]
+    },
+    "spelling": "NEW YEAR'S DAY",
+    "explanation": {
+     "surface": "An anxious, exhausted person decides to put everything off until the next day.",
+     "walkthrough": "'Worried and weary' reads as a pair of feelings; only the first word is an instruction. The definition is loose: it is the time to which good intentions are put off.",
+     "definitionFit": "January the first is the traditional date for starting afresh, so resolutions made on the eve can wait for it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Worried"
+    }
    }
   },
   {
@@ -55,6 +141,56 @@
    "clue": {
     "text": "A word for smelt, which being fishy doesn't lack a tail!",
     "enumeration": "5"
+   },
+   "solution": "NOSED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A word for smelt",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "being fishy",
+       "at": 24,
+       "note": "fishy means suspicious or not quite right, so the letters are out of order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "lack a tail",
+         "at": 44,
+         "note": "a word's tail is its last letter, and here it is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "doesn't",
+         "at": 36
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small fish has a proper name and a complete set of fins.",
+     "walkthrough": "The smelt is a small fish, but here it is the past tense of 'smell'. The punctuation of 'doesn't lack a tail' must be ignored: the first word is short of its end.",
+     "definitionFit": "To have detected a scent is to have smelt it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "smelt"
+    }
    }
   },
   {
@@ -68,6 +204,43 @@
    "clue": {
     "text": "Such an author sounds as if he may be a doctor",
     "enumeration": "6"
+   },
+   "solution": "WRITER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such an author",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "WRITER",
+     "indicators": [
+      {
+       "text": "sounds as if",
+       "at": 15,
+       "note": "sounds as if points to how a word is heard, not how it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "he may be a doctor",
+       "at": 28,
+       "gives": "RIGHTER",
+       "note": "a righter is someone who puts things right, as a doctor may"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A novelist talks with such authority on medicine that he might be qualified.",
+     "walkthrough": "The doctor is described by what he does, putting wrongs right, and not by a medical title.",
+     "definitionFit": "An author composes books or articles for a living."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sounds"
+    }
    }
   },
   {
@@ -81,6 +254,30 @@
    "clue": {
     "text": "This is still — even before the affair is finished",
     "enumeration": "3"
+   },
+   "solution": "YET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This is still",
+      "at": 0,
+      "meaning": "still in the sense of up to the present time, as in 'they are still here'"
+     },
+     {
+      "text": "even before the affair is finished",
+      "at": 16,
+      "meaning": "a dictionary sense: at some time before the matter is over, as in 'we shall win'"
+     }
+    ],
+    "explanation": {
+     "surface": "Calm reigns although a romance has not run its course.",
+     "walkthrough": "'Still' suggests calm and 'affair' a romance; both are dictionary phrases for one small adverb, and 'even' is another of its senses.",
+     "definitionFit": "The adverb can mean 'up to now' and also 'before the matter is over', as in 'I may do it'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "still"
+    }
    }
   },
   {
@@ -94,6 +291,62 @@
    "clue": {
     "text": "Former English politician at end of breathalyser test is found not liable!",
     "enumeration": "6"
+   },
+   "solution": "EXEMPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not liable",
+      "at": 63
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Former",
+       "at": 0,
+       "gives": "EX",
+       "note": "ex means former, as in an ex-husband"
+      },
+      {
+       "words": "English",
+       "at": 7,
+       "gives": "E"
+      },
+      {
+       "words": "politician",
+       "at": 15,
+       "gives": "MP",
+       "note": "an MP is a Member of Parliament"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "at end of",
+         "at": 26,
+         "note": "the end of a word or phrase is its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "breathalyser test",
+         "at": 36
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A retired statesman is cleared after a roadside drink-driving check.",
+     "walkthrough": "The breathalyser, a roadside alcohol test, came into use in Britain in 1967, so this was topical.",
+     "definitionFit": "A person excused from a duty or tax is not liable to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "liable"
+    }
    }
   },
   {
@@ -107,6 +360,35 @@
    "clue": {
     "text": "I'm not a Master of Arts but am taking punctuation in the morning",
     "enumeration": "12"
+   },
+   "solution": "ANTEMERIDIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I'm not a Master of Arts but am taking punctuation in the morning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "I'm not a Master of Arts but am taking punctuation in the morning",
+       "at": 0,
+       "note": "give the word 'am' its full stops and it becomes a Latin abbreviation for the hours before noon"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student without a degree attends an early grammar lesson.",
+     "walkthrough": "A.M. can also stand for Master of Arts, which the clue rules out. What is wanted is the abbreviation's other meaning, written out in full.",
+     "definitionFit": "It is the full form of a.m., before midday, here used for the morning."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "am"
+    }
    }
   },
   {
@@ -120,6 +402,45 @@
    "clue": {
     "text": "If unpleasant clatter in car develops it may become unmanageable",
     "enumeration": "12"
+   },
+   "solution": "RECALCITRANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it may become unmanageable",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "If unpleasant",
+       "at": 0,
+       "note": "something unpleasant is in a bad or disordered state, so the letters are out of order"
+      },
+      {
+       "text": "develops",
+       "at": 29,
+       "note": "to develop is to change into something new, so the letters take a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "clatter in car",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driver hears an ugly rattle and fears losing control.",
+     "walkthrough": "The condition 'If unpleasant' and the verb 'develops' work together, one saying the letters are in a bad state and the other that they change.",
+     "definitionFit": "Someone stubbornly disobedient is hard to control or manage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "develops"
+    }
    }
   },
   {
@@ -133,6 +454,34 @@
    "clue": {
     "text": "When you've got an engagement look in your diary to see when it is",
     "enumeration": "4"
+   },
+   "solution": "DATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "When you've got an engagement look in your diary to see when it is",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "When you've got an engagement look in your diary to see when it is",
+       "at": 0,
+       "note": "one short word covers both the engagement itself and the day on which it falls"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A busy person checks the calendar for an appointment.",
+     "walkthrough": "The engagement is a social one, not a promise to marry.",
+     "definitionFit": "The word means both an appointment with someone and the day you would look up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "engagement"
+    }
    }
   },
   {
@@ -146,6 +495,12 @@
    "clue": {
     "text": "The mate of a bricklayer badly in need of bricks",
     "enumeration": "5"
+   },
+   "solution": "YERBA",
+   "annotationWithheld": {
+    "why": "'The mate of a bricklayer badly in need of bricks': 'The mate' defines YERBA (yerba mate), but BRICKLAYER less RICKL leaves the letters of YERBA, and no clue word gives RICKL: BRICK or BRICKS does not fit",
+    "clue": "The mate of a bricklayer badly in need of bricks",
+    "answer": "YERBA"
    }
   },
   {
@@ -159,6 +514,31 @@
    "clue": {
     "text": "The rushes women make!",
     "enumeration": "6"
+   },
+   "solution": "FRAILS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The rushes",
+      "at": 0,
+      "meaning": "these are rushes, or the baskets woven from them, used for packing figs and raisins"
+     },
+     {
+      "text": "women make",
+      "at": 11,
+      "meaning": "an old slang noun for women, from the adjective meaning weak"
+     }
+    ],
+    "explanation": {
+     "surface": "Female shoppers charge into the sales.",
+     "walkthrough": "'Rushes' looks like hurried dashes, but the plants are meant. The slang for women is dated and now offensive.",
+     "definitionFit": "A dictionary gives the noun as a rush or rush basket, and also as old slang for a woman."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rushes"
+    }
    }
   },
   {
@@ -172,6 +552,41 @@
    "clue": {
     "text": "This is the beginning — more by accident than design",
     "enumeration": "6"
+   },
+   "solution": "EMBRYO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This is the beginning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "accident than design",
+       "at": 32,
+       "note": "accident as opposed to design means nothing is in its planned place, so the letters fall at random"
+      }
+     ],
+     "parts": [
+      {
+       "words": "more by",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something got started by chance and nobody had planned it.",
+     "walkthrough": "The everyday phrase 'more by accident than design' has to be cut after its second word.",
+     "definitionFit": "An organism in its earliest stage of growth is the start of a life."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "accident"
+    }
    }
   },
   {
@@ -185,6 +600,42 @@
    "clue": {
     "text": "The end of this filament must be taken off and put in front to make it connect",
     "enumeration": "6"
+   },
+   "solution": "ELATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The end of this filament",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cycling",
+     "indicators": [
+      {
+       "text": "must be taken off",
+       "at": 25,
+       "note": "taking a letter off one end and putting it at the other turns the word round in a ring"
+      }
+     ],
+     "parts": [
+      {
+       "words": "connect",
+       "at": 71,
+       "gives": "RELATE",
+       "note": "to connect two things is to link them or tell how they belong together"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An electrician repairs a broken lamp wire so that the current flows.",
+     "walkthrough": "The clue runs backwards: move the final letter of the answer to the front and you get a word for 'connect'.",
+     "definitionFit": "In botany this is a thread, often spiral, that helps to scatter spores in liverworts."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "filament"
+    }
    }
   },
   {
@@ -198,6 +649,43 @@
    "clue": {
     "text": "Timothy's back and so gets beaten — but only once!",
     "enumeration": "4"
+   },
+   "solution": "SMIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gets beaten — but only once",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 10,
+       "note": "back tells you to read what it points at from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Timothy's",
+       "at": 0,
+       "gives": "TIMS",
+       "note": "Tim is the short form of Timothy, here with its possessive s"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Poor Timothy returns, only to receive a single thrashing.",
+     "walkthrough": "'Back' looks like a homecoming. 'Only once' hints that the word belongs to the past: it is an old form.",
+     "definitionFit": "This is an archaic form of 'smitten', meaning struck, so it was used once upon a time."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "once"
+    }
    }
   },
   {
@@ -210,6 +698,64 @@
    "length": 8,
    "clue": {
     "text": "Detective takes note about important date and so forth (8. Two words)"
+   },
+   "solution": "ETCETERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "and so forth",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 21,
+         "note": "about can mean turned to face the other way, so the run it governs is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "Detective",
+           "at": 0,
+           "gives": "TEC",
+           "note": "tec is old slang for a detective"
+          },
+          {
+           "words": "note",
+           "at": 16,
+           "gives": "TE",
+           "note": "te is a note in the tonic sol-fa scale"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "important date",
+       "at": 27,
+       "gives": "ERA",
+       "note": "an era can be a date from which years are counted, as well as a period"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A policeman jots down the details of a significant appointment.",
+     "walkthrough": "'Takes note about' reads as writing something down; 'note' is a musical one, and 'about' is a turn.",
+     "definitionFit": "This Latin phrase means 'and the rest', used to cut a list short."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
    }
   },
   {
@@ -223,6 +769,43 @@
    "clue": {
     "text": "An old uncle playing shuttlecock!",
     "enumeration": "3"
+   },
+   "solution": "EME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An old uncle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "palindrome",
+     "indicators": [
+      {
+       "text": "playing shuttlecock",
+       "at": 13,
+       "note": "a shuttlecock flies to one side and then back again, so the word runs the same in both directions"
+      }
+     ],
+     "parts": [
+      {
+       "words": "An old uncle",
+       "at": 0,
+       "gives": "EME",
+       "note": "these definition words give the whole answer, and the answer is itself the palindrome: it reads the same from either end"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly relative enjoys a game of badminton.",
+     "walkthrough": "'Old' marks the word as obsolete; it says nothing of the uncle's age.",
+     "definitionFit": "It is an obsolete and dialect word for a mother's or father's brother."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "old"
+    }
    }
   },
   {
@@ -236,6 +819,41 @@
    "clue": {
     "text": "The point is counterfeit — it's an unknown quantity",
     "enumeration": "4"
+   },
+   "solution": "APEX",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The point",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "counterfeit",
+       "at": 13,
+       "gives": "APE",
+       "note": "to counterfeit is to imitate or mimic"
+      },
+      {
+       "words": "an unknown quantity",
+       "at": 32,
+       "gives": "X",
+       "note": "x is the usual algebraic symbol for an unknown"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The crucial fact is that the money is forged and nobody knows how much there is.",
+     "walkthrough": "'Counterfeit' looks like an adjective but is needed as a verb.",
+     "definitionFit": "The tip or summit of something, such as a triangle, is its highest point."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "counterfeit"
+    }
    }
   },
   {
@@ -249,6 +867,41 @@
    "clue": {
     "text": "Northern bear which takes cover in rushes and reeds",
     "enumeration": "4"
+   },
+   "solution": "DREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Northern bear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "takes cover in",
+       "at": 20,
+       "note": "something that takes cover is concealed, so look within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rushes and reeds",
+       "at": 35
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A polar animal conceals itself among the plants at the water's edge.",
+     "walkthrough": "The bear is no animal: it is a verb, and 'Northern' marks a word used in Scotland and the north of England.",
+     "definitionFit": "It is a Scots and northern English verb meaning to endure or suffer."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bear"
+    }
    }
   },
   {
@@ -262,6 +915,41 @@
    "clue": {
     "text": "This may be trivial to some but a curse to others",
     "enumeration": "5"
+   },
+   "solution": "BANAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This may be trivial to some",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a curse",
+       "at": 32,
+       "gives": "BAN",
+       "note": "a ban was originally a curse or denunciation"
+      },
+      {
+       "words": "others",
+       "at": 43,
+       "gives": "AL",
+       "note": "al. is the abbreviation of the Latin alii, others, as in et al."
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "What one person shrugs off can torment somebody else.",
+     "walkthrough": "The balanced phrase 'some... others' hides a join: 'others' is a separate piece, in Latin.",
+     "definitionFit": "Something trite or commonplace is trivial."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "others"
+    }
    }
   },
   {
@@ -275,6 +963,45 @@
    "clue": {
     "text": "If it is short the lazy should go to it!",
     "enumeration": "3"
+   },
+   "solution": "ANT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the lazy should go to it",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "is short",
+       "at": 6,
+       "note": "something short has had a part cut out, as in a contraction"
+      }
+     ],
+     "parts": [
+      {
+       "words": "If it",
+       "at": 0,
+       "gives": "ANIT",
+       "note": "an is an old word for if, so 'an it' means if it"
+      },
+      {
+       "gives": "I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Idle people ought to attend a brief event.",
+     "walkthrough": "In Shakespeare's day 'an' could mean 'if', and an't was the contraction. The definition alludes to a verse in the Book of Proverbs.",
+     "definitionFit": "Proverbs 6:6 tells the sluggard to go to this insect and learn from its industry."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "short"
+    }
    }
   },
   {
@@ -288,6 +1015,40 @@
    "clue": {
     "text": "He's no cryptic clues — this is showing off!",
     "enumeration": "12"
+   },
+   "solution": "PYROTECHNICS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this is showing off",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "clues",
+       "at": 16,
+       "note": "to clue, or clew, is an old verb meaning to coil up into a ball, so the letters are wound into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "He's no cryptic",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody who isn't a puzzle setter boasts by behaving like one.",
+     "walkthrough": "The usual signal would be 'cryptic', but that word is part of the letters; 'clues' does the mixing.",
+     "definitionFit": "A dazzling display, whether of fireworks or of a performer's brilliance, is a way of showing off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "clues"
+    }
    }
   },
   {
@@ -301,6 +1062,52 @@
    "clue": {
     "text": "French venture in Mesopotamia which was turned back",
     "enumeration": "3"
+   },
+   "solution": "OSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "French venture",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "which was turned back",
+       "at": 30,
+       "note": "turned back means facing the other way, so the letters read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 15,
+         "note": "in shows that the letters are found within the next word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Mesopotamia",
+         "at": 18
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A military expedition from Paris to the Middle East was repulsed.",
+     "walkthrough": "'French venture' looks like a campaign; it is a verb in the French language.",
+     "definitionFit": "It is a present-tense form of the French verb oser, to dare or venture."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "venture"
+    }
    }
   },
   {
@@ -314,6 +1121,48 @@
    "clue": {
     "text": "A dainty round back is in fashion!",
     "enumeration": "6"
+   },
+   "solution": "CREATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fashion",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 9,
+       "note": "round means surrounding, so one piece goes about another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A dainty",
+       "at": 0,
+       "gives": "CATE",
+       "note": "a cate is an old word for a dainty or delicacy"
+      },
+      {
+       "words": "back",
+       "at": 15,
+       "gives": "RE",
+       "note": "re- is the prefix meaning back, as in 'return'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dresses that show off a neat, curved rear are all the rage.",
+     "walkthrough": "'Fashion' looks like a noun but is a verb here, and 'round back' is not a reversal.",
+     "definitionFit": "To fashion something is to make or shape it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fashion"
+    }
    }
   },
   {
@@ -327,6 +1176,59 @@
    "clue": {
     "text": "Studies — the interior of which is just yellow — have a suffocating effect",
     "enumeration": "12"
+   },
+   "solution": "CONSTRICTORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "have a suffocating effect",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "the interior of which is",
+       "at": 10,
+       "note": "the interior is the inside, so what follows is placed within the piece before it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Studies",
+       "at": 0,
+       "gives": "CONS",
+       "note": "to con is to study or learn by heart"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "just",
+         "at": 35,
+         "gives": "STRICT",
+         "note": "strict can mean exact, as just can"
+        },
+        {
+         "words": "yellow",
+         "at": 40,
+         "gives": "OR",
+         "note": "or is gold or yellow in heraldry"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Work rooms with yellow decor make their occupants feel stifled.",
+     "walkthrough": "'Studies' looks like rooms with an interior, but it is a verb. The definition is a verb phrase although the answer is a noun: it tells you what they do.",
+     "definitionFit": "Snakes such as boas and pythons squeeze their prey until it cannot breathe."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Studies"
+    }
    }
   },
   {
@@ -340,6 +1242,49 @@
    "clue": {
     "text": "Cross out. But spend an hour in it and there would be a cross in it!",
     "enumeration": "6"
+   },
+   "solution": "CANCEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cross out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "spend",
+       "at": 15,
+       "note": "to spend something is to be rid of it, so it goes from the longer word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "there would be a cross in it",
+       "at": 39,
+       "gives": "CHANCEL",
+       "note": "a chancel is the part of a church round the altar, where a cross stands"
+      },
+      {
+       "words": "an hour",
+       "at": 21,
+       "gives": "H",
+       "note": "h is the abbreviation for hour"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An angry person leaves, but an hour in that place would put anyone in a temper.",
+     "walkthrough": "The second half says what the answer turns into once an hour is put in: the eastern part of a church.",
+     "definitionFit": "To strike something through with lines is to cross it out."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Cross"
+    }
    }
   },
   {
@@ -353,6 +1298,41 @@
    "clue": {
     "text": "Air can be offensive in such cases",
     "enumeration": "6"
+   },
+   "solution": "CRANIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "such cases",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "be offensive",
+       "at": 8,
+       "note": "something offensive is off, or gone bad, so the letters are spoiled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Air can",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The atmosphere is nasty in situations like these.",
+     "walkthrough": "The cases are not situations but containers made of bone.",
+     "definitionFit": "Skulls are the bony cases that hold the brain."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cases"
+    }
    }
   },
   {
@@ -366,6 +1346,41 @@
    "clue": {
     "text": "Figure of a former schoolboy ages afterwards",
     "enumeration": "6"
+   },
+   "solution": "OBLONG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Figure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "former schoolboy",
+       "at": 12,
+       "gives": "OB",
+       "note": "OB stands for old boy, a former pupil of a school"
+      },
+      {
+       "words": "ages afterwards",
+       "at": 29,
+       "gives": "LONG",
+       "note": "long can mean for a great time, as in 'long after'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old pupil is still recognisable by his build many years later.",
+     "walkthrough": "'Figure' suggests a man's build, but it is one from geometry.",
+     "definitionFit": "A rectangle longer than it is wide is a geometrical figure."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Figure"
+    }
    }
   },
   {
@@ -379,6 +1394,40 @@
    "clue": {
     "text": "Here you have to do well to get a prize",
     "enumeration": "5"
+   },
+   "solution": "AGREE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Here you have to do well",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 32,
+       "gives": "A"
+      },
+      {
+       "words": "prize",
+       "at": 34,
+       "gives": "GREE",
+       "note": "gree is a Scots word for a prize or for superiority"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Only a good performance at this event wins you an award.",
+     "walkthrough": "'Here' seems to name a contest, but it means in this answer. 'Gree' is a Scots word a solver may need a dictionary for.",
+     "definitionFit": "To do well with something, as food or a climate may with you, is to suit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "well"
+    }
    }
   },
   {
@@ -392,6 +1441,30 @@
    "clue": {
     "text": "For laborious study you have to read hard",
     "enumeration": "5"
+   },
+   "solution": "GRIND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "For laborious study",
+      "at": 0,
+      "meaning": "hard, tedious work at one's books, as a noun"
+     },
+     {
+      "text": "you have to read hard",
+      "at": 20,
+      "meaning": "the matching verb: to work away at one's books, as students do"
+     }
+    ],
+    "explanation": {
+     "surface": "A student struggles through some very difficult texts.",
+     "walkthrough": "Both halves come from the slang of student life, one a noun and the other a verb.",
+     "definitionFit": "The word is both a noun for tedious swotting and a verb meaning to study hard."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hard"
+    }
    }
   },
   {
@@ -405,6 +1478,41 @@
    "clue": {
     "text": "To make good one has to speculate",
     "enumeration": "4"
+   },
+   "solution": "ABET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To make good",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "one",
+       "at": 13,
+       "gives": "A",
+       "note": "a is the indefinite article, meaning one"
+      },
+      {
+       "words": "speculate",
+       "at": 24,
+       "gives": "BET",
+       "note": "to bet is to stake money on an uncertain result, as a speculator does"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You must take financial risks if you want to succeed in life.",
+     "walkthrough": "'Make good' suggests succeeding in life; the sense wanted is an old one, found in Spenser.",
+     "definitionFit": "In Spenser's usage the word meant to back up or maintain, that is, to make good."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "good"
+    }
    }
   },
   {
@@ -418,6 +1526,51 @@
    "clue": {
     "text": "The half sees more than one of this",
     "enumeration": "5"
+   },
+   "solution": "THESE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "more than one of this",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The",
+       "at": 0,
+       "gives": "THE"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "half",
+         "at": 4,
+         "note": "half tells you to keep only two of the four letters in a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sees",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One partner in a marriage notices several of these things.",
+     "walkthrough": "'The half' reads as a noun phrase, but 'half' acts on the word after it. The definition is a matter of grammar.",
+     "definitionFit": "It is the plural of the word 'this', so it points to more than one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "this"
+    }
    }
   },
   {
@@ -431,6 +1584,41 @@
    "clue": {
     "text": "One we owned — yet dreaded",
     "enumeration": "4"
+   },
+   "solution": "AWED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dreaded",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "A",
+       "note": "a is the indefinite article, meaning one"
+      },
+      {
+       "words": "we owned",
+       "at": 4,
+       "gives": "WED",
+       "note": "we'd is short for we had, that is, we owned"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "We were frightened of something that belonged to us.",
+     "walkthrough": "'One we owned' reads as a single phrase about a possession; cut it after the first word.",
+     "definitionFit": "Someone filled with fearful reverence feels dread, and the old verb meant to strike with it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "One"
+    }
    }
   },
   {
@@ -444,6 +1632,31 @@
    "clue": {
     "text": "Judges — and what they have on",
     "enumeration": "4"
+   },
+   "solution": "WIGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Judges",
+      "at": 0,
+      "meaning": "slang for important people such as those on the bench, a shortened form with 'big' in front"
+     },
+     {
+      "text": "what they have on",
+      "at": 13,
+      "meaning": "the horsehair headgear worn in British courts"
+     }
+    ],
+    "explanation": {
+     "surface": "A panel at a contest is described along with its clothing.",
+     "walkthrough": "British judges traditionally wear horsehair headpieces in court.",
+     "definitionFit": "It is slang for judges, and also names the false hair they wear in British courts."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Judges"
+    }
    }
   },
   {
@@ -457,6 +1670,42 @@
    "clue": {
     "text": "However out of condition — fight back …",
     "enumeration": "3"
+   },
+   "solution": "RAW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "However out of condition",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 33,
+       "note": "back tells you to read what it points at from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fight",
+       "at": 27,
+       "gives": "WAR",
+       "note": "a war is a fight on a large scale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Even if you are unfit, you should retaliate.",
+     "walkthrough": "'Fight back' reads as an order to retaliate. 'However' only sets up the sentence, which runs on into the next clue.",
+     "definitionFit": "Skin or meat in this state is sore, untreated or not in proper order."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -470,6 +1719,41 @@
    "clue": {
     "text": "… though, being polite, John in Scotland is not a fighter!",
     "enumeration": "8"
+   },
+   "solution": "CIVILIAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "is not a fighter",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "being polite",
+       "at": 10,
+       "gives": "CIVIL",
+       "note": "civil means polite or courteous"
+      },
+      {
+       "words": "John in Scotland",
+       "at": 24,
+       "gives": "IAN",
+       "note": "Ian is the Scottish form of the name John"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A well-mannered Scotsman called John refuses to brawl.",
+     "walkthrough": "The sentence carries on from the previous clue. The fighter is a member of the armed forces, not a brawler.",
+     "definitionFit": "A person outside the armed forces is not a soldier, so not one who fights."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fighter"
+    }
    }
   },
   {
@@ -483,6 +1767,43 @@
    "clue": {
     "text": "This may well result in a veto",
     "enumeration": "4"
+   },
+   "solution": "VOTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This may well result in a veto",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may well result in",
+       "at": 5,
+       "note": "one thing resulting in another is a change, so the letters of one can be rearranged to make the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a veto",
+       "at": 24,
+       "gives": "VETO",
+       "note": "the clue's own word supplies the letters, without its article"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A decision or proposal is likely to be blocked.",
+     "walkthrough": "The whole clue serves as both the definition and the wordplay.",
+     "definitionFit": "A ballot, as in the United Nations Security Council, can block a measure outright."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "result"
+    }
    }
   },
   {
@@ -496,6 +1817,31 @@
    "clue": {
     "text": "The sort of vehicle which gets in front — but only briefly",
     "enumeration": "3"
+   },
+   "solution": "VAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The sort of vehicle",
+      "at": 0,
+      "meaning": "a covered motor used for carrying goods"
+     },
+     {
+      "text": "in front — but only briefly",
+      "at": 31,
+      "meaning": "a shortened form of a word for the troops who lead an army"
+     }
+    ],
+    "explanation": {
+     "surface": "A car overtakes another for a moment and then falls back.",
+     "walkthrough": "'Briefly' suggests a short lead in a race, but it tells you that the word is a shortened one.",
+     "definitionFit": "A goods vehicle shares its name with the short form of vanguard, those who go ahead."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "briefly"
+    }
    }
   },
   {
@@ -509,6 +1855,59 @@
    "clue": {
     "text": "This has a hidden meaning — a hidden meaning but it's not a noun",
     "enumeration": "6"
+   },
+   "solution": "ENIGMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This has a hidden meaning",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "hidden",
+       "at": 30,
+       "pick": 2,
+       "note": "a hidden thing is disguised, so the letters are mixed to conceal them"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "it's not",
+         "at": 49,
+         "note": "saying that something is not there tells you to take it away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "meaning",
+         "at": 37
+        },
+        {
+         "words": "a noun",
+         "at": 58,
+         "gives": "N",
+         "note": "n. is the dictionary abbreviation for noun"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone puzzles over an obscure word and its part of speech.",
+     "walkthrough": "The repeated phrase does two jobs: the first time it defines, the second time it is wordplay.",
+     "definitionFit": "A riddle or puzzle conceals its true sense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hidden"
+    }
    }
   },
   {
@@ -522,6 +1921,56 @@
    "clue": {
     "text": "A lag needs it to be arranged over the back of the prison to get free",
     "enumeration": "11"
+   },
+   "solution": "DISENTANGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to get free",
+      "at": 58
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to be arranged over",
+       "at": 15,
+       "note": "arranged over means set out afresh, so the letters go into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lag needs it",
+       "at": 2
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "the back of",
+         "at": 35,
+         "note": "the back of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the prison",
+         "at": 47
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A convict plans an escape route over the rear wall of the jail.",
+     "walkthrough": "'Lag' is British slang for a convict. The opening 'A' belongs to the sentence only and gives no letter.",
+     "definitionFit": "To extricate something from a knot or snare is to get it free."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "arranged"
+    }
    }
   }
  ]

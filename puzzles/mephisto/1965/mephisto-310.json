@@ -29,8 +29,56 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-29",
+  "check": "42 entries, 100 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "GALLOWSBIRD",
+    "sure": 98,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "UTTER",
+    "sure": 97,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "NET",
+    "sure": 93,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "STAR",
+    "sure": 80,
+    "flag": false
+   },
+   "21-across": {
+    "answer": "RAN",
+    "sure": 88,
+    "flag": false
+   },
+   "30-across": {
+    "answer": "ODDS",
+    "sure": 97,
+    "flag": false
+   },
+   "34-down": {
+    "answer": "LIMBS",
+    "sure": 97,
+    "flag": false
+   },
+   "37-down": {
+    "answer": "HEAR",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -43,6 +91,28 @@
    "clue": {
     "text": "Such a villainous chap is one who ought to be hanged!",
     "enumeration": "11"
+   },
+   "solution": "GALLOWSBIRD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such a villainous chap",
+      "at": 0,
+      "meaning": "an old word for a thorough rogue"
+     },
+     {
+      "text": "one who ought to be hanged",
+      "at": 26,
+      "meaning": "read literally, a person fit for the noose"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second half unpacks the literal sense of the old insult: a 'bird' is a person, and the rest names the scaffold.",
+     "definitionFit": "The insult began as a name for a criminal fit for the scaffold, and came to cover any scoundrel."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -56,6 +126,40 @@
    "clue": {
     "text": "Time of going to bed when sick cured me — but I was poorly!",
     "enumeration": "11"
+   },
+   "solution": "DECUMBITURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Time of going to bed when sick",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "was poorly",
+       "at": 48,
+       "note": "poorly means in a bad state, so letters can be put out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cured me — but I",
+       "at": 31
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient grumbles that a remedy given at bedtime still left them feeling ill.",
+     "walkthrough": "The answer is a rare medical term for the moment a patient takes to bed; the clue's story of illness fits it closely.",
+     "definitionFit": "In old medicine this was the point at which an ill person took to their bed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "poorly"
+    }
    }
   },
   {
@@ -69,6 +173,70 @@
    "clue": {
     "text": "The south-east wind is certain to get up about the middle of January",
     "enumeration": "5"
+   },
+   "solution": "EURUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The south-east wind",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 41,
+       "note": "about can mean around, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "to get up",
+         "at": 31,
+         "note": "in a down clue, to get up is to rise, so letters run from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "certain",
+         "at": 23,
+         "gives": "SURE",
+         "note": "certain means sure, beyond doubt"
+        }
+       ]
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "the middle of",
+         "at": 47,
+         "note": "the middle of a word is its central letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "January",
+         "at": 61
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A weather forecaster expects a breeze from one quarter midway through the first month of the year.",
+     "walkthrough": "'Certain to get up' reads as one phrase about the weather; split it after 'certain'.",
+     "definitionFit": "The Greeks and Romans gave this name to the wind blowing from that quarter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "certain"
+    }
    }
   },
   {
@@ -82,6 +250,44 @@
    "clue": {
     "text": "Steerage of a vessel which is only just sound!",
     "enumeration": "4"
+   },
+   "solution": "CANN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Steerage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "CANN",
+     "indicators": [
+      {
+       "text": "which is only just sound",
+       "at": 21,
+       "note": "sound here points to what the ear hears, not to how a thing is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "of a vessel",
+       "at": 9,
+       "gives": "CAN",
+       "note": "a can is a metal container, one kind of vessel"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ship's steering gear is barely in working order.",
+     "walkthrough": "'Vessel' suggests a ship after 'Steerage', but it is a humble container; 'sound' looks like 'in good condition'.",
+     "definitionFit": "It is an old variant spelling of 'con', the directing of a ship's course."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sound"
+    }
    }
   },
   {
@@ -95,6 +301,41 @@
    "clue": {
     "text": "Rust — because the operation is no longer used and set in order",
     "enumeration": "5"
+   },
+   "solution": "UREDO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rust",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the operation is no longer used",
+       "at": 15,
+       "gives": "URE",
+       "note": "ure is an obsolete word for operation or practice; 'no longer used' marks it as obsolete"
+      },
+      {
+       "words": "set in order",
+       "at": 51,
+       "gives": "DO",
+       "note": "to do a room or one's hair is to set it in order"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Machinery has corroded since the process it served was abandoned and tidied away.",
+     "walkthrough": "'No longer used' describes the word, not the machinery: it warns that the term for 'operation' is obsolete.",
+     "definitionFit": "It is the botanist's name for a stage of the fungus that causes this plant disease."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rust"
+    }
    }
   },
   {
@@ -108,6 +349,42 @@
    "clue": {
     "text": "Coil which sounds as if it's cut",
     "enumeration": "5"
+   },
+   "solution": "BIGHT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coil",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "BIGHT",
+     "indicators": [
+      {
+       "text": "which sounds as if it's",
+       "at": 5,
+       "note": "sounds as if means the ear takes it for another word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cut",
+       "at": 29,
+       "gives": "BITE",
+       "note": "to bite is to cut into something, as teeth or a blade do"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A length of rope or wire makes a noise like something being severed.",
+     "definitionFit": "Sailors use the word for a loop or bend in a rope."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cut"
+    }
    }
   },
   {
@@ -121,6 +398,29 @@
    "clue": {
     "text": "Issue raised by the kind of counsel who is not a Q.C.",
     "enumeration": "5"
+   },
+   "solution": "UTTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Issue",
+      "at": 0,
+      "meaning": "to put forth or give out, as with a sound or a banknote"
+     },
+     {
+      "text": "the kind of counsel who is not a Q.C.",
+      "at": 16,
+      "meaning": "the old term for a junior barrister, who pleads outside the bar"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "A Q.C. was a Queen's Counsel, a senior English barrister who sat within the bar; a junior was described by this word, a form of 'outer'.",
+     "definitionFit": "To issue a cry is to give voice to it, and a junior barrister is an outer one, pleading from beyond the bar."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Issue"
+    }
    }
   },
   {
@@ -134,6 +434,59 @@
    "clue": {
     "text": "Such an officer is married — alarm might be created if not!",
     "enumeration": "11"
+   },
+   "solution": "REARADMIRAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such an officer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "might be created",
+       "at": 35,
+       "note": "created suggests something new is made out of the letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "married",
+       "at": 19
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "if not",
+         "at": 52,
+         "note": "not says that something is absent, so a letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "alarm",
+         "at": 29
+        },
+        {
+         "gives": "M"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gossips fret over whether a military man has a wife.",
+     "walkthrough": "'If not' refers back to 'married', whose usual abbreviation is M: 'alarm' joins in without its M. 'Such' leaves the kind of officer to the wordplay.",
+     "definitionFit": "The person is a naval flag commander, ranking just below a vice-admiral."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "created"
+    }
    }
   },
   {
@@ -147,6 +500,69 @@
    "clue": {
     "text": "A watch that is to pay — though not accepted — for alcoholic liquor",
     "enumeration": "11"
+   },
+   "solution": "AGUARDIENTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "alcoholic liquor",
+      "at": 51
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "watch",
+       "at": 2,
+       "gives": "GUARD",
+       "note": "a watch is a guard, someone keeping lookout"
+      },
+      {
+       "words": "that is",
+       "at": 8,
+       "gives": "IE",
+       "note": "i.e., from the Latin id est, means that is"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "though not",
+         "at": 25,
+         "note": "not says something is missing, so it is taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "to pay",
+         "at": 16,
+         "gives": "ANTE",
+         "note": "to ante, or ante up, is to pay one's stake"
+        },
+        {
+         "words": "accepted",
+         "at": 36,
+         "gives": "A",
+         "note": "A is the abbreviation for accepted, once written on bills of exchange"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone offers a timepiece in payment for strong drink and is refused.",
+     "walkthrough": "'Watch' looks like a timepiece being pawned for drink, but it is a sentry.",
+     "definitionFit": "It is a Spanish brandy or similar spirit, literally 'burning water'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "watch"
+    }
    }
   },
   {
@@ -160,6 +576,69 @@
    "clue": {
     "text": "A rough surface causes angular distortion — when it's turned about",
     "enumeration": "11"
+   },
+   "solution": "GRANULATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A rough surface",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "distortion",
+         "at": 31,
+         "note": "distortion is a twisting out of shape, so letters are disarranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "angular",
+         "at": 23
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turned about",
+         "at": 54,
+         "note": "turned about means facing the other way, so letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "it's",
+         "at": 49,
+         "gives": "IT",
+         "note": "here it's stands for the word it"
+        }
+       ]
+      },
+      {
+       "words": "when",
+       "at": 44,
+       "gives": "ON",
+       "note": "on can mean when, as in 'on arriving'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An uneven face makes corners look bent as the object is rotated.",
+     "walkthrough": "'Angular distortion' looks like a term from optics; treat the two words separately.",
+     "definitionFit": "Something covered in little grains is coarse to the touch."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "distortion"
+    }
    }
   },
   {
@@ -173,6 +652,41 @@
    "clue": {
     "text": "It may be a car which arouses excessive enthusiasm at first — not so sure later?",
     "enumeration": "11"
+   },
+   "solution": "TRANSPORTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It may be a car",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "excessive enthusiasm",
+       "at": 30,
+       "gives": "TRANSPORT",
+       "note": "a transport is a fit of strong emotion, as in 'transports of delight'"
+      },
+      {
+       "words": "not so sure",
+       "at": 62,
+       "gives": "ER",
+       "note": "er is the noise of someone hesitating"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A motorist adores a new vehicle and then begins to have doubts about it.",
+     "walkthrough": "'At first' and 'later' give the order of the two parts. A car can be one of these, and a lorry carrying cars is another.",
+     "definitionFit": "A car is one example of a thing that carries people or goods."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "enthusiasm"
+    }
    }
   },
   {
@@ -186,6 +700,29 @@
    "clue": {
     "text": "Here the difficulty is to make a clear profit",
     "enumeration": "3"
+   },
+   "solution": "NET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the difficulty",
+      "at": 5,
+      "meaning": "a snare or trap that someone is caught in"
+     },
+     {
+      "text": "to make a clear profit",
+      "at": 23,
+      "meaning": "to gain a sum after all deductions"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The first sense is figurative, the trouble one is caught up in; the second is the everyday verb from business.",
+     "definitionFit": "A snare stands for a difficulty one is caught in, and as a verb the word means to earn after costs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "clear"
+    }
    }
   },
   {
@@ -199,6 +736,41 @@
    "clue": {
     "text": "Rates need adjusting according to rents",
     "enumeration": "5"
+   },
+   "solution": "TEARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rents",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "need adjusting",
+       "at": 6,
+       "note": "adjusting is changing an arrangement, so letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rates",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Local property taxes ought to be brought into line with what tenants pay.",
+     "walkthrough": "Rates were the British local property tax, so 'rents' looks like money paid to a landlord; it means rips.",
+     "definitionFit": "A rent in cloth is a rip, so several rents are rips."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rents"
+    }
    }
   },
   {
@@ -212,6 +784,48 @@
    "clue": {
     "text": "Change of course which results in loss of time",
     "enumeration": "4"
+   },
+   "solution": "PASS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Change",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "which results in loss of",
+       "at": 17,
+       "note": "loss of something means it is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "course",
+       "at": 10,
+       "gives": "PASSAGE",
+       "note": "a passage is a course or route through something"
+      },
+      {
+       "words": "time",
+       "at": 42,
+       "gives": "AGE",
+       "note": "an age is a long period of time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ship alters its heading and falls behind schedule.",
+     "walkthrough": "'Change of course' reads as one nautical phrase; the definition stops after the first word.",
+     "definitionFit": "To go from one state into another, as day does into night, is to change."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "course"
+    }
    }
   },
   {
@@ -225,6 +839,29 @@
    "clue": {
     "text": "Rush to attract attention",
     "enumeration": "4"
+   },
+   "solution": "STAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rush",
+      "at": 0,
+      "meaning": "a dialect name for a sedge, a rush-like plant of seaside sands"
+     },
+     {
+      "text": "to attract attention",
+      "at": 5,
+      "meaning": "to shine as the leading performer"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Rush' is a plant here, not haste; the dialect name is also spelt with a double R.",
+     "definitionFit": "The dialect plant name covers coarse sedges much like rushes, and a leading performer draws every eye."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rush"
+    }
    }
   },
   {
@@ -238,6 +875,54 @@
    "clue": {
     "text": "The senior officer present blows up this type of mortar!",
     "enumeration": "6"
+   },
+   "solution": "STUCCO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this type of mortar",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 33,
+         "note": "in a down clue, up means the letters climb from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "blows",
+         "at": 27,
+         "gives": "CUTS",
+         "note": "cuts are blows or strokes, as with a whip or sword"
+        }
+       ]
+      },
+      {
+       "words": "The senior officer present",
+       "at": 0,
+       "gives": "CO",
+       "note": "CO is the abbreviation for commanding officer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The top soldier on the scene destroys a piece of artillery.",
+     "walkthrough": "'Blows up' belongs together in the story but is split here, and the mortar is a builder's, not a gunner's.",
+     "definitionFit": "It is a plaster of lime and sand used to coat walls, a builder's mix."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "mortar"
+    }
    }
   },
   {
@@ -251,6 +936,71 @@
    "clue": {
     "text": "Country one left after putting gold into it — in a grassy place (Shak.)",
     "enumeration": "5"
+   },
+   "solution": "LAUND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a grassy place (Shak.)",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "after putting",
+       "at": 17,
+       "note": "putting is the act of placing one thing in another"
+      },
+      {
+       "text": "into it",
+       "at": 36,
+       "note": "into says that one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "left",
+         "at": 12,
+         "note": "left means departed, so something goes out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Country",
+         "at": 0,
+         "gives": "LAND",
+         "note": "a land is a country"
+        },
+        {
+         "words": "one",
+         "at": 8,
+         "gives": "A",
+         "note": "a can mean one, as in 'a pound'"
+        }
+       ]
+      },
+      {
+       "words": "gold",
+       "at": 31,
+       "gives": "AU",
+       "note": "Au is the chemical symbol for gold"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller leaves a nation having invested bullion there, and ends up in a meadow.",
+     "walkthrough": "'Left' does not give L here; it says that 'one' has departed. 'Shak.' marks a word found in Shakespeare.",
+     "definitionFit": "Shakespeare uses this word for a glade, an open stretch of turf among trees."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
    }
   },
   {
@@ -264,6 +1014,41 @@
    "clue": {
     "text": "It's heart-rending; but he's definitely not a beau!",
     "enumeration": "5"
+   },
+   "solution": "HATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he's definitely not a beau",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "rending",
+       "at": 11,
+       "note": "rending is tearing apart, so the letters are pulled out of place"
+      }
+     ],
+     "parts": [
+      {
+       "words": "heart",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sad love story features a man who is nobody's sweetheart.",
+     "walkthrough": "'Heart-rending' must be split at its hyphen.",
+     "definitionFit": "A beau is an admirer, and this person feels the very opposite of love."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rending"
+    }
    }
   },
   {
@@ -277,6 +1062,40 @@
    "clue": {
     "text": "This was formerly seen in prisons — today no longer",
     "enumeration": "4"
+   },
+   "solution": "ONST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This was formerly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "seen in",
+       "at": 18,
+       "note": "seen in means visible within the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "prisons — today no longer",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some feature of jails in the past has since been abolished.",
+     "walkthrough": "The answer is an old form of 'once', so 'formerly' defines it and 'no longer' hints that the form is obsolete.",
+     "definitionFit": "It is an old dialect form of 'once', meaning at one time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "prisons"
+    }
    }
   },
   {
@@ -290,6 +1109,54 @@
    "clue": {
     "text": "The name — almost — of a case",
     "enumeration": "6"
+   },
+   "solution": "THECAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of a case",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "The",
+       "at": 0
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 11,
+         "note": "almost means not quite all, so the last letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "name",
+         "at": 4,
+         "gives": "CALL",
+         "note": "to call someone something is to name them"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone can nearly remember what a legal case was called.",
+     "walkthrough": "The case is a biological one: a theca is a sheath or container.",
+     "definitionFit": "A theca is a sheath or casing in a plant or animal, and this is its adjective."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "case"
+    }
    }
   },
   {
@@ -303,6 +1170,53 @@
    "clue": {
     "text": "At the end of a toast when properly proposed these songs were sung",
     "enumeration": "4"
+   },
+   "solution": "OATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "these songs were sung",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "when properly proposed",
+       "at": 22,
+       "note": "proposed means put forward, and properly suggests putting things in their right order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "At the end of",
+         "at": 0,
+         "note": "at the end of means only the closing letters are used, here all but the first letter of the word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a toast",
+         "at": 14,
+         "gives": "OAST"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Guests at a banquet drink a health and then burst into music.",
+     "walkthrough": "In old poetry an oat is a shepherd's pipe made from a straw, and so his music. The selection is loose: 'the end' covers four letters.",
+     "definitionFit": "Poets used the name of the shepherd's straw pipe for the pastoral music it played."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "toast"
+    }
    }
   },
   {
@@ -316,6 +1230,29 @@
    "clue": {
     "text": "Spread which is hurried through",
     "enumeration": "3"
+   },
+   "solution": "RAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spread",
+      "at": 0,
+      "meaning": "past tense: flowed outwards, as dye does in the wash"
+     },
+     {
+      "text": "hurried through",
+      "at": 16,
+      "meaning": "past tense: went quickly across, as with a finger down a list"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Both verbs are in the past tense; 'Spread' looks the same in the present, which disguises it.",
+     "definitionFit": "Dye that spread in the wash leaked its colour, and someone who hurried went at a sprint."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Spread"
+    }
    }
   },
   {
@@ -329,6 +1266,45 @@
    "clue": {
     "text": "Does such a blow hurt? We make it!",
     "enumeration": "6"
+   },
+   "solution": "WUTHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does such a blow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "make it",
+       "at": 26,
+       "note": "to make something is to construct it, so the letters are built into a new word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hurt",
+       "at": 17
+      },
+      {
+       "words": "We",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether a punch is painful, and the attackers promise that it will be.",
+     "walkthrough": "The blow is a gust of wind, not a punch; the word is the root of Emily Bronte's 'Wuthering Heights'.",
+     "definitionFit": "In northern English dialect it means to roar or bluster like the wind."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "blow"
+    }
    }
   },
   {
@@ -342,6 +1318,51 @@
    "clue": {
     "text": "The rubbish a wrongly directed computer produces!",
     "enumeration": "5"
+   },
+   "solution": "ADDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "computer produces",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "wrongly directed",
+       "at": 14,
+       "note": "wrongly directed means sent the opposite way, so the letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "rubbish",
+         "at": 4,
+         "gives": "REDD",
+         "note": "redd is a Scots word for rubbish or refuse"
+        },
+        {
+         "words": "a",
+         "at": 12
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A badly programmed machine turns out nonsense.",
+     "walkthrough": "The definition is really 'computer', someone or something that sums; 'produces' only completes the sentence.",
+     "definitionFit": "A machine that does sums, or a person who totals figures, computes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "directed"
+    }
    }
   },
   {
@@ -355,6 +1376,49 @@
    "clue": {
     "text": "Fish which are found to be a coarse type when taken aboard",
     "enumeration": "5"
+   },
+   "solution": "SCADS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "when taken",
+       "at": 41,
+       "note": "taken suggests being received, so one part is held within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "aboard",
+       "at": 52,
+       "gives": "SS",
+       "note": "aboard means on a ship, and SS (steamship) goes round what is on it"
+      },
+      {
+       "words": "a coarse type",
+       "at": 27,
+       "gives": "CAD",
+       "note": "a cad is a vulgar, ill-mannered man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Anglers discover that their catch is poor stuff once it is in the boat.",
+     "walkthrough": "'Coarse' suggests coarse fishing, the British term for freshwater angling other than for trout and salmon; here it means vulgar.",
+     "definitionFit": "They are marine species of the horse mackerel family."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "coarse"
+    }
    }
   },
   {
@@ -368,6 +1432,42 @@
    "clue": {
     "text": "Pills once withdrawn appear still",
     "enumeration": "5"
+   },
+   "solution": "SLEEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "appear still",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "withdrawn",
+       "at": 11,
+       "note": "withdrawn means drawn back, so the letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pills once",
+       "at": 0,
+       "gives": "PEELS",
+       "note": "to pill is an old form of to peel, and 'once' marks it as out of date"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Medicines taken off the market seem to be available even now.",
+     "walkthrough": "'Pills' is a verb, not a noun, and 'still' means motionless.",
+     "definitionFit": "Someone at rest in bed looks motionless."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "still"
+    }
    }
   },
   {
@@ -381,6 +1481,40 @@
    "clue": {
     "text": "This player cuts to open — when dummy",
     "enumeration": "4"
+   },
+   "solution": "PONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This player cuts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "when dummy",
+       "at": 27,
+       "note": "a dummy is a sham or imitation, so the letters make a false version of the word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "open",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bridge player divides the pack at the start while partner's hand lies exposed.",
+     "walkthrough": "'Dummy' and 'open' suggest bridge, but the card games meant are others, where the dealer's right-hand neighbour has a special name.",
+     "definitionFit": "In some card games this is the person on the dealer's right, who divides the pack."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dummy"
+    }
    }
   },
   {
@@ -394,6 +1528,48 @@
    "clue": {
     "text": "A party which is after some French guy!",
     "enumeration": "6"
+   },
+   "solution": "DECAMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "guy",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "which is after",
+       "at": 8,
+       "note": "after says that one part follows another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "some French",
+       "at": 23,
+       "gives": "DE",
+       "note": "de is French for of or some"
+      },
+      {
+       "words": "A party",
+       "at": 0,
+       "gives": "CAMP",
+       "note": "a camp is a group of supporters, a party"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Revellers are out looking for a certain Frenchman.",
+     "walkthrough": "'Some French guy' is one person in the story, but 'guy' stands apart: it is an old slang verb.",
+     "definitionFit": "In old slang to guy is to run away, or clear off in haste."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "guy"
+    }
    }
   },
   {
@@ -407,6 +1583,40 @@
    "clue": {
     "text": "A French ferry-boat must start back at Dover",
     "enumeration": "3"
+   },
+   "solution": "BAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A French ferry-boat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "must start",
+       "at": 20,
+       "note": "to start something is to stand at its beginning, so only the opening letters are wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "back at Dover",
+       "at": 31
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Channel vessel from Calais has to begin its return journey in England.",
+     "walkthrough": "Dover is the English port for ferries to France, so the whole clue reads like a timetable; 'back' is just letters here.",
+     "definitionFit": "It is the French word for a flat-bottomed vessel that carries people and vehicles across water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    }
    }
   },
   {
@@ -420,6 +1630,41 @@
    "clue": {
     "text": "Plot made by China with cunning",
     "enumeration": "5"
+   },
+   "solution": "CHART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Plot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "China",
+       "at": 13,
+       "gives": "CH",
+       "note": "Ch. is an abbreviation for China or Chinese"
+      },
+      {
+       "words": "cunning",
+       "at": 24,
+       "gives": "ART",
+       "note": "art can mean cunning, as in artful"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crafty Far Eastern conspiracy is under way.",
+     "walkthrough": "The plot is on paper, not a conspiracy.",
+     "definitionFit": "To plot a ship's position or a set of figures is to map it on paper."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Plot"
+    }
    }
   },
   {
@@ -433,6 +1678,29 @@
    "clue": {
     "text": "Advantage, which, when it's on, is better than even",
     "enumeration": "4"
+   },
+   "solution": "ODDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Advantage",
+      "at": 0,
+      "meaning": "the edge that one side has over another"
+     },
+     {
+      "text": "when it's on, is better than even",
+      "at": 18,
+      "meaning": "add 'on' and it describes a bet where the favourite is likelier than not to win"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "In British betting, evens is a 50-50 price; this word followed by 'on' is a price shorter than that.",
+     "definitionFit": "The word can mean superiority over a rival, and with 'on' added it names a price shorter than evens."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "even"
+    }
    }
   },
   {
@@ -446,6 +1714,40 @@
    "clue": {
     "text": "Small valleys in the Andes which are wild",
     "enumeration": "5"
+   },
+   "solution": "DEANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Small valleys",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "which are wild",
+       "at": 27,
+       "note": "wild means out of control, so letters run loose"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Andes",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Untamed little hollows lie among the mountains of South America.",
+     "walkthrough": "The Andes supply only letters; the valleys belong in Britain.",
+     "definitionFit": "They are little wooded dells, a word found in many British place names, also spelt 'denes'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wild"
+    }
    }
   },
   {
@@ -459,6 +1761,41 @@
    "clue": {
     "text": "There's an explanation for weak-headed indulgence; namely, need",
     "enumeration": "5"
+   },
+   "solution": "SCUSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "explanation for weak-headed indulgence",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "namely",
+       "at": 51,
+       "gives": "SC",
+       "note": "sc. is short for scilicet, Latin for namely"
+      },
+      {
+       "words": "need",
+       "at": 59,
+       "gives": "USE",
+       "note": "use can mean need, as in 'I have no use for it'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A foolish person's overindulgence is put down to craving.",
+     "walkthrough": "'Weak-headed' hints that the word is a longer one that has lost its opening letter in casual speech.",
+     "definitionFit": "It is a clipped form of 'excuse', a reason given when asking to be pardoned."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "weak-headed"
+    }
    }
   },
   {
@@ -472,6 +1809,53 @@
    "clue": {
     "text": "Savoury dish composed of duck with fruit-juice on its back",
     "enumeration": "4"
+   },
+   "solution": "OLIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Savoury dish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "duck",
+       "at": 25,
+       "gives": "O",
+       "note": "a duck is a score of nought in cricket, written as O"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "on its back",
+         "at": 47,
+         "note": "on its back means turned over, so the letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "fruit-juice",
+         "at": 35,
+         "gives": "OIL",
+         "note": "oil is pressed from a fruit such as the olive"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cook serves a bird lying upside down in an orange sauce.",
+     "walkthrough": "The duck is a batsman's nought in cricket, not a bird.",
+     "definitionFit": "It is a highly spiced Spanish stew of meat and vegetables."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "duck"
+    }
    }
   },
   {
@@ -485,6 +1869,30 @@
    "clue": {
     "text": "Members and dismembers!",
     "enumeration": "5"
+   },
+   "solution": "LIMBS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Members",
+      "at": 0,
+      "meaning": "arms and legs"
+     },
+     {
+      "text": "dismembers",
+      "at": 12,
+      "meaning": "as a verb, tears or cuts the arms and legs from"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "One word is both a noun and a verb, and the two senses seem to contradict each other.",
+     "definitionFit": "Arms and legs are parts of the body, and as a verb the word means to cut them off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Members"
+    }
    }
   },
   {
@@ -498,6 +1906,51 @@
    "clue": {
     "text": "In comparison with the last of these, he was a king's companion",
     "enumeration": "5"
+   },
+   "solution": "THANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he was a king's companion",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "In comparison with",
+       "at": 0,
+       "gives": "THAN",
+       "note": "than introduces the second half of a comparison"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "the last of",
+         "at": 19,
+         "note": "the last of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "these",
+         "at": 31
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Set beside the final person on a list, one man was close to royalty.",
+     "walkthrough": "'These' looks as if it refers to people, but the clue wants the word itself.",
+     "definitionFit": "In Anglo-Saxon England he was a noble who served the monarch in return for land."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "these"
+    }
    }
   },
   {
@@ -511,6 +1964,41 @@
    "clue": {
     "text": "The sound of cricket in French irritates them!",
     "enumeration": "5"
+   },
+   "solution": "CHIRR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The sound of cricket",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "in says that the letters lie within the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "French irritates them",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People across the Channel are annoyed by the noise of bat on ball.",
+     "walkthrough": "The cricket is the insect, not the English summer game.",
+     "definitionFit": "It is the shrill, chirping noise that the insect makes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cricket"
+    }
    }
   },
   {
@@ -524,6 +2012,30 @@
    "clue": {
     "text": "Have news repeated — when it's cheering!",
     "enumeration": "4"
+   },
+   "solution": "HEAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Have news",
+      "at": 0,
+      "meaning": "to be told something, or get word of it"
+     },
+     {
+      "text": "repeated — when it's cheering",
+      "at": 10,
+      "meaning": "said twice, it is a cry of approval, as in the British Parliament"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second half asks you to say the word twice: that is the cry members of Parliament use instead of clapping.",
+     "definitionFit": "Someone who has news has been told something, and the word said twice is a shout of approval."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cheering"
+    }
    }
   },
   {
@@ -537,6 +2049,42 @@
    "clue": {
     "text": "What! Lie about something which was worth only about ten bob?",
     "enumeration": "4"
+   },
+   "solution": "RIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "something which was worth only about ten bob",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 10,
+       "note": "about can mean turned round, so the letters run backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Lie",
+       "at": 6,
+       "gives": "LAIR",
+       "note": "to lair is to lie or rest in a den, as an animal does"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is shocked at being asked to tell a fib over a trifling sum of money.",
+     "walkthrough": "A bob was a British shilling, so ten bob was half a pound. 'Lie' is about resting, not fibbing.",
+     "definitionFit": "It is an old spelling of 'ryal', a gold coin once valued at about ten shillings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Lie"
+    }
    }
   },
   {
@@ -550,6 +2098,45 @@
    "clue": {
     "text": "\"'tis true 'tis pity; And pity 'tis 'tis true: but it isn't quite — that's the pity!",
     "enumeration": "3"
+   },
+   "solution": "RUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that's the pity",
+      "at": 68
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "but it isn't quite",
+       "at": 47,
+       "note": "not quite says that something falls short, so a letter is missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "'tis true 'tis pity; And pity 'tis 'tis true",
+       "at": 1,
+       "gives": "TRUE",
+       "note": "the quoted line keeps insisting that its subject is true"
+      },
+      {
+       "gives": "T"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone quotes Shakespeare and then sadly admits that the statement is a little inaccurate.",
+     "walkthrough": "The quotation is Polonius speaking of Hamlet's madness. Only its last word matters, and that word is not quite whole.",
+     "definitionFit": "As an old noun it means sorrow or compassion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quite"
+    }
    }
   },
   {
@@ -563,6 +2150,44 @@
    "clue": {
     "text": "Provided part of a body is qualified, the whole is capable of being arranged",
     "enumeration": "11"
+   },
+   "solution": "ORGANISABLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "capable of being arranged",
+      "at": 51
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "part of a body",
+       "at": 9,
+       "gives": "ORGAN",
+       "note": "an organ is a part of the body, such as the heart"
+      },
+      {
+       "words": "is",
+       "at": 24
+      },
+      {
+       "words": "qualified",
+       "at": 27,
+       "gives": "ABLE",
+       "note": "able means qualified or competent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "If one section of a group has the right training, everything can be sorted out.",
+     "definitionFit": "Something that can be put into a system or order fits this adjective."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "body"
+    }
    }
   },
   {
@@ -576,6 +2201,41 @@
    "clue": {
     "text": "Set haphazardly connected with present rise — haphazardly!",
     "enumeration": "11"
+   },
+   "solution": "INTERSPERSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Set haphazardly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "haphazardly",
+       "at": 46,
+       "pick": 2,
+       "note": "haphazardly means at random, so the letters fall in no fixed order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "present rise",
+       "at": 31
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's pay increase has been fixed without much thought.",
+     "walkthrough": "The first 'haphazardly' belongs to the definition; only the second does the shuffling.",
+     "definitionFit": "To scatter things here and there among others is to place them at random."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rise"
+    }
    }
   }
  ]
