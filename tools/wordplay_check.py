@@ -11,7 +11,6 @@ import re
 import unicodedata
 from pathlib import Path
 
-import validate_base
 from wordplay_parse import ARITY, NAMES, SELECT, WordplayError, fodder_pool, letters, parts_of, render
 from wordplay_values import _NeedTarget, _bag, _scatters, _spoon_sound, leaf_letters, lengths, lettered, match, values
 
@@ -615,9 +614,7 @@ def _lexicon_words():
         if not extra.exists():
             continue
         with extra.open(encoding="utf-8", errors="ignore") as f:
-            # Past the cache under letters(): 190,000 words would fill it with strings no clue asks for.
-            words.update(validate_base._letters_of_str.__wrapped__(line.split("\t", 1)[0])
-                         for line in f if line[:1] != "#")
+            words.update(letters(line.split("\t", 1)[0]) for line in f if line[:1] != "#")
     return frozenset(words)
 
 
