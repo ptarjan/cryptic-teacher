@@ -1143,6 +1143,21 @@ def numbered_fit(fgl, rows, clues, to_usual, preamble, groups=None, proven=None,
                                  for k, (text, count) in clues.items() if k in to_usual}, preamble, boxed)
 
 
+def fit_by_numbers(fgl, pid, rows, clues, to_usual, preamble, groups=None, proven=None, boxed=frozenset()):
+    """(page `pid`'s counts_altered row or None, why the typed grid `rows` is held against the typed `clues` or None):
+    every clue on a light, the counts off their lights as the row says (misaltered), and numbered_fit."""
+    if off := sorted(set(clues) - set(to_usual), key=fgl.order):
+        return None, f"held: typed clues on no light of the typed grid: {off}"
+    lengths = lengths_of(rows)
+    altered = source_rows.counts_altered(pid, preamble)
+    if altered and (why := source_rows.misaltered(altered, {
+            k: (sum(map(int, re.findall(r"\d+", count or ""))) or (enumeration.worded(text) or (0,))[0],
+                lengths[to_usual[k]]) for k, (text, count) in clues.items()})):
+        return altered, f"held: {why}"
+    why = numbered_fit(fgl, rows, clues, to_usual, preamble, groups, proven, altered, boxed)
+    return altered, f"held: the typed grid does not fit its clues: {why}" if why else None
+
+
 def bar_grid(rows):
     """find_grids' measure of a grid as two readers typed it: ink on their bars and none elsewhere."""
     R, C = len(rows), len(rows[0])
@@ -1438,10 +1453,26 @@ def loose_lines(folders, looks, stem, one_reader=False):
     return (None, f"held: the readers differ on the loose clues {differ}") if differ else (out, None)
 
 
-def loose_grid(fgl, ours, typed, solution, clues):
+def loose_grid(fgl, ours, typed, solution, clues, pid=None, preamble=None, numbers=(), groups=None):
     """(the barred rows of a page with loose clues, None) or (None, why): the typed grid by typed_listener_grids' own test
     (`ours`, our reader's grids), or where none is typed the one two readers typed alike off the printed solution
-    (`solution`), which fits the `clues` that print a light's number."""
+    (`solution`), which fits the `clues` that print a light's number. Where page `pid`'s `preamble` has its counts altered
+    (counts_altered), two readers type the grid alike and its row judges the counts (fit_by_numbers) in place of that fit;
+    `numbers` typed alike by two (one {cell: number} a reader) then number it (loose_numbering), our reader's or not."""
+    if source_rows.counts_altered(pid, preamble):
+        same = list((typed or solution).values())
+        if len(same) < 2 or any(g != same[0] for g in same):
+            return None, "held: counts that differ from the lights want two readers who type the grid alike"
+        tails = {t for g in (groups or {}).values() for t in g}
+        numbering, why = loose_numbering(same[0], numbers, {*clues, *tails}, preamble)
+        if not why:
+            to_usual = numbering[0] if numbering else {k: k for k in lengths_of(same[0])}
+            _, why = fit_by_numbers(fgl, pid, same[0], clues, to_usual, preamble, groups)
+        if why:
+            return None, why
+        if len(numbers) > 1 and all(n == numbers[0] for n in numbers):
+            return same[0], None
+        clues = {k: (text, None) for k, (text, _) in clues.items()}
     if typed:
         grids, why = typed_listener_grids(fgl, ours, typed, clues)
         rows = {tuple(g["fit"]["rows"]) for g in grids or ()}
@@ -2410,12 +2441,14 @@ def blank_line(puzzle):
     return None
 
 
-def unwhole(fa, puzzle, unclued=()):
-    """Why `puzzle` is not whole by the test every filer files on (fa.complete) or has a blank_line, or None."""
+def unwhole(fa, puzzle, unclued=(), waived=None):
+    """Why `puzzle` is not whole by the test every filer files on (fa.complete) or has a blank_line, or None. `waived`:
+    meant_counts'."""
     if why := blank_line(puzzle):
         return why
     # a count the paper printed wrong, with its row, is judged as the light reads it
-    meant, printed = meant_counts(puzzle.get("id"), {held_copies.light_of(e): e.get("clue") or {} for e in puzzle["entries"]})
+    meant, printed = meant_counts(puzzle.get("id"), {held_copies.light_of(e): e.get("clue") or {} for e in puzzle["entries"]},
+                                  waived)
     if printed:
         puzzle = {**puzzle, "entries": [{**e, "clue": meant[held_copies.light_of(e)]} for e in puzzle["entries"]]}
     if fa.complete(puzzle, set(unclued)):
@@ -4373,10 +4406,11 @@ def main(argv=None):
         typings = {n: held_copies.typed_clues([d / f"{stem_of[pid]}.txt"])[0] or {} for n, d in pages[pid].items()}
         if loose:
             drawn = {n: g for n, d in pages[pid].items() if (g := barred_rows(d / f"{stem_of[pid]}.solution.grid"))}
-            rows_, why = loose_grid(fgl, [g for gs in grids for g in gs if g["fit"]], typed, drawn, clues)
+            groups = {k: c["group"] for k, c in laid["clues"].items() if c.get("group")}
+            rows_, why = loose_grid(fgl, [g for gs in grids for g in gs if g["fit"]], typed, drawn, clues, pid, preamble,
+                                    carried, groups)
             if not why:
-                groups = [c["group"] for c in laid["clues"].values() if c.get("group")]
-                numbering, why = loose_numbering(rows_, carried, {*clues, *(k for g in groups for k in g)}, preamble)
+                numbering, why = loose_numbering(rows_, carried, {*clues, *(k for g in groups.values() for k in g)}, preamble)
             if not why:
                 puzzle = loose_puzzle(fgl, laid, rows_, loose, numbering)
                 if preamble:
@@ -4385,7 +4419,10 @@ def main(argv=None):
                 # the test every filer files on knows a light with no clue of its own as one the page prints none for
                 asked = {**puzzle, "entries": [{**e, "clue": {"missing": True}} if held_copies.light_of(e) in bare else e
                                                for e in puzzle["entries"]]}
-                why = mark_page(pid, puzzle) or lost_print(puzzle, typings, preamble) or unwhole(fgl.fa, asked, bare)
+                # a page of the altered-counts table has each count judged as its light reads it, as a numbered page does
+                waived = source_rows.counts_altered(pid, preamble) and {held_copies.light_of(e): e["length"]
+                                                                        for e in asked["entries"]}
+                why = mark_page(pid, puzzle) or lost_print(puzzle, typings, preamble) or unwhole(fgl.fa, asked, bare, waived)
             if why:
                 row["result"] = why
                 return
@@ -4466,16 +4503,11 @@ def main(argv=None):
             if numbered:
                 rows_typed, to_usual, blank = numbered
                 cells = lengths_of(rows_typed)
-                altered = source_rows.counts_altered(pid, preamble)
-                if altered and (why := source_rows.misaltered(altered, {
-                        k: (sum(map(int, re.findall(r"\d+", count or ""))) or (enumeration.worded(text) or (0,))[0],
-                            cells[to_usual[k]]) for k, (text, count) in clues.items() if k in to_usual})):
-                    return None, {}, f"held: {why}"
-                if why := numbered_fit(fgl, rows_typed, clues, to_usual, preamble, groups, proven, altered, boxed_seen(pid)):
-                    return None, {}, f"held: the typed grid does not fit its clues: {why}"
+                altered, why = fit_by_numbers(fgl, pid, rows_typed, clues, to_usual, preamble, groups, proven, boxed_seen(pid))
+                if why:
+                    return None, {}, why
                 found_grids = [{"grid": bar_grid(numbered_print), "fit": {"exact": True, "rows": rows_typed, "disagree": [],
                                  "printed": [[*cells[0], n] for (n, _), cells in __import__("reconstruct_grid").light_cells(rows_typed).items()]}}]
-                why = None
             elif given:
                 found_grids, rows_told, why = told_grids(fgl, page, told)
             else:

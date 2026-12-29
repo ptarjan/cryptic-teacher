@@ -2854,6 +2854,39 @@ def test_the_box_a_preamble_sends_an_answer_into_is_no_unclued_light():
     assert typed.entry_box(said, rows, [other]) is None
 
 
+def test_a_loose_page_takes_the_altered_counts_table():
+    """Clues at their numbers whose counts the preamble alters are judged by the page's row, on a loose page too."""
+    import file_gale_listener as fgl
+    rows = ["....", ".r..", "....", "...."]
+    clues = {"1-across": ("Words", "5"), "7-across": ("More words", "5")}
+    own = {(0, 0): 1, (0, 1): 2, (0, 2): 3, (0, 3): 4, (1, 0): 5, (1, 2): 6, (2, 0): 7, (3, 0): 8}
+    row = {"across": {-1}, "down": {0}, "changed": 2, "words": "A letter is lost."}
+    said, was = "A letter is lost.", typed.source_rows.counts_altered
+    typed.source_rows.counts_altered = lambda pid, preamble, path=None: row if preamble == said else None
+
+    def grid(clues=clues, preamble=said, readers="ab", numbers=(own, dict(own))):
+        return typed.loose_grid(fgl, [], {n: rows for n in readers}, {}, clues, "listener-7", preamble, list(numbers))
+
+    try:
+        assert grid() == (rows, None), grid()
+        assert "two readers" in grid(readers="a")[1]
+        assert "do not type them alike" in grid(numbers=(own, {**own, (3, 0): 9}))[1]
+        # one reader's numbers, or none, do not stand for the picture's grid; nor do two without the preamble's words
+        assert grid(numbers=(own,))[1] and grid(numbers=())[1] and grid(preamble="")[1]
+        assert "no light of the typed grid: ['9-across']" in grid({**clues, "9-across": ("Stray", "5")})[1]
+        row["changed"] = 1
+        assert "not the 1 the page has" in grid()[1]
+        # the completeness test goes by each light's squares, and the printed count stays as printed
+        reading = {"number": 7, "name": "x", "date": "1960-01-07", "source": {"url": "u"}, "clues": {}}
+        puzzle = typed.loose_puzzle(fgl, typed.listener_reading(reading, clues, set()), rows, [])
+        lights = {typed.held_copies.light_of(e): e["length"] for e in puzzle["entries"]}
+        assert "does not fill its 4 squares" in typed.unwhole(fgl.fa, puzzle)
+        assert "does not fill" not in str(typed.unwhole(fgl.fa, puzzle, waived=lights))
+        assert puzzle["entries"][0]["clue"]["enumeration"] == "5"
+    finally:
+        typed.source_rows.counts_altered = was
+
+
 def test_loose_page_leaving_unclued_lights_unnumbered_files_under_its_numbers():
     import reconstruct_grid
     # three across lights of five; the middle one has no number and no clue
