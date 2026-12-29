@@ -572,14 +572,18 @@ RULE = 10
 
 
 def file_mark(pid):
-    """A cheap mark of `pid`'s file as this tree has it, its size and time of writing: "" for none."""
+    """git's blob id of `pid`'s file, as its fact names it or as this tree has it: "" for none."""
+    if FACTS is not None:
+        return (fact(pid) or {}).get("blob", "")
+    import hashlib
+
     import clues_only
     import puzzle_paths
     try:
-        stat = (puzzle_paths.find_listed(pid) or clues_only.path_for(pid)).stat()
+        data = (puzzle_paths.find_listed(pid) or clues_only.path_for(pid)).read_bytes()
     except UNREAD:
         return ""
-    return f"{stat.st_size}:{stat.st_mtime_ns}"
+    return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
 
 
 class Whose:
@@ -1098,7 +1102,9 @@ def send(batch, ids, run=subprocess.run):
             tool = local_config.path("household_dir") + "/tools/cloud_worker.py"
         got = run([tool, "send", "--repo", str(gitio.live_checkout(REPO)), "--label",
                    f"Hint batch: {len(ids)} puzzles", "--hours", f"{HOURS:g}",
-                   *(["--model", outer] if outer else []), str(path)],
+                   # Every hint batch installs the push guard (`cloud_run.sh start`), so its routine may clone the
+                   # pictures' repository beside this one.
+                   *(["--model", outer] if outer else []), "--guarded", str(path)],
                   capture_output=True, text=True, timeout=900)
         said, out = (got.stdout or "") + (got.stderr or ""), got.returncode == 0
     except subprocess.TimeoutExpired:

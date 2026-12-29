@@ -575,6 +575,11 @@ class Choice(Case):
                 whose.ask("times-1")
             whose.save()
             self.assertEqual(cb.Whose().known("times-1"), "why")
+            blob = cb.file_mark("times-1")
+            self.assertEqual(blob, "9e26dfeeb6e641a33dae4961196235bdb965b21b")   # git's own for these bytes
+            for named, said in ((blob, "why"), ("another", None)):   # the runner's facts name the same blob
+                with mock.patch.object(cb, "FACTS", {"times-1": {"blob": named}}):
+                    self.assertEqual(cb.Whose().known("times-1"), said)
             path.write_text('{"filled": 1}')
             self.assertIsNone(cb.Whose().known("times-1"))
 
@@ -865,6 +870,7 @@ class Sending(Case):
         ok, [(cmd, brief)] = self.send(0)
         self.assertTrue(ok)
         self.assertEqual(cmd[:4], ["cloud_worker", "send", "--repo", "/repo"])
+        self.assertIn("--guarded", cmd)
         self.assertIn("start batch-a RUN opus medium times-1 times-2\n", brief)
         self.assertNotIn(str(Path.home()), brief)
         self.assertNotRegex(brief, r"@|/data|/Users|/Volumes")
