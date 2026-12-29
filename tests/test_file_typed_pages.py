@@ -1617,6 +1617,45 @@ def test_an_altered_page_goes_by_grids_read_exact_and_told_bars_are_no_second_re
         typed.told_grids = was
 
 
+def test_a_bar_our_reader_misread_gives_way_to_the_printed_solution_alone():
+    """No 2543: our reader takes a bold number's ink for a bar over it, and counts the preamble alters fit both grids."""
+    rows, edge, other = ["....", ".b..", "....", "...."], (2, 3, "b"), (2, 0, "b")  # neither bar moves a number
+    misread = typed.bars_flipped(rows, [edge])
+    clues, told = solved(rows, misreadBars=[[*edge]])
+    told["solution"].update(measured=misread, typedAgain=rows)
+    clues["1-across"]["enumeration"] = "9"  # the words actually clued: altered_counts judges it
+    row = rules("any", "any")
+
+    def proven(altered=row, told=told, **kw):
+        return typed.solution_proven({**told, "solution": {**told["solution"], **kw}}, clues, "", None, altered)[0]
+    assert proven() == {}
+    assert proven(altered=None) is None  # counts that are the lights' tell the two apart
+    for less in ({"rows": misread}, {"measured": rows}, {"typed": misread}, {"typedAgain": misread}, {"looked": ""}, {"page": ""},
+                 {"letters": ["ABC?"] * 4}, {"numbers": {"1": [3, 3]}}):
+        assert proven(**less) is None, less
+    assert proven(told={**told, "wrongBars": [[*edge]]}) is None  # told alone
+
+    fgl = SimpleNamespace(blocked=lambda rows: False)
+    said = {k: {"text": "Words", "enumeration": "5"} for k in clues}
+    two = {"a": rows, "b": rows}
+
+    def go(told=told, typed_=two, width=1.6, rows_=misread):
+        ours = [{"grid": {"sides": {edge: width}, "thin": 1.0}, "fit": {"exact": True, "rows": rows_, "printed": [], "disagree": []}}]
+        return typed.altered_grid(fgl, "listener-7", row, said, ours, typed_, told)
+    was, typed.told_grids = typed.told_grids, lambda fgl, ours, told: ([{"grid": "told"}], told["rows"], None)
+    try:
+        assert go()[1] == rows and go()[3] is None
+        held = "two grids fit them"
+        assert held in go(told={"rows": rows})[3]  # a settled grid is one reading more, and ours still stands against it
+        assert held in go(told={k: v for k, v in told.items() if k != "solution"})[3]
+        assert held in go(width=3.0)[3]  # a bar whatever else is said (UNSURE)
+        assert held in go(rows_=typed.bars_flipped(misread, [other]))[3]  # another bar differs too
+        assert held in go(typed_={"a": rows})[3]  # one reader
+        assert held in go(typed_={"a": rows, "b": misread})[3]  # the readers differ
+    finally:
+        typed.told_grids = was
+
+
 def test_every_row_of_the_altered_counts_table_parses_and_quotes_its_preamble():
     table = typed.source_rows._altered_rows(typed.source_rows.COUNTS_ALTERED)
     assert table and all(len(row["words"].split()) > 3 for row in table.values())

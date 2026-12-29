@@ -2298,13 +2298,29 @@ def altered_counts(pid, row, clues, readings):
     return list(rows), {k: sum(lit[g] for g in group[k]) for k in said}
 
 
+def misread_by_us(grid, told, typed):
+    """Whether our reader's `grid` (find_grids' and fit) is the `told` one but for its "misreadBars" (solution_proven, the
+    printed solution's bars), each a side of a width that other evidence may settle (lg.UNSURE), and two readers `typed` the
+    told grid. lg.sure_bars is no bar to it: that is where a number may not mend a bar, and here two readers and a second
+    drawing say otherwise (No 2543: a side of 1.51 thin rules, a hundredth over that cut)."""
+    import listener_grid as lg
+    rows, edges = told.get("rows"), [tuple(e) for e in told.get("misreadBars") or ()]
+    if not edges or not told.get("solution") or list(grid["fit"]["rows"]) != bars_flipped(rows, edges) \
+            or len(typed) < 2 or any(list(g) != list(rows) for g in typed.values()):
+        return False
+    sides, thin = grid["grid"]["sides"], max(grid["grid"]["thin"], 1.0)
+    return all(lg.UNSURE[0] * thin < sides.get(e, 0) <= lg.UNSURE[1] * thin for e in edges)
+
+
 def altered_grid(fgl, pid, row, clues, ours, typed, told=None):
     """([the grid to join], its rows, {light: squares}, None) of a page with a counts_altered `row`, or (None, None, {},
     why): the one altered_counts takes of our reader's that number themselves as printed (`ours`), those typed ({reader:
     rows}) and the one `told`, the last two tried by the numbers our reader read (told_grids). Bars told on top of our
-    grid are no reading apart from ours, nor is a told grid apart from the typed one it is."""
+    grid are no reading apart from ours, nor is a told grid apart from the typed one it is. A grid our reader misread, by
+    the printed solution (misread_by_us), is no reading of the page."""
     found = [("our reader", g, g["fit"]["rows"]) for g in ours if g["fit"].get("exact") and g["fit"].get("rows")
-             and not g["fit"].get("moved") and not g["fit"].get("disagree") and not fgl.blocked(g["fit"]["rows"])]
+             and not g["fit"].get("moved") and not g["fit"].get("disagree") and not fgl.blocked(g["fit"]["rows"])
+             and not misread_by_us(g, told or {}, typed)]
     asked = [([n], {"rows": rows}) for n, rows in typed.items() if not told or rows != told.get("rows")]
     if told:
         asked.append(([n for n, rows in typed.items() if rows == told.get("rows")] or
@@ -2398,7 +2414,7 @@ def told_counts(lit, clues):
 
 
 #: The faults of a page its printed solution proves (solution_proven).
-SOLUTION_FAULTS = {"answerCounts", "clueNumber", "missingBar", "wrongBars", "printedCounts", "numberLeftOut"}
+SOLUTION_FAULTS = {"answerCounts", "clueNumber", "missingBar", "wrongBars", "printedCounts", "numberLeftOut", "misreadBars"}
 #: What a "solution" holds (solution_proven).
 SOLUTION_PROOF = {"page", "rows", "letters", "typed", "measured", "numbers", "looked"}
 
@@ -2437,7 +2453,7 @@ def renumbered_twice(told, readings):
             said.setdefault(wrong["light"], tuple(line))
 
 
-def solution_proven(told, clues, preamble, numbers=None):
+def solution_proven(told, clues, preamble, numbers=None, altered=None):
     """({light: its squares}, None) of the counts of `clues` that are the answers' and not their lights', on the proof
     ("solution") that `told` gives with the grid's "rows"; or (None, why). The Listener prints each grid again, solved, on
     a later page: a second drawing, so a bar misread on the puzzle's own picture, or left out of it, does not stand there.
@@ -2460,6 +2476,10 @@ def solution_proven(told, clues, preamble, numbers=None):
       "printedCounts" {light: {"printed", "counts", "answer"}}: counts the paper printed wrong (No 1813). Two readings of
         the picture must be the told grid, as for "wrongBars", two blind readings of the clue give the count, and "answer", the clue's own,
         is what the printed solution has in the light.
+      "misreadBars" [[row, column, "r" or "b"], ...]: bars our reader measured other than the diagram draws them (No 2543:
+        a bold number's ink taken for a bar over it), on a page with a counts_altered row (`altered`), where no count tells
+        the two grids apart. It is told alone. "measured" is the told grid but for these bars, "typed" and "typedAgain"
+        are the told grid, and altered_counts judges the counts; altered_grid holds it to the readings themselves.
     All of it is tried here: the bars read off the solution ("solution" "rows") are the told ones, and its "letters" stand
     in every square; of the two readings of the puzzle's picture, one typed blind ("typed") and one measured
     ("measured"), one at least is the told grid as that picture has it; the numbers read off its squares ("numbers",
@@ -2475,14 +2495,18 @@ def solution_proven(told, clues, preamble, numbers=None):
     if [[ch == "#" for ch in row] for row in proof["letters"]] != [[ch == "#" for ch in row] for row in rows] \
             or not all(ch == "#" or ch.isalnum() for row in proof["letters"] for ch in row):
         return None, "the printed solution's letters do not stand in every square"
-    moved, misprints = told.get("wrongBars") or [], told.get("printedCounts") or {}
+    moved, misprints, misread = told.get("wrongBars") or [], told.get("printedCounts") or {}, told.get("misreadBars") or []
+    if misread and (faults != ["misreadBars"] or not altered):
+        return None, "bars our reader misread are told alone, of a page whose preamble alters its counts"
+    if misread and list(proof["measured"] or ()) != bars_flipped(rows, misread):
+        return None, "our reader's grid is not the told one but for the bars it misread"
     if bar and moved:
         return None, "a bar left out goes among the wrong bars"
     drawn = bars_flipped(rows, [bar] if bar else moved)
     firsts = [list(proof["typed"] or ()), list(proof["measured"] or ())]
     if drawn not in firsts:
         return None, "neither first reading of the puzzle's own picture is the told grid"
-    if (moved or misprints) and [*firsts, list(proof.get("typedAgain") or ())].count(drawn) < 2:
+    if (moved or misprints or misread) and [*firsts, list(proof.get("typedAgain") or ())].count(drawn) < 2:
         return None, "two readings of the puzzle's own picture are not the told grid"
     if not str(proof["looked"]).strip() or not str(proof["page"]).strip():
         return None, "it takes the solution's page and a look at its grid enlarged"
@@ -2504,6 +2528,8 @@ def solution_proven(told, clues, preamble, numbers=None):
     clued = set(clues) | {g for clue in clues.values() for g in clue.get("group") or ()}
     if short := sorted(k for k, cells in lit.items() if len(cells) == 2 and k not in clued):
         return None, f"runs of two with no clue, where a bar may be missing: {short}"
+    if misread:
+        return {}, None
     wrong, _ = told_counts(lit, clues)
     whole = {k: g for g in (clue.get("group") or () for clue in clues.values()) for k in g[1:]}  # No 1866: "5. See 41 (4)", 41 and 5 (4)
     linked = [k for k in wrong if k in whole and sum(enumeration.counts(clues[k]["enumeration"])) == sum(len(lit[g]) for g in whole[k])]
@@ -5273,7 +5299,8 @@ def main(argv=None):
                 return
         elif told.get("solution"):
             proven, why = solution_proven(told, laid["clues"], preamble_of(reading.get("preamble"), {
-                n: v["preamble"] for n, v in notes.items() if v.get("preamble")})[0], carried[0] if carried else None)
+                n: v["preamble"] for n, v in notes.items() if v.get("preamble")})[0], carried[0] if carried else None,
+                source_rows.counts_altered(pid, preamble_of(reading.get("preamble"), said)[0]))
             if why:
                 row["result"] = f"held: the printed solution does not prove it: {why}"
                 return
