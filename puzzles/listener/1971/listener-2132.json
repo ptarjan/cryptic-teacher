@@ -42,8 +42,36 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-29",
+  "check": "58 entries, 127 crossings, 0 conflicts",
+  "looked": {
+   "33-across": {
+    "answer": "LAGS",
+    "sure": 88,
+    "flag": false
+   },
+   "51-across": {
+    "answer": "ROLLERS",
+    "sure": 97,
+    "flag": false
+   },
+   "9-down": {
+    "answer": "ATONE",
+    "sure": 95,
+    "flag": false
+   },
+   "34-down": {
+    "answer": "ANEURIN",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -56,6 +84,39 @@
    "clue": {
     "text": "A lot to pay for a small glass of beer",
     "enumeration": "8"
+   },
+   "solution": "MACARONI",
+   "alteration": {
+    "from": "PONY",
+    "steps": [
+     {
+      "op": "replacement"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A lot to pay",
+      "at": 0,
+      "meaning": "twenty-five pounds, in British betting slang; a good deal of money in 1971"
+     },
+     {
+      "text": "a small glass of beer",
+      "at": 17,
+      "meaning": "a short measure, much less than a pint"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone complains that a mere sip of beer costs a fortune.",
+     "walkthrough": "The clue leads to PONY, which must then be translated, as the preamble asks: MACARONI is Cockney rhyming slang for it.",
+     "definitionFit": "PONY is slang for £25 and also the name of a little beer measure; MACARONI is its rhyming-slang form."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pay"
+    }
    }
   },
   {
@@ -68,7 +129,8 @@
    "length": 5,
    "clue": {
     "text": "See 42"
-   }
+   },
+   "solution": "PEARS"
   },
   {
    "number": 12,
@@ -81,6 +143,78 @@
    "clue": {
     "text": "46 perhaps, or 34, dropping in for mallow",
     "enumeration": "5"
+   },
+   "solution": "URENA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mallow",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "perhaps",
+       "at": 3,
+       "note": "perhaps suggests one possible arrangement among several, so the letters are reordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "46",
+       "at": 0,
+       "gives": "NEURA",
+       "note": "the answer to 46 across, the nerve cells"
+      }
+     ]
+    },
+    "alsoWordplay": [
+     {
+      "op": "anagram",
+      "indicators": [
+       {
+        "text": "or",
+        "at": 12,
+        "note": "'or' offers an alternative version, so the letters can be taken in another order"
+       }
+      ],
+      "parts": [
+       {
+        "op": "deletion",
+        "indicators": [
+         {
+          "text": "dropping",
+          "at": 19,
+          "note": "dropping something means letting it fall, so those letters are lost"
+         }
+        ],
+        "parts": [
+         {
+          "words": "34",
+          "at": 15,
+          "gives": "ANEURIN",
+          "note": "the answer to 34 down, the vitamin"
+         },
+         {
+          "words": "in",
+          "at": 28
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "explanation": {
+     "surface": "Someone aged 46, or maybe 34, calls round to pick up a plant.",
+     "walkthrough": "The numbers are not ages but other clues, and either of them will do the job by itself. 'Or' is a loose signal, resting on the 'perhaps' before it.",
+     "definitionFit": "It is a genus of tropical plants of the mallow family, some of them grown for fibre."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dropping"
+    }
    }
   },
   {
@@ -94,6 +228,56 @@
    "clue": {
     "text": "'Please stop,' I start crying, referring to dentist's drilling?",
     "enumeration": "7"
+   },
+   "solution": "ODONTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "referring to dentist's drilling",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Please stop",
+       "at": 1,
+       "gives": "ODONT",
+       "note": "a plea to a tormentor: 'Oh, don't!'"
+      },
+      {
+       "words": "I",
+       "at": 15
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "start",
+         "at": 17,
+         "note": "the start of something is its beginning, so only an opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "crying",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient bursts into tears in the dentist's chair.",
+     "walkthrough": "Split 'I start crying' after 'I': 'start' is not a verb here.",
+     "definitionFit": "The adjective comes from the Greek for tooth and describes anything to do with dentistry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "start"
+    }
    }
   },
   {
@@ -107,6 +291,47 @@
    "clue": {
     "text": "Ribbon about king's old head-dress",
     "enumeration": "4"
+   },
+   "solution": "TIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "old head-dress",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 7,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ribbon",
+       "at": 0,
+       "gives": "TIE",
+       "note": "a strip used for fastening is a tie"
+      },
+      {
+       "words": "king's",
+       "at": 13,
+       "gives": "R",
+       "note": "R is the abbreviation for king, from the Latin rex"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ribbon decorates a monarch's ancient crown.",
+     "definitionFit": "It is an archaic word for a woman's headgear, a shortening of 'attire'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -120,6 +345,42 @@
    "clue": {
     "text": "Gypsy gent sounds perverted",
     "enumeration": "3"
+   },
+   "solution": "RYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gypsy gent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "RYE",
+     "indicators": [
+      {
+       "text": "sounds",
+       "at": 11,
+       "note": "sounds tells you to go by the ear and not by the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "perverted",
+       "at": 18,
+       "gives": "WRY",
+       "note": "wry means twisted or distorted"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Romany gentleman seems to have depraved tastes.",
+     "definitionFit": "It is the Romany word for a gentleman, as in George Borrow's book 'The Romany Rye'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sounds"
+    }
    }
   },
   {
@@ -133,6 +394,46 @@
    "clue": {
     "text": "Tailless Indian deer, featured in 'Come Dancing'",
     "enumeration": "5"
+   },
+   "solution": "SAMBA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "featured in 'Come Dancing'",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Tailless",
+       "at": 0,
+       "note": "an animal with no tail lacks its rear end, so a last letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Indian deer",
+       "at": 9,
+       "gives": "SAMBAR",
+       "note": "a sambar is a large deer of India and south-east Asia"
+      },
+      {
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A deer with no tail takes part in a television dance contest.",
+     "walkthrough": "'Come Dancing' was a long-running BBC ballroom dancing competition.",
+     "definitionFit": "This Brazilian number is one of the Latin steps performed by ballroom competitors."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Tailless"
+    }
    }
   },
   {
@@ -146,6 +447,49 @@
    "clue": {
     "text": "It takes a bumper to make one in cover up",
     "enumeration": "5"
+   },
+   "solution": "HANAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It takes a bumper",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 30,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cover up",
+       "at": 33,
+       "gives": "HAP",
+       "note": "hap is a Scots and northern word meaning to wrap or cover up"
+      },
+      {
+       "words": "one",
+       "at": 26,
+       "gives": "AN",
+       "note": "an, the indefinite article, stands for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One car's bumper can be enough to hide something.",
+     "walkthrough": "A 'bumper' is not part of a car but a cup filled to the brim.",
+     "definitionFit": "A bumper is a brimming measure of drink, and this is an ornate medieval goblet that would hold one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bumper"
+    }
    }
   },
   {
@@ -159,6 +503,50 @@
    "clue": {
     "text": "Fine perfume ran out of Italian town centre",
     "enumeration": "4"
+   },
+   "solution": "OTTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fine perfume",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "out of",
+       "at": 17,
+       "note": "something that has gone out of a place is no longer there, so those letters leave"
+      },
+      {
+       "text": "centre",
+       "at": 37,
+       "note": "centre says where the departing letters stood, right in the middle"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Italian town",
+       "at": 24,
+       "gives": "OTRANTO",
+       "note": "Otranto is a port in the heel of Italy"
+      },
+      {
+       "words": "ran",
+       "at": 13
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An expensive scent has sold out in the middle of an Italian town.",
+     "definitionFit": "It is a variant of 'attar', the fragrant oil distilled from rose petals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ran"
+    }
    }
   },
   {
@@ -172,6 +560,53 @@
    "clue": {
     "text": "Foreign country — I'll take lessons before returning",
     "enumeration": "6"
+   },
+   "solution": "ISRAEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Foreign country",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "I'll",
+       "at": 18,
+       "gives": "IS",
+       "note": "I shall, in the clipped dialect form I's"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returning",
+         "at": 43,
+         "note": "returning means going back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "take lessons before",
+         "at": 23,
+         "gives": "LEAR",
+         "note": "lear is an old form of learn, 'before' marking it as a word of the past"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller plans some language classes abroad and then a trip home.",
+     "walkthrough": "'Before' is not about the order of the pieces; it says that the verb is out of date.",
+     "definitionFit": "It is a state in the Middle East, foreign to a British solver."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "before"
+    }
    }
   },
   {
@@ -184,7 +619,8 @@
    "length": 3,
    "clue": {
     "text": "See 27 Across"
-   }
+   },
+   "solution": "ERK"
   },
   {
    "number": 27,
@@ -198,10 +634,48 @@
     "text": "Useless person to search for contraband and dried beef",
     "enumeration": "3,3"
    },
+   "solution": "JOE",
+   "alteration": {
+    "from": "JERK",
+    "steps": [
+     {
+      "op": "replacement"
+     }
+    ]
+   },
    "group": [
     "27-across",
     "24-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Useless person",
+      "at": 0,
+      "meaning": "a contemptible fool, in slang"
+     },
+     {
+      "text": "to search for contraband",
+      "at": 15,
+      "meaning": "to examine a ship for smuggled goods, a customs officer's verb also spelt with -que"
+     },
+     {
+      "text": "dried beef",
+      "at": 44,
+      "meaning": "meat cut into strips and cured in the sun"
+     }
+    ],
+    "explanation": {
+     "surface": "A hopeless customs officer is sent to look for smuggled meat.",
+     "walkthrough": "Three meanings give JERK, which must then be translated, as the preamble asks: JOE ERK is its rhyming slang.",
+     "definitionFit": "JERK covers all three: an idiot, what customs men do to a ship, and cured meat; JOE ERK is the rhyming-slang version."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "search"
+    }
+   }
   },
   {
    "number": 28,
@@ -214,6 +688,39 @@
    "clue": {
     "text": "Wood-sorrel to be found in every locality",
     "enumeration": "3"
+   },
+   "solution": "OCA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wood-sorrel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "to be found in",
+       "at": 12,
+       "note": "what is to be found in something lies inside it, here within the run of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "every locality",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A common woodland plant grows in every district.",
+     "definitionFit": "It is a South American name for plants of the genus Oxalis, to which wood-sorrel belongs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "found"
+    }
    }
   },
   {
@@ -227,6 +734,40 @@
    "clue": {
     "text": "Love the governor and be governed",
     "enumeration": "4"
+   },
+   "solution": "OBEY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "be governed",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Love",
+       "at": 0,
+       "gives": "O",
+       "note": "love is a score of nothing, written as O"
+      },
+      {
+       "words": "the governor",
+       "at": 5,
+       "gives": "BEY",
+       "note": "a bey was a governor in the Turkish Empire"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Citizens are urged to adore their ruler and submit to rule.",
+     "definitionFit": "Someone who is governed does as the person in authority commands."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Love"
+    }
    }
   },
   {
@@ -240,6 +781,46 @@
    "clue": {
     "text": "Negotiate doing without a wastage allowance",
     "enumeration": "4"
+   },
+   "solution": "TRET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wastage allowance",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "doing without",
+       "at": 10,
+       "note": "doing without something means not having it, so it is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Negotiate",
+       "at": 0,
+       "gives": "TREAT",
+       "note": "to treat with someone is to discuss terms"
+      },
+      {
+       "words": "a",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone bargains without asking for any extra to cover waste.",
+     "walkthrough": "The 'a' belongs to the wordplay and not to the allowance.",
+     "definitionFit": "It was a deduction from the weight of goods, given to buyers to make up for waste in transit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "doing"
+    }
    }
   },
   {
@@ -253,6 +834,49 @@
    "clue": {
     "text": "Appearance cut by the sound of it — clamour!",
     "enumeration": "3"
+   },
+   "solution": "HUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Appearance",
+      "at": 0,
+      "meaning": "colour or complexion"
+     },
+     {
+      "text": "clamour",
+      "at": 36,
+      "meaning": "an outcry, as raised by those chasing a thief"
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "HUE",
+     "indicators": [
+      {
+       "text": "by the sound of it",
+       "at": 15,
+       "note": "the phrase tells you to judge by the ear and not by the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cut",
+       "at": 11,
+       "gives": "HEW",
+       "note": "to hew is to cut with an axe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A star's appearance is cut short because of a noisy crowd.",
+     "walkthrough": "Definitions stand at both ends of the clue, with the sound-alike between them.",
+     "definitionFit": "One sense is colour or aspect, the other the shouting in 'hue and cry'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cut"
+    }
    }
   },
   {
@@ -266,6 +890,29 @@
    "clue": {
     "text": "Old prisoners are the dregs",
     "enumeration": "4"
+   },
+   "solution": "LAGS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old prisoners",
+      "at": 0,
+      "meaning": "convicts who have been inside many times, in British slang"
+     },
+     {
+      "text": "the dregs",
+      "at": 18,
+      "meaning": "the last and worst part of something, an old noun sense"
+     }
+    ],
+    "explanation": {
+     "surface": "Ageing convicts are written off as the lowest of the low.",
+     "definitionFit": "As slang it names hardened convicts; as an old noun it means what comes last, the fag-ends."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dregs"
+    }
    }
   },
   {
@@ -279,6 +926,47 @@
    "clue": {
     "text": "Custard pie and trifle (fantastic) — few left",
     "enumeration": "4"
+   },
+   "solution": "FLAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Custard pie",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "left",
+       "at": 41,
+       "note": "left here means departed, so the letters have gone"
+      }
+     ],
+     "parts": [
+      {
+       "words": "trifle (fantastic)",
+       "at": 16,
+       "gives": "FLAMFEW",
+       "note": "a flamfew is an old word for a gewgaw or fantastic trifle"
+      },
+      {
+       "words": "few",
+       "at": 37
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The puddings at the party were so good that hardly any remain.",
+     "walkthrough": "'Trifle' looks like another pudding, but it is a trinket, an obscure word that Chambers defines as a fantastic trifle.",
+     "definitionFit": "It is a variant of 'flawn', an old name for a flat open tart with a custard filling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "trifle"
+    }
    }
   },
   {
@@ -292,6 +980,44 @@
    "clue": {
     "text": "A backward youngster",
     "enumeration": "3"
+   },
+   "solution": "YOB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A backward youngster",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "backward",
+       "at": 2,
+       "note": "backward means facing the other way, so the word is read from its end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "youngster",
+       "at": 11,
+       "gives": "BOY",
+       "note": "a male child"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A child is slow at school.",
+     "walkthrough": "The whole clue is both the wordplay and the definition; the word began as back slang, English words said in reverse.",
+     "definitionFit": "It is a slang word for a loutish lad, and was coined by turning the ordinary word round."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "backward"
+    }
    }
   },
   {
@@ -305,6 +1031,42 @@
    "clue": {
     "text": "Lady you had to 29, he's found out",
     "enumeration": "3"
+   },
+   "solution": "SHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lady you had to 29",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "found out",
+       "at": 25,
+       "note": "found out suggests a puzzle being worked out, so the letters must be rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "he's",
+       "at": 20,
+       "note": "these letters are used as they stand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man is caught by the lady whom he was supposed to obey.",
+     "walkthrough": "The '29' is the answer to 29 across.",
+     "definitionFit": "Rider Haggard's African queen Ayesha, in his novel of 1887, was known as 'She-who-must-be-obeyed'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "found"
+    }
    }
   },
   {
@@ -318,6 +1080,46 @@
    "clue": {
     "text": "Hire a third of a bogey",
     "enumeration": "3"
+   },
+   "solution": "FEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hire",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "a third of",
+       "at": 5,
+       "note": "a third of something is one of three equal shares, here the opening one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a bogey",
+       "at": 16,
+       "gives": "FEEFAWFUM",
+       "note": "the giant's three-part cry in the nursery tale of Jack, a word used for anything meant to frighten"
+      },
+      {
+       "gives": "FAWFUM"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wants to rent part of a goblin.",
+     "walkthrough": "The bogey has three equal parts, which is why a third of it makes a neat piece.",
+     "definitionFit": "As an old verb it means to engage someone for payment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "bogey"
+    }
    }
   },
   {
@@ -332,10 +1134,66 @@
     "text": "Flight puts one among occupants of outer space",
     "enumeration": "6,5"
    },
+   "solution": "APPLES",
+   "alteration": {
+    "from": "STAIRS",
+    "steps": [
+     {
+      "op": "replacement"
+     }
+    ]
+   },
    "group": [
     "42-across",
     "7-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flight",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "puts",
+       "at": 7,
+       "note": "puts tells you that a piece is to be placed somewhere"
+      },
+      {
+       "text": "among",
+       "at": 16,
+       "note": "among means in the midst of, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "occupants of outer space",
+       "at": 22,
+       "gives": "STARS",
+       "note": "the suns that fill the night sky"
+      },
+      {
+       "words": "one",
+       "at": 12,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rocket trip lands a traveller in the company of aliens.",
+     "walkthrough": "The clue leads to STAIRS, which must then be translated, as the preamble asks: APPLES and PEARS is the best known of all Cockney rhyming slang.",
+     "definitionFit": "A flight is a set of steps, STAIRS, and APPLES and PEARS is the rhyming slang for them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Flight"
+    }
+   }
   },
   {
    "number": 43,
@@ -348,6 +1206,43 @@
    "clue": {
     "text": "Superman echoing top note?",
     "enumeration": "4"
+   },
+   "solution": "ETEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Superman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "echoing",
+       "at": 9,
+       "note": "an echo is sound coming back, so the word is sent back the way it came"
+      }
+     ],
+     "parts": [
+      {
+       "words": "top note",
+       "at": 17,
+       "gives": "NETE",
+       "note": "nete was the highest note of the ancient Greek lyre's tetrachord"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A superhero sings back a soprano's highest note.",
+     "walkthrough": "'Superman' is not the comic-book hero, only a man of more than human size.",
+     "definitionFit": "It is an old word for a giant, a being larger than any man."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Superman"
+    }
    }
   },
   {
@@ -362,10 +1257,53 @@
     "text": "Hollow, convulsive sobs",
     "enumeration": "5,4"
    },
+   "solution": "PITCH",
+   "alteration": {
+    "from": "BOSS",
+    "steps": [
+     {
+      "op": "replacement"
+     }
+    ]
+   },
    "group": [
     "44-across",
     "47-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hollow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "convulsive",
+       "at": 8,
+       "note": "convulsive means shaking violently, so the letters are thrown about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sobs",
+       "at": 19,
+       "note": "these letters are used as they stand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone weeps in great empty heaves.",
+     "walkthrough": "The clue leads to BOSS, which must then be translated, as the preamble asks: PITCH and TOSS, a gambling game with coins, is its rhyming slang.",
+     "definitionFit": "BOSS is a Scots adjective meaning empty inside, and PITCH and TOSS is the rhyming slang for it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hollow"
+    }
+   }
   },
   {
    "number": 46,
@@ -378,6 +1316,41 @@
    "clue": {
     "text": "Monseigneur admits these cells are held",
     "enumeration": "5"
+   },
+   "solution": "NEURA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "these cells",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "are held",
+       "at": 31,
+       "note": "what is held lies in something's grasp, here inside the run of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Monseigneur admits",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A French prelate confesses that certain prison cells are occupied.",
+     "walkthrough": "'Admits' looks like the signal, but it supplies a letter; the signal is at the end. This is the Greek plural that the preamble says Chambers omits.",
+     "definitionFit": "The cells are those of the nervous system, in the plural form taken straight from Greek."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "cells"
+    }
    }
   },
   {
@@ -391,6 +1364,60 @@
    "clue": {
     "text": "On returning Jock's to taste some of the attractions",
     "enumeration": "3"
+   },
+   "solution": "EAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "taste",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "On returning",
+       "at": 0,
+       "note": "returning means going back, so what it points at is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Jock's to",
+       "at": 13,
+       "gives": "TAE",
+       "note": "tae is the Scots form of 'to'"
+      }
+     ]
+    },
+    "alsoWordplay": [
+     {
+      "op": "hidden",
+      "indicators": [
+       {
+        "text": "some of",
+        "at": 29,
+        "note": "some of means only a part is wanted, here a run of letters"
+       }
+      ],
+      "parts": [
+       {
+        "words": "the attractions",
+        "at": 37
+       }
+      ]
+     }
+    ],
+    "explanation": {
+     "surface": "A Scotsman comes home to sample the local sights.",
+     "walkthrough": "The definition stands in the middle, with a separate route to the answer on each side of it.",
+     "definitionFit": "To taste food is to take some of it into the mouth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "to"
+    }
    }
   },
   {
@@ -404,6 +1431,66 @@
    "clue": {
     "text": "Ant and panda quit capital with one. Cheerio, as it were",
     "enumeration": "4"
+   },
+   "solution": "RIVO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cheerio, as it were",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "quit",
+       "at": 14,
+       "note": "to quit a place is to leave it, so those letters depart"
+      }
+     ],
+     "parts": [
+      {
+       "words": "capital",
+       "at": 19,
+       "gives": "ANTANANARIVO",
+       "note": "Antananarivo is the capital of Madagascar"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Ant",
+         "at": 0,
+         "gives": "ANT",
+         "note": "the insect's name is used as it stands"
+        },
+        {
+         "words": "panda",
+         "at": 8,
+         "gives": "ANAN",
+         "note": "An-an was the giant panda at Moscow Zoo, famous in the 1960s"
+        },
+        {
+         "words": "one",
+         "at": 32,
+         "gives": "A",
+         "note": "one is the article a"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two animals leave the city together with a friend and wave goodbye.",
+     "walkthrough": "'Cheerio' is not a farewell here but a toast, and 'as it were' says it is an old one.",
+     "definitionFit": "It is a drinking cry found in Shakespeare's Henry IV Part 1, much like 'cheers'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "Cheerio"
+    }
    }
   },
   {
@@ -417,6 +1504,31 @@
    "clue": {
     "text": "Big waves and their creators",
     "enumeration": "7"
+   },
+   "solution": "ROLLERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Big waves",
+      "at": 0,
+      "meaning": "long heavy breakers coming in from the sea"
+     },
+     {
+      "text": "their creators",
+      "at": 14,
+      "meaning": "the cylinders that hairdressers wind hair round to make it wavy"
+     }
+    ],
+    "explanation": {
+     "surface": "Great breakers crash on the shore, driven by whatever made them.",
+     "walkthrough": "'Their' slyly moves the waves from the sea to the hairdresser's.",
+     "definitionFit": "Ocean breakers go by this name, and so do the tubes that put big waves in hair."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "waves"
+    }
    }
   },
   {
@@ -430,6 +1542,59 @@
    "clue": {
     "text": "Creates, as before, being horribly, limitlessly selfish",
     "enumeration": "5"
+   },
+   "solution": "LIFES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Creates, as before",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "horribly",
+       "at": 26,
+       "note": "horribly means in a dreadful state, so the letters are put in disorder"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "limitlessly",
+         "at": 36,
+         "note": "something without limits has lost its outer edges, so both ends go"
+        }
+       ],
+       "parts": [
+        {
+         "words": "selfish",
+         "at": 48,
+         "note": "these letters are used as they stand"
+        },
+        {
+         "gives": "S"
+        },
+        {
+         "gives": "H"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nasty and utterly self-centred person repeats an earlier creation.",
+     "walkthrough": "'As before' marks the word as obsolete; it is the verb that the preamble says is only in the O.E.D.",
+     "definitionFit": "It is a verb long out of use, meaning brings into being or gives existence to."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "limitlessly"
+    }
    }
   },
   {
@@ -443,6 +1608,74 @@
    "clue": {
     "text": "Bells tolling endlessly about start of evening prayers do",
     "enumeration": "5"
+   },
+   "solution": "KNEEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "prayers do",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 24,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endlessly",
+         "at": 14,
+         "note": "without an end, so a final letter is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Bells tolling",
+         "at": 0,
+         "gives": "KNELL",
+         "note": "a knell is the tolling of a bell, as at a funeral"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "start of",
+         "at": 30,
+         "note": "the start of something is its beginning, so only an opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "evening",
+         "at": 39
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Church bells ring on and on as evensong begins.",
+     "walkthrough": "'Evening prayers' has to be cut in two: 'prayers' are people who pray.",
+     "definitionFit": "Prayers here are the worshippers, who go down on bended legs."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "prayers"
+    }
    }
   },
   {
@@ -456,6 +1689,40 @@
    "clue": {
     "text": "She wasn't mixing the essential ingredients",
     "enumeration": "8"
+   },
+   "solution": "WHATNESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the essential ingredients",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "mixing",
+       "at": 11,
+       "note": "mixing means stirring things together, so the letters are jumbled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "She wasn't",
+       "at": 0,
+       "note": "these letters are used as they stand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A careless cook left out what the recipe most needed.",
+     "definitionFit": "It is a philosopher's word for the essence of a thing, what makes it what it is."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mixing"
+    }
    }
   },
   {
@@ -470,10 +1737,54 @@
     "text": "Fade out, like old soldiers?",
     "enumeration": "4,4"
    },
+   "solution": "MUTT",
+   "alteration": {
+    "from": "DEAF",
+    "steps": [
+     {
+      "op": "replacement"
+     }
+    ]
+   },
    "group": [
     "1-down",
     "27-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like old soldiers",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 5,
+       "note": "out can mean in disorder, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fade",
+       "at": 0,
+       "note": "these letters are used as they stand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Veterans slowly pass from the scene, as the song has it.",
+     "walkthrough": "The song says that old soldiers 'simply fade away'. The clue leads to DEAF, which must then be translated, as the preamble asks: MUTT and JEFF is its rhyming slang.",
+     "definitionFit": "Veterans may be DEAF from age and gunfire; MUTT and JEFF, two comic-strip characters, is the rhyming slang."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Fade"
+    }
+   }
   },
   {
    "number": 2,
@@ -486,6 +1797,56 @@
    "clue": {
     "text": "Bundle of hay, dry, in the trunk of a tree",
     "enumeration": "9"
+   },
+   "solution": "ARISTOTLE",
+   "alteration": {
+    "from": "BOTTLE",
+    "steps": [
+     {
+      "op": "replacement"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bundle of hay",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the trunk of a tree",
+       "at": 23,
+       "gives": "BOLE",
+       "note": "a bole is the stem of a tree"
+      },
+      {
+       "words": "dry",
+       "at": 15,
+       "gives": "TT",
+       "note": "TT is short for teetotal, never drinking alcohol"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some hay has been kept out of the rain in a hollow tree.",
+     "walkthrough": "The clue leads to BOTTLE, which must then be translated, as the preamble asks: ARISTOTLE is its rhyming slang.",
+     "definitionFit": "BOTTLE is an old word for a truss of hay, as in 'a needle in a bottle of hay'; ARISTOTLE is its rhyming slang."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dry"
+    }
    }
   },
   {
@@ -499,6 +1860,40 @@
    "clue": {
     "text": "Ointment for diseased ear etc.",
     "enumeration": "6"
+   },
+   "solution": "CERATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ointment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "diseased",
+       "at": 13,
+       "note": "diseased means not in a healthy state, so the letters are disordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ear etc.",
+       "at": 22,
+       "note": "these letters are used as they stand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient needs a salve for an infected ear and other parts.",
+     "definitionFit": "It is a medicinal salve stiffened with wax, from the Latin word for wax."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "diseased"
+    }
    }
   },
   {
@@ -512,6 +1907,46 @@
    "clue": {
     "text": "A submarine commander not once found in bed",
     "enumeration": "7"
+   },
+   "solution": "ANEMONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "found in bed",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "submarine commander",
+       "at": 2,
+       "gives": "NEMO",
+       "note": "Captain Nemo commands the Nautilus in Jules Verne's novel"
+      },
+      {
+       "words": "not once",
+       "at": 22,
+       "gives": "NE",
+       "note": "ne is an old word for not, 'once' marking it as out of date"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A naval officer has never been caught asleep.",
+     "walkthrough": "The bed is in a garden, or on the sea floor for the creature of the same name.",
+     "definitionFit": "It is a garden flower, so it grows in a bed of soil."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bed"
+    }
    }
   },
   {
@@ -526,10 +1961,55 @@
     "text": "Rumour — it sounds like a necklace",
     "enumeration": "6,4"
    },
+   "solution": "RABBIT",
+   "alteration": {
+    "from": "TALK",
+    "steps": [
+     {
+      "op": "replacement"
+     }
+    ]
+   },
    "group": [
     "5-down",
     "44-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rumour",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "TALK",
+     "indicators": [
+      {
+       "text": "it sounds like",
+       "at": 9,
+       "note": "the phrase tells you to go by the ear and not by the spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a necklace",
+       "at": 24,
+       "gives": "TORQUE",
+       "note": "a torque is a twisted metal collar worn by the ancient Celts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gossip has it that somebody has been given jewellery.",
+     "walkthrough": "The clue leads to TALK, which must then be translated, as the preamble asks: RABBIT and PORK is its rhyming slang, hence 'to rabbit on'.",
+     "definitionFit": "Gossip that is going about is TALK, and RABBIT and PORK is the rhyming slang for that."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "like"
+    }
+   }
   },
   {
    "number": 6,
@@ -542,6 +2022,41 @@
    "clue": {
     "text": "Old trouble that's coming up",
     "enumeration": "3"
+   },
+   "solution": "NOY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old trouble",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "coming up",
+       "at": 19,
+       "note": "in a down clue, coming up means the letters climb from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "that's",
+       "at": 12,
+       "gives": "YON",
+       "note": "yon means that, over there"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A problem from the past is about to return.",
+     "definitionFit": "It is an obsolete word for hurt or vexation, related to 'annoy'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "coming"
+    }
    }
   },
   {
@@ -555,6 +2070,56 @@
    "clue": {
     "text": "Canonise, properly, first in holiness alone",
     "enumeration": "6"
+   },
+   "solution": "ENHALO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Canonise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "properly",
+       "at": 10,
+       "note": "properly says the letters must be put in their right order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first in",
+         "at": 20,
+         "note": "what is first in a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "holiness",
+         "at": 29
+        }
+       ]
+      },
+      {
+       "words": "alone",
+       "at": 38,
+       "note": "these letters are used as they stand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sainthood should be given for holiness and nothing else.",
+     "definitionFit": "To make someone a saint is to put a ring of light about the head, as painters do."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "alone"
+    }
    }
   },
   {
@@ -568,6 +2133,31 @@
    "clue": {
     "text": "Together you can hear the world this almost daily",
     "enumeration": "5"
+   },
+   "solution": "ATONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Together",
+      "at": 0,
+      "meaning": "an old adverb, meaning in unity"
+     },
+     {
+      "text": "you can hear the world this almost daily",
+      "at": 9,
+      "meaning": "the BBC radio news programme broadcast each weekday at 13.00, whose title the clue leaves unfinished"
+     }
+    ],
+    "explanation": {
+     "surface": "People everywhere can be heard in harmony nearly every day.",
+     "walkthrough": "The BBC's lunchtime news programme on the radio is called 'The World at One'; 'this' stands for the end of the title.",
+     "definitionFit": "As an old adverb it means in union; split into two words, it says when the news programme goes out."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "world"
+    }
    }
   },
   {
@@ -581,6 +2171,48 @@
    "clue": {
     "text": "I'm in Kon-Tiki's successor, most unwelcome there",
     "enumeration": "4"
+   },
+   "solution": "RIMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "most unwelcome there",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 4,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Kon-Tiki's successor",
+       "at": 7,
+       "gives": "RA",
+       "note": "Ra was the papyrus boat in which Thor Heyerdahl set out across the Atlantic in 1969"
+      },
+      {
+       "words": "I'm",
+       "at": 0,
+       "note": "these letters are used as they stand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stowaway on an explorer's craft finds nobody wants them aboard.",
+     "walkthrough": "'There' means on board the boat, where a leak would be a disaster.",
+     "definitionFit": "It is a crack or fissure, the last thing a sailor wants in a boat's hull."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "there"
+    }
    }
   },
   {
@@ -594,6 +2226,59 @@
    "clue": {
     "text": "Porgy's afflictions following end of Bess",
     "enumeration": "4"
+   },
+   "solution": "SCUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Porgy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 20,
+       "note": "following says that one piece comes later than another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end of",
+         "at": 30,
+         "note": "the end of something is its final part, so only a closing letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Bess",
+         "at": 37
+        }
+       ]
+      },
+      {
+       "words": "afflictions",
+       "at": 8,
+       "gives": "CUP",
+       "note": "a cup can be the sorrows that one must undergo, as in 'let this cup pass from me'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In Gershwin's opera, Porgy suffers after Bess is gone.",
+     "walkthrough": "The opera 'Porgy and Bess' hides a plain fish: 'porgy' is a name for several kinds of sea bream.",
+     "definitionFit": "It is a North American sea bream, one of the fishes called porgies."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Porgy's"
+    }
    }
   },
   {
@@ -607,6 +2292,39 @@
    "clue": {
     "text": "Vessel for boiling slop",
     "enumeration": "11"
+   },
+   "solution": "GRASSHOPPER",
+   "alteration": {
+    "from": "COPPER",
+    "steps": [
+     {
+      "op": "replacement"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vessel for boiling",
+      "at": 0,
+      "meaning": "a large metal container once used for heating the laundry"
+     },
+     {
+      "text": "slop",
+      "at": 19,
+      "meaning": "a policeman, from old back slang, 'ecilop'"
+     }
+    ],
+    "explanation": {
+     "surface": "Some disgusting liquid is being heated in a pan.",
+     "walkthrough": "The clue leads to COPPER, which must then be translated, as the preamble asks: GRASSHOPPER is its rhyming slang.",
+     "definitionFit": "COPPER is both a laundry boiler and a policeman; GRASSHOPPER is the rhyming slang."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "slop"
+    }
    }
   },
   {
@@ -620,6 +2338,70 @@
    "clue": {
     "text": "Outbreaks of vandalism? Ted's discomfited, being about to meet troops",
     "enumeration": "11"
+   },
+   "solution": "DEFACEMENTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Outbreaks of vandalism",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "being about",
+       "at": 43,
+       "note": "being about something means surrounding it, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "discomfited",
+         "at": 30,
+         "note": "discomfited means thrown into confusion, so the letters are disordered"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Ted's",
+         "at": 24,
+         "note": "these letters are used as they stand"
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "to meet",
+         "at": 55,
+         "gives": "FACE",
+         "note": "to face is to meet or confront"
+        },
+        {
+         "words": "troops",
+         "at": 63,
+         "gives": "MEN",
+         "note": "soldiers are men"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Teddy boy who smashes things is worried when the army arrives.",
+     "walkthrough": "A 'Ted' was a Teddy boy, one of the rowdy British youths of the 1950s.",
+     "definitionFit": "Acts of scrawling on or spoiling the surface of buildings are typical damage done by vandals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -633,6 +2415,41 @@
    "clue": {
     "text": "Source of tin, perhaps, providing West with welfare once",
     "enumeration": "5"
+   },
+   "solution": "WHEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Source of tin, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "West",
+       "at": 34,
+       "gives": "W"
+      },
+      {
+       "words": "welfare once",
+       "at": 44,
+       "gives": "HEAL",
+       "note": "heal is an old noun for health or well-being, 'once' marking it as obsolete"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody with money used to pay for the social services of the West.",
+     "walkthrough": "'Tin' looks like slang for money, but it is the metal.",
+     "definitionFit": "It is the Cornish word for a mine, and tin was what many in Cornwall produced."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "tin"
+    }
    }
   },
   {
@@ -647,10 +2464,71 @@
     "text": "You and I embracing one feminine mistress …",
     "enumeration": "7,6"
    },
+   "solution": "TROUBLE",
+   "alteration": {
+    "from": "WIFE",
+    "steps": [
+     {
+      "op": "replacement"
+     }
+    ]
+   },
    "group": [
     "20-down",
     "39-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mistress",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "embracing",
+       "at": 10,
+       "note": "embracing means wrapping the arms round, so one piece holds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "You and I",
+       "at": 0,
+       "gives": "WE",
+       "note": "the two of us, as a pronoun"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one",
+         "at": 20,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "feminine",
+         "at": 24,
+         "gives": "F"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two people share the affections of the same woman.",
+     "walkthrough": "The clue leads to WIFE, which must then be translated, as the preamble asks: TROUBLE and STRIFE is its rhyming slang.",
+     "definitionFit": "The mistress of a household was its married lady, the WIFE; TROUBLE and STRIFE is the rhyming slang."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "mistress"
+    }
+   }
   },
   {
    "number": 25,
@@ -663,6 +2541,61 @@
    "clue": {
     "text": "… She's one appearing in Pierre's dreams — makes 2 again",
     "enumeration": "9"
+   },
+   "solution": "RESHEAVES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "makes 2 again",
+      "at": 43,
+      "note": "2 is 2 down, whose clue is about a bundle of hay"
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "appearing in",
+       "at": 12,
+       "note": "what appears in something is within it, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Pierre's dreams",
+       "at": 25,
+       "gives": "REVES",
+       "note": "reves is the French for dreams, without its accent"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "She's",
+         "at": 2,
+         "gives": "SHE",
+         "note": "the pronoun, from 'she is'"
+        },
+        {
+         "words": "one",
+         "at": 8,
+         "gives": "A",
+         "note": "one is the article a"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Frenchman dreams of the same woman and they are a couple once more.",
+     "walkthrough": "The '2' is not a number but 2 down, taken before translation, a bundle of hay. The ignored accent is the one on the French word.",
+     "definitionFit": "To tie hay or corn into bundles a second time is to do this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "2"
+    }
    }
   },
   {
@@ -676,6 +2609,57 @@
    "clue": {
     "text": "Large girth that's leading feature among Ayrshires?",
     "enumeration": "4"
+   },
+   "solution": "KYTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Large girth",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "among",
+       "at": 35,
+       "note": "among means in the midst of, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ayrshires",
+       "at": 41,
+       "gives": "KYE",
+       "note": "kye is the Scots word for cows, and Ayrshires are a Scottish breed"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "leading feature",
+         "at": 19,
+         "note": "the leading feature is the one in front, so only an opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "that's",
+         "at": 12
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Farmers prize a broad body above all in these dairy cattle.",
+     "definitionFit": "It is a Scots word for a paunch, so a sign of a big waist."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leading"
+    }
    }
   },
   {
@@ -688,7 +2672,8 @@
    "length": 4,
    "clue": {
     "text": "See 1 Down"
-   }
+   },
+   "solution": "JEFF"
   },
   {
    "number": 31,
@@ -701,6 +2686,60 @@
    "clue": {
     "text": "Cat's tail — it precedes a hyp, twitching",
     "enumeration": "5"
+   },
+   "solution": "TYPHA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cat's tail",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "precedes",
+       "at": 16,
+       "note": "precedes means goes in front, so this piece comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "it",
+       "at": 13,
+       "gives": "T",
+       "note": "'it' is the tail, or last letter, of the word 'cat'"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "twitching",
+         "at": 32,
+         "note": "twitching means jerking about, so the letters are moved around"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a hyp",
+         "at": 25,
+         "note": "these letters are used as they stand"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cat's tail flicks just before its owner has a fit of gloom.",
+     "walkthrough": "'Cat's tail' works twice: as the plant, and as what 'it' refers back to. A 'hyp' is an old word for a bout of low spirits.",
+     "definitionFit": "It is the botanical name of the reed-mace, a waterside plant with furry brown spikes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "tail"
+    }
    }
   },
   {
@@ -714,6 +2753,29 @@
    "clue": {
     "text": "Great politician needs vitamin",
     "enumeration": "7"
+   },
+   "solution": "ANEURIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Great politician",
+      "at": 0,
+      "meaning": "the first name of Bevan, the Labour minister who founded Britain's National Health Service"
+     },
+     {
+      "text": "vitamin",
+      "at": 23,
+      "meaning": "another name for vitamin B1, or thiamine"
+     }
+    ],
+    "explanation": {
+     "surface": "A leading statesman is run down and should take a tonic.",
+     "definitionFit": "It is the first name of the Labour statesman Bevan and also a name for thiamine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "needs"
+    }
    }
   },
   {
@@ -727,6 +2789,48 @@
    "clue": {
     "text": "Spot potassium in chiastolite",
     "enumeration": "6"
+   },
+   "solution": "MACKLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in places one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "chiastolite",
+       "at": 18,
+       "gives": "MACLE",
+       "note": "macle is another name for this mineral"
+      },
+      {
+       "words": "potassium",
+       "at": 5,
+       "gives": "K",
+       "note": "K is the chemical symbol for potassium"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A geologist must find one element within a mineral.",
+     "walkthrough": "'Spot' looks like an instruction to notice something, but it is a noun.",
+     "definitionFit": "It is a printer's word for a blur or blemish on the page."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Spot"
+    }
    }
   },
   {
@@ -743,6 +2847,41 @@
     "asPrinted": [
      "lustie"
     ]
+   },
+   "solution": "ISEULT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Arnold's haughty Queen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wanton",
+       "at": 34,
+       "note": "wanton means unruly, so the letters do not keep their order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lustie",
+       "at": 27,
+       "note": "these letters are used as they stand"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A proud queen has a lascivious side.",
+     "walkthrough": "The odd spelling 'lustie' looks like period colour, but it is there for its letters.",
+     "definitionFit": "She is a heroine of Matthew Arnold's poem about Tristram, who calls her haughty."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wanton"
+    }
    }
   },
   {
@@ -755,7 +2894,8 @@
    "length": 6,
    "clue": {
     "text": "See 20"
-   }
+   },
+   "solution": "STRIFE"
   },
   {
    "number": 41,
@@ -768,6 +2908,46 @@
    "clue": {
     "text": "Jock's aim: to sink to the bottom, not the top",
     "enumeration": "5"
+   },
+   "solution": "ETTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jock's aim",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not the top",
+       "at": 35,
+       "note": "in a down clue the top is the beginning, so an opening letter is refused"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to sink to the bottom",
+       "at": 12,
+       "gives": "SETTLE",
+       "note": "to settle is to go down and come to rest, as sediment does"
+      },
+      {
+       "gives": "S"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Scotsman has the strange ambition to be the worst.",
+     "walkthrough": "'Jock's' says that the word is Scots.",
+     "definitionFit": "It is a Scots word for a purpose or intention."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "top"
+    }
    }
   },
   {
@@ -780,7 +2960,8 @@
    "length": 4,
    "clue": {
     "text": "See 5 Down"
-   }
+   },
+   "solution": "PORK"
   },
   {
    "number": 45,
@@ -793,6 +2974,57 @@
    "clue": {
     "text": "Robust, endless water-wheel rising endlessly",
     "enumeration": "4"
+   },
+   "solution": "IRON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Robust",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "rising",
+       "at": 28,
+       "note": "in a down clue, rising means the letters climb from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endlessly",
+         "at": 35,
+         "note": "without an end, so a final letter is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "endless water-wheel",
+         "at": 8,
+         "gives": "NORIA",
+         "note": "a noria is an endless chain of buckets on a wheel, for raising water"
+        },
+        {
+         "gives": "A"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sturdy mill wheel keeps turning for ever.",
+     "walkthrough": "Only 'endlessly' removes a letter; 'endless' describes the chain of buckets on the wheel.",
+     "definitionFit": "As an adjective it means very strong, as in a tough constitution."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "endless"
+    }
    }
   },
   {
@@ -805,7 +3037,8 @@
    "length": 4,
    "clue": {
     "text": "See 44 Across"
-   }
+   },
+   "solution": "TOSS"
   },
   {
    "number": 49,
@@ -818,6 +3051,46 @@
    "clue": {
     "text": "Tennis player losing final, one having been seeded first?",
     "enumeration": "3"
+   },
+   "solution": "ASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one having been seeded first",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "losing final",
+       "at": 14,
+       "note": "losing the final item means going without the last letter"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tennis player",
+       "at": 0,
+       "gives": "ASHE",
+       "note": "Arthur Ashe, the American champion of the 1960s and 1970s"
+      },
+      {
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The top seed at Wimbledon is beaten in the last match.",
+     "walkthrough": "'Seeded' has nothing to do with a tennis draw here: think of a tree.",
+     "definitionFit": "It is a tree, which began its life as a seed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "seeded"
+    }
    }
   }
  ]
