@@ -69,18 +69,25 @@ def _mends(clue):
     one that lost none. A figure over MAX_LIGHT is two or more closed up
     ("(3333)", "(23,3)", "(3-23)"); the mark put back is the one the count
     prints, where it prints one kind, else a comma. A light's words fill it, so
-    a lone clue's count is MAX_LIGHT at most; a linked group's is not."""
+    a lone clue's count is MAX_LIGHT at most, and one that comes to more has a
+    figure closed up though it could be a word ("(2,14)" is "(2,1,4)"); a
+    linked group's is not."""
     enum = clue["enumeration"] or ""
     figures = re.findall(r"\d+", enum)
-    if not any(int(f) > MAX_LIGHT for f in figures):
+    linked = "," in (clue["number"] or "")
+    closed = {f for f in figures if int(f) > MAX_LIGHT}
+    if not closed and not linked and clue_text.count_total(enum) > MAX_LIGHT:
+        # Only where one figure can be the closed one: of two, either is a guess.
+        closed = {f for f in figures if _breaks(f)}
+        closed = closed if len(closed) == 1 else set()
+    if not closed:
         return []
     marks = set(re.findall(r"[,\-]", enum))
     mark = marks.pop() if len(marks) == 1 else ","
     ways = [enum]
-    for figure in sorted({f for f in figures if int(f) > MAX_LIGHT}):
+    for figure in sorted(closed):
         ways = [re.sub(rf"(?<!\d){figure}(?!\d)", mark.join(map(str, parts)), way)
                 for way in ways for parts in _breaks(figure)]
-    linked = "," in (clue["number"] or "")
     return [w for w in ways if linked or clue_text.count_total(w) <= MAX_LIGHT]
 
 
@@ -113,7 +120,7 @@ def joined_counts(across, down):
                     c["enumeration"] = ways[0]
                     c["countMended"] = True   # light_spec: its figures are ours, so no break of it is argued from
                     done += 1
-            elif any(int(f) > MAX_LIGHT for f in re.findall(r"\d+", c["enumeration"] or "")):
+            elif ways or any(int(f) > MAX_LIGHT for f in re.findall(r"\d+", c["enumeration"] or "")):
                 hit.append((clues, i, c, ways))
     if not hit or len(hit) > 3:
         return done
@@ -128,6 +135,37 @@ def joined_counts(across, down):
     for (_, _, c, _), count in zip(hit, fits[0] if len(fits) == 1 else was):
         c["enumeration"] = count
     return done + (len(hit) if len(fits) == 1 else 0)
+
+
+def lost_leader(across):
+    """Put back, in place, the first number of an Across label that lost it
+    ("19 Anon-U hooter (2,3,3,3,3,3,5)" is "12, 19", for another light says
+    "See 12").
+
+    Taken only for the list's one count too long for a light, on a clue printed
+    with one number, where the list has one bare "See N", no clue is numbered N,
+    and the two lights' lengths add up to the count: each is its opposite's, or
+    they are opposite each other and halve it. Returns whether it was put back."""
+    totals = [clue_text.count_total(c["enumeration"]) or None for c in across]
+    long = [i for i, n in enumerate(totals) if n and n > MAX_LIGHT and "," not in (across[i]["number"] or "")]
+    sees = [(i, m[1]) for i, c in enumerate(across)
+            if totals[i] is None and (m := re.fullmatch(r"See (\d{1,2})\W*", (c["clue"] or "").strip()))]
+    if len(long) != 1 or len(sees) != 1:
+        return False
+    (i,), ((j, leader),) = long, sees
+    own = across[i]["number"] or ""
+    numbered = {n for c in across for n in re.findall(r"\d+", c["number"] or "")}
+    if not own.isdigit() or leader in numbered or int(leader) >= int(own):
+        return False
+    last = len(across) - 1
+    if i + j == last:
+        fits = totals[i] % 2 == 0 and totals[i] // 2 <= MAX_LIGHT
+    else:
+        facing = [totals[last - i], totals[last - j]]
+        fits = all(facing) and sum(facing) == totals[i]
+    if fits:
+        across[i]["number"] = f"{leader},{own}"
+    return fits
 
 
 # ---------------------------------------------------------------- the words

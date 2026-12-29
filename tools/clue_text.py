@@ -837,6 +837,18 @@ def count_marks_as_commas(count):
     return "(" + re.sub(r"\s*[:/’‘'*]+\s*", ",", count[1]) + ")"
 
 
+#: A word the scan read whole in Cyrillic letters of the Latin ones' shape
+#: ("\u0433\u0435\u0441\u043e\u0433\u0434" is "record"). A word with any other letter is left.
+CYRILLIC_SHAPES = str.maketrans("\u0433\u0435\u0441\u043e\u0434\u0430\u0440\u0443\u0445\u0410\u0412\u0415\u041a\u041c\u041d\u041e\u0420\u0421\u0422\u0425",
+                                "recodapyxABEKMHOPCTX")
+CYRILLIC_WORD_RE = re.compile(f"(?<!\\w)[{''.join(map(chr, CYRILLIC_SHAPES))}]{{2,}}(?!\\w)")
+
+
+def latin_from_cyrillic(text: str) -> str:
+    """`text` with each word read whole in Cyrillic look-alikes put in Latin letters."""
+    return CYRILLIC_WORD_RE.sub(lambda m: m[0].translate(CYRILLIC_SHAPES), text)
+
+
 def ones_from_l(figures):
     """A clue number's figures with a 1 read as l put back: "2l" is "21"."""
     return figures.replace("l", "1")

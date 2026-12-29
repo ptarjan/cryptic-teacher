@@ -25,6 +25,8 @@ check("two counts are two", ppb.mend_marks("fine (8\n5) more"), "fine (8\n5) mor
 check("slash", ppb.mend_marks("dealt with separately (9/4)"), "dealt with separately (9,4)")
 check("quote", ppb.mend_marks("dispersing files (4’ 1-4)"), "dispersing files (4,1-4)")
 check("a quote that is a figure's damage", ppb.mend_marks("necessity (2,45'5)"), "necessity (2,45'5)")
+check("Cyrillic look-alikes", ppb.mend_marks("\u0433\u0435\u0441\u043e\u0433\u0434 attempt (3)"), "record attempt (3)")
+check("a Cyrillic word of other letters", ppb.mend_marks("\u043c\u0438\u0440 (3)"), "\u043c\u0438\u0440 (3)")
 check("letter after a count", ppb.restore_count("brute to disprove (5) é"), "brute to disprove (5)")
 
 check("letters and a rule after a count", ppb.restore_count("24 Weed found in bed (5) Al |"), "24 Weed found in bed (5)")

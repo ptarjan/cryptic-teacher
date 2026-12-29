@@ -40,6 +40,30 @@ for name, a, d in [("no length opposite agrees", [clue("1", "3333"), clue("9", "
     was = [c["enumeration"] for c in a]
     check(name, (book_text.joined_counts(a, d), [c["enumeration"] for c in a]), (0, was))
 
+# A figure that could be a word, in a count that comes to more than a light holds.
+a = [clue("1", "2,14"), clue("5", "5"), clue("9", "7")]
+check("(2,14) opposite a 7", (book_text.joined_counts(a, []), a[0]["enumeration"]), (1, "2,1,4"))
+for name, a in [("(2,14) opposite an 8", [clue("1", "2,14"), clue("9", "8")]),
+                ("(8,8) is over two lights", [clue("1", "8,8"), clue("9", "7")]),
+                ("(11,4) fills one light", [clue("1", "11,4"), clue("9", "6")]),
+                ("either of two figures could be closed up", [clue("1", "12,11"), clue("9", "5")])]:
+    was = [c["enumeration"] for c in a]
+    check(name, (book_text.joined_counts(a, []), [c["enumeration"] for c in a]), (0, was))
+
+# A linked label that lost its first number: the other light's "See 12" names it.
+def linked(number="19", see="See 12", count="2,3,3,3,3,3,5", ends=("5", "5")):
+    return [clue("1", ends[0]), {**clue(number, count), "clue": "Anon-U hooter"},
+            {**clue(None, None), "clue": see}, clue(None, ends[1])]
+
+
+for name, given, want in [("opposite each other, they halve it", linked(), "12,19"),
+                          ("an odd count has no halves", linked(count="2,3,3,3,3,3,4"), "19"),
+                          ("the redirect names another clue", linked(see="See 1"), "19"),
+                          ("the clue has no number of its own", linked(number=None), None),
+                          ("a count one light holds", linked(count="2,3,5"), "19")]:
+    book_text.lost_leader(given)
+    check(name, given[1]["number"], want)
+
 # Words: one answer is taken, two or none leave the clue as read.
 for text, want in [("According to Spooner, sensible man can be found ona ship",
                     "According to Spooner, sensible man can be found on a ship"),

@@ -287,6 +287,7 @@ LABEL_ONE_RE = re.compile(r"(?<=, )(\d)[Il|](?=(?:ac|dn)\b)")
 def mend_marks(leaf: str) -> str:
     """`leaf` with the slips of its counts, numbers and cross-references that
     only have one reading put right before the shared pipeline reads it."""
+    leaf = clue_text.latin_from_cyrillic(leaf)
     leaf = BROKEN_LINE_COUNT_RE.sub(lambda m: f"({m[1]}{m[2] or m[3]}{m[4]})", leaf)
     leaf = ODD_MARK_COUNT_RE.sub(clue_text.count_marks_as_commas, leaf)
     leaf = RULE_AFTER_NUMBER_RE.sub(r"\1 ", leaf)
@@ -1203,6 +1204,7 @@ def build_puzzle(seq_number: int, clue_leaf_idx: int, trailing_idxs: list[int],
             down += [c for c in continued_down(down, rest, leaves) if c not in down]
         drop_page_scrap(across, down)
         split_merged(across, down)
+        book_text.lost_leader(across)
         book_text.joined_counts(across, down)
         record["across"], record["down"] = across, down
         # The setter's instructions, printed above the Across heading.
