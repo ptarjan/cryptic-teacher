@@ -54,6 +54,28 @@ def test_a_staged_rename_takes_its_side_lists_with_it():
         assert not git("diff", "--name-only")
 
 
+def shown(renamed, *held, listed=()):
+    """The ids without_copies leaves of the files `held`."""
+    return [p.stem for p in renamed_ids.without_copies([Path(f"{i}.json") for i in held], renamed,
+                                                       {frozenset(pair) for pair in listed})]
+
+
+def test_a_book_copy_of_a_live_book_is_hidden_for_a_listed_pair_only():
+    pair = ("book-23185", "book-19005")
+    row = dict([pair])
+    assert shown(row, *pair, listed=[pair]) == ["book-19005"]
+    assert shown(row, *pair) == [*pair], "an unlisted row between books only corrects a position"
+    assert shown(row, "book-23185", listed=[pair]) == ["book-23185"], "the kept book must be held"
+    both_ways = {"book-23185": "book-19005", "book-19005": "book-23185"}
+    assert shown(both_ways, *pair, listed=[pair]) == [*pair], "a loop hides neither"
+    third = ("book-19005", "book-40001")
+    chain = dict([pair, third])
+    assert shown(chain, *pair, "book-40001", listed=[pair, third]) == ["book-23185", "book-40001"], \
+        "a book that is hidden itself hides no other"
+    paper = {"book-23005": "telegraph-19859"}
+    assert shown(paper, "book-23005", "telegraph-19859") == ["telegraph-19859"], "a newspaper's needs no listing"
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

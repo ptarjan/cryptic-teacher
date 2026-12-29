@@ -122,18 +122,31 @@ def write(renamed, path=MAP):
                                          for k in sorted(held)) + "\n}\n", encoding="utf-8")
 
 
-def without_copies(paths, renamed=None):
-    """`paths`, puzzle files, less each held book pointed at a held newspaper puzzle: its file is kept, being
+def without_copies(paths, renamed=None, reprints=None):
+    """`paths`, puzzle files, less each held book pointed at the held puzzle it copies: its file is kept, being
     what the book printed (puzzle_write.retire_yielded_book), and the puzzle is the copy's, so it is listed, served
-    and counted there only. A row to a book corrects a position and says nothing of the puzzle held at the old one."""
+    and counted there only. A row to a newspaper says that by itself. A row to a book may only correct a position,
+    and then says nothing of the puzzle held at the old one: it hides the book only when the two are a listed
+    reprint pair (`reprints`, clue_index.REPRINTS) and the kept book is pointed nowhere itself. So no puzzle is
+    hidden by a copy that is hidden too, and two books pointed at each other both stay."""
     import series as series_meta
     renamed = read() if renamed is None else renamed
     held = {path.stem for path in paths}
 
     def is_book(pid):
         return series_meta.is_book(series_meta.parse_id(pid)[0])
-    return [path for path in paths
-            if not ((to := renamed.get(path.stem)) in held and is_book(path.stem) and not is_book(to))]
+
+    def listed(pair):
+        nonlocal reprints
+        if reprints is None:
+            from clue_index import REPRINTS
+            reprints = REPRINTS
+        return frozenset(pair) in reprints
+
+    def copy(pid):
+        to = renamed.get(pid)
+        return to in held and is_book(pid) and (not is_book(to) or (to not in renamed and listed((pid, to))))
+    return [path for path in paths if not copy(path.stem)]
 
 
 def current(renamed, live):
