@@ -32,6 +32,10 @@ reading puzzles or between two folds, and the next tick goes on from there.
 One original may be credited with several dates: the paper re-ran whole stretches (1972 in 1979),
 and each date is proven on its own text. One date is credited once. A date whose Canberra file is
 held is no credit: the file is folded into its original, on the same grid only.
+
+The paper also ran some of its Canberra files' puzzles twice. A day with no file of its own whose article
+holds a held Canberra file's clues is credited to that file, whichever of the two days is the earlier: the
+file is whichever the filer met first, and its refusal of the other as a copy leaves that day with none.
 """
 import argparse
 import collections
@@ -47,7 +51,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 import canberra_london_numbers as london
 import row_cache
-from reprints import clue_share, clue_texts, proven, same_grid_print
+from reprints import clue_share, clue_texts, original_of, proven, same_grid_print
 
 #: The Canberra Times on Trove; an article dated before it is misdated.
 FIRST_ARTICLE, LAST_ARTICLE = "1926-01-01", "1995-12-31"
@@ -151,15 +155,20 @@ def canberra_id(date):
     return f"canberra-{int(date[2:].replace('-', ''))}"
 
 
-def credits(arts, rows, printed):
+def credits(arts, rows, printed, rerun=False):
     """[(original's path, article id, date)] to credit for `arts` ([(id, date, text)]) against the
-    held puzzles `rows` (original_rows()); `printed` holds the Canberra ids credited already."""
+    held puzzles `rows` (original_rows()); `printed` holds the Canberra ids credited already. With
+    `rerun`, `rows` are the held Canberra files and `printed` also holds their ids: a file may be dated
+    after the article, and one that is itself a copy of another puzzle takes no credit."""
     todo = {aid: (date, text) for aid, date, text in arts if date >= FIRST_ARTICLE and canberra_id(date) not in printed}
     found = originals({aid: text for aid, (_, text) in todo.items()}, rows)
     out, taken = [], set()
     for aid, path in sorted(found.items(), key=lambda kv: (todo[kv[0]][0], kv[0])):
         date, text = todo[aid]
-        if canberra_id(date) in taken or not proven(text, json.loads(path.read_text(encoding="utf-8")), date):
+        if canberra_id(date) in taken:
+            continue
+        held = json.loads(path.read_text(encoding="utf-8"))
+        if rerun and original_of(held) or not proven(text, held, (held.get("date") or "") if rerun else date):
             continue
         taken.add(canberra_id(date))
         out.append((path, aid, date))
@@ -245,9 +254,13 @@ def main(argv=None):
     arts = london.articles(last=LAST_ARTICLE, counts=london.KEPT_COUNTS)
     files = reprints.original_files("canberra")
     filed = {p.stem: p for p in puzzle_paths.puzzle_files("canberra")}
-    rows = original_rows(files)
-    prints = credits(arts, rows, coverage.reprinted_ids("canberra"))
-    found = [p for p in prints if canberra_id(p[2]) not in filed]
+    read = original_rows([*files, *filed.values()])
+    rows = {path: read[path] for path in files}
+    credited = coverage.reprinted_ids("canberra")
+    prints = credits(arts, rows, credited)
+    taken = {canberra_id(date) for _, _, date in prints}
+    reruns = credits(arts, {path: read[path] for path in filed.values()}, credited | set(filed) | taken, rerun=True)
+    found = [p for p in prints if canberra_id(p[2]) not in filed] + reruns
     for path, aid, date in found:
         print(f"{canberra_id(date)} (article {aid}) reprints {path.stem}")
         if not a.dry_run:

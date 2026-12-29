@@ -65,6 +65,15 @@ try:
     check("a misread letter a clue is forgiven", C.proven(page(alpha).replace("SOLDIER", "SOLDJER"),
                                                            json.loads(a.read_text()), "1975-02-10"), True)
 
+    kappa = clues("wemb")
+    ours = held("canberra", 890102, "1989-01-02", kappa)
+    copy = held("canberra", 890103, "1989-01-03", alpha)
+    copy.write_text(json.dumps({**json.loads(copy.read_text()), "source": {"reprintOf": "times-13001"}}))
+    again = [("8", "1984-10-09", page(kappa)), ("9", "1984-10-10", page(alpha))]
+    check("a Canberra file's puzzle run on an earlier day too is credited to the file; a file that is a copy takes none",
+          names(C.credits(again, C.original_rows([ours, copy]), {"canberra-890102", "canberra-890103"}, rerun=True)),
+          [("canberra-890102", "1984-10-09")])
+
     before = json.loads(a.read_text())
     C.write(a, "1975-02-10")
     after = json.loads(a.read_text())
