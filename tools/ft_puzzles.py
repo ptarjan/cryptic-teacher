@@ -245,6 +245,8 @@ def read_counted(lines):
         if e or tftt.is_continuation_line(ln):
             clue, enum = ln, e and e.group(1).strip()
             break
+    if clue is None:
+        lines, clue, enum = without_remark(lines)
     answer = None
     for ln in lines:
         if ln is clue:
@@ -262,6 +264,23 @@ def read_counted(lines):
     if answer is None and enum:
         answer = wrapped_answer(lines, enum, clue)
     return clue, enum, answer
+
+
+def without_remark(lines):
+    """(lines, clue, enumeration) where the blogger typed on after the count,
+    "(7). 'Honk' is slang for smell": the clue is the line next to the answer,
+    cut after a count that is the answer's own. (lines, None, None) if none is."""
+    for i, ln in enumerate(lines):
+        if not WHOLE_ANSWER.fullmatch(ln.strip()):
+            continue
+        for j in (i + 1, i - 1):
+            for m in re.finditer(r"\)", lines[j]) if 0 <= j < len(lines) else ():
+                cut = lines[j][:m.end()]
+                e = tftt.ENUM.search(cut)
+                if e and cut[:e.start()].strip() and tftt.enum_fits(" ".join(ln.split()), e[1].strip()):
+                    return [*lines[:j], cut, *lines[j + 1:]], cut, e[1].strip()
+        break
+    return lines, None, None
 
 
 def marked_answer(lines, enum, clue):

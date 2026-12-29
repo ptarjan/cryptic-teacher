@@ -155,6 +155,14 @@ print("MARKED", show("""
 <tr><td colspan="2"></td><td>*USES CRATE (anagram indicated by ordering)</td></tr>
 <tr><td>15</td><td></td><td>Pure sort of small packet (6)</td></tr>
 <tr><td colspan="2"></td><td>*CHASTE</td></tr></table>"""))
+# fifteensquared-202141 and -182494 typed on after the clue's count; a count that is not the answer's is no clue's.
+print("REMARK", show("""
+<table><tr><td>DOWN</td></tr>
+<tr><td>19</td><td><span>SMELLED</span></td><td>Guy left on board 26 vehicle honked (7). Honk is slang for smell.</td></tr>
+<tr><td colspan="2"></td><td>ME (Guy) + L (left) in (on board) SLED (26 vehicle)</td></tr>
+<tr><td>23</td><td><span>AVERT</span></td><td>Turn aside commercial junking Democrat (5)[</td></tr>
+<tr><td colspan="2"></td><td>A[d]VERT</td></tr>
+<tr><td>24</td><td><span>BLESS</span></td><td>B (4) and LESS (3) here</td></tr></table>"""))
 print("CUTS", [[(n, d, w) for (n, d), w in c] for c in F.tg.splits(
     {"lights": [[18, "across"], [23, None]], "answer_printed": "PUTRID"})])
 print("RUNON_CUTS", [[w for _l, w in c] for c in F.tg.splits(
@@ -307,6 +315,9 @@ check("a linked answer shared out at the grid's light break",
 check("a one-word answer run across two lights, its second light's direction unsaid, split by the grid",
       "[(2, 'down', 'BGLQV'), (3, 'down', 'DINSX')] False",
       field('RUNON_SPLIT'))
+check("a clue the blogger typed on after is cut at its count, and only at the answer's own",
+      '19d=SMELLED|Guy left on board 26 vehicle honked (7); 23d=AVERT|Turn aside commercial junking Democrat (5); 24d=BLESS|None',
+      field('REMARK'))
 check("an answer typed with the blog's anagram mark is read; marked letters under the clue are not",
       '14d=SECATEURS|Uses crate ordering garden tool (9); 15d=|Pure sort of small packet (6)',
       field('MARKED'))
