@@ -1,0 +1,101 @@
+"""What a preamble counts of the lights no numbered clue is for: those left unclued, and those the answers of clue lines
+tied to no light (`looseClues`) go in "where they fit". Read by the filer of typed pages (file_typed_pages) and by the
+write gate (puzzle_integrity), so a page is filed and held on one reading of its words."""
+
+import re
+from collections import Counter
+
+import enumeration
+
+_UNITS = "one two three four five six seven eight nine".split()
+NUMBER_WORDS = {w: n for n, w in enumerate(
+    _UNITS + "ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(), 1)}
+NUMBER_WORDS.update({f"{ten}{sep}{unit}".rstrip("- "): t + u for t, ten in ((20, "twenty"), (30, "thirty"), (40, "forty"), (50, "fifty"))
+                     for u, unit in enumerate(["", *_UNITS]) for sep in ("-", " ")})
+COUNT = rf"(\d{{1,2}}|{'|'.join(sorted(NUMBER_WORDS, key=len, reverse=True))})"
+LIGHTS = r"(?:lights?|words?|entry|entries|answers?)"
+#: A count of lights said to have no clue ("the twelve unclued lights", "Six lights are unclued", "Two further grid
+#: entries are unclued").
+UNCLUED_COUNT = re.compile(rf"\b{COUNT}\s+(?:(?:other|remaining|thematic|symmetric(?:al)?|symmetrically[\s-]+"
+                           rf"(?:placed|disposed|arranged|located))\s+)*un-?clued\s+{LIGHTS}\b|"
+                           rf"\b{COUNT}\s+(?:(?:further|other|remaining|grid)\s+)*{LIGHTS}\s+(?:are\s+|have\s+been\s+left\s+|have\s+)?(?:un-?clued\b|not\s+clued\b|no\s+clues?\b)",
+                           re.IGNORECASE)
+#: A count of one direction's unclued lights ("the eight unclued Across lights").
+WAY_COUNT = re.compile(rf"\b{COUNT}\s+un-?clued\s+(across|down)\b", re.IGNORECASE)
+
+
+def number(word):
+    return int(word) if word.isdigit() else NUMBER_WORDS[word.lower()]
+
+
+def counted_in_parts(text):
+    """The sum of the unclued lights `text` counts a part at a time, or None: "Each of six unclued entries ... Three
+    other unclued entries ... the remaining two unclued entries" (Listener 4094). The parts end at "the remaining"; a
+    count after it speaks of a light already counted."""
+    total = 0
+    for i, m in enumerate(m for m in UNCLUED_COUNT.finditer(text) if not WAY_COUNT.match(text, m.start())):
+        word = next(g for g in m.groups() if g)
+        total += number(word)
+        if re.search(r"\bthe\s+remaining\s+$", text[:m.start()], re.IGNORECASE):
+            return total if i else None
+    return None
+
+
+#: A preamble whose every loose clue gives several answers of one length ("seven-letter words that can be split up into
+#: two three-letter words plus an extra letter ... to be entered in the grid where they fit", Listener 3923).
+SPLIT_LINES = re.compile(rf"\binto\s+{COUNT}\s+{COUNT}-letter\s+words\b", re.IGNORECASE)
+
+
+def unclued_said(text):
+    """(how many lights `text` says are unclued, None), or (None, why) where it says it two ways or gives no count."""
+    if (total := counted_in_parts(text)) is not None:
+        return total, None
+    counts = {number(next(g for g in m.groups() if g)) for m in UNCLUED_COUNT.finditer(text)
+              if not WAY_COUNT.match(text, m.start())}
+    if not counts and (ways := {m.group(2).lower(): number(m.group(1)) for m in WAY_COUNT.finditer(text)}):
+        counts = {sum(ways.values())}
+    if len(counts) > 1:
+        return None, f"the preamble counts unclued lights as {sorted(counts)}"
+    if not counts and re.search(r"\bun-?clued\b", text, re.IGNORECASE):
+        return None, "the preamble speaks of unclued lights and does not count them"
+    return counts.pop() if counts else 0, None
+
+
+def lines_said(text, headings):
+    """{how many clue lines `text` counts}: its "unnumbered clues" (Listener 4245), or clues it calls by the title the
+    list is printed under ("eight definition-only clues", under DEFINITION-ONLY)."""
+    names = {"unnumbered", *(re.sub(r"s$", "", h.strip().lower()) for h in headings)}
+    name = "|".join(sorted(map(re.escape, filter(None, names))))
+    quote = "[\"'\u2018-\u201d]?"
+    said = re.finditer(rf"\b{COUNT}\s+{quote}(?:{name}){quote}\s+clues\b", text, re.IGNORECASE)
+    return {number(m.group(1)) for m in said}
+
+
+def loose_misfit(preamble, lines, sizes):
+    """Why the lights with no clue at a number (`sizes`, their lengths) are not those the clue `lines` (`offGrid` items)
+    and `preamble` make, or None: one light for each line's answer, or as many as the preamble says each line gives, and
+    one for each unclued light it counts; a count it gives of the lines is theirs; and each line's own count, printed on
+    every line or on none, is the length of a light, all the lights where none is unclued."""
+    text = " ".join(str(preamble or "").split())
+    answers = [line for line in lines if not line.get("noAnswer")]
+    unclued, why = unclued_said(text)
+    if why:
+        return why
+    if (said := lines_said(text, [line.get("heading") or "" for line in lines])) and said != {len(answers)}:
+        return f"{len(answers)} clue lines, where the preamble counts {sorted(said)}"
+    split = {(number(m.group(1)), number(m.group(2))) for m in SPLIT_LINES.finditer(text)}
+    if len(split) > 1:
+        return "the preamble splits the answers of its clue lines two ways"
+    each, size = split.pop() if split else (1, None)
+    if len(sizes) != len(answers) * each + unclued:
+        return (f"{len(sizes)} lights with no clue, where {len(answers)} clue lines of {each} answer{'s' * (each > 1)} "
+                f"and {unclued} unclued lights make {len(answers) * each + unclued}")
+    # a count that withholds its breaks, "(7, two words)", stays in the text (enumeration.worded)
+    counts = [sum(enumeration.counts(line["clue"].get("enumeration") or ""))
+              or (enumeration.worded(line["clue"].get("text")) or (0,))[0] for line in answers]
+    if any(counts) and (size or not all(counts)):
+        return "some clue lines print a count and some none, or beside one the preamble gives"
+    wanted = Counter([size] * (len(answers) * each) if size else filter(None, counts))
+    if wanted - Counter(sizes):
+        return "the lengths of the lights with no clue are not the counts of the clue lines"
+    return None

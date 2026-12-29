@@ -261,4 +261,9 @@ STANDS = {
     # at once for any other. So no read or join changes.
     "7d92d87eed552abe": "091804815e438dfb",  # the readKey: laptop_ocr.read_key, warm_first
     "a0162621664a5419": "52284f98c3f1cb89",  # file_gale_listener's join_key
+    # puzzle_integrity.no_number_faults adds up the lights with no clue of a puzzle with `unnumbered` lights by its
+    # preamble's counts (unclued_counts, taken out of file_typed_pages). Only a puzzle filed from typed pages has such a
+    # light; the check returns at once for any other. So no read or join changes.
+    "132a867a88c99fc6": "091804815e438dfb",  # the readKey: laptop_ocr.read_key, warm_first
+    "2b24acf697df6f72": "52284f98c3f1cb89",  # file_gale_listener's join_key
 }

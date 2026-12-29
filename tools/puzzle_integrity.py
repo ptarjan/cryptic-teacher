@@ -226,6 +226,7 @@ import style_profile
 import reprints
 import series as series_meta
 import az_letters
+import unclued_counts
 import wordplay
 from apply_solution import (
     check_fill,
@@ -1050,25 +1051,19 @@ def lone_faults(puzzle):
                   for way, (y, x) in lone if (way, (y, x)) in run]
 
 
-#: A preamble counting the clues the page prints under no number (Listener 4245: "Each of 27 unnumbered clues").
-UNNUMBERED_CLUES = re.compile(r"\b(\d+)\s+unnumbered\s+clues\b", re.I)
-
-
 def no_number_faults(puzzle):
-    """What is wrong with the `unnumbered` lights: they are exactly the lights a clue line tied to no light is for
-    (`looseClues`), as many as the lines, and as the preamble counts unnumbered clues. The numbers filed for them
-    are held to their places in the grid."""
+    """What is wrong with the `unnumbered` lights: they are exactly the lights with no clue of their own (`clue.lines`),
+    as many and as long as the clue lines and the preamble make them (unclued_counts.loose_misfit), and the numbers filed
+    for them are held to their places in the grid."""
     flagged = [e for e in puzzle.get("entries") or [] if "unnumbered" in e]
     if not flagged:
         return []
     if "squareLabels" not in puzzle or puzzle.get("looseClues") is not True:
         return ["unnumbered lights need the page's numbers (squareLabels) and its loose clue lines (looseClues)"]
-    out = [f"{entry_id(e)}: unnumbered, but its clue is not one of the loose lines, or the other way about"
+    out = [f"{entry_id(e)}: `unnumbered` is for a light whose clue is loose lines (`lines`), and for each one"
            for e in puzzle["entries"] if ("unnumbered" in e) != ("lines" in (e.get("clue") or {}))]
-    said = {int(n) for n in UNNUMBERED_CLUES.findall(puzzle.get("preamble") or "")}
-    lines = len(puzzle.get("offGrid") or ())
-    if said != {len(flagged)} or lines != len(flagged):
-        out.append(f"{len(flagged)} unnumbered lights and {lines} clue lines, where the preamble counts {sorted(said)}")
+    if why := unclued_counts.loose_misfit(puzzle.get("preamble"), puzzle.get("offGrid") or [], [e["length"] for e in flagged]):
+        out.append(why)
     # check_numbering compares numbers, directions and lengths only, so two such lights of one length could swap.
     last = max((int(n) for row in puzzle["squareLabels"] for n in row if n.isdigit()), default=0)
     placed = sorted(flagged, key=lambda e: (e["direction"], e["position"]["y"], e["position"]["x"]))

@@ -122,7 +122,9 @@ import enumeration
 import file_held_copies as held_copies
 import json_merge
 import source_rows
+import unclued_counts
 from puzzle_io import clue_words
+from unclued_counts import COUNT, NUMBER_WORDS, UNCLUED_COUNT, WAY_COUNT, counted_in_parts
 
 #: What a reader leaves for what it cannot make out.
 UNREAD = re.compile(r"[{}]|\[\?\]")
@@ -1207,6 +1209,19 @@ def unseen_grid(rows):
     return {"grid": bar_grid(rows), "fit": {"exact": False, "rows": None, "printed": [[*cells[0], number]], "disagree": []}}
 
 
+def unlike_ours(ours, rows, at):
+    """(the numbers our reader read off a grid of the typed `rows`' size, None), or (None, why): it read none, or one that
+    is not the number `at` ({cell: number}) has there."""
+    read = [g["fit"]["printed"] for g in ours if g["fit"].get("printed")
+            and (len(g["grid"]["rows"]), len(g["grid"]["rows"][0])) == (len(rows), len(rows[0]))]
+    if not read:
+        return None, "held: the typed grid is not our reader's, which read no number to try it by"
+    printed = max(read, key=len)
+    if off := [[y, x, n] for y, x, n in printed if at.get((y, x)) != n]:
+        return None, f"gate: the typed grid does not number the cells our reader read: {off[:6]}"
+    return printed, None
+
+
 def typed_listener_grids(fgl, ours, typed, clues):
     """(grids to join, None) for a Listener, or (None, why). `ours`: find_grids' of its pages; `typed`: {reader: rows}.
     With none typed, ours. A typed grid stands where it is one our reader found; else where two readers typed it alike,
@@ -1222,13 +1237,9 @@ def typed_listener_grids(fgl, ours, typed, clues):
     if why := typed_fit(fgl, rows, clues):
         return None, f"gate: the typed grid: {why}"
     at = {cells[0]: n for (n, _), cells in rg.light_cells(rows).items()}
-    read = [g["fit"]["printed"] for g in ours if g["fit"].get("printed")
-            and (len(g["grid"]["rows"]), len(g["grid"]["rows"][0])) == (len(rows), len(rows[0]))]
-    if not read:
-        return None, "held: the typed grid is not our reader's, which read no number to try it by"
-    printed = max(read, key=len)
-    if off := [[y, x, n] for y, x, n in printed if at.get((y, x)) != n]:
-        return None, f"gate: the typed grid does not number the cells our reader read: {off[:6]}"
+    printed, why = unlike_ours(ours, rows, at)
+    if why:
+        return None, why
     return [{"grid": bar_grid(rows), "fit": {"exact": True, "rows": rows, "printed": printed, "disagree": []}}], None
 
 
@@ -1675,20 +1686,22 @@ def parted_puzzle(fgl, laid, rows, numbers, preamble):
 
 
 def unnumbered_puzzle(fgl, laid, rows, lines, numbers, preamble):
-    """(the unsolved puzzle, {light: the printed light whose clue it has}, None) of a page whose preamble counts its
-    "unnumbered clues" (`lines`): each printed number is a clued light's, and the lights left are as many as the lines
-    and as the preamble counts, of the very lengths the lines print. They are filed `unnumbered`, under the numbers after
-    the last printed one. Else (None, {}, why)."""
-    import puzzle_integrity
+    """(the unsolved puzzle, {light: the printed light whose clue it has}, None) of a page whose clue `lines` go where
+    they fit, among lights it prints no number for: its numbers run 1, 2, 3 ... on light starts, each a clued light's, and
+    the lights with no clue are as many, and as long, as the lines and the preamble make them (loose_misfit). None says
+    which line it answers, or that it is unclued: each is filed `unnumbered`, under a number after the last printed one,
+    even where its first square has the number of a clued light that crosses it there. Else (None, {}, why)."""
     import reconstruct_grid as rg
     clues, given, usual, rest = laid["clues"], {}, {}, []
     if grouped := sorted(k for k, c in clues.items() if c.get("group")):
         return None, {}, f"linked clues {grouped}"
-    for (n, way), cells in rg.light_cells(rows).items():
+    lights = rg.light_cells(rows)
+    if [numbers[c] for c in sorted(numbers)] != list(range(1, len(numbers) + 1)) \
+            or set(numbers) - {cells[0] for cells in lights.values()}:
+        return None, {}, "the printed numbers do not run 1, 2, 3 ... each on a light's start"
+    for (n, way), cells in lights.items():
         key = f"{numbers.get(cells[0])}-{way}"
         if key in clues:
-            if key in usual.values():
-                return None, {}, f"{key} is printed at two lights"
             given[f"{n}-{way}"], usual[f"{n}-{way}"] = clues[key], key
         else:
             rest.append((way, cells[0], f"{n}-{way}", len(cells)))
@@ -1696,14 +1709,8 @@ def unnumbered_puzzle(fgl, laid, rows, lines, numbers, preamble):
         return None, {}, f"clues without a light: {odd}"
     if stray := sorted(set(numbers.values()) - {int(k.split("-")[0]) for k in clues}):
         return None, {}, f"printed numbers with no clue: {stray}"
-    said = {int(n) for n in puzzle_integrity.UNNUMBERED_CLUES.findall(preamble)}
-    if said != {len(lines)} or len(rest) != len(lines):
-        return None, {}, f"{len(rest)} lights with no clue and {len(lines)} clue lines, where the preamble counts {sorted(said)}"
-    # a count that withholds its breaks, "(7, two words)", stays in the text (enumeration.worded)
-    counts = sorted(sum(enumeration.counts(line["clue"].get("enumeration") or ""))
-                    or (enumeration.worded(line["clue"]["text"]) or (0,))[0] for line in lines)
-    if counts != sorted(size for *_, size in rest):
-        return None, {}, "the lengths of the lights with no clue are not the counts of the clue lines"
+    if why := unclued_counts.loose_misfit(preamble, lines, [size for *_, size in rest]):
+        return None, {}, why
     puzzle, last = fgl.build({**laid, "clues": given}, rows), max(numbers.values())
     under = {lid: last + k for k, (_, _, lid, _) in enumerate(sorted(rest), 1)}
     for e in puzzle["entries"]:
@@ -1761,17 +1768,17 @@ def one_square_puzzle(fgl, laid, rows, numbers, pid, note):
     return lined(fgl.build(laid, rows), laid_out), None
 
 
-def printed_form(fgl, pid, laid, loose, typed, carried, notes, preamble):
+def printed_form(fgl, pid, laid, loose, typed, carried, notes, preamble, ours=()):
     """(puzzle, {its light: the printed light whose clue it has}, why) of a page in one of the forms above, or None for any
     other page. `typed` and `carried`: each reader's grid and numbers, `notes`: each one's typed note, `loose`: its
-    clue lines. A form takes two readers who type the grid and the numbers alike and both type the words that say it."""
-    import puzzle_integrity
-    def said_by(*patterns):
-        whole = [t for n in notes.values() if (t := n.get("preamble")) and not UNREAD.search(t)]
-        return len(whole) > 1 and all(p.search(t) for t in whole for p in patterns)
+    clue lines, `ours`: our reader's grids off the scan. A form takes two readers who type the grid and the numbers alike
+    and both type the words that say it. Loose clues are such a form where the page's numbers are not the grid's own and
+    the lights it leaves unnumbered are not just those its preamble counts unclued (loose_numbering)."""
+    import reconstruct_grid as rg
+    whole = [t for n in notes.values() if (t := n.get("preamble")) and not UNREAD.search(t)]
     note = [n["solution note"] for n in notes.values() if n.get("solution note")]
     parted = TWO_CLUES.search(preamble or "") and HALVES.search(preamble or "")
-    counted = loose and puzzle_integrity.UNNUMBERED_CLUES.search(preamble or "")
+    counted = loose and typed and carried and loose_numbering([*typed.values()][0], carried, laid["clues"], preamble)[1]
     if not (parted or counted or note):
         return None
     if len(carried) < 2 or len(typed) < 2 or any(v != carried[0] for v in carried[1:]) \
@@ -1783,13 +1790,21 @@ def printed_form(fgl, pid, laid, loose, typed, carried, notes, preamble):
             return None, {}, "held: a solution note wants two readers' typing alike, and a page with no preamble or loose clues"
         puzzle, why = one_square_puzzle(fgl, laid, rows, carried[0], pid, note[0])
         own = {k: k for k in laid["clues"]}
-    elif not said_by(*((TWO_CLUES, HALVES) if parted else (puzzle_integrity.UNNUMBERED_CLUES,))):
+    elif len(whole) < 2 or (parted and not all(p.search(t) for t in whole for p in (TWO_CLUES, HALVES))):
         return None, {}, "held: two readers' preambles do not both say how the page's clues are laid out"
     elif parted:
         puzzle, own, why = (None, {}, "loose clues") if loose else parted_puzzle(fgl, laid, rows, carried[0], preamble)
     else:
         puzzle, own, why = unnumbered_puzzle(fgl, laid, rows, loose, carried[0], preamble)
-    return puzzle, own, f"held: {why}" if why else None
+        if not why:
+            to_usual = {f"{carried[0][c[0]]}-{d}": f"{n}-{d}" for (n, d), c in rg.light_cells(rows).items()
+                        if c[0] in carried[0]}
+            sizes = [e["length"] for e in puzzle["entries"] if "lines" in e["clue"]]
+            why = (next(filter(None, (unclued_counts.loose_misfit(t, loose, sizes) for t in whole)), None)
+                   or numbered_fit(fgl, rows, {k: (c.get("text"), c.get("enumeration")) for k, c in laid["clues"].items()},
+                                   to_usual, preamble)
+                   or unlike_ours(ours, rows, carried[0])[1])
+    return puzzle, own, f"held: {re.sub('^(held|gate): ', '', why)}" if why else None
 
 
 def pointers_to(clues, heads):
@@ -1961,8 +1976,8 @@ def loose_numbering(rows, numbers, clued, preamble):
     ((to_usual, unnumbered), None) where the page leaves its unclued lights unnumbered (to_usual: {printed light id:
     light_cells' id} of the numbered lights; unnumbered: light_cells' ids of the rest); else (None, why). Such a page is
     taken only where two readers type the numbers alike, they run 1, 2, 3 ... on light starts, each light `clued` starts
-    at its printed number, and the preamble counts exactly the unnumbered lights as unclued: a light with no number that
-    a loose line answers has no number to be filed under."""
+    at its printed number, and the preamble counts exactly the unnumbered lights as unclued: a page where a
+    loose line answers one is unnumbered_puzzle's."""
     import reconstruct_grid as rg
     if not numbers:
         return None, None
@@ -3743,21 +3758,9 @@ LIGHT_RUN = re.compile(rf"(?<![\w.,£/]){_ITEM}(?:(?:\s*(?:,\s*and\b|,|&|\band\b
 #: The sentence of a run of lights says they have no clue: it calls them so, or calls the run a chain (Zander's Missing
 #: Links: the chain's links are the lights to be found).
 NO_CLUE = re.compile(r"\bun-?clued\b|\bno clues?\b|\bnot clued\b|\bwithout clues\b|\bchain\b", re.IGNORECASE)
-_UNITS = "one two three four five six seven eight nine".split()
-NUMBER_WORDS = {w: n for n, w in enumerate(
-    _UNITS + "ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(), 1)}
-NUMBER_WORDS.update({f"{ten}{sep}{unit}".rstrip("- "): t + u for t, ten in ((20, "twenty"), (30, "thirty"), (40, "forty"), (50, "fifty"))
-                     for u, unit in enumerate(["", *_UNITS]) for sep in ("-", " ")})
-_COUNT = rf"(\d{{1,2}}|{'|'.join(sorted(NUMBER_WORDS, key=len, reverse=True))})"
-_LIGHTS = r"(?:lights?|words?|entry|entries|answers?)"
-#: A count of lights said to have no clue ("the twelve unclued lights", "Six lights are unclued").
-UNCLUED_COUNT = re.compile(rf"\b{_COUNT}\s+(?:(?:other|remaining|thematic|symmetric(?:al)?|symmetrically[\s-]+"
-                           rf"(?:placed|disposed|arranged|located))\s+)*un-?clued\s+{_LIGHTS}\b|"
-                           rf"\b{_COUNT}\s+{_LIGHTS}\s+(?:are\s+|have\s+been\s+left\s+|have\s+)?(?:un-?clued\b|not\s+clued\b|no\s+clues?\b)",
-                           re.IGNORECASE)
 #: A count of lights alone ("Fifteen lights are historically associated"): read only in a sentence that speaks of no
 #: clue, only where the preamble states no unclued count, and of LONE_COUNT lights or more.
-LIGHTS_COUNT = re.compile(rf"\b(?<!other )(?<!remaining ){_COUNT}\s+lights\b", re.IGNORECASE)
+LIGHTS_COUNT = re.compile(rf"\b(?<!other )(?<!remaining ){COUNT}\s+lights\b", re.IGNORECASE)
 LONE_COUNT = 5
 
 
@@ -3879,14 +3882,12 @@ def accounts_for(preamble, blank, lights, runs=()):
         if NO_CLUE.search(sentence_of(listed, m.start(), m.end())) or not re.search(r"[A-Za-z]", rest):
             return True
 
-    def number(word):
-        return int(word) if word.isdigit() else NUMBER_WORDS[word.lower()]
     if counted_in_parts(text) == len(blank) + len(runs):
         return True
-    counts = {number(next(g for g in m.groups() if g)) for m in UNCLUED_COUNT.finditer(text)}
+    counts = {unclued_counts.number(next(g for g in m.groups() if g)) for m in UNCLUED_COUNT.finditer(text)}
     if counts:
         return counts == {len(blank) + len(runs)}
-    counts = {number(m.group(1)) for m in LIGHTS_COUNT.finditer(text)
+    counts = {unclued_counts.number(m.group(1)) for m in LIGHTS_COUNT.finditer(text)
               if not re.search(r"clue", sentence_of(text, m.start(), m.end()), re.IGNORECASE)}
     return counts == {len(blank) + len(runs)} and len(blank) + len(runs) >= LONE_COUNT
 
@@ -3898,8 +3899,6 @@ def accounts_for(preamble, blank, lights, runs=()):
 #: and, where our reading has another puzzle's clue of the page there, that clue's words (own_lights).
 UNCLUED_SEEN = Path(__file__).resolve().parent / "data" / "listener_unclued_eye.tsv"
 SAYS_UNCLUED = re.compile(r"\bun-?clued\b|\b(?:are|is)\s+not\s+clued\b", re.IGNORECASE)
-#: A count of one direction's unclued lights ("the eight unclued Across lights").
-WAY_COUNT = re.compile(rf"\b{_COUNT}\s+un-?clued\s+(across|down)\b", re.IGNORECASE)
 #: What join() says it did to fit a grid or list that did not fit as read: no page filed by the unclued rule has one.
 UNSURE = ("lenient", "blanked", "numbersMisread", "numberMoved", "strayNumber", "numbering", "flipped", "asRead", "counted")
 
@@ -3942,13 +3941,11 @@ def blanks_of(path):
 def miscounted(preamble, ways):
     """Why `preamble`'s counts of unclued lights are not those of the lights left unclued, or None. `ways`: "across" or
     "down", one a light."""
-    def number(word):
-        return int(word) if word.isdigit() else NUMBER_WORDS[word.lower()]
     for m in UNCLUED_COUNT.finditer(preamble):
-        if not WAY_COUNT.match(preamble, m.start()) and number(next(g for g in m.groups() if g)) != len(ways):
+        if not WAY_COUNT.match(preamble, m.start()) and unclued_counts.number(next(g for g in m.groups() if g)) != len(ways):
             return f"the preamble counts {m.group()!r}: {len(ways)} lights are left unclued"
     for m in WAY_COUNT.finditer(preamble):
-        if number(m.group(1)) != ways.count(m.group(2).lower()):
+        if unclued_counts.number(m.group(1)) != ways.count(m.group(2).lower()):
             return f"the preamble counts {m.group()!r}, not as many as are left unclued"
     return None
 
@@ -3962,31 +3959,16 @@ def listed_between(typed, lid):
     return around, int(n) in listed
 
 
-def counted_in_parts(text):
-    """The sum of the unclued lights `text` counts a part at a time, or None: "Each of six unclued entries ... Three
-    other unclued entries ... the remaining two unclued entries" (Listener 4094). The parts end at "the remaining"; a
-    count after it speaks of a light already counted."""
-    total = 0
-    for i, m in enumerate(m for m in UNCLUED_COUNT.finditer(text) if not WAY_COUNT.match(text, m.start())):
-        word = next(g for g in m.groups() if g)
-        total += int(word) if word.isdigit() else NUMBER_WORDS[word.lower()]
-        if re.search(r"\bthe\s+remaining\s+$", text[:m.start()], re.IGNORECASE):
-            return total if i else None
-    return None
-
-
 def miscounted_lights(preamble, blank, have):
     """Why a count of unclued lights `preamble` states is not that of the lights `blank` (which `have` no clue or a row),
     or None."""
     if counted_in_parts(preamble) == len(blank):
         return None
-    def number(word):
-        return int(word) if word.isdigit() else NUMBER_WORDS[word.lower()]
     for m in UNCLUED_COUNT.finditer(preamble):
-        if not WAY_COUNT.match(preamble, m.start()) and number(next(g for g in m.groups() if g)) != len(blank):
+        if not WAY_COUNT.match(preamble, m.start()) and unclued_counts.number(next(g for g in m.groups() if g)) != len(blank):
             return f"the preamble counts {m.group()!r}: {len(blank)} lights {have}"
     for m in WAY_COUNT.finditer(preamble):
-        if number(m.group(1)) != sum(k.endswith(m.group(2).lower()) for k in blank):
+        if unclued_counts.number(m.group(1)) != sum(k.endswith(m.group(2).lower()) for k in blank):
             return f"the preamble counts {m.group()!r}, not as many as {have}"
     return None
 
@@ -5137,7 +5119,8 @@ def main(argv=None):
             row["result"] = why
             return
         typings = {n: held_copies.typed_clues([d / f"{stem_of[pid]}.txt"])[0] or {} for n, d in pages[pid].items()}
-        if formed := printed_form(fgl, pid, laid, loose, typed, carried, notes, preamble):
+        if formed := printed_form(fgl, pid, laid, loose, typed, carried, notes, preamble,
+                                  [g for gs in grids for g in gs if g["fit"]]):
             puzzle, under, why = formed
             if not why and told:
                 why = "held: a fault is told of a page in a form of its own"

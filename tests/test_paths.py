@@ -410,6 +410,49 @@ check("an unnumbered light out of its place, without its flag, or on another pag
     lambda p: p["entries"][0].update(unnumbered=True), lambda p: p["offGrid"].pop(), lambda p: p.pop("looseClues"),
     lambda p: p.update(preamble="Each of 2 unnumbered clues"))))
 
+# Loose answers that go where they fit, among lights with and without a number, some of them unclued.
+SOME = {k: NUMBERED[k] for k in ("1-across", "2-across")}
+TITLED = [{"heading": "DEFINITION-ONLY", "clue": {"text": "d"}}, {"clue": {"text": "e"}}, {"clue": {"text": "f"}}]
+FIT = "Answers to three definition-only clues go where they fit. One further grid entry is unclued."
+some, _, why = file_typed_pages.unnumbered_puzzle(Fgl, clued(SOME), OPEN, TITLED, FEW, FIT)
+check("a loose answer's light, or an unclued one, is unnumbered though a clued light crosses it at a number", some and not why
+      and [(e["number"], e["direction"], e.get("unnumbered", False)) for e in some["entries"]] == [
+          (1, "across", False), (2, "across", False), (3, "across", True), (4, "down", True), (5, "down", True), (6, "down", True)]
+      and [e["clue"] for e in some["entries"] if "lines" in e["clue"]] == [{"lines": []}] * 4
+      and paths(some) == [] and numbering(some) == [], str((why, some and (paths(some), numbering(some)))))
+SPLITS = "Each clue leads to a word that can be split up into two three-letter words, to be entered where they fit."
+check("a clue line may give several answers of one length, as the preamble says",
+      file_typed_pages.unnumbered_puzzle(Fgl, clued(SOME), OPEN, TITLED[:2], FEW, SPLITS)[0])
+check("loose lines, unclued lights and lights with no clue that do not add up are refused", all(
+    file_typed_pages.unnumbered_puzzle(Fgl, clued(clues), OPEN, lines, numbers, told)[2] for clues, lines, numbers, told in (
+        (SOME, TITLED, FEW, FIT.replace("One further", "Two further")), (SOME, TITLED, FEW, FIT.replace("three", "four")),
+        (SOME, TITLED, FEW, FIT.replace("One further grid entry is", "Some are")), (SOME, TITLED[:2], FEW, FIT),
+        (SOME, TITLED, FEW, FIT.split(".")[0]), (NUMBERED, TITLED, FEW, FIT), (SOME, TITLED, FEW, SPLITS),
+        (SOME, TITLED[:2], FEW, SPLITS.replace("three-letter", "four-letter")),
+        (SOME, [*TITLED[:2], {"clue": {"text": "f", "enumeration": "3"}}], FEW, FIT),
+        (SOME, TITLED, {(0, 0): 1, (1, 0): 3}, FIT), (SOME, TITLED, {(0, 0): 1, (1, 1): 2}, FIT))))
+check("the write gate holds the same sum", all(spoilt(some, change) for change in (
+    lambda p: p["offGrid"].pop(), lambda p: p.update(preamble=FIT.replace("One", "Two")),
+    lambda p: p["entries"][3].update(number=1), lambda p: p["entries"][2].pop("unnumbered"))))
+TYPED = {"preamble": FIT}
+
+
+class BarFgl(Fgl):
+    unlit, stray_bar, order = staticmethod(lambda rows: []), staticmethod(lambda rows: None), staticmethod(str)
+
+
+def formed(ours=((0, 0, 1), (1, 0, 2)), numbers=(FEW, FEW), notes=(TYPED, TYPED)):
+    return file_typed_pages.printed_form(
+        BarFgl, "listener-1", clued(SOME), TITLED, {"a": OPEN, "b": OPEN}, list(numbers), dict(enumerate(notes)), FIT,
+        [{"grid": {"rows": OPEN}, "fit": {"printed": [list(p) for p in ours]}}])
+
+
+check("a page with loose answers in unnumbered lights is filed where the scan's own numbers are the typed ones",
+      formed()[0] and not formed()[2], str(formed()[2]))
+check("a scan with no number or another, or two readers apart, hold it", all(formed(**wrong)[2].startswith("held: ") for wrong in (
+    {"ours": ()}, {"ours": ((0, 0, 1), (1, 0, 3))}, {"numbers": (FEW, {(0, 0): 1})}, {"notes": (TYPED,)},
+    {"notes": (TYPED, {"preamble": FIT.replace("One", "Two")})})))
+
 NOTE = ("[listener-1271] The apparent mistakes in some of the clues, viz. 10A, pgtal (pigtail), 3D, agrmnt (agreement), etc., "
         "and the discrepancies between the number of letters in the answers to the clues and the corresponding number of "
         "squares in the diagram indicated the theme of the puzzle and its title of Deduplication.")
