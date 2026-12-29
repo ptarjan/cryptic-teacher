@@ -194,7 +194,8 @@ echo "a second solve goes behind them all, and only where one is owed"
 python3 - "$sand/puzzles/index.json" <<'EOF'
 import json, sys
 index = json.load(open(sys.argv[1]))
-partial = {"hasSolutions": False, "partial": 1, "modelPartial": True}
+# A hinted row is asked its series (prereset_plan.row_hold), as every index row has one.
+partial = {"series": "times", "hasSolutions": False, "partial": 1, "modelPartial": True}
 index["puzzles"] += [
     # A model's solve left a light blank and the clue has no hint.
     {"id": "ct-again", "date": "2026-09-10", "annotated": False, "unannotated": 1, **partial},

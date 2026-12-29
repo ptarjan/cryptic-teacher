@@ -132,8 +132,9 @@ try:
     # A clue OCR lost is the run's on an OCR'd puzzle: its scan may print
     # it, and a "" served row restores it; elsewhere a blank clue is the setter's.
     def entry(n, text, ann=None):
+        # Answered: a blank light is owed a solve (failed_inputs.retry_owed), which is work of its own.
         e = {"number": n, "direction": "across", "length": 5, "position": {"x": 0, "y": n},
-             "clue": {"text": text, "enumeration": "5"}}
+             "clue": {"text": text, "enumeration": "5"}, "solution": "WORDS"}
         if ann:
             e["annotation"] = ann
         return e

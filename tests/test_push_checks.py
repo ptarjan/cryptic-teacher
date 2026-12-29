@@ -300,6 +300,8 @@ def test_a_new_puzzle_without_the_byline_its_series_prints(tmp_path, monkeypatch
 
 def test_a_picture_in_any_commit(tmp_path, monkeypatch):
     subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    for name, value in (("user.name", "t"), ("user.email", "t@t")):   # without_pictures commits
+        subprocess.run(["git", "-C", str(tmp_path), "config", name, value], check=True)
     monkeypatch.setattr(push_checks, "REPO", tmp_path)
     push(tmp_path, {"x": "", "favicon.svg": "<svg/>"})
     push(tmp_path, {"x": "words", "favicon.svg": "<svg></svg>"})
