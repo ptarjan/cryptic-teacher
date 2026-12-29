@@ -154,6 +154,13 @@ refused("a slip with a light left blank fails", puzzle(half, preamble=None, full
 refused("a slip with a cut answer fails", puzzle({**ANSWERS, "4-across": "AA/X/E"}, preamble=None, fullSquares=[SLIP]),
         "one letter each")
 
+# --- the paper's count may be of the squares or of the letters, and no other number
+for count, says in ("3", ""), ("5", ""), ("4", "clue says (4) = 4, answer holds 5"):
+    counted = puzzle(cut, **meant, fullSquares=two)
+    counted["entries"][2]["clue"]["enumeration"] = count
+    got = news(counted)
+    check(f"BREAD in three squares, counted ({count}): {says or 'passes'}", says in got if says else not got, got)
+
 # --- the fill: a clash refused as before; listed squares and a cut answer go through
 told = apply_solution.check_fill(puzzle(first, **meant, fullSquares=[]), ANSWERS)[2]
 check("a fill's clash is refused with []", any("disagree" in w for w in told), told)

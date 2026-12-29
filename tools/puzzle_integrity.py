@@ -784,6 +784,10 @@ def check_length(puzzle, checkable, flags):
         if sum(counts) == held or (len(group) > 1 and per_light
                                    and sum(counts) == len(solution)):
             continue
+        # Where a square takes several letters, the count may be the squares' (listener-3531's (5) over H/E/CACTUS/O/R).
+        if any("split" in by_id[gid] for gid in group) and sum(counts) == sum(len(full_squares.parts(by_id[gid]))
+                                                                              for gid in group):
+            continue
         # Two counts in one bracket, "(6;4,6)": a themed Genius prints the clue's
         # answer and then what the grid holds (genius-38, refused 2026-10-13
         # as 16 over 10). Either side measured alone is the count.
