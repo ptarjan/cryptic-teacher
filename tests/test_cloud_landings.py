@@ -363,6 +363,16 @@ class Ledger(t.Origin):
                 self.says(lead, "home")
             self.assertIsNone(cl.claim(9))
 
+    def test_one_with_a_blog_post_is_left_to_home_unread(self):
+        ledger = {"batch-a": {"jobs": [{"ids": ["times-1"], "solve": True, "post": ["times-1"]}],
+                              "until": int(time.time()) + 9999, "done": {}}}
+        cl.change(lambda held: held.update(ledger))
+        self.push("batch-a", {"times-1": t.result(base=self.base)})
+        with self.runner():
+            self.assertEqual(cl.claim(9), [])
+            self.assertIn("blog post at home", (self.dir / "runner" / "left" / "times-1").read_text())
+            self.assertFalse((cb.root() / "in" / "times-1").exists())
+
     def test_the_runner_takes_nothing_near_the_end_of_a_lease(self):
         self.offered("batch-a", "times-1", until=time.time() + cl.MARGIN_S - 5)
         self.push("batch-a", {"times-1": t.result(base=self.base)})

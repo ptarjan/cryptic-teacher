@@ -275,6 +275,8 @@ def _files(listed):
 
 def bring(job, listed):
     """One pushed result checked and stored where it is landed from. Returns why it is home's to judge, or ""."""
+    if job.get("post"):   # no post is outside home, and nothing lands without the comparison
+        return "its answers are compared with a blog post at home"
     try:
         if len(listed) > cb.MOST_FILES * len(job["ids"]):
             raise cb.Refused(f"{len(listed)} files")

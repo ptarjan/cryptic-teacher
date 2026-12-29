@@ -126,6 +126,9 @@ MEMO_S, REFUSED_S = 86400, 3600
 #: cloud_only). TOO_FEW is an older one, still in home_only.json: such a puzzle is the cloud's.
 REFUSES, NO_COLD = "the burn's own launch checks refuse it", "no cold solve of it is started now"
 BEGUN, TOO_FEW = "its conversation is at home", "too few are left for a batch"
+#: Of one with a blog post whose cloud result did not pass, or with kept work (push_kept): a session has no post to mend
+#: its answers by, so another would give the same ones again.
+POST_HOME = "what was made of it did not pass, and the blog post it is mended by is at home"
 #: Seconds one answer to the launch gate may read puzzles for. What it did not reach is the cloud's until the next.
 HOME_S = 60
 #: A batch has brought nothing when SLOW times the slowest first result of the last JUDGED batches is past (12-24: 3
@@ -557,6 +560,7 @@ class Whose:
         self.runs = Path(os.environ.get("CT_BURN_RUNS") or os.devnull)
         self.memo, self.new = self._read(), {}
         self.tries = {}   # {id: [how often it was sent since it last landed or changed, when last]}
+        self.refused = set()   # the ids whose last result did not pass here
         for r in log_rows():
             if self.now - r["at"] < WEEK_S:
                 if r["event"] == "sent":
@@ -564,6 +568,9 @@ class Whose:
                     self.tries[r["id"]] = n + 1, r["at"]
                 elif r["event"] in ("landed", "moved"):
                     self.tries.pop(r["id"], None)
+                    self.refused.discard(r["id"])
+                elif r["event"] == "not-landed":
+                    self.refused.add(r["id"])
 
     def resting(self, pid):
         """Whether the cloud has had `pid` so often for nothing that it is not sent again today."""
@@ -581,6 +588,10 @@ class Whose:
         # A run at home that was stopped has its record here, and its conversation is resumed there.
         if (self.runs / f"{pid}.sid").exists() or (RESUME_DIR / f"ct-prereset-{pid}.resume").exists():
             return BEGUN
+        import corroborate
+        import kept_fill
+        if (pid in self.refused or kept_fill.kept(pid)) and corroborate.may_have_post(pid):
+            return POST_HOME
         return self.memo[pid][1] if pid in self.memo else None
 
     def ask(self, pid):
@@ -876,7 +887,7 @@ KINDS = {REFUSES: "refused", NO_COLD: "refused", BEGUN: "begun", RESTING: "resti
 
 # --- sending --------------------------------------------------------------------
 
-#: The word of the task that names the blog-series puzzles home found no post of (cloud_run.sh start).
+#: The word of the task that names the blog-series puzzles the session checks without a post (cloud_run.sh start).
 NO_POST_ARG = "no-post:"
 SCAN_ARG = "scan:"
 #: The word that says branch KEPT + batch holds what earlier runs left of some of its puzzles (push_kept).
@@ -906,11 +917,11 @@ def jobs_of(rec, ids=None):
 
 def brief(batch, jobs, model, effort, kept=False):
     """The session's task. A cold solve is named by its id, hints on held answers as hint:ID[,ID...], a bag's together;
-    before them NO_POST_ARG and the ids of the jobs' "nopost", then SCAN_ARG and those of their "scan". KEPT_ARG
-    is first, when `kept`."""
+    before them NO_POST_ARG and the ids of the jobs' "nopost" (home has no post) and "post" (home has one, and compares
+    the result with it), then SCAN_ARG and those of their "scan". KEPT_ARG is first, when `kept`."""
     words = [j["ids"][0] if j["solve"] else "hint:" + ",".join(j["ids"]) for j in jobs]
-    for arg, key in ((SCAN_ARG, "scan"), (NO_POST_ARG, "nopost")):
-        if named := [p for j in jobs for p in j.get(key, ())]:
+    for arg, keys in ((SCAN_ARG, ("scan",)), (NO_POST_ARG, ("nopost", "post"))):
+        if named := [p for j in jobs for key in keys for p in j.get(key, ())]:
             words.insert(0, arg + ",".join(named))
     if kept:
         words.insert(0, KEPT_ARG)
@@ -920,10 +931,12 @@ def brief(batch, jobs, model, effort, kept=False):
 
 def push_kept(batch, ids):
     """Push the fills and hints earlier runs were paid for on `ids` (kept_fill.files) as the one commit of the branch
-    KEPT + `batch`, for its session to start from. False when there are none. Raises when they could not go."""
+    KEPT + `batch`, for its session to start from. False when there are none. Raises when they could not go.
+    The branch is public, and work on one with a blog post may quote it: that stays here."""
+    import corroborate
     import kept_fill
     rows = [f"100644 blob {git('hash-object', '-w', '--no-filters', str(f)).strip()}\t{f.name}\n"
-            for p in ids for f in kept_fill.files(p)]
+            for p in ids if not corroborate.may_have_post(p) for f in kept_fill.files(p)]
     if not rows:
         return False
     tree = gitio.out("mktree", repo=REPO, input="".join(rows), timeout=300).strip()
@@ -963,7 +976,8 @@ def send(batch, ids, run=subprocess.run):
     now = time.time()
     until = now + HOURS * 3600
     # Asked here, where the posts' index is, and carried with each job to the session and the landing runner.
-    told = {"nopost": {p for p in ids if corroborate.needs_posts(p) and not corroborate.may_have_post(p)},
+    posts = {p for p in ids if corroborate.may_have_post(p)}
+    told = {"nopost": {p for p in ids if corroborate.needs_posts(p) and p not in posts}, "post": posts,
             "scan": {p for p in ids if has_page_image(p)}}
     land = {"land": "cloud"} if cloud_landings.at_cloud() else {}
     try:

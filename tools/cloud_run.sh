@@ -9,7 +9,8 @@
 #
 # A JOB is one session: a puzzle's id, solved cold and then hinted; hint:ID, hints on the answers it holds; or
 # hint:ID,ID..., a bag, the few clues due on each of several puzzles. no-post: names those of the jobs' puzzles
-# whose series has blog posts and home found none of (corroborate.NO_POST_ENV): their check does not wait for one.
+# whose series has blog posts (corroborate.NO_POST_ENV): their check does not wait for one. Home found none of them, or
+# compares what comes back with the post itself.
 #
 # kept: the branch claude/kept-BATCH holds the fills and hints earlier runs left of some of them (cloud_burn.push_kept),
 # which their runs here start from. Without it they start afresh.

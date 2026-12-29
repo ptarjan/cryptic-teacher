@@ -790,12 +790,25 @@ class Sending(Case):
         with mock.patch.dict(os.environ, {"CT_CLOUD_WORKER": "cloud_worker"}), \
              mock.patch.object(corroborate, "may_have_post", lambda pid: pid == "independent-2"):
             self.assertTrue(cb.send("batch-a", ["independent-1", "independent-2"], run))
-        self.assertIn("RUN opus medium no-post:independent-1 independent-1 independent-2\n", said[0])
+        # The session is to wait for no post of either; that home has one of the second is for the landing.
+        self.assertIn("RUN opus medium no-post:independent-1,independent-2 independent-1 independent-2\n", said[0])
         jobs = cb.batches()["batch-a"]["jobs"]
+        self.assertEqual([j.get("post") for j in jobs], [None, ["independent-2"]])
         for job in jobs:
             cb.store(job, {"rc": b"0"})
         self.assertEqual([(cb.root() / "in" / f"independent-{n}" / "nopost").read_text() for n in (1, 2)],
                          ["independent-1\n", ""])
+
+    def test_one_with_a_blog_post_is_homes_once_a_result_did_not_pass(self):
+        with mock.patch.object(corroborate, "may_have_post", lambda pid: pid == "independent-2"):
+            def known():
+                return [cb.Whose().known(p) for p in ("independent-1", "independent-2")]
+            for pid in ("independent-1", "independent-2"):
+                cb.log("sent", "batch-a", pid)
+                cb.log("not-landed", "batch-a", pid)
+            self.assertEqual(known(), [None, cb.POST_HOME])
+            cb.log("landed", "batch-b", "independent-2")
+            self.assertEqual(known(), [None, None])
 
     def test_the_sessions_model_is_off_until_set_and_can_be_for_one_batch(self):
         def sent():
@@ -1064,8 +1077,12 @@ class Poll(Origin):
             self.assertEqual(self.freed(), ["times-1", "times-2"])
             kept = self.repo / ".failed_fills"
             self.assertEqual(sorted(p.name for p in kept.iterdir()), ["times-1.ann.json", "times-1.json", "times-1.reuse"])
-            self.assertTrue(cb.push_kept("batch-b", ["times-1", "times-2"]))
-            self.assertFalse(cb.push_kept("batch-c", ["times-2"]))
+            with mock.patch.object(corroborate, "may_have_post", lambda pid: True):   # it may quote the post
+                self.assertFalse(cb.push_kept("batch-d", ["times-1"]))
+                self.assertEqual([cb.Whose().known(p) for p in ("times-1", "times-2")], [cb.POST_HOME, None])
+            with mock.patch.object(corroborate, "may_have_post", lambda pid: False):
+                self.assertTrue(cb.push_kept("batch-b", ["times-1", "times-2"]))
+                self.assertFalse(cb.push_kept("batch-c", ["times-2"]))
         self.git("fetch", "-q", "origin", f"+refs/heads/{cb.KEPT}batch-b:refs/y")
         self.assertEqual(self.git("ls-tree", "--name-only", "refs/y").split(), ["times-1.ann.json", "times-1.json", "times-1.reuse"])
         self.assertEqual(self.git("show", "refs/y:times-1.json").encode(), fill)

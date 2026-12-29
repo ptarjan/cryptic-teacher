@@ -494,9 +494,9 @@ def needs_posts(puzzle_id):
     return series_meta.parse_id(puzzle_id)[0] in BLOG_SERIES_NAMED
 
 
-#: The ids, comma-separated, of blog-series puzzles home lent out having found no post (may_have_post): set only
-#: where their results are made and checked, a cloud session (cloud_run.sh) and the landing runner
-#: (cloud_publish.sh), which have neither the media disk nor the index of its posts.
+#: The ids, comma-separated, of the blog-series puzzles a run elsewhere is to check without a post: set only in a cloud
+#: session (cloud_run.sh) and the landing runner (cloud_publish.sh), which have neither the media disk nor the index of
+#: its posts. Home found no post of them, or (a session only) compares the result with the post itself before it lands.
 NO_POST_ENV = "CT_NO_BLOG_POST"
 
 
@@ -516,8 +516,14 @@ def may_have_post(puzzle_id):
     return not _posts["ids"] or puzzle_id in _posts["ids"]
 
 
+def has_post(puzzle_id):
+    """Whether the index of the cached posts was read and names a post of `puzzle_id`: what is made of it elsewhere can
+    be compared here. False for one may_have_post only cannot rule out."""
+    return may_have_post(puzzle_id) and bool((_posts.get("ids") or {}).get(puzzle_id))
+
+
 def lent_without_post(puzzle_id):
-    """Whether home lent `puzzle_id` to this run saying it has no post (NO_POST_ENV)."""
+    """Whether home lent `puzzle_id` to this run to be checked without a post (NO_POST_ENV)."""
     return puzzle_id in os.environ.get(NO_POST_ENV, "").split(",")
 
 
