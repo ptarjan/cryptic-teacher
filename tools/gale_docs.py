@@ -519,6 +519,21 @@ LISTENER_NOT = re.compile(r"report on|solution|winners|competition|champion\b|\b
                           r"today's weather|concise|quick", re.IGNORECASE)
 
 
+#: The Saturday Times' other puzzles by name: their pages hold a grid too, so a preview of one is no sign of
+#: the Listener's (Jumbos, Times Two and the daily crossword were each taken for it, 2000-04).
+LISTENER_OTHER = re.compile(r"\bjumbo\b|\btimes ?(two|2)\b|\bt2 cross|\btimes cross", re.IGNORECASE)
+#: The notes on an earlier Listener ("The Listener 3858"), printed on the current puzzle's page.
+LISTENER_NOTES = re.compile(r"\W*(the )?listener (no\.? ?)?[1-4]\d{3}\b", re.IGNORECASE)
+
+
+def listener_pages(arts, pages):
+    """The preview `pages` for the Listener: the page of an earlier Listener's notes first, and none of another
+    puzzle's."""
+    at = lambda pattern: [int(a["startingPage"]) for a in arts if pattern(a["docTitle"])]
+    notes, other = at(LISTENER_NOTES.match), set(at(LISTENER_OTHER.search))
+    return [p for p in dict.fromkeys(notes + pages) if p in notes or p not in other]
+
+
 def listener_article(titles, number=None):
     """The index into `titles` of the Saturday Times' Listener crossword
     article, or None: the one naming `number` first."""
@@ -1177,6 +1192,7 @@ def preview_entry(prod, day, dvis, gale, docs=None, kind=None, grid=None, skip=(
         last = max(by_page, default=0)
         for page in (mephisto_pages(arts, last, day, docs) if kind == MEPHISTO_KIND else
                      jumbo_pages(arts, last, day, docs) if kind == JUMBO_KIND else
+                     listener_pages(arts, preview_pages(prod, day, last, docs, kind)) if kind == LISTENER_KIND and arts else
                      preview_pages(prod, day, last, docs, kind) if arts else ()):
             if page not in by_page or page in skip:
                 continue
