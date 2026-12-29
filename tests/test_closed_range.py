@@ -24,6 +24,18 @@ check("table after the count", cut("Close to finish, lying one in 169.64 front a
 # ftcryptic-8295 30 across
 check("table after the count, count 8", cut("It's fresh in the sea at 108.47 Cowes (8) 118.07 169.34 113.27 JOTTER PAD 159.02",
                                             "8", 8) == "It's fresh in the sea at Cowes")
+# the count's figures were lost and its brackets kept: a notice under the last clue, a neighbour's line
+check("empty count, a notice after it", cut("Odd teapots end in some disarray () with names of winners next", "8", 8, "grid")
+      == "Odd teapots end in some disarray")
+check("nothing after it", cut("Odd teapots end in some disarray ()", "8", 8, "grid") == "Odd teapots end in some disarray ()")
+check("not where the count was read", cut("Odd teapots () end in some disarray", "8", 8) == "Odd teapots () end in some disarray")
+check("two empty brackets are the setter's", cut("Odd () teapots end () in some disarray", "8", 8, "grid")
+      == "Odd () teapots end () in some disarray")
+try:
+    M.closed_range("Odd one () to end in some disarray", "8", 8, "grid")
+    check("too little before it", False)
+except M.Refused:
+    check("too little before it", True)
 # a neighbour's wrapped line after the count
 check("wrapped line", cut("Strong vessel useful at parties? (3-7) for sound", "3-7", 10) == "Strong vessel useful at parties?")
 # nothing follows the count: left alone

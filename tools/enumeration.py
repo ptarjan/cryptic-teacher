@@ -63,9 +63,19 @@ def worded(text):
     return int(m.group(1)), ("-" if m.group(3) else None)
 
 
+#: The count as the Daily Telegraph printed it from the 1930s, words first: "(two words - 8, 4)", any dash.
+WORDS_FIRST = re.compile(r"\(\s*(two|three|four|five|six|seven|eight|[2-8])\s+words\s*[-\u2013\u2014]+\s*"
+                         r"(\d{1,2}(?:\s*[,-]\s*\d{1,2})+)\s*\)\s*\.?\s*$", re.IGNORECASE)
+
+
 def unworded(text):
-    """`text` without the closing count worded() reads, for a test of where the clue's words end."""
+    """`text` without the closing count worded() reads, or one that names as many words as it counts, words first
+    (WORDS_FIRST), for a test of where the clue's words end."""
     m = WORDED.search(text or "")
+    if not m:
+        m = WORDS_FIRST.search(text or "")
+        if m and len(m[2].split(",")) != NUMBER_WORDS[m[1].lower()]:
+            m = None
     return text[:m.start()].rstrip() if m else text
 
 

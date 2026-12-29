@@ -1378,6 +1378,19 @@ FOREIGN_TAIL = re.compile(
     r"(?=\n[ \t]*(\d{1,2})\.?[ \t]+[\"'“‘]?[A-Z][a-z])")
 
 
+#: A count whose figures no reader made out, only its brackets, and what the reader ran on after it.
+EMPTY_COUNT = re.compile(r"\s*\(\s*\)(?=.*[^\W_])", re.DOTALL)
+
+
+def empty_count_cut(text):
+    """`text` ended at the one empty bracket "()" in it, where words or figures follow: the clue's count, its
+    figures lost, so what follows is other print (a notice, a neighbour's line). Unchanged with none, or two.
+    For a clue whose count was never read: a setter's own "()" stands beside a count."""
+    found = list(re.finditer(r"\(\s*\)", text))
+    m = EMPTY_COUNT.search(text) if len(found) == 1 else None
+    return text[:m.start()] if m else text
+
+
 def foreign_tail_cut(text):
     """`text` (a list's column text, one printed line a line) with the
     words a reading ran on after a clue's count to its line's end taken

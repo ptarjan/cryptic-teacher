@@ -35,7 +35,8 @@ COUNT-CLOSED (a puzzle read off a newspaper scan only, `closed_range`): a clue's
 the one count in the text that fills the light (or the stored enumeration's total), with no count before it, ends the
 clue; what follows it is other print (a neighbour's line wrapped under it, the next clue, a footer, a notice) and is
 cut, the count kept as the clue's enumeration when it has none. A count the reader never read (countFrom "grid") with
-all-capital words ending the text ("... lawyer JOTTER PAD": a box heading) is cut the same way ("count-lost+caps").
+all-capital words ending the text ("... lawyer JOTTER PAD": a box heading) is cut the same way ("count-lost+caps"),
+and so is what follows the count's empty brackets ("... misfortune () with names of": "count-lost+empty").
 A count that does not fill the light with text after it, a bracketed note after the count, a count before it: refused,
 listed. An `annotationWithheld` written against the old text goes, and the clue is queued with the annotated ones.
 
@@ -54,6 +55,7 @@ import re
 import sys
 from pathlib import Path
 
+import clue_text
 import enumeration
 import mend_common
 
@@ -379,6 +381,13 @@ def closed_range(text, enum, cells, count_from=None, others=None):
         fits.add(sum(enumeration.counts(enum)))
     found = [(m, sum(enumeration.counts(m.group(1)))) for m in COUNT_IN.finditer(text)]
     found = [(m, n) for m, n in found if 0 < n <= enumeration.JUNK_LIMIT]
+    if not found and count_from == "grid" and (head := clue_text.empty_count_cut(text)) != text:
+        if len(tokens(head)) < MIN_REMAIN_WORDS + 1 or _letters(head) < MIN_REMAIN_LETTERS:
+            raise Refused("an empty bracket stands where the count would, but too little is left before it")
+        if not _balanced(head):
+            raise Refused("a bracket is left unpaired")
+        _whole(head, others)
+        return (0, len(head)), "count-lost+empty"
     if not found:
         caps = CAPS_RUN.search(text) if count_from == "grid" else None
         if not caps:

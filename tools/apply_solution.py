@@ -735,14 +735,116 @@ def _anagram_beside(answer, before, after):
                for letters, said in ((before, after), (after, before)))
 
 
+#: A clue that ends by naming its own kind: "(anag.)", "(hidden)".
+KIND_SAID = re.compile(r"\(\s*(anag|anagram|hidden)\b\.?\s*\)\W*$")
+
+
+def _kind_said(answer, text):
+    """Whether the clue ends by naming its kind and its words, the definition's among them, give the answer that way:
+    all of them an anagram of it ('"Tar gate" (anag.)' = REGATTA), or the answer hidden across a word break."""
+    m = KIND_SAID.search(text)
+    if not m:
+        return False
+    if m[1] == "hidden":
+        return _hidden_in(answer, text[:m.start()])
+    run, want = "".join(re.findall(r"[a-z]+", text[:m.start()])), answer.lower()
+    return run != want and sorted(run) == sorted(want)
+
+
+@functools.lru_cache(maxsize=1)
+def _held_readings():
+    """Clue phrase -> {the letters clues have used it for: how many clues} (lexicons/blocks.json)."""
+    path = Path(__file__).resolve().parent / "data" / "lexicons" / "blocks.json"
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+@functools.cache
+def _held_indicators(kind):
+    path = Path(__file__).resolve().parent / "data" / "lexicons" / "indicators.json"
+    return frozenset(json.loads(path.read_text(encoding="utf-8"))[kind])
+
+
+def _less_links(words):
+    """`words` without the link words at either end."""
+    words = list(words)
+    while words and words[0] in LINK_WORDS:
+        words.pop(0)
+    while words and words[-1] in LINK_WORDS:
+        words.pop()
+    return words
+
+
+#: "Behead this X and get Y": the word that takes a letter off the answer, and what is left of the answer.
+CUTS = ((re.compile(r"behead(?:s|ed|ing)?|headless"), lambda a: a[1:]),
+        (re.compile(r"curtail(?:s|ed|ing)?|tailless"), lambda a: a[:-1]))
+
+
+def _cut_beside(answer, before, after):
+    """Whether the clue cuts a letter off "this", the definition just after that word, and says what is left:
+    letters the held readings give for its other words, which all have a job then ("Behead this fruit and get a
+    lake" = PEAR would need EAR read from "a lake", and is refused)."""
+    first, last = (re.findall(r"[a-z]+", s.replace("'", "")) for s in (before, after))
+    if not first or first[-1] not in ("this", "these"):
+        return False
+    for cut, keep in CUTS:
+        left = keep(answer).upper()
+        for one, other in ((first, last), (last, first)):
+            at = [i for i, w in enumerate(one) if cut.fullmatch(w)]
+            if len(at) != 1 or len(left) < 3:
+                continue
+            # What is left stands on one side of the cutting word, or beyond the definition.
+            parts = [p for p in (one[:at[0]], one[at[0] + 1:], other) if _less_links(p)]
+            if len(parts) == 1 and any(
+                    left in _held_readings().get(" ".join(parts[0][i:j]).upper(), {})
+                    for i in range(len(parts[0])) for j in range(i + 1, len(parts[0]) + 1)
+                    if not _less_links(parts[0][:i]) and not _less_links(parts[0][j:])):
+                return True
+    return False
+
+
+#: The words that say the letters are only the answer's first, or its last.
+OPENS, CLOSES = {"start", "beginning", "opening"}, {"end", "ending", "finish"}
+
+
+def _part_beside(answer, before, after):
+    """Whether the clue says, just after the definition, that its letters make only the start (or the end) of the
+    answer, and they do: more than half of it and four at least, a clue phrase's own or a held reading's,
+    mixed or reversed as a known indicator says, no word over ("Mixed dates make a firm beginning" = STEADFAST)."""
+    said = _less_links(re.findall(r"[a-z]+", after.replace("'", "")))
+    if len(said) != 1 or said[0] not in OPENS | CLOSES:
+        return False
+    words, want = re.findall(r"[a-z]+", before.replace("'", "")), answer.lower()
+    for i in range(len(words)):
+        for j in range(i + 1, len(words) + 1):
+            rest = [r for r in (_less_links(words[:i]), _less_links(words[j:])) if r]
+            if len(rest) != 1:
+                continue
+            how = " ".join(rest[0]).upper()
+            mixed, turned = how in _held_indicators("anagram"), how in _held_indicators("reversal")
+            if not (mixed or turned):
+                continue
+            for piece in {"".join(words[i:j]), *(r.lower() for r in _held_readings().get(" ".join(words[i:j]).upper(), ()))}:
+                n = len(piece)
+                if n < 4 or not n < len(want) < 2 * n:
+                    continue
+                part = want[:n] if said[0] in OPENS else want[-n:]
+                if part != piece and (mixed and sorted(part) == sorted(piece) or turned and part == piece[::-1]):
+                    return True
+    return False
+
+
 def _at_an_end(text, d, spots, answer):
     """Whether the definition `d`, found in the clue `text` at `spots`, sits at an end of it, or mid-clue where the
     letters beside it prove it. A count kept in the clue's words, "(6, two words)", is no words after it."""
+    if _kind_said(answer, text):
+        return True
     text = enumeration.unworded(text)
     return any(_only_links(text[:i]) or _only_links(text[i + len(d):])
                or _spooner_after(text[:i], text[i + len(d):])
                or _hidden_beside(answer, text[:i], text[i + len(d):])
                or _anagram_beside(answer, text[:i], text[i + len(d):])
+               or _cut_beside(answer, text[:i], text[i + len(d):])
+               or _part_beside(answer, text[:i], text[i + len(d):])
                for i in spots)
 
 
@@ -863,8 +965,9 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
     whole.
 
     `answers`, entry id -> answer, lets a mid-clue definition stand where the clue hides the answer beside
-    it (_hidden_beside) or has its anagram there (_anagram_beside), or where the hint on file proves the
-    answer and files that definition (hint_proves).
+    it (_hidden_beside), has its anagram there (_anagram_beside), says what the answer is when cut (_cut_beside),
+    makes most of it from one end (_part_beside) or names its own kind (_kind_said), or where the hint on file
+    proves the answer and files that definition (hint_proves).
 
     `middle`, a list, collects the entry ids refused for a definition in the
     middle of the clue (the one refusal partial_plan may set aside).
