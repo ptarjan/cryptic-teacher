@@ -5028,6 +5028,7 @@ def main(argv=None):
 
     def listener_page(pid):
         import file_gale_listener as fgl
+        import grids_apart
         import gale_listener as gl
         import groups as group_forms
         number, row = series_meta.parse_id(pid)[1], rows[pid]
@@ -5084,7 +5085,7 @@ def main(argv=None):
             own, clues, by = (renumbered(told, x) for x in (own, clues, by))
             alike = renumbered(told, alike) if isinstance(alike, dict) else {*renumbered(told, dict.fromkeys(alike))}
             reading = {**reading, "clues": renumbered(told, reading["clues"])}
-        grids = [fgl.uncut(fgl.page_grids(p, sha), p) for sha, p in mine]  # as cached, else found now (~35 s a page)
+        grids = [fgl.uncut(grids_apart.page_grids(p, sha), p) for sha, p in mine]  # as cached, else found by a child now
         notes = {n: note_of(d / f"{stem_of[pid]}.note.txt") for n, d in pages[pid].items()}
         said = {n: v["preamble"] for n, v in notes.items() if v.get("preamble")}
         typed = {n: g for n, d in pages[pid].items() if (g := barred_rows(d / f"{stem_of[pid]}.grid"))}

@@ -60,6 +60,9 @@ server, `python3 tools/typed_dry_run.py --readings DIR --out ROWS.jsonl --show D
 way of a throwaway branch. It sends typed text and a few plain facts only, and each verdict names the checks that need a
 file only home has; the filer makes those when it files.
 
+A Listener page's grids are found by a child process (`tools/grids_apart.py`), and cached, so the filer never holds a
+decoded scan. That search is nearly all of a run's time and memory; a page whose grids are cached skips it.
+
 ## Checking your work
 
 ```

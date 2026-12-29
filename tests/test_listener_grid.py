@@ -403,4 +403,41 @@ wide = lg.read_box(dark > 0.5, dark, ys, xs)[1][(1, 1, "b")]
 near = lg.read_box(dark > 0.5, dark, ys, xs, ruled=False)[1][(1, 1, "b")]
 check("a rule is followed out of its window", 11.0, wide)
 check("but not for a caller judging trial lattices (mirror)", 6.0, near)
+
+# grids_apart.in_strips gives the runs the whole mask gives, across the strips' edges and along either axis.
+import grids_apart
+speckled = np.random.default_rng(7).random((53, 71)) < 0.85
+stripped = grids_apart.in_strips(lg.runs_at_least, 16)
+for shape in ((53, 71), (16, 71), (5, 71), (53, 4)):
+    part = speckled[:shape[0], :shape[1]]
+    for axis in (0, 1):
+        check(f"the runs of {shape} along {axis}, in strips", lg.runs_at_least(part, 6, axis).tolist(),
+              stripped(part, 6, axis).tolist())
+check("some run is long enough and some is not (mirror)", {True, False}, set(stripped(speckled, 6, 1).ravel().tolist()))
+check("a single line's runs", [False, True, True, True, False, True],
+      stripped(np.array([0, 1, 1, 1, 0, 1], bool), 1, 0).tolist())
+
+# grids_apart: the search is made and cached by a child, this process never making it; a page it cannot read is an error.
+import subprocess
+import tempfile
+from pathlib import Path
+import file_gale_listener as fgl
+os.environ["OCR_REMOTE"] = ""
+def not_here(*a, **k):
+    raise AssertionError("searched in this process")
+fgl.grids_here = not_here
+with tempfile.TemporaryDirectory() as tmp:
+    tmp = Path(tmp)
+    Image.new("L", (400, 500), 255).save(tmp / "blank.png")
+    check("a page's grids come from the child", [], grids_apart.page_grids(tmp / "blank.png", "a-sha", tmp / "grids"))
+    check("... which cached them", [], fgl.cached_grids("a-sha", tmp / "grids"))
+    (tmp / "blank.png").unlink()
+    check("... so they are not searched for again", [], grids_apart.page_grids(tmp / "blank.png", "a-sha", tmp / "grids"))
+    (tmp / "bad.png").write_bytes(b"no picture")
+    try:
+        grids_apart.page_grids(tmp / "bad.png", "b-sha", tmp / "grids")
+        failed = "no error"
+    except subprocess.CalledProcessError:
+        failed = "error"
+    check("a search that fails is an error, never a page with no grid", "error", failed)
 sys.exit(1 if fails else 0)
