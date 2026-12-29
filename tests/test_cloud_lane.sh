@@ -480,6 +480,7 @@ wide=1
 # --- the page pictures ---
 ( python3() { [ "$2" != cut ] || cat >"$d/cut"; }
   cloud_pick() { :; }
+  CLOUD_RUN_WIDTH=8   # else asked of the python3 above, which says nothing
   echo "1 2" >"$CLOUD_DIR/batches"; rm -f "$CLOUD_DIR/extra"
   cloud_tick 0 >/dev/null; [ -z "$CLOUD_CUT_PID" ]; check "with none lent nothing is cut" 0 "$?"
   echo all >"$CLOUD_DIR/pictures"
