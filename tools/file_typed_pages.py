@@ -6,6 +6,7 @@
     <id>.grid      the grid's rows: Telegraph and Sunday Times, '.' a light's cell, '#' a block; Mephisto and Listener, one
                    character a cell, 'r' a bar on its right, 'b' below, '+' both, '.' neither, '#' a block
     (a folder with a page's .grid and no .txt reads its grid alone, a Telegraph's, Sunday Times's or Canberra's)
+    (a wholly black margin typed round a grid is dropped; a puzzle with a row or column no light crosses is held)
     <id>.note.txt  Listener: "title: ...", "setter: ...", "preamble: ..." (the preamble may run on to the file's end)
 
 A <id> is <series>-<number>, <series>-<number>_<day> (two pages take the number), or <series>-<day>[a-z] (identified): the number is then the one printed on the page (--numbers,
@@ -880,10 +881,25 @@ def countless_like(fa, series, day):
 
 # ------------------------------------------------------------ the grid and the copy
 
+def unmargined(rows):
+    """A typed grid's rows without the outer rows and columns that are wholly black: a margin typed round the printed
+    grid. A bar that margin leaves on the new border goes with it: the outer border is no bar."""
+    white = [(y, x) for y, row in enumerate(rows) for x, c in enumerate(row) if c != "#"]
+    if not white:
+        return rows
+    ys, xs = zip(*white)
+    out = [row[min(xs):max(xs) + 1] for row in rows[min(ys):max(ys) + 1]]
+    if max(xs) + 1 < len(rows[0]):
+        out = [r[:-1] + {"r": ".", "+": "b"}.get(r[-1], r[-1]) for r in out]
+    if max(ys) + 1 < len(rows):
+        out[-1] = "".join({"b": ".", "+": "r"}.get(c, c) for c in out[-1])
+    return out
+
+
 def grid_rows(path):
-    """The rows of a typed .grid file, or None where it is none ('.' and '#' in rows of one length)."""
+    """The rows of a typed .grid file, or None where it is none ('.' and '#' in rows of one length), unmargined."""
     rows = [line.strip() for line in path.read_text(encoding="utf-8").splitlines() if line.strip()] if path.exists() else []
-    return rows if rows and len({len(r) for r in rows}) == 1 and not set("".join(rows)) - set(".#") else None
+    return unmargined(rows) if rows and len({len(r) for r in rows}) == 1 and not set("".join(rows)) - set(".#") else None
 
 
 def mirrored(rows):
@@ -969,11 +985,11 @@ def typed_grid(ours, typed, clues=None):
 
 def barred_rows(path):
     """The rows of a typed .grid file of a barred grid, or None where it is none: one character a cell, "r" a bar on
-    its right, "b" below it, "+" both, "." neither, "#" a block; the outer border is no bar."""
+    its right, "b" below it, "+" both, "." neither, "#" a block; the outer border is no bar. Unmargined."""
     rows = [line.strip() for line in path.read_text(encoding="utf-8").splitlines() if line.strip()] if path.exists() else []
     if not rows or len({len(r) for r in rows}) != 1 or set("".join(rows)) - set("rb+.#"):
         return None
-    return None if any(r[-1] in "r+" for r in rows) or set(rows[-1]) & set("b+") else rows
+    return None if any(r[-1] in "r+" for r in rows) or set(rows[-1]) & set("b+") else unmargined(rows)
 
 
 def lengths_of(rows):
@@ -1909,8 +1925,23 @@ def write_checked(tool, series, puzzle, file, dated, replace=False):
     return ("filed" if file else "files"), seen[0]
 
 
+def blank_line(puzzle):
+    """Why `puzzle`'s grid has a row or column no light crosses, or None."""
+    size = puzzle.get("dimensions")
+    if not size or not all(e.get("position") and e.get("length") for e in puzzle["entries"]):
+        return None
+    for axis, way, what, n in (("y", "down", "row", size["rows"]), ("x", "across", "column", size["cols"])):
+        lit = {e["position"][axis] + i for e in puzzle["entries"]
+               for i in range(e["length"] if e["direction"] == way else 1)}
+        if bare := sorted(set(range(n)) - lit):
+            return f"held: no white cell in {what} {bare[0] + 1} of the grid"
+    return None
+
+
 def unwhole(fa, puzzle, unclued=()):
-    """Why `puzzle` is not whole by the test every filer files on (fa.complete), or None."""
+    """Why `puzzle` is not whole by the test every filer files on (fa.complete) or has a blank_line, or None."""
+    if why := blank_line(puzzle):
+        return why
     # a count the paper printed wrong, with its row, is judged as the light reads it
     meant, printed = meant_counts(puzzle.get("id"), {held_copies.light_of(e): e.get("clue") or {} for e in puzzle["entries"]})
     if printed:

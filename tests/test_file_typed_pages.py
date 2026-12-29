@@ -1587,6 +1587,26 @@ def test_a_page_named_by_number_and_day_keeps_both_and_an_odd_name_is_held():
     assert list(held_) == ["indysunday-9x"]
 
 
+def test_a_blank_margin_typed_round_a_grid_is_dropped():
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp, "a.grid")
+        path.write_text("#####\n#r.r#\n#b+.#\n#####\n")
+        assert typed.barred_rows(path) == ["r..", ".r."]  # the bars left on the new border go too
+        path.write_text("....#\n.##.#\n....#\n#####\n")
+        assert typed.grid_rows(path) == ["....", ".##.", "...."]
+
+
+def test_a_grid_with_a_blank_row_or_column_is_not_filed():
+    def puzzle(cols):
+        return {"dimensions": {"rows": 3, "cols": cols},
+                "entries": [{"direction": "across", "position": {"x": 0, "y": y}, "length": 3} for y in (0, 2)]}
+    assert typed.unwhole(None, puzzle(3)) == "held: no white cell in row 2 of the grid"
+    full = puzzle(3)
+    full["entries"].append({"direction": "down", "position": {"x": 0, "y": 0}, "length": 3})
+    assert typed.blank_line(full) is None
+    assert typed.blank_line({**full, "dimensions": {"rows": 3, "cols": 4}}) == "held: no white cell in column 4 of the grid"
+
+
 def test_a_folder_holding_a_grid_alone_is_a_reading_of_the_grid():
     with tempfile.TemporaryDirectory() as d:
         for name, ext in (("sonnet", "txt"), ("sonnet", "grid"), ("solution", "grid")):
