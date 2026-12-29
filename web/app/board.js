@@ -28,9 +28,9 @@ import { esc } from "./text.js";
         return {
           sides: { t: arc(out, a, b, n), r: [point(out, b), point(out - 1, b)],
                    b: arc(out - 1, b, a, n), l: [point(out - 1, a), point(out, a)] },
-          at: point(out - 0.55, (a + b) / 2),
+          at: point(out - 0.6, (a + b) / 2),
           size: Math.min(1, across / MIN_WIDTH),
-          num: point(out - 0.2, a + Math.min((b - a) * 0.3, 0.3 / out)),
+          num: point(out - 0.18, a + Math.min((b - a) * 0.3, 0.3 / out)),
           mark: point(out - 0.25, b - Math.min((b - a) * 0.3, 0.3 / out)),
         };
       },
@@ -58,9 +58,9 @@ import { esc } from "./text.js";
       square: (x, y) => ({
         sides: { t: [point(x, y), point(x + 1, y)], r: [point(x + 1, y), point(x + 1, y + 1)],
                  b: [point(x + 1, y + 1), point(x, y + 1)], l: [point(x, y + 1), point(x, y)] },
-        at: point(x + 0.55, y + 0.55),
+        at: point(x + 0.6, y + 0.6),
         size: 1,
-        num: point(x + 0.2, y + 0.2),
+        num: point(x + 0.27, y + 0.27),
         mark: point(x + 0.8, y + 0.2),
       }),
       step: (x, y, dx, dy) => [x + dx, y + dy],

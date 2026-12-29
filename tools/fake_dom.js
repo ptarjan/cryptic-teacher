@@ -156,6 +156,8 @@ function bootApp(opts) {
       }
     }
     get innerHTML() { return this._innerHTML; }
+    // Unlike assigning innerHTML, this keeps the children already there.
+    insertAdjacentHTML(_, html) { this.writes++; this._innerHTML += html; }
     // The same holds for text written into a node of the hint body (the
     // "Not quite" line is reworded in place as picks change): the body's one
     // string takes it, escaped as a browser would serialise it.

@@ -38,9 +38,9 @@ import { refreshAll } from "./open.js";
   }
   export function renderClues() {
     const headed = S.P.clueGroups && headedColumns(S.P.clueGroups);
-    // Listed paths with nothing filed down are one list, as the page prints them.
-    const oneList = headed ? !headed.down.length
-      : S.jigsaw || (!!S.P.lightPaths && !S.entries.some((e) => e.direction === "down"));
+    // Listed paths all filed one way are one list, as the page prints them.
+    const ways = new Set(S.entries.filter((e) => !e.offGrid).map((e) => e.direction));
+    const oneList = headed ? !headed.down.length : S.jigsaw || (!!S.P.lightPaths && ways.size < 2);
     $("clues-across-h").textContent = headed ? headed.across[0].heading : oneList ? "Clues" : "Across";
     $("clues-down-h").textContent = headed && !oneList ? headed.down[0].heading : "Down";
     $("clues-down-section").classList.toggle("hidden", oneList);
@@ -53,6 +53,7 @@ import { refreshAll } from "./open.js";
       const column = headed && headed[dir], inColumn = column && new Set(column.flatMap((g) => g.lights));
       const list = column ? S.entries.filter((e) => inColumn.has(e.base || entryId(e)))
         : S.jigsaw ? (dir === "across" ? jigsawOrder(S.entries) : [])
+        : oneList && dir !== "offgrid" ? (dir === "across" ? S.entries.filter((e) => !e.offGrid) : [])
         : S.entries.filter((e) => e.direction === dir);
       // A column of both ways says which light it means where a number starts one of each.
       const mixed = column && list.some((e) => e.direction !== list[0].direction);
