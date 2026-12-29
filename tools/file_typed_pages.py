@@ -126,6 +126,7 @@ import json_merge
 import saved_scans
 import source_rows
 import unclued_counts
+import unclued_miscount
 from puzzle_io import clue_words
 from unclued_counts import COUNT, NUMBER_WORDS, UNCLUED_COUNT, WAY_COUNT, counted_in_parts
 
@@ -5268,7 +5269,12 @@ def main(argv=None):
             none = noted >= 2 and not (preamble or said or looked)  # two readers looked for a preamble and found none
             if idle := idle_twos(rows_typed, carried[0], {*clues, *tails}, [preamble, *whole], none):
                 rows_typed = __import__("reconstruct_grid").shut(rows_typed, idle)
-            to_usual, blank, why = printed_lights(rows_typed, carried[0], {*clues, *tails}, preamble, whole, seen)
+            miscount = unclued_miscount.ROWS.get(pid)
+            said_true, whole_true = (preamble, whole) if not miscount else (
+                unclued_miscount.mended(miscount, preamble), [unclued_miscount.mended(miscount, t) for t in whole])
+            to_usual, blank, why = printed_lights(rows_typed, carried[0], {*clues, *tails}, said_true, whole_true, seen)
+            if not why and miscount:
+                why = unclued_miscount.unproven(miscount, rows_typed, blank)
             if not why and len(tails) != len(set(tails)):
                 why = "two links take one light"
             if why:
@@ -5367,7 +5373,8 @@ def main(argv=None):
                                        for n, d in pages[pid].items()})
                 printed_repeats(puzzle, by, pages[pid])
                 if preamble:
-                    puzzle["preamble"] = preamble
+                    miscount = numbered and unclued_miscount.ROWS.get(pid)
+                    puzzle["preamble"] = unclued_miscount.noted(miscount, preamble) if miscount else preamble
                 why = mark_page(pid, puzzle) or lost_print(puzzle, typings, preamble)
             if not why:
                 result, _ = write_checked(fgl.TOOL, "listener", puzzle, False, dict(dates))

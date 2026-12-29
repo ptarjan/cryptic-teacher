@@ -618,6 +618,9 @@ tree.
   note, verbatim, its URL appended to `solutions.check`); the PDFs exist to 2018.
   What the blogs quote of a missing one is listed by `tools/find_preambles.py`; one read by hand is a row of
   `tools/data/preambles.json` (`tools/file_preambles.py`).
+  Where the paper miscounts its own unclued lights, `tools/data/unclued_count_wrong.json`
+  (`tools/unclued_miscount.py`) takes a row only if the printed solution, quoted with its page, answers
+  exactly the lights with no clue, that many; the filed preamble then ends with the miscount in brackets.
 - `preambleGrants` (puzzle level) is what the preamble lets clues leave out, one item per statement:
   `grants` (`noDefinition`, `letterStep`, `buildsEntry`, `partnerClue` (the clue's text also holds the clue run
   together with it, filed by the entry whose `wordplaySource` is this one: those words, and the stretch between them and
