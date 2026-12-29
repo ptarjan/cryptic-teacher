@@ -1519,7 +1519,7 @@ def sloped_lights(rows, numbers, preamble, clues, ways):
 def line_puzzle(rows, numbers, clues, preamble, typed, ways):
     """(puzzle, None): the unsolved `lightPaths` "line" puzzle of a typed grid whose lights the preamble says do not all
     run across or down between bars (joined_lights, sloped_lights, reversed_lights), each clue on the light from its
-    printed number and no light without one; else (None, why). `clues`: {light id: {"text", "enumeration"?}}; `typed`:
+    printed number and no light without one; else (None, why). `clues`: {light id: {"text", "enumeration"?, "asPrinted"?}}; `typed`:
     {light id: (text, count)}; `ways`: way_labels'. Where a clue has a way, every entry has its `label`."""
     if EDGES_JOINED.search(preamble):
         lights, why = (None, f"ways typed on {sorted(ways)}") if ways else joined_lights(rows, numbers, preamble)
@@ -1538,7 +1538,7 @@ def line_puzzle(rows, numbers, clues, preamble, typed, ways):
         number, way = lid.split("-")
         cells, (y, x) = lights[lid], lights[lid][0]
         run = [(y, x + i) if way == "across" else (y + i, x) for i in range(len(cells))]
-        clue = {k: v for k, v in clues[lid].items() if k in ("text", "enumeration") and v}
+        clue = {k: v for k, v in clues[lid].items() if k in ("text", "enumeration", "asPrinted") and v}
         entries.append({"number": int(number), "direction": way,
                         **({"label": number + ways.get(lid, (0, way[0].upper()))[1]} if ways else {}),
                         "position": {"x": x, "y": y}, "length": len(cells),
@@ -1547,6 +1547,12 @@ def line_puzzle(rows, numbers, clues, preamble, typed, ways):
     return {"dimensions": {"cols": len(rows[0]), "rows": len(rows)}, "lightPaths": "line",
             "squareLabels": [[str(numbers.get((y, x), "")) for x in range(len(rows[0]))] for y in range(len(rows))],
             "entries": entries, "preamble": preamble}, None
+
+
+def lined(built, laid):
+    """The puzzle of a page whose lights line_puzzle laid (`laid`): its name, date, bars and the rest as `built`
+    (file_gale_listener.build) has them, its lights and instructions as laid."""
+    return {**{k: v for k, v in built.items() if k not in ("unnumberedRuns", "unclued")}, **laid}
 
 
 def numbered_as_printed(puzzle, rows, to_usual, blank, numbers=None):
@@ -4866,7 +4872,10 @@ def main(argv=None):
             else:
                 ways, why = way_labels(typings)
                 if not why:
-                    puzzle, why = line_puzzle([*typed.values()][0], carried[0], laid["clues"], preamble, clues, ways)
+                    rows_typed = [*typed.values()][0]
+                    puzzle, why = line_puzzle(rows_typed, carried[0], laid["clues"], preamble, clues, ways)
+                    if not why:
+                        puzzle = lined(fgl.build(laid, rows_typed), puzzle)
                 bare = {n: {k: (WAY_LABEL.sub("", text or ""), count) for k, (text, count) in t.items()}
                         for n, t in typings.items()}
                 waived = not why and source_rows.counts_altered(pid, preamble) and {

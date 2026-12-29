@@ -107,6 +107,13 @@ def laid(rows, numbers, clues, preamble):
 
 
 puzzle, why, lights = laid(["b+++", "++++"], {(0, 0): 1}, {"1-across": ("One", "3")}, TORUS)
+check("a laid puzzle keeps its page's date, title, setter and bars, and none of the built grid's own lights",
+      file_typed_pages.lined({"date": "1950-01-05", "name": "T", "setter": "S", "bars": ["b"], "entries": [1],
+                              "unclued": [2], "unnumberedRuns": [3]}, {"entries": [4], "lightPaths": "line"})
+      == {"date": "1950-01-05", "name": "T", "setter": "S", "bars": ["b"], "entries": [4], "lightPaths": "line"})
+printed = file_typed_pages.line_puzzle(["+++b", "++++"], {(0, 3): 1}, {"1-across": {"text": "One", "enumeration": "2", "asPrinted": True}},
+                                       TORUS.replace("three", "two"), {"1-across": ("One", "2")}, {})[0]
+check("a laid clue keeps the mark that it is shown as printed", printed["entries"][0]["clue"].get("asPrinted") is True)
 check("a light of another length than the preamble's holds the page", puzzle is None and "the preamble gives every light 3" in why)
 puzzle, why, lights = laid(["+++b", "++++"], {(0, 3): 1}, {"1-across": ("One", "2")}, TORUS.replace("three", "two"))
 check("a light runs over the joined edge", why is None and lights == {"1-across": [(3, 0), (0, 0)]})

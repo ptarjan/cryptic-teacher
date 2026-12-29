@@ -427,9 +427,10 @@ def judge(folder, shard, out):
 
 def merge(parts, out):
     """Join the runners' folders under `parts` in `out`. Two pages of one series and day, which one run holds apart by
-    itself, may have gone to two runners: the later id is held here as it is there."""
+    itself, may have gone to two runners: the later id is held here as it is there. A lone runner's files lie in
+    `parts` itself: the download gives one artifact no folder."""
     rows, taken = {}, {}
-    for part in sorted(p for p in parts.iterdir() if p.is_dir()):
+    for part in [parts, *sorted(p for p in parts.iterdir() if p.is_dir())]:
         for line in (part / "verdicts.jsonl").read_text(encoding="utf-8").splitlines() if (part / "verdicts.jsonl").exists() else ():
             row = json.loads(line)
             rows[row["id"]] = row

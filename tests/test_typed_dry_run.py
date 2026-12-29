@@ -210,6 +210,18 @@ def test_two_runners_pages_of_one_day_are_held_as_one_runs_are():
         assert sorted(p.stem for p in (tmp / "out" / "show").iterdir()) == ["listener-9001", "listener-9003"]
 
 
+def test_a_lone_runners_verdicts_lie_in_no_folder_of_their_own():
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        (tmp / "parts" / "show").mkdir(parents=True)
+        (tmp / "parts" / "show" / "listener-9001.json").write_text("{}")
+        (tmp / "parts" / "verdicts.jsonl").write_text(json.dumps(
+            {"id": "listener-9001", "series": "listener", "date": "1950-01-05", "result": "passes on Actions; not checked there: x"}) + "\n")
+        dry.merge(tmp / "parts", tmp / "out")
+        assert [json.loads(line)["id"] for line in (tmp / "out" / "verdicts.jsonl").read_text().splitlines()] == ["listener-9001"]
+        assert [p.stem for p in (tmp / "out" / "show").iterdir()] == ["listener-9001"]
+
+
 def test_the_pages_are_dealt_to_a_few_runners():
     for n in (1, 25, 26, 1000):
         dealt = dry.shards_of([f"listener-{k}" for k in range(n)])
