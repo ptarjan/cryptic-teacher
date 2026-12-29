@@ -269,7 +269,10 @@ beyond the answer: write that step `del(<the part>, L)` with no indicator), `omi
 (a bare `L` piece supplies it), `misprint` (add `"printed"`, the wrong letter, and
 `"at"`, its offset in the clue; `letter` is the correct one), `clue` (a letter of the
 clue itself, with `"at"`), `added` (a letter the preamble has the solver add to the printed
-clue, as in a leaf `[cot]COAT`; give just `letter`). Beside the entry ids, give the phrase: `"messages":
+clue, as in a leaf `[cot]COAT`; give just `letter`), `spare` (one or more letters the clue prints together that the
+preamble says are redundant and to be struck out before reading, with `"at"`, the offset of the first: "I ride and run" read
+as "I de and run" is `{"kind": "spare", "letter": "RI", "at": 2}`; quote the clue as printed and give a leaf that holds
+them its letters without them, `[ride]DE`). Beside the entry ids, give the phrase: `"messages":
 [{"text": "SUM TO FINAL", "kind": "omitted", "direction": "across", "order": "clues",
 "placement": "belowGrid"}]` (`direction` only when one direction spells it, `placement`
 only when the preamble says where).

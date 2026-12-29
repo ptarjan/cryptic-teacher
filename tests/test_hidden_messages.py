@@ -323,6 +323,63 @@ cube_n = entry(23, "across", "Power line for telephone", "CUE",
                copy.deepcopy(cube["annotation"]["wordplay"]["parts"][0]), {"kind": "omitted", "letter": "B"})
 check("a homophone alone gives no letter", True, hm.entry_letter(seen(cube_n), cube_n) is None or [])
 
+# listener-3218: each clue prints a pair of redundant letters, struck out before it is read. "I ride and run" is "I de
+# and run", so the anagram is of I DE RUN; the hint quotes the clue as printed.
+PAIRS = "Clues each contain a pair of redundant letters. Taken in clue order, the redundant letters form words."
+RIDE = "I ride and run furiously after friend provides drug"
+spared = entry(1, "across", RIDE, "PALUDRINE", {"op": "charade", "parts": [
+    {"words": "friend", "at": 31, "gives": "PAL"},
+    {"op": "anagram", "indicators": [{"text": "furiously", "at": 15}],
+     "parts": [{"words": "I ride", "at": 0, "gives": "IDE"}, {"words": "run", "at": 11}]}]},
+    {"kind": "spare", "letter": "RI", "at": 2})
+other = entry(3, "across", "Tidy mad ox", "TY", {"words": "Tidy", "at": 0, "gives": "TY"}, {"kind": "spare", "letter": "ID", "at": 1})
+later = {k: v for k, v in entry(5, "across", "Bat ox", "HOT", None).items() if k != "annotation"}
+RIID = [{"text": "RIID", "kind": "spare", "order": "clues"}]
+
+
+def pairs(*es, messages=RIID, preamble=PAIRS):
+    return puzzle(copy.deepcopy(list(es)), messages, preamble)
+
+
+def spare_said(p):
+    return [what for _, what in hm.spare_problems(p)]
+
+
+check("a struck pair is a hidden letter the schema and checks take", False, problems(pairs(spared, other)) + spare_said(pairs(spared, other)))
+read = hm.leftover(spared)
+check("the checks read the clue without it", True, read["clue"]["text"] == "I de and run furiously after friend provides drug")
+check("... every quoted phrase and offset with it", True, [
+    read["clue"]["text"][n["at"]:][:len(n["words"])] == n["words"] for n in
+    (read["annotation"]["wordplay"]["parts"][0], *read["annotation"]["wordplay"]["parts"][1]["parts"])] == [True] * 3)
+check("... once only, and the entry as filed is left", True, hm.leftover(read) is read and spared["clue"]["text"] == RIDE)
+check("... so the fodder is the clue's own letters", 0, v.anagram_synonyms(read["annotation"]["wordplay"], read["annotation"], read["clue"]["text"]))
+said = [x for x in v.validate_puzzle(pairs(spared, other))[1] if x.startswith("1A: ") and ("hiddenLetter" in x or "wordplay" in x)]
+check("the validator takes the clue", False, said)
+
+
+def spoilt(change, **top):
+    e = copy.deepcopy(spared)
+    change(e["annotation"])
+    return spare_said(pairs(e, other, **top))
+
+
+keep = lambda ann: None
+fodder = lambda ann: ann["wordplay"]["parts"][1]["parts"][0]
+for name, got, says in [
+        ("at the wrong place", spoilt(lambda a: a["hiddenLetter"].update(at=3)), "does not print those letters"),
+        ("that the wordplay still uses", spoilt(lambda a: fodder(a).update(gives="IRIDE")), "is read without them"),
+        ("left in a leaf that gives its own words", spoilt(lambda a: fodder(a).pop("gives")), "is read without them"),
+        ("quoted alone", spoilt(lambda a: fodder(a).update(words="ri", at=2)), "quotes the struck letters alone"),
+        ("with a second wordplay", spoilt(lambda a: a.update(alsoWordplay=[a["wordplay"]])), "no second wordplay"),
+        ("no message reads", spoilt(keep, messages=None), "no message of kind"),
+        ("the preamble does not describe", spoilt(keep, preamble="Each clue is normal, in clue order."), "does not say")]:
+    check(f"letters struck out {name} are refused", True, any(says in w for w in got) or [])
+check("the clues hinted so far must fit the message in order", False, spare_said(pairs(spared, later, other)))
+check("... and are refused when they do not", True, spare_said(pairs(spared, later, other, messages=[{**RIID[0], "text": "IDLE RIOT"}])))
+check("a whole puzzle's letters must spell it", True, hm.message_problems(pairs(spared, other, messages=[{**RIID[0], "text": "RIIDS"}])))
+check("struck letters excuse no bare letters in the wordplay", 1, v.bare_in_charade(
+    {"op": "charade", "parts": [{"gives": "X"}, {"words": "ox", "gives": "OX"}]}, spared["annotation"]))
+
 # "correctly spelt" (listener-2051) and "the alphabet in order" (listener-2749) promise no message.
 check("answers entered correctly spelt promise no message", True, not hm.device_kinds(
     "Eighteen clues contain a misprint of one letter only in each, occurring always in the definition part of "

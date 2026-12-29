@@ -710,7 +710,8 @@
     "omitted",
     "misprint",
     "clue",
-    "added"
+    "added",
+    "spare"
    ]
   },
   "string": {
@@ -1225,7 +1226,7 @@
      "minLength": 1
     },
     "hiddenLetter": {
-     "description": "The letter this clue gives to a puzzle's hidden-letter device, which the preamble describes; a puzzle-level `messages` item reads it (tools/hidden_messages.py checks both). By `kind`: `extra`, the blocks give the answer's letters and `letter` once more; `omitted`, the blocks give the answer's letters less one `letter`, or supply it in a block with no clue words; `misprint`, the clue prints `printed` at `at` where its sense needs `letter`; `clue`, `letter` is the clue's own letter at `at` (its first letter, an extra word's initial); `added`, `letter` is the letter the preamble has the solver add to the printed clue, which no clue word or block shows (only the message checks it). The site highlights it once the clue is solved.",
+     "description": "The letter this clue gives to a puzzle's hidden-letter device, which the preamble describes; a puzzle-level `messages` item reads it (tools/hidden_messages.py checks both). By `kind`: `extra`, the blocks give the answer's letters and `letter` once more; `omitted`, the blocks give the answer's letters less one `letter`, or supply it in a block with no clue words; `misprint`, the clue prints `printed` at `at` where its sense needs `letter`; `clue`, `letter` is the clue's own letter at `at` (its first letter, an extra word's initial); `added`, `letter` is the letter the preamble has the solver add to the printed clue, which no clue word or block shows (only the message checks it); `spare`, `letter` is the run of letters the clue prints at `at` and the preamble has struck out before it is read (a pair in each clue, Listener 3218): the hint quotes the clue as printed, and every check of the wordplay reads what is left. The site highlights it once the clue is solved.",
      "type": "object",
      "required": [
       "kind",
@@ -1237,7 +1238,7 @@
        "$ref": "#/$defs/hiddenLetterKind"
       },
       "letter": {
-       "description": "The letter the device yields, A-Z: the extra or omitted letter, a misprint's correct letter, or the clue letter. Only an `extra` element may be several letters, when the preamble's surplus is a whole name (a Greek letter such as ETA): the blocks then hold exactly those letters beyond the answer's, and a message reads them as one run.",
+       "description": "The letter the device yields, A-Z: the extra or omitted letter, a misprint's correct letter, or the clue letter. Only a `spare` run and an `extra` element may be several letters, the element when the preamble's surplus is a whole name (a Greek letter such as ETA): the blocks then hold exactly those letters beyond the answer's, and a message reads them as one run.",
        "type": "string",
        "pattern": "^[A-Z]+$"
       },
@@ -1247,7 +1248,7 @@
        "pattern": "^[A-Z]$"
       },
       "at": {
-       "description": "Misprint and clue only: the letter's offset in the clue's `text`, in Unicode code points.",
+       "description": "Misprint, clue and spare only: the letter's (or the run's first letter's) offset in the clue's `text`, in Unicode code points.",
        "type": "integer",
        "minimum": 0
       }

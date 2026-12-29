@@ -222,7 +222,8 @@ import { refreshAll } from "./open.js";
   // A hidden-letter device (tools/hidden_messages.py): the letter a clue's wordplay adds, omits or misprints.
   // Shown only once the clue is solved, since it narrows the answer.
   const HIDDEN_KIND = { extra: "extra letter", omitted: "omitted letter",
-    misprint: "misprint, corrected", clue: "letter from the clue" };
+    misprint: "misprint, corrected", clue: "letter from the clue",
+    spare: "letters struck out of the clue" };
   function hiddenLetterOf(e) {
     const h = (e.annotation || {}).hiddenLetter;
     return h && h.letter ? h : null;

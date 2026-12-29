@@ -622,6 +622,11 @@ def findings(entry, ann=None, pid=None):
     annotation) as "detector: what" strings; [] when they pass it. Given the
     puzzle id `pid`, the findings of a shape rule its profile exempts (a few Azed/Genius ones) are dropped."""
     entry = _as_read(entry, pid)
+    import hidden_messages
+    if ann is not None:
+        entry = hidden_messages.leftover({**entry, "annotation": ann})     # struck letters: the clue as it is read
+        ann = entry["annotation"]
+    entry = hidden_messages.leftover(entry)
     got = _findings(_whole_light(entry, _linked_puzzle(entry, pid)), ann, _misplaced(entry, pid), _running_text(pid),
                     _partner(entry, pid))
     if pid and _bare_anagram_signal(entry, entry.get("annotation") if ann is None else ann, pid):
@@ -1372,7 +1377,8 @@ def settled(entry, reason, puzzle=None):
     no tree, and settles a shape rule's row). "model-fixable" and
     "walkthrough" are re-checked (the tree gives the answer now; no walkthrough gap)."""
     if puzzle is not None and str(reason).strip() != CLUE_MENDED:    # that reason is about the text printed here
-        entry = _as_read(entry, puzzle.get("id"), puzzle)
+        import hidden_messages
+        entry = hidden_messages.leftover(_as_read(entry, puzzle.get("id"), puzzle))
     ann = entry.get("annotation")
     if str(reason).strip() == CLUE_MENDED:
         # tools/mend_run_on_clues queued the clue because it held the next clue's print; the row is stale

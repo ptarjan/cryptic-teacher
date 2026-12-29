@@ -708,14 +708,19 @@ tree.
   is a `preamble`, not a report.
 - Hidden-letter devices (`tools/hidden_messages.py`). An annotation's
   `hiddenLetter` is the letter its clue gives to a device the preamble
-  describes: `{"kind": "extra" | "omitted" | "misprint" | "clue" | "added", "letter"}`
+  describes: `{"kind": "extra" | "omitted" | "misprint" | "clue" | "added" | "spare", "letter"}`
   (`added`: a letter the preamble has the solver add to the printed clue, Azed 2250; no
   block or clue word shows it, so only the message checks it),
   plus `printed` and `at` for a misprint (the wrong letter the clue prints and
   its code-point offset in `clue.text`; `letter` is the correct one) and `at`
   for a letter read off the clue. An `extra` `letter` may be several letters when the
   preamble's surplus is a whole name (ETA, a Greek letter): the blocks then hold
-  exactly those letters beyond the answer's, and a message reads the name whole. An extra letter is in the blocks and not the
+  exactly those letters beyond the answer's, and a message reads the name whole. A `spare` `letter` is one or more letters the clue
+  prints together at `at` that the preamble has the solver strike out before reading it ("each contain a pair of redundant
+  letters", Listener 3218: "I ride and run" is read "I de and run"). The hint quotes the clue as printed, a leaf that holds the
+  run gives its letters without it (`ride` gives DE), and the validator judges the definition and wordplay on the text left
+  (`hidden_messages.leftover`). It needs a preamble that says so and a message of kind `spare`, which the runs of the
+  clues hinted so far must fit in order. An extra letter is in the blocks and not the
   answer; an omitted one is in the answer and not the blocks, or supplied by a
   block with no `clueFragment`. The puzzle's `messages` lists each phrase the
   letters spell: `{"text": "SUM TO FINAL", "kind": "omitted", "direction":

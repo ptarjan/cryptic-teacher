@@ -1072,12 +1072,12 @@ def bare_in_charade(tree, ann=None):
     preamble, the theme, an omitted or ignored letter) counts as a device leaf.
 
     Two kinds of bare letters are no fault. A clue with a `hiddenLetter` (the
-    puzzle's extra/omitted/misprint device) has its letter in the answer or
+    puzzle's extra/omitted/misprint device; not `spare`, which only strikes letters out of the clue) has its letter in the answer or
     wordplay from no clue word. A leaf marked `"device": true` is letters the
     preamble or theme supplies (a Genius edge letter, an Azed collision's
     shared letters); the marker is the annotator's claim, so it stays in the
     stored tree where a reader can see it."""
-    if isinstance(ann, dict) and ann.get("hiddenLetter"):
+    if isinstance(ann, dict) and ann.get("hiddenLetter") and ann["hiddenLetter"].get("kind") != "spare":
         return 0
     return sum(1 for node in _walk(tree) if node.get("op") == "charade" and not node.get("unchecked")
                for p in node.get("parts") or []

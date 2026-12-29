@@ -150,4 +150,10 @@ STANDS = {
     # or move one. The rule reads a hint's wordplay tree, which no scanned page's reading has. So no read or join changes.
     "c485edf221edaa48": "eaa589fcd33b3838",  # the readKey: laptop_ocr.read_key, warm_first
     "05f2b446dc5f3254": "6c0bdb077da2c84b",  # file_gale_listener's join_key
+    # A fill files the squares it proves (full_squares.worked_out, asked by apply_solution and of a `fullSquares` that changed),
+    # and the hint checks read a letter dropped throughout an `alteration` and a clue less its `spare` letters
+    # (hidden_messages, validate_annotations). Each needs a fill, a `preambleGrants` or a hint, which no scanned page's
+    # reading has. So no read or join changes.
+    "8d8ede7a2ef0976c": "9cc0d3859754709d",  # the readKey: laptop_ocr.read_key, warm_first
+    "4583a409f5db53b8": "bf3019aa8ad5c3ff",  # file_gale_listener's join_key
 }

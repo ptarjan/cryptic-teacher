@@ -4,7 +4,8 @@
 Barred puzzles (Listener, Azed specials, Inquisitor, Genius) often hide a
 message: each clue's wordplay gives one letter too many (`extra`) or too few
 (`omitted`), or the clue prints a misprint (`misprint`), or the solver reads a
-letter off the clue itself (`clue`), and those letters, in order, spell a phrase.
+letter off the clue itself (`clue`), or the clue prints a run of letters to strike out
+before it is read (`spare`), and those letters, in order, spell a phrase.
 An annotation records its clue's letter as `hiddenLetter`; the puzzle records each
 phrase as an item of `messages` (tools/data/puzzle.schema.json).
 
@@ -31,7 +32,12 @@ from groups import entry_id
 TOOLS = Path(__file__).resolve().parent
 
 #: $defs/hiddenLetterKind in tools/data/puzzle.schema.json copies this list.
-KINDS = ["extra", "omitted", "misprint", "clue", "added"]
+KINDS = ["extra", "omitted", "misprint", "clue", "added", "spare"]
+
+#: Letters printed in the clue that are no part of it: "each contain a pair of redundant letters" (Listener 3218:
+#: "I ride and run" is read "I de and run", and gives RI). The hint quotes the clue as printed, so that it can be shown
+#: on it; every check of the wordplay reads the text left when they are struck out (leftover).
+SPARE = "spare"
 
 #: A message kind that is no clue's `hiddenLetter`: the letters a preamble moves
 #: between entries (each across drops one on entry, each down gains one). They
@@ -86,6 +92,8 @@ def letter_problems(ann, entry):
     if not isinstance(hl, dict):
         return []
     kind, letter = hl.get("kind"), hl.get("letter") or ""
+    if kind == SPARE:
+        return []       # judged on the clue as printed: spare_problems
     clue = (entry.get("clue") or {}).get("text") or ""
     out = []
     allowed = {"misprint": {"printed", "at"}, "clue": {"at"}}.get(kind, set())
@@ -139,6 +147,85 @@ def letter_problems(ann, entry):
                           if printed in clue.upper() else ""))
         if kind == "misprint" and hl["printed"] == letter:
             out.append(f"hiddenLetter misprint: printed and correct letter are both {letter}")
+    return out
+
+
+def _spare(entry):
+    """(at, letters) of the run the entry's annotation strikes out of its clue, or None: it names none, the clue
+    does not print it there, or it is struck out already."""
+    hl = (entry.get("annotation") or {}).get("hiddenLetter")
+    if not isinstance(hl, dict) or hl.get("kind") != SPARE or hl.get("struck"):
+        return None
+    at, run = hl.get("at"), hl.get("letter") or ""
+    text = (entry.get("clue") or {}).get("text") or ""
+    return (at, run) if run and type(at) is int and at >= 0 and text[at:at + len(run)].upper() == run else None
+
+
+def leftover(entry):
+    """`entry` with its `spare` letters struck out of the clue and of every phrase its annotation quotes, offsets moved
+    to match: a copy, or `entry` itself when it has none."""
+    import copy
+    import enumeration
+    if not (found := _spare(entry)):
+        return entry
+    at, run = found
+    out, printed = copy.deepcopy(entry), entry["clue"]["text"]
+
+    def strike(text):
+        if text != printed:
+            return text, list(range(len(text) + 1))
+        return text[:at] + text[at + len(run):], [i if i <= at else max(at, i - len(run)) for i in range(len(text) + 1)]
+    enumeration.rewrite_entry(out, strike)
+    out["annotation"]["hiddenLetter"]["struck"] = True
+    return out
+
+
+def spare_problems(puzzle):
+    """What is wrong with the `spare` letters of the puzzle's clues as printed, as (entry id, sentence). Letters struck
+    out at will would let any wordplay by, so the preamble must say that clues hold redundant letters, the puzzle must
+    have the message they spell, and while some clues have no hint yet those that do must fit it in order."""
+    import annotation
+    import preamble_grants
+    import wordplay
+    out = []
+    for e in puzzle["entries"]:
+        ann = e.get("annotation") or {}
+        hl = ann.get("hiddenLetter")
+        if not isinstance(hl, dict) or hl.get("kind") != SPARE:
+            continue
+        say = lambda what, eid=entry_id(e): out.append((eid, f"hiddenLetter spare {hl.get('letter')}: {what}"))
+        if "extra" not in device_kinds(preamble_grants.stated(puzzle)):
+            say("the preamble does not say that clues hold redundant letters which are read together")
+        msgs = [m for m in puzzle.get("messages") or [] if m.get("kind") == SPARE
+                and m.get("direction") in (None, e["direction"])]
+        if not msgs:
+            say("the puzzle has no message of kind `spare` that reads it")
+        if "printed" in hl or annotation.ALSO in ann or e.get("wordplaySource") or e.get("definitionSource"):
+            say("takes no `printed`, no second wordplay, and no clue read from another entry's")
+        if not (found := _spare(e)):
+            say(f"the clue does not print those letters together at {hl.get('at')}")
+            continue
+        start, end = found[0], found[0] + len(found[1])
+        text = e["clue"]["text"]
+        for tree in annotation.trees(ann):
+            for leaf, key in wordplay._spans(tree):
+                words, at = leaf[key], leaf.get("at")
+                if type(at) is not int or at >= end or at + len(words) <= start:
+                    continue
+                left = text[at:max(at, start)] + text[min(end, at + len(words)):at + len(words)]
+                if not letters(left):
+                    say(f"{words!r} quotes the struck letters alone")
+                elif key == "words" and letters(leaf.get("gives")) in ("", letters(words)):
+                    say(f"{words!r} is read without them: write [{words}]{letters(left)}, or what {left!r} gives")
+    for msg in puzzle.get("messages") or []:
+        if msg.get("kind") != SPARE or msg.get("order") == "unordered":
+            continue
+        got, complete = message_letters(puzzle, msg)
+        want = iter(letters(msg.get("text")))
+        if not complete and not all(c in want for c in got):
+            out += [(entry_id(e), f"hiddenLetter spare: the clues hinted so far give {got}, which is not in "
+                                  f"{msg['text']!r} in that order")
+                    for e in puzzle["entries"] if ((e.get("annotation") or {}).get("hiddenLetter") or {}).get("kind") == SPARE][:1]
     return out
 
 
@@ -380,7 +467,7 @@ def device_kinds(preamble):
     text = preamble or ""
     if not READ_TOGETHER.search(text):
         return []
-    return [k for k in KINDS if re.search(DEVICE_PATTERNS[k], text, re.I)]
+    return [k for k in KINDS if k in DEVICE_PATTERNS and re.search(DEVICE_PATTERNS[k], text, re.I)]
 
 
 def names_device(preamble):

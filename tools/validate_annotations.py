@@ -88,6 +88,7 @@ import clue_types
 import definitions  # where each definition sits; tools/definitions.py
 import enumeration  # a clue's printed counts; tools/enumeration.py
 import groups  # linked answers; tools/groups.py
+import hidden_messages
 from redaction import REDACTION_RUN, CURRENCY_AMOUNT, has_redaction  # tools/redaction.py: one "$" test
 import lesson_checks  # findings read off a second annotation run; tools/lesson_checks.py
 import preamble_grants  # what a preamble lets a clue leave out
@@ -290,6 +291,10 @@ def validate_puzzle(puzzle, corpus=False):
     schema_errors += [f"{eid.split('-')[0]}{'A' if eid.endswith('across') else 'D'}: {why}"
                       for eid, why in preamble_grants.clue_source_problems(puzzle)]
     puzzle = annotation.puzzle_as_read(puzzle)
+    # Letters the clue prints and the preamble has struck out: every check below reads what is left.
+    schema_errors += [f"{eid.split('-')[0]}{'A' if eid.endswith('across') else 'D'}: {why}"
+                      for eid, why in hidden_messages.spare_problems(puzzle)]
+    puzzle = {**puzzle, "entries": [hidden_messages.leftover(e) for e in puzzle["entries"]]}
     puzzle, tree_errors, tree_warnings = tree_view(puzzle)
     # A tree that does not give its answer is left out of the view, and its
     # `wordplay:` error names the clue; it is not also a blank.
