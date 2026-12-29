@@ -24750,7 +24750,8 @@ def interleaved_lights(puzzle):
 
 def faults(puzzle):
     """{entry id: why} of each clue of a filed puzzle ocr_clues.fault refuses, or that holds a neighbouring column's words
-    (interleaved_lights). A count printed wrong, with its row (source_rows.printed_count_wrong), is judged by the count meant."""
+    (interleaved_lights). A count printed wrong, with its row (source_rows.printed_count_wrong), is judged by the count meant,
+    or by what the page's rule makes of it (source_rows.count_altered)."""
     import source_rows
 
     def lid(e):
@@ -24762,6 +24763,8 @@ def faults(puzzle):
         cells = sum(length.get(i) or 0 for i in e.get("group") or [lid(e)])
         said = clue.get("enumeration")
         count = source_rows.printed_count_wrong(puzzle.get("id"), lid(e), said) or said
+        if count != said and source_rows.count_altered(puzzle, lid(e), enumeration.counts(count), cells):
+            count = str(cells)
         why = ocr_clues.fault(clue.get("text"), count, cells, clue.get("asPrinted") or ()) \
             or count_spliced(clue.get("text"), said)
         if why:

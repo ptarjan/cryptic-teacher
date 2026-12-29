@@ -2419,12 +2419,39 @@ def printed_reference(pid, lid, texts, printed=None):
     return bool(marks) and all(d and f"{n}-{'down' if d == 'D' else 'across'}" in texts for n, d in marks)
 
 
+def names_a_light(lid, texts, lights):
+    """Whether each number inside clue `lid` of `texts` ({light: clue text}) is another light's, by number and direction
+    ("What 37D may eventually do", listener-1951 18-down), and not the start of a neighbour's clue run into this one
+    ("it would 23A boat, scene of final", where 23 across is "A boat, scene of final ..."). A clue run in is one its own
+    light has lost, or holds too: so every light of that number (`lights`: the puzzle's, without those the paper prints
+    no clue for) must hold a clue, and none of them may open on the mark's letter and the word after it, or hold the two words after it."""
+    import interleaved
+
+    def words(text):
+        return [m.group().lower() for m in interleaved.CLUE_TOKEN.finditer(text)]
+    marks = list(re.finditer(r"\b(\d{1,2})([AD]?)(?![\dAD])", texts[lid]))
+    for m in marks:
+        n, d = m.groups()
+        named = f"{n}-{'down' if d == 'D' else 'across'}"
+        own = [k for k in lights if k.split("-")[0] == n]
+        if not d or named == lid or named not in own or any(k not in texts for k in own):
+            return False
+        after = words(texts[lid][m.end():])[:2]
+        if len(after) < 2:
+            return False
+        for said in (words(texts[k]) for k in own if k != lid):
+            if said[:2] == [d.lower(), after[0]] or any(said[i:i + 2] == after for i in range(len(said))):
+                return False
+    return bool(marks)
+
+
 def check_new_interleaved(old, new, flags):
     """SHAPE: a clue an OCR channel's write brings that holds another light's clue as a run of five words or more, a clue
     number inside its text, a whole other clue at its start or end (clue_repair.edge_run_in), words past its count or a stray mark (interleaved.interleaved_clues: the lines of
     two neighbouring narrow columns laid as one clue, Gale Times 1931-39). A clue the held file already had as it is stays
     for the re-read (COLUMN_GLUE's glue_dropped replaces it), and so does a correction read off the page whose number
-    names a light (printed_reference). Another clue's words stand in a clue its source_clue_wrong row prints so
+    names a light (printed_reference), and a clue whose number names a light that keeps its own clue (names_a_light).
+    Another clue's words stand in a clue its source_clue_wrong row prints so
     (interleaved.row_printed)."""
     if not from_ocr(new):
         return
@@ -2451,7 +2478,9 @@ def check_new_interleaved(old, new, flags):
                 found[lid] = f"opens on a stray word before the whole of {other}'s clue"
     for lid, why in found.items():
         if was.get(lid) != texts[lid] and not (why.startswith("holds a clue number inside its text")
-                                               and printed_reference(new.get("id"), lid, texts)):
+                                               and (printed_reference(new.get("id"), lid, texts)
+                                                    or names_a_light(lid, texts, {entry_id(e) for e in new["entries"]
+                                                                                  if not (e.get("clue") or {}).get("missing")}))):
             # The words may be the OTHER clue's strays, held as they are: a run corrects both in one submission.
             held = [o for o in texts if o != lid and f" {o}'s clue" in why and was.get(o) == texts[o]]
             hint = "".join(f" (or, if the scan shows those words are not {o}'s own, give {o} its `printedClue` "
@@ -2565,6 +2594,8 @@ PRINTED_TWICE = {"book-10093": ({"1-across", "25-across"},), "listener-778": ({"
                  "listener-4239": ({"2-across", "12-across", "30-across"},),
                  # "6 Unclued (11)" and "11 Unclued (11)", each a light of its own
                  "listener-3778": ({"6-down", "11-down"},),
+                 # four words the preamble has coded all print "Coded word (6)"
+                 "listener-2446": ({"1-across", "6-across", "32-across", "33-across"},),
                  # clues are a poet's name alone: "2. Shakespeare", "8. Shakespeare", "29. Shakespeare"
                  "listener-1986": ({"2-down", "8-down", "29-down"}, {"19-down", "34-down"}),
                  "listener-1309": ({"32-down", "49-down"},),

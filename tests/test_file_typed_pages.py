@@ -1566,6 +1566,26 @@ def test_the_printed_solution_proves_a_misprint_only_on_a_page_that_alters_its_a
         typed.source_rows.printed_count_wrong = was
 
 
+def test_a_proven_misprint_fills_the_light_its_page_s_rule_makes_of_it():
+    """The count meant (6) is the answer's: a page that drops a letter has a light of five squares for it, and no other. The
+    count printed (5) may be the light's own."""
+    import file_archive_org_puzzles as fa
+    sr = typed.source_rows
+    was = sr.printed_count_wrong, sr.counts_altered
+    try:
+        sr.printed_count_wrong = lambda pid, light, count: "6" if count == "5" else None
+        def refused(length):
+            puzzle = {"id": "listener-7", "preamble": "Words.", "entries": [
+                {"number": 3, "direction": "down", "length": length, "clue": {"text": "A small dog", "enumeration": "5"}}]}
+            return ["does not fill" in str(why) for why in (typed.unwhole(fa, puzzle), fa.faults(puzzle))]
+        sr.counts_altered = lambda pid, preamble: rules("0", "-1")
+        assert refused(5) == [False, False] and refused(4) == [True, True]
+        sr.counts_altered = lambda pid, preamble: None
+        assert refused(5) == [True, True] and refused(6) == [False, False]
+    finally:
+        sr.printed_count_wrong, sr.counts_altered = was
+
+
 def test_an_altered_page_goes_by_grids_read_exact_and_told_bars_are_no_second_reading():
     said = {k: {"text": "Words", "enumeration": "5"} for k in FOUR_LIGHTS}
     fgl = SimpleNamespace(blocked=lambda rows: False)
@@ -1604,6 +1624,11 @@ def test_every_row_of_the_altered_counts_table_parses_and_quotes_its_preamble():
                         "listener-8\t-1\t0\t-\tEach answer loses a letter\t\n", encoding="utf-8")
         at = lambda pid, said: typed.source_rows.counts_altered(pid, said, path)
         assert at("listener-7", "Before entry, each answer loses\na letter.")["changed"] is None
+        (most := Path(tmp) / "most.tsv").write_text(head + "listener-7\t-1,0\t0\t<=1\tOne answer is altered\tme\n", encoding="utf-8")
+        row = typed.source_rows.counts_altered("listener-7", "One answer is altered.", most)
+        assert typed.source_rows.misaltered(row, {"1-across": (5, 4), "3-across": (6, 6)}) is None
+        assert typed.source_rows.misaltered(row, {"1-across": (5, 5)}) is None
+        assert "more than the 1" in typed.source_rows.misaltered(row, {"1-across": (5, 4), "3-across": (6, 5)})
         assert not at("listener-7", "Each answer loses its head.") and not at("listener-8", "Each answer loses a letter.")
         (path := Path(tmp) / "twice.tsv").write_text(head + "listener-9\t-1\t0\t-\tEach answer loses a letter\tme\n" * 2, encoding="utf-8")
         try:

@@ -352,10 +352,11 @@ def counts_said(puzzle):
 
 #: The pages whose preamble tells, in words of its own, how an answer changes before entry, so that its count is not its
 #: light's: `page`, how long a light is for its count (`across`, `down`: comma-joined rules, _altered_rule), how many
-#: lights differ (`changed`, "-" where the preamble gives no number), the preamble's `words`, and who `looked` at the
-#: page. A row comes from the preamble, never from the differences measured: those are what tests it. Where the page has
-#: no preamble and the paper explains the counts with the solution, the words are those, after that page's id in square
-#: brackets (counts_said).
+#: lights differ (`changed`, "-" where the preamble gives no number, "<=10" where it counts the answers altered and
+#: not those whose length that changes: "The answers to ten clues require modification"), the preamble's `words`, and
+#: who `looked` at the page. A row comes from the preamble, never from the differences measured: those are what tests it.
+#: Where the page has no preamble and the paper explains the counts with the solution, the words are those, after that
+#: page's id in square brackets (counts_said).
 COUNTS_ALTERED = Path(__file__).resolve().parent / "data" / "listener_counts_altered.tsv"
 
 
@@ -382,7 +383,8 @@ def _altered_rows(path):
         if page in out:
             raise ValueError(f"{path.name} has {page} twice")
         out[page] = {"across": _altered_rule(across), "down": _altered_rule(down),
-                     "changed": None if changed == "-" else int(changed), "words": words, "looked": looked.strip()}
+                     "changed": None if changed == "-" or changed.startswith("<=") else int(changed),
+                     "most": int(changed[2:]) if changed.startswith("<=") else None, "words": words, "looked": looked.strip()}
     return {page: row for page, row in out.items() if row["looked"]}
 
 
@@ -420,6 +422,8 @@ def misaltered(row, lights):
                        if (fits := altered_lengths(row[k.split("-")[1]], said)) is not None and cells not in fits):
         return f"the count of {wrong} is not off its light as the preamble's rule has it"
     off = [k for k, (said, cells) in lights.items() if cells != sum(said)]
+    if row.get("most") is not None and len(off) > row["most"]:
+        return f"{len(off)} lights differ from their counts, more than the {row['most']} the page changes"
     if row["changed"] is not None and len(off) != row["changed"]:
         return f"{len(off)} lights differ from their counts, not the {row['changed']} the page has"
     return None

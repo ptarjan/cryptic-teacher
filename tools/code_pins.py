@@ -251,4 +251,9 @@ STANDS = {
     # the clue store's `only`, `numbers`, `keep`). So no read or join changes.
     "fb991da65769a280": "091804815e438dfb",  # the readKey: laptop_ocr.read_key, warm_first
     "86f24eb003798f1b": "52284f98c3f1cb89",  # file_gale_listener's join_key
+    # A clue may name another light by its number ("What 37D may do"), a counts_altered row may cap its number, and a typed
+    # puzzle's counts are judged with its preamble. No read changes. A joined clue is only let through where it was
+    # refused before, never refused anew, so the joins that stand hold; one refused so far waits for its next join.
+    "a144ba0e9d30b2b3": "091804815e438dfb",  # the readKey: laptop_ocr.read_key, warm_first
+    "c0619756af6f6bf4": "52284f98c3f1cb89",  # file_gale_listener's join_key
 }

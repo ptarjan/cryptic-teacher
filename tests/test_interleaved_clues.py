@@ -38,7 +38,25 @@ check("nor with no correction at all", False, pi.printed_reference("x-1", "21-do
 check("nor when no light has that number", False, pi.printed_reference("x-1", "21-down", {"21-down": said}, said))
 glue = "Look at 24To have done this"
 check("nor a number glued to a word", False, pi.printed_reference("x-1", "9-across", {"9-across": glue, "24-across": "To"}, glue))
-for corrected, want in ((said, 0), (None, 1)):
+# A number and direction that name a light with a clue of its own are the setter's words (listener-1951 18-down, 2152 12-across).
+own = {"18-down": "What 37D may eventually do", "37-down": "Leave the stage", "37-across": "Fine old horse",
+       "12-across": "The bird following 44A is a slut", "44-across": "A sudden sharp blow"}
+
+
+def without(light):
+    return {k: t for k, t in own.items() if k != light}
+
+
+check("a number that names a light", [True, True], [pi.names_a_light(k, own, set(own)) for k in ("18-down", "12-across")])
+check("no such light", False, pi.names_a_light("18-down", own, set(own) - {"37-down"}))
+check("the light named holds no clue", False, pi.names_a_light("18-down", without("37-down"), set(own)))
+check("the number's other light holds none", False, pi.names_a_light("18-down", without("37-across"), set(own)))
+check("the clue's own number", False, pi.names_a_light("37-down", {**own, "37-down": "What 37D may do"}, set(own)))
+for held in ("A boat, scene of final", "Vessel seen in boat, scene of final"):
+    run_in = {"9-across": "Rebellion: it would 23A boat, scene of final", "23-across": held}
+    check(f"a clue run in, beside {held!r}", False, pi.names_a_light("9-across", run_in, set(run_in)))
+for corrected, light6, want in ((said, "", 0), (None, "", 1), (None, "Furious with Port Corporation", 0)):
+    lights["6-down"] = light6 or "First to extract gunge"
     pi.corrected_clue = lambda pid, lid, c=corrected: c if lid == "21-down" else None
     flags = []
     pi.check_new_interleaved(None, {"id": "x-1", "source": {"retrievedFrom": sorted(pi.provenance.OCR_CHANNELS)[0]}, "entries": [

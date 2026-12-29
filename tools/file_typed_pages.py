@@ -2969,9 +2969,13 @@ def unwhole(fa, puzzle, unclued=(), waived=None):
     meant_counts'."""
     if why := blank_line(puzzle):
         return why
-    # a count the paper printed wrong, with its row, is judged as the light reads it
-    meant, printed = meant_counts(puzzle.get("id"), {held_copies.light_of(e): e.get("clue") or {} for e in puzzle["entries"]},
-                                  waived)
+    # a count the paper printed wrong, with its row, is judged as the light reads it: the count meant, or on a page that
+    # alters its answers the length its rule makes of that count
+    clues = {held_copies.light_of(e): e.get("clue") or {} for e in puzzle["entries"]}
+    entered = {k: e["length"] for k, e in zip(clues, puzzle["entries"])
+               if (right := source_rows.printed_count_wrong(puzzle.get("id"), k, clues[k].get("enumeration")))
+               and source_rows.count_altered(puzzle, k, enumeration.counts(right), e["length"])}
+    meant, printed = meant_counts(puzzle.get("id"), clues, waived, entered)
     if printed:
         puzzle = {**puzzle, "entries": [{**e, "clue": meant[held_copies.light_of(e)]} for e in puzzle["entries"]]}
     if fa.complete(puzzle, set(unclued)):
@@ -4095,7 +4099,7 @@ def shared_lights(shared, clues, cells):
 
 
 def listener_puzzle(fgl, reading, grids, readers, own=(), preambles=(), left=None, refused=None,
-                    runs=()):
+                    runs=(), preamble=None):
     """(puzzle, verdict, None) of the typed `reading` joined with the page's grids, or (None, verdict, why). A light is
     one printed with no clue only on the word of two readers, where our own reading laid none (`own`: the lights it has
     words for), and where join() takes it so (another clue cites it, the theme line names it) or the preamble itself
@@ -4140,6 +4144,8 @@ def listener_puzzle(fgl, reading, grids, readers, own=(), preambles=(), left=Non
     was = collections.Counter(held_copies.words(t) for k, t in typed.items() if k not in (verdict.get("cites") or {}))
     if lost := was - now:
         return None, verdict, f"held: typed clues on no light: {sorted(k for k, t in typed.items() if held_copies.words(t) in lost)}"
+    if preamble:  # the rules for its counts are looked up by the puzzle's own preamble (source_rows.counts_altered)
+        puzzle["preamble"] = preamble
     return puzzle, verdict, unwhole(fgl.fa, puzzle, unclued)
 
 
@@ -5219,7 +5225,7 @@ def main(argv=None):
                 meant.update({lid: {"text": "", "noCluePrinted": True} for lid in blank})
                 mine_ = set()
             puzzle, verdict, why = listener_puzzle(fgl, {**laid, "clues": meant}, found_grids, readers, mine_,
-                                                   list(said.values()), left, refused, seen["runs"])
+                                                   list(said.values()), left, refused, seen["runs"], preamble)
             if not why and numbered:
                 links = [[to_usual[k] for k in g] for g in groups.values()]
                 if verdict.get("flipped") or verdict.get("cites") \
