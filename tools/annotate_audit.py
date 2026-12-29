@@ -52,6 +52,7 @@ import time
 import zlib
 
 import gitio
+import json_merge
 import lean_tables
 import token_prices
 import transcripts
@@ -237,9 +238,8 @@ def _blob_templates(ids, repo):
             keep = {i: v for i, v in books.items() if v[0] >= floor}
             try:
                 _CACHE_DIR.mkdir(parents=True, exist_ok=True)
-                tmp = path.with_suffix(f".{os.getpid()}.tmp")
-                tmp.write_bytes(pickle.dumps({"reader": reader, "blobs": keep}, protocol=pickle.HIGHEST_PROTOCOL))
-                tmp.replace(path)
+                json_merge.write_atomic(path, pickle.dumps({"reader": reader, "blobs": keep},
+                                                           protocol=pickle.HIGHEST_PROTOCOL), sync=False)
             except OSError:
                 pass
     return {i: books[i][1] for i in ids}
