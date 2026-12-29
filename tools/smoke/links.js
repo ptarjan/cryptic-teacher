@@ -181,6 +181,10 @@ const { clueWord, walkthroughNames, indicatorMarked } = require("./clue_checks.j
       ...CLUE_TYPES.families.flatMap(f => [f.blurb, f.label]),
       ...CLUE_TYPES.types.flatMap(t => [t.blurb, t.label]),
       ...texts,
+      // A paragraph the app's source writes whole, with nothing filled in, says
+      // the same on every clue: "Nothing to tap in the clue for this step" is
+      // not a leak of CLUE.
+      ...[...appSrc.matchAll(/<p(?: class="[^"$]*")?>([^<>$`]* [^<>$`]*)<\/p>/g)].map(m => m[1]),
       // The rule chip's label, its lesson link and the general rules behind it
       // (DEVICE_RULES, FAMILY_RULES) are written once for every clue too:
       // "often flags the playful kind" is not a leak of FLAG.
@@ -245,6 +249,9 @@ const { clueWord, walkthroughNames, indicatorMarked } = require("./clue_checks.j
       assert(planted.filter((h) => spellsOut(h, ["THERE"])).length === 1,
         "the answer planted in a hint's note is a leak: " + planted.join(" | "));
     }
+    assert(!spellsOut('<p class="muted">Nothing to tap in the clue for this step.</p>', ["CLUE"]) &&
+      spellsOut('<p class="muted">Look for a clue.</p>', ["CLUE"]),
+      "the app's fixed paragraphs are no leak of CLUE, and a paragraph it did not write is");
     for (const cd of cds.filter(mine)) {
       const ans = (cd.e.annotation.answer || "").replace(/[^A-Za-z]/g, "").toUpperCase();
       const where = `${cd.id} ${entryId(cd.e)} (${ans})`;
