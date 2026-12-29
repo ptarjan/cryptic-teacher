@@ -55,8 +55,9 @@ check("the clue's own number", False, pi.names_a_light("37-down", {**own, "37-do
 for held in ("A boat, scene of final", "Vessel seen in boat, scene of final"):
     run_in = {"9-across": "Rebellion: it would 23A boat, scene of final", "23-across": held}
     check(f"a clue run in, beside {held!r}", False, pi.names_a_light("9-across", run_in, set(run_in)))
-for corrected, light6, want in ((said, "", 0), (None, "", 1), (None, "Furious with Port Corporation", 0)):
-    lights["6-down"] = light6 or "First to extract gunge"
+for corrected, light6, want in ((said, "Furious with Port Corporation", 0), (None, "First to extract gunge", 1),
+                                (None, "Furious with Port Corporation", 0)):
+    lights["6-down"] = light6
     pi.corrected_clue = lambda pid, lid, c=corrected: c if lid == "21-down" else None
     flags = []
     pi.check_new_interleaved(None, {"id": "x-1", "source": {"retrievedFrom": sorted(pi.provenance.OCR_CHANNELS)[0]}, "entries": [

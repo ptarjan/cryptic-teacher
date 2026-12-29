@@ -2847,17 +2847,17 @@ def test_an_unnumbered_run_of_two_is_no_light():
 
 
 def test_a_count_a_preamble_says_differs_from_its_light():
-    """Listener 4069: every down answer loses a letter before entry; the row's words must stand in the preamble."""
+    """Listener 3983: every down answer loses a letter before entry; the row's words must stand in the preamble."""
     rows = typed.source_rows
-    says = "All answers must be amended prior to entry."
-    row = rows.counts_altered("listener-4069", says)
-    page, other = {"id": "listener-4069", "preamble": says}, {"id": "listener-4070", "preamble": says}
-    assert row and not rows.counts_waived(page) and not rows.counts_altered("listener-4069", "Solve.")
+    says = "It suggests the entry methods for answers to across and down clues."
+    row = rows.counts_altered("listener-3983", says)
+    page, other = {"id": "listener-3983", "preamble": says}, {"id": "listener-3984", "preamble": says}
+    assert row and not rows.counts_waived(page) and not rows.counts_altered("listener-3983", "Solve.")
     # each light is let off as its rule says and no other way: an across not at all, a down by one square
     assert rows.count_waived(page, "1-down", [6], 5) and not rows.count_waived(page, "1-down", [7], 5)
     assert not rows.count_waived(page, "1-across", [6], 5) and not rows.count_waived(other, "1-down", [6], 5)
     assert rows.count_waived(page, "2-down", [4, 5], 4, 8)  # a linked clue's count, over its lights together
-    stated = {"id": "listener-4070", "preamble": "Some enumerations are wrong."}
+    stated = {"id": "listener-3984", "preamble": "Some enumerations are wrong."}
     assert rows.count_waived(stated, "1-across", [9], 5) and not rows.count_altered(stated, "1-across", [9], 5)
     row = {"across": {0}, "down": {-1, 0}, "changed": 2}
     assert rows.misaltered(row, {"1-across": (5, 5), "1-down": (6, 5), "2-down": (4, 3), "3-down": (4, 4)}) is None
@@ -2872,8 +2872,8 @@ def test_a_filed_page_that_alters_its_answers_still_refuses_a_count_its_rule_doe
     def flags(**said):
         entries = [{"number": n, "direction": d, "length": 5, "clue": {"text": "Words", "enumeration": said[f"{d}{n}"]},
                     **({"solution": "ABCDE"} if n == 1 else {})} for n, d in ((1, "across"), (1, "down"), (2, "across"), (2, "down"))]
-        puzzle, out = {"id": "listener-4069", "series": "listener", "preamble": "All answers must be amended prior to entry.",
-                       "entries": entries}, []
+        puzzle, out = {"id": "listener-3983", "series": "listener", "entries": entries,
+                       "preamble": "It suggests the entry methods for answers to across and down clues."}, []
         puzzle_integrity.check_length(puzzle, [e for e in entries if e.get("solution")], out)
         puzzle_integrity.check_unsolved_counts(puzzle, out)
         return [f[2].split(":")[0] for f in out]
