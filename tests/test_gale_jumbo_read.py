@@ -47,9 +47,11 @@ check("the citation's title and date", ("Answers.", D(2014, 11, 15)),
 docs = root / "docs.json"
 docs.write_text(json.dumps({
     "TTDA/jumbo-solution/2014-11-15": {"doc": "GALE|AITKPZ288054937", "title": "Answers.", "kind": "jumbo-solution"},
-    "TTDA/jumbo-solution/1998-03-14": {"doc": "BMYQQQ097178141", "title": "Solution to Jumbo 477", "kind": "jumbo-solution"},
     "TTDA/jumbo-solution/1998-03-21": {"why": "no such page"},
 }))
+# the file is a log: a lookup since its last fold is a line after the object
+gj.gi.gale_docs.keep("TTDA/jumbo-solution/1998-03-14", {
+    "doc": "BMYQQQ097178141", "title": "Solution to Jumbo 477", "kind": "jumbo-solution"}, docs)
 for name in ("GALE_AITKPZ288054937.pdf", "GALE_BMYQQQ097178141.pdf", "GALE_ZZGPAS115349261.pdf", ".hidden.pdf"):
     (sols / name).write_bytes(b"not a pdf")
 files = gj.solution_files(sols, docs)

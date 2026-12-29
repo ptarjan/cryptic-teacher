@@ -37,6 +37,7 @@ import dashes
 import quotes
 import downloads
 import gale_inbox as gi
+import gale_log
 import gale_read
 import file_archive_org_puzzles as fa
 
@@ -843,14 +844,11 @@ def title_number(title):
 
 
 def doc_titles(docs=DOCS):
-    """{doc id: (issue date, title)} of docs.json's jumbo-solution rows."""
+    """{doc id: (issue date, title)} of docs.json's jumbo-solution rows. It is a log (gale_log: a JSON object, then a line
+    a change), so json.loads refuses it whenever a lookup was added since its last fold."""
     out = {}
-    try:
-        log = json.loads(Path(docs).read_text())
-    except (OSError, ValueError):
-        return out
-    for key, val in log.items():
-        if not key.startswith("TTDA/jumbo-solution/") or not isinstance(val, dict) or not val.get("doc"):
+    for key, val in gale_log.under(gale_log.rows(Path(docs)), "TTDA/jumbo-solution/"):
+        if not isinstance(val, dict) or not val.get("doc"):
             continue
         m = DOC_ID.search(str(val["doc"]).upper())
         try:
