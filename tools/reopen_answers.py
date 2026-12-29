@@ -67,6 +67,9 @@ from puzzle_write import write_puzzle_file
 from puzzle_io import read_puzzle_file
 from groups import entry_id
 
+#: What an entry's answer is made of: its letters, how they are cut over the squares, and the word altered to make them.
+ANSWER_KEYS = ("solution", "split", "alteration")
+
 
 def reopenable(puzzle):
     """The leader ids of the model answers left null that may be reopened. None where the whole fill proved which
@@ -113,10 +116,11 @@ def with_runs_answers(puzzle, ran):
     squares hold (`digits`, `symbols`): the answers are refused without them."""
     if provenance.solution_origin_from_file(ran) != "model":
         return puzzle
-    answers = {entry_id(e): e["solution"] for e in ran["entries"] if e.get("solution")}
+    answers = {entry_id(e): {key: copy.deepcopy(e[key]) for key in ANSWER_KEYS if key in e}
+               for e in ran["entries"] if e.get("solution")}
     for e in puzzle["entries"]:
         if entry_id(e) in answers:
-            e["solution"] = answers[entry_id(e)]
+            e.update(answers[entry_id(e)])
         elif e.get("solution") and provenance.set_aside(ran).get(entry_id(e)) == e["solution"]:
             # The run found the scan's word misread and left the light blank (solutions.setAside).
             del e["solution"]
@@ -280,7 +284,8 @@ def reopen(puzzle, ids, ran=None, force=False):
     for eid in ids:
         for light in by_id[eid].get("group") or [eid]:
             log[light] = by_id[light]["solution"]
-            del by_id[light]["solution"]
+            for key in ANSWER_KEYS:
+                by_id[light].pop(key, None)
             # A hedged hint for the word being sent back explains nothing.
             by_id[light].pop("annotation", None)
     detail = {**provenance.solution_detail(puzzle), "reopened": log}

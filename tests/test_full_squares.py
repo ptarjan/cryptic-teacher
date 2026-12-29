@@ -210,6 +210,14 @@ if now:
     check("... and no others", not full_squares.filed_by_fill(unsolved, byhand))
     check("no answer of a fill that proves its squares goes back alone", reopen_answers.reopenable(now) == [])
     check("... but one on squares somebody listed may", reopen_answers.reopenable(byhand) != [])
+    cut = copy.deepcopy(byhand)
+    cut["entries"][0].update(split="x/y", alteration={"from": "word"})
+    back = reopen_answers.with_runs_answers(copy.deepcopy(unsolved), cut)
+    first = full_squares.entry_id(cut["entries"][0])
+    check("a run's answers come with their cuts and the words they alter",
+          all(back["entries"][0].get(k) == cut["entries"][0][k] for k in reopen_answers.ANSWER_KEYS))
+    check("... and one sent back leaves none of it", not set(reopen_answers.ANSWER_KEYS) & set(
+        reopen_answers.reopen(back, [first], force=True)["entries"][0]))
 for name, start, answers, defs, says in [
         ("one wrong answer makes a clash too many", unsolved, {**ANSWERS, "3-down": "TAD"}, DEFS, "makes 2, the preamble says 1"),
         ("a clash with no grant is refused as ever", puzzle({}, **blank), ANSWERS, DEFS, "crossing letters disagree"),
