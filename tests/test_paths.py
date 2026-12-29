@@ -95,6 +95,66 @@ twice = changed(LISTED, lambda p, a, b: a["cells"][3].update(x=0, y=0))
 _, _, problems = apply_solution.check_fill(twice, {"1-across": "POST"})
 check("two letters in one light's repeated square are refused", any("passes it twice" in why for why in problems))
 
+# file_typed_pages lays the lights of a grid whose edges join, and those of sloping clues, from the typed bars.
+TORUS = ("The grid is a torus, with the top edge joined to the bottom edge and the right edge to the left edge. "
+         "All grid entries are of length three.")
+
+
+def laid(rows, numbers, clues, preamble):
+    puzzle, why = file_typed_pages.line_puzzle(rows, numbers, {k: {"text": t, "enumeration": n} for k, (t, n) in clues.items()},
+                                               preamble, clues, file_typed_pages.way_labels({"a": clues, "b": clues})[0])
+    return puzzle, why, puzzle and {f"{e['number']}-{e['direction']}": groups.cells(e) for e in puzzle["entries"]}
+
+
+puzzle, why, lights = laid(["b+++", "++++"], {(0, 0): 1}, {"1-across": ("One", "3")}, TORUS)
+check("a light of another length than the preamble's holds the page", puzzle is None and "the preamble gives every light 3" in why)
+puzzle, why, lights = laid(["+++b", "++++"], {(0, 3): 1}, {"1-across": ("One", "2")}, TORUS.replace("three", "two"))
+check("a light runs over the joined edge", why is None and lights == {"1-across": [(3, 0), (0, 0)]})
+check("what it files passes check_paths", why is None and paths({"id": "torus-1", **puzzle}) == [])
+puzzle, why, lights = laid(["bb+b", "++++"], {(0, 0): 1}, {"1-across": ("One", "3")}, TORUS)
+check("a run too long for the preamble is cut at the frame, whose bar no reader can type", why is None
+      and lights == {"1-across": [(0, 0), (1, 0), (2, 0)]})
+check("a line with no bar holds the page","no bar or block" in laid(["bbb"], {(0, 0): 1}, {"1-across": ("One", "3")}, TORUS)[1])
+
+# Three rows: across lights pass over the barred central column, and two clues slope from it.
+SLOPES = ("In either case the central column is ignored when entering the answer. The answers to Sloping clues are "
+          "entered in jumbled form in the given directions.")
+ROWS, NUMBERS = ["b+rbb"] * 3, {(0, 0): 1, (0, 2): 2, (1, 0): 3, (2, 0): 4, (2, 2): 5}
+CLUES = {"1-across": ("One", "4"), "2-down": ("See preamble", ""), "3-across": ("Three", "4"), "4-across": ("Four", "4"),
+         "2-across": ("(2SE) Slopes", "3"), "5-across": ("(5NW) Climbs", "3")}
+puzzle, why, lights = laid(ROWS, NUMBERS, CLUES, SLOPES)
+check("sloping clues run their count in their direction, the rest over the column", why is None
+      and lights["1-across"] == [(0, 0), (1, 0), (3, 0), (4, 0)] and lights["2-down"] == [(2, 0), (2, 1), (2, 2)]
+      and lights["2-across"] == [(2, 0), (3, 1), (4, 2)] and lights["5-across"] == [(2, 2), (1, 1), (0, 0)])
+check("each is labelled as printed, the label off its words", why is None and [
+    (e["label"], e["clue"]["text"]) for e in puzzle["entries"] if e["number"] in (2, 5)]
+    == [("2SE", "Slopes"), ("5NW", "Climbs"), ("2D", "See preamble")])
+check("they pass check_paths, and the step over the column only on the preamble's word", why is None
+      and paths({"id": "slope-1", **puzzle}) == []
+      and any("no step" in w for w in paths({"id": "slope-1", **puzzle, "preamble": "Some clues slope."})))
+check("a sloping count that leaves the grid holds the page",
+      "runs off the grid" in laid(ROWS, NUMBERS, {**CLUES, "5-across": ("(5NW) Climbs", "4")}, SLOPES)[1])
+check("a light with no clue holds the page",
+      "3-across" in laid(ROWS, NUMBERS, {k: v for k, v in CLUES.items() if k != "3-across"}, SLOPES)[1])
+
+# Lights marked by the clue's number as entered backwards (Listener 1985's 6U and 21R).
+BACK = "One of the across lights is reversed, two of the down lights are up."
+GRID3, AT3 = ["...", ".#.", "..."], {(0, 0): 1, (0, 2): 2, (2, 0): 3}
+MARKED = {"1-across": ("(1R) One", "3"), "3-across": ("Three", "3"), "1-down": ("(1U) Down", "3"), "2-down": ("(2U) Two", "3")}
+puzzle, why, lights = laid(GRID3, AT3, MARKED, BACK)
+check("a marked light runs from its far end back to its number", why is None
+      and lights == {"1-across": [(2, 0), (1, 0), (0, 0)], "3-across": [(0, 2), (1, 2), (2, 2)],
+                     "1-down": [(0, 2), (0, 1), (0, 0)], "2-down": [(2, 2), (2, 1), (2, 0)]})
+check("its label is the number as printed, off the words, and it passes check_paths", why is None
+      and [(e["label"], e["clue"]["text"]) for e in puzzle["entries"]]
+      == [("1R", "One"), ("3A", "Three"), ("1U", "Down"), ("2U", "Two")] and paths({"id": "back-1", **puzzle}) == [])
+check("marks that are not the preamble's count hold the page",
+      "the preamble counts" in laid(GRID3, AT3, {**MARKED, "2-down": ("Two", "3")}, BACK)[1])
+check("a U on an across light holds the page",
+      "it can turn" in laid(GRID3, AT3, {**MARKED, "1-across": ("(1U) One", "3")}, BACK)[1])
+check("two readers who mark other clues hold the page",
+      "2-down" in file_typed_pages.way_labels({"a": MARKED, "b": {**MARKED, "2-down": ("Two", "3")}})[1])
+
 # file_typed_pages files a page that lists each light's squares from two readers' whole answers.
 def reader(a="(1-2-4) Vessel", b="(3, 1) Pronoun"):
     return {"clues": {"a": {"clue": a}, "b": {"clue": b}}, "diagram": {"rows": 2, "columns": 2, "highest_number": 4}}

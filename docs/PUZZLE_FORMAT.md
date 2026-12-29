@@ -62,6 +62,14 @@ A puzzle whose lights do not all run plainly across or down (`puzzle_integrity.c
 - entry `label`: the light's name as printed by the clue, on every entry or on none.
 - entry `route`: `listed` only, the paper's list of squares as printed.
 
+A `line` light may pass over the central column where the preamble says it is ignored (`COLUMN_IGNORED`).
+`tools/file_typed_pages.py` files `line` puzzles from two readers' typed bars and numbers (`line_puzzle`) in three cases.
+Where the preamble joins the opposite edges and gives every light one length, each light runs over the edge to the next
+bar. Where it says sloping clues are entered in the given directions, a reader types each on an across line with its
+label (`A 5 (5SE) Jerks making one ... (6)`), and it runs as many squares that way as its count. Where it counts the
+lights entered backwards and the page marks their numbers (`6U.`, `21R.`), a reader types the mark the same way on the
+clue's own list (`D 6 (6U) A dimwit ... (5)`), and the light's `cells` run from its far end back to its number.
+
 `cells` holds only what the paper tells the solver: where the solver must find that a word goes in backwards, the entry is plain, with an `alteration` op `reversal`.
 
 An `alteration` step `replacement` puts a whole other word in the clue's word's place (Genius 105's other partner of a pairing, 212's switched word); `check_alterations` accepts it only where the preamble, printed or reported (`preambleReport`), says so (`puzzle_integrity.replaces_word`: known wording, or a `replacedWord` grant). A linked answer with an altered light is counted light by light: the altered one by its `alteration.from`, the rest by their cells. An `alteration` step `numeral` writes each Roman numeral in the word as its value, in figures, and O as 0 (Listener 1313: SMILING as S10001501NG): a run of IVXLCDM may be cut into any consecutive well-formed numerals. It stands only on an entry the puzzle's `preambleGrants` gives `numeralsAsFigures` (`puzzle_integrity.states_numerals`); the preamble's wording alone grants nothing. `apply_solution` files `digits: true` itself when the preamble says figures are entered or states a 6x6 Playfair square (`source_rows.digits_stated`) and the fill holds a digit.

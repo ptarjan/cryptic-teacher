@@ -1026,6 +1026,10 @@ def page_numbers_fault(puzzle):
     return None
 
 
+#: A preamble whose across answers pass over the grid's central column.
+COLUMN_IGNORED = re.compile(r"\bcentral\s+column\s+is\s+ignored\s+when\s+entering\b", re.I)
+
+
 def check_paths(puzzle, flags):
     """PATHS: a puzzle whose lights follow their own squares (`lightPaths`, docs/PUZZLE_FORMAT.md). Its `cells` are
     held to what the page prints: a `line` light runs from each square to a neighbour (the edges join), a `listed`
@@ -1083,7 +1087,10 @@ def check_paths(puzzle, flags):
                     bad(f"{eid}: cells that are just the plain run: drop them")
                 if len(set(squares)) != len(squares):
                     bad(f"{eid}: a line passes a square twice")
+                over = cols // 2 if cols % 2 and COLUMN_IGNORED.search(puzzle.get("preamble") or "") else None
                 for (x, y), (u, v) in zip(squares, squares[1:]):
+                    if over is not None and (x, u, v) == (over - 1, over + 1, y):
+                        continue
                     step = ((u - x) % cols, (v - y) % rows)
                     if step == (0, 0) or step[0] not in (0, 1, cols - 1) or step[1] not in (0, 1, rows - 1):
                         bad(f"{eid}: ({x}, {y}) to ({u}, {v}) is no step to a neighbouring square")

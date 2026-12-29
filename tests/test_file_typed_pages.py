@@ -1108,6 +1108,8 @@ def test_a_run_of_two_with_no_number_and_no_clue_is_a_light_only_where_counted()
     for preambles in ([], [""], ["Solve.", "Two lights are unclued."], ["Some lights have no clues."],
                       ["The other lights are not numbered."], ["The four unnumbered lights are a set."]):
         assert typed.idle_twos(grid, at, keys, preambles) == [], preambles
+    # both readers noted that the page prints no preamble: there are no words to allow a bare light
+    assert typed.idle_twos(grid, at, keys, [""], none=True) == run
     # a square of it in no clued light, or a number printed at it: it stays a light
     assert typed.idle_twos(grid, at, [k for k in keys if k != "2-down"], ["Solve."]) == []
     assert typed.idle_twos(grid, {**at, (1, 0): 4, (2, 0): 5}, ["1-across", "5-across", *keys[2:]], ["Solve."]) == []
