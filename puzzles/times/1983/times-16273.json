@@ -18,7 +18,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1365,18 +1366,22 @@
     ],
     "wordplay": {
      "op": "charade",
-     "indicators": [
-      {
-       "text": "for a start",
-       "at": 42,
-       "note": "for a start says the abbreviation goes at the front of the glove word"
-      }
-     ],
      "parts": [
       {
-       "words": "second",
-       "at": 34,
-       "gives": "S"
+       "op": "first",
+       "indicators": [
+        {
+         "text": "for a start",
+         "at": 42,
+         "note": "the start of a word is its opening letter, so only that is kept"
+        }
+       ],
+       "parts": [
+        {
+         "words": "second",
+         "at": 34
+        }
+       ]
       },
       {
        "words": "glove",
@@ -1388,7 +1393,7 @@
     },
     "explanation": {
      "surface": "Slapped with a glove in a duel challenge, you will need a second.",
-     "walkthrough": "In duelling, a challenge was a slap with a glove and each fighter needed a second; here 'second' gives just S.",
+     "walkthrough": "In duelling, a challenge was a slap with a glove and each fighter needed a second; here 'second' is only a word to take a letter from.",
      "definitionFit": "Hit, as a past participle of to smite; also used for being lovestruck."
     },
     "features": {
