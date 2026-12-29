@@ -15,6 +15,7 @@ import file_typed_pages
 import groups
 import puzzle_integrity as pi
 import puzzle_schema
+import reconstruct_grid
 
 
 def entry(cells, solution, **keys):
@@ -337,5 +338,98 @@ check("one reading of the headings, two that differ, or no preamble hold the pag
     for p, h in (("Three zones.", heads[:1]), ("Three zones.", [heads[0], "ZONE TWO."]), (None, heads))))
 check("every typed heading has two agreeing readings", all(
     len(h) == 2 and h[0] == h[1] for h in file_typed_pages.seen_headings().values()))
+
+
+# Forms whose numbers are not the whole grid's: parts with numbers of their own, unnumbered clues, one-square lights.
+def numbering(puzzle):
+    flags = []
+    pi.check_numbering(puzzle, flags)
+    return [why for _, _, why in flags]
+
+
+class Fgl:
+    """The fields of file_gale_listener.build these forms change."""
+    @staticmethod
+    def build(reading, rows):
+        cells = reconstruct_grid.light_cells(rows)
+        return {"id": reading.get("id", "listener-1"), "bars": rows, "dimensions": {"cols": len(rows[0]), "rows": len(rows)},
+                "entries": [{"number": n, "direction": d, "position": {"x": c[0][1], "y": c[0][0]}, "length": len(c),
+                             "clue": reading["clues"].get(f"{n}-{d}") or {"missing": True}, "solution": None}
+                            for (n, d), c in sorted(cells.items(), key=lambda kv: (kv[0][1], kv[0][0]))]}
+
+
+def clued(said):
+    return {"clues": {k: {"text": t, "enumeration": str(n)} for k, (t, n) in said.items()}}
+
+
+def spoilt(puzzle, change):
+    wrong = copy.deepcopy(puzzle)
+    change(wrong)
+    return paths(wrong) + numbering(wrong)
+
+
+SPLIT = ["....", ".r..", ".r.."]
+SIDES = {(0, 0): 1, (0, 1): 2, (1, 0): 3, (2, 0): 4, (0, 2): 1, (0, 3): 2, (1, 2): 3, (2, 2): 4}
+PAIRS = {"1-across": ("one", 4), "3-across": ("a : b", 2), "4-across": ("c : d", 2), "1-down": ("e : f", 3), "2-down": ("See preamble", 3)}
+TOLD = "Each clue, apart from 1 across, consists of two clues, either side of the central bar. Deduce the clues to 2 down."
+parted, own, why = file_typed_pages.parted_puzzle(Fgl, clued(PAIRS), SPLIT, SIDES, TOLD)
+check("a grid of two numbered halves is filed in sequence, each light labelled by its half", parted and not why
+      and [e["label"] for e in parted["entries"]] == ["1A", "3A left", "3A right", "4A left", "4A right",
+                                                      "1D left", "2D left", "1D right", "2D right"]
+      and [e["number"] for e in parted["entries"]] == [1, 5, 6, 7, 8, 1, 2, 3, 4]
+      and [line["clue"]["text"] for line in parted["offGrid"]] == list("abcdef")
+      and own == {"1-across": "1-across", "2-down": "2-down", "4-down": "2-down"}
+      and paths(parted) == [] and numbering(parted) == [], str((why, parted and (paths(parted), numbering(parted)))))
+check("halves whose clues are not two each, or whose lights differ, are refused", all(
+    file_typed_pages.parted_puzzle(Fgl, clued({**PAIRS, **wrong}), SPLIT, SIDES, told)[2] for wrong, told in (
+        ({"3-across": ("a", 2)}, TOLD), ({"2-down": ("a : b", 3)}, TOLD), ({"3-across": ("a : b", 3)}, TOLD),
+        ({}, TOLD.replace("1 across", "3 across")), ({}, TOLD.replace("2 down", "1 down")))))
+check("a wrong label, part or printed number is refused", all(spoilt(parted, change) for change in (
+    lambda p: p["entries"][1].update(label="3A right"), lambda p: p["numberedParts"][1].update(x=1),
+    lambda p: p["numberedParts"][1].update(name="left"), lambda p: p["squareLabels"][1].__setitem__(2, "5"),
+    lambda p: p["squareLabels"][1].__setitem__(1, "9"), lambda p: p.pop("numberedParts"), lambda p: p["entries"][2].pop("label"),
+    lambda p: p["entries"][2].update(number=9))))
+
+OPEN, FEW = ["...", "...", "..."], {(0, 0): 1, (1, 0): 2}
+NUMBERED = {"1-across": ("a", 3), "1-down": ("b", 3), "2-across": ("c", 3)}
+FREE, COUNTED = [{"clue": {"text": t, "enumeration": "3"}} for t in "def"], "Each of 3 unnumbered clues has a letter too many."
+bare, _, why = file_typed_pages.unnumbered_puzzle(Fgl, clued(NUMBERED), OPEN, FREE, FEW, COUNTED)
+check("lights with no number take the numbers after the last printed one", bare and not why
+      and [(e["number"], e["direction"], e.get("unnumbered", False)) for e in bare["entries"]] == [
+          (1, "across", False), (2, "across", False), (3, "across", True), (1, "down", False), (4, "down", True), (5, "down", True)]
+      and paths(bare) == [] and numbering(bare) == [], str((why, bare and (paths(bare), numbering(bare)))))
+check("another count of lines, in the preamble or the list, or other lengths, is refused", all(
+    file_typed_pages.unnumbered_puzzle(Fgl, clued(NUMBERED), OPEN, lines, FEW, told)[2] for lines, told in (
+        (FREE, COUNTED.replace("3", "4")), (FREE[:2], COUNTED), (FREE[:2], COUNTED.replace("3", "2")),
+        ([*FREE[:2], {"clue": {"text": "g", "enumeration": "4"}}], COUNTED))))
+check("an unnumbered light out of its place, without its flag, or on another page is refused", all(spoilt(bare, change) for change in (
+    lambda p: p["entries"][4].update(number=5) or p["entries"][5].update(number=4), lambda p: p["entries"][2].pop("unnumbered"),
+    lambda p: p["entries"][0].update(unnumbered=True), lambda p: p["offGrid"].pop(), lambda p: p.pop("looseClues"),
+    lambda p: p.update(preamble="Each of 2 unnumbered clues"))))
+
+NOTE = ("[listener-1271] The apparent mistakes in some of the clues, viz. 10A, pgtal (pigtail), 3D, agrmnt (agreement), etc., "
+        "and the discrepancies between the number of letters in the answers to the clues and the corresponding number of "
+        "squares in the diagram indicated the theme of the puzzle and its title of Deduplication.")
+SHUT, AT = ["r..", "..."], {(0, 0): 1, (0, 1): 2, (0, 2): 3, (1, 0): 4}
+LOST = {"1-across": ("a", 3), "1-down": ("b", 2), "2-across": ("c", 2), "2-down": ("d", 2), "3-down": ("e", 2), "4-across": ("f", 5)}
+
+
+def lone_of(clues, pid="listener-1269", note=NOTE):
+    return file_typed_pages.one_square_puzzle(Fgl, {**clued(clues), "id": pid}, SHUT, AT, pid, note)
+
+
+lone, why = lone_of(LOST)
+check("a light of one square is filed where the solution's words say letters are left out", lone and not why
+      and [e["length"] for e in lone["entries"]] == [1, 2, 3, 2, 2, 2] and paths(lone) == [] and numbering(lone) == [],
+      str((why, lone and (paths(lone), numbering(lone)))))
+check("a clue with no light, a light with no clue, a count under its light or an unquoted note is refused", all(
+    lone_of(*args)[1] for args in (
+        ({**LOST, "3-across": ("g", 4)},), ({k: v for k, v in LOST.items() if k != "4-across"},),
+        ({**LOST, "4-across": ("f", 2)},), (LOST, "listener-1270"),
+        (LOST, "listener-1269", "[listener-1271] The answers lose letters."), (LOST, "listener-1269", NOTE.split("] ")[1]))))
+check("a one-square light that is part of a run, or a note from another page, is refused", all(spoilt(lone, change) for change in (
+    lambda p: p.pop("oneSquareLights"), lambda p: p["entries"][2].update(length=1), lambda p: p.pop("squareLabels"),
+    lambda p: p["solutionNote"].update(page="listener-1268"), lambda p: p.update(preamble="Words."),
+    lambda p: p["entries"].pop(1))))
 
 sys.exit(1 if fails else 0)

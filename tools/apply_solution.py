@@ -222,7 +222,8 @@ def check_geometry(puzzle):
         problems.append("sharedLights, but no two lights of one direction share a cell")
 
     for cell, here in sorted(starts.items()):
-        if not groups.has_paths(puzzle) and len({e.get("number") for e in here}) > 1:
+        # an `unnumbered` light has a number of our own (puzzle_integrity.no_number_faults), whatever its square prints
+        if not groups.has_paths(puzzle) and len({e.get("number") for e in here if not e.get("unnumbered")}) > 1:
             detail = ", ".join(f"{entry_id(e)} is numbered {e.get('number')}"
                                for e in sorted(here, key=lambda e: entry_id(e)))
             problems.append(f"cell {cell}: one square, {len(here)} clue "

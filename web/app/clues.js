@@ -45,7 +45,7 @@ import { refreshAll } from "./open.js";
       list.forEach((e) => {
         const li = document.createElement("li");
         li.id = "clue-" + entryId(e);
-        const name = S.jigsaw ? "" : e.offGrid ? e.label : e.label || e.number;
+        const name = S.jigsaw || e.unnumbered ? "" : e.offGrid ? e.label : e.label || e.number;
         li.innerHTML = (name ? `<span class="clue-num">${esc(name)}</span>` : "") +
           `<span class="clue-text"></span><span class="checkers"></span>`;
         // A line with neither an answer nor a count says nothing of what a box would take.

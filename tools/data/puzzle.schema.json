@@ -252,6 +252,37 @@
    "description": "The page prints some clue numbers past the first square of their lights, because the answer starts there and is entered in another order: each entry's number is in one of its squares, and `squareLabels` has every number where it is printed (tools/puzzle_integrity.py numbers_inside).",
    "const": true
   },
+  "numberedParts": {
+   "description": "The parts of a grid that each print clue numbers of their own, 1, 2, 3 ..., so one number stands in two squares (Listener 4075, either side of a central bar): a name and a rectangle each, 0-based, covering every square once. `squareLabels` has the printed numbers, each entry's `label` names its light by them (\"7A left\"), and `number` is the whole grid's sequence (tools/puzzle_integrity.py parts_faults).",
+   "type": "array",
+   "minItems": 2,
+   "items": {
+    "type": "object",
+    "required": ["name", "x", "y", "cols", "rows"],
+    "additionalProperties": false,
+    "properties": {
+     "name": {"type": "string", "minLength": 1},
+     "x": {"type": "integer", "minimum": 0},
+     "y": {"type": "integer", "minimum": 0},
+     "cols": {"type": "integer", "minimum": 1},
+     "rows": {"type": "integer", "minimum": 1}
+    }
+   }
+  },
+  "oneSquareLights": {
+   "description": "Some lights are a single square, shut on both sides, that the page numbers and clues (Listener 1269, whose answers lose their repeated letters). `squareLabels` has every printed number (tools/puzzle_integrity.py lone_faults).",
+   "const": true
+  },
+  "solutionNote": {
+   "description": "The paper's own explanation of a puzzle that prints no preamble, printed later with its solution: the words and the puzzle id of the page they stand on. Filed only where a row of tools/data/listener_counts_altered.tsv quotes it. It gives the theme away, so no page shows it.",
+   "type": "object",
+   "required": ["page", "text"],
+   "additionalProperties": false,
+   "properties": {
+    "page": {"type": "string", "minLength": 1},
+    "text": {"type": "string", "minLength": 1}
+   }
+  },
   "squareLabels": {
    "description": "The squares' names as the paper gives them, a list per row with a string per column, \"\" for a square with none: shown in the grid instead of the numbers a grid's runs would give.",
    "type": "array",
@@ -850,8 +881,12 @@
       }
      }
     },
+    "unnumbered": {
+     "description": "This light's clue is printed under no number (Listener 4245): it is one of the `looseClues` lines, and `number` is ours, after the last one printed (tools/puzzle_integrity.py no_number_faults).",
+     "const": true
+    },
     "label": {
-     "description": "A `lightPaths` light's name as printed by its clue (`a`, `17u`), shown instead of its number and direction.",
+     "description": "A `lightPaths` or `numberedParts` light's name as printed by its clue (`a`, `17u`), shown instead of its number and direction.",
      "type": "string",
      "minLength": 1
     },

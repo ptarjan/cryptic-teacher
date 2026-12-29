@@ -12,7 +12,8 @@
                    gives it first, "- [b] the clue (6)", and "# Sixes" for a title over the lines after it. The <id>.txt
                    beside it holds the clues that do print their light's number, and may be empty
     <id>.solution.grid  the bars as the printed solution shows them, for such a page that prints no grid
-    <id>.note.txt  Listener: "title: ...", "setter: ...", "preamble: ..." (the preamble may run on to the file's end)
+    <id>.note.txt  Listener: "title: ...", "setter: ...", "preamble: ..." (the preamble may run on to the file's end); for a
+                   page with no preamble the paper explains later, "solution note: [listener-1271] ..." (one_square_puzzle)
 
 --lists DIR --listed N ...: Listener pages that print no diagram of lights but each light's list of squares. DIR
 holds the readers' whole answers, listener-<n>.<reader>.json (listed_puzzle). Where the readers cannot say a light's
@@ -1562,6 +1563,199 @@ def lined(built, laid):
     return {**{k: v for k, v in built.items() if k not in ("unnumberedRuns", "unclued")}, **laid}
 
 
+#: A preamble printing two clues at each number, one for a light either side of the grid's central bar (Listener 4075),
+#: with the light it takes out of that and the light whose clues it leaves to be found.
+TWO_CLUES = re.compile(r"\bconsists?\s+of\s+two\s+clues\b", re.IGNORECASE)
+HALVES = re.compile(r"\beither\s+side\s+of\s+the\s+central\s+bar\b", re.IGNORECASE)
+EXCEPTED = re.compile(r"\bapart\s+from\s+(\d+)\s+(across|down)\b", re.IGNORECASE)
+DEDUCED = re.compile(r"\bdeduce\s+the\s+clues\s+to\s+(\d+)\s+(across|down)\b", re.IGNORECASE)
+
+
+def named_lights(pattern, preamble):
+    """{light id} that `pattern` (EXCEPTED, DEDUCED) names in `preamble`."""
+    return {f"{int(n)}-{way.lower()}" for n, way in pattern.findall(preamble)}
+
+
+def print_labels(rows, numbers):
+    return [[str(numbers.get((y, x), "")) for x in range(len(rows[0]))] for y in range(len(rows))]
+
+
+def parted_puzzle(fgl, laid, rows, numbers, preamble):
+    """(the unsolved `numberedParts` puzzle, {its light: the printed light whose clue it has}, None) of a page whose grid
+    has a central bar with numbers of its own on each side, and two clues, "a : b", at each number (TWO_CLUES, HALVES);
+    else (None, {}, why). Which clue is for which side is the solver's to find, so both are loose lines. Only a light the
+    preamble takes out (EXCEPTED) runs through the bar or has the one clue, and one whose clues it leaves to be
+    found (DEDUCED) has its printed line on both sides."""
+    import puzzle_integrity
+    import reconstruct_grid as rg
+    wide, clues = len(rows[0]), laid["clues"]
+    if wide % 2:
+        return None, {}, f"a grid {wide} wide has no central bar"
+    if grouped := sorted(k for k, c in clues.items() if c.get("group")):
+        return None, {}, f"linked clues {grouped}"
+    half, single, found = wide // 2, named_lights(EXCEPTED, preamble), named_lights(DEDUCED, preamble)
+    sides = collections.defaultdict(dict)   # {printed light: {side, or None through the bar: (conventional id, length)}}
+    for (n, way), cells in rg.light_cells(rows).items():
+        if cells[0] not in numbers:
+            return None, {}, f"the light {way} from square {cells[0]} has no number"
+        within = {x >= half for _, x in cells}
+        side = within.pop() if len(within) == 1 else None
+        if side in sides[key := f"{numbers[cells[0]]}-{way}"]:
+            return None, {}, f"{key} is printed twice on one side of the bar"
+        sides[key][side] = f"{n}-{way}", len(cells)
+    if odd := sorted(set(sides) ^ set(clues)):
+        return None, {}, f"lights without a clue, or clues without a light: {odd}"
+    given, own, lines = {}, {}, []
+    for way in ("across", "down"):
+        heading = {"heading": way.title()}
+        for key in sorted((k for k in sides if k.endswith(way)), key=lambda k: int(k.split("-")[0])):
+            lights, clue = sides[key], clues[key]
+            if set(lights) != ({None} if key in single else {False, True}) or len({size for _, size in lights.values()}) != 1:
+                return None, {}, f"{key} is not a light of one length on each side of the bar"
+            size = [*lights.values()][0][1]
+            if sum(enumeration.counts(clue.get("enumeration") or "")) != size:
+                return None, {}, f"the count of {key} is not its lights' {size}"
+            parts = re.split(r"\s+:\s+", (clue.get("text") or "").strip())
+            if key in single | found:
+                if len(parts) != 1:
+                    return None, {}, f"{key} has two clues, where the preamble gives it none or one"
+                for lid, _ in lights.values():
+                    given[lid], own[lid] = clue, key
+                continue
+            if len(parts) != 2 or not all(parts):
+                return None, {}, f"{key} is not two clues"
+            for text in parts:
+                lines.append({**heading, "label": key.split("-")[0], "clue": {"text": text, "enumeration": clue["enumeration"]}})
+                heading = {}
+    puzzle = fgl.build({**laid, "clues": given}, rows)
+    tall = len(rows)
+    puzzle.update({"preamble": preamble, "squareLabels": print_labels(rows, numbers), "looseClues": True, "offGrid": lines,
+                   "numberedParts": [{"name": name, "x": x, "y": 0, "cols": half, "rows": tall}
+                                     for name, x in (("left", 0), ("right", half))]})
+    labels = puzzle_integrity.part_labels(puzzle)
+    for e in puzzle["entries"]:
+        e["label"] = labels[e["direction"], (e["position"]["y"], e["position"]["x"])]
+        if held_copies.light_of(e) not in own:
+            e["clue"] = {"lines": []}
+    return puzzle, own, None
+
+
+def unnumbered_puzzle(fgl, laid, rows, lines, numbers, preamble):
+    """(the unsolved puzzle, {light: the printed light whose clue it has}, None) of a page whose preamble counts its
+    "unnumbered clues" (`lines`): each printed number is a clued light's, and the lights left are as many as the lines
+    and as the preamble counts, of the very lengths the lines print. They are filed `unnumbered`, under the numbers after
+    the last printed one. Else (None, {}, why)."""
+    import puzzle_integrity
+    import reconstruct_grid as rg
+    clues, given, usual, rest = laid["clues"], {}, {}, []
+    if grouped := sorted(k for k, c in clues.items() if c.get("group")):
+        return None, {}, f"linked clues {grouped}"
+    for (n, way), cells in rg.light_cells(rows).items():
+        key = f"{numbers.get(cells[0])}-{way}"
+        if key in clues:
+            if key in usual.values():
+                return None, {}, f"{key} is printed at two lights"
+            given[f"{n}-{way}"], usual[f"{n}-{way}"] = clues[key], key
+        else:
+            rest.append((way, cells[0], f"{n}-{way}", len(cells)))
+    if odd := sorted(set(clues) - set(usual.values())):
+        return None, {}, f"clues without a light: {odd}"
+    if stray := sorted(set(numbers.values()) - {int(k.split("-")[0]) for k in clues}):
+        return None, {}, f"printed numbers with no clue: {stray}"
+    said = {int(n) for n in puzzle_integrity.UNNUMBERED_CLUES.findall(preamble)}
+    if said != {len(lines)} or len(rest) != len(lines):
+        return None, {}, f"{len(rest)} lights with no clue and {len(lines)} clue lines, where the preamble counts {sorted(said)}"
+    counts = sorted(sum(enumeration.counts(line["clue"].get("enumeration") or "")) for line in lines)
+    if counts != sorted(size for *_, size in rest):
+        return None, {}, "the lengths of the lights with no clue are not the counts of the clue lines"
+    puzzle, last = fgl.build({**laid, "clues": given}, rows), max(numbers.values())
+    under = {lid: last + k for k, (_, _, lid, _) in enumerate(sorted(rest), 1)}
+    for e in puzzle["entries"]:
+        lid = held_copies.light_of(e)
+        if lid in under:
+            e.update({"number": under[lid], "unnumbered": True, "clue": {"lines": []}})
+        else:
+            e["number"] = int(usual[lid].split("-")[0])
+    puzzle["entries"].sort(key=lambda e: (e["direction"], e["number"]))
+    puzzle.update({"preamble": preamble, "squareLabels": print_labels(rows, numbers), "looseClues": True, "offGrid": lines})
+    return puzzle, {k: k for k in clues}, None
+
+
+#: The page a typed "solution note" stands on, before its words.
+NOTE_PAGE = re.compile(r"^\[([a-z]+-\d+)\]\s*(\S.*)$")
+
+
+def one_square_puzzle(fgl, laid, rows, numbers, pid, note):
+    """(the unsolved `oneSquareLights` puzzle, None) of a page with no preamble whose answers lose letters, as the paper
+    says with the solution (`note`, "[listener-1271] The apparent mistakes ..."): each clue is on the run from its
+    number, or on that square alone where no run its way holds it; every run has a clue and every number a light, and
+    page `pid`'s counts_altered row says how the counts differ. Else (None, why)."""
+    import reconstruct_grid as rg
+    clues, at = laid["clues"], {n: cell for cell, n in numbers.items()}
+    if len(at) != len(numbers):
+        return None, "a number is printed twice"
+    if not (m := NOTE_PAGE.match(note)):
+        return None, "the solution note does not open with its page"
+    if grouped := sorted(k for k, c in clues.items() if c.get("group")):
+        return None, f"linked clues {grouped}"
+    runs = {(way, cells[0]): cells for (_, way), cells in rg.light_cells(rows).items()}
+    inside = {(way, cell) for (way, _), cells in runs.items() for cell in cells}
+    entries, sizes = [], {}
+    for lid in sorted(clues, key=lambda k: (k.endswith("down"), int(k.split("-")[0]))):
+        number, way = int(lid.split("-")[0]), lid.split("-")[1]
+        cell = at.get(number)
+        if cell is None or ((way, cell) in inside and (way, cell) not in runs):
+            return None, f"{lid} starts at no light"
+        sizes[lid] = len(runs.pop((way, cell), (cell,)))
+        clue = {k: v for k, v in clues[lid].items() if k in ("text", "enumeration", "asPrinted") and v}
+        entries.append({"number": number, "direction": way, "position": {"x": cell[1], "y": cell[0]}, "length": sizes[lid],
+                        "clue": clue, "solution": None})
+    if runs:
+        return None, f"lights without a clue: {sorted(runs)}"
+    if stray := sorted(set(at) - {e["number"] for e in entries}):
+        return None, f"printed numbers with no clue: {stray}"
+    laid_out = {"entries": entries, "squareLabels": print_labels(rows, numbers), "oneSquareLights": True,
+                "solutionNote": {"page": m.group(1), "text": m.group(2)}}
+    row = source_rows.counts_altered(pid, source_rows.counts_said(laid_out))
+    if not row:
+        return None, "no row of listener_counts_altered.tsv quotes the solution note"
+    if why := source_rows.misaltered(row, {k: (enumeration.counts(clues[k].get("enumeration") or ""), size)
+                                           for k, size in sizes.items()}):
+        return None, why
+    return lined(fgl.build(laid, rows), laid_out), None
+
+
+def printed_form(fgl, pid, laid, loose, typed, carried, notes, preamble):
+    """(puzzle, {its light: the printed light whose clue it has}, why) of a page in one of the forms above, or None for any
+    other page. `typed` and `carried`: each reader's grid and numbers, `notes`: each one's typed note, `loose`: its
+    clue lines. A form takes two readers who type the grid and the numbers alike and both type the words that say it."""
+    import puzzle_integrity
+    def said_by(*patterns):
+        whole = [t for n in notes.values() if (t := n.get("preamble")) and not UNREAD.search(t)]
+        return len(whole) > 1 and all(p.search(t) for t in whole for p in patterns)
+    note = [n["solution note"] for n in notes.values() if n.get("solution note")]
+    parted = TWO_CLUES.search(preamble or "") and HALVES.search(preamble or "")
+    counted = loose and puzzle_integrity.UNNUMBERED_CLUES.search(preamble or "")
+    if not (parted or counted or note):
+        return None
+    if len(carried) < 2 or len(typed) < 2 or any(v != carried[0] for v in carried[1:]) \
+            or any(g != [*typed.values()][0] for g in typed.values()):
+        return None, {}, "held: this form of page wants two readers who type the grid and the numbers alike"
+    rows = [*typed.values()][0]
+    if note:
+        if preamble or loose or len(note) < 2 or len({squashed(t) for t in note}) > 1 or UNREAD.search(note[0]):
+            return None, {}, "held: a solution note wants two readers' typing alike, and a page with no preamble or loose clues"
+        puzzle, why = one_square_puzzle(fgl, laid, rows, carried[0], pid, note[0])
+        own = {k: k for k in laid["clues"]}
+    elif not said_by(*((TWO_CLUES, HALVES) if parted else (puzzle_integrity.UNNUMBERED_CLUES,))):
+        return None, {}, "held: two readers' preambles do not both say how the page's clues are laid out"
+    elif parted:
+        puzzle, own, why = (None, {}, "loose clues") if loose else parted_puzzle(fgl, laid, rows, carried[0], preamble)
+    else:
+        puzzle, own, why = unnumbered_puzzle(fgl, laid, rows, loose, carried[0], preamble)
+    return puzzle, own, f"held: {why}" if why else None
+
+
 def numbered_as_printed(puzzle, rows, to_usual, blank, numbers=None):
     """The joined `puzzle` (numbered as light_cells numbers `rows`) numbered as the page prints: each entry under its
     printed number (`to_usual`, printed_lights'), each light of `blank` it gives no number out of the entries into
@@ -2969,12 +3163,12 @@ def mephisto_puzzle(gm, row, clues, alike, read_barred=None, typed=None, read_fi
     return None, whys[0] if whys[0].startswith(("gate", "held")) else f"gate: {whys[0]}"
 
 
-NOTE = re.compile(r"^(\W*)(title|setter|preamble)(\W*):\s*(.*)$", re.IGNORECASE)
+NOTE = re.compile(r"^(\W*)(title|setter|preamble|solution note)(\W*):\s*(.*)$", re.IGNORECASE)
 NO_NOTE = re.compile(r"^\W*(?:none|n/?a|no preamble|unknown)?\W*$", re.IGNORECASE)
 
 
 def note_of(path):
-    """{"title", "setter", "preamble"} of a typed note, each only where it says something; a line under a heading is its."""
+    """{"title", "setter", "preamble", "solution note"} of a typed note, each only where it says something; a line under a heading is its."""
     out, at = {}, None
     for line in path.read_text(encoding="utf-8").splitlines() if path.exists() else ():
         if m := NOTE.match(line):
@@ -4845,6 +5039,24 @@ def main(argv=None):
             row["result"] = why
             return
         typings = {n: held_copies.typed_clues([d / f"{stem_of[pid]}.txt"])[0] or {} for n, d in pages[pid].items()}
+        if formed := printed_form(fgl, pid, laid, loose, typed, carried, notes, preamble):
+            puzzle, under, why = formed
+            if not why and told:
+                why = "held: a fault is told of a page in a form of its own"
+            if not why:
+                bare = {held_copies.light_of(e) for e in puzzle["entries"] if "lines" in e["clue"]}
+                asked = {**puzzle, "entries": [{**e, "clue": {"missing": True}} if held_copies.light_of(e) in bare else e
+                                               for e in puzzle["entries"]]}
+                # the clues under their printed numbers, which in a grid of parts are two lights' each
+                listed = {"entries": [{"number": int(k.split("-")[0]), "clue": c, "direction": k.split("-")[1]}
+                                      for k, c in laid["clues"].items()]}
+                waived = {held_copies.light_of(e): e["length"] for e in puzzle["entries"]} if "solutionNote" in puzzle else None
+                why = mark_page(pid, puzzle) or lost_print(listed, typings, preamble) or unwhole(fgl.fa, asked, bare, waived)
+            if why:
+                row["result"] = why
+                return
+            gale_page(pid, fgl.TOOL, puzzle, *({k: said[v] for k, v in under.items() if v in said} for said in (own, by)))
+            return
         if loose:
             drawn = {n: g for n, d in pages[pid].items() if (g := barred_rows(d / f"{stem_of[pid]}.solution.grid"))}
             groups = {k: c["group"] for k, c in laid["clues"].items() if c.get("group")}

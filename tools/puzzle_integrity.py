@@ -234,7 +234,7 @@ from apply_solution import (
 )
 from group_repair import PER_LIGHT_ENUMERATION, group_orders, prints_own_count
 from source_rows import PRINTED_COUNT_WRONG, count_altered, count_lights, count_waived, counts_altered, clue_rivals, corrected_clue, duplicated_clues, printed_count_wrong, is_grid_answer, digits_waived, held_letters, symbols_waived, counts_waived, grid_alphabet, jigsaw_misprints, SYMBOL_NAMES, source_clue, ALPHABET_POSITIONS
-from source_rows import SOURCE_ANSWER_WRONG, number_clues
+from source_rows import SOURCE_ANSWER_WRONG, counts_said, number_clues
 from puzzle_io import clued, has_words, is_continuation, puzzle_is_solved
 from puzzle_io import read_puzzle_file as read_puzzle_file, read_puzzle_view as read_puzzle_view  # re-exported
 from integrity_audit import _lap, audit, listing, published, refused
@@ -851,7 +851,7 @@ def check_unsolved_counts(puzzle, flags):
     (source_rows.counts_altered) is measured by it in any paper, a linked
     clue's count over its own light or its group."""
     pid = puzzle.get("id")
-    ruled = counts_altered(pid, puzzle.get("preamble"))
+    ruled = counts_altered(pid, counts_said(puzzle))
     if not ruled and (series_meta.of(puzzle) not in PER_LIGHT_ENUMERATION or counts_waived(puzzle)):
         return
     entries = puzzle.get("entries") or []
@@ -1010,6 +1010,8 @@ def page_numbers_fault(puzzle):
     names, size = puzzle["squareLabels"], puzzle.get("dimensions") or {}
     if len(names) != size.get("rows") or any(len(row) != size.get("cols") for row in names):
         return "squareLabels without lightPaths, not of the grid's size"
+    if "numberedParts" in puzzle:
+        return None     # each part has numbers of its own (parts_faults)
     at = {(y, x): name for y, row in enumerate(names) for x, name in enumerate(row) if name}
     if [at[c] for c in sorted(at)] != [str(n) for n in range(1, len(at) + 1)]:
         return "squareLabels without lightPaths: not the numbers 1, 2, 3 ... in reading order"
@@ -1019,11 +1021,111 @@ def page_numbers_fault(puzzle):
         if all(names[e["position"]["y"]][e["position"]["x"]] == str(e["number"]) for e in puzzle["entries"]):
             return "numbersInside, and every number is in its light's first square"
         return None
-    starts = {cells[0] for cells in light_cells(grid_of(puzzle)).values()}
+    starts = {cells[0] for cells in light_cells(grid_of(puzzle)).values()} | {cell for _, cell in lone_lights(puzzle)}
     said = set(re.findall(r"\d+", puzzle.get("preamble") or ""))
     if lost := [at[c] for c in sorted(at) if c not in starts and at[c] not in said]:
         return f"squareLabels without lightPaths: numbers on no light's start that the preamble does not name: {lost}"
     return None
+
+
+def lone_lights(puzzle):
+    """[(direction, (y, x))] of the one-square lights of a `oneSquareLights` puzzle, [] for any other."""
+    if puzzle.get("oneSquareLights") is not True:
+        return []
+    return [(e["direction"], (e["position"]["y"], e["position"]["x"])) for e in puzzle["entries"] if e.get("length") == 1]
+
+
+def lone_faults(puzzle):
+    """What is wrong with `oneSquareLights`: some light is one square, each shut on both sides along its direction (so it
+    is the whole of that run), and the page's numbers are filed, which alone show that such a square is a light."""
+    if puzzle.get("oneSquareLights") is not True:
+        return []
+    lone = lone_lights(puzzle)
+    out = [] if lone else ["oneSquareLights, but no light is one square"]
+    if "squareLabels" not in puzzle:
+        return [*out, "oneSquareLights needs the page's numbers, squareLabels"]
+    run = {(way, tuple(cell)) for (_, way), cells in light_cells(grid_of(puzzle)).items() for cell in cells}
+    return out + [f"the one-square {way} light at row {y + 1}, column {x + 1} is part of a longer run"
+                  for way, (y, x) in lone if (way, (y, x)) in run]
+
+
+#: A preamble counting the clues the page prints under no number (Listener 4245: "Each of 27 unnumbered clues").
+UNNUMBERED_CLUES = re.compile(r"\b(\d+)\s+unnumbered\s+clues\b", re.I)
+
+
+def no_number_faults(puzzle):
+    """What is wrong with the `unnumbered` lights: they are exactly the lights a clue line tied to no light is for
+    (`looseClues`), as many as the lines, and as the preamble counts unnumbered clues. check_numbering holds the numbers
+    filed for them to their places in the grid."""
+    flagged = [e for e in puzzle.get("entries") or [] if "unnumbered" in e]
+    if not flagged:
+        return []
+    if "squareLabels" not in puzzle or puzzle.get("looseClues") is not True:
+        return ["unnumbered lights need the page's numbers (squareLabels) and its loose clue lines (looseClues)"]
+    out = [f"{entry_id(e)}: unnumbered, but its clue is not one of the loose lines, or the other way about"
+           for e in puzzle["entries"] if ("unnumbered" in e) != ("lines" in (e.get("clue") or {}))]
+    said = {int(n) for n in UNNUMBERED_CLUES.findall(puzzle.get("preamble") or "")}
+    lines = len(puzzle.get("offGrid") or ())
+    if said != {len(flagged)} or lines != len(flagged):
+        out.append(f"{len(flagged)} unnumbered lights and {lines} clue lines, where the preamble counts {sorted(said)}")
+    return out
+
+
+def part_labels(puzzle):
+    """{(direction, first (y, x)): label} of the lights of a `numberedParts` puzzle: the number printed in its first
+    square, A or D, and the name of its part, but none where the light runs from one part into another."""
+    names, out = puzzle["squareLabels"], {}
+    for (_, way), cells in light_cells(grid_of(puzzle)).items():
+        within = {p["name"] for p in puzzle["numberedParts"] for y, x in cells
+                  if p["x"] <= x < p["x"] + p["cols"] and p["y"] <= y < p["y"] + p["rows"]}
+        y, x = cells[0]
+        out[way, (y, x)] = f"{names[y][x]}{way[0].upper()}" + (f" {within.pop()}" if len(within) == 1 else "")
+    return out
+
+
+def parts_faults(puzzle):
+    """What is wrong with `numberedParts`, the parts of a grid that each print numbers of their own: they cover every
+    square once, the numbers in each run 1, 2, 3 ... in reading order on just the squares where a light starts, and each
+    light's `label` is the one those give it (part_labels). `number` stays the whole grid's sequence (check_numbering)."""
+    if "numberedParts" not in puzzle:
+        return []
+    parts, names, size = puzzle["numberedParts"], puzzle.get("squareLabels"), puzzle["dimensions"]
+    if not names or puzzle.get("lightPaths") or puzzle.get("numbersInside"):
+        return ["numberedParts is for squareLabels without lightPaths or numbersInside"]
+    if len(names) != size["rows"] or any(len(row) != size["cols"] for row in names):
+        return []   # page_numbers_fault says so
+    held = [[(y, x) for y in range(p["y"], p["y"] + p["rows"]) for x in range(p["x"], p["x"] + p["cols"])] for p in parts]
+    if len({p["name"] for p in parts}) != len(parts) or len(parts) < 2:
+        return ["numberedParts are not two or more parts, each with a name of its own"]
+    if sorted(c for cells in held for c in cells) != [(y, x) for y in range(size["rows"]) for x in range(size["cols"])]:
+        return ["numberedParts do not cover each square of the grid once"]
+    starts = {cells[0] for cells in light_cells(grid_of(puzzle)).values()}
+    out = []
+    for part, cells in zip(parts, held, strict=True):
+        if [names[y][x] for y, x in cells if (y, x) in starts] != [str(n) for n in range(1, len(starts & set(cells)) + 1)] \
+                or any(names[y][x] for y, x in cells if (y, x) not in starts):
+            out.append(f"the numbers of the part {part['name']!r} do not run 1, 2, 3 ... on the squares where its lights start")
+    labels = part_labels(puzzle)
+    for e in puzzle["entries"]:
+        want = labels.get((e["direction"], (e["position"]["y"], e["position"]["x"])))
+        if e.get("label") != want:
+            out.append(f"{entry_id(e)}: label {e.get('label')!r}, where its part and printed number give {want!r}")
+    return out
+
+
+def note_faults(puzzle):
+    """What is wrong with `solutionNote`, an explanation the paper printed with a later puzzle: it stands only on a page
+    with no preamble, comes from a later number of the series, and is the print a COUNTS_ALTERED row quotes."""
+    note = puzzle.get("solutionNote")
+    if not note:
+        return []
+    out = ["solutionNote beside a preamble"] if puzzle.get("preamble") else []
+    mine, theirs = (str(p or "").rpartition("-") for p in (puzzle.get("id"), note["page"]))
+    if mine[0] != theirs[0] or not (mine[2].isdigit() and theirs[2].isdigit() and int(theirs[2]) > int(mine[2])):
+        out.append(f"solutionNote from {note['page']}, no later number of this series")
+    if not counts_altered(puzzle.get("id"), counts_said(puzzle)):
+        out.append("solutionNote, but no row of listener_counts_altered.tsv quotes it")
+    return out
 
 
 #: A preamble whose across answers pass over the grid's central column.
@@ -1034,13 +1136,16 @@ def check_paths(puzzle, flags):
     """PATHS: a puzzle whose lights follow their own squares (`lightPaths`, docs/PUZZLE_FORMAT.md). Its `cells` are
     held to what the page prints: a `line` light runs from each square to a neighbour (the edges join), a `listed`
     one is the squares its `route` names. The squares' names are the page's (`squareLabels`), so they stand in for
-    the numbering check. Without `lightPaths` no entry has `cells`, `label` or `route`."""
+    the numbering check. Without `lightPaths` no entry has `cells` or `route`, nor a `label` but by `numberedParts`. The
+    other forms a page's numbers and lights take are held here too (parts_faults, no_number_faults, lone_faults)."""
     pid, entries = puzzle.get("id"), puzzle.get("entries") or []
 
     def bad(why):
         flags.append(("PATHS", pid, why))
 
     way = puzzle.get("lightPaths")
+    for why in (*parts_faults(puzzle), *no_number_faults(puzzle), *lone_faults(puzzle), *note_faults(puzzle)):
+        bad(why)
     if "numbersInside" in puzzle and (way or "squareLabels" not in puzzle):
         bad("numbersInside is for squareLabels without lightPaths")
     if not way:
@@ -1048,7 +1153,7 @@ def check_paths(puzzle, flags):
             bad(why)
         for e in entries:
             for key in ("cells", "label", "route"):
-                if key in e:
+                if key in e and not (key == "label" and "numberedParts" in puzzle):
                     bad(f"{entry_id(e)}: {key} without lightPaths")
         return
     if not any(e.get("cells") for e in entries):
@@ -1194,13 +1299,23 @@ def check_numbering(puzzle, flags):
     stored = sorted(lights_of(puzzle))
     if "squareLabels" in puzzle and puzzle.get("numbersInside"):
         derived = numbers_inside(puzzle)
-    elif "squareLabels" in puzzle:
+    elif "squareLabels" in puzzle and "numberedParts" not in puzzle:
         # The page's own numbers, some on squares that start no light (page_numbers_fault): each light takes the
-        # number printed in its first square.
+        # number printed in its first square, and those whose clue has none (`unnumbered`) the numbers after the last
+        # printed one, the across lights in reading order and then the down ones.
         names = puzzle["squareLabels"]
         listed = {tuple((c["y"], c["x"]) for c in u.get("cells") or ()) for u in puzzle.get("unclued") or ()}
-        derived = sorted((int(n) if (n := names[c[0][0]][c[0][1]]).isdigit() else 0, d, len(c))
-                         for (_, d), c in light_cells(grid_of(puzzle)).items() if tuple(c) not in listed)
+        bare = {(e["direction"], (e["position"]["y"], e["position"]["x"])) for e in puzzle["entries"] if e.get("unnumbered")}
+        last = max((int(n) for row in names for n in row if n.isdigit()), default=0)
+        lit = [(d, c[0], len(c)) for (_, d), c in light_cells(grid_of(puzzle)).items() if tuple(c) not in listed]
+        derived = []
+        for d, (y, x), size in sorted([*lit, *((d, cell, 1) for d, cell in lone_lights(puzzle))]):
+            if (d, (y, x)) in bare:
+                last += 1
+                derived.append((last, d, size))
+            else:
+                derived.append((int(names[y][x]) if names[y][x].isdigit() else 0, d, size))
+        derived.sort()
     elif puzzle.get("sharedLights") is True:
         # Answers running into each other along a light: the grid's runs are
         # not its entries, so each entry is numbered at its own first cell,

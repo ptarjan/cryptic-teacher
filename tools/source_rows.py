@@ -327,7 +327,7 @@ def count_altered(puzzle, light, counts, *cells):
     """Whether `puzzle` has a COUNTS_ALTERED row whose rule for `light` turns the `counts` printed at its clue into one of
     `cells`, the lengths it may be (its own squares, or those of its linked lights together). A clue line with no
     direction may go by either."""
-    row = counts_altered((puzzle or {}).get("id"), (puzzle or {}).get("preamble"))
+    row = counts_altered((puzzle or {}).get("id"), counts_said(puzzle))
     if not row or not counts:
         return False
     way = str(light).rsplit("-", 1)[-1]
@@ -338,26 +338,36 @@ def count_altered(puzzle, light, counts, *cells):
 def count_waived(puzzle, light, counts, *cells):
     """Whether the preamble lets the `counts` of `light` differ from `cells`: as its COUNTS_ALTERED row says where it has
     one, else for every light of a page whose words match COUNTS_STATED."""
-    if counts_altered((puzzle or {}).get("id"), (puzzle or {}).get("preamble")):
+    if counts_altered((puzzle or {}).get("id"), counts_said(puzzle)):
         return count_altered(puzzle, light, counts, *cells)
     return counts_waived(puzzle)
+
+
+def counts_said(puzzle):
+    """The print a COUNTS_ALTERED row's words are looked for in: the preamble, or for a page that prints none its
+    `solutionNote`, opened by the page it stands on ("[listener-1271] The apparent mistakes ...")."""
+    note = (puzzle or {}).get("solutionNote")
+    return f"[{note['page']}] {note['text']}" if note else (puzzle or {}).get("preamble")
 
 
 #: The pages whose preamble tells, in words of its own, how an answer changes before entry, so that its count is not its
 #: light's: `page`, how long a light is for its count (`across`, `down`: comma-joined rules, _altered_rule), how many
 #: lights differ (`changed`, "-" where the preamble gives no number), the preamble's `words`, and who `looked` at the
-#: page. A row comes from the preamble, never from the differences measured: those are what tests it.
+#: page. A row comes from the preamble, never from the differences measured: those are what tests it. Where the page has
+#: no preamble and the paper explains the counts with the solution, the words are those, after that page's id in square
+#: brackets (counts_said).
 COUNTS_ALTERED = Path(__file__).resolve().parent / "data" / "listener_counts_altered.tsv"
 
 
 def _altered_rule(text):
     """The set of rules a COUNTS_ALTERED cell gives: "-1", "+2", "0" (squares more or less than the count), "*2/3" (that
-    share of it, which must come out whole), "middle" (the middle one of three counts printed), "any" (no size given)."""
+    share of it, which must come out whole), "middle" (the middle one of three counts printed), "fewer" (letters are left
+    out, how many not given: one square up to the count), "any" (no size given)."""
     out = set()
     for rule in text.split(","):
         if re.fullmatch(r"[+-]?\d+", rule):
             out.add(int(rule))
-        elif rule in ("any", "middle") or re.fullmatch(r"\*[1-9]/[1-9]", rule):
+        elif rule in ("any", "fewer", "middle") or re.fullmatch(r"\*[1-9]/[1-9]", rule):
             out.add(rule)
         else:
             raise ValueError(f"no rule for an altered count: {rule!r}")
@@ -394,6 +404,8 @@ def altered_lengths(rules, counts):
             out.add(said + rule)
         elif rule == "middle":
             out |= {counts[1]} if len(counts) == 3 else set()
+        elif rule == "fewer":
+            out |= set(range(1, said + 1))
         else:
             share, of = map(int, rule[1:].split("/"))
             out |= {said * share // of} if said * share % of == 0 else set()
