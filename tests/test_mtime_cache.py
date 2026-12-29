@@ -44,6 +44,12 @@ mtime_cache.scan("t", [other], fn)
 other.unlink()
 mtime_cache.scan("t", [one], fn)
 check("a file outside the repo that is gone is forgotten", set(names), set(kept()))
+gone = tmp / "gone.json"
+check("a file gone before its stat is left out", {}, mtime_cache.scan("g", [gone], fn))
+there = tmp / "there.json"
+there.write_text("{}")
+check("a file gone before its read is left out", {one: "{}"},
+      mtime_cache.scan("g", [one, there], lambda p: "{}" if p == one else (there.unlink(), there.read_text())))
 # As a commit holds them: by git's trees, a blob read only when its result is not kept; no file looked at.
 import re, subprocess
 blobs = {"puzzles/zz/2001/zz-1.json": "b1", "puzzles/zz/2001/zz-3.json": "b3", "puzzles/zz/zz-9.json": "b9"}

@@ -57,18 +57,24 @@ def scan(name, paths, fn):
     for p in paths:
         rel = puzzle_paths.relative(p, root)
         blob = listed.get(rel) if rel else None
-        if blob:
-            key, stamp = rel, blob
-        else:
-            key, st = str(p), p.stat()
-            stamp = [st.st_mtime_ns, st.st_size]
-        hit = rows.get(key)
-        if not hit or hit[0] != stamp:
-            hit = rows[key] = [stamp, fn(p)]
-            changed = True
-            if time.monotonic() - saved > SAVE_EVERY:
-                _save(cache_file, rows)
-                saved = time.monotonic()
+        # A file filed or removed since it was listed is left out of this answer.
+        try:
+            if blob:
+                key, stamp = rel, blob
+            else:
+                key, st = str(p), p.stat()
+                stamp = [st.st_mtime_ns, st.st_size]
+            hit = rows.get(key)
+            if not hit or hit[0] != stamp:
+                hit = rows[key] = [stamp, fn(p)]
+                changed = True
+                if time.monotonic() - saved > SAVE_EVERY:
+                    _save(cache_file, rows)
+                    saved = time.monotonic()
+        except FileNotFoundError:
+            if p.exists():
+                raise  # another file is what is missing
+            continue
         out[p] = hit[1]
     if changed:
         _save(cache_file, rows)
