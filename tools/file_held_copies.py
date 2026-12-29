@@ -150,6 +150,8 @@ def right_edge(fa, edition, verdict, hit):
 
 #: A typed clue line: "A 1 the clue (4, 3)".
 TYPED = re.compile(r"^([AD]) (\d{1,2})(?: |(?=[&,]))\s*(.*\S)\s*$")
+#: A printed number typed alone, its line holding no words.
+BARE = re.compile(r"^[AD] \d{1,2}$")
 #: The count a typed clue ends with: an apostrophe ("5'1,4") and a colon ("3,2,6:4,2,3") are marks a paper prints, and a
 #: stop or dots of omission the print sets inside the bracket, "(7.)", "(4,3,6 ...)", are no part of it.
 COUNT = re.compile(r"\s*\(\s*(\d{1,2}(?:\s*[,\-:'\u2019]\s*\d{1,2})*)\s*(?:\.(?:\s?\.\s?\.)?|\u2026)?\s*\)$")
@@ -175,6 +177,8 @@ def typed_clues(paths, moved=None):
                 continue
             if line.startswith("CUT"):
                 return None, "reader: " + line[:100]
+            if BARE.match(line.strip()) and path.with_suffix(".numbers").exists():
+                continue  # a number the page prints with no words: no clue there, for printed_lights to hold to the page
             m = TYPED.match(line.strip())
             if not m:
                 return None, f"not a clue line: {line[:80]!r}"
@@ -221,7 +225,9 @@ def vanishing(path, moved=None):
     lines = [line.strip() for line in path.read_text(encoding="utf-8").splitlines()]
     if any(line.startswith("CUT") for line in lines):
         return None
-    if odd := next((line for line in lines if NUMBERED.match(line) and not TYPED.match(line)), None):
+    bare = path.with_suffix(".numbers").exists()  # typed_clues': a printed number with no words is no lost clue
+    if odd := next((line for line in lines
+                    if NUMBERED.match(line) and not TYPED.match(line) and not (bare and BARE.match(line))), None):
         return f"a typed clue lands on no light: {odd[:80]!r}"
     if twice := typed_twice(path, moved):
         return f"a reading has two clues for {twice}"

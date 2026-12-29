@@ -178,6 +178,15 @@ jigsaw = ("Clues marked * have been wrongly numbered; their solutions should be 
 check("a setter's wrongly-numbered-clues instruction is no erratum", errata.find(jigsaw) == [] and not errata.CORRECTED.search(jigsaw))
 check("the letters a solver corrects are no erratum", errata.find(
     "The misprints and the corrected letters give two ways to complete the title.") == [])
+# Listener 4111, 4180: every write ran errata.apply, which dropped the setter's sentence.
+misprint = "Each clue contains a misprint that must be corrected before solving."
+kinds = ("Each clue contains a misprint that must be corrected before solving, of one of three types: addition of a "
+         "single letter, omission of a letter or substitution of one letter for another.")
+for said in (misprint, kinds, "Each answer is to be corrected before entry."):
+    told = {"preamble": "Some answers must be jumbled. " + said, "entries": []}
+    check("an instruction to correct stays: " + said[:40],
+          errata.find(told["preamble"]) == [] and errata.apply(told) == set() and said in told["preamble"], told)
+check("a paper's own correction still is", bool(errata.CORRECTED.search("The clue for 5 down has been corrected.")))
 check("a corrected clue still is", bool(errata.CORRECTED.search("This is the corrected clue.")))
 check("a paper's wrongly numbered slip still is", bool(errata.CORRECTED.search("Clue 5 was wrongly numbered in the paper.")))
 if fails:

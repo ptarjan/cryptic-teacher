@@ -2135,6 +2135,40 @@ def test_a_mephisto_whose_bars_misread_takes_the_grid_the_numbers_and_counts_set
     assert typed.counted_bars(wrong, [found]) is None
 
 
+def test_a_mephisto_clue_printed_under_the_wrong_number_does_not_move_the_bars():
+    # No 632 prints its first across clue as 1; the light starts in square 2, after a bar
+    bars = ["r.b.bb..b...", "..b.brr.b...", "..+rb...+rr.", "..b.bb..b...", "rr..+r..b...", ".br+b..b+r+.",
+            "rrrb...+r...", "...b.r+b.+r.", "...b...b.b..", "rrrb...+rb..", "...brrbb.b..", "..........r."]
+    fitted = ["..b.bb..b.r.", *bars[1:-1], "r..........."]
+    clues = {k: (f"Clue for {k}", str(n)) for k, n in lights(bars).items()}
+    clues["1-across"] = clues.pop("2-across")
+    reads = {None: (bars, None, None), "typed counts": (fitted, None, None)}
+    assert not held.misfit(lights(fitted), clues)
+    built = []
+
+    def build(name, n, day, rows, laid, printed):
+        built.append((rows, laid))
+        return {"entries": [{"number": int(k.split("-")[0]), "direction": k.split("-")[1], "clue": {"text": t}}
+                            for k, (t, _, _) in laid.items()]}
+
+    def run(grids, **kw):
+        built.clear()
+        gm = SimpleNamespace(built=build, wanted_of=lambda laid: "typed counts")
+        row = {"file": "GALE_X.pdf", "number": 632, "date": "1971-05-09"}
+        return typed.mephisto_puzzle(gm, row, clues, set(clues), lambda wanted: reads[wanted], grids, **kw)[1]
+
+    # with no typed grid nothing tells a misprint from a misread bar: held, and the counts move no bar
+    why = run({})
+    assert why and why.startswith("held") and not built, (why, built)
+    slips = []
+    why = run({"opus": bars, "sonnet": bars}, slips=slips)
+    assert not why and built[0][0] == bars and slips == [("1-across", "2-across")], (why, built)
+    assert built[0][1]["2-across"][0] == "Clue for 2-across" and "1-across" not in built[0][1]
+    # a second light that does not fit is no misprinted number
+    assert typed.one_number_off(lights(bars), clues) == ("1-across", "2-across")
+    assert typed.one_number_off(lights(bars), {**clues, "9-across": (clues["9-across"][0], "4")}) is None
+
+
 def test_label_with_no_count_links_a_partner_the_list_prints_no_line_for():
     clues = {"20-across": ("(20, 24) rev. Charade.", None)}
     cells = {"20-across": 4, "24-across": 4, "24-down": 5}
@@ -2362,6 +2396,99 @@ def test_printed_numbers_grid():
     lone = {**puzzle, "entries": puzzle["entries"][2:3]}
     assert not any("crossing nothing" in f for f in apply_solution.check_geometry(lone))
     assert any("crossing nothing" in f for f in apply_solution.check_geometry({**lone, "unclued": []}))
+
+
+def test_a_numbered_light_with_no_clue_needs_a_row_or_a_preamble_that_counts_it():
+    """Listener 3231: a printed number no clue starts at is an unclued light; a clue both readers lost is not."""
+    rows = ["...", "...", "..."]
+    numbers = {(0, 0): 1, (0, 1): 2, (0, 2): 3, (1, 0): 4, (2, 0): 5}
+    every = ["1-across", "4-across", "5-across", "1-down", "2-down", "3-down"]
+    clued = [k for k in every if k != "4-across"]
+
+    def lay(keys=clued, preamble="Solve.", seen=None, own=(), heard=None):
+        page = {"readers": {"opus": (set(keys), {}), "sonnet": (set(heard or keys), {})}, "seen": seen or {}, "own": own}
+        return typed.printed_lights(rows, numbers, keys, preamble, [preamble, preamble], page)
+
+    to_usual, blank, why = lay(seen={"4-across": (1, 5)})
+    assert why is None and blank == ["4-across"] and to_usual["4-across"] == "4-across", (to_usual, blank, why)
+    assert lay(preamble="The one unclued light is the theme.")[2] is None
+    # a clue both readers lost: no row, and a preamble that neither names nor counts it
+    for preamble in (None, "Solve.", "Some lights are unclued.", "The two unclued lights are a pair."):
+        assert lay(preamble=preamble)[2], preamble
+    for lost in every:
+        keys = [k for k in clued if k != lost]
+        if lost != "4-across":
+            assert lay(keys, seen={"4-across": lay_around(keys)})[2], lost
+    # one reader, or our reading, has the clue the settled list lacks
+    assert "has a clue" in lay(seen={"4-across": (1, 5)}, heard=every)[2]
+    assert "has a clue" in lay(seen={"4-across": (1, 5)}, own={"4-across"})[2]
+    # rows that are not the page's, and a count that is not theirs
+    assert lay(seen={"4-across": (1, None)})[2] and lay(seen={"5-across": (1, None)})[2]
+    assert lay(seen={"4-across": (1, 5), "5-across": (4, None)})[2]
+    assert "counts" in lay(preamble="The two unclued lights are a pair.", seen={"4-across": (1, 5)})[2]
+    puzzle = {"entries": [{"number": 4, "direction": "across", "clue": {"missing": True}, "position": {"x": 0, "y": 1}}]}
+    typed.numbered_as_printed(puzzle, rows, to_usual, blank)
+    assert puzzle["entries"][0]["number"] == 4 and "unclued" not in puzzle, puzzle
+
+
+def lay_around(keys):
+    return typed.listed_between(set(keys), "4-across")[0]
+
+
+def test_a_number_typed_with_no_words_stands_only_beside_printed_numbers():
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "c.txt"
+        path.write_text("A 1 The first clue (5)\nA 4\n")
+        assert "lands on no light" in held.vanishing(path)
+        assert held.typed_clues([path])[1]
+        path.with_suffix(".numbers").write_text("1 0 0\n")
+        assert held.vanishing(path) is None
+        got, why = held.typed_clues([path])
+        assert not why and list(got) == ["1-across"], (got, why)
+
+
+def test_a_setter_a_look_notes_counts_as_a_readers_does():
+    with tempfile.TemporaryDirectory() as tmp:
+        dirs = {n: Path(tmp, n) for n in ("a", "claude")}
+        for d in dirs.values():
+            d.mkdir()
+        (dirs["claude"] / "x.note.txt").write_text("setter: By COLIN PARSONS\n", encoding="utf-8")
+        looks, readers = {"claude": dirs["claude"]}, {"a": dirs["a"]}
+        puzzle = {}
+        assert typed.typed_heading(puzzle, readers, "x", looks) is None and puzzle["setter"] == "COLIN PARSONS"
+        assert "setter look claude typed is not filed" in typed.typed_heading({"setter": "Other"}, readers, "x", looks)
+
+
+def test_a_typed_setter_is_filed_and_no_typed_heading_line_is_skipped():
+    with tempfile.TemporaryDirectory() as tmp:
+        dirs = {n: Path(tmp, n) for n in "ab"}
+        for d in dirs.values():
+            d.mkdir()
+
+        def heading(puzzle, a, b=""):
+            for n, text in (("a", a), ("b", b)):
+                (dirs[n] / "x.note.txt").write_text(text, encoding="utf-8")
+            return typed.typed_heading(puzzle, dirs, "x")
+
+        both = "setter: Set by Cinephile\npreamble: Seven lights are\nof a kind.\n"
+        puzzle = {"preamble": "Seven lights are of a kind."}
+        assert heading(puzzle, both, both) is None and puzzle["setter"] == "Cinephile"
+        assert heading({}, "") is None and heading({}, "setter: none\n") is None
+        assert "preamble" in heading({}, both)
+        assert "no heading" in heading({}, "Set by Cinephile\n")
+        assert "setter" in heading({}, "setter: Cinephile", "setter: Araucaria")
+        assert "setter" in heading({"setter": "Araucaria"}, "setter: Cinephile")
+
+
+def test_a_side_mark_is_compared_by_what_it_says_not_how_it_is_bracketed():
+    def filed(text):
+        return {"entries": [{"number": 1, "direction": "across", "clue": {"text": text}}]}
+    for kept, read in (("R. Bearing?", "[R] Bearing?"), ("[R] Bearing?", "R. Bearing?"), ("B. Problem", "[B] Problem"),
+                       ("(5U, 4) Whist", "[U-4] Whist"), ("[U-4] Whist", "(5U, 4) Whist")):
+        assert typed.lost_print(filed(kept), {"opus": {"1-across": (read, None)}}, None) is None, (kept, read)
+    for kept, read in (("Bearing?", "[R] Bearing?"), ("Bearing?", "R. Bearing?"), ("B. Problem", "[R] Problem"),
+                       ("Whist", "[U-4] Whist"), ("Whist *", "[B] Whist *")):
+        assert "marks or labels" in typed.lost_print(filed(kept), {"opus": {"1-across": (read, None)}}, None), (kept, read)
 
 
 if __name__ == "__main__":
