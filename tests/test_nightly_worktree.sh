@@ -402,6 +402,21 @@ check "and is on origin/master, clean" \
   "$(git -C "$sp" rev-parse HEAD) $(git -C "$sp" status --porcelain --untracked-files=no | wc -l | tr -d ' ')" "$(git -C "$tmp/origin.git" rev-parse master) 0"
 check "and leaves puzzles/ out of the tree" "$([ -e "$sp/puzzles" ] && echo yes || echo no)" no
 
+# 8a. A tick's narrow tree that a cut-off widening left files in, its list still narrow: they go.
+sed 's/CT_SPARSE=tools$/CT_SPARSE=tools; CT_TICK=1/' "$tmp/main/tools/sparsetask.sh" > "$tmp/main/tools/ticktask.sh"
+chmod +x "$tmp/main/tools/ticktask.sh"
+git -C "$tmp/main" add tools/ticktask.sh && git -C "$tmp/main" commit -qm "tick task" && git -C "$tmp/main" push -q origin HEAD:master
+tick() { HOME="$tmp/home" ALERT_ENV_FILE=/nonexistent CT_WORKTREE_ROOT="$tmp/trees" bash "$tmp/main/tools/ticktask.sh" 2>&1; }
+tk="$tmp/trees/ticktask"
+out="$(tick)"
+mkdir -p "$tk/puzzles/s/2001"
+git -C "$tk" show HEAD:puzzles/s/2001/s-1.json > "$tk/puzzles/s/2001/s-1.json"
+out="$(tick)"
+check "files a cut-off widening left in a tick's narrow tree are removed" \
+  "$(echo "$out" | grep -c 'removed 1 files left outside') $([ -e "$tk/puzzles" ] && echo yes || echo no)" "1 no"
+check "and the tree is clean, the file still tracked" \
+  "$(git -C "$tk" status --porcelain --untracked-files=no | wc -l | tr -d ' ') $(git -C "$tk" ls-files -t puzzles | cut -c1)" "0 S"
+
 # 9. A tree whose making, or whose git, was killed: no index, an index git cannot read, the dead git's
 #    lock. Each is mended or made again, and the job runs; a commit origin/master lacks is never dropped for it.
 again() { ALERT_ENV_FILE=/nonexistent CT_LOCK_MIN_AGE_SECS=0 CT_WORKTREE_ROOT="$tmp/trees" bash "$tmp/main/tools/sparsetask.sh" 2>&1; }

@@ -497,6 +497,27 @@ if [ "${CT_IN_WORKTREE:-0}" != 1 ] && [ "${CT_NO_WORKTREE:-0}" != 1 ]; then
   # main checkout and the other trees are not narrowed.
   # Puzzles and the raw fetch caches are untracked or live in puzzles/, and a
   # sparse set never deletes an untracked file: nothing fetched is lost.
+  # A widening cut off halfway (a killed `sparse-checkout disable`) leaves files outside the cone while the
+  # list still reads narrow. Git then hashes each of them at every status and reset: 84k held a tick past its
+  # 600 s limit (2026-12-29). Deleted unread, so a run killed partway has less to do next time. Only in a
+  # tick's tree with nothing to salvage: it files nothing, and the reset would discard an edit there anyway.
+  _ct_drop_strays() {
+    [ "${CT_TICK:-0}" = 1 ] && [ -z "${CT_SALVAGE_PATHS:-}" ] || return 0
+    local d gone strays=()
+    while IFS= read -r d; do
+      case " .claude $CT_SPARSE " in *" $d "* | *" $d/"*) continue ;; esac
+      [ -d "$_ct_tree/$d" ] && [ ! -L "$_ct_tree/$d" ] && strays+=("$d")
+    done < <(git -C "$_ct_tree" ls-tree -d --name-only HEAD 2>/dev/null)
+    [ ${#strays[@]} -gt 0 ] || return 0
+    # expectFilesOutsideOfPatterns: list the index without a stat of every entry first.
+    gone="$(cd "$_ct_tree" && git -c sparse.expectFilesOutsideOfPatterns=true ls-files -z -- "${strays[@]}" |
+      xargs -0 -r rm -fv -- | wc -l)"
+    (cd "$_ct_tree" && find "${strays[@]}" -depth -type d -empty -delete)
+    [ "$gone" -gt 0 ] || return 0
+    echo "WORKTREE: removed $((gone)) files left outside the narrow tree $_ct_tree" >&2
+    git -C "$_ct_tree" sparse-checkout reapply >/dev/null 2>&1 ||
+      echo "WORKTREE: sparse-checkout reapply failed in $_ct_tree" >&2
+  }
   _ct_narrow() {
     if [ -n "${CT_SPARSE:-}" ]; then
       # .claude is in the cone: it holds a tracked file, so the share link made
@@ -506,11 +527,13 @@ if [ "${CT_IN_WORKTREE:-0}" != 1 ] && [ "${CT_NO_WORKTREE:-0}" != 1 ]; then
       # Narrowed to these already: `set` would visit every one of the index's 100k entries and write it again, each
       # start (25-110 s of a tick's setup on a busy host, 2026-12-27); asking takes a third of a second.
       # shellcheck disable=SC2086  # CT_SPARSE is a word list
-      [ -e "$(_ct_index)" ] &&
-        [ "$(git -C "$_ct_tree" sparse-checkout list 2>/dev/null | sort)" = "$(printf '%s\n' .claude $CT_SPARSE | sort)" ] && return 0
-      # shellcheck disable=SC2086  # CT_SPARSE is a word list
-      git -C "$_ct_tree" sparse-checkout set --cone .claude $CT_SPARSE >/dev/null 2>&1 ||
-        echo "WORKTREE: sparse-checkout set failed in $_ct_tree — it stays as it is" >&2
+      if ! { [ -e "$(_ct_index)" ] &&
+        [ "$(git -C "$_ct_tree" sparse-checkout list 2>/dev/null | sort)" = "$(printf '%s\n' .claude $CT_SPARSE | sort)" ]; }; then
+        # shellcheck disable=SC2086  # CT_SPARSE is a word list
+        git -C "$_ct_tree" sparse-checkout set --cone .claude $CT_SPARSE >/dev/null 2>&1 ||
+          echo "WORKTREE: sparse-checkout set failed in $_ct_tree — it stays as it is" >&2
+      fi
+      _ct_drop_strays
     elif [ "$(git -C "$_ct_tree" config --worktree --get core.sparseCheckout 2>/dev/null)" = true ]; then
       # git writes every puzzle out as the tree's own: without the stamp, this start's refresh shares them again.
       rm -f "$(git -C "$_ct_tree" rev-parse --absolute-git-dir)/ct-linked"
