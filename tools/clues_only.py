@@ -641,6 +641,7 @@ def fit_jigsaw(record, answers):
     reads "See N", the shape every book's linked lights take. The part map is
     {entry id: (clue index, letters in that light)}, how apply_solution hands
     each light its share of the answer."""
+    import enumeration
     import jigsaw_fit
     from groups import entry_id
     lights, given = record["clues"]["unplaced"], answers.get("unplaced") or []
@@ -658,6 +659,12 @@ def fit_jigsaw(record, answers):
         # takes a light a part ("6 and 6" over two sixes), though one light could hold it all.
         if len(jigsaw_fit.slots(rows)) > len(given) and (why or len({p[0] for p in placed}) < len(given)):
             placed, why = jigsaw_fit.fit_grid(given, rows, max_nodes=JIGSAW_BUDGET, cuts=_part_cuts(lights))
+            # One count can still cover two lights (cryptic-20752's WOODWARD, "8", is WOOD and WARD):
+            # any answer may then be cut, and the fill must still be the only one.
+            if why:
+                any_cut = {n: set(range(jigsaw_fit.MIN_LIGHT, len(w) - jigsaw_fit.MIN_LIGHT + 1))
+                           for n, w in enumerate(given)}
+                placed, why = jigsaw_fit.fit_grid(given, rows, max_nodes=JIGSAW_BUDGET, cuts=any_cut)
         if why:
             return None, None, [f"the answers do not fit the printed grid one way: {why}"]
         off = [w for n, w in enumerate(given) if n not in {p[0] for p in placed}]
@@ -680,7 +687,10 @@ def fit_jigsaw(record, answers):
         entry = {"number": num, "direction": d, "position": {"x": x, "y": y},
                  "length": run}
         if part == 0:
-            entry.update({"clue": clue.get("text"), "enumeration": clue.get("enumeration")})
+            # A ";" between counts that fill the clue's lights is a misread ",".
+            filled = sum(len(w) for m, _, w, *_ in placed if m == n)
+            entry.update({"clue": clue.get("text"),
+                          "enumeration": enumeration.comma_misread(clue.get("enumeration"), filled)})
         else:
             entry.update({"clue": f"See {leader[n]}", "enumeration": None})
         entries.append(entry)

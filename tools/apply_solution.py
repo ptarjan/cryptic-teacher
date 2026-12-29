@@ -723,6 +723,16 @@ def _at_an_end(text, d, spots, answer):
                for i in spots)
 
 
+def _past_spoken_label(clue, d):
+    """Whether `d` sits at an end of `clue` once the letter a lettered jigsaw's setter says again after the label
+    is set aside: "(C) C circle-measuring tools — ..." defines from "circle"."""
+    m = re.match(r"\(([A-Z])\)\s+\1(?![\w'])[.,]?\s+", clue)
+    if not m:
+        return False
+    rest = _fold(clue[m.end():])
+    return rest.startswith(d) or (d in rest and _only_links(rest[rest.rfind(d) + len(d):]))
+
+
 def _unplaced(homes):
     """The keys of `homes`, entry id -> the clues that can be its own, left when each clue is one entry's: a matching."""
     taken = {}
@@ -905,7 +915,8 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
                     f"{eid}: the preamble says each clue holds a ONE-word definition of its own "
                     f"entry, but {definitions[eid]!r} is more than one word: give that one word, "
                     "verbatim from the clue, wherever it sits in it")
-        elif _at_an_end(text, d, spots, held_letters(puzzle, (answers or {}).get(eid) or "", normalise)):
+        elif (_at_an_end(text, d, spots, held_letters(puzzle, (answers or {}).get(eid) or "", normalise))
+              or _past_spoken_label(entry["clue"].get("text", ""), d)):
             pass
         elif definition_anywhere(puzzle, eid):
             # the preamble puts the definition anywhere in the clue; it was found verbatim above
