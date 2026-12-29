@@ -13,6 +13,20 @@
    "words": "The wordplay in each clue indicates the answer with an extra letter"
   }
  ],
+ "messages": [
+  {
+   "text": "KNOTGRASS GROUND ELDER",
+   "kind": "extra",
+   "direction": "across",
+   "order": "clues"
+  },
+  {
+   "text": "RAGWORT GROUNDSEL NETTLE",
+   "kind": "extra",
+   "direction": "down",
+   "order": "clues"
+  }
+ ],
  "dimensions": {
   "cols": 12,
   "rows": 12
@@ -40,8 +54,14 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-29",
+  "check": "42 entries, 108 crossings, 0 conflicts"
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 4,
@@ -54,6 +74,65 @@
    "clue": {
     "text": "Being acutely toxaemic, prepare regular doses of utile chalky mepacrine",
     "enumeration": "9"
+   },
+   "solution": "ECLAMPTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Being acutely toxaemic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "prepare",
+       "at": 24,
+       "note": "to prepare ingredients is to mix them up, so the letters are put into a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "alternate",
+         "indicators": [
+          {
+           "text": "regular doses of",
+           "at": 32,
+           "note": "doses taken at regular intervals, so every other letter is picked, straight across the words"
+          }
+         ],
+         "parts": [
+          {
+           "words": "utile chalky mepacrine",
+           "at": 49
+          }
+         ]
+        },
+        {
+         "gives": "K"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient with severe blood poisoning is told to make up a chalky antimalarial medicine.",
+     "walkthrough": "Mepacrine is a real antimalarial drug, which makes the medical instruction sound genuine. The spare letter is K.",
+     "definitionFit": "Eclampsia is a dangerous toxic condition of late pregnancy, and this is its adjective."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "doses"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "K"
+    }
    }
   },
   {
@@ -67,6 +146,93 @@
    "clue": {
     "text": "Grandma eating head of nematode — then lied about worm",
     "enumeration": "7"
+   },
+   "solution": "ANNELID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "worm",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "container",
+         "indicators": [
+          {
+           "text": "eating",
+           "at": 8,
+           "note": "what someone eats goes inside them, so one piece takes in another"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Grandma",
+           "at": 0,
+           "gives": "NAN",
+           "note": "nan is a familiar British word for a grandmother"
+          },
+          {
+           "op": "first",
+           "indicators": [
+            {
+             "text": "head of",
+             "at": 15,
+             "note": "the head of a word is its opening letter"
+            }
+           ],
+           "parts": [
+            {
+             "words": "nematode",
+             "at": 23
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "gives": "N"
+        }
+       ],
+       "device": true
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 44,
+         "note": "about can mean here and there, in disorder, so letters are moved around"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lied",
+         "at": 39
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old lady swallows part of a parasite and then fibs about it.",
+     "walkthrough": "'Lied' is raw letters, not a fib. The spare letter is N.",
+     "definitionFit": "Earthworms and leeches belong to this group of ringed, segmented creatures."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "lied"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "N"
+    }
    }
   },
   {
@@ -80,6 +246,93 @@
    "clue": {
     "text": "Actors revel in closing words of play about unopened tombs",
     "enumeration": "12"
+   },
+   "solution": "TRITAGONISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Actors",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "container",
+         "indicators": [
+          {
+           "text": "in",
+           "at": 13,
+           "note": "in shows that one piece sits within another"
+          }
+         ],
+         "parts": [
+          {
+           "words": "closing words of play",
+           "at": 16,
+           "gives": "TAG",
+           "note": "a tag is the closing speech or line of a play"
+          },
+          {
+           "words": "revel",
+           "at": 7,
+           "gives": "RIOT",
+           "note": "to riot is, in an older sense, to revel or live wildly"
+          }
+         ]
+        },
+        {
+         "words": "about",
+         "at": 38,
+         "gives": "ON",
+         "note": "on and about both mean concerning, as in a talk on birds"
+        },
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "unopened",
+           "at": 44,
+           "note": "a word without its opening loses its first letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "tombs",
+           "at": 53,
+           "gives": "CISTS",
+           "note": "a cist is a prehistoric tomb lined with stone slabs"
+          },
+          {
+           "gives": "C"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "gives": "O"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A cast relishes the final speeches of a drama about sealed graves.",
+     "walkthrough": "The definition is only the first word; 'revel' belongs to the wordplay. The spare letter is O.",
+     "definitionFit": "In ancient Greek drama these were the third-ranking performers, after the lead and the second."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "revel"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "O"
+    }
    }
   },
   {
@@ -93,6 +346,73 @@
    "clue": {
     "text": "Annoys politician in first half of electioneering",
     "enumeration": "5"
+   },
+   "solution": "HUMPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Annoys",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in shows that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "first half of",
+           "at": 21,
+           "note": "only the opening four letters of an eight-letter word are wanted"
+          }
+         ],
+         "parts": [
+          {
+           "words": "electioneering",
+           "at": 35,
+           "gives": "HUSTINGS",
+           "note": "the hustings are the speeches and campaigning before an election"
+          }
+         ]
+        },
+        {
+         "gives": "T"
+        }
+       ],
+       "device": true
+      },
+      {
+       "words": "politician",
+       "at": 7,
+       "gives": "MP",
+       "note": "an MP is a Member of Parliament"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody irritates a candidate during the early weeks of a campaign.",
+     "walkthrough": "'Electioneering' must be swapped for a synonym before it is halved. The spare letter is T.",
+     "definitionFit": "In British slang, something that gives you the hump irritates you, and the verb works the same way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "half"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "T"
+    }
    }
   },
   {
@@ -106,6 +426,81 @@
    "clue": {
     "text": "Purifiers distilling safer gin without a hint of alcohol",
     "enumeration": "6"
+   },
+   "solution": "FINERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Purifiers",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "distilling",
+       "at": 10,
+       "note": "distilling turns a liquid into something new, so the letters are reworked"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "without",
+           "at": 31,
+           "note": "without means lacking, so something is taken away"
+          }
+         ],
+         "parts": [
+          {
+           "words": "safer gin",
+           "at": 21
+          },
+          {
+           "op": "first",
+           "indicators": [
+            {
+             "text": "a hint of",
+             "at": 39,
+             "note": "a hint of a word is just its first letter"
+            }
+           ],
+           "parts": [
+            {
+             "words": "alcohol",
+             "at": 49
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "gives": "G"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Water filters are producing a harmless spirit that is entirely alcohol-free.",
+     "walkthrough": "The spare letter is G.",
+     "definitionFit": "To fine is to refine or clarify, so these are people who refine metals or clear beer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "distilling"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "G"
+    }
    }
   },
   {
@@ -119,6 +514,80 @@
    "clue": {
     "text": "Leading edge of rotor, like trailing edge of rudder, connected to wing",
     "enumeration": "4"
+   },
+   "solution": "ALAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "connected to wing",
+      "at": 53
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "Leading edge of",
+           "at": 0,
+           "note": "the leading edge is the front one, so take the opening letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "rotor",
+           "at": 16
+          }
+         ]
+        },
+        {
+         "words": "like",
+         "at": 23,
+         "gives": "ALA",
+         "note": "à la means in the manner of"
+        },
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "trailing edge of",
+           "at": 28,
+           "note": "the trailing edge is the back one, so take the final letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "rudder",
+           "at": 45
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "gives": "R"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Two parts of an aircraft are joined to its wing in the same fashion.",
+     "walkthrough": "Leading and trailing edges are real aviation terms, here cutting letters from words. The spare letter is R.",
+     "definitionFit": "Ala is Latin for a wing, and this is the adjective formed from it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "edge"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "R"
+    }
    }
   },
   {
@@ -132,6 +601,65 @@
    "clue": {
     "text": "Some obstinate fat persists around non-stick coating",
     "enumeration": "4"
+   },
+   "solution": "PTFE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "non-stick coating",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "around",
+         "at": 28,
+         "note": "to turn around is to face the other way, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "hidden",
+         "indicators": [
+          {
+           "text": "Some",
+           "at": 0,
+           "note": "some of a phrase is a run of letters inside it"
+          }
+         ],
+         "parts": [
+          {
+           "words": "obstinate fat persists",
+           "at": 5
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "gives": "A"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Stubborn grease clings to the edges of a frying pan.",
+     "walkthrough": "The spare letter is A.",
+     "definitionFit": "These are the initials of polytetrafluoroethylene, sold as Teflon and used on frying pans."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "around"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "A"
+    }
    }
   },
   {
@@ -145,6 +673,54 @@
    "clue": {
     "text": "Terrible waste for a couple of Scots",
     "enumeration": "4"
+   },
+   "solution": "TWAE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a couple of Scots",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Terrible",
+       "at": 0,
+       "note": "terrible means in a bad state, so the letters are in disorder"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "waste",
+         "at": 9
+        },
+        {
+         "gives": "S"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two people from Scotland find something a dreadful squandering.",
+     "walkthrough": "'Scots' is the dialect, not the people. The spare letter is S.",
+     "definitionFit": "It is a spelling of 'two' in Scottish dialect, so it names a pair in that tongue."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Scots"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "S"
+    }
    }
   },
   {
@@ -158,6 +734,71 @@
    "clue": {
     "text": "Estonian lake containing unknown alcoholic-related substance",
     "enumeration": "5"
+   },
+   "solution": "ETHYL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "alcoholic-related substance",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "containing",
+       "at": 14,
+       "note": "to contain something is to have it within"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "deletion",
+         "parts": [
+          {
+           "words": "Estonian",
+           "at": 0,
+           "gives": "ESTH",
+           "note": "an Esth is a native of Estonia"
+          },
+          {
+           "gives": "S"
+          }
+         ],
+         "device": true
+        },
+        {
+         "words": "lake",
+         "at": 9,
+         "gives": "L"
+        }
+       ]
+      },
+      {
+       "words": "unknown",
+       "at": 25,
+       "gives": "Y",
+       "note": "y is one of the letters algebra uses for an unknown quantity"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Baltic lake is polluted with a mysterious boozy chemical.",
+     "walkthrough": "The spare letter is S.",
+     "definitionFit": "It is the chemical radical found in ordinary drinking alcohol, C2H5OH."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "unknown"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "S"
+    }
    }
   },
   {
@@ -171,6 +812,71 @@
    "clue": {
     "text": "Respond to great changes around beginning of century",
     "enumeration": "5"
+   },
+   "solution": "REACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Respond",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "around",
+         "at": 25,
+         "note": "around means on both sides, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "great changes",
+         "at": 11,
+         "gives": "REAGT",
+         "note": "changes asks for the five letters of great in a different order"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "beginning of",
+           "at": 32,
+           "note": "the beginning of a word is its opening letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "century",
+           "at": 45
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "gives": "G"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "People had to adapt to upheavals in about 1900 or 2000.",
+     "walkthrough": "The spare letter is G.",
+     "definitionFit": "To do this is to behave in answer to something that has happened."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "around"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "G"
+    }
    }
   },
   {
@@ -184,6 +890,54 @@
    "clue": {
     "text": "Notions, in part, insider eschews",
     "enumeration": "5"
+   },
+   "solution": "IDEES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Notions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "in part",
+         "at": 9,
+         "note": "in part means not the whole, so only a run of the letters is used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "insider eschews",
+         "at": 18
+        }
+       ]
+      },
+      {
+       "gives": "R"
+      }
+     ],
+     "device": true
+    },
+    "spelling": "IDÉES",
+    "explanation": {
+     "surface": "Someone in the know partly avoids certain beliefs.",
+     "walkthrough": "The spare letter is R.",
+     "definitionFit": "It is the French plural for thoughts or concepts, as in idées fixes, and Chambers lists it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "R"
+    }
    }
   },
   {
@@ -197,6 +951,75 @@
    "clue": {
     "text": "Planet easily orbiting furthest points of Pluto and Jupiter",
     "enumeration": "5"
+   },
+   "solution": "EARTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Planet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "orbiting",
+       "at": 14,
+       "note": "to orbit something is to go round it, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "easily",
+       "at": 7,
+       "gives": "EATH",
+       "note": "eath is an old word, used by Spenser, for easy or easily"
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "furthest points of",
+           "at": 23,
+           "note": "the furthest point of a word, reading along it, is its last letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Pluto",
+           "at": 42
+          },
+          {
+           "words": "Jupiter",
+           "at": 52
+          }
+         ]
+        },
+        {
+         "gives": "O"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A world sweeps effortlessly round the far reaches of the solar system.",
+     "walkthrough": "The other worlds named are only there for their letters. The spare letter is O.",
+     "definitionFit": "It is the third world out from the sun, the one we live on."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "points"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "O"
+    }
    }
   },
   {
@@ -210,6 +1033,53 @@
    "clue": {
     "text": "Part of pedestal discovered in Padua donjon",
     "enumeration": "4"
+   },
+   "solution": "DADO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of pedestal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "discovered in",
+         "at": 17,
+         "note": "something discovered in a phrase is found among its letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Padua donjon",
+         "at": 31
+        }
+       ]
+      },
+      {
+       "gives": "U"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Archaeologists find a fragment of a statue's base in an Italian castle keep.",
+     "walkthrough": "The spare letter is U.",
+     "definitionFit": "In classical architecture it is the cube-shaped block between the base and the cornice."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "discovered"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "U"
+    }
    }
   },
   {
@@ -223,6 +1093,54 @@
    "clue": {
     "text": "Catty expression upsetting women",
     "enumeration": "4"
+   },
+   "solution": "MEOW",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Catty expression",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "upsetting",
+       "at": 17,
+       "note": "to upset something is to knock it over and disturb its order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "women",
+         "at": 27
+        },
+        {
+         "gives": "N"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spiteful remark distresses the ladies.",
+     "walkthrough": "'Catty' is taken literally: of a cat. The spare letter is N.",
+     "definitionFit": "It is the sound a pet cat makes, so an utterance that is feline rather than spiteful."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Catty"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "N"
+    }
    }
   },
   {
@@ -236,6 +1154,71 @@
    "clue": {
     "text": "Act after initially shunning first principle",
     "enumeration": "4"
+   },
+   "solution": "SEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "first principle",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 4,
+       "note": "after says that one piece comes later than another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 10,
+         "note": "initially points to the opening letter of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "shunning",
+         "at": 20
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "Act",
+         "at": 0,
+         "gives": "DEED",
+         "note": "a deed is something done, an act"
+        },
+        {
+         "gives": "D"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Do something after at first rejecting a basic rule.",
+     "walkthrough": "The clue names its pieces in the opposite order to the answer. The spare letter is D.",
+     "definitionFit": "It can mean the origin or germ from which something grows, a sense Chambers gives."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Act"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "D"
+    }
    }
   },
   {
@@ -249,6 +1232,59 @@
    "clue": {
     "text": "Sacred sound, a symbol of the bible",
     "enumeration": "6"
+   },
+   "solution": "OMASAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of the bible",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Sacred sound",
+       "at": 0,
+       "gives": "OM",
+       "note": "om is the holy syllable chanted in Hinduism and Buddhism"
+      },
+      {
+       "words": "a",
+       "at": 14
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "symbol",
+         "at": 16,
+         "gives": "SEAL",
+         "note": "a seal can be a symbol or token that confirms something"
+        },
+        {
+         "gives": "E"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A holy noise stands for the Christian scriptures.",
+     "walkthrough": "The scriptures are a false trail: 'bible' is also a name for the third stomach of a cow or sheep. The spare letter is E.",
+     "definitionFit": "The omasum is a ruminant's third stomach, called the bible because its folds look like pages."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bible"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "E"
+    }
    }
   },
   {
@@ -262,6 +1298,71 @@
    "clue": {
     "text": "Ignoring irregular bond, noble lords reform peers",
     "enumeration": "5"
+   },
+   "solution": "EORLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "peers",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "reform",
+       "at": 37,
+       "note": "to re-form is to form again, in a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "Ignoring",
+           "at": 0,
+           "note": "to ignore something is to leave it out"
+          }
+         ],
+         "parts": [
+          {
+           "words": "noble lords",
+           "at": 25
+          },
+          {
+           "words": "irregular bond",
+           "at": 9,
+           "gives": "NOBD",
+           "note": "the four letters of bond are taken out of their usual order"
+          }
+         ]
+        },
+        {
+         "gives": "L"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Aristocrats overlook an unusual tie and modernise the House of Lords.",
+     "walkthrough": "Bond's letters leave 'noble lords' scattered, not as a block. The spare letter is L.",
+     "definitionFit": "In Anglo-Saxon England these were men of noble rank, related to the later earls."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bond"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "L"
+    }
    }
   },
   {
@@ -275,6 +1376,53 @@
    "clue": {
     "text": "Seven-sided plates I'd later shatter",
     "enumeration": "12"
+   },
+   "solution": "SEPTILATERAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Seven-sided",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "shatter",
+       "at": 29,
+       "note": "to shatter something is to break it into scattered bits"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "plates I'd later",
+         "at": 12
+        },
+        {
+         "gives": "D"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone admits to eventually smashing some oddly shaped crockery.",
+     "walkthrough": "The spare letter is D.",
+     "definitionFit": "Septem is Latin for seven and latus for a side, so it describes a heptagon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "plates"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "D"
+    }
    }
   },
   {
@@ -288,6 +1436,60 @@
    "clue": {
     "text": "Written law confining trade union to built-up area",
     "enumeration": "7"
+   },
+   "solution": "STATUTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Written law",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "confining",
+       "at": 12,
+       "note": "to confine something is to shut it in"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "built-up area",
+         "at": 37,
+         "gives": "ESTATE",
+         "note": "an estate is an area of housing or factories, in British use"
+        },
+        {
+         "gives": "E"
+        }
+       ],
+       "device": true
+      },
+      {
+       "words": "trade union",
+       "at": 22,
+       "gives": "TU"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Legislation prevents organised labour from operating outside the town.",
+     "walkthrough": "The spare letter is E.",
+     "definitionFit": "It is an act passed by a parliament and set down formally, unlike common law."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "union"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "E"
+    }
    }
   },
   {
@@ -301,6 +1503,55 @@
    "clue": {
     "text": "Lacking pomp? Lacking money?",
     "enumeration": "9"
+   },
+   "solution": "STATELESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lacking pomp?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "money",
+         "at": 22,
+         "gives": "STATER",
+         "note": "a stater was a standard coin of ancient Greece"
+        },
+        {
+         "gives": "R"
+        }
+       ],
+       "device": true
+      },
+      {
+       "words": "Lacking",
+       "at": 14,
+       "gives": "LESS",
+       "note": "the ending -less means without"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has neither grandeur nor cash.",
+     "walkthrough": "The two questions match: each is a noun with the same ending added. The spare letter is R.",
+     "definitionFit": "State can mean ceremony or grandeur, as in lying in state, so this is being without it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pomp"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "R"
+    }
    }
   },
   {
@@ -314,6 +1565,61 @@
    "clue": {
     "text": "Route right into Maori fort",
     "enumeration": "4"
+   },
+   "solution": "PATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Route",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 12,
+       "note": "into shows one piece entering another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Maori fort",
+       "at": 17,
+       "gives": "PAH",
+       "note": "a pa, also spelt pah, is a fortified Maori settlement"
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "right",
+         "at": 6,
+         "gives": "RT",
+         "note": "Rt is an abbreviation for right, as in Rt Hon"
+        },
+        {
+         "gives": "R"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Directions lead straight inside a New Zealand stronghold.",
+     "walkthrough": "The spare letter is R.",
+     "definitionFit": "A way along which someone walks or travels."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "R"
+    }
    }
   },
   {
@@ -327,6 +1633,70 @@
    "clue": {
     "text": "Run amok — it sounds like you live without control",
     "enumeration": "7"
+   },
+   "solution": "UNRULED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "without control",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "amok",
+         "at": 4,
+         "note": "amok means in a wild frenzy, so the letters go out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Run",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "it sounds like you",
+       "at": 11,
+       "gives": "U",
+       "note": "the name of the letter U is said just like the word you"
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "live",
+         "at": 30,
+         "gives": "LEAD",
+         "note": "to lead a life is to live it"
+        },
+        {
+         "gives": "A"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Go berserk, for you seem to have no restraint in life.",
+     "walkthrough": "The dash splits the clue in the wrong place: only the first two words belong together. The spare letter is A.",
+     "definitionFit": "It describes a people or place that nobody governs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "live"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "A"
+    }
    }
   },
   {
@@ -340,6 +1710,70 @@
    "clue": {
     "text": "I'm among allied dead endowed with life",
     "enumeration": "8"
+   },
+   "solution": "ANIMATED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "endowed with life",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "among",
+         "at": 4,
+         "note": "among means in the midst of, so one piece sits within the others"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "parts": [
+          {
+           "words": "allied",
+           "at": 10,
+           "gives": "AGNATE",
+           "note": "agnate means related on the father's side, and more loosely allied"
+          },
+          {
+           "gives": "G"
+          }
+         ],
+         "device": true
+        },
+        {
+         "words": "I'm",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "dead",
+       "at": 17,
+       "gives": "D",
+       "note": "d is the abbreviation for died or dead"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier survives, surrounded by the fallen of his own side.",
+     "walkthrough": "The spare letter is G.",
+     "definitionFit": "To give something breath or movement is to make it alive, as with moving cartoons."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "allied"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "G"
+    }
    }
   },
   {
@@ -353,6 +1787,60 @@
    "clue": {
     "text": "Embrace rules in Communist Party",
     "enumeration": "5"
+   },
+   "solution": "CLASP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Embrace",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "in shows that one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Communist Party",
+       "at": 17,
+       "gives": "CP"
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "rules",
+         "at": 8,
+         "gives": "LAWS",
+         "note": "laws are rules that must be obeyed"
+        },
+        {
+         "gives": "W"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Comrades are urged to accept the regulations of their organisation.",
+     "walkthrough": "The spare letter is W.",
+     "definitionFit": "To hold someone tightly in your arms, or the hug itself."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Embrace"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "W"
+    }
    }
   },
   {
@@ -366,6 +1854,58 @@
    "clue": {
     "text": "Capote character losing head easily",
     "enumeration": "7"
+   },
+   "solution": "LIGHTLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "easily",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "losing head",
+         "at": 17,
+         "note": "a word that loses its head drops its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Capote character",
+         "at": 0,
+         "gives": "GOLIGHTLY",
+         "note": "Holly Golightly is the heroine of Truman Capote's Breakfast at Tiffany's"
+        },
+        {
+         "gives": "G"
+        }
+       ]
+      },
+      {
+       "gives": "O"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Someone in a Truman Capote story panics at the least thing.",
+     "walkthrough": "The spare letter is O.",
+     "definitionFit": "To do something with little effort or trouble, as in winning by a wide margin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "O"
+    }
    }
   },
   {
@@ -379,6 +1919,60 @@
    "clue": {
     "text": "Nationalist in commune that is inventor of rifle",
     "enumeration": "5"
+   },
+   "solution": "MINIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "inventor of rifle",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "commune",
+         "at": 15,
+         "gives": "MIR",
+         "note": "a mir was a peasant farming community in Russia before the Revolution"
+        },
+        {
+         "gives": "R"
+        }
+       ],
+       "device": true
+      },
+      {
+       "words": "Nationalist",
+       "at": 0,
+       "gives": "N"
+      },
+      {
+       "words": "that is",
+       "at": 23,
+       "gives": "IE",
+       "note": "i.e. stands for id est, Latin for that is"
+      }
+     ]
+    },
+    "spelling": "MINIÉ",
+    "explanation": {
+     "surface": "A patriot living in a collective turns out to have designed a gun.",
+     "walkthrough": "The spare letter is R.",
+     "definitionFit": "Claude-Étienne Minié was the French officer whose bullet and gun were used in the 1850s and 1860s."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "commune"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "R"
+    }
    }
   },
   {
@@ -392,6 +1986,62 @@
    "clue": {
     "text": "Dogs bury mailman outside",
     "enumeration": "8"
+   },
+   "solution": "POINTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dogs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 18,
+       "note": "outside says that one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "mailman",
+         "at": 10,
+         "gives": "POST",
+         "note": "post is an old word for a courier or letter-carrier"
+        },
+        {
+         "gives": "T"
+        }
+       ],
+       "device": true
+      },
+      {
+       "words": "bury",
+       "at": 5,
+       "gives": "INTER",
+       "note": "to inter is to put in a grave"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pets take their feud with the letter-carrier to its limit in the garden.",
+     "walkthrough": "The spare letter is T.",
+     "definitionFit": "These gun dogs stand stiffly with the nose towards the game they scent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "bury"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "T"
+    }
    }
   },
   {
@@ -405,6 +2055,72 @@
    "clue": {
     "text": "Shuffling two eights with wrongly discarded card",
     "enumeration": "4"
+   },
+   "solution": "TOSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "card",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Shuffling",
+       "at": 0,
+       "note": "shuffling a pack puts it in a random order, and letters can be treated the same way"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "discarded",
+           "at": 34,
+           "note": "to discard something is to throw it away"
+          }
+         ],
+         "parts": [
+          {
+           "words": "two eights",
+           "at": 10
+          },
+          {
+           "words": "with wrongly",
+           "at": 21,
+           "gives": "WIHT",
+           "note": "the four letters of with, taken out of their usual order"
+          }
+         ]
+        },
+        {
+         "gives": "G"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A player mixes a pair back into the pack after throwing the wrong one.",
+     "walkthrough": "The definition is a verb from the wool trade, not a playing card. The spare letter is G.",
+     "definitionFit": "It is a dialect verb for combing or teasing out wool fibres before spinning."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "card"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "G"
+    }
    }
   },
   {
@@ -418,6 +2134,71 @@
    "clue": {
     "text": "Effervescent trainer losing energy within",
     "enumeration": "5"
+   },
+   "solution": "INTRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "within",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Effervescent",
+       "at": 0,
+       "note": "effervescent means bubbling, so the letters are stirred up"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "losing",
+           "at": 21,
+           "note": "to lose something is to be without it afterwards"
+          }
+         ],
+         "parts": [
+          {
+           "words": "trainer",
+           "at": 13
+          },
+          {
+           "words": "energy",
+           "at": 28,
+           "gives": "E",
+           "note": "E is the symbol for energy in physics"
+          }
+         ]
+        },
+        {
+         "gives": "R"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bubbly fitness coach is flagging on the inside.",
+     "walkthrough": "The spare letter is R.",
+     "definitionFit": "This Latin word means inside, as at the start of intravenous."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trainer"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "R"
+    }
    }
   },
   {
@@ -431,6 +2212,77 @@
    "clue": {
     "text": "Pampered pupil in very good group. Just the opposite",
     "enumeration": "8"
+   },
+   "solution": "COSSETED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pampered",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in shows that one piece sits within another"
+      },
+      {
+       "text": "Just the opposite",
+       "at": 35,
+       "note": "this turns the preceding statement round, so the container and the contents change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pupil",
+       "at": 9,
+       "gives": "COED",
+       "note": "a coed is a student at a mixed school or college"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "deletion",
+         "parts": [
+          {
+           "words": "very good",
+           "at": 18,
+           "gives": "SO",
+           "note": "so can stand for very good, as in the reply 'so be it'"
+          },
+          {
+           "gives": "O"
+          }
+         ],
+         "device": true
+        },
+        {
+         "words": "group",
+         "at": 28,
+         "gives": "SET",
+         "note": "a set is a group of things or people"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spoilt child is placed in the top stream, then the claim is flatly contradicted.",
+     "walkthrough": "The second sentence corrects the first: the group goes in the pupil. The spare letter is O.",
+     "definitionFit": "To treat someone with too much care and indulgence is to coddle them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pupil"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "O"
+    }
    }
   },
   {
@@ -444,6 +2296,54 @@
    "clue": {
     "text": "Couple — very loud — remove clothing",
     "enumeration": "4"
+   },
+   "solution": "DOFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "remove clothing",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "Couple",
+         "at": 0,
+         "gives": "DUO",
+         "note": "a duo is a pair, especially of performers"
+        },
+        {
+         "gives": "U"
+        }
+       ],
+       "device": true
+      },
+      {
+       "words": "very loud",
+       "at": 9,
+       "gives": "FF",
+       "note": "ff stands for fortissimo, the musical instruction to play very loudly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two noisy lovers undress.",
+     "walkthrough": "The spare letter is U.",
+     "definitionFit": "To take off a hat or coat, a word made from 'do off'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Couple"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "U"
+    }
    }
   },
   {
@@ -457,6 +2357,93 @@
    "clue": {
     "text": "Repeated entropy in glands initially suggested blood disorder",
     "enumeration": "8"
+   },
+   "solution": "ACIDOSIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "blood disorder",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 17,
+         "note": "in shows that one piece sits within another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "parts": [
+          {
+           "words": "glands",
+           "at": 20,
+           "gives": "ACINI",
+           "note": "acini are the small sacs, like berries, that make up certain glands"
+          },
+          {
+           "gives": "N"
+          }
+         ],
+         "device": true
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "Repeated",
+           "at": 0,
+           "gives": "DO",
+           "note": "do. is the abbreviation for ditto, the same again"
+          },
+          {
+           "words": "entropy",
+           "at": 9,
+           "gives": "S",
+           "note": "S is the symbol for entropy in physics"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 27,
+         "note": "initially points to the opening letter of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "suggested",
+         "at": 37
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Recurring trouble in the glands first pointed doctors to an illness.",
+     "walkthrough": "'Repeated' does not double anything here; it is an abbreviation. The spare letter is N.",
+     "definitionFit": "It is a medical condition in which the blood is too acid, as can happen in diabetes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Repeated"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "N"
+    }
    }
   },
   {
@@ -470,6 +2457,54 @@
    "clue": {
     "text": "This provides resistance to threads unravelling",
     "enumeration": "8"
+   },
+   "solution": "RHEOSTAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This provides resistance",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "unravelling",
+       "at": 36,
+       "note": "unravelling means coming apart, so the letters lose their order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "to threads",
+         "at": 25
+        },
+        {
+         "gives": "D"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something stops a piece of cloth from fraying.",
+     "walkthrough": "The resistance is electrical. The spare letter is D.",
+     "definitionFit": "It is a variable electrical component, measured in ohms, used to control a current."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "resistance"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "D"
+    }
    }
   },
   {
@@ -482,6 +2517,82 @@
    "length": 8,
    "clue": {
     "text": "Scatter straw around earth — snug for a dog (8, two words)"
+   },
+   "solution": "WATERRUG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a dog",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "around",
+         "at": 14,
+         "note": "around means on both sides, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "Scatter",
+           "at": 0,
+           "note": "to scatter things is to throw them about in no order"
+          }
+         ],
+         "parts": [
+          {
+           "op": "deletion",
+           "parts": [
+            {
+             "words": "straw",
+             "at": 8
+            },
+            {
+             "gives": "S"
+            }
+           ],
+           "device": true
+          }
+         ]
+        },
+        {
+         "words": "earth",
+         "at": 21,
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "words": "snug",
+       "at": 29,
+       "gives": "RUG",
+       "note": "rug is a Scots adjective meaning snug or cosy"
+      }
+     ]
+    },
+    "spelling": "WATER RUG",
+    "explanation": {
+     "surface": "Spread some bedding on the ground to make a cosy place for a pet.",
+     "walkthrough": "'Snug' is not part of the definition. The spare letter is S.",
+     "definitionFit": "Shakespeare lists this shaggy breed among the hounds and curs in Macbeth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "snug"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "S"
+    }
    }
   },
   {
@@ -495,6 +2606,67 @@
    "clue": {
     "text": "Baby born a long time before mischief-maker",
     "enumeration": "7"
+   },
+   "solution": "NEONATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Baby",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 22,
+       "note": "before says that one piece comes earlier than another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "born",
+       "at": 5,
+       "gives": "NE",
+       "note": "né is French for born, used before a man's original name"
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "a long time",
+         "at": 10,
+         "gives": "EON",
+         "note": "an eon is an immensely long period"
+        },
+        {
+         "gives": "E"
+        }
+       ],
+       "device": true
+      },
+      {
+       "words": "mischief-maker",
+       "at": 29,
+       "gives": "ATE",
+       "note": "Ate is the Greek goddess of mischief and reckless folly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An infant arrives ages ahead of a naughty sibling.",
+     "walkthrough": "The spare letter is E.",
+     "definitionFit": "It is the medical word for an infant in its first few weeks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "born"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "E"
+    }
    }
   },
   {
@@ -508,6 +2680,70 @@
    "clue": {
     "text": "Hydrogen in cell consumed haemoglobin-like substance",
     "enumeration": "7"
+   },
+   "solution": "CHELATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "haemoglobin-like substance",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 9,
+         "note": "in shows that one piece sits within another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "parts": [
+          {
+           "words": "cell",
+           "at": 12
+          },
+          {
+           "gives": "L"
+          }
+         ],
+         "device": true
+        },
+        {
+         "words": "Hydrogen",
+         "at": 0,
+         "gives": "H",
+         "note": "H is the chemical symbol for hydrogen"
+        }
+       ]
+      },
+      {
+       "words": "consumed",
+       "at": 17,
+       "gives": "ATE",
+       "note": "consumed can be the past tense, ate"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gas inside the body uses up a component of blood.",
+     "walkthrough": "The spare letter is L.",
+     "definitionFit": "It is a compound whose molecule grips a metal atom, as the pigment in blood grips iron."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "consumed"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "L"
+    }
    }
   },
   {
@@ -521,6 +2757,61 @@
    "clue": {
     "text": "Catkin pieces an insect swallows",
     "enumeration": "5"
+   },
+   "solution": "AMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Catkin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "swallows",
+       "at": 24,
+       "note": "what is swallowed ends up inside, so one piece takes in another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an insect",
+       "at": 14,
+       "gives": "ANT",
+       "note": "an ant is a small social insect"
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "pieces",
+         "at": 7,
+         "gives": "MEN",
+         "note": "men are the pieces in chess or draughts"
+        },
+        {
+         "gives": "N"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bug gobbles up fragments of a willow's fluffy flower.",
+     "walkthrough": "The spare letter is N.",
+     "definitionFit": "It is a hanging spike of tiny flowers, like those on hazel or willow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pieces"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "N"
+    }
    }
   },
   {
@@ -534,6 +2825,61 @@
    "clue": {
     "text": "Old coin — one hidden by Zola, for instance",
     "enumeration": "5"
+   },
+   "solution": "MAILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old coin",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "hidden by",
+       "at": 15,
+       "note": "something hidden by another thing is covered by it on both sides"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "Zola, for instance",
+         "at": 25,
+         "gives": "EMILE",
+         "note": "Émile Zola was the French novelist who wrote Germinal"
+        },
+        {
+         "gives": "E"
+        }
+       ],
+       "device": true
+      },
+      {
+       "words": "one",
+       "at": 11,
+       "gives": "A",
+       "note": "a is the indefinite article, meaning one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A French novelist tucks away an antique piece of money.",
+     "walkthrough": "The spare letter is E.",
+     "definitionFit": "It is a Scots or archaic spelling of mail, an obsolete word for a halfpenny."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hidden"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "E"
+    }
    }
   },
   {
@@ -547,6 +2893,55 @@
    "clue": {
     "text": "Measures pig in place of seal",
     "enumeration": "4"
+   },
+   "solution": "ELLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Measures",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "pig",
+         "at": 9,
+         "gives": "ELT",
+         "note": "an elt is a dialect word for a young sow"
+        },
+        {
+         "gives": "T"
+        }
+       ],
+       "device": true
+      },
+      {
+       "words": "place of seal",
+       "at": 16,
+       "gives": "LS",
+       "note": "L.S. stands for locus sigilli, Latin for the place of the seal, printed on documents"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone weighs a farm animal instead of a sea creature.",
+     "walkthrough": "The seal is a wax one on a legal document, not the animal. The spare letter is T.",
+     "definitionFit": "These were old lengths for cloth, 45 inches each in England."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "seal"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "T"
+    }
    }
   },
   {
@@ -560,6 +2955,67 @@
    "clue": {
     "text": "Monstrous 20 stone grasshoppers",
     "enumeration": "5"
+   },
+   "solution": "WETAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "grasshoppers",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Monstrous",
+       "at": 0,
+       "note": "monstrous means misshapen, so the letters are deformed into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "20",
+           "at": 10,
+           "gives": "TWAE",
+           "note": "the number points to the answer at 20 across"
+          },
+          {
+           "words": "stone",
+           "at": 13,
+           "gives": "ST",
+           "note": "st is the abbreviation for stone, the British weight of 14 pounds"
+          }
+         ]
+        },
+        {
+         "gives": "T"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gigantic insects weigh as much as a small car.",
+     "walkthrough": "'20' is a cross-reference, not a number. The spare letter is T.",
+     "definitionFit": "They are large wingless insects of New Zealand, related to crickets."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "20"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "T"
+    }
    }
   },
   {
@@ -573,6 +3029,54 @@
    "clue": {
     "text": "See tropical plant in Samoan city",
     "enumeration": "4"
+   },
+   "solution": "APIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Samoan city",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "See",
+         "at": 0,
+         "gives": "LA",
+         "note": "la is an old exclamation meaning lo or see"
+        },
+        {
+         "gives": "L"
+        }
+       ],
+       "device": true
+      },
+      {
+       "words": "tropical plant",
+       "at": 4,
+       "gives": "PIA",
+       "note": "pia is a tropical plant whose tubers give a kind of arrowroot"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tourist is told to look at exotic greenery in a Pacific town.",
+     "walkthrough": "The spare letter is L.",
+     "definitionFit": "It is the capital of the Pacific island nation, on the coast of Upolu."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "See"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "L"
+    }
    }
   },
   {
@@ -586,6 +3090,55 @@
    "clue": {
     "text": "Drag signs backwards",
     "enumeration": "4"
+   },
+   "solution": "SLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Drag",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backwards",
+         "at": 11,
+         "note": "backwards means in the opposite direction, so the letters run from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "signs",
+         "at": 5,
+         "gives": "DELES",
+         "note": "deles are the marks a proofreader uses to show what to take out"
+        }
+       ]
+      },
+      {
+       "gives": "E"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Someone hauls placards along the wrong way.",
+     "walkthrough": "The spare letter is E.",
+     "definitionFit": "As a verb it means to pull along on runners over snow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "signs"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "E"
+    }
    }
   }
  ]

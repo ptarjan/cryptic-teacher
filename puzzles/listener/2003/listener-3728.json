@@ -14,6 +14,13 @@
    "words": "IN all clues, the wordplay indicates the answer with two consecutive extra letters"
   }
  ],
+ "messages": [
+  {
+   "text": "CATHERINE OF ARAGON ANNE BOLEYN JANE SEYMOUR THE FLANDERS MARE CATHERINE HOWARD AND CATHERINE PARR",
+   "kind": "extra",
+   "order": "clues"
+  }
+ ],
  "dimensions": {
   "cols": 12,
   "rows": 12
@@ -41,8 +48,14 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-29",
+  "check": "42 entries, 106 crossings, 0 conflicts"
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -55,6 +68,81 @@
    "clue": {
     "text": "White wax expert rejected in unfinished design",
     "enumeration": "5"
+   },
+   "solution": "PEHLA",
+   "alteration": {
+    "from": "PELA",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "White wax",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 26,
+         "note": "in puts one piece within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "unfinished design",
+         "at": 29,
+         "gives": "PLA",
+         "note": "a plan is a design, and being unfinished it stops one letter short"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "rejected",
+           "at": 17,
+           "note": "rejected means thrown back, so the letters run the other way"
+          }
+         ],
+         "parts": [
+          {
+           "words": "expert",
+           "at": 10,
+           "gives": "ACE",
+           "note": "an ace is someone outstandingly skilled"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "gives": "CA"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A candle specialist is turned down while the drawing is still half done.",
+     "walkthrough": "'White wax expert' reads as one person; the wax stops after two words. The spare pair is CA.",
+     "definitionFit": "Pela is the Chinese white wax secreted by a scale insect."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "expert"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "CA"
+    }
    }
   },
   {
@@ -68,6 +156,88 @@
    "clue": {
     "text": "Chap's so unkempt about last month showing tufts of hair",
     "enumeration": "7"
+   },
+   "solution": "COPULAS",
+   "alteration": {
+    "from": "SCOPULAS",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tufts of hair",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 18,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unkempt",
+         "at": 10,
+         "note": "unkempt means untidy, so the letters are thrown into disorder"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "parts": [
+          {
+           "words": "Chap's so",
+           "at": 0
+          },
+          {
+           "gives": "H"
+          }
+         ],
+         "device": true
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "last month",
+         "at": 24,
+         "gives": "ULT",
+         "note": "ult., short for ultimo, means of last month in old business letters"
+        },
+        {
+         "gives": "T"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man neglected his grooming around last month and now has stray clumps of hair.",
+     "walkthrough": "'Last month' looks like a named month, but it is ULT, the old commercial abbreviation of 'ultimo'. The spare pair is TH.",
+     "definitionFit": "In zoology these are dense brushes of hairs, such as those on a spider's feet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "TH"
+    }
    }
   },
   {
@@ -81,6 +251,20 @@
    "clue": {
     "text": "Loiter endlessly round acacia tree for drummer",
     "enumeration": "7"
+   },
+   "solution": "ATORBRE",
+   "alteration": {
+    "from": "TABORER",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotationWithheld": {
+    "why": "Loiter endlessly round acacia tree for drummer: TARRY less Y round BOREE, less the spare pair ER, gives TABORER. The parse is sound; what blocks it is the check on a two-letter hiddenLetter, which counts every block letter and does not subtract an inner deletion, so the cut word cannot be shown as a deletion beside the spare pair.",
+    "clue": "Loiter endlessly round acacia tree for drummer",
+    "answer": "ATORBRE"
    }
   },
   {
@@ -94,6 +278,69 @@
    "clue": {
     "text": "Setting for The Moonstone perhaps? Yes in France, Norway and Switzerland",
     "enumeration": "5"
+   },
+   "solution": "OUECH",
+   "alteration": {
+    "from": "OUCH",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Setting for The Moonstone perhaps?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Yes in France",
+         "at": 35,
+         "gives": "OUI",
+         "note": "oui is the French word for yes"
+        },
+        {
+         "words": "Norway",
+         "at": 50,
+         "gives": "N",
+         "note": "N is the international vehicle code for Norway"
+        },
+        {
+         "words": "Switzerland",
+         "at": 61,
+         "gives": "CH",
+         "note": "CH is the international vehicle code for Switzerland, from Confoederatio Helvetica"
+        }
+       ]
+      },
+      {
+       "gives": "IN"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Someone asks where the Wilkie Collins novel takes place and is offered three countries.",
+     "walkthrough": "The Moonstone is a Wilkie Collins novel, but here it is simply a gem. The spare pair is IN.",
+     "definitionFit": "It is an old word for a brooch or the socket that holds a precious stone."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Setting"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "IN"
+    }
    }
   },
   {
@@ -107,6 +354,20 @@
    "clue": {
     "text": "Destroy diamond card (not jack)",
     "enumeration": "6"
+   },
+   "solution": "TONKER",
+   "alteration": {
+    "from": "STONKER",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotationWithheld": {
+    "why": "Destroy diamond card (not jack): STONE + JOKER less J, less the spare pair EO, gives STONKER. The parse is sound; what blocks it is the check on a two-letter hiddenLetter, which counts every block letter and does not subtract an inner deletion, so the cut word cannot be shown as a deletion beside the spare pair.",
+    "clue": "Destroy diamond card (not jack)",
+    "answer": "TONKER"
    }
   },
   {
@@ -120,6 +381,93 @@
    "clue": {
     "text": "Iain's showy black fish stuffed with cool slice of kumquat",
     "enumeration": "6"
+   },
+   "solution": "BRANKY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Iain's showy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "black",
+         "at": 13,
+         "gives": "B",
+         "note": "B is the abbreviation for black, as on pencils"
+        },
+        {
+         "op": "container",
+         "indicators": [
+          {
+           "text": "stuffed with",
+           "at": 24,
+           "note": "stuffed with means filled by, so one piece goes within another"
+          }
+         ],
+         "parts": [
+          {
+           "words": "fish",
+           "at": 19,
+           "gives": "RAY",
+           "note": "a ray is a flat fish related to the skates"
+          },
+          {
+           "op": "charade",
+           "parts": [
+            {
+             "words": "cool",
+             "at": 37,
+             "gives": "FAN",
+             "note": "to fan is to cool by moving the air"
+            },
+            {
+             "op": "first",
+             "indicators": [
+              {
+               "text": "slice of",
+               "at": 42,
+               "note": "a slice is a small piece cut off, here just the opening letter"
+              }
+             ],
+             "parts": [
+              {
+               "words": "kumquat",
+               "at": 51
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "gives": "FA"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A Scotsman serves a flamboyant dark fish with a chilled piece of citrus inside.",
+     "walkthrough": "The name Iain signals a Scots word, so the definition stops at 'showy'. The spare pair is FA.",
+     "definitionFit": "In Scots the word means gaudy or finely dressed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cool"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "FA"
+    }
    }
   },
   {
@@ -133,6 +481,69 @@
    "clue": {
     "text": "Rough fabric of value Asian country imported",
     "enumeration": "7"
+   },
+   "solution": "RATTINE",
+   "alteration": {
+    "from": "RATINE",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rough fabric",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "imported",
+         "at": 36,
+         "note": "imported means brought in, so one piece is carried inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "value",
+         "at": 16,
+         "gives": "RATE",
+         "note": "to rate something is to value it"
+        },
+        {
+         "words": "Asian country",
+         "at": 22,
+         "gives": "IRAN",
+         "note": "Iran is a country in western Asia"
+        }
+       ]
+      },
+      {
+       "gives": "RA"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Coarse but costly cloth has been shipped in by an eastern nation.",
+     "walkthrough": "The spare pair is RA.",
+     "definitionFit": "It is a loosely woven cloth with a coarse, nubbly surface."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "value"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "RA"
+    }
    }
   },
   {
@@ -146,6 +557,83 @@
    "clue": {
     "text": "George with Sid crashed about noon in Morris?",
     "enumeration": "7"
+   },
+   "solution": "ESIGNER",
+   "alteration": {
+    "from": "DESIGNER",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Morris?",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 24,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "crashed",
+         "at": 16,
+         "note": "crashed means wrecked, so the letters are smashed into a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "parts": [
+          {
+           "words": "George",
+           "at": 0
+          },
+          {
+           "gives": "GO"
+          }
+         ],
+         "device": true
+        },
+        {
+         "words": "Sid",
+         "at": 12
+        }
+       ]
+      },
+      {
+       "words": "noon",
+       "at": 30,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two friends wrote off a small British car at around midday.",
+     "walkthrough": "Morris was a British make of car, and the surface puts two men in one; it is William Morris. The spare pair is GO.",
+     "definitionFit": "William Morris was the Victorian creator of famous wallpaper and textile patterns; the question mark marks an example."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Morris"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "GO"
+    }
    }
   },
   {
@@ -159,6 +647,81 @@
    "clue": {
     "text": "Person of mixed parentage's interminable quarrel about ancient Greek rebuffed",
     "enumeration": "5"
+   },
+   "solution": "TFIME",
+   "alteration": {
+    "from": "METIF",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Person of mixed parentage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 49,
+         "note": "about can mean surrounding, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "interminable quarrel",
+         "at": 28,
+         "gives": "MIF",
+         "note": "a miff is a petty quarrel, and interminable takes away its last letter"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "rebuffed",
+           "at": 69,
+           "note": "rebuffed means driven back, so the letters run the other way"
+          }
+         ],
+         "parts": [
+          {
+           "words": "ancient Greek",
+           "at": 55,
+           "gives": "TEAN",
+           "note": "a Tean, or Teian, came from Teos, an ancient Greek city in Ionia"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "gives": "NA"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Someone's endless row over classical Greek has been snubbed.",
+     "walkthrough": "'Interminable' normally means going on for ever; here it has had its terminal removed. The spare pair is NA.",
+     "definitionFit": "It is a dated term for someone of part French and part Native American descent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "interminable"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "NA"
+    }
    }
   },
   {
@@ -172,6 +735,84 @@
    "clue": {
     "text": "Dribble a little sauce over pasta",
     "enumeration": "5"
+   },
+   "solution": "SEHEP",
+   "alteration": {
+    "from": "SEEP",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dribble",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "a little",
+           "at": 8,
+           "note": "a little of a word is just a small part, here its opening letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "sauce",
+           "at": 17
+          }
+         ]
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "over",
+           "at": 23,
+           "note": "over means turned over, so the letters run the other way"
+          }
+         ],
+         "parts": [
+          {
+           "words": "pasta",
+           "at": 28,
+           "gives": "PENNE",
+           "note": "penne are short tubes of pasta cut on the slant"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "gives": "NN"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A cook is told to drizzle some topping on the spaghetti.",
+     "walkthrough": "'Over' seems to say where the sauce goes; it acts on the pasta instead. The spare pair is NN.",
+     "definitionFit": "Liquid that does this oozes or trickles out slowly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "over"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "NN"
+    }
    }
   },
   {
@@ -185,6 +826,69 @@
    "clue": {
     "text": "Outer bract's wrong covered in glitter",
     "enumeration": "4"
+   },
+   "solution": "LUME",
+   "alteration": {
+    "from": "GLUME",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Outer bract",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "covered in",
+         "at": 20,
+         "note": "covered in means wrapped up by, so one piece goes within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "glitter",
+         "at": 31,
+         "gives": "GLEE",
+         "note": "glee is an old word for glitter, found in Spenser"
+        },
+        {
+         "words": "wrong",
+         "at": 14,
+         "gives": "BUM",
+         "note": "bum as an adjective means bad or wrong, as in a bum steer"
+        }
+       ]
+      },
+      {
+       "gives": "EB"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Part of a flower has been wrongly smothered in sparkly decoration.",
+     "walkthrough": "'Glitter' takes an obsolete sense of a word that now means joy. The spare pair is EB.",
+     "definitionFit": "In grasses and sedges it is one of the scales enclosing the spikelet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "glitter"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "EB"
+    }
    }
   },
   {
@@ -198,6 +902,71 @@
    "clue": {
     "text": "Rank edited a lot in film",
     "enumeration": "4"
+   },
+   "solution": "ETAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rank",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 18,
+       "note": "in puts one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "film",
+       "at": 21,
+       "gives": "ET",
+       "note": "E.T. is Steven Spielberg's 1982 film about a stranded alien"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "edited",
+         "at": 5,
+         "note": "edited means revised, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "parts": [
+          {
+           "words": "a lot",
+           "at": 12
+          },
+          {
+           "gives": "LO"
+          }
+         ],
+         "device": true
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dreadful movie had much of its footage cut or changed.",
+     "walkthrough": "'Rank' suggests something foul, or the British film company; it is a noun for standing. The spare pair is OL.",
+     "definitionFit": "It is a French word for state, used in English of a person's standing or station."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rank"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "OL"
+    }
    }
   },
   {
@@ -211,6 +980,79 @@
    "clue": {
     "text": "Piece of beef in oat mixture for dog",
     "enumeration": "5"
+   },
+   "solution": "TOESA",
+   "alteration": {
+    "from": "TOSA",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dog",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "in puts one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mixture",
+         "at": 21,
+         "note": "a mixture is a blend, so the letters are stirred together in a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "oat",
+         "at": 17
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "Piece of beef",
+         "at": 0,
+         "gives": "SEY",
+         "note": "sey is a Scots word for part of a carcase of beef"
+        },
+        {
+         "gives": "EY"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pet is being fed a morsel of meat stirred into cereal.",
+     "walkthrough": "The beef is a Scots butcher's term. The spare pair is EY.",
+     "definitionFit": "This is a large, powerful Japanese breed once kept for fighting."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mixture"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "EY"
+    }
    }
   },
   {
@@ -224,6 +1066,81 @@
    "clue": {
     "text": "In depression take narcotic — it shows on the face",
     "enumeration": "5"
+   },
+   "solution": "ORBEL",
+   "alteration": {
+    "from": "CORBEL",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it shows on the face",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "In",
+         "at": 0,
+         "note": "in puts one piece within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "depression",
+         "at": 3,
+         "gives": "COL",
+         "note": "a col is a dip or pass in a mountain ridge"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "take",
+           "at": 14,
+           "gives": "R",
+           "note": "R stands for the Latin recipe, meaning take, on prescriptions"
+          },
+          {
+           "words": "narcotic",
+           "at": 19,
+           "gives": "BENJ",
+           "note": "benj is another name for bhang, a preparation of cannabis"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "gives": "NJ"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Someone low in spirits turns to drugs, and the toll is visible in their features.",
+     "walkthrough": "The depression is a dip in a ridge, not a mood, and the face belongs to a building. The spare pair is NJ.",
+     "definitionFit": "It is a bracket of stone or timber jutting from the front of a wall."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "face"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "NJ"
+    }
    }
   },
   {
@@ -237,6 +1154,74 @@
    "clue": {
     "text": "Critical notes a girl discovered after service",
     "enumeration": "7"
+   },
+   "solution": "SARMASO",
+   "alteration": {
+    "from": "MASSORA",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Critical notes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "discovered after",
+         "at": 22,
+         "note": "discovered after means found behind, so one piece trails another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "service",
+         "at": 39,
+         "gives": "MASS",
+         "note": "Mass is a church service"
+        },
+        {
+         "words": "a",
+         "at": 15,
+         "gives": "A"
+        },
+        {
+         "words": "girl",
+         "at": 17,
+         "gives": "NORA",
+         "note": "Nora is a girl's name"
+        }
+       ]
+      },
+      {
+       "gives": "AN"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A young woman came across some harsh comments once church was over.",
+     "walkthrough": "'Critical' has its scholarly sense, to do with studying a text, rather than finding fault. The spare pair is AN.",
+     "definitionFit": "It is the body of textual commentary on the Hebrew Bible compiled by Jewish scholars."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Critical"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "AN"
+    }
    }
   },
   {
@@ -250,6 +1235,69 @@
    "clue": {
     "text": "Fuel thingummy discovered following short note",
     "enumeration": "7"
+   },
+   "solution": "ELDIING",
+   "alteration": {
+    "from": "ELDING",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fuel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "discovered following",
+         "at": 15,
+         "note": "discovered following means found behind, so one piece trails another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "short note",
+         "at": 36,
+         "gives": "EL",
+         "note": "E-la was the highest note in the old scale of Guido, and being short it lacks its last letter"
+        },
+        {
+         "words": "thingummy",
+         "at": 5,
+         "gives": "DINGES",
+         "note": "a dinges is a South African word for a thing whose name you forget"
+        }
+       ]
+      },
+      {
+       "gives": "ES"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A brief message led someone to a gadget to do with petrol.",
+     "walkthrough": "The note is musical, from the old scale of Guido d'Arezzo, not a written message. The spare pair is ES.",
+     "definitionFit": "This is a British dialect word for firewood, peat or anything burnt for heat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "ES"
+    }
    }
   },
   {
@@ -263,6 +1311,69 @@
    "clue": {
     "text": "Scare about survey of cargo",
     "enumeration": "6"
+   },
+   "solution": "REIGHT",
+   "alteration": {
+    "from": "FREIGHT",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cargo",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 6,
+         "note": "about can mean surrounding, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Scare",
+         "at": 0,
+         "gives": "FRIGHT",
+         "note": "a fright is a scare"
+        },
+        {
+         "words": "survey",
+         "at": 12,
+         "gives": "EYE",
+         "note": "to eye something is to survey it"
+        }
+       ]
+      },
+      {
+       "gives": "EY"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "An inspection of a ship's load causes alarm.",
+     "walkthrough": "'About' looks like 'concerning' but describes a position. The spare pair is EY.",
+     "definitionFit": "Both words name goods carried in bulk by ship, train or lorry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "EY"
+    }
    }
   },
   {
@@ -276,6 +1387,73 @@
    "clue": {
     "text": "Summon Costa Rican back during summit",
     "enumeration": "6"
+   },
+   "solution": "ACCITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Summon",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "during",
+         "at": 24,
+         "note": "during means in the course of, so one piece sits within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "summit",
+         "at": 31,
+         "gives": "ACME",
+         "note": "the acme is the highest point"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "back",
+           "at": 19,
+           "note": "back means the letters run from last to first"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Costa Rican",
+           "at": 7,
+           "gives": "TICO",
+           "note": "Tico is an informal name for a Costa Rican"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "gives": "MO"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A Central American delegate is recalled while leaders are meeting.",
+     "walkthrough": "The summit is a high point rather than a conference. The spare pair is MO.",
+     "definitionFit": "It is an obsolete verb, used by Shakespeare, meaning to call someone to appear."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "summit"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "MO"
+    }
    }
   },
   {
@@ -289,6 +1467,81 @@
    "clue": {
     "text": "Smuggle say duck returning for melon",
     "enumeration": "5"
+   },
+   "solution": "OGTEN",
+   "alteration": {
+    "from": "OGEN",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "melon",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returning",
+         "at": 17,
+         "note": "returning means coming back, so the letters run the other way"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "Smuggle",
+           "at": 0,
+           "gives": "RUN",
+           "note": "to run goods, such as guns or rum, is to smuggle them"
+          },
+          {
+           "words": "say",
+           "at": 8,
+           "gives": "EG",
+           "note": "say can mean for example, abbreviated e.g."
+          },
+          {
+           "words": "duck",
+           "at": 12,
+           "gives": "O",
+           "note": "a duck is a score of nought in cricket"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "gives": "UR"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Someone brings a contraband bird home and swaps it for fruit.",
+     "walkthrough": "A duck in cricket is a batter's score of nought, written O. The spare pair is UR.",
+     "definitionFit": "This is a small sweet green-fleshed variety first grown on an Israeli kibbutz."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "duck"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "UR"
+    }
    }
   },
   {
@@ -302,6 +1555,81 @@
    "clue": {
     "text": "Greek shipping magnate is lost inside chest hospital in Buffalo",
     "enumeration": "7"
+   },
+   "solution": "ONASSUS",
+   "alteration": {
+    "from": "BONASSUS",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Buffalo",
+      "at": 56
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "container",
+         "indicators": [
+          {
+           "text": "inside",
+           "at": 31,
+           "note": "inside puts one piece within another"
+          }
+         ],
+         "parts": [
+          {
+           "words": "chest",
+           "at": 38,
+           "gives": "BUST",
+           "note": "a bust is a chest or bosom"
+          },
+          {
+           "words": "Greek shipping magnate is lost",
+           "at": 0,
+           "gives": "ONASS",
+           "note": "Aristotle Onassis was the Greek shipping tycoon, and the word is has gone missing from his surname"
+          }
+         ]
+        },
+        {
+         "words": "hospital",
+         "at": 44,
+         "gives": "H",
+         "note": "H is the map and road-sign abbreviation for hospital"
+        }
+       ]
+      },
+      {
+       "gives": "TH"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A wealthy shipowner cannot find his way round a clinic in New York State.",
+     "walkthrough": "'Buffalo' reads as the American city but is the animal. The spare pair is TH.",
+     "definitionFit": "It is the zoological name for a bison, the beast Americans call by the clue's word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Buffalo"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "TH"
+    }
    }
   },
   {
@@ -315,6 +1643,67 @@
    "clue": {
     "text": "Photographed square sheet — excellent!",
     "enumeration": "7"
+   },
+   "solution": "SAEPDNP",
+   "alteration": {
+    "from": "SNAPPED",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Photographed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "square",
+         "at": 13,
+         "gives": "S"
+        },
+        {
+         "words": "sheet",
+         "at": 20,
+         "gives": "NAPPE",
+         "note": "in geology a nappe is a sheet of rock thrust over other rocks"
+        },
+        {
+         "words": "excellent",
+         "at": 28,
+         "gives": "DEF",
+         "note": "def is hip-hop slang for excellent"
+        }
+       ]
+      },
+      {
+       "gives": "EF"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Someone is delighted with a picture taken of a piece of paper.",
+     "walkthrough": "The sheet is geological, a mass of rock pushed over its neighbours. The spare pair is EF.",
+     "definitionFit": "To take a quick picture with a camera is to snap, here in the past tense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sheet"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "EF"
+    }
    }
   },
   {
@@ -328,6 +1717,61 @@
    "clue": {
     "text": "Playing pelota in grove",
     "enumeration": "5"
+   },
+   "solution": "TOHPE",
+   "alteration": {
+    "from": "TOPE",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "grove",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Playing",
+       "at": 0,
+       "note": "playing means moving about freely, so the letters shift into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "pelota",
+         "at": 8
+        },
+        {
+         "gives": "LA"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People enjoy a Basque ball game among the trees.",
+     "walkthrough": "Pelota is a Basque ball game. The spare pair is LA.",
+     "definitionFit": "In northern India the word means a plantation, especially of mango trees."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Playing"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "LA"
+    }
    }
   },
   {
@@ -341,6 +1785,61 @@
    "clue": {
     "text": "Spend least on wine",
     "enumeration": "7"
+   },
+   "solution": "PATLESE",
+   "alteration": {
+    "from": "SPATLESE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wine",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 12,
+       "note": "on can mean in operation or going, so the letters are set in motion"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "Spend least",
+         "at": 0
+        },
+        {
+         "gives": "ND"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone on a budget is advised to economise at the off-licence.",
+     "walkthrough": "'On' looks like a mere preposition, yet it is the only signal for the rearrangement, which makes it a very faint one. The spare pair is ND.",
+     "definitionFit": "This is a German white made from late-picked grapes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "on"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "ND"
+    }
    }
   },
   {
@@ -354,6 +1853,72 @@
    "clue": {
     "text": "Rolling Stone appearing on American TV series in school uniform?",
     "enumeration": "5"
+   },
+   "solution": "ETONS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "school uniform?",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "appearing on",
+       "at": 14,
+       "note": "in a down entry, appearing on means sitting above, so one piece precedes another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Rolling",
+         "at": 0,
+         "note": "rolling means tumbling about, so the letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Stone",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "American TV series",
+         "at": 27,
+         "gives": "ER",
+         "note": "ER was the long-running American hospital drama"
+        },
+        {
+         "gives": "ER"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mick Jagger or a bandmate turns up on a US show dressed as a pupil.",
+     "walkthrough": "A Rolling Stone suggests Jagger or Richards; it is just a word to be jumbled. The spare pair is ER.",
+     "definitionFit": "Pupils at the famous English public school near Windsor wear these suits, with short jackets and broad collars."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Rolling"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "ER"
+    }
    }
   },
   {
@@ -367,6 +1932,61 @@
    "clue": {
     "text": "Regularly hook some koi fish",
     "enumeration": "5"
+   },
+   "solution": "HONKI",
+   "alteration": {
+    "from": "HOKI",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fish",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "alternate",
+       "indicators": [
+        {
+         "text": "Regularly",
+         "at": 0,
+         "note": "regularly means at even intervals, so every other letter is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hook some koi",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "gives": "SM"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "An angler often catches a few ornamental carp.",
+     "walkthrough": "'Koi fish' tempts you to read one creature; only the last word defines. The spare pair is SM.",
+     "definitionFit": "It is a food species caught in the deep waters off New Zealand."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Regularly"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "SM"
+    }
    }
   },
   {
@@ -380,6 +2000,70 @@
    "clue": {
     "text": "European capital invested in gold standard for wine",
     "enumeration": "7"
+   },
+   "solution": "ABERNET",
+   "alteration": {
+    "from": "CABERNET",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wine",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "invested in",
+         "at": 17,
+         "note": "invested in means put into, so one piece goes within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gold standard",
+         "at": 29,
+         "gives": "CARAT",
+         "note": "the carat is the standard measure of the purity of gold"
+        },
+        {
+         "words": "European capital",
+         "at": 0,
+         "gives": "BERNE",
+         "note": "Berne is the capital of Switzerland"
+        }
+       ]
+      },
+      {
+       "gives": "AR"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Money from the Continent is tied to bullion in order to buy claret.",
+     "walkthrough": "'Capital' and 'gold standard' suggest finance; one is a city and the other a unit of purity. The spare pair is AR.",
+     "definitionFit": "It is a red made from the Sauvignon or Franc grape that shares its name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "capital"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "AR"
+    }
    }
   },
   {
@@ -393,6 +2077,69 @@
    "clue": {
     "text": "Garrick, for example, accepts stupid person — he gives encouragement",
     "enumeration": "7"
+   },
+   "solution": "OEBTRAT",
+   "alteration": {
+    "from": "ABETTOR",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he gives encouragement",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "accepts",
+         "at": 22,
+         "note": "accepts means takes in, so one piece holds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Garrick, for example",
+         "at": 0,
+         "gives": "ACTOR",
+         "note": "David Garrick was a great actor on the 18th-century English stage"
+        },
+        {
+         "words": "stupid person",
+         "at": 30,
+         "gives": "BETE",
+         "note": "bete is French for a beast, and so for a stupid person or fool"
+        }
+       ]
+      },
+      {
+       "gives": "EC"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "The London club lets in a dimwit, who cheers everyone up.",
+     "walkthrough": "The Garrick is a London club, but David Garrick was a famous 18th-century stage performer. The spare pair is EC.",
+     "definitionFit": "This is someone who eggs another on, often in wrongdoing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Garrick"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "EC"
+    }
    }
   },
   {
@@ -406,6 +2153,62 @@
    "clue": {
     "text": "Size of paper's perfectly excessive",
     "enumeration": "5"
+   },
+   "solution": "PORTT",
+   "alteration": {
+    "from": "POTT",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Size of paper",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "perfectly",
+         "at": 16,
+         "gives": "PAT",
+         "note": "to have something off pat is to know it perfectly"
+        },
+        {
+         "words": "excessive",
+         "at": 26,
+         "gives": "OTT",
+         "note": "OTT is short for over the top, meaning excessive"
+        }
+       ]
+      },
+      {
+       "gives": "AT"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A reader complains that a broadsheet is far too big.",
+     "walkthrough": "The paper is a stationer's sheet, not a daily. The spare pair is AT.",
+     "definitionFit": "It is a traditional British format of printing and writing sheet, about 12 by 15 inches."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "paper"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "AT"
+    }
    }
   },
   {
@@ -419,6 +2222,63 @@
    "clue": {
     "text": "I snub Helen's poached fish",
     "enumeration": "7"
+   },
+   "solution": "LENNIUS",
+   "alteration": {
+    "from": "BLENNIUS",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fish",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "poached",
+       "at": 15,
+       "note": "poached is a way of cooking, so the letters are treated and changed"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "I snub Helen's",
+         "at": 0,
+         "gives": "ISNUBHELEN",
+         "note": "the letters as printed, leaving out the possessive ending"
+        },
+        {
+         "gives": "HE"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rude dinner guest turns down a friend's salmon supper.",
+     "walkthrough": "'Poached fish' looks like the dish itself; the cooking word is the signal. The spare pair is HE.",
+     "definitionFit": "This is the genus of blennies, small slimy swimmers of inshore rocks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "poached"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "HE"
+    }
    }
   },
   {
@@ -432,6 +2292,66 @@
    "clue": {
     "text": "Girl's under a strain in the morning",
     "enumeration": "7"
+   },
+   "solution": "ACKEMMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the morning",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "under",
+         "at": 7,
+         "note": "in a down entry, under means placed below, so one piece comes later than another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a",
+         "at": 13,
+         "gives": "A"
+        },
+        {
+         "words": "strain",
+         "at": 15,
+         "gives": "RICK",
+         "note": "a rick is a sprain or strain, as of the neck"
+        },
+        {
+         "words": "Girl's",
+         "at": 0,
+         "gives": "EMMA",
+         "note": "Emma is a girl's name"
+        }
+       ]
+      },
+      {
+       "gives": "RI"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A young woman finds the start of the day stressful.",
+     "walkthrough": "'In the morning' suggests the letters AM, but it is the definition. The spare pair is RI.",
+     "definitionFit": "It was First World War signallers' language for a.m., from their spoken alphabet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "strain"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "RI"
+    }
    }
   },
   {
@@ -445,6 +2365,73 @@
    "clue": {
     "text": "Chopin, for example, excelled at beginning of étude",
     "enumeration": "5"
+   },
+   "solution": "SHYOE",
+   "alteration": {
+    "from": "SHOE",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Chopin, for example",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "excelled",
+         "at": 21,
+         "gives": "SHONE",
+         "note": "to shine at something is to excel at it, here in the past tense"
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "at beginning of",
+           "at": 30,
+           "note": "at the beginning of a word is its opening letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "étude",
+           "at": 46
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "gives": "NE"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "The Polish composer played the opening bars of a piano study superbly.",
+     "walkthrough": "The composer is a decoy: a chopin, also spelt chopine, was high platform footwear. The spare pair is NE.",
+     "definitionFit": "A chopin was a type of footwear with a thick raised sole, once worn by fashionable women."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Chopin"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "NE"
+    }
    }
   },
   {
@@ -458,6 +2445,20 @@
    "clue": {
     "text": "Darkened ground surrounds bay (not British)",
     "enumeration": "6"
+   },
+   "solution": "IGHTED",
+   "alteration": {
+    "from": "NIGHTED",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotationWithheld": {
+    "why": "Darkened ground surrounds bay (not British): HONED round BIGHT less B, less the spare pair HO, gives NIGHTED. The parse is sound; what blocks it is the check on a two-letter hiddenLetter, which counts every block letter and does not subtract an inner deletion, so the cut word cannot be shown as a deletion beside the spare pair.",
+    "clue": "Darkened ground surrounds bay (not British)",
+    "answer": "IGHTED"
    }
   },
   {
@@ -471,6 +2472,107 @@
    "clue": {
     "text": "Routed head of militia in winding file by monastery",
     "enumeration": "6"
+   },
+   "solution": "IFLEMT",
+   "alteration": {
+    "from": "FLEMIT",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Routed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 39,
+       "note": "by means next to, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 23,
+         "note": "in puts one piece within another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "winding",
+           "at": 26,
+           "note": "winding means twisting about, so the letters are turned into a new order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "file",
+           "at": 34
+          }
+         ]
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "head of",
+           "at": 7,
+           "note": "the head of a word is its opening letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "militia",
+           "at": 15
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "monastery",
+         "at": 42,
+         "gives": "WAT",
+         "note": "a wat is a Thai Buddhist temple or monastery"
+        },
+        {
+         "gives": "WA"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A beaten commander straggles past an abbey in a snaking column of troops.",
+     "walkthrough": "'Routed head of militia' suggests a defeated officer, but the first word stands alone. The spare pair is WA.",
+     "definitionFit": "It is the past tense of an old Scots verb meaning to put to flight."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "head"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "WA"
+    }
    }
   },
   {
@@ -484,6 +2586,79 @@
    "clue": {
     "text": "Look under scarlet jacket for liquor",
     "enumeration": "7"
+   },
+   "solution": "STREEGA",
+   "alteration": {
+    "from": "STREGA",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "liquor",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "under",
+         "at": 5,
+         "note": "in a down entry, under means placed below, so one piece comes later than another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "outer",
+         "indicators": [
+          {
+           "text": "jacket",
+           "at": 19,
+           "note": "a jacket is an outer covering, so only the first and last letters are used"
+          }
+         ],
+         "parts": [
+          {
+           "words": "scarlet",
+           "at": 11
+          }
+         ]
+        },
+        {
+         "words": "Look",
+         "at": 0,
+         "gives": "REGARD",
+         "note": "to regard is to look at"
+        }
+       ]
+      },
+      {
+       "gives": "RD"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Someone is advised to check a red coat for a hidden bottle.",
+     "walkthrough": "No red coat is involved: 'jacket' picks the outside of the word before it. The spare pair is RD.",
+     "definitionFit": "It is a yellow Italian herbal liqueur whose name means witch."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "jacket"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "RD"
+    }
    }
   },
   {
@@ -497,6 +2672,61 @@
    "clue": {
     "text": "Taliban see wild marsh plant",
     "enumeration": "7"
+   },
+   "solution": "EABLITE",
+   "alteration": {
+    "from": "SEABLITE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "marsh plant",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wild",
+       "at": 12,
+       "note": "wild means out of control, so the letters run into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "Taliban see",
+         "at": 0
+        },
+        {
+         "gives": "AN"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Afghan fighters spot some uncultivated bog vegetation.",
+     "walkthrough": "'Wild marsh plant' hangs together naturally, but the first word is the signal. The spare pair is AN.",
+     "definitionFit": "It is a fleshy-leaved herb of the goosefoot family that grows on salty coastal ground."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wild"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "AN"
+    }
    }
   },
   {
@@ -510,6 +2740,55 @@
    "clue": {
     "text": "One leaving job to start again on staff — that's not negative",
     "enumeration": "7"
+   },
+   "solution": "POSITON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that's not negative",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "One leaving job",
+         "at": 0,
+         "gives": "POSITON",
+         "note": "a position is a job, and one of its letters I, the Roman numeral for one, has left"
+        },
+        {
+         "words": "to start again on staff",
+         "at": 16,
+         "gives": "DC",
+         "note": "D.C., da capo, tells a musician to go back to the beginning of the music on the stave"
+        }
+       ]
+      },
+      {
+       "gives": "DC"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "An employee resigns only to be cheerfully rehired by the same firm.",
+     "walkthrough": "The staff is a musical stave, where D.C. (da capo) sends the player back to the start. The spare pair is DC.",
+     "definitionFit": "It is a particle like an electron but carrying the opposite charge, a variant of the commoner name with an extra R."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "staff"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "DC"
+    }
    }
   },
   {
@@ -523,6 +2802,74 @@
    "clue": {
     "text": "Waterfall out East cheers up convict",
     "enumeration": "7"
+   },
+   "solution": "FORGCAT",
+   "alteration": {
+    "from": "FORCAT",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "convict",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Waterfall out East",
+         "at": 0,
+         "gives": "FORC",
+         "note": "a force is a waterfall in northern England, and its E, the abbreviation for East, is taken out"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "up",
+           "at": 26,
+           "note": "in a down entry, up means the letters climb, running the other way"
+          }
+         ],
+         "parts": [
+          {
+           "words": "cheers",
+           "at": 19,
+           "gives": "TATA",
+           "note": "both cheers and ta-ta are informal British ways to say goodbye"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "gives": "AT"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "The sight of cascading water in Asia raises a prisoner's spirits.",
+     "walkthrough": "'Force' for a waterfall is a northern English word, as in High Force. The spare pair is AT.",
+     "definitionFit": "This was a prisoner in France sentenced to hard labour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cheers"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "AT"
+    }
    }
   },
   {
@@ -536,6 +2883,72 @@
    "clue": {
     "text": "German philosopher's curtailed venose eccentric — like Columbus originally",
     "enumeration": "7"
+   },
+   "solution": "ENOVESE",
+   "alteration": {
+    "from": "GENOVESE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like Columbus originally",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "German philosopher's curtailed",
+         "at": 0,
+         "gives": "HEGE",
+         "note": "Hegel was a German idealist philosopher, and curtailed takes away his last letter"
+        },
+        {
+         "gives": "HE"
+        }
+       ],
+       "device": true
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "eccentric",
+         "at": 38,
+         "note": "eccentric means odd or off-centre, so the letters are out of their usual order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "venose",
+         "at": 31
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An odd thinker with prominent veins resembles the explorer in his early days.",
+     "walkthrough": "'Originally' often picks a first letter; here it belongs to the definition. The spare pair is HE.",
+     "definitionFit": "Columbus was born in Genoa, the Italian port to which this adjective refers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "originally"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "HE"
+    }
    }
   },
   {
@@ -549,6 +2962,79 @@
    "clue": {
     "text": "Ferries take lace round Ohio",
     "enumeration": "5"
+   },
+   "solution": "ORROS",
+   "alteration": {
+    "from": "ROROS",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ferries",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "take",
+         "at": 8,
+         "gives": "R",
+         "note": "R stands for the Latin recipe, meaning take, on prescriptions"
+        },
+        {
+         "op": "container",
+         "indicators": [
+          {
+           "text": "round",
+           "at": 18,
+           "note": "round means encircling, so one piece encloses another"
+          }
+         ],
+         "parts": [
+          {
+           "words": "lace",
+           "at": 13,
+           "gives": "ORRIS",
+           "note": "orris is a kind of gold or silver lace"
+          },
+          {
+           "words": "Ohio",
+           "at": 24,
+           "gives": "O"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "gives": "RI"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Boats deliver delicate fabric to places across an American state.",
+     "walkthrough": "'Take' is R, the prescription sign for the Latin 'recipe'. The spare pair is RI.",
+     "definitionFit": "These are roll-on roll-off ships, which vehicles drive straight on to and off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "take"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "RI"
+    }
    }
   },
   {
@@ -562,6 +3048,69 @@
    "clue": {
     "text": "Crash by dead tree",
     "enumeration": "5"
+   },
+   "solution": "LIHND",
+   "alteration": {
+    "from": "LIND",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tree",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "by",
+         "at": 6,
+         "note": "by means next to, so the pieces stand side by side"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Crash",
+         "at": 0,
+         "gives": "LINEN",
+         "note": "crash is a coarse linen cloth used for towels"
+        },
+        {
+         "words": "dead",
+         "at": 9,
+         "gives": "D",
+         "note": "d. is the abbreviation for died or dead"
+        }
+       ]
+      },
+      {
+       "gives": "NE"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A car has come to grief next to a withered trunk.",
+     "walkthrough": "The crash is a fabric, not an accident. The spare pair is NE.",
+     "definitionFit": "It is an old name for the lime, familiar from poetry and Schubert's German songs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Crash"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "NE"
+    }
    }
   },
   {
@@ -575,6 +3124,79 @@
    "clue": {
     "text": "Left novelist in fort hobbling",
     "enumeration": "5"
+   },
+   "solution": "AMISH",
+   "alteration": {
+    "from": "LAMISH",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hobbling",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Left",
+         "at": 0,
+         "gives": "L"
+        },
+        {
+         "op": "container",
+         "indicators": [
+          {
+           "text": "in",
+           "at": 14,
+           "note": "in puts one piece within another"
+          }
+         ],
+         "parts": [
+          {
+           "words": "fort",
+           "at": 17,
+           "gives": "PAH",
+           "note": "a pah is a Maori fort"
+          },
+          {
+           "words": "novelist",
+           "at": 5,
+           "gives": "AMIS",
+           "note": "Kingsley and Martin Amis were both English novelists"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "gives": "PA"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Someone abandoned a writer who was limping about in a stronghold.",
+     "walkthrough": "'Left' looks like a verb but is a direction. The spare pair is PA.",
+     "definitionFit": "Someone who is a little unsteady on an injured leg walks this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Left"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "PA"
+    }
    }
   },
   {
@@ -588,6 +3210,61 @@
    "clue": {
     "text": "Incomplete Buddhist shrine contains blunder in structure",
     "enumeration": "5"
+   },
+   "solution": "SETUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "structure",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "contains",
+         "at": 27,
+         "note": "contains means holds, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Incomplete Buddhist shrine",
+         "at": 0,
+         "gives": "STUP",
+         "note": "a stupa is a domed Buddhist monument, and being incomplete it lacks its last letter"
+        },
+        {
+         "words": "blunder",
+         "at": 36,
+         "gives": "ERR",
+         "note": "to err is to blunder"
+        }
+       ]
+      },
+      {
+       "gives": "RR"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A half-built temple turns out to have an architectural flaw.",
+     "walkthrough": "The spare pair is RR.",
+     "definitionFit": "Both describe the way something, such as a company, is organised or arranged."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "blunder"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "RR"
+    }
    }
   }
  ]

@@ -14,6 +14,13 @@
    "words": "Half the answers must be entered with one letter missing; wordplay in their clues gives the entered forms"
   }
  ],
+ "messages": [
+  {
+   "text": "THERBLIG AND EREWHON",
+   "kind": "alteration",
+   "order": "clues"
+  }
+ ],
  "dimensions": {
   "cols": 12,
   "rows": 12
@@ -41,8 +48,14 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-29",
+  "check": "36 entries, 90 crossings, 0 conflicts"
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -55,6 +68,57 @@
    "clue": {
     "text": "Determined woman will be admitted",
     "enumeration": "7"
+   },
+   "solution": "HELLBEN",
+   "alteration": {
+    "from": "HELLBENT",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Determined",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "admitted",
+       "at": 25,
+       "note": "admitted means let in, so one piece is allowed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "woman",
+       "at": 11,
+       "gives": "HEN",
+       "note": "hen is an informal, chiefly Scottish, word for a woman"
+      },
+      {
+       "words": "will be",
+       "at": 17,
+       "gives": "LLBE",
+       "note": "'will be' shortens to 'LL BE in speech, as in 'she'll be'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strong-willed woman is sure to be let in.",
+     "walkthrough": "'Woman will' hints at SHE'LL, but the contraction covers 'will be' only. The clue builds the form entered, one letter short of the answer.",
+     "definitionFit": "Someone who is recklessly set on a course will let nothing stop them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "admitted"
+    }
    }
   },
   {
@@ -68,6 +132,57 @@
    "clue": {
     "text": "Animal is caught in tangle",
     "enumeration": "4"
+   },
+   "solution": "ORSE",
+   "alteration": {
+    "from": "HORSE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Animal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "caught in",
+       "at": 10,
+       "note": "something caught in a trap is held within it, so one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tangle",
+       "at": 20,
+       "gives": "ORE",
+       "note": "tangle is a coarse seaweed, and ore is an old spelling of oar, also a seaweed"
+      },
+      {
+       "words": "is",
+       "at": 7,
+       "gives": "S",
+       "note": "'is' shortens to 'S, as in 'it's'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A creature has become trapped in a net or thicket.",
+     "walkthrough": "Tangle is a seaweed here, not a knot. The clue builds the form entered, which lacks one letter of the animal.",
+     "definitionFit": "This hoofed creature, ridden or put to a cart, is one example."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tangle"
+    }
    }
   },
   {
@@ -80,6 +195,74 @@
    "length": 12,
    "clue": {
     "text": "Strange nameless protozoon, deep sea-bed's where it's found (12, two words)"
+   },
+   "solution": "EZOODOOPRETP",
+   "alteration": {
+    "from": "PTEROPOD OOZE",
+    "steps": [
+     {
+      "op": "reversal",
+      "gives": "EZOODOPORETP"
+     },
+     {
+      "op": "move"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sea-bed's where it's found",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Strange",
+       "at": 0,
+       "note": "strange means odd or unfamiliar, so the letters take on an unfamiliar order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "nameless",
+         "at": 8,
+         "note": "nameless means without a name, and N is the abbreviation for name, so an N goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "protozoon",
+         "at": 17,
+         "gives": "PROTOZOON",
+         "note": "a protozoon is a single-celled creature, spelt out here before a letter goes"
+        },
+        {
+         "gives": "N",
+         "note": "N is the abbreviation for name"
+        }
+       ]
+      },
+      {
+       "words": "deep",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unidentified microscopic creature has been discovered living on the ocean floor.",
+     "walkthrough": "'Deep' reads as part of 'deep sea-bed', but the comma hides the break: it is the last of the jumbled letters.",
+     "definitionFit": "It is a deposit on the ocean floor, made largely of the shells of tiny swimming molluscs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "deep"
+    }
    }
   },
   {
@@ -93,6 +276,54 @@
    "clue": {
     "text": "Voter, we hear, is opposed",
     "enumeration": "5"
+   },
+   "solution": "RLAOP",
+   "alteration": {
+    "from": "POLAR",
+    "steps": [
+     {
+      "op": "reversal",
+      "gives": "RALOP"
+     },
+     {
+      "op": "move"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "opposed",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "POLAR",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 7,
+       "note": "'we hear' means the word is taken by ear, not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Voter",
+       "at": 0,
+       "gives": "POLLER",
+       "note": "one who casts a vote at a poll can be called a poller"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A member of the electorate is reported to be against something.",
+     "definitionFit": "Two things at opposite extremes, like north and south, are directly contrary."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "opposed"
+    }
    }
   },
   {
@@ -106,6 +337,54 @@
    "clue": {
     "text": "Reject incomplete answer",
     "enumeration": "4"
+   },
+   "solution": "REPL",
+   "alteration": {
+    "from": "REPEL",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reject",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "incomplete",
+       "at": 7,
+       "note": "incomplete means not all there, so the word stops before its end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "answer",
+       "at": 18,
+       "gives": "REPLY",
+       "note": "to answer someone is to reply"
+      },
+      {
+       "gives": "Y"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An instruction to turn down a response that has parts missing.",
+     "walkthrough": "The clue builds the form entered, one letter short of the word defined.",
+     "definitionFit": "To drive back or refuse to accept an advance is to rebuff it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "answer"
+    }
    }
   },
   {
@@ -118,6 +397,60 @@
    "length": 8,
    "clue": {
     "text": "Inferior corn is apt to be loaded with trouble (8, two words)"
+   },
+   "solution": "SNDELIAT",
+   "alteration": {
+    "from": "TAIL ENDS",
+    "steps": [
+     {
+      "op": "reversal",
+      "gives": "SDNELIAT"
+     },
+     {
+      "op": "move"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inferior corn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to be loaded with",
+       "at": 21,
+       "note": "something loaded has cargo put into it, so one piece is packed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "is apt",
+       "at": 14,
+       "gives": "TENDS",
+       "note": "if something is apt to happen, it tends to"
+      },
+      {
+       "words": "trouble",
+       "at": 39,
+       "gives": "AIL",
+       "note": "to ail is to trouble or afflict, as in 'what ails you?'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Poor-quality grain usually brings a heap of problems.",
+     "walkthrough": "'Apt to be' reads as one phrase; the join falls before 'to be loaded with'.",
+     "definitionFit": "They are the light, poor grains blown aside or left over when the good grain is dressed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "loaded"
+    }
    }
   },
   {
@@ -131,6 +464,62 @@
    "clue": {
     "text": "Don't make noise and upset baby — that's mean",
     "enumeration": "6"
+   },
+   "solution": "YBABHS",
+   "alteration": {
+    "from": "SHABBY",
+    "steps": [
+     {
+      "op": "reversal",
+      "gives": "YBBAHS"
+     },
+     {
+      "op": "move"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mean",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Don't make noise",
+       "at": 0,
+       "gives": "SH",
+       "note": "sh is what you say to ask for quiet"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "upset",
+         "at": 21,
+         "note": "upset means knocked over or disturbed, so the letters are disturbed from their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "baby",
+         "at": 27
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told off for making a din that has left an infant crying.",
+     "definitionFit": "Treating someone in a mean, unworthy way is a low trick."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mean"
+    }
    }
   },
   {
@@ -144,6 +533,68 @@
    "clue": {
     "text": "Arm's the wrong way on bass horn",
     "enumeration": "5"
+   },
+   "solution": "BEEPE",
+   "alteration": {
+    "from": "BEEPER",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "horn",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 20,
+       "note": "'on' places one piece next to another, following it in the line"
+      }
+     ],
+     "parts": [
+      {
+       "words": "bass",
+       "at": 23,
+       "gives": "B"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "the wrong way",
+         "at": 6,
+         "note": "the wrong way means in the opposite direction, so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Arm's",
+         "at": 0,
+         "gives": "EPEE",
+         "note": "an arm is a weapon, and an epee is a fencing sword"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician is holding a big brass instrument awkwardly.",
+     "walkthrough": "'Bass horn' looks like one instrument, but the two words part company. The clue builds the form entered, one letter short.",
+     "definitionFit": "A car's hooter makes this sort of sharp warning noise."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Arm's"
+    }
    }
   },
   {
@@ -157,6 +608,72 @@
    "clue": {
     "text": "In a gathering of skeletons would one like an affectionate welcome?",
     "enumeration": "7"
+   },
+   "solution": "LADIROC",
+   "alteration": {
+    "from": "CORDIAL",
+    "steps": [
+     {
+      "op": "reversal",
+      "gives": "LAIDROC"
+     },
+     {
+      "op": "move"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like an affectionate welcome",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "'in' puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a gathering of skeletons",
+       "at": 3,
+       "gives": "CORAL",
+       "note": "a reef is a mass of the hard skeletons of tiny sea creatures, and this is its material"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "would",
+         "at": 28,
+         "gives": "D",
+         "note": "'would' shortens to 'D, as in 'she'd'"
+        },
+        {
+         "words": "one",
+         "at": 34,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Would you enjoy being hugged by a crowd of bony figures?",
+     "walkthrough": "'Like' reads as the verb 'enjoy', but it opens the definition and means 'similar to'.",
+     "definitionFit": "A warm and friendly greeting is described by this adjective."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "skeletons"
+    }
    }
   },
   {
@@ -170,6 +687,66 @@
    "clue": {
     "text": "Beginning with mother, and not really an early ancestor",
     "enumeration": "7"
+   },
+   "solution": "NAMWNAD",
+   "alteration": {
+    "from": "DAWN-MAN",
+    "steps": [
+     {
+      "op": "reversal",
+      "gives": "NAMNWAD"
+     },
+     {
+      "op": "move"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not really an early ancestor",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 10,
+       "note": "'with' sets one piece beside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Beginning",
+       "at": 0,
+       "gives": "DAWN",
+       "note": "the dawn of something is its beginning"
+      },
+      {
+       "words": "mother",
+       "at": 15,
+       "gives": "MA",
+       "note": "ma is an informal word for mother"
+      },
+      {
+       "words": "and",
+       "at": 23,
+       "gives": "N",
+       "note": "'and' is often cut down to 'N, as in 'rock 'n' roll'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A family tree starts with a mother who turns out not to be a forebear.",
+     "walkthrough": "'Not really' matters: this was the name given to Piltdown man, the supposed early human found in Sussex, England, and exposed as a hoax in 1953.",
+     "definitionFit": "Piltdown's fossil skull was hailed as a primitive human but proved to be a fake."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Beginning"
+    }
    }
   },
   {
@@ -183,6 +760,74 @@
    "clue": {
     "text": "I may represent the family against the heartless master",
     "enumeration": "5"
+   },
+   "solution": "METTO",
+   "alteration": {
+    "from": "TOTEM",
+    "steps": [
+     {
+      "op": "reversal",
+      "gives": "METOT"
+     },
+     {
+      "op": "move"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "I may represent the family",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "against",
+       "at": 27,
+       "gives": "TO",
+       "note": "'to' can mean against, as in 'back to the wall'"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "heartless",
+         "at": 39,
+         "note": "heartless means having lost the heart, so the centre goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the",
+         "at": 35,
+         "gives": "THE",
+         "note": "the word itself, before its centre goes"
+        },
+        {
+         "gives": "H",
+         "note": "the letter at the centre of the word"
+        }
+       ]
+      },
+      {
+       "words": "master",
+       "at": 49,
+       "gives": "M"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A relative offers to speak up for the household against a cruel employer.",
+     "walkthrough": "'Heartless' seems to describe the master, but it works on the word before it.",
+     "definitionFit": "An animal or plant can be the emblem of a clan, standing for all its members."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "heartless"
+    }
    }
   },
   {
@@ -196,6 +841,64 @@
    "clue": {
     "text": "Cut a disc from passage in \"Bonaparte's Retreat\"",
     "enumeration": "6"
+   },
+   "solution": "NPAART",
+   "alteration": {
+    "from": "TRAPAN",
+    "steps": [
+     {
+      "op": "reversal",
+      "gives": "NAPART"
+     },
+     {
+      "op": "move"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cut a disc from",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Retreat",
+       "at": 40,
+       "note": "to retreat is to go back, so the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "passage in",
+         "at": 16,
+         "note": "a passage is an extract, so a run of neighbouring letters is taken from within"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Bonaparte's",
+         "at": 28
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has snipped a circle out of a page of a Napoleonic history.",
+     "walkthrough": "This is a variant spelling of the surgeon's word; the title's capital letters disguise a plain instruction.",
+     "definitionFit": "A surgeon who removes a round piece of the skull uses this verb, here in its variant spelling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "passage"
+    }
    }
   },
   {
@@ -209,6 +912,79 @@
    "clue": {
     "text": "Black, with zero luminance and energy — that's all about space one needs",
     "enumeration": "8"
+   },
+   "solution": "ELOWROOM",
+   "alteration": {
+    "from": "ELBOW-ROOM",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "space one needs",
+      "at": 57
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "that's all about",
+       "at": 40,
+       "note": "'all about' can mean all turned round, so the whole run is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Black",
+         "at": 0,
+         "gives": "MOOR",
+         "note": "Moor is an old word for a dark-skinned person, as in Shakespeare's Othello"
+        },
+        {
+         "words": "with",
+         "at": 7,
+         "gives": "W"
+        },
+        {
+         "words": "zero",
+         "at": 12,
+         "gives": "O",
+         "note": "O looks like the figure nought"
+        },
+        {
+         "words": "luminance",
+         "at": 17,
+         "gives": "L",
+         "note": "L is the symbol for luminance in physics"
+        },
+        {
+         "words": "energy",
+         "at": 31,
+         "gives": "E",
+         "note": "E is the symbol for energy in physics"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An astronomer sums up the dark emptiness of the cosmos.",
+     "walkthrough": "'Space' is not the cosmos but room to move. The clue builds the form entered, one letter short.",
+     "definitionFit": "To move freely in a crowd, a person wants enough freedom around the body."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "space"
+    }
    }
   },
   {
@@ -222,6 +998,55 @@
    "clue": {
     "text": "What's left is lifelike, not a list",
     "enumeration": "4"
+   },
+   "solution": "REIC",
+   "alteration": {
+    "from": "RELIC",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What's left",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not",
+       "at": 25,
+       "note": "'not' rules something out, so those letters are left out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "lifelike",
+       "at": 15,
+       "gives": "REALISTIC",
+       "note": "a lifelike portrait is a realistic one"
+      },
+      {
+       "words": "a list",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The remainder is true to nature rather than a catalogue.",
+     "walkthrough": "The clue builds the form entered, one letter short of the word defined.",
+     "definitionFit": "Something surviving from a past age is a remnant of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    }
    }
   },
   {
@@ -235,6 +1060,54 @@
    "clue": {
     "text": "Unexciting place to watch games, reportedly",
     "enumeration": "5"
+   },
+   "solution": "DIAST",
+   "alteration": {
+    "from": "STAID",
+    "steps": [
+     {
+      "op": "reversal",
+      "gives": "DIATS"
+     },
+     {
+      "op": "move"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Unexciting",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "STAID",
+     "indicators": [
+      {
+       "text": "reportedly",
+       "at": 33,
+       "note": "'reportedly' means as told by others, so the word is taken by its sound"
+      }
+     ],
+     "parts": [
+      {
+       "words": "place to watch games",
+       "at": 11,
+       "gives": "STADE",
+       "note": "a stade is a stadium, a word English took from French"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People say that a certain sports ground is a dull venue.",
+     "definitionFit": "A sober, sedate person with settled habits is dull company."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "place"
+    }
    }
   },
   {
@@ -247,6 +1120,52 @@
    "length": 12,
    "clue": {
     "text": "Poor time to castle, in view of king's position (12, three words)"
+   },
+   "solution": "IOTMSECTATEL",
+   "alteration": {
+    "from": "L'ETAT C'EST MOI",
+    "steps": [
+     {
+      "op": "reversal",
+      "gives": "IOMTSECTATEL"
+     },
+     {
+      "op": "move"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "view of king's position",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Poor",
+       "at": 0,
+       "note": "poor means badly made, so the letters are badly arranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "time to castle",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chess player picks the wrong moment to move the king and rook.",
+     "walkthrough": "The chess is a disguise. The king is Louis XIV of France, to whom this saying, 'I am the state', is attributed.",
+     "definitionFit": "Louis XIV is said to have summed up his absolute power in these French words."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "castle"
+    }
    }
   },
   {
@@ -260,6 +1179,38 @@
    "clue": {
     "text": "Great corn, in general",
     "enumeration": "4"
+   },
+   "solution": "GRAN",
+   "alteration": {
+    "from": "GRAIN",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Great",
+      "at": 0,
+      "meaning": "the word for great in Italian phrases such as the one shortened to GT, a fast touring car"
+     },
+     {
+      "text": "corn, in general",
+      "at": 6,
+      "meaning": "cereal seed of every kind, such as wheat, oats or barley"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Great' leads to the shorter form entered, 'corn, in general' to the full answer, one letter longer.",
+     "definitionFit": "Cereal seed of every kind is the full word; the form entered is Italian for large or grand, as in GT cars."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "general"
+    }
    }
   },
   {
@@ -273,6 +1224,49 @@
    "clue": {
     "text": "Is a neat scrawny? _____ it",
     "enumeration": "7"
+   },
+   "solution": "SAINATE",
+   "alteration": {
+    "from": "SAGINATE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "_____ it",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "scrawny",
+       "at": 10,
+       "note": "scrawny means in poor, ragged shape, so the letters lose their proper shape"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Is a neat",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A farmer is advised what to do about a thin cow.",
+     "walkthrough": "Neat is an old word for an ox or cow. Read whole, the clue tells you what to do with a skinny one. The clue builds the form entered, one letter short.",
+     "definitionFit": "The missing verb means to fatten, which is what a skinny ox needs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "neat"
+    }
    }
   },
   {
@@ -286,6 +1280,49 @@
    "clue": {
     "text": "An art lover? No, some other type",
     "enumeration": "5"
+   },
+   "solution": "HERTY",
+   "alteration": {
+    "from": "HEARTY",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An art lover? No",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "some",
+       "at": 18,
+       "note": "'some' means a part of, so only part of the following letters is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "other type",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "This person is no gallery-goer but a different sort altogether.",
+     "walkthrough": "British universities once divided students into aesthetes and their sporty opposites. The clue builds the form entered, one letter short.",
+     "definitionFit": "At Oxford a sporty student of this kind was the opposite of an aesthete."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "type"
+    }
    }
   },
   {
@@ -299,6 +1336,69 @@
    "clue": {
     "text": "Eat almost the whole basket",
     "enumeration": "4"
+   },
+   "solution": "LOAG",
+   "alteration": {
+    "from": "GOAL",
+    "steps": [
+     {
+      "op": "reversal",
+      "gives": "LAOG"
+     },
+     {
+      "op": "move"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "basket",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Eat",
+       "at": 0,
+       "gives": "GO",
+       "note": "to go can mean to eat, as in 'I could go a sandwich'"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 4,
+         "note": "almost means not quite, so the last letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the whole",
+         "at": 11,
+         "gives": "ALL",
+         "note": "the whole of something is all of it"
+        },
+        {
+         "gives": "L",
+         "note": "the final letter, lost when the word is not quite complete"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hungry picnicker polishes off nearly everything in the hamper.",
+     "walkthrough": "The basket hangs from a hoop on a basketball court, not from a picnicker's arm.",
+     "definitionFit": "In basketball, getting the ball through the hoop is a score."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "basket"
+    }
    }
   },
   {
@@ -311,6 +1411,54 @@
    "length": 7,
    "clue": {
     "text": "Boy playing with lion belongs here? (7, two words)"
+   },
+   "solution": "LOOYBIN",
+   "alteration": {
+    "from": "LOONY BIN",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "belongs here",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "playing with",
+       "at": 4,
+       "note": "playing with things means moving them about, so the letters are moved about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Boy",
+       "at": 0
+      },
+      {
+       "words": "lion",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lad is romping with a big cat in a place meant for them.",
+     "walkthrough": "The question mark softens the definition: only someone crazy would play with a lion. The clue builds the form entered, one letter short.",
+     "definitionFit": "An old, offensive slang name for an asylum: where such a reckless lad would be put."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "absurd",
+     "misdirectedWord": "playing"
+    }
    }
   },
   {
@@ -322,11 +1470,50 @@
    },
    "length": 5,
    "clue": {
-    "text": "This wil bore any of three ways",
-    "enumeration": "5",
-    "asPrinted": [
-     "wil"
+    "text": "This will bore any of three ways",
+    "enumeration": "5"
+   },
+   "solution": "EORNS",
+   "alteration": {
+    "from": "SNORE",
+    "steps": [
+     {
+      "op": "reversal",
+      "gives": "ERONS"
+     },
+     {
+      "op": "move"
+     }
     ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This will bore",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "S N OR E",
+     "parts": [
+      {
+       "words": "any of three ways",
+       "at": 15,
+       "note": "the ways are points of the compass, and 'any of' offers a choice between three"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drill can make a hole in whichever of three directions you choose.",
+     "walkthrough": "The ways are south, north and east, with 'or' before the last. The boring is tedium, not drilling.",
+     "definitionFit": "Something tedious enough to send you to sleep is informally called by this name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bore"
+    }
    }
   },
   {
@@ -340,6 +1527,67 @@
    "clue": {
     "text": "Kitchen utensil — this one could be clad with iron",
     "enumeration": "7"
+   },
+   "solution": "NORDLCA",
+   "alteration": {
+    "from": "CALDRON",
+    "steps": [
+     {
+      "op": "reversal",
+      "gives": "NORDLAC"
+     },
+     {
+      "op": "move"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kitchen utensil",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "could be",
+       "at": 27,
+       "note": "'could be' says that one set of letters can be rearranged into another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "clad",
+         "at": 36
+        },
+        {
+         "words": "iron",
+         "at": 46
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 23,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cooking pot might be given a tough metal coating.",
+     "walkthrough": "'This' is the answer: its letters and 'one' together can be rearranged as 'clad' with 'iron'.",
+     "definitionFit": "It is a large pot for boiling, in a variant spelling with no U."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "clad"
+    }
    }
   },
   {
@@ -352,6 +1600,74 @@
    "length": 8,
    "clue": {
     "text": "Barrel under water in pool is an impediment (8, two words)"
+   },
+   "solution": "SPEEBUMP",
+   "alteration": {
+    "from": "SPEED BUMP",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an impediment",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 19,
+       "note": "'in' puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pool",
+       "at": 22,
+       "gives": "SUMP",
+       "note": "a sump is a pit or pool where liquid collects"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "under",
+         "at": 7,
+         "note": "in a down answer, under means lower in the column, so later"
+        }
+       ],
+       "parts": [
+        {
+         "words": "water",
+         "at": 13,
+         "gives": "PEE",
+         "note": "to make water is to pee"
+        },
+        {
+         "words": "Barrel",
+         "at": 0,
+         "gives": "B"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sunken cask is getting in the way of swimmers.",
+     "walkthrough": "The clue builds the form entered, one letter short of the answer.",
+     "definitionFit": "This ridge across a road hinders drivers and makes them slow down."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "water"
+    }
    }
   },
   {
@@ -365,6 +1681,51 @@
    "clue": {
     "text": "Reduce pressure on one covering up?",
     "enumeration": "6"
+   },
+   "solution": "RELIEV",
+   "alteration": {
+    "from": "RELIEVE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reduce pressure on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 32,
+       "note": "in a down answer, up means the letters climb the column, so they read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one covering",
+       "at": 19,
+       "gives": "VEILER",
+       "note": "someone who veils a thing covers it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Go easy on somebody who is hiding the truth.",
+     "walkthrough": "'Covering up' looks like hiding a scandal, but the two words do separate jobs. The clue builds the form entered, one letter short.",
+     "definitionFit": "To ease someone's burden is to lighten the strain they are under."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "covering"
+    }
    }
   },
   {
@@ -377,6 +1738,72 @@
    "length": 10,
    "clue": {
     "text": "Pieces to replace two standards in singer's routines (10, two words)"
+   },
+   "solution": "STRAPEARPS",
+   "alteration": {
+    "from": "SPARE PARTS",
+    "steps": [
+     {
+      "op": "reversal",
+      "gives": "STRAPERAPS"
+     },
+     {
+      "op": "move"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pieces to replace",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 32,
+       "note": "'in' puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "singer's routines",
+       "at": 35,
+       "gives": "SETS",
+       "note": "the groups of songs a singer performs are sets"
+      },
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "two",
+         "at": 18,
+         "note": "'two' says the piece is wanted twice, so it is used once and then again"
+        }
+       ],
+       "parts": [
+        {
+         "words": "standards",
+         "at": 22,
+         "gives": "PAR",
+         "note": "par is a standard, the level that is expected"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "New songs are chosen in place of two old favourites in a cabaret act.",
+     "walkthrough": "The two standards go in at different places. A standard here is a level, not a well-known song.",
+     "definitionFit": "These components are kept in store in case the ones in a machine fail."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "standards"
+    }
    }
   },
   {
@@ -390,6 +1817,67 @@
    "clue": {
     "text": "In East End, love's refrain",
     "enumeration": "7"
+   },
+   "solution": "EPETEND",
+   "alteration": {
+    "from": "REPETEND",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "refrain",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "'in' puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "East",
+         "at": 3,
+         "gives": "E"
+        },
+        {
+         "words": "End",
+         "at": 8,
+         "gives": "END",
+         "note": "the word itself, not the London district"
+        }
+       ]
+      },
+      {
+       "words": "love's",
+       "at": 13,
+       "gives": "PET",
+       "note": "love and pet are both terms of endearment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A love song's chorus is heard in the streets of London.",
+     "walkthrough": "'East End', a Cockney district of London, suggests a dropped H; it is only a compass point and a word. The clue builds the form entered, one letter short.",
+     "definitionFit": "A musical phrase or burden that comes round again and again is this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "refrain"
+    }
    }
   },
   {
@@ -403,6 +1891,54 @@
    "clue": {
     "text": "Pen and pigeon party in Pennsylvania",
     "enumeration": "10"
+   },
+   "solution": "LLBARELLOR",
+   "alteration": {
+    "from": "ROLLERBALL",
+    "steps": [
+     {
+      "op": "reversal",
+      "gives": "LLABRELLOR"
+     },
+     {
+      "op": "move"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "pigeon",
+       "at": 8,
+       "gives": "ROLLER",
+       "note": "a roller is a breed of pigeon that tumbles over in flight"
+      },
+      {
+       "words": "party in Pennsylvania",
+       "at": 15,
+       "gives": "BALL",
+       "note": "a ball is a dance or party; the American state suggests the American slang sense of a good time"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Birds and a swan gather for a celebration in an American state.",
+     "walkthrough": "'Pen' could be a female swan beside the pigeon, but it is something to write with. The place name adds little beyond an American flavour.",
+     "definitionFit": "It writes with a small rotating sphere that carries liquid ink to the paper."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Pen"
+    }
    }
   },
   {
@@ -416,6 +1952,57 @@
    "clue": {
     "text": "Russian in old empire to gather plants",
     "enumeration": "8"
+   },
+   "solution": "HRBORISE",
+   "alteration": {
+    "from": "HERBORISE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to gather plants",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 8,
+       "note": "'in' puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "old empire",
+       "at": 11,
+       "gives": "HRE",
+       "note": "HRE is the abbreviation for the Holy Roman Empire"
+      },
+      {
+       "words": "Russian",
+       "at": 0,
+       "gives": "BORIS",
+       "note": "Boris is a Russian man's name, as in Boris Godunov"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A botanist from Moscow travels through a vanished realm collecting specimens.",
+     "walkthrough": "The clue builds the form entered, one letter short of the verb defined.",
+     "definitionFit": "Someone who goes out botanising collects specimens for study."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Russian"
+    }
    }
   },
   {
@@ -429,6 +2016,58 @@
    "clue": {
     "text": "Trap game with it under tree",
     "enumeration": "7"
+   },
+   "solution": "LIMETIG",
+   "alteration": {
+    "from": "LIME-TWIG",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trap",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "under",
+       "at": 18,
+       "note": "in a down answer, under means lower in the column, so later"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tree",
+       "at": 24,
+       "gives": "LIME",
+       "note": "the lime, or linden, is a tree"
+      },
+      {
+       "words": "game with it",
+       "at": 5,
+       "gives": "TIG",
+       "note": "tig is a children's chasing game, also called tag, in which one player is 'it'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hunter sets a snare beneath the branches to catch animals.",
+     "walkthrough": "'It' is the chaser in a playground game. The clue builds the form entered, one letter short.",
+     "definitionFit": "A branch smeared with sticky birdlime catches birds that settle on it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "game"
+    }
    }
   },
   {
@@ -442,6 +2081,47 @@
    "clue": {
     "text": "Lower part whose removal might make root decay",
     "enumeration": "7"
+   },
+   "solution": "ONDOCES",
+   "alteration": {
+    "from": "SECONDO",
+    "steps": [
+     {
+      "op": "reversal",
+      "gives": "ODNOCES"
+     },
+     {
+      "op": "move"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lower part",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "SECOND O",
+     "parts": [
+      {
+       "words": "whose removal might make root decay",
+       "at": 11,
+       "note": "take away one letter of 'root' and you have 'rot', which means decay"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Taking off the base of a plant could cause it to go bad underground.",
+     "walkthrough": "'Part' is a musical one: the lower of the two in a piano duet.",
+     "definitionFit": "In a piano duet, the player at the bass end of the keyboard takes this role."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    }
    }
   },
   {
@@ -455,6 +2135,72 @@
    "clue": {
     "text": "In a wagon you'll find one Australian islander",
     "enumeration": "7"
+   },
+   "solution": "AWAIIAN",
+   "alteration": {
+    "from": "HAWAIIAN",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "islander",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "'in' puts one piece inside another"
+      },
+      {
+       "text": "you'll find",
+       "at": 11,
+       "note": "'you'll find' says what is there to be discovered within"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a wagon",
+       "at": 3,
+       "gives": "AWAIN",
+       "note": "a wain is a farm wagon, and 'a' comes with it"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "one",
+         "at": 23,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        },
+        {
+         "words": "Australian",
+         "at": 27,
+         "gives": "A"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Tasmanian, perhaps, is riding in a cart.",
+     "walkthrough": "'Australian islander' suggests a Tasmanian; the Australian is only a letter. The clue builds the form entered, one letter short.",
+     "definitionFit": "Someone from Honolulu lives in a Pacific archipelago."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Australian"
+    }
    }
   },
   {
@@ -468,6 +2214,68 @@
    "clue": {
     "text": "A rule in children's game",
     "enumeration": "6"
+   },
+   "solution": "STORTA",
+   "alteration": {
+    "from": "TAROTS",
+    "steps": [
+     {
+      "op": "reversal",
+      "gives": "STORAT"
+     },
+     {
+      "op": "move"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "game",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 7,
+       "note": "'in' puts one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "children's",
+       "at": 10,
+       "gives": "TOTS",
+       "note": "tots are small children"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "A",
+         "at": 0
+        },
+        {
+         "words": "rule",
+         "at": 2,
+         "gives": "R"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Playground fun has a regulation that everyone must follow.",
+     "walkthrough": "'Children's game' reads as one thing, but the game is a card game for adults.",
+     "definitionFit": "This old card game is played with a pack that includes picture trumps."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "children's"
+    }
    }
   },
   {
@@ -481,6 +2289,48 @@
    "clue": {
     "text": "One wouldn't be seen in church with this bird",
     "enumeration": "5"
+   },
+   "solution": "NOPCA",
+   "alteration": {
+    "from": "CAPON",
+    "steps": [
+     {
+      "op": "reversal",
+      "gives": "NOPAC"
+     },
+     {
+      "op": "move"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bird",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "CAP ON",
+     "parts": [
+      {
+       "words": "One wouldn't be seen in church with this",
+       "at": 0,
+       "note": "by custom a man bares his head when he goes in to worship"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nobody would dare take a certain feathered creature to a service.",
+     "walkthrough": "'With this' leads on to the bird, but on its own it tells of a man's headgear.",
+     "definitionFit": "This is a castrated cockerel, fattened for the table."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "this"
+    }
    }
   },
   {
@@ -494,6 +2344,49 @@
    "clue": {
     "text": "Buggy to let for a casual trip",
     "enumeration": "5"
+   },
+   "solution": "TOTLE",
+   "alteration": {
+    "from": "TOOTLE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a casual trip",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Buggy",
+       "at": 0,
+       "note": "buggy software is full of faults, so the letters come out wrongly ordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to let",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A light carriage is available for hire for a leisurely outing.",
+     "walkthrough": "The buggy is not a carriage: it is the word for a program with faults. The clue builds the form entered, one letter short.",
+     "definitionFit": "A leisurely drive with no hurry about it is known informally by this word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Buggy"
+    }
    }
   },
   {
@@ -507,6 +2400,55 @@
    "clue": {
     "text": "Border of dull gold on a cloak",
     "enumeration": "4"
+   },
+   "solution": "MATA",
+   "alteration": {
+    "from": "MANTA",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ],
+    "builds": "entered"
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cloak",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 20,
+       "note": "in a down answer, a piece on another stands above it, so comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Border of dull gold",
+       "at": 0,
+       "gives": "MAT",
+       "note": "a mat is a border of dull gold, or of card, round a framed picture"
+      },
+      {
+       "words": "a",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A garment is trimmed with tarnished golden thread.",
+     "walkthrough": "The gold trims a picture, not a garment. The clue builds the form entered, one letter short.",
+     "definitionFit": "In Spain and Latin America, this is a wrap or shawl worn round the shoulders."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Border"
+    }
    }
   }
  ]
