@@ -52,7 +52,8 @@
   "check": "38 entries, 88 crossings, 0 conflicts"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -145,7 +146,6 @@
      "definitionFit": "A triathlete competes in swimming, cycling and running in one race, so is an all-round athlete."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "coat"
     },
@@ -230,7 +230,6 @@
      "definitionFit": "In cricket a run-out is one of the ways a batsman is dismissed."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Dismissal"
     },
@@ -327,7 +326,6 @@
      "definitionFit": "Situatedness is the condition of being embedded in, and shaped by, a particular context or surroundings."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "nutter"
     },
@@ -438,7 +436,6 @@
      "definitionFit": "An easement is a legal right over someone else's land, such as a right of way."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "meant"
     },
@@ -506,7 +503,6 @@
      "definitionFit": "Lanose, from Latin lana, wool, describes something covered in woolly hair."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "organ"
     },
@@ -582,7 +578,6 @@
      "definitionFit": "Weariful, now dated, means causing weariness, wearisome and dull."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "involved"
     },
@@ -657,7 +652,6 @@
      "definitionFit": "A subman is a creature below the human level, here a primitive ancestor of humankind."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "hospital"
     },
@@ -734,7 +728,6 @@
      "definitionFit": "A stash is a secret hoard, often of illegal drugs."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Drug"
@@ -805,7 +798,6 @@
      "definitionFit": "Bushtits are tiny long-tailed songbirds of western North America."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "shoot"
     },
@@ -901,7 +893,6 @@
      "definitionFit": "Millibars measure atmospheric pressure and label the isobars on a weather map."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "worried"
     },
@@ -1002,7 +993,6 @@
      "definitionFit": "Engrossers are things or people that engross, absorbing all one's attention."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "angry"
     },
@@ -1091,7 +1081,6 @@
      "definitionFit": "Music that sends you transports you with delight, which is exactly what enrapturing means."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "up"
     },
@@ -1169,7 +1158,6 @@
      "definitionFit": "To pop off can mean to doze off suddenly, as well as to die or leave quickly."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "Little"
     },
@@ -1276,7 +1264,6 @@
      "definitionFit": "In Kant a noumenon is a thing in itself beyond the senses; the soul is the classic example."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Soul"
@@ -1306,7 +1293,8 @@
      {
       "op": "deletion"
      }
-    ]
+    ],
+    "builds": "entered"
    },
    "annotation": {
     "definitions": [
@@ -1319,62 +1307,45 @@
      "op": "charade",
      "parts": [
       {
-       "gives": "T",
-       "note": "the letter this clue drops from the grid, twice"
+       "words": "A",
+       "at": 0,
+       "gives": "A"
       },
       {
        "op": "container",
+       "indicators": [
+        {
+         "text": "holding",
+         "at": 9,
+         "note": "holding something means having it in one's grasp, so one piece wraps round another"
+        }
+       ],
        "parts": [
         {
-         "op": "charade",
-         "parts": [
-          {
-           "words": "A",
-           "at": 0,
-           "note": "taken as written"
-          },
-          {
-           "op": "container",
-           "indicators": [
-            {
-             "text": "holding",
-             "at": 9,
-             "note": "the knight's title holds the letter for Spain inside it"
-            }
-           ],
-           "parts": [
-            {
-             "words": "knight",
-             "at": 2,
-             "gives": "SIR",
-             "note": "a knight is addressed as Sir"
-            },
-            {
-             "words": "Spain",
-             "at": 17,
-             "gives": "E",
-             "note": "E is Spain's international vehicle code"
-            }
-           ]
-          }
-         ]
+         "words": "knight",
+         "at": 2,
+         "gives": "SIR",
+         "note": "a knight is addressed as Sir"
         },
         {
-         "gives": "T",
-         "note": "the second dropped T"
+         "words": "Spain",
+         "at": 17,
+         "gives": "E",
+         "note": "E is Spain's international vehicle registration code, from España"
         }
        ]
       }
      ]
     },
     "explanation": {
-     "surface": "A Spanish-loving knight whose food is the more appetising.",
-     "definitionFit": "Food that is tastier has more flavour and so pleases the palate more."
+     "surface": "A chivalrous soldier who has conquered Spain is considered the more appetising.",
+     "walkthrough": "The wordplay gives only the shortened form that goes in the grid; the definition and the 7 in brackets belong to the full word, which has one letter, used twice, left out.",
+     "definitionFit": "Food with more flavour is more pleasing to eat, and the palate stands for the sense that judges it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
-     "misdirectedWord": "knight"
+     "joke": "absurd",
+     "misdirectedWord": "holding"
     },
     "hiddenLetter": {
      "kind": "omitted",
@@ -1458,7 +1429,6 @@
      "definitionFit": "Thaneship is the office or condition of a thane, a Scottish chief holding land from the king."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "given"
     },
@@ -1567,7 +1537,6 @@
      "definitionFit": "Bristlebirds are shy Australian songbirds with bristles at the base of the bill."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "songster"
@@ -1645,7 +1614,6 @@
      "definitionFit": "The nuthatches, genus Sitta, are named for hacking at nuts, so pecking at nuts describes them."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "misdirectedWord": "dry"
     },
@@ -1729,7 +1697,6 @@
      "definitionFit": "Stonehorse is an old dialect word for an ungelded horse, a stallion."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "hand"
     },
@@ -1808,7 +1775,6 @@
      "definitionFit": "To obtain something is to acquire or get hold of it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Gets"
     },
@@ -1893,7 +1859,6 @@
      "definitionFit": "Strumming is a way of playing a guitar by sweeping the fingers across the strings."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "absorbed"
     },
@@ -1980,7 +1945,6 @@
      "definitionFit": "An auditress is a female auditor, whose job is checking accounts for irregularities."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "misdirectedWord": "thrown"
     },
@@ -2080,7 +2044,6 @@
      "definitionFit": "Dilation is the process of widening or enlarging, as of the pupils."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "racket"
     },
@@ -2168,7 +2131,6 @@
      "definitionFit": "Endothelia are the thin cell layers lining blood vessels and the heart, a kind of tissue."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "tissue"
     },
@@ -2250,7 +2212,6 @@
      "definitionFit": "Otarine means belonging to the eared seals, the family that includes sea lions."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "absurd",
      "misdirectedWord": "ball"
@@ -2338,7 +2299,6 @@
      "definitionFit": "An enprint is a standard photographic print made larger than the negative."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "Number"
     },
@@ -2414,7 +2374,6 @@
      "definitionFit": "Entropy is the thermodynamic quantity that measures how disordered a system is."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "Nurse"
     },
@@ -2483,7 +2442,6 @@
      "definitionFit": "In Scots to pettle is to pamper or indulge, which spoils a child as ruin can mean."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "ruin"
@@ -2554,7 +2512,6 @@
      "definitionFit": "Cretin was an old medical term for a person with a thyroid-related impairment."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "handicapped"
     },
@@ -2633,7 +2590,6 @@
      "definitionFit": "Anele is an archaic verb for administering the last rites, anointing someone near death."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "misdirectedWord": "finally"
     },
@@ -2707,7 +2663,6 @@
      "definitionFit": "Reeler is a name for the grasshopper warbler, from its reeling song."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     },
     "hiddenLetter": {
@@ -2792,7 +2747,6 @@
      "definitionFit": "In law to estrepe is to commit waste on an estate, felling timber and damaging property."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "Energy"
     },
@@ -2877,7 +2831,6 @@
      "definitionFit": "Dassie is the South African name for the rock hyrax, sometimes called a rock rabbit."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "pass"
     },
@@ -2947,7 +2900,6 @@
      "definitionFit": "Roarie is Scots for loud, and of colours means gaudy or glaringly bright."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "orienteering"
     },
@@ -3042,7 +2994,6 @@
      "definitionFit": "A turban is a head-dress of wound cloth, and milliners make hats and head-dresses."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "cut"
     },
@@ -3128,7 +3079,6 @@
      "definitionFit": "Spindle oil is a thin, low-viscosity oil used on fast-running machine spindles."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "Light"
     },
@@ -3229,7 +3179,6 @@
      "definitionFit": "Peenge is Scots for complaining in a thin, fretful voice, the way a cross toddler does."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "train"
     },
@@ -3325,7 +3274,6 @@
      "definitionFit": "A cannonade is a sustained bombardment by artillery, a heavy barrage of gunfire."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "flanks"
     },

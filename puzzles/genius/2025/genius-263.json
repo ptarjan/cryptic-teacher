@@ -45,7 +45,8 @@
   "check": "26 entries, 45 crossings, 0 conflicts"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -103,7 +104,6 @@
      "definitionFit": "A fraction is a portion of a whole, the same sense as part."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Part"
     },
@@ -177,7 +177,6 @@
      "definitionFit": "A grammarian is a specialist in grammar, the structure of a language."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     },
     "hiddenLetter": {
@@ -257,7 +256,6 @@
      "definitionFit": "Tetanus is a serious bacterial infection causing muscle spasms, a bad medical condition."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "bottom"
@@ -358,7 +356,6 @@
      "definitionFit": "Provençal describes anything from Provence, the region of south-eastern France."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "show"
     },
@@ -445,7 +442,6 @@
      "definitionFit": "A pep talk is a short rousing speech given to raise people's spirits before a challenge."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "misdirectedWord": "drinking"
     },
@@ -532,7 +528,6 @@
      "definitionFit": "Celerity is a formal word for swiftness of movement, the same as speed."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Speed"
     },
@@ -615,7 +610,6 @@
      "definitionFit": "On a menu, à la carte means each dish is priced and chosen individually rather than as a set meal."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "vehicle"
     },
@@ -644,7 +638,8 @@
      {
       "op": "deletion"
      }
-    ]
+    ],
+    "builds": "entered"
    },
    "annotation": {
     "definitions": [
@@ -672,30 +667,22 @@
           {
            "text": "without",
            "at": 7,
-           "note": "without tells you to take the a out of papers"
+           "note": "without means lacking, so something is taken away from what comes before"
           }
          ],
          "parts": [
           {
            "words": "Papers",
            "at": 0,
-           "note": "the word's own letters, used as anagram fodder"
+           "note": "the word's own letters are used here"
           },
           {
            "words": "a",
            "at": 15,
            "gives": "A",
-           "note": "the letter a, removed"
+           "note": "just the letter itself"
           }
          ]
-        },
-        {
-         "gives": "O",
-         "note": "the letter the preamble drops from this answer, both times it occurs; no clue word gives it"
-        },
-        {
-         "gives": "O",
-         "note": "the second place the dropped O occurs; again no clue word gives it"
         }
        ]
       },
@@ -703,17 +690,16 @@
        "words": "space",
        "at": 23,
        "gives": "EM",
-       "note": "an em is a printer's space as wide as the letter M"
+       "note": "an em is a printer's unit of space, as wide as a capital M"
       }
      ]
     },
     "explanation": {
      "surface": "Exam instructions: papers left blank, with space set aside for an essay.",
-     "walkthrough": "Both Os are dropped before entry, so the grid holds PRSEPEM, which the anagram and EM build without them.",
-     "definitionFit": "A prose poem is a piece of poetry set out as prose, so it is a kind of written work."
+     "walkthrough": "The wordplay builds the shortened grid entry, not the full answer: the letter O is left out both times it occurs.",
+     "definitionFit": "Verse set out in continuous lines rather than line by line is one kind of literary composition."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "shot"
     },
@@ -809,7 +795,6 @@
      "definitionFit": "Disrespectful behaviour shows no regard for others, the sense of inconsiderate."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "lift"
     },
@@ -880,7 +865,6 @@
      "definitionFit": "Vitamins are nutrients the body needs in small amounts and cannot make enough of itself."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Sex"
@@ -964,7 +948,6 @@
      "definitionFit": "Inventory is the title of the Dorothy Parker poem whose four things she'd been better without form the hidden message."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Against"
     },
@@ -1040,7 +1023,6 @@
      "definitionFit": "A topic is the subject a piece of writing or talk is about, the same sense as theme."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "Puzzle"
     },
@@ -1117,7 +1099,6 @@
      "definitionFit": "To strangulate is to squeeze the throat or a tube so that air or blood cannot pass."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "muscle"
     },
@@ -1194,7 +1175,6 @@
      "definitionFit": "Anthropology is the science of humankind, its societies and cultures."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "work"
     },
@@ -1223,7 +1203,8 @@
      {
       "op": "deletion"
      }
-    ]
+    ],
+    "builds": "entered"
    },
    "annotation": {
     "definitions": [
@@ -1234,16 +1215,24 @@
     ],
     "wordplay": {
      "op": "charade",
-     "parts": [
+     "indicators": [
       {
-       "gives": "S",
-       "note": "the letter the preamble drops from this answer before entry; no clue word gives it"
-      },
+       "text": "by",
+       "at": 42,
+       "note": "by means next to, so one piece stands beside another"
+      }
+     ],
+     "parts": [
       {
        "words": "garden tool",
        "at": 17,
        "gives": "HOE",
-       "note": "a hoe is a garden tool"
+       "note": "a hoe is a long-handled tool for weeding"
+      },
+      {
+       "words": "male",
+       "at": 45,
+       "gives": "M"
       },
       {
        "op": "anagram",
@@ -1251,19 +1240,14 @@
         {
          "text": "broken",
          "at": 35,
-         "note": "a broken rake is in pieces, so its letters are rearranged"
+         "note": "something broken is in pieces, so the letters are rearranged"
         }
        ],
        "parts": [
         {
          "words": "rake",
          "at": 30,
-         "note": "the word's own letters, used as anagram fodder"
-        },
-        {
-         "words": "male",
-         "at": 45,
-         "gives": "M"
+         "note": "the word's own letters are used here"
         }
        ]
       }
@@ -1271,11 +1255,10 @@
     },
     "explanation": {
      "surface": "The final labourer in the garden, whose rake a man has snapped.",
-     "walkthrough": "'Last' is not final but a cobbler's last, the foot-shaped form shoes are made on. The S is dropped before entry, leaving HOEMAKER.",
-     "definitionFit": "A shoemaker shapes shoes over a last, so he is the worker who uses one."
+     "walkthrough": "'Last' is not final but a cobbler's last, the foot-shaped form that footwear is built on. The wordplay builds the shortened grid entry, with the letter S left out.",
+     "definitionFit": "A cobbler shapes footwear over a foot-shaped block called a last, so this is someone who works with lasts."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Last"
@@ -1345,7 +1328,6 @@
      "definitionFit": "William Gladstone was a Liberal Prime Minister four times in the Victorian era."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "back"
     },
@@ -1410,7 +1392,6 @@
      "definitionFit": "Open-eyed describes someone staring with eyes wide, as in amazement or astonishment."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "writer"
     },
@@ -1487,7 +1468,6 @@
      "definitionFit": "Musicians segue when they run one piece into the next with no pause."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "golf"
     },
@@ -1574,7 +1554,6 @@
      "definitionFit": "To push a product is to promote it, so readvertising it pushes it a second time."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Push"
     },
@@ -1643,7 +1622,6 @@
      "definitionFit": "A debater is someone who argues one side of a question in formal discussion."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "consumer"
     },
@@ -1715,7 +1693,6 @@
      "definitionFit": "Tear gas is used for crowd control because it makes the eyes sting and water."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "viewers"
@@ -1781,7 +1758,6 @@
      "definitionFit": "Oared is an old verb form meaning propelled with oars, which is what rowing a boat does."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Rowed"
@@ -1811,7 +1787,8 @@
      {
       "op": "deletion"
      }
-    ]
+    ],
+    "builds": "entered"
    },
    "annotation": {
     "definitions": [
@@ -1826,14 +1803,14 @@
       {
        "text": "ruptured",
        "at": 51,
-       "note": "a ruptured tendon is torn apart, so these letters are broken up and rearranged"
+       "note": "something ruptured is torn apart, so the letters are broken up and rearranged"
       }
      ],
      "parts": [
       {
        "words": "mature",
        "at": 16,
-       "note": "the word's own letters, used as anagram fodder"
+       "note": "the word's own letters are used here"
       },
       {
        "op": "first",
@@ -1841,34 +1818,28 @@
         {
          "text": "initially",
          "at": 41,
-         "note": "initially takes just the first letter of each word"
+         "note": "initially means at the start, so only the opening letter of each word is taken"
         }
        ],
        "parts": [
         {
-         "words": "Achilles' tendon",
-         "at": 24,
-         "note": "the two words whose first letters are taken"
+         "words": "Achilles'",
+         "at": 24
+        },
+        {
+         "words": "tendon",
+         "at": 34
         }
        ]
-      },
-      {
-       "gives": "S",
-       "note": "the letter the preamble drops from this answer, both times it occurs; no clue word gives it"
-      },
-      {
-       "gives": "S",
-       "note": "the second place the dropped S occurs; again no clue word gives it"
       }
      ]
     },
     "explanation": {
      "surface": "An ageing athlete's injury report: the Achilles has gone.",
-     "walkthrough": "'mature' reads as describing the foot but is anagram fodder. Every S is dropped before entry, so the grid has none.",
-     "definitionFit": "The metatarsus is the group of five long bones in the middle of the foot."
+     "walkthrough": "'mature' reads as describing the foot but supplies letters. The wordplay builds the shortened grid entry, with the letter S left out both times it occurs.",
+     "definitionFit": "It is the group of five long bones between the ankle and the toes."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "mature"
     },
@@ -1938,7 +1909,6 @@
      "definitionFit": "A retiree is someone who has stopped work for good, usually on a pension."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "plane"
     },
@@ -1997,7 +1967,6 @@
      "definitionFit": "To revert is to return to a former state, so reverted is a past-tense synonym of went back."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "reporter"
     },
@@ -2056,7 +2025,6 @@
      "definitionFit": "Yearning is a strong longing, the same as a craving."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     },
     "hiddenLetter": {

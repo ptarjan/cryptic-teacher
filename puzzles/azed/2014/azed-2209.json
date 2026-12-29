@@ -61,7 +61,8 @@
   "check": "36 entries, 84 crossings, 0 conflicts"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -171,7 +172,6 @@
      "definitionFit": "Peppermint is a mint-flavoured confection, a classic boiled or cream sweet."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "pedigree"
     },
@@ -258,7 +258,6 @@
      "definitionFit": "An earlap is a flap on a cap that folds down to shield the ear from cold."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "careless"
     },
@@ -335,7 +334,6 @@
      "definitionFit": "Levirate is the custom by which a widow had to marry her dead husband's brother, as in ancient Israel."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "up"
     },
@@ -405,7 +403,6 @@
      "definitionFit": "A mealie is an ear of maize, the grain-bearing head of the corn plant."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     },
     "hiddenLetter": {
@@ -496,7 +493,6 @@
      "definitionFit": "A scholarly book without an index falls short of what a reference work should offer readers."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "misdirectedWord": "oddly"
     },
@@ -565,7 +561,6 @@
      "definitionFit": "A time loan is one with a set maturity, borrowed until an agreed date rather than repayable on demand."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "fruit"
     },
@@ -638,7 +633,6 @@
      "definitionFit": "The flat cap, a soft peaked cloth hat, is the stereotypical headgear of the British working-class man."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "Fluid"
     },
@@ -732,7 +726,6 @@
      "definitionFit": "Lucius was a common Roman first name, borne for instance by the consul Lucius Junius Brutus."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "active"
     },
@@ -826,7 +819,6 @@
      "definitionFit": "A tamboura is an Indian long-necked lute plucked to give a continuous drone behind other music."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Pulpit"
@@ -889,7 +881,6 @@
      "definitionFit": "The missing words describe autumn foliage, and this one names the tenth month, when the leaves turn red."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false
     },
     "hiddenLetter": {
@@ -974,7 +965,6 @@
      "definitionFit": "Something persistent keeps recurring, continuing steadily without letting up."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "Shut"
     },
@@ -1044,7 +1034,6 @@
      "definitionFit": "Denticulate means finely toothed or notched along an edge, as a surface scored with small cuts would be."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Tide"
     },
@@ -1141,7 +1130,6 @@
      "definitionFit": "Limeade is a sweetened lime-flavoured drink, non-alcoholic and so a soft drink."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "mark"
     },
@@ -1222,7 +1210,6 @@
      "definitionFit": "A mimbar is the raised pulpit in a mosque from which the Friday sermon is given."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "bard"
     },
@@ -1251,7 +1238,8 @@
      {
       "op": "deletion"
      }
-    ]
+    ],
+    "builds": "entered"
    },
    "annotation": {
     "definitions": [
@@ -1261,59 +1249,53 @@
      }
     ],
     "wordplay": {
-     "op": "container",
-     "indicators": [
-      {
-       "text": "including",
-       "at": 14,
-       "note": "the reworked letters take the queen and English inside them"
-      }
-     ],
+     "op": "charade",
      "parts": [
       {
-       "op": "container",
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Varied",
+         "at": 0,
+         "note": "something varied has been altered, so the letters come in a changed order"
+        }
+       ],
        "parts": [
         {
-         "op": "anagram",
-         "indicators": [
-          {
-           "text": "Varied",
-           "at": 0,
-           "note": "a varied repertoire is changed about, so these letters are rearranged"
-          }
-         ],
-         "parts": [
-          {
-           "words": "rep",
-           "at": 7,
-           "note": "taken as written"
-          },
-          {
-           "words": "is",
-           "at": 11,
-           "note": "taken as written"
-          }
-         ]
-        },
-        {
-         "gives": "M",
-         "note": "the letter the preamble drops from the full answer"
+         "words": "rep",
+         "at": 7
         }
        ]
       },
       {
-       "op": "charade",
+       "op": "container",
+       "indicators": [
+        {
+         "text": "including",
+         "at": 14,
+         "note": "including means having something within, so one piece holds others inside it"
+        }
+       ],
        "parts": [
         {
-         "words": "Queen Elizabeth",
-         "at": 24,
-         "gives": "ER",
-         "note": "ER, Elizabeth Regina, is her royal cipher"
+         "words": "is",
+         "at": 11
         },
         {
-         "words": "English",
-         "at": 45,
-         "gives": "E"
+         "op": "charade",
+         "parts": [
+          {
+           "words": "Queen Elizabeth",
+           "at": 24,
+           "gives": "ER",
+           "note": "ER, Elizabeth Regina, is her royal cipher"
+          },
+          {
+           "words": "English",
+           "at": 45,
+           "gives": "E"
+          }
+         ]
         }
        ]
       }
@@ -1321,11 +1303,10 @@
     },
     "explanation": {
      "surface": "A repertory company's changing season casts the Queen alongside English actresses in the top roles.",
-     "walkthrough": "Leading ladies reads as a description of the cast; here it is a definition of the answer in its sense of star actresses.",
-     "definitionFit": "Chambers gives premiere as a leading actress, the star who takes the principal female role."
+     "walkthrough": "'Rep' looks like repertory theatre, a company staging a changing programme of plays; here it is only three letters to work on.",
+     "definitionFit": "Chambers gives this word as a noun for a leading actress, the star who takes the principal female role."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "rep"
     },
@@ -1384,7 +1365,6 @@
      "definitionFit": "Someone who screeches gives a harsh shrill cry, as a screech owl does."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "animal"
@@ -1460,7 +1440,6 @@
      "definitionFit": "Santander is a port city on Spain's northern coast, capital of Cantabria on the Bay of Biscay."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "implication"
@@ -1489,7 +1468,8 @@
      {
       "op": "deletion"
      }
-    ]
+    ],
+    "builds": "entered"
    },
    "annotation": {
     "definitions": [
@@ -1504,42 +1484,28 @@
       {
        "text": "organized",
        "at": 27,
-       "note": "the letters are put in order, organized into a new arrangement"
+       "note": "to organize things is to arrange them afresh, so the letters are put into a new order"
       }
      ],
      "parts": [
       {
        "words": "to",
-       "at": 37,
-       "note": "taken as written"
+       "at": 37
       },
       {
        "words": "rules",
-       "at": 40,
-       "note": "taken as written"
-      },
-      {
-       "gives": "B",
-       "note": "one of the three B's the preamble drops from the full answer"
-      },
-      {
-       "gives": "B",
-       "note": "another dropped B"
-      },
-      {
-       "gives": "B",
-       "note": "the last dropped B"
+       "at": 40
       }
      ]
     },
     "explanation": {
      "surface": "A programmer describes a routine for collecting data that has been ordered by rules.",
-     "walkthrough": "All three B's are dropped from the two-word answer, leaving only TO RULES to rearrange.",
-     "definitionFit": "Bubble sort is a simple computing algorithm that puts a list in order by repeatedly swapping neighbouring items."
+     "walkthrough": "The letter left out occurs three times in the full two-word answer, and the clue's wordplay accounts only for the seven letters that remain.",
+     "definitionFit": "It is a simple computing algorithm that puts a list in order by repeatedly swapping neighbouring items."
     },
     "features": {
-     "answerInScene": true,
-     "aptDefinition": false
+     "aptDefinition": false,
+     "misdirectedWord": "rules"
     },
     "hiddenLetter": {
      "kind": "omitted",
@@ -1623,7 +1589,6 @@
      "definitionFit": "A retailer sells goods to the public, the shopkeeper at the end of the supply chain."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "dog"
     },
@@ -1709,7 +1674,6 @@
      "definitionFit": "Revanche is a policy of seeking to regain territory a nation has lost, the root of revanchism."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "bar"
     },
@@ -1807,7 +1771,6 @@
      "definitionFit": "A blushing bride is a stock phrase, and to blush is to turn red in the face."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Divine"
@@ -1888,7 +1851,6 @@
      "definitionFit": "A purser was the officer who kept a ship's accounts and paid the crew, an old role of paymaster."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Matter"
     },
@@ -1982,7 +1944,6 @@
      "definitionFit": "A sword-cut is a wound made by a blade, the mark a duel with sabres leaves."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "revealed"
     },
@@ -2061,7 +2022,6 @@
      "definitionFit": "The Essenes were a Jewish sect of Roman times living austere communal lives of self-denial."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "Green"
     },
@@ -2131,7 +2091,6 @@
      "definitionFit": "Curtains that are pulled back are undrawn, opened rather than closed across a window."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "beard"
     },
@@ -2208,7 +2167,6 @@
      "definitionFit": "To be negative about something is to be critical and disapproving, the attitude of a censorious person."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "say"
     },
@@ -2305,7 +2263,6 @@
      "definitionFit": "Major means greater, the larger or more important of two, as in the major part."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Major"
     },
@@ -2411,7 +2368,6 @@
      "definitionFit": "Et cetera is the Latin phrase for continuing a list with more of the same kind."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "court"
     },
@@ -2497,7 +2453,6 @@
      "definitionFit": "To detest is to hate intensely, a strong synonym of loathe."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "delirium"
     },
@@ -2585,7 +2540,6 @@
      "definitionFit": "Calenture is an old name for a delirious fever suffered by sailors in the tropics."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "neat"
     },
@@ -2671,7 +2625,6 @@
      "definitionFit": "Seseli is a genus of plants in the carrot family, whose flowers grow in flat umbels."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "climbing"
     },
@@ -2735,7 +2688,6 @@
      "definitionFit": "A hadith is a recorded saying or deed of the Prophet Muhammad, part of Islamic tradition alongside the Koran."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "experienced"
     },
@@ -2800,7 +2752,6 @@
      "definitionFit": "Chambers gives disedge as to blunt, to deprive of an edge, so rid something of its rim."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "clear"
     },
@@ -2893,7 +2844,6 @@
      "definitionFit": "Heteroconts are algae with two unequal flagella, a group taking in brown algae and diatoms."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "steer"
     },
@@ -2969,7 +2919,6 @@
      "definitionFit": "Retral is a zoological term meaning posterior, situated towards the rear of the body."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "outside"
     },
@@ -3067,7 +3016,6 @@
      "definitionFit": "Feng shui is the Chinese system of arranging buildings and furniture in harmony with natural energy flows."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "hinges"
     },
