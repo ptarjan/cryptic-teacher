@@ -30,6 +30,9 @@ What is refused (see `verdict`):
     show, add, commit, a bounded `git log -5 -- <file>` and the like.
   - in a linked worktree, a `git sparse-checkout` that brings in a whole paper
     of puzzles or all of them (see `sparse_verdict`).
+  - a walk of the media disk (the local config's media_root): find, bfs, fd, du,
+    tree, ls -R, grep -r, rg over a folder, or a shell glob with a wildcard in a
+    folder part (see `media_verdict`). `media_manifest.py where` answers instead.
 A command is split where the shell would split it (`_parse`): quoted text is
 data to the programs in DATA_PROGRAMS, and is split as if bare for any other,
 since it may run it. A command that will not parse is split at every operator.
@@ -43,6 +46,7 @@ import re
 import shlex
 import sys
 
+import local_config
 import unroll_loops
 
 REASON = ("Paul: run it in CI, not on this box - push and let tests.yml (or a "
@@ -51,6 +55,11 @@ REASON = ("Paul: run it in CI, not on this box - push and let tests.yml (or a "
 SPARSE_REASON = ("`%s` fills this worktree with whole papers of puzzles, gigabytes the host does not have. Add only the "
                  "years you need: `python3 tools/tree_puzzles.py ID [ID ...]`, or `--year PAPER/YEAR` for a puzzle not "
                  "in HEAD. Nothing in this command ran. Blocked by tools/local_guard.py.")
+
+MEDIA_REASON = ("%s walks the media disk, a spinning drive that is never searched. Ask the lists on the SSD for an "
+                "edition's folder: `python3 tools/media_manifest.py where 'listener_1959-09-17*'` (a glob on the item, "
+                "the edition dir or item/dir), then ls that one folder or Read one named file. Nothing in this command "
+                "ran. Blocked by tools/local_guard.py.")
 
 # Scripts that are heavy however they are called (--help is always fine).
 HEAVY = {
@@ -214,6 +223,91 @@ def sparse_verdict(command, cwd, depth=0):
             wide = sub == "disable" or sub in ("add", "set") and any(_whole_paper(a) for a in args)
             if wide and _in_linked_tree(where):
                 return SPARSE_REASON % " ".join(["git sparse-checkout", sub, *args])
+    return None
+
+
+#: Shell wildcards, and what a quoted or escaped one is swapped for so only the shell's own stay.
+WILD, MASK = "*?[", "\x01\x02\x03"
+QUOTED = re.compile(r"""\\.|'[^']*'|"(?:\\.|[^"\\])*\"""", re.DOTALL)
+TO_MASK, UNMASK = str.maketrans(WILD, MASK), str.maketrans(MASK, WILD)
+#: A last path part that names a file, which rg reads without walking anything.
+FILE_NAME = re.compile(r"\.[A-Za-z][A-Za-z0-9]{0,5}$")
+
+
+def _media_walk(argv, cwd, root):
+    """Why the simple command `argv` (quoted wildcards masked), run in `cwd`, walks the disk at `root`, or None."""
+    def full(word):
+        return os.path.normpath(os.path.join(cwd, os.path.expanduser(word)))
+
+    def on_disk(path):
+        return path == root or path.startswith(root + os.sep)
+
+    def reaches(path):  # a walk from here goes over the disk
+        return on_disk(path) or root.startswith(path.rstrip(os.sep) + os.sep)
+
+    for word in argv:
+        path = full(word)
+        if on_disk(path) and any(c in part for part in path.split(os.sep)[:-1] for c in WILD):
+            return f"the glob `{word.translate(UNMASK)}`"
+    prog, rest = os.path.basename(argv[0]), [a.translate(UNMASK) for a in argv[1:]]
+    named = [a for a in rest if not a.startswith("-") and not re.match(r"^\d*[<>]", a)]
+    short = "".join(a[1:] for a in rest if re.match(r"^-[A-Za-z]+$", a))
+    if prog in ("find", "bfs"):
+        args = [a for a in rest if a not in ("-H", "-L", "-P")]
+        end = next((i for i, a in enumerate(args) if a[:1] in ("-", "(", "!")), len(args))
+        paths = args[:end] or ["."]
+    elif prog in ("du", "tree") or prog == "ls" and ("R" in short or "--recursive" in rest):
+        paths = named or ["."]
+    elif prog in ("fd", "fdfind"):
+        paths = named[1:] or ["."]
+        paths += [a.split("=", 1)[1] for a in rest if a.startswith(("--search-path=", "--base-directory="))]
+    elif prog == "rg" or prog in ("grep", "egrep", "fgrep") and (
+            re.search("[rR]", short) or {"--recursive", "--dereference-recursive", "--directories=recurse"} & set(rest)):
+        given = any(a in ("-e", "-f", "--files") or a.startswith(("--regexp", "--file=")) for a in rest)
+        paths = (named if given else named[1:]) or ["."]
+        if prog == "rg":
+            paths = [p for p in paths if not FILE_NAME.search(os.path.basename(full(p)))]
+    else:
+        return None
+    if any(reaches(full(p)) for p in paths):
+        return f"`{' '.join([prog, *rest])[:200]}`"
+    return None
+
+
+def media_verdict(command, cwd, depth=0):
+    """Why `command`, run in `cwd`, would walk the media disk, or None. No disk is touched to judge it."""
+    root = local_config.get("media_root").rstrip("/")
+    if root in ("", local_config.DEFAULTS["media_root"]) or depth > 4:
+        return None  # no media disk set on this machine
+    root = os.path.normpath(os.path.expanduser(root))
+    try:
+        parts = [(s.text, s.subs, s.bodies) for s in _parse(command)[0]]
+    except (ValueError, RecursionError):
+        parts = [(s, [], []) for s in SPLIT.split(command)]
+    for text, subs, bodies in parts:
+        masked = QUOTED.sub(lambda m: m.group().translate(TO_MASK), text)
+        argv = _tokens(masked.strip().lstrip("({ "))
+        while argv and argv[0] in LEADS:
+            argv = argv[1:]
+        argv = _strip(argv)
+        if argv and os.path.basename(argv[0]) == "track-job.sh" and "--" in argv:
+            argv = _strip(argv[argv.index("--") + 1:])
+        prog = os.path.basename(argv[0]) if argv else ""
+        inner = list(subs)
+        if prog in SHELLS:
+            inner += [argv[i + 1] for i, a in enumerate(argv[:-1]) if re.match(r"^-[a-z]*c$", a)]
+            inner += [body for body, _ in bodies]
+        elif prog == "eval":
+            inner.append(" ".join(argv[1:]))
+        elif prog == "ssh":  # the far command: one quoted word, or the words after the host
+            inner += [a for a in argv[1:] if " " in a] + [" ".join(argv[2:])]
+        for body in inner:
+            if why := media_verdict(body.translate(UNMASK), cwd, depth + 1):
+                return why
+        if prog == "cd" and argv[1:]:
+            cwd = os.path.join(cwd, os.path.expanduser(argv[-1].translate(UNMASK)))
+        elif argv and (why := _media_walk(argv, cwd, root)):
+            return why
     return None
 
 
@@ -615,7 +709,11 @@ def main():
     # the CLI refuses the loop's variable, and checks the plain commands one by one.
     plain = unroll_loops.unroll(command) if os.environ.get("CT_TASK_PUZZLE") else None
     heavy = verdict(command) or (plain and verdict(plain))
-    why = REASON % heavy if heavy else sparse_verdict(command, data.get("cwd") or os.getcwd())
+    cwd = data.get("cwd") or os.getcwd()
+    why = REASON % heavy if heavy else sparse_verdict(command, cwd)
+    walk = not why and (media_verdict(command, cwd) or (plain and media_verdict(plain, cwd)))
+    if walk:
+        why = MEDIA_REASON % walk
     if why:
         print(json.dumps({"hookSpecificOutput": {
             "hookEventName": "PreToolUse",

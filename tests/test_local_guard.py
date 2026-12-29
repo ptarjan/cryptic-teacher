@@ -5,6 +5,7 @@ import os
 import subprocess
 import sys
 import unittest
+from unittest import mock
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
@@ -80,7 +81,42 @@ DENY += [
 ALLOW += ['git commit -m "$(cat <<\'EOF\'\nit\'s (a fix\ntools/test_foo.py\nEOF\n)"']
 
 
+# Walks of the media disk (a made-up mount: the guard reads it from the local config).
+WALK = [
+    "find /mnt/disk/data -maxdepth 4 -type d -name 'listener_1959-09-17*'", "find /mnt -name x",
+    "bfs /mnt/disk", "fd listener /mnt/disk/data", "timeout 9 du -sh /mnt/disk/data", "tree /mnt/disk",
+    "ls -R /mnt/disk/data", "ls -lR '/mnt/disk/Gale crosswords'", "cd /mnt/disk/data && find . -name x",
+    "cd /mnt/disk && du", "grep -rn foo /mnt/disk/data", "rg foo /mnt/disk/data/item", "rg --files /mnt/disk",
+    "ls /mnt/disk/data/*/listener_1959-09-17*", "ls -d /mnt/disk/data/listener_1959*/x",
+    'cat "/mnt/disk/Gale crosswords"/*/x.pdf', "for f in /mnt/disk/data/*/pages.json; do cat $f; done",
+    "echo $(find /mnt/disk)", "bash -c 'find /mnt/disk'", 'ssh host "find /mnt/disk/data -name x"',
+    "cat x | xargs du /mnt/disk",
+]
+NO_WALK = [
+    "ls /mnt/disk/data/item/1971-07-22_25511", "ls -lr /mnt/disk/data/item", "ls /mnt/disk/data/item/*.jpg",
+    "cat /mnt/disk/data/item/ed/pages.json", "head -c 100 '/mnt/disk/Gale crosswords/x/GALE_1.pdf'",
+    "rg foo /mnt/disk/data/item/ed/pages.json", "grep -n foo /mnt/disk/data/filed.jsonl",
+    "grep -r /mnt/disk tools", "rg 'mnt/disk/*/x' docs", "find tools -name x", "du -sh /tmp/x",
+    "echo '/mnt/disk/*/x'", 'git commit -m "no find /mnt/disk/*/x"',
+    "python3 tools/media_manifest.py where 'listener_1959-09-17*'",
+]
+
+
 class Guard(unittest.TestCase):
+    def test_media_walks(self):
+        with mock.patch.dict(os.environ, {"CT_MEDIA_ROOT": "/mnt/disk"}):
+            for c in WALK:
+                self.assertTrue(local_guard.media_verdict(c, ROOT), c)
+            for c in NO_WALK:
+                self.assertIsNone(local_guard.media_verdict(c, ROOT), c)
+            self.assertTrue(local_guard.media_verdict("find . -name x", "/mnt/disk/data"))
+            out = self.run_hook(json.dumps({"tool_name": "Bash", "tool_input": {"command": "find /mnt/disk"}}))
+        self.assertIn("media_manifest.py where", out)
+
+    def test_no_media_disk_set(self):
+        with mock.patch.dict(os.environ, {"CT_MEDIA_ROOT": ""}):
+            self.assertIsNone(local_guard.media_verdict("find / -name x", ROOT))
+
     def test_refusal_names_the_part(self):
         why = local_guard.verdict('git log --grep "a|b" -5 && timeout 60 pytest -q')
         self.assertIn("refused part: `timeout 60 pytest -q`", why)

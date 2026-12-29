@@ -13,6 +13,7 @@ Each manifest is DIR/<name>.jsonl, one JSON object a line, appended whole
 earlier one. A missing manifest is an error, not an empty disk: a reader
 that took it for "nothing there" would fetch everything again.
 
+    python3 tools/media_manifest.py where 'listener_1959-09-17*'  # an edition's folder, off the SSD
     python3 tools/media_manifest.py build ia-books     # once, lists the disk
     python3 tools/gale_inbox.py build-manifest         # once, walks the Gale editions
     python3 tools/media_manifest.py build posts-fifteensquared  # once each, reads every post
@@ -27,6 +28,7 @@ read them all once.
 """
 import argparse
 import contextlib
+import fnmatch
 import hashlib
 import importlib
 import json
@@ -158,6 +160,21 @@ def record_edition(d):
     files = edition_files(d)
     record(ARCHIVE_EDITIONS, d, edition=edition_rel(d), files=files)
     return files
+
+
+def edition_folders(pattern):
+    """Full paths of the edition dirs whose item, dir name or "<item>/<dir>"
+    matches glob `pattern`, off the manifests alone: the media disk is never
+    touched. ARCHIVE_EDITIONS and GALE_EDITIONS name an edition's dir; the
+    fetcher's IA_DONE names the item and archive.org edition of every fetch,
+    which holds the ones fetched before ARCHIVE_EDITIONS was appended to
+    (every Listener issue, listener_<date>_...)."""
+    import fetch_archive_org_editions as fetcher
+    rels = {r["edition"] for name in (ARCHIVE_EDITIONS, GALE_EDITIONS) for r in each_row(name) if "edition" in r}
+    rels |= {f"{r['item']}/{fetcher.slug_of(r['item'], r['edition'])}"
+             for r in each_row(fetcher.IA_DONE) if "item" in r}
+    return sorted(str(downloads.ARCHIVE_ORG / rel) for rel in rels
+                  if any(fnmatch.fnmatchcase(s, pattern) for s in (rel, *rel.split("/", 1))))
 
 
 def edition_rel(d):
@@ -1034,7 +1051,14 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     b = sub.add_parser("build", help="walk the disk once and write a manifest whole (never scheduled)")
     b.add_argument("name", choices=sorted(BUILDERS))
+    w = sub.add_parser("where", help="print the edition folders matching a glob, off the SSD manifests")
+    w.add_argument("pattern", help="glob on the item, the edition dir or item/dir, e.g. 'listener_1959-09-17*'")
     a = ap.parse_args(argv)
+    if a.cmd == "where":
+        found = edition_folders(a.pattern)
+        print("\n".join(found) if found else f"no edition matches {a.pattern!r} in the manifests",
+              file=sys.stdout if found else sys.stderr)
+        return 0 if found else 1
     BUILDERS[a.name]()
     return 0
 
