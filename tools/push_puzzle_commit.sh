@@ -274,6 +274,7 @@ ask() {
         "${run[@]}" python3 "$here/$1" "${@:2}"); rc=$?
   if [ "$rc" != 0 ] || ! git rev-parse -q --verify "$(head -n 1 <<<"$out")^{commit}" >/dev/null; then
     echo "push_puzzle_commit: $1 $(how_it_ended "$rc"); pushing it unchecked" >&2
+    ASKED_ALL=0
     return 0
   fi
   PUSH_SHA=$(head -n 1 <<<"$out")
@@ -285,10 +286,19 @@ ask() {
 # checked (tools/push_checks.py --hold) before it is pushed.
 # Sets PUSH_SHA to what to push and ROW_REPORT to what was held out of it or
 # going out wrong. Never fails: an unchecked push beats a stalled burn or filer.
+# A push that lost the race comes back with the same change on a newer master. Checked and found clean, it is not asked
+# again, so that only a fetch and a replay stand between it and its next push: the checks take longer than master stays
+# still (12-29: 8 races lost in a row, then a failed push). A change that files something is asked each time, as what
+# master filed meanwhile may be a copy of it (tools/push_fold.py) or its neighbour by date.
+CLEAN_CHANGE=""
 check_rows() {
-  PUSH_SHA="$1" ROW_REPORT=""
+  local change adds
+  PUSH_SHA="$1" ROW_REPORT="" ASKED_ALL=1
+  change=$(git diff-tree -r --no-renames "$2" "$1") && [ "$change" != "$CLEAN_CHANGE" ] || return 0
+  adds=$(git diff-tree -r --no-renames --diff-filter=A --name-only "$2" "$1" -- puzzles)
   [ ! -f "$here/push_fold.py" ] || git diff-tree -r --quiet "$2" "$1" -- puzzles tools/data || ask push_fold.py "$2" "$1" "${3:-$2}"
   [ ! -f "$here/push_checks.py" ] || ask push_checks.py --hold "$2" "$PUSH_SHA"
+  if [ "$ASKED_ALL" = 1 ] && [ "$PUSH_SHA" = "$1" ] && [ -z "$ROW_REPORT" ] && [ -z "$adds" ]; then CLEAN_CHANGE=$change; fi
 }
 
 # report_rows <sha>: once the push is out, say what check_rows found. What was held
@@ -343,7 +353,7 @@ publish() {
   git_failed "$rc" "$out" "git push to origin/master"
   # Killed by a signal, the push may or may not have landed: the rebuild
   # against a fresh fetch finds out ("origin/master already has").
-  if [ "$rc" -gt 128 ]; then echo "push_puzzle_commit: trying again" >&2; return 2; fi
+  if [ "$rc" -gt 128 ] || cut_off_once "$rc"; then echo "push_puzzle_commit: trying again" >&2; return 2; fi
   if [ -n "${PUSH_WITH:-}" ] && grep "stale info" >/dev/null <<<"$out"; then return 1; fi
   printf '%s' "$out" | grep -E "rejected|fetch first|non-fast-forward|cannot lock ref" >/dev/null || return 1
   echo "push_puzzle_commit: origin/master moved under us, rebuilding" >&2
@@ -352,9 +362,18 @@ publish() {
 
 # net_git <args...>: git, cut off after CT_NET_TIMEOUT seconds (120): a stalled ssh to
 # github.com (10-23) would hold the checkpoint, and the job's move to master, for good.
-# Cut off is failed (124), and the commit goes with the next checkpoint.
+# Cut off (124) is tried once more (cut_off_once), then failed, and the commit goes with the next checkpoint.
 net_git() {
   if command -v timeout >/dev/null 2>&1; then timeout "${CT_NET_TIMEOUT:-120}" git "$@"; else git "$@"; fi
+}
+
+# cut_off_once <rc>: whether <rc> is a git cut off by net_git, for the first time in this run. A loaded machine can be
+# slow once (12-29); a github.com that does not answer would hold the push lock through ten tries.
+CUT_OFF=0
+cut_off_once() {
+  [ "$1" = 124 ] || return 1
+  CUT_OFF=$((CUT_OFF + 1))
+  [ "$CUT_OFF" = 1 ]
 }
 
 # how_it_ended <rc>: "timed out after 120s", "was killed by SIGBUS (exit 135)"
@@ -380,7 +399,7 @@ git_failed() {
 }
 
 # fetch_base: fetch origin/master into $base; 0 ok, 2 try again (lost a ref
-# race, or git was killed by a signal), 1 failed.
+# race, or git was killed by a signal or cut off once), 1 failed.
 fetch_base() {
   local out rc
   out=$(net_git fetch -q origin master 2>&1); rc=$?
@@ -388,6 +407,7 @@ fetch_base() {
     git_failed "$rc" "$out" "git fetch origin master"
     printf '%s' "$out" | grep "cannot lock ref" >/dev/null && return 2
     [ "$rc" -gt 128 ] && return 2
+    cut_off_once "$rc" && return 2
     return 1
   fi
   base=$(git rev-parse origin/master)

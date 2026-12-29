@@ -81,15 +81,36 @@ IMPORT = re.compile(r"^([ \t]*)(?:from[ \t]+(\w+)[\w.]*[ \t]+import\b|import[ \t
                     r"(?:[ \t]*,[ \t]*[\w.]+(?:[ \t]+as[ \t]+\w+)?)*))", re.MULTILINE)
 
 
+#: What a commit named by its full id holds, which never changes: {(repo, commit): {path: bytes, None for no file}} and
+#: {(repo, commit, series): the names of its puzzle files}. The checks ask for the same few files again and again, and on
+#: a loaded machine each git took 1 to 6 s, most of a --hold's time (12-29).
+_BLOBS = collections.defaultdict(dict)
+_LISTED = {}
+COMMIT_ID = re.compile(r"[0-9a-f]{40}")
+
+
 def git(*args, **how):
     return gitio.out(*args, repo=REPO, **{"text": False, **how})
 
 
 def blobs(rev, paths):
-    """{path: bytes} of those of `paths` that commit `rev` holds, read by one git."""
-    paths = sorted(paths)
-    held = gitio.blobs([f"{rev}:{p}" for p in paths], repo=REPO)
-    return {p: b for p, b in zip(paths, held) if b is not None}
+    """{path: bytes} of those of `paths` that commit `rev` holds, read by one git, and once where `rev` is a full id."""
+    paths = sorted(set(paths))
+    held = _BLOBS[str(REPO), rev] if COMMIT_ID.fullmatch(rev) else {}
+    todo = [p for p in paths if p not in held]
+    held.update(zip(todo, gitio.blobs([f"{rev}:{p}" for p in todo], repo=REPO)))
+    return {p: held[p] for p in paths if held[p] is not None}
+
+
+def series_files(rev, series):
+    """The names of the files under puzzles/<series>/ in commit `rev`."""
+    key = str(REPO), rev, series
+    if key in _LISTED:
+        return _LISTED[key]
+    names = git("ls-tree", "-r", "--name-only", rev, f"puzzles/{series}/", text=True).splitlines()
+    if COMMIT_ID.fullmatch(rev):
+        _LISTED[key] = names
+    return names
 
 
 def noqa_problems(py):
@@ -272,11 +293,13 @@ def script_problems(base, changed):
     return problems
 
 
-def puzzle_paths(rev, ids):
-    """{puzzle id: its path in `rev`} for those of `ids` that have one file there."""
-    found = {}
-    for series in sorted({pid.rsplit("-", 1)[0] for pid in ids}):
-        for name in git("ls-tree", "-r", "--name-only", rev, f"puzzles/{series}/", text=True).splitlines():
+def puzzle_paths(rev, ids, near=()):
+    """{puzzle id: its path in `rev`} for those of `ids` that have one file there. The paths `near` are looked at first:
+    a series' folders are listed only for a puzzle at none of them."""
+    found = {Path(p).stem: p for p in blobs(rev, [p for p in near if p.startswith("puzzles/") and p.endswith(".json")
+                                                  and Path(p).stem in ids])}
+    for series in sorted({pid.rsplit("-", 1)[0] for pid in ids if pid not in found}):
+        for name in series_files(rev, series):
             found[name.rsplit("/", 1)[-1].removesuffix(".json")] = name
     return {pid: found[pid] for pid in ids if pid in found}
 
@@ -308,7 +331,7 @@ def ledger_faults(base, first, changed, head):
 
     def judged(rev):
         # Its own paths: a puzzle the push deleted or renamed is still there at `base`.
-        paths = puzzle_paths(rev, pids)
+        paths = puzzle_paths(rev, pids, changed)
         files = blobs(rev, paths.values())
         puzzles = {pid: json.loads(files[path]) for pid, path in paths.items() if path in files}
         problems = {}
@@ -339,7 +362,7 @@ def puzzle_problems(base, changed, check, head=None):
     puzzles = [p for p in changed if p.startswith("puzzles/") and p.endswith(".json")]
     now = {path: found for path, source in blobs(head or HEAD, puzzles).items() if (found := findings(source))}
     # By id, so a puzzle moved to another year's folder is held against its old file.
-    paths = puzzle_paths(base, {Path(p).stem for p in now})
+    paths = puzzle_paths(base, {Path(p).stem for p in now}, changed)
     old = blobs(base, paths.values())
     return [f"{path}: {finding}" for path, found in sorted(now.items())
             for finding in new_only(found, findings(old.get(paths.get(Path(path).stem))))]
@@ -379,7 +402,7 @@ def date_problems(base, changed, head=None):
 
     puzzles = blobs(head, [p for p in changed if p.startswith("puzzles/") and p.endswith(".json")])
     days = {path: day for path, source in puzzles.items() if (day := day_of(source))}
-    paths = puzzle_paths(base, {Path(p).stem for p in days})
+    paths = puzzle_paths(base, {Path(p).stem for p in days}, changed)
     old = blobs(base, paths.values())
     listed, lines = {}, []
     for path, day in sorted(days.items()):
@@ -389,7 +412,7 @@ def date_problems(base, changed, head=None):
                 or series_meta.is_special(series, number)):
             continue
         if series not in listed:
-            names = git("ls-tree", "-r", "--name-only", head, f"puzzles/{series}/", text=True).splitlines()
+            names = series_files(head, series)
             listed[series] = {series_meta.parse_id(Path(n).stem)[1]: n for n in names if n.endswith(".json")}
         run = integrity_dates._numbering(series, number)
         others = sorted(n for n in listed[series] if n != number and not series_meta.is_special(series, n)
@@ -423,7 +446,7 @@ def twin_problems(base, changed, head=None):
         return []
     import integrity_audit
 
-    had, paths = blobs(base, now), puzzle_paths(base, {Path(p).stem for p in puzzles})
+    had, paths = blobs(base, now), puzzle_paths(base, {Path(p).stem for p in puzzles}, changed)
     return [f"{p}: {t} is its clues-only copy: drop it (tools/drop_clues_only_twin.py {p})"
             for p, t in sorted(twins.items())
             if t in now and Path(p).stem not in integrity_audit.KEPT_TWINS
@@ -462,7 +485,7 @@ def annotation_problems(base, changed, head=None):
     now = {p: b for p, b in blobs(head or HEAD, puzzles).items() if b'"annotation"' in b}
     if not now:
         return []
-    paths = puzzle_paths(base, {Path(p).stem for p in now})
+    paths = puzzle_paths(base, {Path(p).stem for p in now}, changed)
     old = blobs(base, paths.values())
     if len(now) > VALIDATE_ALL_UP_TO:
         def edited(path, source):

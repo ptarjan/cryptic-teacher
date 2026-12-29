@@ -336,5 +336,26 @@ def test_a_filed_puzzle_with_its_clues_only_copy_left(tmp_path, monkeypatch):
     assert push_checks.twin_problems("HEAD^", [filed]) == [], "BASE already held both"
 
 
+def test_a_commit_is_read_once(tmp_path, monkeypatch):
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    here, was, now = "puzzles/s/2026/s-1.json", "puzzles/s/2025/s-2.json", "puzzles/s/2026/s-2.json"
+    push(tmp_path, {here: "1", was: "2"})
+    (tmp_path / was).unlink()
+    push(tmp_path, {here: "3", now: "4"})
+    monkeypatch.setattr(push_checks, "REPO", tmp_path)
+    base, tip = push_checks.git("rev-parse", "HEAD^", "HEAD", text=True).split()
+    listed, real = [], push_checks.git
+    monkeypatch.setattr(push_checks, "git", lambda *a, **how: listed.append(a[0]) or real(*a, **how))
+    assert push_checks.puzzle_paths(base, {"s-1"}, [here]) == {"s-1": here}
+    assert listed == [], "a puzzle at a path the push names needs no listing"
+    for _ in range(2):
+        assert push_checks.puzzle_paths(base, {"s-1", "s-2"}, [here, now]) == {"s-1": here, "s-2": was}, "a moved one is found"
+    assert listed == ["ls-tree"], "a commit's folder is listed once"
+    assert push_checks.blobs(base, [here, now]) == {here: b"1"}
+    monkeypatch.setattr(push_checks.gitio, "blobs", lambda names, repo: [b"new"] * len(names))
+    assert push_checks.blobs(base, [here, now]) == {here: b"1"}, "nor is a file of it read twice"
+    assert push_checks.blobs("HEAD", [here]) == {here: b"new"}, "a name that moves is read each time"
+
+
 if __name__ == "__main__":
     _calls.run(globals())

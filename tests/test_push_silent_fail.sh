@@ -31,13 +31,21 @@ case "\$1" in fetch|push)
   case "\$(sed -n "\${n}p" "$tmp/plan.\$1" 2>/dev/null)" in
     bus) kill -BUS \$\$ ;;
     quiet) exit 1 ;;
+    cut) exit 124 ;;
+    race) echo " ! [rejected] HEAD -> master (fetch first)" >&2; exit 1 ;;
   esac ;;
 esac
 exec "$real_git" "\$@"
 EOF
 # The retries' backoff is not under test.
 printf '#!/bin/sh\nexit 0\n' >"$tmp/bin/sleep"
-chmod +x "$tmp/bin/git" "$tmp/bin/sleep"
+# python3 notes each check it is asked for.
+cat >"$tmp/bin/python3" <<EOF
+#!/bin/bash
+case "\$1" in */push_checks.py|*/push_fold.py) echo "\${1##*/}" >>"$tmp/calls.checks" ;; esac
+exec "$(command -v python3)" "\$@"
+EOF
+chmod +x "$tmp/bin/git" "$tmp/bin/sleep" "$tmp/bin/python3"
 
 "$real_git" init -q --bare -b master "$tmp/origin.git"
 "$real_git" clone -q "$tmp/origin.git" "$tmp/burn" 2>/dev/null
@@ -46,15 +54,15 @@ mkdir -p puzzles/s/2026 && echo 0 >puzzles/s/2026/seed.json
 "$real_git" add -A && "$real_git" commit -qm seed && "$real_git" push -q origin HEAD:master
 "$real_git" checkout -q --detach
 
-# run <name> <fetch plan> <push plan>: commit a puzzle and push it through the
-# shim. Sets rc, err (stderr) and sub (the commit's subject).
+# run <name> <fetch plan> <push plan> [<file>]: commit a puzzle and push it through the
+# shim; <file> is the puzzle written, a new one when not given. Sets rc, err (stderr) and sub (the commit's subject).
 run() {
   rm -f "$tmp"/calls.* "$tmp"/plan.*
   [ -n "$2" ] && printf '%s\n' $2 >"$tmp/plan.fetch"
   [ -n "$3" ] && printf '%s\n' $3 >"$tmp/plan.push"
   sub="Annotate $1"
-  echo "{}" >"puzzles/s/2026/$1.json"
-  "$real_git" add -- "puzzles/s/2026/$1.json" && "$real_git" commit -qm "$sub"
+  echo "{\"was\": \"$sub\"}" >"puzzles/s/2026/${4:-$1}.json"
+  "$real_git" add -- "puzzles/s/2026/${4:-$1}.json" && "$real_git" commit -qm "$sub"
   err=$(PATH="$tmp/bin:$PATH" "$push" 2>&1); rc=$?
 }
 published() { "$real_git" --git-dir="$tmp/origin.git" log --format=%s master | grep -cx "$1"; }
@@ -93,5 +101,32 @@ run pushquiet "" "quiet"
 check "exit 1" "$rc" "1"
 check "says how git ended" "$(printf '%s' "$err" | grep -c 'git push to origin/master exited 1 and said nothing')" "1"
 check "no empty line" "$(blank_lines)" "0"
+
+echo "a push cut off once is rebuilt on a fresh fetch and lands:"
+run pushcut "" "cut"
+check "exit 0" "$rc" "0"
+check "published once" "$(published "$sub")" "1"
+
+echo "a push cut off twice fails, as a github.com that does not answer would hold the lock:"
+run pushcut2 "" "cut cut"
+check "exit 1" "$rc" "1"
+check "two pushes" "$(cat "$tmp/calls.push")" "2"
+
+echo "a fetch cut off once is tried again:"
+run fetchcut "cut" ""
+check "exit 0" "$rc" "0"
+check "published" "$(published "$sub")" "1"
+
+echo "an edited puzzle that loses three races is checked once:"
+run edited "" "race race race" seed
+check "exit 0" "$rc" "0"
+check "published" "$(published "$sub")" "1"
+check "four pushes" "$(cat "$tmp/calls.push")" "4"
+check "checked once" "$(grep -c push_checks.py "$tmp/calls.checks")" "1"
+
+echo "a newly filed one is checked against each newer master:"
+run filed "" "race race"
+check "exit 0" "$rc" "0"
+check "checked each time" "$(grep -c push_checks.py "$tmp/calls.checks")" "3"
 
 [ "$fails" = 0 ] && echo "all ok" || { echo "$fails failed"; exit 1; }
