@@ -487,8 +487,17 @@ check("an unlisted puzzle: the previewed page with a grid", (25, "page preview")
 check("the neighbouring weeks' pages first, then those round them", ["rec28%2F", "rec26%2F", "rec27%2F", "rec29%2F", "rec25%2F"], pv.looked)
 gd.preview_grid = lambda jpeg: False
 e = gd.lookup("INDA", inda, pv, docs=around)
-check("none with a grid: a miss that keeps the pages looked at", (gd.NO_CROSSWORD, [28, 26, 27, 29, 25, 30, 24, 23]),
-      (e["why"], e["previewed"]))
+check("none with a grid: a miss that looked at the whole issue, the likely pages first", (gd.NO_CROSSWORD, [28, 26, 27, 29, 25, 30, 24, 23, 22], 30, True),
+      (e["why"], e["previewed"][:9], len(set(e["previewed"])), e["whole"]))
+gd.preview_grid = lambda jpeg: jpeg == "rec3%2F"
+check("a page far from the neighbouring weeks' is found", 3, gd.lookup("INDA", inda, pv, docs=around).get("page"))
+check("the back page is the first past the likely ones, and a kind's far pages are not looked at", (46, 12),
+      (gd.preview_pages("FTHA", D(1999, 5, 10), 46, {"FTHA/1999-05-03": {"doc": "X", "title": "Crossword", "page": 32},
+                                                   "FTHA/1999-05-17": {"doc": "Y", "title": "Crossword", "page": 20}})[gd.PREVIEWS],
+       len(gd.preview_pages("TTDA", D(2000, 1, 8), 90, {"TTDA/listener/2000-01-01": {"doc": "X", "title": "Listener Crossword", "page": 32},
+                                                        "TTDA/listener/2000-01-15": {"doc": "Y", "title": "Listener Crossword", "page": 50}}, "listener"))))
+check("a main puzzle's miss with part of its issue seen has pages left, a kind's has not", (True, False, False),
+      (gd.unseen("INDA", inda, {"previewed": [28]}), gd.unseen("INDA", inda, e), gd.unseen("STHA", D(1994, 1, 30), {"previewed": [8]}, "mephisto")))
 # A title that is another puzzle's or about crosswords is looked past: its page only when nothing else is found.
 check("the day's own crossword title", [True] * 9, [gd.own_title(p, t) for p, t in [
     ("TGRH", "Today's Crossword Puzzle. No. 999"), ("TGRH", "Crossword / 21.053"), ("TGRH", "No. 12,212 across"),

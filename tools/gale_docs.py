@@ -800,8 +800,14 @@ def ocr_crossword(word):
 FT_OCR_PUZZLE = re.compile(r"^\W*f\.?\s?t\.?\W+(\w+)\W+puzzle\W*no\.?\W*\d", re.IGNORECASE)
 
 
+#: The line under the heading, listed in place of it: "No. 9,983 Set by Bats".
+FT_SET_BY = re.compile(r"^\W*no\W*\d{1,2}[,.]?\s?\d{3}\W+set\s+by\b", re.IGNORECASE)
+
+
 def ft_ocr_title(title):
-    """Whether FT `title` is its puzzle's title with the word "crossword" OCR-misspelt."""
+    """Whether FT `title` is its puzzle's title with the word "crossword" OCR-misspelt, or left out (FT_SET_BY)."""
+    if FT_SET_BY.search(title):
+        return True
     m = FT_OCR_PUZZLE.search(title)
     if m:
         return ocr_crossword(m.group(1)) or m.group(1).lower() in ("cross", "crossw")
@@ -1060,6 +1066,12 @@ OTHER_PUZZLES = (("STHA", MEPHISTO_KIND), ("TTDA", LISTENER_KIND))
 PREVIEWS = 12
 
 
+def unseen(prod, day, e, kind=None):
+    """Whether the miss `e` was kept with pages of its issue still to preview: all of them, or for a main puzzle those
+    past the likely ones (preview_pages), which an entry marked "whole" has had."""
+    return previewed(prod, day, kind) and ("previewed" not in e or not kind and not e.get("whole"))
+
+
 def previewed(prod, day, kind=None):
     """Whether a miss of this row is one preview_entry looks at."""
     if kind:
@@ -1069,7 +1081,10 @@ def previewed(prod, day, kind=None):
 
 def preview_pages(prod, day, last, docs, kind=None):
     """The pages of an issue of `last` pages to preview for its crossword, likeliest first: the neighbouring weeks'
-    (near_pages), then those round them, nearest first. Not the page known for the paper's other puzzle that day (a
+    (near_pages), then those round them, nearest first, PREVIEWS in all; then, for the day's main puzzle (no `kind`), the
+    rest of the issue: the back page, then the nearest to the first. Its page can move by a dozen from its neighbours'
+    (FT, 10 May 1999: the back page, 46, not 32). A `kind`'s grid is one of several in its issue, so a page far from
+    its own would show another's. Not the page known for the paper's other puzzle that day (a
     OTHER_PUZZLES row's main cryptic, and the other way about)."""
     row = f"{prod}/{kind}" if kind else prod
     if prod == "TGRH" and day.weekday() != 6:
@@ -1086,7 +1101,12 @@ def preview_pages(prod, day, last, docs, kind=None):
         others = [f"{prod}/{day}"] if kind else [f"{p}/{k}/{day}" for p, k in OTHER_PUZZLES if p == prod]
     taken = {(docs.get(k) or {}).get("page") for k in others}
     pages = near + [p + sign * k for k in range(1, NEIGHBOURS + 1) for p in near for sign in (-1, 1)]
-    return [p for p in dict.fromkeys(pages) if 0 < p <= last and p not in taken][:PREVIEWS]
+    likely = [p for p in dict.fromkeys(pages) if 0 < p <= last and p not in taken][:PREVIEWS]
+    if kind:
+        return likely
+    first = likely[0] if likely else last
+    rest = set(range(1, last + 1)) - set(likely) - taken
+    return likely + sorted(rest, key=lambda p: (p != last, abs(p - first), p))
 
 
 #: The columns printed on the Mephisto's page (the Sunday Times' magazine): its page moves by a hundred and more from week
@@ -1388,7 +1408,7 @@ def lookup(prod, day, gale, number=None, kind=None, docs=None):
             return e
         if alone:
             return {**alone, "previewed": pages}
-        seen = {"previewed": pages}
+        seen = {"previewed": pages, **({} if kind else {"whole": True})}
     if alone:
         return alone
     if kind == JUMBO_SOLUTION_KIND and day < SOLUTION_WINDOW_END:

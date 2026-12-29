@@ -1033,14 +1033,14 @@ def want(prod, day, docs, got, number=None, report=False, kind=None, guess=False
     crossword that day (no report on `number`) or its document is in `got`.
     ask: (number, report), given a number (the Listener's rows), plus kind
     for the Times' Listener article. None: not looked up yet, or looked up
-    by an older matcher (gale_docs.stale), or missed with none of its pages previewed (gale_docs.previewed). `guess`: a miss looked up before gale_docs.page_guess is
+    by an older matcher (gale_docs.stale), or missed with pages left to preview (gale_docs.unseen). `guess`: a miss looked up before gale_docs.page_guess is
     looked up again."""
     ask = (number, report, kind) if kind else () if number is None else (number, report)
     e = docs.get(key(prod, day, number, report, kind))
     if e is None or gale_docs.stale(prod, e) or (
             e.get("why") == gale_docs.NO_CROSSWORD and (
                 guess and prod in ("TGRH", "FTHA") and not e.get("guessed")
-                or gale_docs.previewed(prod, day, kind) and "previewed" not in e)):
+                or gale_docs.unseen(prod, day, e, kind))):
         return [(prod, day, None, *ask)]
     return [(prod, day, e, *ask)] if "doc" in e and e["doc"].upper() not in got else []
 

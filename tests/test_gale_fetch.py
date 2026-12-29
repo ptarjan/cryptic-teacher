@@ -821,10 +821,11 @@ assert ("FTHA", D(2003, 5, 26), docs["FTHA/2003-05-26"]) not in gf.plan({"HS2"},
 _old = {"TGRH/1970-06-27": {"why": gale_docs.NO_CROSSWORD, "matcher": gale_docs.MATCHER["TGRH"]}}
 assert gf.want("TGRH", D(1970, 6, 27), _old, set()) == []
 assert gf.want("TGRH", D(1970, 6, 27), _old, set(), guess=True) == [("TGRH", D(1970, 6, 27), None)]
-# A miss whose pages were never previewed is asked again, once; a Telegraph weekday's goes by the page guess.
+# A miss with pages of its issue never previewed is asked again, once; a Telegraph weekday's goes by the page guess.
 _miss = {"why": gale_docs.NO_CROSSWORD, "guessed": True, "matcher": gale_docs.MATCHER["STHA"]}
 assert gf.want("STHA", D(1964, 7, 5), {"STHA/1964-07-05": _miss}, set()) == [("STHA", D(1964, 7, 5), None)]
-assert gf.want("STHA", D(1964, 7, 5), {"STHA/1964-07-05": {**_miss, "previewed": [30]}}, set()) == []
+assert gf.want("STHA", D(1964, 7, 5), {"STHA/1964-07-05": {**_miss, "previewed": [30], "whole": True}}, set()) == []
+assert gf.want("STHA", D(1964, 7, 5), {"STHA/1964-07-05": {**_miss, "previewed": [30]}}, set()) == [("STHA", D(1964, 7, 5), None)]
 # --solutions narrows them to one product or period.
 assert [r[:2] for r in gf.solution_rows(set(), docs, {"TGRH"})] == [("TGRH", D(1970, 6, 20))]
 assert [r[:2] for r in gf.solution_rows(set(), docs, None, (2003, 2003))] == [("FTHA", D(2003, 5, 26))]

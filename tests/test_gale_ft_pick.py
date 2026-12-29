@@ -15,12 +15,12 @@ def pick(titles):
 for t in ("F. T. Crossworld Puzzle No. 9,999", "F. T. Crosswrod Puzzle No. 9,999", "F. T. Crossord Puzzle No. 999",
           "F. T. Crosswork Puzzle No. 999", "F. T. Frossword Puzzle No. 999", "F.T. Corossword Puzzle No. 9,999",
           "F. T Crosswoed Puzzle No. 9,999", "F. T. Crosssword Puzzle No. 9,999", "F. T. Crossowrd Puzzle No. 9,999", "Monday Prize Crossowrd",
-          "Crossworld", "Crossoword", "Crosssword", "Crossworr", "Crosswood", "Crossworkd", "Crossweord"):
+          "Crossworld", "Crossoword", "Crosssword", "Crossworr", "Crosswood", "Crossworkd", "Crossweord", "No. 9,983 Set by Bats"):
     assert gale_docs.ft_ocr_title(t), t
     assert pick(["Pipe Pulled across Estuary", "Red Cross Welcomes Lagos' Day Flight Plan", t]) == t, t
 # Not the puzzle.
 for t in ("Across", "Crossing", "Red Cross Welcomes Lagos' Day Flight Plan", "Across-the-board Changes",
-          "Pipe Pulled across Estuary", "Crossroads", "F. T. Weather Puzzle No. 12"):
+          "Pipe Pulled across Estuary", "Crossroads", "F. T. Weather Puzzle No. 12", "Set by Bats", "No. 10 Sets out Plans"):
     assert not gale_docs.ft_ocr_title(t), t
     assert pick([t]) is None, t
 # The exact titles still win over a misspelt one.
