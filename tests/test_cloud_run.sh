@@ -19,8 +19,8 @@ git config user.name t && git config user.email t@example.com
 mkdir tools
 cp "$REPO/tools/cloud_run.sh" "$REPO/tools/picture_guard.py" "$REPO/tools/cloud_pictures.py" "$REPO/tools/gitio.py" tools/
 # The sources clone beside this one, with the pictures of times-31 and times-33 and 34, each a real PNG.
-kept="$d/kept-apart"
-python3 - "$kept/pictures" <<'EOF'
+sources="$d/kept-apart"
+python3 - "$sources/pictures" <<'EOF'
 import struct, sys, zlib
 from pathlib import Path
 out = Path(sys.argv[1])
@@ -32,7 +32,7 @@ for n in (31, 33, 34):
                                          + part(b"IDAT", zlib.compress(rows)) + part(b"IEND", b""))
 (out / "note.txt").write_text("a page's own words, kept private\n")
 EOF
-( cd "$kept" && git init -q && git add -A && git -c user.name=t -c user.email=t@example.com commit -qm pictures )
+( cd "$sources" && git init -q && git add -A && git -c user.name=t -c user.email=t@example.com commit -qm pictures )
 grep '^ANNOTATE_PROMPT=' "$REPO/tools/prereset_backfill.sh" >tools/prereset_backfill.sh
 : >tools/claude_session.sh; : >tools/build_annotate_prompt.py; : >tools/annotate_check.py; : >tools/annotate_bag.py
 # times-12's hints fail until a resume has mended them.
@@ -188,16 +188,16 @@ check "whose run was shown the batch's own copy, not the clone" 1 "$(git show re
 
 # Anything else in the clone that pushes meets the hook.
 leak() {   # name, from file: a commit on master's with that file, pushed
-  cp "$2" "$1" && git add -f "$1" && git commit -qm leak
+  { cp "$2" "$1" && git add -f "$1" && git commit -qm leak; } || { echo "$1 was not committed"; return; }
   git push -q origin "HEAD:refs/heads/claude/leak" >"$d/said" 2>&1
   echo "$? $(grep -c 'not pushed to a public repository' "$d/said") $(git ls-remote origin refs/heads/claude/leak | wc -l)"
   git reset -q --hard HEAD~1
 }
 git reset -q --hard && git clean -fdq
-check "a commit with a picture is refused by the hook" "1 1 0" "$(leak page.png "$kept/pictures/times-31.png")"
-check "under another name too" "1 1 0" "$(leak page.txt "$kept/pictures/times-31.png")"
-check "and any file of the sources clone, text or not" "1 1 0" "$(leak words.txt "$kept/pictures/note.txt")"
-echo "read it in $kept/pictures" >"$d/named"
+check "a commit with a picture is refused by the hook" "1 1 0" "$(leak page.png "$sources/pictures/times-31.png")"
+check "under another name too" "1 1 0" "$(leak page.txt "$sources/pictures/times-31.png")"
+check "and any file of the sources clone, text or not" "1 1 0" "$(leak words.txt "$sources/pictures/note.txt")"
+echo "read it in $sources/pictures" >"$d/named"
 check "and the clone's name" "1 1 0" "$(leak named.txt "$d/named")"
 echo "a hint's own words" >"$d/plain"
 check "a plain file goes" "0 0 1" "$(leak plain.txt "$d/plain")"

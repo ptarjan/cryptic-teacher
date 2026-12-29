@@ -39,7 +39,7 @@ ROOT = Path(__file__).resolve().parent.parent
 BAD = ("rev-parse", "--verify", "-q", "no-such-ref")
 
 #: Calls that hand those words to a subprocess.run given to them as an argument.
-STAND_INS = {"cloud_burn.py run", "first_issue.py run", "run_scripts.py Counted"}
+STAND_INS = {"cloud_burn.py run", "cloud_pictures.py run", "first_issue.py run", "run_scripts.py Counted"}
 #: Each behaviour, and the callers that have it.
 FAILURES = {
     "raises": {
