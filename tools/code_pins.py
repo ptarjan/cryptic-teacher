@@ -218,9 +218,9 @@ STANDS = {
     "106f1799a01d8379": "52284f98c3f1cb89",  # file_gale_listener's join_key
     # A mark may be a `stroke` across a square: the typed marks table reads it and check_extra_cells refuses one in a
     # black square. Marks come from rows typed by hand for a typed page, never from a scanned page's reading. So no read
-    # or join changes. (Each stands for the key the code had just before.)
-    "62b7b44e71288cff": "796825fc1f305c68",  # the readKey: laptop_ocr.read_key, warm_first
-    "716394cfb7e4b3f2": "4ba31879fae76710",  # file_gale_listener's join_key
+    # or join changes.
+    "62b7b44e71288cff": "091804815e438dfb",  # the readKey: laptop_ocr.read_key, warm_first
+    "716394cfb7e4b3f2": "52284f98c3f1cb89",  # file_gale_listener's join_key
     # The counts a preamble alters are let off light by light, as their row says, no longer the whole page. Only pages in
     # the table, looked up by puzzle id, are judged otherwise, when a typed puzzle is filed or checked, never as a scan is
     # read or joined; the date checks (integrity_dates) that moved with them judge a filed puzzle too. So no read or join
