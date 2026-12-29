@@ -57,7 +57,9 @@ const { FULL, allPuzzles, allReprints, assert, chooseIn, choosePaper, inSlice, p
     opts.forEach((t) => offered.add(t));
   });
   assert(offered.size >= 5, "the search offers something to complete: " + offered.size);
-  assert(![...offered].some((t) => /^\d+$/.test(t)),
+  // A setter may sign as a number: "149" set several Listeners.
+  const setters = new Set((window.CRYPTIC_INDEX.puzzles || []).map((p) => p.setter));
+  assert(![...offered].some((t) => /^\d+$/.test(t) && !setters.has(t)),
     "and not the numbers, which would bury every word in the list: " + [...offered].join(" "));
   ["solved", "unfinished"].forEach((t) => assert(offered.has(t),
     `"${t}" is offered, because it is a filter and not just a thing to read: `
