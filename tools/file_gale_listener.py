@@ -1388,8 +1388,29 @@ def on_times_page(reading):
     return (reading.get("date") or "") > gl.LAST_ISSUE.isoformat()
 
 
+def outside(rows):
+    """The cells of `rows` that lie off a shaped grid (No 3770, a map in a frame): black ones joined side by side to the
+    edge in an area that holds a square of four. A blocked crossword prints no four blacks in a square."""
+    left = {(r, c) for r, row in enumerate(rows) for c, ch in enumerate(row) if ch == "#"}
+    off = set()
+    while left:
+        area, todo = set(), [left.pop()]
+        while todo:
+            r, c = todo.pop()
+            area.add((r, c))
+            near = {(r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)} & left
+            left -= near
+            todo += near
+        if any(r in (0, len(rows) - 1) or c in (0, len(rows[0]) - 1) for r, c in area) and any(
+                {(r + 1, c), (r, c + 1), (r + 1, c + 1)} <= area for r, c in area):
+            off |= area
+    return off
+
+
 def blocked(rows):
-    return (sum(row.count("#") for row in rows) + len(unlit(rows))) >= BLOCKED * len(rows) * len(rows[0])
+    """Whether BLOCKED of the cells inside the grid `rows` (outside) are black or in no light."""
+    off = len(outside(rows))
+    return sum(row.count("#") for row in rows) - off + len(unlit(rows)) >= BLOCKED * (len(rows) * len(rows[0]) - off)
 
 
 def another_list(clues, rows, others):

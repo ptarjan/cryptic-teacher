@@ -959,4 +959,10 @@ for read, held in ((silent, True), (reading(1, TEXT), False)):
               reports_to=printed, numbers=[1], out=io.StringIO())[1]
     check(f"run() holds a puzzle whose preamble was not looked for ({held=})", (held, held),
           (str(v.get("lacks")).startswith("preamble:"), not list(there.rglob("listener-1.json"))))
+
+# A shaped barred grid in a frame (No 3770): the black area outside it is no blocked crossword's, nor hides a blocked one.
+shaped = ["b....####", "..b..####", ".b...####", "rr.b.####", ".....####"]
+check("a barred grid with cells outside its shape is not a blocked one", (False, 20), (f.blocked(shaped), len(f.outside(shaped))))
+lattice = ["#.#.#.#.#" if r % 2 else "." * 9 for r in range(9)]
+check("a blocked crossword is still one, none of its blacks outside", (True, set()), (f.blocked(lattice), f.outside(lattice)))
 sys.exit(1 if fails else 0)

@@ -1377,6 +1377,19 @@ def as_printed(lit, numbers):
     return {(f"{numbers[c[0]]}-{k.split('-')[1]}" if c[0] in numbers else f"u{k}"): c for k, c in lit.items()}
 
 
+def typed_cells(typed, numbers=()):
+    """{light id: cells} of the grid two readers or more typed alike (`typed`, the rows of each), under the numbers the
+    page prints where each typed those alike too (`numbers`, one a reader or None); a light with no number is left out.
+    {} where they differ."""
+    import reconstruct_grid as rg
+    said = [n for n in numbers if n]
+    if len(typed) < 2 or any(list(rows) != list(typed[0]) for rows in typed) or said and (
+            len(said) < 2 or any(n != said[0] for n in said)):
+        return {}
+    lit = as_printed({f"{n}-{d}": c for (n, d), c in rg.light_cells(typed[0]).items()}, said[0] if said else None)
+    return {k: len(c) for k, c in lit.items() if not k.startswith("u")}
+
+
 def numbered_as_printed(puzzle, rows, to_usual, blank, numbers=None):
     """The joined `puzzle` (numbered as light_cells numbers `rows`) numbered as the page prints: each entry under its
     printed number (`to_usual`, printed_lights'), each light of `blank` it gives no number out of the entries into
@@ -4569,7 +4582,9 @@ def main(argv=None):
         said = {n: v["preamble"] for n, v in notes.items() if v.get("preamble")}
         typed = {n: g for n, d in pages[pid].items() if (g := barred_rows(d / f"{stem_of[pid]}.grid"))}
         shapes = [lengths_of(g["fit"]["rows"]) for gs in grids for g in gs if g["fit"] and g["fit"].get("rows")]
-        cells = dict(set.intersection(*(set(s.items()) for s in shapes))) if shapes else {}  # what every grid agrees on
+        # what the readers typed alike, else what every grid read off the page agrees on (its other puzzle's among them)
+        cells = typed_cells([*typed.values()], [numbers_of(d / f"{stem_of[pid]}.numbers") for d in pages[pid].values()]) \
+            or (dict(set.intersection(*(set(s.items()) for s in shapes))) if shapes else {})
         laid = listener_reading(reading, clues, alike, cells, alone)
         lay_told_groups(laid["clues"], told.get("groups") or ())
         given = "rows" in told or "add" in told

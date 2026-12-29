@@ -236,4 +236,9 @@ STANDS = {
     # read or join changes.
     "a277f2e49383e380": "091804815e438dfb",  # the readKey: laptop_ocr.read_key, warm_first
     "d34ad3af8d1ff33d": "52284f98c3f1cb89",  # file_gale_listener's join_key
+    # ocr_clues.lone_printed takes a letter beside an equation's sign two readers typed (Listener 3839's "'s + x = ?"), and
+    # file_gale_listener.blocked leaves out the cells outside a shaped grid (No 3770): both only let through a page typed
+    # clues file; no reading changes, and no other refused number is rejoined.
+    "14b5974f1382106e": "091804815e438dfb",  # the readKey: laptop_ocr.read_key, warm_first
+    "3f5880d267d25288": "52284f98c3f1cb89",  # file_gale_listener's join_key
 }

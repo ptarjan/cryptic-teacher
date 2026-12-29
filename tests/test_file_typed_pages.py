@@ -3139,3 +3139,24 @@ def test_loose_page_leaving_unclued_lights_unnumbered_files_under_its_numbers():
     assert typed.loose_numbering(rows, [numbers, numbers], clued, "The two unclued lights.")[1]
     assert typed.loose_numbering(rows, [numbers], clued, preamble)[1]
     assert typed.loose_numbering(rows, [], clued, preamble) == (None, None)
+
+
+def test_typed_cells_are_the_grid_typed_alike():
+    rows = [".....", "#####", "....."]
+    numbers = {(0, 0): 1, (2, 0): 7}
+    assert typed.typed_cells([rows, rows], [numbers, dict(numbers)]) == {"1-across": 5, "7-across": 5}
+    assert typed.typed_cells([rows, rows], [{(0, 0): 1}, {(0, 0): 1}]) == {"1-across": 5}
+    assert typed.typed_cells([rows, rows], [None, None]) == {"1-across": 5, "2-across": 5}
+    assert not typed.typed_cells([rows])
+    assert not typed.typed_cells([rows, [".....", ".....", "....."]])
+    assert not typed.typed_cells([rows, rows], [numbers, {(0, 0): 1, (2, 0): 8}])
+    assert not typed.typed_cells([rows, rows], [numbers, None])
+
+
+def test_an_equations_letter_is_the_prints():
+    import ocr_clues
+    text = "'s + x = ? Hurry!"
+    assert ocr_clues.suspect(text) == [("x", "a stray letter")]
+    assert not ocr_clues.suspect(text, printed=text.split())
+    worn = "Fur + x round t the heart"
+    assert ocr_clues.suspect(worn, printed=worn.split()) == [("t", "a stray letter")]
