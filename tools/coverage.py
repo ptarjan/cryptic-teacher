@@ -941,7 +941,6 @@ def periodical_dates(series):
     collection holds that nothing here fetched yet: pub_listener (the
     editions fetcher's listener group listing) and pub_nation (fetch_nation_scans'
     ids.json). Empty where the listing was never cached."""
-    import dir_cache
     import fetch_archive_org_editions as fe
     import fetch_nation_scans
     import scan_fetch
