@@ -14,7 +14,7 @@ def pick(titles):
 # Titles seen in the cached contents of days that read as "no crossword" (1966-2002).
 for t in ("F. T. Crossworld Puzzle No. 9,999", "F. T. Crosswrod Puzzle No. 9,999", "F. T. Crossord Puzzle No. 999",
           "F. T. Crosswork Puzzle No. 999", "F. T. Frossword Puzzle No. 999", "F.T. Corossword Puzzle No. 9,999",
-          "F. T Crosswoed Puzzle No. 9,999", "F. T. Crosssword Puzzle No. 9,999", "F. T. Crossowrd Puzzle No. 9,999",
+          "F. T Crosswoed Puzzle No. 9,999", "F. T. Crosssword Puzzle No. 9,999", "F. T. Crossowrd Puzzle No. 9,999", "Monday Prize Crossowrd",
           "Crossworld", "Crossoword", "Crosssword", "Crossworr", "Crosswood", "Crossworkd", "Crossweord"):
     assert gale_docs.ft_ocr_title(t), t
     assert pick(["Pipe Pulled across Estuary", "Red Cross Welcomes Lagos' Day Flight Plan", t]) == t, t

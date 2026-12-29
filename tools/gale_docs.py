@@ -601,8 +601,10 @@ def mephisto_solution_article(titles, number=None):
 #: The Independent on Sunday's Prize Crossword, its plain cryptic, printed on another page than the barred
 #: Beelzebub crosswords() picks for a Sunday of INDA: "Independent on Sunday Crosswords" (1990), "Sunday
 #: Crosswords" (to 1995), "Crosswords", "Crossword" or "Cryptic Crossword" (1996-98), "Cryptic" (1999), "The Prize
-#: Crossword" (2005-15). A row of its own kind. Gale lacks the section it ran in for most of 1999-2005: a search
-#: of the archive's text for its setter, Quixote, finds it on some 20 of those Sundays.
+#: Crossword" (2005-15). A row of its own kind. From April 1999 to October 2005 it was printed on the last pages of a
+#: section (Culture, Sportsactive, Sportsweek, Time Off) that Gale's issue lacks nearly every week: the contents of
+#: missed Sundays of 2000-04 go from the news pages to the magazine without it, and a search of the archive's text for
+#: its setter, Quixote, finds it on some 20 of those Sundays, all named in their contents. Those misses are real.
 INDA_PRIZE_KIND = "inda-prize"
 MATCHER[INDA_PRIZE_KIND] = 2
 INDA_PRIZE_ARTICLES = (re.compile(r"^\W*(?:the\W+)?prize\W+" + CROSSWORD_OCR + r"s?\b", re.IGNORECASE),
@@ -622,9 +624,11 @@ def inda_prize_article(titles, number=None):
 
 #: The Independent on Sunday's Beelzebub asked for by name (INDA/beelzebub/2015-09-06): the date's plain row saved
 #: the issue's other crossword page, so its document is held and the plain row is never fetched again. A row of its
-#: own kind, filed as the date's edition beside that page.
+#: own kind, filed as the date's edition beside that page. An issue that ends before its neighbours' Beelzebub page
+#: has nothing to preview: Gale's copy lacks the magazine (2009-05-10 ends at page 110, 2012-03-25 at 105, both on the
+#: sport). Version 2 asks the misses again now that the plain rows of 2006-15 say which page it was on.
 BEELZEBUB_KIND = "beelzebub"
-MATCHER[BEELZEBUB_KIND] = 1
+MATCHER[BEELZEBUB_KIND] = 2
 #: Its title, OCR's "Beezebub" too.
 BEELZEBUB_TITLE = re.compile(r"\bb\w{3,8}bub", re.IGNORECASE)
 
@@ -792,7 +796,7 @@ def ocr_crossword(word):
 
 
 #: The FT's puzzle title, "F. T. Crossworld Puzzle No. 9,999" with any OCR misspelling of the middle
-#: word, or the bare misspelt "Crossworld" ("Crossword" itself is KIND's).
+#: word, or the bare misspelt "Crossworld", "Monday Prize Crossowrd" ("Crossword" itself is KIND's).
 FT_OCR_PUZZLE = re.compile(r"^\W*f\.?\s?t\.?\W+(\w+)\W+puzzle\W*no\.?\W*\d", re.IGNORECASE)
 
 
@@ -801,7 +805,7 @@ def ft_ocr_title(title):
     m = FT_OCR_PUZZLE.search(title)
     if m:
         return ocr_crossword(m.group(1)) or m.group(1).lower() in ("cross", "crossw")
-    bare = re.fullmatch(r"\W*(\w+)\W*", title)
+    bare = re.fullmatch(r"\W*(?:(?:monday|saturday|weekend)\W+)?(?:prize\W+)?(\w+)\W*", title, re.IGNORECASE)
     return bool(bare) and ocr_crossword(bare.group(1))
 
 
