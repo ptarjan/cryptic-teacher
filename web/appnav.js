@@ -19,7 +19,8 @@
   root.classList.add("standalone");
 
   var script = doc.currentScript;
-  var isApp = !!(script && script.hasAttribute("data-app"));
+  // index.html as the home page (ctHome, set in its head) has no panels to open: its tabs are links, as elsewhere.
+  var isApp = !!(script && script.hasAttribute("data-app")) && !win.ctHome;
   // The site root on this host, which is where the script sits.
   var rootPath = "/";
   try { rootPath = new URL("./", script.src).pathname; } catch (e) { /* stays "/" */ }

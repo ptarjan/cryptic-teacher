@@ -539,11 +539,29 @@ device is never handed back by another.
 
 ### A first visit
 
+- **The main address is two pages in one document**: the home page (`#front` in
+  `index.html`) and the solver (`#app`). The first script in its `<head>`
+  (`#ct-front`) picks before the first paint, so neither flashes by, and
+  `tests/test_home_page.js` holds it to this:
+  - `/` is the home page in a browser with nothing solved in it. With a saved
+    grid or a sync code it is the solver, on the last puzzle. Having only looked
+    at a puzzle (`ct:last`) does not count as solving.
+  - An address that names something to open (`?p=`, `?sync=`, `#picker`,
+    `#stats`) is the solver, for everyone.
+  - `/#home` is the home page, for everyone. The solver's title, the first-visit
+    box and the header of every static page (`masthead()`) link it.
+  - It is one document because `/` is what search engines hold: they ignore the
+    fragment, so there is one home, and its words are there without script.
+  - The home page loads no puzzle and writes no `ct:last`.
+- **The home page's parts are generated with the site** (`tools/page_home.py`):
+  the easy puzzle to start on (`start_puzzle`, the easiest recent ordinary
+  Gentle one with full hints) and "Latest puzzles". The hint example is written
+  by hand in `index.html`.
 - Every page says what the site is in its header, in the same words in the app
   and on the static pages (`masthead()` in `tools/page_html.py`).
-- **In the app**, whichever puzzle a first visit opens on, and on the bare home
-  page, `#tap-hint` sits above the puzzle: where they are, what to do, the
-  short intro and easier puzzles (the picker with Difficulty set to gentle). It
+- **In the app**, whichever puzzle a first visit opens on, `#tap-hint` sits
+  above the puzzle: where they are, what to do, the short intro, easier puzzles
+  (the picker with Difficulty set to gentle) and the home page. It
   never covers the grid, goes at the first typed letter, and a returning solver
   never sees it (`tests/test_first_screen.js`).
 - **On an answer page**, someone from outside who has never opened the app gets

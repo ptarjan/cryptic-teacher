@@ -75,9 +75,9 @@ check(!hidden(r3, "picker-panel"), "Easier puzzles opens the puzzle list");
 check(r3["picker-band"].value === "gentle", "set to the gentle ones: " + r3["picker-band"].value);
 d3.stop();
 
-// The bare home page greets a first visit the same way.
+// So does the solver at the bare address, which a first visit reaches by #picker (tests/test_home_page.js).
 const d4 = boot({ query: "" });
-check(!hidden(d4.registry, "tap-hint"), "a first visit to the home page gets the box too");
+check(!hidden(d4.registry, "tap-hint"), "a first visit to the solver at the bare address gets the box too");
 d4.stop();
 
 // A returning solver sees none of it, on a puzzle or at home.

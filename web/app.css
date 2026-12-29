@@ -957,6 +957,23 @@ body:not(.static-page) .seo-nav, body:not(.static-page) footer { max-width: 728p
   .hint-step p, .hint-step ul { font-size: 1.05rem; max-width: none; }
 }
 
+/* The home page. index.html's head adds ct-solve when the page is the solver instead, and ct-regular for someone
+   who has solved here. The header's buttons open the solver's panels, so they are the solver's alone. */
+html.ct-solve #front, html:not(.ct-regular) .front-back, html.ct-regular .front-start, html:not(.ct-solve) .header-controls { display: none; }
+#front { max-width: 728px; }
+.front-lead { font-size: 1.1rem; }
+#front h2 { font-size: 1.25rem; margin: 28px 0 6px; }
+.front-ways { display: flex; flex-wrap: wrap; gap: 8px; }
+.front-ways a.ghost { padding: 9px 12px; }
+#front .eg-clue { font-size: 1.15rem; line-height: 1.6; }
+#front .welcome-eg { background: var(--card); }
+#front .welcome-eg ol { margin: 0; padding-left: 1.4em; }
+#front .welcome-eg li { color: var(--fg); font-size: 1rem; margin: 6px 0; }
+/* On the home page the list of puzzles is content, not the small print under a grid. */
+html:not(.ct-solve) .seo-nav h2 { font-size: 1.25rem; }
+html:not(.ct-solve) .seo-latest { font-size: 1rem; }
+html:not(.ct-solve) .seo-latest li { margin: 0 0 9px; }
+
 /* While the app boots (html.ct-boot, set in index.html's head and cleared by showApp), the crawl links and
    footer are hidden and an empty 15x15 stands where the grid will draw. */
 #boot-grid { display: none; }

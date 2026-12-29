@@ -20,7 +20,7 @@ const ORIGIN = "https://cryptic.paultarjan.com";
 const { noted: assert, fails } = require("./_check.js");
 
 function run({ page = "/learn/", referrer = "", standalone = true, iosFlag = false, last = "cryptic-30135",
-               appFlags = [], app = false, panels = {}, historyLength = 3 } = {}) {
+               appFlags = [], app = false, panels = {}, historyLength = 3, home = false } = {}) {
   const backs = [], clicked = [];
   class ClassList {
     constructor() { this.s = new Set(); }
@@ -68,6 +68,7 @@ function run({ page = "/learn/", referrer = "", standalone = true, iosFlag = fal
   const window = {
     navigator: { standalone: iosFlag },
     matchMedia: (q) => ({ matches: standalone && q === "(display-mode: standalone)" }),
+    ctHome: home,
     history: { length: historyLength, back: () => backs.push(1) },
     innerHeight: 800, visualViewport: { height: 800, addEventListener() {} },
     scrollTo() {},
@@ -117,6 +118,14 @@ assert(run({ standalone: false, iosFlag: true }).bar, "navigator.standalone (iOS
   // The Learn tab's own page: the tab bar is the way back, so no back link.
   assert(!r.back, "/learn/ has no back link: the Solve tab already goes back to the puzzle");
   assert(r.press(r.tab("puzzle")) && r.backs.length === 1, "from the app, the Puzzle tab goes back rather than reloading");
+}
+// index.html as the home page has no panels, so its tabs are links.
+{
+  const r = run({ page: "/", app: true, home: true });
+  assert(!r.lit.length, "the home page lights no tab");
+  assert(!r.press(r.tab("puzzles")) && r.tab("puzzles").href === ORIGIN + "/#picker" && !r.clicked.length,
+    "its Library tab goes to the solver's list");
+  assert(!r.press(r.tab("puzzle")) && r.tab("puzzle").href === ORIGIN + "/?p=cryptic-30135", "its Solve tab opens the last puzzle");
 }
 // Any other page opened from the app has ‹ Puzzle, which is history.back().
 {

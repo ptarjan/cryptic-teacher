@@ -149,7 +149,7 @@ from page_lexicon import (
     ranked_indicators, role_lexicon, type_label)
 from page_learn import COMMON_TOP, LEARN_INLINE, abbreviations_page, indicators_page, learn_indicators, learn_page
 from page_sitemap import RECENT_DAYS, SITEMAP_MAX, sitemap_urls, sitemaps, urlset
-from page_home import CURRENT_DAYS, MONTHLY_DAYS, NAV_END, NAV_START, homepage_latest, homepage_nav, patch_homepage
+from page_home import CURRENT_DAYS, MONTHLY_DAYS, NAV_END, NAV_START, homepage_front, homepage_latest, homepage_nav, patch_homepage, start_puzzle
 from page_redirects import BARE_NUMBER_URLS, bare_head, legacy_ids, legacy_redirects, moved_page, renamed_ids_pages
 from page_reuse import (
     CARRIED_FILE, _MATCHED, _TIMES, budget_split, carry_stale, _clue_matches, _lap, match_ahead, _matched_key,

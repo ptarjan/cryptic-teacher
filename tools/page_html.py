@@ -24,6 +24,8 @@ PAGE_CARDS = {}
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://cryptic.paultarjan.com"
+# The home page for anyone: BASE alone reopens a returning solver's puzzle (the head of index.html decides).
+HOME = f"{BASE}/#home"
 
 
 def pct(n, d):
@@ -215,11 +217,12 @@ def masthead(crumbs):
     parts = []
     for i, (label, href) in enumerate(crumbs):
         last = i == len(crumbs) - 1
+        to = HOME if href == "/" else site_url(href)
         parts.append(f"<span aria-current=\"page\">{esc(label)}</span>" if last
-                     else f"<a href=\"{esc(site_url(href))}\">{esc(label)}</a>")
+                     else f"<a href=\"{esc(to)}\">{esc(label)}</a>")
     return f"""<header>
   <div class="brand">
-    <a class="home-link" href="{BASE}/"><strong>Cryptic Teacher</strong></a>
+    <a class="home-link" href="{HOME}"><strong>Cryptic Teacher</strong></a>
     <p class="tagline">Real published crosswords, with hints that show how each clue works.</p>
   </div>
 </header>
