@@ -410,7 +410,7 @@ def read_entries(rendered, bare=False, top=MOST_NUMBER):
             pieces = tftt.link_pieces(lights, printed, enum)
         if pieces is None:
             unsplit.append({"lights": [list(x) for x in lights],
-                            "answer_printed": printed, "clue": clue,
+                            "answer": re.sub(r"[^A-Z]", "", printed), "answer_printed": printed, "clue": clue,
                             "enumeration": enum})
             continue
         leader = pieces[0][0][0]

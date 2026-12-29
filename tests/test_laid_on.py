@@ -3,6 +3,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
+import ft_puzzles
 import parse_bigdave44
 import times_grids as tg
 
@@ -39,6 +40,14 @@ class LaidOn(unittest.TestCase):
         self.assertEqual(self.named(rec), WORDS)
         clues = {(e["number"], e["direction"]): e["clue"] for e in rec["entries"]}
         self.assertEqual((clues[4, "across"], clues[5, "across"]), ("Two words (10)", "See 4"))
+
+    def test_a_linked_answer_of_an_ft_post_runs_into_a_light_it_clues_too(self):
+        row = '<tr><td>{}</td><td><span>{}</span></td><td>{}</td></tr>'
+        rows = row.format("4, 5", "FGHIJ KLMNO", "Two words (5,5)") + row.format("5", "KLMNO", "See 4 (5)")
+        entries, unsplit = ft_puzzles.parse_entries(f"<table><tr><td>ACROSS</td></tr>{rows}</table>")
+        self.assertEqual([(e["number"], e["answer"]) for e in entries], [(5, "KLMNO")])
+        kept = [e for e in self.whole if e["number"] not in (4, 5)]
+        self.assertEqual(self.named(tg.split_by(record([*kept, *entries], unsplit=unsplit), GRID)), WORDS)
 
     def test_a_light_no_answer_reaches(self):
         self.assertIsNone(tg.laid_on(record(self.whole[:-1]), GRID))
