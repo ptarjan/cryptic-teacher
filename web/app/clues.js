@@ -1,7 +1,7 @@
 import { S } from "./state.js";
 import { $ } from "./dom.js";
 import { esc, squareChars } from "./text.js";
-import { entryId, entryKey, holderOf } from "./entry.js";
+import { entryId, entryKey, holderOf, nameless } from "./entry.js";
 import { pieceOut } from "./pieces.js";
 import { clueText, enumHTML, italicsOf, markUp, placedFragments, placedPieces, plainClueHTML } from "./marks.js";
 import { saveState } from "./progress.js";
@@ -67,7 +67,7 @@ import { refreshAll } from "./open.js";
         }
         const li = document.createElement("li");
         li.id = "clue-" + entryId(e);
-        const name = S.jigsaw || e.unnumbered ? "" : e.offGrid ? e.label
+        const name = nameless(e) ? "" : e.offGrid ? e.label
           : e.label || e.number + (twoWay(e) ? e.direction[0] : "");
         li.innerHTML = (name ? `<span class="clue-num">${esc(name)}</span>` : "") +
           `<span class="clue-text"></span><span class="checkers"></span>`;

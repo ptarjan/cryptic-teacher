@@ -84,6 +84,15 @@ main(async () => {
   check(/"inputmode", S\.P\.numeric \? "numeric"/.test(fs.readFileSync(path.join(__dirname, "../web/app/open.js"), "utf8")),
     "and the phone's digit keypad comes up");
 
+  // A light the page prints no number for (`unnumbered`): the number filed for it is ours and shown nowhere.
+  const { renderHintPanel } = await app("panel"), { selectEntry } = await app("select");
+  const named = (id) => { selectEntry(S.byId[id], true); renderHintPanel(); return element("hint-clue").innerHTML; };
+  open({ ...FIXTURE, entries: FIXTURE.entries.map((e) => (e.number === 5 ? { ...e, unnumbered: true } : e)) });
+  check(!/clue-num/.test(row("5-across").innerHTML) && !/entry-tag|5A/.test(named("5-across")),
+    "a light printed with no number has none in the list or the panel: " + named("5-across"));
+  check(/clue-num">4</.test(row("4-across").innerHTML) && /entry-tag">4A</.test(named("4-across")),
+    "and a numbered one beside it keeps its own: " + named("4-across"));
+
   // Without the flag: Genius 280's kind of off-grid clue.
   const plain = { ...FIXTURE, entries: FIXTURE.entries.map((e) => ({ ...e, clue: { text: "Words", enumeration: "5" } })),
                   offGrid: [{ clue: { text: "Below the grid", enumeration: "3" }, solution: "CAT" }] };

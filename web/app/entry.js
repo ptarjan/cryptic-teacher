@@ -154,6 +154,9 @@ import { wholeWord } from "./blocks.js";
   }
   // An off-grid clue has no grid reference, so no tag.
   export const tag = (e) => (e.offGrid ? null : e.label || e.number + (e.direction === "across" ? "A" : "D"));
+  // A light the reader is shown no name for, in the clue list or the panel: a jigsaw withholds where its answers go, and
+  // an `unnumbered` light's number is ours, printed nowhere on the page.
+  export const nameless = (e) => S.jigsaw || !!e.unnumbered;
   // The key a save's `letters` and `letterAt` hold square i of an entry under.
   export const squareOf = (e, i) => { const { x, y } = squareAt(e, i); return x + "," + y; };
   // Where letter i of a light goes: the i-th of its listed `cells` (a lightPaths puzzle), else along its plain run.
