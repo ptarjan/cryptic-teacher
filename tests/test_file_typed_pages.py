@@ -2677,6 +2677,7 @@ def test_a_page_is_made_under_the_typed_puzzles_series():
     with tempfile.TemporaryDirectory() as tmp:
         (Path(tmp) / edition).mkdir(parents=True)
         (Path(tmp) / edition / "pages.json").write_text("{}")
+        (Path(tmp) / edition / "leaf_0000.jpg").write_bytes(b"a page")
         stub = SimpleNamespace(CACHE=Path(tmp), CROPS=Path(tmp), PAGE_URL=fa.PAGE_URL, paper_of=fa.paper_of,
                                edition_date=fa.edition_date, filing_series=fa.filing_series, build=fa.build)
         pages = {edition: (edition, {"number": 958, "leaf": 0}, "", {"number": 958, "leaf": 0})}

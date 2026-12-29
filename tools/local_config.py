@@ -25,6 +25,9 @@ the image's room, not the host's (footprint.free_bytes).
 
 pile_feed is the desktop's folder of its reader's daily event files, "D:/..." (tools/pile_track.py).
 
+desktop_media_copy is the desktop's copy of the media disk, "<container>:<folder>" (tools/saved_scans.py copies a scan
+this machine lacks from it).
+
 Every key can also be given by environment variable, CT_<KEY IN CAPITALS>
 (CT_DESKTOP_ADDRESSES="a b"), which wins over the file: the tests set these to
 fake values. A key set nowhere takes the neutral default below, which names no
@@ -49,6 +52,7 @@ DEFAULTS = {
     "household_dir": "~/github/household",
     "host_disk_file": "",
     "pile_feed": "",
+    "desktop_media_copy": "",
     "small_footprint": False,
     "small_footprint_unit_trees": 1,
     "small_footprint_burn_width": 4,

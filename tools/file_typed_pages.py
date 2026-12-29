@@ -33,7 +33,9 @@ the page must pass the reader's own number-date check as that number on that day
 The readers' clues are settled first (settled): a clue two readers type in other words, or with another count, stands only
 where our own reading of the page is one of the two, or where a closer look at that clue (--looks) reads it as one of them
 does; else the page is held and the lines printed (and kept in
-<out>.differ/<id>.txt). Then each paper's own checks, none of them eased:
+<out>.differ/<id>.txt). Then each paper's own checks, none of them eased,
+on the page's scan: one that can't be reached (its folder not mounted, the file missing or not copied yet, the desktop's
+copy not answering: saved_scans) holds the page and says so. Only a scan that was searched can be said to show no grid:
   - Every other series: (--looks may hold a .grid too, a second grid of the page) the held copy's grid, or where the page has no held copy a copy made here (new_copy): the
     number and day are the ledger's, the grid our reader's picture read, which a typed grid must equal, or where it read
     none one it reads off a lattice block of the page (block_grids), else the grid two readers typed alike, a
@@ -121,6 +123,7 @@ import byline
 import enumeration
 import file_held_copies as held_copies
 import json_merge
+import saved_scans
 import source_rows
 import unclued_counts
 from puzzle_io import clue_words
@@ -2710,7 +2713,7 @@ def tls_copy(gts, fa, path, number, day, typed, clues=None):
     """(copy, None) of a TLS page's saved one-page Gale PDF `path`, every clue unread, or (None, why): the number and date
     are its citation's, and the typed grid must be our reader's picture of the page's (typed_grid; `day` "": none told).
     A link to .not-copied stands in for a scan not yet on this machine: it is told by its target, never opened."""
-    if path.is_symlink() and path.readlink().name == ".not-copied":
+    if path.is_symlink() and path.readlink().name == saved_scans.PLACEHOLDER:
         return None, "held: the page's PDF is not copied to this machine"
     img, cite = gts.gi.images(path)[0]
     cited = gts.cite_of(cite)
@@ -2747,10 +2750,14 @@ def new_copy(fa, pages, typed, clues=None, told=None, series=None):
     crop = fa.CROPS / "grids" / f"{d.name}_{number}.png"
     ours = fa.scaled_grid(crop)[0] if crop.exists() and not was.get("imageUnread") else None
     # A page can carry two grids (the Quickie's beside the prize puzzle's) and the cached crop be of the other one
-    if typed and ours not in typed.values():
+    if typed and ours not in typed.values() and saved_scans.local(d, f"leaf_{leaf:04d}.jpg")[0]:
         ours = next((g for g in block_grids(fa, d, leaf) if g in typed.values()), ours)
     if ours and typed and ours not in typed.values() and no_evidence(ours, typed, crop):
         ours = None
+    # no crop of ours shows the grid, so the page itself must: one nobody can look at is not one that shows no grid
+    if told or not ours or typed and ours not in typed.values():
+        if lacking := saved_scans.local(d, f"leaf_{leaf:04d}.jpg")[1]:
+            return None, None, saved_scans.unreached({leaf: lacking})
     rows, why = (told, None) if told else typed_grid(ours, typed, clues)
     if why:
         return None, None, why
@@ -3077,12 +3084,25 @@ def typed_record(pid, own, wrote, by, table=None):
 
 
 def saved_pages(reader):
-    """{number: [ledger row]} of the saved one-page files of `reader` (gale_mephisto_read, gale_jumbo_read)."""
+    """{number: [ledger row]} of the one-page files of `reader` (gale_mephisto_read, gale_jumbo_read), whether or not
+    this machine can reach them (reached_pages)."""
     out = collections.defaultdict(list)
     for row in reader.load_ledger().values():
-        if row.get("number") and row.get("date") and (reader.SAVED / row["file"]).exists():
+        if row.get("number") and row.get("date"):
             out[row["number"]].append(row)
     return out
+
+
+def reached_pages(scans, reader, rows):
+    """(the ledger `rows` whose saved file can be reached, {name: path}, None), or (None, None, why) where there are rows
+    and no file of them can be: those on this machine, else those `scans` (saved_scans.Scans) copies over."""
+    names = {r["file"]: None for r in rows}
+    where = {n: p for n in names if (p := saved_scans.local(reader.SAVED, n)[0])}
+    if names and not where:
+        where, whys = scans.named(reader.SAVED, names)
+        if not where:
+            return None, None, saved_scans.unreached(whys)
+    return [r for r in rows if r["file"] in where], where, None
 
 
 def of_date(rows, day):
@@ -3176,8 +3196,8 @@ def slip_row(printed, light, clue):
              "two readers typed the grid alike")]
 
 
-def mephisto_puzzle(gm, row, clues, alike, read_barred=None, typed=None, read_fitting=None, slips=None):
-    """(puzzle, None) of the page `row` names with the clues on its barred grid, or (None, why). `typed`: {reader: rows}
+def mephisto_puzzle(gm, row, clues, alike, read_barred=None, typed=None, read_fitting=None, slips=None, path=None):
+    """(puzzle, None) of the page `row` names (its saved file at `path`) with the clues on its barred grid, or (None, why). `typed`: {reader: rows}
     of the .grid files: our reader's grid must be one of them, else one two readers typed alike stands (typed_bars).
 
     A grid fitted to the counts never replaces one two readers typed alike, nor the bars as read where their one misfit
@@ -3186,7 +3206,7 @@ def mephisto_puzzle(gm, row, clues, alike, read_barred=None, typed=None, read_fi
     import numpy as np
     import reconstruct_grid as rg
     if read_barred is None:
-        gray = np.asarray(gm.gi.images(gm.SAVED / row["file"])[0][0].convert("L"), dtype=np.uint8)
+        gray = np.asarray(gm.gi.images(path)[0][0].convert("L"), dtype=np.uint8)
         read_barred = functools.partial(gm.read_barred, gray)
         read_fitting = functools.partial(gm.read_fitting, gray)
     laid = {k: (text, count, None) for k, (text, count) in clues.items()}
@@ -4890,7 +4910,11 @@ def main(argv=None):
         import gale_mephisto_read as gm
         if "mephisto" not in cache:
             cache["mephisto"] = saved_pages(gm)
-        found_ = of_date(cache["mephisto"].get(series_meta.parse_id(pid)[1]) or [], days.get(stem_of[pid]))
+        found_, where, why = reached_pages(saved_files, gm, cache["mephisto"].get(series_meta.parse_id(pid)[1]) or [])
+        if why:
+            rows[pid]["result"] = why
+            return
+        found_ = of_date(found_, days.get(stem_of[pid]))
         if len(found_) != 1:
             rows[pid]["result"] = f"gate: {len(found_)} saved pages for the number"
             return
@@ -4898,7 +4922,7 @@ def main(argv=None):
 
         def prints(text):
             if not lines:
-                img = gm.gi.images(gm.SAVED / found_[0]["file"])[0][0]
+                img = gm.gi.images(where[found_[0]["file"]])[0][0]
                 lines.append(gl.page_words(img, gl.image_key(img)))
             return printed_in(lines[0], text)
         if not (got := settle(pid, None, prints)):
@@ -4906,7 +4930,8 @@ def main(argv=None):
         clues, by, alike, _ = got
         typed = {n: g for n, d in pages[pid].items() if (g := barred_rows(d / f"{stem_of[pid]}.grid"))}
         slips = []
-        puzzle, why = mephisto_puzzle(gm, found_[0], clues, alike, typed=typed, slips=slips)
+        puzzle, why = mephisto_puzzle(gm, found_[0], clues, alike, typed=typed, slips=slips,
+                                      path=where[found_[0]["file"]])
         if why := why or unwhole(fa, puzzle):
             rows[pid]["result"] = why
             return
@@ -4928,12 +4953,14 @@ def main(argv=None):
             cache["jumbo"] = saved_pages(gjr)
         told = told_edition.get(pid)
         found_ = [r for r in cache["jumbo"].get(number) or () if told in (None, r["file"])]
-        if told and not found_ and (gjr.SAVED / told).exists():
-            found_ = [{"file": told}]
+        found_, where, why = reached_pages(saved_files, gjr, found_ or ([{"file": told}] if told else []))
+        if why:
+            row["result"] = why
+            return
         if len(found_) != 1:
             row["result"] = f"gate: {len(found_)} saved pages for the number"
             return
-        path = gjr.SAVED / found_[0]["file"]
+        path = where[found_[0]["file"]]
         img, cite = gjr.gi.images(path)[0]
         if not (cited := gjr.cite_of(cite)):
             row["result"] = "gate: no Times citation on the page"
@@ -5023,6 +5050,14 @@ def main(argv=None):
             ledger = gl.load_ledger(gl.STORE, {n for s, n in map(series_meta.parse_id, pages) if s == "listener"})
             cache["listener"] = ledger, gl.pages_named(gl.SAVED, {e["file"] for e in ledger.values()})
         ledger, where = cache["listener"]
+        named = {e["file"]: sha for sha, e in ledger.items() if e.get("number") == number}
+        unreached = {}
+        if not away:  # an --away run has no scan by design, and files nothing
+            here, unreached = saved_files.named(gl.SAVED, named, ("", gl.FETCHED, gl.TIMES))
+            if unreached and not here:
+                row["result"] = saved_scans.unreached(unreached)
+                return
+            where = {**{n: p for n, p in where.items() if n not in unreached}, **here}
         unread = not path.exists()
         if unread:
             if "listener index" not in cache:
@@ -5032,6 +5067,9 @@ def main(argv=None):
             reading = json.loads(path.read_text())
         if not reading:
             row["result"] = "gate: no stored reading, and no saved page the index names as the number"
+            return
+        if not away and not named:
+            row["result"] = "held: no saved page is on record for the number: nothing to check the typed grid against"
             return
         own = {k: (c.get("text") or "", c.get("enumeration")) for k, c in reading["clues"].items()}
         mine = [(sha, where[e["file"]]) for sha, e in ledger.items() if e.get("number") == number and e["file"] in where]
@@ -5072,6 +5110,11 @@ def main(argv=None):
             alike = renumbered(told, alike) if isinstance(alike, dict) else {*renumbered(told, dict.fromkeys(alike))}
             reading = {**reading, "clues": renumbered(told, reading["clues"])}
         grids = [fgl.uncut(grids_apart.page_grids(p, sha), p) for sha, p in mine]  # as cached, else found by a child now
+        if not away:
+            row["scans"] = {"searched": len(grids), "grids": sum(map(len, grids))}  # what the picture check had to go on
+            if unreached and not any(grids):
+                row["result"] = saved_scans.unreached(unreached)
+                return
         notes = {n: note_of(d / f"{stem_of[pid]}.note.txt") for n, d in pages[pid].items()}
         said = {n: v["preamble"] for n, v in notes.items() if v.get("preamble")}
         typed = {n: g for n, d in pages[pid].items() if (g := barred_rows(d / f"{stem_of[pid]}.grid"))}
@@ -5431,6 +5474,7 @@ def main(argv=None):
             row["rows"] = len(new)
 
     routes = {"mephisto": mephisto_page, "listener": listener_page, "canberra": canberra_page, "timesjumbo": jumbo_page}
+    saved_files = saved_scans.Scans()
     for pid in sorted(pages):
         series = series_meta.parse_id(pid)[0]
         rows[pid] = {"id": pid, "series": series, **({"given": stem_of[pid]} if stem_of[pid] != pid else {})}
@@ -5442,6 +5486,8 @@ def main(argv=None):
         except Exception as e:  # one bad page is a row, not the end of the run
             rows[pid]["result"] = f"error: {type(e).__name__}: {e}"[:300]
             traceback.print_exc()
+        finally:
+            saved_files.clear()
         if args.show and rows[pid].get("result") in ("files", "filed") and pid in shown:
             json_merge.write_atomic(args.show / f"{pid}.json", json.dumps(shown[pid], indent=1, ensure_ascii=False) + "\n")
         if away is not None and rows[pid]["result"] != "already filed" and (lacks := away.get(pid, ["what home holds of the page"])):

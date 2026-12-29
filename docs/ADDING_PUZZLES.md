@@ -63,6 +63,11 @@ file only home has; the filer makes those when it files.
 A Listener page's grids are found by a child process (`tools/grids_apart.py`), and cached, so the filer never holds a
 decoded scan. That search is nearly all of a run's time and memory; a page whose grids are cached skips it.
 
+Every paper's page is checked against its saved scan. A scan this machine lacks is copied from the desktop's copy of the
+media disk (`tools/saved_scans.py`; `desktop_media_copy` in `tools/local_config.py`), that file alone, and deleted when the
+page is done. One that can't be reached holds the page and the row says why; a Listener's row also says how many scans were
+searched and how many grids they showed (`scans`).
+
 ## Checking your work
 
 ```
