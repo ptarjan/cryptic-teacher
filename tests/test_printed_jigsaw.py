@@ -102,9 +102,12 @@ record3["clues"]["unplaced"][0]["clue"]["enumeration"] = "6 and 6"
 entries, _, problems = clues_only.fit_jigsaw(record3, {"unplaced": three})
 if problems or sorted(e["length"] for e in entries or []) != [3, 6, 6, 13]:
     fails.append(f"a two-part count was not cut over its two lights: {problems or entries}")
+# A count of one part covers two lights too when the printed grid has no other fill (cryptic-20752's "8" over two
+# fours): the whole answers do not fit, and exactly one cut does.
 record3["clues"]["unplaced"][0]["clue"]["enumeration"] = "12"
-if not clues_only.fit_jigsaw(record3, {"unplaced": three})[2]:
-    fails.append("an answer of one part was cut in two")
+entries, _, problems = clues_only.fit_jigsaw(record3, {"unplaced": three})
+if problems or sorted(e["length"] for e in entries or []) != [3, 6, 6, 13]:
+    fails.append(f"a one-part count the grid puts over two lights was not cut: {problems or entries}")
 
 # One answer under two letters keeps both in its label, "(A,J) ", and neither is part of its definition.
 if clue_text.LETTER_LABEL.sub("", "(A,J) Planted clue") != "Planted clue":

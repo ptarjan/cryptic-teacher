@@ -85,7 +85,7 @@ check("a light without cells is the plain run",
 
 held, crossed, problems = apply_solution.check_fill(LISTED, {"1-across": "POST", "2-across": "PLUM"})
 check("a fill is laid along the listed squares",
-      problems == [] and [held[at] for at in [(0, 0), (2, 1), (1, 3), (3, 2)]] == list("POST"))
+      problems == [] and [held[at]["1-across"] for at in [(0, 0), (2, 1), (1, 3), (3, 2)]] == list("POST"))
 _, _, problems = apply_solution.check_fill(LISTED, {"1-across": "POST", "2-across": "SLUM"})
 check("two letters for the shared square are refused", bool(problems))
 # A light listing one square twice needs the same letter both times.
