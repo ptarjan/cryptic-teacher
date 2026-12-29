@@ -110,7 +110,8 @@
    "33-down": {
     "answer": "ELBOWED",
     "sure": 66,
-    "flag": true
+    "flag": true,
+    "now": "ELBOWED"
    }
   }
  },
@@ -2224,11 +2225,56 @@
     "text": "Prunella, perhaps, the small girl going round the world",
     "enumeration": "3"
    },
-   "solution": "VAL",
-   "annotationWithheld": {
-    "why": "'Prunella, perhaps, the small girl going round the world': only the middle A is crossed, and no reading was found in which 'Prunella, perhaps' defines a word that the rest of the clue builds",
-    "clue": "Prunella, perhaps, the small girl going round the world",
-    "answer": "VAL"
+   "solution": "SAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Prunella, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "going round the world",
+       "at": 34,
+       "note": "a trip round the world turns you about and brings you home from the other side, so what it points at is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "small",
+         "at": 23,
+         "note": "small means cut down in size, so the word it describes loses a letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "girl",
+         "at": 29,
+         "gives": "LASS",
+         "note": "a lass is a girl, especially in Scotland and northern England"
+        },
+        {
+         "gives": "S"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Little Prunella has set off on a tour of the globe.",
+     "walkthrough": "Prunella looks like the traveller's first name, but here it is a chemist's word, the second half of an old Latin name for a kind of nitre.",
+     "definitionFit": "An old pharmacy term for a salt: the prunella kind was fused saltpetre cast into small cakes or balls."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Prunella"
+    }
    }
   },
   {
@@ -3066,10 +3112,34 @@
     "text": "Dug into the wind?",
     "enumeration": "7"
    },
-   "annotationWithheld": {
-    "why": "Dug into the wind? (7): EXPOSED fits the crossings and suits something open to the wind, but no parse accounts for 'Dug into' and other words fit the same letters",
-    "clue": "Dug into the wind?",
-    "answer": "EXPOSED"
+   "solution": "ELBOWED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dug into the wind?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Dug into the wind?",
+       "at": 0,
+       "note": "to dig someone is to give them a sharp poke, and 'the wind' is old boxing slang for the pit of the stomach"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has been excavating in the teeth of a gale.",
+     "walkthrough": "Neither spade nor weather is involved: the digging is a jab at another person, and the wind is the part of the body where a blow leaves you breathless.",
+     "definitionFit": "A sharp jab in someone's midriff is typically given with the bent arm, as when pushing through a crowd."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wind"
+    }
    }
   },
   {
