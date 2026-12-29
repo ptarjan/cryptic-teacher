@@ -943,7 +943,43 @@ def test_a_told_barred_grid_leaves_its_unnumbered_runs_of_two():
     # one run left numbered does not fit the numbers read, and what is no run of two is not taken for one
     assert "does not number" in typed.told_grids(fgl, ours, {"rows": rows, "unnumbered": runs[:1]})[2]
     four = {"x": 0, "y": 0, "direction": "across"}
-    assert "no run of two" in typed.told_grids(fgl, ours, {"rows": rows, "unnumbered": [*runs, four]})[2]
+    assert "no whole run" in typed.told_grids(fgl, ours, {"rows": rows, "unnumbered": [*runs, four]})[2]
+
+
+def test_a_told_grids_longer_unnumbered_run_is_a_light_left_unclued():
+    import file_gale_listener as fgl
+    rows = ["....", "....", "....", "...."]
+    # the second row has no number at its first square, so the third row's light is 5
+    ours = [{"grid": {"rows": rows}, "fit": {"rows": rows, "printed": [[2, 0, 5], [3, 0, 6]]}}]
+    run = {"x": 0, "y": 1, "direction": "across", "length": 4}
+    assert "does not number" in typed.told_grids(fgl, ours, {"rows": rows})[2]
+    for key in ("unnumbered", "unnumberedRuns"):
+        found, lit, why = typed.told_grids(fgl, ours, {"rows": rows, key: [run]})
+        assert not why and lit == ["....", "rrr.", "....", "...."] and found[0]["fit"]["rows"] == lit, (key, why)
+        assert found[0]["grid"]["unnumbered"] == [("across", ((1, 0), (1, 1), (1, 2), (1, 3)))]
+    for wrong in ({**run, "length": 3}, {**run, "length": 5}, {k: v for k, v in run.items() if k != "length"}):
+        for key in ("unnumbered", "unnumberedRuns") if "length" in wrong else ("unnumbered",):
+            assert "no whole run" in typed.told_grids(fgl, ours, {"rows": rows, key: [wrong]})[2], (key, wrong)
+    # a light starts at its first square: the first row's 1 across, and the number there the down light's
+    top = {**run, "y": 0}
+    assert "numbered cell" in typed.told_grids(fgl, [{"grid": {"rows": rows}, "fit": {
+        "rows": rows, "printed": [[2, 0, 6]]}}], {"rows": rows, "unnumbered": [top]})[2]
+    # a number our reader read there: no light left unnumbered starts where it is
+    read = [{"grid": {"rows": rows}, "fit": {"rows": rows, "printed": [[1, 0, 5], [2, 0, 6]]}}]
+    assert "does not number" in typed.told_grids(fgl, read, {"rows": rows, "unnumbered": [run]})[2]
+
+
+def test_the_preambles_count_of_unclued_lights_takes_in_the_unnumbered_runs():
+    assert typed.miscounted("The two unclued lights are a pair.", ["across", "down"]) is None
+    assert typed.miscounted("The three unclued lights are a set.", ["across", "down"])
+    assert typed.miscounted("Two unclued across lights.", ["across", "down"])
+    assert typed.miscounted("Some lights are unclued.", ["across"]) is None
+    said = "The two unclued lights are a pair."
+    lines = set(LIST)
+    page = {"preamble": said, "preambles": [said, said], "seen": {"3-down": (2, None)}, "own": set(), "runs": ["across"],
+            "readers": {"a": (lines, True), "b": (lines, {"3-down"})}}
+    assert typed.unclued_listed(page) == ({"3-down"}, None)
+    assert "counts" in typed.unclued_listed({**page, "runs": []})[1]
 
 
 def test_with_no_count_a_label_stands_where_our_group_names_the_same_lights():

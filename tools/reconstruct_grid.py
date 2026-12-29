@@ -1262,9 +1262,9 @@ def shut(rows, runs):
 def grid_of(puzzle):
     """The published grid, as light_cells() reads it: a barred puzzle's
     `bars` rows with its black squares, else its black squares as
-    reconstruct() would render them: the squares no entry covers. A run of
-    two the page prints and does not number (`unnumberedRuns`) is barred shut
-    in it, as it is no light: `bars` is the page's."""
+    reconstruct() would render them: the squares no entry covers. A run the
+    page prints and does not number (`unnumberedRuns`) is barred shut in it,
+    as it is no entry's light: `bars` is the page's."""
     cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
     white = [[False] * cols for _ in range(rows)]
     for e in puzzle["entries"]:
@@ -1291,9 +1291,10 @@ def grid_of(puzzle):
 
 
 def run_cells(run):
-    """The two (y, x) cells of an `unnumberedRuns` item."""
+    """The (y, x) cells of an `unnumberedRuns` item: two, or its `length`."""
     y, x = run["y"], run["x"]
-    return [(y, x), (y, x + 1) if run["direction"] == "across" else (y + 1, x)]
+    n = run.get("length", 2)
+    return [(y, x + i) if run["direction"] == "across" else (y + i, x) for i in range(n)]
 
 
 def specs_in(data):

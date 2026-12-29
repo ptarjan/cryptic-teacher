@@ -837,22 +837,29 @@ def reclosed(rows):
 def page_bars(grid, rows):
     """(page, runs, why): `rows`, whose lights are the puzzle's, with the bars the page prints and no other: "page" is
     them without the bars of no ink (lg.inked) that shut a run of two the page leaves unnumbered (lg.closed), "runs"
-    those runs [(direction, cells)], each measured to have no bar. A blocked grid lists its runs the same way. (None, None, why) where a bar without ink cuts any other run, a side printed as a
-    bar for certain (lg.sure_bars) is left out, or an open cell is in no light, which no file can hold."""
+    those runs [(direction, cells)], each measured to have no bar. A blocked grid lists its runs the same way. A run
+    over two is left unnumbered only where `grid["unnumbered"]` (file_typed_pages.told_grids) names it: a light left
+    unclued. (None, None, why) where a bar without ink cuts any other run, a side printed as a
+    bar for certain (lg.sure_bars) is left out, or an open cell is in no light and in no named run, which no file can
+    hold."""
     bars, ink = bars_of(rows), lg.inked(grid)
     page = lg.with_bars(rows, {side: True for side in bars if side in ink})
     mine = {(d, tuple(cells)) for (_, d), cells in rg.light_cells(rows).items()}
     runs = [(d, cells) for (_, d), cells in rg.light_cells(page).items() if (d, tuple(cells)) not in mine]
-    if long := [cells for _, cells in runs if len(cells) > 2]:
+    listed = {(d, tuple(map(tuple, cells))) for d, cells in grid.get("unnumbered") or ()}
+    if shut := listed - {(d, tuple(cells)) for d, cells in runs}:
+        d, cells = min(shut)
+        return None, None, f"grid: the run of {len(cells)} named unnumbered from {list(cells[0])} is not open on the page"
+    if long := [cells for d, cells in runs if len(cells) > 2 and (d, tuple(cells)) not in listed]:
         return None, None, f"grid: a bar the page does not print cuts the run of {len(long[0])} from {list(long[0][0])}"
     for y, x, s in sorted(lg.sure_bars(grid)):
         if not bars.get((y, x, s)) and "#" not in (rows[y][x], rows[y][x + 1] if s == "r" else rows[y + 1][x]):
             return None, None, f"grid: the bar printed at {[y, x, s]} is left out"
     if any(side not in grid["sides"] for side in bars if side not in ink):
-        return None, None, "grid: a run of two left unnumbered was not measured for a bar"
+        return None, None, "grid: a run left unnumbered was not measured for a bar"
     if runs and not bars_of(page) and not any("#" in r for r in page):
-        return None, None, f"grid: {len(runs)} runs of two are unnumbered in a grid with no bars, which no file can hold"
-    if bare := unlit(rows):
+        return None, None, f"grid: {len(runs)} runs are unnumbered in a grid with no bars, which no file can hold"
+    if bare := unlit(rows) - {c for _, cells in listed for c in cells}:
         return None, None, f"grid: the open cell {list(min(bare))} is in no light"
     return page, runs, None
 
@@ -1140,9 +1147,13 @@ def build(reading, rows, page=None, runs=()):
     if any(set(r) - {"."} for r in bars):
         puzzle["bars"] = bars
     if runs:
-        puzzle["unnumberedRuns"] = [{"x": cells[0][1], "y": cells[0][0], "direction": d} for d, cells in runs]
+        puzzle["unnumberedRuns"] = [{"x": cells[0][1], "y": cells[0][0], "direction": d,
+                                     **({"length": len(cells)} if len(cells) > 2 else {})} for d, cells in runs]
     # provenance.stamp() derives the rest of source and solutions on write.
     puzzle["source"] = {"url": reading["source"]["url"], "gridOrigin": "published"}
+    # A run over two left unnumbered is a light the setter left unclued.
+    if long := [cells for _, cells in runs if len(cells) > 2]:
+        puzzle["unclued"] = [{"cells": [{"x": x, "y": y} for y, x in cells]} for cells in long]
     puzzle["entries"] = entries
     return puzzle
 
@@ -1381,9 +1392,11 @@ def join_one(reading, grids, reports, read_letters, read_probs=None, read_strips
     if on_times_page(reading):
         # The Listener's grid there is barred; a blocked one is the quick crossword's, whose list the reader may have
         # taken for the Listener's (No 3671): the two agree, and would file under the Listener's number.
-        others = [g["fit"].get("rows") or g["grid"]["rows"] for g in grids]
-        others = [rows for rows in others if rows and blocked(rows)]
-        grids = [g for g in grids if not blocked(g["fit"].get("rows") or g["grid"]["rows"] or ["#"])]
+        # A told grid's runs left unnumbered are shut in the fitted rows, so their cells look unlit: the page's rows.
+        def as_printed(g):
+            return g["grid"]["rows"] if g["grid"].get("unnumbered") else g["fit"].get("rows") or g["grid"]["rows"]
+        others = [rows for rows in map(as_printed, grids) if rows and blocked(rows)]
+        grids = [g for g in grids if not blocked(as_printed(g) or ["#"])]
         if not grids:
             verdict["lacks"] = "grid: no barred grid read on its Times page, only the other puzzle's"
             return None, verdict, None

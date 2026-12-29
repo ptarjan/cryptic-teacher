@@ -966,7 +966,8 @@ def check_grid(puzzle, flags):
 def unnumbered_fault(puzzle):
     """Why `unnumberedRuns` is not the page's, or None: it belongs to a barred grid, or a blocked one that lists it
     (No 1301's lattice), and each run it lists is one
-    the printed bars and blocks leave whole and just two cells long, listed once, with no entry of its own."""
+    the printed bars and blocks leave whole and as long as it says (two, or its `length`), listed once, with no entry
+    of its own. A run over two is a light left unclued: it is in `unclued` as well, and starts where no entry does."""
     runs = puzzle.get("unnumberedRuns")
     if not runs:
         return None
@@ -978,16 +979,22 @@ def unnumbered_fault(puzzle):
     prints = {(d, tuple(cells)) for (_, d), cells in light_cells(
         grid_of({k: v for k, v in puzzle.items() if k != "unnumberedRuns"})).items()}
     seen = set()
+    starts = {(e["position"]["y"], e["position"]["x"]) for e in puzzle["entries"]}
+    unclued = [tuple((c["y"], c["x"]) for c in light.get("cells") or []) for light in puzzle.get("unclued") or []]
     for run in runs:
         way, cells = run["direction"], tuple(run_cells(run))
         at = f"unnumberedRuns: {way} from ({run['x']}, {run['y']})"
         if any((way, y, x) in covered for y, x in cells):
             return f"{at} is an entry's"
         if (way, cells) not in prints:
-            return f"{at} is no whole run of two in the grid"
+            return f"{at} is no whole run of {len(cells)} in the grid"
         if (way, cells) in seen:
             return f"{at} is listed twice"
         seen.add((way, cells))
+        if len(cells) > 2 and cells[0] in starts:
+            return f"{at} starts where an entry does, so it has that number"
+        if len(cells) > 2 and cells not in unclued:
+            return f"{at} is not listed in unclued"
     return None
 
 

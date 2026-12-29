@@ -36,7 +36,9 @@ does; else the page is held and the lines printed (and kept in
     typed none, our reading has no words on it, and another clue cites it, the theme line names it, or the preamble
     accounts for it (names these lights, or counts as many), or says only that lights are unclued and all five of
     unclued_listed's and unclued_joined's checks hold, one of them a row a light in data/listener_unclued_eye.tsv of what a person saw on the
-    whole page. A reader's <id>.blank says which lights it looked at (blanks_of). The preamble is filed as that reader files
+    whole page. An unclued light of three squares or more that has no number is told as an unnumbered run (told_grids):
+    it is no light of the join, needs no row, and counts towards the preamble's count of unclued lights (miscounted).
+    A reader's <id>.blank says which lights it looked at (blanks_of). The preamble is filed as that reader files
     one: where two readings agree word for word (gale_preamble.vote).
     A page our reader stored no reading of takes its number, title, setter and date from the index and its source from
     the ledger (unread_reading); it is held where typed preambles do not agree.
@@ -1139,9 +1141,11 @@ def told_grids(fgl, ours, told):
     any "unnumberedRuns" (told_lights), or {"add": [[row, column, "r" or "b"], ...]} for bars, from 1, added to our
     reader's own grid), or (None, None, why). Every number our reader read off a grid of its size starts that light;
     join() then checks the lights against the clues as ever.
-    "unnumbered" [{"x", "y", "direction"}, ...] are the runs of two the print makes no light of (no number, or a number
-    its other light alone takes): they are barred shut before the numbers are tried, so "their rows" hold those bars,
-    while the grid's measured sides are the print's, and page_bars files the print's bars with them as unnumberedRuns."""
+    "unnumbered" [{"x", "y", "direction", "length"}, ...] are the runs the print leaves unnumbered, `length` given only
+    where it is over two: a two it makes no light of (no number, or a number its other light alone takes), a longer one
+    a light left unclued, whose first square has no number. Each is barred shut before the numbers are tried, so "their
+    rows" hold those bars, while the grid's measured sides are the print's, and page_bars files the print's bars with
+    them as unnumberedRuns. The grid returned names the longer ones, "unnumbered" [(direction, cells)]."""
     import reconstruct_grid as rg
     shape = [(g["fit"].get("rows") or g["grid"]["rows"], g["fit"].get("printed") or []) for g in ours]
     rows = page = told.get("rows")
@@ -1159,12 +1163,20 @@ def told_grids(fgl, ours, told):
             rows[y - 1][x - 1] = side if cell == "." else "+"
         rows = page = ["".join(r) for r in rows]
     bars = rows
-    if asked := told.get("unnumbered"):
-        twos = {(d, cells[0]): cells for (_, d), cells in rg.light_cells(bars).items() if len(cells) == 2}
-        runs = [(u["direction"], (u["y"], u["x"])) for u in asked]
-        if stray := [[d, *at] for d, at in runs if (d, at) not in twos]:
-            return None, None, f"held: told as unnumbered, no run of two of the told grid: {stray[:6]}"
-        rows = rg.shut(bars, [(d, twos[d, at]) for d, at in runs])
+    def named(runs, of):
+        """(the runs as [(direction, cells)], those that are no whole run of `of`)."""
+        whole = {(d, tuple(cells)) for (_, d), cells in rg.light_cells(of).items()}
+        out = [(u["direction"], tuple(rg.run_cells(u))) for u in runs]
+        return out, [[d, *cells[0]] for d, cells in out if (d, cells) not in whole]
+    asked, stray = named(told.get("unnumbered") or (), bars)
+    # "unnumberedRuns" (told_lights) are shut already; a long one is held to the same rule.
+    filed, off_grid = named([u for u in (told.get("unnumberedRuns") or () if "rows" in told else ())
+                             if u.get("length", 2) > 2], told.get("rows") or bars)
+    if stray := stray + off_grid:
+        return None, None, f"held: told as unnumbered, no whole run of the told grid: {stray[:6]}"
+    if asked:
+        rows = rg.shut(bars, asked)
+    long = [(d, cells) for d, cells in asked + filed if len(cells) > 2]
     read = [printed for r, printed in shape if printed and r and (len(r), len(r[0])) == (len(rows), len(rows[0]))]
     if not read:
         return None, None, "held: the told grid is not tried: our reader read no number off a grid of its size"
@@ -1172,7 +1184,11 @@ def told_grids(fgl, ours, told):
     at = {cells[0]: n for (n, _), cells in rg.light_cells(rows).items()}
     if off := [[y, x, n] for y, x, n in printed if at.get((y, x)) != n]:
         return None, None, f"gate: the told grid does not number the cells our reader read: {off[:6]}"
-    return [{"grid": bar_grid(page), "fit": {"exact": True, "rows": rows, "printed": printed, "disagree": []}}], rows, None
+    starts = {cells[0] for cells in rg.light_cells(rows).values()}
+    if numbered := [[d, *cells[0]] for d, cells in long if cells[0] in starts]:
+        return None, None, f"held: told as unnumbered, a run at a numbered cell: {numbered[:6]}"
+    grid = {**bar_grid(page), **({"unnumbered": long} if long else {})}
+    return [{"grid": grid, "fit": {"exact": True, "rows": rows, "printed": printed, "disagree": []}}], rows, None
 
 
 def meant_counts(pid, clues, waived=None, proven=None):
@@ -1198,8 +1214,8 @@ def meant_counts(pid, clues, waived=None, proven=None):
 
 
 def told_lights(told):
-    """The rows that number the lights of a told grid: its "rows", the page's bars, with each of its "unnumberedRuns" (two
-    squares the page leaves open and unnumbered, as a puzzle files them) shut."""
+    """The rows that number the lights of a told grid: its "rows", the page's bars, with each of its "unnumberedRuns"
+    (squares the page leaves open and unnumbered, as a puzzle files them) shut."""
     import reconstruct_grid as rg
     return rg.shut(told["rows"], [(run["direction"], rg.run_cells(run)) for run in told.get("unnumberedRuns") or ()])
 
@@ -1320,7 +1336,7 @@ def solution_proven(told, clues, preamble):
     lit = lights(rows)
     runs = {(d, tuple(cells)) for (_, d), cells in rg.light_cells(rows).items()}
     if cut := [run for run in told.get("unnumberedRuns") or () if (run["direction"], tuple(rg.run_cells(run))) not in runs]:
-        return None, f"runs of two the told bars do not leave open: {cut}"
+        return None, f"runs the told bars do not leave open: {cut}"
     starts = {int(k.split("-")[0]): tuple(c[0]) for k, c in lit.items()}
     if (left_out := told.get("numberLeftOut")) and not {f"{left_out}-across", f"{left_out}-down"} & set(clues):
         return None, f"no clue asks for the number {left_out}"
@@ -1430,7 +1446,7 @@ def misprint_proven(told, clues):
     lit = {f"{n}-{d}": cells for (n, d), cells in rg.light_cells(told_lights(told)).items()}
     runs = {(d, tuple(cells)) for (_, d), cells in rg.light_cells(rows).items()}
     if cut := [run for run in told.get("unnumberedRuns") or () if (run["direction"], tuple(rg.run_cells(run))) not in runs]:
-        return None, f"runs of two the told bars do not leave open: {cut}"
+        return None, f"runs the told bars do not leave open: {cut}"
     if {int(n): tuple(at) for n, at in proof["numbers"].items()} != {int(k.split("-")[0]): tuple(c[0]) for k, c in lit.items()}:
         return None, "the printed numbers are not where the bars start the lights"
     if len(proof["counts"]) < 2 or set(proof["counts"]) != {printed} or not str(proof["looked"]).strip():
@@ -2625,15 +2641,28 @@ def blanks_of(path):
     return True if words == ["whole"] else {light_id(w) for w in words}
 
 
+def miscounted(preamble, ways):
+    """Why `preamble`'s counts of unclued lights are not those of the lights left unclued, or None. `ways`: "across" or
+    "down", one a light."""
+    def number(word):
+        return int(word) if word.isdigit() else NUMBER_WORDS[word.lower()]
+    for m in UNCLUED_COUNT.finditer(preamble):
+        if not WAY_COUNT.match(preamble, m.start()) and number(next(g for g in m.groups() if g)) != len(ways):
+            return f"the preamble counts {m.group()!r}: {len(ways)} lights are left unclued"
+    for m in WAY_COUNT.finditer(preamble):
+        if number(m.group(1)) != ways.count(m.group(2).lower()):
+            return f"the preamble counts {m.group()!r}, not as many as are left unclued"
+    return None
+
+
 def unclued_listed(page):
     """(the lights to lay with no clue before the join, None), or (None, why not): the lights `page` has a row for, where
     what needs no grid holds. `page`: {"preamble": the one to file, "preambles": each reader's, "readers": {reader:
-    (lights it typed, blanks_of)}, "seen": {light: (before, after)}, "own": lights our reading has words on}. 1: the
-    preamble says "unclued", each reader typed it so, and any count it states is the rows'. 2: each of two readers looked
-    for each and saw no clue, and for no light another typed one for. 5: each row names the clue numbers its direction's
-    typed list runs from and to, and none of our words are on its light."""
-    def number(word):
-        return int(word) if word.isdigit() else NUMBER_WORDS[word.lower()]
+    (lights it typed, blanks_of)}, "seen": {light: (before, after)}, "own": lights our reading has words on, "runs": the
+    direction of each unclued light told as an unnumbered run (told_grids), which has no row}. 1: the preamble says
+    "unclued", each reader typed it so, and any count it states is the rows' and runs' together. 2: each of two readers
+    looked for each and saw no clue, and for no light another typed one for. 5: each row names the clue numbers its
+    direction's typed list runs from and to, and none of our words are on its light."""
     said, filed, left = page["preambles"], page["preamble"], set(page["seen"])
     if not filed or len(said) < 2 or not all(SAYS_UNCLUED.search(p) for p in (filed, *said)):
         return None, "the preamble to file, and two readers' of it, must say unclued"
@@ -2641,12 +2670,8 @@ def unclued_listed(page):
         return None, "the readers' preambles differ"
     if not left:
         return None, "no row of what was seen on the whole page"
-    for m in UNCLUED_COUNT.finditer(filed):
-        if not WAY_COUNT.match(filed, m.start()) and number(next(g for g in m.groups() if g)) != len(left):
-            return None, f"the preamble counts {m.group()!r}: {len(left)} lights have a row"
-    for m in WAY_COUNT.finditer(filed):
-        if number(m.group(1)) != sum(k.endswith(m.group(2).lower()) for k in left):
-            return None, f"the preamble counts {m.group()!r}, not as many as have a row"
+    if why := miscounted(filed, [k.split("-")[1] for k in left] + list(page.get("runs") or ())):
+        return None, why
     if len(page["readers"]) < 2:
         return None, "one reader"
     typed = set().union(*(lines for lines, _ in page["readers"].values()))
@@ -2762,7 +2787,8 @@ def main(argv=None):
     ap.add_argument("--file", action="store_true", help="write the puzzles (default: list only, nothing written)")
     ap.add_argument("--show", type=Path, help="keep each puzzle that files in this folder")
     ap.add_argument("--one-reader", action="store_true", help="take a page one reader alone typed")
-    ap.add_argument("--told", type=Path, help='JSON {Listener id: {"rows" or "add", "unnumbered" (told_grids), "nocount": [lights], '
+    ap.add_argument("--told", type=Path, help='JSON {Listener id: {"rows" or "add", "unnumbered": [{"x", "y", "direction", '
+                    '"length" (over 2 only)}] (told_grids), "nocount": [lights], '
                     '"groups": [[head, tail, ...]], "unnumberedRuns", "misprint" (misprint_proven), "solution" '
                     '(solution_proven, beside a fault of SOLUTION_FAULTS)}}: grids and lights settled '
                     'against the page pictures; a barred blocked-series id takes "rows" alone (told_bars)')
@@ -3241,7 +3267,15 @@ def main(argv=None):
                                  *figure_clues(d / f"{stem_of[pid]}.txt")}, blanks_of(d / f"{stem_of[pid]}.blank"))
                             for n, d in pages[pid].items()}}
         left = refused = None
-        if any(SAYS_UNCLUED.search(p) for p in said.values()):  # lights left unclued are laid so before the join
+        # The unclued lights told as unnumbered runs (told_grids): they are no light of the join, but the preamble's
+        # count of unclued lights takes them in.
+        seen["runs"] = [u["direction"] for key in ("unnumbered", *(("unnumberedRuns",) if "rows" in told else ()))
+                        for u in (told.get(key) or () if given else ()) if u.get("length", 2) > 2]
+        if seen["runs"] and not seen["seen"]:  # every unclued light is a told run: no light to lay with no clue
+            if why := miscounted(preamble or "", seen["runs"]):
+                row["result"] = f"held: {why}"
+                return
+        elif any(SAYS_UNCLUED.search(p) for p in said.values()):  # lights left unclued are laid so before the join
             left, refused = unclued_listed(seen)
             if left and (clued := sorted(k for k in left if k in laid["clues"])):
                 left, refused = None, f"a link lays a clue on {clued}"

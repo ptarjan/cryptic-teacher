@@ -741,6 +741,45 @@ check("a run whose side was not measured is refused", True, "not measured" in (f
     {"sides": {k: w for k, w in rules.items() if k != (1, 0, "r")}, "thin": 1.0}, shut_rows)[2] or ""))
 check("a printed bar left out is refused", True,
       "left out" in (f.page_bars({"sides": rules, "thin": 1.0}, ["....."] * 4)[2] or ""))
+# A longer run left unnumbered is a light left unclued: filed with its length and in "unclued", and only where the grid
+# names it (--told "unnumbered"). Row 1 is open on the page, shut in the lights' rows.
+inked = {**{k: 1.0 for k in rules}, (3, 2, "r"): 3.0}
+row_one = ("across", tuple((1, x) for x in range(5)))
+long_rows = [".....", "rrrr.", ".....", "..r.."]
+told_grid = {"sides": inked, "thin": 1.0, "unnumbered": [row_one]}
+page, runs, why = f.page_bars(told_grid, long_rows)
+check("a named run of five is filed as the page prints it",
+      ([".....", ".....", ".....", "..r.."], [("across", list(row_one[1]))], None),
+      (page, [(d, list(c)) for d, c in runs or ()], why))
+filed = f.build({"number": 17, "name": "n", "date": "1930-07-23", "clues": {}, "source": {"url": "u"}}, long_rows, page, runs)
+five = {**one(0, 1), "length": 5}
+check("... with its length, and as an unclued light",
+      ([five], [{"cells": [{"x": x, "y": 1} for x in range(5)]}], long_rows),
+      (filed["unnumberedRuns"], filed["unclued"], f.held_rows(filed)))
+check("the gate takes it", "", gate())
+import puzzle_schema
+check("the schema takes a length from three up", [False, True, True], [
+    bool([m for m in puzzle_schema.validate({**filed, "unnumberedRuns": [{**five, "length": n}]}) if "unnumberedRuns" in m])
+    for n in (3, 2, 0)])
+check("... not unlisted", True, "numbering does not match" in gate(unnumberedRuns=[]))
+check("... nor a length one short or one long", [True, True],
+      ["no whole run of" in gate(unnumberedRuns=[{**five, "length": n}]) for n in (4, 6)])
+check("... nor an item with no length on a longer run", True, "no whole run of 2" in gate(unnumberedRuns=[one(0, 1)]))
+check("... nor one a bar splits", True, "no whole run" in gate(bars=[".....", "..r..", ".....", "..r.."]))
+check("... nor one listed twice", True, "listed twice" in gate(unnumberedRuns=[five, five]))
+check("... nor one missing from unclued", True, "not listed in unclued" in gate(unclued=[]))
+check("... nor one starting where an entry does", True, "starts where an entry does" in gate(
+    unnumberedRuns=[{**one(0, 0), "length": 5}], unclued=[{"cells": [{"x": x, "y": 0} for x in range(5)]}],
+    entries=[e for e in filed["entries"] if (e["number"], e["direction"]) != (1, "across")]))
+check("the same grid naming no run is refused", True,
+      "does not print" in (f.page_bars({"sides": inked, "thin": 1.0}, long_rows)[2] or ""))
+check("a named run the lights' rows leave open is refused", True,
+      "not open" in (f.page_bars(told_grid, [".....", ".....", ".....", "..r.."])[2] or ""))
+walled = {**told_grid, "sides": {**inked, **{k: 3.0 for k in ((0, 0, "b"), (1, 0, "b"), (2, 4, "b"), (3, 3, "r"))}}}
+check("a named run's cell may be in no other light", None,
+      f.page_bars(walled, ["b....", "+rrr.", ".....", "..r.."])[2])
+check("another cell in no light is still refused", True, "in no light" in (
+    f.page_bars(walled, ["b....", "+rrr.", "....b", "..rr."])[2] or ""))
 cached_one = [{"grid": {"rows": OPEN, "sides": {"[0, 0, \"r\"]": 1.0}}, "fit": None}]
 (gcache / "had.json").write_text(json.dumps({"code": f.code_key(f.lg, *f.GRID_CODE), "grids": cached_one}))
 found, said = [], io.StringIO()

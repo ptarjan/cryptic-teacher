@@ -257,10 +257,11 @@
     "properties": {
      "x": {"type": "integer", "minimum": 0},
      "y": {"type": "integer", "minimum": 0},
-     "direction": {"enum": ["across", "down"]}
+     "direction": {"enum": ["across", "down"]},
+     "length": {"type": "integer", "minimum": 3}
     }
    },
-   "description": "The runs of two cells the page prints open and neither numbers nor clues (a 1930s Listener's), each by its first cell: no light, so no entry. `bars` holds the printed bars alone."
+   "description": "The runs of cells the page prints open and neither numbers nor clues, each by its first cell and, when over two cells, its `length`: no entry. A run of two is no light (a 1930s Listener's); a longer one is a light left unclued, listed in `unclued` as well. `bars` holds the printed bars alone."
   },
   "bars": {
    "type": "array",
