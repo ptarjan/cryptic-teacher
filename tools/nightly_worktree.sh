@@ -40,9 +40,9 @@
 # because the only other tree is the one all of this exists to stay out of.
 #
 # A job that only reads code (its imports and data all under a few folders, no
-# commit of its own) sets CT_SNAPSHOT (space-separated git pathspecs, which
-# must take in its own entry script and this one) instead: those
-# paths of origin/master are unpacked into a folder that is not a tree
+# commit of its own) sets CT_SNAPSHOT (a folder, then optionally git pathspecs
+# within it; they must take in its entry script and this one) instead: that
+# part of origin/master are unpacked into a folder that is not a tree
 # (`git archive`), the job runs there and the folder goes. No checkout, index,
 # reset or fast-forward to pay for, so seconds where a tree is minutes on a busy
 # machine. Such a job has no git there: it reads history from $CT_MAIN_CHECKOUT
@@ -285,15 +285,17 @@ sys.stdout.buffer.write(s.unstamp(s.INDEX_HTML.read_text(encoding="utf-8")).enco
 
 # _ct_run_snapshot <job's args...>: see CT_SNAPSHOT above. Exits with the job's code.
 _ct_run_snapshot() {
-  local main snap rev rc=0 from=$SECONDS
+  local main snap rev folder only rc=0 from=$SECONDS
+  read -r folder only <<<"$CT_SNAPSHOT"
   main="$(dirname "$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --path-format=absolute --git-common-dir)")"
   snap="${CT_WORKTREE_ROOT:-$HOME/.cryptic-teacher}/$_ct_job.snapshot"
   _ct_net git -C "$main" fetch -q origin master ||
     echo "WORKTREE: fetch failed or timed out — working from whatever origin/master was last known" >&2
   rm -rf "$snap"
-  # shellcheck disable=SC2086  # CT_SNAPSHOT is a word list
+  # The folder's own tree is archived: given paths, git walks the whole repo to match them.
+  # shellcheck disable=SC2086  # the pathspecs are a word list
   if ! { rev="$(git -C "$main" rev-parse --verify -q origin/master)" && mkdir -p "$snap" &&
-         (set -o pipefail; git -C "$main" archive "$rev" -- $CT_SNAPSHOT | tar -x -C "$snap"); }; then
+         (set -o pipefail; set -f; git -C "$main" archive --prefix="$folder/" "$rev:$folder" $only | tar -x -C "$snap"); }; then
     echo "WORKTREE: could not unpack origin/master into $snap — stopping without running." >&2
     . "$main/tools/alert.sh" 2>/dev/null &&
       alert "$_ct_job could not unpack origin/master into $snap and did not run. Nothing was spent."

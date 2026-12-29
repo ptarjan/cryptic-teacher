@@ -484,4 +484,39 @@ with tempfile.TemporaryDirectory() as d:
     a._advance, a.SAVE_EVERY_S = advance, every
     signal.signal(signal.SIGTERM, handler)
 
+# Old validators: parsed one distinct file at a time, once ever, to what parsing each version's joined text gave.
+def plain(ts):
+    return [(rx.pattern, name, chars) for rx, name, chars in ts]
+
+check(plain(a.validator_templates()), plain(a.load_templates(a.validator_source())), "per-file templates are the joined text's")
+with tempfile.TemporaryDirectory() as d:
+    paths = [p.relative_to(a.REPO).as_posix() for p in a.validator_files()]
+    message = 'def check_%s(tag):\n    return f"{tag}: the %s rule was broken here"\n'
+    blobs = {"same": message % ("same", "same"), "one": message % ("one", "first old"),
+             "two": message % ("two", "second old")}
+    ids = {("r1", paths[0]): "one", ("r2", paths[0]): "two"}
+    spec = [ids.get((r, p), "same") for r in ("r1", "r2") for p in paths]
+    asked = []
+
+    def fake_out(*args, **how):
+        return "r1\nr2\n" if args[0] == "log" else "".join(f"{i} blob\n" for i in spec)
+
+    def fake_blobs(wanted, repo=None):
+        asked.extend(wanted)
+        return [blobs[i].encode() for i in wanted]
+
+    real = a.gitio.out, a.gitio.blobs, a._CACHE_DIR
+    a.gitio.out, a.gitio.blobs, a._CACHE_DIR = fake_out, fake_blobs, pathlib.Path(d)
+    want = {}
+    for n in range(2):
+        joined = "\n".join(blobs[i] for i in spec[n * len(paths):(n + 1) * len(paths)])
+        want.update((t[0].pattern, t) for t in a.retire(a.load_templates(joined), []))
+    since = a.parse_time("2026-01-01T00:00:00Z")
+    check(plain(a.retired_templates(since, [])), plain(want.values()), "retired templates of the old versions")
+    check(sorted(asked), sorted(set(spec)), "each distinct file is read once")
+    asked.clear()
+    check(plain(a.retired_templates(since, [])), plain(want.values()), "and the same from the cache")
+    check(asked, [], "a repeat run reads no old file")
+    a.gitio.out, a.gitio.blobs, a._CACHE_DIR = real
+
 sys.exit(1 if fails else 0)

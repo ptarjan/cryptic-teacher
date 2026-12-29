@@ -42,7 +42,6 @@ import argparse
 import ast
 import collections
 import datetime
-import itertools
 import json
 import os
 import pathlib
@@ -191,20 +190,59 @@ def retired_templates(since, current):
     paths = [p.relative_to(REPO).as_posix() for p in validator_files()]
     revs = (gitio.out("log", "--format=%H", f"--since={since.isoformat()}", rev or "HEAD", "--", *paths,
                       repo=repo, check=False) or "").split()
-    # One `git cat-file` for every old version: a `git show` per file per commit was
-    # hundreds of processes, minutes on a busy machine.
-    old_blobs = iter(gitio.blobs((f"{r}^:{p}" for r in revs for p in paths), repo=repo))
+    if not revs:
+        return []
+    # The id of every file of every old version, from one `git cat-file`: most are
+    # the same file again, and each distinct one is parsed once, ever.
+    named = gitio.out("cat-file", "--batch-check=%(objectname) %(objecttype)", repo=repo,
+                      input="".join(f"{r}^:{p}\n" for r in revs for p in paths)).splitlines()
+    ids = [w[0] if w[-1] == "blob" else None for w in map(str.split, named)]
+    parsed = _blob_templates([i for i in dict.fromkeys(ids) if i], repo)
     out = {}
-    for _ in revs:
-        shown = [b.decode("utf-8") for b in itertools.islice(old_blobs, len(paths)) if b is not None]
-        if not shown:
+    for n in range(len(revs)):
+        shown = [parsed[i] for i in ids[n * len(paths):(n + 1) * len(paths)] if i]
+        if None in shown:       # a version that does not parse was never in use
             continue
-        try:
-            old = load_templates("\n".join(shown))
-        except SyntaxError:
-            continue
+        # load_templates reads top-level functions only, so the files' templates
+        # in turn are those of their joined text.
+        old = [t for one in shown for t in one]
         out.update((rx.pattern, t) for t in retire(old, current) for rx in [t[0]])
     return list(out.values())
+
+
+def _blob_templates(ids, repo):
+    """{blob id: load_templates of it, None if it does not parse} for `ids`, kept in _CACHE_DIR between
+    runs: a blob never changes, so only a change to load_templates makes one be read again."""
+    import inspect
+    import pickle
+    path = _CACHE_DIR / "audit-templates.pickle"
+    reader = f"{MIN_TEMPLATE_CHARS}\n{inspect.getsource(load_templates)}"
+    try:
+        held = pickle.loads(path.read_bytes())
+        books = held["blobs"] if held["reader"] == reader else {}
+    except (OSError, ValueError, KeyError, TypeError, pickle.PickleError, EOFError, AttributeError, ImportError):
+        books = {}
+    new = [i for i in ids if i not in books]
+    now = time.time()
+    try:
+        for i, data in zip(new, gitio.blobs(new, repo=repo)):
+            try:
+                books[i] = (now, load_templates(data.decode("utf-8")))
+            except SyntaxError:
+                books[i] = (now, None)
+    finally:        # a run stopped while parsing keeps the ones it did
+        if any(i in books for i in new):
+            books.update((i, (now, books[i][1])) for i in ids if i in books)
+            floor = now - KEEP_CACHE_DAYS * 86400
+            keep = {i: v for i, v in books.items() if v[0] >= floor}
+            try:
+                _CACHE_DIR.mkdir(parents=True, exist_ok=True)
+                tmp = path.with_suffix(f".{os.getpid()}.tmp")
+                tmp.write_bytes(pickle.dumps({"reader": reader, "blobs": keep}, protocol=pickle.HIGHEST_PROTOCOL))
+                tmp.replace(path)
+            except OSError:
+                pass
+    return {i: books[i][1] for i in ids}
 
 
 def retire(old, current):
@@ -1382,7 +1420,7 @@ def settled_until(since, until, now, min_start=None, kinds=("annotate", "hint"))
     finished, and a running one ends at or after it, so the next window (which starts here) takes it
     whole when it finishes: nothing is lost, nothing counted twice."""
     with _exclusive():
-        templates = load_templates(validator_source())
+        templates = validator_templates()
         retired = retired_templates(since, templates)
         cut = until
         for kind in kinds:
@@ -1394,7 +1432,7 @@ def settled_until(since, until, now, min_start=None, kinds=("annotate", "hint"))
 
 
 def _window_audit(since, until, kind, now=None, min_start=None):
-    templates = load_templates(validator_source())
+    templates = validator_templates()
     retired = retired_templates(since, templates)
     rows = [r for r in sessions(since, templates, retired, kind, by="end")
             if (not until or r["end"] < until) and (not now or finished(r, now))
@@ -1408,6 +1446,15 @@ def _window_audit(since, until, kind, now=None, min_start=None):
             "unpriced": sorted({str(r["model"]) for r in rows if r["cost"] is None}), "turns_per_clue": s["turns_per_clue"],
             "wall_min": round(s["wall_total_min"], 2), "wall_s_per_clue": s["wall_s_per_clue"],
             "first_fail": s["first_fail"], "causes": causes(rows)}
+
+
+def save_report(text, now):
+    """Today's report where its readers look, in the live checkout."""
+    STATE_DIR.mkdir(exist_ok=True)
+    (STATE_DIR / f"{now:%Y-%m-%d}.txt").write_text(text + "\n")
+    (STATE_DIR / "latest.txt").write_text(text + "\n")
+    for old in sorted(STATE_DIR.glob("20*.txt"))[:-KEEP_REPORTS]:
+        old.unlink()
 
 
 def parse_time(text):
@@ -1431,6 +1478,7 @@ def _main(argv=None):
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--since", help="audit the sessions that ENDED in [--since, --until) (ISO time; finished or not) instead of --hours windows")
     ap.add_argument("--until", help="with --since: end of the window (default now)")
+    ap.add_argument("--save", action="store_true", help="write the report to .annotate_audit/ without waking")
     ap.add_argument("--wake", action="store_true", help="save the report, wake the room with one fix target")
     ap.add_argument("--dry-run", action="store_true", help="with --wake: print, send nothing")
     args = ap.parse_args(argv)
@@ -1450,10 +1498,15 @@ def _main(argv=None):
                 print(f"{i:3d}. {c['sessions']:3d} sessions {c['wall_after_check_min']:.1f} min "
                       f"{fmt_money(c['cost_after_check'])}  {c['label']}")
         return 0
-    templates = load_templates(validator_source())
+    took = [time.monotonic()]
+    templates = validator_templates()
     window = datetime.timedelta(hours=args.hours)
     retired = retired_templates(now - 2 * window, templates)
+    took.append(time.monotonic())
     rows = list(sessions(now - 2 * window, templates, retired))
+    took.append(time.monotonic())
+    print(f"annotate audit: validator templates {took[1] - took[0]:.0f}s, transcripts {took[2] - took[1]:.0f}s",
+          file=sys.stderr)
     cur_rows = [r for r in rows if r["start"] >= now - window]
     prev_rows = [r for r in rows if r["start"] < now - window]
     cur, prev = summarise(cur_rows), summarise(prev_rows)
@@ -1473,6 +1526,8 @@ def _main(argv=None):
             f"  {n[len(SUPERSEDED):]} — {k} of {cur['n']} sessions" for n, k in gone.most_common())
     text += settled_note(ranked)
     print(text)
+    if args.save:
+        save_report(text, now)
     if not args.wake:
         return 0
 
@@ -1485,10 +1540,7 @@ def _main(argv=None):
         print("\n--- would wake ---\n" + wake_text(*target, cur, extra) if target
               else "\n--- nothing to fix: would stay quiet ---")
         return 0
-    (STATE_DIR / f"{now:%Y-%m-%d}.txt").write_text(text + "\n")
-    (STATE_DIR / "latest.txt").write_text(text + "\n")
-    for old in sorted(STATE_DIR.glob("20*.txt"))[:-KEEP_REPORTS]:
-        old.unlink()
+    save_report(text, now)
     if cur["n"] >= MIN_SESSIONS:
         record(trends + ranked, state, now)
     if target:
