@@ -116,11 +116,13 @@ if clue_text.LETTER_LABEL.sub("", "(A,J) Planted clue") != "Planted clue":
     fails.append("a two-letter label is read as part of the clue")
 
 # A misprinted count: nothing fills a count's length in the grid, so the one clue whose count is wrong is placed by
-# the lights left over and their crossings.
+# the lights left over and their crossings. Every clue takes one light here: a linked answer proves no misprint.
 counts = lambda rec, at, n: rec["clues"]["unplaced"][at].update(length=n, clue={**rec["clues"]["unplaced"][at]["clue"], "enumeration": str(n)})
-misprinted, _ = held(GRID, ANSWERS, LABELS)
+SINGLE = [*ANSWERS[:5], "AVHZO", "CWJAQ"]
+misprinted, _ = held(GRID, SINGLE, "AHOEGAC")
 counts(misprinted, 0, 6)
-puzzle, _, problems = apply_solution.promote_clues_only(misprinted, fill)
+puzzle, _, problems = apply_solution.promote_clues_only(
+    misprinted, {"unplaced": [{"answer": a, "definition": "Planted clue"} for a in SINGLE]})
 if problems or clues_only.misprinted_counts(misprinted) != 1:
     fails.append(f"a count the grid proves misprinted refused its jigsaw: {problems}")
 else:
@@ -134,7 +136,7 @@ else:
 # Counts that match the grid excuse no answer of another length, and one misprint does not excuse two.
 if not clues_only.fit_jigsaw(record, {"unplaced": ["ABCDEF", *ANSWERS[1:]]})[2]:
     fails.append("an answer of the wrong length was placed where the counts match the grid")
-if not clues_only.fit_jigsaw(misprinted, {"unplaced": [ANSWERS[0], "HIJKLM", *ANSWERS[2:]]})[2]:
+if not clues_only.fit_jigsaw(misprinted, {"unplaced": [SINGLE[0], "HIJKLM", *SINGLE[2:]]})[2]:
     fails.append("two answers disagreeing with their counts passed on one misprint")
 
 # A grid that reads the same across and down swapped: a fill and its mirror are one, filed the alphabetical way and
