@@ -144,7 +144,8 @@ def no_puzzles(identifier):
 
 def quick_positions(identifier):
     """The positions of identifier that books.json's "quick" [first, last] rules a quick set, not cryptics: the
-    book heads them so (the Herald books' "Quirky quicks"). Not filed, not counted as missing, held from hints."""
+    book heads them so (the Herald books' "Quirky quicks", volume 2's "General knowledge" before them). Not filed,
+    not counted as missing, held from hints."""
     books = json.loads((ROOT / "tools" / "data" / "books.json")
                        .read_text(encoding="utf-8"))["books"]
     span = next((b.get("quick") for b in books if b["identifier"] == identifier), None)
