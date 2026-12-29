@@ -250,6 +250,11 @@ def _year_rows(y, cache, fetch, memo):
     return rows
 
 
+#: {number: date} of the issues that came out on another day than the index
+#: gives (Christmas weeks), as archive.org dates its scan: Gale has no issue on the index's day.
+ISSUE_DATES = {250: datetime.date(1934, 12, 27)}
+
+
 def index(cache=YEARS, fetch=True, times=False):
     """[{number, title, setter, date}] of every Listener the magazine printed,
     and with `times` those the Saturday Times printed too, to
@@ -260,7 +265,7 @@ def index(cache=YEARS, fetch=True, times=False):
     for y in range(FIRST_YEAR, (TIMES_LAST_YEAR if times else LAST_ISSUE.year) + 1):
         for r in _year_rows(y, cache, fetch, memo):
             if times or r["date"] <= LAST_ISSUE:
-                rows[r["number"]] = r
+                rows[r["number"]] = {**r, "date": ISSUE_DATES.get(r["number"], r["date"])}
     return [rows[n] for n in sorted(rows)]
 
 

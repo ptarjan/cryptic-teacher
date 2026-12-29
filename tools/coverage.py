@@ -939,7 +939,10 @@ def periodical_dates(series):
     import scan_fetch
     if series == "listener":
         docs = (fe.held_rows(fe.IA_GROUPS).get("listener") or {}).get("docs") or []
-        return sorted({str(d["date"])[:10] for d in docs if d.get("date")})
+        # One item per issue: an issue already read at this version is not there to fetch.
+        done = dir_cache.appended(media_manifest.path(fe.IA_DONE), set, fe._fold_done_row)
+        return sorted({str(d["date"])[:10] for d in docs
+                       if d.get("date") and (d.get("identifier"), d.get("identifier")) not in done})
     if series == "nation":
         try:
             ids = json.loads((downloads.NATION_SCANS / fetch_nation_scans.LISTING).read_text())["ids"]
