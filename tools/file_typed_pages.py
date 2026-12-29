@@ -1410,7 +1410,8 @@ ENTERED_BACK = re.compile(r"\b(\w+)\s+of\s+the\s+(across|down)\s+(?:lights|entri
                           r"(?:reversed|up(?:wards)?|backwards)\b", re.I)
 #: A clue's number with the way its answer runs, as a reader types it before the words: a sloping clue on a line across
 #: ("A 5 (5SE) Jerks ..."), one entered backwards on its own list's line ("D 6 (6U) A dimwit ...", "A 21 (21R) Exams ...").
-WAY_LABEL = re.compile(r"^\((\d{1,2})(NE|SE|SW|NW|[BRU])\)\s*")
+#: The page may set a space between them ("15 U.", No 1985).
+WAY_LABEL = re.compile(r"^\((\d{1,2}) ?(NE|SE|SW|NW|[BRU])\)\s*")
 
 
 def way_labels(typings):

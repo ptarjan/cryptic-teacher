@@ -159,6 +159,8 @@ check("marks that are not the preamble's count hold the page",
       "the preamble counts" in laid(GRID3, AT3, {**MARKED, "2-down": ("Two", "3")}, BACK)[1])
 check("a U on an across light holds the page",
       "it can turn" in laid(GRID3, AT3, {**MARKED, "1-across": ("(1U) One", "3")}, BACK)[1])
+check("a mark set with a space, as the page prints it, is the same mark",
+      file_typed_pages.way_labels({"a": MARKED, "b": {**MARKED, "2-down": ("(2 U) Two", "3")}})[0]["2-down"] == (2, "U"))
 check("two readers who mark other clues hold the page",
       "2-down" in file_typed_pages.way_labels({"a": MARKED, "b": {**MARKED, "2-down": ("Two", "3")}})[1])
 
