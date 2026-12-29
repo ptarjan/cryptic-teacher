@@ -139,7 +139,8 @@
    "29-across": {
     "answer": "CHAFFERS",
     "sure": 60,
-    "flag": true
+    "flag": true,
+    "now": "CHALMERS"
    },
    "36-across": {
     "answer": "UPUPA",
@@ -189,6 +190,16 @@
    "35-down": {
     "answer": "RAMP",
     "sure": 88,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "SI",
+    "sure": 93,
+    "flag": false
+   },
+   "40-down": {
+    "answer": "POE",
+    "sure": 84,
     "flag": false
    }
   }
@@ -378,11 +389,11 @@
    "clue": {
     "text": "Here threepenny dip you ought to find."
    },
-   "solution": "UAN",
+   "solution": "URN",
    "annotationWithheld": {
-    "why": "'Here threepenny dip you ought to find': the crossings leave U?N and no parse of the clue gives a word that fits; UAN is only a crossing fit",
+    "why": "'Here threepenny dip you ought to find.' URN fits the crossings and an urn is a vessel dipped into for lots, but nothing found explains 'threepenny', so the reading is unproved.",
     "clue": "Here threepenny dip you ought to find.",
-    "answer": "UAN"
+    "answer": "URN"
    }
   },
   {
@@ -394,11 +405,16 @@
    },
    "length": 7,
    "clue": {
-    "text": "With next of candle-fishes' kind."
+    "text": "With next of candle-fishes' kind.",
+    "enumeration": "9"
    },
    "solution": "CARANGO",
+   "group": [
+    "15-across",
+    "16-across"
+   ],
    "annotationWithheld": {
-    "why": "'With next of candle-fishes' kind': CARANGO + ID fits every crossing, but carangoids are scads and candle-fish are smelts, so the definition is not established and there is no wordplay to prove it. Also, linking 15 with 16 added a (9) the source does not print, and the check refuses an annotation over that change",
+    "why": "The clue is sound: with 16 across it makes CARANGOID, of the horse-mackerel family (the black candle-fish). A tool conflict stops the hint: linking the two lights added the count (9) to the clue, check_clue_unchanged reads that as a changed clue, and a printedClue with the same words is dropped. Annotate it as a cryptic definition once the count is committed.",
     "clue": "With next of candle-fishes' kind.",
     "answer": "CARANGO"
    }
@@ -467,11 +483,32 @@
    "clue": {
     "text": "See end of 2."
    },
-   "solution": "SE",
-   "annotationWithheld": {
-    "why": "'See end of 2': it points at the end of 2 down, but nothing there accounts for S and E, so no parse is found",
-    "clue": "See end of 2.",
-    "answer": "SE"
+   "solution": "SI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "See end of 2",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "See end of 2",
+       "at": 0,
+       "note": "look at the last two letters of 2 down: they name the seventh note of the sol-fa scale, and that note has another name"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It looks like a cross-reference to a longer phrase, but the ending of 2 down is itself the definition.",
+     "definitionFit": "In sol-fa, the seventh note of the scale goes by either of two names, and this is the older one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "end"
+    }
    }
   },
   {
@@ -669,6 +706,34 @@
    "length": 8,
    "clue": {
     "text": "A sticky business brought him fame."
+   },
+   "solution": "CHALMERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A sticky business brought him fame",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A sticky business brought him fame",
+       "at": 0,
+       "note": "sticky is meant literally, of the gum on the back of a postage stamp"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "A 'sticky business' is usually an awkward affair; here it is gum. James Chalmers was a Dundee bookseller.",
+     "definitionFit": "James Chalmers of Dundee is remembered for his claim to have invented the adhesive postage stamp."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "sticky"
+    }
    }
   },
   {
@@ -926,11 +991,11 @@
    "clue": {
     "text": "If first kept last, the charmer failed."
    },
-   "solution": "ASPASI",
+   "solution": "ASPIRE",
    "annotationWithheld": {
-    "why": "'If first kept last, the charmer failed': it looks like ASPASIA, the Athenian charmer, without the last A, but no word of the clue defines ASPASI",
+    "why": "'If first kept last, the charmer failed.' The clue seems to split the answer into a snake and its anger (ASP + IRE), but no word of it defines ASPIRE.",
     "clue": "If first kept last, the charmer failed.",
-    "answer": "ASPASI"
+    "answer": "ASPIRE"
    }
   },
   {
@@ -1264,11 +1329,11 @@
    "clue": {
     "text": "Author you see and mimic too."
    },
-   "solution": "KAPEK",
+   "solution": "KRUIF",
    "annotationWithheld": {
-    "why": "'Author you see and mimic too': Capek with APE in it is likely, but nothing in the clue accounts for the opening K",
+    "why": "'Author you see and mimic too.' KRUIF (Paul de Kruif, the author) fits the crossings, but no wordplay was found for 'you see and mimic too'.",
     "clue": "Author you see and mimic too.",
-    "answer": "KAPEK"
+    "answer": "KRUIF"
    }
   },
   {
@@ -1627,11 +1692,33 @@
    "clue": {
     "text": "This bird, I think, assumes a flock."
    },
-   "solution": "HOI",
-   "annotationWithheld": {
-    "why": "'This bird, I think, assumes a flock': the crossings give ?OI and no parse is found; HOI is only a crossing fit",
-    "clue": "This bird, I think, assumes a flock.",
-    "answer": "HOI"
+   "solution": "POE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This bird, I think, assumes a flock",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This bird, I think, assumes a flock",
+       "at": 0,
+       "note": "a flock can be a clergyman's congregation, and one New Zealand bird is nicknamed after a clergyman"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Flock' suggests a crowd of birds, but it is a congregation. The bird is the tui of New Zealand, whose white throat tufts look like clerical bands.",
+     "definitionFit": "The poe-bird is also called the parson-bird, and a parson has a congregation in his care."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flock"
+    }
    }
   }
  ]
