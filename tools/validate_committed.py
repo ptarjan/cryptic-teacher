@@ -133,20 +133,31 @@ def check_groups(puzzle, errors):
     "see 9ac.", so 11-across listing it too is an error. The count lives in
     puzzle_io.leaders_named, which prune_one_sided_members asks too, so the
     fetcher and this check exempt the same clues.
+
+    A light may hold a plain clue of its own and further linked ones
+    (alsoLeads, with no group on the entry): listener-1418's 25-across is "Site
+    of mineral spring (3)" and also starts 25-1-52. That clue has words of its
+    own; where the light prints none, the linked clue is the light's own.
     """
     by_id = {entry_id(e): e for e in puzzle["entries"]}
     held_by = {}
     for e in puzzle["entries"]:
         also = e.get("alsoLeads") or []
-        if also and not e.get("group"):
-            errors.append(f"{entry_id(e)}: alsoLeads with no group. A light's first "
-                          f"linked answer is its own clue and group; alsoLeads holds the rest")
+        if also and not e.get("group") and not e["clue"].get("unsourced") and (
+                is_pointer_text(e) or not has_words(e["clue"].get("text", ""))):
+            errors.append(f"{entry_id(e)}: alsoLeads with no group, and no clue of the light's own "
+                          f"({e['clue'].get('text', '')!r}). A light's first linked answer is its own "
+                          f"clue and group; alsoLeads holds the rest")
         seen = [e.get("group")]
-        for item in also:
-            if item.get("group") in seen:
+        for k, item in enumerate(also):
+            if not item.get("group"):
+                errors.append(f"{entry_id(e)}: alsoLeads[{k}] has no group. It is a linked answer's "
+                              f"clue, and names the lights that answer runs through")
+                continue
+            if item["group"] in seen:
                 errors.append(f"{entry_id(e)}: alsoLeads repeats the group {item.get('group')}. "
                               f"Each linked answer it starts is listed once")
-            seen.append(item.get("group"))
+            seen.append(item["group"])
     for e, holder in groups.linked(puzzle["entries"]):
         group = holder["group"]
         if len(set(group)) < 2:
@@ -214,9 +225,9 @@ def check_groups(puzzle, errors):
                 errors.append(f"{gid}: continues {entry_id(e)}'s linked answer, so it "
                               f"carries no annotation; the whole answer is "
                               f"annotated on {entry_id(e)}")
-            if other.get("group"):
+            if starts := groups.holders(other):
                 errors.append(f"{gid}: continues {entry_id(e)}'s group {group} and "
-                              f"leads its own {other['group']} — a light starts "
+                              f"leads its own {starts[0]['group']} — a light starts "
                               f"one answer at most, and only as its first light")
     for gid, leads in held_by.items():
         if len(leads) > 1 and leaders_named(by_id[gid]["clue"].get("text", "")) < 2:

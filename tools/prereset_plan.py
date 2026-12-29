@@ -512,8 +512,10 @@ def stands_apart(puzzle, lights=misread_lights):
     due = annotate_check.to_write(puzzle, None)
     if not due:     # None: the run takes the whole puzzle
         return False
-    groups = {f"{e['number']}-{e['direction']}": e.get("group") or () for e in puzzle["entries"]}
-    return not {x for d in due for x in (d, *groups.get(d, ()))} & lights(puzzle)
+    import groups
+    linked = {groups.entry_id(e): e.get("group") or () for e in puzzle["entries"]}
+    linked.update({cid: item["group"] for cid, _, _, item in groups.also_clues(puzzle["entries"])})
+    return not {x for d in due for x in (d, *linked.get(d, ()))} & lights(puzzle)
 
 
 def redo_apart(requests, rows, lights=misread_lights, known=frozenset(), judged=None):

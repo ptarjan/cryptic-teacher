@@ -15,7 +15,7 @@ import { paper, paperable, setOnPaper } from "./paper.js";
 import { buildModel } from "./model.js";
 import { refreshGrid, renderGrid } from "./grid.js";
 import { refreshClues, renderClues } from "./clues.js";
-import { currentEntry } from "./select.js";
+import { currentEntry, leadsThrough } from "./select.js";
 import { movePage } from "./typing.js";
 import { checkHalfFilled, sealArrivedProgress } from "./check.js";
 import { forgetPanel } from "./help.js";
@@ -230,7 +230,7 @@ import { burstState, celebrateParts, checkComplete } from "./celebrate.js";
     const c = S.cells[v.cur.y] && S.cells[v.cur.y][v.cur.x];
     const e = c && (v.cur.dir === "across" || v.cur.dir === "down") ? S.byId[c[v.cur.dir]] : null;
     if (!e || (asked && tag(e) !== asked)) return null;
-    const lead = v.lead && S.byId[v.lead] && S.byId[v.lead].base === c[v.cur.dir] ? v.lead : null;
+    const lead = v.lead && S.byId[v.lead] && leadsThrough(S.byId[v.lead], c[v.cur.dir]) ? v.lead : null;
     return { cur: { x: v.cur.x, y: v.cur.y, dir: v.cur.dir }, lead, y: Math.max(0, Number(v.y) || 0) };
   }
 

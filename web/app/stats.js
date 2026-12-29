@@ -4,7 +4,7 @@ import { esc, localDay } from "./text.js";
 import { beacon } from "./count.js";
 import { stateKey, store } from "./store.js";
 import {
-  buildLeaderOf, countedByLine, entryId, expandEntries, fits, fitsGrid, fullAt, offGridEntries, partOf, savedSquare, squareOf, tag
+  buildLeaderOf, countedByLine, entryId, expandEntries, fits, fitsGrid, fullAt, legsByClue, offGridEntries, partOf, savedSquare, squareOf, tag
 } from "./entry.js";
 import { BY_ID, INDEX } from "./ids.js";
 import { loadPuzzle } from "./index.js";
@@ -38,12 +38,7 @@ import { offlineHas } from "./offline.js";
       if (!puz || !puz.entries) return;
       const s = (fitsGrid(saves[id], puz) && saves[id]) || {}, letters = s.letters || {}, stamps = s.letterAt || {};
       const all = expandEntries(puz.entries).filter((e) => !countedByLine(e, puz)).concat(offGridEntries(puz));
-      const lead = buildLeaderOf(all);
-      const legs = {};
-      all.forEach((e) => {
-        const key = lead[entryId(e)] || entryId(e);
-        (legs[key] = legs[key] || []).push(e);
-      });
+      const legs = legsByClue(all, buildLeaderOf(all));
       totals[id] = Object.keys(legs).length;
       // A puzzle on paper has solved nothing yet, and its ladder is switched off, so no clue to practise.
       if (onPaper(id)) return;

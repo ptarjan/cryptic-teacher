@@ -555,12 +555,29 @@ tree.
   light: the paper printed it under the head, and a re-file could move it. A bare "See N" at a light that
   no group lists, when N's own group is already full, is a lost second clue (`POINTER_UNHELD`).
 
+  A light may print a plain clue for itself and also start a linked answer (Listener 1418's "25. Site of
+  mineral spring (3)" and "25-1-52. Shaped like a spade..."). Its `clue`, `annotation` and `solution` are those
+  of any unlinked light, it has no `group`, and the linked clue is an item of its `alsoLeads`, under the rules
+  above. A light with `alsoLeads` and no `group` prints a clue with words of its own (or one `unsourced`); where
+  only the linked clue is printed, that is the light's own `clue` and `group`. The light counts as an answer of
+  its own, so another answer that runs through it names it in `selfClued`, and a "See 25" at a light its plain
+  clue names is a `seeClue`. `groups.clues_of` lists every clue a light holds and `groups.holders` the linked
+  ones. In the app, picking the linked clue off the list takes its whole run of lights: they light up, and the
+  letter strip, typing, Clear word and Reveal answer go through all of them.
+
   ```jsonc
   {"number": 28, "direction": "across", "clue": {"text": "Drink these on first arriving (3,3)", …},
    "group": ["28-across", "7-across"], "annotation": {…},
    "alsoLeads": [{"clue": {"text": "Stars get a breather when working (3,5,4)", …},
                   "group": ["28-across", "11-across"], "annotation": {…}}]},
   {"number": 11, "direction": "across", "clue": {"text": "See 28"}, "solution": "…"}
+  ```
+
+  ```jsonc
+  {"number": 25, "direction": "across", "clue": {"text": "Site of mineral spring", "enumeration": "3"},
+   "solution": "SPA", "annotation": {…},
+   "alsoLeads": [{"clue": {"text": "Shaped like a spade…", …},
+                  "group": ["25-across", "1-across", "52-down"], "annotation": {…}}]}
   ```
 
   ```jsonc

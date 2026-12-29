@@ -135,4 +135,10 @@ STANDS = {
     # read or join changes.
     "a48203535165921c": "1890420cb1cf768b",  # the readKey: laptop_ocr.read_key, warm_first
     "cf8c72cb8f491e41": "3e3639aad85e03a1",  # file_gale_listener's join_key
+    # alsoLeads on a light with no `group` (groups.holders, group_of, spread, see_clue's split lights, check_groups): each
+    # changed check gives its old answer unless a light holds that shape, which the write checks refused until now, so no
+    # stored reading has it. On the 11 filed puzzles with alsoLeads, old against new: the same findings, links and pages.
+    # So no read or join changes.
+    "f451026fbf284b39": "4671fd8001f14ac0",  # the readKey: laptop_ocr.read_key, warm_first
+    "c4e8337e9a69d078": "259f3a8320ea658f",  # file_gale_listener's join_key
 }

@@ -56,7 +56,9 @@ def cell_entries(puzzle):
     for i, e in enumerate(ents):
         if puzzle_tags.entry_id(e) in cont:
             continue
-        for gid in e.get("group") or [puzzle_tags.entry_id(e)]:
+        lights = list(e.get("group") or [puzzle_tags.entry_id(e)])
+        lights += dict.fromkeys(gid for item in e.get("alsoLeads") or [] for gid in item["group"] if gid not in lights)
+        for gid in lights:
             for c in groups.cells(by_id.get(gid, e)):
                 out.setdefault(c, []).append(i)
     return out

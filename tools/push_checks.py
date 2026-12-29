@@ -428,7 +428,8 @@ def clue_texts(node):
 
 def linked_shape(puzzle):
     """What a puzzle's hints hang on besides themselves: its clue texts and linked answers."""
-    return list(clue_texts(puzzle)), [e.get("group") for e in puzzle.get("entries") or ()]
+    return list(clue_texts(puzzle)), [[h.get("group") for h in (e, *(e.get("alsoLeads") or ()))]
+                                      for e in puzzle.get("entries") or ()]
 
 
 def annotation_problems(base, changed, head=None):

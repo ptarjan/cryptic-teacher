@@ -9,6 +9,7 @@ scan). Both give [letters corrected, evidence]; the row filed is
 """
 import corroborate
 import source_rows
+import groups
 from groups import entry_id
 from az_letters import letters
 
@@ -164,7 +165,8 @@ def hint_proves_held(puzzle, new):
 def drop_stale_linked(puzzle, changed):
     """Drop, in place, the hint a change of answer left stale on a linked
     answer's leader. The hint is filed on the leader, so correcting another of
-    its lights (`changed`, entry ids) leaves it: it goes where annotation.view
+    its lights (`changed`, entry ids) leaves it, and so does correcting any light
+    of a further answer the leader starts (alsoLeads): it goes where annotation.view
     no longer checks it against the new full answer. The leader then has no
     hint, which puts the puzzle back in the annotate backlog
     (puzzle_io.unannotated) as any dropped hint does; nothing else is
@@ -178,6 +180,12 @@ def drop_stale_linked(puzzle, changed):
             annotation.view(h["annotation"], h, puzzle)
         except ValueError:      # wordplay.WordplayError is one
             h.pop("annotation")
+    for _, i, k, item in groups.also_clues(puzzle["entries"]):
+        if item.get("annotation") and set(changed) & set(item["group"]):
+            try:
+                annotation.view(item["annotation"], groups.item_entry(puzzle["entries"][i], k), puzzle)
+            except ValueError:
+                item.pop("annotation")
 
 
 def blind_typos(puzzle, wrong, held=None, data=None):

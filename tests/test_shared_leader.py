@@ -8,7 +8,9 @@
 # answer is its own clue, group and annotation; each further one is an item of
 # its `alsoLeads` {clue, group, annotation} (tools/groups.py). This pins the
 # schema, the groups readers, the shape checks, the annotate run's view and
-# write, and the Genius parser's "See N" placing for that case.
+# write, and the Genius parser's "See N" placing for that case. The last section is
+# Listener 1418's 25 across, SPA: a plain clue, and it also starts 25-1-52, so the
+# light has alsoLeads and no group.
 import _path  # puts tools/ on sys.path
 import os
 import sys
@@ -75,7 +77,10 @@ lone = copy.deepcopy(puzzle)
 del lone["entries"][0]["group"]
 errors = []
 validate_annotations.check_groups(lone, errors)
-check("alsoLeads without group", any("alsoLeads with no group" in e for e in errors), True)
+check("a shared head that lost its own group has the shape of a plain clue", errors, [])
+flags = []
+puzzle_integrity.check_unheld_pointers(lone, flags)
+check("and is refused for the pointer that group held", [(f[0], f[2].split(":")[0]) for f in flags], [("POINTER_UNHELD", "2-down")])
 twice = copy.deepcopy(puzzle)
 twice["entries"][0]["alsoLeads"][0]["group"] = ["1-across", "2-down"]
 errors = []
@@ -205,6 +210,142 @@ print("the static page lists an item's clue straight after its light")
 import build_seo_pages
 html = build_seo_pages.clue_html(groups.item_entry(entries[0], 0), pid="genius-999", puz=puzzle, anchor="1-across~2")
 check("item article", ('id="1-across~2"' in html, "Second lead" in html), (True, True))
+
+print("a light with a plain clue of its own that also starts a linked answer")
+import answer_typo
+import ninas
+import push_checks
+import puzzle_tags
+import repair_fetched
+import reopen_answers
+import shims
+import solve_packet
+plain = copy.deepcopy(puzzle)
+plain["entries"][0].update(clue={"text": "First three letters", "enumeration": "3"},
+                           alsoLeads=[{"clue": {"text": "Run of seven", "enumeration": "7"},
+                                       "group": ["1-across", "2-down", "3-down"]}])
+del plain["entries"][0]["group"]
+lights = plain["entries"]
+RUN = ["1-across", "2-down", "3-down"]
+
+
+def refusals(puz):
+    """What the write checks say of the shape: check_groups', and a pointer no group holds."""
+    found, flags = [], []
+    validate_annotations.check_groups(puz, found)
+    puzzle_integrity.check_puzzle_text(puz, flags)
+    puzzle_integrity.check_unheld_pointers(puz, flags)
+    return found + [f[2] for f in flags]
+
+
+def spoiled(**item):
+    out = copy.deepcopy(plain)
+    out["entries"][0]["alsoLeads"][0].update(item)
+    return out
+
+
+check("the schema takes it", [p for p in puzzle_schema.validate(plain) if "alsoLeads" in p or "group" in p], [])
+check("the write checks take it", refusals(plain), [])
+check("clues_of: both clues", [h["clue"]["text"] for h in groups.clues_of(lights[0])], ["First three letters", "Run of seven"])
+check("holders: the linked one alone", [h["clue"]["text"] for h in groups.holders(lights[0])], ["Run of seven"])
+check("a light with no clue but its own holds one and leads none",
+      (len(groups.clues_of(lights[1])), groups.holders(lights[1])), (1, []))
+check("leader_of", groups.leader_of(lights), {"2-down": "1-across", "3-down": "1-across"})
+check("group_of leaves the light its own answer", groups.group_of(lights), {"2-down": RUN, "3-down": RUN})
+turned = copy.deepcopy(lights)
+was = groups.off_start(turned)
+groups.spread(turned)
+repair_fetched.dissolve({**plain, "entries": turned})
+repair_fetched.rebuild({**plain, "entries": turned})
+groups.collapse(turned, was)
+check("the group repairs give it back as it was", turned == lights, True)
+check("tails of the run are no answers of their own", puzzle_tags.continuations(lights), {"2-down", "3-down"})
+check("a square of the run is in one answer", ninas.cell_entries(plain)[(4, 0)], [0])
+
+print("  each refusal")
+missing = copy.deepcopy(plain)
+del missing["entries"][0]["alsoLeads"][0]["group"]
+check("an item with no group: the schema", any("alsoLeads" in p for p in puzzle_schema.validate(missing)), True)
+check("and check_groups", any("alsoLeads[0] has no group" in e for e in refusals(missing)), True)
+check("one light: the schema", any("alsoLeads" in p for p in puzzle_schema.validate(spoiled(group=["1-across"]))), True)
+check("and check_groups", any("two or more different lights" in e for e in refusals(spoiled(group=["1-across"]))), True)
+check("one light twice", any("two or more different lights" in e for e in refusals(spoiled(group=["1-across"] * 2))), True)
+check("not started on the light", any("does not start on this light" in e
+                                      for e in refusals(spoiled(group=["2-down", "1-across", "3-down"]))), True)
+check("not naming the light", any("does not name this entry" in e for e in refusals(spoiled(group=RUN[1:]))), True)
+check("a count its lights do not fill", any("alsoLeads[0] enumeration" in e
+                                            for e in refusals(spoiled(clue={"text": "Run of seven", "enumeration": "8"}))), True)
+for what, clue in (("no words", {"missing": True}), ("a pointer", {"text": "See 2"})):
+    bare = copy.deepcopy(plain)
+    bare["entries"][0]["clue"] = clue
+    check(f"a light whose own clue is {what}", any("no clue of the light's own" in e for e in refusals(bare)), True)
+printed = copy.deepcopy(plain)
+printed["entries"][0]["clue"] = {"missing": True, "unsourced": True}
+check("one printed and not held stands", refusals(printed), [])
+taken = copy.deepcopy(plain)
+taken["entries"].append(entry(4, "down", 0, 2, 3, "XYZ", "Other head", "6", group=["4-down", "1-across"]))
+check("another answer through the light, not saying it is clued itself",
+      any("leads its own ['1-across', '2-down', '3-down']" in e for e in refusals(taken)), True)
+taken["entries"][3]["selfClued"] = ["1-across"]
+check("and saying so", refusals(taken), [])
+check("a pointer the run does not list is a lost clue",
+      any("3-down" in e and "listed in no group" in e for e in refusals(spoiled(
+          clue={"text": "Run of five", "enumeration": "5"}, group=["1-across", "2-down"]))), True)
+
+print("  solved, hinted, scored")
+packet = solve_packet.packet({**plain, "name": "Test"})
+check("the solve is shown both clues",
+      ("First three letters" in packet, "1-across + 2-down + 3-down (7): Run of seven (7)" in packet), (True, True))
+check("both clues wait for a hint", [e["clue"]["text"] for e in annotate_check.unsolved(plain)],
+      ["First three letters", "Run of seven"])
+hinted = copy.deepcopy(plain)
+errors = []
+own = {"def": "First", "wp": "[three letters]ABC", "explanation": {"walkthrough": "x"}}
+run = {"def": "Run", "wp": "[of seven]ABCDEFG", "explanation": {"walkthrough": "x"}}
+hinted["entries"][0]["annotation"] = apply_annotations.landed(own, lights[0], lights, "1-across", errors)
+apply_annotations.apply_also(hinted, {"1-across/2": run}, errors)
+hinted = puzzle_schema.order(hinted)
+check("both land", errors, [])
+_, errs, _ = validate_annotations.validate_puzzle(copy.deepcopy(hinted))
+check("and check, each against its own answer", [e for e in errs if e.startswith(("1A", "1-across"))], [])
+errors = []
+apply_annotations.apply_also(copy.deepcopy(plain), {"1-across/2": dict(run, wp="[of seven]ABC")}, errors)
+check("the light's word is no answer to the linked clue", len(errors), 1)
+check("nothing waits", puzzle_io.puzzle_is_annotated(hinted), True)
+view = shims.browser_puzzle(copy.deepcopy(hinted))["entries"][0]
+check("the page reads each clue's answer",
+      (view["annotation"]["answer"], view["alsoLeads"][0]["annotation"]["answer"], "group" in view), ("ABC", "ABCDEFG", False))
+check("each is scored by its own answer",
+      [difficulty.answer_words(e, hinted)[0] for e in groups.clue_entries(hinted["entries"][:1])], ["ABC", "ABCDEFG"])
+mended = copy.deepcopy(hinted)
+mended["entries"][1]["solution"] = "DX"
+answer_typo.drop_stale_linked(mended, {"2-down"})
+check("a corrected light of the run drops the linked hint, not the plain one",
+      ("annotation" in mended["entries"][0], "annotation" in mended["entries"][0]["alsoLeads"][0]), (True, False))
+sent = copy.deepcopy(hinted)
+sent["solutions"] = {"origin": "model", "model": "m"}
+del sent["entries"][0]["alsoLeads"][0]["annotation"]
+check("a linked clue left with no hint sends back the lights only it explains", reopen_answers.reopenable(sent), ["2-down", "3-down"])
+check("a changed run is a changed linked answer",
+      push_checks.linked_shape(plain) == push_checks.linked_shape(spoiled(group=["1-across", "3-down", "2-down"])), False)
+
+print("  see_clue: its plain clue may name another light, as any clue may")
+named = copy.deepcopy(plain)
+named["entries"][0]["clue"]["text"] = "First three letters of 4"
+named["entries"].append(entry(4, "down", 0, 2, 3, "XYZ", "See 1"))
+check("the pointer's source", see_clue.source(named["entries"], named["entries"][3])[0] is named["entries"][0], True)
+check("a light of the run has none", see_clue.source(named["entries"], named["entries"][1])[0], None)
+
+print("  join_shared puts the linked clue on a light with a plain one")
+joined = copy.deepcopy(plain)
+del joined["entries"][0]["alsoLeads"]
+joined["entries"][2]["clue"]["text"] = "-"
+groups.join_shared(joined, [({"lights": [(1, "across"), (2, "down"), (3, "down")], "clue": "Run of seven (7)",
+                              "enumeration": "7"}, None)])
+check("no group on the light, the run on the item",
+      ("group" in joined["entries"][0], joined["entries"][0]["alsoLeads"][0]["group"]), (False, RUN))
+check("its own clue untouched", joined["entries"][0]["clue"], lights[0]["clue"])
+check("and it passes", refusals(joined), [])
 
 print("FAIL" if fails else "PASS")
 sys.exit(1 if fails else 0)

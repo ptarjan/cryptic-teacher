@@ -1,6 +1,6 @@
 // The grid and entries of the open puzzle, built from its file.
 import { S } from "./state.js";
-import { buildLeaderOf, entryId, entryKey, expandEntries, fits, offGridEntries, partOf, squareAt } from "./entry.js";
+import { buildLeaderOf, entryId, expandEntries, fits, legsByClue, offGridEntries, partOf, squareAt } from "./entry.js";
 import { refreshAll } from "./open.js";
 
   export function forEachCell(fn) {
@@ -20,8 +20,7 @@ import { refreshAll } from "./open.js";
     S.entries.forEach((e) => { S.byId[entryId(e)] = e; });
     S.leaderOf = buildLeaderOf(S.entries);
     S.holders = new Map(S.entries.map((e) => [e, S.byId[S.leaderOf[entryId(e)]] || e]));
-    S.legs = {};
-    S.entries.forEach((e) => { (S.legs[entryKey(e)] = S.legs[entryKey(e)] || []).push(e); });
+    S.legs = legsByClue(S.entries, S.leaderOf);
     S.entries.forEach((e) => {
       if (e.vid || e.offGrid) return;
       for (let i = 0; i < e.length; i++) {

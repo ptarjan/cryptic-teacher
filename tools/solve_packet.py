@@ -157,6 +157,11 @@ def packet(puzzle):
         words = e["clue"].get("text", "") if named is None else \
             f"[clue line {', '.join(map(str, named))}]" if named else "[its clue is one of the lines above]"
         lines.append(f"{entry_id(e)}  {label(e)} ({e['length']}) {words}")
+        for item in e.get("alsoLeads") or []:
+            cells = sum(by_id[g]["length"] for g in item["group"])
+            count = f" ({item['clue']['enumeration']})" if item["clue"].get("enumeration") else ""
+            lines.append(f"    a second clue starts here, for the answer that runs through {' + '.join(item['group'])} "
+                         f"({cells}): {item['clue'].get('text', '')}{count}")
         if entry_id(e) in suspect:
             lines.append(f"    may be misprinted: {suspect[entry_id(e)]}")
         if entry_id(e) in printed:

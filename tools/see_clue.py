@@ -84,13 +84,12 @@ def _letters(text):
 
 
 def _split_ids(entries):
-    """Ids of every light that is part of a split answer: in a group, leading one (or more),
-    a continuation, or a selfClued light of one."""
+    """Ids of every light that is part of a split answer: in a group, leading one with its own clue,
+    a continuation, or a selfClued light of one. A light whose own clue is plain is none, whatever
+    linked answers it starts beside it."""
     out = set(groups.group_of(entries)) | set(groups.holder_of(entries)) | set(groups.leader_of(entries))
     for e in entries:
-        if e.get("group") or e.get("alsoLeads"):
-            out.add(groups.entry_id(e))
-        for h in [e] + list(e.get("alsoLeads") or []):
+        for h in groups.clues_of(e):
             out |= groups.self_clued(h)
     return out
 
@@ -166,7 +165,7 @@ def unheld_pointers(entries):
     the filing lost: the cryptic-21222 misfiling (4A "See 19" where 19-down's group was full) and
     a shared head's second clue the filer dropped (the FT's "28 and 7", "28 and 11": 11A is left
     "See 28" with no group). `how` is "full" when N leads a group whose cells fill the answer's count (the pointer
-    belongs to no answer at all: POINTER_UNHELD), "lone" when N has no group and its count is its
+    belongs to no answer at all: POINTER_UNHELD) or starts linked answers beside a plain clue of its own, "lone" when N has no group and its count is its
     own light's (link_see_pointers' class, never a refusal). A pointer at a light whose count the
     cells do not fill is not listed: link_see_pointers' proofs link it. A head whose clue names the pointer's light is no
     lost second clue (times-4297's 7 "See 15" under "15, 22 The one book that was written by 7"): the print holds one clue
@@ -191,6 +190,9 @@ def unheld_pointers(entries):
             for h in groups.holders(t) or [t]:
                 if spans((h.get("clue") or {}).get("text"), e["number"], e["direction"]):
                     continue  # the head's own clue names this light ("written by 7" over a "See 15" at 7): one clue serves both, none is lost
+                if not t.get("group") and h is not t:
+                    out.append((e, t, "full"))  # t's own clue is t's alone, and none of its linked ones lists the pointer
+                    break
                 total = _total(h.get("clue"))
                 cells = sum((by_id.get(g) or {}).get("length") or 0 for g in h.get("group") or [groups.entry_id(t)])
                 if total and total == cells:

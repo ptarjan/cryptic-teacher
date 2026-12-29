@@ -6,7 +6,7 @@ import { hasSymbols, letterOf, squareChars, squareKey } from "./text.js";
 import { annOf, entryKey } from "./entry.js";
 import { pieceOut } from "./pieces.js";
 import { nuxTyped } from "./newcomer.js";
-import { cellAt, clueIsPinned, currentEntry, scrollToHintPanel } from "./select.js";
+import { clueIsPinned, currentEntry, scrollToHintPanel, standOn } from "./select.js";
 import { backspace, focusKbd, keepKbd, onKey, softKeyInput, typeLetter } from "./typing.js";
 import { groupSolved } from "./check.js";
 import { rulesOpen, rungAvailable } from "./steps.js";
@@ -128,8 +128,7 @@ import { refreshAll } from "./open.js";
       const idx = box ? Number(box.dataset.i) : NaN;
       const e = currentEntry();
       if (!e || e.offGrid || !Number.isInteger(idx)) return;
-      const c = cellAt(e, Math.max(0, Math.min(e.length - 1, idx)));
-      S.cur.x = c.x; S.cur.y = c.y;
+      standOn(e, Math.max(0, Math.min(e.length - 1, idx)));
       // Focus first: refreshAll() rebuilds this strip and removes the node the click is still travelling through.
       focusKbd(); refreshAll();
     });

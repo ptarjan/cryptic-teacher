@@ -21,10 +21,12 @@ import { refreshAll } from "./open.js";
     if (all) id = sharedPick(all, sharedKeep, (i) => S.byId[i].position.x === c.x && S.byId[i].position.y === c.y);
     const e = id ? S.byId[id] : null;
     if (e) sharedKeep = id;
-    // On a light that leads two answers, the one picked off the clue list.
+    // On a light that leads two answers, the one picked off the clue list; a whole run, on any of its lights.
     const v = S.leadPick && S.byId[S.leadPick];
-    return v && e && v.base === id ? v : e;
+    return v && e && leadsThrough(v, id) ? v : e;
   }
+  // Whether the virtual lead v is worked on at the light `id`.
+  export const leadsThrough = (v, id) => (v.whole ? v.cells.some((c) => c.light === id) : v.base === id);
   // Answers of one direction that run into each other share squares (a puzzle's sharedLights). A shared square
   // means the answer being worked on if it is one of them, so typing carries on through the overlap; else the one
   // starting there; else the earlier one.
@@ -241,15 +243,9 @@ import { refreshAll } from "./open.js";
     if (!S.jigsaw) S.pick = null;
     sharedKeep = e.vid ? e.base : entryId(e);
     S.cur.dir = e.direction;
-    if (jumpToStart || !cellInEntry(S.cur.x, S.cur.y, e)) {
+    if (jumpToStart || e.whole || !cellInEntry(S.cur.x, S.cur.y, e)) {
       // jump to first empty cell of the entry, else its start
-      let target = null;
-      for (let i = 0; i < e.length; i++) {
-        const c = cellAt(e, i);
-        if (!c.letter && !target) target = c;
-      }
-      const c0 = target || cellAt(e, 0);
-      S.cur.x = c0.x; S.cur.y = c0.y;
+      standOn(e, Math.max(0, entryCells(e).findIndex((c) => !c.letter)));
     }
     refreshAll();
     followPick();
@@ -269,12 +265,18 @@ import { refreshAll } from "./open.js";
     return here(e.cells[walked]) ? walked : e.cells.findIndex(here);
   }
 
+  // Puts the cursor on square i of entry e, facing along the light it stands in when e runs through several.
+  export function standOn(e, i) {
+    const c = cellAt(e, i);
+    walked = i;
+    S.cur.x = c.x; S.cur.y = c.y;
+    if (e.whole) { S.cur.dir = e.cells[i].direction; sharedKeep = e.cells[i].light; }
+  }
+
   export function moveInEntry(delta) {
     const e = gridEntry();
     if (!e) { stepLight(delta); return; }
-    const j = walked = Math.min(e.length - 1, Math.max(0, indexIn(e) + delta));
-    const c = cellAt(e, j);
-    S.cur.x = c.x; S.cur.y = c.y;
+    standOn(e, Math.min(e.length - 1, Math.max(0, indexIn(e) + delta)));
   }
 
   export function moveSpatial(dx, dy) {
@@ -298,10 +300,11 @@ import { refreshAll } from "./open.js";
   export function advanceToGap(overtype) {
     const e = gridEntry();
     const light = e ? entryCells(e) : currentLight();
-    const i = light ? light.findIndex((c) => c && c.x === S.cur.x && c.y === S.cur.y) : -1;
+    const i = e && e.whole ? indexIn(e) : light ? light.findIndex((c) => c && c.x === S.cur.x && c.y === S.cur.y) : -1;
     if (overtype && light && i >= 0) {
-      const nxt = light.slice(i + 1).find((c) => c && !cellConfirmed(c));
-      if (nxt) { S.cur.x = nxt.x; S.cur.y = nxt.y; return; }
+      const j = light.findIndex((c, k) => k > i && c && !cellConfirmed(c));
+      if (j >= 0 && e) { standOn(e, j); return; }
+      if (j >= 0) { S.cur.x = light[j].x; S.cur.y = light[j].y; return; }
     }
     if (!e) {
       const gap = light && light.slice(i + 1).find((c) => !c.letter);
@@ -309,8 +312,7 @@ import { refreshAll } from "./open.js";
       return;
     }
     for (let j = i + 1; j < e.length; j++) {
-      const c = cellAt(e, j);
-      if (!c.letter) { S.cur.x = c.x; S.cur.y = c.y; return; }
+      if (!cellAt(e, j).letter) { standOn(e, j); return; }
     }
     moveInEntry(1);
   }

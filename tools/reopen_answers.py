@@ -93,9 +93,14 @@ def reopenable(puzzle):
             flagged = []
     for e in annotate_check.unsolved(puzzle) + [e for e in puzzle["entries"] if entry_id(e) in doubted] + flagged:
         lights = [entry_id(e)] + [i for i in e.get("group") or [] if i != entry_id(e)]
-        if entry_id(e) not in out and all(i in by_id and by_id[i].get("solution") and i not in printed
-                                         and i not in done for i in lights):
-            out.append(entry_id(e))
+        back = lights[:1]
+        if len(lights) > 1 and not by_id[lights[0]].get("group"):
+            # A linked clue on a light with a plain clue of its own (alsoLeads): that clue answers for the light's
+            # letters, so what goes back is the rest of the run.
+            back = lights = [i for i in lights[1:] if i not in groups.self_clued(e)]
+        if back and back[0] not in out and all(i in by_id and by_id[i].get("solution") and i not in printed
+                                               and i not in done for i in lights):
+            out += back
     return out
 
 

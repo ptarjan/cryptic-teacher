@@ -8,6 +8,8 @@ import { wholeWord } from "./blocks.js";
   // A light that starts more than one linked answer (`alsoLeads`) leads each further one as a virtual entry: the
   // light's geometry and solution, that answer's clue, group and annotation, and an id of its own that heads its
   // group. It owns no square: the grid's squares belong to the real entry (`base`).
+  // On a light with a plain clue of its own (no `group`) the linked clue is its virtual entry's alone, so that entry
+  // is the whole answer (wholeRun): the light's letters may be in, through the plain clue, with this one unsolved.
   export const expandEntries = (list) => (list || []).flatMap((e) => [e, ...(e.alsoLeads || []).map((l, k) => {
     const vid = entryId(e) + "~" + (k + 2);
     const v = { number: e.number, direction: e.direction, position: e.position, length: e.length, cells: e.cells,
@@ -16,8 +18,23 @@ import { wholeWord } from "./blocks.js";
                 group: [vid, ...(l.group || []).slice(1)] };
     if (l.annotation) v.annotation = l.annotation;
     if (l.selfClued) v.selfClued = l.selfClued;
-    return v;
+    if (e.group) return v;
+    // An answer that comes back to its first light does not make that light, a clue of its own, its continuation.
+    v.group = v.group.filter((id) => id !== v.base);
+    return { ...v, ...wholeRun(l.group.map((id) => list.find((g) => entryId(g) === id))) };
   })]);
+  // The squares of an answer's `lights` as one entry's: `cells` in answer order, each naming its light, and the
+  // solution they spell, where every light has one.
+  const wholeRun = (lights) => {
+    const cells = lights.flatMap((g) => Array.from({ length: g.length }, (_, i) =>
+      ({ ...squareAt(g, i), light: entryId(g), direction: g.direction })));
+    const run = { whole: true, cells, length: cells.length, solution: undefined };
+    if (lights.every((g) => g.solution)) {
+      run.solution = lights.map((g) => g.solution).join("");
+      if (lights.some((g) => g.split)) run.split = lights.map((g) => g.split || [...g.solution].join("/")).join("/");
+    }
+    return run;
+  };
   // An off-grid clue (`offGrid`) is an answer the preamble has entered somewhere other than a light. Item k (1-based)
   // is the virtual entry "<k>-offgrid": it owns no square, its length is its solution's or else its enumeration's,
   // and the letters typed for it are its own (`typed`).
@@ -47,6 +64,17 @@ import { wholeWord } from "./blocks.js";
       if (id !== entryId(e) && !(id in out) && !(e.selfClued || []).includes(id)) out[id] = entryId(e);
     }));
     return out;
+  };
+  // The entries each clue's letters and price are read off, by the clue's id: one, or a linked answer's lights. A
+  // whole run is all of its lights by itself, so its continuations would count their squares twice.
+  export const legsByClue = (list, leaderOf) => {
+    const byId = {}, legs = {};
+    list.forEach((e) => { byId[entryId(e)] = e; });
+    list.forEach((e) => {
+      const key = leaderOf[entryId(e)] || entryId(e);
+      if (key === entryId(e) || !(byId[key] || {}).whole) (legs[key] = legs[key] || []).push(e);
+    });
+    return legs;
   };
   // Kept for the open puzzle's entries (S.holders, set with byId): every redraw asks it of every clue, many times.
   export const holderOf = (e) => S.holders.get(e) || S.byId[S.leaderOf[entryId(e)]] || e;

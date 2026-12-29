@@ -208,7 +208,7 @@ USUAL_SHARE = 0.8
 def continuations(entries):
     """The lights a linked answer continues onto: they are part of their
     leader's answer, not answers of their own."""
-    return {gid for e in entries for gid in e.get("group", [])[1:]}
+    return {gid for _, h in groups.linked(entries) for gid in h["group"][1:]}
 
 
 def grid_letters(puzzle):

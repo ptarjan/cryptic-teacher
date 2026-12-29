@@ -21,6 +21,13 @@ put on the pointer light). The holder of a
 linked answer is the dict carrying its clue, group and annotation: the leader
 entry itself, or one of those items.
 
+A light may be an answer by itself and start a linked one as well: Listener
+1418 prints "25. Site of mineral spring (3)" for 25-across alone, and
+"25-1-52. Shaped like a spade..." for the run through 25, 1 and 52. The entry
+is then as any unlinked light's, with no `group`, and its `alsoLeads` holds the
+linked clue. clues_of(e) is every clue a light holds; holders(e) the linked
+ones among them.
+
 A light of a group may also be an answer of its own: cryptic-21893's 21-down
 THERE and 1-across PUBLIC each carry a clue, and also finish 11-across's
 BATTLE HYMN OF THE REPUBLIC. The holder names such lights in `selfClued`;
@@ -195,12 +202,16 @@ def unturned(puzzle):
     return {**puzzle, "entries": entries}
 
 
+def clues_of(e):
+    """The clues entry e holds, each as the dict carrying it: e itself, whose
+    clue may be the light's alone or a linked answer's, then its alsoLeads."""
+    return [e, *(e.get("alsoLeads") or [])]
+
+
 def holders(e):
-    """The linked answers entry e starts, as holders: e itself when it has a
-    group, then each of its alsoLeads; [] when it leads none."""
-    if not e.get("group"):
-        return []
-    return [e] + list(e.get("alsoLeads") or [])
+    """The linked answers entry e starts, as holders: the clues it holds that
+    have a group. A light's plain clue is none of them; [] when it leads none."""
+    return [h for h in clues_of(e) if h.get("group")]
 
 
 def linked(entries):
@@ -342,11 +353,12 @@ def self_clued(holder):
 def group_of(entries):
     """{light id: the group it is in} for every linked light. A light in more
     than one group maps to the first it leads, else the first leader's in
-    entry order. A self-clued light is in no group but its own."""
+    entry order. A self-clued light is in no group but its own, and so is one
+    that starts linked answers beside a plain clue of its own."""
     out = dict(leaders(entries))
-    for _, h in linked(entries):
+    for lead, h in linked(entries):
         for eid in h["group"]:
-            if eid not in self_clued(h):
+            if eid not in self_clued(h) and eid != entry_id(lead):
                 out.setdefault(eid, h["group"])
     return out
 
@@ -375,8 +387,10 @@ def leader_of(entries):
 def spread(entries):
     """Give every light of a group that group, in place: the per-light claims
     the Guardian ships and fetch_puzzle's reconciliation reasons over. Undone
-    by collapse() before the puzzle is written. alsoLeads stay where they are."""
-    claims = group_of(entries)
+    by collapse() before the puzzle is written. alsoLeads stay where they are;
+    one on a light with a plain clue is claimed by none of its lights, as that
+    light makes no claim for the rules to set theirs against."""
+    claims = group_of([e if e.get("group") else {k: v for k, v in e.items() if k != "alsoLeads"} for e in entries])
     for e in entries:
         if entry_id(e) in claims:
             e["group"] = list(claims[entry_id(e)])
