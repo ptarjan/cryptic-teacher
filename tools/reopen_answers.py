@@ -52,6 +52,7 @@ import annotate_check
 import apply_solution
 import await_preamble
 import clues_only
+import full_squares
 import source_rows
 import puzzle_io
 import groups
@@ -68,8 +69,11 @@ from groups import entry_id
 
 
 def reopenable(puzzle):
-    """The leader ids of the model answers left null that may be reopened."""
-    if provenance.solution_origin_from_file(puzzle) != "model":
+    """The leader ids of the model answers left null that may be reopened. None where the whole fill proved which
+    squares take several letters (full_squares.worked_out): with one light blank nothing proves them, and every
+    clash of the setter's is refused as a wrong answer's (listener-3660)."""
+    if provenance.solution_origin_from_file(puzzle) != "model" or full_squares.filed_by_fill(
+            {**puzzle, full_squares.KEY: []}, puzzle):
         return []
     printed = {*provenance.printed_answers(puzzle), *provenance.writeup_answers(puzzle)}
     done =(puzzle.get("solutions") or {}).get("reopened") or {}

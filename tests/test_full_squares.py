@@ -25,6 +25,7 @@ import puzzle_integrity
 import puzzle_paths
 import puzzle_schema
 import puzzle_tags
+import reopen_answers
 import second_look
 import shims
 import validate_committed
@@ -198,7 +199,10 @@ if now:
     check("... with every answer", {full_squares.entry_id(e): e["solution"] for e in now["entries"]} == ANSWERS, said)
     check("... which the checks of every write pass", not full_squares.problems(now), full_squares.problems(now))
     check("the hint run that follows may keep them", full_squares.filed_by_fill(unsolved, now))
-    check("... and no others", not full_squares.filed_by_fill(unsolved, {**now, "fullSquares": [{**CLASH, "holds": "OA"}]}))
+    byhand = {**now, "fullSquares": [{**CLASH, "holds": "OA"}]}
+    check("... and no others", not full_squares.filed_by_fill(unsolved, byhand))
+    check("no answer of a fill that proves its squares goes back alone", reopen_answers.reopenable(now) == [])
+    check("... but one on squares somebody listed may", reopen_answers.reopenable(byhand) != [])
 for name, start, answers, defs, says in [
         ("one wrong answer makes a clash too many", unsolved, {**ANSWERS, "3-down": "TAD"}, DEFS, "makes 2, the preamble says 1"),
         ("a clash with no grant is refused as ever", puzzle({}, **blank), ANSWERS, DEFS, "crossing letters disagree"),
