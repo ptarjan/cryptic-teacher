@@ -48,7 +48,8 @@ has no `bars`, and its black squares are the cells that no entry covers. `bars` 
 and no others: a run the page leaves unnumbered is listed in `unnumberedRuns`
 (`{x, y, direction}` of its first cell, and `length` when it is over two cells), which the numbering check takes for no
 entry (`reconstruct_grid.grid_of`). A run of two is no light (the 1930s Listeners). A run of three or more is a light
-the setter left unclued: it is in `unclued` as well, and never starts where an entry does (there it has that number, and
+the setter left unclued: it is in `unclued` as well, whole or as a straight stretch of a light that bends (the ring
+round Azed 2000), and never starts where an entry does (there it has that number, and
 is an entry). `puzzle_integrity.unnumbered_fault` refuses a listed run that is not whole there, is an entry's, breaks
 either rule for a long one, or is on a grid with neither bars nor black squares (a blocked grid with such a run lists it
 too, and has no `bars`).
@@ -157,6 +158,11 @@ page shows a light's line only once the light is right. Sums are not worked out,
 a printed solution. A fill (`tools/apply_solution.py`) names a light's line as `"line": 3`; `tools/file_typed_pages.py`
 files such a page from the readers' `<id>.loose`. Clues that match the lights one to one, with no number at all, are a
 jigsaw's (`cluesUnplaced`).
+
+Where the preamble says some answers are not for entry (Listener 1146's word ladder, whose verbal clues are bridges between
+the words entered), each such line has `notEntered: true`: it is solved, typed and explained like any line, and no light
+names it. The key is refused where the printed preamble does not say so. A line of that page that prints only where its
+answer goes ("404. 3") is a `noAnswer` line its light names: the light has no clue, so none is owed.
 
 Two more keys of a `looseClues` puzzle say what its page does. An item's `answers: 3` is how many answers the one line
 is clue to, each in a light of its own, where no preamble says so (Nation 3460's to-do list): the lights with no clue
@@ -816,6 +822,11 @@ tree.
   - `printedRepeat: true`: the words this clue shares with another light's are
     printed on both (two readings and a look at the page), so the pair is not
     taken for one clue read onto two lights.
+  - `typeMark`: the mark the page prints at the clue's number to say what type
+    of clue it is, where the preamble names several (Azed 2064's "DLM 11", a
+    definition and letter mixture: `"typeMark": "DLM"`). Every clue with words
+    has one or none has, a `looseClues` line included, and the preamble names
+    each. The app shows it before the clue's words.
   - `missing: true`: the paper printed no words (no `text`; an `enumeration`
     may still be there), with an optional `missingNote`. A blank clue is kept as
     printed, never filled in: it can be the setter's joke (cryptic-30098

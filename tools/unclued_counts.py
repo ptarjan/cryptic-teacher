@@ -83,7 +83,7 @@ def loose_misfit(preamble, lines, sizes):
     one for each unclued light it counts; a count it gives of the lines is theirs; and each line's own count, printed on
     every line or on none, is the length of a light, all the lights where none is unclued."""
     text = " ".join(str(preamble or "").split())
-    answers = [line for line in lines if not line.get("noAnswer")]
+    answers = [line for line in lines if not line.get("noAnswer") and not line.get("notEntered")]
     unclued, why = unclued_said(text)
     if why:
         return why

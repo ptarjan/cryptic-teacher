@@ -224,7 +224,7 @@ def separator_list(locations):
 #: The keys of an entry's `clue`, in the order every writer spells them.
 CLUE_KEYS = ("text", "enumeration", "separators", "italics", "missing", "redacted", "unsourced", "missingNote", "pairedCount",
              "printedTwice", "printedRepeat",
-             "printedReference")
+             "printedReference", "typeMark")
 
 #: An enumeration separators() can read: counts joined by "," "-" or "'".
 CLUE_ENUMERATION = re.compile(r"\d+(?:[,\-']\d+)*")

@@ -78,6 +78,8 @@ def line_lines(puzzle):
         name = f"{k}." + (f" [{item['label']}]" if item.get("label") else "")
         out.append(f"  {name} {clue.get('text', '')}" + (f" ({clue['enumeration']})" if clue.get("enumeration") else "")
                    + (" -- no answer of its own" if item.get("noAnswer") else "")
+                   + (f' -- answered but not entered: no light names it, so its answer is "{k}-offgrid" in the fill'
+                      if item.get("notEntered") else "")
                    + (f" -- answered at {', '.join(map(entry_id, lights[k]))}" if k in lights else ""))
     bare = [entry_id(e) for e in puzzle["entries"] if e["clue"].get("lines") == []]
     return [*out, f"  Lights with no line named yet: {', '.join(bare) or 'none'}", ""]

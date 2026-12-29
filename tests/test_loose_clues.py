@@ -226,6 +226,37 @@ def test_the_packet_lists_the_lines_and_the_open_lights():
         assert want in said, want
 
 
+def bridge(p):
+    """A line whose answer the preamble keeps out of the grid."""
+    p["preamble"] += " The first clue's answer is a bridge and not for entry."
+    p["offGrid"].append({"notEntered": True, "clue": {"text": "A drain under the road"}, "solution": "CULVERT"})
+
+
+def test_a_line_answered_but_not_entered():
+    k = len(HELD["offGrid"]) + 1
+
+    def bridged(change=None):
+        p = made(bridge)
+        if change:
+            change(p)
+        return "; ".join(puzzle_integrity.loose_faults(p))
+    assert refusal(bridge) == ""
+    assert "no light names this line" in bridged(lambda p: p["offGrid"][-1].pop("notEntered"))
+    assert "the preamble prints no words" in bridged(lambda p: p.update(preamble=HELD["preamble"]))
+    assert "notEntered, but" in bridged(lambda p: p["entries"][OPERA].update(clue={"lines": [k]}))
+    assert "neither noAnswer nor answers" in bridged(lambda p: p["offGrid"][-1].update(answers=2))
+    assert "has no looseClues" in bridged(lambda p: p.pop("looseClues"))
+    unsolved = made(bridge)
+    blank(unsolved)
+    assert f'its answer is "{k}-offgrid"' in "\n".join(solve_packet.line_lines(unsolved))
+    # a line that prints only its light's place has no answer of its own, and its light names it
+    placed = made(bridge)
+    placed["offGrid"].append({"label": "2", "noAnswer": True, "clue": {"text": "4."}})
+    placed["entries"][OPERA]["clue"] = {"lines": [k + 1]}
+    placed["offGrid"][0].update(notEntered=True)
+    assert puzzle_integrity.loose_faults(placed) == []
+
+
 def test_the_static_page_lists_the_lines_and_ties_none_to_a_light():
     view = annotation.view_puzzle(made())
     lines = "".join(page_puzzle.line_list(view, True))

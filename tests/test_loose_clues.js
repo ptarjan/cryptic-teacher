@@ -93,6 +93,14 @@ main(async () => {
   check(/clue-num">4</.test(row("4-across").innerHTML) && /entry-tag">4A</.test(named("4-across")),
     "and a numbered one beside it keeps its own: " + named("4-across"));
 
+  // The mark a page prints at each clue's number, saying of what type it is (`typeMark`): in the list and the panel.
+  const typed = FIXTURE.entries.map((e) => (e.number === 5
+    ? { ...e, clue: { text: "Bare rigid strengthener", enumeration: "5", typeMark: "DLM" } } : e));
+  open({ ...FIXTURE, entries: typed, offGrid: FIXTURE.offGrid.map((o) => ({ ...o, clue: { ...o.clue, typeMark: "RL" } })) });
+  check(/^<b class="type-mark">DLM<\/b> /.test(words("5-across")) && />DLM</.test(named("5-across")),
+    "a clue's type mark shows before its words: " + words("5-across"));
+  check(/^<b class="type-mark">RL<\/b> /.test(words("1-offgrid")), "and a line's: " + words("1-offgrid"));
+
   // Without the flag: Genius 280's kind of off-grid clue.
   const plain = { ...FIXTURE, entries: FIXTURE.entries.map((e) => ({ ...e, clue: { text: "Words", enumeration: "5" } })),
                   offGrid: [{ clue: { text: "Below the grid", enumeration: "3" }, solution: "CAT" }] };

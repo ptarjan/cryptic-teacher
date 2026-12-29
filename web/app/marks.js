@@ -51,7 +51,9 @@ import { blockPieces } from "./pieces.js";
     ? ` <span class="clue-reconstructed" title="The source lost words of this clue and no other print was found: these words are rebuilt from the answer's wordplay, not printed">reconstructed</span>` : "");
   export const enumHTML = (e) => (e.clue.enumeration
     ? `<span class="clue-enum">${clueText(e) ? " " : ""}(${esc(e.clue.enumeration)})</span>` : "") + reconstructedHTML(e);
-  export const plainClueHTML = (e) => markUp(clueText(e), [], italicsOf(e)) + enumHTML(e);
+  // The mark the page prints at the clue's number, saying which of the preamble's types of clue it is.
+  export const typeMarkHTML = (e) => (e.clue.typeMark ? `<b class="type-mark">${esc(e.clue.typeMark)}</b> ` : "");
+  export const plainClueHTML = (e) => typeMarkHTML(e) + markUp(clueText(e), [], italicsOf(e)) + enumHTML(e);
 
   // Where a fragment sits in the clue. The first substring match is wrong two ways: it can fall mid-word (the
   // indicator 'in' inside "Concluding"), or on words another fragment already holds. So each fragment takes the

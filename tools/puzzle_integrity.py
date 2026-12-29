@@ -914,6 +914,29 @@ def check_overlaps(puzzle, flags):
     flags.extend(("LENGTH", puzzle.get("id"), why) for why in overlap_faults(puzzle))
 
 
+def type_mark_faults(puzzle):
+    """What is wrong with the marks the page prints at its clues' numbers to say of what type each is (`clue.typeMark`):
+    every clue that has words has one, or none has, and the preamble names each."""
+    marked, bare = [], []
+    named = [(entry_id(e), e) for e in puzzle.get("entries") or []]
+    named += [(f"clue line {k}", item) for k, item in enumerate(puzzle.get("offGrid") or [], 1)]
+    for name, item in named:
+        clue = item.get("clue") or {}
+        if "typeMark" in clue:
+            marked.append((name, clue["typeMark"]))
+        elif clue.get("text"):
+            bare.append(name)
+    if not marked:
+        return []
+    said = set(re.findall(r"[A-Z]+", puzzle.get("preamble") or ""))
+    return ([f"{name}: typeMark {mark}, which the preamble does not name" for name, mark in marked if mark not in said]
+            + [f"{name}: no typeMark, though {marked[0][0]} has one" for name in bare])
+
+
+def check_type_marks(puzzle, flags):
+    flags.extend(("SHAPE", puzzle.get("id"), why) for why in type_mark_faults(puzzle))
+
+
 def check_apostrophes(puzzle, flags):
     """An apostrophe in a clue's enumeration and an "'" mark in its lights'
     separators, one for one. "6,1'8" over CHARGEDAFFAIRES is the separators
@@ -1383,7 +1406,9 @@ def unnumbered_fault(puzzle):
         seen.add((way, cells))
         if len(cells) > 2 and cells[0] in starts:
             return f"{at} starts where an entry does, so it has that number"
-        if len(cells) > 2 and cells not in unclued:
+        # An unclued light may bend, as a ring round the grid does (Azed 2000): its straight sides are runs of the grid.
+        if len(cells) > 2 and not any(way[i:i + len(cells)] == cells for light in unclued for way in (light, light[::-1])
+                                      for i in range(len(light) - len(cells) + 1)):
             return f"{at} is not listed in unclued"
     return None
 
@@ -1582,7 +1607,10 @@ def check_puzzle_text(puzzle, flags):
 
 
 #: What only a `looseClues` puzzle's clue lines (`offGrid`) may hold.
-LINE_KEYS = ("label", "heading", "noAnswer", "answers")
+LINE_KEYS = ("label", "heading", "noAnswer", "notEntered", "answers")
+
+#: The preamble's words for answers that no light holds (Listener 1146's bridges).
+NOT_ENTERED = re.compile(r"\bnot\s+(?:for\s+entry|(?:to\s+be\s+)?entered)\b", re.I)
 
 
 def chain_faults(puzzle, named):
@@ -1624,6 +1652,8 @@ def loose_faults(puzzle):
            for e in lit if set(e["clue"]) != {"lines"}]
     out += chain_faults(puzzle, named)
     solved = puzzle_is_solved(puzzle)
+    if any(item.get("notEntered") for item in items) and not NOT_ENTERED.search(puzzle.get("preamble") or ""):
+        out.append("notEntered, but the preamble prints no words that say so (\"not for entry\")")
     for k in sorted(set(named) | set(range(1, len(items) + 1))):
         lights = named.get(k, [])
         by = ", ".join(entry_id(e) for e in lights)
@@ -1632,6 +1662,10 @@ def loose_faults(puzzle):
             continue
         item = items[k - 1]
         answer, name = item.get("solution"), groups.line_name(puzzle, k)
+        if item.get("notEntered") and (item.get("noAnswer") or "answers" in item):
+            out.append(f"{name}: notEntered is one answer that no light holds, so neither noAnswer nor answers")
+        if item.get("notEntered") and lights:
+            out.append(f"{name}: notEntered, but {by} names it")
         if item.get("noAnswer"):
             if answer:
                 out.append(f"{name}: noAnswer with the solution {answer}")
@@ -1640,7 +1674,7 @@ def loose_faults(puzzle):
             continue
         if answer and not is_grid_answer(answer, puzzle):
             out.append(f"{name}: solution {answer!r} is not as this puzzle's grid holds one")
-        if solved and not lights:
+        if solved and not lights and not item.get("notEntered"):
             out.append(f"{name}: the puzzle is solved and no light names this line")
         if solved and item.get("answers", len(lights)) != len(lights):
             out.append(f"{name}: {item['answers']} answers, but {len(lights)} lights name it")
@@ -2347,6 +2381,7 @@ def check_puzzle(puzzle, today, flags):
     check_length(puzzle, checkable, flags)
     check_unsolved_counts(puzzle, flags)
     check_overlaps(puzzle, flags)
+    check_type_marks(puzzle, flags)
     check_semicolon_counts(puzzle, flags)
     check_unheld_pointers(puzzle, flags)
     check_group_order(puzzle, flags)

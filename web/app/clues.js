@@ -3,7 +3,7 @@ import { $ } from "./dom.js";
 import { esc, squareChars } from "./text.js";
 import { entryId, entryKey, holderOf, nameless } from "./entry.js";
 import { pieceOut } from "./pieces.js";
-import { clueText, enumHTML, italicsOf, markUp, placedFragments, placedPieces, plainClueHTML } from "./marks.js";
+import { clueText, enumHTML, italicsOf, markUp, placedFragments, placedPieces, plainClueHTML, typeMarkHTML } from "./marks.js";
 import { saveState } from "./progress.js";
 import { paperHides } from "./paper.js";
 import { selectLight } from "./model.js";
@@ -192,7 +192,7 @@ import { refreshAll } from "./open.js";
     return merged;
   }
 
-  const clueHTML = (e) => markUp(clueText(e), clueMarks(e), italicsOf(e)) + enumHTML(e);
+  const clueHTML = (e) => typeMarkHTML(e) + markUp(clueText(e), clueMarks(e), italicsOf(e)) + enumHTML(e);
 
   // One dot per checking square (one this entry shares with a crossing entry), in order, filled when the square
   // has a letter. Unchecked squares get no dot: no crossing answer will ever fill them.

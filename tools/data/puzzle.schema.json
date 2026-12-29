@@ -657,6 +657,10 @@
       "description": "`looseClues` only: the line has no answer of its own (a sum, a line of verse), so no `solution` and no box. Only in a `numeric` puzzle or on a line with no enumeration.",
       "const": true
      },
+     "notEntered": {
+      "description": "`looseClues` only: the line has an answer, but the page's preamble says it is not for entry (Listener 1146's bridges between the words of a ladder), so no light names it.",
+      "const": true
+     },
      "answers": {
       "description": "`looseClues` only: how many answers this one line is clue to, each in a light of its own, where the page says so in no preamble (Nation 3460: three four-letter words a line).",
       "type": "integer",
@@ -1239,6 +1243,11 @@
     "printedReference": {
      "description": "The numbers inside `text` are references the page prints (\"a composite 20D\"): each names a light by number and direction, the readers of the whole page typed the clue alike (two of them where there are more than two) and a closer look at it on the page picture read the same (tools/file_typed_pages.py printed_repeats). Without it such a number is read as a neighbouring clue's, run into this one.",
      "const": true
+    },
+    "typeMark": {
+     "description": "The mark the page prints at the clue's number to say what type of clue it is, one of those its `preamble` names: \"DLM\" for a definition and letter mixture (Azed 2064). Every clue of the puzzle that has words has one, or none has (puzzle_integrity.type_mark_faults).",
+     "type": "string",
+     "pattern": "^[A-Z]{1,4}$"
     },
     "reconstructed": {
      "description": "`text` is not the print's: the source lost words of this clue, no other print of the puzzle was found, and the words were rebuilt from the answer's wordplay (a tools/data/source_clue_wrong.json row whose evidence opens fetch_puzzle.RECONSTRUCTED, which says why). The app marks the clue as reconstructed.",
