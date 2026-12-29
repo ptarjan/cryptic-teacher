@@ -739,4 +739,20 @@ check("a solution's Across after its number is not the heading", [], gm.heading_
 check("the page's heading numbers it, not the offset", (1007, "page heading"), gm.number_of((None, _hd), "ACROSS No. 1007 Mephisto No. 1006 Across:"))
 check("1978 runs are those the headings print", -129, gm.run_offset(_hd))
 
+# mephisto-203: the counts fit 13, 18, 28 and 33 across one square along as well, so the thicker bars decide.
+import ios_barred as ib
+
+_printed = ["r...b.b..b.b","....brb..br.", "....b.b..b..", "...brrrb....", "r+bbrr.b.rr.", "...bb..b+...",
+            "..r.b...bbb.", "rr..brr.brr.", "..b.r+rb....", "..b..b.b....", "+.b..+.b....", "..........r."]
+_bars = ib.sides_of(_printed)
+_sides = {side: 2.0 for side in _bars}
+for _side, (_low, _high) in {(3, 0, "r"): (1.11, 1.51), (4, 2, "r"): (1.09, 1.94), (3, 4, "r"): (1.46, 2.37),
+                             (4, 4, "r"): (1.498, 2.0)}.items():
+    _sides[_side], _sides[ib.mirror_of(_side)] = _low, _high
+_one_along = {(3, 4, "r"): (3, 0, "r"), (4, 4, "r"): (4, 2, "r")}
+_one_along.update({ib.mirror_of(a): ib.mirror_of(b) for a, b in list(_one_along.items())})
+check("a bar pair nearest the bar line gives way to a thicker one with the same lights", _printed,
+      gm.thicker_bars({"rows": _printed, "sides": _sides, "thin": 1.0},
+                      ib.rows_of({_one_along.get(side, side) for side in _bars})))
+
 sys.exit(1 if fails else 0)

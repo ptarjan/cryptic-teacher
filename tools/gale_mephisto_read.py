@@ -2023,6 +2023,39 @@ def refit_lattices(ink, ys, xs, keep=2, span=1.5):
     return out
 
 
+def thicker_bars(found, rows):
+    """`rows`, set by the clue counts, with each unsure bar pair moved to a thicker pair that gives the same lights
+    (number, direction, length). The counts cannot tell those two grids apart (a light one square along, its number
+    going with it), so only the print's thickness can; the fit takes the pair nearest the bar line, the thinner one
+    (mephisto-203's 13, 18, 28 and 33 across)."""
+    import ios_barred as ib
+    import listener_grid as lg
+    import reconstruct_grid as rg
+    pairs = ib.pair_ratios(found)
+    n = len(found["rows"])
+
+    def lay(chosen):
+        return ib.rows_of({s for p in chosen for s in (p, ib.mirror_of(p, n))}, n)
+
+    def signature(grid):
+        return sorted((light, len(cells)) for light, cells in rg.light_cells(grid).items())
+
+    def width(p):
+        return sum(pairs[p])
+
+    bars = {p for p in pairs if p in ib.sides_of(rows)}
+    want = signature(lay(bars))
+    while True:
+        # Thickest gain first; a pair thick on both sides is a bar and never moves.
+        moves = sorted(((width(a) - width(b), a, b) for b in bars if pairs[b][0] < lg.BAR_RATIO
+                        for a in pairs if a not in bars and pairs[a][1] >= ib.UNSURE_LOW and width(a) > width(b)),
+                       reverse=True)
+        swap = next(((a, b) for _, a, b in moves if signature(lay(bars - {b} | {a})) == want), None)
+        if swap is None:
+            return lay(bars)
+        bars = bars - {swap[1]} | {swap[0]}
+
+
 def read_lattice(gray, ink, ys, xs, wanted=None):
     """(rows, found, None) or (None, found, why) of the grid on the lattice (ys, xs): bars by their widths, the
     reading standing when ios_barred's checks hold (symmetric bars) and its lights number a Mephisto's (24-46)."""
@@ -2049,6 +2082,8 @@ def read_lattice(gray, ink, ys, xs, wanted=None):
         why = why if fitted is None else None
     if fitted is None:
         return None, found, why
+    if wanted:
+        fitted = thicker_bars(found, fitted)
     lights = len(rg.light_cells(fitted))
     if not LIGHTS[0] <= lights <= LIGHTS[1]:
         return None, found, f"the grid has {lights} lights, not a Mephisto's"
