@@ -6,8 +6,8 @@ import { hintsEarned } from "./hints.js";
 import { annOf, entryKey } from "./entry.js";
 import { pieceSold } from "./pieces.js";
 import { nuxPointing, nuxPointsWord, nuxTypeIt } from "./newcomer.js";
-import { crossed, currentEntry } from "./select.js";
-import { entryCells, groupSolved } from "./check.js";
+import { crossed, currentEntry, walkCells } from "./select.js";
+import { groupSolved } from "./check.js";
 import {
   familyOf, isShown, pickerOf, piecesOpen, rungAvailable, rungBase, showHint, typeOnScreen, withRuleChip
 } from "./steps.js";
@@ -340,7 +340,7 @@ import { refreshAll } from "./open.js";
   // The entry's live letter pattern: what is in the grid, blanks for the rest, and which squares are CHECKED
   // (shared with a crossing entry). Nothing will ever cross the others, so they have to come out of the wordplay.
   export function patternHTML(e) {
-    const cs = entryCells(e);
+    const cs = walkCells(e);
     // The walk's last instruction points at this strip, so its empty boxes wear the pulse.
     const typeIt = nuxTypeIt(e);
     const breaks = enumBreaks(e.clue.enumeration, cs.length);

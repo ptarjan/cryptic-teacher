@@ -358,6 +358,9 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 }
 /* An area the page leaves blank and white (`blank`): no lines inside it, and its edge drawn. */
 .cell.block.blank { background: var(--cellbg); box-shadow: 0 0 0 1px var(--cellbg); border: 0 solid var(--blockfill); }
+/* The number a light goes round, in a square of its own. */
+.cell.block.hub { background: var(--cellbg); box-shadow: 0 0 0 1px var(--blockfill); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.hub-num { font-weight: 700; font-size: calc(var(--cellsize) * .5); }
 .cell.blank-t { border-top-width: 2px; }
 .cell.blank-r { border-right-width: 2px; }
 .cell.blank-b { border-bottom-width: 2px; }

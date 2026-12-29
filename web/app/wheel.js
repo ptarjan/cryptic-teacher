@@ -74,8 +74,8 @@ import { renderHintPanel } from "./panel.js";
   function ringPins(letters, key) {
     const pins = {};
     const e = currentEntry();
-    // An altered entry's letter i is not its answer's letter i.
-    if (!e || !e.solution || S.jigsaw || e.alteration || e.split) return pins;
+    // An altered entry's letter i is not its answer's letter i, and pins would show where a hidden start is.
+    if (!e || !e.solution || S.jigsaw || e.alteration || e.split || S.P.startHidden) return pins;
     if (key !== entryKey(e)) return pins;
     const sol = String(e.solution).toUpperCase().replace(/[^A-Z]/g, "");
     if (sol.split("").sort().join("") !== letters.slice().sort().join("")) return pins;

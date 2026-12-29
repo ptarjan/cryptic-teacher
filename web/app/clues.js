@@ -7,9 +7,9 @@ import { clueText, enumHTML, italicsOf, markUp, placedFragments, placedPieces, p
 import { saveState } from "./progress.js";
 import { paperHides } from "./paper.js";
 import { selectLight } from "./model.js";
-import { crossed, currentEntry, selectEntry } from "./select.js";
+import { crossed, currentEntry, selectEntry, walkCells } from "./select.js";
 import { scrollWithin } from "./typing.js";
-import { checkSolvedEntries, entryCells, isEntrySolved, noHintsSolve } from "./check.js";
+import { checkSolvedEntries, isEntrySolved, noHintsSolve } from "./check.js";
 import { indicatorKey, isShown } from "./steps.js";
 import { refreshAll } from "./open.js";
 
@@ -197,7 +197,7 @@ import { refreshAll } from "./open.js";
   // One dot per checking square (one this entry shares with a crossing entry), in order, filled when the square
   // has a letter. Unchecked squares get no dot: no crossing answer will ever fill them.
   function checkerDots(e) {
-    const dots = entryCells(e)
+    const dots = walkCells(e)
       .filter((c) => c && crossed(c))
       .map((c) => `<i class="${c.letter ? "on" : ""}"></i>`);
     if (!dots.length) return "";

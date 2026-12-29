@@ -162,6 +162,14 @@ import { wholeWord } from "./blocks.js";
   // Where letter i of a light goes: the i-th of its listed `cells` (a lightPaths puzzle), else along its plain run.
   export const squareAt = (e, i) => (e.cells ? e.cells[i] : {
     x: e.position.x + (e.direction === "across" ? i : 0), y: e.position.y + (e.direction === "down" ? i : 0) });
+  // The squares of an entry in the order it is shown and typed along: its answer's, but where the solver has to find
+  // which square each light starts in (`startHidden`), clockwise from the top left, which gives nothing away.
+  const ROUND = [[0, 0], [1, 0], [2, 0], [2, 1], [2, 2], [1, 2], [0, 2], [0, 1]];
+  export const walkOf = (e) => {
+    if (!S.P.startHidden || !e.cells) return Array.from({ length: e.length }, (_, i) => squareAt(e, i));
+    const left = Math.min(...e.cells.map((c) => c.x)), top = Math.min(...e.cells.map((c) => c.y));
+    return ROUND.map(([dx, dy]) => ({ x: left + dx, y: top + dy }));
+  };
   // ---------- squares that take several letters (`fullSquares`, docs/PUZZLE_FORMAT.md) ----------
   // The item for the square under save key k: { x, y, holds, slip? }; undefined for any other square.
   export const fullAt = (puz, k) => (puz.fullSquares || []).find((f) => f.x + "," + f.y === k);

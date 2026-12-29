@@ -1,7 +1,7 @@
 import { S } from "./state.js";
 import { beside } from "./board.js";
 import { $, CLUE_PHONE_MQ, isTouchPrimary } from "./dom.js";
-import { entryId, squareAt } from "./entry.js";
+import { entryId, squareAt, walkOf } from "./entry.js";
 import { currentLight, stepLight } from "./model.js";
 import { syncCursor } from "./grid.js";
 import { cellConfirmed, focusKbd, keepKbd, movePage } from "./typing.js";
@@ -19,7 +19,7 @@ import { refreshAll } from "./open.js";
     const dir = c[S.cur.dir] ? S.cur.dir : (S.cur.dir === "across" ? "down" : "across");
     let id = c[dir];
     const all = c.shares && c.shares[dir];
-    if (all) id = sharedPick(all, sharedKeep, (i) => S.byId[i].position.x === c.x && S.byId[i].position.y === c.y);
+    if (all) id = sharedPick(all, sharedKeep, (i) => !S.P.startHidden && S.byId[i].position.x === c.x && S.byId[i].position.y === c.y);
     const e = id ? S.byId[id] : null;
     if (e) sharedKeep = id;
     // On a light that leads two answers, the one picked off the clue list; a whole run, on any of its lights.
@@ -202,6 +202,7 @@ import { refreshAll } from "./open.js";
     S.typedAt = null;
     S.leadPick = null;
     if (!S.jigsaw) S.pick = null;
+    const from = { ...S.cur };
     if (S.cur.x === c.x && S.cur.y === c.y) {
       const other = S.cur.dir === "across" ? "down" : "across";
       if (c[other]) S.cur.dir = other;
@@ -213,6 +214,7 @@ import { refreshAll } from "./open.js";
     } else {
       S.cur.x = c.x; S.cur.y = c.y;
       if (!c[S.cur.dir]) S.cur.dir = c.across ? "across" : "down";
+      noteTurn(from);
     }
     // Picking a square picks a clue and does not raise the keyboard, which would cover the question the ladder
     // asks about it. Typing starts from the letter strip. A jigsaw's square picks no clue, so tapping one is a
@@ -246,13 +248,16 @@ import { refreshAll } from "./open.js";
     S.cur.dir = e.direction;
     if (jumpToStart || e.whole || !cellInEntry(S.cur.x, S.cur.y, e)) {
       // jump to first empty cell of the entry, else its start
-      standOn(e, Math.max(0, entryCells(e).findIndex((c) => !c.letter)));
+      standOn(e, Math.max(0, walkCells(e).findIndex((c) => !c.letter)));
+      turn = 1;
     }
     refreshAll();
     followPick();
   }
 
   export const cellAt = (e, i) => { const { x, y } = squareAt(e, i); return S.cells[y][x]; };
+  // Its squares in the order the cursor walks them and the letter strip shows them.
+  export const walkCells = (e) => (e.offGrid ? entryCells(e) : walkOf(e).map(({ x, y }) => S.cells[y][x]));
   export const cellInEntry = (x, y, e) => (e.cells ? e.cells.some((c) => c.x === x && c.y === y) :
     (e.direction === "across" && y === e.position.y && x >= e.position.x && x < e.position.x + e.length) ||
     (e.direction === "down" && x === e.position.x && y >= e.position.y && y < e.position.y + e.length));
@@ -262,13 +267,24 @@ import { refreshAll } from "./open.js";
   let walked = 0;
   function indexIn(e) {
     if (!e.cells) return e.direction === "across" ? S.cur.x - e.position.x : S.cur.y - e.position.y;
-    const here = (c) => !!c && c.x === S.cur.x && c.y === S.cur.y;
-    return here(e.cells[walked]) ? walked : e.cells.findIndex(here);
+    const here = (c) => !!c && c.x === S.cur.x && c.y === S.cur.y, squares = walkOf(e);
+    return here(squares[walked]) ? walked : squares.findIndex(here);
+  }
+  // The way typing goes round a light whose start the solver has to find (`startHidden`): clockwise, or the other way
+  // once the solver's last move by hand was one square anticlockwise along it.
+  let turn = 1;
+  const aroundFrom = (i, steps) => (i + steps * turn + 64) % 8;
+  function noteTurn(from) {
+    const e = S.P.startHidden && gridEntry();
+    if (!e) return;
+    const squares = walkOf(e), place = (at) => squares.findIndex((c) => c.x === at.x && c.y === at.y);
+    const was = place(from), is = place(S.cur);
+    turn = was >= 0 && (was + 7) % 8 === is ? -1 : 1;
   }
 
   // Puts the cursor on square i of entry e, facing along the light it stands in when e runs through several.
   export function standOn(e, i) {
-    const c = cellAt(e, i);
+    const c = walkOf(e)[i];
     walked = i;
     S.cur.x = c.x; S.cur.y = c.y;
     if (e.whole) { S.cur.dir = e.cells[i].direction; sharedKeep = e.cells[i].light; }
@@ -277,11 +293,13 @@ import { refreshAll } from "./open.js";
   export function moveInEntry(delta) {
     const e = gridEntry();
     if (!e) { stepLight(delta); return; }
+    if (S.P.startHidden) { standOn(e, aroundFrom(indexIn(e), delta)); return; }
     standOn(e, Math.min(e.length - 1, Math.max(0, indexIn(e) + delta)));
   }
 
   export function moveSpatial(dx, dy) {
     let { x, y } = S.cur;
+    const from = { x, y };
     do {
       const next = beside(x, y, dx, dy);
       if (!next) return;
@@ -292,6 +310,7 @@ import { refreshAll } from "./open.js";
     const wantDir = dx !== 0 ? "across" : "down";
     if (c[wantDir]) S.cur.dir = wantDir;
     else S.cur.dir = c.across ? "across" : "down";
+    noteTurn(from);
   }
 
   // After typing, land on the next square that still needs a letter, or step one square if everything ahead is
@@ -299,6 +318,13 @@ import { refreshAll } from "./open.js";
   // filled or not, so a filled word can be retyped straight through.
   export function advanceToGap(overtype) {
     const e = gridEntry();
+    if (e && S.P.startHidden) {
+      const cells = walkCells(e), at = indexIn(e);
+      const next = [1, 2, 3, 4, 5, 6, 7].map((k) => aroundFrom(at, k))
+        .find((j) => (overtype ? !cellConfirmed(cells[j]) : !cells[j].letter));
+      if (next === undefined) moveInEntry(1); else standOn(e, next);
+      return;
+    }
     const light = e ? entryCells(e) : currentLight();
     const i = e && e.whole ? indexIn(e) : light ? light.findIndex((c) => c && c.x === S.cur.x && c.y === S.cur.y) : -1;
     if (overtype && light && i >= 0) {

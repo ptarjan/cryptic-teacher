@@ -5,7 +5,7 @@ import { esc, puzzleDate, preambleReportHTML, paperErrorNoteHTML } from "./text.
 import { beacon } from "./count.js";
 import { store } from "./store.js";
 import { loadHints } from "./hints.js";
-import { slipNote, tag } from "./entry.js";
+import { slipNote, tag, walkOf } from "./entry.js";
 import { BY_ID, displayNumber, hasPage, INDEX, REPRINTS_OF } from "./ids.js";
 import { loadPuzzle, puzzleLoad } from "./index.js";
 import { isJigsaw, linkedClue, restoreState, savedProgress } from "./progress.js";
@@ -195,7 +195,8 @@ import { burstState, celebrateParts, checkComplete } from "./celebrate.js";
     // The view this tab left on this puzzle comes back, unless the link names another clue.
     const kept = keptView(id, asked);
     const first = S.entries.find((e) => tag(e) === asked) || S.entries[0];
-    S.cur = kept ? kept.cur : { x: first.position.x, y: first.position.y, dir: first.direction };
+    const start = S.P.startHidden ? walkOf(first)[0] : first.position;
+    S.cur = kept ? kept.cur : { x: start.x, y: start.y, dir: first.direction };
     S.leadPick = kept ? kept.lead : null;
     showApp();
     drawHeading(id);

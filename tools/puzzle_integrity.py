@@ -225,6 +225,7 @@ import quotes
 import redaction
 import style_profile
 import reprints
+import ring_lights  # startHidden
 import series as series_meta
 import az_letters
 import unclued_counts
@@ -734,7 +735,7 @@ def check_length(puzzle, checkable, flags):
                                           f"grid wants {e.get('length')}")))
             continue
 
-        if eid in misprints:
+        if eid in misprints or "overlap" in e:    # (overlap_faults measures the second)
             continue
 
         # A continuation leg ("See 23") carries no count of its own; its length
@@ -863,7 +864,7 @@ def check_unsolved_counts(puzzle, flags):
     misprints = jigsaw_misprints(puzzle)
     for e in entries:
         eid, length = entry_id(e), e.get("length")
-        if eid in misprints or e.get("solution") or not isinstance(length, int):
+        if eid in misprints or "overlap" in e or e.get("solution") or not isinstance(length, int):
             continue
         group = group_of.get(eid) or [eid]
         if (len(group) > 1 and not ruled) or e.get("alteration"):
@@ -886,6 +887,31 @@ def check_unsolved_counts(puzzle, flags):
         if (pid, finding) in PUBLISHED_WRONG or (pid, finding) in UNLINKED_IN_SOURCE:
             continue
         flags.append(("LENGTH", pid, finding))
+
+
+def overlap_faults(puzzle):
+    """What is wrong with the `overlap` lights, each two answers sharing that many squares under one clue: the count is
+    the two answers', each longer than what they share, and together they fill the light."""
+    out = []
+    for e in puzzle.get("entries") or []:
+        if "overlap" not in e:
+            continue
+        eid, shared = entry_id(e), e["overlap"]
+        printed = (e.get("clue") or {}).get("enumeration")
+        pair = enumeration.counts(printed)
+        out += [f"{eid}: overlap beside {key}" for key in ("group", "alsoLeads", "alteration", "chain", "split") if key in e]
+        if len(pair) != 2:
+            out.append(f"{eid}: overlap, but its count ({printed}) is not two answers'")
+        elif min(pair) <= shared:
+            out.append(f"{eid}: overlap {shared} leaves an answer of ({printed}) no square of its own")
+        elif sum(pair) - shared != e.get("length"):
+            out.append(f"{eid}: ({printed}) sharing {shared} fill {sum(pair) - shared} squares, its light has "
+                       f"{e.get('length')}")
+    return out
+
+
+def check_overlaps(puzzle, flags):
+    flags.extend(("LENGTH", puzzle.get("id"), why) for why in overlap_faults(puzzle))
 
 
 def check_apostrophes(puzzle, flags):
@@ -1237,6 +1263,8 @@ def check_paths(puzzle, flags):
         bad(why)
     if "numbersInside" in puzzle and (way or "squareLabels" not in puzzle):
         bad("numbersInside is for squareLabels without lightPaths")
+    if "startHidden" in puzzle and way != "line":
+        bad("startHidden goes with lightPaths line")
     if not way:
         if "squareLabels" in puzzle and (why := page_numbers_fault(puzzle)):
             bad(why)
@@ -1294,6 +1322,10 @@ def check_paths(puzzle, flags):
             # The light's name (its label less the direction letters after the number) is printed where it starts,
             # or at the far end of a straight run (read from there backwards).
             name = re.sub(r"(?<=\d)[A-Za-z]+$", "", e["label"]) if e.get("label") else str(e["number"])
+            if "startHidden" in puzzle:
+                for why in ring_lights.light_faults(puzzle, e, name):
+                    bad(f"{eid}: {why}")
+                continue
             ends = [squares[0], squares[-1]] if groups.straight(squares) else [squares[0]]
             if all(names[y][x] != name for x, y in ends):
                 bad(f"{eid}: {name!r} is not printed at its first square")
@@ -2314,6 +2346,7 @@ def check_puzzle(puzzle, today, flags):
         check_numbering(puzzle, flags)
     check_length(puzzle, checkable, flags)
     check_unsolved_counts(puzzle, flags)
+    check_overlaps(puzzle, flags)
     check_semicolon_counts(puzzle, flags)
     check_unheld_pointers(puzzle, flags)
     check_group_order(puzzle, flags)

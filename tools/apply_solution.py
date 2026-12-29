@@ -85,6 +85,7 @@ import preamble_grants
 import puzzle_schema
 from definitions import LOOKALIKES, definition_anywhere, definition_elsewhere, misplaced_definitions, misplaced_phrases
 import provenance
+import ring_lights
 import groups
 import wordplay
 from groups import entry_id
@@ -1867,6 +1868,8 @@ def main():
         puzzle["symbols"] = True
     froms = {eid: held_letters(puzzle, frm, normalise) for eid, frm in given_froms.items()}
 
+    if puzzle.get("startHidden"):
+        unlaid = unlaid + ring_lights.turn(puzzle, {eid: as_held(puzzle, word) for eid, word in fill.items()})
     squares, unproved = find_squares(puzzle, fill, defs)
     if squares:
         puzzle[full_squares.KEY] = judged[full_squares.KEY] = squares

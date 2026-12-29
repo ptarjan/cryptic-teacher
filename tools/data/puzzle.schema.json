@@ -253,6 +253,10 @@
    "description": "Some lights do not run plainly across or down. `line`: a light runs from square to neighbouring square (backwards, up, diagonal, bent, spiral, off one edge and on at the opposite one). `listed`: the paper lists each light's squares. Only such a puzzle's entries may have `cells`, `label` or `route`, and it has `squareLabels` (tools/puzzle_integrity.py check_paths).",
    "enum": ["line", "listed"]
   },
+  "startHidden": {
+   "description": "Each light fills the eight squares round the square its number is printed in, clockwise or anticlockwise from a square the solver must find (Azed 2664, 'Eightsome Reels'). An unsolved light's `cells` go clockwise from the top left, a solved one's in its answer's order, which the app does not show (tools/ring_lights.py). Only with `lightPaths` line.",
+   "const": true
+  },
   "numbersInside": {
    "description": "The page prints some clue numbers past the first square of their lights, because the answer starts there and is entered in another order: each entry's number is in one of its squares, and `squareLabels` has every number where it is printed (tools/puzzle_integrity.py numbers_inside).",
    "const": true
@@ -1077,6 +1081,11 @@
       "type": "string",
       "pattern": "^[0-9]+-(across|down)$"
      }
+    },
+    "overlap": {
+     "description": "How many squares this light's two answers share: one printed clue leads to two answers written on one light, the last this-many letters of the first being the first of the second (Azed 2196's 1 across, OVERSHOT and HOTCHPOT, is OVERSHOTCHPOT with 3). The clue's enumeration counts the two answers, and `solution` holds the light's letters once.",
+     "type": "integer",
+     "minimum": 1
     },
     "alsoLeads": {
      "description": "Each further linked answer that starts on this light, in the order the paper prints their clues (Genius 209's 22 across, IVOR, starts both IVOR HUGH JEGO and IVOR SORE BEACH BUM). Beside a `group` the entry's own clue is the first such answer's; with none it is a plain clue, for this light alone (Listener 1418's 25 across, which also starts 25-1-52). Each carries its own clue, group (this entry first) and annotation; the light's `solution` is shared, and the answer's other lights are continuations as for `group`.",

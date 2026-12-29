@@ -3,7 +3,7 @@ import { boardLines, boardOf, placeSquare } from "./board.js";
 import { $, softKeyboardPossible } from "./dom.js";
 import { nuxTypeIt } from "./newcomer.js";
 import { currentLight, forEachCell } from "./model.js";
-import { cellInEntry, gridEntry, keyboardUp, onCellClick } from "./select.js";
+import { cellInEntry, gridEntry, keyboardUp, onCellClick, selectEntry } from "./select.js";
 import { esc } from "./text.js";
 
   // ---------- grid rendering ----------
@@ -44,6 +44,14 @@ import { esc } from "./text.js";
           // U+FE0E asks for the plain glyph: a phone draws a bare arrow as a coloured emoji.
           const mark = (S.P.marked || []).find((m) => m.black && m.x === x && m.y === y);
           if (mark) div.innerHTML = `<span class="mark">${esc(mark.text)}\uFE0E</span>`;
+          // The number a light goes round (`startHidden`) stands in a square of its own; a tap on it picks the light.
+          const hub = S.P.startHidden && S.P.squareLabels[y][x];
+          const round = hub && S.entries.find((e) => (e.label || String(e.number)) === hub);
+          if (round) {
+            div.className += " hub";
+            div.innerHTML = `<span class="hub-num">${esc(hub)}</span>`;
+            div.addEventListener("click", () => selectEntry(round, true));
+          }
         } else {
           // The rings no clue names are most of a round board, and the paper leaves them white.
           div.className = "cell" + (c.unclued && !c.boxed && !board ? " unclued" : "") + (c.printed ? " printed" : "") +
