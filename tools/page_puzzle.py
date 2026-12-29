@@ -49,10 +49,10 @@ def clue_heading(e, pid, anchor):
     # Under it, the number, the answer and the way into the solver on this
     # clue, its hint ladder ready: most search visitors cannot be told which
     # clue they came for, so every row carries it.
-    num = f"{e['number']} {e['direction']}"
+    num = e.get("lineName") or f"{e['number']} {e['direction']}"
     return [f'<article id="{esc(anchor or entry_id(e))}">',
             # A clue the paper printed blank still heads its row with something.
-            f'<h3>{clue_html_text(e["clue"]) or "No clue printed"}</h3>',
+            f'<h3>{clue_html_text(e["clue"]) or ("One of the clues below" if "lines" in e["clue"] else "No clue printed")}</h3>',
             f'<p><span>{esc(num)}</span>'
             + (f' <a rel="nofollow" href="{solve_url(pid, entry_id(e))}">Try with hints</a>' if pid else "")
             + '</p>']
@@ -146,6 +146,8 @@ def no_explanation(e):
     if e["clue"].get("unsourced"):
         return ('<p class="muted">The paper printed a clue here, but no copy we have found has its words, '
                 'so we have neither the clue nor its answer.</p>')
+    if "lines" in e["clue"]:
+        return '<p class="muted">The page ties no clue to this light: finding which it answers is part of the puzzle.</p>'
     if e["clue"].get("missing"):
         why = (esc(e["clue"]["missingNote"]) if "missingNote" in e["clue"]
                else "With no clue, there is no wordplay to explain.")
@@ -529,6 +531,24 @@ def clue_list(label, entries, puz, blog_note):
     return out
 
 
+def line_list(puz, blog_note):
+    """The section of a `looseClues` puzzle's clue lines, tied to no light; nothing for any other puzzle."""
+    if not puz.get("looseClues"):
+        return []
+    out = ['<section class="s-list"><h2>Clues</h2>']
+    answered = dict(groups.off_grid(puz))
+    for k, item in enumerate(puz["offGrid"], 1):
+        if item.get("heading"):
+            out.append(f"<h3>{esc(item['heading'])}</h3>")
+        name = groups.line_name(puz, k)
+        if (cid := f"{k}-{groups.OFF_GRID}") in answered:
+            out.append(clue_html({**groups.as_entry(puz, cid), "lineName": name}, blog_note=blog_note, puz=puz))
+        else:
+            out.append(f'<article id="{cid}"><h3>{clue_html_text(item["clue"])}</h3><p><span>{esc(name)}</span></p></article>')
+    out.append("</section>")
+    return out
+
+
 def social_card(puz):
     """(the page's card, its alt text)."""
     # This puzzle's own social card, if one has been rendered. Existence on disk
@@ -575,6 +595,7 @@ def puzzle_page(puz, meta, prev_p, next_p):
         *([blog_only_note(puz, entries)] if blog_only else []),
         *clue_list("Across", across, puz, not blog_only),
         *clue_list("Down", down, puz, not blog_only),
+        *line_list(puz, not blog_only),
         *([f'<nav class="s-pager">{" ".join(nav)}</nav>'] if nav else []),
         "</main>",
     ]

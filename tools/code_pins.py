@@ -125,4 +125,9 @@ STANDS = {
     # `fullSquares` or an entry's `split`, which no scanned page's reading has. So no read or join changes.
     "20be6b21633ba422": "9d7ad5e68fe29874",  # the readKey: laptop_ocr.read_key, warm_first
     "a21850f6367a1deb": "4898aedefccb1d1a",  # file_gale_listener's join_key
+    # The write checks take a looseClues puzzle (puzzle_integrity.check_loose, groups.off_grid, source_rows.number_clues,
+    # puzzle_schema's `lines: []`): each branch asks for the flag or a key only such a puzzle holds, and no reader of a page
+    # files one. So no read or join changes.
+    "1e63de49fbcdfa1f": "9d7ad5e68fe29874",  # the readKey: laptop_ocr.read_key, warm_first
+    "852205848423e8c1": "4898aedefccb1d1a",  # file_gale_listener's join_key
 }

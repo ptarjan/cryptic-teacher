@@ -1,10 +1,10 @@
 import { S } from "./state.js";
 import { $ } from "./dom.js";
 import { solvedWith } from "./hints.js";
-import { entryId, entryKey } from "./entry.js";
+import { countedByLine, entryId, entryKey } from "./entry.js";
 import { paperable, paperAsked, paperHides } from "./paper.js";
-import { groupSolved } from "./check.js";
-import { chargedNow, clueLetters, hintTotal, legsOf } from "./ledger.js";
+import { groupSolved, noHintsSolve } from "./check.js";
+import { chargedNow, hintTotal, legsOf } from "./ledger.js";
 import { drawScoreExtras } from "./stats.js";
 
   // ---------- score ----------
@@ -55,16 +55,16 @@ import { drawScoreExtras } from "./stats.js";
       drawScoreExtras();
       return;
     }
-    const total = S.entries.filter((e) => !S.leaderOf[entryId(e)]).length;
+    const total = S.entries.filter((e) => !S.leaderOf[entryId(e)] && !countedByLine(e, S.P)).length;
     let solved = 0, noHints = 0;
     const counted = {};
     S.entries.forEach((e) => {
       const key = entryKey(e);
-      if (counted[key]) return;
+      if (counted[key] || countedByLine(e, S.P)) return;
       counted[key] = true;
       if (groupSolved(e)) {
         solved++;
-        if (cleanSolve(hintsCharged(e), clueLetters(e))) noHints++;
+        if (noHintsSolve(e)) noHints++;
       }
     });
     // A revealed letter is a hint like any other: one figure, not two.

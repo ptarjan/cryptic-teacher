@@ -193,7 +193,7 @@ import sys
 import time
 from collections import defaultdict
 from datetime import timedelta
-from itertools import zip_longest
+from itertools import permutations, zip_longest
 from pathlib import Path
 
 import annotation
@@ -232,7 +232,7 @@ from apply_solution import (
 from group_repair import PER_LIGHT_ENUMERATION, group_orders, prints_own_count
 from source_rows import PRINTED_COUNT_WRONG, count_lights, clue_rivals, corrected_clue, duplicated_clues, printed_count_wrong, is_grid_answer, digits_waived, held_letters, symbols_waived, counts_waived, grid_alphabet, SYMBOL_NAMES, source_clue
 from source_rows import SOURCE_ANSWER_WRONG, number_clues
-from puzzle_io import clued, has_words, is_continuation
+from puzzle_io import clued, has_words, is_continuation, puzzle_is_solved
 from puzzle_io import read_puzzle_file as read_puzzle_file, read_puzzle_view as read_puzzle_view  # re-exported
 from integrity_audit import _lap, audit, listing, published, refused
 # Re-exported for the tools that ask here. row_cache keys its rows by the _file_row and _summary this module names, so
@@ -538,7 +538,7 @@ def check_shape(puzzle, today, flags):
     # answers came off a prize puzzle's solution page and the clue text lives on
     # /crosswords/prize/<n>, not /crosswords/cryptic/<n>, and in the printable PDF
     # beside it. So this reports until someone goes and gets the clues.
-    if not clued(entries):
+    if not clued(entries) and not (puzzle.get("looseClues") and puzzle.get("offGrid")):
         flags.append(("SHAPE", pid, f"all {len(entries)} clues are blank"))
 
     from_blog = (puzzle.get("source") or {}).get("retrievedFrom") == "blog"
@@ -586,7 +586,7 @@ def check_shape(puzzle, today, flags):
             # Strict: a printed clue we do not hold has no words here, and no answer of ours in their place.
             flags.append(("SHAPE", pid, f"{eid}: clue.unsourced goes with clue.missing, no text, no clue.redacted "
                                        f"and no solution"))
-        if not missing and not has_words(clue):
+        if not missing and not has_words(clue) and "lines" not in e["clue"]:   # (check_loose's to judge)
             flags.append(("SHAPE", pid, f"{eid}: clue is blank"))
         # Text that is only a count ("(8)") is an empty clue that looks filled
         # in: it passes a truthiness test and fails has_words. Store it the way
@@ -1142,15 +1142,70 @@ def check_puzzle_text(puzzle, flags):
                               f"({item['clue']['enumeration']}) counts {total} letters, "
                               f"its group {item.get('group')} holds {cells}")
     # A clue entered off the grid (offGrid) crosses nothing: its enumeration
-    # is its length, and its answer must be that long.
+    # is its length, and its answer must be that long. A line of a looseClues puzzle has lights to count it.
+    loose = puzzle.get("looseClues") is True
     for cid, item in groups.off_grid(bare):
         total = sum(enumeration.counts((item.get("clue") or {}).get("enumeration")))
+        if loose and (not total or counts_waived(puzzle)):
+            continue
         if not total:
             errors.append(f"{cid}: no enumeration; an answer entered off the grid has no light to count it")
         elif item.get("solution") and len(item["solution"]) != total:
             errors.append(f"{cid}: solution {item['solution']} is {len(item['solution'])} letters, "
                           f"its enumeration ({item['clue']['enumeration']}) counts {total}")
     flags.extend(("SHAPE", puzzle["id"], err) for err in errors)
+
+
+#: What only a `looseClues` puzzle's clue lines (`offGrid`) may hold.
+LINE_KEYS = ("label", "heading", "noAnswer")
+
+
+def loose_faults(puzzle):
+    """What is wrong with a `looseClues` puzzle's clue lines and the lights that name them (`clue.lines`), or with
+    those keys on a puzzle without the flag. The grid is judged by the checks of any puzzle's."""
+    items, named = puzzle.get("offGrid") or [], groups.line_lights(puzzle)
+    lit = [e for e in puzzle.get("entries") or [] if "lines" in (e.get("clue") or {})]
+    if puzzle.get("looseClues") is not True:
+        return ([f"{entry_id(e)}: clue.lines, but the puzzle has no looseClues" for e in lit]
+                + [f"clue line {k}: {key}, but the puzzle has no looseClues"
+                   for k, item in enumerate(items, 1) for key in LINE_KEYS if key in item])
+    if not items:
+        return ["looseClues, but no clue line (offGrid)"]
+    if not lit:
+        return ["looseClues, but every light has a clue of its own: drop the flag"]
+    out = [f"{entry_id(e)}: clue.lines stands alone, not beside {', '.join(sorted(set(e['clue']) - {'lines'}))}"
+           for e in lit if set(e["clue"]) != {"lines"}]
+    solved = puzzle_is_solved(puzzle)
+    for k in sorted(set(named) | set(range(1, len(items) + 1))):
+        lights = named.get(k, [])
+        by = ", ".join(entry_id(e) for e in lights)
+        if not 1 <= k <= len(items):
+            out.append(f"{by}: clue line {k}, but there are {len(items)}")
+            continue
+        item = items[k - 1]
+        answer, name = item.get("solution"), groups.line_name(puzzle, k)
+        if item.get("noAnswer"):
+            if answer:
+                out.append(f"{name}: noAnswer with the solution {answer}")
+            if puzzle.get("numeric") is not True and item["clue"].get("enumeration"):
+                out.append(f"{name}: noAnswer, but it prints a count ({item['clue']['enumeration']})")
+            continue
+        if answer and not is_grid_answer(answer, puzzle):
+            out.append(f"{name}: solution {answer!r} is not as this puzzle's grid holds one")
+        if solved and not lights:
+            out.append(f"{name}: the puzzle is solved and no light names this line")
+        words = [held_letters(puzzle, (e.get("alteration") or {}).get("from"), _alpha) or e.get("solution") for e in lights]
+        if not words or not all(words):
+            continue
+        # The file does not say which of two lights comes first.
+        orders = permutations(words) if len(words) < 7 else [words]
+        if answer not in map("".join, orders):
+            out.append(f"{name}: solution {answer or 'none'}, but its lights ({by}) hold {' + '.join(words)}")
+    return out
+
+
+def check_loose(puzzle, flags):
+    flags.extend(("SHAPE", puzzle.get("id"), why) for why in loose_faults(puzzle))
 
 
 def entry_letters(puzzle):
@@ -1697,6 +1752,7 @@ def check_puzzle(puzzle, today, flags):
     check_clue_sources(puzzle, flags)
     check_definition_sources(puzzle, flags)
     check_puzzle_text(puzzle, flags)
+    check_loose(puzzle, flags)
     check_preamble(puzzle, flags)
     check_digits(puzzle, flags)
     check_numeric(puzzle, flags)

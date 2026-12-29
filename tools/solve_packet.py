@@ -18,6 +18,7 @@ import argparse
 
 import clue_text
 import clues_only
+import groups
 import known_grids
 import puzzle_paths
 import nation_key  # the setters' printed notes for a Nation puzzle
@@ -60,6 +61,26 @@ def preamble_lines(puzzle):
             "and answers work):", text, ""]
 
 
+def line_lines(puzzle):
+    """The clue lines of a `looseClues` puzzle, numbered as a fill names them, and how to name one."""
+    if not puzzle.get("looseClues"):
+        return []
+    lights = groups.line_lights(puzzle)
+    out = ["CLUE LINES (the page ties each to no one light: finding its light is part of the solve). A light below with no "
+           "clue of its own takes the number of the line it answers in its fill, \"line\": 3 (a list where it answers "
+           "several); a line may run over two lights, each naming it, and every line that has an answer is used:"]
+    for k, item in enumerate(puzzle["offGrid"], 1):
+        if item.get("heading"):
+            out.append(f"  {item['heading']}")
+        clue = item["clue"]
+        name = f"{k}." + (f" [{item['label']}]" if item.get("label") else "")
+        out.append(f"  {name} {clue.get('text', '')}" + (f" ({clue['enumeration']})" if clue.get("enumeration") else "")
+                   + (" -- no answer of its own" if item.get("noAnswer") else "")
+                   + (f" -- answered at {', '.join(map(entry_id, lights[k]))}" if k in lights else ""))
+    bare = [entry_id(e) for e in puzzle["entries"] if e["clue"].get("lines") == []]
+    return [*out, f"  Lights with no line named yet: {', '.join(bare) or 'none'}", ""]
+
+
 def looked_line(puzzle, entry, was):
     """The line for a light the blind second look flagged (tools/second_look.py,
     solutions.looked), or None. It is not the no-parse line: that one says no
@@ -94,7 +115,7 @@ def packet(puzzle):
         f"{len(puzzle['entries'])} entries",
         "",
     ]
-    lines += preamble_lines(puzzle)
+    lines += preamble_lines(puzzle) + line_lines(puzzle)
     cross = crossing_map(puzzle["entries"])
     by_id = {entry_id(e): e for e in puzzle["entries"]}
     # The answers the paper printed, where it printed some (a scan that kept
@@ -133,7 +154,10 @@ def packet(puzzle):
     notes = nation_key.notes_for(puzzle)
     for e in sorted(puzzle["entries"],
                     key=lambda e: (e["direction"], e["number"])):
-        lines.append(f"{entry_id(e)}  {label(e)} ({e['length']}) {e['clue'].get('text', '')}")
+        named = e["clue"].get("lines")
+        words = e["clue"].get("text", "") if named is None else \
+            f"[clue line {', '.join(map(str, named))}]" if named else "[its clue is one of the lines above]"
+        lines.append(f"{entry_id(e)}  {label(e)} ({e['length']}) {words}")
         if entry_id(e) in suspect:
             lines.append(f"    may be misprinted: {suspect[entry_id(e)]}")
         if entry_id(e) in printed:

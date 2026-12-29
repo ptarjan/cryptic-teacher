@@ -38,7 +38,8 @@ function element() {
     classList: { add: (...c) => c.forEach((x) => on.add(x)), remove: (...c) => c.forEach((x) => on.delete(x)),
                  toggle: (c, want = !on.has(c)) => (want ? on.add(c) : on.delete(c)), contains: (c) => on.has(c) },
     addEventListener() {}, removeEventListener() {}, setAttribute() {}, removeAttribute() {}, getAttribute: () => null,
-    appendChild(c) { this.children.push(c); return c; }, append() {}, remove() {}, focus() {}, blur() {}, scrollIntoView() {},
+    appendChild(c) { this.children.push(c); return c; },
+    insertBefore(c, at) { this.children.splice(at ? this.children.indexOf(at) : this.children.length, 0, c); return c; }, append() {}, remove() {}, focus() {}, blur() {}, scrollIntoView() {},
     querySelector(sel) { return parts[sel] || (parts[sel] = element()); }, closest: () => null, contains: () => false,
     querySelectorAll(sel) {
       // The hint panel's own markup is index.html's; what the app draws in it is its body.

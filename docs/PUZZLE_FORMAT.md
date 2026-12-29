@@ -95,6 +95,33 @@ that rule at once, and the grid solver may take its one unique grid with no symm
 clues-only record may say it too). A rewrite of the same grid keeps it (`grid_halfturn.carry`); it is refused on a
 half-turn symmetric grid (`puzzle_integrity.check_asymmetric`).
 
+A puzzle whose page lists clues tied to no one light files `looseClues: true` (Listener 3115's two groups of clues with
+no number; Listener 2523's sums): the clue list and the lights are then two lists, and which light a line belongs to is
+for the solver to find. The lines are the puzzle's `offGrid` items, in print order; a light with no clue at its own
+number has `"clue": {"lines": [1]}`, the lines it answers counting `offGrid` from 1, and nothing beside it.
+`"lines": []` is a light whose line is not known, or that has none; it is never `missing`, which says the paper lost a
+clue and sets off a search for it.
+
+```json
+"looseClues": true,
+"entries": [{"number": 6, "direction": "down", "position": {"x": 8, "y": 0}, "length": 5, "clue": {"lines": [1]}}],
+"offGrid": [
+  {"heading": "Fives", "label": "a", "clue": {"text": "Works set to music", "enumeration": "5"}, "solution": "OPERA"},
+  {"noAnswer": true, "clue": {"text": "And so the last of them goes home"}}
+]
+```
+
+An item may then also hold `heading` (the title printed above it and the lines after it), `label` (its name as printed)
+and `noAnswer: true` (a sum, a line of verse: no answer of its own, so no `solution`; only in a `numeric` puzzle or on a
+line with no enumeration), and it may print no enumeration. A line's `solution` is the letters of the lights that name
+it, an altered light's being its `alteration.from`; the file does not say which of two lights comes first. In a solved
+puzzle a light names every line that has an answer. `puzzle_integrity.check_loose` holds the file to this, refuses the
+keys without the flag, and refuses the flag where every light has its own clue; the grid is checked as any other's. The
+page shows a light's line only once the light is right. Sums are not worked out, so a numerical's answers come only from
+a printed solution. A fill (`tools/apply_solution.py`) names a light's line as `"line": 3`; `tools/file_typed_pages.py`
+files such a page from the readers' `<id>.loose`. Clues that match the lights one to one, with no number at all, are a
+jigsaw's (`cluesUnplaced`).
+
 An entry has no stored id. Its id is `"<number>-<direction>"` ("16-across"),
 derived where it is needed (`groups.entry_id`, `entryId` in `app.js`); `group`
 and annotation files name entries by it. A puzzle file that stores an entry
@@ -715,8 +742,8 @@ tree.
   `answers only` and shows no ladder.
   `clue.separators` works the same way: it is present only when the paper
   marks a break inside the answer, and so does every other key: no value in a
-  puzzle file is `null`, `""`, `[]` or `{}`, and a flag is written only when
-  true. Every entry has a `clue`; a blank one is `{"missing": true}`. A
+  puzzle file is `null`, `""`, `[]` or `{}` (but `preambleGrants: []` and a loose light's `lines: []`), and a flag is
+  written only when true. Every entry has a `clue`; a blank one is `{"missing": true}`. A
   puzzle whose paper names no setter
   (the Times, the Telegraph, Metro) has no `setter` key.
 - **The shape is a schema.** `tools/data/puzzle.schema.json` (JSON Schema

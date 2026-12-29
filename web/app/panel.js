@@ -8,7 +8,7 @@ import { spotlightDraw } from "./newcomer.js";
 import { voteRowHTML, voteTarget, wireVotes } from "./votes.js";
 import { paperHides } from "./paper.js";
 import { currentLight } from "./model.js";
-import { clueMarks } from "./clues.js";
+import { clueMarks, linesHTML } from "./clues.js";
 import { currentEntry } from "./select.js";
 import { focusHidden } from "./typing.js";
 import { canCheck, isEntrySolved, noHintsSolve } from "./check.js";
@@ -62,7 +62,7 @@ import { panelView, settleAsk } from "./panelview.js";
   function clueHeadHTML(e, holder) {
     // A standing mark, not a timed one: the tint on the grid is easily missed by a solver reading the clue. The
     // same glyph and the same two tiers as the clue list: a star for a solve with no hints, a check for the rest.
-    let clueLine = S.jigsaw ? "" : `<span class="entry-tag">${e.offGrid ? "Off the grid" : tag(e)}</span>`;
+    let clueLine = S.jigsaw ? "" : `<span class="entry-tag">${e.offGrid ? (S.P.looseClues ? esc(e.label || "Clue") : "Off the grid") : tag(e)}</span>`;
     if (isEntrySolved(e)) {
       const clean = noHintsSolve(e);
       clueLine += `<span class="clue-done${clean ? " clean" : ""}" title="${
@@ -81,6 +81,9 @@ import { panelView, settleAsk } from "./panelview.js";
         : silence === "unsourced"
         ? `<div class="hint-step"><p class="muted">The paper printed a clue here, but no copy we have found has
         its words, so we have neither the clue nor its answer. You can still check and reveal every other clue.</p></div>`
+        : silence === "loose"
+        ? `<div class="hint-step"><p class="muted">${linesHTML(e) ? `This light answers: ${linesHTML(e)}`
+          : "The page ties no clue to this light: finding which of the lines under Clues it answers is part of the puzzle."}</p></div>`
         : silence === "missing"
         ? `<div class="hint-step"><p class="muted">The paper printed this clue blank —
         the space was empty in every copy, not just yours. ${e.clue.missingNote

@@ -7,6 +7,11 @@
                    character a cell, 'r' a bar on its right, 'b' below, '+' both, '.' neither, '#' a block
     (a folder with a page's .grid and no .txt reads its grid alone, a Telegraph's, Sunday Times's or Canberra's)
     (a wholly black margin typed round a grid is dropped; a puzzle with a row or column no light crosses is held)
+    <id>.loose     Listener: the clues the page ties to no one light, in the order printed (loose_lines): "- the clue (6)" a
+                   line, "= the line" one with no answer of its own (a sum, a line of verse), either with the name the page
+                   gives it first, "- [b] the clue (6)", and "# Sixes" for a title over the lines after it. The <id>.txt
+                   beside it holds the clues that do print their light's number, and may be empty
+    <id>.solution.grid  the bars as the printed solution shows them, for such a page that prints no grid
     <id>.note.txt  Listener: "title: ...", "setter: ...", "preamble: ..." (the preamble may run on to the file's end)
 
 A <id> is <series>-<number>, <series>-<number>_<day> (two pages take the number), or <series>-<day>[a-z] (identified): the number is then the one printed on the page (--numbers,
@@ -1046,6 +1051,85 @@ def typed_listener_grids(fgl, ours, typed, clues):
     if off := [[y, x, n] for y, x, n in printed if at.get((y, x)) != n]:
         return None, f"gate: the typed grid does not number the cells our reader read: {off[:6]}"
     return [{"grid": bar_grid(rows), "fit": {"exact": True, "rows": rows, "printed": printed, "disagree": []}}], None
+
+
+#: A line of a reader's .loose file: "- [b] the clue (6)", "= the line" or "# a title".
+LOOSE = re.compile(r"^([-=#])\s*(?:\[([^\]]+)\]\s*)?(.+)$")
+
+
+def loose_of(path):
+    """(the clue lines a reader's .loose file holds, as `offGrid` items, None), or (None, why); (None, None) with no file."""
+    import dashes
+    import quotes
+    if not path.exists():
+        return None, None
+    out, heading = [], None
+    for line in filter(None, map(str.strip, path.read_text(encoding="utf-8").splitlines())):
+        m = LOOSE.match(line)
+        if not m or UNREAD.search(line.replace(f"[{m.group(2)}]", "", 1)):
+            return None, f"no whole clue line: {line[:80]!r}"
+        kind, label, text = m.groups()
+        text = dashes.normal(quotes.straight(" ".join(text.split())))
+        if kind == "#":
+            heading = f"[{label}] {text}" if label else text
+            continue
+        words, count = enumeration.split(text)
+        clue = {"text": words, "enumeration": count} if kind == "-" and count and words else {"text": text}
+        out.append({**({"heading": heading} if heading else {}), **({"label": label} if label else {}),
+                    **({"noAnswer": True} if kind == "=" else {}), "clue": clue})
+        heading = None
+    return (out, None) if out and not heading else (None, "a title over no line" if heading else "no clue line")
+
+
+def loose_lines(folders, looks, stem, one_reader=False):
+    """(page `stem`'s clue lines, None), or (None, why): each line as two of the readers' files (`folders`, {name: folder};
+    `looks`, a closer look's) hold it, letter for letter, or with `one_reader` as the only one does. (None, None) where no
+    reader typed a .loose file."""
+    said = {}
+    for name, folder in (*folders.items(), *((f"look {n}", d) for n, d in looks.items())):
+        lines, why = loose_of(folder / f"{stem}.loose")
+        if why:
+            return None, f"held: {name}: {why}"
+        if lines:
+            said[name] = lines
+    if not said:
+        return None, None
+    if len(said) < 2 and not one_reader:
+        return None, "held: one reader typed the loose clues"
+    if len({len(lines) for lines in said.values()}) > 1:
+        return None, f"held: the readers typed {({n: len(lines) for n, lines in said.items()})} loose clues"
+    out, differ = [], []
+    for k, typed in enumerate(zip(*said.values(), strict=True), 1):
+        best = max(typed, key=typed.count)
+        if len(typed) > 1 and typed.count(best) < 2:
+            differ.append(k)
+        out.append(best)
+    return (None, f"held: the readers differ on the loose clues {differ}") if differ else (out, None)
+
+
+def loose_grid(fgl, ours, typed, solution, clues):
+    """(the barred rows of a page with loose clues, None) or (None, why): the typed grid by typed_listener_grids' own test
+    (`ours`, our reader's grids), or where none is typed the one two readers typed alike off the printed solution
+    (`solution`), which fits the `clues` that print a light's number."""
+    if typed:
+        grids, why = typed_listener_grids(fgl, ours, typed, clues)
+        rows = {tuple(g["fit"]["rows"]) for g in grids or ()}
+        return (None, why or "held: the typed grids differ") if len(rows) != 1 else (list(rows.pop()), None)
+    grids = list(solution.values())
+    if len(grids) < 2 or any(g != grids[0] for g in grids):
+        return None, "held: no grid typed, and not two typed alike off the solution"
+    why = typed_fit(fgl, grids[0], clues)
+    return (None, f"gate: the solution's grid: {why}") if why else (grids[0], None)
+
+
+def loose_puzzle(fgl, reading, rows, lines):
+    """The unsolved `looseClues` puzzle of `reading`'s clues on the grid `rows` and the clue `lines`: every light with no
+    clue of its own is one whose line is not known."""
+    puzzle = fgl.build(reading, rows)
+    for e in puzzle["entries"]:
+        if not (e["clue"].get("text") or "").strip():
+            e["clue"] = {"lines": []}
+    return {**puzzle, "looseClues": True, "offGrid": lines}
 
 
 def counted_grid(fgl, grids, clues):
@@ -3210,7 +3294,13 @@ def main(argv=None):
                 windows.extend(w for _, p in mine for w in saved_lines(gl, gl.image_key(gl.gi.images(p)[0][0])))
             return any(printed_in(w, text) for w in windows)
         alone = set(unprinted_table().get(pid) or ())  # lights whose count alone is a whole line
-        if not (got := settle(pid, own, prints, alone)):
+        loose, why = loose_lines(pages[pid], looks_of.get(stem_of[pid], {}), stem_of[pid], args.one_reader)
+        if why:
+            row["result"] = why
+            return
+        if loose and not any((d / f"{stem_of[pid]}.txt").read_text(encoding="utf-8").strip() for d in pages[pid].values()):
+            got = {}, {}, {}, len(pages[pid])   # no clue prints its light's number
+        elif not (got := settle(pid, own, prints, alone)):
             return
         clues, by, alike, readers = got
         told = told_of.get(pid) or {}
@@ -3258,6 +3348,23 @@ def main(argv=None):
             row["result"] = why
             return
         typings = {n: held_copies.typed_clues([d / f"{stem_of[pid]}.txt"])[0] or {} for n, d in pages[pid].items()}
+        if loose:
+            drawn = {n: g for n, d in pages[pid].items() if (g := barred_rows(d / f"{stem_of[pid]}.solution.grid"))}
+            rows_, why = loose_grid(fgl, [g for gs in grids for g in gs if g["fit"]], typed, drawn, clues)
+            if not why:
+                puzzle = loose_puzzle(fgl, laid, rows_, loose)
+                if preamble:
+                    puzzle["preamble"] = preamble
+                bare = {held_copies.light_of(e) for e in puzzle["entries"] if "lines" in e["clue"]}
+                # the test every filer files on knows a light with no clue of its own as one the page prints none for
+                asked = {**puzzle, "entries": [{**e, "clue": {"missing": True}} if held_copies.light_of(e) in bare else e
+                                               for e in puzzle["entries"]]}
+                why = lost_print(puzzle, typings, preamble) or unwhole(fgl.fa, asked, bare)
+            if why:
+                row["result"] = why
+                return
+            gale_page(pid, fgl.TOOL, puzzle, own, by)
+            return
         if told.get("clueNumber"):
             typings = {n: renumbered(told, t) for n, t in typings.items()}
         dates = dict(dated_of("listener"))

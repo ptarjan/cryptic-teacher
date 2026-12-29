@@ -32,7 +32,9 @@ import { refreshAll } from "./open.js";
   export function renderClues() {
     $("clues-across-h").textContent = S.jigsaw ? "Clues" : "Across";
     $("clues-down-section").classList.toggle("hidden", S.jigsaw);
-    $("offgrid-section").classList.toggle("hidden", S.jigsaw || !S.entries.some((e) => e.offGrid));
+    $("offgrid-section").classList.toggle("hidden", S.jigsaw || !(S.P.offGrid || []).length);
+    $("offgrid-section").classList.toggle("loose", !!S.P.looseClues);
+    $("clues-offgrid-h").textContent = S.P.looseClues ? "Clues" : "Off the grid";
     ["across", "down", "offgrid"].forEach((dir) => {
       const ol = $("clues-" + dir);
       ol.innerHTML = "";
@@ -41,9 +43,11 @@ import { refreshAll } from "./open.js";
       list.forEach((e) => {
         const li = document.createElement("li");
         li.id = "clue-" + entryId(e);
-        li.innerHTML = (S.jigsaw || e.offGrid ? "" : `<span class="clue-num">${e.number}</span>`) +
+        const name = S.jigsaw ? "" : e.offGrid ? e.label : e.number;
+        li.innerHTML = (name ? `<span class="clue-num">${esc(name)}</span>` : "") +
           `<span class="clue-text"></span><span class="checkers"></span>`;
-        if (e.offGrid) li.appendChild(offGridBox(e));
+        // A line with neither an answer nor a count says nothing of what a box would take.
+        if (e.offGrid && e.length) li.appendChild(offGridBox(e));
         // No focusKbd: picking a clue is not a decision to type, so it must not raise a keyboard. The mousedown
         // handler on these lists (keys.js) keeps one that is already up.
         li.addEventListener("click", () => {
@@ -54,25 +58,52 @@ import { refreshAll } from "./open.js";
         ol.appendChild(li);
       });
     });
+    if (S.P.looseClues) layLines($("clues-offgrid"));
     renderUncluedList();
     refreshClues();
   }
 
+  // The rows of a looseClues puzzle's lines in the order printed, with what is no entry put in among them: a heading
+  // over the lines after it, and a line with no answer of its own (a sum, a line of verse), which has no box.
+  function layLines(ol) {
+    const rows = [...ol.children];
+    const add = (cls, html) => {
+      const li = document.createElement("li");
+      li.className = cls;
+      li.innerHTML = html;
+      ol.insertBefore(li, rows[0] || null);
+    };
+    S.P.offGrid.forEach((o) => {
+      if (o.heading) add("line-heading", esc(o.heading));
+      if (o.noAnswer) add("line-only", clueLineHTML(o)); else rows.shift();
+    });
+  }
+  // A clue line as printed, its name before its words.
+  const clueLineHTML = (o) => (o.label ? `<span class="clue-num">${esc(o.label)}</span>` : "")
+    + `<span class="clue-text">${plainClueHTML(o)}</span>`;
+  // The lines a light answers, once it is right: until then the page never says which they are.
+  export const linesHTML = (e) => (isEntrySolved(e) ? (e.clue.lines || []).map((k) => S.P.offGrid[k - 1])
+    .map((o) => (o.label ? `<b>${esc(o.label)}</b> ` : "") + plainClueHTML(o)).join("; ") : "");
+
+  const UNCOUNTED_MAX = 30;
   // An off-grid clue's answer is typed into a box on its own row. The grid's key handler ignores inputs, so typing
   // here moves no cursor; focusing the box picks the clue without scrolling to the hint panel.
   function offGridBox(e) {
     const box = document.createElement("input");
     box.className = "offgrid-answer";
-    box.maxLength = e.length;
-    box.size = e.length;
+    // A clue printed with no count keeps its length to itself.
+    const counted = !S.P.looseClues || !!e.clue.enumeration;
+    box.maxLength = counted ? e.length : UNCOUNTED_MAX;
+    box.size = counted ? e.length : 8;
+    if (S.P.numeric) box.setAttribute("inputmode", "numeric");
     box.autocomplete = "off";
     box.spellcheck = false;
     box.setAttribute("autocapitalize", "characters");
-    box.setAttribute("aria-label", "Answer (" + (e.clue.enumeration || e.length) + ")");
+    box.setAttribute("aria-label", counted ? "Answer (" + (e.clue.enumeration || e.length) + ")" : "Answer");
     box.addEventListener("click", (ev) => ev.stopPropagation());
     box.addEventListener("focus", () => { if (S.pick !== e) { S.hintFocus = null; S.pick = e; refreshAll(); } });
     box.addEventListener("input", () => {
-      const v = squareChars(box.value).slice(0, e.length);
+      const v = squareChars(box.value).slice(0, box.maxLength);
       box.value = v;
       e.typed = v; e.revealed = false;
       checkSolvedEntries(true);
@@ -156,7 +187,9 @@ import { refreshAll } from "./open.js";
       if (!li) return;
       const holder = holderOf(e);
       const solved = isEntrySolved(e);
-      li.querySelector(".clue-text").innerHTML = ((holder === e) ? clueHTML(e) : plainClueHTML(e))
+      const lines = e.clue.lines && linesHTML(e);
+      li.classList.toggle("bare", lines === "");
+      li.querySelector(".clue-text").innerHTML = (lines || ((holder === e) ? clueHTML(e) : plainClueHTML(e)))
         + (solved && holder === e ? hiddenLetterHTML(e) : "");
       // A finished clue needs no dots.
       li.querySelector(".checkers").innerHTML = (solved || S.jigsaw) ? "" : checkerDots(e);

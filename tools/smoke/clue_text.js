@@ -113,7 +113,8 @@ const listing = () => listed || (listed = T.FULL
   listing().forEach((f) => {
     const puz = readPuzzle(f);
     puz.entries.forEach((e) => {
-      assert(hasWords(clueText(e)) === !e.clue.missing,
+      // A light of a looseClues puzzle has its clue among the lines, and its paper lost none.
+      assert(hasWords(clueText(e)) === !(e.clue.missing || e.clue.lines),
         `${puz.id} ${entryId(e)}: clue.missing disagrees with the clue text — ${JSON.stringify(clueText(e))}`);
       assert(!(e.clue.missing && e.annotation),
         `${puz.id} ${entryId(e)}: annotated a clue with no words in it — that explanation was invented`);
@@ -136,7 +137,7 @@ const listing = () => listed || (listed = T.FULL
       assert(annotatedInIndex.get(puz.id) === (answerable.every((e) => e.annotation || withheldStands(e))
         && puz.entries.flatMap((e) => e.alsoLeads || []).every((h) =>
           !hasWords((h.clue || {}).text || "") || h.annotation || withheldStands({ clue: {}, ...h }))
-        && (puz.offGrid || []).every((item) => item.annotation)),
+        && (puz.offGrid || []).every((item) => item.annotation || item.noAnswer)),
         `${puz.id}: index 'annotated' should count only the clues that can be annotated`);
     }
   });

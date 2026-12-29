@@ -3,7 +3,7 @@ import { $ } from "./dom.js";
 import { esc, localDay } from "./text.js";
 import { beacon } from "./count.js";
 import { stateKey, store } from "./store.js";
-import { buildLeaderOf, entryId, expandEntries, fitsGrid, offGridEntries, squareOf, tag } from "./entry.js";
+import { buildLeaderOf, countedByLine, entryId, expandEntries, fitsGrid, offGridEntries, squareOf, tag } from "./entry.js";
 import { BY_ID, INDEX } from "./ids.js";
 import { loadPuzzle } from "./index.js";
 import { flushState, isJigsaw, savedProgress, writeState } from "./progress.js";
@@ -35,7 +35,7 @@ import { offlineHas } from "./offline.js";
       const puz = window.CRYPTIC_PUZZLES[id];
       if (!puz || !puz.entries) return;
       const s = (fitsGrid(saves[id], puz) && saves[id]) || {}, letters = s.letters || {}, stamps = s.letterAt || {};
-      const all = expandEntries(puz.entries).concat(offGridEntries(puz));
+      const all = expandEntries(puz.entries).filter((e) => !countedByLine(e, puz)).concat(offGridEntries(puz));
       const lead = buildLeaderOf(all);
       const legs = {};
       all.forEach((e) => {

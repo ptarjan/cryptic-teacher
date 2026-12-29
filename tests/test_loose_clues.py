@@ -1,0 +1,234 @@
+#!/usr/bin/env python3
+"""A puzzle whose clue lines are tied to no one light (`looseClues`): the made-up fixture files as it is, one change
+breaks each check, and the solve and filing tools read and write its lines."""
+import copy
+import json
+from pathlib import Path
+
+import _calls
+import _path  # puts tools/ on sys.path
+import annotation
+import apply_solution
+import file_typed_pages as typed
+import page_puzzle
+import puzzle_integrity
+import puzzle_io
+import puzzle_schema
+import puzzle_tags
+import puzzle_write
+import solve_packet
+from groups import entry_id
+
+HELD = json.loads((Path(__file__).parent / "fixtures" / "loose-clues.json").read_text(encoding="utf-8"))
+OPERA, TITLE, ALERT = 1, 2, 4   # places in `entries`
+
+
+def made(change=None, base=HELD):
+    out = copy.deepcopy(base)
+    if change:
+        change(out)
+    return out
+
+
+def refusal(change=None, base=HELD):
+    """What the write says against the fixture so changed, "" when it files."""
+    try:
+        puzzle_integrity.refuse_bad_write(puzzle_schema.order(puzzle_schema.prune(made(change, base))))
+    except puzzle_integrity.RefusedWrite as why:
+        return str(why)
+    return ""
+
+
+def own_clues(p):
+    """Every light with a clue printed at its number."""
+    for e in p["entries"]:
+        e["clue"] = {"text": f"The words at {entry_id(e).replace('-', ' ')}", "enumeration": "5"}
+
+
+def blank(p):
+    """The fixture as its page gives it: no answers, and no light's line known."""
+    p["solutions"] = {"origin": "unsolved"}
+    for e in p["entries"]:
+        del e["solution"]
+        if "lines" in e["clue"]:
+            e["clue"] = {"lines": []}
+    for item in p["offGrid"]:
+        item.pop("solution", None)
+
+
+def test_it_files_as_it_is(tmp_path):
+    assert refusal() == "", refusal()
+    assert refusal(blank) == "", refusal(blank)
+    for name, change in (("solved", None), ("unsolved", blank)):
+        (tmp_path / name).mkdir()
+        path = tmp_path / name / f"{HELD['id']}.json"
+        puzzle_write.write_puzzle_file(path, made(change))
+        kept = json.loads(path.read_text(encoding="utf-8"))
+        assert (kept["entries"], kept["offGrid"]) == (made(change)["entries"], made(change)["offGrid"]), name
+
+
+def test_one_change_breaks_each_check():
+    def put(k, **keys):
+        return lambda p: p["offGrid"][k - 1].update(keys)
+
+    def light(at, clue):
+        return lambda p: p["entries"][at].update(clue=clue)
+    for change, want in (
+            (lambda p: p.pop("looseClues"), "no looseClues"),
+            (lambda p: p.pop("offGrid"), "no clue line"),
+            (own_clues, "drop the flag"),
+            (light(OPERA, {"text": "Words", "lines": [1]}), "stands alone"),
+            (light(OPERA, {"lines": [1, 9]}), "clue line 9, but there are 5"),
+            (light(ALERT, {"lines": []}), "no light names this line"),
+            (put(3, solution="ALARM"), "solution ALARM, but its lights (2-down) hold ALERT"),
+            (lambda p: p["offGrid"][0].pop("solution"), "solution none"),
+            (put(1, clue={"text": "Works", "enumeration": "6"}), "counts 6"),
+            (put(5, solution="HOME"), "noAnswer with the solution"),
+            (put(5, clue={"text": "Goes home", "enumeration": "4"}), "noAnswer, but it prints a count"),
+            (lambda p: p["entries"][ALERT].update(number=7), "numbering does not match the grid")):
+        assert want in refusal(change), (want, refusal(change))
+
+
+def test_the_flags_keys_are_refused_without_it():
+    plain = made(own_clues)
+    del plain["looseClues"], plain["offGrid"]
+    assert refusal(base=plain) == "", refusal(base=plain)
+    item = {"clue": {"text": "Off the grid", "enumeration": "3"}, "solution": "CAT"}
+    assert refusal(lambda p: p.update(offGrid=[item]), plain) == ""
+    for key, value in (("label", "a"), ("heading", "Threes"), ("noAnswer", True)):
+        assert "no looseClues" in refusal(lambda p, k=key, v=value: p.update(offGrid=[{**item, k: v}]), plain), key
+    assert "no enumeration" in refusal(lambda p: p.update(offGrid=[{"clue": {"text": "No count"}}]), plain)
+
+
+def test_an_altered_light_gives_its_line_the_answer_before_it_was_altered():
+    def alter(p):
+        p["entries"][ALERT]["alteration"] = {"from": "ALTER", "steps": [{"op": "anagram"}]}
+        p["offGrid"][2]["solution"] = "ALTER"
+    assert puzzle_integrity.loose_faults(made(alter)) == []
+
+
+def test_a_numerical_may_count_its_sums():
+    def numeric(p):
+        p["numeric"] = True
+        for e in p["entries"]:
+            e.update(solution="".join(str(ord(c) % 10) for c in e["solution"]), clue={"lines": []})
+        p["offGrid"] = [{"label": "1", "noAnswer": True, "clue": {"text": "(D, M, q')", "enumeration": "3"}}]
+    assert refusal(numeric) == "", refusal(numeric)
+
+    def unflagged(p):
+        blank(p)
+        for e in p["entries"]:
+            e["clue"] = {"lines": []}
+        p["offGrid"] = [{"noAnswer": True, "clue": {"text": f"a = {n} + b"}} for n in range(8)]
+    assert "the clues are sums" in refusal(unflagged), refusal(unflagged)
+
+
+def test_what_is_asked_counted_and_tagged():
+    page = made(blank)
+    assert puzzle_io.puzzle_is_solved(HELD) and not puzzle_io.puzzle_is_solved(page)
+    assert [cid for cid, _ in puzzle_io.unannotated(HELD)] == ["1-across", "1-offgrid", "2-offgrid", "3-offgrid", "4-offgrid"]
+    assert puzzle_io.clue_coverage(page) == {"present": 6, "total": 6}
+    assert not puzzle_tags.is_jigsaw({**page, "preamble": "Enter answers wherever they will fit."})
+
+
+def fill():
+    given = {entry_id(e): {"answer": e["solution"], "definition": "x"} for e in HELD["entries"]}
+    for e in HELD["entries"]:
+        if "lines" in e["clue"]:
+            given[entry_id(e)]["line"] = e["clue"]["lines"][0]
+    given["3-down"]["line"] = [4]
+    return given
+
+
+def test_a_fill_names_each_lights_line():
+    page, given = made(blank), fill()
+    judged, why = apply_solution.loose_fill(page, given)
+    # TITLE is 5 across and TRADE 3 down: another order is the fill's to say, as "4-offgrid"
+    assert given["4-offgrid"]["answer"] == "TITLETRADE" and why == [], why
+    assert [e["clue"] for e in page["entries"]] == [e["clue"] for e in HELD["entries"]]
+    assert judged["entries"][OPERA]["clue"]["text"] == "Works set to music"
+    assert judged["entries"][TITLE]["clue"] == {"lines": [4]}
+    answers = apply_solution.split_fill(given)[0]
+    assert apply_solution.check_fill(judged, answers)[2] == [] and apply_solution.check_off_grid(judged, answers) == []
+    assert apply_solution.check_off_grid(judged, {**answers, "3-offgrid": None}) != []
+    for change, want in (({"line": 9}, "there are 5"), ({"line": "3"}, "a number")):
+        given = fill()
+        given["2-down"].update(change)
+        why = apply_solution.loose_fill(made(blank), given)[1]
+        assert any(want in w for w in why), (want, why)
+    # Two lights on a line one of them answers: too long for its count, and the other's line has no answer.
+    given = fill()
+    given["2-down"]["line"] = 1
+    judged, _ = apply_solution.loose_fill(made(blank), given)
+    said = apply_solution.check_off_grid(judged, apply_solution.split_fill(given)[0])
+    assert [w.split(":")[0] for w in said] == ["1-offgrid", "3-offgrid"], said
+    given = fill()
+    given["1-across"]["line"] = 1
+    assert "a clue of its own" in apply_solution.loose_fill(made(blank), given)[1][0]
+
+
+def test_the_packet_lists_the_lines_and_the_open_lights():
+    said = solve_packet.packet(annotation.view_puzzle(made(blank)))
+    for want in ("  Fives\n  1. [a] Works set to music (5)", "goes home -- no answer of its own",
+                 "no line named yet: 4-across, 5-across, 1-down, 2-down, 3-down",
+                 "4-across  4A (5) [its clue is one of the lines above]"):
+        assert want in said, want
+
+
+def test_the_static_page_lists_the_lines_and_ties_none_to_a_light():
+    view = annotation.view_puzzle(made())
+    lines = "".join(page_puzzle.line_list(view, True))
+    assert "<h3>Fives</h3>" in lines and "Works set to music" in lines and "goes home" in lines
+    lights = "".join(page_puzzle.clue_list("Across", [e for e in view["entries"] if e["direction"] == "across"], view, True))
+    assert "Works set to music" not in lights and "One of the clues below" in lights
+    assert page_puzzle.line_list({**view, "looseClues": False}, True) == []
+
+
+TYPED = "# Fives\n- [a] Works set to music (5)\n- Watchful, like a lookout\n= And so the last of them goes home\n"
+
+
+def test_two_readers_type_the_loose_lines_alike(tmp_path):
+    folders = {n: tmp_path / n for n in "abc"}
+    for d in folders.values():
+        d.mkdir()
+    two = {n: folders[n] for n in "ab"}
+
+    def read(a, b=None, look=None, **how):
+        for n, text in zip("abc", (a, b, look), strict=True):
+            (folders[n] / "p.loose").unlink(missing_ok=True)
+            if text:
+                (folders[n] / "p.loose").write_text(text, encoding="utf-8")
+        return typed.loose_lines(two, {"c": folders["c"]}, "p", **how)
+    want = [{"heading": "Fives", "label": "a", "clue": {"text": "Works set to music", "enumeration": "5"}},
+            {"clue": {"text": "Watchful, like a lookout"}},
+            {"noAnswer": True, "clue": {"text": "And so the last of them goes home"}}]
+    assert read(None) == (None, None)
+    assert read(TYPED, TYPED) == (want, None), read(TYPED, TYPED)
+    other = TYPED.replace("music", "verse")
+    assert "differ on the loose clues [1]" in read(TYPED, other)[1]
+    assert read(TYPED, other, TYPED) == (want, None)
+    assert "one reader" in read(TYPED)[1] and read(TYPED, one_reader=True) == (want, None)
+    assert "no whole clue line" in read(TYPED + "CUT\n", TYPED)[1]
+    assert "no whole clue line" in read("- a {?} (3)", TYPED)[1]
+    assert "over no line" in read(TYPED + "# Sixes\n", TYPED)[1]
+
+
+def test_the_filer_builds_the_page_on_the_typed_grid_or_the_solutions():
+    import file_gale_listener as fgl
+    rows = [".....", ".#.#.", ".....", ".#.#.", "....."]
+    clues = {"1-across": ("Change a commercial fitting", "5")}
+    assert typed.loose_grid(fgl, [], {}, {"a": rows, "b": rows}, clues) == (rows, None)
+    assert "two typed alike" in typed.loose_grid(fgl, [], {}, {"a": rows}, clues)[1]
+    assert "does not fit" in typed.loose_grid(fgl, [], {}, {"a": rows, "b": rows}, {"1-across": ("Words", "4")})[1]
+    ours = [{"grid": {"rows": rows}, "fit": {"rows": rows, "printed": []}}]
+    assert typed.loose_grid(fgl, ours, {"a": rows}, {}, clues) == (rows, None)
+    reading = {"number": HELD["number"], "name": "n", "date": HELD["date"], "source": HELD["source"],
+               "clues": {k: {"text": t, "enumeration": n} for k, (t, n) in clues.items()}}
+    page = made(blank)
+    puzzle = typed.loose_puzzle(fgl, reading, rows, page["offGrid"])
+    assert puzzle["looseClues"] and puzzle["offGrid"] == page["offGrid"]
+    assert [(entry_id(e), e["clue"]) for e in puzzle["entries"]] == [(entry_id(e), e["clue"]) for e in page["entries"]]
+
+
+if __name__ == "__main__":
+    _calls.run(globals())

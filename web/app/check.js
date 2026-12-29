@@ -149,6 +149,7 @@ import { refreshAll } from "./open.js";
   // (cleanSolve) as the score bar's "with no hints" count in score.js.
   export function noHintsSolve(e) {
     if (!isEntrySolved(e)) return false;
+    if (e.offGrid && e.revealed) return false;
     return cleanSolve(hintsCharged(e), clueLetters(e));
   }
   export function entryCells(e) {
@@ -214,11 +215,14 @@ import { refreshAll } from "./open.js";
     checkSolvedEntries(); refreshAll(); saveState();
   }
 
+  // Whether every light a looseClues line runs over is right: the line is then answered, box or no box.
+  const linesLit = (e) => !!e.lights && e.lights.every((id) => lettersRight(S.byId[id]));
+
   // What the grid holds. isEntrySolved is what the solver is told: the same, except that in paper mode nothing is
   // solved until the verdict (paper.js).
   export function lettersRight(e) {
     if (!e.solution) return false;
-    if (e.offGrid) return e.typed === e.solution;
+    if (e.offGrid) return e.typed === e.solution || linesLit(e);
     for (let i = 0; i < e.length; i++) if (cellAt(e, i).letter !== e.solution[i]) return false;
     return true;
   }
@@ -241,6 +245,10 @@ import { refreshAll } from "./open.js";
   export function checkSolvedEntries(viaType) {
     let typedOne = false;
     S.entries.forEach((e) => {
+      // A line its lights answered has its box filled for it (the lines come after the lights in S.entries), so a
+      // save and the picker count it as any clue. It is no clean solve where a light was not, and is not celebrated.
+      const lit = !!e.lights && isEntrySolved(e) && e.typed !== e.solution;
+      if (lit) { e.typed = e.solution; e.revealed = !e.lights.every((id) => noHintsSolve(S.byId[id])); }
       if (isEntrySolved(e) && solvedWith[entryId(e)] === undefined) {
         solvedWith[entryId(e)] = chargedNow(e);
         // A question still open on a solved clue comes down. It is dropped, not answered: showing its rung would
@@ -249,7 +257,7 @@ import { refreshAll } from "./open.js";
           S.guessing = null;
         }
         beacon("entry");
-        if (viaType) { celebrateSolve(e); typedOne = true; }
+        if (viaType && !lit) { celebrateSolve(e); typedOne = true; }
       }
     });
     // After the loop: one letter can finish two clues, and a save taken between them would price the second as

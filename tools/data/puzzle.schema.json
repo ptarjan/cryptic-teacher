@@ -225,6 +225,10 @@
    "description": "The paper printed the clues with no grid numbers (lettered A to Z by answer, say), so the solver works out where each answer goes: a jigsaw, whether or not the preamble says so.",
    "const": true
   },
+  "looseClues": {
+   "description": "Some lights have no clue printed at their own number (`clue.lines`): the page lists clue lines tied to no one light (`offGrid`), and which light each belongs to is for the solver to find (Listener 3115, 2523). The grid is checked as any other's (puzzle_integrity.check_loose judges the lines).",
+   "const": true
+  },
   "sharedLights": {
    "description": "Answers run into each other along a light, sharing the cells where they overlap (a jigsaw whose answers have more letters than its lights have cells: Genius No 267, jigsaw_fit.fit_shared). Two entries of one direction may then share cells, neither inside the other, and each entry is numbered at its own first cell.",
    "const": true
@@ -428,7 +432,7 @@
    }
   },
   "offGrid": {
-   "description": "Clues whose answers take no light of the grid, in the order the paper prints them; the preamble says where they go (Genius 280: seven entered unconventionally in the grid, one below it). Item k's id is \"<k>-offgrid\" (groups.off_grid). Its length is its enumeration's; it crosses nothing and is in no group. The player gives each a box beside its clue.",
+   "description": "Clues whose answers take no light of the grid, in the order the paper prints them; the preamble says where they go (Genius 280: seven entered unconventionally in the grid, one below it). Item k's id is \"<k>-offgrid\" (groups.off_grid). Its length is its enumeration's; it crosses nothing and is in no group. The player gives each a box beside its clue. In a `looseClues` puzzle these are the clue lines tied to no one light: a light names those it answers in `clue.lines`, counting from 1, and a line may print no count.",
    "type": "array",
    "minItems": 1,
    "items": {
@@ -438,6 +442,20 @@
     ],
     "additionalProperties": false,
     "properties": {
+     "heading": {
+      "description": "`looseClues` only: the title the page prints above this line and those after it.",
+      "type": "string",
+      "minLength": 1
+     },
+     "label": {
+      "description": "`looseClues` only: the line's name as printed (\"1\", \"b\").",
+      "type": "string",
+      "minLength": 1
+     },
+     "noAnswer": {
+      "description": "`looseClues` only: the line has no answer of its own (a sum, a line of verse), so no `solution` and no box. Only in a `numeric` puzzle or on a line with no enumeration.",
+      "const": true
+     },
      "clue": {
       "$ref": "#/$defs/clue"
      },
@@ -935,6 +953,15 @@
     "countFrom": {
      "description": "Where a clue's `enumeration` came from when it is not the print's: \"grid\", no reading's enumeration survived (an OCR-filed clue), or the source lists none (tools/file_answer_lists.py), and the filer wrote the light's length. Only such a bare count may have lost the word breaks the paper printed (tools/repair_fetched.restore_word_breaks acts on these alone); a count without it was read off the page and stays as printed.",
      "const": "grid"
+    },
+    "lines": {
+     "description": "On a light of a `looseClues` puzzle, in place of every other key: the clue lines it answers, counting `offGrid` from 1. []: none, or not known yet. Never `missing`, which says the paper lost a clue and sets off a search for it.",
+     "type": "array",
+     "uniqueItems": true,
+     "items": {
+      "type": "integer",
+      "minimum": 1
+     }
     },
     "missing": {
      "description": "The paper printed no words for this clue (`text` is absent; `enumeration` may still be present). Kept, never filled in: a blank can be the setter's joke (cryptic-30098 12-across).",

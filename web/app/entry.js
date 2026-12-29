@@ -20,14 +20,23 @@ import { wholeWord } from "./blocks.js";
   // An off-grid clue (`offGrid`) is an answer the preamble has entered somewhere other than a light. Item k (1-based)
   // is the virtual entry "<k>-offgrid": it owns no square, its length is its solution's or else its enumeration's,
   // and the letters typed for it are its own (`typed`).
+  // In a `looseClues` puzzle these are clue lines tied to no light, and `lights` are the ids of those a line answers:
+  // for the app to know, and to show only once they are right. A line with no answer of its own (`noAnswer`) is no
+  // entry: clues.js draws its words alone.
   export const offGridEntries = (puz) => (puz.offGrid || []).map((o, k) => {
+    if (o.noAnswer) return null;
     const v = { number: k + 1, direction: "offgrid", offGrid: true, clue: o.clue, typed: "", revealed: false,
                 length: o.solution ? o.solution.length
                   : (String(o.clue.enumeration || "").match(/\d+/g) || []).reduce((n, d) => n + Number(d), 0) };
     if (o.solution) v.solution = o.solution;
     if (o.annotation) v.annotation = o.annotation;
+    if (o.label) v.label = o.label;
+    const lights = puz.looseClues ? puz.entries.filter((e) => (e.clue.lines || []).includes(k + 1)).map(entryId) : [];
+    if (lights.length) v.lights = lights;
     return v;
-  });
+  }).filter(Boolean);
+  // Whether a clue of the list already stands for light `e`: a looseClues line with an answer, which is what is counted.
+  export const countedByLine = (e, puz) => (e.clue.lines || []).some((k) => !puz.offGrid[k - 1].noAnswer);
   export const buildLeaderOf = (list) => {
     const out = {};
     // A linked answer is one clue: only its leader carries `group` and the annotation, and a continuation belongs

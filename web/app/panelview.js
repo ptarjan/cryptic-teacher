@@ -181,7 +181,7 @@ import {
       // Three different silences: "not annotated yet" promises a ladder that is coming, but a redacted clue, or
       // one the paper printed blank, never gets one. clue.missing is written by the fetchers off has_words
       // (tools/puzzle_io.py); clue.unsourced marks one it did print, whose words and answer we do not have. clue.missingNote is where a person writes why a clue was left blank.
-      view.silence = e.clue.redacted ? "redacted" : e.clue.unsourced ? "unsourced" : e.clue.missing ? "missing" : "unexplained";
+      view.silence = e.clue.redacted ? "redacted" : e.clue.unsourced ? "unsourced" : e.clue.missing ? "missing" : e.clue.lines ? "loose" : "unexplained";
       view.offerFill = canCheck() && !solved && !e.clue.unsourced;
       return view;
     }

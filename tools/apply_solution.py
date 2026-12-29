@@ -53,6 +53,7 @@ scripts holding quotes and braces). `--patch FILE` merges any other file the sam
 """
 import regex_cache  # before the heavy imports: their patterns come compiled
 import argparse
+import copy
 import datetime
 import json
 import os
@@ -64,7 +65,7 @@ from pathlib import Path
 
 from fetch_puzzle import resolve_puzzle
 from puzzle_write import write_puzzle_file
-from source_rows import SYMBOL_NAMES, digits_stated, digits_waived, held_letters, symbols_stated, symbols_waived
+from source_rows import SYMBOL_NAMES, counts_waived, digits_stated, digits_waived, held_letters, symbols_stated, symbols_waived
 from index_build import reindex
 from puzzle_io import WITHHELD, withheld_note, read_puzzle_file, withheld_recorded
 from grid_fill import MIN_CHECKED_RATIO  # the authoring rulebook's floor
@@ -305,6 +306,10 @@ def check_off_grid(puzzle, fill):
     for cid, _ in groups.off_grid(puzzle):
         answer = as_held(puzzle, fill.get(cid) or "")
         want = groups.as_entry(puzzle, cid)["length"]
+        if puzzle.get("looseClues") and (not groups.off_grid_count(puzzle, cid) or counts_waived(puzzle)):
+            # Its lights count it (loose_fill).
+            problems += [] if answer else [f"{cid}: no answer given, by a light that names the line or by itself"]
+            continue
         if len(answer) != want:
             problems.append(f"{cid}: {fill.get(cid)!r} is {len(answer)} letters, its clue counts {want}")
     return problems
@@ -1375,6 +1380,46 @@ def promote_jigsaw(record, fill):
     return puzzle, by_id, []
 
 
+def loose_fill(puzzle, fill):
+    """(the puzzle to judge the fill on, problems) of a `looseClues` puzzle. A light's fill names the clue line (or the
+    list of them) it answers in "line", which goes into its `clue.lines`; `puzzle` and `fill` are changed in place. A line
+    whose lights are filled takes their letters for its answer (`from`, where a light is altered), so the fill gives a line
+    of its own ("3-offgrid") only where its lights are not in entry order. In the puzzle returned a light that is one line's
+    alone carries that line's clue, so the checks of an answer against its clue read it as any light's."""
+    import puzzle_integrity
+    filled = copy.deepcopy(puzzle)
+    for entry, held in zip(puzzle["entries"], filled["entries"], strict=True):
+        given = fill.get(entry_id(entry))
+        given = given if isinstance(given, dict) else {"answer": given}
+        if (named := given.get("line")) is not None:
+            if "lines" not in entry["clue"]:
+                return puzzle, [f"{entry_id(entry)}: has a clue of its own, so it names no line"]
+            entry["clue"] = {"lines": list(named) if isinstance(named, list) else [named]}
+            held["clue"] = dict(entry["clue"])
+        held["solution"] = as_held(puzzle, given.get("answer") or "") or None
+        if given.get("from"):
+            held["alteration"] = {"from": given["from"]}
+    if odd := [entry_id(e) for e in puzzle["entries"] if any(type(k) is not int for k in e["clue"].get("lines") or [])]:
+        return puzzle, [f"{', '.join(odd)}: \"line\" is a clue line's place in the list, a number, or a list of them"]
+    lights = groups.line_lights(filled)
+    for cid, item in groups.off_grid(filled):
+        mine = lights.get(int(cid.split("-")[0])) or []
+        words = [as_held(puzzle, (e.get("alteration") or {}).get("from") or e.get("solution") or "") for e in mine]
+        if words and all(words) and cid not in fill:
+            said = fill.get(entry_id(mine[0]))
+            fill[cid] = {"answer": "".join(words),
+                         **({"definition": said["definition"]} if isinstance(said, dict) and said.get("definition") else {})}
+        given = fill.get(cid)
+        item["solution"] = as_held(puzzle, (given.get("answer") if isinstance(given, dict) else given) or "") or None
+    judged = copy.deepcopy(puzzle)
+    for e in judged["entries"]:
+        lines = e["clue"].get("lines") or []
+        if len(lines) == 1 and len(lights[lines[0]]) == 1 and 1 <= lines[0] <= len(puzzle["offGrid"]) \
+                and not puzzle["offGrid"][lines[0] - 1].get("noAnswer"):
+            e["clue"] = puzzle["offGrid"][lines[0] - 1]["clue"]
+    return judged, puzzle_integrity.loose_faults(filled)
+
+
 def render_grid(puzzle, cells):
     w, h = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
     rows = []
@@ -1525,6 +1570,7 @@ def main():
     uncharaded = {eid: v["notCharade"] for eid, v in fill.items() if isinstance(v, dict) and v.get("notCharade")}
     uncut = {eid: v["notCut"] for eid, v in fill.items() if isinstance(v, dict) and v.get("notCut")}
     given_froms = {eid: v["from"] for eid, v in fill.items() if isinstance(v, dict) and v.get("from")}
+    judged, unlaid = loose_fill(puzzle, fill) if puzzle.get("looseClues") else (puzzle, [])
     fill, defs = split_fill(fill)
     # A preamble that says squares hold figures lets the fill's digits stand: the puzzle files `digits: true`
     # (the flag a run may not hand-edit), so the checks below read the grid with digits.
@@ -1537,13 +1583,14 @@ def main():
 
     deferred = [] if waiting is not None else None
     cells, crossings, rest, refused, middle, typos = fill_problems(
-        puzzle, fill, defs, froms=froms, deferred=deferred,
+        judged, fill, defs, froms=froms, deferred=deferred,
         kept={"notHidden": rejects, "notSwap": unswapped, "notCompound": uncompounded, "notCharade": uncharaded,
               "notCut": uncut},
         claims=claims, aside=aside)
+    rest = unlaid + rest
     retry = bool(provenance.model_partial(puzzle))
     # Another puzzle's answers are given up only for a whole fill: never a partial one.
-    mid = [] if retry or foreign else partial_plan(puzzle, rest, refused, middle)
+    mid = [] if retry or foreign or puzzle.get("looseClues") else partial_plan(puzzle, rest, refused, middle)
     left_out = sorted({*mid, *aside})
     problems = rest + refused
     if mid:

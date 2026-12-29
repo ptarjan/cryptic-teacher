@@ -321,6 +321,12 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 /* An off-grid clue's answer box (offGridBox in clues.js), sized by its maxlength. */
 .offgrid-answer { flex: none; align-self: flex-start; font: inherit; font-family: monospace;
   text-transform: uppercase; letter-spacing: .1em; padding: 1px 4px; max-width: 45%; }
+/* A puzzle whose clues are tied to no light (looseClues): its lights are names alone, side by side until each is
+   right and shows its clue, and among its clue lines stand headings and lines that take no answer. */
+#app .clue-list.loose { flex-grow: 3; }
+.clue-list li.bare { display: inline-flex; padding: 7px 10px 7px 4px; }
+.clue-list li:is(.line-heading, .line-only) { cursor: auto; background: none; }
+.clue-list li.line-heading { font-weight: 700; padding-top: 10px; }
 /* Checking letters (checkerDots in clues.js): one dot per crossing square, filled when you have that letter.
    Right-aligned so the dots form a strip you can scan down, and pinned to the clue's first line when it wraps. */
 .checkers { margin-left: auto; align-self: flex-start; padding-top: .55em; }

@@ -378,7 +378,7 @@ def puzzle_is_annotated(puzzle):
 
 
 def puzzle_is_solved(puzzle):
-    """Every light, and every clue entered off the grid, has its answer: the index's hasSolutions, and what
+    """Every light, and every clue entered off the grid (but a `noAnswer` line), has its answer: the index's hasSolutions, and what
     /progress/ counts as solved (tools/progress_record.py reads it too)."""
     return (all(e.get("solution") for e in puzzle["entries"])
             and all(item.get("solution") for _, item in groups.off_grid(puzzle)))
@@ -507,7 +507,14 @@ def clue_coverage(puzzle):
     deciding anything off this wants a ratio with room in it rather than a line
     at one missing entry — a setter who prints a blank clue on purpose leaves a
     grid that is still entirely solvable.
+
+    In a `looseClues` puzzle a light whose clue is one of the lines lacks none: the lines are counted in its place.
     """
+    if puzzle.get("looseClues"):
+        own = [e for e in puzzle["entries"] if "lines" not in e["clue"]]
+        lines = puzzle.get("offGrid") or []
+        return {"present": len(clued(own)) + sum(has_words(i["clue"].get("text")) for i in lines),
+                "total": len(own) + len(lines)}
     return {"present": len(clued(puzzle["entries"])),
             "total": len(puzzle["entries"])}
 

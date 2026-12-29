@@ -239,6 +239,8 @@ def number_clues(puzzle):
     stands at 0.95 and 0.45 or more, and the nearest worded one (listener-907, clues that are jumbled letters) has
     no operator at all. A numerical with clues in prose is not seen here and keeps its hand-set `numeric: true`."""
     entries = (puzzle or {}).get("entries") or []
+    if (puzzle or {}).get("looseClues"):
+        entries = [*entries, *(puzzle.get("offGrid") or [])]   # its sums may be tied to no light
     if any(re.search(r"[A-Za-z]", e.get("solution") or "") for e in entries):
         return False
     texts = [t for t in ((e.get("clue") or {}).get("text") or "" for e in entries) if t.strip()]

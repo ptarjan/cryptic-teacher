@@ -183,8 +183,9 @@ NUMBERED_SQUARES = re.compile(
 
 def is_jigsaw(puzzle):
     """The solver is to work out where each answer goes, so the app must not
-    tie a clue to its light (no clue numbers, no highlighting its squares)."""
-    return bool(puzzle.get("cluesUnplaced") or JIGSAW_PHRASES.search(puzzle.get("preamble") or ""))
+    tie a clue to its light (no clue numbers, no highlighting its squares). A `looseClues` puzzle is not one: its
+    lights are numbered and listed, and its clue lines stand apart."""
+    return not puzzle.get("looseClues") and bool(puzzle.get("cluesUnplaced") or JIGSAW_PHRASES.search(puzzle.get("preamble") or ""))
 
 
 def jigsaw_tag(puzzle):

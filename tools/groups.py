@@ -247,18 +247,40 @@ OFF_GRID = "offgrid"
 
 def off_grid(puzzle):
     """[(id, item)] for each clue whose answer takes no light (`offGrid`):
-    item k (1-based) is "<k>-offgrid", what entry_id gives its as_entry."""
-    return [(f"{k}-{OFF_GRID}", item) for k, item in enumerate(puzzle.get("offGrid") or [], 1)]
+    item k (1-based) is "<k>-offgrid", what entry_id gives its as_entry. A line that has no answer of its own
+    (`noAnswer`) is passed over: nothing answers, checks or explains it."""
+    return [(f"{k}-{OFF_GRID}", item) for k, item in enumerate(puzzle.get("offGrid") or [], 1)
+            if not item.get("noAnswer")]
+
+
+def line_lights(puzzle):
+    """{k: [entry]} of a `looseClues` puzzle: the lights that answer clue line k (`offGrid`, from 1), as their
+    `clue.lines` say, in entry order. A line no light names is not in it."""
+    out = {}
+    for e in puzzle.get("entries") or []:
+        for k in (e.get("clue") or {}).get("lines") or []:
+            out.setdefault(k, []).append(e)
+    return out
+
+
+def line_name(puzzle, k):
+    """What the paper calls clue line k: its `label`, else its place in the list."""
+    return puzzle["offGrid"][k - 1].get("label") or f"line {k}"
+
+
+def off_grid_count(puzzle, cid):
+    """The letters the `offGrid` clue `cid` prints a count for, 0 for none."""
+    import enumeration
+    return sum(enumeration.counts(puzzle["offGrid"][int(cid.split("-")[0]) - 1]["clue"].get("enumeration")))
 
 
 def as_entry(puzzle, cid):
     """The `offGrid` clue `cid` seen as an entry ({number: k, direction:
     "offgrid", length: its enumeration's}), its clue, solution and annotation
     the item's own objects: what a reader of entries reads to treat it as a clue."""
-    import enumeration
     k = int(cid.split("-")[0])
     item = puzzle["offGrid"][k - 1]
-    length = sum(enumeration.counts(item["clue"].get("enumeration"))) or len(item.get("solution") or "")
+    length = off_grid_count(puzzle, cid) or len(item.get("solution") or "")
     return {"number": k, "direction": OFF_GRID, "length": length, **item}
 
 
