@@ -646,6 +646,16 @@ RELOOK_FINDS = {"TGRH": 1, "FTHA": 1, "STHA": 1, "INDA": 0.2, "INDA Sunday": 1, 
                 "TTDA/jumbo": 0.6, "INDA/inda-prize": 1, "STHA/mephisto": 0.9}
 
 
+def alternating(rows):
+    """`rows` with the products taking turns, each product's in its own order: one that asked for thousands does not
+    keep the next one's waiting behind them all (2026-12-28: 1,200 Independent dates, no Telegraph page for hours)."""
+    seen, turns = collections.Counter(), []
+    for r in rows:
+        turns.append((seen[r[0]], len(turns), r))
+        seen[r[0]] += 1
+    return [r for *_, r in sorted(turns, key=lambda t: t[:2])]
+
+
 def plan(got, skip=SKIP, only=None):
     """[(product, date, cache entry or None, *ask)] to fetch: the dates a room asked for (REQUESTS); the
     editions printing the solutions of filed puzzles with no answers (gale_solutions.wanted), filed
@@ -693,12 +703,15 @@ def plan(got, skip=SKIP, only=None):
         out.extend(r for r in more if only is None or r[0] in only)
 
     # Dates a room asked for (REQUESTS), first, filed or not: a row only where
-    # the cache is missing or stale, or its document is not yet in `got`.
+    # the cache is missing or stale, or its document is not yet in `got`. The papers take turns (alternating).
     # A tagged token (INDA/1995-01-01) is that product's, a Sunday in its Sunday paper (other_of).
     urgent = set(urgent_rows())
-    for row in sorted(requested_rows(), key=lambda r: r not in urgent):  # the urgent first, else in file order
+    now, then = [], []
+    for row in requested_rows():
         prod, day, *kind = row
-        (out.extend if row in urgent else take)(want(prod, day, docs, got, kind=kind[0] if kind else None))
+        (now if row in urgent else then).extend(want(prod, day, docs, got, kind=kind[0] if kind else None))
+    out.extend(alternating(now))  # an urgent date is fetched whatever `only` says
+    take(alternating(then))
     # The editions that print the answers to puzzles we hold unanswered (gale_solutions), whether or not
     # that date's own puzzle is filed: ahead of every generic backlog, so a solution is never waiting on one.
     take(solution_rows(got, docs, only))
@@ -930,6 +943,7 @@ def solution_rows(got, docs=None, prods=None, years=None):
 #: the other page); TGRH/page-14/1931-05-08 a page of an issue whose
 #: saved page was the wrong one (gale_docs.asked_page), kept beside that one. A leading "!" marks a date
 #: urgent: a run narrowed by --only fetches it too, whatever its product.
+#: Fetched urgent first, the products taking turns (alternating), each in file order.
 REQUESTS = Path(os.path.expanduser("~/.cache/gale_inbox/requests.txt"))
 
 

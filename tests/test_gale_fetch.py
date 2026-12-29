@@ -640,6 +640,8 @@ assert gf.urgent_rows() == [("INDA", D(1995, 1, 3))], gf.urgent_rows()
 assert gf.plan(set(), 0, {"TGRH"})[0] == ("INDA", D(1995, 1, 3), None), gf.plan(set(), 0, {"TGRH"})
 assert ("INDA", D(1995, 1, 2), None) not in gf.plan(set(), 0, {"TGRH"})
 assert [r[1] for r in gf.plan(set(), 0)[:2]] == [D(1995, 1, 3), D(1995, 1, 2)], "an urgent date goes before the asked ones"
+gf.REQUESTS.write_text("!INDA/1995-01-02 !INDA/1995-01-03 !INDA/1995-01-04 !TGRH/1995-01-05 !TGRH/1995-01-06\n")
+assert [r[0] for r in gf.plan(set(), 0)[:5]] == ["INDA", "TGRH", "INDA", "TGRH", "INDA"], "asked papers take turns"
 # The Prize Crossword waits behind the papers' own rows, unless its Sunday is asked for.
 gale_inbox.prize_wanted, gale_inbox.sunday_wanted = (lambda: [D(1997, 3, 9)]), (lambda prod: [D(1998, 3, 1)] if prod == "TGRH" else [])
 for asked_for, first in (("", "TGRH"), ("INDA/inda-prize/1997-03-09", "INDA")):
