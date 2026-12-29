@@ -8,6 +8,9 @@
 #     python3 tests/test_parallel.py
 import gc
 import os
+import subprocess
+import sys
+import time
 
 import _path  # puts tools/ on sys.path
 os.environ.pop("CT_JOBS", None)
@@ -57,6 +60,48 @@ for name, fn, want in (("a refusal", refuse, "SystemExit no paper may be named")
     except BaseException as err:
         got = f"{type(err).__name__} {err}"
     check(f"aside passes on {name}", want, got)
+
+# pmap(): one item refused, or its worker killed, ends the map with word of it, not a wait for the rest.
+def one_bad(x):
+    if x == 1:
+        raise SystemExit("page 1 names one paper")
+    time.sleep(0 if x < 8 else 60)
+
+
+def one_killed(x):
+    if x == 1:
+        os._exit(9)
+
+
+for name, fn, want in (("a refusal", one_bad, "SystemExit page 1 names one paper"),
+                       ("a worker's death", one_killed, "RuntimeError a worker of one_killed died (exit 9)")):
+    began = time.monotonic()
+    try:
+        got = par.pmap(fn, range(16), chunksize=4)
+    except BaseException as err:
+        got = f"{type(err).__name__} {err}"
+    check(f"pmap passes on {name}, at once", (want, True), (got, time.monotonic() - began < 30))
+
+# The page build itself: refused while a part of it is being made beside it, whose long answer is never read.
+REFUSED = f"""
+import sys
+sys.path[:0] = {sys.path!r}
+import build_seo_pages, page_build
+page_build.puzzles = lambda: []
+page_build.pages_of_index = lambda stubs, check: "x" * 10_000_000
+def refuse():
+    raise SystemExit("index.html names one paper")
+page_build.page_cache.load = refuse
+sys.argv = ["build_seo_pages.py"]
+build_seo_pages.main()
+"""
+try:
+    ran = subprocess.run([sys.executable, "-c", REFUSED], capture_output=True, text=True, timeout=120)
+    got = ran.returncode, ran.stderr.strip().splitlines()[-1]
+except subprocess.TimeoutExpired:
+    got = "still running"
+check("a page build that refuses ends, saying why", (1, "index.html names one paper"), got)
+
 os.environ["CT_JOBS"] = "1"
 check("one core: aside runs in this process", os.getpid(), par.aside(os.getpid)())
 gc.disable()  # as index_build.reindex runs: a serial map must still free its garbage

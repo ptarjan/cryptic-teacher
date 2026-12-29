@@ -11,11 +11,14 @@ the items and the results. Results come back in the order of the items, so a
 caller gets exactly what the serial loop would have produced.
 
 A SystemExit in a worker (the tools' way of refusing) is raised again in the
-parent with its message. Left alone it would kill the worker, and Pool.map
-waits forever for a task whose process is gone.
+parent with its message, as soon as its turn comes: nothing waits for the
+rest. So is a worker's death (out of memory, a signal), which a Pool alone
+waits on forever. And a process ends any aside() it has not waited for, so a
+tool that refuses is gone at once.
 
   pmap(fn, items)   # [fn(x) for x in items]; fn must be a module-level function
 """
+import atexit
 import gc
 import math
 import multiprocessing
@@ -24,6 +27,8 @@ import os
 _FN = None
 #: The 1-minute load average (tests swap it).
 LOAD_READER = lambda: os.getloadavg()[0]
+#: How long pmap() waits on a chunk before it looks whether a worker has died.
+DEATH_CHECK_S = 5
 
 
 class _Exit:
@@ -31,9 +36,9 @@ class _Exit:
         self.code = code
 
 
-def _call(x):
+def _call(xs):
     try:
-        return _FN(x)
+        return [_FN(x) for x in xs]
     except SystemExit as err:
         return _Exit(err.code)
 
@@ -76,8 +81,12 @@ def aside(fn, *args):
     child = fork.Process(target=_tell, args=(give, fn, args))
     child.start()
     give.close()
+    # Python joins its children as it exits, and one with a long answer nobody reads never ends: a page build that
+    # refused hung there until its job's time was up. Registered after multiprocessing's own exit, so run before it.
+    atexit.register(child.terminate)
 
     def wait():
+        atexit.unregister(child.terminate)
         try:
             ok, out = got.recv()
         except EOFError:
@@ -105,6 +114,21 @@ def _serial(fn, items):
         gc.unfreeze()
 
 
+def _answers(pool, fn, chunks):
+    """_call()'s answer for each chunk, in order; raises when a worker has died, whose chunk never comes."""
+    began = list(pool._pool)   # the pool replaces a dead worker, so the ones it began with are asked
+    coming = pool.imap(_call, chunks)
+    for _ in chunks:
+        while True:
+            try:
+                yield coming.next(DEATH_CHECK_S)
+                break
+            except multiprocessing.TimeoutError:
+                died = [p.exitcode for p in began if p.exitcode is not None]
+                if died:
+                    raise RuntimeError(f"a worker of {fn.__name__} died (exit {died[0]})") from None
+
+
 def pmap(fn, items, chunksize=64):
     global _FN
     items = list(items)
@@ -118,11 +142,12 @@ def pmap(fn, items, chunksize=64):
     try:
         # A caller may run with the collector off (index_build.reindex); its workers, thousands of items each, not.
         with multiprocessing.get_context("fork").Pool(n, initializer=gc.enable) as pool:
-            out = pool.map(_call, items, chunksize)
+            out = []
+            for got in _answers(pool, fn, [items[i:i + chunksize] for i in range(0, len(items), chunksize)]):
+                if isinstance(got, _Exit):
+                    raise SystemExit(got.code)
+                out += got
     finally:
         _FN = None
         gc.unfreeze()
-    for r in out:
-        if isinstance(r, _Exit):
-            raise SystemExit(r.code)
     return out
