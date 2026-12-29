@@ -43,8 +43,135 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-29",
+  "check": "44 entries, 66 crossings, 0 conflicts",
+  "reopened": {
+   "12-across": "OLPE",
+   "33-down": "SOPS"
+  },
+  "looked": {
+   "1-across": {
+    "answer": "RUE",
+    "sure": 93,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "OLPE",
+    "sure": 66,
+    "flag": true
+   },
+   "13-across": {
+    "answer": "AIM",
+    "sure": 80,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "MYA",
+    "sure": 90,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "LURE",
+    "sure": 95,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "DANSKER",
+    "sure": 94,
+    "flag": false
+   },
+   "26-across": {
+    "answer": "SIRMIO",
+    "sure": 95,
+    "flag": false
+   },
+   "30-across": {
+    "answer": "SHAND",
+    "sure": 86,
+    "flag": false
+   },
+   "40-across": {
+    "answer": "NETE",
+    "sure": 93,
+    "flag": false
+   },
+   "41-across": {
+    "answer": "ODSO",
+    "sure": 93,
+    "flag": false
+   },
+   "42-across": {
+    "answer": "ETH",
+    "sure": 97,
+    "flag": false
+   },
+   "1-down": {
+    "answer": "RECAP",
+    "sure": 85,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "UNCIAL",
+    "sure": 95,
+    "flag": false
+   },
+   "9-down": {
+    "answer": "MAIA",
+    "sure": 97,
+    "flag": false
+   },
+   "10-down": {
+    "answer": "BOCK",
+    "sure": 93,
+    "flag": false
+   },
+   "18-down": {
+    "answer": "DOT",
+    "sure": 97,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "ARSIS",
+    "sure": 94,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "SARK",
+    "sure": 97,
+    "flag": false
+   },
+   "25-down": {
+    "answer": "REMANIE",
+    "sure": 94,
+    "flag": false
+   },
+   "29-down": {
+    "answer": "BURST",
+    "sure": 92,
+    "flag": false
+   },
+   "33-down": {
+    "answer": "LOGS",
+    "sure": 80,
+    "flag": true
+   },
+   "34-down": {
+    "answer": "SOHO",
+    "sure": 95,
+    "flag": false
+   },
+   "39-down": {
+    "answer": "SOP",
+    "sure": 72,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "unclued": [
   {
    "cells": [
@@ -571,6 +698,29 @@
    "clue": {
     "text": "Penitent's road",
     "enumeration": "3"
+   },
+   "solution": "RUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Penitent's",
+      "at": 0,
+      "meaning": "the bitter regret that belongs to someone who repents"
+     },
+     {
+      "text": "road",
+      "at": 11,
+      "meaning": "the French word for a street, seen on Paris street signs"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Penitent's road' suggests a pilgrim's hard path, but each word stands alone. The second is a street in France, with no word in the clue to say so.",
+     "definitionFit": "Remorse is what a penitent feels, and the same letters are a French street."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "road"
+    }
    }
   },
   {
@@ -584,6 +734,55 @@
    "clue": {
     "text": "Denude, decapitate, disarray, array",
     "enumeration": "5"
+   },
+   "solution": "ENDUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "array",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "disarray",
+       "at": 20,
+       "note": "disarray is a state of disorder, so what is left gets jumbled"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "decapitate",
+         "at": 8,
+         "note": "to decapitate is to cut off the head, so a first letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Denude",
+         "at": 0
+        },
+        {
+         "gives": "D"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A string of violent orders: strip, behead, throw into confusion and draw up in ranks.",
+     "walkthrough": "'Array' looks like one more order about disorder after 'disarray', but here it means to clothe.",
+     "definitionFit": "To array someone is to clothe them, an old sense shared by both verbs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "array"
+    }
    }
   },
   {
@@ -597,6 +796,12 @@
    "clue": {
     "text": "It's a complete lottery, but it's balm too",
     "enumeration": "7"
+   },
+   "solution": "TOMBOLA",
+   "annotationWithheld": {
+    "why": "'It's a complete lottery, but it's balm too': TOMBOLA is an anagram of 'balm too', but no word signals the shuffle except 'a complete lottery', which is also the definition, so it would do two jobs",
+    "clue": "It's a complete lottery, but it's balm too",
+    "answer": "TOMBOLA"
    }
   },
   {
@@ -610,6 +815,52 @@
    "clue": {
     "text": "Nab a first-class degree; it's balm too",
     "enumeration": "7"
+   },
+   "solution": "COPAIBA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "it's balm too",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Nab",
+       "at": 0,
+       "gives": "COP",
+       "note": "to nab someone is to catch or arrest them, slang 'cop'"
+      },
+      {
+       "words": "a",
+       "at": 4,
+       "gives": "A"
+      },
+      {
+       "words": "first-class",
+       "at": 6,
+       "gives": "I",
+       "note": "the Roman numeral one stands for class one"
+      },
+      {
+       "words": "degree",
+       "at": 18,
+       "gives": "BA",
+       "note": "BA is Bachelor of Arts, a university degree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student snatches top honours, which soothes as well.",
+     "walkthrough": "The balm is a resin from South American trees, once used in medicine and varnish.",
+     "definitionFit": "This is an aromatic resin, called a balsam or balm, tapped from South American trees."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "balm"
+    }
    }
   },
   {
@@ -636,6 +887,33 @@
    "clue": {
     "text": "Direct blow",
     "enumeration": "3"
+   },
+   "solution": "AIM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Direct blow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Direct blow",
+       "at": 0,
+       "note": "take the first word as a verb, an order: what a boxer does with a punch before throwing it"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It reads as an adjective and noun, a straight hit; make the first word a verb and it is an instruction.",
+     "definitionFit": "To point a punch at its target is to direct a blow."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Direct"
+    }
    }
   },
   {
@@ -649,6 +927,12 @@
    "clue": {
     "text": "A bit of room for a club ice?",
     "enumeration": "7"
+   },
+   "solution": "CUBICLE",
+   "annotationWithheld": {
+    "why": "'A bit of room for a club ice?': CUBICLE is an anagram of 'club ice' defined by 'A bit of room', but no word in the clue signals the shuffle",
+    "clue": "A bit of room for a club ice?",
+    "answer": "CUBICLE"
    }
   },
   {
@@ -662,6 +946,34 @@
    "clue": {
     "text": "A queer fish! Opens its mouth and says nothing",
     "enumeration": "3"
+   },
+   "solution": "MYA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A queer fish! Opens its mouth and says nothing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A queer fish! Opens its mouth and says nothing",
+       "at": 0,
+       "note": "a shellfish, not an odd person: a silent clam of the kind called gapers, whose shell stays open at one end"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'A queer fish' is usually an eccentric person; here it is a real sea creature, given its scientific genus name.",
+     "definitionFit": "It is the genus of the gaper clams, whose shells never fully close."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fish"
+    }
    }
   },
   {
@@ -675,6 +987,54 @@
    "clue": {
     "text": "First comes a double, then goes French; it's an exotic drink",
     "enumeration": "4"
+   },
+   "solution": "KAVA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an exotic drink",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "First comes",
+       "at": 0,
+       "note": "first comes puts this piece at the front of the word"
+      },
+      {
+       "text": "then",
+       "at": 22,
+       "note": "then means next in order, so another piece follows on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a double",
+       "at": 12,
+       "gives": "KA",
+       "note": "in ancient Egypt the ka was a person's spirit double"
+      },
+      {
+       "words": "goes French",
+       "at": 27,
+       "gives": "VA",
+       "note": "'va' is French for 'goes'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drinker opens with a large whisky, then turns Continental with something unfamiliar.",
+     "walkthrough": "'Double' looks like a large measure of spirits; it is a spirit of the Egyptian kind.",
+     "definitionFit": "It is a Polynesian drink made from the root of a pepper plant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "double"
+    }
    }
   },
   {
@@ -688,6 +1048,29 @@
    "clue": {
     "text": "A bunch of feathers is to the hawk what a trumpet is to the cattle",
     "enumeration": "4"
+   },
+   "solution": "LURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bunch of feathers is to the hawk",
+      "at": 0,
+      "meaning": "the falconer's device, swung on a cord, that brings the bird back"
+     },
+     {
+      "text": "what a trumpet is to the cattle",
+      "at": 35,
+      "meaning": "a long Scandinavian horn blown to call the herd home"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It looks like a logic puzzle about birds and beasts, but both halves name the same word. Each thing calls an animal home.",
+     "definitionFit": "The falconer's feathered bait and the Scandinavian cattle horn share one spelling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trumpet"
+    }
    }
   },
   {
@@ -701,6 +1084,33 @@
    "clue": {
     "text": "What Horatio was less of",
     "enumeration": "7"
+   },
+   "solution": "DANSKER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What Horatio was less of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What Horatio was less of",
+       "at": 0,
+       "note": "Hamlet's friend, not the Roman at the bridge or Nelson: he says he is 'more an antique Roman' than a man of his own country"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "In the last scene of Hamlet, Horatio calls himself more Roman than native. The word wanted is the old form Polonius uses for his countrymen in Paris.",
+     "definitionFit": "It is Shakespeare's word for a native of Denmark, which Horatio felt himself to be less than a Roman."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "less"
+    }
    }
   },
   {
@@ -714,6 +1124,40 @@
    "clue": {
     "text": "A hero gone sour",
     "enumeration": "4"
+   },
+   "solution": "ACID",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gone sour",
+      "at": 7
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A"
+      },
+      {
+       "words": "hero",
+       "at": 2,
+       "gives": "CID",
+       "note": "El Cid was the Spanish warrior hero of the eleventh century"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A once admired champion has turned bitter.",
+     "walkthrough": "The champion is Spain's, usually met with 'El' before the name.",
+     "definitionFit": "Something that has gone sour, like old milk, has a sharp, vinegary taste."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sour"
+    }
    }
   },
   {
@@ -727,6 +1171,32 @@
    "clue": {
     "text": "Where Catullus hoped to find 5D",
     "enumeration": "6"
+   },
+   "solution": "SIRMIO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where Catullus hoped to find 5D",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Where Catullus hoped to find 5D",
+       "at": 0,
+       "note": "the Roman poet's home on Lake Garda, which he greets in poem 31 as the place to rest after his travels"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "This one is literary knowledge: Catullus had a villa on a peninsula in Lake Garda and wrote a poem about coming home to it.",
+     "definitionFit": "The peninsula on Lake Garda was the poet's home, where he looked forward to rest."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -740,6 +1210,41 @@
    "clue": {
     "text": "It's a fifty-fifty total",
     "enumeration": "3"
+   },
+   "solution": "ALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "total",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 5,
+       "gives": "A"
+      },
+      {
+       "words": "fifty-fifty",
+       "at": 7,
+       "gives": "LL",
+       "note": "L is the Roman numeral for fifty, written here two times"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two people share the whole sum equally.",
+     "walkthrough": "'Fifty-fifty' looks like an even split; it is just the number written down twice.",
+     "definitionFit": "The total is the whole amount, everything there is."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "fifty-fifty"
+    }
    }
   },
   {
@@ -753,6 +1258,64 @@
    "clue": {
     "text": "For Inter. you start studying insects, stopping with the bee",
     "enumeration": "6"
+   },
+   "solution": "ENTOMB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inter",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "stopping with",
+       "at": 39,
+       "note": "stopping with says what comes last, so this piece ends the word"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "you start",
+         "at": 11,
+         "note": "you start means only the opening part is done, so the rest is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "studying insects",
+         "at": 21,
+         "gives": "ENTOMOLOGY",
+         "note": "entomology is the study of insects"
+        },
+        {
+         "gives": "OLOGY"
+        }
+       ]
+      },
+      {
+       "words": "the bee",
+       "at": 53,
+       "gives": "B",
+       "note": "the name of the letter B, spelt out"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student's course for the Intermediate exam covers insects as far as the honey-maker.",
+     "walkthrough": "'Inter.' with its full stop poses as the Intermediate examination, once taken midway through a British degree. Drop the stop and it is a verb.",
+     "definitionFit": "To inter a body is to bury it or lay it in a grave."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Inter"
+    }
    }
   },
   {
@@ -766,6 +1329,34 @@
    "clue": {
     "text": "All this money is a bit bogus",
     "enumeration": "5"
+   },
+   "solution": "SHAND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "All this money is a bit bogus",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "All this money is a bit bogus",
+       "at": 0,
+       "note": "a bit is also a coin, so this is a Scots word for base or counterfeit coin"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'A bit' looks like 'slightly', but a bit is a small coin, and this one is a fake.",
+     "definitionFit": "It is an old Scots word for counterfeit coin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bit"
+    }
    }
   },
   {
@@ -779,6 +1370,46 @@
    "clue": {
     "text": "Write to on mahogany",
     "enumeration": "4"
+   },
+   "solution": "TOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mahogany",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Write",
+       "at": 0,
+       "note": "write asks you to put the small words down on paper just as they stand, side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to",
+       "at": 6,
+       "gives": "TO"
+      },
+      {
+       "words": "on",
+       "at": 9,
+       "gives": "ON"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is addressing a letter at a fine polished desk.",
+     "walkthrough": "The small words are not grammar here but the letters themselves. The timber is an Indian tree.",
+     "definitionFit": "This Indian tree of the same family gives a red wood known as Indian mahogany."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "on"
+    }
    }
   },
   {
@@ -792,6 +1423,49 @@
    "clue": {
     "text": "It's dewy about the street — and about the platform",
     "enumeration": "7"
+   },
+   "solution": "ROSTRAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "about the platform",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 10,
+       "pick": 1,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dewy",
+       "at": 5,
+       "gives": "RORAL",
+       "note": "roral is a rare word for dewy, from the Latin for dew"
+      },
+      {
+       "words": "the street",
+       "at": 16,
+       "gives": "ST",
+       "note": "St is the abbreviation for street"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Early morning damp lies on the road and round the railway station.",
+     "walkthrough": "The platform is a speaker's, not a railway's.",
+     "definitionFit": "The adjective belongs to the rostrum, the platform from which a speaker addresses a crowd."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "platform"
+    }
    }
   },
   {
@@ -805,6 +1479,34 @@
    "clue": {
     "text": "A lyric note; it's the tops",
     "enumeration": "4"
+   },
+   "solution": "NETE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A lyric note; it's the tops",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A lyric note; it's the tops",
+       "at": 0,
+       "note": "lyric here means belonging to the lyre, and the tops means highest in pitch"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Lyric' suggests song words; take it back to the ancient Greek instrument it comes from.",
+     "definitionFit": "It was the highest string of the ancient Greek lyre, and the note it gave."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lyric"
+    }
    }
   },
   {
@@ -818,6 +1520,33 @@
    "clue": {
     "text": "A surprised expression",
     "enumeration": "4"
+   },
+   "solution": "ODSO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A surprised expression",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A surprised expression",
+       "at": 0,
+       "note": "not a look on the face but an old exclamation, a mild oath of the kind found in Restoration comedy"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The expression is spoken, not worn on the face. The word was an old way round swearing by God's name.",
+     "definitionFit": "It is an old exclamation of surprise, a softened oath on God's name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "expression"
+    }
    }
   },
   {
@@ -831,6 +1560,34 @@
    "clue": {
     "text": "D is barred in Old English",
     "enumeration": "3"
+   },
+   "solution": "ETH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "D is barred in Old English",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "D is barred in Old English",
+       "at": 0,
+       "note": "barred here means having a stroke drawn across it, as one letter of the Anglo-Saxon alphabet has"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Barred' looks like 'forbidden'; it describes the shape of a letter.",
+     "definitionFit": "This Anglo-Saxon letter, sounded 'th', is written as a D with a bar through it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "barred"
+    }
    }
   },
   {
@@ -844,6 +1601,34 @@
    "clue": {
     "text": "Count heads briefly",
     "enumeration": "5"
+   },
+   "solution": "RECAP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Count heads briefly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Count heads briefly",
+       "at": 0,
+       "note": "the heads are the headings of a talk, gone over once more; briefly also fits a word that is itself a shortened form"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It looks like a quick tally of people. The Latin for 'head' is the root of the full word, which means to go over the chief points.",
+     "definitionFit": "It is short for going through the main heads of an argument again."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "heads"
+    }
    }
   },
   {
@@ -857,6 +1642,30 @@
    "clue": {
     "text": "A letter of no great weight",
     "enumeration": "6"
+   },
+   "solution": "UNCIAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A letter",
+      "at": 0,
+      "meaning": "a rounded capital used in early Greek and Latin manuscripts"
+     },
+     {
+      "text": "of no great weight",
+      "at": 9,
+      "meaning": "an adjective for something that weighs an ounce"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It reads as light post, but the letter is one of the alphabet, and the weight is a real one, the ounce.",
+     "definitionFit": "It is a rounded manuscript character, and also an adjective from the Latin for a twelfth part, the ounce."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "letter"
+    }
    }
   },
   {
@@ -870,6 +1679,42 @@
    "clue": {
     "text": "He was hirsute way back",
     "enumeration": "4"
+   },
+   "solution": "EDOM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He was hirsute",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 19,
+       "note": "back means the letters run the other way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "way",
+       "at": 15,
+       "gives": "MODE",
+       "note": "a mode is a way of doing something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Long ago this fellow had a great deal of hair.",
+     "walkthrough": "'Way back' looks like 'long ago'. The hairy man is Esau in Genesis, who had this second name.",
+     "definitionFit": "This is the other name of Esau, the hairy twin brother of Jacob in the Bible."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
    }
   },
   {
@@ -883,6 +1728,40 @@
    "clue": {
     "text": "Created afresh, it's worked again",
     "enumeration": "7"
+   },
+   "solution": "REACTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "worked again",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "afresh",
+       "at": 8,
+       "note": "afresh means anew, so the letters are made up into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Created",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something has been remade and now functions once more.",
+     "walkthrough": "Think of 'worked' as past tense for a performer or a chemical.",
+     "definitionFit": "To have acted a second time is to have worked again."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Created"
+    }
    }
   },
   {
@@ -896,6 +1775,40 @@
    "clue": {
     "text": "If it's hot, I umpire. That's restful enough for Catullus",
     "enumeration": "5"
+   },
+   "solution": "OTIUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "restful enough for Catullus",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "That's",
+       "at": 23,
+       "note": "read as 'that has': the words just before it contain what you want"
+      }
+     ],
+     "parts": [
+      {
+       "words": "If it's hot, I umpire",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricket lover chooses the least tiring job on a sweltering day.",
+     "walkthrough": "Catullus is there to say the word is Latin: he wrote on the dangers of idleness in poem 51.",
+     "definitionFit": "This is the Latin for leisure or ease, a word Catullus used of his own idle life."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "umpire"
+    }
    }
   },
   {
@@ -909,6 +1822,46 @@
    "clue": {
     "text": "Fifty perished by the common entrance",
     "enumeration": "5"
+   },
+   "solution": "LOBBY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the common entrance",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Fifty",
+       "at": 0,
+       "gives": "L",
+       "note": "L is the Roman numeral for fifty"
+      },
+      {
+       "words": "perished",
+       "at": 6,
+       "gives": "OB",
+       "note": "ob. is short for the Latin obiit, 'died', seen beside dates"
+      },
+      {
+       "words": "by",
+       "at": 15,
+       "gives": "BY"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dozens of people died near a shared doorway.",
+     "walkthrough": "Common Entrance is also the exam for British private schools; here it is a shared way in.",
+     "definitionFit": "It is the entrance hall shared by everyone in a hotel or block of flats."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "common"
+    }
    }
   },
   {
@@ -922,6 +1875,34 @@
    "clue": {
     "text": "She had six younger sisters, all star turns",
     "enumeration": "4"
+   },
+   "solution": "MAIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "She had six younger sisters, all star turns",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "She had six younger sisters, all star turns",
+       "at": 0,
+       "note": "seven sisters who turned into stars, not a family of performers: the Pleiades of Greek myth, of whom she was the eldest"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Star turns' suggests a stage act; the sisters became real stars, the Pleiades.",
+     "definitionFit": "She was the eldest of the seven Pleiades, the sisters set in the sky as stars."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "star"
+    }
    }
   },
   {
@@ -935,6 +1916,34 @@
    "clue": {
     "text": "No small beer, this",
     "enumeration": "4"
+   },
+   "solution": "BOCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No small beer, this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No small beer, this",
+       "at": 0,
+       "note": "small beer is weak beer, so this is the opposite, a strong German one"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'No small beer' usually means 'something important'; take it literally, as 'small beer' was once the name for the weak kind.",
+     "definitionFit": "It is a strong German beer, so the very reverse of small beer."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "small"
+    }
    }
   },
   {
@@ -948,6 +1957,29 @@
    "clue": {
     "text": "A portion for Mary Peerybingle",
     "enumeration": "3"
+   },
+   "solution": "DOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A portion",
+      "at": 0,
+      "meaning": "a bride's marriage portion, or dowry, in an old legal word"
+     },
+     {
+      "text": "Mary Peerybingle",
+      "at": 14,
+      "meaning": "the carrier's wife in Dickens's The Cricket on the Hearth, by her pet name"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It sounds like a helping of food for a lady; she is a Dickens character, always known by her nickname.",
+     "definitionFit": "It is an old word for a dowry, and the nickname of the young wife in Dickens's Christmas story."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "portion"
+    }
    }
   },
   {
@@ -961,6 +1993,34 @@
    "clue": {
     "text": "Off-beat in a bar",
     "enumeration": "5"
+   },
+   "solution": "ARSIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Off-beat in a bar",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Off-beat in a bar",
+       "at": 0,
+       "note": "a bar of music, not a pub, and the part of it that does not carry the stress"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "It suggests an eccentric in a pub; both terms are musical.",
+     "definitionFit": "In music it is the unaccented part of a bar, the upbeat."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bar"
+    }
    }
   },
   {
@@ -974,6 +2034,30 @@
    "clue": {
     "text": "A suitable shirt to go with the jersey",
     "enumeration": "4"
+   },
+   "solution": "SARK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A suitable shirt",
+      "at": 0,
+      "meaning": "a Scots word for a shirt or chemise, as in Burns's Tam o' Shanter"
+     },
+     {
+      "text": "to go with the jersey",
+      "at": 17,
+      "meaning": "a small Channel Island, a neighbour of Jersey"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The jersey seems to be knitwear, but give it a capital J and it is an island between England and France.",
+     "definitionFit": "It is a Scots word for a shirt and the name of a Channel Island near Jersey."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "jersey"
+    }
    }
   },
   {
@@ -987,6 +2071,40 @@
    "clue": {
     "text": "The Red Count appears, horns and all",
     "enumeration": "8"
+   },
+   "solution": "CORNUTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "horns and all",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "appears",
+       "at": 14,
+       "note": "appears means comes into view, so the letters show up in a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Red Count",
+       "at": 4
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Communist nobleman arrives looking like the devil.",
+     "definitionFit": "It describes a creature or person that has horns."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Count"
+    }
    }
   },
   {
@@ -1000,6 +2118,49 @@
    "clue": {
     "text": "Skirting around the edge, but there's nothing for father",
     "enumeration": "4"
+   },
+   "solution": "DADO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Skirting around the edge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "for",
+       "at": 46,
+       "note": "for hands one piece to the other, so the two are joined"
+      }
+     ],
+     "parts": [
+      {
+       "words": "father",
+       "at": 50,
+       "gives": "DAD",
+       "note": "dad is an everyday word for father"
+      },
+      {
+       "words": "nothing",
+       "at": 38,
+       "gives": "O",
+       "note": "O looks like a zero"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A family sidles round the subject, and poor dad gets left out.",
+     "walkthrough": "'Skirting' looks like a verb, 'avoiding'; it is a noun, the board or panelling on a wall.",
+     "definitionFit": "It is the decorated lower part of a room's wall, running round it like a skirting board."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Skirting"
+    }
    }
   },
   {
@@ -1013,6 +2174,42 @@
    "clue": {
     "text": "That's how it was, hot for such a provincialism",
     "enumeration": "4"
+   },
+   "solution": "SICH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "such a provincialism",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "That's how it was",
+       "at": 0,
+       "gives": "SIC",
+       "note": "sic, Latin for 'thus', marks a quoted word as being just how it was written"
+      },
+      {
+       "words": "hot",
+       "at": 19,
+       "gives": "H",
+       "note": "H is the abbreviation for hot, as on taps"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone recalls the warm reception given to a country turn of phrase.",
+     "walkthrough": "'Such' is not just leading up to 'provincialism': it is the very word that country speakers alter.",
+     "definitionFit": "This is a dialect pronunciation of the word 'such'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "such"
+    }
    }
   },
   {
@@ -1026,6 +2223,29 @@
    "clue": {
     "text": "The old fossil has been handled more than once",
     "enumeration": "7"
+   },
+   "solution": "REMANIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The old fossil",
+      "at": 0,
+      "meaning": "a geologist's term for a fossil washed out of an older rock and laid down again in a newer one"
+     },
+     {
+      "text": "has been handled more than once",
+      "at": 15,
+      "meaning": "the literal sense of the French participle: worked over by hand again"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Old fossil' suggests an elderly person being manhandled; it is a real fossil with a French name.",
+     "definitionFit": "Geologists use this French participle, 'handled again', for a fossil moved from an older bed to a newer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fossil"
+    }
    }
   },
   {
@@ -1039,6 +2259,33 @@
    "clue": {
     "text": "Sudden acceleration could be noisy",
     "enumeration": "5"
+   },
+   "solution": "BURST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sudden acceleration could be noisy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Sudden acceleration could be noisy",
+       "at": 0,
+       "note": "one word serves for a brief spurt of speed and for the bang when a balloon or tyre goes"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The picture is a revving car, but the noise belongs to another sense of the word, a tyre or balloon giving way.",
+     "definitionFit": "It is a sudden spurt of speed, and also an explosion, which makes a noise."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "noisy"
+    }
    }
   },
   {
@@ -1052,6 +2299,55 @@
    "clue": {
     "text": "The old-style pourer-out in a retrograde Bostonian tea-party",
     "enumeration": "5"
+   },
+   "solution": "AETNA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The old-style pourer-out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "retrograde",
+       "at": 30,
+       "note": "retrograde says the hidden letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 25,
+         "note": "in says the letters lie within the words that follow"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Bostonian tea-party",
+         "at": 41,
+         "gives": "ANTEA",
+         "note": "the letters run across the end of one word into the next"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old-fashioned hostess serves at a backward-looking New England gathering.",
+     "walkthrough": "The pourer-out is no hostess with a teapot: it is a volcano, in its old spelling, and what it pours is lava.",
+     "definitionFit": "This is the older, Latin spelling of the Sicilian volcano that pours out lava."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "pourer-out"
+    }
    }
   },
   {
@@ -1065,6 +2361,46 @@
    "clue": {
     "text": "Love to distraction, do, at once",
     "enumeration": "4"
+   },
+   "solution": "DOAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Love to distraction",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "once",
+       "at": 28,
+       "note": "once can mean as one, so the two small words are run together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "do",
+       "at": 21,
+       "gives": "DO"
+      },
+      {
+       "words": "at",
+       "at": 25,
+       "gives": "AT"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A command to fall madly in love without delay.",
+     "walkthrough": "'Do, at once' sounds like an urgent order; the two small words are simply written down.",
+     "definitionFit": "It is an older spelling of the verb for loving someone foolishly or too much."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "once"
+    }
    }
   },
   {
@@ -1091,6 +2427,29 @@
    "clue": {
     "text": "A big hallo from the West End",
     "enumeration": "4"
+   },
+   "solution": "SOHO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A big hallo",
+      "at": 0,
+      "meaning": "a huntsman's shout, once used when a hare was started"
+     },
+     {
+      "text": "from the West End",
+      "at": 12,
+      "meaning": "a district of central London known for restaurants and nightlife"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "It sounds like a friendly greeting from London's theatreland. The two halves are separate: an old hunting cry, and a part of the West End.",
+     "definitionFit": "It is an old hunting cry and also a district in London's West End."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hallo"
+    }
    }
   },
   {
@@ -1104,6 +2463,46 @@
    "clue": {
     "text": "In a dubious educational establishment the old does for a start",
     "enumeration": "4"
+   },
+   "solution": "DOTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the old does for a start",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in says the letters lie within the name that follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a dubious educational establishment",
+       "at": 3,
+       "gives": "DOTHEBOYS",
+       "note": "Dotheboys Hall is the cruel Yorkshire school run by Squeers in Dickens's Nicholas Nickleby"
+      },
+      {
+       "gives": "EBOYS"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "At a shady school, the elderly are the first to be swindled.",
+     "walkthrough": "'The old' is not elderly people: 'old' describes the word 'does'. 'For a start' adds that the letters open the school's name.",
+     "definitionFit": "It is the archaic form of 'does', as in the King James Bible, and it begins the school's name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "old"
+    }
    }
   },
   {
@@ -1117,6 +2516,40 @@
    "clue": {
     "text": "As Catullus said, I'm in love for a little while",
     "enumeration": "3"
+   },
+   "solution": "AMO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As Catullus said, I'm in love",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 34,
+       "gives": "A"
+      },
+      {
+       "words": "little while",
+       "at": 36,
+       "gives": "MO",
+       "note": "a mo is short for a moment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Roman poet admits to a brief infatuation.",
+     "walkthrough": "Catullus is there to tell you that the answer is in Latin.",
+     "definitionFit": "It is the Latin for 'I love', a word from the poet's famous lines on loving and hating."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "for"
+    }
    }
   },
   {
@@ -1130,6 +2563,34 @@
    "clue": {
     "text": "Top-liner, in a small way",
     "enumeration": "3"
+   },
+   "solution": "SOP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Top-liner, in a small way",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Top-liner, in a small way",
+       "at": 0,
+       "note": "the singer who takes the top line of the music, written in a small way, as an abbreviation in a score"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Top-liner' suggests the star of the bill; here it is whoever sings the highest part.",
+     "definitionFit": "It is the short form used in vocal scores for the highest voice, which sings the top line."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Top-liner"
+    }
    }
   }
  ]

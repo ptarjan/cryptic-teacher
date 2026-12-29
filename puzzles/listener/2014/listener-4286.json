@@ -6,6 +6,13 @@
  "date": "2014-03-22",
  "preamble": "This puzzle is published posthumously, as Radix (Roddy Forman) died in January. His family has instigated the Radix Auditorum Jug, a new prize to be awarded each year to the first-time Listener solver who sends the most correct entries. The first recipient will be the best new solver for entries from this puzzle to the end of 2014. A single letter must be taken from a word in each of 12 clues and added to a word elsewhere in the clue, and a whole word must be taken from each of another 12 clues and likewise added elsewhere. The remaining 12 clues are normal but their grid entries must be deduced. The single letters provide an alternative title. The Chambers Dictionary (2011) is the primary reference.",
  "preambleGrants": [],
+ "messages": [
+  {
+   "text": "FAIR EXCHANGE",
+   "kind": "clue",
+   "order": "clues"
+  }
+ ],
  "dimensions": {
   "cols": 12,
   "rows": 12
@@ -33,8 +40,34 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-29",
+  "check": "36 entries, 76 crossings, 0 conflicts",
+  "reopened": {
+   "15-across": "MINT"
+  },
+  "looked": {
+   "15-across": {
+    "answer": "MINT",
+    "sure": 58,
+    "flag": true
+   },
+   "5-down": {
+    "answer": "TIER",
+    "sure": 88,
+    "flag": false
+   },
+   "30-down": {
+    "answer": "EYE",
+    "sure": 92,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -47,6 +80,70 @@
    "clue": {
     "text": "Girl who may wish to gulls two girls with sailor returning fare",
     "enumeration": "9"
+   },
+   "solution": "INAMORATA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Girl who may wish to gulls",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "two girls",
+       "at": 27,
+       "gives": "INA",
+       "note": "Ina is a girl's name, the first of the pair"
+      },
+      {
+       "words": "two girls",
+       "at": 27,
+       "gives": "MO",
+       "note": "Mo is a girl's name, the second of the pair"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returning",
+         "at": 49,
+         "note": "returning means going back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sailor",
+         "at": 42,
+         "gives": "TAR",
+         "note": "a tar is an old informal word for a sailor"
+        }
+       ]
+      },
+      {
+       "words": "fare",
+       "at": 59,
+       "gives": "A",
+       "note": "fare gives up its F to leave are, the metric unit of area, abbreviated to a"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman hopes to trick two friends and a homecoming seaman over a fare.",
+     "walkthrough": "The F lost by 'fare' counts as 6 and moves every letter of 'gulls' on six places, making 'marry'. The definition is then a girl who may wish to marry.",
+     "definitionFit": "Once 'gulls' is changed to 'marry', this is a woman in love, a sweetheart hoping for a wedding."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fare"
+    },
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "F",
+     "at": 59
+    }
    }
   },
   {
@@ -60,7 +157,8 @@
    "clue": {
     "text": "Second dead teenager",
     "enumeration": "3"
-   }
+   },
+   "solution": "NAP"
   },
   {
    "number": 10,
@@ -73,7 +171,8 @@
    "clue": {
     "text": "North American predators fancy bald guys",
     "enumeration": "8"
-   }
+   },
+   "solution": "FISTICAL"
   },
   {
    "number": 11,
@@ -86,6 +185,41 @@
    "clue": {
     "text": "John to see cinema not long ago",
     "enumeration": "6"
+   },
+   "solution": "LATELY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not long ago",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "John",
+       "at": 0,
+       "gives": "LAT",
+       "note": "lat is services' slang for a latrine, as john is American slang for a toilet"
+      },
+      {
+       "words": "to see cinema",
+       "at": 5,
+       "gives": "ELY",
+       "note": "Ely is a cathedral city in England, the see of a bishop; cinema is the spare word this clue gives up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "John went to the pictures recently.",
+     "walkthrough": "'See' is a noun here, a bishop's diocese. 'Cinema' is the whole word this clue must lose, so it plays no part in the parse.",
+     "definitionFit": "Both describe something that happened in recent times."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "see"
+    }
    }
   },
   {
@@ -99,6 +233,29 @@
    "clue": {
     "text": "Be thankful for wound",
     "enumeration": "5"
+   },
+   "solution": "EATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Be thankful for",
+      "at": 0,
+      "meaning": "to give thanks for something, as in being grateful for one's good fortune"
+     },
+     {
+      "text": "wound",
+      "at": 16,
+      "meaning": "an old sense, used by Spenser, of injuring or beating"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The second sense is archaic and is in Chambers. The grid takes another word of the same length, to be deduced from this one.",
+     "definitionFit": "One sense is to praise or give thanks for, and the other is an obsolete verb for thrashing or injuring."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wound"
+    }
    }
   },
   {
@@ -112,6 +269,51 @@
    "clue": {
     "text": "Italian who wrote poetic words to arias too",
     "enumeration": "7"
+   },
+   "solution": "ARIOSTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Italian who wrote poetic words",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 31,
+       "note": "the A taken from arias counts as 1 and moves each letter of to on one place, giving up, which can mean in disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "arias",
+       "at": 34,
+       "gives": "ARIS",
+       "note": "arias gives up one A and leaves these four letters"
+      },
+      {
+       "words": "too",
+       "at": 40
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Italian librettist supplied the lyrics and the songs as well.",
+     "walkthrough": "The surface suggests an opera librettist, but the man is a Renaissance poet. The clue only works once a letter has been moved.",
+     "definitionFit": "He was the Italian Renaissance poet who wrote the epic Orlando Furioso."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "arias"
+    },
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "A",
+     "at": 34
+    }
    }
   },
   {
@@ -138,7 +340,8 @@
    "clue": {
     "text": "Contralto's complaint: I'm not really gorgeous!",
     "enumeration": "7"
-   }
+   },
+   "solution": "IMMERSE"
   },
   {
    "number": 17,
@@ -151,6 +354,52 @@
    "clue": {
     "text": "A skunk and one ai revealing what might be unwelcome in fur",
     "enumeration": "6"
+   },
+   "solution": "ATOCIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "what might be unwelcome in fur",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A skunk",
+       "at": 0,
+       "gives": "ATOC",
+       "note": "atoc, also spelt atok, is a kind of skunk listed in Chambers"
+      },
+      {
+       "words": "one",
+       "at": 12,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "ai",
+       "at": 16,
+       "gives": "A",
+       "note": "ai gives up its I and leaves this single letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two smelly or shaggy animals show the sort of thing nobody wants in a coat.",
+     "walkthrough": "The I lost by 'ai' counts as 9 and moves each letter of 'fur' on nine places, making 'oda', a room in a harem.",
+     "definitionFit": "It is a medical word for female sterility, unwelcome in a harem room, or oda."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fur"
+    },
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "I",
+     "at": 17
+    }
    }
   },
   {
@@ -164,6 +413,53 @@
    "clue": {
     "text": "What owl does about rat in Galloway's yard",
     "enumeration": "6"
+   },
+   "solution": "CREATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What owl does",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 14,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in Galloway's yard",
+       "at": 24,
+       "gives": "CREE",
+       "note": "a cree is a Scots word for a pen or small yard for animals, and Galloway is in Scotland"
+      },
+      {
+       "words": "rat",
+       "at": 20,
+       "gives": "AT",
+       "note": "rat gives up its R and leaves these two letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird of prey deals with a rodent on a Scottish farm.",
+     "walkthrough": "The R lost by 'rat' counts as 18 and moves each letter of 'owl' on eighteen places, making 'God'. What God does is the definition.",
+     "definitionFit": "With 'owl' changed to 'God', the verb is the one in the opening words of Genesis, making heaven and earth."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "owl"
+    },
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "R",
+     "at": 20
+    }
    }
   },
   {
@@ -177,6 +473,63 @@
    "clue": {
     "text": "New tree cut — note first fellers cut deeper",
     "enumeration": "7"
+   },
+   "solution": "REENTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fellers cut deeper",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "first",
+       "at": 20,
+       "note": "first means coming at the front, so this piece leads the charade"
+      }
+     ],
+     "parts": [
+      {
+       "words": "note",
+       "at": 15,
+       "gives": "RE",
+       "note": "re is a note in the sol-fa scale"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "cut",
+         "at": 9,
+         "note": "cut can mean chopped up, so the letters are broken up and put together again"
+        }
+       ],
+       "parts": [
+        {
+         "words": "New",
+         "at": 0,
+         "gives": "N"
+        },
+        {
+         "words": "tree",
+         "at": 4
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Lumberjacks are told to observe a freshly felled tree before sawing further in.",
+     "walkthrough": "'Fellers' is the whole word this clue must lose, so the definition is just 'cut deeper', an engraving term.",
+     "definitionFit": "In engraving, it means to go over lines again on a plate that were not bitten in strongly enough."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
    }
   },
   {
@@ -190,7 +543,8 @@
    "clue": {
     "text": "Silence European greens",
     "enumeration": "4"
-   }
+   },
+   "solution": "LEHR"
   },
   {
    "number": 27,
@@ -203,6 +557,53 @@
    "clue": {
     "text": "Conscript in Oz feared being bullied",
     "enumeration": "7"
+   },
+   "solution": "DRAFTEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Conscript",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "being bullied",
+       "at": 23,
+       "note": "being bullied means being pushed around, so the letters are knocked into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Oz",
+       "at": 13,
+       "gives": "TE",
+       "note": "the E taken from feared counts as 5 and moves each letter of Oz on five places, giving these two"
+      },
+      {
+       "words": "feared",
+       "at": 16,
+       "gives": "FEARD",
+       "note": "feared gives up one E and leaves these five letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young Australian soldier dreaded being picked on.",
+     "walkthrough": "'Oz' suggests an Australian word such as 'nasho', but it is there to be changed by the moving letter.",
+     "definitionFit": "Both are names for a person called up for compulsory military service."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Oz"
+    },
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "E",
+     "at": 17
+    }
    }
   },
   {
@@ -216,6 +617,48 @@
    "clue": {
     "text": "Cooly to search north of the border when Señor imports liquor of French origin",
     "enumeration": "5"
+   },
+   "solution": "SKIRR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cooly to search north of the border",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "imports",
+       "at": 47,
+       "note": "imports means brings in, so one piece takes another inside it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Señor",
+       "at": 41,
+       "gives": "SR",
+       "note": "Sr is the abbreviation for the Spanish title"
+      },
+      {
+       "words": "liquor of French origin",
+       "at": 55,
+       "gives": "KIR",
+       "note": "kir is a French drink of white wine and cassis"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A labourer is to hunt in Scotland while a Spaniard ships in French drink.",
+     "walkthrough": "'Cooly' is the whole word this clue must lose. The verb left is one that Chambers gives for scouring or searching.",
+     "definitionFit": "It is a dialect verb for scouring an area, as someone hunting for something would."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cooly"
+    }
    }
   },
   {
@@ -229,7 +672,8 @@
    "clue": {
     "text": "Busy person, getting ahead of guy on foot, hooted",
     "enumeration": "6"
-   }
+   },
+   "solution": "ENSURE"
   },
   {
    "number": 31,
@@ -242,6 +686,54 @@
    "clue": {
     "text": "Second thoughts on stupidly solemn practice, viz getting married",
     "enumeration": "8"
+   },
+   "solution": "SPOUSAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "viz getting married",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 16,
+       "note": "on can mean next to, so the pieces are set side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Second thoughts",
+       "at": 0,
+       "gives": "S",
+       "note": "S is the abbreviation for second; thoughts is the spare word this clue gives up"
+      },
+      {
+       "words": "stupidly solemn",
+       "at": 19,
+       "gives": "PO",
+       "note": "po is informal for po-faced, stupidly or stuffily solemn"
+      },
+      {
+       "words": "practice",
+       "at": 35,
+       "gives": "USAGE",
+       "note": "usage is customary practice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone hesitates over a pompous ceremony, namely a wedding.",
+     "walkthrough": "'Thoughts' is the whole word this clue must lose, which breaks up the natural phrase 'second thoughts'.",
+     "definitionFit": "It is an old noun for marriage, the act of taking a husband or wife."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Second"
+    }
    }
   },
   {
@@ -255,6 +747,51 @@
    "clue": {
     "text": "Judge all students initially with errors excepted",
     "enumeration": "3"
+   },
+   "solution": "SEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Judge all",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 19,
+         "note": "initially means at the start, so only an opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "students",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "words": "errors excepted",
+       "at": 34,
+       "gives": "EE",
+       "note": "EE is the abbreviation for errors excepted, once put on invoices"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mark every pupil at first, ignoring their mistakes.",
+     "walkthrough": "'All' is the whole word this clue must lose, so the definition is just 'Judge'.",
+     "definitionFit": "Both can mean to consider or regard, as in judging fit to do something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "errors"
+    }
    }
   },
   {
@@ -268,6 +805,47 @@
    "clue": {
     "text": "Baroness Thatcher once and ex Earl Eden — that's two",
     "enumeration": "9"
+   },
+   "solution": "LEADERENE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Baroness Thatcher once",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "that's two",
+       "at": 42,
+       "note": "the X taken from ex counts as 24 and moves each letter of two on, giving rum; that's rum means that's odd, so the letters are in a strange order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "ex Earl Eden",
+       "at": 27,
+       "gives": "EEARLEDEN",
+       "note": "ex gives up its X, and the letters left are used with the rest as printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two former Conservative prime ministers, Margaret Thatcher and Anthony Eden, are counted off.",
+     "walkthrough": "Eden, a British prime minister of the 1950s, became Earl of Avon. Here his name is only letters to rearrange.",
+     "definitionFit": "It was a mocking nickname for Margaret Thatcher while she was Britain's prime minister."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "two"
+    },
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "X",
+     "at": 28
+    }
    }
   },
   {
@@ -281,7 +859,8 @@
    "clue": {
     "text": "Crone's an old one — jug's not right",
     "enumeration": "3"
-   }
+   },
+   "solution": "ILL"
   },
   {
    "number": 2,
@@ -294,7 +873,8 @@
    "clue": {
     "text": "Pooh's friend, quiet in bed",
     "enumeration": "5"
-   }
+   },
+   "solution": "ACTIN"
   },
   {
    "number": 3,
@@ -307,6 +887,71 @@
    "clue": {
     "text": "If getting up after cold, fleece and waterproof is the answer",
     "enumeration": "7"
+   },
+   "solution": "OILSKIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "waterproof is the answer",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 14,
+       "note": "after means following, so one piece comes later than another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cold",
+       "at": 20,
+       "gives": "O",
+       "note": "cold gives up its C to leave old, abbreviated to O"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "getting up",
+         "at": 3,
+         "note": "getting up means rising in a down clue, so what it points at is read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "If",
+         "at": 0,
+         "gives": "LI",
+         "note": "the C taken from cold counts as 3 and moves each letter of If on three places, giving these two"
+        }
+       ]
+      },
+      {
+       "words": "fleece",
+       "at": 26,
+       "gives": "SKIN",
+       "note": "to fleece or skin someone is to swindle them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Anyone climbing out of bed with a chill should put on a warm, rainproof jacket.",
+     "walkthrough": "'Fleece' looks like clothing but is a verb for cheating. 'If' must first be changed by the letter that 'cold' loses.",
+     "definitionFit": "It is a cloth or garment treated so that rain cannot get through."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fleece"
+    },
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "C",
+     "at": 20
+    }
    }
   },
   {
@@ -320,6 +965,57 @@
    "clue": {
     "text": "Reception of Auden's first, however poetic, getting me spuing",
     "enumeration": "6"
+   },
+   "solution": "ATHOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reception",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "first",
+         "at": 21,
+         "note": "first asks for the opening letter only"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Auden's",
+         "at": 13
+        }
+       ]
+      },
+      {
+       "words": "however poetic",
+       "at": 28,
+       "gives": "THO",
+       "note": "tho is a poetic shortening of though, meaning however"
+      },
+      {
+       "words": "me spuing",
+       "at": 52,
+       "gives": "ME",
+       "note": "me is used as it stands; spuing is the spare word this clue gives up"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The way Auden's debut was received made me sick, lyrical as it was.",
+     "walkthrough": "'Spuing' is the whole word this clue must lose. The answer is two words, entered here as one.",
+     "definitionFit": "It is a party or social gathering held in one's own house, to which guests are invited."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Reception"
+    }
    }
   },
   {
@@ -333,6 +1029,29 @@
    "clue": {
     "text": "One foal who draws level",
     "enumeration": "4"
+   },
+   "solution": "TIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One foal who draws",
+      "at": 0,
+      "meaning": "someone who finishes equal or makes a knot; foal is the spare word this clue gives up"
+     },
+     {
+      "text": "level",
+      "at": 19,
+      "meaning": "a row or layer, as in the seating of a stadium"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Foal' is the whole word this clue must lose. 'Draws' is about finishing equal, not pulling or sketching.",
+     "definitionFit": "A person who finishes a game equal shares a spelling with the word for a layer or rank."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "draws"
+    }
    }
   },
   {
@@ -346,6 +1065,55 @@
    "clue": {
     "text": "Scholars bathing, generally accepted in Cam and Dee, undressed",
     "enumeration": "7"
+   },
+   "solution": "ACADEME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scholars bathing",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "generally accepted",
+       "at": 18,
+       "gives": "A",
+       "note": "A is an abbreviation for accepted"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "undressed",
+         "at": 53,
+         "note": "undressed can mean put out of proper order, so the letters are disarranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Cam",
+         "at": 40
+        },
+        {
+         "words": "Dee",
+         "at": 48
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Students go skinny-dipping in two British rivers, and nobody minds.",
+     "walkthrough": "'Bathing' is the whole word this clue must lose. The Cam and the Dee are British rivers, but only their letters matter.",
+     "definitionFit": "It is a collective word for the university world and the learned people in it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "undressed"
+    }
    }
   },
   {
@@ -359,6 +1127,72 @@
    "clue": {
     "text": "Nan not having hand kneaded, true, in creative bake",
     "enumeration": "6"
+   },
+   "solution": "NATURE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "creative bake",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not having",
+         "at": 4,
+         "note": "not having means being without, so something is taken out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Nan",
+         "at": 0
+        },
+        {
+         "words": "hand",
+         "at": 15,
+         "gives": "N",
+         "note": "hand gives up its H to leave and, which is shortened to n as in rock 'n' roll"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "kneaded",
+         "at": 20,
+         "note": "kneaded means worked and pressed like dough, so the letters are worked into a new shape"
+        }
+       ],
+       "parts": [
+        {
+         "words": "true",
+         "at": 29
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Granny would not have her dough worked by hand, true to her inventive baking.",
+     "walkthrough": "The H lost by 'hand' counts as 8 and moves each letter of 'bake' on eight places, making 'jism', which Chambers gives as energy or force.",
+     "definitionFit": "Once 'bake' is changed to 'jism', the phrase means the creative force that shapes the physical world."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bake"
+    },
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "H",
+     "at": 15
+    }
    }
   },
   {
@@ -372,6 +1206,57 @@
    "clue": {
     "text": "Bash on and ax some third person, sparing Roman and English",
     "enumeration": "9"
+   },
+   "solution": "PERSEVERE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bash on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "ax",
+       "at": 12,
+       "gives": "PER",
+       "note": "the A taken from sparing counts as 1 and moves each letter of ax on one place, giving by, which is per"
+      },
+      {
+       "words": "some third person",
+       "at": 15,
+       "gives": "SE",
+       "note": "se is the Latin third-person reflexive pronoun: himself, herself, itself or themselves"
+      },
+      {
+       "words": "sparing Roman",
+       "at": 34,
+       "gives": "VER",
+       "note": "sparing gives up its A to leave spring, and ver is the Latin word for spring"
+      },
+      {
+       "words": "English",
+       "at": 52,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A violent attacker is told to axe someone else but leave a Roman and an English person alone.",
+     "walkthrough": "'Roman' signals Latin. The violence is all in the surface, since 'bash on' only means keep going.",
+     "definitionFit": "Both mean to carry on doggedly with something in spite of difficulty."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bash"
+    },
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "A",
+     "at": 36
+    }
    }
   },
   {
@@ -385,7 +1270,8 @@
    "clue": {
     "text": "High standing in party is very far from mistakable?",
     "enumeration": "8"
-   }
+   },
+   "solution": "RARITIES"
   },
   {
    "number": 13,
@@ -398,6 +1284,52 @@
    "clue": {
     "text": "In my country I ween condition is blindness",
     "enumeration": "9"
+   },
+   "solution": "AMAUROSIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "blindness",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "In my",
+       "at": 0,
+       "gives": "AM",
+       "note": "the N taken from ween counts as 14 and moves each letter of my on fourteen places, giving these two; In only leads into the clue"
+      },
+      {
+       "words": "country",
+       "at": 6,
+       "gives": "A",
+       "note": "A is the international vehicle registration for Austria"
+      },
+      {
+       "words": "I ween condition",
+       "at": 14,
+       "gives": "UROSIS",
+       "note": "ween gives up its N to leave wee, and uro- with -osis makes a mock-medical word for a urinary condition"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "In the speaker's homeland, they believe, a certain state counts as being unable to see.",
+     "walkthrough": "'Ween' is an old word for think, but it has to lose a letter, which turns the condition into a urinary one.",
+     "definitionFit": "It is the medical term for loss of sight without any visible defect in the eye."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ween"
+    },
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "N",
+     "at": 19
+    }
    }
   },
   {
@@ -411,6 +1343,61 @@
    "clue": {
     "text": "Iceland or Hungary Met mistaken liquidly in weather line",
     "enumeration": "8"
+   },
+   "solution": "ISOTHERM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "weather line",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Iceland",
+       "at": 0,
+       "gives": "IS",
+       "note": "IS is the international vehicle registration for Iceland"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "mistaken liquidly",
+         "at": 23,
+         "note": "mistaken means wrong, so the letters are in the wrong order; liquidly is the spare word this clue gives up"
+        }
+       ],
+       "parts": [
+        {
+         "words": "or",
+         "at": 8
+        },
+        {
+         "words": "Hungary",
+         "at": 11,
+         "gives": "H",
+         "note": "H is the international vehicle registration for Hungary"
+        },
+        {
+         "words": "Met",
+         "at": 19
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Forecasters got the rain wrong for one of two European countries.",
+     "walkthrough": "'Liquidly' is the whole word this clue must lose. The Met is Britain's weather office, but here it is just three letters.",
+     "definitionFit": "It is a line on a weather map joining places that have the same temperature."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "line"
+    }
    }
   },
   {
@@ -424,7 +1411,8 @@
    "clue": {
     "text": "Processes of a sort in which Natalie suffers",
     "enumeration": "7"
-   }
+   },
+   "solution": "CONTROL"
   },
   {
    "number": 19,
@@ -437,6 +1425,62 @@
    "clue": {
     "text": "Dog arrived once by gee, lacking focus",
     "enumeration": "7"
+   },
+   "solution": "ARRANGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dog",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "arrived",
+       "at": 4,
+       "gives": "ARR",
+       "note": "arr is the timetable abbreviation for arrived"
+      },
+      {
+       "words": "once by",
+       "at": 12,
+       "gives": "AN",
+       "note": "the G taken from Dog counts as 7 and moves each letter of by on seven places, giving if; an is an old word for if"
+      },
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "lacking focus",
+         "at": 25,
+         "note": "lacking focus means without the centre, so only the outside letters are kept"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gee",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A blurry-eyed hound turned up one day beside a horse.",
+     "walkthrough": "'Dog' loses its G to leave 'Do', which is the real definition.",
+     "definitionFit": "Once 'Dog' has become 'Do', both can mean to organise or see to something, such as flowers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dog"
+    },
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "G",
+     "at": 2
+    }
    }
   },
   {
@@ -450,6 +1494,55 @@
    "clue": {
     "text": "Avon may feature in this river piece (note perfect!)",
     "enumeration": "6"
+   },
+   "solution": "RECIPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Avon may feature in this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "river",
+       "at": 25,
+       "gives": "R"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "note perfect",
+         "at": 38,
+         "note": "note gives up its E to leave not, and something not perfect is flawed, so the letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "piece",
+         "at": 31
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A flawless piece of music about rivers might mention the Avon.",
+     "walkthrough": "The E lost by 'note' counts as 5 and moves each letter of 'Avon' on five places, making 'fats'. Fats may feature in this.",
+     "definitionFit": "Once 'Avon' is changed to 'fats', it is a cook's list of ingredients, which might include butter or lard."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Avon"
+    },
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "E",
+     "at": 41
+    }
    }
   },
   {
@@ -463,7 +1556,8 @@
    "clue": {
     "text": "Can one allow having forward opening?",
     "enumeration": "6"
-   }
+   },
+   "solution": "MEDUSA"
   },
   {
    "number": 25,
@@ -476,6 +1570,49 @@
    "clue": {
     "text": "Inept test piece in E — duet to be transposed",
     "enumeration": "5"
+   },
+   "solution": "ETUDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inept test piece",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "E",
+       "at": 20
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "to be transposed",
+         "at": 29,
+         "note": "transposed means shifted to other positions, so the letters change places"
+        }
+       ],
+       "parts": [
+        {
+         "words": "duet",
+         "at": 24
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clumsy audition work for two players needs moving into another key.",
+     "walkthrough": "'Inept' is the whole word this clue must lose. 'Transposed' suggests a change of musical key, but it moves letters.",
+     "definitionFit": "It is a composition written to exercise or test a player's technique."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "transposed"
+    }
    }
   },
   {
@@ -489,6 +1626,29 @@
    "clue": {
     "text": "Exploits religious work",
     "enumeration": "4"
+   },
+   "solution": "GRUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Exploits",
+      "at": 0,
+      "meaning": "deeds, things that somebody has done"
+     },
+     {
+      "text": "religious work",
+      "at": 9,
+      "meaning": "a book of the New Testament, following the four Gospels"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Exploits' is a plural noun, not a verb. The grid takes another word of the same length, to be deduced from this one.",
+     "definitionFit": "One sense is a person's deeds, and the other is the New Testament book about the apostles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Exploits"
+    }
    }
   },
   {
@@ -502,6 +1662,29 @@
    "clue": {
     "text": "Pheasants maybe observe dog closely",
     "enumeration": "3"
+   },
+   "solution": "EYE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pheasants maybe",
+      "at": 0,
+      "meaning": "a brood of these birds, a variant of nye"
+     },
+     {
+      "text": "observe dog closely",
+      "at": 16,
+      "meaning": "to look at carefully; dog is the spare word this clue gives up"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Dog' is the whole word this clue must lose. The first sense is an old collective noun.",
+     "definitionFit": "It is an old word for a brood of pheasants, and also a verb meaning to watch carefully."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dog"
+    }
    }
   }
  ]
