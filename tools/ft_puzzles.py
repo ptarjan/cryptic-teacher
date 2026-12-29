@@ -356,11 +356,17 @@ COUNT_ALONE = re.compile(r"\(\s*\d{1,2}(?:[,\-–\s]+\d{1,2})*\s*\)")
 GLUED_NUMBER = re.compile(r"\d{1,2}[A-Z‘“'\"][^()]*[a-z]")
 
 
+#: A count ending its line with a dot typed for a comma, "(3.4)".
+DOTTED_COUNT = re.compile(r"(?<=[a-z?!.’'”\"] )\(\d{1,2}(?:[,\-–]\d{1,2})*\.\d{1,2}(?:[.,\-–]\d{1,2})*\)$")
+
+
 def rejoined(lines):
     """`lines` with a count printed on its own line put back on the clue
-    above it (18313's "Unfortunate wordplay for traders?")."""
+    above it (18313's "Unfortunate wordplay for traders?"), and a dotted
+    count given its commas (15350's 4 down)."""
     out = []
     for ln in lines:
+        ln = DOTTED_COUNT.sub(lambda m: m[0].replace(".", ","), ln.rstrip())
         if (out and COUNT_ALONE.fullmatch(ln.strip()) and re.match(r"\d", out[-1])
                 and re.search(r"[a-z]", out[-1]) and not tftt.ENUM.search(out[-1])):
             out[-1] = f"{out[-1]} {ln.strip()}"
@@ -470,11 +476,16 @@ def parse_entries(rendered):
     return got
 
 
+#: One answer broken over two lines inside its own bold, "HERE AND<br />THERE".
+BROKEN_ANSWER = re.compile(r"(<(strong|b)>[A-Z][A-Z'’\- ]*)<br\s*/?>\s*([A-Z][A-Z'’\- ]*</\2>)")
+
+
 def read_counts(rendered, top=MOST_NUMBER):
-    """parse_entries() for clue numbers up to `top`."""
+    """parse_entries() for clue numbers up to `top`. With no count to say how
+    long an answer is, its bold does (BROKEN_ANSWER)."""
     got = read_entries(rendered, top=top)
     if clued(got[0]) < 0.9 * len(got[0]) or not got[0]:
-        bare = read_entries(rendered, bare=True, top=top)
+        bare = read_entries(BROKEN_ANSWER.sub(r"\1 \3", rendered), bare=True, top=top)
         if clued(bare[0]) > clued(got[0]):
             return bare
     return got

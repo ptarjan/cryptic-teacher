@@ -100,6 +100,23 @@ print("NOCOUNT_AFTER", show("""
 <tr><td><strong>09</strong></td><td><strong>LOCUM</strong></td><td>*(<strong>COLUM</strong>&lt;n&gt;)</td></tr>
 </tbody></table>"""))
 
+# FT 18,399 / Guy: no counts, and one answer broken over two lines of its cell.
+print("NOCOUNT_BROKEN", show("""
+<table><tbody><tr><td><strong>DOWN</strong></td></tr>
+<tr><td>7d</td><td><strong>STEAKHOUSE</strong></td><td>Restaurant takes off</td></tr>
+<tr><td></td><td></td><td>[TAKES]* + HOUSE</td></tr>
+<tr><td>8d</td><td><strong>HERE AND<br />
+THERE</strong></td><td><span><u>Scattered</u> 24 4 14 picked up.</span></td></tr>
+<tr><td></td><td></td><td>[ER + EH + T + HERE + AND]&lt;</td></tr>
+</tbody></table>"""))
+
+# FT 15,350 / Crux: a count typed with a dot for its comma.
+print("DOTTED", show("""
+<table><tr><td>DOWN</td></tr>
+<tr><td>4</td><td>ICE SHOW</td><td><span>How the Church is involved in</span><span> popular entertainment </span><span>(3.4)</span></td></tr>
+<tr><td>5</td><td>NOT ONCE</td><td>Neocon and Democrat finally negotiated? Never! (3,4)</td></tr>
+</table>"""))
+
 # Counts printed, answers not in capitals: Independent 8208 / Quixote prints
 # "Facial", Independent 8231 / Nestor ends the wordplay "= PENDULUM".
 print("BYCOUNT", show("""
@@ -313,6 +330,12 @@ check("clues with no count, opening on the number's own line",
 check('clues with no count after the answer, wordplay alone is no clue',
       '1a=ELBOWGREASE|Sally Bowles missing start of stage musical – it’s hard work (5,6); 7a=DUE|Short song expected (3); 9a=LOCUM|None',
       field('NOCOUNT_AFTER'))
+check('clues with no count: an answer broken over two lines is one answer (ftcryptic-18399)',
+      '7d=STEAKHOUSE|Restaurant takes off (10); 8d=HEREANDTHERE|Scattered 24 4 14 picked up. (4,3,5)',
+      field('NOCOUNT_BROKEN'))
+check('a count typed with a dot is read with its comma (ftcryptic-15350)',
+      '4d=ICESHOW|How the Church is involved in popular entertainment (3,4); 5d=NOTONCE|Neocon and Democrat finally negotiated? Never! (3,4)',
+      field('DOTTED'))
 check("an answer not in capitals read off the clue's count",
       '1a=FACIAL|Beauty treatment? Female having a cold one gets a line reduced (6); 12a=JEANPAULSARTRE|A learner just getting excited about the old man who was a philosopher? (4-4,6); 6d=PENDULUM|Vacillator‘s choice about finishing university(8)',
       field('BYCOUNT'))
