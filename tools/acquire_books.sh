@@ -4,7 +4,7 @@
 #
 #     tools/acquire_books.sh                 # a tick: start every due unit, detached; returns in seconds
 #     tools/acquire_books.sh --reads [DIR]   # file the saved book texts, then read every due book (no login)
-#     tools/acquire_books.sh unit <key>      # one unit, in a tree of its own (what a tick starts)
+#     tools/acquire_books.sh unit <key>      # one unit, as a tick starts it (lock, tree, limit, ledger)
 #     python3 tools/unit_queue.py status books
 #
 # The unit: read:<id> reads one book from its text on disk, its grid searches
@@ -34,17 +34,14 @@ REPO="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$REPO" || exit 1
 # --reads [DIR]: no login at all. Files the texts tools/borrow_book_texts.py saved
 # in DIR (book_queue.py --adopt), then reads, files and pushes every book whose
-# text is on disk and due, one `unit read:<id>` at a time through the same units a
-# tick starts (tools/unit_queue.py run: lock, tree, time limit, ledger; `unit
-# read:<id>` below). The borrowing is tools/borrow_book_texts.py, which drives a
+# text is on disk and due, one `unit read:<id>` at a time, each run as a tick's
+# is (below). The borrowing is tools/borrow_book_texts.py, which drives a
 # tab the owner signed in to archive.org with the vault; nothing here holds a login.
 if [ "${1:-}" = --reads ]; then
   tools_dir="$REPO/tools"
-  read -r read_secs < <(PYTHONPATH="$tools_dir" python3 -c 'import book_units as b; print(b.READ_SECONDS)') || exit 1
   [ -z "${2:-}" ] || python3 "$tools_dir/book_queue.py" --adopt "$2" || exit 1
   for b in $(python3 "$tools_dir/book_queue.py" --reread); do
-    python3 "$tools_dir/unit_queue.py" run --timeout "$read_secs" --cls read books "read:$b" -- \
-      bash "$REPO/tools/acquire_books.sh" unit "read:$b" || echo "reads: read of $b exited $?" >&2
+    bash "$REPO/tools/acquire_books.sh" unit "read:$b" || echo "reads: read of $b exited $?" >&2
   done
   echo "reads: nothing more due"
   exit 0
@@ -89,9 +86,11 @@ if [ $# -eq 0 ]; then
   # shellcheck disable=SC2034  # put off while the machine is starved; the main checkout is followed by longer jobs
   CT_TICK=1 CT_NO_FOLLOW=1
 fi
-# A unit the queue did not start takes a tree of its own: in the tick's it wrote every puzzle out
-# as a second copy, for the next tick to delete, and held every tick up for as long as it ran.
-[ "${1:-}" = unit ] && [ "${CT_IN_WORKTREE:-0}" != 1 ] && export CT_JOB="${CT_JOB:-acquire_hand}"
+# A unit the queue did not start (no CT_JOB) goes through the queue first: in the tick's tree it
+# widened it to every puzzle and held every tick up for as long as it ran.
+if [ "${1:-}" = unit ] && [ -n "${2:-}" ] && [ "${CT_IN_WORKTREE:-0}" != 1 ] && [ -z "${CT_JOB:-}" ]; then
+  exec python3 "$REPO/tools/unit_queue.py" hand books "$2"
+fi
 . "$(dirname "$0")/nightly_worktree.sh"
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$REPO" || exit 1

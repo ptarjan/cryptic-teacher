@@ -40,7 +40,8 @@ READ_SECONDS = 5400 + 900
 
 
 def unit(key, **kw):
-    return Unit(key=key, argv=["bash", str(main_checkout() / SCRIPT), "unit", key], **kw)
+    """The unit of `key`, as a tick starts it and as one started by hand (unit_queue.hand)."""
+    return Unit(key=key, argv=["bash", str(main_checkout() / SCRIPT), "unit", key], timeout=READ_SECONDS, cls="read", **kw)
 
 
 def listed(*args):
@@ -58,6 +59,6 @@ def plan(ledger, now):
         key = f"read:{book}"
         started = (ledger.last_start.get(key) or {}).get("at", 0)
         asked = datetime.datetime.fromisoformat(max(queue.REREAD_BEFORE, book_mends.since(book))).timestamp()
-        out.append(unit(key, timeout=READ_SECONDS, cls="read", every=0 if started < asked else None,
+        out.append(unit(key, every=0 if started < asked else None,
                         why="its text is on disk and it is due"))
     return out

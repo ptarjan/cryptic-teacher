@@ -6,6 +6,7 @@
     python3 tools/unit_queue.py status <queue>             # each unit's last outcome, and what runs now
     python3 tools/unit_queue.py running <queue> <key>      # exit 0 when that unit runs now (its lock is held)
     python3 tools/unit_queue.py run --timeout S [--cls C] <queue> <key> -- <argv...>   # one unit (what tick starts)
+    python3 tools/unit_queue.py hand <queue> <key>         # one unit by hand, as the queue's unit(key) has it
 
 The queues are the nightly's (tools/daily_units.py, run by
 tools/daily_update.sh) and the archive.org books' (tools/book_units.py, run by
@@ -654,7 +655,7 @@ SETUP_MAX = 1800
 PEAK_EVERY = 10
 
 
-def run(queue, key, timeout, cls, argv, tag="", light=False, tools_only=False):
+def run(queue, key, timeout, cls, argv, tag="", light=False, tools_only=False, hand=False):
     """One unit in the foreground: its lock, a tree, its time limit, its rows.
     The limit counts from when its tree is ready (UNIT_READY, written by
     tools/nightly_worktree.sh): on a busy disk that alone has taken 12 minutes.
@@ -680,8 +681,10 @@ def run(queue, key, timeout, cls, argv, tag="", light=False, tools_only=False):
     if getattr(mod, "SLOTS", 0):
         fd, tree = take_slot(mod, tools_only)
         if fd is None:
-            log(f"[{key}] every one of the {mod.TOOLS_SLOTS if tools_only else mod.SLOTS} {mod.TOOLS_TREE if tools_only else mod.TREE} trees is busy (or unmade, the disk being short); the next tick starts it")
-            return 0
+            log(f"[{key}] every one of the {mod.TOOLS_SLOTS if tools_only else mod.SLOTS} {mod.TOOLS_TREE if tools_only else mod.TREE} trees is busy (or unmade, the disk being short); "
+                + ("NOTHING RAN: run it again when `unit_queue.py status " + queue + "` shows a tree free" if hand else "the next tick starts it"))
+            # By hand, a 0 would read as the unit done.
+            return LEASE_BUSY if hand else 0
         env["CT_JOB"] = tree
         if tools_only:   # tools/ alone; the main checkout is brought up to date by the jobs that need it whole
             env["CT_SPARSE"], env["CT_NO_FOLLOW"] = "tools", "1"
@@ -812,6 +815,13 @@ def run(queue, key, timeout, cls, argv, tag="", light=False, tools_only=False):
     return rc
 
 
+def hand(queue, key):
+    """One unit somebody starts himself, run as a tick's is: its lock, a slot tree, its limit and its rows.
+    For a queue whose module has unit(key)."""
+    unit = queue_module(queue).unit(key)
+    return run(queue, key, unit.timeout, unit.cls, unit.argv, hand=True)
+
+
 def status(queue):
     ledger = Ledger(queue)
     running, queued = ledger.running_units(), ledger.waiting_units()
@@ -841,6 +851,9 @@ def main(argv=None):
     w = sub.add_parser("running")  # exit 0 when the unit's lock is held now
     w.add_argument("queue")
     w.add_argument("key")
+    h = sub.add_parser("hand")
+    h.add_argument("queue")
+    h.add_argument("key")
     r = sub.add_parser("run")
     r.add_argument("queue")
     r.add_argument("key")
@@ -860,6 +873,8 @@ def main(argv=None):
         return 0
     if args.cmd == "running":
         return 0 if Ledger(args.queue).running(args.key) else 1
+    if args.cmd == "hand":
+        return hand(args.queue, args.key)
     if args.cmd == "plan":
         mod = queue_module(args.queue)
         for unit, why in due_units(mod, Ledger(args.queue)):

@@ -266,9 +266,11 @@ SLOTS = 2
 TREE = "slot"
 TOOLS_SLOTS = 1
 TOOLS_TREE = "small"
-def plan(ledger, now):
+def unit(key, **kw):
     job = os.path.join(os.environ["CT_MAIN_CHECKOUT"], "tools", "slotjob.sh")
-    return [Unit(key=k, argv=["bash", job], timeout=60, light=k == "u4", tools_only=k == "u4") for k in ("u1", "u2", "u3", "u4")]
+    return Unit(key=key, argv=["bash", job], timeout=60, **kw)
+def plan(ledger, now):
+    return [unit(k, light=k == "u4", tools_only=k == "u4") for k in ("u1", "u2", "u3", "u4")]
 PY
 export CT_MAIN_CHECKOUT="$tmp/repo"
 out=$(q tick slots)
@@ -314,4 +316,13 @@ trees=$(grep -o "in slot-[12] main repo job unset" "$log" | sort -u | wc -l || t
 [ "$trees" = 2 ] || { cat "$log"; fail "the two units did not run in trees slot-1 and slot-2, each with the main checkout's state and CT_JOB kept from their children"; }
 out=$(q tick slots)
 grep -q "start u3" <<<"$out" || fail "u3 did not start once a tree was free: $out"
+for _ in $(seq 600); do [ "$(grep -c 'end: rc=0' "$log")" = 4 ] && break; sleep 0.2; done
+# By hand, a unit runs in a slot tree with its rows, not in a tree named for the script.
+out=$(q hand slots byhand)
+grep -qE "in slot-[12] main repo job unset" <<<"$out" || fail "a hand start did not run in a slot tree: $out"
+grep -q '"key": *"byhand", *"event": *"end"' "$UNIT_QUEUE_STATE/slots.jsonl" || fail "a hand start left no end row"
+# With every tree's lease taken it says nothing ran, and does not exit 0.
+rc=0
+out=$(flock "$tmp/repo/.slot-1.tree.lock" flock "$tmp/repo/.slot-2.tree.lock" python3 tools/unit_queue.py hand slots nofree) || rc=$?
+[ "$rc" = 75 ] && grep -q "NOTHING RAN" <<<"$out" || fail "a hand start with every tree busy exited $rc: $out"
 echo "unit_queue: ok"

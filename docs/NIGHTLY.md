@@ -215,6 +215,9 @@ backlog to it and annotate only new arrivals, so the two never buy the same
 puzzle, and both leave one the burn has lent to a cloud session
 (`docs/cloud-workers.md`, off unless its setting says otherwise). `cryptic-books` (`*/10 * * * *`, `tools/acquire_books.sh`) is the same
 shape: one book's read a unit (`tools/book_units.py`).
+`tools/acquire_books.sh unit <key>` typed by hand goes through the queue too
+(`unit_queue.py hand`): the unit's lock, a slot tree, its limit and ledger rows.
+It exits 75, having run nothing, when every tree is busy.
 
 The frequent ticks check for work before their worktree setup (a fetch, the
 main checkout's follow, a `reset --hard` of the whole tree: ~3 s of CPU each):
