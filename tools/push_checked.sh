@@ -75,9 +75,8 @@ lap() {
 
 # remote <git args>: git on master's side. Trees that share one clone share its hundreds of refs, and a fetch there reads
 # the commit of each (33 s of a 51 s fetch, the server's disk busy), reads the whole index, and loses the lock on
-# origin/master to any other tree's fetch. So there it runs in a git folder of this tree's
-# own, holding one ref, master, over the clone's object store. A lone clone (a workflow's, often shallow) has none of that
-# and uses itself.
+# origin/master to any other tree's fetch. So there it runs in a git folder of this tree's own, holding one ref, master,
+# over the clone's object store. A lone clone (a workflow's, often shallow) has none of that and uses itself.
 own="" from=origin to=origin
 if [ -d "$common/worktrees" ] && [ ! -e "$common/shallow" ]; then
   own=$(git rev-parse --path-format=absolute --git-path push-store)
@@ -272,10 +271,16 @@ exec 9>&-
 
 # git's own push notes this for a remote it knows by name. Not over a ref that moved meanwhile, which is newer.
 [ -z "$own" ] || git update-ref refs/remotes/origin/master "$out" "$seen" 2>/dev/null || true
-# --keep: edits in the tree stay, and where they are in files the push changed, the tree stays behind instead.
+# move_tree: HEAD, the index and the files go from $mine to $out. Edits in the tree stay; where they are in files the push
+# changed, nothing moves. As `git reset --keep`, less its read of every folder of the new commit (97 s of cold disk; this
+# reads those that differ).
+move_tree() {
+  git read-tree -m -u "$mine" "$out" && git update-ref -m "push_checked: replayed on master" HEAD "$out" "$mine"
+}
 if [ "$out" != "$mine" ]; then
   echo "push_checked: pushed $(git rev-parse --short "$out"); moving this tree to it" >&2
-  git reset -q --keep "$out" >&2 ||
+  # A file touched but not changed looks like an edit until the index is refreshed.
+  move_tree 2>/dev/null || { git update-index -q --refresh >/dev/null; move_tree >&2; } ||
     echo "push_checked: this tree has edits in the way and stays on $(git rev-parse --short HEAD)" >&2
   lap; echo "push_checked: tree moved in $took" >&2
 fi
