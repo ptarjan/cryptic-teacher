@@ -1,5 +1,5 @@
 #!/bin/bash
-# Ship local work to origin/master: optional commit, fetch, push, rebase-retry.
+# Ship local work to origin/master: optional commit, checks, then fetch, replay and push.
 #
 #     tools/push_checked.sh [-m "<message>"] [--wait]
 #
@@ -8,20 +8,25 @@
 #     tools/push_checked.sh --wait          # then block on tools/ci_wait.sh (or CI_WAIT=1)
 #
 # -m commits only the staged changes (nothing is staged for you). With nothing staged
-# and nothing unpushed it says so and fails. The push is `git push origin HEAD:master`.
-# First tools/push_checks.py reads the files the unpushed commits change (a few seconds,
-# once, not again per rebase); what it refuses is not pushed. On a non-fast-forward reject it fetches, runs
-# `git rebase FETCH_HEAD` and retries, up to PUSH_TRIES (default 3) pushes, pausing
-# 1..PUSH_BACKOFF_MAX seconds (default 5) before each retry so jobs that lost the
-# same race do not collide again; a rebase conflict is aborted cleanly and reported.
+# and nothing unpushed it says so and fails.
+# First tools/push_checks.py reads the files the unpushed commits change (once, not again per try); what it
+# refuses is not pushed. Then, one tree of this clone at a time (a lock), a try fetches master, replays the
+# commits onto it and pushes them, up to PUSH_TRIES (default 3) times: a try is lost only to a pusher elsewhere
+# (a scheduled workflow) that lands between its fetch and its push. A conflict is reported, and any failure
+# leaves the commits and the tree as they were.
+#
+# A try is a few seconds, whatever the server's load: it works on git objects alone (`git merge-tree`, as
+# tools/push_puzzle_commit.sh does), with no index read and no file written, and fetches past the clone's other
+# refs (`remote` below). The tree moves to what was pushed once, at the end. Each try's times go to stderr.
+#
 # The scheduled workflows that commit fetched data call this with PUSH_TRIES=8 and
-# nothing else: this script is the only place the rebase/retry policy lives. Run
+# nothing else: this script is the only place the retry policy lives. Run
 # under GitHub Actions it also writes the failure as an ::error:: annotation.
 #
 # PUSH_SKIP_CONFLICTS=1, only for scheduled workflows whose commits a later run fetches
-# again (daily-units, fetch-puzzles): the rebase runs with .gitattributes' field-level
-# merge drivers (tools/json_merge.py), and a commit that still conflicts is left out
-# whole, the rest rebased and pushed. Each one left out is named, with its files, in a
+# again (daily-units, fetch-puzzles): a commit that conflicts, .gitattributes'
+# field-level merge drivers (tools/json_merge.py) included, is left out whole, the
+# rest replayed and pushed. Each one left out is named, with its files, in a
 # ::warning::. No conflict is resolved by taking a file from one side.
 #
 # A puzzle these commits file that copies one pushed since they were made (a Canberra Times reprint and its Guardian
@@ -58,16 +63,51 @@ while [ $# -gt 0 ]; do
   esac
 done
 
-# Every tree shares the origin/master ref, so a fetch loses to another tree's at the same moment.
+common=$(git rev-parse --path-format=absolute --git-common-dir) || fail 1 "not a git repository"
+
+# remote <git args>: git on master's side. Trees that share one clone share its hundreds of refs, and a fetch there reads
+# the commit of each (33 s of a 51 s fetch, the server's disk busy), checks what came against all of them, reads the whole
+# index, and loses the lock on origin/master to any other tree's fetch. So there it runs in a git folder of this tree's
+# own, holding one ref, master, over the clone's object store. A lone clone (a workflow's, often shallow) has none of that
+# and uses itself.
+own="" from=origin to=origin
+if [ -d "$common/worktrees" ] && [ ! -e "$common/shallow" ]; then
+  own=$(git rev-parse --path-format=absolute --git-path push-store)
+  from=$(git remote get-url origin) && to=$(git remote get-url --push origin) || fail 1 "no remote named origin"
+  [ -f "$own/HEAD" ] || git init -q --bare --template= "$own" >&2 || fail 1 "could not make $own"
+fi
+remote() {
+  # fd 9 is the turn (take_turn): nothing git leaves running may keep it.
+  if [ -n "$own" ]; then
+    GIT_DIR="$own" GIT_OBJECT_DIRECTORY="$common/objects" git -c gc.auto=0 -c maintenance.auto=false "$@" 9>&-
+  else
+    git "$@" 9>&-
+  fi
+}
+# Fetches start from what the clone already has of master.
+if [ -n "$own" ] && seen=$(git rev-parse -q --verify refs/remotes/origin/master); then
+  remote update-ref refs/heads/master "$seen" >&2
+fi
+
+# fetch_master: $onto becomes master's tip.
+fetch_master() {
+  if [ -n "$own" ]; then
+    remote fetch -q --no-tags "$from" +refs/heads/master:refs/heads/master >&2 &&
+      onto=$(remote rev-parse --verify refs/heads/master)
+  else
+    remote fetch -q origin master >&2 && onto=$(git rev-parse --verify FETCH_HEAD)
+  fi
+}
+
 for try in 1 2 3; do
-  git fetch -q origin master >&2 && break
+  fetch_master && break
   [ "$try" = 3 ] && fail 1 "git fetch failed"
   sleep 2
 done
 
 if [ "$have_msg" = 1 ]; then
   if git diff --cached --quiet; then
-    if [ -z "$(git rev-list origin/master..HEAD)" ]; then
+    if [ -z "$(git rev-list "$onto..HEAD")" ]; then
       fail 1 "nothing staged and nothing unpushed"
     fi
     echo "nothing staged; pushing the unpushed commits" >&2
@@ -82,104 +122,158 @@ if [ "$have_msg" = 1 ]; then
   fi
 fi
 
-if [ -z "$(git rev-list origin/master..HEAD)" ]; then
+if [ -z "$(git rev-list "$onto..HEAD")" ]; then
   echo "nothing to push" >&2
 else
-  git log --format='%h %s' origin/master..HEAD >&2
-  python3 "$here/push_checks.py" origin/master >&2 || fail 4 "push_checks refused the commits (see above)"
+  git log --format='%h %s' "$onto..HEAD" >&2
+  python3 "$here/push_checks.py" "$onto" >&2 || fail 4 "push_checks refused the commits (see above)"
 fi
 
-# The drivers are named per command: a runner's clone has none configured, so git would
-# line-merge the puzzle files.
-merge_git() {
-  # Commits of puzzles rebase with git's rename guess off: it pairs one puzzle with another (tools/follow_renames.py).
-  local guess=()
-  [ -z "$(git diff --name-only origin/master...HEAD -- puzzles 2>/dev/null)" ] || guess=(-c merge.renames=false)
-  git "${guess[@]}" -c "merge.puzzle-json.driver=python3 '$here/json_merge.py' --puzzle %O %A %B" \
-      -c "merge.json-keys.driver=python3 '$here/json_merge.py' %O %A %B" "$@"
+# The commits as made, and the master commit they were made on.
+mine=$(git rev-parse HEAD)
+since=$(git merge-base "$mine" "$onto") || fail 1 "these commits share no history with master"
+# Commits of puzzles merge with git's rename guess off: it pairs one puzzle with another (tools/follow_renames.py).
+guess=()
+git diff-tree -r --quiet "$since" "$mine" -- puzzles || guess=(-X no-renames)
+
+# take_turn: hold the clone's push lock (fd 9) until it is closed, so its trees do not make each other's tries stale.
+# flock(2) by python, as macOS has no flock(1). A tree stuck in its push must not stop the rest: after PUSH_TURN_WAIT
+# seconds this one goes on without the lock, where the worst is a lost try.
+take_turn() {
+  exec 9>>"$common/push_checked.lock"
+  python3 -c '
+import fcntl, signal, sys
+try:
+    fcntl.flock(9, fcntl.LOCK_EX | fcntl.LOCK_NB)
+except BlockingIOError:
+    print("push_checked: waiting for another tree to finish its push", file=sys.stderr, flush=True)
+    signal.signal(signal.SIGALRM, lambda *_: sys.exit(1))
+    signal.alarm(int(sys.argv[1]))
+    fcntl.flock(9, fcntl.LOCK_EX)
+' "${PUSH_TURN_WAIT:-300}" || echo "push_checked: no turn in ${PUSH_TURN_WAIT:-300}s; pushing without it" >&2
 }
 
-abort_rebase() {
-  git rebase --abort >&2 2>/dev/null
-  fail 3 "rebase conflict, aborted"
+# recommit <commit> <tree> <parent>: <commit>'s author and message on <tree>.
+recommit() {
+  local who sign=()
+  mapfile -t who < <(git log -1 --date=raw --format='%an%n%ae%n@%ad' "$1")
+  [ "$(git config --bool commit.gpgsign)" != true ] || sign=(-S)
+  git cat-file commit "$1" | sed '1,/^$/d' |
+    GIT_AUTHOR_NAME=${who[0]} GIT_AUTHOR_EMAIL=${who[1]} GIT_AUTHOR_DATE=${who[2]} \
+      git commit-tree "${sign[@]}" "$2" -p "$3"
 }
 
-# rebase_skipping <onto>: rebase, leaving out each commit that conflicts.
-rebase_skipping() {
-  local files said
-  merge_git rebase -q "$1" >&2 && return 0
-  while [ -d "$(git rev-parse --git-path rebase-merge)" ]; do
-    files="$(git diff --name-only --diff-filter=U | tr '\n' ' ')"
-    # No conflicted file: it stopped for some other reason, which is not ours to skip.
-    [ -n "$files" ] || abort_rebase
-    said="skipped commit $(git log -1 --format='%h "%s"' REBASE_HEAD), not pushed."
-    said="$said Conflicted: $files"
-    said="$said(all its files: $(git diff-tree --no-commit-id --name-only -r REBASE_HEAD | tr '\n' ' '))"
-    echo "::warning::push_checked: $said" >&2
-    [ -z "${GITHUB_STEP_SUMMARY:-}" ] || echo "- push_checked: $said" >> "$GITHUB_STEP_SUMMARY"
-    merge_git rebase --skip >&2 && return 0
+# left_out <commit> <file>...: name a commit that conflicts and is not pushed.
+left_out() {
+  local said
+  said="skipped commit $(git log -1 --format='%h "%s"' "$1"), not pushed. Conflicted: ${*:2} "
+  said="$said(all its files: $(git diff-tree --no-commit-id --name-only -r "$1" | tr '\n' ' '))"
+  echo "::warning::push_checked: $said" >&2
+  [ -z "${GITHUB_STEP_SUMMARY:-}" ] || echo "- push_checked: $said" >> "$GITHUB_STEP_SUMMARY"
+}
+
+# replay: $tip becomes its commits since $base on $onto, and $base is $onto. As `git rebase` does, it leaves out merges,
+# a commit master already has and one that changes nothing there. The merge drivers are named per command: a runner's
+# clone has none configured, so git would line-merge the puzzle files. Where git fails, both stay as they were.
+replay() {
+  local c commits merged rc tree files prev=$onto
+  [ "$base" != "$onto" ] || return 0
+  commits=$(git rev-list --reverse --topo-order --no-merges --right-only --cherry-pick "$onto...$tip") || return 1
+  for c in $commits; do
+    merged=$(git -c "merge.puzzle-json.driver=python3 '$here/json_merge.py' --puzzle %O %A %B" \
+                 -c "merge.json-keys.driver=python3 '$here/json_merge.py' %O %A %B" \
+                 merge-tree --write-tree --name-only "${guess[@]}" --merge-base "$c^" "$prev" "$c"); rc=$?
+    tree=${merged%%$'\n'*}
+    if [ "$rc" = 1 ]; then
+      mapfile -t files < <(sed -n '2,/^$/{/./p}' <<<"$merged")
+      [ "${PUSH_SKIP_CONFLICTS:-}" = 1 ] ||
+        fail 3 "rebase conflict in ${files[*]} ($(git log -1 --format='%h "%s"' "$c")); nothing pushed, the commits are kept"
+      left_out "$c" "${files[@]}"
+      continue
+    fi
+    [ "$rc" = 0 ] || { echo "push_checked: git merge-tree ended $rc on $c" >&2; return 1; }
+    if [ "$tree" = "$(git rev-parse "$prev^{tree}")" ] &&
+       [ "$(git rev-parse "$c^{tree}")" != "$(git rev-parse "$c^^{tree}")" ]; then
+      continue
+    fi
+    prev=$(recommit "$c" "$tree" "$prev") || return 1
   done
-  fail 3 "rebase failed"
+  tip=$prev base=$onto
 }
 
-# fold_met <base>: the unpushed commits on <base>, with the puzzles that copy one pushed since they were made ($since)
-# folded, or held out and named in $held (tools/push_fold.py, as the puzzle filers' push asks it). $unfolded is what HEAD
-# was: another try starts from there. A check that fails leaves the commits as they are.
-held="" unfolded=""
+# fold_met: $out is $tip, with the puzzles that copy one pushed since they were made ($since) folded, or held out and
+# named in $held (tools/push_fold.py, as the puzzle filers' push asks it). A check that fails leaves the commits as they are.
 fold_met() {
-  local out sha
-  held="" unfolded=""
-  [ -f "$here/push_fold.py" ] && [ -n "$since" ] || return 0
-  git diff --quiet "$1" HEAD -- puzzles && return 0
-  if ! out=$(python3 "$here/push_fold.py" "$1" HEAD "$since") ||
-     ! sha=$(git rev-parse -q --verify "$(head -n 1 <<<"$out")^{commit}"); then
+  local said sha
+  held="" out=$tip
+  [ -f "$here/push_fold.py" ] || return 0
+  git diff-tree -r --quiet "$onto" "$tip" -- puzzles && return 0
+  if ! said=$(python3 "$here/push_fold.py" "$onto" "$tip" "$since") ||
+     ! sha=$(git rev-parse -q --verify "$(head -n 1 <<<"$said")^{commit}"); then
     echo "push_fold.py gave no commit; pushing without it" >&2; return 0
   fi
-  [ "$sha" != "$(git rev-parse HEAD)" ] || return 0
-  unfolded=$(git rev-parse HEAD)
-  git merge -q --ff-only "$sha" >&2 || fail 3 "the fold $sha does not go onto this tree"
-  held=$(sed 1d <<<"$out")
+  [ "$sha" != "$tip" ] || return 0
+  out=$sha
+  held=$(sed 1d <<<"$said")
 }
 
 # tell_held: once pushed, name each puzzle held out.
 tell_held() {
   [ -n "$held" ] || return 0
-  local kept="refs/push-held/$unfolded"
-  git update-ref "$kept" "$unfolded"
+  local kept="refs/push-held/$tip"
+  git update-ref "$kept" "$tip"
   sed 's/^/::warning::push_checked: /' <<<"$held" >&2
   ( . "$here/alert.sh" && ALERT_KEY="push-rows $held" alert "push_checked: puzzles that copy another filed meanwhile were left off master; they are in $kept, and the rest went out.
 $held" ) >&2 || true
 }
 
-since=$(git merge-base HEAD origin/master 2>/dev/null)
-# Commits on master's tip may have been made before it moved there (their tree was rebased by hand).
-[ "$since" != "$(git rev-parse origin/master)" ] || fold_met "$since"
+# lap: the seconds since the last lap, into $took.
+clock=${EPOCHREALTIME/[.,]/}
+lap() {
+  local now=${EPOCHREALTIME/[.,]/}
+  took=$(((now - clock) / 100000))
+  took="$((took / 10)).$((took % 10))s" clock=$now
+}
+
+# one_try: fetch, replay, fold, push. $why is what stopped it.
+one_try() {
+  local times rc
+  why="git fetch failed"; fetch_master || { sleep "$n"; return 1; }
+  # Refused with master where it was: no race, so not asked again at once.
+  [ "$onto" != "$refused_on" ] || sleep "$n"
+  lap; times="fetch $took"
+  why="git could not replay the commits"; replay || return 1
+  lap; times="$times, replay $took"
+  fold_met
+  lap; times="$times, fold $took"
+  why="push rejected"
+  seen=$(git rev-parse -q --verify refs/remotes/origin/master)
+  remote push -q "$to" "$out:refs/heads/master" >&2; rc=$?
+  lap; times="$times, push $took"
+  [ "$rc" = 0 ] || { refused_on=$onto; times="$times, rejected"; }
+  echo "push_checked: try $n of $tries: $times" >&2
+  return "$rc"
+}
+
+tip=$mine base=$since refused_on="" n=1
 tries="${PUSH_TRIES:-3}"
-n=0
-while :; do
+take_turn
+lap; echo "push_checked: its turn after $took" >&2
+until one_try; do
+  [ "$n" -lt "$tries" ] || fail 1 "$why after $n tries; the commits are kept"
   n=$((n + 1))
-  if git push -q origin HEAD:master >&2; then
-    break
-  fi
-  [ "$n" -lt "$tries" ] || fail 1 "push rejected after $n tries"
-  echo "push $n of $tries rejected; rebasing onto the new tip" >&2
-  sleep $((RANDOM % ${PUSH_BACKOFF_MAX:-5} + 1))
-  # fetch + rebase FETCH_HEAD, not pull: pull --rebase fails in a detached lease tree
-  # ("no candidate for rebasing").
-  git fetch -q origin master >&2 || { echo "fetch failed; trying again" >&2; continue; }
-  onto=$(git rev-parse FETCH_HEAD)
-  [ -z "$unfolded" ] || git reset -q --keep "$unfolded" >&2 || fail 3 "could not go back to $unfolded"
-  if [ "${PUSH_SKIP_CONFLICTS:-}" = 1 ]; then
-    rebase_skipping "$onto"
-  else
-    git rebase -q "$onto" >&2 || abort_rebase
-  fi
-  fold_met "$onto"
 done
+exec 9>&-
+
+# git's own push notes this for a remote it knows by name. Not over a ref that moved meanwhile, which is newer.
+[ -z "$own" ] || git update-ref refs/remotes/origin/master "$out" "$seen" 2>/dev/null || true
+# --keep: edits in the tree stay, and where they are in files the push changed, the tree stays behind instead.
+[ "$out" = "$mine" ] || git reset -q --keep "$out" >&2 ||
+  echo "push_checked: pushed, but this tree has edits in the way and stays on $(git rev-parse --short HEAD)" >&2
 tell_held
 
 # Opt-in only, so burn and other automated callers never block: --wait or CI_WAIT=1.
 if [ "$wait_ci" = 1 ]; then
-  "$here/ci_wait.sh" "$(git rev-parse HEAD)" >&2 || fail $? "ci_wait failed"
+  "$here/ci_wait.sh" "$out" >&2 || fail $? "ci_wait failed"
 fi
-echo "PUSHED $(git rev-parse --short HEAD)"
+echo "PUSHED $(git rev-parse --short $out)"

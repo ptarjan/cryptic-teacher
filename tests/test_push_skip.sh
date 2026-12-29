@@ -4,7 +4,7 @@
 #     bash tests/test_push_skip.sh
 #
 # Rebuilds 2026-12-26's daily units in a scratch repo: master answers and annotates a puzzle
-# the run also answered. Without PUSH_SKIP_CONFLICTS the push aborts; with it, the run's other
+# the run also answered. Without PUSH_SKIP_CONFLICTS the push fails; with it, the run's other
 # commits land, master's puzzle stands, and the commit left out is named. A puzzle whose two
 # sides changed different fields is merged by tools/json_merge.py, not left out.
 set -uo pipefail
@@ -16,7 +16,6 @@ sand=$(mktemp -d)
 trap 'rm -rf "$sand"' EXIT
 export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@t
 unset GITHUB_ACTIONS GITHUB_STEP_SUMMARY CI_WAIT PUSH_SKIP_CONFLICTS
-export PUSH_BACKOFF_MAX=1
 
 puzzle() { # puzzle <file> <origin of the answer> <answer> <annotation or ""> [<setter>]
   python3 - "$@" <<'EOF'
@@ -69,7 +68,8 @@ cd "$sand/strict" || exit 1
 run_commits
 before=$(git rev-parse HEAD)
 out=$(tools/push_checked.sh 2>"$sand/strict.err"); rc=$?
-check "by default a conflict fails the push" "$rc $out" "3 FAILED rebase conflict, aborted"
+check "by default a conflict fails the push" "$rc $out" \
+  "3 FAILED rebase conflict in puzzles/x/x-1.json ($(git log -1 --format='%h "%s"' HEAD~2)); nothing pushed, the commits are kept"
 check "and leaves the commits where they were" "$(git rev-parse HEAD)" "$before"
 
 cd "$sand/run" || exit 1

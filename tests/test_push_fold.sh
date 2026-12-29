@@ -11,7 +11,7 @@ REPO="$(cd "$(dirname "$0")/.." && pwd)"
 check() { want_got "$@"; }
 tmp="$(mktemp -d)"
 trap '[ -n "${KEEP_TMP:-}" ] && echo "kept $tmp" || rm -rf "$tmp"' EXIT
-export HOME="$tmp/home" PUSH_BACKOFF_MAX=1 PUSH_BATCH_FLUSHER=0 PUSH_BATCH_SECS=0
+export HOME="$tmp/home" PUSH_BATCH_FLUSHER=0 PUSH_BATCH_SECS=0
 export ALERT_ENV_FILE="$tmp/none/.env" ALERT_STATE_DIR="$tmp/alerts"   # an alert that reaches no room
 unset HOUSEHOLD_LIVE_CHECKOUT GITHUB_ACTIONS GITHUB_STEP_SUMMARY CI_WAIT PUSH_SKIP_CONFLICTS PUSH_NOW PUSH_WITH
 mkdir -p "$HOME"
