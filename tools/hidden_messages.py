@@ -381,13 +381,23 @@ SAYS_SPELLED = re.compile(IN_ORDER + r"|\bclue\s+by\s+clue\b|\bfirst\s+letters\b
                           r"|\b(spell|spells|spelt|spelled)\b|\bsuperfluous\s+material\b", re.I)
 
 
+#: A device that puts more than one letter in a clue ("2 unwanted consecutive letters", Listener 2920;
+#: "one or more letters omitted", 3900). `hiddenLetter` holds one letter a clue, so none can be filed.
+_SEVERAL = r"\b(?:[2-9]|two|three|four|five|six|several|one\s+or\s+more|more\s+than\s+one)\s+"
+_DEVICE = r"(?:extra|surplus|redundant|superfluous|spare|additional|unwanted|omitted|missing)"
+SEVERAL_LETTERS = re.compile(
+    rf"{_SEVERAL}(?:{_DEVICE}\s+(?:\w+\s+)?letters?\b|(?:\w+\s+)?letters?\b[^.]{{0,40}}?\b{_DEVICE}\b)", re.I)
+
+
 def names_no_message(puzzle):
     """Whether the preamble only refers back to its letters and no message is read off them: its
-    reading (`preambleGrants`) grants a letter step, and nothing in it says the letters spell or follow
+    reading (`preambleGrants`) grants a letter step, or its device gives a clue several letters
+    (SEVERAL_LETTERS), and nothing in it says the letters spell or follow
     an order. Such a puzzle is asked for no `messages`: a backfill told to add them for genius-211
     (ETA, BETA... "BETA MU TAU ETA NU CHI") invented a phrase and withdrew the puzzle."""
+    text = puzzle.get("preamble") or ""
     steps = any("letterStep" in (g.get("grants") or []) for g in puzzle.get("preambleGrants") or [])
-    return steps and not SAYS_SPELLED.search(puzzle.get("preamble") or "")
+    return (steps or bool(SEVERAL_LETTERS.search(text))) and not SAYS_SPELLED.search(text)
 
 
 def check_preamble(puzzle):

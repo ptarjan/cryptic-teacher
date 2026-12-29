@@ -66,7 +66,7 @@ comparison of an answer or entry keeps them (`source_rows.held_letters`; the wor
 the app takes digit keys. It needs a solution with a digit; a preamble alone never waives the letters-only rule,
 so an OCR l/1 slip is still refused (`source_rows.digits_waived`, `puzzle_integrity.check_digits`). A
 numerical (`numeric: true`, every answer a number) is a different thing: it is never queued for hints
-(`prereset_plan.backlog`, `clue_bag.pickable_ids`, `annotate_check.shape_due` and `hintless_overdue` all drop it), as wordplay reads answers as A-Z only. A Listener whose answers are all numbers is refused without the flag (`puzzle_integrity.check_numeric`).
+(`prereset_plan.backlog`, `clue_bag.pickable_ids`, `annotate_check.shape_due` and `hintless_overdue` all drop it), as wordplay reads answers as A-Z only. A Listener whose answers are all numbers, or whose clues are sums (`source_rows.number_clues`), is refused without the flag (`puzzle_integrity.check_numeric`); `puzzle_write.prepared` sets it from the clues whichever reader files the puzzle. A numerical with clues in prose needs it set by hand.
 
 A puzzle whose printed grid is itself lopsided (not half-turn symmetric), confirmed from the page, files
 `asymmetric: true`: `tools/grid_halfturn.py` does not hold it, `tools/failed_inputs.py` releases a record held on
@@ -527,7 +527,7 @@ tree.
 - `preambleGrants` (puzzle level) is what the preamble lets clues leave out, one item per statement:
   `grants` (`noDefinition`, `letterStep`, `buildsEntry`, `partnerClue` (the clue's text also holds the clue run
   together with it, filed by the entry whose `wordplaySource` is this one: those words, and the stretch between them and
-  this clue's last filed word, are no link words; `read_preamble.py --again` adds it), `clueElsewhere` (the clue is wrongly numbered: see `definitionSource`), `numeralsAsFigures` (the entry may take a `numeral` alteration step), `replacedWord` (the entry may be another whole word than the answer clued, a `replacement` step), `replacedPart` (part of the answer gives way to other letters, a `deletion` then an `insertion`), `lettersAsDigits` (every letter is entered as its digit, a `letterValue` step; one letter is one digit throughout the puzzle), `definitionAnywhere` (a fill's definition may sit in the middle of the clue: `definitions.definition_anywhere`), or the name of an op that needs no indicator: `anagram`, `hidden`, `reversal`, `first`, `last`, `homophone`, `deletion`, `container`, `substitution`; a preamble whose hidden word is swapped for its synonym signs `hidden` and `substitution`, times-1945),
+  this clue's last filed word, are no link words, and its own definition may end mid-text; `read_preamble.py --again` adds it), `clueElsewhere` (the clue is wrongly numbered: see `definitionSource`), `numeralsAsFigures` (the entry may take a `numeral` alteration step), `replacedWord` (the entry may be another whole word than the answer clued, a `replacement` step), `replacedPart` (part of the answer gives way to other letters, a `deletion` then an `insertion`), `lettersAsDigits` (every letter is entered as its digit, a `letterValue` step; one letter is one digit throughout the puzzle), `definitionAnywhere` (a fill's definition may sit in the middle of the clue: `definitions.definition_anywhere`), or the name of an op that needs no indicator: `anagram`, `hidden`, `reversal`, `first`, `last`, `homophone`, `deletion`, `container`, `substitution`; a preamble whose hidden word is swapped for its synonym signs `hidden` and `substitution`, times-1945),
   `words` (the preamble's phrase that says so, verbatim), and the clues it covers: `clues` (entry ids,
   `across`, `down`; absent, any clue) and `count` (the most it can cover, when the preamble gives a number and
   not which). `letters` on a `letterStep` says which letters, when not one. `[]`: read, grants nothing; absent:
@@ -647,7 +647,8 @@ tree.
   validator checks every letter against its clue and, once every clue a message
   reads is annotated, that they spell `text`. A preamble that names such a
   device on an annotated puzzle with no `messages` is counted by the ratchet
-  under `messages`.
+  under `messages`, unless no phrase can be read off its clues (`hidden_messages.names_no_message`: several
+  letters a clue, or a granted letter step, and no word that they spell).
 - `clue` is the clue as printed, in one object:
   - `text`: the printed words, without the enumeration ("Moscow politician
     revolting in style", "See 21"). Offsets into it (`italics`, a definition's

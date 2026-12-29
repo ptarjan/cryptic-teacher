@@ -36,7 +36,8 @@ from puzzle_io import (
 from puzzle_paths import puzzle_files
 from shims import write_shim
 from source_rows import (
-    clue_rivals, corrected_clue, mend_found_words, mend_left_counts, mend_printed_counts, source_clue)
+    clue_rivals, corrected_clue, mend_found_words, mend_left_counts, mend_printed_counts, number_clues,
+    source_clue)
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -173,6 +174,9 @@ def prepared(path, puzzle, generator=None, dry_run=False, awaits=True, yielded=N
     puzzle = mend_spliced_clues(puzzle)
     # A clue that has its words now is no longer one the paper printed none for.
     puzzle = mend_found_words(puzzle)
+    # A Listener whose clues are sums is a numerical: flagged here, whichever reader filed it, no hint run gets it.
+    if series_meta.of(puzzle) == "listener" and number_clues(puzzle):
+        puzzle = {**puzzle, "numeric": True}
     # The page's competition small print read into a clue goes (tools/small_print.py).
     small_print.mend(puzzle)
     # A puzzle built fresh from a page names its `series` and `name`; the file

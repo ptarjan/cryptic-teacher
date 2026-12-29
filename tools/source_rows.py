@@ -216,6 +216,38 @@ def digits_stated(puzzle):
     return not digits_waived(p) and p.get("numeric") is not True and bool(DIGITS_STATED.search(p.get("preamble") or ""))
 
 
+#: Words a clue to a number is written in, beside its algebra ("The square of another answer", "SOUL / SEWS - FOB").
+NUMBER_WORDS = frozenset(
+    "prime primes number numbers square squares cube cubes multiple multiples divisor divisors factor factors "
+    "factorial product sum difference digits digit triangular fibonacci palindrome palindromic remainder division "
+    "plus minus power powers root even odd reverse reversed twice half times less more than one two three four the "
+    "and see another answer consecutive perfect".split())
+
+#: A named relation between numbers, or an operator set between two terms, in a clue's text.
+NUMBER_RELATION = re.compile(
+    r"(?i)\b(?:prime|squares?|cubes?|multiple|divisor|factors?|factorial|product|digits?|triangular|fibonacci"
+    r"|palindrom\w*|remainder|(?:4th|fourth|5th|fifth|\d+th)\s+power)\b")
+NUMBER_OPERATOR = re.compile(
+    r"[\u00b2\u00b3\u2070-\u2079\u2080-\u2089\u221a\u00bd\u00bc\u2153\u00d7\u00f7+=]|\d\s*/\s*\d"
+    r"|[A-Za-z0-9)]\s+[-\u2212\u2013\u2014/]\s+[A-Za-z0-9(]|[A-Z0-9)][-\u2212\u2013\u2014/][A-Z0-9(]")
+
+
+def number_clues(puzzle):
+    """Whether the puzzle's clues are sums, not sentences: at least 0.85 of eight or more hold no word of prose
+    (a lower-case word of three letters outside NUMBER_WORDS), at least 0.4 hold an operator or a named relation as
+    well, and no filed answer has a letter. The shares are measured over the filed Listeners: each algebraic puzzle
+    stands at 0.95 and 0.45 or more, and the nearest worded one (listener-907, clues that are jumbled letters) has
+    no operator at all. A numerical with clues in prose is not seen here and keeps its hand-set `numeric: true`."""
+    entries = (puzzle or {}).get("entries") or []
+    if any(re.search(r"[A-Za-z]", e.get("solution") or "") for e in entries):
+        return False
+    texts = [t for t in ((e.get("clue") or {}).get("text") or "" for e in entries) if t.strip()]
+    plain = [t for t in texts
+             if all(w.isupper() or w.lower() in NUMBER_WORDS for w in re.findall(r"[^\W\d_]{3,}", t))]
+    sums = [t for t in plain if NUMBER_OPERATOR.search(t) or NUMBER_RELATION.search(t)]
+    return len(texts) >= 8 and len(plain) >= 0.85 * len(texts) and len(sums) >= 0.4 * len(texts)
+
+
 #: The printed keyboard symbols a themed puzzle's square may hold (`symbols: true`), each with the words it
 #: stands for in an answer (RE#ED is REHASHED): what puzzle_integrity's `symbol` alteration step reads. A
 #: fixed set, never any character. No "!": the app's save marks a revealed letter with it. text.js

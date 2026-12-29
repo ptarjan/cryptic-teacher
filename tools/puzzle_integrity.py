@@ -230,7 +230,7 @@ from apply_solution import (
 )
 from group_repair import PER_LIGHT_ENUMERATION, group_orders, prints_own_count
 from source_rows import PRINTED_COUNT_WRONG, count_lights, clue_rivals, corrected_clue, duplicated_clues, printed_count_wrong, is_grid_answer, digits_waived, held_letters, symbols_waived, counts_waived, grid_alphabet, SYMBOL_NAMES, source_clue
-from source_rows import SOURCE_ANSWER_WRONG
+from source_rows import SOURCE_ANSWER_WRONG, number_clues
 from puzzle_io import clued, has_words, is_continuation
 from puzzle_io import read_puzzle_file as read_puzzle_file, read_puzzle_view as read_puzzle_view  # re-exported
 from integrity_audit import _lap, audit, listing, published, refused
@@ -1597,7 +1597,12 @@ def check_asymmetric(puzzle, flags):
 def check_numeric(puzzle, flags):
     """A Listener whose answers are all figures is a numerical: without
     `numeric: true` it is queued for hints, which read answers as A-Z only. Words entered as figures
-    (listener-834: each letter by its number, `letterValue`) are not a numerical: the clues give words."""
+    (listener-834: each letter by its number, `letterValue`) are not a numerical: the clues give words.
+    An unsolved one is known by its clues (source_rows.number_clues), before a solve is spent on it."""
+    if (series_meta.of(puzzle) == "listener" and puzzle.get("numeric") is not True
+            and number_clues(puzzle)):
+        flags.append(("SHAPE", puzzle.get("id"), "the clues are sums, not sentences: file numeric: true"))
+        return
     entries = [e for e in puzzle.get("entries") or [] if e.get("solution")]
     if any(step.get("op") in DIGIT_OPS for e in entries for step in (e.get("alteration") or {}).get("steps") or []):
         return

@@ -181,6 +181,12 @@ check("back-reference with a letter-step grant owes no messages", False, hm.chec
 spelled = puzzle(entries(hidden=False), preamble=BACKREF + " These letters spell a word.")
 spelled["preambleGrants"] = GRANT
 check("a preamble that says the letters spell is still owed messages", True, hm.check_preamble(spelled))
+# listener-2920, 3900: the device gives a clue several letters, which `hiddenLetter` (one a clue) cannot hold.
+for owed, text in [(False, "Each clue contains 2 unwanted consecutive letters, to be removed. These letters are in no order."),
+                   (False, "In each clue one or more letters are omitted. These letters must be restored."),
+                   (True, "Each clue contains one extra letter, to be removed. These letters are in no order."),
+                   (True, "Each clue contains two extra letters. In clue order these letters spell a phrase.")]:
+    check(f"messages owed is {owed}: {text!r}", not owed, hm.names_no_message(puzzle(entries(hidden=False), preamble=text)) or [])
 for text in ["Seven solutions, not defined, are linked.",
              "Answers lose a letter before entry.",
              "Erratum: 12 across should read (5).",

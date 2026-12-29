@@ -98,6 +98,32 @@ puzzle_integrity.check_numeric({"id": "listener-99999", "entries": [
     {"solution": "511", "alteration": {"from": "YAK", "steps": [{"op": "letterValue"}]}}]}, flags)
 same("but not one whose words are entered as figures", flags, [])
 
+# An unsolved numerical is known by its clues, before a hint run is sent it.
+ALGEBRA = ["SOUL / SEWS \u2014 FOB", "TOO \u2014 T", "A\u00b2 + B", "DE \u2014 F", "PQ/R", "(A + B)C", "SU", "X + Y + Z"]
+WORDED = ["prime; square \u2014 1d", "The square of another answer", "Multiple of 7", "Cube", "A prime number",
+          "Sum of two squares", "1a reversed", "Factor of 3 down"]
+JUMBLES = ["AEGNRST", "BDEILOR", "EHILNOT", "ACDEFIR", "GHINOTU", "AELMNPS", "CEIORTV", "DEGILNS"]
+CRYPTIC = ["Sailor in square, one with a sum of money", "Number of people in prime condition (4)", "Cut 1 + 1",
+           "River \u2014 French one", "Cold drink left at home", "Bird has power to fly", "Second half of show", "Eat a digit"]
+
+
+def sums_flags(texts, pid="listener-99999", solution="", **extra):
+    out = []
+    puzzle_integrity.check_numeric({"id": pid, "entries": [
+        {"number": n, "direction": "across", "clue": {"text": t}, **({"solution": solution} if solution else {})}
+        for n, t in enumerate(texts, 1)], **extra}, out)
+    return len(out)
+
+
+same("algebra is a numerical", sums_flags(ALGEBRA), 1)
+same("so are named relations between numbers", sums_flags(WORDED), 1)
+same("the flag answers it", sums_flags(ALGEBRA, numeric=True), 0)
+same("jumbled letters are not sums", sums_flags(JUMBLES), 0)
+same("cryptic clues that name numbers are not", sums_flags(CRYPTIC), 0)
+same("nor clues whose filed answers are words", sums_flags(ALGEBRA, solution="WORD"), 0)
+same("seven clues are too few to say", sums_flags(ALGEBRA[:7]), 0)
+same("another series is not measured, so not refused", sums_flags(ALGEBRA, pid="cryptic-99999"), 0)
+
 # The app takes digits only under the same condition
 APP_RULE = """
 const src = require("./tools/app_src.js").read(".");

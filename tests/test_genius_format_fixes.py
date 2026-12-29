@@ -99,6 +99,19 @@ same("a position limit is not",
      definitions.definition_anywhere({"preamble": "The definition may appear at either end of the clue-sentence."}, "1-across"), False)
 same("any point in a grid is not",
      definitions.definition_anywhere({"preamble": "A letter may appear at any point in the grid."}, "1-across"), False)
+# listener-2629: a text that is two clues run together, its own definition ending where the partner's clue begins
+two = {"preamble": "Pairs of clues are run together.", "entries": [{"number": n, "direction": "across"} for n in (1, 5)],
+       "preambleGrants": [{"grants": ["partnerClue"], "clues": ["1-across"], "words": "Pairs of clues are run together"}]}
+same("a clue run together with its partner's may hold its definition anywhere",
+     definitions.definition_anywhere(two, "1-across"), True)
+same("a clue the grant does not reach may not", definitions.definition_anywhere(two, "5-across"), False)
+same("nor may any without the grant", definitions.definition_anywhere({**two, "preambleGrants": []}, "1-across"), False)
+
+for text, want in [("In each clue, one word is an indication of the word to be entered. When this is deleted, there remains "
+                    "a normal clue.", True),  # listener-3243
+                   ("One word in the grid is unclued. When this is solved, the theme will be clear.", False),
+                   ("Each clue leads to one word. Solvers must enter it. When this is deleted, nothing remains.", False)]:
+    same(f"a word to be removed: {text!r}", definitions.removed_word_device({"preamble": text}), want)
 
 themed = {"id": "x-3", "themeClue": "2-across", "preambleGrants": [
     {"grants": ["noDefinition"], "clues": ["1-down"], "words": "habitual tendency to 24 25 etc."}],

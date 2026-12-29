@@ -84,9 +84,11 @@ DEFINITION_ANYWHERE = re.compile(
 def definition_anywhere(puzzle, eid):
     """Whether the definition of the clue `eid` is not held to an end of it: the preamble says each clue holds its
     definition and a jumble of the answer's letters in running text (DEFINITION_ANYWHERE), or `preambleGrants`
-    gives the entry `definitionAnywhere`."""
+    gives the entry `definitionAnywhere`, or `partnerClue`: a text that is two clues run together has its own
+    definition ending where the partner's clue begins (Listener 2629)."""
     return bool(DEFINITION_ANYWHERE.search((puzzle or {}).get("preamble") or "")) \
-        or preamble_grants.allows(puzzle, preamble_grants.DEFINITION_ANYWHERE, eid)
+        or preamble_grants.allows(puzzle, preamble_grants.DEFINITION_ANYWHERE, eid) \
+        or preamble_grants.allows(puzzle, preamble_grants.PARTNER_CLUE, eid)
 
 
 #: A preamble that puts a clue's definition in another clue's sentence while the wordplay stays home (Listener 2310:
@@ -106,9 +108,11 @@ def definition_elsewhere(puzzle):
 
 #: A preamble that says a word of the clue (each clue, each across clue, a number of clues) is redundant:
 #: "there is a redundant word", "a word that must be removed before solving". That word is no definition,
-#: leaf, indicator or link, so an annotation files it as `removedWord`.
+#: leaf, indicator or link, so an annotation files it as `removedWord`. Or in two sentences: "one word ...
+#: When this is deleted" (Listener 3243).
 REMOVED_WORD = re.compile(
     r"(?is)\b(?:redundant|superfluous|surplus|extra|unwanted)\s+words?\b"
+    r"|\b(?:one|a)\s+word\b[^.]{0,90}\.\s+When\s+(?:this|it)\s+is\s+(?:deleted|removed)\b"
     r"|\bwords?\b[^.]{0,60}?\b(?:must|has\s+to|have\s+to|should|to)\s+be\s+(?:removed|deleted|ignored|discarded|disregarded)\b")
 
 
