@@ -18,6 +18,7 @@ import puzzle_tags
 import puzzle_write
 import solve_packet
 from groups import entry_id
+from unclued_counts import loose_misfit
 
 HELD = json.loads((Path(__file__).parent / "fixtures" / "loose-clues.json").read_text(encoding="utf-8"))
 OPERA, TITLE, ALERT = 1, 2, 4   # places in `entries`
@@ -87,6 +88,56 @@ def test_one_change_breaks_each_check():
             (put(5, clue={"text": "Goes home", "enumeration": "4"}), "noAnswer, but it prints a count"),
             (lambda p: p["entries"][ALERT].update(number=7), "numbering does not match the grid")):
         assert want in refusal(change), (want, refusal(change))
+
+
+def runs_on(p):
+    """The fixture with its last two answers on one path round the corner: TITLE along the foot, then TRADE up the side."""
+    p["lightPaths"] = "line"
+    p["squareLabels"] = [["1", "", "2", "", "3"], [""] * 5, ["4", "", "", "", ""], [""] * 5, ["5", "", "", "", ""]]
+    del p["entries"][5]
+    p["entries"][TITLE] = {
+        "number": 5, "direction": "across", "position": {"x": 0, "y": 4}, "length": 8, "chain": True,
+        "cells": [{"x": x, "y": 4} for x in range(5)] + [{"x": 4, "y": y} for y in (3, 2, 1)],
+        "clue": {"lines": [4, 5]}, "solution": "TITLEDAR"}
+    p["offGrid"][3:] = [{"heading": "Chain", "clue": {"text": "Name of a book"}, "solution": "TITLE"},
+                        {"clue": {"text": "Wireless set in retreat, not new"}, "solution": "DAR"}]
+
+
+def test_a_chain_holds_its_lines_answers_end_to_end():
+    def then(change):
+        return lambda p: (runs_on(p), change(p))
+
+    def chain(**keys):
+        return then(lambda p: p["entries"][TITLE].update(keys))
+    assert refusal(runs_on) == "", refusal(runs_on)
+    for name, change, said in (
+            ("no path", then(lambda p: p.pop("lightPaths")), "a chain has its squares"),
+            ("one line", chain(clue={"lines": [4]}), "names the two or more lines"),
+            ("order", chain(clue={"lines": [5, 4]}), "end to end are not its letters"),
+            ("shared line", then(lambda p: p["entries"][ALERT].update(clue={"lines": [4]})), "of its chain and of another light"),
+            ("no flag", then(lambda p: p.pop("looseClues")), "chain, but the puzzle has no looseClues")):
+        assert said in refusal(change), (name, refusal(change))
+
+
+def test_a_line_may_be_clue_to_several_answers():
+    def two(p, n=2):
+        p["offGrid"][3]["answers"] = n
+        del p["offGrid"][3]["clue"]["enumeration"]
+        for item in p["offGrid"][:2]:
+            del item["clue"]["enumeration"]
+
+    def open_two(p, n=2):
+        two(p, n)
+        blank(p)
+    assert refusal(two) == "", refusal(two)
+    assert refusal(open_two) == "", refusal(open_two)
+    assert "3 answers, but 2 lights name it" in refusal(lambda p: two(p, 3))
+    lines = made(open_two)["offGrid"]
+    assert loose_misfit("", lines, [5] * 5) is None
+    assert "5 lights with no clue, where the clue lines and preamble make 6" in loose_misfit("", made(lambda p: open_two(p, 3))["offGrid"], [5] * 5)
+    lines[0]["clue"]["enumeration"] = "5"
+    assert "beside a count they print" in loose_misfit("", lines, [5] * 5)
+    assert "answers, but the puzzle has no looseClues" in refusal(lambda p: (two(p), own_clues(p), p.pop("looseClues")))
 
 
 def test_the_flags_keys_are_refused_without_it():

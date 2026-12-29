@@ -93,6 +93,12 @@ def loose_misfit(preamble, lines, sizes):
     if len(split) > 1:
         return "the preamble splits the answers of its clue lines two ways"
     each, size = split.pop() if split else (1, None)
+    if any("answers" in line for line in answers):
+        # each line says how many answers it is clue to (`answers`)
+        if split or any((line.get("clue") or {}).get("enumeration") for line in answers):
+            return "clue lines with `answers`, beside a count they print or one the preamble gives"
+        want = sum(line.get("answers", 1) for line in answers) + unclued
+        return None if len(sizes) == want else f"{len(sizes)} lights with no clue, where the clue lines and preamble make {want}"
     if len(sizes) != len(answers) * each + unclued:
         return (f"{len(sizes)} lights with no clue, where {len(answers)} clue lines of {each} answer{'s' * (each > 1)} "
                 f"and {unclued} unclued lights make {len(answers) * each + unclued}")

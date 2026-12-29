@@ -1483,7 +1483,27 @@ def check_puzzle_text(puzzle, flags):
 
 
 #: What only a `looseClues` puzzle's clue lines (`offGrid`) may hold.
-LINE_KEYS = ("label", "heading", "noAnswer")
+LINE_KEYS = ("label", "heading", "noAnswer", "answers")
+
+
+def chain_faults(puzzle, named):
+    """What is wrong with the `chain` lights (one light through many squares holding its lines' answers end to end).
+    `named` is line_lights."""
+    out, items = [], puzzle["offGrid"]
+    for e in puzzle["entries"]:
+        eid, lines = entry_id(e), (e.get("clue") or {}).get("lines")
+        if "chain" not in e:
+            continue
+        if puzzle.get("lightPaths") != "line" or not e.get("cells"):
+            out.append(f"{eid}: a chain has its squares (`cells`, lightPaths \"line\")")
+        if len(lines or []) < 2:
+            out.append(f"{eid}: a chain names the two or more lines whose answers it holds")
+            continue
+        out += [f"{eid}: line {k} is of its chain and of another light" for k in lines if len(named[k]) > 1]
+        held = [items[k - 1].get("solution") if k <= len(items) else None for k in lines]
+        if e.get("solution") and (not all(held) or "".join(held) != e["solution"]):
+            out.append(f"{eid}: its lines' answers end to end are not its letters")
+    return out
 
 
 def loose_faults(puzzle):
@@ -1493,6 +1513,8 @@ def loose_faults(puzzle):
     lit = [e for e in puzzle.get("entries") or [] if "lines" in (e.get("clue") or {})]
     if puzzle.get("looseClues") is not True:
         return ([f"{entry_id(e)}: clue.lines, but the puzzle has no looseClues" for e in lit]
+                + [f"{entry_id(e)}: chain, but the puzzle has no looseClues"
+                   for e in puzzle.get("entries") or [] if "chain" in e]
                 + [f"clue line {k}: {key}, but the puzzle has no looseClues"
                    for k, item in enumerate(items, 1) for key in LINE_KEYS if key in item])
     if not items:
@@ -1501,6 +1523,7 @@ def loose_faults(puzzle):
         return ["looseClues, but every light has a clue of its own: drop the flag"]
     out = [f"{entry_id(e)}: clue.lines stands alone, not beside {', '.join(sorted(set(e['clue']) - {'lines'}))}"
            for e in lit if set(e["clue"]) != {"lines"}]
+    out += chain_faults(puzzle, named)
     solved = puzzle_is_solved(puzzle)
     for k in sorted(set(named) | set(range(1, len(items) + 1))):
         lights = named.get(k, [])
@@ -1520,8 +1543,10 @@ def loose_faults(puzzle):
             out.append(f"{name}: solution {answer!r} is not as this puzzle's grid holds one")
         if solved and not lights:
             out.append(f"{name}: the puzzle is solved and no light names this line")
+        if solved and item.get("answers", len(lights)) != len(lights):
+            out.append(f"{name}: {item['answers']} answers, but {len(lights)} lights name it")
         words = [held_letters(puzzle, (e.get("alteration") or {}).get("from"), _alpha) or e.get("solution") for e in lights]
-        if not words or not all(words):
+        if not words or not all(words) or any("chain" in e for e in lights):    # (chain_faults')
             continue
         # The file does not say which of two lights comes first.
         orders = permutations(words) if len(words) < 7 else [words]

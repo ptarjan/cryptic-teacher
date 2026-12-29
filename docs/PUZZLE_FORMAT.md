@@ -150,6 +150,14 @@ a printed solution. A fill (`tools/apply_solution.py`) names a light's line as `
 files such a page from the readers' `<id>.loose`. Clues that match the lights one to one, with no number at all, are a
 jigsaw's (`cluesUnplaced`).
 
+Two more keys of a `looseClues` puzzle say what its page does. An item's `answers: 3` is how many answers the one line
+is clue to, each in a light of its own, where no preamble says so (Nation 3460's to-do list): the lights with no clue
+must then number what the lines add up to, a solved line is named by that many lights, and no line prints an enumeration.
+An entry's `chain: true` is one light through many squares (`cells`, with `lightPaths: "line"`) that holds the answers
+of two or more lines end to end, where the page says the words run on from one marked square to another (Genius No 251):
+its `clue.lines` are in the order the words run, no other light names them, and its letters are the lines' solutions
+joined. No key says where one word ends. A fill gives a chain's lines their answers itself (`"3-offgrid"`).
+
 An entry has no stored id. Its id is `"<number>-<direction>"` ("16-across"),
 derived where it is needed (`groups.entry_id`, `entryId` in `app.js`); `group`
 and annotation files name entries by it. A puzzle file that stores an entry

@@ -622,6 +622,11 @@
       "description": "`looseClues` only: the line has no answer of its own (a sum, a line of verse), so no `solution` and no box. Only in a `numeric` puzzle or on a line with no enumeration.",
       "const": true
      },
+     "answers": {
+      "description": "`looseClues` only: how many answers this one line is clue to, each in a light of its own, where the page says so in no preamble (Nation 3460: three four-letter words a line).",
+      "type": "integer",
+      "minimum": 2
+     },
      "clue": {
       "$ref": "#/$defs/clue"
      },
@@ -909,6 +914,10 @@
        "y": {"type": "integer", "minimum": 0}
       }
      }
+    },
+    "chain": {
+     "description": "A light through many squares (`cells`) that holds the answers of its `clue.lines` end to end, in that order, where the page says the words run on from one square to another (Genius No 251). Nothing filed says where one word ends (tools/puzzle_integrity.py chain_faults).",
+     "const": true
     },
     "unnumbered": {
      "description": "The page prints no numbered clue for this light (Listener 4245): it answers one of the `looseClues` lines or is unclued, and `number` is ours, after the last one printed (tools/puzzle_integrity.py no_number_faults).",
