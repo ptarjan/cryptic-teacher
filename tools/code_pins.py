@@ -175,4 +175,10 @@ STANDS = {
     # It is asked when a puzzle is filed, never while a page is read or joined. So no read or join changes.
     "28f42fc0f9471517": "f53a9f5697b268e0",  # the readKey: laptop_ocr.read_key, warm_first
     "93c0b46374c5e401": "063db360834da9f8",  # file_gale_listener's join_key
+    # source_rows.counts_waived also waives the counts of the ten pages tools/data/listener_counts_altered.tsv names, looked up
+    # by puzzle id, and errata.CORRECTED no longer takes "corrected letters" or "corrected misprints" for an erratum: old
+    # against new, no preamble of tools/data/preambles.json with "corrected" in it differs. So no other page's read or join
+    # changes.
+    "92c0362d1cdd7ecc": "091804815e438dfb",  # the readKey: laptop_ocr.read_key, warm_first
+    "2e61f6a40f227e49": "52284f98c3f1cb89",  # file_gale_listener's join_key
 }
