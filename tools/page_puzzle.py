@@ -435,6 +435,20 @@ def page_opening(n, puz, row, first_eid):
     ]
 
 
+def special_instructions(puz):
+    """The preamble under the heading, chosen and worded as the solver does it (web/app/open.js drawHeading,
+    text.js preambleReportHTML): a `preambleReport` is labelled as not the printed wording."""
+    report = puz.get("preambleReport")
+    if report:
+        by = (f'as <a href="{esc(report["url"])}" rel="nofollow">a solver\'s blog</a> describes them'
+              if report["from"] == "blog" else "as we worked them out from the answers")
+        return [f'<p class="s-preamble"><b>Special instructions {by}</b> (not the printed wording): '
+                f'{esc(report["text"])}</p>']
+    if puz.get("preamble"):
+        return [f'<p class="s-preamble">{esc(puz["preamble"])}</p>']
+    return []
+
+
 def answers_note(puz, paper):
     # A page that prints answers has to say where the answers came from. For a
     # prize puzzle solved here before the paper published its key, the answers
@@ -589,6 +603,7 @@ def puzzle_page(puz, meta, prev_p, next_p):
         masthead(crumbs),
         '<main class="static-main">',
         *page_opening(n, puz, row, entry_id(entries[0]) if entries else None),
+        *special_instructions(puz),
         *answers_note(puz, n.paper),
         *how_to_read(puz, annotated),
         *source_line(puz),
