@@ -17,11 +17,8 @@
  "solutions": {
   "origin": "model",
   "model": "opus",
-  "date": "2026-12-28",
-  "check": "30 entries, 57 crossings, 0 conflicts, 19-across left blank (its definition is mid-clue)",
-  "partial": [
-   "19-across"
-  ],
+  "date": "2026-12-29",
+  "check": "30 entries, 57 crossings, 0 conflicts",
   "looked": {
    "1-across": {
     "answer": "MISMANAGEMENT",
@@ -1005,34 +1002,48 @@
     "enumeration": "5",
     "countFrom": "grid"
    },
+   "solution": "TIGER",
    "annotation": {
     "definitions": [
      {
-      "text": "this animal",
-      "at": 5
+      "text": "Were this animal heartless there would be a row",
+      "at": 0
      }
     ],
     "wordplay": {
-     "op": "phrase",
-     "reading": "TI G ER",
+     "op": "container",
+     "indicators": [
+      {
+       "text": "heartless",
+       "at": 17,
+       "note": "heartless means lacking its middle, so the clue describes what is left once the centre letter goes; to solve it, put that letter back"
+      }
+     ],
      "parts": [
       {
-       "words": "heartless there would be a row",
-       "at": 17,
-       "note": "the heart is the middle letter, a G: without it the two letters on either side close up into a word for a row of seats"
+       "words": "a row",
+       "at": 42,
+       "gives": "TIER",
+       "note": "a tier is a row, as of seats in a theatre"
+      },
+      {
+       "words": "this animal",
+       "at": 5,
+       "gives": "G",
+       "note": "G is the heart of the animal's name, the middle letter that the clue imagines gone"
       }
      ]
     },
-    "spelling": "TIGER",
+    "andLit": true,
     "explanation": {
-     "surface": "If this beast were cruel, a quarrel would break out.",
-     "walkthrough": "The clue works from the answer: remove the animal's middle letter and a row is left. The 'row' is a line of seats, not a quarrel.",
-     "definitionFit": "This big striped cat of Asia is the animal in question."
+     "surface": "If this creature had no pity, a quarrel would break out.",
+     "walkthrough": "The clue runs backwards, from the answer to what remains when its central letter is lost: a row of seats, not a quarrel.",
+     "definitionFit": "This big striped cat is the creature meant, since its name without the middle letter spells a word for a line of seats."
     },
     "features": {
      "aptDefinition": false,
      "joke": "pun",
-     "misdirectedWord": "heartless"
+     "misdirectedWord": "row"
     }
    }
   },
