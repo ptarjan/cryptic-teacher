@@ -537,6 +537,20 @@ device is never handed back by another.
   and bleed 1px over the gap, so a run of blocks reads as one black mass.
   Word-separator bars stay black so they stand out against the grey lines.
 
+### A first visit
+
+- Every page says what the site is in its header, in the same words in the app
+  and on the static pages (`masthead()` in `tools/page_html.py`).
+- **In the app**, whichever puzzle a first visit opens on, and on the bare home
+  page, `#tap-hint` sits above the puzzle: where they are, what to do, the
+  short intro and easier puzzles (the picker with Difficulty set to gentle). It
+  never covers the grid, goes at the first typed letter, and a returning solver
+  never sees it (`tests/test_first_screen.js`).
+- **On an answer page**, someone from outside who has never opened the app gets
+  links to the lesson and the gentle puzzles under the main button, from
+  `web/landing.js`. The "find your clue" box comes after them: the page's main
+  button is always first (`tests/test_clue_landing.js`).
+
 ## Picker and badges
 
 - **The puzzle picker's default view lists only the latest `RECENT_ROWS`

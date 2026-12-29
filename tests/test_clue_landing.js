@@ -18,7 +18,7 @@ const { plain: assert, fails } = require("./_check.js");
 
 // Three clues stacked 300px apart; the viewport is 800 tall.
 function run({ referrer = "https://www.google.com/", scrollY = 0, hash = "", navType = "navigate",
-               touch = false, internal = false, reader = true } = {}) {
+               touch = false, internal = false, reader = true, seen = false } = {}) {
   const sent = [], gtagged = [], listeners = {};
   class El {
     constructor(tag, id, top) {
@@ -46,7 +46,9 @@ function run({ referrer = "https://www.google.com/", scrollY = 0, hash = "", nav
     a.children.forEach((c) => { c.parentNode = a; });
     return a;
   });
-  const script = new El("script"); script.setAttribute("data-p", "everyman-4172");
+  const main = new El("main"), cta = new El("p"), after = new El("p");
+  main.appendChild(cta); main.appendChild(after);
+  const script = new El("script"); script.src = "https://example.org/landing.js?v=1"; script.setAttribute("data-p", "everyman-4172");
   const window = {
     scrollY, innerHeight: 800,
     addEventListener: (t, f) => { (listeners[t] = listeners[t] || []).push(f); },
@@ -56,7 +58,7 @@ function run({ referrer = "https://www.google.com/", scrollY = 0, hash = "", nav
   };
   const document = {
     currentScript: script, referrer, readyState: "complete",
-    querySelector: () => null,
+    querySelector: (sel) => (sel === ".s-cta" ? cta : null),
     querySelectorAll: (sel) => (sel === ".s-list article[id]" ? arts : []),
     getElementById: (id) => arts.find((a) => a.id === id) || null,
     createElement: (t) => new El(t),
@@ -67,7 +69,7 @@ function run({ referrer = "https://www.google.com/", scrollY = 0, hash = "", nav
     window, document,
     location: { hash },
     navigator: { sendBeacon: (url, blob) => { sent.push([url, blob.parts.join("")]); return true; } },
-    localStorage: { getItem: (k) => (internal && k === "ct-internal" ? "1" : null) },
+    localStorage: { getItem: (k) => ((internal && k === "ct-internal") || (seen && k === "ct:seen") ? "1" : null) },
     performance: { getEntriesByType: () => [{ type: navType }] },
     Blob: class { constructor(parts) { this.parts = parts; } },
     URL, setTimeout: (f) => f(), Infinity, Math, Array, encodeURIComponent, decodeURIComponent,
@@ -79,7 +81,7 @@ function run({ referrer = "https://www.google.com/", scrollY = 0, hash = "", nav
   new Function(...Object.keys(sandbox), SRC)(...Object.values(sandbox));
   const landed = arts.filter((a) => a.getAttribute("data-landed"));
   const rowClick = () => (listeners["doc-click"] || []).forEach((f) => f({ target: { closest: (sel) => (sel === ".s-list h3 + p > a" ? {} : null) } }));
-  return { arts, landed, sent, gtagged, rowClick };
+  return { arts, landed, sent, gtagged, rowClick, top: main.children };
 }
 
 // Text fragment from Google: page scrolled so 5-across (900..1150) spans the middle (scrollY 600 -> mid at 1000).
@@ -126,6 +128,17 @@ for (const [why, opts] of [
 {
   const r = run({ scrollY: 600, internal: true });
   assert(r.landed.length === 1 && r.sent.length === 0 && r.gtagged.length === 0, "ct-internal browsers send nothing");
+}
+
+// Under the main button: a first visit from outside gets the lesson and easier puzzles, then the find box.
+{
+  const kinds = (o) => run(o).top.map((e) => e.className).join();
+  const r = run();
+  assert(kinds() === ",s-new,s-find,", "the links, then the find box, under the button: " + kinds());
+  assert(r.top[1].children.filter((c) => c.href).map((a) => a.href).join()
+    === "https://example.org/learn/,https://example.org/difficulty/gentle/", "the links lead to the lesson and the gentle puzzles");
+  assert(kinds({ seen: true }) === ",s-find,", "someone who has used the solver gets no newcomer links: " + kinds({ seen: true }));
+  assert(kinds({ referrer: "https://example.org/", scrollY: 600 }) === ",", "nothing is added above a reader who has scrolled");
 }
 
 // The contract: names on the shared list (and, at the end, the same Worker as the app).

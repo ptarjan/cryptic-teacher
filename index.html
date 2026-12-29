@@ -299,6 +299,13 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   <input id="kbd" autocomplete="off" autocapitalize="characters" spellcheck="false"
          aria-label="Type answers here">
 
+  <!-- A first visit only, above the puzzle whichever page it began on: where they are, what to do, and the two
+       ways on. newcomer.js shows it and takes it away. -->
+  <div id="tap-hint" class="tap-hint hidden">
+    <p><strong>One of many newspaper and magazine crosswords to solve here.</strong> Tap a clue and type. Stuck? Every clue has hints.</p>
+    <button type="button" id="intro-open" class="tool">How cryptics work</button>
+    <button type="button" id="easier-open" class="tool">Easier puzzles</button>
+  </div>
   <div class="puzzle-head">
     <h2 id="puzzle-title"></h2>
     <p id="puzzle-preamble" class="preamble hidden"></p>
@@ -330,7 +337,6 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   <div class="layout">
     <div class="left-col">
       <div id="grid-wrap">
-        <p id="tap-hint" class="tap-hint hidden"><strong>Tap a clue and type.</strong> Stuck? Every clue has hints. <button type="button" id="intro-open" class="linklike">New to cryptics? 30-second intro</button></p>
         <div id="grid" tabindex="0" aria-label="Crossword grid"></div>
       </div>
       <p id="hidden-message" class="hidden-message hidden" aria-live="polite"></p>

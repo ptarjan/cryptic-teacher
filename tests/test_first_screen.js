@@ -1,5 +1,5 @@
-/* The first screen: the #tap-hint line, with the short intro dialog behind a
-   link. A first-ever visit is booted and only the first screen is walked: it
+/* The first screen: the #tap-hint box, with the short intro dialog behind a
+   button and the easier puzzles behind another. A first-ever visit is booted and only the first screen is walked: it
    renders, nothing throws or logs an error, and its actions work (open the
    intro, start from it, type to dismiss the line). Not a second pass of the
    corpus: one fixed puzzle, two boots. */
@@ -66,6 +66,27 @@ for (const f of d2.docListeners["keydown"] || []) {
 }
 check(hidden(r2, "tap-hint"), "typing a letter hides the line");
 check(hidden(r2, "welcome"), "and the dialog stays shut");
+
+// The way to an easier puzzle: the picker, with Difficulty already set.
+const d3 = boot({ query: "?p=" + ID });
+const r3 = d3.registry;
+r3["easier-open"].onclick();
+check(!hidden(r3, "picker-panel"), "Easier puzzles opens the puzzle list");
+check(r3["picker-band"].value === "gentle", "set to the gentle ones: " + r3["picker-band"].value);
+d3.stop();
+
+// The bare home page greets a first visit the same way.
+const d4 = boot({ query: "" });
+check(!hidden(d4.registry, "tap-hint"), "a first visit to the home page gets the box too");
+d4.stop();
+
+// A returning solver sees none of it, on a puzzle or at home.
+for (const query of ["?p=" + ID, ""]) {
+  const back = boot({ query, storage: { "ct:nux": "null", "ct:last": JSON.stringify(ID),
+    "ct:seen": JSON.stringify({ days: 5, last: "2026-01-01" }) } });
+  check(hidden(back.registry, "tap-hint") && hidden(back.registry, "welcome"), "a returning solver sees no box: " + query);
+  back.stop();
+}
 
 check(errors.length === 0, "no console errors or exceptions: " + errors.slice(0, 3).join(" | "));
 d.stop(); d2.stop();

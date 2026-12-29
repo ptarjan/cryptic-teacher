@@ -520,6 +520,14 @@ import { isOffline, offlineFiles, offlineHas, offlineList, offlineRefresh, probe
   export function bindPicker() {
     $("btn-picker").onclick = () => { if (togglePicker()) beacon("picker"); };
     $("btn-picker-close").onclick = () => togglePicker(false);
+    // The first-visit box's way to a gentler puzzle: the same panel with its Difficulty menu set.
+    const easier = $("easier-open");
+    if (easier) easier.onclick = () => {
+      store.set("ct:picker", { band: "gentle" });
+      togglePicker(true);
+      loadForQuery("");
+      beacon("picker");
+    };
     // The home-screen app's Puzzles tab (appnav.js) links to #picker from pages that are not the app.
     if (location.hash === "#picker") togglePicker(true);
     window.addEventListener("popstate", applyRoute);

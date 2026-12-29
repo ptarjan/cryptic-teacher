@@ -1077,8 +1077,10 @@ html.standalone:has(#picker-panel:not(.hidden)), html.standalone:has(#stats-pane
 html.standalone:has(#picker-panel:not(.hidden)) body, html.standalone:has(#stats-panel:not(.hidden)) body { overflow: hidden; }
 html.standalone #btn-picker-close, html.standalone #btn-stats-close { display: none; }
 
-#tap-hint { margin: 0 0 8px; padding: 8px 12px; border-left: 3px solid var(--accent); background: var(--card); font-size: 1rem; }
-#tap-hint .linklike { display: block; margin-top: 2px; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-size: .9rem; text-decoration: underline; cursor: pointer; }
+#tap-hint { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; padding: 10px 12px; border-left: 3px solid var(--accent); background: var(--card); font-size: 1rem; }
+#tap-hint.hidden { display: none; }
+#tap-hint p { flex: 1 0 100%; margin: 0; color: var(--fg); font-weight: 400; }
+#tap-hint strong { color: var(--accent); }
 html.ct-nopush #btn-notify { display: none; }
 
 /* The step track: one chip per step this clue has, in the colour its highlight wears in the clue. The step in

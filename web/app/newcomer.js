@@ -69,7 +69,7 @@ import { refreshAll } from "./open.js";
   let nuxSaid = "";
   // Whether a rung has been taken while the ladder line was up, which picks its wording.
   let nuxWalked = false;
-  // The first screen is the #tap-hint line, with the dialog behind its link.
+  // The first screen is the #tap-hint box above the puzzle, with the dialog behind its button.
   // typedYet hides the line once a letter is typed.
   let introOpen = false, typedYet = false;
 
@@ -199,7 +199,7 @@ import { refreshAll } from "./open.js";
     // Above the redraw guard below: the dialog and the line are two states of one cursor, and whichever is not
     // current has to go.
     if (modal) modal.classList.toggle("hidden", !(line && line.modal && introOpen));
-    // First visit: no dialog in the way, just one line beside the grid.
+    // First visit: no dialog in the way, just the box above the puzzle.
     const tap = $("tap-hint");
     if (tap) tap.classList.toggle("hidden", !(line && line.modal && !introOpen && !typedYet));
     const live = !!line && !line.modal

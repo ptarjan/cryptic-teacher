@@ -7,6 +7,7 @@
    Most search clicks carry no fragment, and the referrer is only the engine's origin, so the words searched for never
    reach the page. Those visitors get a small "find your clue" box at the top, which marks the clue they type a few
    words of (or "5 down"). A visitor from our own pages, or one who reloaded or scrolled first, does not get it.
+   A visitor from outside who has never opened the solver also gets links to the lesson and to easier puzzles.
    iOS Safari can apply the fragment scroll after load, so the check runs again on any scroll the reader did not make in
    the first few seconds. A missing referrer still counts as a search visit: in-app browsers and some privacy settings
    send none.
@@ -130,7 +131,8 @@
   function offerFind() {
     if (landed || document.querySelector(".s-find") || !freshNavigation() || !fromOutside() ||
         !(fromSearch() || !document.referrer) || window.scrollY > 0 || !clues().length) return;
-    var anchor = document.querySelector(".s-facts") || document.querySelector("main h1");
+    // Under the page's main button, which is what the page is for.
+    var anchor = document.querySelector(".s-cta") || document.querySelector(".s-facts") || document.querySelector("main h1");
     if (!anchor) return;
     var form = document.createElement("form");
     form.className = "s-find";
@@ -174,12 +176,31 @@
     anchor.parentNode.insertBefore(form, anchor.nextSibling);
   }
 
+  // Someone from outside who has never opened the solver: what to do if this puzzle is too hard, or cryptics are new.
+  // Not once the reader has scrolled, which adding a line above would move.
+  function welcome() {
+    var cta = document.querySelector(".s-cta");
+    try { if (localStorage.getItem("ct:seen")) return; } catch (e) { /* no storage: a first visit */ }
+    if (!cta || !fromOutside() || window.scrollY > 0) return;
+    var p = document.createElement("p");
+    p.className = "s-new";
+    [["learn/", "New to cryptics? See how clues work"], ["difficulty/gentle/", "Easier puzzles"]].forEach(function (l, i) {
+      var a = document.createElement("a");
+      a.href = new URL(l[0], script.src).href;
+      a.textContent = l[1];
+      if (i) p.appendChild(document.createTextNode(" \u00b7 "));
+      p.appendChild(a);
+    });
+    cta.parentNode.insertBefore(p, cta.nextSibling);
+  }
+
   // The fragment scroll happens as the document finishes loading (later on iOS Safari): look once it has had its
   // frame, then on any scroll the reader did not make during the next few seconds.
   function start() {
     setTimeout(function () {
       check();
       offerFind();
+      welcome();
       var t = null, stop = Date.now() + 4000;
       function onScroll() {
         if (landed || touched || Date.now() > stop) return window.removeEventListener("scroll", onScroll);

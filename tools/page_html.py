@@ -220,7 +220,7 @@ def masthead(crumbs):
     return f"""<header>
   <div class="brand">
     <a class="home-link" href="{BASE}/"><strong>Cryptic Teacher</strong></a>
-    <p class="tagline">Real puzzles, real setters. Hints that teach, not spoil.</p>
+    <p class="tagline">Real published crosswords, with hints that show how each clue works.</p>
   </div>
 </header>
 <nav class="crumbs" aria-label="Breadcrumb">{' &rsaquo; '.join(parts)}</nav>
