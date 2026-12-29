@@ -240,6 +240,15 @@ moved = [altered(1, "across", "HOT", "HOST"), altered(3, "across", "SIT", "SITE"
          altered(2, "down", "TOMES", "TOME")]
 amsg = [{"text": "SEE", "kind": "alteration", "order": "unordered"}]
 check("alteration letter dropped or gained", True, [hm.alteration_letter(e) for e in moved] == ["S", "E", "S"])
+# One letter dropped wherever it occurs (listener-3268), the same each time and none of it left.
+through = [altered(n, "across", got, frm) for n, (frm, got) in enumerate(
+    [("BEEEATERS", "BATRS"), ("DOPPELGANGER", "DOPPLGANGR"), ("HOST", "HOT")], 1)]
+check("a letter dropped wherever it occurs is one letter", True, [hm.alteration_letter(e) for e in through] == ["E", "E", "S"])
+check("... and spells the message in clue order", False,
+      hm.message_problems(puzzle(through, [{**amsg[0], "text": "EES", "order": "clues"}])))
+for frm, got, why in [("BEEEATERS", "BEATRS", "one left behind"), ("BEEEATERS", "BATR", "another letter gone too"),
+                      ("BEEEATERS", "BARTS", "the rest out of order"), ("BATRS", "BEEEATERS", "gained, not dropped")]:
+    check(f"... not with {why}", True, hm.alteration_letter(altered(1, "across", got, frm)) is None or [])
 check("alteration message spelt by moved letters", False,
       hm.message_problems(puzzle(moved, [{**amsg[0], "text": "SES"}])))
 check("alteration message with the wrong letters", True,

@@ -147,11 +147,18 @@ def clue_order(entries):
     return sorted(entries, key=lambda e: (e["direction"] != "across", e["number"]))
 
 
+def dropped_throughout(whole, left):
+    """The one letter whose every occurrence, and nothing else, `left` lacks of `whole`, or None."""
+    gone = set(whole) - set(left)
+    return next((c for c in gone if whole.replace(c, "") == left), None)
+
+
 def alteration_letter(entry, correct=False):
     """The one letter an entry's `alteration` drops (from is longer than the
-    solution), gains (the solution is longer) or substitutes (the two are the
-    same length and differ in one place: the letter entered, or with `correct`
-    the one `from` has there), or None."""
+    solution), once or wherever it occurs (listener-3268: BEEEATERS entered BATRS
+    gives E, and none may be left), gains (the solution is longer) or substitutes
+    (the two are the same length and differ in one place: the letter entered, or
+    with `correct` the one `from` has there), or None."""
     alt = entry.get("alteration")
     if not isinstance(alt, dict) or not alt.get("from"):
         return None
@@ -159,6 +166,8 @@ def alteration_letter(entry, correct=False):
     if len(a) == len(b):
         diff = [x if correct else y for x, y in zip(a, b) if x != y]
         return diff[0] if len(diff) == 1 else None
+    if len(a) > len(b) + 1:
+        return dropped_throughout(a, b)
     long, short = (a, b) if len(a) > len(b) else (b, a)
     if len(long) != len(short) + 1:
         return None
@@ -304,7 +313,7 @@ def message_problems(puzzle):
             where = f"{msg.get('direction')} " if msg.get("direction") else ""
             out.append(f"message {msg['text']!r}: the {where}clues' {msg.get('kind')} "
                        f"letters read {got or 'nothing'}, not {want}. "
-                       + ("Each entry's `alteration` must drop, gain or change one letter; "
+                       + ("Each entry's `alteration` must drop, gain or change one letter, or drop one wherever it occurs; "
                           "`correct: true` reads the letter a misprinted entry should have"
                           if msg.get("kind") == ALTERATION else
                           "Each clue that gives a letter needs `hiddenLetter`, in clue order"))
@@ -534,11 +543,8 @@ def entered_letter(entry):
         return None
     frm, entered = letters(alt["from"]), letters(entry.get("solution"))
     if len(entered) < len(frm):
-        gone = collections.Counter(frm) - collections.Counter(entered)
-        if len(gone) == 1:
-            (letter,) = gone
-            if frm.replace(letter, "") == entered:
-                return "omitted", letter
+        if letter := dropped_throughout(frm, entered):
+            return "omitted", letter
     elif len(entered) == len(frm) + 1:
         more = collections.Counter(entered) - collections.Counter(frm)
         if len(more) == 1:

@@ -882,6 +882,17 @@ check("a linked lead's answer for the shape checks is the whole joined answer", 
 check("an unlinked entry's answer is its own solution", "COD",
       v._whole_answer({"number": 1, "direction": "across", "solution": "COD", "clue": {}}, {"entries": []}))
 check("an entry with no solution has no answer", None, v._whole_answer({"number": 1, "direction": "across"}, {"entries": []}))
+# listener-3268: DOPPELGANGER is entered without its Es, and the clue leads to the whole word: DOPPLER takes E at one
+# place and GANG at another, so the nesting is the only parse.
+gang = {"op": "container", "parts": [{"op": "container", "parts": [{"words": "shift", "gives": "DOPPLER"}, {"words": "energy", "gives": "E"}]},
+                                     {"words": "team", "gives": "GANG"}]}
+double = {"number": 10, "direction": "across", "solution": "DOPPLGANGR", "clue": {},
+          "alteration": {"from": "DOPPELGANGER", "steps": [{"op": "deletion"}]}}
+check("an altered entry's wordplay is judged against the word it leads to", "DOPPELGANGER", v._whole_answer(double, {"entries": [double]}))
+check("... so two pieces at two places of one holder stand", 0, v.nested_containers(gang, v._whole_answer(double, {"entries": [double]})))
+check("... which the entered form would flag", 1, v.nested_containers(gang, "DOPPLGANGR"))
+enters = {**double, "alteration": {**double["alteration"], "builds": "entered"}}
+check("one whose wordplay builds the entered form is judged against that", "DOPPLGANGR", v._whole_answer(enters, {"entries": [enters]}))
 # One standard abbreviation scrambled with the clue's own words is fodder (IE, EG, CO, ED, PA, CL, HO, UN, MI)
 ie_pool = {"op": "anagram", "parts": [{"words": "farm"}, {"words": "that is shortly", "gives": "IE"}]}
 ie_ins = {"op": "container", "parts": [{"words": "Centre for kids", "gives": "CRECHE"}, ie_pool]}

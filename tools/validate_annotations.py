@@ -383,8 +383,11 @@ def check_no_new_abbreviation_notes(puzzle, path, errors):
 
 def _whole_answer(held, puzzle):
     """The answer a held entry's wordplay must build: a linked lead's whole
-    joined answer (annotation.display_answer), not its first light's letters;
-    None when the entry holds no solution."""
+    joined answer (annotation.display_answer), not its first light's letters; the
+    unaltered word where the preamble alters the answer after the clue leads to it
+    (annotation.alteration_from); None when the entry holds no solution."""
+    if len(held.get("group") or []) < 2 and held.get("solution") and (built := annotation.alteration_from(held)):
+        return built
     return annotation.whole_answer(held, puzzle) or None
 
 

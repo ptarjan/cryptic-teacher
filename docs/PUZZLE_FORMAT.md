@@ -724,7 +724,7 @@ tree.
   directions spell it; `printed: true` reads a misprint's wrong letters;
   `placement` is absent when the preamble only asks that it be read. A message
   of `kind` `alteration` (`unordered`, or `clues`) reads the letters a preamble moves
-  between entries: the one letter each `alteration` drops, gains or substitutes in
+  between entries: the one letter each `alteration` drops (once, or wherever it occurs in the answer), gains or substitutes in
   (same length: the letter entered, or with `correct: true` the one it replaced: answers
   entered with a misprint whose correct letters spell the phrase, Listener 2794) against its
   solution; no clue carries a `hiddenLetter`. The
