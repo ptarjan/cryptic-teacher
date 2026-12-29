@@ -123,7 +123,9 @@ check("a rival differing in a checked cell does not fire", not spells(
     "TUNING UP", {(i, 0): {"a": 1, "b": 1} for i in range(8)}))
 check("notCharade lets the answer stand", not spells("TUNING UP", rejects={"15-across": "TONING UP"}))
 # cryptic-20530 AUGURS, answered AUGERS: the word heard, one unchecked letter from the word defined.
-bore = {**hw, "entries": [{**hw["entries"][0], "length": 6, "position": {"x": 0, "y": 0}, "direction": "across",
+# No published solution: fill_problems asks the clue only where the paper printed no answer.
+bore = {**hw, "entries": [{**{k: v for k, v in hw["entries"][0].items() if k != "solution"},
+                           "length": 6, "position": {"x": 0, "y": 0}, "direction": "across",
                            "clue": {"text": "Soothsayer's tools it is said", "enumeration": "6"}}]}
 bore_cells = {(i, 0): {"a": 1, "b": 1} if i % 2 == 0 else {"a": 1} for i in range(6)}
 heard = lambda ans, d="Soothsayer's", cells=bore_cells, puzzle=bore, **kw: apply_solution.check_sound(

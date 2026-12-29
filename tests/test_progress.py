@@ -462,31 +462,28 @@ def told(solved, annotated, f):
 # puzzle_row views only fully annotated files (2026-10-15: viewing all ~55k
 # serially under nice ran past 900s), and still counts as the view does: an
 # annotation whose tree no longer gives its answer is no hint.
-import json, puzzle_paths
+import json
 def viewed_row(f):
     p = puzzle_io.read_puzzle_view(f)
     got = p["source"]["acquiredOn"]
     solved = max(got, (p.get("solutions") or {}).get("date") or got) if puzzle_io.puzzle_is_solved(p) else None
     return p["id"], p["series"], got, solved, puzzle_io.puzzle_is_annotated(p)
-picked = {}
-for f in puzzle_paths.puzzle_files("times"):
-    picked.setdefault(puzzle_io.puzzle_is_annotated(puzzle_io.read_puzzle_file(f)), f)
-    if len(picked) == 2:
-        break
-assert len(picked) == 2, picked
-for f in picked.values():
-    for solved in (True, False):
-        for annotated in (True, False):
-            assert told(solved, annotated, f) == (solved, annotated, solved), (f, solved, annotated, told(solved, annotated, f))
+hinted = Path("tools/fixtures/quiptic-619.json")   # a frozen annotated puzzle: the corpus may hold no unannotated one
+for solved in (True, False):
+    for annotated in (True, False):
+        assert told(solved, annotated, hinted) == (solved, annotated, solved), (solved, annotated, told(solved, annotated, hinted))
 work = Path(os.environ["TMP"]) / "puzzles"
 work.mkdir()
-broken = json.loads(picked[True].read_text())
+bare = json.loads(hinted.read_text())
+for e in bare["entries"]:
+    e.pop("annotation", None)
+broken = json.loads(hinted.read_text())
 for e in broken["entries"]:
     if "annotation" in e:   # every tree names words the clue no longer has
         e["clue"]["text"] = "Xq zv."   # (not just the first: some trees, e.g. a cryptic definition's, name none)
 files = [work / "a.json", work / "b.json", work / "c.json"]
-files[0].write_text(picked[True].read_text())
-files[1].write_text(picked[False].read_text())
+files[0].write_text(hinted.read_text())
+files[1].write_text(json.dumps(bare))
 files[2].write_text(json.dumps(broken))
 assert puzzle_io.puzzle_is_annotated(broken), "raw: every clue still has an annotation"
 want = [viewed_row(f) for f in files]
@@ -501,7 +498,7 @@ try:
     assert R.cached_rows(files, cache) == want and len(reads) == 3, reads
     reads.clear()
     assert R.cached_rows(files, cache) == want and reads == [], reads
-    files[2].write_text(picked[True].read_text())
+    files[2].write_text(hinted.read_text())
     assert R.cached_rows(files, cache) == want[:2] + [want[0]] and reads == ["c.json"], reads
     reads.clear()
     files[1].unlink()
