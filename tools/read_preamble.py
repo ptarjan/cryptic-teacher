@@ -32,6 +32,7 @@ import hashlib
 import json
 import subprocess
 import sys
+import traceback
 from pathlib import Path
 
 import gitio
@@ -118,7 +119,7 @@ def widened(puzzle, grants, kinds):
     return out
 
 
-#: main's exit status when a model call failed: the ask stands, and nothing was judged.
+#: main's exit status when a model call failed, or its reading could not be filed: the ask stands, nothing was judged.
 DEFERRED = 75
 
 
@@ -157,7 +158,8 @@ def reread(puzzle, asked, why, read, mark):
     if not preamble_grants.stated(puzzle):
         return None
     said = hashlib.sha256((puzzle.get("preamble") or preamble_grants.stated(puzzle)).encode()).hexdigest()[:16]
-    if mark.exists() and mark.read_text().strip() == said:
+    unfiled = mark.with_suffix(".reading").exists()   # that reading was had and never reached the file: it is this one
+    if mark.exists() and mark.read_text().strip() == said and not unfiled:
         print(f"read_preamble: {puzzle['id']}: this preamble was already read again once", file=sys.stderr)
         return None
     hint = REREAD.format(kinds=" and ".join(f'"{k}"' for k in asked["grants"]),
@@ -169,6 +171,26 @@ def reread(puzzle, asked, why, read, mark):
     if not add:
         return None
     return puzzle_schema.order({**puzzle, "preambleGrants": (puzzle.get("preambleGrants") or []) + add})
+
+
+def settled(*files):
+    """A reading is filed, or judged to add nothing: its ask and the saved reply (`files`) go."""
+    for f in files:
+        f.unlink(missing_ok=True)
+
+
+def reply_to(prompt, saved, model):
+    """The reply to `prompt`: the one the file `saved` holds, or `model(prompt)`, put there before anything is done
+    with it. A reply is paid for, so a step that fails after it costs the next run no second call."""
+    try:
+        had = json.loads(saved.read_text())
+    except (OSError, ValueError):
+        had = {}
+    if prompt not in had:
+        had[prompt] = model(prompt)
+        saved.parent.mkdir(parents=True, exist_ok=True)
+        saved.write_text(json.dumps(had, ensure_ascii=False))
+    return had[prompt]
 
 
 def main(argv=None):
@@ -203,20 +225,23 @@ def main(argv=None):
             continue
         from author_trial import claude, parse_object
 
-        def model(p):
-            return parse_object(claude(p, args.model, args.effort, timeout=600))
+        saved = reread_mark(pid).with_suffix(".reading")
+
+        def model(p, saved=saved):
+            return parse_object(reply_to(p, saved, lambda q: claude(q, args.model, args.effort, timeout=600)))
         try:
             new = reread(puzzle, pending, pending["why"], model, reread_mark(pid)) if pending else ask(puzzle, model)
         except ValueError as e:   # the reading was had and refused
             print(f"read_preamble: {pid}: {e}", file=sys.stderr)
+            saved.unlink(missing_ok=True)
             failed = failed or 1
             continue
         except (RuntimeError, OSError) as e:
             print(f"read_preamble: {pid}: {e}", file=sys.stderr)
             failed = DEFERRED
             continue
-        kept.unlink(missing_ok=True)
         if new is None:
+            settled(kept, saved)
             print(f"read_preamble: {pid}: the second reading grants nothing new", file=sys.stderr)
             if not asked:
                 park(pid, pending["why"])
@@ -225,11 +250,20 @@ def main(argv=None):
         if again:
             keep = [g for g in new["preambleGrants"] if preamble_grants.PARTNER_CLUE in g["grants"]]
             if not keep:
+                settled(kept, saved)
                 print(f"read_preamble: {pid}: the reading found no partnerClue", file=sys.stderr)
                 failed = failed or 1
                 continue
             new = puzzle_schema.order({**puzzle, "preambleGrants": puzzle["preambleGrants"] + keep})
-        write_puzzle_file(path, new)
+        try:
+            write_puzzle_file(path, new)
+        except (ValueError, ImportError, AttributeError, LookupError, TypeError, AssertionError, OSError, SystemExit) as e:
+            # The reply and the ask stay, so the next run files the reading with no new call.
+            traceback.print_exc()
+            print(f"read_preamble: {pid}: its reading is kept, not filed", file=sys.stderr)
+            failed = (failed or 1) if isinstance(e, ValueError) else DEFERRED   # ValueError: a guard refused the file
+            continue
+        settled(kept, saved)
         print(pid)
         print(f"read_preamble: {pid}: {json.dumps(new['preambleGrants'], ensure_ascii=False)}", file=sys.stderr)
     return failed

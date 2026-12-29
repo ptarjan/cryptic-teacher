@@ -2,6 +2,7 @@
 """File a puzzle: every mend and refusal (prepared), the disk half that ends in its shim (write_puzzle_file),
 merging annotations into a refetch, and the reprint and book yields."""
 
+import importlib
 import json
 import subprocess
 import sys
@@ -131,6 +132,20 @@ def recheck_for_preamble(old, puzzle):
     for _, e in clues_by_id(puzzle):
         if recheck_withheld.refusal(e, puzzle) is None:
             e[WITHHELD] = {**e[WITHHELD], RECHECK: RECHECK_PREAMBLE}
+
+
+#: What a write imports only as it needs it: most of this module's importers never write, and many of these import it.
+LATE = ("annotation", "answer_typo", "blog_store", "book_twins", "clue_answer_fit", "clue_repair", "clue_text",
+        "clues_only", "grid_halfturn", "indicator_doubt", "interleaved", "key_fit", "link_see_pointers", "ocr_clues",
+        "peer_puzzles", "puzzle_integrity", "recheck_withheld", "renamed_ids", "reprint_rows", "shape_queue",
+        "validate_annotations")
+
+
+def load():
+    """Import all a write needs, for a process that must be able to write later whatever happens to the code on
+    disk meanwhile (claude_call.run)."""
+    for name in LATE:
+        importlib.import_module(name)
 
 
 def prepared(path, puzzle, generator=None, dry_run=False, awaits=True, yielded=None):

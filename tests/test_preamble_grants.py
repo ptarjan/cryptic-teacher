@@ -5,6 +5,7 @@ import _path  # puts tools/ on sys.path
 import contextlib
 import copy
 import io
+import json
 import subprocess
 import sys
 from pathlib import Path
@@ -292,5 +293,48 @@ with tempfile.TemporaryDirectory() as tmp:
     code, _ = run_reader(puzzle(grants=[HOMOPHONE], preamble=SOUND), ["ct-1"], tmp, out_of_time)
     same("an ask another reading already met is dropped, with no call and no park",
          [code, ask_file.exists(), parked], [0, False, []])
+
+# A reading that was paid for is never paid for twice: when the file cannot be written, the reply and the ask stay,
+# and the next run files it with no call. (A reload under a running reading once failed the write's own imports.)
+with tempfile.TemporaryDirectory() as tmp:
+    calls, filed = [], []
+
+    def grants_homophone(cmd, **kwargs):
+        calls.append(kwargs["input"])
+        return subprocess.CompletedProcess(cmd, 0, json.dumps({"grants": [HOMOPHONE]}), "")
+
+    def cannot_write(path, puzzle):
+        raise ImportError("cannot import name 'new' from 'old'")
+    fills = Path(tmp) / ".failed_fills"
+    left = lambda: sorted(p.name for p in fills.iterdir())
+    lacked = Path(tmp) / "lacked.grant"
+    lacked.write_text('{"grants": ["homophone"], "clues": []}')
+    with mock.patch.object(read_preamble, "write_puzzle_file", cannot_write):
+        code, _ = run_reader(held, ["ct-1", "--missing", str(lacked), "--why", "they sound"], tmp, grants_homophone)
+    same("a reading that cannot be filed is kept with its ask", [code, len(calls), left()],
+         [read_preamble.DEFERRED, 1, ["ct-1.ask", "ct-1.reading", "ct-1.reread"]])
+    with mock.patch.object(read_preamble, "write_puzzle_file", lambda path, p: filed.append(p["preambleGrants"])):
+        code, _ = run_reader(held, ["ct-1"], tmp, grants_homophone)
+    same("and the next run files it, with no second call", [code, len(calls), filed, left()],
+         [0, 1, [[HOMOPHONE]], ["ct-1.reread"]])
+
+# Every module a write needs is in memory before a model call, so one first imported after it cannot fail.
+written = """
+import json, sys, tempfile
+from pathlib import Path
+sys.path.insert(0, "tools")
+import claude_call, puzzle_write
+claude_call.run(["true"], "", env={}, cwd=".", timeout=5)
+ours = lambda: {n for n, m in list(sys.modules.items()) if "/tools/" in (getattr(m, "__file__", None) or "")}
+before = ours()
+puzzle = json.loads(sys.stdin.read())
+with tempfile.TemporaryDirectory() as tmp:
+    puzzle_write.write_puzzle_file(Path(tmp) / f"{puzzle['id']}.json", puzzle)
+print(sorted(ours() - before))
+"""
+fixture = Path(puzzle_write.ROOT, "tests/fixtures/live-times-18184.json").read_text()
+r = subprocess.run([sys.executable, "-c", written], input=fixture, capture_output=True, text=True,
+                   cwd=puzzle_write.ROOT, check=False)
+same("a write after a model call imports nothing new", [r.returncode, r.stdout.strip(), r.stderr[-500:]], [0, "[]", ""])
 
 sys.exit(1 if fails else 0)

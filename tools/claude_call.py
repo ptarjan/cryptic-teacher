@@ -3,6 +3,7 @@ in and the reading of its JSON reply. Each caller keeps its own `claude -p` line
 session flags: tests/test_session_ids.sh looks for the line)."""
 import json
 import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -15,8 +16,14 @@ LIMIT_VAR, LIMIT_EXIT, QUEUE_S = "HOSTSLOTS_TIMEOUT", 124, 3600
 
 def run(argv, prompt, *, env, cwd, timeout):
     """The finished `claude -p` run `argv` given `prompt`. `timeout` is the model's seconds, the wait for a
-    slot not counted in it (one counted took 330 of a 600 s call); past it, subprocess.TimeoutExpired."""
-    r = subprocess.run(argv, input=prompt, capture_output=True, text=True, cwd=cwd, check=False,
+    slot not counted in it (one counted took 330 of a 600 s call); past it, subprocess.TimeoutExpired.
+
+    A caller that writes puzzles has all of the writer loaded first (puzzle_write.load): the tree can move to
+    newer code while the model thinks, and a module first imported after that failed against the older ones
+    in memory, losing a reply already paid for."""
+    if writer := sys.modules.get("puzzle_write"):
+        writer.load()
+    r =subprocess.run(argv, input=prompt, capture_output=True, text=True, cwd=cwd, check=False,
                        env={**env, LIMIT_VAR: str(timeout)}, timeout=timeout + QUEUE_S)
     if r.returncode == LIMIT_EXIT:
         raise subprocess.TimeoutExpired(argv, timeout)
