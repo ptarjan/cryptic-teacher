@@ -498,6 +498,11 @@ check("a solution that does not show them, or a number nobody looked for, holds 
     {"proof": {**SHOWN, "loose": {}}}, {"proof": {**SHOWN, "loose": {"0.2.down": "CFX"}, "lights": {**SHOWN["lights"], "1.0.across": "DEY"}}},
     {"proof": {**SHOWN, "lights": {"0.2.down": "CFI", "0.0.down": "ADG", "0.1.down": "BEH"}, "loose": {"1.0.across": "DEF"}}},
     {"told": "The one unclued light is thematic."})))
+unwritten = {"4-down", "5-down", "6-down"}
+check("only a light the page's rows name is whole with no clue, never a clue lost",
+      (file_typed_pages.clueless(shown, {"2-across": (1, 3)}), file_typed_pages.clueless(shown, {})) == ({*unwritten, "2-across"}, unwritten)
+      and file_typed_pages.clueless({"entries": [{**e, "clue": {"text": "", "missing": True}} if e["number"] == 2 else e
+                                                 for e in shown["entries"]]}, {"2-across": (1, 3)}) == unwritten)
 check("the write gate counts a number printed with no clue", spoilt(shown, lambda p: p.update(preamble="2 unclued lights.")))
 del paper_notes.MISCOUNTS[shown["id"]]
 check("and wants the row that proves it", paths(shown))

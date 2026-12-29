@@ -3250,6 +3250,14 @@ def blank_line(puzzle):
     return None
 
 
+def clueless(puzzle, seen):
+    """The lights of `puzzle`, in a form of its own (printed_form), with no clue to be whole by: those with lines, and
+    those filed as printed with none ({"missing": true}; a clue lost keeps its empty text) that the page's rows of what
+    was `seen` on the whole of it (seen_rows) name."""
+    return {lid for e in puzzle["entries"] if (lid := held_copies.light_of(e))
+            and ("lines" in e["clue"] or e["clue"] == {"missing": True} and lid in seen)}
+
+
 def unwhole(fa, puzzle, unclued=(), waived=None):
     """Why `puzzle` is not whole by the test every filer files on (fa.complete) or has a blank_line, or None. `waived`:
     meant_counts'."""
@@ -5445,7 +5453,7 @@ def main(argv=None):
             if not why and told:
                 why = "held: a fault is told of a page in a form of its own"
             if not why:
-                bare = {held_copies.light_of(e) for e in puzzle["entries"] if "lines" in e["clue"]}
+                bare = clueless(puzzle, seen_rows().get(pid, {}))
                 asked = {**puzzle, "entries": [{**e, "clue": {"missing": True}} if held_copies.light_of(e) in bare else e
                                                for e in puzzle["entries"]]}
                 # the clues under their printed numbers, which in a grid of parts are two lights' each
