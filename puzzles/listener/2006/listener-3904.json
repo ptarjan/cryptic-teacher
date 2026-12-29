@@ -13,6 +13,13 @@
    "words": "In some clues, the wordplay indicates the answer with an extra letter that is not entered in the grid"
   }
  ],
+ "messages": [
+  {
+   "text": "PROCRUSTES",
+   "kind": "extra",
+   "order": "clues"
+  }
+ ],
  "dimensions": {
   "cols": 12,
   "rows": 12
@@ -40,8 +47,14 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-29",
+  "check": "36 entries, 92 crossings, 0 conflicts"
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -54,6 +67,89 @@
    "clue": {
     "text": "Mature venison cooked with traces of parsley, thyme and dill is not revealing much",
     "enumeration": "12"
+   },
+   "solution": "UNDEMOSTRAIV",
+   "alteration": {
+    "from": "UNDEMONSTRATIVE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not revealing much",
+      "at": 64
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "cooked",
+       "at": 15,
+       "note": "cooking changes raw ingredients into something new, so these letters are worked into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mature",
+       "at": 0
+      },
+      {
+       "words": "venison",
+       "at": 7
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "traces of",
+           "at": 27,
+           "note": "a trace is the smallest amount of a thing, so only the opening letter of each is wanted"
+          }
+         ],
+         "parts": [
+          {
+           "words": "parsley",
+           "at": 37
+          },
+          {
+           "words": "thyme",
+           "at": 46
+          },
+          {
+           "words": "dill",
+           "at": 56
+          }
+         ]
+        },
+        {
+         "gives": "P"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cook's herby dish of well-aged deer meat is a little short on flavour.",
+     "walkthrough": "One of the three herb initials is surplus: the preamble warns that some wordplay yields a letter too many, and here it is the P.",
+     "definitionFit": "Someone who shows little emotion gives few outward signs of feeling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cooked"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "P"
+    }
    }
   },
   {
@@ -67,6 +163,41 @@
    "clue": {
     "text": "PM down under delivered in clear voice",
     "enumeration": "4"
+   },
+   "solution": "ARVO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "PM down under",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "delivered in",
+       "at": 14,
+       "note": "to be delivered in something is to arrive inside it, so look within the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "clear voice",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Australian prime minister gives a speech in ringing tones.",
+     "walkthrough": "The surface wants a politician such as Hawke or Keating; PM here is a time of day, in Australian slang.",
+     "definitionFit": "It is Australian slang for the afternoon, the hours marked p.m."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "PM"
+    }
    }
   },
   {
@@ -80,6 +211,39 @@
    "clue": {
     "text": "Newborn babies who are seen in a gallery?",
     "enumeration": "7"
+   },
+   "solution": "STRANGE",
+   "alteration": {
+    "from": "STRANGERS",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Newborn babies",
+      "at": 0,
+      "meaning": "a new arrival in a family is playfully called a little one of these, being unknown to everybody"
+     },
+     {
+      "text": "who are seen in a gallery?",
+      "at": 15,
+      "meaning": "the public gallery of the House of Commons in London is named after these visitors, people who are not members"
+     }
+    ],
+    "explanation": {
+     "surface": "Visitors peer at infants on show in an art gallery.",
+     "walkthrough": "The gallery is not for art: it is the one from which the public watches debates in Britain's House of Commons.",
+     "definitionFit": "A new baby is jokingly a little stranger, and non-members watch Parliament from the Strangers' Gallery."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "gallery"
+    }
    }
   },
   {
@@ -93,6 +257,47 @@
    "clue": {
     "text": "Most precise prohibitionists have it",
     "enumeration": "6"
+   },
+   "solution": "DRIEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Most precise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "have",
+       "at": 29,
+       "note": "to have something is to possess it, so the first piece has the next one attached"
+      }
+     ],
+     "parts": [
+      {
+       "words": "prohibitionists",
+       "at": 13,
+       "gives": "DRIES",
+       "note": "a dry is someone who favours banning alcohol, and this is the plural"
+      },
+      {
+       "words": "it",
+       "at": 34,
+       "gives": "T",
+       "note": "'t is a shortened form of it, as in 'twas"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Campaigners against alcohol are the most exact of people.",
+     "definitionFit": "A dry manner is a frigidly precise one, so this superlative means the most precise."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "have"
+    }
    }
   },
   {
@@ -106,6 +311,72 @@
    "clue": {
     "text": "There's thin mud in the water channel",
     "enumeration": "6"
+   },
+   "solution": "ULITIS",
+   "alteration": {
+    "from": "SLUIT",
+    "steps": [
+     {
+      "op": "insertion",
+      "gives": "SLUITI"
+     },
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "water channel",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "thin mud",
+         "at": 8,
+         "gives": "SLUR",
+         "note": "slur is a dialect word for thin mud"
+        },
+        {
+         "gives": "R"
+        }
+       ],
+       "device": true
+      },
+      {
+       "words": "in",
+       "at": 17,
+       "gives": "I",
+       "note": "i' is an old clipped form of in"
+      },
+      {
+       "words": "the",
+       "at": 20,
+       "gives": "T",
+       "note": "t' is a northern English clipped form of the"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Watery sludge has collected in a ditch.",
+     "walkthrough": "The wordplay gives one letter too many, the R, as the preamble warns. 'In' and 'the' are both clipped, as in dialect speech.",
+     "definitionFit": "It is a South African word for a narrow gully or ditch that carries water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "R"
+    }
    }
   },
   {
@@ -119,6 +390,63 @@
    "clue": {
     "text": "It's large, shaped like insect's back, perhaps",
     "enumeration": "8"
+   },
+   "solution": "EGLATERE",
+   "alteration": {
+    "from": "TERGAL",
+    "steps": [
+     {
+      "op": "insertion",
+      "gives": "TERGALEE"
+     },
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like insect's back, perhaps",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "It",
+       "at": 0,
+       "gives": "T",
+       "note": "'t is a shortened form of it, as in 'twas"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "shaped",
+         "at": 12,
+         "note": "to shape something is to mould it into a new form, so these letters are remoulded"
+        }
+       ],
+       "parts": [
+        {
+         "words": "large",
+         "at": 5
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something big has the domed outline of a beetle.",
+     "walkthrough": "'Shaped like' reads as one phrase; split it, and 'like' opens the definition of an adjective.",
+     "definitionFit": "The adjective describes the tergum, the back plate of an insect or other arthropod."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shaped"
+    }
    }
   },
   {
@@ -132,6 +460,51 @@
    "clue": {
     "text": "A low scoring ball decided",
     "enumeration": "5"
+   },
+   "solution": "DREAR",
+   "alteration": {
+    "from": "ARED",
+    "steps": [
+     {
+      "op": "insertion",
+      "gives": "AREDR"
+     },
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "decided",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "low scoring ball",
+       "at": 2,
+       "gives": "RED",
+       "note": "in snooker, a cue game on a cloth table, a red is worth only one point, the least of any ball"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricket match was settled by a delivery that brought few runs.",
+     "walkthrough": "'Ball' suggests cricket, but the game is snooker.",
+     "definitionFit": "Ared is an old word, found in Spenser, for declared or judged."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ball"
+    }
    }
   },
   {
@@ -145,6 +518,47 @@
    "clue": {
     "text": "It's good to abandon a fish spear",
     "enumeration": "5"
+   },
+   "solution": "GLEAV",
+   "alteration": {
+    "from": "GLEAVE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a fish spear",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "good",
+       "at": 5,
+       "gives": "G"
+      },
+      {
+       "words": "abandon",
+       "at": 13,
+       "gives": "LEAVE",
+       "note": "to abandon something is to go away from it, or leave it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An angler is better off without a certain weapon.",
+     "definitionFit": "An old word for a pronged weapon used to catch fish, a relative of glaive."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "good"
+    }
    }
   },
   {
@@ -158,6 +572,39 @@
    "clue": {
     "text": "It's rare to carry away, a good fellow",
     "enumeration": "6"
+   },
+   "solution": "ASPORT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's rare to carry away",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 25
+      },
+      {
+       "words": "good fellow",
+       "at": 27,
+       "gives": "SPORT",
+       "note": "a sport is a cheerful, obliging person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Few people would ever abduct such a decent chap.",
+     "walkthrough": "'Rare' is a dictionary label: the word defined is one seldom used.",
+     "definitionFit": "To carry off, especially wrongfully; dictionaries mark the verb as rare."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rare"
+    }
    }
   },
   {
@@ -171,6 +618,57 @@
    "clue": {
     "text": "A corpse seen when rebuilding side of ditch",
     "enumeration": "6"
+   },
+   "solution": "ESCARP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "side of ditch",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "seen when rebuilding",
+       "at": 9,
+       "note": "rebuilding puts the same materials together in another way, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "corpse",
+         "at": 2
+        },
+        {
+         "gives": "O"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Workmen repairing a trench come upon a dead body.",
+     "walkthrough": "The wordplay gives one letter too many, the O, as the preamble warns.",
+     "definitionFit": "In fortification, it is the inner wall or slope of the ditch below a rampart."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rebuilding"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "O"
+    }
    }
   },
   {
@@ -184,6 +682,60 @@
    "clue": {
     "text": "It would be capital for mother to take in this plant",
     "enumeration": "5"
+   },
+   "solution": "LANAI",
+   "alteration": {
+    "from": "ANIL",
+    "steps": [
+     {
+      "op": "insertion",
+      "gives": "ANILA"
+     },
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this plant",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "to take in",
+       "at": 31,
+       "note": "the result would be made by one word taking in the wanted one, so strip away the word on the outside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It would be capital",
+       "at": 0,
+       "gives": "MANILA",
+       "note": "Manila is the capital city of the Philippines"
+      },
+      {
+       "words": "mother",
+       "at": 24,
+       "gives": "MA",
+       "note": "ma is a familiar word for mother"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It would be splendid if Mum gave this shrub a home.",
+     "walkthrough": "The clue runs backwards: it says what the plant would become if mother were wrapped round it.",
+     "definitionFit": "It is the indigo plant, from which a blue dye is made."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    }
    }
   },
   {
@@ -197,6 +749,53 @@
    "clue": {
     "text": "Mountain bird gathers a fish",
     "enumeration": "5"
+   },
+   "solution": "TWAIE",
+   "alteration": {
+    "from": "TWAITE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fish",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "gathers",
+       "at": 14,
+       "note": "to gather something is to take it into one's arms, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mountain bird",
+       "at": 0,
+       "gives": "TWITE",
+       "note": "the twite is a small finch of moor and upland, also called the mountain linnet"
+      },
+      {
+       "words": "a",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An eagle swoops down to snatch its supper from the water.",
+     "definitionFit": "The twaite is a kind of shad, a sea fish that spawns in rivers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gathers"
+    }
    }
   },
   {
@@ -209,6 +808,46 @@
    "length": 8,
    "clue": {
     "text": "Active university request to reader to go on and satisfy (8, three words)"
+   },
+   "solution": "LIVEUPTO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "satisfy",
+      "at": 49
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Active",
+       "at": 0,
+       "gives": "LIVE",
+       "note": "live can mean active, as of a volcano or an electric wire"
+      },
+      {
+       "words": "university",
+       "at": 7,
+       "gives": "U"
+      },
+      {
+       "words": "request to reader to go on",
+       "at": 18,
+       "gives": "PTO",
+       "note": "PTO, please turn over, is printed at the foot of a page"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A busy college asks its lecturer to continue and please everyone.",
+     "walkthrough": "'Reader' looks like a university lecturer, a British academic rank, but is just someone reading a page.",
+     "definitionFit": "To satisfy expectations or a standard is to match them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reader"
+    }
    }
   },
   {
@@ -222,6 +861,59 @@
    "clue": {
     "text": "Tart? One's last two pieces eaten",
     "enumeration": "6"
+   },
+   "solution": "HARLOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tart?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "last two pieces eaten",
+         "at": 12,
+         "note": "if the final two pieces have been eaten they are gone, so two letters go from the end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "One",
+         "at": 6,
+         "gives": "CHARLOTTE",
+         "note": "one refers back to the sweet dish: a charlotte is a pudding of fruit in a case of bread or cake"
+        },
+        {
+         "gives": "TE"
+        }
+       ]
+      },
+      {
+       "gives": "C"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Somebody has finished off the remaining slices of a pastry.",
+     "walkthrough": "The pastry is only a pretence, as the question mark hints. The wordplay also gives one letter too many, the C, as the preamble warns.",
+     "definitionFit": "Tart is slang for a prostitute, which is what this old word means."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Tart"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "C"
+    }
    }
   },
   {
@@ -235,6 +927,42 @@
    "clue": {
     "text": "One to restore amends gets the bird",
     "enumeration": "6"
+   },
+   "solution": "INBORN",
+   "alteration": {
+    "from": "ROBIN",
+    "steps": [
+     {
+      "op": "insertion",
+      "gives": "ROBINN"
+     },
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One to restore amends",
+      "at": 0,
+      "meaning": "in the last line of A Midsummer Night's Dream, Puck, under his other name, promises to 'restore amends'"
+     },
+     {
+      "text": "the bird",
+      "at": 27,
+      "meaning": "a small songbird with a red breast"
+     }
+    ],
+    "explanation": {
+     "surface": "A person trying to make up for a wrong is booed off the stage.",
+     "walkthrough": "To 'get the bird' is British slang for being jeered off stage, but here the bird is a real one. The rest quotes Shakespeare.",
+     "definitionFit": "Puck's closing words are 'And Robin shall restore amends', and the robin is a familiar garden bird."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bird"
+    }
    }
   },
   {
@@ -248,6 +976,60 @@
    "clue": {
     "text": "Eg, writing in this language would be uplifting",
     "enumeration": "7"
+   },
+   "solution": "ITALIAN",
+   "alteration": {
+    "from": "LATIN",
+    "steps": [
+     {
+      "op": "insertion",
+      "gives": "LATINIA"
+     },
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this language",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "writing in",
+       "at": 4,
+       "note": "the wanted word is written inside another piece to make a longer one, so take away that outer piece"
+      }
+     ],
+     "parts": [
+      {
+       "words": "would be uplifting",
+       "at": 29,
+       "gives": "ELATING",
+       "note": "elating means uplifting, filling with joy"
+      },
+      {
+       "words": "Eg",
+       "at": 0,
+       "gives": "EG",
+       "note": "these are the two letters as printed at the start of the clue"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Composing prose in a particular tongue would raise the spirits.",
+     "walkthrough": "The clue runs backwards: writing the language inside 'Eg' would give a word for 'uplifting'. Eg is itself an abbreviation from that language.",
+     "definitionFit": "It is the language of ancient Rome, which gave us the abbreviation e.g."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Eg"
+    }
    }
   },
   {
@@ -261,6 +1043,85 @@
    "clue": {
     "text": "Weep with banality when he's excluded in some circles?",
     "enumeration": "4"
+   },
+   "solution": "CYLI",
+   "alteration": {
+    "from": "CYCLIC",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in some circles?",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "with",
+         "at": 5,
+         "note": "with sets one piece beside the other"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Weep",
+         "at": 0,
+         "gives": "CRY",
+         "note": "to cry is to weep"
+        },
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "when he's excluded",
+           "at": 19,
+           "note": "to exclude is to shut out, so the word he is taken away"
+          }
+         ],
+         "parts": [
+          {
+           "words": "banality",
+           "at": 10,
+           "gives": "CLICHE",
+           "note": "a cliche is a stale, commonplace remark"
+          },
+          {
+           "gives": "HE"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "gives": "R"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Certain social sets shed dull tears once a man has been shut out.",
+     "walkthrough": "The circles are geometrical, not social. The wordplay gives one letter too many, the R, as the preamble warns.",
+     "definitionFit": "Points that are cyclic lie on a circle, and anything cyclic goes round in circles."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "circles"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "R"
+    }
    }
   },
   {
@@ -274,6 +1135,66 @@
    "clue": {
     "text": "A student after college's insincere being made of many elements",
     "enumeration": "12"
+   },
+   "solution": "POLYSNTHEICA",
+   "alteration": {
+    "from": "POLYSYNTHETICAL",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "being made of many elements",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 10,
+       "note": "after says that one piece comes later than another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "college's",
+       "at": 16,
+       "gives": "POLY",
+       "note": "a poly is a polytechnic, a type of British college"
+      },
+      {
+       "words": "insincere",
+       "at": 26,
+       "gives": "SYNTHETIC",
+       "note": "synthetic can describe false, put-on feelings"
+      },
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "student",
+       "at": 2,
+       "gives": "L",
+       "note": "L stands for learner, as on the plates of a British learner driver's car"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An undergraduate chases a complicated person who works at the college and is not to be trusted.",
+     "walkthrough": "'Insincere being' looks like a false person; 'being' in fact opens the definition.",
+     "definitionFit": "The word describes something built up from a number of separate parts, as some languages build long words."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "being"
+    }
    }
   },
   {
@@ -287,6 +1208,56 @@
    "clue": {
     "text": "It's in course of getting marks and being well-informed",
     "enumeration": "12"
+   },
+   "solution": "UNDERGATSHIP",
+   "alteration": {
+    "from": "UNDERGRADUATESHIP",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It's in course of getting marks and being well-informed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "in course of",
+       "at": 5,
+       "gives": "UNDER",
+       "note": "under can mean undergoing or in the process of, as in under repair"
+      },
+      {
+       "words": "getting marks",
+       "at": 18,
+       "gives": "GRADUATES",
+       "note": "to graduate can mean to be marked off in degrees, as a scale is"
+      },
+      {
+       "words": "being well-informed",
+       "at": 36,
+       "gives": "HIP",
+       "note": "hip means knowing, aware of the latest things"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Schoolwork is being assessed, and it shows real learning.",
+     "walkthrough": "The whole clue also describes the answer, a time spent on a degree course, gaining marks and knowledge.",
+     "definitionFit": "It is the condition of a university student who has yet to take a first degree."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "course"
+    }
    }
   },
   {
@@ -300,6 +1271,58 @@
    "clue": {
     "text": "A water pipe may make agile run",
     "enumeration": "7"
+   },
+   "solution": "NARGILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A water pipe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may make",
+       "at": 13,
+       "note": "may make says that these letters can be made up into something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "agile",
+       "at": 22
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "run",
+         "at": 28
+        },
+        {
+         "gives": "U"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A burst main could have nimble people sprinting.",
+     "walkthrough": "The pipe is for smoking, not plumbing. The wordplay gives one letter too many, the U, as the preamble warns.",
+     "definitionFit": "It is a hookah, a tobacco pipe that draws smoke through water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "pipe"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "U"
+    }
    }
   },
   {
@@ -312,6 +1335,48 @@
    "length": 6,
    "clue": {
     "text": "Oilmen's kit's a cloth measure (6, two words)"
+   },
+   "solution": "DRILPE",
+   "alteration": {
+    "from": "DRILLPIPE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Oilmen's kit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a cloth",
+       "at": 15,
+       "gives": "DRILL",
+       "note": "drill is a stout twilled cotton cloth"
+      },
+      {
+       "words": "measure",
+       "at": 23,
+       "gives": "PIPE",
+       "note": "a pipe is a large cask used as a measure of wine, about two hogsheads"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rig workers carry a rag to use as a ruler.",
+     "definitionFit": "Oil workers use this steel tubing to turn the bit at the bottom of a well."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "measure"
+    }
    }
   },
   {
@@ -325,6 +1390,74 @@
    "clue": {
     "text": "The ultimate prophet's not one on trial",
     "enumeration": "5"
+   },
+   "solution": "MOSTE",
+   "alteration": {
+    "from": "MOSTEST",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The ultimate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 31,
+       "note": "in a down entry, a piece that is on another sits above it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not",
+         "at": 23,
+         "note": "not rules something out, so a letter is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "prophet",
+         "at": 13,
+         "gives": "AMOS",
+         "note": "Amos is one of the Old Testament prophets"
+        },
+        {
+         "words": "one",
+         "at": 27,
+         "gives": "A",
+         "note": "a can stand for one, as in a dozen"
+        }
+       ]
+      },
+      {
+       "words": "trial",
+       "at": 34,
+       "gives": "TEST",
+       "note": "a test is a trial"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The greatest seer of all is not in the dock.",
+     "walkthrough": "'The ultimate prophet' tempts you towards Malachi, last in the Old Testament, but the definition stops before the seer.",
+     "definitionFit": "It is slang for the very best of all, the last word in something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trial"
+    }
    }
   },
   {
@@ -338,6 +1471,65 @@
    "clue": {
     "text": "Wheat fungus damaged truss",
     "enumeration": "5"
+   },
+   "solution": "STURT",
+   "alteration": {
+    "from": "RUST",
+    "steps": [
+     {
+      "op": "insertion",
+      "gives": "RUSTT"
+     },
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wheat fungus",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "damaged",
+       "at": 13,
+       "note": "damage spoils the arrangement of a thing, so the letters are broken up and rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "truss",
+         "at": 21
+        },
+        {
+         "gives": "S"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A crop disease has spoiled a bundle of straw.",
+     "walkthrough": "The wordplay gives one letter too many, an S, as the preamble warns.",
+     "definitionFit": "It is a plant disease that leaves reddish-brown spots on cereals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "truss"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "S"
+    }
    }
   },
   {
@@ -351,6 +1543,59 @@
    "clue": {
     "text": "Not being humourless, photograph's of gulls",
     "enumeration": "8"
+   },
+   "solution": "RAILROAD",
+   "alteration": {
+    "from": "LAROID",
+    "steps": [
+     {
+      "op": "insertion",
+      "gives": "LAROIDRA"
+     },
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of gulls",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Not",
+       "at": 0,
+       "note": "not rules something out, so a piece is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "photograph",
+       "at": 22,
+       "gives": "POLAROID",
+       "note": "a Polaroid is a photograph from an instant camera"
+      },
+      {
+       "words": "being humourless",
+       "at": 4,
+       "gives": "PO",
+       "note": "po is an informal word for solemn or humourless, as in po-faced"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone with a sense of fun has taken a snap of some seabirds.",
+     "definitionFit": "The adjective covers the seabird family Laridae, the gulls."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gulls"
+    }
    }
   },
   {
@@ -364,6 +1609,55 @@
    "clue": {
     "text": "Edentate has to live in a cave",
     "enumeration": "6"
+   },
+   "solution": "ANTBER",
+   "alteration": {
+    "from": "ANTBEAR",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Edentate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 21,
+       "note": "in places one piece inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a cave",
+       "at": 24,
+       "gives": "ANTAR",
+       "note": "antar is Shakespeare's spelling of antre, a cave"
+      },
+      {
+       "words": "live",
+       "at": 16,
+       "gives": "BE",
+       "note": "to be is to live or exist"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A toothless creature is forced to make its home underground.",
+     "definitionFit": "The great anteater belongs to the edentates, mammals with few or no teeth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "live"
+    }
    }
   },
   {
@@ -377,6 +1671,70 @@
    "clue": {
     "text": "A group of flesh-eating bats seen in evening — note cat has wrong idea",
     "enumeration": "12"
+   },
+   "solution": "VESPRTILONDA",
+   "alteration": {
+    "from": "VESPERTILIONIDAE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A group of flesh-eating bats",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "evening",
+       "at": 37,
+       "gives": "VESPER",
+       "note": "vesper is an old or poetic word for evening"
+      },
+      {
+       "words": "note",
+       "at": 47,
+       "gives": "TI",
+       "note": "ti is a note of the sol-fa scale"
+      },
+      {
+       "words": "cat",
+       "at": 52,
+       "gives": "LION",
+       "note": "a lion is a big cat"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wrong",
+         "at": 60,
+         "note": "wrong says that the letters are not in their proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "idea",
+         "at": 66
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Vampires are out at dusk, and the family pet has misunderstood them.",
+     "definitionFit": "It is the zoological name of a large bat family; the ending -idae marks an animal family."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "note"
+    }
    }
   },
   {
@@ -390,6 +1748,54 @@
    "clue": {
     "text": "Rattles around in tablet form",
     "enumeration": "6"
+   },
+   "solution": "STELAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in tablet form",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 8,
+       "note": "around can mean in all directions, so the letters are scattered about"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "Rattles",
+         "at": 0
+        },
+        {
+         "gives": "T"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bottle of pills makes a noise when it is shaken.",
+     "walkthrough": "The tablet is an upright stone, not a pill. The wordplay gives one letter too many, a T, as the preamble warns.",
+     "definitionFit": "The adjective belongs to stele, an upright inscribed stone slab."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tablet"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "T"
+    }
    }
   },
   {
@@ -403,6 +1809,70 @@
    "clue": {
     "text": "A saucer-shaped depression — one found in a tailless yabby",
     "enumeration": "4"
+   },
+   "solution": "GILA",
+   "alteration": {
+    "from": "GILGAI",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A saucer-shaped depression",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 33,
+       "note": "a thing found in another is inside it, so one piece goes within the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "tailless",
+         "at": 44,
+         "note": "without its tail, a word has no final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "yabby",
+         "at": 53,
+         "gives": "GILGIE",
+         "note": "gilgie is an Australian name for a yabby, a small freshwater crayfish"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 29,
+       "gives": "A",
+       "note": "a can stand for one, as in a dozen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Australian crayfish that has lost its tail has a dent in it.",
+     "definitionFit": "It is an Aboriginal word for a shallow hollow in the ground that may hold rainwater."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "depression"
+    }
    }
   },
   {
@@ -416,6 +1886,79 @@
    "clue": {
     "text": "Pungently a bed of rock nearly found between the lines",
     "enumeration": "8"
+   },
+   "solution": "RACIALLY",
+   "alteration": {
+    "from": "RACILY",
+    "steps": [
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pungently",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "found between",
+       "at": 31,
+       "note": "something found between two others has one on each side of it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the lines",
+       "at": 45,
+       "gives": "RY",
+       "note": "Ry is the abbreviation for railway, which runs on lines"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 10
+        },
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "nearly",
+           "at": 24,
+           "note": "nearly means not quite all, so the last letter is missing"
+          }
+         ],
+         "parts": [
+          {
+           "words": "bed of rock",
+           "at": 12,
+           "gives": "CILL",
+           "note": "cill is another spelling of sill, a sheet of rock lying between other layers"
+          },
+          {
+           "gives": "L"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strong smell comes off some stone lying by the railway track.",
+     "definitionFit": "Racy can mean having a strong, distinctive flavour, and this is its adverb."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lines"
+    }
    }
   },
   {
@@ -429,6 +1972,54 @@
    "clue": {
     "text": "Divine drink produces distension around horse joints",
     "enumeration": "6"
+   },
+   "solution": "SPAVIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "distension around horse joints",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "Divine",
+         "at": 0,
+         "gives": "SPAE",
+         "note": "to spae is a Scots word meaning to foretell, or divine"
+        },
+        {
+         "gives": "E"
+        }
+       ],
+       "device": true
+      },
+      {
+       "words": "drink",
+       "at": 7,
+       "gives": "VIN",
+       "note": "vin is the French word for wine"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Nectar of the gods gives a pony swollen knees.",
+     "walkthrough": "'Divine' is a verb here, not an adjective for nectar. The wordplay gives one letter too many, an E, as the preamble warns.",
+     "definitionFit": "It is a swelling of the hock joint that makes a horse lame."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Divine"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "E"
+    }
    }
   },
   {
@@ -442,6 +2033,52 @@
    "clue": {
     "text": "Garish, coloured and merry",
     "enumeration": "7"
+   },
+   "solution": "TANTRIC",
+   "alteration": {
+    "from": "CRIANT",
+    "steps": [
+     {
+      "op": "insertion",
+      "gives": "CRIANTT"
+     },
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Garish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "coloured",
+       "at": 8,
+       "gives": "C",
+       "note": "c can be short for coloured"
+      },
+      {
+       "words": "merry",
+       "at": 21,
+       "gives": "RIANT",
+       "note": "riant means laughing or merry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Party decorations are gaudy, bright and cheerful.",
+     "definitionFit": "It is a French word, borrowed into English, for something loud or gaudy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "coloured"
+    }
    }
   },
   {
@@ -455,6 +2092,57 @@
    "clue": {
     "text": "How German sees Czech spa town's not bad for misers",
     "enumeration": "6"
+   },
+   "solution": "SACRAL",
+   "alteration": {
+    "from": "CARLS",
+    "steps": [
+     {
+      "op": "insertion",
+      "gives": "CARLSA"
+     },
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "misers",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not",
+       "at": 33,
+       "note": "not rules something out, so a word is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "How German sees Czech spa town",
+       "at": 0,
+       "gives": "CARLSBAD",
+       "note": "Karlovy Vary has a German name, Karlsbad, also spelt with a C"
+      },
+      {
+       "words": "bad",
+       "at": 37
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A visitor from Berlin thinks a Bohemian resort is fine for skinflints.",
+     "definitionFit": "In Scots a carl can be a niggardly fellow, so the plural gives several."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bad"
+    }
    }
   },
   {
@@ -468,6 +2156,72 @@
    "clue": {
     "text": "European city — to the natives — offers confident advice, sensible but incomplete",
     "enumeration": "6"
+   },
+   "solution": "NAPOLI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "European city — to the natives",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "offers confident advice",
+         "at": 33,
+         "gives": "NAPS",
+         "note": "a racing tipster who naps a horse names it as the best bet of the day"
+        },
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "but incomplete",
+           "at": 67,
+           "note": "incomplete says that part of the word is missing, here both of its edges"
+          }
+         ],
+         "parts": [
+          {
+           "words": "sensible",
+           "at": 58,
+           "gives": "SOLID",
+           "note": "solid can mean sensible and sound"
+          },
+          {
+           "gives": "S"
+          },
+          {
+           "gives": "D"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "gives": "S"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A continental town gives its residents good but patchy guidance.",
+     "walkthrough": "The definition asks for the local spelling. The wordplay gives one letter too many, an S, as the preamble warns.",
+     "definitionFit": "It is what Italians call Naples."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "natives"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "S"
+    }
    }
   },
   {
@@ -481,6 +2235,47 @@
    "clue": {
     "text": "As much as base taken from cereal",
     "enumeration": "4"
+   },
+   "solution": "WHAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "As much as",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "taken from",
+       "at": 16,
+       "note": "to take one thing from another is to subtract it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cereal",
+       "at": 27,
+       "gives": "WHEAT",
+       "note": "wheat is a cereal crop"
+      },
+      {
+       "words": "base",
+       "at": 11,
+       "gives": "E",
+       "note": "e is the base of natural logarithms in mathematics"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The bottom layer has been removed from a bowl of breakfast flakes.",
+     "definitionFit": "Dictionaries give 'as much as' as one sense of the word, as in 'I gave what I could'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "base"
+    }
    }
   },
   {
@@ -494,6 +2289,59 @@
    "clue": {
     "text": "One opposed to worker gaining independence?",
     "enumeration": "5"
+   },
+   "solution": "TITAN",
+   "alteration": {
+    "from": "ANTI",
+    "steps": [
+     {
+      "op": "insertion",
+      "gives": "ANTIT"
+     },
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One opposed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "gaining",
+       "at": 22,
+       "note": "to gain something is to have it added"
+      }
+     ],
+     "parts": [
+      {
+       "words": "worker",
+       "at": 15,
+       "gives": "ANT",
+       "note": "the ant is a proverbially busy insect, and most in a colony are workers"
+      },
+      {
+       "words": "independence",
+       "at": 30,
+       "gives": "I",
+       "note": "I is an abbreviation for independence or independent"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boss does not want his employee to break free.",
+     "definitionFit": "An anti is a person who is against a policy or cause."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "worker"
+    }
    }
   },
   {
@@ -507,6 +2355,48 @@
    "clue": {
     "text": "Channel, not river, fish",
     "enumeration": "5"
+   },
+   "solution": "TENCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fish",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not",
+       "at": 9,
+       "note": "not rules something out, so a letter is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Channel",
+       "at": 0,
+       "gives": "TRENCH",
+       "note": "a trench is a long channel cut in the ground"
+      },
+      {
+       "words": "river",
+       "at": 13,
+       "gives": "R",
+       "note": "R is the abbreviation for river on maps"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An angler prefers the sea off Dover to fresh water.",
+     "walkthrough": "'Channel' suggests the sea between England and France, but any long cutting will do.",
+     "definitionFit": "It is a freshwater fish of the carp family."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Channel"
+    }
    }
   }
  ]
