@@ -234,7 +234,7 @@ check("every typed dotted line has two agreeing readings", all(
 def shape_faults(**keys):
     """(the CELLS faults, the schema's faults) of LISTED with `keys`."""
     flags, puzzle = [], {**LISTED, **keys}
-    puzzle_integrity.check_extra_cells(puzzle, "listed", flags)
+    pi.check_extra_cells(puzzle, "listed", flags)
     return ([why for _, _, why in flags],
             [why for why in puzzle_schema.validate(puzzle_schema.order(puzzle)) if "blank" in why or "drawn" in why])
 
