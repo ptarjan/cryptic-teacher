@@ -258,7 +258,7 @@ def read_html(text):
         for star, num, clue in re.findall(r"<B>(\*?)\s*(\d+)</B>.*?<TD[^>]*>(.*?)</TD>", block,
                                           re.DOTALL | re.IGNORECASE):
             lines[way.lower()].append(f"{star}{num} {clean(clue)}")
-    return {"number": number, "preamble": preamble, "grid": grid or None,
+    return {"number": number, "preamble": preamble, "title": "", "grid": grid or None,
             "printed": printed, "lines": lines}
 
 

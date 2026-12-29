@@ -191,6 +191,7 @@ page = ("<h1>Azed Crossword No. 1736</h1><B>Special instructions: </B>The Chambe
         " (2003) is recommended.</font><table>" + "".join(rows) + "</table>"
         "<B>Across</b><TR><TD><B>1</B>&nbsp;</TD><TD>Some clue&nbsp;(2)</TD></TR></table>")
 h = A.read_html(page)
+assert h["title"] == "", h      # every reader's copy has a title: file() looks there for a jigsaw
 print("html", h["number"], "/".join(h["grid"]), sorted(h["printed"].items()))
 print("plain", A.special("Plain", h), A.special("", h), A.special("‘Playfair’", h))
 
