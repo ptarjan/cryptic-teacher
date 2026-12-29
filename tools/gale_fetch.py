@@ -657,10 +657,13 @@ def plan(got, skip=SKIP, only=None):
     still fewer, each OTHERS paper's other_wanted; none a document in
     `got`, none Gale has no crossword for. None: not looked up yet (run
     looks it up). `only` (product codes): no other product's row, nor does one count
-    toward REPLAN, but an asked date marked urgent in REQUESTS."""
+    toward REPLAN, but an asked date marked urgent in REQUESTS. Nor is what
+    only another product's rows come from read."""
     import gale_inbox
-    rows = gale_inbox.wanted()
     docs = gale_docs.load()
+
+    def asks(prod):
+        return only is None or prod in only
 
     def relook(r):
         """Whether row `r` only asks again for a crossword an older lookup did not find."""
@@ -678,9 +681,12 @@ def plan(got, skip=SKIP, only=None):
 
     def few():
         return sum(not last(r) for r in out) < REPLAN
-    aside = gale_inbox.aside_days()
-    passed = {d for d, ms in gale_inbox.staged_matches().items() if not superseded(d, ms, docs)} | set(aside)
-    passed |= {d for d, _ in rows if gale_inbox.not_on_gale(d, docs, aside)}
+    rows, passed = [], set()  # the Times' dates with no puzzle filed, and those of them not to fetch
+    if asks("TTDA"):
+        rows = gale_inbox.wanted()
+        aside = gale_inbox.aside_days()
+        passed = {d for d, ms in gale_inbox.staged_matches().items() if not superseded(d, ms, docs)} | set(aside)
+        passed |= {d for d, _ in rows if gale_inbox.not_on_gale(d, docs, aside)}
     out = []
 
     def take(more):
@@ -695,49 +701,49 @@ def plan(got, skip=SKIP, only=None):
         (out.extend if row in urgent else take)(want(prod, day, docs, got, kind=kind[0] if kind else None))
     # The editions that print the answers to puzzles we hold unanswered (gale_solutions), whether or not
     # that date's own puzzle is filed: ahead of every generic backlog, so a solution is never waiting on one.
-    take(solution_rows(got, docs))
+    take(solution_rows(got, docs, only))
     # The Jumbo solutions (a room asked for them, ~1,000 lookups): ahead of the Times' daily backlog,
     # which would take days to reach them. Every Jumbo day of 1997-2014: a solution runs a week or two after its puzzle.
     import gale_jumbo
-    for day in gale_jumbo.solution_days():
+    for day in gale_jumbo.solution_days() if asks("TTDA") else []:
         take(want("TTDA", day, docs, got, kind=gale_docs.JUMBO_SOLUTION_KIND))
     # The Sunday Times' Mephisto puzzles and their solutions (gale_mephisto): a room's reader waits on them.
     import gale_mephisto
-    for day in gale_mephisto.wanted():
+    for day in gale_mephisto.wanted() if asks("STHA") else []:
         take(want("STHA", day, docs, got, kind=gale_docs.MEPHISTO_KIND))
         take(want("STHA", day, docs, got, kind=gale_docs.MEPHISTO_SOLUTION_KIND))
     for day, _ in gale_inbox.next_up(rows, passed, None)[skip:]:
         take(want("TTDA", day, docs, got))
     # The Sunday Telegraph's Sundays: ahead of the Telegraph redo rows and the gated rows below,
     # or they would wait out the Times' backlog.
-    for day in gale_inbox.sunday_wanted("TGRH"):
+    for day in gale_inbox.sunday_wanted("TGRH") if asks("TGRH") else []:
         take(want("TGRH", day, docs, got))
     # The Saturday Times' Jumbo cryptics we lack (gale_jumbo), then the Independent on Sunday's full run
     # (its test year goes first, via REQUESTS).
-    for day in gale_jumbo.wanted():
+    for day in gale_jumbo.wanted() if asks("TTDA") else []:
         take(want("TTDA", day, docs, got, kind=gale_docs.JUMBO_KIND))
     # A paper in HOLDS waits for its reader (a room said its pages do not parse yet).
     held = held_products()
-    for day in [] if "INDA" in held else gale_inbox.sunday_wanted("INDA"):
+    for day in [] if "INDA" in held or not asks("INDA") else gale_inbox.sunday_wanted("INDA"):
         take(want("INDA", day, docs, got))
     # Telegraph and Independent editions laid out from an article not the puzzle's: looked up again.
-    for prod in gale_inbox.PUZZLE_TITLE:
+    for prod in filter(asks, gale_inbox.PUZZLE_TITLE):
         for day in gale_inbox.misfiled(prod):
             take(want(prod, day, docs, got))
     # The Independent on Sunday's Prize Crossword, which no page of the Beelzebub's holds: behind the papers a reader
     # reads now (2026-12-26), but for the Sundays REQUESTS puts in a place of their own.
-    for day in gale_inbox.prize_wanted():
+    for day in gale_inbox.prize_wanted() if asks("INDA") else []:
         take(want("INDA", day, docs, got, kind=gale_docs.INDA_PRIZE_KIND))
-    if few():
+    if asks("LSNR") and few():
         import gale_listener
         for day, number, report in gale_listener.wanted():
             take(want("LSNR", day, docs, got, number, report))
     if few():
         # The Saturday Times' own Listener articles, 1991-2014.
-        for day in times_listener_days(docs):
+        for day in times_listener_days(docs) if asks("TTDA") else []:
             take(want("TTDA", day, docs, got, kind=gale_docs.LISTENER_KIND))
     if few():
-        for prod in gale_inbox.OTHERS:
+        for prod in filter(asks, gale_inbox.OTHERS):
             for day in gale_inbox.other_wanted(prod):
                 take(want(prod, day, docs, got))
     # A date looked up before with nothing found is asked again only once no page is known or new to ask for, unless
@@ -897,8 +903,10 @@ def planned(skip=SKIP, only=None, log=print, run=plan_process):
 
 def plan_now(skip=SKIP, only=None):
     """planned()'s answer, worked out in this process."""
-    got = have_docs() | parked(BROKEN, time.time())
-    return got, plan(got, skip, only)[:PLAN_ROWS]
+    import gale_inbox
+    with gale_inbox.brief_editions():
+        got = have_docs() | parked(BROKEN, time.time())
+        return got, plan(got, skip, only)[:PLAN_ROWS]
 
 
 def solution_rows(got, docs=None, prods=None, years=None):
@@ -907,7 +915,7 @@ def solution_rows(got, docs=None, prods=None, years=None):
     import gale_solutions
     docs = gale_docs.load() if docs is None else docs
     out = []
-    for prod, day in gale_solutions.wanted(docs=docs):
+    for prod, day in gale_solutions.wanted(docs=docs, prods=prods):
         if (not prods or prod in prods) and (not years or years[0] <= day.year <= years[1]):
             out += want(prod, day, docs, got, guess=True)
     return out

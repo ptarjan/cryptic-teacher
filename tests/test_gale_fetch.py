@@ -598,7 +598,7 @@ import gale_mephisto
 gale_mephisto.wanted = lambda: []  # the Mephisto rows are not under test here
 import gale_solutions
 _solutions_wanted = gale_solutions.wanted
-gale_solutions.wanted = lambda docs=None: []  # tested at the end of this block
+gale_solutions.wanted = lambda docs=None, prods=None: []  # tested at the end of this block
 _solution_days = gale_jumbo.solution_days
 _sd = _solution_days()
 assert _sd[:2] == [D(1998, 1, 31), D(1998, 2, 7)] and D(1999, 6, 5) in _sd[:18] and D(1999, 11, 27) in _sd[:18], _sd[:18]
@@ -808,7 +808,7 @@ assert kept == [("GALE_IF0000000194.pdf", f"{gf.GALE_ROOT}/Listener/Times/Fetche
 gf.put, gale_inbox.lay_out_fetched = real_put, gale_inbox_lay
 # The solution editions of unanswered puzzles come ahead of the Times' backlog and every generic row,
 # whether or not that date's own puzzle is filed; a date in `got` or known absent is left out.
-gale_solutions.wanted = lambda docs=None: [("TGRH", D(1970, 6, 20)), ("FTHA", D(2003, 5, 26)), ("TGRH", D(1970, 6, 27))]
+gale_solutions.wanted = lambda docs=None, prods=None: [("TGRH", D(1970, 6, 20)), ("FTHA", D(2003, 5, 26)), ("TGRH", D(1970, 6, 27))]
 docs["TGRH/1970-06-27"] = {"why": gale_docs.NO_CROSSWORD, "guessed": True, "matcher": gale_docs.MATCHER["TGRH"]}
 docs["FTHA/2003-05-26"] = {"doc": "HS2", "matcher": gale_docs.MATCHER["FTHA"]}
 _sol = gf.plan(set(), 0)
@@ -826,7 +826,7 @@ assert gf.want("STHA", D(1964, 7, 5), {"STHA/1964-07-05": {**_miss, "previewed":
 # --solutions narrows them to one product or period.
 assert [r[:2] for r in gf.solution_rows(set(), docs, {"TGRH"})] == [("TGRH", D(1970, 6, 20))]
 assert [r[:2] for r in gf.solution_rows(set(), docs, None, (2003, 2003))] == [("FTHA", D(2003, 5, 26))]
-gale_solutions.wanted = lambda docs=None: []
+gale_solutions.wanted = lambda docs=None, prods=None: []
 for k, v in saved.items():
     setattr(gale_inbox, k, v)
 gale_listener.wanted = saved_wanted
@@ -941,6 +941,53 @@ gf.media_manifest.rows = lambda name: [
     {"edition": "S/1983-12-04", "sources": [{"docId": "FP0000000041", "lattice": True, "prod": "STHA", "matcher": cur}]}]
 assert gf.have_docs() == {"FP0000000020", "FP0000000030", "FP0000000040", "FP0000000041"}, gf.have_docs()
 gf.media_manifest.rows, gf.FETCHED, gale_inbox.SET_ASIDE = saved
+gale_inbox._EDITIONS_MEMO.clear()
+# 14. plan_now reads of each edition only the keys it uses, and of --only's products only their own lists:
+#     the rows and their order are those of a plan of every product read whole, cut to --only.
+_cur = gf.gale_docs.MATCHER
+_sources = lambda **s: [{"date": "x", "grid": True, "page": 3, "how_page": "y", "file": f"GALE_{s['docId']}.pdf", **s}]
+_history = [{"at": 1.0, "files": "h", **r} for r in (
+    {"edition": "GaleTimes2001UKEnglish/2001-01-02", "sources": _sources(docId="IF01", how=gale_inbox.FETCHED_HOW)},
+    {"edition": "GaleTimes2001UKEnglish/2001-01-03", "sources": _sources(docId="IF02", how="hand")},
+    {"edition": "GaleTelegraph2000UKEnglish/2000-01-04",
+     "sources": _sources(docId="GM01", cited="How to Crack the Cryptic Crossword")},
+    {"edition": "GaleTelegraph2000UKEnglish/2000-01-05", "sources": None},
+    {"edition": "GaleTelegraph2000UKEnglish/2000-01-06", "sources": []},
+    {"edition": "GaleFT2010UKEnglish/2010-01-04", "sources": _sources(docId="HS01", lattice=False, prod="FTHA", matcher=0)},
+    {"edition": "GaleFT2010UKEnglish/2010-01-05", "sources": _sources(docId="HS02", lattice=True, prod="FTHA", matcher=0)})]
+_docs = {"TTDA/2001-01-02": {"doc": "IF03", "matcher": _cur["TTDA"]}, "TTDA/2001-01-04": {"why": "Gale has no issue that day"},
+         "TGRH/2000-01-04": {"doc": "GM02", "matcher": _cur["TGRH"]}, "FTHA/2010-01-04": {"doc": "HS01", "matcher": _cur["FTHA"]},
+         "FTHA/2010-01-05": {"doc": "HS02", "matcher": _cur["FTHA"]}, "TGRH/1970-06-20": {"why": gale_docs.NO_CROSSWORD}}
+_requests = Path(tempfile.mkdtemp()) / "requests.txt"
+_requests.write_text("!TTDA/1999-02-02 TTDA/1999-02-03 !INDA/1995-01-03 TGRH/2000-01-05\n")
+_stubs = [(gale_inbox, "wanted", lambda: [(D(2001, 1, n), "no-scan") for n in (2, 3, 4, 5)]),
+          (gale_inbox, "aside_days", lambda: {D(2001, 1, 5): ["why"]}),
+          (gale_inbox, "SET_ASIDE", tmp / "none-aside.json"), (gf, "FETCHED", tmp / "none.json"),
+          (gf, "BROKEN", tmp / "none-broken.json"), (gf, "REQUESTS", _requests), (gf, "REPLAN", 10 ** 9),
+          (gf.gale_docs, "load", lambda cache=None: _docs), (gale_inbox.archive_coverage, "corpus", lambda series: ({}, {})),
+          (gale_solutions, "wanted", _solutions_wanted),
+          (gale_solutions, "unsolved", lambda series: {"times": ["2000-12-01"], "telegraph": ["1999-12-28", "1970-06-13"],
+                                                       "ftcryptic": ["2009-12-28"], "independent": ["2009-12-26"]}.get(series, [])),
+          (gale_solutions, "checking", lambda series: []),
+          (gale_jumbo, "solution_days", lambda: [D(2000, 2, 12)]), (gale_jumbo, "wanted", lambda: [D(2000, 2, 5)]),
+          (gale_mephisto, "wanted", lambda: [D(1996, 3, 3)]), (gale_listener, "wanted", lambda: [(D(1955, 6, 2), 1309, False)]),
+          (gf.media_manifest, "rows", lambda name: list(_history)), (gf.media_manifest, "each_row", lambda name: iter(_history))]
+_kept = [(m, k, getattr(m, k)) for m, k, _ in _stubs]
+for m, k, v in _stubs:
+    setattr(m, k, v)
+gale_inbox._EDITIONS_MEMO.clear()
+_got = gf.have_docs()
+_whole = gf.plan(_got, 0)
+assert {r[0] for r in _whole} >= {"TTDA", "TGRH", "FTHA", "INDA", "STHA", "TLSH", "LSNR"}, {r[0] for r in _whole}
+assert gf.plan_now(0, None) == (_got, _whole[:gf.PLAN_ROWS]) and not gale_inbox._EDITIONS_MEMO
+_urgent = set(gf.urgent_rows())
+gf.PLAN_ROWS, _plan_rows = len(_whole), gf.PLAN_ROWS
+for only in ({"TGRH", "INDA", "FTHA", "STHA", "TLSH"}, {"TGRH"}, {"FTHA", "TTDA"}, {"LSNR"}, {"INDA"}):
+    got_rows = gf.plan_now(0, only)[1]
+    assert got_rows == [r for r in _whole if r[0] in only or (r[0], r[1]) in _urgent], (only, got_rows[:9])
+gf.PLAN_ROWS = _plan_rows
+for m, k, v in _kept:
+    setattr(m, k, v)
 gale_inbox._EDITIONS_MEMO.clear()
 # With no Mac host configured, put() saves through the mounted media share, whole or not at all;
 # with one, it goes over ssh.

@@ -114,23 +114,27 @@ def printed_day(prod, day, no_issue):
     return next((d for k in range(ROLL_DAYS + 1) if not no_issue(prod, d := day + datetime.timedelta(days=k))), day)
 
 
-def solution_days(laid, today=None, item_of=None, years=None, checks=None, no_issue=lambda prod, day: False):
+def solution_days(laid, today=None, item_of=None, years=None, checks=None, no_issue=lambda prod, day: False,
+                  prods=None):
     """[(product, date)] of each edition that prints the solution of a filed puzzle with no answers, not
     in `laid` (the EDITIONS manifest's "<item>/<date>" keys), in ORDER and date order, once each.
     `item_of(prod, day)` the edition item the date is laid under (gale_inbox's); `years(prod, day)` the years Gale holds.
     `checks(series)`: the dates of puzzles already answered by our model, whose editions come after every
-    unsolved puzzle's (the check-only tier). `no_issue(prod, day)`: the paper did not come out (printed_day)."""
+    unsolved puzzle's (the check-only tier). `no_issue(prod, day)`: the paper did not come out (printed_day).
+    `prods`: these products' alone; the other series' puzzle files are not looked at."""
     today = today or datetime.datetime.now().astimezone().date()
     seen, out = set(), []
     for tier in (unsolved,) + ((checks,) if checks else ()):
-        out += _days(tier, laid, today, item_of, years, seen, no_issue)
+        out += _days(tier, laid, today, item_of, years, seen, no_issue, prods)
     return out
 
 
-def _days(tier, laid, today, item_of, years, seen, no_issue):
+def _days(tier, laid, today, item_of, years, seen, no_issue, prods):
     out = []
     for series in ORDER:
         prod = PRODUCT[series]
+        if prods and prod not in prods:
+            continue
         for d in tier(series):
             day = datetime.date.fromisoformat(d)
             for lag in lags(series, day):
@@ -143,8 +147,9 @@ def _days(tier, laid, today, item_of, years, seen, no_issue):
     return out
 
 
-def wanted(today=None, docs=None):
-    """solution_days against the editions gale_inbox has laid out. `docs`: gale_docs.load(), read already."""
+def wanted(today=None, docs=None, prods=None):
+    """solution_days against the editions gale_inbox has laid out. `docs`: gale_docs.load(), read already.
+    `prods`: these products' alone."""
     import gale_docs
     import gale_inbox
     docs = gale_docs.load() if docs is None else docs
@@ -158,7 +163,7 @@ def wanted(today=None, docs=None):
     def years(prod, day):
         return gale_inbox.YEARS if prod == "TTDA" else gale_inbox.other_of(prod, day).years
 
-    return solution_days(set(gale_inbox.editions()), today, item, years, checks=checking, no_issue=no_issue)
+    return solution_days(set(gale_inbox.editions()), today, item, years, checks=checking, no_issue=no_issue, prods=prods)
 
 
 def main():

@@ -686,6 +686,30 @@ def note_edition(d, sources=None):
 
 _EDITIONS_MEMO = {}
 
+#: The keys of a source that a plan of the downloader's reads (gale_fetch.have_docs and superseded,
+#: staged_matches, misfiled).
+BRIEF_SOURCE = ("docId", "file", "how", "cited", "lattice", "matcher", "prod")
+_BRIEF = [False]  # brief_editions() is on
+
+
+@contextlib.contextmanager
+def brief_editions():
+    """Within it edition_history() holds of each row only "edition" and its sources' BRIEF_SOURCE keys, read a
+    line at a time: 56 MB of rows, not 117 (2026-12-28, 74k rows). What was read is dropped on leaving. For a plan
+    of the downloader's, which records no edition."""
+    _EDITIONS_MEMO.clear()
+    _BRIEF[0] = True
+    try:
+        yield
+    finally:
+        _BRIEF[0] = False
+        _EDITIONS_MEMO.clear()
+
+
+def _brief(row):
+    sources = row.get("sources")
+    return {"edition": row["edition"], "sources": sources and [{k: s[k] for k in BRIEF_SOURCE if k in s} for s in sources]}
+
 
 def edition_history():
     """Every EDITIONS row, oldest first, to be read and not changed. The ~21 MB manifest is parsed
@@ -697,7 +721,8 @@ def edition_history():
         _EDITIONS_MEMO.clear()
     if "history" not in _EDITIONS_MEMO:
         _EDITIONS_MEMO["recorded"] = media_manifest._RECORDED[0]
-        _EDITIONS_MEMO["history"] = media_manifest.rows(EDITIONS)
+        _EDITIONS_MEMO["history"] = ([_brief(r) for r in media_manifest.each_row(EDITIONS)] if _BRIEF[0]
+                                     else media_manifest.rows(EDITIONS))
     return _EDITIONS_MEMO["history"]
 
 
