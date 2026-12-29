@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -1775,36 +1776,42 @@
      }
     ],
     "wordplay": {
-     "op": "charade",
+     "op": "cycling",
      "indicators": [
       {
        "text": "for a start",
        "at": 28,
-       "note": "for a start says that this piece comes first"
+       "note": "for a start says that what comes last in the clue's order is moved round to the front"
       }
      ],
      "parts": [
       {
-       "words": "8 Down",
-       "at": 20,
-       "gives": "ROOK",
-       "note": "the last word of 8 Down's answer is to be exemplified: a rook is a black one of the crow family"
-      },
-      {
-       "words": "Edward",
-       "at": 13,
-       "gives": "ED",
-       "note": "Ed is a short form of Edward"
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Edward",
+         "at": 13,
+         "gives": "ED",
+         "note": "Ed is a short form of Edward"
+        },
+        {
+         "words": "8 Down",
+         "at": 20,
+         "gives": "ROOK",
+         "note": "the last word of that entry names a kind of creature, and a rook is one example, a black member of the crow family"
+        }
+       ]
       }
      ]
     },
     "explanation": {
      "surface": "Edward may have been made to pay too much, to begin with.",
-     "walkthrough": "Here '8 Down' is wordplay, not the definition as in most of these clues.",
+     "walkthrough": "Here '8 Down' is part of the wordplay, and only the end of that entry is needed.",
      "definitionFit": "Both describe a customer who has been swindled by an excessive price."
     },
     "features": {
-     "aptDefinition": false
+     "aptDefinition": false,
+     "misdirectedWord": "start"
     }
    }
   },

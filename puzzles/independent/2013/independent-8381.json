@@ -38,7 +38,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -62,32 +63,38 @@
      }
     ],
     "wordplay": {
-     "op": "charade",
+     "op": "cycling",
      "indicators": [
       {
        "text": "for a start",
        "at": 24,
-       "note": "for a start says which piece comes at the beginning, ahead of the other"
+       "note": "for a start says that what comes last in the clue's order is moved round to the front"
       }
      ],
      "parts": [
       {
-       "words": "bar",
-       "at": 20,
-       "gives": "BUT",
-       "note": "bar and but can both mean except, as in 'all but one'"
-      },
-      {
-       "words": "lock",
-       "at": 10,
-       "gives": "TRESS",
-       "note": "a lock of hair is a tress"
+       "op": "charade",
+       "parts": [
+        {
+         "words": "lock",
+         "at": 10,
+         "gives": "TRESS",
+         "note": "a tress is a long lock of hair"
+        },
+        {
+         "words": "bar",
+         "at": 20,
+         "gives": "BUT",
+         "note": "bar can mean except, as in all bar one, and so can but"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "Someone makes a door more secure, beginning with an extra bar.",
-     "definitionFit": "Both verbs mean to prop up or strengthen, as with a wall or an argument."
+     "surface": "A householder begins to improve security by fitting a bar to the lock.",
+     "walkthrough": "The lock and bar look like door fittings; one is hair, and the other is a preposition meaning 'except'.",
+     "definitionFit": "To support or strengthen a wall, or an argument, is to prop it up in this way."
     },
     "features": {
      "aptDefinition": false,
