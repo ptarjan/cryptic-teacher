@@ -215,7 +215,8 @@ def row_hold(row):
     if row.get("hasSolutions") or row.get("modelPartial") or cold_solvable(row):
         return None
     if row.get("writeupKeyed"):
-        return "keyed by a blog whose answers were not all read (provenance.writeup_keyed): mend the reader"
+        return ("keyed by a blog's write-up with a light still blank, which no model fills (provenance.writeup_keyed): "
+                "compare the post and its comments, the reader may be right and the post wrong")
     return "too few of its clues are held to solve it (puzzle_io.cold_solvable)"
 
 
