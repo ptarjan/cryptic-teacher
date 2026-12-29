@@ -100,7 +100,6 @@ with CT_DOWNLOADS=<the local copy of the scans>. A page's lone reader is held un
 
     python3 tools/file_typed_pages.py --readings typed --numbers typed/numbers.tsv --out typed.jsonl [--file]
 """
-import csv
 import argparse
 import collections
 import contextlib
@@ -1101,27 +1100,23 @@ def lengths_of(rows):
 ISOLATED = re.compile(r"\bisolated\s+(?:cells?|squares?)\b", re.IGNORECASE)
 
 
-#: The squares boxed in on all four sides that a look at a page's grid saw there, where its preamble does not name them.
-BOXED_SEEN = Path(__file__).resolve().parent / "data" / "listener_boxed_eye.tsv"
-
-
-def boxed_seen(pid, path=BOXED_SEEN):
-    """The (row, column) from 0 of each square of page `pid` seen boxed in on the printed grid."""
-    with open(path, encoding="utf-8", newline="") as f:
-        return {(int(r["row"]) - 1, int(r["column"]) - 1) for r in csv.DictReader(f, delimiter="\t") if r["page"] == pid}
-
-
 def typed_fit(fgl, rows, clues, preamble=None, boxed=frozenset()):
     """Why a typed barred grid does not fit the typed `clues` ({light: (text, count)}), or None: each on a light, each
-    count filling it, no open cell in no light (but where the `preamble` says there are such, ISOLATED, or they are exactly the `boxed`), no stray bar."""
+    count filling it, no open cell in no light (but where the `preamble` says there are such, ISOLATED, or they are exactly the `boxed`; two of
+    those that adjoin are a run of the grid no clue is for), no stray bar."""
+    import reconstruct_grid as rg
     lengths = lengths_of(rows)
     if extra := sorted(set(clues) - set(lengths), key=fgl.order):
         return f"typed clues on no light of the typed grid: {extra}"
     if wrong := sorted((k for k, (_, count) in clues.items() if count and sum(map(int, re.findall(r"\d+", count))) != lengths[k]),
                        key=fgl.order):
         return f"the count does not fit the typed grid's light in {wrong}"
-    if (unlit := {tuple(c) for c in fgl.unlit(rows)}) and unlit != set(boxed) and not ISOLATED.search(preamble or ""):
-        return "an open cell of the typed grid is in no light"
+    pairs = {f"{n}-{d}": cells for (n, d), cells in rg.light_cells(rows).items() if set(cells) <= set(boxed)}
+    if clued := sorted(set(pairs) & set(clues), key=fgl.order):
+        return f"squares seen boxed in are a clue's light: {clued}"
+    lone = set(boxed) - {c for cells in pairs.values() for c in cells}
+    if {tuple(c) for c in fgl.unlit(rows)} != lone and not ISOLATED.search(preamble or ""):
+        return "the open cells of the typed grid in no light are not the squares seen boxed in"
     return fgl.stray_bar(rows)
 
 
@@ -1369,7 +1364,9 @@ def numbered_as_printed(puzzle, rows, to_usual, blank, numbers=None):
         puzzle["unnumberedRuns"] = [{"x": cells[lid][0][1], "y": cells[lid][0][0], "direction": lid.split("-")[1],
                                      **({"length": n} if (n := len(cells[lid])) > 2 else {})} for lid in loose]
     if loose := [lid for lid in loose if len(cells[lid]) > 2]:
-        puzzle["unclued"] = [{"cells": [{"x": x, "y": y} for y, x in cells[lid]]} for lid in loose]
+        puzzle["unclued"] = [{"cells": [{"x": x, "y": y} for y, x in cells[lid]]} for lid in loose] + [
+            light for light in puzzle.get("unclued") or () if tuple((c["y"], c["x"]) for c in light["cells"])
+            not in {tuple(map(tuple, cells[lid])) for lid in loose}]
 
 
 #: A line of a reader's .loose file: "- [b] the clue (6)", "= the line" or "# a title".
@@ -4549,7 +4546,7 @@ def main(argv=None):
             if numbered:
                 rows_typed, to_usual, blank = numbered
                 cells = lengths_of(rows_typed)
-                altered, why = fit_by_numbers(fgl, pid, rows_typed, clues, to_usual, preamble, groups, proven, boxed_seen(pid))
+                altered, why = fit_by_numbers(fgl, pid, rows_typed, clues, to_usual, preamble, groups, proven, fgl.boxed_seen(pid))
                 if why:
                     return None, {}, why
                 found_grids = [{"grid": bar_grid(numbered_print), "fit": {"exact": True, "rows": rows_typed, "disagree": [],

@@ -1385,12 +1385,14 @@ def check_extra_cells(puzzle, flags):
     `black`, and then a black one with a `text`; and the `dotted` line
     (dotted_faults). An unclued light lies on the board, one letter per square, no
     square twice, and agrees with every answered entry it crosses; one with
-    no solution is unsolved, and only its squares are checked. A printed
+    no solution is unsolved, and only its squares are checked. One of a single
+    square is a square the page boxes in: in no entry and no run of the grid. A printed
     letter sits on a white square, an entry's or an unclued light's, and is
     the solution's letter there."""
     pid = puzzle.get("id")
     cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
     letters, full = entry_letters(puzzle), full_squares.listed(puzzle)
+    covered = set(letters)
     for n, light in enumerate(puzzle.get("unclued") or [], 1):
         cells = [(c.get("x"), c.get("y")) for c in light.get("cells") or []]
         sol = light.get("solution") or ""
@@ -1399,6 +1401,10 @@ def check_extra_cells(puzzle, flags):
                           f"{len(sol)} letters for {len(cells)} squares"))
         if len(set(cells)) != len(cells):
             flags.append(("CELLS", pid, f"unclued light {n}: lists a square twice"))
+        if len(cells) == 1 and (cells[0] in covered or any(
+                cells[0][::-1] in run for run in light_cells(grid_of(
+                    {k: v for k, v in puzzle.items() if k != "unnumberedRuns"})).values())):
+            flags.append(("CELLS", pid, f"unclued light {n}: the lone square {cells[0]} is not boxed in on all four sides"))
         for i, (x, y) in enumerate(cells):
             if not (isinstance(x, int) and isinstance(y, int) and 0 <= x < cols and 0 <= y < rows):
                 flags.append(("CELLS", pid, f"unclued light {n}: square ({x}, {y}) "

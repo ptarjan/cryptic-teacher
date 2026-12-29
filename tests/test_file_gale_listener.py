@@ -788,6 +788,30 @@ check("a named run's cell may be in no other light", None,
 walled = {**sealed, "sides": {**sealed["sides"], (2, 4, "b"): 3.0, (3, 3, "r"): 3.0}}
 check("another cell in no light is still refused", True, "in no light" in (
     f.page_bars(walled, ["b....", "+rrr.", "....b", "..rr."])[2] or ""))
+# A square boxed in on the page is filed as an unclued light of its own where the table lists it, two that adjoin as one
+# light; one not listed is refused.
+box_rows = ["...r.", "...+b", "...r.", "...rb", "...r."]  # the last column: a run of two, a run of two, a lone square
+box_grid = {"sides": {(r, c, s): 3.0 if box_rows[r][c] in (s, "+") else 1.0 for r in range(5) for c in range(5)
+                      for s in "rb" if (c < 4 if s == "r" else r < 4)}, "thin": 1.0}
+boxed = {(2, 4), (3, 4), (4, 4)}
+check("a boxed square not listed is refused", "grid: the open cell [4, 4] is in no light", f.page_bars(box_grid, box_rows)[2])
+check("... nor by another square's row", True, "in no light" in (f.page_bars(box_grid, box_rows, {(2, 4)})[2] or ""))
+page, runs, why = f.page_bars(box_grid, box_rows, boxed)
+check("... and passes where it is", (box_rows, [], None), (page, runs, why))
+boxed_puzzle = f.build({"number": 17, "name": "n", "date": "1930-07-23", "clues": {}, "source": {"url": "u"}},
+                       box_rows, page, runs, boxed)
+check("... filed as unclued lights, the two that adjoin as one",
+      [{"cells": [{"x": 4, "y": 2}, {"x": 4, "y": 3}]}, {"cells": [{"x": 4, "y": 4}]}], boxed_puzzle["unclued"])
+check("the schema takes a light of one square", [], [m for m in puzzle_schema.validate(boxed_puzzle) if "unclued" in m])
+def cell_faults(puzzle):
+    flags = []
+    puzzle_integrity.check_extra_cells(puzzle, flags)
+    return [why for _, _, why in flags]
+check("the gate takes a lone boxed square", [], cell_faults(boxed_puzzle))
+check("... but not one with an open side", True, "not boxed in" in str(cell_faults(
+    {**boxed_puzzle, "bars": [*box_rows[:3], "...r.", box_rows[4]]})))
+check("... nor one an entry covers", True, "not boxed in" in str(cell_faults(
+    {**boxed_puzzle, "unclued": [{"cells": [{"x": 0, "y": 0}]}]})))
 cached_one = [{"grid": {"rows": OPEN, "sides": {"[0, 0, \"r\"]": 1.0}}, "fit": None}]
 (gcache / "had.json").write_text(json.dumps({"code": f.code_key(f.lg, *f.GRID_CODE), "grids": cached_one}))
 found, said = [], io.StringIO()

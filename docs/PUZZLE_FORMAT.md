@@ -72,7 +72,7 @@ answer differs takes an `alteration` with the `symbol` step (REHASHED to RE#ED),
 symbol stands for. A puzzle with no preamble files it too when every symbol stands in a square two crossing answers both
 give it (Listener 532: ROMEO&JULIET across TOMCOBLEY&ALL); `apply_solution` sets it from the fill.
 
-Where the preamble says the printed counts are deliberately not the lights' (TLS 1626's "Apparent mistakes in the puzzle are hints", "some enumerations are wrong"), each count is filed as printed and no length check holds it to the grid (`source_rows.counts_waived`). Where a preamble tells the change in words of its own, `data/listener_counts_altered.tsv` gives a row of those words, by how many squares a light may differ and how many do, and filing checks every light against it (`source_rows.misaltered`); without such words a mismatch is a misread and is refused. A square boxed in on all four sides, in no light, is let stand where the preamble speaks of isolated cells or `tools/data/listener_boxed_eye.tsv` lists it as seen on the printed grid.
+Where the preamble says the printed counts are deliberately not the lights' (TLS 1626's "Apparent mistakes in the puzzle are hints", "some enumerations are wrong"), each count is filed as printed and no length check holds it to the grid (`source_rows.counts_waived`). Where a preamble tells the change in words of its own, `data/listener_counts_altered.tsv` gives a row of those words, by how many squares a light may differ and how many do, and filing checks every light against it (`source_rows.misaltered`); without such words a mismatch is a misread and is refused. A square boxed in on all four sides, in no light, is let stand where the preamble speaks of isolated cells or `tools/data/listener_boxed_eye.tsv` lists it as seen on the printed grid; a Listener's must be listed, two that adjoin a row each.
 
 A puzzle whose grid holds digits files `digits: true`: a themed one whose preamble explains them, or one with
 no preamble whose answers are spelt with figures (127HOURS). Solutions may then hold 0-9 beside A-Z, every
@@ -800,7 +800,8 @@ tree.
   an entry covers it or an `unclued` light lists it. An unclued light, such as a
   shaded quotation running round a ring, lists its `cells` in reading order with
   its `solution` (and optionally an `enumeration` and a `note`); the app shows it
-  shaded and lists it under Unclued. `printed` holds the letters the setter
+  shaded and lists it under Unclued. A light of one square is a square the page
+  boxes in on all four sides, in no entry (`tools/data/listener_boxed_eye.tsv`). `printed` holds the letters the setter
   printed in the grid as `{x, y, letter}`; the app fills them in and locks them.
   Both must agree with the crossing entries' solutions
   (`tools/puzzle_integrity.py` `check_extra_cells`).

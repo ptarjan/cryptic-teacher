@@ -2542,7 +2542,8 @@ def test_a_boxed_square_seen_on_the_page():
     with tempfile.TemporaryDirectory() as d:
         table = Path(d) / "t.tsv"
         table.write_text("page\trow\tcolumn\tlooked\nlistener-1\t2\t3\tx\n", encoding="utf-8")
-        assert typed.boxed_seen("listener-1", table) == {(1, 2)} and typed.boxed_seen("listener-2", table) == set()
+        import file_gale_listener as fgl
+        assert fgl.boxed_seen("listener-1", table) == {(1, 2)} and fgl.boxed_seen("listener-2", table) == set()
 
     class Grid:
         order = staticmethod(str)
@@ -2551,6 +2552,18 @@ def test_a_boxed_square_seen_on_the_page():
     rows = ["..."] * 3
     assert typed.typed_fit(Grid, rows, {}, "", {(1, 2)}) is None
     assert typed.typed_fit(Grid, rows, {}, "", {(0, 0), (1, 2)}) and typed.typed_fit(Grid, rows, {}, "")
+
+
+def test_two_boxed_squares_that_adjoin():
+    """Listener 3952: a run of two in no entry beside a lone boxed square, filed as unclued lights."""
+    import file_gale_listener as fgl
+    rows = ["...r.", "...rb", "...r."]  # the last column: a run of two over a lone square
+    boxed = {(0, 4), (1, 4), (2, 4)}
+    assert fgl.unlit(rows) == {(2, 4)}
+    assert typed.typed_fit(fgl, rows, {}, "", boxed) is None
+    down = next(f"{n}-{d}" for (n, d), c in __import__("reconstruct_grid").light_cells(rows).items() if c[0] == (0, 4))
+    assert "a clue's light" in typed.typed_fit(fgl, rows, {down: ("x", "2")}, "", boxed)
+    assert "seen boxed in" in typed.typed_fit(fgl, rows, {}, "", {(2, 4), (0, 4)})
 
 
 def test_unclued_lights_counted_a_part_at_a_time():

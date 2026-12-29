@@ -79,6 +79,7 @@ grid that turns exact files on the next read.
 """
 import argparse
 import copy
+import csv
 import hashlib
 import itertools
 import json
@@ -834,14 +835,31 @@ def reclosed(rows):
             for keep in itertools.combinations(twos, k)]
 
 
-def page_bars(grid, rows):
+#: The squares boxed in on all four sides that a look at a page's grid saw there: a lone one, or two that adjoin.
+BOXED_SEEN = Path(__file__).resolve().parent / "data" / "listener_boxed_eye.tsv"
+
+
+def boxed_seen(pid, path=BOXED_SEEN):
+    """The (row, column) from 0 of each square of page `pid` seen boxed in on the printed grid."""
+    with open(path, encoding="utf-8", newline="") as f:
+        return {(int(r["row"]) - 1, int(r["column"]) - 1) for r in csv.DictReader(f, delimiter="\t") if r["page"] == pid}
+
+
+def boxed_lights(rows, boxed):
+    """The squares `boxed` of `rows` as the lights they make: a whole run of the grid is one, any other square its own."""
+    runs = [tuple(map(tuple, c)) for c in rg.light_cells(rows).values() if {tuple(x) for x in c} <= set(boxed)]
+    lone = set(boxed) - {x for run in runs for x in run}
+    return sorted(runs + [(c,) for c in lone])
+
+
+def page_bars(grid, rows, boxed=frozenset()):
     """(page, runs, why): `rows`, whose lights are the puzzle's, with the bars the page prints and no other: "page" is
     them without the bars of no ink (lg.inked) that shut a run of two the page leaves unnumbered (lg.closed), "runs"
     those runs [(direction, cells)], each measured to have no bar. A blocked grid lists its runs the same way. A run
     over two is left unnumbered only where `grid["unnumbered"]` (file_typed_pages.told_grids) names it: a light left
     unclued. (None, None, why) where a bar without ink cuts any other run, a side printed as a
-    bar for certain (lg.sure_bars) is left out, or an open cell is in no light and in no named run, which no file can
-    hold."""
+    bar for certain (lg.sure_bars) is left out, or an open cell is in no light, in no named run and not one of the `boxed`
+    (boxed_seen)."""
     bars, ink = bars_of(rows), lg.inked(grid)
     page = lg.with_bars(rows, {side: True for side in bars if side in ink})
     mine = {(d, tuple(cells)) for (_, d), cells in rg.light_cells(rows).items()}
@@ -859,7 +877,7 @@ def page_bars(grid, rows):
         return None, None, "grid: a run left unnumbered was not measured for a bar"
     if runs and not bars_of(page) and not any("#" in r for r in page):
         return None, None, f"grid: {len(runs)} runs are unnumbered in a grid with no bars, which no file can hold"
-    if bare := unlit(rows) - {c for _, cells in listed for c in cells}:
+    if bare := unlit(rows) - {c for _, cells in listed for c in cells} - set(boxed):
         return None, None, f"grid: the open cell {list(min(bare))} is in no light"
     return page, runs, None
 
@@ -1105,9 +1123,9 @@ def vlm_answers(lts, read, filed, strip_of, ask):
 
 # ------------------------------------------------------------ the puzzle
 
-def build(reading, rows, page=None, runs=()):
+def build(reading, rows, page=None, runs=(), boxed=frozenset()):
     """The puzzle for a reading's clues and the grid's rows, unsolved; `page` and `runs` page_bars()'s, filed as its
-    bars and its unnumbered runs."""
+    bars and its unnumbered runs. The `boxed` squares (boxed_seen) are filed as unclued lights, no entry holding them."""
     entries = []
     for (n, d), cells in sorted(rg.light_cells(rows).items(), key=lambda kv: order(f"{kv[0][0]}-{kv[0][1]}")):
         lid = f"{n}-{d}"
@@ -1152,8 +1170,8 @@ def build(reading, rows, page=None, runs=()):
     # provenance.stamp() derives the rest of source and solutions on write.
     puzzle["source"] = {"url": reading["source"]["url"], "gridOrigin": "published"}
     # A run over two left unnumbered is a light the setter left unclued.
-    if long := [cells for _, cells in runs if len(cells) > 2]:
-        puzzle["unclued"] = [{"cells": [{"x": x, "y": y} for y, x in cells]} for cells in long]
+    if loose := [cells for _, cells in runs if len(cells) > 2] + boxed_lights(rows, boxed):
+        puzzle["unclued"] = [{"cells": [{"x": x, "y": y} for y, x in cells]} for cells in loose]
     puzzle["entries"] = entries
     return puzzle
 
@@ -1506,11 +1524,12 @@ def join_one(reading, grids, reports, read_letters, read_probs=None, read_strips
     if why := stray_bar(rows):
         verdict["lacks"] = why
         return None, verdict, None
-    page, runs, why = page_bars(g["grid"], rows)
+    boxed = boxed_seen(series_meta.puzzle_id(SERIES, reading["number"]))
+    page, runs, why = page_bars(g["grid"], rows, boxed)
     if why:
         verdict["lacks"] = why
         return None, verdict, None
-    puzzle = build(reading, rows, page, runs)
+    puzzle = build(reading, rows, page, runs, boxed)
     found, words, filed = report_join(rows, reports, read_letters, read_probs, reading["number"], read_strips, ask)
     verdict.update(found)
     if words is None:
