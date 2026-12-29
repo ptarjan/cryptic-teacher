@@ -89,6 +89,9 @@ if [ $# -eq 0 ]; then
   # shellcheck disable=SC2034  # put off while the machine is starved; the main checkout is followed by longer jobs
   CT_TICK=1 CT_NO_FOLLOW=1
 fi
+# A unit the queue did not start takes a tree of its own: in the tick's it wrote every puzzle out
+# as a second copy, for the next tick to delete, and held every tick up for as long as it ran.
+[ "${1:-}" = unit ] && [ "${CT_IN_WORKTREE:-0}" != 1 ] && export CT_JOB="${CT_JOB:-acquire_hand}"
 . "$(dirname "$0")/nightly_worktree.sh"
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$REPO" || exit 1
