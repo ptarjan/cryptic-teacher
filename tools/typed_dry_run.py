@@ -254,8 +254,9 @@ def push_branch(folder, branch):
     """Push the files of `folder` as `branch`'s one commit, which has no parent, by an index of its own."""
     with tempfile.TemporaryDirectory() as tmp:
         env = {"GIT_INDEX_FILE": str(Path(tmp) / "index"), "GIT_WORK_TREE": str(folder)}
-        subprocess.run(["git", "--git-dir", git("rev-parse", "--absolute-git-dir"), "add", "-A", "-f", "."], cwd=folder, check=True,
-                       capture_output=True, env={**os.environ, **env})
+        # --sparse: a worker's tree is a sparse checkout, whose git adds no path outside it
+        subprocess.run(["git", "--git-dir", git("rev-parse", "--absolute-git-dir"), "add", "--sparse", "-A", "-f", "."],
+                       cwd=folder, check=True, capture_output=True, env={**os.environ, **env})
         commit = git("commit-tree", git("write-tree", env=env), "-m", "Typed pages for a dry run")
     git("push", "-q", "--no-verify", "origin", f"{commit}:refs/heads/{branch}")
 

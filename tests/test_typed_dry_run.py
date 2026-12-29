@@ -230,6 +230,25 @@ def test_a_run_away_from_home_files_nothing_and_tries_typed_grids_by_all_but_the
     assert "read no number" in typed.typed_listener_grids(fgl, [], {"a": rows, "b": rows}, clues)[1]
 
 
+def test_a_sparse_checkout_pushes_every_typed_file():
+    with tempfile.TemporaryDirectory() as tmp:
+        repo, bare, folder = Path(tmp) / "repo", Path(tmp) / "bare", Path(tmp) / "typed"
+
+        def git(*args, at=repo):
+            return subprocess.run(["git", *args], cwd=at, check=True, capture_output=True, text=True).stdout.split()
+        repo.mkdir()
+        (folder / "one").mkdir(parents=True)
+        (folder / "facts.json").write_text("{}\n")
+        (folder / "one" / "listener-9001.txt").write_text("A 1 pet (3)\n")
+        git("init", "-q", "--bare", str(bare))
+        for args in (("init", "-q"), ("config", "user.name", "t"), ("config", "user.email", "t@example.com"),
+                     ("remote", "add", "origin", str(bare)), ("sparse-checkout", "set", "tools")):
+            git(*args)
+        with mock.patch.object(dry, "REPO", repo):
+            dry.push_branch(folder, "typed-dry/x")
+        assert git("ls-tree", "-r", "--name-only", "typed-dry/x", at=bare) == ["facts.json", "one/listener-9001.txt"]
+
+
 def test_the_workflow_is_asked_for_with_its_branch():
     asked = []
     with mock.patch.object(gitio, "gh", lambda args, **how: asked.append(args) or SimpleNamespace(returncode=0)):
