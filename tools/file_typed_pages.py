@@ -3596,7 +3596,8 @@ def accounts_for(preamble, blank, lights, runs=()):
 # ------------------------------------------------------------ lights a preamble leaves unclued without naming them
 
 #: A light left over under a preamble that says only that some are unclued: what a person saw on the whole page.
-#: page, light ("5A"), the clue numbers its direction's printed list runs from and to ("-": it starts or ends there), who.
+#: page, light ("5A"), the clue numbers its direction's printed list runs from and to ("-": it starts or ends there), who,
+#: and, where our reading has another puzzle's clue of the page there, that clue's words (own_lights).
 UNCLUED_SEEN = Path(__file__).resolve().parent / "data" / "listener_unclued_eye.tsv"
 SAYS_UNCLUED = re.compile(r"\bun-?clued\b|\b(?:are|is)\s+not\s+clued\b", re.IGNORECASE)
 #: A count of one direction's unclued lights ("the eight unclued Across lights").
@@ -3613,10 +3614,22 @@ def seen_rows(path=UNCLUED_SEEN):
     """{page: {light id: (number before or None, number after or None)}} of UNCLUED_SEEN's rows that say who looked."""
     out = collections.defaultdict(dict)
     for line in path.read_text(encoding="utf-8").splitlines()[1:] if path.exists() else ():
-        page, light, before, after, who = line.split("\t")
+        page, light, before, after, who = line.split("\t")[:5]
         if who.strip():
             out[page][light_id(light)] = tuple(None if n == "-" else int(n) for n in (before, after))
     return dict(out)
+
+
+def own_lights(pid, own, path=UNCLUED_SEEN):
+    """The lights our reading (`own`, {light: (text, count)}) has words on, but for one whose UNCLUED_SEEN row gives those
+    very words as another puzzle's on the page (`elsewhere`): our reader took No 4268's 14 and 17 across from the times2
+    crossword printed beside it."""
+    other = {}
+    for line in path.read_text(encoding="utf-8").splitlines()[1:] if path.exists() else ():
+        page, light, _, _, who, elsewhere = (line.split("\t") + [""])[:6]
+        if page == pid and who.strip() and elsewhere.strip():
+            other[light_id(light)] = held_copies.words(elsewhere)
+    return {k for k, (text, _) in own.items() if text.strip() and held_copies.words(text) != other.get(k)}
 
 
 def blanks_of(path):
@@ -4840,7 +4853,7 @@ def main(argv=None):
         if told.get("clueNumber"):
             typings = {n: renumbered(told, t) for n, t in typings.items()}
         dates = dict(dated_of("listener"))
-        seen = {"own": {k for k, (text, _) in own.items() if text.strip()}, "preamble": preamble, "preambles": list(said.values()),
+        seen = {"own": own_lights(pid, own), "preamble": preamble, "preambles": list(said.values()),
                 "seen": seen_rows().get(pid, {}),
                 "readers": {n: ({*(held_copies.typed_clues([d / f"{stem_of[pid]}.txt"])[0] or ()),
                                  *figure_clues(d / f"{stem_of[pid]}.txt")}, blanks_of(d / f"{stem_of[pid]}.blank"))
@@ -4941,7 +4954,7 @@ def main(argv=None):
                 if waived and numbered:  # the clues are still under their printed numbers
                     waived = {k: waived[lid] for k, lid in numbered[1].items() if lid in waived}
             meant, misprinted = meant_counts(pid, laid["clues"], waived, {**proven, **by_rule})
-            mine_ = {k for k, (text, _) in own.items() if text.strip()}
+            mine_ = seen["own"]
             if numbered:  # the join numbers lights as light_cells does: the clues go to it so, and come back after
                 meant = {to_usual[k]: {**c, **({"group": [to_usual[g] for g in c["group"]]} if c.get("group") else {})}
                          for k, c in meant.items() if k in to_usual}

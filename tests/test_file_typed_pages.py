@@ -871,6 +871,14 @@ def test_the_rows_seen_and_what_a_reader_looked_for():
         rows = Path(tmp, "rows.tsv")
         rows.write_text("page\tlight\tbefore\tafter\tlooked\nlistener-7\t1A\t-\t5\tme\nlistener-7\t3D\t2\t-\t\n")
         assert typed.seen_rows(rows) == {"listener-7": {"1-across": (None, 5)}}
+        # No 4268: our reading has the times2 crossword's words on a light the Listener leaves unclued.
+        rows.write_text("page\tlight\tbefore\tafter\tlooked\telsewhere\nlistener-7\t1A\t-\t5\tme\tDesign and build\n"
+                        "listener-7\t6A\t5\t7\tme\n")
+        assert typed.seen_rows(rows)["listener-7"] == {"1-across": (None, 5), "6-across": (5, 7)}
+        ours = {"1-across": ("Design and build", "6"), "6-across": ("Dogwood", "6"), "2-down": (" ", "")}
+        assert typed.own_lights("listener-7", ours, rows) == {"6-across"}
+        assert typed.own_lights("listener-8", ours, rows) == {"1-across", "6-across"}
+        assert typed.own_lights("listener-7", {"1-across": ("Design a building", "6")}, rows) == {"1-across"}
         blank = Path(tmp, "a.blank")
         assert typed.blanks_of(blank) is None
         blank.write_text("whole\n")
