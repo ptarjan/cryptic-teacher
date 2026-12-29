@@ -1030,6 +1030,12 @@ def claim_numbered_sources(led, series, by_number):
 
         def at(n):
             return gale_jumbo.date_of(n)[0].toordinal()
+    elif series == "mephisto":  # fortnightly for years: an estimate falls between the Sundays that were looked up
+        import gale_mephisto
+        found = gale_mephisto.dated(by_number, _gale_docs()[0])
+
+        def at(n):
+            return found[n].toordinal() if n in found else led.estimate(n)
     elif series == "listener":  # its index dates every number: an estimate misses the double issues by weeks
         dates = listener_dates()
         led.exists -= {n for n, d in dates.items() if d is None} - led.filed
@@ -1057,6 +1063,11 @@ def claim_numbered_sources(led, series, by_number):
         if n in read:
             led.claim(n, "gale", "page-held")
             continue
+        if series == "mephisto":
+            import gale_mephisto
+            if n in gale_mephisto.ABSENT:
+                led.claim(n, "none", "not-in-gale")
+                continue
         day = at(n)
         if day is None:
             continue
