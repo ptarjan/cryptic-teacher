@@ -15,8 +15,31 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-29",
+  "check": "30 entries, 62 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "BRINGUP",
+    "sure": 97,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "PETRODOLLAR",
+    "sure": 97,
+    "flag": false
+   },
+   "5-down": {
+    "answer": "SHY",
+    "sure": 90,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +52,30 @@
    "clue": {
     "text": "Call attention to rear",
     "enumeration": "7"
+   },
+   "solution": "BRINGUP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Call attention to",
+      "at": 0,
+      "meaning": "to mention a subject so that others consider it"
+     },
+     {
+      "text": "rear",
+      "at": 18,
+      "meaning": "as a verb, to look after children until they are grown"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is told to look at what is behind them.",
+     "walkthrough": "'Rear' reads as the back of something, but here it is a verb.",
+     "definitionFit": "To raise a topic is to call attention to it, and raising children is rearing them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rear"
+    }
    }
   },
   {
@@ -42,6 +89,48 @@
    "clue": {
     "text": "Got flower within scope of pollinator",
     "enumeration": "6"
+   },
+   "solution": "BECAME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Got",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "within scope of",
+       "at": 11,
+       "note": "within the scope of something means inside its limits, so one piece sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pollinator",
+       "at": 27,
+       "gives": "BEE",
+       "note": "a bee carries pollen between plants"
+      },
+      {
+       "words": "flower",
+       "at": 4,
+       "gives": "CAM",
+       "note": "a flower can be something that flows: the Cam is the river at Cambridge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bee has a blossom within its reach.",
+     "walkthrough": "'Flower' is the misleading word: say it as 'flow-er' and it is a river.",
+     "definitionFit": "In 'it got dark', the verb means turned or grew."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "flower"
+    }
    }
   },
   {
@@ -55,6 +144,39 @@
    "clue": {
     "text": "One who uses secret knowledge to advantage? Awfully dire sin",
     "enumeration": "7"
+   },
+   "solution": "INSIDER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who uses secret knowledge to advantage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Awfully",
+       "at": 44,
+       "note": "awfully means badly, so the letters are badly ordered"
+      }
+     ],
+     "parts": [
+      {
+       "words": "dire sin",
+       "at": 52
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Exploiting confidential information for gain is condemned as a terrible wrong.",
+     "definitionFit": "Someone within a company may trade illegally on information the public does not have."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Awfully"
+    }
    }
   },
   {
@@ -68,6 +190,58 @@
    "clue": {
     "text": "Bird's feeling of regret having eaten nasty mole",
     "enumeration": "9"
+   },
+   "solution": "GUILLEMOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bird",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "having eaten",
+       "at": 25,
+       "note": "something that has eaten holds its meal inside, so one piece contains another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "feeling of regret",
+       "at": 7,
+       "gives": "GUILT",
+       "note": "guilt is remorse over something one has done"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "nasty",
+         "at": 38,
+         "note": "nasty means unpleasant or in a bad state, so the letters are upset"
+        }
+       ],
+       "parts": [
+        {
+         "words": "mole",
+         "at": 44
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird feels remorse after a disgusting meal of burrowing animal.",
+     "definitionFit": "It is a black and white seabird of the auk family that nests on cliffs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "mole"
+    }
    }
   },
   {
@@ -81,6 +255,35 @@
    "clue": {
     "text": "Country with crude resources may earn this",
     "enumeration": "11"
+   },
+   "solution": "PETRODOLLAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Country with crude resources may earn this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Country with crude resources may earn this",
+       "at": 0,
+       "note": "crude can be a noun: unrefined oil, which a country may sell abroad for American currency"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A primitive, undeveloped nation might make a little money.",
+     "walkthrough": "'Crude resources' sounds like primitive means, but it is a supply of oil.",
+     "definitionFit": "It is a unit of American money earned by a nation that exports oil."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "crude"
+    }
    }
   },
   {
@@ -94,6 +297,48 @@
    "clue": {
     "text": "Awkward predicaments when 'e gets into fights",
     "enumeration": "7"
+   },
+   "solution": "SCRAPES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Awkward predicaments",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "gets into",
+       "at": 29,
+       "note": "getting into something means ending up inside it, so one piece goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fights",
+       "at": 39,
+       "gives": "SCRAPS",
+       "note": "scraps are small fights or scuffles"
+      },
+      {
+       "words": "'e",
+       "at": 26,
+       "gives": "E",
+       "note": "'e is 'he' with the h dropped, leaving one letter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brawling Cockney keeps landing himself in trouble.",
+     "walkthrough": "The dropped h matters: a full 'he' would supply one letter too many.",
+     "definitionFit": "To be in a scrape is to be in a tricky or embarrassing situation."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gets"
+    }
    }
   },
   {
@@ -107,6 +352,30 @@
    "clue": {
     "text": "Cautious attempt",
     "enumeration": "3"
+   },
+   "solution": "SHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cautious",
+      "at": 0,
+      "meaning": "wary or timid, as in being wary of commitment"
+     },
+     {
+      "text": "attempt",
+      "at": 9,
+      "meaning": "an informal try at something, like a throw at a coconut in a fairground stall"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone makes a careful try.",
+     "walkthrough": "It reads as one phrase, but each word defines the answer separately.",
+     "definitionFit": "A wary person is this, and to have one at something is to have a go at it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "attempt"
+    }
    }
   },
   {
@@ -120,6 +389,54 @@
    "clue": {
     "text": "Ruffle the man after game, roughly",
     "enumeration": "5"
+   },
+   "solution": "RUCHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ruffle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 15,
+       "note": "after tells you this piece comes later than the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "game",
+       "at": 21,
+       "gives": "RU",
+       "note": "RU stands for rugby union, a game"
+      },
+      {
+       "words": "roughly",
+       "at": 27,
+       "gives": "C",
+       "note": "c is short for circa, meaning about or roughly"
+      },
+      {
+       "words": "the man",
+       "at": 7,
+       "gives": "HE",
+       "note": "he is the pronoun for a man"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is told to mess up a player's hair once the match is over.",
+     "walkthrough": "'Ruffle' looks like an instruction, but it is a noun from dressmaking.",
+     "definitionFit": "It is a gathered strip of fabric used as a frill on a garment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ruffle"
+    }
    }
   },
   {
@@ -133,6 +450,47 @@
    "clue": {
     "text": "Girl has to snoop around meeting with all members present",
     "enumeration": "7"
+   },
+   "solution": "PLENARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "meeting with all members present",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 18,
+       "note": "around means on both sides, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "snoop",
+       "at": 12,
+       "gives": "PRY",
+       "note": "to pry is to snoop into other people's business"
+      },
+      {
+       "words": "Girl",
+       "at": 0,
+       "gives": "LENA",
+       "note": "Lena is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman is obliged to spy on a fully attended gathering.",
+     "definitionFit": "As a noun it is a session of a conference that everyone attends."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "around"
+    }
    }
   },
   {
@@ -146,6 +504,47 @@
    "clue": {
     "text": "Pigeon at bottom of street isn't in a hurry",
     "enumeration": "8"
+   },
+   "solution": "STROLLER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "isn't in a hurry",
+      "at": 27,
+      "note": "the clue says what this person is like, while the answer is a noun for the person"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at bottom of",
+       "at": 7,
+       "note": "in a down answer, the bottom is the end, so this piece comes last"
+      }
+     ],
+     "parts": [
+      {
+       "words": "street",
+       "at": 20,
+       "gives": "ST"
+      },
+      {
+       "words": "Pigeon",
+       "at": 0,
+       "gives": "ROLLER",
+       "note": "a roller is a breed of pigeon that turns somersaults in flight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bird at the end of the road is taking its time.",
+     "definitionFit": "Someone out for a leisurely walk is by nature in no rush."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pigeon"
+    }
    }
   },
   {
@@ -157,8 +556,81 @@
    },
    "length": 9,
    "clue": {
-    "text": "When nabbed by copper, begin to shout and attempt phony reasoning",
+    "text": "When nabbed by copper, I begin to shout and attempt phony reasoning",
     "enumeration": "9"
+   },
+   "solution": "CASUISTRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "phony reasoning",
+      "at": 52
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "nabbed by",
+         "at": 5,
+         "note": "nabbed means seized, so one piece is held inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "copper",
+         "at": 15,
+         "gives": "CU",
+         "note": "Cu is the chemical symbol for copper"
+        },
+        {
+         "words": "When",
+         "at": 0,
+         "gives": "AS",
+         "note": "as can mean when, in 'as I was leaving'"
+        }
+       ]
+      },
+      {
+       "words": "I",
+       "at": 23
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "begin to",
+         "at": 25,
+         "note": "to begin is to make a start, so only an opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "shout",
+         "at": 34
+        }
+       ]
+      },
+      {
+       "words": "attempt",
+       "at": 44,
+       "gives": "TRY",
+       "note": "to try is to attempt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A suspect grabbed by the police starts yelling and offers a bogus defence.",
+     "walkthrough": "The 'copper' is the metal, not the police officer the arrest scene suggests.",
+     "definitionFit": "It means clever but unsound argument, especially about moral questions."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "copper"
+    }
    }
   },
   {
@@ -170,8 +642,43 @@
    },
    "length": 5,
    "clue": {
-    "text": "Revolutionary head of state 4 brings gaiety",
+    "text": "Revolutionary head of state — brings gaiety",
     "enumeration": "5"
+   },
+   "solution": "CHEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gaiety",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Revolutionary",
+       "at": 0,
+       "gives": "CHE",
+       "note": "Che Guevara was a leader of the Cuban revolution"
+      },
+      {
+       "words": "head of state",
+       "at": 14,
+       "gives": "ER",
+       "note": "ER stands for Elizabeth Regina, Queen Elizabeth II, Britain's head of state when this puzzle appeared"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A radical new national leader makes the people merry.",
+     "walkthrough": "'Revolutionary' looks like an adjective or a signal to turn letters round, but it is a person.",
+     "definitionFit": "Both words name a mood of high spirits and merriment, as in Christmas festivities."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Revolutionary"
+    }
    }
   },
   {
@@ -185,6 +692,48 @@
    "clue": {
     "text": "Person to be followed may be way to the left",
     "enumeration": "5"
+   },
+   "solution": "MODEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Person to be followed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 33,
+       "note": "one thing taken to another is set next to it, so the pieces stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "way",
+       "at": 29,
+       "gives": "MODE",
+       "note": "a mode is a way or manner of doing something"
+      },
+      {
+       "words": "the left",
+       "at": 36,
+       "gives": "L",
+       "note": "L is the abbreviation for left"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone you are trailing has perhaps turned off on the left-hand side.",
+     "walkthrough": "'Followed' suggests a detective tailing someone, but it means imitated.",
+     "definitionFit": "Someone whose example others copy, as in a role to imitate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "followed"
+    }
    }
   },
   {
@@ -208,6 +757,50 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ONTHEBALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Alert",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "going",
+         "at": 15,
+         "note": "going means on the move, so the letters shift into new positions"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Not he",
+         "at": 7
+        }
+       ]
+      },
+      {
+       "words": "dance",
+       "at": 26,
+       "gives": "BALL",
+       "note": "a ball is a formal dance"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether a man is wide awake, seeing him join the dancing.",
+     "definitionFit": "The phrase is an idiom for being quick to notice and react."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "going"
+    }
    }
   },
   {
@@ -231,6 +824,64 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "THEREDCROSS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Relief organisation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 40,
+       "note": "about can mean near, so the pieces are set beside each other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in that place",
+       "at": 20,
+       "gives": "THERE",
+       "note": "there means in that place"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "start of",
+         "at": 46,
+         "note": "the start of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dispute",
+         "at": 55
+        }
+       ]
+      },
+      {
+       "words": "angry",
+       "at": 34,
+       "gives": "CROSS",
+       "note": "cross means annoyed or angry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A local charity is annoyed that a row has broken out.",
+     "walkthrough": "The letters run on across the word breaks, so the pieces do not match the three words of the answer.",
+     "definitionFit": "It is the international humanitarian body that helps victims of war and disaster."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Relief"
+    }
    }
   },
   {
@@ -250,6 +901,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CRAMPONESSTYLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "make it hard for one to act freely",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "somehow",
+       "at": 19,
+       "note": "somehow means in some way or other, so the letters are to be arranged in an unstated new way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "My — corset panels",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wearer complains that the stiff sections of a tight undergarment restrict movement.",
+     "walkthrough": "The corset really would restrict its wearer, so the whole clue comes close to describing the answer.",
+     "definitionFit": "The idiom means to restrict someone's freedom to behave as they would like."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "act"
+    }
    }
   },
   {
@@ -263,6 +949,41 @@
    "clue": {
     "text": "Sara's duty comes around certain times each week",
     "enumeration": "9"
+   },
+   "solution": "SATURDAYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "certain times each week",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "comes around",
+       "at": 12,
+       "note": "coming around suggests moving about, so the letters change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Sara's duty",
+       "at": 0,
+       "gives": "SARASDUTY",
+       "note": "all nine letters are used, including the s after the apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman's turn on the rota falls at regular points in the week.",
+     "definitionFit": "One of these weekend days falls in every week."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "around"
+    }
    }
   },
   {
@@ -276,6 +997,73 @@
    "clue": {
     "text": "Alarm mostly about Paul looking silly in monk's cloak",
     "enumeration": "8"
+   },
+   "solution": "SCAPULAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "monk's cloak",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 13,
+       "note": "about can mean surrounding, so one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "mostly",
+         "at": 6,
+         "note": "mostly means not entirely, so the last letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Alarm",
+         "at": 0,
+         "gives": "SCARE",
+         "note": "to scare someone is to alarm them"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "looking silly",
+         "at": 24,
+         "note": "looking silly suggests a disordered appearance, so the letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Paul",
+         "at": 19
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is concern that a man looks ridiculous dressed in a religious habit.",
+     "definitionFit": "It is a loose garment hanging from the shoulders, worn as part of a monastic habit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -287,7 +1075,7 @@
    },
    "length": 14,
    "clue": {
-    "text": "EXCELLENT LAND- LORDS?",
+    "text": "EXCELLENT LANDLORDS?",
     "enumeration": "7,7",
     "separators": [
      {
@@ -295,6 +1083,43 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "CAPITALLETTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "EXCELLENT LANDLORDS",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "EXCELLENT",
+       "at": 0,
+       "gives": "CAPITAL",
+       "note": "capital is a dated British exclamation or adjective meaning first-rate"
+      },
+      {
+       "words": "LANDLORDS",
+       "at": 10,
+       "gives": "LETTERS",
+       "note": "landlords let property to tenants, so they can be called by that verb with -ers added"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone is loudly praising the people who rent out homes.",
+     "walkthrough": "The way the clue is printed is itself the definition: look at the type as well as the words.",
+     "definitionFit": "Every character in the clue is printed in upper case, so the clue is an example of what it defines."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "LANDLORDS"
+    }
    }
   },
   {
@@ -308,6 +1133,59 @@
    "clue": {
     "text": "Writer, one accommodated in relation's boarding-house",
     "enumeration": "7"
+   },
+   "solution": "PENSION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "boarding-house",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Writer",
+       "at": 0,
+       "gives": "PEN",
+       "note": "a pen is a thing that writes"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "accommodated in",
+         "at": 12,
+         "note": "accommodated in means given room inside, so one piece goes within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "relation's",
+         "at": 28,
+         "gives": "SON",
+         "note": "a son is a relation"
+        },
+        {
+         "words": "one",
+         "at": 8,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An author is staying at a guest house run by a family member.",
+     "walkthrough": "The 'Writer' is an instrument, not an author.",
+     "definitionFit": "In France and elsewhere in Europe it is a small guest house offering meals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Writer"
+    }
    }
   },
   {
@@ -321,6 +1199,58 @@
    "clue": {
     "text": "Sparkle offered by a princess held in regard!",
     "enumeration": "7"
+   },
+   "solution": "RADIATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sparkle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "held in",
+       "at": 30,
+       "note": "held in means kept inside, so one piece contains another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "regard",
+       "at": 38,
+       "gives": "RATE",
+       "note": "to rate someone is to regard them as good"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 19,
+         "gives": "A"
+        },
+        {
+         "words": "princess",
+         "at": 21,
+         "gives": "DI",
+         "note": "Di is short for Diana, Princess of Wales"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A much admired royal woman brings some glitter.",
+     "walkthrough": "'Held in regard' reads as one phrase meaning admired; split it after 'in'.",
+     "definitionFit": "To shine out with light, as a gem or a happy face does."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "held"
+    }
    }
   },
   {
@@ -334,6 +1264,66 @@
    "clue": {
     "text": "Apse perhaps with touches of rare embellishment on church saints",
     "enumeration": "6"
+   },
+   "solution": "RECESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Apse perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 48,
+       "note": "in a down answer, being on something means standing above it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "touches of",
+         "at": 18,
+         "note": "a touch of something is a tiny amount, so only one letter of each word is taken"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rare",
+         "at": 29
+        },
+        {
+         "words": "embellishment",
+         "at": 34
+        }
+       ]
+      },
+      {
+       "words": "church",
+       "at": 51,
+       "gives": "CE",
+       "note": "CE is the abbreviation for Church of England"
+      },
+      {
+       "words": "saints",
+       "at": 58,
+       "gives": "SS"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Part of a church has unusual decoration on its holy statues.",
+     "definitionFit": "An apse is an alcove set back at the end of a church, so it is one example."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "touches"
+    }
    }
   },
   {
@@ -347,6 +1337,39 @@
    "clue": {
     "text": "Effusive praise may with woeful pay — cringe",
     "enumeration": "9"
+   },
+   "solution": "PANEGYRIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Effusive praise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "woeful",
+       "at": 25,
+       "note": "woeful means in a very bad state, so the letters are in disorder"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pay — cringe",
+       "at": 32
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Gushing compliments to the badly paid could make them squirm.",
+     "definitionFit": "It is a speech or text lauding someone in elaborate terms, from the Greek for a public assembly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "woeful"
+    }
    }
   },
   {
@@ -360,6 +1383,39 @@
    "clue": {
     "text": "Artist's material used in collages sometimes",
     "enumeration": "5"
+   },
+   "solution": "GESSO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Artist's material",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "used in",
+       "at": 18,
+       "note": "used in means found inside, so the answer lies within the run of words that comes next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "collages sometimes",
+       "at": 26
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An artist sticks a particular supply onto some pasted pictures.",
+     "definitionFit": "It is a plaster and glue mixture that painters spread on a panel or canvas as a base."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "used"
+    }
    }
   },
   {
@@ -373,6 +1429,45 @@
    "clue": {
     "text": "Some high pressure finishing off a famous university",
     "enumeration": "5"
+   },
+   "solution": "RIDGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some high pressure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "finishing off",
+       "at": 19,
+       "note": "what finishes a word off is its closing stretch, so only the end part is kept"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a famous university",
+       "at": 33,
+       "gives": "CAMBRIDGE",
+       "note": "Cambridge is one of England's two oldest universities"
+      },
+      {
+       "gives": "CAMB"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Intense stress is destroying a renowned seat of learning.",
+     "walkthrough": "'High pressure' suggests stress, but it belongs to the weather map.",
+     "definitionFit": "In meteorology it is a long, narrow area of high pressure extending from an anticyclone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pressure"
+    }
    }
   },
   {
@@ -386,6 +1481,42 @@
    "clue": {
     "text": "What may sound like hens resting-places",
     "enumeration": "5"
+   },
+   "solution": "LAIRS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "resting-places",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "LAIRS",
+     "indicators": [
+      {
+       "text": "What may sound like",
+       "at": 0,
+       "note": "sounding like something means matching it to the ear, not in spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hens",
+       "at": 20,
+       "gives": "LAYERS",
+       "note": "hens lay eggs, so they are layers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clucking noise seems to come from where the poultry roost.",
+     "definitionFit": "A lair is where a wild animal lies down to rest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    }
    }
   },
   {
@@ -399,6 +1530,46 @@
    "clue": {
     "text": "Broadcast is given support a number of paying fans",
     "enumeration": "9"
+   },
+   "solution": "PROPAGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Broadcast",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "support",
+       "at": 19,
+       "gives": "PROP",
+       "note": "a prop holds something up, so it is a support"
+      },
+      {
+       "words": "a",
+       "at": 27,
+       "gives": "A"
+      },
+      {
+       "words": "number of paying fans",
+       "at": 29,
+       "gives": "GATE",
+       "note": "in British sport, the gate is the number of people who pay to attend a match"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A televised match has the backing of some of the ticket-buying crowd.",
+     "walkthrough": "'Broadcast' suggests a programme, but it is a verb here.",
+     "definitionFit": "To spread an idea widely is to broadcast it, and both words can also describe scattering seed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Broadcast"
+    }
    }
   },
   {
@@ -412,6 +1583,49 @@
    "clue": {
     "text": "Try to remove from larder a mug",
     "enumeration": "3"
+   },
+   "solution": "PAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a mug",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "to remove from",
+       "at": 4,
+       "note": "to remove something from a word is to take its letters out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "larder",
+       "at": 19,
+       "gives": "PANTRY",
+       "note": "a pantry is a room for storing food, like a larder"
+      },
+      {
+       "words": "Try",
+       "at": 0,
+       "gives": "TRY",
+       "note": "this is the word itself, not a synonym"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone should attempt to fetch a cup from the food cupboard.",
+     "walkthrough": "'Try' looks like an instruction to the reader, but it is the thing taken away.",
+     "definitionFit": "Both are slang words for a person's face."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Try"
+    }
    }
   },
   {
@@ -425,6 +1639,48 @@
    "clue": {
     "text": "City managed by oaf",
     "enumeration": "7"
+   },
+   "solution": "RANGOON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "City",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 13,
+       "note": "by can mean beside, so the pieces stand next to each other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "managed",
+       "at": 5,
+       "gives": "RAN",
+       "note": "someone who ran a business managed it"
+      },
+      {
+       "words": "oaf",
+       "at": 16,
+       "gives": "GOON",
+       "note": "a goon is a stupid or clumsy person"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A football club, perhaps Manchester's, has a fool in charge.",
+     "walkthrough": "'City' suggests a football team with a bad manager, but it is simply a place.",
+     "definitionFit": "It is the former capital of Burma, now called Yangon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "City"
+    }
    }
   },
   {
@@ -436,8 +1692,42 @@
    },
    "length": 7,
    "clue": {
-    "text": "More than one nurse Barts is terse",
+    "text": "More than one nurse in Barts is terse",
     "enumeration": "7"
+   },
+   "solution": "SISTERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "More than one nurse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 20,
+       "note": "in means inside, so the answer lies within the run of words that comes next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Barts is terse",
+       "at": 23
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Several of the staff on a London hospital's wards are curt.",
+     "walkthrough": "Barts is the everyday name of St Bartholomew's Hospital in London.",
+     "definitionFit": "In British hospitals a senior nurse in charge of a ward has this title, and the clue asks for several."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "terse"
+    }
    }
   }
  ]

@@ -15,8 +15,46 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-29",
+  "check": "28 entries, 60 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "RECORDING",
+    "sure": 97,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "CROSS",
+    "sure": 98,
+    "flag": false
+   },
+   "15-down": {
+    "answer": "ROLLEDOUT",
+    "sure": 98,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "LADYINWAITING",
+    "sure": 99,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "HOPPER",
+    "sure": 97,
+    "flag": false
+   },
+   "27-across": {
+    "answer": "STRETCHER",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +67,31 @@
    "clue": {
     "text": "Putting fresh rope around -or tape?",
     "enumeration": "9"
+   },
+   "solution": "RECORDING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Putting fresh rope around",
+      "at": 0,
+      "meaning": "to cord something is to bind it with rope, so doing it with fresh rope is doing it again, with 're-' in front"
+     },
+     {
+      "text": "tape",
+      "at": 30,
+      "meaning": "a tape holds music or speech captured for playing back"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is tying up a parcel and wonders whether rope or sticky tape would be better.",
+     "walkthrough": "The first half needs an unspoken hyphen after 're', which changes how the word is said; the tape is for listening to, not for sticking.",
+     "definitionFit": "Binding again with cord gives the first sense; a cassette of captured sound gives the second."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "tape"
+    }
    }
   },
   {
@@ -42,6 +105,63 @@
    "clue": {
     "text": "Bound to have repose interrupted by unending prank",
     "enumeration": "8"
+   },
+   "solution": "RESTRICT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bound",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "interrupted by",
+       "at": 21,
+       "note": "to be interrupted is to be broken into, so one piece is split by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "repose",
+       "at": 14,
+       "gives": "REST",
+       "note": "repose is rest or sleep"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "unending",
+         "at": 36,
+         "note": "unending means without an end, so a final letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "prank",
+         "at": 45,
+         "gives": "TRICK",
+         "note": "a prank is a mischievous trick"
+        },
+        {
+         "gives": "K"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is certain to have their sleep disturbed by a practical joke that never stops.",
+     "walkthrough": "'Bound to' reads as 'certain to'; the definition is 'Bound' alone, a verb in the present tense.",
+     "definitionFit": "To bound something is to set limits to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bound"
+    }
    }
   },
   {
@@ -55,6 +175,30 @@
    "clue": {
     "text": "Angry mule?",
     "enumeration": "5"
+   },
+   "solution": "CROSS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Angry",
+      "at": 0,
+      "meaning": "in a bad temper"
+     },
+     {
+      "text": "mule",
+      "at": 6,
+      "meaning": "a mule is a hybrid, the offspring of a donkey and a horse"
+     }
+    ],
+    "explanation": {
+     "surface": "A stubborn pack animal seems to have lost its temper.",
+     "walkthrough": "'Mule' is an example of the hybrid that the second sense names.",
+     "definitionFit": "Someone annoyed is in this mood; a hybrid such as a mule is this between two animals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mule"
+    }
    }
   },
   {
@@ -68,6 +212,41 @@
    "clue": {
     "text": "Mediocre man -not about to gain this?",
     "enumeration": "14"
+   },
+   "solution": "RECOMMENDATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mediocre man -not about to gain this?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 18,
+       "note": "about can mean 'here and there' or 'turned around', so the letters are moved about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Mediocre man -not",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A man of no great talent is unlikely to be given a good reference.",
+     "walkthrough": "The whole clue is the definition as well as the wordplay: 'not about to' means 'unlikely to', and what he won't get is praise.",
+     "definitionFit": "An employer would hardly put forward an average worker with a warm endorsement."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -81,6 +260,54 @@
    "clue": {
     "text": "Passes on skills to undermine one parliamentarian",
     "enumeration": "7"
+   },
+   "solution": "IMPARTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Passes on",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to undermine",
+       "at": 17,
+       "note": "to undermine is to dig beneath, so in a down answer one piece is placed below the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one",
+       "at": 30,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      },
+      {
+       "words": "parliamentarian",
+       "at": 34,
+       "gives": "MP",
+       "note": "MP stands for Member of Parliament"
+      },
+      {
+       "words": "skills",
+       "at": 10,
+       "gives": "ARTS",
+       "note": "arts are skills, as in the arts of persuasion"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone teaches others the tricks needed to bring down a politician.",
+     "walkthrough": "'Passes on skills' tempts you to read a single phrase about teaching; the definition ends before 'skills'.",
+     "definitionFit": "To pass on news or knowledge is to communicate it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "undermine"
+    }
    }
   },
   {
@@ -94,6 +321,78 @@
    "clue": {
     "text": "Body tissue — it's right bad in broken leg",
     "enumeration": "7"
+   },
+   "solution": "GRISTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Body tissue",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 29,
+       "note": "in shows that one piece is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "broken",
+         "at": 32,
+         "note": "something broken is no longer in its proper order, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "leg",
+         "at": 39
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "right",
+         "at": 19,
+         "gives": "R"
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "bad",
+           "at": 25,
+           "note": "bad can mean faulty or gone wrong, so the letters are disturbed"
+          }
+         ],
+         "parts": [
+          {
+           "words": "it's",
+           "at": 14
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A doctor says that the flesh is in a terrible state inside a fractured limb.",
+     "walkthrough": "Two separate sets of letters are disturbed here, each with its own signal, before one goes into the other.",
+     "definitionFit": "It is cartilage, the tough stuff found around joints and in meat."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "broken"
+    }
    }
   },
   {
@@ -107,6 +406,42 @@
    "clue": {
     "text": "Plans to bring back this wartime food?",
     "enumeration": "4"
+   },
+   "solution": "SPAM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "this wartime food",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "bring back",
+       "at": 9,
+       "note": "to bring something back is to return it, so the letters run in the opposite direction"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Plans",
+       "at": 0,
+       "gives": "MAPS",
+       "note": "maps are plans of an area"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody intends to revive a dish from the years of rationing.",
+     "walkthrough": "'Plans' looks like a verb but is a plural noun. The food is a tinned pork product widely eaten in Britain during the Second World War.",
+     "definitionFit": "The tinned meat was a staple in Britain during the rationing of the 1940s."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Plans"
+    }
    }
   },
   {
@@ -126,6 +461,52 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "POTPOURRI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Smelly bits",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "river",
+       "at": 15,
+       "gives": "PO",
+       "note": "the Po is a river in northern Italy"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "ruined",
+         "at": 30,
+         "note": "ruined means wrecked, so the letters are broken up and put in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "our trip",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Foul things floating in the water spoiled a boating holiday.",
+     "walkthrough": "'Smelly' suggests a stink, but these bits smell pleasant.",
+     "definitionFit": "It is a mixture of dried petals and spices kept in a bowl to scent a room."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Smelly"
+    }
    }
   },
   {
@@ -139,6 +520,43 @@
    "clue": {
     "text": "Fashion a large house, we hear",
     "enumeration": "6"
+   },
+   "solution": "MANNER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fashion",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "MANNER",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 23,
+       "note": "we hear means a word is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a large house",
+       "at": 8,
+       "gives": "MANOR",
+       "note": "a manor is a large country house with its lands"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a rumour that somebody is going to build a mansion.",
+     "walkthrough": "'Fashion' looks like a verb meaning 'build', but it is a noun.",
+     "definitionFit": "Fashion can be the way in which something is done, as in 'after a fashion'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fashion"
+    }
    }
   },
   {
@@ -152,6 +570,66 @@
    "clue": {
     "text": "Bill given words of praise about quiet exploit",
     "enumeration": "14"
+   },
+   "solution": "ACCOMPLISHMENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "exploit",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "given",
+       "at": 5,
+       "note": "given means handed something, so the first piece receives the rest after it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bill",
+       "at": 0,
+       "gives": "AC",
+       "note": "a bill is an account, shortened to AC"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 27,
+         "note": "about can mean surrounding, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "words of praise",
+         "at": 11,
+         "gives": "COMPLIMENT",
+         "note": "a compliment is a remark that praises someone"
+        },
+        {
+         "words": "quiet",
+         "at": 33,
+         "gives": "SH",
+         "note": "sh is a request to be quiet"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Bill is congratulated on a feat that he kept to himself.",
+     "walkthrough": "'Bill' looks like a man's name but is a request for money, and 'exploit' is a noun, not a verb.",
+     "definitionFit": "An exploit is a notable feat, something achieved."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bill"
+    }
    }
   },
   {
@@ -165,6 +643,64 @@
    "clue": {
     "text": "One of the old school administering endless punishment without love",
     "enumeration": "5"
+   },
+   "solution": "STOIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of the old school",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 55,
+       "note": "without has an old sense of 'outside', so one piece stands on either side of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endless",
+         "at": 36,
+         "note": "endless means lacking an end, so a final letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "punishment",
+         "at": 44,
+         "gives": "STICK",
+         "note": "stick is informal British English for punishment or harsh criticism"
+        },
+        {
+         "gives": "K"
+        }
+       ]
+      },
+      {
+       "words": "love",
+       "at": 63,
+       "gives": "O",
+       "note": "love is a score of nil in tennis, written as O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old-fashioned teacher keeps beating the pupils and shows them no affection.",
+     "walkthrough": "The 'old school' is a school of philosophy in ancient Athens, not a place with a cane.",
+     "definitionFit": "The followers of Zeno formed a school of philosophy in ancient Greece."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "school"
+    }
    }
   },
   {
@@ -178,6 +714,49 @@
    "clue": {
     "text": "University fashion started by artist under his former name?",
     "enumeration": "9"
+   },
+   "solution": "PRINCETON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "University",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "started by",
+       "at": 19,
+       "note": "started by says what stands at the beginning, so one piece comes in front of the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "artist under his former name",
+       "at": 30,
+       "gives": "PRINCE",
+       "note": "the musician Prince swapped his name for a symbol in 1993 and was called 'the Artist Formerly Known as Prince'"
+      },
+      {
+       "words": "fashion",
+       "at": 11,
+       "gives": "TON",
+       "note": "ton is an old word, taken from French, for the fashionable style or set"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student clothing craze was begun by a painter using the name he once had.",
+     "walkthrough": "The artist is a pop star, not a painter. In 1997, when this clue appeared, he was still using a symbol instead of his name.",
+     "definitionFit": "It is one of the Ivy League places of higher learning, in New Jersey."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "artist"
+    }
    }
   },
   {
@@ -191,6 +770,60 @@
    "clue": {
     "text": "One who has had a break -one to ponder returning with little hesitation",
     "enumeration": "7"
+   },
+   "solution": "RESUMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who has had a break",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 49,
+       "note": "with sets one piece beside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returning",
+         "at": 39,
+         "note": "returning means going back, so what it points at is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one to ponder",
+         "at": 25,
+         "gives": "MUSER",
+         "note": "someone who muses is one who ponders"
+        }
+       ]
+      },
+      {
+       "words": "little hesitation",
+       "at": 54,
+       "gives": "ER",
+       "note": "er is a short sound made when a speaker hesitates"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone back from holiday is worth thinking about, though they hang back a little.",
+     "walkthrough": "'One to ponder' sounds like a thing worth thinking about; here it is the person who does the thinking.",
+     "definitionFit": "A person who carries on again after a pause has had a break."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ponder"
+    }
    }
   },
   {
@@ -204,6 +837,50 @@
    "clue": {
     "text": "We love most fantastically as a couple",
     "enumeration": "7"
+   },
+   "solution": "TWOSOME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a couple",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "fantastically",
+       "at": 13,
+       "note": "fantastically means in a wild or fanciful way, so the letters are put into a strange new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "We",
+       "at": 0
+      },
+      {
+       "words": "love",
+       "at": 3,
+       "gives": "O",
+       "note": "love is a score of nil in tennis, written as O"
+      },
+      {
+       "words": "most",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two partners say that they are at their most loving when they are together.",
+     "walkthrough": "'Love' looks like the verb of the sentence, but it is the tennis score.",
+     "definitionFit": "Two people together, such as a pair of lovers, are called this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "love"
+    }
    }
   },
   {
@@ -223,6 +900,40 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "CARPETSWEEPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Use this for debris on floor",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "strewn",
+       "at": 17,
+       "note": "strewn means scattered about, so the letters are thrown into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Papers etc. were",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone has left paper and other litter all over the room, and it needs clearing up.",
+     "walkthrough": "The litter in the first sentence is also just what the answer would clear up, so the whole clue tells one story.",
+     "definitionFit": "It is a hand-pushed household device with brushes that pick up crumbs and dirt from a rug."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "strewn"
+    }
    }
   },
   {
@@ -242,6 +953,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "ROLLEDOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Publicly launched",
+      "at": 0,
+      "meaning": "introduced to the public, as a new product or service is"
+     },
+     {
+      "text": "like pastry",
+      "at": 18,
+      "meaning": "describes dough flattened with a pin before baking"
+     }
+    ],
+    "explanation": {
+     "surface": "A new product is presented to the world as if it were a pie crust.",
+     "walkthrough": "The second sense is the literal one, from the kitchen.",
+     "definitionFit": "A new product is introduced to the market this way; dough is flattened this way with a pin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "launched"
+    }
    }
   },
   {
@@ -255,6 +991,64 @@
    "clue": {
     "text": "A soldier joining army on top of hill is a firebrand",
     "enumeration": "8"
+   },
+   "solution": "AGITATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a firebrand",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "joining",
+       "at": 10,
+       "note": "joining means coming together with, so the next piece is attached"
+      },
+      {
+       "text": "on",
+       "at": 23,
+       "note": "on here means next to, so another piece follows directly"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "gives": "A"
+      },
+      {
+       "words": "soldier",
+       "at": 2,
+       "gives": "GI",
+       "note": "a GI is an American soldier"
+      },
+      {
+       "words": "army",
+       "at": 18,
+       "gives": "TA",
+       "note": "TA stands for Territorial Army, the former name of Britain's volunteer reserve force"
+      },
+      {
+       "words": "top of hill",
+       "at": 26,
+       "gives": "TOR",
+       "note": "a tor is a rocky peak on a hill, a word used especially in south-west England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hot-headed recruit meets up with the troops at the summit.",
+     "walkthrough": "'Top of hill' looks like a request for the letter H, but it means the rocky summit itself.",
+     "definitionFit": "A firebrand is someone who stirs up unrest, often for a political cause."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "firebrand"
+    }
    }
   },
   {
@@ -278,6 +1072,31 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "LADYINWAITING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Royal servant",
+      "at": 0,
+      "meaning": "a woman of the court who attends a queen or princess"
+     },
+     {
+      "text": "who is an heiress",
+      "at": 14,
+      "meaning": "an heiress is a woman who has yet to come into her fortune or title, so she is biding her time"
+     }
+    ],
+    "explanation": {
+     "surface": "A member of the palace staff turns out to be due a fortune.",
+     "walkthrough": "The second half takes the set phrase word by word: a woman biding her time until she inherits.",
+     "definitionFit": "A noblewoman who attends a queen has this title; an heiress is a woman biding her time for an inheritance."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "servant"
+    }
    }
   },
   {
@@ -291,6 +1110,40 @@
    "clue": {
     "text": "Suggests little devil doesn't tell the truth",
     "enumeration": "7"
+   },
+   "solution": "IMPLIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suggests",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "little devil",
+       "at": 9,
+       "gives": "IMP",
+       "note": "an imp is a small devil or mischievous child"
+      },
+      {
+       "words": "doesn't tell the truth",
+       "at": 22,
+       "gives": "LIES",
+       "note": "someone who lies is not telling the truth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody hints that a naughty child is telling fibs.",
+     "definitionFit": "To suggest something is to hint at it without saying it outright."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "devil"
+    }
    }
   },
   {
@@ -304,6 +1157,43 @@
    "clue": {
     "text": "Old domestic equipment-it sounds as though you need someone pulling rope",
     "enumeration": "7"
+   },
+   "solution": "WRINGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old domestic equipment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "WRINGER",
+     "indicators": [
+      {
+       "text": "it sounds as though you need",
+       "at": 23,
+       "note": "it sounds as though points to what the ear picks up, so a word is swapped for another said the same way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "someone pulling rope",
+       "at": 52,
+       "gives": "RINGER",
+       "note": "a ringer pulls a rope to sound a church bell"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A household machine is so ancient that it seems to need a person hauling on a cord to start it.",
+     "walkthrough": "The rope hangs in a church tower. The equipment has two rollers and was used on washing day.",
+     "definitionFit": "It is a mangle, once used at home to squeeze water out of washed clothes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rope"
+    }
    }
   },
   {
@@ -317,6 +1207,30 @@
    "clue": {
     "text": "Locust possibly in grain container",
     "enumeration": "6"
+   },
+   "solution": "HOPPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Locust possibly",
+      "at": 0,
+      "meaning": "a locust is an insect that jumps, so it is one possible example"
+     },
+     {
+      "text": "grain container",
+      "at": 19,
+      "meaning": "a funnel-shaped holder that feeds grain into a mill"
+     }
+    ],
+    "explanation": {
+     "surface": "A crop-eating insect may have got into the farmer's store.",
+     "walkthrough": "'Possibly' marks the locust as only one example of a creature that moves by leaping.",
+     "definitionFit": "A locust gets about by leaping; a funnel-shaped bin feeds grain down to a mill."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Locust"
+    }
    }
   },
   {
@@ -336,6 +1250,59 @@
       "mark": "-"
      }
     ]
+   },
+   "solution": "ONESTEP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dance",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to get",
+       "at": 5,
+       "note": "to get means to obtain, so the first piece gains the next one beside it"
+      },
+      {
+       "text": "to",
+       "at": 17,
+       "note": "to here means up against, so the next piece is added on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Love",
+       "at": 0,
+       "gives": "O",
+       "note": "love is a score of nil in tennis, written as O"
+      },
+      {
+       "words": "home",
+       "at": 12,
+       "gives": "NEST",
+       "note": "a nest is a home, for a bird or a family"
+      },
+      {
+       "words": "a record",
+       "at": 20,
+       "gives": "EP",
+       "note": "an EP, or extended play, is a record with more tracks than a single"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody can't wait to be back at the house to put on some music and move to it.",
+     "walkthrough": "'Love' reads as a verb here, but it is the tennis score.",
+     "definitionFit": "It is a ballroom number with quick gliding paces, popular in the 1910s."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Love"
+    }
    }
   },
   {
@@ -349,6 +1316,59 @@
    "clue": {
     "text": "Come into home accompanied by the girl with oomph",
     "enumeration": "7"
+   },
+   "solution": "INHERIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Come into",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "accompanied by",
+       "at": 15,
+       "note": "accompanied by means having company alongside, so another piece stands next to this one"
+      },
+      {
+       "text": "with",
+       "at": 39,
+       "note": "with sets one more piece alongside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "home",
+       "at": 10,
+       "gives": "IN",
+       "note": "in means at home, as in 'is anybody in?'"
+      },
+      {
+       "words": "the girl",
+       "at": 30,
+       "gives": "HER",
+       "note": "her is a pronoun for the girl"
+      },
+      {
+       "words": "oomph",
+       "at": 44,
+       "gives": "IT",
+       "note": "'it' is an old slang term for sex appeal, or oomph, as in the 1920s 'It Girl'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is invited to enter the house along with an attractive young woman.",
+     "walkthrough": "'Come into home' reads as entering a house, but the phrase stops after 'into', as in coming into money.",
+     "definitionFit": "To come into money or property is to receive it when somebody dies."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Come"
+    }
    }
   },
   {
@@ -362,6 +1382,47 @@
    "clue": {
     "text": "English swamped by very well-off German state?",
     "enumeration": "5"
+   },
+   "solution": "REICH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "German state",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "swamped by",
+       "at": 8,
+       "note": "to be swamped is to be engulfed, so one piece has another all round it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "very well-off",
+       "at": 19,
+       "gives": "RICH",
+       "note": "someone very well-off is rich"
+      },
+      {
+       "words": "English",
+       "at": 0,
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People from England are greatly outnumbered in a wealthy part of Germany.",
+     "walkthrough": "The 'state' is the whole nation, not a region such as Bavaria.",
+     "definitionFit": "It is the German word for a realm or empire, used of the country until 1945."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "state"
+    }
    }
   },
   {
@@ -375,6 +1436,49 @@
    "clue": {
     "text": "Stirring up the boss of the IRA?",
     "enumeration": "9"
+   },
+   "solution": "PROVOKING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stirring up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "of",
+       "at": 21,
+       "note": "of ties the boss to the group, so the group's name is put first, as a label on the title"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the IRA",
+       "at": 24,
+       "gives": "PROVO",
+       "note": "a Provo is a member of the Provisional IRA, the Irish republican paramilitary group"
+      },
+      {
+       "words": "the boss",
+       "at": 12,
+       "gives": "KING",
+       "note": "a king is the one in charge"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is goading the leader of a paramilitary organisation.",
+     "walkthrough": "The clue imagines a title for the leader: the group's nickname followed by a word for a ruler.",
+     "definitionFit": "To stir people up is to goad them into anger or a reaction."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Stirring"
+    }
    }
   },
   {
@@ -388,6 +1492,56 @@
    "clue": {
     "text": "Author worked mostly the wrong way round",
     "enumeration": "5"
+   },
+   "solution": "ELIOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Author",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "the wrong way round",
+       "at": 21,
+       "note": "the wrong way round means back to front, so the letters are read in the opposite direction"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "mostly",
+         "at": 14,
+         "note": "mostly means not entirely, so the last letter is left off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "worked",
+         "at": 7,
+         "gives": "TOILED",
+         "note": "toiled means worked hard"
+        },
+        {
+         "gives": "D"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer usually went about the job back to front.",
+     "definitionFit": "T. S. and George are two famous writers with this surname."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "worked"
+    }
    }
   },
   {
@@ -399,8 +1553,49 @@
    },
    "length": 4,
    "clue": {
-    "text": "Fixed routine established by hospital girt",
+    "text": "Fixed routine established by hospital girl",
     "enumeration": "4"
+   },
+   "solution": "RUTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "girl",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "established by",
+       "at": 14,
+       "note": "established by means set up next to, so one piece stands beside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fixed routine",
+       "at": 0,
+       "gives": "RUT",
+       "note": "someone in a rut is stuck in a dull, unchanging routine"
+      },
+      {
+       "words": "hospital",
+       "at": 29,
+       "gives": "H",
+       "note": "H is the abbreviation for hospital, as on road signs"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young patient's daily timetable has been set by the ward staff.",
+     "definitionFit": "It is a female name, borne by a book of the Bible."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "established"
+    }
    }
   },
   {
@@ -414,6 +1609,35 @@
    "clue": {
     "text": "Procrustean bed?",
     "enumeration": "9"
+   },
+   "solution": "STRETCHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Procrustean bed?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Procrustean bed",
+       "at": 0,
+       "note": "Procrustes, a robber in Greek myth, made his victims fit his bed: he cut the legs off tall ones and pulled short ones out longer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The clue points to the bed of a cruel bandit in Greek legend.",
+     "walkthrough": "Take the bed as one that does to its user what the robber did to his shorter guests; the usual word for it is a hospital one.",
+     "definitionFit": "It is a portable bed for carrying the injured, and its name also suits one that pulls people longer."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bed"
+    }
    }
   }
  ]
