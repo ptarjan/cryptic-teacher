@@ -130,4 +130,9 @@ STANDS = {
     # files one. So no read or join changes.
     "1e63de49fbcdfa1f": "9d7ad5e68fe29874",  # the readKey: laptop_ocr.read_key, warm_first
     "852205848423e8c1": "4898aedefccb1d1a",  # file_gale_listener's join_key
+    # lightPaths (a light lists its own squares, groups.cells, check_paths): each changed check takes its old path unless
+    # the puzzle holds `lightPaths` or an entry's `cells`, `route` or `label`, which no scanned page's reading has. So no
+    # read or join changes.
+    "a48203535165921c": "1890420cb1cf768b",  # the readKey: laptop_ocr.read_key, warm_first
+    "cf8c72cb8f491e41": "3e3639aad85e03a1",  # file_gale_listener's join_key
 }
