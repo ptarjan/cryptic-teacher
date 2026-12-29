@@ -980,11 +980,13 @@ _got = gf.have_docs()
 _whole = gf.plan(_got, 0)
 assert {r[0] for r in _whole} >= {"TTDA", "TGRH", "FTHA", "INDA", "STHA", "TLSH", "LSNR"}, {r[0] for r in _whole}
 assert gf.plan_now(0, None) == (_got, _whole[:gf.PLAN_ROWS]) and not gale_inbox._EDITIONS_MEMO
-_urgent = set(gf.urgent_rows())
+# The urgent rows lead. One's date may come again from its paper's own backlog, and that row is cut like any other.
+_urgent = gf.urgent_rows()
+assert [r[:2] for r in _whole[:len(_urgent)]] == _urgent, (_whole[:3], _urgent)
 gf.PLAN_ROWS, _plan_rows = len(_whole), gf.PLAN_ROWS
 for only in ({"TGRH", "INDA", "FTHA", "STHA", "TLSH"}, {"TGRH"}, {"FTHA", "TTDA"}, {"LSNR"}, {"INDA"}):
     got_rows = gf.plan_now(0, only)[1]
-    assert got_rows == [r for r in _whole if r[0] in only or (r[0], r[1]) in _urgent], (only, got_rows[:9])
+    assert got_rows == [r for i, r in enumerate(_whole) if r[0] in only or i < len(_urgent)], (only, got_rows[:9])
 gf.PLAN_ROWS = _plan_rows
 for m, k, v in _kept:
     setattr(m, k, v)
