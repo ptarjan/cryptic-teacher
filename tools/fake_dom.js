@@ -117,7 +117,16 @@ function bootApp(opts) {
     set id(v) { this._id = String(v || ""); if (this._id) registry[this._id] = this; }
     // The other half of that rule: what leaves the page leaves the registry.
     get id() { return this._id; }
-    set className(v) { this.classList._set = new Set(String(v).split(/\s+/).filter(Boolean)); }
+    // In a browser a parent's markup shows the class a node inside it has now. The app recolours the clue's word
+    // buttons in place (paintPicked), so theirs is spliced into the markup that holds them.
+    set className(v) {
+      this.classList._set = new Set(String(v).split(/\s+/).filter(Boolean));
+      if (!/^gw-\d+$/.test(this._id || "")) return;
+      for (const id of ["hint-clue", "hint-body"]) {
+        const box = registry[id];
+        if (box) box._innerHTML = box._innerHTML.replace(new RegExp(`(id="${this._id}" class=")[^"]*`), (m, a) => a + v);
+      }
+    }
     get className() { return [...this.classList._set].join(" "); }
     // Clearing a container really throws away what was in it, ids and all.
     // Without the unpublish the registry goes on handing out discarded rows —
