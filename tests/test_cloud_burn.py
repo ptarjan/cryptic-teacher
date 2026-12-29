@@ -952,7 +952,7 @@ class Sending(Case):
             _, [(cmd, brief)] = self.send(0)
             cb.settle("landed", ["times-1", "times-2"])
             self.assertIn("RUN opus medium", brief)   # the runs keep their own
-            return cmd[cmd.index("--hours") + 2:-1]
+            return cmd[cmd.index("--hours") + 2:cmd.index("--guarded")]
         self.assertEqual(sent(), [])
         cb.main(["session", "claude-haiku-5-5", "once"])
         self.assertEqual([sent(), sent()], [["--model", "claude-haiku-5-5"], []])
