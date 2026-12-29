@@ -15,8 +15,40 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-29",
+  "check": "26 entries, 54 crossings, 0 conflicts, agrees with the 24 answers the paper printed",
+  "printed": {
+   "1-across": "BALANCINGACT",
+   "2-down": "AFOREMENTIONED",
+   "4-down": "CHOIR",
+   "5-down": "NAIVETE",
+   "6-down": "ARMENIANS",
+   "7-down": "TUSCANS",
+   "8-down": "BIBLIOGRAPHERS",
+   "9-across": "MORATORIUM",
+   "11-across": "GENDARME",
+   "12-across": "NEARLY",
+   "13-across": "ERNES",
+   "14-down": "STRATAGEM",
+   "15-across": "EVANSTON",
+   "16-across": "STEWARDS",
+   "17-down": "WIMPLED",
+   "18-down": "STOLLEN",
+   "19-across": "SAFER",
+   "20-down": "FARMING",
+   "21-across": "BONMOT",
+   "22-across": "OUTCROPS",
+   "23-down": "TRAIL",
+   "24-across": "WELL",
+   "25-across": "GALVANIZED",
+   "26-across": "DEMONOLOGIST"
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -36,7 +68,31 @@
      }
     ]
    },
-   "solution": "BALANCINGACT"
+   "solution": "BALANCINGACT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What a bookkeeper has to go through periodically",
+      "at": 0,
+      "meaning": "at regular intervals an accountant must make debits and credits agree"
+     },
+     {
+      "text": "probably on the wire",
+      "at": 52,
+      "meaning": "a tightrope walker's performance takes place on a high wire"
+     }
+    ],
+    "explanation": {
+     "surface": "An accountant's regular ordeal will probably be reported by telegraph.",
+     "walkthrough": "'On the wire' suggests news sent by telegraph; think of the circus instead.",
+     "definitionFit": "An accountant makes the two sides of the ledger agree, and a tightrope walker performs by staying upright."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wire"
+    }
+   }
   },
   {
    "number": 2,
@@ -50,7 +106,45 @@
     "text": "A word of warning casually brought up and referred to earlier.",
     "enumeration": "14"
    },
-   "solution": "AFOREMENTIONED"
+   "solution": "AFOREMENTIONED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "referred to earlier",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "words": "word of warning",
+       "at": 2,
+       "gives": "FORE",
+       "note": "fore is the golfer's shout to people in the path of the ball"
+      },
+      {
+       "words": "casually brought up",
+       "at": 18,
+       "gives": "MENTIONED",
+       "note": "to bring a subject up casually is to say something about it in passing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody slips a caution into the conversation, having already alluded to it.",
+     "walkthrough": "The 'word of warning' is one shouted on a golf course.",
+     "definitionFit": "It describes something already named at a previous point in a document or speech."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "warning"
+    }
+   }
   },
   {
    "number": 3,
@@ -61,7 +155,24 @@
    },
    "length": 7,
    "clue": {
-    "text": "Most liners have, if the passengers like music — but hope not to."
+    "text": "Most liners have, if the passengers like music — but hope not to.",
+    "enumeration": "7,4",
+    "separators": [
+     {
+      "at": 7,
+      "mark": ","
+     }
+    ]
+   },
+   "solution": "ABANDON",
+   "group": [
+    "3-down",
+    "10-across"
+   ],
+   "annotationWithheld": {
+    "why": "The clue is sound and parsed: 'Most liners have, if the passengers like music' is the phrase A BAND ON SHIP and 'hope not to' is the definition. It is held back only by a checker fault: apply_solution linked 3-down + 10-across and added the count (7,4), which check_clue_unchanged reads as a changed clue, and no printedClue can truthfully correct words that are right. Annotate it once the linked count is committed.",
+    "clue": "Most liners have, if the passengers like music — but hope not to.",
+    "answer": "ABANDON"
    }
   },
   {
@@ -76,7 +187,34 @@
     "text": "Any of the nine orders of the celestial hierarchy.",
     "enumeration": "5"
    },
-   "solution": "CHOIR"
+   "solution": "CHOIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Any of the nine orders of the celestial hierarchy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Any of the nine orders of the celestial hierarchy",
+       "at": 0,
+       "note": "in Christian tradition the angels are ranked in nine groups, and each group shares its name with a body of singers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Heaven's management issues nine different commands.",
+     "walkthrough": "'Orders' are ranks of angels here, not commands. The clue is close to a straight dictionary definition.",
+     "definitionFit": "Medieval theology sorted the angels into nine ranks, each known by this word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "orders"
+    }
+   }
   },
   {
    "number": 5,
@@ -90,7 +228,35 @@
     "text": "Associated with the gull, possibly.",
     "enumeration": "7"
    },
-   "solution": "NAIVETE"
+   "solution": "NAIVETE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Associated with the gull, possibly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Associated with the gull, possibly",
+       "at": 0,
+       "note": "a gull is also a person who is easily fooled, so the clue wants the quality such a person shows"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is connected with a seabird.",
+     "walkthrough": "The gull is not a seabird but a dupe, the sense that survives in 'gullible'.",
+     "definitionFit": "A gull in the old sense is a dupe, and innocent trustfulness is what makes someone easy to dupe."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "gull"
+    }
+   }
   },
   {
    "number": 6,
@@ -104,7 +270,41 @@
     "text": "An other than straightforward manner is a characteristic of certain people.",
     "enumeration": "9"
    },
-   "solution": "ARMENIANS"
+   "solution": "ARMENIANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "characteristic of certain people",
+      "at": 42,
+      "note": "loosely worded: the answer names the people themselves, not a trait of theirs"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "An other than straightforward",
+       "at": 0,
+       "note": "something other than straightforward is not in its plain order, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "manner is a",
+       "at": 30
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Some folk are typically devious in how they behave.",
+     "walkthrough": "The fodder runs past the verb: 'manner is a' supplies all nine letters. The definition is loose, since the answer is the people and not their characteristic.",
+     "definitionFit": "They are a particular people, the nation whose capital is Yerevan."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "manner"
+    }
+   }
   },
   {
    "number": 7,
@@ -118,7 +318,41 @@
     "text": "Not only Romans Brutus can seem to hold in spell!",
     "enumeration": "7"
    },
-   "solution": "TUSCANS"
+   "solution": "TUSCANS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not only Romans",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "to hold in spell",
+       "at": 32,
+       "note": "to hold something in the spelling is to contain it among the written letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Brutus can seem",
+       "at": 16
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Brutus appears able to enchant more people than just his fellow citizens.",
+     "walkthrough": "'Spell' looks like enchantment, but it is about spelling.",
+     "definitionFit": "Rome lies in Lazio; these are Italians from the region around Florence, so the word covers people beyond the capital."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spell"
+    }
+   }
   },
   {
    "number": 8,
@@ -132,7 +366,35 @@
     "text": "Authorities of the volume content.",
     "enumeration": "14"
    },
-   "solution": "BIBLIOGRAPHERS"
+   "solution": "BIBLIOGRAPHERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Authorities of the volume content",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Authorities of the volume content",
+       "at": 0,
+       "note": "a volume can be a printed work, so these are experts on what is between the covers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Experts are measuring how much a container holds.",
+     "walkthrough": "'Volume' and 'content' suggest capacity; the volumes are on library shelves.",
+     "definitionFit": "They are experts on books, listing and describing what has been published."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "volume"
+    }
+   }
   },
   {
    "number": 9,
@@ -146,7 +408,57 @@
     "text": "What's the word for quiet when the speaker and I are inside? (That's what some politicians declare!)",
     "enumeration": "10"
    },
-   "solution": "MORATORIUM"
+   "solution": "MORATORIUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "what some politicians declare",
+      "at": 69
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "are inside",
+       "at": 49,
+       "note": "to be inside something is to have it on both sides, so one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the word for quiet",
+       "at": 7,
+       "gives": "MUM",
+       "note": "mum means silent, as in 'keep mum'"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "the speaker",
+         "at": 31,
+         "gives": "ORATOR",
+         "note": "an orator is someone who makes speeches"
+        },
+        {
+         "words": "I",
+         "at": 47
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone in a hushed chamber with the speaker asks how to describe the silence.",
+     "walkthrough": "'The speaker' suggests the presiding officer of a legislature, but any maker of speeches will do.",
+     "definitionFit": "It is an official suspension of some activity, such as weapons testing, which governments announce."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "speaker"
+    }
+   }
   },
   {
    "number": 10,
@@ -158,7 +470,8 @@
    "length": 4,
    "clue": {
     "text": "See 3"
-   }
+   },
+   "solution": "SHIP"
   },
   {
    "number": 11,
@@ -172,7 +485,50 @@
     "text": "Officer, he spells danger to me!",
     "enumeration": "8"
    },
-   "solution": "GENDARME"
+   "solution": "GENDARME",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Officer",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "he spells",
+         "at": 9,
+         "note": "someone who spells sets letters down in order, here a new order for the ones given"
+        }
+       ],
+       "parts": [
+        {
+         "words": "danger",
+         "at": 19
+        }
+       ]
+      },
+      {
+       "words": "me",
+       "at": 29
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody feels threatened by a policeman.",
+     "walkthrough": "'Spells danger' is split up: 'spells' is the signal, and 'danger' is raw material.",
+     "definitionFit": "This is an armed policeman in France, so a kind of officer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "spells"
+    }
+   }
   },
   {
    "number": 12,
@@ -186,7 +542,47 @@
     "text": "Almost a point ahead of time.",
     "enumeration": "6"
    },
-   "solution": "NEARLY"
+   "solution": "NEARLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Almost",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "ahead of",
+       "at": 15,
+       "note": "ahead of means in front, so one part comes before the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a point",
+       "at": 7,
+       "gives": "N",
+       "note": "N is the abbreviation for north, a point of the compass"
+      },
+      {
+       "words": "time",
+       "at": 24,
+       "gives": "EARLY",
+       "note": "ahead of time means early"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is just about to score before the clock runs out.",
+     "definitionFit": "Both words say that something falls just short of being so."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "point"
+    }
+   }
   },
   {
    "number": 13,
@@ -200,7 +596,40 @@
     "text": "Birds in their summer nests.",
     "enumeration": "5"
    },
-   "solution": "ERNES"
+   "solution": "ERNES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Birds",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in their",
+       "at": 6,
+       "note": "in their says that the letters are found within the words that come next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "summer nests",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Birds sit at home for the warm season.",
+     "walkthrough": "These birds turn up far more often in crosswords than in conversation.",
+     "definitionFit": "An erne is a sea eagle, so these are birds of prey."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nests"
+    }
+   }
   },
   {
    "number": 14,
@@ -214,7 +643,36 @@
     "text": "Such a plan does not necessarily include inlaid jewelry.",
     "enumeration": "9"
    },
-   "solution": "STRATAGEM"
+   "solution": "STRATAGEM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Such a plan",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "STRATA GEM",
+     "parts": [
+      {
+       "words": "does not necessarily include inlaid jewelry",
+       "at": 12,
+       "note": "strata are layers, such as a jewel might be set into; the clue admits that the real word has nothing to do with jewels"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A scheme for a design may leave out jewels set into the surface.",
+     "walkthrough": "'Does not necessarily include' is the setter's warning that the jewelry is only in the look of the word, not in its meaning.",
+     "definitionFit": "It is a cunning scheme, especially one for outwitting an enemy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "plan"
+    }
+   }
   },
   {
    "number": 15,
@@ -228,7 +686,49 @@
     "text": "Where the actor Maurice seems to be putting on weight?",
     "enumeration": "8"
    },
-   "solution": "EVANSTON"
+   "solution": "EVANSTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Where",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "seems to be putting on",
+       "at": 24,
+       "note": "putting something on is adding it, so one part is joined to the end of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the actor Maurice",
+       "at": 6,
+       "gives": "EVANS",
+       "note": "Maurice Evans was a British-born actor famous in America for Shakespeare"
+      },
+      {
+       "words": "weight",
+       "at": 47,
+       "gives": "TON",
+       "note": "a ton is a unit of weight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stage star appears to be getting fatter somewhere.",
+     "walkthrough": "'Where' is all the definition there is: it asks for a place, a city in Illinois just north of Chicago.",
+     "definitionFit": "The answer is a place, the Illinois city that is home to Northwestern University."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Where"
+    }
+   }
   },
   {
    "number": 16,
@@ -242,7 +742,35 @@
     "text": "What they give you on board is taken as a matter of course.",
     "enumeration": "8"
    },
-   "solution": "STEWARDS"
+   "solution": "STEWARDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What they give you on board is taken as a matter of course",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "What they give you on board is taken as a matter of course",
+       "at": 0,
+       "note": "on a liner or a plane, some of the staff bring passengers their meals, and a course is a part of a meal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Travellers never stop to be grateful for what the crew hands them.",
+     "walkthrough": "'A matter of course' is to be read literally: it is food. 'They' are the people wanted.",
+     "definitionFit": "They are the attendants who serve food to passengers on a ship or aircraft."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "course"
+    }
+   }
   },
   {
    "number": 17,
@@ -255,7 +783,64 @@
    "clue": {
     "text": "Having something about the features of the spirit, in a rather lewd way?"
    },
-   "solution": "WIMPLED"
+   "solution": "WIMPLED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Having something about the features",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 51,
+       "note": "in tells you that one part is placed within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "a rather",
+         "at": 54,
+         "note": "rather qualifies what follows, so the word is only roughly as it stands"
+        },
+        {
+         "text": "way",
+         "at": 68,
+         "note": "in a certain way or manner means the letters are not taken in their plain order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lewd",
+         "at": 63
+        }
+       ]
+      },
+      {
+       "words": "the spirit",
+       "at": 39,
+       "gives": "IMP",
+       "note": "an imp is a small mischievous spirit"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "There is a slightly indecent quality to the way the ghost looks.",
+     "walkthrough": "The 'features' are those of a face, and 'about' means surrounding them.",
+     "definitionFit": "A wimple is the cloth a nun wears round her head and neck, framing her face."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "features"
+    }
+   }
   },
   {
    "number": 18,
@@ -269,7 +854,43 @@
     "text": "Bread illegally obtained, by the sound of it.",
     "enumeration": "7"
    },
-   "solution": "STOLLEN"
+   "solution": "STOLLEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bread",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "STOLLEN",
+     "indicators": [
+      {
+       "text": "by the sound of it",
+       "at": 26,
+       "note": "by the sound of it means that a word is taken as it is heard, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "illegally obtained",
+       "at": 6,
+       "gives": "STOLEN",
+       "note": "something illegally obtained has been stolen"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone seems to have come by a loaf, or some cash, dishonestly.",
+     "walkthrough": "'Bread' could be slang for money, but it is the baked kind, a German Christmas speciality.",
+     "definitionFit": "This is a rich German fruit loaf eaten at Christmas."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bread"
+    }
+   }
   },
   {
    "number": 19,
@@ -283,7 +904,39 @@
     "text": "Fares badly, but becomes less dangerous.",
     "enumeration": "5"
    },
-   "solution": "SAFER"
+   "solution": "SAFER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "less dangerous",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "badly",
+       "at": 6,
+       "note": "badly means in a poor or faulty way, so the letters are out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fares",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is doing poorly yet is not so much of a threat.",
+     "definitionFit": "Something that carries a smaller risk is not as dangerous."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fares"
+    }
+   }
   },
   {
    "number": 20,
@@ -296,7 +949,41 @@
    "clue": {
     "text": "The occupation of distant China?"
    },
-   "solution": "FARMING"
+   "solution": "FARMING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "occupation",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "distant",
+       "at": 18,
+       "gives": "FAR",
+       "note": "far means distant"
+      },
+      {
+       "words": "China",
+       "at": 26,
+       "gives": "MING",
+       "note": "Ming is porcelain from the Chinese dynasty of that name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Troops have taken over a remote Asian country.",
+     "walkthrough": "'Occupation' looks military but is a job, and the capital C hides the kind of china that sits on a shelf.",
+     "definitionFit": "Working the land is a job, one of the oldest there is."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "occupation"
+    }
+   }
   },
   {
    "number": 21,
@@ -316,7 +1003,43 @@
      }
     ]
    },
-   "solution": "BONMOT"
+   "solution": "BONMOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What's the good word, Pierre?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "good",
+       "at": 11,
+       "gives": "BON",
+       "note": "bon is French for good, the language Pierre speaks"
+      },
+      {
+       "words": "word, Pierre",
+       "at": 16,
+       "gives": "MOT",
+       "note": "mot is what Pierre, a Frenchman, would call a word"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A Frenchman is greeted and asked for his news.",
+     "walkthrough": "'What's the good word?' is an American greeting, much like 'What's new?'. The name Pierre says that the reply is in French.",
+     "definitionFit": "It is a witty remark, and in French it is literally a word that is good."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Pierre"
+    }
+   }
   },
   {
    "number": 22,
@@ -330,7 +1053,36 @@
     "text": "Appears on the surface to be something other than grain exports!",
     "enumeration": "8"
    },
-   "solution": "OUTCROPS"
+   "solution": "OUTCROPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Appears on the surface",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "OUT CROPS",
+     "parts": [
+      {
+       "words": "something other than grain exports",
+       "at": 29,
+       "note": "grain sent abroad could be called crops that go out; the clue admits that the real word means something else"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "On the face of it, a country is selling goods other than cereals.",
+     "walkthrough": "'Something other than' is the setter's warning that the grain is only in the look of the word, not in its meaning.",
+     "definitionFit": "In geology, a layer of rock does this when it comes up into view above ground."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "surface"
+    }
+   }
   },
   {
    "number": 23,
@@ -344,7 +1096,30 @@
     "text": "Train to follow?",
     "enumeration": "5"
    },
-   "solution": "TRAIL"
+   "solution": "TRAIL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Train",
+      "at": 0,
+      "meaning": "the part of a long dress that drags along behind"
+     },
+     {
+      "text": "to follow",
+      "at": 6,
+      "meaning": "to track a person or animal"
+     }
+    ],
+    "explanation": {
+     "surface": "A traveller wonders which railway service comes next.",
+     "walkthrough": "The train is on a gown, not on rails.",
+     "definitionFit": "One sense is something drawn along behind, like the back of a gown; the other is to go after someone."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Train"
+    }
+   }
   },
   {
    "number": 24,
@@ -358,7 +1133,35 @@
     "text": "Spring is healthy, to a considerable extent.",
     "enumeration": "4"
    },
-   "solution": "WELL"
+   "solution": "WELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spring",
+      "at": 0,
+      "meaning": "a place where water comes up from the ground"
+     },
+     {
+      "text": "healthy",
+      "at": 10,
+      "meaning": "not ill"
+     },
+     {
+      "text": "to a considerable extent",
+      "at": 19,
+      "meaning": "by a good margin, as in 'over the limit'"
+     }
+    ],
+    "explanation": {
+     "surface": "The season after winter is very good for you.",
+     "walkthrough": "There are three definitions here, and the spring is water, not a season.",
+     "definitionFit": "It is a source of water, a way to say in good health, and an adverb meaning by a good margin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Spring"
+    }
+   }
   },
   {
    "number": 25,
@@ -372,7 +1175,33 @@
     "text": "Startled into activity.",
     "enumeration": "10"
    },
-   "solution": "GALVANIZED"
+   "solution": "GALVANIZED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Startled into activity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Startled into activity",
+       "at": 0,
+       "note": "think of a jolt of electricity, like the one that made a dead frog's legs twitch"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody has been given a fright and jumps up.",
+     "walkthrough": "The word comes from Luigi Galvani, who made frogs' legs jump with electricity. The clue is close to a straight definition.",
+     "definitionFit": "To shock people into sudden action, as if by an electric current, is the figurative sense of the verb."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -386,7 +1215,41 @@
     "text": "Modeling's too much trouble for one with the spirit to study.",
     "enumeration": "12"
    },
-   "solution": "DEMONOLOGIST"
+   "solution": "DEMONOLOGIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one with the spirit to study",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "much trouble",
+       "at": 15,
+       "note": "trouble is disturbance, so the letters are thoroughly disturbed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Modeling's too",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone keen on learning finds that posing for artists is a nuisance.",
+     "walkthrough": "'With the spirit to study' looks like enthusiasm for learning, but the spirit is what is being studied.",
+     "definitionFit": "This is a scholar of evil spirits, who has a spirit as the subject of study."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "spirit"
+    }
+   }
   }
  ]
 }

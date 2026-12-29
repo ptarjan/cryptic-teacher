@@ -57,8 +57,101 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-29",
+  "check": "48 entries, 115 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "GNOCCHI",
+    "sure": 98,
+    "flag": false
+   },
+   "6-across": {
+    "answer": "KIRSCH",
+    "sure": 98,
+    "flag": false
+   },
+   "28-across": {
+    "answer": "TREPANG",
+    "sure": 98,
+    "flag": false
+   },
+   "33-across": {
+    "answer": "YAUPON",
+    "sure": 96,
+    "flag": false
+   },
+   "37-across": {
+    "answer": "GRUGRU",
+    "sure": 97,
+    "flag": false
+   },
+   "39-across": {
+    "answer": "ALICANT",
+    "sure": 98,
+    "flag": false
+   },
+   "42-across": {
+    "answer": "SCHNAPS",
+    "sure": 97,
+    "flag": false
+   },
+   "1-down": {
+    "answer": "GOULASH",
+    "sure": 99,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "NUN",
+    "sure": 92,
+    "flag": false
+   },
+   "3-down": {
+    "answer": "CORNET",
+    "sure": 90,
+    "flag": false
+   },
+   "4-down": {
+    "answer": "CLUE",
+    "sure": 97,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "KENNO",
+    "sure": 88,
+    "flag": false
+   },
+   "9-down": {
+    "answer": "SCUPPERNONG",
+    "sure": 99,
+    "flag": false
+   },
+   "16-down": {
+    "answer": "TOUSLESMOIS",
+    "sure": 98,
+    "flag": false
+   },
+   "20-down": {
+    "answer": "RAGGY",
+    "sure": 97,
+    "flag": false
+   },
+   "23-down": {
+    "answer": "BOTARGO",
+    "sure": 98,
+    "flag": false
+   },
+   "38-down": {
+    "answer": "RIP",
+    "sure": 93,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -71,6 +164,27 @@
    "clue": {
     "text": "Italy",
     "enumeration": "7"
+   },
+   "solution": "GNOCCHI",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Italy",
+       "at": 0,
+       "note": "only the region is given; the solver has to name something eaten there"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The preamble explains that the clue is just the place where the food is found, so crossing letters do most of the work.",
+     "definitionFit": "These are small potato or semolina dumplings, a staple of kitchens in Rome and the north."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -84,6 +198,27 @@
    "clue": {
     "text": "Germany",
     "enumeration": "6"
+   },
+   "solution": "KIRSCH",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Germany",
+       "at": 0,
+       "note": "only the region is given; the solver has to name something drunk there"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The preamble explains that the clue is just the place where the drink is found, so crossing letters do most of the work.",
+     "definitionFit": "This is a clear cherry brandy distilled in the Black Forest."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -97,6 +232,48 @@
    "clue": {
     "text": "Where, in Paris, to get a sort of hybrid aniseed liqueur",
     "enumeration": "4"
+   },
+   "solution": "OUZO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "aniseed liqueur",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to get",
+       "at": 17,
+       "note": "to get something is to acquire it, so one piece picks up another next to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Where, in Paris",
+       "at": 0,
+       "gives": "OU",
+       "note": "the French word for where is où"
+      },
+      {
+       "words": "a sort of hybrid",
+       "at": 24,
+       "gives": "ZO",
+       "note": "a zo is a cross between a yak and a domestic cow"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A visitor asks where in the French capital a strange blended drink can be bought.",
+     "walkthrough": "The drink is Greek, though the clue seems to place it in Paris; the hybrid is an animal, not a blend.",
+     "definitionFit": "This is the Greek spirit flavoured with anise, often drunk with water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hybrid"
+    }
    }
   },
   {
@@ -110,6 +287,66 @@
    "clue": {
     "text": "One that won't open dubiously clean supper-room",
     "enumeration": "7"
+   },
+   "solution": "CENACLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "supper-room",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "that won't open",
+         "at": 4,
+         "note": "if something will not open, its opening part is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "One",
+         "at": 0,
+         "gives": "ACE",
+         "note": "an ace is the one in a suit of cards"
+        },
+        {
+         "gives": "A"
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "dubiously",
+         "at": 20,
+         "note": "dubiously suggests something shaky or unreliable, so the order of the letters cannot be trusted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "clean",
+         "at": 30
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A restaurant with doubtful hygiene keeps its doors shut.",
+     "walkthrough": "The word is used especially for the room of the Last Supper.",
+     "definitionFit": "It comes from the Latin for a dining room, and is the name given to the scene of the Last Supper."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "open"
+    }
    }
   },
   {
@@ -123,6 +360,57 @@
    "clue": {
     "text": "Being dishonest, I must leave the battalion — pity",
     "enumeration": "6"
+   },
+   "solution": "UNTRUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Being dishonest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "must leave",
+         "at": 19,
+         "note": "to leave is to go away, so something departs from the word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the battalion",
+         "at": 30,
+         "gives": "UNIT",
+         "note": "a battalion is a military unit"
+        },
+        {
+         "words": "I",
+         "at": 17,
+         "note": "the letter I is taken as printed"
+        }
+       ]
+      },
+      {
+       "words": "pity",
+       "at": 46,
+       "gives": "RUE",
+       "note": "rue is an old word for pity or sorrow"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A soldier confesses regretfully that a lie will cost them their place in the army.",
+     "definitionFit": "Someone who is false or unfaithful is not honest."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leave"
+    }
    }
   },
   {
@@ -136,6 +424,61 @@
    "clue": {
     "text": "Future kings, perhaps, have difficulty in a backward country",
     "enumeration": "7"
+   },
+   "solution": "LIONETS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Future kings, perhaps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 39,
+       "note": "in puts one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backward",
+         "at": 44,
+         "note": "backward means facing the other way, so the word is read from its end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "country",
+         "at": 53,
+         "gives": "SOIL",
+         "note": "soil can mean a country or land, as in foreign soil"
+        }
+       ]
+      },
+      {
+       "words": "difficulty",
+       "at": 28,
+       "gives": "NET",
+       "note": "a net can be a snare, and so a difficulty"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Young princes face trouble reigning over an undeveloped nation.",
+     "walkthrough": "The heirs are not human: the kings meant are kings of beasts.",
+     "definitionFit": "Young male lions may grow up to be kings of the beasts."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "kings"
+    }
    }
   },
   {
@@ -149,6 +492,58 @@
    "clue": {
     "text": "Steal along slopes that are only half visible, and find sheets of rock",
     "enumeration": "6"
+   },
+   "solution": "NAPPES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sheets of rock",
+      "at": 56
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "along",
+       "at": 6,
+       "note": "along can mean alongside, so one piece stands beside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Steal",
+       "at": 0,
+       "gives": "NAP",
+       "note": "to nap is an old slang word for to seize or steal, as in kidnap"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "that are only half visible",
+         "at": 19,
+         "note": "if only half can be seen, the other half of the word is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "slopes",
+         "at": 12
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A climber creeps across misty hillsides and comes upon slabs of stone.",
+     "walkthrough": "'Steal along' looks like one act, creeping quietly; here stealing means theft.",
+     "definitionFit": "In geology these are large masses of strata that have been thrust or folded over other strata."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Steal"
+    }
    }
   },
   {
@@ -162,6 +557,60 @@
    "clue": {
     "text": "An Eastern religionist 'e be, swathed in a swept-back wrap",
     "enumeration": "6"
+   },
+   "solution": "GUEBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An Eastern religionist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "swathed in",
+       "at": 30,
+       "note": "to be swathed is to be wrapped up, so one piece has another round it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "swept-back",
+         "at": 43,
+         "note": "something swept back points the other way, so the word is read from its end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "wrap",
+         "at": 54,
+         "gives": "RUG",
+         "note": "a rug can be a thick wrap for keeping warm on a journey"
+        }
+       ]
+      },
+      {
+       "words": "'e be",
+       "at": 23,
+       "gives": "EBE",
+       "note": "the dialect phrase is taken as it is printed, without its apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rustic remarks on a foreign worshipper wearing a stylish shawl.",
+     "walkthrough": "The word is an old name, also spelt with a final RE, for a follower of Zoroaster.",
+     "definitionFit": "It is an old term for a Zoroastrian, a fire-worshipper of Persia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wrap"
+    }
    }
   },
   {
@@ -175,6 +624,48 @@
    "clue": {
     "text": "Summons members of the family without any sign of hesitation",
     "enumeration": "5"
+   },
+   "solution": "SISTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Summons",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 30,
+       "note": "without means lacking, so something is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "members of the family",
+       "at": 8,
+       "gives": "SISTERS",
+       "note": "sisters are members of a family"
+      },
+      {
+       "words": "any sign of hesitation",
+       "at": 38,
+       "gives": "ER",
+       "note": "er is a sound made by a hesitating speaker"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone promptly calls the relatives together.",
+     "walkthrough": "The word belongs to Scots law, where it also means to stay proceedings.",
+     "definitionFit": "In Scots law, to sist a person is to cite or call them before the court."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hesitation"
+    }
    }
   },
   {
@@ -188,6 +679,42 @@
    "clue": {
     "text": "An unhealthy spot for seamen, and what a local rating ends up as?",
     "enumeration": "7"
+   },
+   "solution": "ABSCESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An unhealthy spot",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "seamen",
+       "at": 22,
+       "gives": "ABS",
+       "note": "AB is the abbreviation for able-bodied seaman, here in the plural"
+      },
+      {
+       "words": "what a local rating ends up as",
+       "at": 34,
+       "gives": "CESS",
+       "note": "a cess is an old word for a tax or local rate, the result of rating property"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sailors in a disease-ridden port wonder what will become of a man from the area.",
+     "walkthrough": "After 'seamen', 'rating' wants to be a sailor; it is the assessment of property for local tax in Britain.",
+     "definitionFit": "The spot is on the body, a swelling filled with pus."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rating"
+    }
    }
   },
   {
@@ -201,6 +728,51 @@
    "clue": {
     "text": "A little grotesque figure returning to school",
     "enumeration": "5"
+   },
+   "solution": "MAGOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A little grotesque figure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "returning",
+       "at": 26,
+       "note": "returning means coming back, so what it applies to is read from its end"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "to",
+         "at": 36
+        },
+        {
+         "words": "school",
+         "at": 39,
+         "gives": "GAM",
+         "note": "a gam is a school of whales"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An odd-looking small pupil goes back to class after the holidays.",
+     "walkthrough": "The school is in the sea, not in a town.",
+     "definitionFit": "It is a small, bizarre Chinese or Japanese carved figure, usually of ivory or porcelain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "school"
+    }
    }
   },
   {
@@ -214,6 +786,27 @@
    "clue": {
     "text": "China",
     "enumeration": "7"
+   },
+   "solution": "TREPANG",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "China",
+       "at": 0,
+       "note": "only the region is given; the solver has to name something eaten there"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The preamble explains that the clue is just the place where the food is found, so crossing letters do most of the work.",
+     "definitionFit": "This is the sea-slug or sea-cucumber, dried and used by the Chinese for soup."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -227,6 +820,12 @@
    "clue": {
     "text": "A sweetheart, and just about what she should say, if she isn't forward!",
     "enumeration": "5"
+   },
+   "solution": "DONNA",
+   "annotationWithheld": {
+    "why": "A sweetheart, and just about what she should say, if she isn't forward! The solution DONNA fits every crossing and 'A sweetheart', but no sound wordplay was found for 'just about what she should say, if she isn't forward'.",
+    "clue": "A sweetheart, and just about what she should say, if she isn't forward!",
+    "answer": "DONNA"
    }
   },
   {
@@ -240,6 +839,27 @@
    "clue": {
     "text": "America",
     "enumeration": "6"
+   },
+   "solution": "YAUPON",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "America",
+       "at": 0,
+       "note": "only the region is given; the solver has to name something drunk there"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The preamble explains that the clue is just the place where the drink is found, so crossing letters do most of the work.",
+     "definitionFit": "This is a holly bush of the south-eastern United States whose leaves are brewed as a tea."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -253,6 +873,41 @@
    "clue": {
     "text": "There's general talk — you may find it odd of us!",
     "enumeration": "6"
+   },
+   "solution": "RUMOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "general talk",
+      "at": 8
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "odd",
+       "at": 39,
+       "gives": "RUM",
+       "note": "rum is an informal British word for strange"
+      },
+      {
+       "words": "of us",
+       "at": 43,
+       "gives": "OUR",
+       "note": "our means belonging to us"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everyone is chatting, and a stranger might think the group peculiar.",
+     "walkthrough": "'Odd of us' reads as one phrase; each half gives its own piece.",
+     "definitionFit": "It is hearsay, a story passing from mouth to mouth among people at large."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "odd"
+    }
    }
   },
   {
@@ -266,6 +921,56 @@
    "clue": {
     "text": "Small anchor made from large ends of piston",
     "enumeration": "7"
+   },
+   "solution": "GRAPNEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Small anchor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "made from",
+       "at": 13,
+       "note": "made from tells us the letters are raw material to be built into something new"
+      }
+     ],
+     "parts": [
+      {
+       "words": "large",
+       "at": 23
+      },
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "ends of",
+         "at": 29,
+         "note": "the ends of a word are its first and last letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "piston",
+         "at": 37
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A handy sailor turns scrap engine parts into a mooring device.",
+     "walkthrough": "'Large' seems to describe the ends of the piston, but it is raw material itself.",
+     "definitionFit": "It is a light mooring device with several claws, used for small boats."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "large"
+    }
    }
   },
   {
@@ -278,6 +983,27 @@
    "length": 6,
    "clue": {
     "text": "America (6, hyphen)"
+   },
+   "solution": "GRUGRU",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "America",
+       "at": 0,
+       "note": "only the region is given; the solver has to name something eaten there"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The preamble explains that the clue is just the place where the food is found, so crossing letters do most of the work.",
+     "definitionFit": "This is a tropical palm of South America and the Caribbean, and also the edible weevil grub found in its pith."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -291,6 +1017,27 @@
    "clue": {
     "text": "Spain",
     "enumeration": "7"
+   },
+   "solution": "ALICANT",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Spain",
+       "at": 0,
+       "note": "only the region is given; the solver has to name something drunk there"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The preamble explains that the clue is just the place where the drink is found, so crossing letters do most of the work.",
+     "definitionFit": "This is a wine made near the port of Alicante."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -304,6 +1051,48 @@
    "clue": {
     "text": "To show mastery, take in a servant",
     "enumeration": "4"
+   },
+   "solution": "GRIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To show mastery",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in puts one piece within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a servant",
+       "at": 25,
+       "gives": "GIP",
+       "note": "a gip, more often spelt gyp, is a college servant at Cambridge"
+      },
+      {
+       "words": "take",
+       "at": 17,
+       "gives": "R",
+       "note": "R stands for the Latin recipe, meaning take, at the head of a prescription"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An employer proves who is boss by hiring domestic staff.",
+     "walkthrough": "'Take in' looks like one verb, to hire or deceive; split it, and 'take' is a doctor's instruction.",
+     "definitionFit": "To have a firm hold on something, or on an audience, is to have command of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "take"
+    }
    }
   },
   {
@@ -317,6 +1106,49 @@
    "clue": {
     "text": "Made flicks in which the girl is always embraced by a lover",
     "enumeration": "6"
+   },
+   "solution": "LASHED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Made flicks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "is always embraced by",
+       "at": 30,
+       "note": "to be embraced is to be held in someone's arms, so one piece has another round it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a lover",
+       "at": 52,
+       "gives": "LAD",
+       "note": "a lad can be a sweetheart or boyfriend"
+      },
+      {
+       "words": "the girl",
+       "at": 21,
+       "gives": "SHE",
+       "note": "she stands for the girl"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A film director specialised in romances with a cuddle in every scene.",
+     "walkthrough": "'Flicks' suggests the cinema; these are flicks of a whip.",
+     "definitionFit": "Someone who flicked with a whip struck out with it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "flicks"
+    }
    }
   },
   {
@@ -330,6 +1162,27 @@
    "clue": {
     "text": "Holland",
     "enumeration": "7"
+   },
+   "solution": "SCHNAPS",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Holland",
+       "at": 0,
+       "note": "only the region is given; the solver has to name something drunk there"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The preamble explains that the clue is just the place where the drink is found, so crossing letters do most of the work.",
+     "definitionFit": "This is a strong spirit, and the name is used for Hollands gin."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -343,6 +1196,27 @@
    "clue": {
     "text": "Hungary",
     "enumeration": "7"
+   },
+   "solution": "GOULASH",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Hungary",
+       "at": 0,
+       "note": "only the region is given; the solver has to name something eaten there"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The preamble explains that the clue is just the place where the food is found, so crossing letters do most of the work.",
+     "definitionFit": "This is a rich meat stew seasoned with paprika."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -356,6 +1230,30 @@
    "clue": {
     "text": "What's this woman doing, now she's retired? That might be telling, old top!",
     "enumeration": "3"
+   },
+   "solution": "NUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What's this woman doing, now she's retired? That might be telling",
+      "at": 0,
+      "meaning": "she has retired from the world to a convent, where she might be telling her beads"
+     },
+     {
+      "text": "old top",
+      "at": 67,
+      "meaning": "an obsolete word for a child's spinning toy"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Old top' sounds like a chummy way to address a friend; it is a toy. 'Telling' is counting the beads of a rosary.",
+     "definitionFit": "A religious sister withdraws from the world and tells her beads; the same letters are an obsolete name for a spinning toy."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "telling"
+    }
    }
   },
   {
@@ -369,6 +1267,29 @@
    "clue": {
     "text": "Old cavalry standard is located above the coffin",
     "enumeration": "6"
+   },
+   "solution": "CORNET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old cavalry standard",
+      "at": 0,
+      "meaning": "a flag once carried by a troop of horse, and hence the officer who bore it"
+     },
+     {
+      "text": "located above the coffin",
+      "at": 24,
+      "meaning": "the coffin is the hollow of a horse's hoof; just above it is the lowest part of the pastern"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The picture is a military funeral, but this coffin is part of a horse's foot.",
+     "definitionFit": "It was once a troop's flag, and is also a term for the part of a horse's pastern just over the hoof."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "coffin"
+    }
    }
   },
   {
@@ -382,6 +1303,30 @@
    "clue": {
     "text": "What's this? A hint about No. 4 in the grille! Get the thread?",
     "enumeration": "4"
+   },
+   "solution": "CLUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "What's this? A hint about No. 4 in the grille!",
+      "at": 0,
+      "meaning": "the sentence points at itself: it is the pointer printed for the light numbered 4 in the diagram"
+     },
+     {
+      "text": "Get the thread?",
+      "at": 47,
+      "meaning": "a ball of yarn, such as the one that guided Theseus through the labyrinth"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The grille is the crossword diagram, and 'this' is the very line you are reading.",
+     "definitionFit": "The first part describes itself, a pointer to a crossword light; the second is the yarn that leads through a maze."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "grille"
+    }
    }
   },
   {
@@ -395,6 +1340,47 @@
    "clue": {
     "text": "Sweets that cause learners to have a month off",
     "enumeration": "4"
+   },
+   "solution": "ICES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sweets",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "off",
+       "at": 43,
+       "note": "off means removed, so something is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "learners",
+       "at": 18,
+       "gives": "NOVICES",
+       "note": "novices are beginners, people still learning"
+      },
+      {
+       "words": "a month",
+       "at": 35,
+       "gives": "NOV",
+       "note": "Nov is the abbreviation for November"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Pupils eat so much confectionery that they miss weeks of school.",
+     "definitionFit": "The sweet is the pudding course in Britain, and frozen ones are often served."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "off"
+    }
    }
   },
   {
@@ -408,6 +1394,27 @@
    "clue": {
     "text": "Scotland",
     "enumeration": "5"
+   },
+   "solution": "KENNO",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Scotland",
+       "at": 0,
+       "note": "only the region is given; the solver has to name something eaten there"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The preamble explains that the clue is just the place where the food is found, so crossing letters do most of the work.",
+     "definitionFit": "This is a large cheese traditionally made in secret by the women for the birth of a child."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -421,6 +1428,41 @@
    "clue": {
     "text": "Where Mephistopheles appears is sure to be unlucky",
     "enumeration": "7"
+   },
+   "solution": "INFAUST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sure to be unlucky",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Where Mephistopheles appears",
+       "at": 0,
+       "gives": "IN",
+       "note": "the words answer the question where: the devil appears in a certain work"
+      },
+      {
+       "words": "Where Mephistopheles appears",
+       "at": 0,
+       "gives": "FAUST",
+       "note": "Mephistopheles is the devil in Faust, Goethe's play and Gounod's opera"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Any place where the devil turns up is bound to bring misfortune.",
+     "walkthrough": "The place is not a haunted spot but a stage work, by Goethe or Gounod.",
+     "definitionFit": "It is a rare adjective from Latin, meaning ill-omened, so bound to bring misfortune."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "appears"
+    }
    }
   },
   {
@@ -434,6 +1476,41 @@
    "clue": {
     "text": "See the hammer-head break up a dead tree",
     "enumeration": "7"
+   },
+   "solution": "RAMPICK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a dead tree",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "the hammer-head",
+       "at": 4,
+       "gives": "RAM",
+       "note": "a ram is the heavy striking head of a steam-hammer or pile-driver"
+      },
+      {
+       "words": "break up",
+       "at": 20,
+       "gives": "PICK",
+       "note": "to pick is to break up ground with a pointed tool"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tool comes to pieces while striking a withered trunk.",
+     "walkthrough": "'Break up' looks like an anagram signal, but it is a plain synonym.",
+     "definitionFit": "It is a dialect word for a tree that is dead or decayed at the top."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "break"
+    }
    }
   },
   {
@@ -447,6 +1524,27 @@
    "clue": {
     "text": "America",
     "enumeration": "11"
+   },
+   "solution": "SCUPPERNONG",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "America",
+       "at": 0,
+       "note": "only the region is given; the solver has to name something drunk there"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The preamble explains that the clue is just the place where the drink is found, so crossing letters do most of the work.",
+     "definitionFit": "This is a sweet wine from a muscadine grape of North Carolina."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -460,6 +1558,59 @@
    "clue": {
     "text": "Ship about to be hauled up — seize a large hook",
     "enumeration": "5"
+   },
+   "solution": "CLEEK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "seize",
+      "at": 29,
+      "meaning": "a Scots verb, to grab or clutch"
+     },
+     {
+      "text": "a large hook",
+      "at": 35,
+      "meaning": "an iron implement for hanging or catching things"
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "to be hauled up",
+       "at": 11,
+       "note": "in a down answer, being hauled up means climbing, so the letters run from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Ship",
+         "at": 0,
+         "gives": "KEEL",
+         "note": "keel is a poetic word for a ship"
+        },
+        {
+         "words": "about",
+         "at": 5,
+         "gives": "C",
+         "note": "C is the abbreviation for circa, about"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dockers grab a big implement as a vessel is about to be lifted from the water.",
+     "walkthrough": "'About to be' reads as one phrase, but 'about' is a piece by itself. The clue defines the answer twice, as verb and noun.",
+     "definitionFit": "It is a Scots word, both for grabbing something and for an iron crook used to do it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -473,6 +1624,39 @@
    "clue": {
     "text": "She sat reforming ancient vows",
     "enumeration": "6"
+   },
+   "solution": "HEASTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ancient vows",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "reforming",
+       "at": 8,
+       "note": "reforming means forming again, so the letters take a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "She sat",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman was quietly rewriting her old promises.",
+     "definitionFit": "It is the plural of an archaic form of hest, a behest or solemn promise."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reforming"
+    }
    }
   },
   {
@@ -486,6 +1670,59 @@
    "clue": {
     "text": "Pass as fit with an about-turn, if an old soldier",
     "enumeration": "7"
+   },
+   "solution": "VETERAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an old soldier",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Pass as fit",
+       "at": 0,
+       "gives": "VET",
+       "note": "to vet is to examine and approve"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turn",
+         "at": 26,
+         "note": "to turn is to face the other way, so the word is read from its end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "about",
+         "at": 20,
+         "gives": "RE",
+         "note": "re means about or concerning"
+        }
+       ]
+      },
+      {
+       "words": "if",
+       "at": 32,
+       "gives": "AN",
+       "note": "an is an old word for if, as in Shakespeare"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ageing recruit proves healthy enough by performing a parade-ground manoeuvre.",
+     "walkthrough": "The 'about-turn' is not a drill movement: take 'about' and 'turn' separately. The little word 'if' supplies letters too.",
+     "definitionFit": "This is someone with long service in the forces."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "if"
+    }
    }
   },
   {
@@ -498,6 +1735,27 @@
    "length": 11,
    "clue": {
     "text": "W. Indies (11, hyphens)"
+   },
+   "solution": "TOUSLESMOIS",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "W. Indies",
+       "at": 0,
+       "note": "only the region is given; the solver has to name something eaten there"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The preamble explains that the clue is just the place where the food is found, so crossing letters do most of the work.",
+     "definitionFit": "This is a starch like arrowroot, obtained from the roots of a canna."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -511,6 +1769,52 @@
    "clue": {
     "text": "Jock's hoop is right wanton, shooting up",
     "enumeration": "4"
+   },
+   "solution": "GIRR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Jock's hoop",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "shooting up",
+       "at": 29,
+       "note": "in a down answer, shooting up means rising, so the letters run from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "right",
+         "at": 15,
+         "gives": "R"
+        },
+        {
+         "words": "wanton",
+         "at": 21,
+         "gives": "RIG",
+         "note": "a rig is an old word for a wanton"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Scotsman's toy flies wildly into the air.",
+     "walkthrough": "'Right wanton' sounds like 'thoroughly wild'; each word gives its own piece.",
+     "definitionFit": "Jock signals a Scots word, here one for a child's rolling toy or a barrel band."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
    }
   },
   {
@@ -524,6 +1828,27 @@
    "clue": {
     "text": "India",
     "enumeration": "5"
+   },
+   "solution": "RAGGY",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "India",
+       "at": 0,
+       "note": "only the region is given; the solver has to name something eaten there"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The preamble explains that the clue is just the place where the food is found, so crossing letters do most of the work.",
+     "definitionFit": "This is a millet grown as a food grain, more often spelt ragi."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -537,6 +1862,27 @@
    "clue": {
     "text": "Italy",
     "enumeration": "7"
+   },
+   "solution": "BOTARGO",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Italy",
+       "at": 0,
+       "note": "only the region is given; the solver has to name something eaten there"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The preamble explains that the clue is just the place where the food is found, so crossing letters do most of the work.",
+     "definitionFit": "This is a relish made of the salted roe of mullet or tunny."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -550,6 +1896,47 @@
    "clue": {
     "text": "I'm a fibre-producer: an orthodox Muslim? Not I!",
     "enumeration": "4"
+   },
+   "solution": "SUNN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a fibre-producer",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Not",
+       "at": 42,
+       "note": "not rules something out, so it is left out of the word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an orthodox Muslim",
+       "at": 22,
+       "gives": "SUNNI",
+       "note": "a Sunni belongs to the larger, orthodox branch of Islam"
+      },
+      {
+       "words": "I",
+       "at": 0,
+       "note": "the letter I is taken as printed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A textile worker denies being a strict believer.",
+     "walkthrough": "'Not I!' sounds like a denial, but it is an instruction about a letter.",
+     "definitionFit": "It is an Indian plant of the pea family, grown for a hemp-like material."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Not"
+    }
    }
   },
   {
@@ -563,6 +1950,65 @@
    "clue": {
     "text": "Trudge in melting snow, quietly, in track leading to church",
     "enumeration": "7"
+   },
+   "solution": "SPLOTCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trudge in melting snow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "leading to",
+       "at": 42,
+       "note": "leading to means coming before, so what precedes runs on into the next piece"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 33,
+         "note": "in puts one piece within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "track",
+         "at": 36,
+         "gives": "SLOT",
+         "note": "a slot is the track or trail of a deer"
+        },
+        {
+         "words": "quietly",
+         "at": 24,
+         "gives": "P",
+         "note": "P is the musical abbreviation for piano, quietly"
+        }
+       ]
+      },
+      {
+       "words": "church",
+       "at": 53,
+       "gives": "CH"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A worshipper plods softly through slush along the lane to a winter service.",
+     "walkthrough": "The definition is a little unusual: the word is more familiar as a noun for a daub or stain.",
+     "definitionFit": "To walk through slush is to splash and squelch heavily along."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "track"
+    }
    }
   },
   {
@@ -576,6 +2022,44 @@
    "clue": {
     "text": "Spots a clue — Ma gets excited",
     "enumeration": "7"
+   },
+   "solution": "MACULAE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spots",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "gets excited",
+       "at": 18,
+       "note": "someone excited is agitated, so the letters are stirred up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a clue",
+       "at": 6
+      },
+      {
+       "words": "Ma",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mother is thrilled when she notices a lead.",
+     "walkthrough": "'Spots' looks like a verb, notices; it is a plural noun.",
+     "definitionFit": "The word is the plural of the Latin for a stain, used of marks on the skin or the sun."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Spots"
+    }
    }
   },
   {
@@ -588,6 +2072,41 @@
    "length": 7,
    "clue": {
     "text": "Acts of mobilisation find everyone drunk! (7, hyphen)"
+   },
+   "solution": "CALLUPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Acts of mobilisation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "drunk",
+       "at": 35,
+       "gives": "CUPS",
+       "note": "drunk means in one's CUPS"
+      },
+      {
+       "words": "everyone",
+       "at": 26,
+       "gives": "ALL",
+       "note": "all means everyone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The army is summoned for war and not a soldier is sober.",
+     "walkthrough": "The old phrase 'in one's cups', meaning drunk, supplies both the outer word and the instruction to go in it.",
+     "definitionFit": "These are orders summoning people to serve in the forces."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drunk"
+    }
    }
   },
   {
@@ -601,6 +2120,42 @@
    "clue": {
     "text": "Miss, miss, and miss again — get at the back!",
     "enumeration": "6"
+   },
+   "solution": "TERGAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "at the back",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Miss, miss, and miss again",
+       "at": 0,
+       "gives": "TER",
+       "note": "miss is said three times, and ter is Latin for thrice, used in prescriptions"
+      },
+      {
+       "words": "Miss, miss, and miss again",
+       "at": 0,
+       "gives": "GAL",
+       "note": "a gal is a girl, a miss"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hopeless shot keeps failing and is sent to the rear.",
+     "walkthrough": "Count how often the word is repeated: the number is wanted, as well as the young woman.",
+     "definitionFit": "It is an adjective from zoology, meaning belonging to the dorsal side of an insect or other creature."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Miss"
+    }
    }
   },
   {
@@ -614,6 +2169,39 @@
    "clue": {
     "text": "Attack with camouflaged pop-gun",
     "enumeration": "6"
+   },
+   "solution": "OPPUGN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Attack",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "camouflaged",
+       "at": 12,
+       "note": "something camouflaged is disguised, so the letters appear in a different arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pop-gun",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Children launch an ambush with a hidden toy weapon.",
+     "definitionFit": "To assail an opinion or argument is to fight against it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "camouflaged"
+    }
    }
   },
   {
@@ -627,6 +2215,47 @@
    "clue": {
     "text": "Deck-game that's given one a blister",
     "enumeration": "5"
+   },
+   "solution": "BULLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a blister",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "that's given",
+       "at": 10,
+       "note": "to be given something is to receive it, so one piece gets another added to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Deck-game",
+       "at": 0,
+       "gives": "BULL",
+       "note": "bull is a game played on board ship, throwing flat bags on to a numbered board"
+      },
+      {
+       "words": "one",
+       "at": 23,
+       "gives": "A",
+       "note": "a means one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A passenger on a cruise has sore hands from playing quoits.",
+     "definitionFit": "It is the medical term for a large fluid-filled swelling of the skin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
    }
   },
   {
@@ -640,6 +2269,41 @@
    "clue": {
     "text": "Harass and trap coppers",
     "enumeration": "5"
+   },
+   "solution": "GRIND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Harass",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "trap",
+       "at": 11,
+       "gives": "GRIN",
+       "note": "a grin is an old word for a snare"
+      },
+      {
+       "words": "coppers",
+       "at": 16,
+       "gives": "D",
+       "note": "D is the abbreviation for old pence, which were copper coins"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Criminals pester police officers and ambush them.",
+     "walkthrough": "The coppers are pre-decimal British pennies, not policemen; their letter comes from the Latin denarius.",
+     "definitionFit": "To oppress people is to wear them down with harsh treatment."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "coppers"
+    }
    }
   },
   {
@@ -653,6 +2317,41 @@
    "clue": {
     "text": "Rising of males in the straits",
     "enumeration": "4"
+   },
+   "solution": "GATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "the straits",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "Rising",
+       "at": 0,
+       "note": "in a down answer, rising means going up, so the letters run from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "words": "of males",
+       "at": 7,
+       "gives": "STAG",
+       "note": "stag means for men only, as in a stag party"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Men in a narrow sea passage stage a mutiny.",
+     "definitionFit": "A gat is an opening or narrow channel between sandbanks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rising"
+    }
    }
   },
   {
@@ -666,6 +2365,48 @@
    "clue": {
     "text": "I've knocked off a rare document, being accomplished in wrong-doing",
     "enumeration": "4"
+   },
+   "solution": "ARCH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "accomplished in wrong-doing",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "knocked off",
+       "at": 5,
+       "note": "knocked off means removed, so something drops away from the word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a rare document",
+       "at": 17,
+       "gives": "ARCHIVE",
+       "note": "an archive is a document kept on record; the word is rare in this singular sense"
+      },
+      {
+       "words": "I've",
+       "at": 0,
+       "gives": "IVE",
+       "note": "the word is taken as it is printed, without its apostrophe"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A skilled thief boasts of stealing a valuable manuscript.",
+     "walkthrough": "'Knocked off' suggests theft, in British slang; here it simply means taken away.",
+     "definitionFit": "The sense is chief or expert in mischief, as in a consummate villain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "knocked"
+    }
    }
   },
   {
@@ -679,6 +2420,34 @@
    "clue": {
     "text": "A handful of grass, or rush, for a wicker basket",
     "enumeration": "3"
+   },
+   "solution": "RIP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A handful of grass",
+      "at": 0,
+      "meaning": "a Scots word for a small bundle of corn or hay not yet threshed"
+     },
+     {
+      "text": "rush",
+      "at": 23,
+      "meaning": "to go at full speed, without restraint"
+     },
+     {
+      "text": "a wicker basket",
+      "at": 33,
+      "meaning": "a dialect word for a container used for carrying fish"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "After 'grass', 'rush' wants to be a plant; it is a verb meaning to hurry.",
+     "definitionFit": "Three separate senses share one short word: a bundle of grass or corn, to go headlong, and a container for fish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rush"
+    }
    }
   }
  ]

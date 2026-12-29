@@ -15,8 +15,61 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "published"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-29",
+  "check": "38 entries, 66 crossings, 0 conflicts, agrees with the 33 answers the paper printed",
+  "printed": {
+   "1-down": "CHAFF",
+   "2-down": "INERT",
+   "3-down": "OMEN",
+   "4-down": "ANNE",
+   "5-across": "PRECIS",
+   "5-down": "PLAY",
+   "8-across": "PHENOMENAL",
+   "9-across": "AFFAIR",
+   "10-across": "EFFRONTERY",
+   "11-down": "TRUCK",
+   "12-down": "RUM",
+   "13-across": "SATIN",
+   "14-down": "PROSECUTOR",
+   "15-down": "AVARICIOUS",
+   "16-across": "GOURMET",
+   "16-down": "GROGGY",
+   "17-across": "ROVER",
+   "18-across": "RANCH",
+   "19-across": "OAK",
+   "20-down": "ALIEN",
+   "21-across": "SPRIG",
+   "23-across": "GRANITE",
+   "24-down": "ASH",
+   "25-across": "COCKY",
+   "26-down": "AGILE",
+   "27-down": "OFTEN",
+   "28-across": "SHANDYGAFF",
+   "28-down": "SYCE",
+   "29-down": "AWAY",
+   "30-down": "DEFT",
+   "31-across": "TROPHY",
+   "32-across": "CHAPFALLEN",
+   "33-across": "RUSTLE"
+  },
+  "looked": {
+   "7-down": {
+    "answer": "STRONGHOLD",
+    "sure": 96,
+    "flag": false
+   },
+   "22-across": {
+    "answer": "FINAL",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -30,7 +83,30 @@
     "text": "The sort of banter that flies about round the threshing machine",
     "enumeration": "5"
    },
-   "solution": "CHAFE"
+   "solution": "CHAFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The sort of banter",
+      "at": 0,
+      "meaning": "light, good-humoured teasing"
+     },
+     {
+      "text": "that flies about round the threshing machine",
+      "at": 19,
+      "meaning": "the dry husks beaten off the corn and blown about as it is threshed"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The clue reads as one picture of farmhands joking at harvest; cut it after 'banter' and each half means the same word.",
+     "definitionFit": "The one word covers both good-natured teasing and the husks separated from grain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "flies"
+    }
+   }
   },
   {
    "number": 2,
@@ -44,7 +120,41 @@
     "text": "Not an active form of nitre",
     "enumeration": "5"
    },
-   "solution": "INERT"
+   "solution": "INERT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not an active",
+      "at": 0,
+      "note": "describes something that does nothing, such as a gas that will not react"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "form of",
+       "at": 14,
+       "note": "a form of something is another shape it can take, so its letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "nitre",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chemist describes a kind of saltpetre that will not react.",
+     "walkthrough": "The chemistry is apt, since the definition word is itself used of substances that do not react.",
+     "definitionFit": "A substance that is not active will not react with others, and lies still."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "form"
+    }
+   }
   },
   {
    "number": 3,
@@ -58,7 +168,41 @@
     "text": "This portent may be found in 8 across",
     "enumeration": "4"
    },
-   "solution": "OMEN"
+   "solution": "OMEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This portent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "may be found in",
+       "at": 13,
+       "note": "to be found in something is to lie inside it, so look within a longer run of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "8 across",
+       "at": 29,
+       "gives": "PHENOMENAL",
+       "note": "the answer to 8 across supplies the letters to search"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The solver is directed to a sign of the future elsewhere in the grid.",
+     "walkthrough": "The clue depends on another answer, so solve 8 across first and search its letters.",
+     "definitionFit": "Each is a sign of something to come, good or bad."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 4,
@@ -72,7 +216,32 @@
     "text": "Feminine name",
     "enumeration": "4"
    },
-   "solution": "ANNE"
+   "solution": "ANNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Feminine name",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Feminine name",
+       "at": 0,
+       "note": "a plain description: a woman's first name, borne by several queens"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay; the crossing letters choose among many names.",
+     "definitionFit": "It is a girl's name, borne by a British queen of the early eighteenth century."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 5,
@@ -86,7 +255,45 @@
     "text": "This summary needs another letter to make it accurate",
     "enumeration": "6"
    },
-   "solution": "PRECIS"
+   "solution": "PRECIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This summary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "needs another letter to make it",
+       "at": 13,
+       "note": "if the entry needs one more letter to become a certain word, it is that word with a letter missing"
+      }
+     ],
+     "parts": [
+      {
+       "words": "accurate",
+       "at": 45,
+       "gives": "PRECISE",
+       "note": "accurate means exact, or precise"
+      },
+      {
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone complains that an abstract is not quite correct as it stands.",
+     "walkthrough": "The clue works backwards: it tells you what the entry would become with a letter added, so start from the longer word and take one off.",
+     "definitionFit": "Both are a shortened statement of the main points of a text."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "letter"
+    }
+   }
   },
   {
    "number": 5,
@@ -100,7 +307,34 @@
     "text": "Actors' work, oddly enough",
     "enumeration": "4"
    },
-   "solution": "PLAY"
+   "solution": "PLAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Actors' work, oddly enough",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Actors' work, oddly enough",
+       "at": 0,
+       "note": "what is a job for people on the stage goes by a word that usually means the opposite of work"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Oddly enough' looks like a signal to take alternate letters; it only remarks on the paradox.",
+     "definitionFit": "A stage drama is an actor's job, though the same word usually means recreation."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "oddly"
+    }
+   }
   },
   {
    "number": 6,
@@ -113,6 +347,41 @@
    "clue": {
     "text": "A number in a hurry having a refining influence",
     "enumeration": "10"
+   },
+   "solution": "CHASTENING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "having a refining influence",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A number",
+       "at": 0,
+       "gives": "C",
+       "note": "C is the Roman numeral for a hundred"
+      },
+      {
+       "words": "in a hurry",
+       "at": 9,
+       "gives": "HASTENING",
+       "note": "someone in a hurry is speeding along, or hastening"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rushed crowd of people somehow improves the manners of those around it.",
+     "walkthrough": "'A number' suggests a spelt-out figure such as TEN, which does turn up in the answer, but the Roman numeral accounts for every letter.",
+     "definitionFit": "To subdue or purify someone's character by discipline is to refine it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    }
    }
   },
   {
@@ -126,6 +395,34 @@
    "clue": {
     "text": "One would expect this fastness to take a grip of one",
     "enumeration": "10"
+   },
+   "solution": "STRONGHOLD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One would expect this fastness to take a grip of one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "One would expect this fastness to take a grip of one",
+       "at": 0,
+       "note": "'fastness' is a fortress here, and the name of this one, split in two, describes a firm grip"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Fastness' has nothing to do with speed: it is an old word for a secure place.",
+     "definitionFit": "A fastness is a fortress, and the two parts of its name describe a powerful grip."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fastness"
+    }
    }
   },
   {
@@ -140,7 +437,32 @@
     "text": "Remarkable (see 3 down)",
     "enumeration": "10"
    },
-   "solution": "PHENOMENAL"
+   "solution": "PHENOMENAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Remarkable (see 3 down)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Remarkable (see 3 down)",
+       "at": 0,
+       "note": "a plain description, meaning extraordinary; the bracket points to a shorter answer lying within this one"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The cross-reference is a help rather than wordplay: the answer to 3 down can be read inside this one.",
+     "definitionFit": "Both describe something extraordinary, far beyond the usual."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 9,
@@ -154,7 +476,43 @@
     "text": "The matter sounds like a periodical gathering",
     "enumeration": "6"
    },
-   "solution": "AFFAIR"
+   "solution": "AFFAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The matter",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "AFFAIR",
+     "indicators": [
+      {
+       "text": "sounds like",
+       "at": 11,
+       "note": "the clue asks for something heard, so a phrase is taken by ear and not by its spelling"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a periodical gathering",
+       "at": 23,
+       "gives": "AFAIR",
+       "note": "a fair is a gathering for trade or amusement held at regular times"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something under discussion resembles a regular meeting.",
+     "walkthrough": "'Periodical' suggests a magazine, but here it only means happening at regular intervals.",
+     "definitionFit": "Each can mean a concern or piece of business, as in 'a private matter'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "periodical"
+    }
+   }
   },
   {
    "number": 10,
@@ -168,7 +526,32 @@
     "text": "Audacity",
     "enumeration": "10"
    },
-   "solution": "EFFRONTERY"
+   "solution": "EFFRONTERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Audacity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Audacity",
+       "at": 0,
+       "note": "a plain description: shameless boldness or cheek"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay; it is a straight synonym.",
+     "definitionFit": "Both mean shameless boldness, the cheek to do what others would not dare."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 11,
@@ -182,7 +565,34 @@
     "text": "No, these Acts had nothing to do with railway traffic",
     "enumeration": "5"
    },
-   "solution": "TRUCK"
+   "solution": "TRUCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "No, these Acts had nothing to do with railway traffic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "No, these Acts had nothing to do with railway traffic",
+       "at": 0,
+       "note": "British laws against paying workers in goods instead of money, named with a word that also means a goods wagon"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue denies the railway sense because the word also names an open goods wagon; in these Acts it means payment in goods.",
+     "definitionFit": "Laws of this name made British employers pay wages in money, not goods; the word also means a railway wagon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "traffic"
+    }
+   }
   },
   {
    "number": 12,
@@ -196,7 +606,33 @@
     "text": "The main thing in the start of 16 down",
     "enumeration": "3"
    },
-   "solution": "RUM"
+   "solution": "RUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The main thing in the start of 16 down",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The main thing in the start of 16 down",
+       "at": 0,
+       "note": "the first four letters of 16 down name a sailor's drink, and this is its chief ingredient"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue wants an ingredient, not letters: the opening of 16 down spells the naval drink of spirit and water.",
+     "definitionFit": "It is the spirit that was mixed with water to make the British sailor's daily drink."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "main"
+    }
+   }
   },
   {
    "number": 13,
@@ -210,7 +646,42 @@
     "text": "Dry-cleaners can always get a stain out of this stuff",
     "enumeration": "5"
    },
-   "solution": "SAMEN"
+   "solution": "SATIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dry-cleaners can always get a stain out of this stuff",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out of",
+       "at": 36,
+       "note": "getting one thing out of another suggests making it from the same material, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stain",
+       "at": 30
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Professional cleaners boast that one fabric never defeats them.",
+     "walkthrough": "The cleaners' boast is also true of the letters, since the same five spell both the mark and the cloth.",
+     "definitionFit": "It is a glossy fabric, a stuff that might be sent to be cleaned."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stain"
+    }
+   }
   },
   {
    "number": 13,
@@ -223,6 +694,12 @@
    "clue": {
     "text": "Conflict that is mostly common",
     "enumeration": "6"
+   },
+   "solution": "STRIFE",
+   "annotationWithheld": {
+    "why": "'Conflict that is mostly common' (STRIFE): 'mostly common' says only that most of the answer is RIFE; no clue word gives the opening ST",
+    "clue": "Conflict that is mostly common",
+    "answer": "STRIFE"
    }
   },
   {
@@ -237,7 +714,34 @@
     "text": "His duty it is to press home the charge",
     "enumeration": "10"
    },
-   "solution": "PROSECUTOR"
+   "solution": "PROSECUTOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "His duty it is to press home the charge",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "His duty it is to press home the charge",
+       "at": 0,
+       "note": "the charge is an accusation in a court of law, not a rush at the enemy"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Press home the charge' sounds like a cavalry officer's order; the setting is a courtroom.",
+     "definitionFit": "The lawyer who argues the case against the accused presses a criminal charge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "charge"
+    }
+   }
   },
   {
    "number": 15,
@@ -251,7 +755,33 @@
     "text": "Mean",
     "enumeration": "10"
    },
-   "solution": "AVARICIOUS"
+   "solution": "AVARICIOUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mean",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Mean",
+       "at": 0,
+       "note": "a plain description: 'mean' in the sense of greedy and close with money"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Mean' has several senses, among them average, intend and unkind; here it is the one about money.",
+     "definitionFit": "Someone mean in this sense is greedy for wealth and hates to part with it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mean"
+    }
+   }
   },
   {
    "number": 16,
@@ -265,7 +795,34 @@
     "text": "On a long railway journey the fare is what concerns him",
     "enumeration": "7"
    },
-   "solution": "GOURMET"
+   "solution": "GOURMET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "On a long railway journey the fare is what concerns him",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "On a long railway journey the fare is what concerns him",
+       "at": 0,
+       "note": "'fare' here is food, the meals in the dining car and not the price of the ticket"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Fare' reads as the price of the ticket; it is the food served in the dining car.",
+     "definitionFit": "A lover of good food would care most about the meals, which are also called fare."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fare"
+    }
+   }
   },
   {
    "number": 16,
@@ -279,7 +836,33 @@
     "text": "Can this describe the gait of the revelling sailor?",
     "enumeration": "6"
    },
-   "solution": "GROGGY"
+   "solution": "GROGGY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Can this describe the gait of the revelling sailor?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Can this describe the gait of the revelling sailor?",
+       "at": 0,
+       "note": "a word for walking unsteadily, taken from the drink of rum and water once issued to sailors"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The sailor is there for the word's origin: it comes from the Royal Navy's ration of rum and water.",
+     "definitionFit": "It means unsteady on one's feet, and comes from the name of the sailor's rum and water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 17,
@@ -293,7 +876,34 @@
     "text": "The car to go rambles in?",
     "enumeration": "5"
    },
-   "solution": "ROVER"
+   "solution": "ROVER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The car to go rambles in?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The car to go rambles in?",
+       "at": 0,
+       "note": "a British make of car whose name also means a person who rambles or wanders"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The maker was a famous British car firm, and its name suits anyone who goes wandering.",
+     "definitionFit": "This British make of car shares its name with a wanderer, so it suits rambles."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "rambles"
+    }
+   }
   },
   {
    "number": 18,
@@ -307,7 +917,12 @@
     "text": "Hidden in \"Yet her anchor settled quietly on some lone rock\"",
     "enumeration": "5"
    },
-   "solution": "RANCH"
+   "solution": "RANCH",
+   "annotationWithheld": {
+    "why": "'Hidden in \"Yet her anchor settled quietly on some lone rock\"' (RANCH): the hidden word is in 'her anchor', but no word of the clue defines the answer",
+    "clue": "Hidden in \"Yet her anchor settled quietly on some lone rock\"",
+    "answer": "RANCH"
+   }
   },
   {
    "number": 19,
@@ -321,7 +936,32 @@
     "text": "Tree",
     "enumeration": "3"
    },
-   "solution": "OAK"
+   "solution": "OAK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tree",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tree",
+       "at": 0,
+       "note": "a plain description: a large hardwood that bears acorns"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay, and 24 down has the same clue; the crossing letters tell the two apart.",
+     "definitionFit": "It is a kind of large hardwood, the one that grows from an acorn."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 20,
@@ -334,6 +974,41 @@
    "clue": {
     "text": "A native in the Coral Islands",
     "enumeration": "3"
+   },
+   "solution": "ALI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A native",
+      "at": 0,
+      "note": "a man of an eastern country, shown by a typical first name"
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 9,
+       "note": "in tells you to look inside the words that come next, where the letters stand in order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the Coral Islands",
+       "at": 12
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An inhabitant of a tropical archipelago is mentioned.",
+     "walkthrough": "The clue suggests a South Sea islander, but the name is a common Muslim one, used in the loose way of a 1930s clue.",
+     "definitionFit": "It is a common Muslim man's name, used here to stand for an inhabitant of some far-off country."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "native"
+    }
    }
   },
   {
@@ -348,7 +1023,34 @@
     "text": "An untruthful foreigner?",
     "enumeration": "5"
    },
-   "solution": "ALIEN"
+   "solution": "ALIEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An untruthful foreigner?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "An untruthful foreigner?",
+       "at": 0,
+       "note": "a word for a person from another country that has a falsehood sitting inside its letters"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The question mark admits the trick: the person is called untruthful only because the word has LIE in the middle.",
+     "definitionFit": "It means a person from another country, and the word itself contains an untruth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "untruthful"
+    }
+   }
   },
   {
    "number": 21,
@@ -362,7 +1064,32 @@
     "text": "Not a big branch",
     "enumeration": "5"
    },
-   "solution": "SPRIG"
+   "solution": "SPRIG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not a big branch",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not a big branch",
+       "at": 0,
+       "note": "a plain description: a small shoot or twig, such as one of holly"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay, only a description by what the thing is not.",
+     "definitionFit": "It is a small shoot or twig, as of holly or parsley."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 22,
@@ -375,6 +1102,32 @@
    "clue": {
     "text": "Ultimate",
     "enumeration": "5"
+   },
+   "solution": "FINAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ultimate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Ultimate",
+       "at": 0,
+       "note": "a plain description: last of all, with nothing to follow"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay; it is a straight synonym.",
+     "definitionFit": "Both mean last in a series, with nothing coming afterwards."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -389,7 +1142,12 @@
     "text": "\"Tearing\" (anag.)",
     "enumeration": "7"
    },
-   "solution": "GRANITE"
+   "solution": "GRANITE",
+   "annotationWithheld": {
+    "why": "'\"Tearing\" (anag.)' (GRANITE): only the anagram fodder and its label are printed, and no word defines the answer",
+    "clue": "\"Tearing\" (anag.)",
+    "answer": "GRANITE"
+   }
   },
   {
    "number": 24,
@@ -403,7 +1161,32 @@
     "text": "Tree",
     "enumeration": "3"
    },
-   "solution": "ASH"
+   "solution": "ASH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tree",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Tree",
+       "at": 0,
+       "note": "a plain description: a tall one with winged seeds, called keys, and tough pale timber"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay, and 19 across has the same clue; the crossing letters tell the two apart.",
+     "definitionFit": "It is a kind of tall woodland plant, with tough pale timber and winged seeds."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 25,
@@ -417,7 +1200,32 @@
     "text": "\"Conceited\" in schoolboy language",
     "enumeration": "5"
    },
-   "solution": "COCKY"
+   "solution": "COCKY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "\"Conceited\" in schoolboy language",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "\"Conceited\" in schoolboy language",
+       "at": 0,
+       "note": "a plain description: an informal word for someone too sure of himself"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'In schoolboy language' only says that the word is slang.",
+     "definitionFit": "It is an informal way to call someone bumptious or too sure of himself."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 26,
@@ -431,7 +1239,32 @@
     "text": "Active",
     "enumeration": "5"
    },
-   "solution": "AGILE"
+   "solution": "AGILE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Active",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Active",
+       "at": 0,
+       "note": "a plain description: quick and light in movement"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay; it is a straight synonym.",
+     "definitionFit": "Both describe someone nimble, quick and light in movement."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 27,
@@ -445,7 +1278,46 @@
     "text": "Many times of a number apparently",
     "enumeration": "5"
    },
-   "solution": "OFTEN"
+   "solution": "OFTEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Many times",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "apparently",
+       "at": 23,
+       "note": "apparently means to all appearances, so the parts are written side by side just as they look"
+      }
+     ],
+     "parts": [
+      {
+       "words": "of",
+       "at": 11
+      },
+      {
+       "words": "a number",
+       "at": 14,
+       "gives": "TEN",
+       "note": "ten is a number"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone vaguely remembers a figure being multiplied over and over.",
+     "walkthrough": "'Times' suggests multiplication, but the definition is about how frequently something happens.",
+     "definitionFit": "Something that happens on many occasions happens frequently."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "times"
+    }
+   }
   },
   {
    "number": 28,
@@ -459,7 +1331,34 @@
     "text": "Anglers could blow the head off this beverage and then use it in their sport",
     "enumeration": "10"
    },
-   "solution": "SHANDYGAFF"
+   "solution": "SHANDYGAFF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Anglers could blow the head off this beverage and then use it in their sport",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Anglers could blow the head off this beverage and then use it in their sport",
+       "at": 0,
+       "note": "the head is both the froth on a drink and the first letter of its name; without it, the rest describes a convenient hook for landing fish"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "With its first letter blown off, the name reads as a useful fishing tool: a gaff is a hooked pole for landing big fish.",
+     "definitionFit": "It is a frothy mixture of beer and ginger beer, and its name contains the angler's hooked pole."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "head"
+    }
+   }
   },
   {
    "number": 28,
@@ -473,7 +1372,33 @@
     "text": "Indian groom",
     "enumeration": "4"
    },
-   "solution": "SYCE"
+   "solution": "SYCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Indian groom",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Indian groom",
+       "at": 0,
+       "note": "a plain description: a servant in India who looks after horses"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Groom' means a stable servant, not a man at his wedding; the word came into English from British India.",
+     "definitionFit": "It is the Anglo-Indian word for a servant who looks after horses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "groom"
+    }
+   }
   },
   {
    "number": 29,
@@ -487,7 +1412,46 @@
     "text": "Here you want a method that is not here",
     "enumeration": "4"
    },
-   "solution": "AWAY"
+   "solution": "AWAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "not here",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Here you want",
+       "at": 0,
+       "note": "this tells the solver what is needed for the entry, namely the parts that come next, set side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a",
+       "at": 14
+      },
+      {
+       "words": "method",
+       "at": 16,
+       "gives": "WAY",
+       "note": "a method is a way of doing something"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody needs a technique that nobody present can supply.",
+     "walkthrough": "The two uses of 'here' do different jobs: the first means in this clue, the second belongs to the definition.",
+     "definitionFit": "Someone who is not here is absent, or gone somewhere else."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "here"
+    }
+   }
   },
   {
    "number": 30,
@@ -501,7 +1465,32 @@
     "text": "Skilful",
     "enumeration": "4"
    },
-   "solution": "DEFT"
+   "solution": "DEFT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Skilful",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Skilful",
+       "at": 0,
+       "note": "a plain description: neat and clever with the hands"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "There is no wordplay; it is a straight synonym.",
+     "definitionFit": "Both describe someone neat, quick and clever, especially with the hands."
+    },
+    "features": {
+     "aptDefinition": false
+    }
+   }
   },
   {
    "number": 31,
@@ -515,7 +1504,33 @@
     "text": "Some memento",
     "enumeration": "6"
    },
-   "solution": "TROPHY"
+   "solution": "TROPHY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Some memento",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Some memento",
+       "at": 0,
+       "note": "a plain description: a thing kept to recall a victory or a hunt"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Some' looks like a signal to search inside 'memento'; it only means a kind of.",
+     "definitionFit": "It is a souvenir kept to recall a success, such as a cup or a stag's head."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Some"
+    }
+   }
   },
   {
    "number": 32,
@@ -529,7 +1544,36 @@
     "text": "Dispirited, a toss in the hunting-field perhaps",
     "enumeration": "10"
    },
-   "solution": "CHAPFALLEN"
+   "solution": "CHAPFALLEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dispirited",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "phrase",
+     "reading": "CHAP FALLEN",
+     "parts": [
+      {
+       "words": "a toss in the hunting-field perhaps",
+       "at": 12,
+       "note": "a toss is a tumble from a horse, so picture the result: a man on the ground"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rider has lost heart after coming off a horse at the hunt.",
+     "walkthrough": "'Toss' here is riders' slang for being thrown by a horse, nothing to do with a coin.",
+     "definitionFit": "Both mean downcast; the word first described a hanging jaw."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "toss"
+    }
+   }
   },
   {
    "number": 33,
@@ -543,7 +1587,12 @@
     "text": "\"Ulster\" (anag.)",
     "enumeration": "6"
    },
-   "solution": "RUSTLE"
+   "solution": "RUSTLE",
+   "annotationWithheld": {
+    "why": "'\"Ulster\" (anag.)' (RUSTLE): only the anagram fodder and its label are printed, and no word defines the answer",
+    "clue": "\"Ulster\" (anag.)",
+    "answer": "RUSTLE"
+   }
   }
  ]
 }
