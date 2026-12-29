@@ -12,6 +12,8 @@ the week to 2026-12-24, tools/ci_reds.py):
     against the puzzle file and sit in their own shard (tests/_source_rows.py);
   * a changed puzzle says truly where it and its answers came from, `solutions.origin` included
     (tools/provenance.py's check);
+  * a changed puzzle names its setter where its series prints one on every puzzle (the SETTER check of
+    tools/puzzle_integrity.py);
   * a changed puzzle leaves no clues-only copy of itself behind (tools/integrity_audit.py's FILED);
   * a newly filed or re-dated puzzle is dated between the puzzles numbered next below and above it (the DATE check
     of tools/puzzle_integrity.py, neighbours only);
@@ -344,6 +346,19 @@ def provenance_problems(base, changed):
     import provenance
 
     return puzzle_problems(base, changed, provenance.check)
+
+
+def setter_problems(base, changed):
+    """The changed puzzles whose byline is missing or no name at HEAD and was not so at `base`, one line each: CI's
+    SETTER check (puzzle_integrity.py). --hold does not ask it: a puzzle is never held out for its byline."""
+    import puzzle_integrity
+
+    def check(puzzle):
+        flags = []
+        puzzle_integrity.check_setter(puzzle, flags)
+        return [f"{kind} {text}" for kind, _, text in flags]
+
+    return puzzle_problems(base, changed, check)
 
 
 def date_problems(base, changed, head=None):
@@ -703,6 +718,7 @@ def main(argv):
     if any(p.startswith(("puzzles/", *(f"tools/data/{t}/" for t in TABLES))) for p in changed):
         bad += ledger_problems(base, f"{commits[-1]}^", changed)
         bad += provenance_problems(base, changed)
+        bad += setter_problems(base, changed)
         bad += twin_problems(base, changed)
         bad += date_problems(base, changed)
         bad += schema_problems(base, changed)

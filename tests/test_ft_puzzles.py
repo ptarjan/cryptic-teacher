@@ -116,7 +116,8 @@ print("BYCOUNT", show("""
 print("TITLE", [(F.post_number(t), F.post_setter(t)) for t in (
     "Financial Times 18,489 by XELA", "Financial Times 18480 Mudd",
     "Financial Times 18,484 by Julius", "FT 16,342 / Rosa Klebb",
-    "Financial Times 13,150/Glow-worm", "Financial Times 13,151 Mudd - Ups", "Financial Times by Gozo 13,975")])
+    "Financial Times 13,150/Glow-worm", "Financial Times 13,151 Mudd - Ups", "Financial Times by Gozo 13,975",
+    "Financial Times 16,570, by DOGBERRY.")])
 
 # A linked answer the post prints whole: the grid's lights say where it breaks.
 TINY = ("..#..",
@@ -328,7 +329,7 @@ check("a held file another tool wrote (the PDF's, dated by the FT's page) is nei
       'False',
       field('RETEXT_OTHER'))
 check('number and setter off each title shape',
-      "[(18489, 'Xela'), (18480, 'Mudd'), (18484, 'Julius'), (16342, 'Rosa Klebb'), (13150, 'Glow-worm'), (13151, 'Mudd'), (13975, 'Gozo')]",
+      "[(18489, 'Xela'), (18480, 'Mudd'), (18484, 'Julius'), (16342, 'Rosa Klebb'), (13150, 'Glow-worm'), (13151, 'Mudd'), (13975, 'Gozo'), (16570, 'Dogberry')]",
       field('TITLE'))
 check("a linked answer shared out at the grid's light break",
       "[(5, 'FGHIJ', 'Linked (2,3,5)'), (8, 'PQRST', 'See 5')] [(5, 'FGHIJ'), (8, 'PQRST')]",

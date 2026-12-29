@@ -285,6 +285,19 @@ def test_only_a_new_or_moved_date_is_held_to_its_neighbours(tmp_path, monkeypatc
     assert push_checks.date_problems("HEAD^", [filed(17724), filed(17727)]) == []
 
 
+def test_a_new_puzzle_without_the_byline_its_series_prints(tmp_path, monkeypatch):
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    path = "puzzles/ftcryptic/2020/ftcryptic-16570.json"
+    puzzle = {"id": "ftcryptic-16570", "number": 16570, "source": {"acquiredBy": "tools/ft_puzzles.py"}, "entries": []}
+    push(tmp_path, {"x": ""})
+    push(tmp_path, {path: json.dumps(puzzle)})
+    monkeypatch.setattr(push_checks, "REPO", tmp_path)
+    assert push_checks.setter_problems("HEAD^", [path]) == [
+        f"{path}: SETTER no setter, but ftcryptic prints a byline on every puzzle"]
+    push(tmp_path, {path: json.dumps(puzzle | {"setter": "Dogberry"})})
+    assert push_checks.setter_problems("HEAD^", [path]) == []
+
+
 def test_a_filed_puzzle_with_its_clues_only_copy_left(tmp_path, monkeypatch):
     subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
     twin, filed = "clues_only/book/book-1.json", "puzzles/book/2005/book-1.json"
