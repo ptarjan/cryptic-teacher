@@ -22,7 +22,8 @@ counts. The signals:
                the source served one light's clue on another (sundaytel-2540's
                25-across); "See N" pointers never count, nor does a puzzle
                from the publisher's own feed, an answer held by every light
-               of the repeat, or "Unclued" (repeated_lights)
+               of the repeat, "Unclued" or "Themeword", or a short category clue
+               printed once across and once down (repeated_lights)
   concise      (scanned Times Jumbos) CONCISE_RUN clues in a row of one direction
                average under CONCISE_WORDS words: the concise crossword printed
                beside the Jumbo on the same grid (timesjumbo-798's 30 downs), or a
@@ -167,8 +168,22 @@ def blog_fragments(puzzle):
     return out
 
 
-#: A word a light's clue is when the puzzle prints none ("Unclued", genius's).
-UNCLUED_TEXT = re.compile(r"[\W_]*unclued[\W_]*", re.IGNORECASE)
+#: A word a light's clue is when the puzzle prints none ("Unclued", genius's; "Themeword", beelzebub-48's).
+UNCLUED_TEXT = re.compile(r"[\W_]*(?:unclued|theme ?words?)[\W_]*", re.IGNORECASE)
+
+#: A category a print gives two lights ("Tree", "Feminine name", "One of the U.S.A.") has no more words than this.
+PRINTED_STUB_WORDS = 4
+#: Puzzles whose short pair is not excused: the page has not been checked at both lights.
+PAGE_UNCHECKED = frozenset({"listener-1387"})
+
+
+def printed_stubs(by_id, ids):
+    """Is the repeat `ids` one short clue at an across and a down of different numbers, as a print gives a category?"""
+    if len(ids) != 2:
+        return False
+    a, b = (by_id[i] for i in ids)
+    return ({a.get("direction"), b.get("direction")} == {"across", "down"} and a.get("number") != b.get("number")
+            and len(((a.get("clue") or {}).get("text") or "").split()) <= PRINTED_STUB_WORDS)
 
 
 def repeated_lights(puzzle):
@@ -178,7 +193,8 @@ def repeated_lights(puzzle):
     puzzle_integrity.check_duplicated_clues says: genius-151's paired
     clues, "Trim dealer?" twice in cryptic-29142), lights that all
     hold one answer (toughie-233's two parts of DEJAVU read under one clue),
-    and "Unclued" / "[See instructions]" stubs."""
+    "Unclued" / "Themeword" / "[See instructions]" stubs, and a short category
+    clue printed once across and once down (printed_stubs; not PAGE_UNCHECKED)."""
     import source_rows
     from groups import entry_id
     if (puzzle.get("source") or {}).get("retrievedFrom") == "publisher":
@@ -190,6 +206,8 @@ def repeated_lights(puzzle):
     for ids in source_rows.duplicated_clues(entries):
         sols = {(by_id[i].get("solution") or "") for i in ids}
         if len(sols) == 1 and "" not in sols:
+            continue
+        if puzzle.get("id") not in PAGE_UNCHECKED and printed_stubs(by_id, ids):
             continue
         out.append(ids)
     return out

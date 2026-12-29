@@ -36,6 +36,18 @@ unclued = (light(1, "across", "Unclued", "CHARTER"), light(5, "across", "Unclued
 check("unclued stubs are no clue", clue_cutoff.repeated_lights(puzzle("blog", *unclued)), [])
 check("a repeat in an OCR'd puzzle is held", clue_cutoff.repeated_lights(puzzle("newspaper", *two)),
       [["25-across", "26-across"]])
+theme = (light(8, "across", "Themeword", "ODO"), light(1, "down", "Themeword", "IDEM"))
+check("theme-word stubs are no clue", clue_cutoff.repeated_lights(puzzle("newspaper", *theme)), [])
+tree = (light(23, "across", "Tree", "YEW"), light(25, "down", "Tree", "ASH"))
+check("a short category clue on an across and a down is the print's", clue_cutoff.repeated_lights(puzzle("newspaper", *tree)), [])
+check("but not on a puzzle whose page is unchecked",
+      clue_cutoff.repeated_lights({**puzzle("newspaper", *tree), "id": "listener-1387"}), [["23-across", "25-down"]])
+words = "He often comes back dragging his tail"
+for why, a, b in (("a long pair", light(6, "down", words, "SHEEP"), light(21, "across", words, "PUPPY")),
+                  ("a same-direction short pair", light(3, "across", "Tree", "YEW"), light(9, "across", "Tree", "ASH")),
+                  ("a same-number short pair", light(21, "across", "Hold", "CONTAIN"), light(21, "down", "Hold", "CERTAIN"))):
+    check(f"{why} is held", clue_cutoff.repeated_lights(puzzle("newspaper", a, b)),
+          [[f"{a['number']}-{a['direction']}", f"{b['number']}-{b['direction']}"]])
 check("Greek words in a scanned clue are no garble (listener-10)", clue_cutoff.clue_why("νόσος — πῆμα θάλλον, Philoctetes.", None, True), None)
 check("a Greek letter inside a word is", bool(clue_cutoff.clue_why("the wοrdz thrqx of it", None, True)), True)
 
