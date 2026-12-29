@@ -6,18 +6,18 @@ weekday holiday itself. puzzles/timesjumbo holds the ones the blogs solved
 2014: its 2015-2019 pages are not there), as "Jumbo Crossword 129" (1997) or
 "Jumbo crossword no 838" (2009), in the Saturday's contents beside the
 daily cryptic. tools/gale_fetch.py queues one row of kind JUMBO_KIND
-(gale_docs.JUMBO_KIND) for each date missing_dates() returns.
+(gale_docs.JUMBO_KIND) for each date wanted() returns.
 
 Number to date: the Jumbo's number counts the Saturdays and the weekday
-holidays holidays() names. Gale's titles and the blog posts' dates date 83
-numbers (ANCHORS keeps the 29 the count does not predict from the one
-before, and the one before each); date_of() counts forward or back from the
-nearest. Against 360 neighbouring pairs of dated numbers (1997-2024, under
-75 days apart) the count is right for 349; the misses are a few Christmas
-and Easter weeks of 1998-2000, 2009-10 and 2021-23, where a Jumbo was
+holidays holidays() names, but not every such day had one. Gale's titles,
+the pages' own dates and the blog posts' dates date the numbers; ANCHORS keeps
+those the count does not predict from the one before, and the one before
+each (and a few more); date_of() counts forward or back from the nearest.
+The misses are holiday weeks of 1998-2014 and 2021-23, where a Jumbo was
 printed on another day or not on a holiday. Between two anchors whose count
 disagrees date_of() says sure=False: the date may be a holiday out. So
-wanted() queues every day a Jumbo may have run on, not a date per number.
+wanted() queues every day a Jumbo may have run on, not a date per number, and
+takes a day as held only from a held puzzle's own date.
 """
 import bisect
 import datetime
@@ -101,6 +101,27 @@ ANCHORS = {
     839: "2009-10-17",
     850: "2009-12-26",
     879: "2010-07-10",
+    886: "2010-08-28",
+    887: "2010-09-04",
+    902: "2010-12-18",
+    903: "2010-12-27",
+    923: "2011-04-30",
+    924: "2011-05-07",
+    927: "2011-05-28",
+    928: "2011-06-04",
+    940: "2011-08-27",
+    941: "2011-09-03",
+    959: "2011-12-31",
+    960: "2012-01-07",
+    978: "2012-05-05",
+    979: "2012-05-12",
+    980: "2012-05-19",
+    982: "2012-06-02",
+    1031: "2013-04-13",
+    1034: "2013-05-04",
+    1036: "2013-05-18",
+    1037: "2013-05-25",
+    1038: "2013-06-01",
     1081: "2014-03-08",
     1086: "2014-04-12",
     1100: "2014-07-12",
@@ -155,14 +176,22 @@ def missing(have=None):
     return out
 
 
+def held_days():
+    """{number: printed date, or None} of each Jumbo puzzles/timesjumbo holds."""
+    import file_archive_org_puzzles as fa  # a heavy import, and gale_jumbo's other users need none of it
+    dated = fa.held_dates("timesjumbo")
+    return {n: dated.get(n) for n in held()}
+
+
 def wanted(have=None):
-    """[date] of each Jumbo day from FIRST to LAST but those of Jumbos
-    puzzles/timesjumbo holds, newest first. By date, not number: where the
-    count between two anchors is unsure the date of a number may be a
-    holiday out, so every Saturday and holiday goes, and a day with no Jumbo
-    costs one lookup (a cached miss)."""
-    have = held() if have is None else have
-    done = {date_of(n)[0] for n in have if FIRST <= date_of(n)[0] <= LAST}
+    """[date] of each Jumbo day from FIRST to LAST that no held Jumbo was
+    printed on, newest first; `have` is held_days(). The day is the puzzle's
+    own date: the count (date_of) can be weeks out between anchors, and would
+    hide a day we lack, so it stands in only for a puzzle with no date. Every
+    Saturday and holiday goes, and a day with no Jumbo costs one lookup (a
+    cached miss)."""
+    have = held_days() if have is None else have
+    done = {day or date_of(n)[0] for n, day in have.items()}
     return [d for d in reversed(days(FIRST, LAST)) if d not in done]
 
 

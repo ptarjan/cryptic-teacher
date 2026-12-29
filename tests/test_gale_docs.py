@@ -288,9 +288,16 @@ check("dated Jumbos reproduce from the anchors", [datetime.date(1997, 9, 27), da
                                                   datetime.date(2014, 7, 19)],
       [gj.date_of(n)[0] for n in (129, 288, 839, 1101)])
 check("Jumbos held are not wanted again", [False, True],
-      [datetime.date(2009, 10, 17) in gj.wanted({839}), datetime.date(2009, 10, 10) in gj.wanted({839})])
+      [datetime.date(2009, 10, 17) in gj.wanted({839: None}), datetime.date(2009, 10, 10) in gj.wanted({839: None})])
+# A held number whose counted day is not its printed one hides only the day it was printed on.
+check("a held Jumbo's own date, not the count, says which day is held", [True, False],
+      [gj.date_of(1029)[0] in gj.wanted({1029: datetime.date(2013, 4, 13)}),
+       datetime.date(2013, 4, 13) in gj.wanted({1029: datetime.date(2013, 4, 13)})])
+check("Easter Monday 2013 and the Saturday after are Jumbos 1029 and 1030",
+      [datetime.date(2013, 4, 1), datetime.date(2013, 4, 6), datetime.date(2013, 4, 13)],
+      [gj.date_of(n)[0] for n in (1029, 1030, 1031)])
 check("the Jumbo rows run 1997 to 2014, newest first", [datetime.date(2014, 12, 27), datetime.date(1997, 1, 1)],
-      [gj.wanted(set())[0], gj.wanted(set())[-1]])
+      [gj.wanted({})[0], gj.wanted({})[-1]])
 # The Jumbo's solution: its own title (1997-2003), else a line of the "Answers" article.
 check("the Jumbo solution among titles", [1, 0, 0, 1, None, None, None, 0],
       [gd.jumbo_solution_article(ts) for ts in (
