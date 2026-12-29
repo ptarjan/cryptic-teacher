@@ -315,14 +315,14 @@ cube_n = entry(23, "across", "Power line for telephone", "CUE",
 check("a homophone alone gives no letter", True, hm.entry_letter(seen(cube_n), cube_n) is None or [])
 
 # "correctly spelt" (listener-2051) and "the alphabet in order" (listener-2749) promise no message.
-check("answers entered correctly spelt promise no message", [], hm.device_kinds(
+check("answers entered correctly spelt promise no message", True, not hm.device_kinds(
     "Eighteen clues contain a misprint of one letter only in each, occurring always in the definition part of "
     "the clue; their answers are to appear in the diagram correctly spelt."))
-check("a cipher's alphabet in order promises no message", [], hm.device_kinds(
+check("a cipher's alphabet in order promises no message", True, not hm.device_kinds(
     "A CODEWORD in which no letter recurs is followed by the rest of the alphabet in order. All clues contain "
     "one misprint in the definition part of the clue."))
-check("misprints that spell a phrase still do", ["misprint"], hm.device_kinds(
-    "Each clue contains a misprint; the correct letters, in clue order, spell a phrase."))
+check("misprints that spell a phrase still do", True, hm.device_kinds(
+    "Each clue contains a misprint; the correct letters, in clue order, spell a phrase.") == ["misprint"])
 
 if fails:
     raise SystemExit(1 if fails else 0)

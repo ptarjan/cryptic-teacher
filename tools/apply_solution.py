@@ -314,6 +314,32 @@ def with_split(puzzle, entry, raw):
     return {**out, "split": "/".join(laid)} if any(len(p) > 1 for p in laid) else out
 
 
+def crossed_characters(puzzle, fill):
+    """The digits and symbols the fill's grid holds, when every one stands in a square that two answers both
+    give it (check_fill refuses them if they differ): a slip is one answer's, so these are meant. Empty when
+    any is given by one answer only, for a numerical, and without a preamble to explain them. An answer whose
+    letters alone fill its light holds none ("TWO-FOLD")."""
+    if puzzle.get("numeric") is True or not (puzzle.get("preamble") or "").strip():
+        return set()
+    held = {}
+    for entry in puzzle["entries"]:
+        raw = fill.get(entry_id(entry))
+        if raw is not None and len(normalise(raw)) != entry["length"]:
+            held[entry_id(entry)] = raw
+    letters = {eid: held.get(eid, normalise(raw)) for eid, raw in fill.items()}
+    cells, _, _ = check_fill({**puzzle, "digits": True, "symbols": True}, letters)
+    special = set("0123456789") | set(SYMBOL_NAMES)
+    found = set()
+    for eid, raw in held.items():
+        if not special & set(str(raw)):
+            continue
+        mine = [occupants for occupants in cells.values() if eid in occupants and occupants[eid] in special]
+        if not mine or any(len(o) < 2 or len(set(o.values())) > 1 for o in mine):
+            return set()
+        found |= {o[eid] for o in mine}
+    return found
+
+
 def check_off_grid(puzzle, fill):
     """Problems for each clue entered off the grid (offGrid) whose answer is
     missing or not its enumeration's length: it crosses nothing, so its count
@@ -1581,11 +1607,15 @@ def main():
     judged, unlaid = loose_fill(puzzle, fill) if puzzle.get("looseClues") else (puzzle, [])
     fill, defs = split_fill(fill)
     # A preamble that says squares hold figures lets the fill's digits stand: the puzzle files `digits: true`
-    # (the flag a run may not hand-edit), so the checks below read the grid with digits.
-    if digits_stated(puzzle) and any(re.search(r"[0-9]", str(v)) for v in fill.values()):
+    # (the flag a run may not hand-edit), so the checks below read the grid with digits. So do crossings that
+    # give every such character twice (crossed_characters), whatever the preamble's words.
+    crossed = crossed_characters(puzzle, fill)
+    if (crossed & set("0123456789")
+            or digits_stated(puzzle) and any(re.search(r"[0-9]", str(v)) for v in fill.values())):
         puzzle["digits"] = True
     # The same for printed symbols (`symbols: true`, source_rows.SYMBOLS_STATED).
-    if symbols_stated(puzzle) and any(c in SYMBOL_NAMES for v in fill.values() for c in str(v)):
+    if (crossed & set(SYMBOL_NAMES)
+            or symbols_stated(puzzle) and any(c in SYMBOL_NAMES for v in fill.values() for c in str(v))):
         puzzle["symbols"] = True
     froms = {eid: held_letters(puzzle, frm, normalise) for eid, frm in given_froms.items()}
 
