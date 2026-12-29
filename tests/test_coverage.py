@@ -477,6 +477,12 @@ cov.canberra_london_numbers.reprint_dates = lambda series, page=True: set() if p
 got = cov.printed("cryptic", None, datetime.date(1971, 7, 14)).claims
 assert got == {"1971-07-13": ("trove", "canberra-reprint"), "1971-07-14": ("none", "reprint-page-missing")}, got
 ac.unfiled, ac.corpus, cov.canberra_london_numbers.reprint_dates = kept_
+# A Times date whose Canberra reprint we hold is held, whether the map matched its number or bracketed it.
+london = {a: {"londonDate": d, "how": how, "number": 1} for a, d, how in
+          (("11", "1974-01-17", "bracketed"), ("12", "1976-09-04", "bracketed"), ("13", "1977-07-28", "matched"), ("14", None, "matched"))}
+files = [f'{{"url": "https://trove.nla.gov.au/newspaper/article/{a}"}}' for a in ("11", "13", "14")]
+assert cov.canberra_london_numbers.held_dates("times", files, london) == {"1974-01-17", "1977-07-28"}
+assert cov.canberra_london_numbers.held_dates("ft", iter(lambda: 1 / 0, None), london) == set()
 # Inside the span the lookups say more: a downloaded page is held, an issue whose contents name no
 # crossword is not listed, a found document not downloaded is still to download.
 _docs = cov._gale_docs

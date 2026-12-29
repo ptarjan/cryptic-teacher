@@ -167,7 +167,8 @@ spot a gap by hand. It reads caches and puzzle files only and takes seconds.
   by number from `first_number()` to the highest one held or listed. `canberra`
   counts the Trove articles its filer read as a cryptic, one a print date; a date
   whose article prints a held Times, Guardian or book puzzle is filed as that puzzle
-  (`tools/credit_canberra_reprints.py`, nightly) and is not read again. A Guardian puzzle
+  (`tools/credit_canberra_reprints.py`, nightly) and is not read again. A Times date `london_numbers.json`
+  gives a filed `canberra` puzzle's article (matched or bracketed) counts as held. A Guardian puzzle
   not held that it printed counts under `cryptic` as `trove`/`canberra-reprint`. `book` counts each
   registered book's positions: the largest of its printed count, its estimated
   count and what its last read split.

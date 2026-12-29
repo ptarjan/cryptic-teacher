@@ -302,6 +302,16 @@ def load(path=OUT):
         return {}
 
 
+def held_dates(series, texts, table=None):
+    """The print dates of the `series` puzzles we hold as the Canberra Times reprint of them: each date the map gives
+    an article that one of `texts` (the filed canberra puzzle files) was read from, matched and bracketed rows alike,
+    as tools/file_trove_puzzles.py takes either for source.reprintOf. `texts` is read only for the series the map dates."""
+    if series != "times":
+        return set()
+    held = {a for text in texts for a in re.findall(r"nla\.gov\.au/newspaper/article/(\d+)", text or "")}
+    return {r["londonDate"] for a, r in (load() if table is None else table).items() if a in held and r.get("londonDate")}
+
+
 def reprint_dates(series, page=True):
     """The print dates of the `series` puzzles we do not hold that a Canberra Times page on Trove reprints; with
     `page` False, of those it reprinted on a day whose page Trove lacks."""

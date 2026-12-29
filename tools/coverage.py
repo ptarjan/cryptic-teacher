@@ -1065,10 +1065,14 @@ def printed(series, paper, today):
     blogs, the FT PDFs and Gale where they can deliver what the scans cannot."""
     led = Ledger(series, "print dates")
     pageless = canberra_london_numbers.reprint_dates(series, page=False)
+    reprinted = canberra_london_numbers.held_dates(series, map(puzzle_text, puzzle_files(ROOT, "canberra", "canberra-*")))
     for date, cls, _ed in archive_coverage.unfiled(paper, today):
         led.exists.add(date)
         if cls is None:
             led.filed.add(date)
+        elif date in reprinted:
+            led.filed.add(date)
+            led.reprinted.add(date)
         elif cls == "no-scan":
             led.claim(date, *(("none", "reprint-page-missing") if date in pageless else scanless(series, date)))
         else:
