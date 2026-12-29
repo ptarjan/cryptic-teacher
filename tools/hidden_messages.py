@@ -103,6 +103,16 @@ def dropped_runs(ann):
     return out
 
 
+def gives_answer(ann, entry):
+    """Whether the annotation's wordplay tree works out to the letters it is to give."""
+    import wordplay
+    try:
+        wordplay.evaluate(ann["wordplay"], base_letters(ann, entry))
+    except wordplay.WordplayError:
+        return False
+    return True
+
+
 def letter_problems(ann, entry):
     """What is wrong with this annotation's `hiddenLetter`, as sentences."""
     hl = ann.get("hiddenLetter")
@@ -132,9 +142,10 @@ def letter_problems(ann, entry):
         base = collections.Counter(base_letters(ann, entry))
         swapped = swapped_base(ann, entry)
         # The blocks also hold what an indicated cut takes away (listener-3301: BOTTLE less L), and one L for the two of
-        # a doubling, so the step that drops the letters may name them instead.
-        if not dropped_runs(ann).count(letter) == 1 and not any(b is not None and blocks - b == collections.Counter(letter) and not b - blocks
-                   for b in (base, swapped)):
+        # a doubling, so the step that drops the letters may name them instead, in a wordplay that gives the answer.
+        dropped = dropped_runs(ann).count(letter) == 1 and gives_answer(ann, entry)
+        if not dropped and not any(b is not None and blocks - b == collections.Counter(letter) and not b - blocks
+                                   for b in (base, swapped)):
             out.append(f"hiddenLetter extra {letter}: the blocks give "
                        f"{''.join(sorted(blocks.elements()))} and the answer is "
                        f"{base_letters(ann, entry)}, so the surplus is not exactly {letter}")
