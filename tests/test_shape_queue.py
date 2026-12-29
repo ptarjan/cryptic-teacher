@@ -245,6 +245,11 @@ real_redone, judged = Q._redone, []
 Q._redone = lambda pid, want, puzzle=None: judged.append(pid) or real_redone(pid, want, puzzle)
 check("pending_of gives the asked puzzle's rows", Q.pending_of({"m-2", "m-3"}) == {"m-2": {"2d": "yy"}})
 check("... and judges no other puzzle", judged == ["m-2"])
+Q._pending_cache.clear()
+judged.clear()
+check("pending() asked for one puzzle", (Q.pending().get("m-1"), Q.pending().get("m-9", {})) == ({"1a": "x"}, {}))
+check("... judges that one, once", (Q.pending()["m-1"], judged) == ({"1a": "x"}, ["m-1"]))
+check("... and walked, all of them", (sorted(Q.pending()), len(Q.pending()), sorted(judged)) == (["m-1", "m-2"], 2, ["m-1", "m-2"]))
 Q._redone = real_redone
 # flagged() judges one puzzle's own rows, from the puzzle in hand: it looks up no file, its own or another row's.
 def no_lookup(pid):

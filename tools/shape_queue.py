@@ -41,6 +41,7 @@ and every row a run touched rewrote the whole 2 MB blob. A run's read-modify-wri
 (done, mark_tried) touches only its puzzle's shard. PATH set to a `.json` file
 (the tests, a planner dry run) is the one-file list of old, read and written whole."""
 import collections
+import collections.abc
 import contextlib
 import functools
 import importlib
@@ -269,19 +270,40 @@ def _redone(pid, want, puzzle=None):
     return {clue: why for clue, why in want.items() if not exempt_reason(pid, why, puzzle)}
 
 
+class _Pending(collections.abc.Mapping):
+    """The untried rows less the exempt ones, a puzzle judged when it is asked for: judging reads the puzzle, and
+    doing it for the whole queue to answer for one lists the folders of every series the queue names."""
+
+    def __init__(self, untried):
+        self.untried, self.judged = untried, {}
+
+    def __getitem__(self, pid):
+        if pid not in self.judged:
+            self.judged[pid] = _redone(pid, self.untried[pid])
+        if not self.judged[pid]:
+            raise KeyError(pid)
+        return self.judged[pid]
+
+    def __iter__(self):
+        return (pid for pid in self.untried if pid in self)
+
+    def __len__(self):
+        return sum(1 for _ in self)
+
+
 def pending():
-    """{puzzle id: {clue key ("22a"): reason}} for the rows not yet tried. It reads the puzzles of
-    the whole queue to judge their exemptions: a check of one puzzle asks flagged()."""
+    """{puzzle id: {clue key ("22a"): reason}} for the rows not yet tried. Asked for one id it reads that
+    puzzle alone; walking it reads the puzzles of the whole queue to judge their exemptions."""
     untried = _untried()
     if "pending" not in _pending_cache:
-        _pending_cache["pending"] = {pid: left for pid, want in untried.items() if (left := _redone(pid, want))}
+        _pending_cache["pending"] = _Pending(untried)
     return _pending_cache["pending"]
 
 
 def pending_of(ids):
-    """pending() for these puzzle ids alone, reading no other puzzle: a caller with a few ids does not list the
-    folders of every series the queue names."""
-    return {pid: left for pid, want in _untried().items() if pid in ids and (left := _redone(pid, want))}
+    """pending() for these puzzle ids alone, reading no other puzzle."""
+    left = pending()
+    return {pid: left[pid] for pid in _untried() if pid in ids and pid in left}
 
 
 def release(cause):
