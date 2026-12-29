@@ -1114,6 +1114,19 @@ def _lengths(clues: list[dict]) -> list[int | None]:
     return [clue_text.count_total(c["enumeration"]) or None for c in clues]
 
 
+def _light_lengths(clues: list[dict]) -> list[int | None]:
+    """_lengths with every light of a linked clue as None, its count being over them
+    all: the clue's own ("12,14"), and 14 in its place where no line gives it, when
+    that place is certain (the clues either side of it are numbered)."""
+    rows = [(_first_number(c), None if "," in (c["number"] or "") else n) for c, n in zip(clues, _lengths(clues))]
+    for number in [c["number"] for c in clues if re.fullmatch(r"\d+(?:,\d+)+", c["number"] or "")]:
+        for n in map(int, number.split(",")[1:]):
+            at = next((i for i, (m, _) in enumerate(rows) if m is not None and m >= n), len(rows))
+            if at and rows[at - 1][0] is not None and rows[at:at + 1] != [] and rows[at][0] != n:
+                rows.insert(at, (n, None))
+    return [length for _, length in rows]
+
+
 def cut_by_shape(clues: list[dict]) -> int | None:
     """Where the Down list starts in one run of clues with neither its heading
     nor the numbers to say so (down_restart): the only cut that leaves a
@@ -1137,7 +1150,9 @@ def drop_page_scrap(across: list[dict], down: list[dict]) -> None:
     "eo 20 Aire One"): no number and no count, four words at most, none of
     five letters that anyone knows, and the lists are a symmetric grid's
     without it. A clue that lost its count is a light, and dropping it would
-    leave its opposite unpaired."""
+    leave its opposite unpaired. In the other list a linked clue's lights, the
+    ones that stand under no number of their own included, are of unknown length;
+    in the scrap's own list that would let a light go unpaired."""
     import clues_only
     for clues in (across, down):
         if not clues or clues[-1]["number"] or clues[-1]["enumeration"]:
@@ -1147,7 +1162,8 @@ def drop_page_scrap(across: list[dict], down: list[dict]) -> None:
                 or any(len(w) >= 5 and ocr_clues.is_word(w.lower()) for w in words):
             continue
         scrap = clues.pop()
-        if clues_only.implausible_lengths(_lengths(across), _lengths(down)) is not None:
+        if clues_only.implausible_lengths(*(_lengths(side) if side is clues else _light_lengths(side)
+                                            for side in (across, down))) is not None:
             clues.append(scrap)
 
 

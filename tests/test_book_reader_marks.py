@@ -85,6 +85,17 @@ check("scrap dropped", len(across), 3)
 across = [clue("7"), clue("5"), clue(None, text="Paul")]
 ppb.drop_page_scrap(across, down)
 check("a light it needs stays", len(across), 3)
+across = [clue("7", "1"), clue("4,2,7", "5,8"), clue("9", "10"), clue("5", "12"), clue("7", "13")]
+check("a linked clue's lights", ppb._light_lengths(across), [7, None, None, 9, 5, 7])
+check("no place for one among unnumbered clues", ppb._light_lengths([clue("4,2,7", "5,8"), clue("9"), clue("5", "12")]),
+      [None, 9, 5])
+across = [clue("7", "1"), clue("4,2,7", "5,8"), clue("5", "10"), clue("7", "13")]
+down = [clue("5"), clue("5"), clue(None, text="eo 20 Aire One")]
+ppb.drop_page_scrap(across, down)
+check("scrap dropped beside a linked clue in the other list", len(down), 2)
+across, down = [clue("5"), clue("5")], [clue("4,4", "1,3"), clue("5"), clue("5"), clue(None, text="Paul")]
+ppb.drop_page_scrap(across, down)
+check("a linked clue in its own list excuses nothing", len(down), 4)
 
 # Marks inside a clue's words.
 check("backslash", book_text.mended("A\\little girl went home", "5"), "A little girl went home")
