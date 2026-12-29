@@ -317,7 +317,9 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 /* Solved with no hints and no letter revealed: a gold star that stays on every render, in the gold of the
    current square. See noHintsSolve() in check.js; a revealed answer never counts. */
 .clue-list li.solved.no-hints .clue-text::after { content: " ★"; color: var(--sel); }
-.clue-num { font-weight: 700; min-width: 1.7em; text-align: right; }
+/* Never shrink: a flex item with a min-width may otherwise be squeezed below its label, which then runs into the
+   clue. The min-width only lines up short numbers. */
+.clue-num { font-weight: 700; flex-shrink: 0; min-width: 1.7em; text-align: right; }
 /* An off-grid clue's answer box (offGridBox in clues.js), sized by its maxlength. */
 .offgrid-answer { flex: none; align-self: flex-start; font: inherit; font-family: monospace;
   text-transform: uppercase; letter-spacing: .1em; padding: 1px 4px; max-width: 45%; }
