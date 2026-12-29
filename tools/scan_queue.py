@@ -257,12 +257,12 @@ def parse_line(line, where=None):
     return rows
 
 
-def ledger_rows(path, key, original=False):
+def ledger_rows(path, key, original=False, keep=None):
     """{row[key]: row} of a jsonl ledger, the last row for a key standing;
     {} when it is missing. A final line still being appended (no newline
     yet) is not a row. A torn line is read by parse_line. `original`: read
     `path` itself, not its local copy (dir_cache.local_copy), for a caller about
-    to rewrite it."""
+    to rewrite it. `keep`: a test of a row; a key whose last row fails it is left out, and none such is held."""
     # Streamed a line at a time (the ledger's text, 50+ MB for filed-gale, and its split lines were
     # each held whole beside the rows); a last line without its newline is still no row.
     try:
@@ -277,7 +277,10 @@ def ledger_rows(path, key, original=False):
             if line.strip():
                 for row in parse_line(line[:-1], f"{path.name}:{n}"):
                     if key in row:
-                        out[row[key]] = row
+                        if keep is None or keep(row):
+                            out[row[key]] = row
+                        else:
+                            out.pop(row[key], None)
     return out
 
 

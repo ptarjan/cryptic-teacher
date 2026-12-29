@@ -1328,9 +1328,24 @@ with tempfile.TemporaryDirectory() as tmp:
     check("both folders listed, a part-written page not", 5, len(g.page_files(inbox)))
     check("one unit a document; read ones none; the dated copy first",
           ["1930-04-09 GALE_GM2500000002.pdf", "GALE_GM2500000003.pdf"], sorted(u["rel"] for u in g.plan(inbox, store)))
+    every = {p.name: p for p in g.page_files(inbox)}
+    check("pages asked after by name are where the listing has them", {n: every[n] for n in sorted(every)[:4]},
+          g.pages_named(inbox, [*sorted(every)[:4], "gone.pdf", ".GALE_GM2500000004.pdf.part"]))
     check("a unit's page is found in Fetched/", inbox / g.FETCHED / "GALE_GM2500000003.pdf",
           g.page_path(inbox, "GALE_GM2500000003.pdf"))
     check("and a loose one where it is (mirror)", inbox / "GM2500000001.pdf", g.page_path(inbox, "GM2500000001.pdf"))
+
+# The ledger of a few numbers: the last row a file standing, the old whole-file ledger beneath it.
+with tempfile.TemporaryDirectory() as tmp:
+    store = Path(tmp)
+    (store / g.LEGACY).write_text(json.dumps({"a": {"file": "a", "number": 1}, "b": {"file": "b", "number": 1},
+                                              "c": {"file": "c", "number": 2}}))
+    (store / g.LEDGER).write_text("".join(json.dumps({"sha": sha, "file": sha, "number": n}) + "\n" for sha, n in
+                                          (("b", 3), ("d", 1), ("e", 1), ("e", 2), ("f", 2), ("f", 1), ("g", None))))
+    every = g.load_ledger(store)
+    for asked in ({1}, {2, 3}, {4}):
+        check(f"the ledger of {asked} is that part of it all",
+              {sha: e for sha, e in every.items() if e["number"] in asked}, g.load_ledger(store, asked))
 
 # Report lookups: a saved puzzle's and an upcoming one's; not one whose
 # report a saved page holds.

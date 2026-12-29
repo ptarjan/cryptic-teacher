@@ -73,6 +73,7 @@ class Tree:
         monkeypatch.setattr(clue_index, "STORE_DIR", self.store)
         monkeypatch.setattr(peer_puzzles, "STORE", self.store / "peers.sqlite")
         monkeypatch.setattr(puzzle_write, "_CLUE_INDEX", None)
+        monkeypatch.setattr(puzzle_write, "_DRY_INDEX", None)
         for n in range(100, 140):
             self.file(puzzle(n, f"walker {n}"))
         self.git("init", "-q")
@@ -195,6 +196,32 @@ def test_a_near_copy_is_refused_as_by_the_whole_index(tmp_path, monkeypatch):
     assert tree.verdict(corrected(old, 7), corrected(old, 6)) == ""
     assert "times-130" in tree.verdict(corrected(old, 6), corrected(old, 5))
     assert tree.verdict(corrected(old, 5), corrected(old, 4)) == "", "one that matched already is left"
+
+
+def test_a_dry_run_of_a_new_puzzle_lists_nothing_and_says_what_a_write_does(tmp_path, monkeypatch):
+    tree = Tree(tmp_path, monkeypatch)
+    misread = puzzle(131, "walker 131")
+    for e in misread["entries"][5:]:
+        e["clue"]["text"] = e["clue"]["text"][:-2] + "xk"
+    fresh, copies = puzzle(900, "nobody yet"), [puzzle(901, "walker 130"), {**misread, "id": "book-902"}]
+    puzzle_write.rewrite_index()   # fills the store
+    monkeypatch.setattr(puzzle_write, "_CLUE_INDEX", None)
+    whole = clue_index.ClueIndex.build()
+
+    def said(p, index):
+        try:
+            return puzzle_write.check_not_copy(p, record=False, index=index)
+        except puzzle_integrity.RefusedWrite as err:
+            return str(err)
+    with watched() as seen:
+        got = [said(p, puzzle_write.dry_index()) for p in (fresh, *copies)]
+    # the puzzles its clues are found in are read as they are on the disk
+    assert not outside(seen, "times-130", "times-131"), outside(seen, "times-130", "times-131")
+    assert got == [said(p, whole) for p in (fresh, *copies)]
+    assert got[0] == [] and "times-130" in got[1] and "times-131" in got[2], got
+    clue_index.keep(tree.file(puzzle(903, "a run beside this one")).read_text())
+    monkeypatch.setattr(puzzle_write, "_DRY_INDEX", None)
+    assert "times-903" in said(puzzle(904, "a run beside this one"), puzzle_write.dry_index())
 
 
 def test_dropped_rows_and_a_broken_store(tmp_path, monkeypatch):

@@ -55,10 +55,18 @@ DERIVED = ("cutClues", "cutKey", "relaid", "edgeExtended", "headsRestored", "sus
            "heldClues", "cutReply", "cutMended", "gridMended", "wrongGrid")
 
 
-def verdicts(fa, only=None):
-    """{puzzle id: (edition, its last ledger verdict, readAt, the scan's hit for its number or None)} over the archive ledgers;
-    `only` keeps those ids alone (a run of a few pages: all the ledgers' ids held at once are some 260 MB)."""
-    out = {}
+#: An edition a ledger line names, at any depth.
+EDITION = re.compile(r'"edition":\s*("(?:[^"\\]|\\.)*")')
+
+
+def editions_in(line):
+    """The editions a ledger line names, at any depth: its own is among them. Read without parsing the line, which holds
+    a page's whole reading (json.loads of every ledger is minutes of a core)."""
+    return [json.loads(name) for name in EDITION.findall(line)]
+
+
+def ledger_rows(fa, wanted):
+    """Each row of the archive ledgers, in order, whose line `wanted` (asked of its text) takes; a torn one is passed over."""
     for name in sorted({"filed.jsonl", *fa.LEDGER_NAMES.values()}):
         try:
             lines = open(fa.CACHE / name, encoding="utf-8")
@@ -67,26 +75,55 @@ def verdicts(fa, only=None):
         with lines:
             for line in lines:
                 try:
-                    row = json.loads(line)
-                    hits = {p.get("number"): p for p in (row.get("scan") or {}).get("puzzles") or ()}
-                    for v in row.get("verdicts") or ():
-                        if v.get("id") and v.get("number") is not None and not v.get("answersOnly") and not v.get("refused") \
-                                and (only is None or v["id"] in only):
-                            hit = hits.get(v["number"]) or (out.get(v["id"]) or (None,) * 4)[3]
-                            out[v["id"]] = (row["edition"], v, str(row.get("readAt") or ""), hit)
-                except (ValueError, KeyError, TypeError, AttributeError):
+                    if wanted(line):
+                        yield json.loads(line)
+                except ValueError:
                     continue
+
+
+#: Asked after more words than this, a line is parsed sooner than searched for each.
+NAMING_MOST = 60
+
+
+def naming(words):
+    """A test of a ledger line's text that takes every line holding one of `words` (ids or numbers), and some others."""
+    words = [str(w) for w in words]
+    return (lambda line: True) if len(words) > NAMING_MOST else lambda line: any(w in line for w in words)
+
+
+def verdicts(fa, only=None):
+    """{puzzle id: (edition, its last ledger verdict, readAt, the scan's hit for its number or None)} over the archive ledgers;
+    `only` keeps those ids alone (a run of a few pages: all the ledgers' ids held at once are some 260 MB)."""
+    out = {}
+    for row in ledger_rows(fa, (lambda line: True) if only is None else naming(only)):
+        try:
+            hits = {p.get("number"): p for p in (row.get("scan") or {}).get("puzzles") or ()}
+            for v in row.get("verdicts") or ():
+                if v.get("id") and v.get("number") is not None and not v.get("answersOnly") and not v.get("refused") \
+                        and (only is None or v["id"] in only):
+                    hit = hits.get(v["number"]) or (out.get(v["id"]) or (None,) * 4)[3]
+                    out[v["id"]] = (row["edition"], v, str(row.get("readAt") or ""), hit)
+        except (KeyError, TypeError, AttributeError):
+            continue
     return out
 
 
-def filed_ids(root):
-    """The ids origin/master or this tree holds a puzzle file of. An id this tree renamed is not held on the strength of
+def filed_ids(root, only=None):
+    """The ids origin/master or this tree holds a puzzle file of, among `only` where given (their series' folders alone are
+    listed: every id as a path was 145 MB). An id this tree renamed is not held on the strength of
     origin/master's file when that is the puzzle now here under the new id (the same page's url): the id is free for the
     puzzle that does print it."""
-    names = subprocess.run(["git", "-C", str(root), "ls-tree", "-r", "--name-only", "origin/master", "--", "puzzles", "clues_only"],
+    kept = ("puzzles", "clues_only")
+    if only is not None and not only:
+        return set()
+    folders = kept if only is None else sorted({f"{d}/{pid.rpartition('-')[0]}" for d in kept for pid in only})
+    names = subprocess.run(["git", "-C", str(root), "ls-tree", "-r", "--name-only", "origin/master", "--", *folders],
                            capture_output=True, text=True, check=True).stdout.split()
-    theirs = {Path(n).stem: n for n in names}
-    here = {p.stem: p for d in ("puzzles", "clues_only") for p in (root / d).rglob("*.json")}
+    theirs = {stem: n for n in names if (stem := n.rpartition("/")[2].removesuffix(".json")) and (only is None or stem in only)}
+    if only is None:
+        here = {p.stem: p for d in kept for p in (root / d).rglob("*.json")}
+    else:
+        here = _Here(root, kept)
     table = root / "tools" / "data" / "renamed_ids.json"
     for old, new in (renamed_ids.read(table).items() if table.exists() else ()):
         if old in theirs and old not in here and new in here:
@@ -95,7 +132,29 @@ def filed_ids(root):
             url = (json.loads(was).get("source") or {}).get("url")
             if url and url == (json.loads(here[new].read_text(encoding="utf-8")).get("source") or {}).get("url"):
                 del theirs[old]
-    return set(theirs) | set(here)
+    return set(theirs) | (set(here) if only is None else {pid for pid in only if pid in here})
+
+
+class _Here(dict):
+    """{id: its file under `folders` of `root`}, each id looked for as it is asked after."""
+
+    def __init__(self, root, folders):
+        super().__init__()
+        self.root, self.folders = root, folders
+
+    def __missing__(self, pid):
+        found = [p for d in self.folders if (base := self.root / d / pid.rpartition("-")[0]).is_dir()
+                 for f in (base, *base.iterdir()) if (p := f / f"{pid}.json").is_file()]
+        if not found:
+            raise KeyError(pid)
+        self[pid] = found[-1]
+        return found[-1]
+
+    def __contains__(self, pid):
+        try:
+            return bool(self[pid])
+        except KeyError:
+            return False
 
 
 def bad_lights(fa, puzzle):

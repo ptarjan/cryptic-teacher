@@ -3251,12 +3251,22 @@ LEDGER = "ledger.jsonl"
 LEGACY = "ledger.json"
 
 
-def load_ledger(store):
-    """{file sha256: its last entry}."""
+def load_ledger(store, numbers=None):
+    """{file sha256: its last entry}; `numbers`: of the pages last read as one of these alone."""
     import scan_queue
     path = store / LEGACY
     out = json.loads(path.read_text()) if path.exists() else {}
-    for sha, row in scan_queue.ledger_rows(store / LEDGER, "sha").items():
+    moved = set()  # legacy pages whose last row is another number's
+
+    def keep(row):
+        if row.get("number") in numbers:
+            return True
+        moved.add(row["sha"])
+        return False
+    rows = scan_queue.ledger_rows(store / LEDGER, "sha", keep=None if numbers is None else keep)
+    if numbers is not None:
+        out = {sha: e for sha, e in out.items() if e.get("number") in numbers and sha not in moved}
+    for sha, row in rows.items():
         out[sha] = {k: v for k, v in row.items() if k != "sha"}
     return out
 
@@ -3378,6 +3388,16 @@ def page_files(inbox):
             out += [p for p in d.iterdir() if not p.name.startswith(".") and p.suffix.lower() in gi.PAGES
                     and p.is_file()]
     return sorted(out, key=lambda p: (p.name, p.parent != Path(inbox)))
+
+
+def pages_named(inbox, names):
+    """{name: path} of `names` among the saved pages, each where page_files' last of the name is: a file asked after by its
+    name in the three folders, none of them listed."""
+    out = {}
+    for d in (Path(inbox), Path(inbox) / FETCHED, Path(inbox) / TIMES):
+        out.update({n: d / n for n in names if not n.startswith(".") and Path(n).suffix.lower() in gi.PAGES
+                    and (d / n).is_file()})
+    return out
 
 
 def page_path(inbox, name):

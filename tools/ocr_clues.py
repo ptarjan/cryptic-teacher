@@ -921,6 +921,34 @@ def is_word(word):
 
 
 _LM = None
+#: clue_lm()'s words and answer words, its pairs not among them (word_counts).
+_COUNTS = None
+
+
+def _lm_lines():
+    """(key, count) of each line of tools/data/clue_lm.tsv.gz."""
+    with gzip.open(TOOLS / "data" / "clue_lm.tsv.gz", "rt", encoding="utf-8") as f:
+        for line in f:
+            if not line.startswith("#"):
+                k, _, n = line.rstrip("\n").partition("\t")
+                yield k, n
+
+
+def word_counts():
+    """(words, answer words) of clue_lm(), its ~600k pairs left out: they are most of its ~70 MB, and a caller that asks
+    whether a word is known wants none."""
+    global _COUNTS
+    if _LM is not None:
+        return _LM[0], _LM[2]
+    if _COUNTS is None:
+        uni, ans = {}, {}
+        for k, n in _lm_lines():
+            if k[0] == "=":
+                ans[k.lstrip("=")] = int(n)
+            elif " " not in k:
+                uni[k] = int(n)
+        _COUNTS = uni, ans
+    return _COUNTS
 
 
 def clue_lm():
@@ -929,13 +957,12 @@ def clue_lm():
     word (tools/data/clue_lm.tsv.gz, built by tools/build_clue_lm.py)."""
     global _LM
     if _LM is None:
-        uni, pair, ans = {}, {}, {}
-        with gzip.open(TOOLS / "data" / "clue_lm.tsv.gz", "rt", encoding="utf-8") as f:
-            for line in f:
-                if line.startswith("#"):
-                    continue
-                k, n = line.rstrip("\n").split("\t")
+        if _COUNTS is None:
+            uni, pair, ans = {}, {}, {}
+            for k, n in _lm_lines():
                 (ans if k[0] == "=" else pair if " " in k else uni)[k.lstrip("=")] = int(n)
+        else:
+            (uni, ans), pair = _COUNTS, {k: int(n) for k, n in _lm_lines() if k[0] != "=" and " " in k}
         _LM = uni, pair, ans
     return _LM
 
@@ -997,7 +1024,7 @@ def known(word, stem=True):
     answers use often enough to be real, not a reader's slip."""
     if is_word(word):
         return True
-    uni, _, ans = clue_lm()
+    uni, ans = word_counts()
     low = word.lower()
     return (uni.get(low, 0) >= CLUE_WORD_FLOOR or ans.get(low.replace("'", ""), 0) >= CLUE_WORD_FLOOR
             or (stem and low.endswith("'s") and len(low) > 3 and "'" not in low[:-2]
@@ -2051,7 +2078,7 @@ def despecked(words, laid):
     words = list(words)
     if not laid:
         return words
-    seen = clue_lm()[0]
+    seen = word_counts()[0]
     for end, side in ((laid[0], 0), (laid[-1], -1)):
         while len(words) > 1 and len(end) > 2 and end.lower() in seen and words[side] not in MARKS \
                 and speck(words[side], head=side == 0) and similar(words[side].lower(), end.lower()) < PRINTS_SIMILAR:
@@ -2313,7 +2340,7 @@ def relay_doubt(clue, text, out, printed):
         if len(a) == 1 and a not in "aAI" and len(key_letters(b)) <= 3 \
                 and key_letters(b) in {w.replace("'", "") for w in words}:
             return "split " + a + " " + b
-    seen = clue_lm()[0]
+    seen = word_counts()[0]
     for theirs in [key_letters(t) for t in laid] + [w.lower() for w in tokens(text)]:
         if len(theirs) > 3 and theirs in seen and any(
                 w not in seen and similar(w, theirs) >= PRINTS_SIMILAR for w in words):
@@ -4424,9 +4451,8 @@ def unspellable(word):
     global _TRIGRAMS
     if _TRIGRAMS is None:
         rank("the")
-        uni = clue_lm()[0]
         _TRIGRAMS = set()
-        for w in set(_LEXICON) | {w for w, n in uni.items() if n >= CLUE_WORD_FLOOR}:
+        for w in itertools.chain(_LEXICON, (w for w, n in word_counts()[0].items() if n >= CLUE_WORD_FLOOR and w not in _LEXICON)):
             w = plain(w).lower()
             if w.isalpha():
                 _TRIGRAMS |= trigrams(w)

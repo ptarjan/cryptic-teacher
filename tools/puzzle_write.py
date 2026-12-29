@@ -330,7 +330,13 @@ def prepared(path, puzzle, generator=None, dry_run=False, awaits=True, yielded=N
     # copy filed by the same run is refused too.
     # An unsolved, unannotated book file of its clues gives way (unsolved_book_yields): retired once this is written.
     if corpus and held is None:
-        gone = check_not_copy(puzzle, record=not dry_run)
+        try:
+            gone = check_not_copy(puzzle, record=not dry_run, index=dry_index() if dry_run else None)
+        except (LookupError, clue_store.sqlite3.Error) as err:
+            if not dry_run:
+                raise
+            print(f"clue index store: {err}; listing the corpus instead", file=sys.stderr)
+            gone = check_not_copy(puzzle, record=False)
         if yielded is not None:
             yielded.extend(gone)
     if corpus and old is not None:
@@ -719,6 +725,21 @@ def rewrite_index():
             print(f"clue index: this checkout's commit could not be covered: {err!r}", file=sys.stderr)
         index = clue_store.covered()
     return index or clue_index()
+
+
+_DRY_INDEX = None
+
+
+def dry_index():
+    """What a dry run's check_not_copy asks: rewrite_index(), opened once a process, so that a dry run of a few pages lists
+    no corpus either. The store holds what is committed and what write_puzzle_file wrote since; the write itself still
+    asks clue_index()."""
+    global _DRY_INDEX
+    if puzzle_paths.PUZZLE_DIR != puzzle_paths.ROOT / "puzzles" or _CLUE_INDEX is not None:
+        return clue_index()
+    if _DRY_INDEX is None:
+        _DRY_INDEX = rewrite_index()
+    return _DRY_INDEX
 
 
 def is_book(pid):

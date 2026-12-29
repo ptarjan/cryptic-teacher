@@ -718,17 +718,16 @@ def series_papers(fa, series):
 
 def day_rows(fa, days):
     """{edition: its last ledger row} of the editions dated one of `days`."""
+    if not days:
+        return {}
+
+    def dated(edition):
+        return any(day in edition for day in days) or str(fa.corrected_date(fa.CACHE / edition)) in days
     out = {}
-    for name in sorted({"filed.jsonl", *fa.LEDGER_NAMES.values()}):
-        with contextlib.suppress(OSError), open(fa.CACHE / name, encoding="utf-8") as lines:
-            for line in lines:
-                try:
-                    row = json.loads(line)
-                    true = fa.corrected_date(fa.CACHE / row["edition"])
-                    if any(day in row["edition"] or day == str(true) for day in days):
-                        out[row["edition"]] = row
-                except (ValueError, KeyError, TypeError):
-                    continue
+    for row in held_copies.ledger_rows(fa, lambda line: any(map(dated, held_copies.editions_in(line)))):
+        with contextlib.suppress(KeyError, TypeError):
+            if dated(row["edition"]):
+                out[row["edition"]] = row
     return out
 
 
@@ -2253,17 +2252,13 @@ def ledger_pages(fa, pids):
     for pid in pids:
         series, number = series_meta.parse_id(pid)
         want[number].add(series)
-    last = {}
-    for name in sorted({"filed.jsonl", *fa.LEDGER_NAMES.values()}):
-        with contextlib.suppress(OSError), open(fa.CACHE / name, encoding="utf-8") as lines:
-            for line in lines:
-                try:
-                    row = json.loads(line)
-                    vs = [v for v in row.get("verdicts") or () if v.get("number") is not None and not v.get("answersOnly")]
-                    if vs:
-                        last[row["edition"]] = (row, vs) if any(v["number"] in want for v in vs) else None
-                except (ValueError, KeyError, TypeError, AttributeError):
-                    continue
+    last, numbered = {}, held_copies.naming(want)
+    # a row naming none of the numbers tells only of an edition an earlier one did name for them
+    for row in held_copies.ledger_rows(fa, lambda line: numbered(line) or any(e in last for e in held_copies.editions_in(line))):
+        with contextlib.suppress(KeyError, TypeError, AttributeError):
+            vs = [v for v in row.get("verdicts") or () if v.get("number") is not None and not v.get("answersOnly")]
+            if vs:
+                last[row["edition"]] = (row, vs) if any(v["number"] in want for v in vs) else None
     out = collections.defaultdict(dict)
     for edition, (row, vs) in ((e, r) for e, r in last.items() if r):
         series, scan = fa.filing_series(fa.paper_of(fa.CACHE / edition)), (row.get("scan") or {}).get("puzzles") or ()
@@ -3747,6 +3742,9 @@ def listener_puzzle(fgl, reading, grids, readers, own=(), preambles=(), left=Non
 SERIES = ("ftcryptic", "times", "telegraph", "sundaytimes", "timesjumbo", "independent", "indysunday", "beelzebub", "nation",
           "tls", "cryptic", "sundaytel", "mephisto", "listener", "canberra")
 
+#: Those of them no archive edition's ledger is asked about.
+OWN_ROUTES = ("mephisto", "listener", "canberra", "timesjumbo")
+
 #: A list of squares a paper prints for a light, at the head of what follows its letter: "(27-49-47-10)",
 #: "43, 27, 2.", "35, 60, 37; 50, 13:", "22,-32,-4". Group 1 is the list as printed.
 SQUARE_LIST = re.compile(r"^\(?\s*(\d{1,2}(?:\s*(?:,\s*-|[,;.\-\u2013\u2014])\s*\d{1,2})+)(?!\d)\s*\)?\s*[.:]?\s*")
@@ -4088,7 +4086,7 @@ def main(argv=None):
             told_leaf[key] = int(r["leaf"])
     days = told_days(numbers, told_edition, lambda edition: fa.edition_date(fa.CACHE / edition))
     of_day = day_rows(fa, sorted({m[2] for stem in typed if (m := DAY_ID.fullmatch(stem) or NUMBER_DAY_ID.fullmatch(stem))}
-                                 | {days[stem] for stem in typed if stem in days}))
+                                 | {days[stem] for stem in typed if stem in days and stem.split("-")[0] not in OWN_ROUTES}))
 
     def titled(series, day):
         said = {p.get("number") for e in day_editions(fa, of_day, series, day)
@@ -4105,8 +4103,8 @@ def main(argv=None):
     differ.mkdir(parents=True, exist_ok=True)
     if args.show:
         args.show.mkdir(parents=True, exist_ok=True)
-    scans = [pid for pid in pages if series_meta.parse_id(pid)[0] not in ("mephisto", "listener", "canberra", "timesjumbo")]
-    found, filed = held_copies.verdicts(fa, set(pages)) if scans else {}, held_copies.filed_ids(fa.ROOT)
+    scans = [pid for pid in pages if series_meta.parse_id(pid)[0] not in OWN_ROUTES]
+    found, filed = held_copies.verdicts(fa, set(pages)) if scans else {}, held_copies.filed_ids(fa.ROOT, set(pages))
     ledger_of = ledger_pages(fa, scans) if scans else {}
     held, dated, shown = {}, {}, {}
     rows = {stem: {"id": stem, "series": stem.split("-")[0], "result": why}
@@ -4527,7 +4525,8 @@ def main(argv=None):
         number, row = series_meta.parse_id(pid)[1], rows[pid]
         path = gl.STORE / f"{pid}.json"
         if "listener" not in cache:
-            cache["listener"] = gl.load_ledger(gl.STORE), {p.name: p for p in gl.page_files(gl.SAVED)}
+            ledger = gl.load_ledger(gl.STORE, {n for s, n in map(series_meta.parse_id, pages) if s == "listener"})
+            cache["listener"] = ledger, gl.pages_named(gl.SAVED, {e["file"] for e in ledger.values()})
         ledger, where = cache["listener"]
         unread = not path.exists()
         if unread:

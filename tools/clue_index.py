@@ -593,7 +593,7 @@ class _Few(StoredClueIndex):
 
 
 class Covered:
-    """matches() for one puzzle being rewritten, off the store alone: no listing of the corpus, no list of its rows.
+    """matches() and garbled_matches() for one puzzle being written, off the store alone: no listing of the corpus, no list of its rows.
 
     The store names a commit (`covers`) whose every puzzle's content it holds. The puzzles committed since are few: git
     names them from the two commits' trees, and their contents are taken in from git. What a writer changed and has not
@@ -605,6 +605,22 @@ class Covered:
     def __init__(self, conn, fresh):
         self.conn, self.fresh = conn, fresh   # fresh: {content: (id in it, its keys)} of what is not in `clues`
 
+    def _near(self, pid, keys, enough, least):
+        """{id: its clue keys on the disk} of the puzzles but `pid`, some content of which passes `enough`(clues shared
+        with `keys`, its size); `least`: the fewest clues any such content shares."""
+        near = {other for other, theirs in self.fresh.values() if theirs and enough(len(keys & theirs), len(theirs))}
+        per_row = Counter()
+        for part in _chunks(sorted({_hash(k) for k in keys}), 500):
+            per_row.update(dict(self.conn.execute(
+                f"SELECT id, count(*) FROM clues WHERE h IN ({_marks(part)}) GROUP BY id", part)))
+        for part in _chunks([row for row, n in per_row.items() if n >= least], 500):
+            near.update(other for row, other, size in self.conn.execute(
+                f"SELECT id, pid, nkeys FROM rows WHERE id IN ({_marks(part)})", part) if enough(per_row[row], size))
+        if None in near:
+            raise LookupError("a file that names no id holds these clues")
+        return {other: (keys_in(path) if (path := puzzle_paths.find(other)) else None) or set()
+                for other in near - {pid} if not known_copy(pid, other)}
+
     def matches(self, pid, keys):
         """ClueIndex.matches, for the corpus as the disk has it."""
         keys = set(keys)
@@ -612,25 +628,17 @@ class Covered:
         def enough(shared, size):
             small = min(len(keys), size)
             return small >= MIN_CLUES and shared >= THRESHOLD * small
-        near = {other for other, theirs in self.fresh.values() if theirs and enough(len(keys & theirs), len(theirs))}
-        per_row = Counter()
-        for part in _chunks(sorted({_hash(k) for k in keys}), 500):
-            per_row.update(dict(self.conn.execute(
-                f"SELECT id, count(*) FROM clues WHERE h IN ({_marks(part)}) GROUP BY id", part)))
-        for part in _chunks([row for row, n in per_row.items() if n >= THRESHOLD * MIN_CLUES], 500):
-            near.update(other for row, other, size in self.conn.execute(
-                f"SELECT id, pid, nkeys FROM rows WHERE id IN ({_marks(part)})", part) if enough(per_row[row], size))
-        if None in near:
-            raise LookupError("a file that names no id holds these clues")
-        out = []
-        for other in near - {pid}:
-            if known_copy(pid, other):
-                continue
-            path = puzzle_paths.find(other)
-            theirs = (keys_in(path) if path else None) or set()
-            if enough(shared := len(keys & theirs), len(theirs)):
-                out.append((other, shared, len(keys), len(theirs)))
+        out = [(other, shared, len(keys), len(theirs))
+               for other, theirs in self._near(pid, keys, enough, THRESHOLD * MIN_CLUES).items()
+               if enough(shared := len(keys & theirs), len(theirs))]
         return sorted(out, key=lambda m: (-m[1], m[0]))
+
+    def garbled_matches(self, pid, keys, similarity=GARBLED_SIMILARITY, threshold=GARBLED_THRESHOLD):
+        """ClueIndex.garbled_matches, for the corpus as the disk has it."""
+        keys = set(keys)
+        near = self._near(pid, keys, lambda shared, size: shared >= GARBLED_MIN_SHARED, GARBLED_MIN_SHARED)
+        return _garbled(pid, keys, {other: len(keys & theirs) for other, theirs in near.items()},
+                        lambda other: len(near[other]), near.get, similarity, threshold)
 
     def close(self):
         self.conn.close()

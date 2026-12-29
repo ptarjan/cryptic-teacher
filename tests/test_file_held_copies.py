@@ -29,6 +29,18 @@ def test_last_verdict_of_each_puzzle_over_the_ledgers():
     assert got["telegraph-1"][1]["agreed"] == 2 and got["times-2"][0] == "B/1"
 
 
+def test_the_verdicts_of_a_few_ids_are_those_of_them_all():
+    scan = {"scan": {"puzzles": [{"number": 1, "box": [1]}]}}
+    rows = [json.dumps({**json.loads(row("A/1", {"id": "telegraph-1", "number": 1, "agreed": 2})), **scan}) + "\n",
+            row("A/2", {"id": "telegraph-11", "number": 11}), "{torn\n", row("A/3", {"id": "telegraph-1", "number": 1}),
+            row("A/4", {"id": "telegraph-1", "number": 1, "refused": "x"})]
+    with tempfile.TemporaryDirectory() as tmp:
+        Path(tmp, "filed.jsonl").write_text("".join(rows))
+        every, one = held.verdicts(Fa(tmp)), held.verdicts(Fa(tmp), {"telegraph-1"})
+    assert one == {"telegraph-1": every["telegraph-1"]} and one["telegraph-1"][0] == "A/3"
+    assert one["telegraph-1"][3] == {"number": 1, "box": [1]}
+
+
 class Edge:
     """A clues-above page of 1000 px with its grid at y 600-900, its two readers' windows cached under `crops`."""
     READERS = ("ch", "en5")
@@ -301,6 +313,17 @@ def _renamed_id_is_free(tmp_path):
     # another puzzle now at the new id: origin/master's 221 is still held
     put("timesjumbo-222", "another-page")
     assert held.filed_ids(tmp_path) == {"timesjumbo-221", "timesjumbo-222"}
+    # asked of a few: the same answers, for them alone
+    assert held.filed_ids(tmp_path, {"timesjumbo-221", "timesjumbo-9"}) == {"timesjumbo-221"}
+    put("timesjumbo-222", "page-of-04-24")
+    assert held.filed_ids(tmp_path, {"timesjumbo-221", "timesjumbo-222"}) == {"timesjumbo-222"}
+    waiting = tmp_path / "clues_only" / "nation" / "nation-7.json"
+    dated = tmp_path / "puzzles" / "nation" / "1950" / "nation-8.json"
+    for path in (waiting, dated):
+        path.parent.mkdir(parents=True)
+        path.write_text("{}")
+    assert held.filed_ids(tmp_path, {"nation-7", "nation-8", "nation-9"}) == {"nation-7", "nation-8"}
+    assert held.filed_ids(tmp_path, set()) == set()
 
 
 def test_a_linked_label_typed_as_printed_reads_as_the_bracketed_one():

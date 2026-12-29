@@ -63,6 +63,16 @@ with tempfile.TemporaryDirectory() as d:
         ocr_clues._PAIR_MEMO.clear()
         ocr_clues._PAIR_SCANS = 0
 
+# word_counts: clue_lm()'s words and answer words, with no pair table built for them; clue_lm() builds on them.
+ocr_clues._LM = ocr_clues._COUNTS = None
+uni, ans = ocr_clues.word_counts()
+check("whether a word is known builds no pairs", ocr_clues.known("Hornblower") and ocr_clues._LM is None)
+beside = ocr_clues.clue_lm()
+ocr_clues._LM = ocr_clues._COUNTS = None
+check("the words are the whole table's", ocr_clues.clue_lm() == beside and (uni, ans) == (beside[0], beside[2]))
+check("and the table answers for them once built", ocr_clues.word_counts()[0] is ocr_clues._LM[0])
+ocr_clues._LM = None
+
 # WordBuckets answers as the frozenset of the same words does.
 import lean_tables
 words = ["the", "of", "", "cafe", "last", "the", "zebra"]

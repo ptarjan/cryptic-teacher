@@ -3160,3 +3160,23 @@ def test_an_equations_letter_is_the_prints():
     assert not ocr_clues.suspect(text, printed=text.split())
     worn = "Fur + x round t the heart"
     assert ocr_clues.suspect(worn, printed=worn.split()) == [("t", "a stray letter")]
+
+
+def test_the_ledgers_are_parsed_for_the_asked_pages_alone():
+    def row(edition, number, at, **more):
+        return json.dumps({"edition": edition, "readAt": at, **more, "verdicts": [{"id": f"telegraph-{number}", "number": number}]})
+    rows = [row("p/1950-01-02", 7, "a"), row("p/1950-01-03", 8, "b"), row("p/1950-01-04", 7, "c"),
+            row("p/1950-01-04", 9, "d"),   # read again as another number: no longer a page of No 7
+            row("q/none", 8, "e", scan={"edition": "p/1950-01-02"}), "{torn", row("p/true", 5, "f")]
+    parsed = []
+    with tempfile.TemporaryDirectory() as tmp:
+        Path(tmp, "filed.jsonl").write_text("\n".join(rows) + "\n")
+        fa = SimpleNamespace(CACHE=Path(tmp), LEDGER_NAMES={}, paper_of=lambda d: "p", filing_series=lambda paper: "telegraph",
+                             corrected_date=lambda d: datetime.date(1950, 1, 2) if d.name == "true" else None)
+        loads = json.loads
+        with mock.patch.object(json, "loads", lambda text: parsed.append(text) or loads(text)):
+            assert {e: p[2] for e, p in typed.ledger_pages(fa, ["telegraph-7"])["telegraph-7"].items()} == {"p/1950-01-02": "a"}
+            assert {e: r["readAt"] for e, r in typed.day_rows(fa, ["1950-01-02"]).items()} == {"p/1950-01-02": "a", "p/true": "f"}
+            assert not [text for text in parsed if '"b"' in text], "a row of no asked page was parsed"
+            parsed.clear()
+            assert typed.day_rows(fa, []) == {} and not parsed
