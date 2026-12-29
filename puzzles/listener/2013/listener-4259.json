@@ -6,6 +6,13 @@
  "date": "2013-09-14",
  "preamble": "Most clues contain an extra word that must be removed before solving. The initial letters of the extra words spell a cryptic statement about changes that must be made in the completed grid. Some hints are hidden among the clues. The Chambers Dictionary (2011) is the primary reference.",
  "preambleGrants": [],
+ "messages": [
+  {
+   "text": "A NOVEL TWIST REVEALS TWELVE NEW WORDS",
+   "kind": "clue",
+   "order": "clues"
+  }
+ ],
  "dimensions": {
   "cols": 12,
   "rows": 12
@@ -33,8 +40,21 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-29",
+  "check": "40 entries, 84 crossings, 0 conflicts",
+  "looked": {
+   "11-across": {
+    "answer": "FIAT",
+    "sure": 88,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -47,6 +67,65 @@
    "clue": {
     "text": "Apse for one Armenian church, dressed with scripture and saints",
     "enumeration": "6"
+   },
+   "solution": "RECESS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Apse for one",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "dressed with",
+       "at": 30,
+       "note": "dressed in something means wrapped in it, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "scripture",
+         "at": 43,
+         "gives": "RE",
+         "note": "RE is religious education, the school subject also called scripture"
+        },
+        {
+         "words": "saints",
+         "at": 57,
+         "gives": "SS",
+         "note": "SS is the plural of S for saint"
+        }
+       ]
+      },
+      {
+       "words": "church",
+       "at": 22,
+       "gives": "CE",
+       "note": "CE is the abbreviation for Church of England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A single Armenian church has its apse decorated with holy texts and figures.",
+     "walkthrough": "'Armenian' is the spare word. 'Dressed with' reads as decorated, but it works as clothing does.",
+     "definitionFit": "An apse is a rounded alcove at the end of a church, one example of a space set back in a wall."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dressed"
+    },
+    "removedWord": "Armenian",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "A",
+     "at": 13
+    }
    }
   },
   {
@@ -60,6 +139,49 @@
    "clue": {
     "text": "Undresses, delaying king's family",
     "enumeration": "6"
+   },
+   "solution": "STIRPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "family",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "move",
+     "indicators": [
+      {
+       "text": "delaying",
+       "at": 11,
+       "note": "delaying something makes it come later than it did before"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Undresses",
+       "at": 0,
+       "gives": "STRIPS",
+       "note": "undresses means takes the clothes off"
+      },
+      {
+       "words": "king's",
+       "at": 20,
+       "gives": "R",
+       "note": "R is the abbreviation for king, from the Latin rex"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone taking their clothes off holds up the royal household.",
+     "walkthrough": "The clue has no spare word.",
+     "definitionFit": "It is the plural of stirp or stirps, a legal and biological term for a race or line of descent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "delaying"
+    }
    }
   },
   {
@@ -73,6 +195,61 @@
    "clue": {
     "text": "Miles away from mobile home, units are better than nothing",
     "enumeration": "8"
+   },
+   "solution": "OUTSHINE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "are better than",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "mobile",
+       "at": 16,
+       "note": "mobile means able to move, so the letters shift about"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "away from",
+         "at": 6,
+         "note": "away from means something is absent and has to be taken out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "home, units",
+         "at": 23
+        },
+        {
+         "gives": "M"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Far from your caravan, a few flats will do if there is no other shelter.",
+     "walkthrough": "'Nothing' is the spare word. 'Mobile home' looks like a caravan, and the comma after it hides that 'home, units' is one run of letters.",
+     "definitionFit": "To surpass others is to do a thing more brilliantly than they do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mobile"
+    },
+    "removedWord": "nothing",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "N",
+     "at": 51
+    }
    }
   },
   {
@@ -86,6 +263,35 @@
    "clue": {
     "text": "Authorise car outing",
     "enumeration": "4"
+   },
+   "solution": "FIAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Authorise",
+      "at": 0,
+      "meaning": "to give a formal sanction to something"
+     },
+     {
+      "text": "car",
+      "at": 10,
+      "meaning": "an Italian make of motor vehicle"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Outing' is the spare word. The verb is in Chambers, though the noun is far more familiar.",
+     "definitionFit": "As a verb it means to sanction by decree, and the Turin company of the same name makes motor vehicles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outing"
+    },
+    "removedWord": "outing",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "O",
+     "at": 14
+    }
    }
   },
   {
@@ -98,6 +304,56 @@
    "length": 10,
    "clue": {
     "text": "Champion gymnast vaulter losing sight surprisingly might turn to firm supporter (10, two words)"
+   },
+   "solution": "COMPANYMAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "firm supporter",
+      "at": 65
+     }
+    ],
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "losing",
+       "at": 25,
+       "note": "losing means some letters have to go before the rest are used"
+      },
+      {
+       "text": "surprisingly might turn to",
+       "at": 38,
+       "note": "turning into something in a surprising way suggests a new arrangement of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Champion gymnast",
+       "at": 0
+      },
+      {
+       "words": "sight",
+       "at": 32
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A star of the vault goes blind and may end up as a loyal fan.",
+     "walkthrough": "'Vaulter' is the spare word. The letters of 'sight' are scattered through the first two words, not together. A firm here is a business.",
+     "definitionFit": "A loyal employee backs the business that pays the wages, and that business is a firm."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "firm"
+    },
+    "removedWord": "vaulter",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "V",
+     "at": 17
+    }
    }
   },
   {
@@ -111,6 +367,47 @@
    "clue": {
     "text": "Are fish eating seaweed?",
     "enumeration": "4"
+   },
+   "solution": "AGAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "seaweed",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Are",
+       "at": 0,
+       "gives": "A",
+       "note": "A is the abbreviation for are, a metric unit of area equal to 100 square metres"
+      },
+      {
+       "words": "fish",
+       "at": 4,
+       "gives": "GAR",
+       "note": "a gar is a long-bodied fish with a beak-like snout"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether fish live on marine plants.",
+     "walkthrough": "'Eating' is the spare word, though it looks like a container sign. 'Are' is a noun here, not a verb.",
+     "definitionFit": "The jelly used in laboratories and cooking takes its name from the marine plants it comes from."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Are"
+    },
+    "removedWord": "eating",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "E",
+     "at": 9
+    }
    }
   },
   {
@@ -124,6 +421,54 @@
    "clue": {
     "text": "Turns luck into money from sweeps, starting with twice as many",
     "enumeration": "6"
+   },
+   "solution": "CASHES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Turns luck into money",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "starting with twice as many",
+       "at": 35,
+       "note": "the opening letter is a Roman numeral, and it is swapped for the numeral worth double"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sweeps",
+       "at": 27,
+       "gives": "LASHES",
+       "note": "to lash is to sweep or whip about, as a tail or rain does"
+      },
+      {
+       "gives": "L"
+      },
+      {
+       "gives": "C"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gambler wins on sweepstakes, having doubled the opening bet.",
+     "walkthrough": "'Luck' is the spare word. The Roman numeral for 50 at the start is exchanged for the one for 100.",
+     "definitionFit": "To exchange a cheque or chips for coins and notes is to convert them to currency."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sweeps"
+    },
+    "removedWord": "luck",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "L",
+     "at": 6
+    }
    }
   },
   {
@@ -137,6 +482,43 @@
    "clue": {
     "text": "Location on spreadsheet given by trade broadcast",
     "enumeration": "4"
+   },
+   "solution": "CELL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Location on spreadsheet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "CELL",
+     "indicators": [
+      {
+       "text": "broadcast",
+       "at": 39,
+       "note": "broadcast means put out on the air, so a word is taken as it is heard"
+      }
+     ],
+     "parts": [
+      {
+       "words": "trade",
+       "at": 33,
+       "gives": "SELL",
+       "note": "to trade goods is to offer them for money"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A spreadsheet entry shows where a commercial radio programme comes from.",
+     "walkthrough": "The clue has no spare word.",
+     "definitionFit": "Each box where a row meets a column in a program such as Excel has this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "broadcast"
+    }
    }
   },
   {
@@ -150,6 +532,80 @@
    "clue": {
     "text": "Curare tips and strychnine together hold back possible antitoxin sources",
     "enumeration": "4"
+   },
+   "solution": "SERA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "possible antitoxin sources",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "back",
+       "at": 41,
+       "note": "back means the run is read from right to left"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "hidden",
+         "indicators": [
+          {
+           "text": "together",
+           "at": 27,
+           "note": "together tells you to set two words side by side, so that a run can cross the join"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Curare",
+           "at": 0,
+           "gives": "ARE"
+          }
+         ]
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "hold",
+           "at": 36,
+           "note": "to hold something is to have it inside, and here the run takes in only the opening letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "strychnine",
+           "at": 16
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two poisons, used in combination, keep the makers of an antidote from their supplies.",
+     "walkthrough": "'Tips' is the spare word. With it gone, one run of letters crosses from the first poison into the second, over the joining 'and'.",
+     "definitionFit": "These blood fluids, taken from immunised animals, supply the antibodies that neutralise poisons."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "back"
+    },
+    "removedWord": "tips",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "T",
+     "at": 7
+    }
    }
   },
   {
@@ -163,6 +619,76 @@
    "clue": {
     "text": "Note introducing half of works Jessel composed for drums",
     "enumeration": "5"
+   },
+   "solution": "REELS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "drums",
+      "at": 51
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "introducing",
+       "at": 5,
+       "note": "introducing means going in front of what comes next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Note",
+       "at": 0,
+       "gives": "RE",
+       "note": "re is the second note of the sol-fa scale"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "composed",
+         "at": 38,
+         "note": "composed means put together, so the letters are arranged afresh"
+        }
+       ],
+       "parts": [
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "half of",
+           "at": 17,
+           "note": "half of a word means three of its six letters, here the later three"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Jessel",
+           "at": 31
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A programme note introduces some of the percussion music that Jessel wrote.",
+     "walkthrough": "'Works' is the spare word. The drums are cylinders for winding, not instruments.",
+     "definitionFit": "Film, cable and fishing line are wound on cylinders like these."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drums"
+    },
+    "removedWord": "works",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "W",
+     "at": 25
+    }
    }
   },
   {
@@ -176,6 +702,66 @@
    "clue": {
     "text": "Author returns inscription concealing one daughter of Jacob",
     "enumeration": "5"
+   },
+   "solution": "DINAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "daughter of Jacob",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "concealing",
+       "at": 27,
+       "note": "concealing means hiding something within"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returns",
+         "at": 7,
+         "note": "returns means goes back the way it came, so the run is read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Author",
+         "at": 0,
+         "gives": "HAND",
+         "note": "a hand can be the doer or author of a piece of work"
+        }
+       ]
+      },
+      {
+       "words": "one",
+       "at": 38,
+       "gives": "I",
+       "note": "I is the Roman numeral for one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A writer gives back a dedication that hides the name of one of Jacob's girls.",
+     "walkthrough": "'Inscription' is the spare word. 'One' looks like part of 'one daughter of Jacob', but it is a separate piece.",
+     "definitionFit": "In Genesis she is the child of Leah and the patriarch Jacob, and sister to his twelve sons."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    },
+    "removedWord": "inscription",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "I",
+     "at": 15
+    }
    }
   },
   {
@@ -189,6 +775,54 @@
    "clue": {
     "text": "Ancient Earth science in commercial",
     "enumeration": "4"
+   },
+   "solution": "AGED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ancient",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 22,
+       "note": "in means one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "commercial",
+       "at": 25,
+       "gives": "AD",
+       "note": "an ad is a commercial on television or radio"
+      },
+      {
+       "words": "Earth",
+       "at": 8,
+       "gives": "GE",
+       "note": "Ge, or Gaia, is the Greek goddess of the earth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A television advertisement makes use of very old geology.",
+     "walkthrough": "'Science' is the spare word. 'Ancient Earth' reads as one phrase, but the two words do separate jobs.",
+     "definitionFit": "Both describe someone or something that has lived for a great many years."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "commercial"
+    },
+    "removedWord": "science",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "S",
+     "at": 14
+    }
    }
   },
   {
@@ -202,6 +836,47 @@
    "clue": {
     "text": "Stop the flames of two equivalent treasury notes",
     "enumeration": "4"
+   },
+   "solution": "DOUT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stop the flames of",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "two equivalent",
+       "at": 19,
+       "gives": "DO",
+       "note": "do is the modern sol-fa name of a note that has an older name too"
+      },
+      {
+       "words": "notes",
+       "at": 43,
+       "gives": "UT",
+       "note": "ut is the older name of the same note"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone rescues a matching pair of government bonds from a fire.",
+     "walkthrough": "'Treasury' is the spare word. With it gone the notes are musical: two names for one note of the scale.",
+     "definitionFit": "This dialect verb, still in Chambers, means to extinguish a fire or candle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "notes"
+    },
+    "removedWord": "treasury",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "T",
+     "at": 34
+    }
    }
   },
   {
@@ -215,6 +890,58 @@
    "clue": {
     "text": "Take short steps with designated driver in drink",
     "enumeration": "6"
+   },
+   "solution": "WADDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Take short steps",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "with",
+       "at": 17,
+       "gives": "W"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 40,
+         "note": "in means one part sits inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "drink",
+         "at": 43,
+         "gives": "ALE",
+         "note": "ale is a drink, a kind of beer"
+        },
+        {
+         "words": "designated driver",
+         "at": 22,
+         "gives": "DD",
+         "note": "DD is made of the initials of designated driver, the one who stays sober"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone drunk totters along beside the person who is supposed to drive them home.",
+     "walkthrough": "The clue has no spare word, and even 'with' supplies a letter.",
+     "definitionFit": "Ducks and toddlers move this way, swaying from side to side with little paces."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "in"
+    }
    }
   },
   {
@@ -228,6 +955,54 @@
    "clue": {
     "text": "Before leaving armchair, mount replica in Pretoria",
     "enumeration": "4"
+   },
+   "solution": "BERG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mount replica in Pretoria",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "leaving",
+       "at": 7,
+       "note": "leaving means going away, so some letters are taken out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "armchair",
+       "at": 15,
+       "gives": "BERGERE",
+       "note": "a ...ère is a French upholstered armchair"
+      },
+      {
+       "words": "Before",
+       "at": 0,
+       "gives": "ERE",
+       "note": "ere is an old word for before"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Get up from your seat only after setting up a model in a South African city.",
+     "walkthrough": "'Replica' is the spare word. 'Mount' looks like a verb, but it is a noun as used in Pretoria, where Afrikaans is spoken.",
+     "definitionFit": "It is the South African word for a mountain, borrowed from Afrikaans."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mount"
+    },
+    "removedWord": "replica",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "R",
+     "at": 31
+    }
    }
   },
   {
@@ -241,6 +1016,55 @@
    "clue": {
     "text": "Hope this event might produce one aphrodisiac class of plants",
     "enumeration": "10"
+   },
+   "solution": "ICOSANDRIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "class of plants",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "this",
+       "at": 5,
+       "note": "this stands for the grid entry itself, which joins one more word to make up the pool of letters"
+      },
+      {
+       "text": "might produce",
+       "at": 16,
+       "note": "might produce means one set of letters can be rearranged to give another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one aphrodisiac",
+       "at": 30
+      },
+      {
+       "words": "Hope",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wishes that an occasion will turn up a herbal love potion.",
+     "walkthrough": "'Event' is the spare word. 'This' stands for the entry itself: add the letters of 'Hope' to it and the total can be rearranged as 'one aphrodisiac'.",
+     "definitionFit": "In the system of Linnaeus it holds the flowers with twenty or more stamens set on the calyx."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "this"
+    },
+    "removedWord": "event",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "E",
+     "at": 10
+    }
    }
   },
   {
@@ -254,6 +1078,53 @@
    "clue": {
     "text": "Language is screened in violent record",
     "enumeration": "4"
+   },
+   "solution": "LISP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Language",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "screened in",
+       "at": 12,
+       "note": "screened in means shielded inside something else"
+      }
+     ],
+     "parts": [
+      {
+       "words": "record",
+       "at": 32,
+       "gives": "LP",
+       "note": "an LP is a long-playing record"
+      },
+      {
+       "words": "is",
+       "at": 9,
+       "gives": "IS"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bad language on a brutal album has been bleeped out.",
+     "walkthrough": "'Violent' is the spare word. The language is one for computers.",
+     "definitionFit": "It is a programming code, much used in artificial intelligence, whose name is short for list processing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Language"
+    },
+    "removedWord": "violent",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "V",
+     "at": 24
+    }
    }
   },
   {
@@ -267,6 +1138,69 @@
    "clue": {
     "text": "Not married, disheartened, retaining chief type of petrol engine",
     "enumeration": "8"
+   },
+   "solution": "UNLEADED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "type of petrol",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "retaining",
+       "at": 27,
+       "note": "retaining means keeping something inside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "disheartened",
+         "at": 13,
+         "note": "disheartened means having lost its heart, so the middle letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Not married",
+         "at": 0,
+         "gives": "UNWED",
+         "note": "unwed means not married"
+        },
+        {
+         "gives": "W"
+        }
+       ]
+      },
+      {
+       "words": "chief",
+       "at": 37,
+       "gives": "LEAD",
+       "note": "lead can mean chief or principal, as in lead singer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gloomy bachelor still keeps an important kind of car motor.",
+     "walkthrough": "'Engine' is the spare word. 'Disheartened' looks like a mood, but it acts on the word before it.",
+     "definitionFit": "Motor fuel sold without the old anti-knock additive carries this label at the pump."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "disheartened"
+    },
+    "removedWord": "engine",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "E",
+     "at": 58
+    }
    }
   },
   {
@@ -280,6 +1214,65 @@
    "clue": {
     "text": "Diner ordered apéritif very late — starters unavailable",
     "enumeration": "6"
+   },
+   "solution": "EATERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Diner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "ordered",
+       "at": 6,
+       "note": "ordered means arranged, so the letters are put into a new sequence"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "starters unavailable",
+         "at": 35,
+         "note": "starters are opening letters, and unavailable means they cannot be used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "very late",
+         "at": 23
+        },
+        {
+         "gives": "V"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A customer asks for a pre-dinner drink too late in the evening to get a first course.",
+     "walkthrough": "'Apéritif' is the spare word. The diner is a place, not a person, and the starters are letters, not food.",
+     "definitionFit": "In America it is a roadside restaurant, not somebody having a meal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Diner"
+    },
+    "removedWord": "apéritif",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "A",
+     "at": 14
+    }
    }
   },
   {
@@ -293,6 +1286,66 @@
    "clue": {
     "text": "Being turned around before letters composed",
     "enumeration": "6"
+   },
+   "solution": "SERENE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "composed",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 13,
+       "note": "around means on both sides of something"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turned",
+         "at": 6,
+         "note": "turned means the run is read the other way"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Being",
+         "at": 0,
+         "gives": "ENS",
+         "note": "ens is a term in philosophy for a being or existing thing"
+        }
+       ]
+      },
+      {
+       "words": "before",
+       "at": 20,
+       "gives": "ERE",
+       "note": "ere is an old word for before"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is spun about, then faced with a pile of finished correspondence.",
+     "walkthrough": "'Letters' is the spare word. 'Being' looks like a verb, but it is a noun from philosophy, and 'turned around' splits into two signals.",
+     "definitionFit": "Both describe a person who is calm and untroubled."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "composed"
+    },
+    "removedWord": "letters",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "L",
+     "at": 27
+    }
    }
   },
   {
@@ -306,6 +1359,61 @@
    "clue": {
     "text": "First of summer's range of fashion designer is grotesque",
     "enumeration": "6"
+   },
+   "solution": "ROCOCO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "grotesque",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "First of",
+         "at": 0,
+         "note": "the first of a word is its opening letter, and here it applies to each of two words"
+        }
+       ],
+       "parts": [
+        {
+         "words": "range",
+         "at": 18
+        },
+        {
+         "words": "of",
+         "at": 24
+        }
+       ]
+      },
+      {
+       "words": "fashion designer",
+       "at": 27,
+       "gives": "COCO",
+       "note": "Coco Chanel was a French fashion designer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The opening summer collection from a couturier looks hideous.",
+     "walkthrough": "'Summer's' is the spare word. The usual starting place, the first letter of summer, is a false trail.",
+     "definitionFit": "The ornate eighteenth-century style can be called fantastic or bizarrely over-decorated."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "First"
+    },
+    "removedWord": "summer's",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "S",
+     "at": 9
+    }
    }
   },
   {
@@ -319,6 +1427,59 @@
    "clue": {
     "text": "Excited cry acceptable in game with Italy",
     "enumeration": "4"
+   },
+   "solution": "EUOI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Excited cry",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 23,
+         "note": "in means one part sits inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "game",
+         "at": 26,
+         "gives": "EO",
+         "note": "E O is an old gambling game, named from the even and odd slots its ball falls into"
+        },
+        {
+         "words": "acceptable",
+         "at": 12,
+         "gives": "U",
+         "note": "U means socially acceptable, short for upper-class"
+        }
+       ]
+      },
+      {
+       "words": "Italy",
+       "at": 36,
+       "gives": "I",
+       "note": "I is the international vehicle registration code for Italy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shout from the crowd is allowed when Italy are playing.",
+     "walkthrough": "The clue has no spare word. The game is an obscure eighteenth-century one that Chambers still lists.",
+     "definitionFit": "It is what the followers of Bacchus shouted in their frenzy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "game"
+    }
    }
   },
   {
@@ -332,6 +1493,63 @@
    "clue": {
     "text": "Quint's note is probably hollow: watch tuning",
     "enumeration": "4"
+   },
+   "solution": "ESPY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "watch",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Quint's note",
+       "at": 0,
+       "gives": "E",
+       "note": "a quint is the E string of a violin"
+      },
+      {
+       "words": "is",
+       "at": 13,
+       "gives": "S",
+       "note": "is shortens to its last letter, as in it's"
+      },
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "hollow",
+         "at": 25,
+         "note": "hollow means empty in the middle, so only the outside letters are left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "probably",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician's instrument sounds thin, so its pitch needs an eye on it.",
+     "walkthrough": "'Tuning' is the spare word. 'Quint' looks like a name, but in Chambers it is also a violin string.",
+     "definitionFit": "To catch sight of something is to observe or notice it, an older sense of watching."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "watch"
+    },
+    "removedWord": "tuning",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "T",
+     "at": 39
+    }
    }
   },
   {
@@ -345,6 +1563,12 @@
    "clue": {
     "text": "Functions describing second half of wheelchair access?",
     "enumeration": "5"
+   },
+   "solution": "SINES",
+   "annotationWithheld": {
+    "why": "'Functions describing second half of wheelchair access?': 'wheelchair' is the spare word and SINES are functions, but no reading of 'describing second half of access' was found that gives the remaining letters",
+    "clue": "Functions describing second half of wheelchair access?",
+    "answer": "SINES"
    }
   },
   {
@@ -358,6 +1582,54 @@
    "clue": {
     "text": "Representative in plaster exercises self-control",
     "enumeration": "6"
+   },
+   "solution": "TEMPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "self-control",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in means one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "plaster",
+       "at": 18,
+       "gives": "TEER",
+       "note": "to teer is a dialect word for to daub or plaster with clay"
+      },
+      {
+       "words": "Representative",
+       "at": 0,
+       "gives": "MP",
+       "note": "an MP, or Member of Parliament, represents a constituency"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A politician with a broken limb bravely keeps their feelings in check.",
+     "walkthrough": "'Exercises' is the spare word. The plaster is not a cast but a rare verb in Chambers.",
+     "definitionFit": "To keep it is to stay cool, and to lose it is to stop restraining your anger."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "plaster"
+    },
+    "removedWord": "exercises",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "E",
+     "at": 26
+    }
    }
   },
   {
@@ -371,6 +1643,54 @@
    "clue": {
     "text": "Bell perhaps containing metal target of light-fingered snatch squad?",
     "enumeration": "10"
+   },
+   "solution": "RINGLEADER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "target of light-fingered snatch squad",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "containing",
+       "at": 13,
+       "note": "containing means having something inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bell perhaps",
+       "at": 0,
+       "gives": "RINGER",
+       "note": "a bell is one example of a thing that rings"
+      },
+      {
+       "words": "metal",
+       "at": 24,
+       "gives": "LEAD",
+       "note": "lead is a heavy grey metal"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Thieves are after an object, possibly a bell, for the valuable metal in it.",
+     "walkthrough": "'Light-fingered' is the spare word. A snatch squad is a group of police or soldiers sent into a crowd to seize the main troublemakers.",
+     "definitionFit": "Riot police rush into a crowd to arrest the person directing the trouble."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "snatch"
+    },
+    "removedWord": "light-fingered",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "L",
+     "at": 40
+    }
    }
   },
   {
@@ -384,6 +1704,68 @@
    "clue": {
     "text": "Old man becoming slower with old age shortened volleyball match",
     "enumeration": "8"
+   },
+   "solution": "PARALLEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "match",
+      "at": 58
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Old man",
+       "at": 0,
+       "gives": "PA",
+       "note": "pa is an informal word for father, as old man is"
+      },
+      {
+       "words": "becoming slower",
+       "at": 8,
+       "gives": "RALL",
+       "note": "rall is short for rallentando, a musical direction to slow down"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "shortened",
+         "at": 37,
+         "note": "shortened means the end is cut off"
+        }
+       ],
+       "parts": [
+        {
+         "words": "old age",
+         "at": 29,
+         "gives": "ELD",
+         "note": "eld is an archaic word for old age"
+        },
+        {
+         "gives": "D"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pensioner loses pace, so a game on court finishes early.",
+     "walkthrough": "'Volleyball' is the spare word. The match is an equivalent, not a game.",
+     "definitionFit": "Something that corresponds closely to another thing is its counterpart or equal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "match"
+    },
+    "removedWord": "volleyball",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "V",
+     "at": 47
+    }
    }
   },
   {
@@ -397,6 +1779,12 @@
    "clue": {
     "text": "Euro-MP sets forth from old road in middle of Brussels",
     "enumeration": "6"
+   },
+   "solution": "STARTS",
+   "annotationWithheld": {
+    "why": "'Euro-MP sets forth from old road in middle of Brussels': 'Euro-MP' is the spare word, STARTS is 'sets forth' and SS is the middle of Brussels, but no 'old road' was found that gives the inner letters TART",
+    "clue": "Euro-MP sets forth from old road in middle of Brussels",
+    "answer": "STARTS"
    }
   },
   {
@@ -410,6 +1798,59 @@
    "clue": {
     "text": "Hater of Henry, James, etc, administers fluid without ecstasy",
     "enumeration": "10"
+   },
+   "solution": "MISANDRIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hater of Henry, James, etc",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "fluid",
+       "at": 40,
+       "note": "fluid means free to flow and change shape, so the letters move about"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "without",
+         "at": 46,
+         "note": "without means lacking something, so it is taken out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "administers",
+         "at": 28
+        },
+        {
+         "words": "ecstasy",
+         "at": 54,
+         "gives": "E",
+         "note": "E is the abbreviation for the drug ecstasy"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who cannot stand the great American novelists gives out liquid with no pleasure.",
+     "walkthrough": "The clue has no spare word. The comma between 'Henry' and 'James' matters: these are two male names, not one novelist.",
+     "definitionFit": "The two names are examples of men, and this is a person who dislikes all of them."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "James"
+    }
    }
   },
   {
@@ -423,6 +1864,69 @@
    "clue": {
     "text": "Flora from WI includes this piece of cake — not enough",
     "enumeration": "4"
+   },
+   "solution": "AKEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Flora from WI",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "includes",
+         "at": 14,
+         "note": "includes means the letters are there inside the words"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cake",
+         "at": 37,
+         "gives": "AKE"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "piece of",
+         "at": 28,
+         "note": "a piece of something is only a part of it, here its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "enough",
+         "at": 48
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Flora of the Women's Institute has a slice of cake, but it is too small.",
+     "walkthrough": "'Not' is the spare word. With it gone, one run of letters crosses from 'cake' into 'enough'. WI is the West Indies, not the Women's Institute.",
+     "definitionFit": "This tree, brought from Africa, grows in the Caribbean, and its fruit is Jamaica's national dish with saltfish."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Flora"
+    },
+    "removedWord": "not",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "N",
+     "at": 44
+    }
    }
   },
   {
@@ -436,6 +1940,66 @@
    "clue": {
     "text": "New York horse reared something delightful, nursing excited colt",
     "enumeration": "4"
+   },
+   "solution": "SCAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "New York horse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "reared",
+       "at": 15,
+       "note": "reared means stood up on end, so in a down entry the run is read upwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "nursing",
+         "at": 44,
+         "note": "nursing means holding something close, with it inside"
+        }
+       ],
+       "parts": [
+        {
+         "words": "something delightful",
+         "at": 22,
+         "gives": "GAS",
+         "note": "gas is slang for something delightful or very enjoyable"
+        },
+        {
+         "words": "colt",
+         "at": 60,
+         "gives": "C"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An American mare raised a charming and lively young foal.",
+     "walkthrough": "'Excited' is the spare word. Horse is slang for heroin, and 'New York' marks another slang name for it as American.",
+     "definitionFit": "It is an American slang word for heroin, which is also known as horse."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "horse"
+    },
+    "removedWord": "excited",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "E",
+     "at": 52
+    }
    }
   },
   {
@@ -449,6 +2013,54 @@
    "clue": {
     "text": "Cattle worker in continent exhibiting a form of paralysis",
     "enumeration": "8"
+   },
+   "solution": "AKINESIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a form of paralysis",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "in means one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "continent",
+       "at": 17,
+       "gives": "ASIA",
+       "note": "Asia is the largest continent"
+      },
+      {
+       "words": "Cattle",
+       "at": 0,
+       "gives": "KINE",
+       "note": "kine is an old plural of cow"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cowhand somewhere overseas shows signs of losing the use of their limbs.",
+     "walkthrough": "'Worker' is the spare word. The usual worker, the ant, is a false trail.",
+     "definitionFit": "It is the medical term for a loss or impairment of voluntary movement, as in Parkinson's disease."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "worker"
+    },
+    "removedWord": "worker",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "W",
+     "at": 7
+    }
    }
   },
   {
@@ -462,6 +2074,47 @@
    "clue": {
     "text": "Generate (without embarrassment) respect",
     "enumeration": "4"
+   },
+   "solution": "RATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "respect",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 10,
+       "note": "without means lacking something, so it is taken out"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Generate",
+       "at": 0,
+       "gives": "GENERATE"
+      },
+      {
+       "words": "embarrassment",
+       "at": 18,
+       "gives": "GENE",
+       "note": "gêne is a French word for embarrassment, listed in Chambers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wants to win admiration and not blush about it.",
+     "walkthrough": "The clue has no spare word. 'Generate' supplies its own letters and is not the definition.",
+     "definitionFit": "To think highly of someone is to esteem them, as in 'I don't regard them much'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Generate"
+    }
    }
   },
   {
@@ -475,6 +2128,54 @@
    "clue": {
     "text": "Splash in Wye Valley — very black in the centre",
     "enumeration": "6"
+   },
+   "solution": "DABBLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Splash",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in the centre",
+       "at": 34,
+       "note": "in the centre means placed in the middle of something"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Valley",
+       "at": 14,
+       "gives": "DALE",
+       "note": "a dale is a valley, especially in northern England"
+      },
+      {
+       "words": "very black",
+       "at": 23,
+       "gives": "BB",
+       "note": "BB is the mark for a very black, soft pencil lead"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something falls into a river where the water is darkest in the middle.",
+     "walkthrough": "'Wye' is the spare word. Pencils are graded by letters: B is black, and BB is blacker still.",
+     "definitionFit": "To play about in water with hands or feet is to do this in it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "black"
+    },
+    "removedWord": "Wye",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "W",
+     "at": 10
+    }
    }
   },
   {
@@ -488,6 +2189,53 @@
    "clue": {
     "text": "Inarticulate noise of lead-in for original jokes and such obscenities",
     "enumeration": "6"
+   },
+   "solution": "HUMOUR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "jokes and such",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Inarticulate noise",
+       "at": 0,
+       "gives": "HUM",
+       "note": "a hum is a sound made without words, often in hesitation"
+      },
+      {
+       "words": "of",
+       "at": 19,
+       "gives": "O",
+       "note": "of is shortened to one letter, as in o'clock"
+      },
+      {
+       "words": "lead-in for original",
+       "at": 22,
+       "gives": "UR",
+       "note": "ur- is a prefix meaning original or primitive, as in ur-text"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Muttering is heard before some fresh gags and swearing.",
+     "walkthrough": "'Obscenities' is the spare word. The 'lead-in' is not a first letter but a prefix that means original.",
+     "definitionFit": "Gags, wit and comedy in general come under this heading."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lead-in"
+    },
+    "removedWord": "obscenities",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "O",
+     "at": 58
+    }
    }
   },
   {
@@ -501,6 +2249,56 @@
    "clue": {
     "text": "Long to dismiss respectable leader in gain by Labour",
     "enumeration": "4"
+   },
+   "solution": "EARN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gain by Labour",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "to dismiss",
+       "at": 5,
+       "note": "to dismiss something is to send it away, so it is taken out"
+      },
+      {
+       "text": "leader",
+       "at": 28,
+       "note": "the leader of a word is the letter at its front"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Long",
+       "at": 0,
+       "gives": "YEARN",
+       "note": "to yearn is to long for something"
+      },
+      {
+       "gives": "Y"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People wish to be rid of a decent party chief after an electoral success for Labour.",
+     "walkthrough": "'Respectable' is the spare word. The capital in 'Labour' suggests the British political party, but it is only work.",
+     "definitionFit": "It is to receive wages in return for work."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Labour"
+    },
+    "removedWord": "respectable",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "R",
+     "at": 16
+    }
    }
   },
   {
@@ -514,6 +2312,64 @@
    "clue": {
     "text": "Species Darwin adapted to conditions in boundaries of Dunfermline for many years",
     "enumeration": "6"
+   },
+   "solution": "DECADE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "many years",
+      "at": 70
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 37,
+       "note": "in means one part sits inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "boundaries of",
+         "at": 40,
+         "note": "boundaries are the outside limits, so only the first and last letters are used"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Dunfermline",
+         "at": 54
+        }
+       ]
+      },
+      {
+       "words": "Species Darwin adapted to conditions",
+       "at": 0,
+       "gives": "ECAD",
+       "note": "without the spare word, an ecad is a plant form shaped by its environment"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The naturalist's creatures have long survived within a Scottish town.",
+     "walkthrough": "'Darwin' is the spare word. The adapted species is a rare term from ecology, not a shuffle signalled by 'adapted'.",
+     "definitionFit": "A span of ten is quite a long time."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "adapted"
+    },
+    "removedWord": "Darwin",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "D",
+     "at": 8
+    }
    }
   },
   {
@@ -527,6 +2383,79 @@
    "clue": {
     "text": "Sound conditions almost like Charlotte Church singing about the first of April",
     "enumeration": "5"
+   },
+   "solution": "WEALS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sound conditions",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 54,
+       "note": "about means surrounding, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "almost",
+         "at": 17,
+         "note": "almost means not quite complete, so the last letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "like Charlotte Church",
+         "at": 24,
+         "gives": "WELSH",
+         "note": "the singer Charlotte Church comes from Cardiff in Wales"
+        },
+        {
+         "gives": "H"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "the first of",
+         "at": 60,
+         "note": "the first of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "April",
+         "at": 73
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The acoustics suit a soprano performing a song on All Fools' Day.",
+     "walkthrough": "'Singing' is the spare word. 'Sound' has nothing to do with hearing; it means healthy.",
+     "definitionFit": "The old noun, as in 'the common weal', means a state of welfare or prosperity."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sound"
+    },
+    "removedWord": "singing",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "S",
+     "at": 46
+    }
    }
   },
   {
@@ -540,6 +2469,58 @@
    "clue": {
     "text": "About dead right after a month",
     "enumeration": "4"
+   },
+   "solution": "ADAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "month",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 17,
+       "note": "after means one part follows another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "About",
+       "at": 0,
+       "gives": "A",
+       "note": "A can be short for about, as in dates and measurements"
+      },
+      {
+       "words": "dead",
+       "at": 6,
+       "gives": "D",
+       "note": "D is the abbreviation for dead or died"
+      },
+      {
+       "words": "a",
+       "at": 23,
+       "gives": "A"
+      },
+      {
+       "words": "right",
+       "at": 11,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is as good as finished once four weeks have gone by.",
+     "walkthrough": "The clue has no spare word. 'After a month' reads as one phrase, but the last word stands alone.",
+     "definitionFit": "It is the twelfth in the Jewish religious calendar, falling in February and March."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
    }
   },
   {
@@ -553,6 +2534,48 @@
    "clue": {
     "text": "French city has arsenic removed from outside air",
     "enumeration": "4"
+   },
+   "solution": "MIEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "air",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "removed from outside",
+       "at": 24,
+       "note": "taken off the outside means the outermost letters go"
+      }
+     ],
+     "parts": [
+      {
+       "words": "French city",
+       "at": 0,
+       "gives": "AMIENS",
+       "note": "Amiens is a city in northern France"
+      },
+      {
+       "words": "arsenic",
+       "at": 16,
+       "gives": "AS",
+       "note": "As is the chemical symbol for arsenic"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Poison has been cleaned from the atmosphere around a town in France.",
+     "walkthrough": "The clue has no spare word. 'Outside air' reads as one phrase, but the two words do separate jobs.",
+     "definitionFit": "Both can mean a person's bearing, look or manner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "air"
+    }
    }
   }
  ]

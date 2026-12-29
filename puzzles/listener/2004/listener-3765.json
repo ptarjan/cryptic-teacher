@@ -6,6 +6,13 @@
  "date": "2004-03-13",
  "preamble": "The clues to the four nine-letter words in the perimeter of the grid are normal but their answers must be encrypted before entry. Each of the remaining clues contains an extra word; their first letters, taken in clue order, followed by their penultimate letters, taken in clue order, spell out a quotation that may throw some light on the basis for the encryption scheme. Chambers Dictionary (2003) is the primary reference.",
  "preambleGrants": [],
+ "messages": [
+  {
+   "text": "WE DANCE ROUND IN A RING AND SUPPOSE BUT",
+   "kind": "clue",
+   "order": "clues"
+  }
+ ],
  "dimensions": {
   "cols": 12,
   "rows": 12
@@ -33,8 +40,14 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-29",
+  "check": "36 entries, 88 crossings, 0 conflicts"
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -47,6 +60,20 @@
    "clue": {
     "text": "Advocate putting roadblock around the borders of Somerset",
     "enumeration": "9"
+   },
+   "solution": "BDFJRSOES",
+   "alteration": {
+    "from": "BARRISTER",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotationWithheld": {
+    "why": "The clue plainly gives BARRISTER (BARRIER around S and T), but the preamble has it encrypted before entry and the encryption scheme is not worked out, so the first, sixth and eighth entered letters are unproven.",
+    "clue": "Advocate putting roadblock around the borders of Somerset",
+    "answer": "BDFJRSOES"
    }
   },
   {
@@ -60,6 +87,51 @@
    "clue": {
     "text": "White robe of honour knight shed without revealing scars",
     "enumeration": "4"
+   },
+   "solution": "HILA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "scars",
+      "at": 51
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "shed without",
+       "at": 28,
+       "note": "without can mean outside, so letters are thrown off from the outer edges"
+      }
+     ],
+     "parts": [
+      {
+       "words": "robe of honour",
+       "at": 6,
+       "gives": "KHILAT",
+       "note": "a khilat is a ceremonial robe given as a mark of honour in India and the Middle East"
+      },
+      {
+       "gives": "KT"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A knight takes off his ceremonial robe but keeps his battle wounds covered.",
+     "walkthrough": "'Without' has its old sense of 'outside': it says where the shed letters stood.",
+     "definitionFit": "A hilum is the mark left on a seed where it was attached to its stalk, and this is the plural."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    },
+    "removedWord": "White",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "W",
+     "at": 0
+    }
    }
   },
   {
@@ -73,6 +145,64 @@
    "clue": {
     "text": "Regular regularly drinking soft drink for good digestion/eyesight",
     "enumeration": "8"
+   },
+   "solution": "EUPEPSIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "good digestion/eyesight",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "drinking",
+       "at": 18,
+       "note": "drinking means taking in, so one piece swallows another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "alternate",
+       "indicators": [
+        {
+         "text": "regularly",
+         "at": 8,
+         "note": "regularly means at even intervals, so every other letter is picked out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Regular",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "words": "soft drink",
+       "at": 27,
+       "gives": "PEPSI",
+       "note": "Pepsi is a brand of cola"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pub regular looks after his health by sticking to soft drinks.",
+     "walkthrough": "The first 'Regular' is only raw material, though it reads as a customer at the bar.",
+     "definitionFit": "This medical word comes from the Greek for digesting well, the opposite of dyspepsia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Regular"
+    },
+    "removedWord": "eyesight",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "E",
+     "at": 57
+    }
    }
   },
   {
@@ -86,6 +216,64 @@
    "clue": {
     "text": "Part of dickey bat and pad Edrich's initially broken",
     "enumeration": "4"
+   },
+   "solution": "MEAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of dickey bat",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "broken",
+       "at": 46,
+       "note": "broken means split apart, so something comes in between"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pad",
+       "at": 23,
+       "gives": "MAT",
+       "note": "a mat is a flat pad, such as one put under a hot dish"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 36,
+         "note": "initially means at the start, so only an opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Edrich's",
+         "at": 27
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricketer's battered equipment starts to fall to pieces.",
+     "walkthrough": "John and Bill Edrich were England cricketers, which makes 'bat and pad' look like one set of kit; the clue divides between them.",
+     "definitionFit": "The thickest section of a cricket blade, the best place to strike the ball, goes by this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pad"
+    },
+    "removedWord": "dickey",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "D",
+     "at": 8
+    }
    }
   },
   {
@@ -99,6 +287,57 @@
    "clue": {
     "text": "Dun cordite almost exploded — run!",
     "enumeration": "8"
+   },
+   "solution": "CREDITOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dun",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "exploded",
+         "at": 19,
+         "note": "exploded means blown apart, so letters are scattered into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "cordite",
+         "at": 4
+        }
+       ]
+      },
+      {
+       "words": "run",
+       "at": 30,
+       "gives": "R",
+       "note": "R is the cricket abbreviation for run"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Drab explosive has nearly gone off, so everyone should flee.",
+     "walkthrough": "'Dun' looks like the dull brown colour; as a noun it is also a person who presses for payment.",
+     "definitionFit": "Someone who demands money owed is the person the debt is due to."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Dun"
+    },
+    "removedWord": "almost",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "A",
+     "at": 12
+    }
    }
   },
   {
@@ -112,6 +351,64 @@
    "clue": {
     "text": "Star's never accepted fish in both hands",
     "enumeration": "6"
+   },
+   "solution": "ALTAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Star",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "accepted",
+       "at": 13,
+       "gives": "A"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 27,
+         "note": "in means inside, so one piece sits within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "both hands",
+         "at": 30,
+         "gives": "LR",
+         "note": "the left and right hands are abbreviated L and R"
+        },
+        {
+         "words": "fish",
+         "at": 22,
+         "gives": "TAI",
+         "note": "a tai is a Japanese sea bream"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A celebrity refuses to be handed a fish.",
+     "walkthrough": "'Star' suggests a celebrity; it is one in the night sky.",
+     "definitionFit": "This is the brightest object in the constellation Aquila, and one corner of the Summer Triangle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Star's"
+    },
+    "removedWord": "never",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "N",
+     "at": 7
+    }
    }
   },
   {
@@ -125,6 +422,59 @@
    "clue": {
     "text": "Old professor, say, without correct mail? On the contrary",
     "enumeration": "6"
+   },
+   "solution": "REGENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old professor",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 20,
+       "note": "without can mean outside, so one piece surrounds another"
+      },
+      {
+       "text": "On the contrary",
+       "at": 42,
+       "note": "on the contrary swaps the two roles, so the outer piece becomes the inner one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "mail",
+       "at": 36,
+       "gives": "RENT",
+       "note": "mail is an old Scots word for a payment made to a landlord"
+      },
+      {
+       "words": "say",
+       "at": 15,
+       "gives": "EG",
+       "note": "say means for example, abbreviated e.g."
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A retired academic is wondering whether any post has come.",
+     "walkthrough": "'Mail' is neither post nor armour here but the Scots word that survives in 'blackmail'.",
+     "definitionFit": "Chambers records this as a former title for a university teacher, besides its usual sense of a stand-in ruler."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mail"
+    },
+    "removedWord": "correct",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "C",
+     "at": 28
+    }
    }
   },
   {
@@ -138,6 +488,55 @@
    "clue": {
     "text": "Sue abandons Bedouins wandering evermore in part of Australia",
     "enumeration": "5"
+   },
+   "solution": "BONDI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "part of Australia",
+      "at": 44
+     }
+    ],
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "abandons",
+       "at": 4,
+       "note": "abandons means leaves, so some letters go away"
+      },
+      {
+       "text": "wandering",
+       "at": 22,
+       "note": "wandering means moving about, so letters change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bedouins",
+       "at": 13
+      },
+      {
+       "words": "Sue",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman leaves her desert nomads roaming the outback.",
+     "walkthrough": "The letters of 'Sue' are scattered through 'Bedouins', not side by side.",
+     "definitionFit": "This is a suburb of Sydney, famous for its surfing beach."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sue"
+    },
+    "removedWord": "evermore",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "E",
+     "at": 32
+    }
    }
   },
   {
@@ -150,6 +549,71 @@
    "length": 8,
    "clue": {
     "text": "Sort of cake — retired chef initially cooked a number (8, two words)"
+   },
+   "solution": "CREAMBUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sort of cake",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 28,
+         "note": "initially means at the start, so only an opening letter is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "chef",
+         "at": 23
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "cooked",
+         "at": 38,
+         "note": "cooked can mean falsified or altered, so letters are changed about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a",
+         "at": 45
+        },
+        {
+         "words": "number",
+         "at": 47
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A former kitchen boss began by baking several cakes.",
+     "walkthrough": "'A number' suggests a digit or an anaesthetic; it is simply raw material.",
+     "definitionFit": "It is a soft sweet bake split and filled with whipped dairy topping."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "number"
+    },
+    "removedWord": "retired",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "R",
+     "at": 15
+    }
    }
   },
   {
@@ -163,6 +627,67 @@
    "clue": {
     "text": "Overrate fish stuffed with pieces of samphire and paprika for flavouring",
     "enumeration": "8"
+   },
+   "solution": "ALLSPICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flavouring",
+      "at": 62
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "stuffed with",
+       "at": 14,
+       "note": "stuffed with means filled by, so something goes inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fish",
+       "at": 9,
+       "gives": "ALLICE",
+       "note": "an allice, or allis, is a kind of shad"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "pieces of",
+         "at": 27,
+         "note": "pieces of means small bits, here just the opening letter of each"
+        }
+       ],
+       "parts": [
+        {
+         "words": "samphire",
+         "at": 37
+        },
+        {
+         "words": "paprika",
+         "at": 50
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Diners are too kind about a fish filled with herbs and seasoning.",
+     "definitionFit": "The dried berry of a Caribbean tree, also called pimento, is used to season food."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pieces"
+    },
+    "removedWord": "Overrate",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "O",
+     "at": 0
+    }
    }
   },
   {
@@ -176,6 +701,72 @@
    "clue": {
     "text": "Long useless chain — plain, length unknown and a little silvery",
     "enumeration": "5"
+   },
+   "solution": "ANDES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Long useless chain",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "unknown",
+         "at": 35,
+         "note": "unknown means not known, so what it points at is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "plain",
+         "at": 21,
+         "gives": "LANDE",
+         "note": "a lande is a heathy, sandy plain in south-west France"
+        },
+        {
+         "gives": "L"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "a little",
+         "at": 47,
+         "note": "a little means a small amount, here just the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "silvery",
+         "at": 56
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dull necklace of uncertain size has a slight gleam.",
+     "walkthrough": "The chain is geographical, not jewellery, and 'plain' is a noun.",
+     "definitionFit": "These South American mountains form the longest continental range in the world."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "chain"
+    },
+    "removedWord": "useless",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "U",
+     "at": 5
+    }
    }
   },
   {
@@ -188,6 +779,68 @@
    "length": 6,
    "clue": {
     "text": "\"Stop Lady Natalie Day\", I observed in earnest (6, two words)"
+   },
+   "solution": "HOLDIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stop",
+      "at": 1
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "observed in",
+       "at": 27,
+       "note": "observed in means seen within, so some letters are found inside others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "earnest",
+       "at": 39,
+       "gives": "HOT",
+       "note": "earnest can mean ardent or fervent, which is hot"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Lady",
+         "at": 6,
+         "gives": "L",
+         "note": "L is an abbreviation for Lady"
+        },
+        {
+         "words": "Day",
+         "at": 19,
+         "gives": "D"
+        },
+        {
+         "words": "I",
+         "at": 25
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone solemnly tells an aristocratic woman to halt.",
+     "walkthrough": "The quotation marks tie 'Stop' to the words after it; the definition is that one word.",
+     "definitionFit": "Both are commands telling somebody to wait or pause at once."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Day"
+    },
+    "removedWord": "Natalie",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "N",
+     "at": 11
+    }
    }
   },
   {
@@ -201,6 +854,70 @@
    "clue": {
     "text": "Deputy foreign official's protection is missing without Bill",
     "enumeration": "6"
+   },
+   "solution": "ATABEG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deputy foreign official",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 48,
+       "note": "without can mean outside, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "missing",
+         "at": 40,
+         "note": "missing means not there, so some letters are left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "protection",
+         "at": 26,
+         "gives": "AEGIS",
+         "note": "an aegis is a shield, and so protection"
+        },
+        {
+         "words": "is",
+         "at": 37
+        }
+       ]
+      },
+      {
+       "words": "Bill",
+       "at": 56,
+       "gives": "TAB",
+       "note": "a tab is a bill, as in a bar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diplomat has lost his bodyguard now that Bill has gone.",
+     "walkthrough": "'Is' looks like plain grammar, but it is the very piece that is missing.",
+     "definitionFit": "This was a title for a governor or ruler of a province under the Turks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bill"
+    },
+    "removedWord": "Deputy",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "D",
+     "at": 0
+    }
    }
   },
   {
@@ -214,6 +931,74 @@
    "clue": {
     "text": "Foreign dignitary appears intense after endlessly dry month abroad",
     "enumeration": "8"
+   },
+   "solution": "BRUMAIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "month abroad",
+      "at": 54
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "appears",
+       "at": 18,
+       "note": "appears means turns up, so this piece takes its place in the row"
+      },
+      {
+       "text": "after",
+       "at": 34,
+       "note": "after means following, so this piece comes later"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endlessly",
+         "at": 40,
+         "note": "endlessly means without an end, so a closing letter is lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dry",
+         "at": 50,
+         "gives": "BRUT",
+         "note": "brut describes dry champagne"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      },
+      {
+       "words": "Foreign dignitary",
+       "at": 0,
+       "gives": "MAIRE",
+       "note": "a maire is the head of a French town council"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A visiting statesman turns up following weeks of drought overseas.",
+     "walkthrough": "'Dry month abroad' reads as one phrase, but 'dry' belongs to the wordplay.",
+     "definitionFit": "This was the foggy second period of the French Revolutionary calendar, running from October into November."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dry"
+    },
+    "removedWord": "intense",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "I",
+     "at": 26
+    }
    }
   },
   {
@@ -227,6 +1012,53 @@
    "clue": {
     "text": "Neurotic Christian pastor found in hospital bed",
     "enumeration": "4"
+   },
+   "solution": "COPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Neurotic Christian",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "found in",
+       "at": 26,
+       "note": "found in means located inside, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "hospital bed",
+       "at": 35,
+       "gives": "COT",
+       "note": "a cot can be a bed in a hospital"
+      },
+      {
+       "words": "pastor",
+       "at": 19,
+       "gives": "P"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An anxious clergyman has been admitted to a ward.",
+     "walkthrough": "'Christian pastor' reads as one person, but the two words do separate jobs.",
+     "definitionFit": "This is a member of the ancient church of Egypt."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Christian"
+    },
+    "removedWord": "Neurotic",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "N",
+     "at": 0
+    }
    }
   },
   {
@@ -240,6 +1072,71 @@
    "clue": {
     "text": "Lichen girl discovered beside colt in Alpine meadow",
     "enumeration": "8"
+   },
+   "solution": "LECANORA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lichen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "discovered beside",
+       "at": 12,
+       "note": "discovered beside means found next to, so one piece adjoins another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 35,
+         "note": "in means inside, so one piece sits within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "meadow",
+         "at": 45,
+         "gives": "LEA",
+         "note": "a lea is a meadow"
+        },
+        {
+         "words": "colt",
+         "at": 30,
+         "gives": "C"
+        }
+       ]
+      },
+      {
+       "words": "girl",
+       "at": 7,
+       "gives": "NORA",
+       "note": "Nora is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman is found next to a pony in a mountain pasture.",
+     "walkthrough": "The 'girl' joins on only once 'colt in meadow' is complete.",
+     "definitionFit": "It is a genus of crusty growths on rocks, some of which yield dyes such as archil."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "colt"
+    },
+    "removedWord": "Alpine",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "A",
+     "at": 38
+    }
    }
   },
   {
@@ -253,6 +1150,54 @@
    "clue": {
     "text": "Rotate sign foreign soldier left outside for artist",
     "enumeration": "4"
+   },
+   "solution": "EMIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "artist",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "left outside",
+       "at": 28,
+       "note": "left outside means abandoned at the edges, so outer letters are dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sign",
+       "at": 7,
+       "gives": "GEMINI",
+       "note": "Gemini is a sign of the zodiac"
+      },
+      {
+       "words": "foreign soldier",
+       "at": 12,
+       "gives": "GI",
+       "note": "a GI is an American soldier"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone spins a notice that a soldier abandoned for a painter.",
+     "walkthrough": "'Left' is not L here: it is part of the instruction to leave letters off.",
+     "definitionFit": "Tracey, the British creator of 'My Bed', is meant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sign"
+    },
+    "removedWord": "Rotate",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "R",
+     "at": 0
+    }
    }
   },
   {
@@ -266,6 +1211,20 @@
    "clue": {
     "text": "Heat runny ghee with caper",
     "enumeration": "9"
+   },
+   "solution": "DENEKTBTE",
+   "alteration": {
+    "from": "REPECHAGE",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotationWithheld": {
+    "why": "The clue plainly gives REPECHAGE (anagram of GHEE and CAPER), but the preamble has it encrypted before entry and the encryption scheme is not worked out, so the second, fourth and ninth entered letters are unproven.",
+    "clue": "Heat runny ghee with caper",
+    "answer": "DENEKTBTE"
    }
   },
   {
@@ -279,6 +1238,80 @@
    "clue": {
     "text": "Screwed red lid on unopened tin of itchy insecticide",
     "enumeration": "8"
+   },
+   "solution": "DIELDRIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "insecticide",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 16,
+       "note": "on means next to, so the pieces are joined"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Screwed",
+         "at": 0,
+         "note": "screwed means twisted, so letters are turned about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "red",
+         "at": 8
+        },
+        {
+         "words": "lid",
+         "at": 12
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "unopened",
+         "at": 19,
+         "note": "unopened means without its opening, so a first letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "tin",
+         "at": 28
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sealed can of bug killer has a crimson top.",
+     "definitionFit": "It is a chlorinated compound once widely sprayed against pests and now largely banned."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Screwed"
+    },
+    "removedWord": "itchy",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "I",
+     "at": 35
+    }
    }
   },
   {
@@ -292,6 +1325,62 @@
    "clue": {
     "text": "Idiot in New York's strangely half-hearted without her nieces",
     "enumeration": "8"
+   },
+   "solution": "FLATHEAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Idiot in New York",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "strangely",
+       "at": 20,
+       "note": "strangely means oddly, so letters fall in an unusual order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "without",
+         "at": 43,
+         "note": "without means lacking, so some letters are taken away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "half-hearted",
+         "at": 30
+        },
+        {
+         "words": "her",
+         "at": 51
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A foolish New Yorker lacks enthusiasm when a woman and her family are away.",
+     "walkthrough": "'Half-hearted' looks like an instruction to halve a middle, but it is raw material.",
+     "definitionFit": "It is American slang for a stupid person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "half-hearted"
+    },
+    "removedWord": "nieces",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "N",
+     "at": 55
+    }
    }
   },
   {
@@ -305,6 +1394,53 @@
    "clue": {
     "text": "Resident of NW India before gloomy statue of religious leader's birth",
     "enumeration": "6"
+   },
+   "solution": "JATAKA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "religious leader's birth",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Resident of NW India",
+       "at": 0,
+       "gives": "JAT",
+       "note": "a Jat is a member of a people of north-west India and Pakistan"
+      },
+      {
+       "words": "before",
+       "at": 21,
+       "gives": "A",
+       "note": "A is an abbreviation for the Latin ante, before"
+      },
+      {
+       "words": "statue",
+       "at": 35,
+       "gives": "KA",
+       "note": "a ka is a spirit in ancient Egypt, and the tomb figure made to house it is called a ka statue"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Indian stands in front of a sculpture of a holy nativity.",
+     "walkthrough": "'Before' looks like an instruction about order, but it supplies a letter of its own.",
+     "definitionFit": "It is a nativity story of the Buddha, telling of one of his earlier lives."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "before"
+    },
+    "removedWord": "gloomy",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "G",
+     "at": 28
+    }
    }
   },
   {
@@ -318,6 +1454,66 @@
    "clue": {
     "text": "Account for Aussie run after yorker with spin",
     "enumeration": "5"
+   },
+   "solution": "RECIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Account",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "with spin",
+       "at": 36,
+       "note": "with spin means turning round, so the run of letters is read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "after",
+         "at": 23,
+         "note": "after means following, so this piece comes later"
+        }
+       ],
+       "parts": [
+        {
+         "words": "yorker",
+         "at": 29,
+         "gives": "TICE",
+         "note": "tice is an old cricket word for a yorker, a ball pitched at the batsman's feet"
+        },
+        {
+         "words": "run",
+         "at": 19,
+         "gives": "R",
+         "note": "R is the cricket abbreviation for run"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A batsman must explain a single scored off a turning delivery.",
+     "walkthrough": "The cricket vocabulary hides the fact that 'Account' is a noun here.",
+     "definitionFit": "This is a narrative, or a book telling a story, borrowed from French."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spin"
+    },
+    "removedWord": "Aussie",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "A",
+     "at": 12
+    }
    }
   },
   {
@@ -331,6 +1527,50 @@
    "clue": {
     "text": "Nobody delivered pure coal — through these?",
     "enumeration": "8"
+   },
+   "solution": "OPERCULA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "through these",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "delivered",
+       "at": 7,
+       "note": "delivered means set free or handed over, here letters released into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pure",
+       "at": 17
+      },
+      {
+       "words": "coal",
+       "at": 22
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "No fuel merchant brings clean coal in by this route.",
+     "walkthrough": "The whole clue pictures coal being tipped through covered holes, so the definition leans on the wordplay before it.",
+     "definitionFit": "An operculum is a lid or cover over an opening, like the plate over a coal hole."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "delivered"
+    },
+    "removedWord": "Nobody",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "N",
+     "at": 0
+    }
    }
   },
   {
@@ -344,6 +1584,54 @@
    "clue": {
     "text": "Be furious about dandy work on interface",
     "enumeration": "6"
+   },
+   "solution": "SPIGOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "interface",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 11,
+       "note": "about means around, so one piece surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Be furious",
+       "at": 0,
+       "gives": "SPIT",
+       "note": "to spit is to be very angry, as in spitting with rage"
+      },
+      {
+       "words": "work",
+       "at": 23,
+       "gives": "GO",
+       "note": "to go is to work, as a machine does"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone rages over a splendid job done on a computer screen.",
+     "walkthrough": "'Interface' suggests software; here it is a joint in plumbing or engineering.",
+     "definitionFit": "It is the plain end of a pipe that fits into the socket of the next, so it is where two parts meet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "interface"
+    },
+    "removedWord": "dandy",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "D",
+     "at": 17
+    }
    }
   },
   {
@@ -357,6 +1645,54 @@
    "clue": {
     "text": "Old Italian family produces simply terrific sandwiches",
     "enumeration": "4"
+   },
+   "solution": "ESTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old Italian family",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "sandwiches",
+       "at": 44,
+       "note": "sandwiches means has in the middle, so the letters lie within the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "produces simply terrific",
+       "at": 19,
+       "gives": "PRODUCESTERRIFIC",
+       "note": "simply is the clue's spare word, so it is struck out and the words on either side of it run together"
+      },
+      {
+       "gives": "PRODUC"
+      },
+      {
+       "gives": "RRIFIC"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A long-established Italian household makes superb snacks.",
+     "walkthrough": "'Sandwiches' is a verb here, not lunch. The run of letters shows once the spare word is taken out.",
+     "definitionFit": "This princely house ruled Ferrara during the Renaissance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sandwiches"
+    },
+    "removedWord": "simply",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "S",
+     "at": 28
+    }
    }
   },
   {
@@ -370,6 +1706,54 @@
    "clue": {
     "text": "International's unexpected fall grasping ball",
     "enumeration": "4"
+   },
+   "solution": "LION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "International",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "grasping",
+       "at": 32,
+       "note": "grasping means holding, so one piece is held inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fall",
+       "at": 27,
+       "gives": "LIN",
+       "note": "a lin, or linn, is a Scots word for a waterfall"
+      },
+      {
+       "words": "ball",
+       "at": 41,
+       "gives": "O",
+       "note": "O looks like a ball"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sports star takes a surprise tumble while holding on to the ball.",
+     "walkthrough": "'Fall' is a noun, a cascade of water.",
+     "definitionFit": "A rugby player chosen for the combined British and Irish touring side is known by this animal name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fall"
+    },
+    "removedWord": "unexpected",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "U",
+     "at": 16
+    }
    }
   },
   {
@@ -383,6 +1767,20 @@
    "clue": {
     "text": "Fought again, exploding eg \"En garde!\"",
     "enumeration": "9"
+   },
+   "solution": "RARTINEEG",
+   "alteration": {
+    "from": "REENGAGED",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotationWithheld": {
+    "why": "The clue plainly gives REENGAGED (anagram of EG EN GARDE), but the preamble has it encrypted before entry and the encryption scheme is not worked out, so the first, sixth and eighth entered letters are unproven.",
+    "clue": "Fought again, exploding eg \"En garde!\"",
+    "answer": "RARTINEEG"
    }
   },
   {
@@ -396,6 +1794,20 @@
    "clue": {
     "text": "Ray demolished broch with tank",
     "enumeration": "9"
+   },
+   "solution": "AHCRAHBLK",
+   "alteration": {
+    "from": "THORNBACK",
+    "steps": [
+     {
+      "op": "substitution"
+     }
+    ]
+   },
+   "annotationWithheld": {
+    "why": "The clue plainly gives THORNBACK (anagram of BROCH and TANK), but the preamble has it encrypted before entry and the encryption scheme is not worked out, so the second, fourth and ninth entered letters are unproven.",
+    "clue": "Ray demolished broch with tank",
+    "answer": "AHCRAHBLK"
    }
   },
   {
@@ -409,6 +1821,63 @@
    "clue": {
     "text": "Awful bloodstain detective-sergeant overlooked from peculiar sacrifice",
     "enumeration": "8"
+   },
+   "solution": "OBLATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sacrifice",
+      "at": 61
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Awful",
+       "at": 0,
+       "note": "awful means in a bad state, so letters are out of order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "overlooked",
+         "at": 36,
+         "note": "overlooked means missed, so some letters are left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bloodstain",
+         "at": 6
+        },
+        {
+         "words": "detective-sergeant",
+         "at": 17,
+         "gives": "DS",
+         "note": "DS is the abbreviation for detective-sergeant, a British police rank"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A police officer missed the gory evidence of a strange ritual killing.",
+     "definitionFit": "This is an offering made to a god in worship."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "overlooked"
+    },
+    "removedWord": "peculiar",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "P",
+     "at": 52
+    }
    }
   },
   {
@@ -421,6 +1890,59 @@
    "length": 8,
    "clue": {
     "text": "Planting essentially abominable explosive? (8, two words)"
+   },
+   "solution": "NAILBOMB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Planting essentially abominable explosive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "explosive",
+       "at": 32,
+       "note": "explosive means liable to blow apart, so letters are scattered"
+      }
+     ],
+     "parts": [
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "essentially",
+         "at": 9,
+         "note": "essentially means at heart, so the outermost letters are ignored"
+        }
+       ],
+       "parts": [
+        {
+         "words": "abominable",
+         "at": 21
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone is laying a hateful device meant to maim.",
+     "walkthrough": "The whole clue describes the thing as well as spelling it.",
+     "definitionFit": "It is a terrorist's device packed with sharp metal to cause the worst injuries, so it is hateful by nature."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "essentially"
+    },
+    "removedWord": "Planting",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "P",
+     "at": 0
+    }
    }
   },
   {
@@ -434,6 +1956,57 @@
    "clue": {
     "text": "Doddery man's avoiding hairy predicament outside",
     "enumeration": "8"
+   },
+   "solution": "DECREPIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Doddery",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "avoiding",
+       "at": 14,
+       "note": "avoiding means keeping away from, so some letters stay out"
+      },
+      {
+       "text": "hairy",
+       "at": 23,
+       "note": "hairy can mean wild or alarming, so letters are thrown about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "predicament",
+       "at": 29
+      },
+      {
+       "words": "man's",
+       "at": 8,
+       "gives": "MAN",
+       "note": "the word man supplies its own letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A frail old fellow stays clear of a scary situation in the street.",
+     "walkthrough": "The letters of 'man' are scattered through 'predicament', not side by side.",
+     "definitionFit": "Both describe someone weakened and shaky with age."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hairy"
+    },
+    "removedWord": "outside",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "O",
+     "at": 41
+    }
    }
   },
   {
@@ -447,6 +2020,75 @@
    "clue": {
     "text": "Barking dog's first saluki male in show",
     "enumeration": "6"
+   },
+   "solution": "REDMAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Barking",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 32,
+       "note": "in means inside, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "show",
+       "at": 35,
+       "gives": "READ",
+       "note": "to read is to show, as a thermometer reads thirty degrees"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "first",
+           "at": 14,
+           "note": "first means the opening letter is wanted"
+          }
+         ],
+         "parts": [
+          {
+           "words": "dog's",
+           "at": 8
+          }
+         ]
+        },
+        {
+         "words": "male",
+         "at": 27,
+         "gives": "M"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A noisy hound is the leading male at a pedigree competition.",
+     "walkthrough": "The dog show is a decoy: 'Barking' is the slang for crazy, as in 'barking mad'.",
+     "definitionFit": "This Scots expression means completely insane."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Barking"
+    },
+    "removedWord": "saluki",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "S",
+     "at": 20
+    }
    }
   },
   {
@@ -460,6 +2102,52 @@
    "clue": {
     "text": "Examining wrong court plea?",
     "enumeration": "6"
+   },
+   "solution": "PLACET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wrong court plea",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "wrong",
+       "at": 10,
+       "note": "wrong means not right, so letters are out of their proper order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "court",
+       "at": 16,
+       "gives": "CT"
+      },
+      {
+       "words": "plea",
+       "at": 22
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A lawyer looks into a mistaken submission to a judge.",
+     "walkthrough": "The three words are both the wordplay and a loose description, hence the question mark.",
+     "definitionFit": "The word is Latin for 'it pleases' and is a vote of assent, so it is heard in an assembly rather than from the dock."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wrong"
+    },
+    "removedWord": "Examining",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "E",
+     "at": 0
+    }
    }
   },
   {
@@ -473,6 +2161,69 @@
    "clue": {
     "text": "Carpetbag, say, Mary Jane discovered below in empty suk",
     "enumeration": "5"
+   },
+   "solution": "STEAK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Carpetbag, say",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "discovered",
+       "at": 26,
+       "note": "discovered means found, here found within something"
+      },
+      {
+       "text": "in",
+       "at": 43,
+       "note": "in means inside, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "empty",
+         "at": 46,
+         "note": "empty means without contents, so only the outside letters are kept"
+        }
+       ],
+       "parts": [
+        {
+         "words": "suk",
+         "at": 52
+        }
+       ]
+      },
+      {
+       "words": "Mary Jane",
+       "at": 16,
+       "gives": "TEA",
+       "note": "Mary Jane and tea are both slang for marijuana"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A traveller's holdall turns up beneath a deserted market stall.",
+     "walkthrough": "'Carpetbag' is not luggage: it is a dish of beef stuffed with oysters.",
+     "definitionFit": "A carpetbag is one style of this cut of beef, which 'say' marks as an example."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Carpetbag"
+    },
+    "removedWord": "below",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "B",
+     "at": 37
+    }
    }
   },
   {
@@ -486,6 +2237,58 @@
    "clue": {
     "text": "Slug extracts turned up unbeknown in Chinese rotgut",
     "enumeration": "4"
+   },
+   "solution": "ORES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Slug extracts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "turned up",
+       "at": 14,
+       "note": "turned up in a down clue means the letters run from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 34,
+         "note": "in means inside, so the letters lie within the words"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Chinese rotgut",
+         "at": 37
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Bits of a garden pest are found in cheap oriental liquor.",
+     "walkthrough": "The slug is not a garden pest or a drink but a lump of half-roasted metal-bearing rock.",
+     "definitionFit": "Metal is extracted from these minerals, and a slug is a mass of them partly roasted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Slug"
+    },
+    "removedWord": "unbeknown",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "U",
+     "at": 24
+    }
    }
   },
   {
@@ -499,6 +2302,68 @@
    "clue": {
     "text": "Topless Miami host avoids seconds eating cold fish",
     "enumeration": "4"
+   },
+   "solution": "LUCE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fish",
+      "at": 46
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "eating",
+       "at": 34,
+       "note": "eating means taking in, so one piece swallows another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "avoids",
+         "at": 19,
+         "note": "avoids means keeps away from, so a letter is left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Miami host",
+         "at": 8,
+         "gives": "SLUE",
+         "note": "a slue is an American word for a large number, a host"
+        },
+        {
+         "gives": "S"
+        }
+       ]
+      },
+      {
+       "words": "cold",
+       "at": 41,
+       "gives": "C"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bare-chested Florida party-giver refuses another helping of chilled seafood.",
+     "walkthrough": "'Miami' only signals American usage, and 'host' is a multitude, not a party-giver.",
+     "definitionFit": "This is a pike, especially a fully grown one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "host"
+    },
+    "removedWord": "Topless",
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "T",
+     "at": 0
+    }
    }
   }
  ]
