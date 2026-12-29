@@ -226,13 +226,36 @@ def tele_prize_line_date(tail, year):
         return None
 
 
+def no_paper_between(a, b):
+    """Whether a day after `a` up to and including `b` is one the Telegraph printed no issue (Good Friday, 25 and 26 December):
+    issues_between counts it as an issue, so a number counted across it is too high."""
+    for k in range(1, (b - a).days + 1):
+        day = a + datetime.timedelta(days=k)
+        if (day.month, day.day) in ((12, 25), (12, 26)) or day == easter(day.year) - datetime.timedelta(days=2):
+            return True
+    return False
+
+
+def easter(y):
+    """Easter Sunday of year `y` (the Gregorian computus)."""
+    a, b, c = y % 19, y // 100, y % 100
+    d, e = b // 4, b % 4
+    g = (8 * b + 13) // 25
+    h = (19 * a + b - d - g + 15) % 30
+    i, k = c // 4, c % 4
+    w = (32 + 2 * e + 2 * i - h - k) % 7
+    m = (a + 11 * h + 19 * w) // 433
+    month, n = divmod(h + w - 7 * m + 114, 31)
+    return datetime.date(y, month, n + 1)
+
+
 def tele_prize_line_numbers(lines, day):
     """{number} the puzzle of page date `day` has by each competition line in printed `lines`: a "SOLUTION COMPETITION" caption (a
     word like "solution" before one like "competition") with "OF OCT. 5-NO. 13,328" (TELEGRAPH_PRIZE_REST: the date of that
     Saturday's prize, then its number N) just under it, the line's words left or right of the caption's column ignored (the page
     readers run neighbouring columns' words into a line). The number is N + the issues from that Saturday to `day`
     (issues_between), the date read whole and a Saturday within two weeks before `day`; a line whose date does not read stands for
-    nothing."""
+    nothing, and so does one with a day of no issue between (no_paper_between): the page's own heading numbers it."""
     found = set()
     for ws in lines:
         for k, w in enumerate(ws):
@@ -252,7 +275,7 @@ def tele_prize_line_numbers(lines, day):
                         figures = clue_text.number_figures(m.group(1))
                         printed = next((x for x in (tele_prize_line_date(tail, day.year), tele_prize_line_date(tail, day.year - 1))
                                         if x is not None and x.weekday() == 5 and 0 < (day - x).days <= 14), None)
-                        if figures.isdigit() and printed is not None:
+                        if figures.isdigit() and printed is not None and not no_paper_between(printed, day):
                             found.add(int(figures) + issues_between(printed, day))
                         break
     return found

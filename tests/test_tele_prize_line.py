@@ -25,7 +25,15 @@ assert fa.tele_prize_line_numbers([[word(3634, 4688, "SOLUTION NO. 13,328")], [w
 # a January page printing December's Saturday
 assert fa.tele_prize_line_numbers([[word(10, 10, "SOLUTION COMPETITION")], [word(10, 40, "OF DEC. 30-NO. 13,400")]],
                                   datetime.date(1968, 1, 8)) == {13407}
+# a day of no issue between the Saturday and the page: the count would be too high, so the line stands for nothing
+for page, saturday in ((datetime.date(1967, 12, 27), "DEC. 16-NO. 13,079"), (datetime.date(1966, 4, 11), "MAR. 26-NO. 12,543")):
+    assert fa.tele_prize_line_numbers([[word(10, 10, "SOLUTION COMPETITION")], [word(10, 40, "OF " + saturday)]], page) == set()
 import fix_reasons
 reason = fix_reasons.registered()["20261228_2359_tele_prize_line"]
 assert not reason.due({"edition": "GaleTimes1971UKEnglish/1971-10-27", "inputs": "x"})
+reason = fix_reasons.registered()["20261231_2359_zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz_prize_line_holiday"]
+row = {"edition": "GaleTelegraph1967UKEnglish/1967-12-27",
+       "scan": {"date": "1967-12-27", "item": "GaleTelegraph1967UKEnglish", "puzzles": [{"number": 13088, "titleReadBy": ["prizeline"]}]}}
+assert reason.rescan(row)
+assert not reason.rescan({**row, "edition": "GaleTelegraph1967UKEnglish/1967-11-27"})
 print("ok")
