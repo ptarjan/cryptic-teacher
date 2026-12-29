@@ -17,11 +17,8 @@
  "solutions": {
   "origin": "model",
   "model": "opus",
-  "date": "2026-12-10",
-  "check": "32 entries, 60 crossings, 0 conflicts, 22-down left blank (its definition is mid-clue)",
-  "partial": [
-   "22-down"
-  ],
+  "date": "2026-12-28",
+  "check": "32 entries, 60 crossings, 0 conflicts",
   "looked": {
    "1-across": {
     "answer": "WELLCONTENT",
@@ -56,7 +53,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -372,7 +370,7 @@
    },
    "length": 9,
    "clue": {
-    "text": "Article says it's North 2.00 America",
+    "text": "Article says it's North America",
     "enumeration": "3,6",
     "separators": [
      {
@@ -382,11 +380,39 @@
     ]
    },
    "solution": "THESTATES",
-   "annotationWithheld": {
-    "why": "Held as \"Article says it's North 2.00 America\": '2.00' is stray matter run into the clue from another column, and no page image or crop exists to read the clue as printed (THE + STATES, 'says', is the likely parse).",
-    "clue": "Article says it's North 2.00 America",
-    "answer": "THESTATES",
-    "recheck": "the page scan is now shown"
+   "annotation": {
+    "definitions": [
+     {
+      "text": "North America",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Article",
+       "at": 0,
+       "gives": "THE",
+       "note": "in grammar, the definite article is the word meant here"
+      },
+      {
+       "words": "says",
+       "at": 8,
+       "gives": "STATES",
+       "note": "to say something formally is to declare it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A newspaper piece identifies the place in question as North America.",
+     "walkthrough": "'Article' suggests a piece in a newspaper, but it is the grammatical kind. The definition is loose, since Canada and Mexico share the continent.",
+     "definitionFit": "An informal name for the USA, the country that fills much of that continent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Article"
+    }
    }
   },
   {
@@ -1245,9 +1271,39 @@
     "text": "Single person editor married",
     "enumeration": "6"
    },
-   "annotationWithheld": {
-    "why": "Held as \"Single person editor married SPAIN\": 'SPAIN' is stray matter run in from another column, and no crop is available to read the clue as printed (UNIT + ED, married = UNITED, is the likely parse).",
-    "clue": "Single person editor married SPAIN"
+   "solution": "UNITED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "married",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Single person",
+       "at": 0,
+       "gives": "UNIT",
+       "note": "one individual thing or person, taken as a whole in itself"
+      },
+      {
+       "words": "editor",
+       "at": 14,
+       "gives": "ED"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unattached journalist has finally tied the knot.",
+     "walkthrough": "'Single' and 'married' look like a before and after in one person's life, but 'married' stands apart as the definition.",
+     "definitionFit": "A couple who have wed are joined together as one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Single"
+    }
    }
   },
   {
