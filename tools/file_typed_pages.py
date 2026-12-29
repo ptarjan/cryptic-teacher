@@ -1164,6 +1164,14 @@ def bar_grid(rows):
     return {"rows": rows, "sides": sides, "thin": 1.0}
 
 
+def unseen_grid(rows):
+    """A typed grid in place of our reader's, for a run that has no page picture (--away): no grid of ours (its "fit" has
+    no rows) and one number read, the first, so the typed grids are tried by all but the picture."""
+    import reconstruct_grid as rg
+    (number, _), cells = min(rg.light_cells(rows).items(), key=lambda light: light[1][0])
+    return {"grid": bar_grid(rows), "fit": {"exact": False, "rows": None, "printed": [[*cells[0], number]], "disagree": []}}
+
+
 def typed_listener_grids(fgl, ours, typed, clues):
     """(grids to join, None) for a Listener, or (None, why). `ours`: find_grids' of its pages; `typed`: {reader: rows}.
     With none typed, ours. A typed grid stands where it is one our reader found; else where two readers typed it alike,
@@ -4056,7 +4064,11 @@ def main(argv=None):
                     '"groups": [[head, tail, ...]], "unnumberedRuns", "misprint" (misprint_proven), "solution" '
                     '(solution_proven, beside a fault of SOLUTION_FAULTS)}}: grids and lights settled '
                     'against the page pictures; a barred blocked-series id takes "rows" alone (told_bars)')
+    ap.add_argument("--away", type=Path, help="JSON {id: [check]}: a run without home's files (tools/typed_dry_run.py). The "
+                    "checks each page cannot have here; one that passes the rest is said to lack them, never to file")
     args = ap.parse_args(argv)
+    if args.away and args.file:
+        ap.error("--away files nothing")
     if not os.environ.get("CT_DOWNLOADS"):
         ap.error("set CT_DOWNLOADS to this machine's copy of the scans")
     if args.lists:
@@ -4078,6 +4090,7 @@ def main(argv=None):
     told_of = json.loads(args.told.read_text()) if args.told else {}
     looks_of = readers_of(args.looks) if args.looks else {}
     seen = set(args.seen.read_text(encoding="utf-8").split()) if args.seen else set()
+    away = json.loads(args.away.read_text(encoding="utf-8")) if args.away else None
     told, told_edition, told_leaf = {}, {}, {}
     for r in tsv(args.editions) if args.editions else ():
         key = r.get("id") or (r["paper"], r["date"])
@@ -4580,6 +4593,8 @@ def main(argv=None):
         notes = {n: note_of(d / f"{stem_of[pid]}.note.txt") for n, d in pages[pid].items()}
         said = {n: v["preamble"] for n, v in notes.items() if v.get("preamble")}
         typed = {n: g for n, d in pages[pid].items() if (g := barred_rows(d / f"{stem_of[pid]}.grid"))}
+        if away and not grids:
+            grids = [[unseen_grid(rows) for rows in typed.values()]]
         shapes = [lengths_of(g["fit"]["rows"]) for gs in grids for g in gs if g["fit"] and g["fit"].get("rows")]
         # what the readers typed alike, else what every grid read off the page agrees on (its other puzzle's among them)
         cells = typed_cells([*typed.values()], [numbers_of(d / f"{stem_of[pid]}.numbers") for d in pages[pid].values()]) \
@@ -4897,6 +4912,10 @@ def main(argv=None):
             traceback.print_exc()
         if args.show and rows[pid].get("result") in ("files", "filed") and pid in shown:
             json_merge.write_atomic(args.show / f"{pid}.json", json.dumps(shown[pid], indent=1, ensure_ascii=False) + "\n")
+        if away is not None and rows[pid]["result"] != "already filed" and (lacks := away.get(pid, ["what home holds of the page"])):
+            rows[pid]["unchecked"] = lacks
+            if rows[pid]["result"] == "files":
+                rows[pid]["result"] = f"passes on Actions; not checked there: {'; '.join(lacks)}"
         # saved page by page: a run stopped part way keeps the verdicts it reached
         print(pid, rows[pid].get("result"), flush=True)
         json_merge.write_atomic(args.out, "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows.values()))

@@ -1,0 +1,125 @@
+# A dry run of tools/file_typed_pages.py over the typed pages of a throwaway branch, which tools/typed_dry_run.py pushes from
+# the home server, dispatches this for, and deletes. That tool's docstring says what goes on the branch and what no runner can
+# check. The code is master's; the branch is only data. Nothing is filed or pushed. The verdict rows, the puzzles that pass
+# and the lines the readers differ on come back as one artifact, typed-verdicts.
+#
+# A push that changes the tool or this file runs it on a sample: filed Listeners taken out of the checkout and typed again
+# (tests/_typed_sample.py), every one of which must pass.
+name: Typed dry run
+
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: "The branch of typed pages (typed-dry/...)"
+        required: true
+  push:
+    branches: [master]
+    paths:
+      - tools/typed_dry_run.py
+      - tests/_typed_sample.py
+      - .github/workflows/typed-dry-run.yml
+
+run-name: "Typed dry run: ${{ inputs.branch || 'sample' }}"
+
+permissions:
+  contents: read
+
+env:
+  CT_DOWNLOADS: /tmp/cryptic-downloads
+  BRANCH: ${{ inputs.branch }}
+  SAMPLE: 30
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      shards: ${{ steps.plan.outputs.shards }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            tools
+            tests
+            .github/actions
+            puzzles/listener
+      - name: Take the typed pages
+        run: |
+          if [ -n "$BRANCH" ]; then
+            [[ "$BRANCH" =~ ^typed-dry/[A-Za-z0-9_-]+$ ]] || { echo "::error::no branch of typed pages"; exit 1; }
+            git fetch -q --depth 1 origin "refs/heads/$BRANCH"
+            mkdir ~/typed
+            git archive FETCH_HEAD | tar -x -C ~/typed
+          else
+            python3 tests/_typed_sample.py make ~/typed "$SAMPLE"
+          fi
+      - name: Look at every file, and split the pages
+        id: plan
+        run: echo "shards=$(python3 tools/typed_dry_run.py plan ~/typed)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: typed-pages
+          path: ~/typed
+          retention-days: 1
+
+  judge:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false   # what the other runners judged still comes home
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    steps:
+      # The whole tree: the write gates read every puzzle, for a copy of its clues or its neighbours' dates.
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+        with:
+          pip: numpy pillow pypdf opencv-python-headless
+      - uses: actions/cache/restore@v5
+        with:
+          path: ~/.cache/cryptic-teacher/clue-keys-*.sqlite*
+          key: clue-index-typed-${{ github.run_id }}
+          restore-keys: clue-index-
+      - uses: actions/download-artifact@v5
+        with:
+          name: typed-pages
+          path: ~/typed
+      - name: Take the sample's puzzles out of the checkout
+        if: github.event_name == 'push'
+        run: python3 tests/_typed_sample.py gone ~/typed
+      - name: Judge this part of the pages
+        run: python3 tools/typed_dry_run.py judge ~/typed ${{ matrix.shard }} ~/verdicts
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: typed-part-${{ matrix.shard }}
+          path: ~/verdicts
+          if-no-files-found: ignore
+          retention-days: 1
+
+  verdicts:
+    needs: judge
+    if: ${{ !cancelled() && needs.judge.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            tools
+            tests
+      - uses: actions/download-artifact@v5
+        with:
+          pattern: typed-part-*
+          path: ~/parts
+      - run: mkdir -p ~/parts ~/verdicts && python3 tools/typed_dry_run.py merge ~/parts ~/verdicts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: typed-verdicts
+          path: ~/verdicts
+          retention-days: 3
+      - name: Every page of the sample passes
+        if: github.event_name == 'push'
+        run: python3 tests/_typed_sample.py passed ~/verdicts "$SAMPLE"

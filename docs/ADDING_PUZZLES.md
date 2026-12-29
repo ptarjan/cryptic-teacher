@@ -55,6 +55,11 @@ python3 tools/fetch_puzzle.py --reindex
 ```
 
 
+Pages typed off their pictures are filed by `tools/file_typed_pages.py`. To try them without loading the home
+server, `python3 tools/typed_dry_run.py --readings DIR --out ROWS.jsonl --show DIR` has GitHub Actions judge them by
+way of a throwaway branch. It sends typed text and a few plain facts only, and each verdict names the checks that need a
+file only home has; the filer makes those when it files.
+
 ## Checking your work
 
 ```

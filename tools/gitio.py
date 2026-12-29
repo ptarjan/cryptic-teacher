@@ -157,11 +157,11 @@ def gh(args, retries=(), transient=None, **how):
         time.sleep(retries[n])
 
 
-def start_workflow(workflow, cwd):
-    """Have GitHub run `workflow` on master: "" when it was asked, else why not. One that runs already goes on; in a
+def start_workflow(workflow, cwd, **inputs):
+    """Have GitHub run `workflow` on master, with `inputs`: "" when it was asked, else why not. One that runs already goes on; in a
     concurrency group the one started waits for it to end."""
     try:
-        got = gh(["workflow", "run", workflow, "--ref", "master"], cwd=cwd, timeout=60)
+        got = gh(["workflow", "run", workflow, "--ref", "master", *(f"--raw-field={k}={v}" for k, v in inputs.items())], cwd=cwd, timeout=60)
     except (OSError, subprocess.TimeoutExpired) as e:
         return str(e)[-200:]
     return "" if got.returncode == 0 else got.stderr.strip()[-200:] or f"gh exited {got.returncode}"
