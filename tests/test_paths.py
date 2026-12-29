@@ -11,6 +11,7 @@ from _check import indented as check, fails
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
 import apply_solution
+import file_typed_pages
 import groups
 import puzzle_integrity as pi
 
@@ -92,5 +93,26 @@ check("two letters for the shared square are refused", bool(problems))
 twice = changed(LISTED, lambda p, a, b: a["cells"][3].update(x=0, y=0))
 _, _, problems = apply_solution.check_fill(twice, {"1-across": "POST"})
 check("two letters in one light's repeated square are refused", any("passes it twice" in why for why in problems))
+
+# file_typed_pages files a page that lists each light's squares from two readers' whole answers.
+def reader(a="(1-2-4) Vessel", b="(3, 1) Pronoun"):
+    return {"clues": {"a": {"clue": a}, "b": {"clue": b}}, "diagram": {"rows": 2, "columns": 2, "highest_number": 4}}
+
+
+def filed(one, two, solutions=()):
+    return file_typed_pages.listed_puzzle({"one": one, "two": two}, list(solutions))
+
+
+body, why = filed(reader(), reader(), [["PO", "IT"]])
+check("two readers' lists file", why is None and [e["route"] for e in body["entries"]] == ["1-2-4", "3, 1"]
+      and [e["solution"] for e in body["entries"]] == ["POT", "IP"])
+check("what they file passes check_paths", why is None and paths({"id": "listed-2", **body}) == [])
+check("no solution grid files unsolved", [e["solution"] for e in filed(reader(), reader())[0]["entries"]] == [None, None])
+check("one reader's number changed holds it", "squares of light a" in filed(reader(), reader(a="(1-2-3) Vessel"))[1])
+short = reader(a="(1-2-3) Vessel")
+check("lists short of the grid hold it", "do not cover" in filed(short, short)[1])
+check("a light with no list holds it", "no list" in filed(reader(), reader(b="Pronoun"))[1])
+check("readers' differing words hold it", "differ on clues" in filed(reader(), reader(b="(3, 1) Proverb"))[1])
+
 
 sys.exit(1 if fails else 0)

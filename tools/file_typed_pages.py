@@ -14,6 +14,9 @@
     <id>.solution.grid  the bars as the printed solution shows them, for such a page that prints no grid
     <id>.note.txt  Listener: "title: ...", "setter: ...", "preamble: ..." (the preamble may run on to the file's end)
 
+--lists DIR --listed N ...: Listener pages that print no diagram of lights but each light's list of squares. DIR
+holds the readers' whole answers, listener-<n>.<reader>.json (listed_puzzle).
+
 A <id> is <series>-<number>, <series>-<number>_<day> (two pages take the number), or <series>-<day>[a-z] (identified): the number is then the one printed on the page (--numbers,
 a TSV "page, date, number_printed") or the one --editions tells, or else the one our ledger reads on the day's page, and
 the page must pass the reader's own number-date check as that number on that day (dated_pages), else it is held. --editions
@@ -2855,9 +2858,138 @@ def listener_puzzle(fgl, reading, grids, readers, own=(), preambles=(), left=Non
 SERIES = ("ftcryptic", "times", "telegraph", "sundaytimes", "timesjumbo", "independent", "indysunday", "beelzebub", "nation",
           "tls", "cryptic", "sundaytel", "mephisto", "listener", "canberra")
 
+#: A list of squares a paper prints for a light, at the head of what follows its letter: "(27-49-47-10)",
+#: "43, 27, 2.", "35, 60, 37; 50, 13:". Group 1 is the list as printed.
+SQUARE_LIST = re.compile(r"^\(?\s*(\d{1,2}(?:\s*[,;.\-\u2013\u2014]\s*\d{1,2})+)(?!\d)\s*\)?\s*[.:]?\s*")
+
+
+def listed_light(clue, label):
+    """(the list of squares as printed or None, the clue's words, the count or None) of one typed clue of a page that
+    lists each light's squares: the list stands in the reader's label for it ("B. 17, 42") or heads the clue."""
+    text = clue.get("clue") or ""
+    named = SQUARE_LIST.match(re.sub(r"^\s*\(?[A-Za-z](?![A-Za-z])\)?\.?\s*", "", label or ""))
+    headed = SQUARE_LIST.match(text)
+    said = named or headed
+    return said and said[1], text[headed.end():] if headed else text, clue.get("enum")
+
+
+def listed_puzzle(typed, solutions):
+    """(the puzzle's dimensions, squareLabels, entries and preamble, or None; why it is held) of a page that lists
+    each light's squares (`lightPaths` "listed"), from the whole answers of its readers ({name: {"clues", "labels",
+    "preamble", "diagram"}}) and the solution grids typed for it ([[row, ...], ...]; none: it files unsolved). The
+    squares are numbered along the rows from 1. Held unless the readers give every light the same squares and, by
+    settled(), the same words, and the lists cover the grid."""
+    if len(typed) < 2:
+        return None, "held: one reader alone typed the page"
+    sizes = {(t["diagram"]["rows"], t["diagram"]["columns"], t["diagram"]["highest_number"]) for t in typed.values()}
+    if len(sizes) != 1:
+        return None, f"held: the readers differ on the diagram: {sorted(sizes, key=str)}"
+    rows, cols, highest = sizes.pop()
+    if highest != rows * cols:
+        return None, f"held: {highest} is not the number of squares of a {cols}x{rows} grid numbered in every square"
+    read, lists, names, at = {}, {}, {}, {}
+    for name, t in sorted(typed.items()):
+        labels = {k.lower(): v for k, v in (t.get("labels") or {}).items()}
+        for k, clue in t["clues"].items():
+            squares, words, count = listed_light(clue, labels.get(k.lower()))
+            # the letter in the case the page prints it, where a reader's label carries it
+            if m := re.match(r"\s*\(?([A-Za-z])(?![A-Za-z])", labels.get(k.lower()) or ""):
+                names[k.lower()] = m[1]
+            else:
+                names.setdefault(k.lower(), k)
+            if not squares:
+                return None, f"held: {name}: light {k} has no list of squares"
+            lists.setdefault(k.lower(), {})[name] = squares
+            # settled() keys a light by number and direction: all across, numbered in clue order
+            light = at.setdefault(k.lower(), f"{len(at) + 1}-across")
+            read.setdefault(name, {})[light] = words, count
+    for k, said in lists.items():
+        if len(said) != len(typed) or len({tuple(re.findall(r"\d+", v)) for v in said.values()}) != 1:
+            return None, f"held: the readers differ on the squares of light {names[k]}"
+    clues, _, _, lines = settled(read)
+    if lines:
+        return None, "held: the readers differ on clues: " + " / ".join(lines)
+    entries, covered = [], set()
+    for i, k in enumerate(lists, 1):
+        printed = lists[k][min(lists[k])]
+        squares = [int(n) for n in re.findall(r"\d+", printed)]
+        if not all(1 <= n <= highest for n in squares):
+            return None, f"held: light {names[k]} lists a square the grid has not: {printed}"
+        covered.update(squares)
+        cells = [{"x": (n - 1) % cols, "y": (n - 1) // cols} for n in squares]
+        text, count = clues[at[k]]
+        entries.append({"number": i, "direction": "across", "label": names[k], "route": printed, "position": cells[0],
+                        "length": len(cells), "cells": cells,
+                        "clue": {"text": text, **({"enumeration": count} if count else {})}, "solution": None})
+    if missed := sorted(set(range(1, highest + 1)) - covered):
+        return None, f"held: the lists do not cover squares {missed}"
+    if solutions:
+        grids = {tuple(g) for g in solutions}
+        grid = "".join(next(iter(grids)))
+        if len(grids) != 1 or len(grid) != highest or not grid.isalpha():
+            return None, "held: the typed solution grid is not one full grid of letters"
+        for e in entries:
+            e["solution"] = "".join(grid[c["y"] * cols + c["x"]] for c in e["cells"]).upper()
+    said = {name: t["preamble"] for name, t in typed.items() if t.get("preamble")}
+    preamble, _ = preamble_of(None, said)
+    if said and not preamble:
+        return None, "held: the typed preambles do not agree"
+    return {"dimensions": {"cols": cols, "rows": rows}, "lightPaths": "listed",
+            "squareLabels": [[str(y * cols + x + 1) for x in range(cols)] for y in range(rows)],
+            "entries": entries, **({"preamble": preamble} if preamble else {})}, None
+
+
+def typed_answers(path):
+    """The JSON object a reader's whole answer holds ({"text": "...{...}..."}), or {} where there is none."""
+    if not path.exists():
+        return {}
+    text = json.loads(path.read_text(encoding="utf-8")).get("text") or ""
+    return json.loads(text[text.index("{"):text.rindex("}") + 1]) if "{" in text else {}
+
+
+def file_lists(args):
+    """--lists: the Listener numbers of --numbers-listed, each from DIR/listener-<n>.<reader>.json, its solution from
+    the answers for the page two numbers on, where the solution is printed."""
+    import file_archive_org_puzzles as fa
+    import file_gale_listener as fgl
+    import gale_listener as gl
+    idx, saved = gl.index(fetch=False, times=True), gl.load_ledger(gl.STORE)
+    # the ledger records the page; the pages themselves are not read, so a host without their folder files too
+    where = {e["file"]: gl.SAVED / e["file"] for e in saved.values()}
+    where.update({p.name: p for p in gl.page_files(gl.SAVED)})
+    dated = {str(day)[:10]: n for n, day in fa.held_dates("listener").items()}
+    out = []
+    for number in args.listed:
+        def answers(n):
+            return {p.name.split(".")[-2]: a for p in sorted(args.lists.glob(f"listener-{n}.*.json"))
+                    if (a := typed_answers(p))}
+        pid = f"listener-{number}"
+        typed = answers(number)
+        solutions = [s["grid"] for a in answers(number + 2).values()
+                     if (s := a.get("solution")) and str(s.get("number", "")).replace(",", "") == str(number)]
+        body, why = listed_puzzle(typed, solutions)
+        reading = None if why else unread_reading(gl, number, idx, saved, where)
+        if not why and not reading:
+            why = "held: the index or no saved page knows the number"
+        if not why:
+            frame = fgl.build(reading, ["." * body["dimensions"]["cols"]] * body["dimensions"]["rows"])
+            puzzle = {**frame, **body}
+            why, wrote = write_checked(fgl.TOOL, "listener", puzzle, args.file, dated)
+            if args.show:
+                args.show.mkdir(parents=True, exist_ok=True)
+                json_merge.write_atomic(args.show / f"{pid}.json",
+                                        json.dumps(wrote or puzzle, indent=1, ensure_ascii=False) + "\n")
+        out.append({"id": pid, "series": "listener", "result": why})
+        print(pid, why)
+    json_merge.write_atomic(args.out, "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in out))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--readings", type=Path, required=True, help="a folder of one folder a reader")
+    ap.add_argument("--readings", type=Path, help="a folder of one folder a reader")
+    ap.add_argument("--lists", type=Path, help="a folder of listener-<n>.<reader>.json, the whole answers typed off "
+                    "pages that list each light's squares (listed_puzzle); with --listed")
+    ap.add_argument("--listed", type=int, nargs="+", help="the Listener numbers to file from --lists")
     ap.add_argument("--looks", type=Path, help="a folder of one folder a closer look: <id>.txt, only the clues looked at (settled)")
     ap.add_argument("--out", type=Path, required=True, help="the verdicts, one JSON row a page")
     ap.add_argument("--series", action="append", choices=SERIES, help="only these")
@@ -2879,6 +3011,10 @@ def main(argv=None):
     args = ap.parse_args(argv)
     if not os.environ.get("CT_DOWNLOADS"):
         ap.error("set CT_DOWNLOADS to this machine's copy of the scans")
+    if args.lists:
+        return file_lists(args)
+    if not args.readings:
+        ap.error("--readings or --lists")
     import file_archive_org_puzzles as fa
     import edition_commit
     import series as series_meta
