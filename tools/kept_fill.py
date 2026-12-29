@@ -7,9 +7,11 @@
     python3 tools/kept_fill.py stash ID [--fill F] [--ann A] [--seen S]  # work about to be dropped
     python3 tools/kept_fill.py hints ID DEST   # copy the kept hints to DEST; 1 when none are to be reused
 
-The mark, .failed_fills/<id>.reuse, holds a digest of what was solved: each light's place, clue and enumeration,
-no answer and no hint. A corrected clue or grid no longer matches it, so the next run solves afresh (the fill
-file stays); corrected answers do. An empty mark matches nothing.
+The mark, .failed_fills/<id>.reuse, holds a digest of what was solved: each light's place, length and clue words,
+no count, answer or hint. A corrected clue or grid no longer matches it, so the next run solves afresh (the fill
+file stays); corrected counts and answers do, and a repair to counts never throws a solve away. A mark whose
+digest also covers the printed counts (digest(counts=True)) is honoured while those are unchanged. An empty mark
+matches nothing.
 """
 import hashlib
 import json
@@ -42,23 +44,26 @@ def keep(home, pid, suffix, data):
     json_merge.write_atomic(target, data)
 
 
-def digest(puzzle):
-    """The digest of a puzzle file's, or a clues-only record's, clues and grid."""
+def digest(puzzle, counts=False):
+    """The digest of a puzzle file's, or a clues-only record's, clues and grid; `counts` covers the clues' printed
+    counts too."""
+    def said_of(clue):
+        return enumeration.printed(clue) if counts else enumeration.split(clue.get("text", ""))[0]
     if "entries" in puzzle:
         lights = sorted(([e.get("number"), e.get("direction"), e.get("position"), e.get("length"),
-                          enumeration.printed(e["clue"])] for e in puzzle["entries"]), key=json.dumps)
+                          said_of(e["clue"])] for e in puzzle["entries"]), key=json.dumps)
     else:  # no numbers or places yet: each list's printed order is the grid's
-        lights = [[direction, light.get("length"), enumeration.printed(light["clue"])]
+        lights = [[direction, light.get("length"), said_of(light["clue"])]
                   for direction, listed in sorted(puzzle["clues"].items()) for light in listed]
     said = json.dumps([puzzle.get("dimensions"), lights], sort_keys=True)
     return hashlib.sha256(said.encode()).hexdigest()[:16]
 
 
-def current(pid):
+def current(pid, counts=False):
     """digest() of `pid` as this tree holds it, or None when it holds no such puzzle."""
     path = puzzle_paths.find(pid)
     puzzle = json.loads(path.read_text(encoding="utf-8")) if path else clues_only.read(pid)
-    return None if puzzle is None else digest(puzzle)
+    return None if puzzle is None else digest(puzzle, counts)
 
 
 def kept(pid):
@@ -69,7 +74,7 @@ def kept(pid):
     except FileNotFoundError:
         return False
     held = any(f.is_file() and f.stat().st_size > 0 for f in (d / f"{pid}.json", d / f"{pid}.ann.json"))
-    return bool(marked) and held and marked == current(pid)
+    return bool(marked) and held and (marked == current(pid) or marked == current(pid, counts=True))
 
 
 def mark(pid, seen=None, home=None, said=""):

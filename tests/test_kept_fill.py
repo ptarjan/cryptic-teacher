@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """A withdrawn run's kept fill is reused only while the clues and grid are those it answered
-(tools/kept_fill.py): a changed clue ends it, a changed answer does not, an empty mark counts for nothing.
+(tools/kept_fill.py): a changed clue ends it, a changed answer or count does not, an empty mark counts for nothing.
 
     python3 tests/test_kept_fill.py
 """
@@ -46,12 +46,22 @@ with tempfile.TemporaryDirectory() as tmp:
     held(lambda e: e.update(solution="TURF", annotation={"definition": "Grass"}))
     check("a changed answer or hint: still reused", kept_fill.kept(PID))
     for name, change in (("clue", lambda e: e["clue"].update(text="Meadow")),
-                         ("enumeration", lambda e: e["clue"].update(enumeration="2,2")),
                          ("number", lambda e: e.update(number=2)),
                          ("place", lambda e: e.update(position={"x": 1, "y": 0}))):
         held(change)
         check(f"a changed {name}: not reused", kept_fill.kept(PID), False)
     check("and the fill file stays", (fills / f"{PID}.json").is_file())
+    for name, change in (("separator", lambda e: e["clue"].update(enumeration="4;2")),
+                         ("count", lambda e: e["clue"].update(enumeration="2,2")),
+                         ("count cut from the text", lambda e: e["clue"].update(text="Grass (4)"))):
+        held(change)
+        check(f"a repaired {name}: still reused", kept_fill.kept(PID))
+    held()
+    (fills / f"{PID}.reuse").write_text(kept_fill.current(PID, counts=True))
+    check("a mark that covers the counts: reused while they stand", kept_fill.kept(PID))
+    held(lambda e: e["clue"].update(enumeration="2,2"))
+    check("and not once they change", kept_fill.kept(PID), False)
+    kept_fill.mark(PID)
 
     held()
     seen = tmp / "run.clues"
