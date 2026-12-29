@@ -308,7 +308,7 @@ def _fetch_bases(leads):
                 break
             time.sleep(5 * turn)
             try:   # without it the result is home's (cloud_publish.sh)
-                cb.git("fetch", "-q", "--no-tags", "--no-write-fetch-head", "--depth=1", "origin", base)
+                cb.git("fetch", "-q", "--no-tags", "--no-write-fetch-head", *gitio.thin(cb.REPO), "origin", base)
             except subprocess.SubprocessError as e:
                 print(f"cloud: {base[:10]} could not be fetched: {(getattr(e, 'stderr', '') or str(e)).strip()[-300:]}", file=sys.stderr)
 

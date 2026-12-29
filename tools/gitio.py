@@ -33,6 +33,13 @@ def out(*args, check=True, **how):
     return done.stdout if done.returncode == 0 else None
 
 
+def thin(repo=None):
+    """What makes a fetch take one commit: only in a clone already shallow (a runner's). In a full one a --depth fetch
+    writes .git/shallow, shared by every worktree: git then drops its commit graph, and walks history from disk."""
+    shallow = (out("rev-parse", "--is-shallow-repository", repo=repo, check=False) or "").strip() == "true"
+    return ["--depth=1", "--filter=blob:none"] if shallow else []
+
+
 def loose_packs(objects):
     """The packs of the folder `objects` (a clone's .git/objects) that its multi-pack-index does not cover, so that
     git looks in each of them for every object."""

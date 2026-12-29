@@ -228,9 +228,7 @@ def publish(over, fields, tries=30, sleep=time.sleep, why=DEPLOY_WHY):
     built on its tip from its copies of the two files (a plumbing commit: the checkout is the deploy's
     and stays as it is). A push that loses the race to the burn is built again on the new tip.
     Returns 0 when pushed or nothing was left to do, 1 when every try lost."""
-    # --depth=1 only in a clone already shallow (the deploy's): in a full one it writes .git/shallow,
-    # shared by every worktree, and the next rebase there replays the whole history (11-03).
-    thin = ["--depth=1", "--filter=blob:none"] if _git("rev-parse", "--is-shallow-repository").stdout.strip() == "true" else []
+    thin = gitio.thin()
     for n in range(tries):
         if _git("fetch", "-q", "--no-tags", *thin, "origin", "master").returncode:
             sleep(5)

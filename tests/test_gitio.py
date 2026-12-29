@@ -257,5 +257,18 @@ def test_no_caller_clashes_with_gitio_output():
     assert not bad, bad
 
 
+def test_a_thin_fetch_never_makes_a_full_clone_shallow():
+    with tempfile.TemporaryDirectory() as tmp:
+        far, full, cut = (Path(tmp) / n for n in ("far", "full", "cut"))
+        who = ("-c", "user.name=t", "-c", "user.email=t@t")
+        gitio.out("init", "-q", str(far))
+        for n in "ab":
+            gitio.out(*who, "commit", "-q", "--allow-empty", "-m", n, repo=far)
+        gitio.out("clone", "-q", far.as_uri(), str(full))
+        gitio.out("clone", "-q", "--depth=1", far.as_uri(), str(cut))
+        assert gitio.thin(full) == []
+        assert "--depth=1" in gitio.thin(cut)
+
+
 if __name__ == "__main__":
     _calls.run(globals())
