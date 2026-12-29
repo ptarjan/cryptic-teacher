@@ -1,6 +1,6 @@
 // The grid and entries of the open puzzle, built from its file.
 import { S } from "./state.js";
-import { buildLeaderOf, entryId, entryKey, expandEntries, fits, offGridEntries, partOf } from "./entry.js";
+import { buildLeaderOf, entryId, entryKey, expandEntries, fits, offGridEntries, partOf, squareAt } from "./entry.js";
 import { refreshAll } from "./open.js";
 
   export function forEachCell(fn) {
@@ -25,8 +25,7 @@ import { refreshAll } from "./open.js";
     S.entries.forEach((e) => {
       if (e.vid || e.offGrid) return;
       for (let i = 0; i < e.length; i++) {
-        const x = e.position.x + (e.direction === "across" ? i : 0);
-        const y = e.position.y + (e.direction === "down" ? i : 0);
+        const { x, y } = squareAt(e, i);
         if (!S.cells[y][x]) S.cells[y][x] = { x, y, sol: null, num: null, across: null, down: null, letter: "", wrong: false, revealed: false };
         const c = S.cells[y][x];
         // A square two answers of one direction share (sharedLights) lists them both; sharedPick in select.js says

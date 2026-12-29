@@ -6,7 +6,7 @@ import { hintsEarned } from "./hints.js";
 import { annOf, entryKey } from "./entry.js";
 import { pieceSold } from "./pieces.js";
 import { nuxPointing, nuxPointsWord, nuxTypeIt } from "./newcomer.js";
-import { currentEntry } from "./select.js";
+import { crossed, currentEntry } from "./select.js";
 import { entryCells, groupSolved } from "./check.js";
 import {
   familyOf, isShown, pickerOf, piecesOpen, rungAvailable, rungBase, showHint, typeOnScreen, withRuleChip
@@ -340,7 +340,7 @@ import { refreshAll } from "./open.js";
     let filled = 0, checked = 0;
     const boxes = cs.map((c, idx) => {
       if (!c) return "";
-      const isChecked = !!(c.across && c.down);
+      const isChecked = crossed(c);
       if (isChecked) checked++;
       if (c.letter) filled++;
       const cls = ["pat-box", isChecked ? "checked" : "unchecked"];

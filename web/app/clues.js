@@ -7,7 +7,7 @@ import { clueText, enumHTML, italicsOf, markUp, placedFragments, placedPieces, p
 import { saveState } from "./progress.js";
 import { paperHides } from "./paper.js";
 import { selectLight } from "./model.js";
-import { currentEntry, selectEntry } from "./select.js";
+import { crossed, currentEntry, selectEntry } from "./select.js";
 import { scrollWithin } from "./typing.js";
 import { checkSolvedEntries, entryCells, isEntrySolved, noHintsSolve } from "./check.js";
 import { indicatorKey, isShown } from "./steps.js";
@@ -30,8 +30,10 @@ import { refreshAll } from "./open.js";
     String(a.solution || "").localeCompare(String(b.solution || ""))
     || clueText(a).localeCompare(clueText(b)));
   export function renderClues() {
-    $("clues-across-h").textContent = S.jigsaw ? "Clues" : "Across";
-    $("clues-down-section").classList.toggle("hidden", S.jigsaw);
+    // Listed paths with nothing filed down are one list, as the page prints them.
+    const oneList = S.jigsaw || (!!S.P.lightPaths && !S.entries.some((e) => e.direction === "down"));
+    $("clues-across-h").textContent = oneList ? "Clues" : "Across";
+    $("clues-down-section").classList.toggle("hidden", oneList);
     $("offgrid-section").classList.toggle("hidden", S.jigsaw || !(S.P.offGrid || []).length);
     $("offgrid-section").classList.toggle("loose", !!S.P.looseClues);
     $("clues-offgrid-h").textContent = S.P.looseClues ? "Clues" : "Off the grid";
@@ -43,7 +45,7 @@ import { refreshAll } from "./open.js";
       list.forEach((e) => {
         const li = document.createElement("li");
         li.id = "clue-" + entryId(e);
-        const name = S.jigsaw ? "" : e.offGrid ? e.label : e.number;
+        const name = S.jigsaw ? "" : e.offGrid ? e.label : e.label || e.number;
         li.innerHTML = (name ? `<span class="clue-num">${esc(name)}</span>` : "") +
           `<span class="clue-text"></span><span class="checkers"></span>`;
         // A line with neither an answer nor a count says nothing of what a box would take.
@@ -171,7 +173,7 @@ import { refreshAll } from "./open.js";
   // has a letter. Unchecked squares get no dot: no crossing answer will ever fill them.
   function checkerDots(e) {
     const dots = entryCells(e)
-      .filter((c) => c && c.across && c.down)
+      .filter((c) => c && crossed(c))
       .map((c) => `<i class="${c.letter ? "on" : ""}"></i>`);
     if (!dots.length) return "";
     const got = dots.filter((d) => d.includes("on")).length;
@@ -190,6 +192,7 @@ import { refreshAll } from "./open.js";
       const lines = e.clue.lines && linesHTML(e);
       li.classList.toggle("bare", lines === "");
       li.querySelector(".clue-text").innerHTML = (lines || ((holder === e) ? clueHTML(e) : plainClueHTML(e)))
+        + (e.route ? ` <span class="route">(${esc(e.route)})</span>` : "")
         + (solved && holder === e ? hiddenLetterHTML(e) : "");
       // A finished clue needs no dots.
       li.querySelector(".checkers").innerHTML = (solved || S.jigsaw) ? "" : checkerDots(e);

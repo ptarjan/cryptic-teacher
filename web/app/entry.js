@@ -10,7 +10,8 @@ import { wholeWord } from "./blocks.js";
   // group. It owns no square: the grid's squares belong to the real entry (`base`).
   export const expandEntries = (list) => (list || []).flatMap((e) => [e, ...(e.alsoLeads || []).map((l, k) => {
     const vid = entryId(e) + "~" + (k + 2);
-    const v = { number: e.number, direction: e.direction, position: e.position, length: e.length,
+    const v = { number: e.number, direction: e.direction, position: e.position, length: e.length, cells: e.cells,
+                label: e.label, route: e.route,
                 solution: e.solution, clue: l.clue, vid, base: entryId(e),
                 group: [vid, ...(l.group || []).slice(1)] };
     if (l.annotation) v.annotation = l.annotation;
@@ -124,10 +125,12 @@ import { wholeWord } from "./blocks.js";
       + frag.slice(0, lo) + frag.slice(lo, hi).toUpperCase() + frag.slice(hi);
   }
   // An off-grid clue has no grid reference, so no tag.
-  export const tag = (e) => (e.offGrid ? null : e.number + (e.direction === "across" ? "A" : "D"));
+  export const tag = (e) => (e.offGrid ? null : e.label || e.number + (e.direction === "across" ? "A" : "D"));
   // The key a save's `letters` and `letterAt` hold square i of an entry under.
-  export const squareOf = (e, i) => (e.position.x + (e.direction === "across" ? i : 0)) + ","
-    + (e.position.y + (e.direction === "across" ? 0 : i));
+  export const squareOf = (e, i) => { const { x, y } = squareAt(e, i); return x + "," + y; };
+  // Where letter i of a light goes: the i-th of its listed `cells` (a lightPaths puzzle), else along its plain run.
+  export const squareAt = (e, i) => (e.cells ? e.cells[i] : {
+    x: e.position.x + (e.direction === "across" ? i : 0), y: e.position.y + (e.direction === "down" ? i : 0) });
   // ---------- squares that take several letters (`fullSquares`, docs/PUZZLE_FORMAT.md) ----------
   // The item for the square under save key k: { x, y, holds, slip? }; undefined for any other square.
   export const fullAt = (puz, k) => (puz.fullSquares || []).find((f) => f.x + "," + f.y === k);

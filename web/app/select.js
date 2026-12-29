@@ -1,6 +1,6 @@
 import { S } from "./state.js";
 import { $, CLUE_PHONE_MQ, isTouchPrimary } from "./dom.js";
-import { entryId } from "./entry.js";
+import { entryId, squareAt } from "./entry.js";
 import { currentLight, stepLight } from "./model.js";
 import { syncCursor } from "./grid.js";
 import { cellConfirmed, focusKbd, keepKbd, movePage } from "./typing.js";
@@ -202,6 +202,11 @@ import { refreshAll } from "./open.js";
     if (S.cur.x === c.x && S.cur.y === c.y) {
       const other = S.cur.dir === "across" ? "down" : "across";
       if (c[other]) S.cur.dir = other;
+      // Listed paths of one direction cross each other: a second tap takes the next of those through the square.
+      else if (S.P.lightPaths && c.shares && c.shares[S.cur.dir]) {
+        const all = c.shares[S.cur.dir];
+        sharedKeep = all[(all.indexOf(sharedKeep) + 1) % all.length];
+      }
     } else {
       S.cur.x = c.x; S.cur.y = c.y;
       if (!c[S.cur.dir]) S.cur.dir = c.across ? "across" : "down";
@@ -250,16 +255,24 @@ import { refreshAll } from "./open.js";
     followPick();
   }
 
-  export const cellAt = (e, i) => S.cells[e.position.y + (e.direction === "down" ? i : 0)][e.position.x + (e.direction === "across" ? i : 0)];
-  export const cellInEntry = (x, y, e) =>
+  export const cellAt = (e, i) => { const { x, y } = squareAt(e, i); return S.cells[y][x]; };
+  export const cellInEntry = (x, y, e) => (e.cells ? e.cells.some((c) => c.x === x && c.y === y) :
     (e.direction === "across" && y === e.position.y && x >= e.position.x && x < e.position.x + e.length) ||
-    (e.direction === "down" && x === e.position.x && y >= e.position.y && y < e.position.y + e.length);
+    (e.direction === "down" && x === e.position.x && y >= e.position.y && y < e.position.y + e.length));
+  // A square two lights cross on. Two listed paths cross in one direction, which `shares` holds.
+  export const crossed = (c) => !!(c.across && c.down) || !!(S.P.lightPaths && c.shares);
+  // A listed light may come to one square twice, so where the cursor last stood along it is kept.
+  let walked = 0;
+  function indexIn(e) {
+    if (!e.cells) return e.direction === "across" ? S.cur.x - e.position.x : S.cur.y - e.position.y;
+    const here = (c) => !!c && c.x === S.cur.x && c.y === S.cur.y;
+    return here(e.cells[walked]) ? walked : e.cells.findIndex(here);
+  }
 
   export function moveInEntry(delta) {
     const e = gridEntry();
     if (!e) { stepLight(delta); return; }
-    const i = e.direction === "across" ? S.cur.x - e.position.x : S.cur.y - e.position.y;
-    const j = Math.min(e.length - 1, Math.max(0, i + delta));
+    const j = walked = Math.min(e.length - 1, Math.max(0, indexIn(e) + delta));
     const c = cellAt(e, j);
     S.cur.x = c.x; S.cur.y = c.y;
   }

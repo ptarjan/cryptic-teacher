@@ -2,7 +2,8 @@ import { S } from "./state.js";
 import { $, softKeyboardPossible } from "./dom.js";
 import { nuxTypeIt } from "./newcomer.js";
 import { currentLight, forEachCell } from "./model.js";
-import { gridEntry, keyboardUp, onCellClick } from "./select.js";
+import { cellInEntry, gridEntry, keyboardUp, onCellClick } from "./select.js";
+import { esc } from "./text.js";
 
   // ---------- grid rendering ----------
   export function renderGrid() {
@@ -26,7 +27,9 @@ import { gridEntry, keyboardUp, onCellClick } from "./select.js";
           div.className = "cell block";
         } else {
           div.className = "cell" + (c.unclued ? " unclued" : "") + (c.printed ? " printed" : "");
-          if (c.num && S.gridNumbers) div.innerHTML = `<span class="num">${c.num}</span>`;
+          // A page that names its own squares (lightPaths) prints those names, not the entry numbers.
+          const name = S.P.squareLabels ? S.P.squareLabels[c.y][c.x] : S.gridNumbers && c.num;
+          if (name) div.innerHTML = `<span class="num">${esc(name)}</span>`;
           const span = document.createElement("span");
           span.className = "letter";
           div.appendChild(span);
@@ -61,7 +64,8 @@ import { gridEntry, keyboardUp, onCellClick } from "./select.js";
     });
     // Word-separator marks. A barred grid has none, as a thick line there would read as a bar.
     if (!S.P.bars) S.entries.forEach((e) => {
-      if (e.vid || e.offGrid) return;   // a virtual lead's squares are its base's; an off-grid clue has none
+      // A virtual lead's squares are its base's; an off-grid clue has none; a listed path has no one edge to mark.
+      if (e.vid || e.offGrid || e.cells) return;
       (e.clue.separators || []).forEach(({ at: pos, mark }) => {
         if (pos <= 0 || pos >= e.length) return;
         const x = e.position.x + (e.direction === "across" ? pos - 1 : 0);
@@ -101,8 +105,7 @@ import { gridEntry, keyboardUp, onCellClick } from "./select.js";
       if (S.P.fullSquares) span.style.fontSize = c.letter.length > 1 ? `calc(var(--cellsize) / ${c.letter.length})` : "";
       el.classList.toggle("wrong", !!c.wrong);
       el.classList.toggle("revealed", !!c.revealed);
-      const inEntry = e && ((e.direction === "across" && c.y === e.position.y && c.x >= e.position.x && c.x < e.position.x + e.length)
-        || (e.direction === "down" && c.x === e.position.x && c.y >= e.position.y && c.y < e.position.y + e.length));
+      const inEntry = e && cellInEntry(c.x, c.y, e);
       el.classList.toggle("hl", !!(inEntry || (light && light.indexOf(c) >= 0)) && !(showCur && c.x === S.cur.x && c.y === S.cur.y));
       el.classList.toggle("sel", showCur && c.x === S.cur.x && c.y === S.cur.y);
       // The walkthrough's last instruction is "type it in", so the empty squares wear its pointer.
