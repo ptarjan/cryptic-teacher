@@ -14,8 +14,15 @@ const { APP_BLOCKS, ROOT, assert, clueText, defTexts, dismissNext, docListeners,
   // A clue whose definition is the opening words of the clue, so the test can
   // name the right buttons without owning a second copy of the matcher.
   let found = null;
+  // It is solved by typing below, so the clue needs a light of its own: a jigsaw's
+  // clue does not say which light it fills, and typing after picking it goes to
+  // whichever square is selected.
+  const jigsaws = new Set(global.CRYPTIC_INDEX.puzzles.concat(global.CRYPTIC_INDEX.unlisted || [])
+    .filter((p) => (p.tags || []).some((t) => t === "jigsaw" || t === "numbered-jigsaw")).map((p) => p.id));
   for (const id of Object.keys(puzzles).sort()) {
+    if (jigsaws.has(id)) continue;
     for (const e of puzzles[id].entries || []) {
+      if (!e.solution || e.solution.length !== e.length) continue;
       const defs = defTexts(e.annotation);
       const def = defs[0];
       if (!def || !clueText(e).startsWith(def)) continue;
@@ -254,7 +261,7 @@ const { APP_BLOCKS, ROOT, assert, clueText, defTexts, dismissNext, docListeners,
   for (let i = 0; i < found.e.length; i++) kd(ev(found.e.solution[i]));
   html = registry["hint-body"].innerHTML;
   assert(!isAsking(registry["hint-body"]),
-    "solving the clue takes the question away: " + html);
+    `solving the clue takes the question away (${found.id} ${entryId(found.e)}): ` + html);
   assert(!html.includes("hint-step"),
     "and does not hand over the rung it was asking about: " + html);
   assert(html.indexOf("class=\"paper\"") < 0,
