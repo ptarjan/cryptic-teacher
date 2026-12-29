@@ -17,7 +17,8 @@
 --lists DIR --listed N ...: Listener pages that print no diagram of lights but each light's list of squares. DIR
 holds the readers' whole answers, listener-<n>.<reader>.json (listed_puzzle). Where the readers cannot say a light's
 squares (they stand inside the clue, or a reader mistyped one), a row in data/listener_lists_eye.tsv gives them. The
-squares a page outlines are two rows in data/listener_marks_eye.tsv.
+squares a page marks (outlined, printed in, shaded), on these pages and the other Listeners, are two rows in
+data/listener_marks_eye.tsv (MARKS_SEEN).
 
 A <id> is <series>-<number>, <series>-<number>_<day> (two pages take the number), or <series>-<day>[a-z] (identified): the number is then the one printed on the page (--numbers,
 a TSV "page, date, number_printed") or the one --editions tells, or else the one our ledger reads on the day's page, and
@@ -3058,18 +3059,44 @@ def listed_light(clue, label):
     return said and said[1], text[headed.end():] if headed else text, clue.get("enum")
 
 
-#: The squares a page prints outlined or heavily ruled, typed off the page: a row a reading, two a page.
+#: The squares a page marks, typed off the page: a row a reading, two a page. `squares` lists them by number, counted
+#: along the rows from 1, commas between: `12` is outlined, `12 "*"` has that printed in it, `12 shaded` is shaded,
+#: `12 "A" shaded` both.
 MARKS_SEEN = Path(__file__).resolve().parent / "data" / "listener_marks_eye.tsv"
 SAYS_MARKED = re.compile(r"\b(?:outlined|heavily marked)\b", re.IGNORECASE)
 
 
+MARK = re.compile(r'\s*(\d+)(?:\s+"([^"\s]{1,3})")?(\s+shaded)?\s*(?:,|$)')
+
+
+def read_marks(squares):
+    """{square number: its `text` and `shaded` keys} of one row's `squares`; ValueError where it is not such a list."""
+    out, at = {}, 0
+    while at < len(squares):
+        m = MARK.match(squares, at)
+        if not m or int(m[1]) in out:
+            raise ValueError(f"not a list of marked squares, each once: {squares!r}")
+        out[int(m[1])] = {**({"text": m[2]} if m[2] else {}), **({"shaded": True} if m[3] else {})}
+        at = m.end()
+    return out
+
+
+def marked_squares(marks, cols, rows):
+    """(the `marked` list of the readings `marks` (seen_marks), None), or (None, why the page is held)."""
+    if len(marks) < 2 or any(m != marks[0] for m in marks):
+        return None, "held: the page marks squares, and no two readings of which agree are typed"
+    if not all(1 <= n <= cols * rows for n in marks[0]):
+        return None, "held: a marked square the grid has not"
+    return [{"x": (n - 1) % cols, "y": (n - 1) // cols, **marks[0][n]} for n in sorted(marks[0])], None
+
+
 def seen_marks(path=MARKS_SEEN):
-    """{page: [the squares of one reading, a set of numbers]} of MARKS_SEEN's rows that say who looked."""
+    """{page: [one reading's squares (read_marks)]} of MARKS_SEEN's rows that say who looked."""
     out = collections.defaultdict(list)
     for line in path.read_text(encoding="utf-8").splitlines()[1:] if path.exists() else ():
         page, squares, who = line.split("\t")
         if who.strip():
-            out[page].append({int(n) for n in re.findall(r"\d+", squares)})
+            out[page].append(read_marks(squares))
     return dict(out)
 
 
@@ -3146,11 +3173,9 @@ def listed_puzzle(typed, solutions, seen=None, marks=()):
         return None, "held: the typed preambles do not agree"
     marked = []
     if marks or SAYS_MARKED.search(preamble or ""):
-        if len(marks) < 2 or any(m != marks[0] for m in marks):
-            return None, "held: the page marks squares, and no two readings of which agree are typed"
-        if not all(1 <= n <= highest for n in marks[0]):
-            return None, "held: a marked square the grid has not"
-        marked = [{"x": (n - 1) % cols, "y": (n - 1) // cols} for n in sorted(marks[0])]
+        marked, why = marked_squares(marks, cols, rows)
+        if why:
+            return None, why
     return {"dimensions": {"cols": cols, "rows": rows}, "lightPaths": "listed", **({"marked": marked} if marked else {}),
             "squareLabels": [[str(y * cols + x + 1) for x in range(cols)] for y in range(rows)],
             "entries": entries, **({"preamble": preamble} if preamble else {})}, None
@@ -3638,6 +3663,17 @@ def main(argv=None):
             gjr.append_row({"file": path.name, "number": number, "date": day.isoformat(), "numberFrom": how,
                             "version": gjr.VERSION, "whole": True, "wrote": True, "typed": True})
 
+    def mark_page(pid, puzzle):
+        """Put the page's typed marks (MARKS_SEEN) on `puzzle`; why the page is held, or None."""
+        if "marks" not in cache:
+            cache["marks"] = seen_marks()
+        if not (marks := cache["marks"].get(pid)):
+            return None
+        marked, why = marked_squares(marks, puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"])
+        if marked:
+            puzzle["marked"] = marked
+        return why
+
     def listener_page(pid):
         import file_gale_listener as fgl
         import gale_listener as gl
@@ -3730,7 +3766,7 @@ def main(argv=None):
                 # the test every filer files on knows a light with no clue of its own as one the page prints none for
                 asked = {**puzzle, "entries": [{**e, "clue": {"missing": True}} if held_copies.light_of(e) in bare else e
                                                for e in puzzle["entries"]]}
-                why = lost_print(puzzle, typings, preamble) or unwhole(fgl.fa, asked, bare)
+                why = mark_page(pid, puzzle) or lost_print(puzzle, typings, preamble) or unwhole(fgl.fa, asked, bare)
             if why:
                 row["result"] = why
                 return
@@ -3819,7 +3855,7 @@ def main(argv=None):
                 printed_repeats(puzzle, by, pages[pid])
                 if preamble:
                     puzzle["preamble"] = preamble
-                why = lost_print(puzzle, typings, preamble)
+                why = mark_page(pid, puzzle) or lost_print(puzzle, typings, preamble)
             if not why:
                 result, _ = write_checked(fgl.TOOL, "listener", puzzle, False, dict(dates))
                 why = None if result == "files" else result

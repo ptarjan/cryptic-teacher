@@ -800,8 +800,15 @@ tree.
   printed in the grid as `{x, y, letter}`; the app fills them in and locks them.
   Both must agree with the crossing entries' solutions
   (`tools/puzzle_integrity.py` `check_extra_cells`).
-- `marked` lists the white squares `{x, y}` the paper prints outlined or heavily
-  ruled; the app and its print view outline them.
+- `marked` lists the white squares `{x, y}` the paper marks, each once; the app
+  and its print view draw them. With neither key below the square is printed
+  outlined or heavily ruled: `{"x": 0, "y": 0}`. `text` is the one to three
+  characters printed inside it (an asterisk, a letter naming the square):
+  `{"x": 1, "y": 0, "text": "*"}`. It is never an answer letter; answers come only
+  from entries, and a letter the setter gives the solver is `printed`.
+  `shaded: true` is a square printed shaded: `{"x": 2, "y": 0, "shaded": true}`.
+  A square may have both keys, and is then not outlined. Headings that name zones
+  of the grid have no key: they go in the `preamble` as printed.
 
 ## Provenance: where the puzzle, its grid and its answers each came from
 

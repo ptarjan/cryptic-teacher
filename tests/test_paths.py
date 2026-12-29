@@ -14,6 +14,7 @@ import apply_solution
 import file_typed_pages
 import groups
 import puzzle_integrity as pi
+import puzzle_schema
 
 
 def entry(cells, solution, **keys):
@@ -127,15 +128,48 @@ check("a seen row for a light nobody typed holds it",
 check("',-' separates squares", file_typed_pages.SQUARE_LIST.match("22,-32,-4: x")[1] == "22,-32,-4")
 
 # The squares a page outlines file as `marked` from two readings that agree.
-body, why = file_typed_pages.listed_puzzle({"one": reader(), "two": reader()}, [], marks=[{1, 4}, {1, 4}])
+body, why = file_typed_pages.listed_puzzle({"one": reader(), "two": reader()}, [], marks=[{1: {}, 4: {}}] * 2)
 check("two agreeing readings file the marked squares",
       why is None and body["marked"] == [{"x": 0, "y": 0}, {"x": 1, "y": 1}] and paths({"id": "marked-1", **body}) == [])
 check("one reading of the marks holds it", "marks squares" in file_typed_pages.listed_puzzle(
-    {"one": reader(), "two": reader()}, [], marks=[{1}])[1])
+    {"one": reader(), "two": reader()}, [], marks=[{1: {}}])[1])
 check("readings that differ hold it", "marks squares" in file_typed_pages.listed_puzzle(
-    {"one": reader(), "two": reader()}, [], marks=[{1}, {2}])[1])
+    {"one": reader(), "two": reader()}, [], marks=[{1: {}}, {2: {}}])[1])
 off = []
 pi.check_extra_cells({**LISTED, "marked": [{"x": 99, "y": 0}]}, off)
 check("a marked square off the grid is flagged", any("marked square" in why for *_, why in off))
+
+
+def mark_faults(*marked):
+    """(the CELLS faults, the schema's faults) of LISTED with `marked`."""
+    flags = []
+    pi.check_extra_cells({**LISTED, "marked": list(marked)}, flags)
+    schema = puzzle_schema.validate({**LISTED, "marked": list(marked)})
+    return [why for *_, why in flags], [why for why in schema if "marked" in why]
+
+
+starred, tinted = {"x": 0, "y": 0, "text": "*"}, {"x": 1, "y": 0, "shaded": True}
+check("a square with a printed mark passes", mark_faults(starred) == ([], []))
+check("a shaded square passes", mark_faults(tinted) == ([], []))
+check("a square listed twice is flagged", "listed twice" in str(mark_faults(starred, {"x": 0, "y": 0, "shaded": True})[0]))
+check("an empty text is flagged", "empty text" in str(mark_faults({**starred, "text": " "})[0]))
+check("a printed mark off the board is flagged", "not a white square" in str(mark_faults({**starred, "x": 99})[0]))
+check("a shaded square off the board is flagged", "not a white square" in str(mark_faults({**tinted, "y": 99})[0]))
+check("a text over three characters is refused", mark_faults({**starred, "text": "ABCD"})[1])
+check("shaded false is refused", mark_faults({**tinted, "shaded": False})[1])
+
+row = file_typed_pages.read_marks('1 "*", 2 shaded, 3 "A" shaded, 4')
+body, why = file_typed_pages.listed_puzzle({"one": reader(), "two": reader()}, [], marks=[row, row])
+check("typed marks file their keys", why is None and body["marked"] == [
+    {"x": 0, "y": 0, "text": "*"}, {"x": 1, "y": 0, "shaded": True},
+    {"x": 0, "y": 1, "text": "A", "shaded": True}, {"x": 1, "y": 1}])
+check("readings whose text differs hold it", "marks squares" in file_typed_pages.listed_puzzle(
+    {"one": reader(), "two": reader()}, [], marks=[{1: {"text": "A"}}, {1: {"text": "B"}}])[1])
+for bad in ("1, 1", '1 "ABCD"', '1 ""', "1 tinted"):
+    try:
+        file_typed_pages.read_marks(bad)
+        check(f"a row of marks {bad!r} is refused", False)
+    except ValueError:
+        check(f"a row of marks {bad!r} is refused", True)
 
 sys.exit(1 if fails else 0)

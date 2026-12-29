@@ -46,9 +46,13 @@ import { refreshAll } from "./open.js";
       c.sol = c.sol || (u.solution ? u.solution[i] : null);
       return c;
     }));
-    (S.P.marked || []).forEach(({ x, y }) => {
+    (S.P.marked || []).forEach(({ x, y, text, shaded }) => {
       const c = S.cells[y] && S.cells[y][x];
-      if (c) c.marked = true;
+      if (!c) return;
+      // A mark with neither key is an outline.
+      if (text) c.mark = text;
+      if (shaded) c.shaded = true;
+      if (!text && !shaded) c.marked = true;
     });
     // Nothing on the page says which squares these are.
     (S.P.fullSquares || []).forEach((f) => {

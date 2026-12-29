@@ -395,7 +395,7 @@
    }
   },
   "marked": {
-   "description": "Squares the paper prints outlined or heavily ruled, such as those that start each word of a hidden quotation; 0-based from the top left, each a white square (tools/puzzle_integrity.py check_extra_cells). The app and its print view outline them.",
+   "description": "Squares the paper marks, 0-based from the top left, each a white square listed once (tools/puzzle_integrity.py check_extra_cells). With neither `text` nor `shaded` the square is printed outlined or heavily ruled. `text` is what is printed inside it (never an answer letter), `shaded` a square printed shaded. The app and its print view draw them.",
    "type": "array",
    "minItems": 1,
    "uniqueItems": true,
@@ -414,6 +414,13 @@
      "y": {
       "type": "integer",
       "minimum": 0
+     },
+     "text": {
+      "type": "string",
+      "pattern": "^\\S{1,3}$"
+     },
+     "shaded": {
+      "const": true
      }
     }
    }

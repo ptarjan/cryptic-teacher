@@ -1355,9 +1355,16 @@ def check_extra_cells(puzzle, flags):
                               f"is {mine} but the entry crossing it has {theirs}"))
             if (x, y) not in letters or mine:
                 letters[(x, y)] = theirs or mine
+    seen = set()
     for m in puzzle.get("marked") or []:
-        if (m.get("x"), m.get("y")) not in letters:
-            flags.append(("CELLS", pid, f"marked square ({m.get('x')}, {m.get('y')}) is not a white square"))
+        at = m.get("x"), m.get("y")
+        if at not in letters or not (0 <= at[0] < cols and 0 <= at[1] < rows):
+            flags.append(("CELLS", pid, f"marked square ({at[0]}, {at[1]}) is not a white square"))
+        if at in seen:
+            flags.append(("CELLS", pid, f"marked square ({at[0]}, {at[1]}) is listed twice"))
+        seen.add(at)
+        if "text" in m and not str(m["text"] or "").strip():
+            flags.append(("CELLS", pid, f"marked square ({at[0]}, {at[1]}) has an empty text"))
     for p in puzzle.get("printed") or []:
         x, y, letter = p.get("x"), p.get("y"), p.get("letter")
         if (x, y) not in letters:

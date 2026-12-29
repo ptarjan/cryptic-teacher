@@ -27,13 +27,15 @@ import { esc } from "./text.js";
           div.className = "cell block";
         } else {
           div.className = "cell" + (c.unclued ? " unclued" : "") + (c.printed ? " printed" : "") +
-            (c.marked ? " marked" : "");
+            (c.marked ? " marked" : "") +
+            (c.shaded ? " shaded" : "");
           // A page that names its own squares (lightPaths) prints those names, not the entry numbers.
           const name = S.P.squareLabels ? S.P.squareLabels[c.y][c.x] : S.gridNumbers && c.num;
           if (name) div.innerHTML = `<span class="num">${esc(name)}</span>`;
           const span = document.createElement("span");
           span.className = "letter";
           div.appendChild(span);
+          if (c.mark) div.insertAdjacentHTML("beforeend", `<span class="mark">${esc(c.mark)}</span>`);
           c.el = div;
           div.addEventListener("mousedown", (ev) => { ev.preventDefault(); onCellClick(c); });
           // Only a touch whose finger did not move is a tap: scrolling over the grid must not change the
