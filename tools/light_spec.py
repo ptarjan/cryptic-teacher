@@ -89,7 +89,8 @@ GLYPHS = r"|!\[\]l—–‐~=_.,:;«»*•·+<>/\\-"
 LEADING_LABEL_RE = re.compile(
     rf"^[\s{GLYPHS}]*"
     rf"(?:(?P<num>\d{{1,2}})(?=[\s{GLYPHS}])|(?P<pipe>[|!\[\]]))?"
-    rf"[\s{GLYPHS}]*(?=[A-Za-z(“‘\"'])")
+    # An "l" run on into small letters is the clue's own first word ("little").
+    rf"[\s{GLYPHS}]*(?:(?<!l)|(?![a-z]))(?=[A-Za-z(“‘\"'])")
 
 
 def _strip_label(clue, number):

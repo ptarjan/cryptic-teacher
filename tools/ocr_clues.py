@@ -3248,8 +3248,9 @@ def clean(text):
     # The space after a comma, semicolon or colon between two words lost
     # ("rum,as", "usage:acceptable", "knot,I'm", "a T:an"), or before a quotation ("say,'Give").
     text = re.sub(r"(?:(?<=[a-z]{2})|(?<=\b[A-Z]))([,;:])(?=[a-z]{2}|[A-Z][a-z']|['\u2018\"\u201c][A-Z])", r"\1 ", text)
-    # An exclamation mark read as a capital I or a one, last before the count.
-    text = re.sub(r"(?<=[a-z]) [I1l](?=\s*(?:\(\s*\d|$))", "!", text)
+    # An exclamation mark read as a capital I or a one, last before the count; "See 1" and "like 7 and 1" name
+    # a clue.
+    text = re.sub(r"(?<=[a-z])(?<!\bSee)(?<!\d and) [I1l](?=\s*(?:\(\s*\d|$))", "!", text)
     text = re.sub(r"(?<![\d(])\b1(?=[a-z]*\b)(?![a-z]*\s+(?:and|or|&)\s+\d)([a-z]*)", one_for_i, text)
     return rejoined(re.sub(r"\b([A-Za-z]+)-\s+([a-z]+)\b", line_end_hyphen, text))
 

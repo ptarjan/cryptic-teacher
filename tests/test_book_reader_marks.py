@@ -7,6 +7,8 @@
 # Fixtures are synthetic, written in the layouts rather than copied from scans.
 import _path  # puts tools/ on sys.path
 import book_text
+import grid_verdict
+import light_spec
 import parse_penguin_book as ppb
 from _check import silent_noted_got_want as check, fails as failed
 
@@ -100,4 +102,33 @@ check("a linked clue in its own list excuses nothing", len(down), 4)
 # Marks inside a clue's words.
 check("backslash", book_text.mended("A\\little girl went home", "5"), "A little girl went home")
 check("bar", book_text.mended("Am|led to the river", "5"), "Am I led to the river")
+check("a clue's number last is no exclamation mark", book_text.mended("Colour like 7 and 1", "5"), "Colour like 7 and 1")
+check("a cross-reference to 1", book_text.mended("See 1", None), "See 1")
+
+# A count of two lights apart, and a first word that opens with l.
+check("lights apart", ppb.mend_marks("Twins (8 and 8)\nRun (3,6 and 5,4)"), "Twins (8,8)\nRun (3,6,5,4)")
+check("a count's 'and' in the words", ppb.mend_marks("Five (8 and 8) more"), "Five (8 and 8) more")
+check("little", light_spec.LEADING_LABEL_RE.sub("", "little to eat"), "little to eat")
+
+# The clue numbers scanned as a column of their own above the lists.
+lists = ["ACROSS", "Keeps coppers supplied (9)", "Article about foreign", "nobility (7)", "DOWN", "Get better soldiers (7)", "See 1"]
+numbered = ["ACROSS", "1 Keeps coppers supplied (9)", "9,24 Article about foreign nobility (7)", "DOWN",
+            "2 Get better soldiers (7)", "3 See 1"]
+check("number column", [ln for ln in ppb.place_number_column(["1", "9", ",24", "2", "3", *lists]) if ln], numbered)
+check("page number over it", [ln for ln in ppb.place_number_column(["57", "1", "9", ",24", "2", "3", *lists]) if ln],
+      numbered)
+short = ["1", "9", "2", *lists]
+check("a column short of a label leaves the page", ppb.place_number_column(short), short)
+
+# What a scan makes of the Down heading is no part of the clue under it.
+check("a heading's scraps", ppb.is_page_scrap("i be oecleu al ee RS Si aes"), True)
+check("a clue's words", ppb.is_page_scrap("papers from the oecleu"), False)
+check("a list's scraps", ppb.segment_clues(["29 Servant to be there (9)", "i be oecleu al ee", "2 Engineer's turn (6)"]),
+      ["29 Servant to be there (9)", "2 Engineer's turn (6)"])
+
+# A word diamond, 9x9: seven lights each way and no other shape.
+diamond = [(None, n) for n in (3, 5, 7, 9, 7, 5, 3)]
+check("word diamond", grid_verdict.screen_spec(diamond, diamond, 9), [])
+check("a diamond short of a light", bool(grid_verdict.screen_spec(diamond, diamond[1:], 9)), True)
+check("a diamond is no 15x15", bool(grid_verdict.screen_spec(diamond, diamond)), True)
 raise SystemExit(1 if failed else 0)

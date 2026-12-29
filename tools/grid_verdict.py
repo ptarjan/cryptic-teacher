@@ -87,7 +87,8 @@ MAX_TOTAL_SKEW = 24           # |across-down|; corpus max is exactly 24
 #: measured over the 224 blocked 13x13 grids on file (tools/data/known_grids/13x13.txt): 20-42 lights, totals
 #: 152-248, skew up to 20. A barred grid (books.json "grid": "barred") has no black squares, so the blocked
 #: totals and skew say nothing of it and its size is not printed: only the light count and BARRED_SIDE hold.
-SPEC_LIMITS = {15: (MIN_LIGHTS, CELL_TOTAL_RANGE, MAX_TOTAL_SKEW), 13: (20, (150, 250), 20),
+#: The 9x9 is the word diamond alone: lights of 3, 5, 7, 9, 7, 5 and 3 each way, 39 cells across and 39 down.
+SPEC_LIMITS = {15: (MIN_LIGHTS, CELL_TOTAL_RANGE, MAX_TOTAL_SKEW), 13: (20, (150, 250), 20), 9: (14, (78, 78), 0),
                "barred": (MIN_LIGHTS, None, None)}
 BARRED_SIDE = 16              # the longest light a barred grid on the Listener books' shelf could hold
 FLAG_SKEW = 12                # soft flag; corpus median is 2

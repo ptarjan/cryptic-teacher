@@ -94,6 +94,7 @@ import enumeration as enumerations
 import book_mends
 import book_text
 import clue_text
+import light_spec
 import ocr_clues
 
 FORM_FEED = "\f"
@@ -284,11 +285,16 @@ LABEL_SPACED_RE = re.compile(r"(?<=, )[1Il|] ?(?=\d(?:ac|dn)\b)")
 LABEL_ONE_RE = re.compile(r"(?<=, )(\d)[Il|](?=(?:ac|dn)\b)")
 
 
+#: The count of a clue that answers two lights apart, "(8 and 8)" or "(3,6 and 5,4)": the comma every other source sets.
+APART_COUNT_RE = re.compile(r"\((\d{1,2}(?:,\d{1,2})*)\s+and\s+(\d{1,2}(?:,\d{1,2})*)\)(?=\s*$)", re.MULTILINE)
+
+
 def mend_marks(leaf: str) -> str:
     """`leaf` with the slips of its counts, numbers and cross-references that
     only have one reading put right before the shared pipeline reads it."""
     leaf = clue_text.latin_from_cyrillic(leaf)
     leaf = BROKEN_LINE_COUNT_RE.sub(lambda m: f"({m[1]}{m[2] or m[3]}{m[4]})", leaf)
+    leaf = APART_COUNT_RE.sub(r"(\1,\2)", leaf)
     leaf = ODD_MARK_COUNT_RE.sub(clue_text.count_marks_as_commas, leaf)
     leaf = RULE_AFTER_NUMBER_RE.sub(r"\1 ", leaf)
     leaf = SMALL_I_OPENS_RE.sub("", leaf)
@@ -593,6 +599,68 @@ def section_byline(leaf: str, codes: dict[str, str]) -> str | None:
 #: A section page saying its group is the book's quick crosswords (the Herald books' Locum: "every quirky quick
 #: crossword in The Herald"): plain definitions, not cryptics.
 QUICK_SECTION_RE = re.compile(r"\bquirky\s+quick", re.IGNORECASE)
+
+
+#: A line of a page's number column: one clue's label ("7", "25 and 16"), or the rest of the label above it (",24").
+NUMBER_LINE_RE = re.compile(r"^,?\s*\d{1,2}(?:\s*(?:,|&|\band\b)\s*\d{1,2})*$")
+
+
+def _unnumbered_clues(lines: list[str]) -> list[str] | None:
+    """The clues of a list printed with no numbers, each on one line: a clue ends at its count or is a "See N".
+    None when a line opens with a number or the list ends inside a clue."""
+    out, open_ = [], []
+    for line in lines:
+        text = " ".join(line.split())
+        if not text:
+            continue
+        if not open_ and text[0].isdigit():
+            return None
+        open_.append(text)
+        if ENUMERATION_RE.search(open_[-1]) or len(open_) == 1 and light_spec.SEE_RE.match(text):
+            out.append(" ".join(open_))
+            open_ = []
+    return None if open_ else out
+
+
+def place_number_column(lines: list[str]) -> list[str]:
+    """`lines` with each clue's number put before it, for a page whose scan read the clue numbers as a column of
+    their own above the Across heading. Only where the column is two rising runs, Across and Down, and each holds
+    exactly as many labels as its list holds clues; any other page is returned as it is."""
+    heads = [(i, h) for i, ln in enumerate(lines) if (h := clue_text.tolerant_heading(ln))]
+    if [h for _, h in heads] != ["ACROSS", "DOWN"]:
+        return lines
+    across_at, down_at = (i for i, _ in heads)
+    labels: list[str] = []
+    start = across_at
+    for i in range(across_at - 1, -1, -1):
+        text = " ".join(lines[i].split())
+        if text and not NUMBER_LINE_RE.match(text):
+            break
+        if text:
+            labels.insert(0, text)
+            start = i
+    joined: list[str] = []
+    for label in labels:
+        if label.startswith(",") and joined:
+            joined[-1] += label
+        else:
+            joined.append(label)
+    firsts = [int(re.match(r",?\s*(\d+)", label).group(1)) for label in joined]
+    falls = [i for i in range(1, len(firsts)) if firsts[i] <= firsts[i - 1]]
+    # The page's own number stands over its column: a fall right after it is not the lists'.
+    if len(falls) == 2 and falls[0] == 1:
+        joined, falls = joined[1:], [falls[1] - 1]
+    if len(falls) != 1:
+        return lines
+    end = len(lines)
+    while end > down_at and re.fullmatch(r"\s*(?:\d{1,3}\s*)?", lines[end - 1]):
+        end -= 1  # the page number
+    lists = [_unnumbered_clues(lines[across_at + 1:down_at]), _unnumbered_clues(lines[down_at + 1:end])]
+    sides = [joined[:falls[0]], joined[falls[0]:]]
+    if any(clues is None or len(clues) != len(side) for clues, side in zip(lists, sides)):
+        return lines
+    numbered = [[f"{label} {clue}" for label, clue in zip(side, clues)] for side, clues in zip(sides, lists)]
+    return [*lines[:start], lines[across_at], *numbered[0], lines[down_at], *numbered[1], *lines[end:]]
 
 
 def find_content_start(lines: list[str]) -> tuple[int, str]:
@@ -983,6 +1051,13 @@ def order_lines(lines: list[str]) -> list[str]:
     return out
 
 
+def is_page_scrap(text: str) -> bool:
+    """Whether `text`, read before a clue's number, is what a scan makes of a heading or a smudge
+    ("i be oecleu al ee"): no count, a made-up word of four letters or more, and no real one."""
+    long = re.findall(r"[^\W\d_]{4,}", text)
+    return bool(long) and not ENUMERATION_RE.search(text) and not any(ocr_clues.is_word(w.lower()) for w in long)
+
+
 def segment_clues(lines: list[str]) -> list[str]:
     """Join wrapped lines into one raw chunk per clue, boundary-anchored on
     the enumeration (or a "See N" cross-reference) at the END of a clue,
@@ -1010,6 +1085,8 @@ def segment_clues(lines: list[str]) -> list[str]:
             held = _opening_number(current[0])
             if held is not None and above > held:
                 chunks.append(" ".join(current))
+                current = []
+            elif held is None and is_page_scrap(" ".join(current)):
                 current = []
         current.append(line)
         if ENUMERATION_RE.search(line) or SEE_REFERENCE_RE.match(line):
@@ -1148,7 +1225,7 @@ def cut_by_shape(clues: list[dict]) -> int | None:
 def drop_page_scrap(across: list[dict], down: list[dict]) -> None:
     """Drop, in place, a list's last chunk when it is the page's noise ("aes",
     "eo 20 Aire One"): no number and no count, four words at most, none of
-    five letters that anyone knows, and the lists are a symmetric grid's
+    five letters that anyone knows, or is_page_scrap, and the lists are a symmetric grid's
     without it. A clue that lost its count is a light, and dropping it would
     leave its opposite unpaired. In the other list a linked clue's lights, the
     ones that stand under no number of their own included, are of unknown length;
@@ -1158,8 +1235,8 @@ def drop_page_scrap(across: list[dict], down: list[dict]) -> None:
         if not clues or clues[-1]["number"] or clues[-1]["enumeration"]:
             continue
         words = re.findall(r"[A-Za-z]+", clues[-1]["clue"])
-        if SEE_REFERENCE_RE.match(clues[-1]["clue"]) or len(words) > 4 \
-                or any(len(w) >= 5 and ocr_clues.is_word(w.lower()) for w in words):
+        if SEE_REFERENCE_RE.match(clues[-1]["clue"]) or not is_page_scrap(clues[-1]["clue"]) and (
+                len(words) > 4 or any(len(w) >= 5 and ocr_clues.is_word(w.lower()) for w in words)):
             continue
         scrap = clues.pop()
         if clues_only.implausible_lengths(*(_lengths(side) if side is clues else _light_lengths(side)
@@ -1169,7 +1246,7 @@ def drop_page_scrap(across: list[dict], down: list[dict]) -> None:
 
 def build_puzzle(seq_number: int, clue_leaf_idx: int, trailing_idxs: list[int],
                   leaves: list[str], section: str | None = None) -> dict:
-    raw_lines = tidy_leaf(leaves[clue_leaf_idx]).split("\n")
+    raw_lines = place_number_column(tidy_leaf(leaves[clue_leaf_idx]).split("\n"))
     content_start, mode = find_content_start(raw_lines)
     first = leaves[clue_leaf_idx].split("\n")[0].strip()
     raw_number_ocr = first or None
