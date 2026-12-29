@@ -241,4 +241,8 @@ STANDS = {
     # clues file; no reading changes, and no other refused number is rejoined.
     "14b5974f1382106e": "091804815e438dfb",  # the readKey: laptop_ocr.read_key, warm_first
     "3f5880d267d25288": "52284f98c3f1cb89",  # file_gale_listener's join_key
+    # Rules for typed pages on top of the above (more preamble wordings in source_rows.COUNTS_STATED, square labels and
+    # clueless lights in puzzle_integrity.py, rows in the Listener tables looked up by puzzle id): asked when a typed
+    # puzzle is filed or checked, never of a scanned page's own reading. So no read or join changes.
+    "c522d38a927a1c44": "091804815e438dfb",  # the readKey: laptop_ocr.read_key, warm_first
 }

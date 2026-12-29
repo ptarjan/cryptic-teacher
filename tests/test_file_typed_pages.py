@@ -2347,6 +2347,23 @@ def test_a_pointer_set_oddly_and_a_theme_number_before_a_stop_are_read():
     assert not ftp.refers("Eloper in 17 22 (19)?", "4", 5, "15-across", {15, 19})
 
 
+def test_a_count_with_its_bracket_typed_as_a_9_and_a_count_of_two_cuttings_are_read():
+    import file_trove_puzzles as ftp
+    got = ftp.typed_pointers({"3-down": ("Rules the singer breaks 96)", ""), "5-down": ("Low (in the 19) 95)", ""),
+                              "6-down": ("Born (1896)", ""), "7-down": ("Room 9 (see 93)", "")})
+    assert got["3-down"] == ("Rules the singer breaks", "6") and got["5-down"] == ("Low (in the 19)", "5")
+    assert got["6-down"] == ("Born (1896)", "") and got["7-down"] == ("Room 9 (see 93)", "")
+    either = {"1-down": ("Dress for dinner (3, 3 or 6)", None), "2-down": ("Stupid. (4/2, 2).", None),
+              "3-down": ("One part (5/5)", None), "4-down": ("Odd (3 or 4)", None), "5-down": ("Plain (6)", "6")}
+    laid, printed = typed.alternative_counts(either)
+    assert laid["1-down"] == ("Dress for dinner", "6") and laid["2-down"] == ("Stupid.", "4")
+    assert printed == {"1-down": "Dress for dinner (3, 3 or 6)", "2-down": "Stupid. (4/2, 2)"}
+    assert [laid[k] for k in ("3-down", "4-down", "5-down")] == [either[k] for k in ("3-down", "4-down", "5-down")]
+    puzzle = {"entries": [{"number": 1, "direction": "down", "clue": {"text": "Dress for dinner", "enumeration": "6"}}]}
+    typed.keep_alternatives(puzzle, printed)
+    assert puzzle["entries"][0]["clue"] == {"text": "Dress for dinner (3, 3 or 6)", "pairedCount": True}
+
+
 def test_a_look_decides_between_two_readings_our_page_spells_and_labels_a_bare_tail():
     a, b = {"17-down": ("Thou shoulds't be", "6")}, {"17-down": ("Thou shouldst be", "6")}
     clues, _, _, lines = settled(a, b, prints=lambda text: True, looks={"c": a})

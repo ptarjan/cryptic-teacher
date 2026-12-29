@@ -9941,8 +9941,8 @@ def sunday_anchor_offsets():
 
 
 def sunday_offset_off(n, day):
-    """Why No `n` cannot be the Sunday Times of `day`, or None: its offset from the weekly count (a week a number) falls only,
-    one for each week with no puzzle, so it lies between the offsets of the dated anchors either side (sunday_anchor_offsets);
+    """Why No `n` cannot be the Sunday Times of `day`, or None: its offset from the weekly count (a week a number) falls, one
+    for each week with no puzzle (and rose once, a number skipped in autumn 1973), so it lies between the offsets of the dated anchors either side (sunday_anchor_offsets);
     a number outside is a misread (the page's "Crossword No N-1" over last week's answers, read for the title: 1971-01-10
     filed 2393 for 2394, 1970-12-20 2391 for 2392, 1984-08-19 3040 for 3041). Dates outside the anchors are none of its."""
     anchors = sunday_anchor_offsets()
@@ -9955,7 +9955,7 @@ def sunday_offset_off(n, day):
     if lo <= offset <= hi:
         return None
     return (f"No {n} on {day} is {offset:+d} from the weekly count, outside the {lo:+d}..{hi:+d} the anchors "
-            f"{before[-1][0]} and {after[0][0]} allow: a misread title, the offset only falls")
+            f"{before[-1][0]} and {after[0][0]} allow: a misread title")
 
 
 def sunday_count_off(n, day, held):

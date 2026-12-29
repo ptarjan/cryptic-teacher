@@ -2598,6 +2598,34 @@ def replaced(copy_, puzzle, compound):
     return out, changed
 
 
+#: A closing count that offers two cuttings of one total, "(3, 3 or 6)", "(4/2, 2)": no `enumeration` holds both.
+ALTERNATIVE_COUNT = re.compile(r"\s*\(\s*(\d{1,2}(?:\s*[,\-]\s*\d{1,2})*(?:\s*(?:\bor\b|/)\s*\d{1,2}(?:\s*[,\-]\s*\d{1,2})*)+)\s*\)(?=[.?!]?$)")
+
+
+def alternative_counts(clues):
+    """(`clues` ({light: (text, count)}), {light: line}) with each ALTERNATIVE_COUNT whose cuttings add up alike taken off
+    its words and counted as that total, so the light is laid and checked; `line` is the clue as printed, which
+    keep_alternatives files whole."""
+    out, printed = dict(clues), {}
+    for light, (text, count) in clues.items():
+        m = not count and ALTERNATIVE_COUNT.search(text)
+        if not m:
+            continue
+        cuts = [tuple(map(int, re.findall(r"\d+", part))) for part in re.split(r"\bor\b|/", m[1])]
+        if len({sum(cut) for cut in cuts}) == 1 and len(set(cuts)) > 1:
+            out[light] = text[:m.start()], str(sum(cuts[0]))
+            printed[light] = text[:m.end()]
+    return out, printed
+
+
+def keep_alternatives(puzzle, printed):
+    """`puzzle` with each light of alternative_counts' `printed` filed as printed: the two counts on its words, marked
+    `pairedCount` so no writer cuts one, and no `enumeration`."""
+    for e in puzzle["entries"]:
+        if line := printed.get(held_copies.light_of(e)):
+            e["clue"] = {"text": line, "pairedCount": True}
+
+
 def paired_brackets(puzzle, by):
     """Mark `pairedCount` on each clue whose words end in a second bracket the print sets beside its count: `enumeration`
     fills the light, the other bracket is another clue's number (Listener 1159's "' This hidden tide of tears ' (21) (3)",
@@ -5052,9 +5080,10 @@ def main(argv=None):
             return
         clues, by, alike, _ = got
         clues = ftp.typed_pointers({light: (linked_form(light, text), count) for light, (text, count) in clues.items()})
+        laid, either = alternative_counts(clues)
         grids = typed_grids(args.readings, stem_of[pid])
         drawn = typed_grid(None, grids)[0] if grids else None
-        verdict, puzzle, _ = ftp.consider(d, {}, typed=(clues, alike), drawn=drawn)
+        verdict, puzzle, _ = ftp.consider(d, {}, typed=(laid, alike), drawn=drawn)
         if puzzle is None:
             row["result"] = "gate: " + str(verdict.get("pending") or verdict.get("refused") or verdict.get("skip"))[:300]
             return
@@ -5063,6 +5092,7 @@ def main(argv=None):
             return
         import repair_fetched
         repair_fetched.self_clue_tails(puzzle)  # a further light with a clue of its own is an answer of its own too
+        keep_alternatives(puzzle, either)
         # a head's further numbers and a tail's label ("(21, 23) See 19") are the group's, not words of the clue
         linked = {i for e in puzzle["entries"] for i in e.get("group") or ()}
         if lost := reworded(puzzle, relaid_numbers(puzzle, {light: LINKED_NUMBERS.sub("", text) if light in linked else text
