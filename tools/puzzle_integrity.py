@@ -1055,8 +1055,8 @@ UNNUMBERED_CLUES = re.compile(r"\b(\d+)\s+unnumbered\s+clues\b", re.I)
 
 def no_number_faults(puzzle):
     """What is wrong with the `unnumbered` lights: they are exactly the lights a clue line tied to no light is for
-    (`looseClues`), as many as the lines, and as the preamble counts unnumbered clues. check_numbering holds the numbers
-    filed for them to their places in the grid."""
+    (`looseClues`), as many as the lines, and as the preamble counts unnumbered clues. The numbers filed for them
+    are held to their places in the grid."""
     flagged = [e for e in puzzle.get("entries") or [] if "unnumbered" in e]
     if not flagged:
         return []
@@ -1068,6 +1068,11 @@ def no_number_faults(puzzle):
     lines = len(puzzle.get("offGrid") or ())
     if said != {len(flagged)} or lines != len(flagged):
         out.append(f"{len(flagged)} unnumbered lights and {lines} clue lines, where the preamble counts {sorted(said)}")
+    # check_numbering compares numbers, directions and lengths only, so two such lights of one length could swap.
+    last = max((int(n) for row in puzzle["squareLabels"] for n in row if n.isdigit()), default=0)
+    placed = sorted(flagged, key=lambda e: (e["direction"], e["position"]["y"], e["position"]["x"]))
+    if [e.get("number") for e in placed] != list(range(last + 1, last + 1 + len(placed))):
+        out.append(f"unnumbered lights take the numbers after {last}, the across ones in reading order and then the down")
     return out
 
 
