@@ -22,7 +22,8 @@
   "check": "grid rebuilt from the blog's light list (unique); every answer written into it with each crossing agreeing"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -91,7 +92,6 @@
      "definitionFit": "The cat-o'-nine-tails was a knotted whip used for flogging, the instrument that left stripes, or weals, on a back."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "striped"
@@ -150,7 +150,6 @@
      "definitionFit": "A capital offence is a crime for which the penalty is execution, so committing it is a thing one could die for."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "die"
@@ -203,7 +202,6 @@
      "definitionFit": "Turin is a major city in northwest Italy, capital of Piedmont."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "Go"
     }
@@ -256,7 +254,6 @@
      "definitionFit": "A nomination is the putting forward of someone for a post, a proposal of their name."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Thought"
     }
@@ -302,7 +299,6 @@
      "definitionFit": "Newgate was London's notorious jail for centuries until it was demolished in 1904."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "tortured"
     }
@@ -335,33 +331,40 @@
      }
     ],
     "wordplay": {
-     "op": "charade",
+     "op": "cycling",
      "indicators": [
       {
        "text": "exchanged",
-       "note": "exchanged means the two words swap places once each has been replaced"
+       "at": 10,
+       "note": "things exchanged trade places, so the piece at the back comes round to the front"
       }
      ],
      "parts": [
       {
-       "words": "link",
-       "gives": "TIE",
-       "note": "a tie is a link or bond"
-      },
-      {
-       "words": "Cuff",
-       "gives": "CLIP",
-       "note": "to cuff and to clip both mean to strike lightly"
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Cuff",
+         "at": 0,
+         "gives": "CLIP",
+         "note": "to cuff and to clip both mean to strike lightly"
+        },
+        {
+         "words": "link",
+         "at": 5,
+         "gives": "TIE",
+         "note": "a tie is a link or bond"
+        }
+       ]
       }
      ]
     },
     "explanation": {
      "surface": "A man swaps his cufflinks for a different piece of jewellery.",
-     "walkthrough": "'Cuff link' reads as one item, but each word is swapped for a synonym and the pair change order.",
-     "definitionFit": "A tie clip holds a necktie to the shirt and, like cufflinks, is a piece of men's dress jewellery."
+     "walkthrough": "'Cuff link' reads as one item, but the two words are separate pieces; 'another' nods to the cuff link being an accessory too.",
+     "definitionFit": "It holds a necktie to the shirt and, like cufflinks, is a piece of men's dress jewellery."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "Cuff"
     }
@@ -410,7 +413,6 @@
      "definitionFit": "To idle is to spend time doing little or nothing, so someone who idled did less work."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "misdirectedWord": "Mostly"
     }
@@ -477,7 +479,6 @@
      "definitionFit": "A soap opera is a serialised domestic TV or radio drama, named for the soap firms that once sponsored them."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "God"
     }
@@ -528,7 +529,6 @@
      "definitionFit": "Departmentally is an adverb meaning by or in terms of departments, the separate sections of an organisation."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "match"
     }
@@ -580,7 +580,6 @@
      "definitionFit": "Purim is the spring holiday commemorating the deliverance of the Jews told in the Book of Esther."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "Uniform"
     }
@@ -630,7 +629,6 @@
      "definitionFit": "The wheelbase, the distance between front and rear axles, is a measurable property of any car or lorry."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "with"
     }
@@ -681,7 +679,6 @@
      "definitionFit": "Something tenantable is in a fit state to be occupied by a tenant, so it can be rented."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "Note"
     }
@@ -732,7 +729,6 @@
      "definitionFit": "The toga was the draped woollen robe worn by citizens of ancient Rome."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "never"
     }
@@ -800,7 +796,6 @@
      "definitionFit": "A left-winger holds views on the left of politics, as a socialist does."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "franc"
     }
@@ -864,7 +859,6 @@
      "definitionFit": "A ladette is a young woman who behaves in a loud, boisterous, hard-drinking way associated with lads."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "returned"
     }
@@ -902,7 +896,6 @@
      "definitionFit": "A deliverer frees people from danger or captivity, which is what a saviour does."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "hepatectomy"
@@ -950,7 +943,6 @@
      "definitionFit": "A pretext is a false reason offered to justify an action, an excuse for doing it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "acting"
     }
@@ -1012,7 +1004,6 @@
      "definitionFit": "A fall-off is a noun for a reduction or decrease, the same as a decline."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "following"
     }
@@ -1061,7 +1052,6 @@
      "definitionFit": "Finnish is the Uralic language spoken in Finland."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Polish"
@@ -1115,7 +1105,6 @@
      "definitionFit": "A cottage is a small house, typically in the country."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "Aviary"
     }
@@ -1167,7 +1156,6 @@
      "definitionFit": "A crouton is a small cube of fried or toasted bread served floating in soup."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "soup"
@@ -1216,7 +1204,6 @@
      "definitionFit": "Envy is one of the seven deadly sins in Christian teaching."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "reduced"
     }
@@ -1268,7 +1255,6 @@
      "definitionFit": "Bitter, the British ale, is an example of an alcoholic drink, which is an intoxicant."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "misdirectedWord": "bitter"
     }
@@ -1319,7 +1305,6 @@
      "definitionFit": "The agora was the public open space used for markets and assemblies in an ancient Greek city."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "old"
     }
@@ -1365,7 +1350,6 @@
      "definitionFit": "Peru is a nation on the Pacific coast of South America."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "A"
     }
@@ -1421,7 +1405,6 @@
      "definitionFit": "A careerist is someone mainly focused on advancing up the ladder at work, so getting promoted matters most."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "run"
     }
@@ -1477,7 +1460,6 @@
      "definitionFit": "A growl is a low, menacing noise made by an angry dog, a threatening sound."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -1538,7 +1520,6 @@
      "definitionFit": "Rough-and-ready means makeshift and unrefined, which is what crude describes."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "Crude"
     }

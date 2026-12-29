@@ -22,7 +22,8 @@
   "check": "grid rebuilt from the blog's light list (unique); every answer written into it with each crossing agreeing"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -92,7 +93,6 @@
      "definitionFit": "A zumbooruck is a small swivel gun once mounted on a camel's back, so it is a kind of light artillery piece."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "shell"
     }
@@ -120,13 +120,6 @@
     ],
     "wordplay": {
      "op": "charade",
-     "indicators": [
-      {
-       "text": "exchanged",
-       "at": 34,
-       "note": "exchanged says the two pieces swap places, so the one for question comes before the one for see"
-      }
-     ],
      "parts": [
       {
        "op": "deletion",
@@ -134,7 +127,7 @@
         {
          "text": "Most of",
          "at": 0,
-         "note": "most of means the word is taken without its final letter"
+         "note": "most of a word is all but its final letter"
         }
        ],
        "parts": [
@@ -150,25 +143,41 @@
        ]
       },
       {
-       "words": "question",
-       "at": 25,
-       "gives": "QU"
-      },
-      {
-       "words": "see",
-       "at": 21,
-       "gives": "ELY",
-       "note": "Ely is a cathedral city and bishop's see in Cambridgeshire"
+       "op": "cycling",
+       "indicators": [
+        {
+         "text": "exchanged",
+         "at": 34,
+         "note": "things exchanged trade places, so the piece at the back comes round to the front"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "see",
+           "at": 21,
+           "gives": "ELY",
+           "note": "Ely is a cathedral city and bishop's see in Cambridgeshire, England"
+          },
+          {
+           "words": "question",
+           "at": 25,
+           "gives": "QU"
+          }
+         ]
+        }
+       ]
       }
      ]
     },
     "explanation": {
      "surface": "Most of an elite set has seen its questions swapped in an unusual manner.",
-     "walkthrough": "'Most of' UNIT gives UNI; ELY (see) and QU (question) appear in that order in the clue but are 'exchanged', so QU comes first: UNI-QU-ELY.",
-     "definitionFit": "Uniquely means in a way unlike any other, so in a singular or remarkable manner."
+     "walkthrough": "'See' is a noun here, the seat of a bishop.",
+     "definitionFit": "Something done in a way unlike any other is done in a singular, remarkable manner."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "see"
     }
@@ -206,7 +215,6 @@
      "definitionFit": "The same three letters name the supporting undergarment and, in South African township slang, a brother or mate."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "bosom"
@@ -254,7 +262,6 @@
      "definitionFit": "An ormer is an abalone, an edible Channel Islands mollusc with an ear-shaped, mother-of-pearl shell."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -332,7 +339,6 @@
      "definitionFit": "To unclasp something, such as a bag or a necklace, is to open its fastening."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "forward"
     }
@@ -400,7 +406,6 @@
      "definitionFit": "Otto Klemperer was a celebrated German conductor, famous for his Beethoven and Mahler recordings."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "conductor"
     }
@@ -459,7 +464,6 @@
      "definitionFit": "Nole, or noll, is an old word for the head or its crown, used by Shakespeare in A Midsummer Night's Dream."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "crown"
     }
@@ -518,7 +522,6 @@
      "definitionFit": "Nowhere near means not at all close to, so a thing nowhere near a goal is a long way off it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "presents"
@@ -565,7 +568,6 @@
      "definitionFit": "Limbus is a variant of limbo, which also has the general sense of confinement or a place of imprisonment."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "wing"
     }
@@ -639,7 +641,6 @@
      "definitionFit": "Viraemic describes the presence of viruses in the blood, a viraemia being a viral infection of the bloodstream."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "Shrew"
     }
@@ -707,7 +708,6 @@
      "definitionFit": "To enwomb is an old word for enclosing as if in a womb, so to hold or contain."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "cycling"
     }
@@ -771,7 +771,6 @@
      "definitionFit": "Hum is informal British for a bad smell, so a hummer is something giving off a stench."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "misdirectedWord": "topless"
     }
@@ -845,7 +844,6 @@
      "definitionFit": "Mumblety-peg is a traditional American game in which players flip or throw a pocketknife so that its blade sticks in the ground."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Universal"
     }
@@ -908,7 +906,6 @@
      "definitionFit": "Amplexus is the mating clasp of frogs and toads, the male gripping the female; a zoological term for that embrace."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "without"
     }
@@ -989,7 +986,6 @@
      "definitionFit": "Clamjamphrie is a Scottish word for rubbish or worthless odds and ends, also used of riff-raff."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "Keith's"
     }
@@ -1051,7 +1047,6 @@
      "definitionFit": "An acaridean is a member of the order of mites and ticks, so a tick is one example of it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "tick"
@@ -1144,7 +1139,6 @@
      "definitionFit": "A skirmish is a brief fight or minor battle, a small clash between forces."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "runners"
     }
@@ -1217,7 +1211,6 @@
      "definitionFit": "Leatherneck is a nickname for a US Marine, from the leather collar once worn as part of the uniform."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "front"
     }
@@ -1284,7 +1277,6 @@
      "definitionFit": "Hugeous is an archaic or jocular word for huge, so 'once-massive' flags an old-fashioned synonym."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "separate"
     }
@@ -1353,7 +1345,6 @@
      "definitionFit": "Georges de La Tour was a seventeenth-century French painter known for candlelit scenes, so he is one example."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "extremely"
     }
@@ -1400,7 +1391,6 @@
      "definitionFit": "The Lagting was the upper division of Norway's parliament, the Storting, so it served as a legislative second house."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "chamber"
@@ -1460,7 +1450,6 @@
      "definitionFit": "A far cry is an idiom for something very different, so it names a wide gap between two things."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Cook"
     }
@@ -1513,7 +1502,6 @@
      "definitionFit": "Fango is clay or mud from thermal springs, used in spa treatments, the Italian word for mud."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "absurd"
     }
@@ -1577,7 +1565,6 @@
      "definitionFit": "The hoopoe is a crested bird with barred black-and-white wings, found across Europe, Africa and Asia."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "beds"
     }
@@ -1639,7 +1626,6 @@
      "definitionFit": "Ornithic means relating to birds, and the kiwi is a flightless bird, so the definition works by example."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Kiwis"
@@ -1693,7 +1679,6 @@
      "definitionFit": "Char is old British slang for a cup of tea, as in 'a cup of char'."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Char"
@@ -1747,7 +1732,6 @@
      "definitionFit": "Brog is a Scots word for an awl or bradawl, a pointed tool for boring small holes."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "John"
     }
@@ -1821,7 +1805,6 @@
      "definitionFit": "Nostopathy is a morbid dread of returning to familiar places, from Greek nostos, a homecoming, plus pathos, suffering."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "trifle"
     }

@@ -23,7 +23,8 @@
   "check": "grid rebuilt from the blog's light list (unique); every answer written into it with each crossing agreeing"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -74,7 +75,6 @@
      "definitionFit": "Saying cheers is a casual British way of expressing gratitude to someone."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Cheers"
     }
@@ -121,7 +121,6 @@
      "definitionFit": "A reverberating sound repeats what was said, so a repeat and a reverberation are synonyms."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "content"
     }
@@ -177,7 +176,6 @@
      "definitionFit": "A disease that suddenly spreads through a community is an outbreak on a wide scale."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "Half-stopping"
     }
@@ -243,7 +241,6 @@
      "definitionFit": "This is a barkless hunting breed originating in central Africa."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "state"
     }
@@ -315,7 +312,6 @@
      "definitionFit": "Bees are social insects that work together, and a place housing their hives is where they live."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "social"
@@ -381,7 +377,6 @@
      "definitionFit": "Something flat and uninspired is dull, lacking any sparkle or brilliance."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "book"
     }
@@ -441,7 +436,6 @@
      "definitionFit": "A fielder belongs to the team that is out in the field rather than batting, hence not in."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "in"
@@ -506,7 +500,6 @@
      "definitionFit": "Pulses are the dried seeds of legumes, such as lentils and garbanzo beans."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "Pulse"
     }
@@ -554,7 +547,6 @@
      "definitionFit": "Peachy is informal for fine or splendid, as in 'everything's just peachy'."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "training"
     }
@@ -604,7 +596,6 @@
      "definitionFit": "Dope is slang for information or the inside story, and 'generally' marks the broad, informal sense."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "grass"
     }
@@ -665,7 +656,6 @@
      "definitionFit": "Wagner's Ring cycle comprises four operas, and The Valkyrie is the second part of it."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "Cycle"
     }
@@ -730,7 +720,6 @@
      "definitionFit": "Asylum is refuge or protection, especially that granted to a refugee by a state."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "unknown"
     }
@@ -785,7 +774,6 @@
      "definitionFit": "These are unwelcome deposits of fat at the hips, literally a bit on the side of the body."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "side"
@@ -814,13 +802,6 @@
     ],
     "wordplay": {
      "op": "charade",
-     "indicators": [
-      {
-       "text": "exchanged",
-       "at": 40,
-       "note": "exchanged says the two words skilful and solvers swap places in the build"
-      }
-     ],
      "parts": [
       {
        "op": "deletion",
@@ -828,7 +809,7 @@
         {
          "text": "finish off",
          "at": 8,
-         "note": "to finish off a word here is to remove its finish, the final letter of the post word"
+         "note": "with the finish off, a word loses its final letter"
         }
        ],
        "parts": [
@@ -844,25 +825,42 @@
        ]
       },
       {
-       "words": "solvers",
-       "at": 32,
-       "gives": "YOU",
-       "note": "the solvers are addressed as you"
-      },
-      {
-       "words": "skilful",
-       "at": 24,
-       "gives": "SLY",
-       "note": "sly means cunning or skilful"
+       "op": "cycling",
+       "indicators": [
+        {
+         "text": "exchanged",
+         "at": 40,
+         "note": "things exchanged trade places, so the piece at the back comes round to the front"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "skilful",
+           "at": 24,
+           "gives": "SLY",
+           "note": "sly can mean cunning or skilful"
+          },
+          {
+           "words": "solvers",
+           "at": 32,
+           "gives": "YOU",
+           "note": "the setter addresses the solvers as you"
+          }
+         ]
+        }
+       ]
       }
      ]
     },
     "explanation": {
      "surface": "Cheerfully finishing off a post once clever solvers have swapped answers.",
-     "definitionFit": "Doing something joyfully means doing it with delight and gladness."
+     "walkthrough": "'Finish off' looks like a verb, to complete, but it is a finish that comes off.",
+     "definitionFit": "Doing something with delight and gladness is doing it in a happy way."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "post"
     }
@@ -916,7 +914,6 @@
      "definitionFit": "A narrow opening or crack in rock or a wall is a split."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "minister"
     }
@@ -986,7 +983,6 @@
      "definitionFit": "A well-argued conclusion is one based on sound reasoning, hence logical."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "cracking"
     }
@@ -1041,7 +1037,6 @@
      "definitionFit": "Voltage is electrical potential difference, which drives electric power."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "dog's"
     }
@@ -1116,7 +1111,6 @@
      "definitionFit": "This weed with yellow flowers belongs to the composite family, Asteraceae, the daisy family."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "Daisy's"
     }
@@ -1182,7 +1176,6 @@
      "definitionFit": "Edgy means tense or on edge, and the superlative is the most nervous."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "side"
     }
@@ -1248,7 +1241,6 @@
      "definitionFit": "To have worked something out is to have seen it, as in 'I saw what you meant'."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "Saw"
     }
@@ -1301,7 +1293,6 @@
      "definitionFit": "Muppet is British slang for an idiot, from the puppet characters."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "total"
     }
@@ -1354,7 +1345,6 @@
      "definitionFit": "The highest vocal or instrumental register in music is the soprano part."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "range"
     }
@@ -1420,7 +1410,6 @@
      "definitionFit": "This is a female forename, borne for instance by the actress Bacall."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "network"
     }
@@ -1508,7 +1497,6 @@
      "definitionFit": "A conniption is an outburst of rage or hysteria, a fit of temper."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "Fit"
     }
@@ -1564,7 +1552,6 @@
      "definitionFit": "A layer of dirt or froth forming on the surface of a liquid is a thin film."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "film"
@@ -1630,7 +1617,6 @@
      "definitionFit": "Skew means slanting or askew, not balanced on both sides."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "top"
     }
@@ -1679,7 +1665,6 @@
      "definitionFit": "Wellie is informal British slang for vigour or force, especially accelerating hard."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "Spring"
     }
@@ -1745,7 +1730,6 @@
      "definitionFit": "Both mean hugged tightly."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "finally"
     }

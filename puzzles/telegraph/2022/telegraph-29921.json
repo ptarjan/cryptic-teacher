@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -64,7 +65,6 @@
      "definitionFit": "Successive things come in an unbroken sequence, each after the last."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "win"
     }
@@ -130,7 +130,6 @@
      "definitionFit": "A sculptor carves or models statues and other three-dimensional forms."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "figures"
     }
@@ -198,7 +197,6 @@
      "definitionFit": "Custom means a shop's business from its regular patrons, its trade."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "United"
     }
@@ -254,7 +252,6 @@
      "definitionFit": "In British English a rubber is a pencil eraser."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "Rubber"
     }
@@ -295,7 +292,6 @@
      "definitionFit": "Paramedics carry patients on a frame that supports the casualty's body."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Support"
@@ -355,7 +351,6 @@
      "definitionFit": "Eighteen is a number, ten plus eight."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Number"
     }
@@ -414,7 +409,6 @@
      "definitionFit": "A pass is a gap or route that crosses a mountain range."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "intermittently"
     }
@@ -467,7 +461,6 @@
      "definitionFit": "Parallel bars are a gymnastic apparatus of two raised rails side by side."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "bars"
     }
@@ -535,7 +528,6 @@
      "definitionFit": "A skeleton is the bare outline or structure of something, like a body's bones."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "sides"
     }
@@ -583,7 +575,6 @@
      "definitionFit": "The upper floor of a house is a higher storey than the ground floor."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Curious"
     }
@@ -651,7 +642,6 @@
      "definitionFit": "A plot of land planted with flowers or vegetables is a typical garden."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "plot"
     }
@@ -710,7 +700,6 @@
      "definitionFit": "Property means real estate: fields, buildings or plots belonging to someone."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "limits"
     }
@@ -764,7 +753,6 @@
      "definitionFit": "Anyone who speaks, especially a lot, is a talker."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "offer"
     }
@@ -801,7 +789,6 @@
      "definitionFit": "The verb means keep secret; the noun is an animal pelt, two unrelated senses."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -867,7 +854,6 @@
      "definitionFit": "Someone who relies on or is under another person is reliant and lower in rank."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "sent"
     }
@@ -894,52 +880,56 @@
      }
     ],
     "wordplay": {
-     "op": "charade",
+     "op": "container",
      "indicators": [
       {
        "text": "skirting",
        "at": 25,
-       "note": "skirting means running along the edge, so the jeep's letters sit beside the smoky air word"
+       "note": "skirting means running round the edge, so one part lies on both sides of another"
       }
      ],
      "parts": [
       {
-       "words": "on",
-       "at": 9,
-       "gives": "RE",
-       "note": "re means on or concerning"
+       "op": "charade",
+       "parts": [
+        {
+         "words": "on",
+         "at": 9,
+         "gives": "RE",
+         "note": "re means on, in the sense of concerning"
+        },
+        {
+         "op": "middle",
+         "indicators": [
+          {
+           "text": "exposed",
+           "at": 12,
+           "note": "exposed means stripped of the outer covering, so the first and last letters go"
+          }
+         ],
+         "parts": [
+          {
+           "words": "jeep",
+           "at": 20
+          }
+         ]
+        }
+       ]
       },
       {
        "words": "smoky air",
        "at": 34,
        "gives": "FUG",
        "note": "fug is a stuffy, smoky atmosphere"
-      },
-      {
-       "op": "middle",
-       "indicators": [
-        {
-         "text": "exposed",
-         "at": 12,
-         "note": "exposed means stripped of its outer covering, so the jeep loses its first and last letters"
-        }
-       ],
-       "parts": [
-        {
-         "words": "jeep",
-         "at": 20
-        }
-       ]
       }
      ]
     },
     "explanation": {
      "surface": "A runaway on an open-topped jeep passes through hazy air.",
-     "walkthrough": "'exposed' strips JEEP to EE; 'skirting' sets EE alongside FUG, at its end.",
-     "definitionFit": "A refugee is someone who has fled, usually from war or persecution."
+     "walkthrough": "It is 'on' and the stripped 'jeep' together that do the skirting, not the jeep alone.",
+     "definitionFit": "Someone who has fled, usually from war or persecution, is a fugitive."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "exposed"
     }
@@ -987,7 +977,6 @@
      "definitionFit": "All people taken together, every single person."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "in"
     }
@@ -1034,7 +1023,6 @@
      "definitionFit": "Upstream means towards a river's source, opposite to its current."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "misdirectedWord": "erupts"
     }
@@ -1101,7 +1089,6 @@
      "definitionFit": "A cultivated person is refined and well schooled."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "Cultivated"
     }
@@ -1193,7 +1180,6 @@
      "definitionFit": "England is one of the nations making up the United Kingdom."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "close"
     }
@@ -1254,7 +1240,6 @@
      "definitionFit": "Decently means respectably, in accordance with good standards."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "going"
     }
@@ -1302,7 +1287,6 @@
      "definitionFit": "A drip is informal slang for a feeble, dull, spineless person."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "joke": "absurd"
     }
@@ -1360,7 +1344,6 @@
      "definitionFit": "A driven person is ambitious and relentlessly determined to succeed."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "household"
     }
@@ -1415,7 +1398,6 @@
      "definitionFit": "An insert is an extra leaflet or section placed inside a publication."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Still"
     }
@@ -1471,7 +1453,6 @@
      "definitionFit": "The area around the North Pole is the polar region at the top of the globe."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "briefly"
     }
@@ -1508,7 +1489,6 @@
      "definitionFit": "Spelt alike but said differently: an actor's arrival on stage, and to captivate."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -1573,7 +1553,6 @@
      "definitionFit": "A forest is a large area thickly covered with trees."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "Gathering"
     }
@@ -1639,7 +1618,6 @@
      "definitionFit": "The superlative of heavy describes whatever has the greatest weight."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -1688,7 +1666,6 @@
      "definitionFit": "A term is a word or expression used to name something."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Name"
@@ -1773,7 +1750,6 @@
      "definitionFit": "Distinctly means in a way that is plain and easy to perceive."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Clearly"
     }

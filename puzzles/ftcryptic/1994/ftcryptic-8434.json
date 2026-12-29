@@ -19,7 +19,8 @@
   "origin": "published"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -279,22 +280,28 @@
      "op": "charade",
      "indicators": [
       {
-       "text": "for a start",
-       "at": 52,
-       "note": "tells you which piece comes at the very beginning"
-      },
-      {
        "text": "to end",
        "at": 27,
-       "note": "tells you which piece comes at the finish"
+       "note": "to end tells you which piece comes at the finish"
       }
      ],
      "parts": [
       {
-       "words": "parking",
-       "at": 44,
-       "gives": "P",
-       "note": "P is the road-sign abbreviation for parking"
+       "op": "first",
+       "indicators": [
+        {
+         "text": "start",
+         "at": 58,
+         "note": "the first letter of the word it picks from"
+        }
+       ],
+       "parts": [
+        {
+         "words": "parking for a",
+         "at": 44,
+         "note": "P is the road-sign abbreviation for parking, and 'for a start' says it comes first"
+        }
+       ]
       },
       {
        "op": "reversal",
@@ -324,7 +331,7 @@
     },
     "explanation": {
      "surface": "Someone hopes environmental campaigners will calm a row about car parks.",
-     "walkthrough": "The surface runs 'Expecting' straight into 'conservationists', but it stands alone as a euphemism. The National Trust is a British heritage charity.",
+     "walkthrough": "The surface runs 'Expecting' straight into 'conservationists', but it stands alone as a euphemism.",
      "definitionFit": "A woman who is expecting is going to have a baby."
     },
     "features": {
