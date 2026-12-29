@@ -98,6 +98,22 @@ def test_what_the_base_already_had_is_not_refused(tmp_path, monkeypatch):
                                                  "tools/job.sh": "# moved down a line\n" + bad["tools/job.sh"]}) == []
 
 
+def test_a_web_app_the_site_build_would_refuse(tmp_path, monkeypatch):
+    real = sorted((push_checks.ROOT / "web/app").glob("*.js"))
+    app = {f"web/app/{f.name}": f.read_text(encoding="utf-8") for f in real}
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    monkeypatch.setattr(push_checks, "REPO", tmp_path)
+    push(tmp_path, app)
+    spare = app["web/app/newcomer.js"] + "  export const SPARE = 1;\n"
+    push(tmp_path, {"web/app/newcomer.js": spare})
+    found = push_checks.module_problems("HEAD^")
+    assert len(found) == 1 and "exports SPARE, which nothing imports" in found[0], found
+    push(tmp_path, {"web/app/newcomer.js": spare + "// more\n"})
+    assert push_checks.module_problems("HEAD^") == [], "the base already had it"
+    push(tmp_path, {"web/app/newcomer.js": "export const = ;\n"})
+    assert push_checks.module_problems("HEAD^"), "a module that does not parse"
+
+
 def test_a_puzzle_marked_unsolved_that_holds_an_answer(tmp_path, monkeypatch):
     path = "puzzles/telegraph/1950/telegraph-7688.json"
 

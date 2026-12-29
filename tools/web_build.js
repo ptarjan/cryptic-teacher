@@ -67,9 +67,12 @@ function stripHtml(html) {
   return out + html.slice(end);
 }
 
+// The module rules (tools/app_rules.js) web/app/ under `root` breaks, a line each: the build refuses any.
+const moduleFaults = (root) => faults(app.modules(root));
+
 /* {file name: contents} of everything the build writes. Throws on a module that breaks a rule (tools/app_rules.js). */
 function outputs(root) {
-  const wrong = faults(app.modules(root));
+  const wrong = moduleFaults(root);
   if (wrong.length) throw new Error("web/app/ breaks a module rule:\n  " + wrong.join("\n  "));
   const built = strip(app.read(root));
   const out = { "app.js": built };
@@ -86,6 +89,8 @@ if (require.main === module) {
   const [flag, file] = process.argv.slice(2);
   if (flag === "--html" && file) {
     fs.writeFileSync(file, stripHtml(fs.readFileSync(file, "utf8")));
+  } else if (flag === "--check" && file) {
+    console.log(moduleFaults(file).join("\n"));
   } else if (!flag) {
     // Renamed into place: a reader never sees half a file.
     for (const [name, text] of Object.entries(outputs(ROOT))) {
@@ -94,7 +99,7 @@ if (require.main === module) {
       fs.renameSync(part, path.join(ROOT, name));
     }
   } else {
-    console.error("usage: node tools/web_build.js [--html FILE]");
+    console.error("usage: node tools/web_build.js [--html FILE | --check ROOT]");
     process.exit(2);
   }
 }

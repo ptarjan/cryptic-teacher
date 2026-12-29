@@ -23,6 +23,7 @@ the week to 2026-12-24, tools/ci_reds.py):
   * a changed annotated puzzle has no error of `validate_annotations.py --deploy`, and no wordplay `at` that a clue
     text change left behind (change clue text with definitions.set_clue_text); in a push of more than
     VALIDATE_ALL_UP_TO annotated puzzles, only those whose clue text or linked answers changed are asked;
+  * a changed web/app/ breaks no module rule the site build refuses (tools/web_build.js --check);
   * a changed .py or .sh under tools/, tests/ or sync/:
       - parses (a .py);
       - binds no name of a module it imports to something else and then uses it as the module;
@@ -56,6 +57,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 import drop_credit
@@ -116,6 +118,26 @@ def series_files(rev, series):
 def noqa_problems(py):
     done = subprocess.run(["bash", "tools/no_noqa.sh", HEAD, *py], cwd=ROOT, check=False, capture_output=True, text=True)
     return [] if done.returncode == 0 else [done.stdout.strip() or done.stderr.strip()]
+
+
+def module_faults(rev):
+    """What the site build would refuse of web/app/ at `rev`."""
+    with tempfile.TemporaryDirectory() as root:
+        for path, text in blobs(rev, git("ls-tree", "-r", "--name-only", rev, "--", "web/app", text=True).split()).items():
+            file = Path(root, path)
+            file.parent.mkdir(parents=True, exist_ok=True)
+            file.write_bytes(text)
+        done = subprocess.run(["node", str(ROOT / "tools/web_build.js"), "--check", root], check=False,
+                              capture_output=True, text=True)
+    if done.returncode:   # a module missing, or one that does not parse
+        return [next((x for x in done.stderr.splitlines() if "Error" in x), "tools/web_build.js --check failed")]
+    return done.stdout.split("\n")[:-1] if done.stdout.strip() else []
+
+
+def module_problems(base):
+    if not (now := module_faults(HEAD)):
+        return []
+    return [f"{fault} (the site build refuses it)" for fault in new_only(now, module_faults(base))]
 
 
 def uncalled_problems(tests):
@@ -761,6 +783,7 @@ def main(argv):
     bad = picture_guard.pushed(base, HEAD, REPO)
     bad += noqa_problems(py) if py else []
     bad += uncalled_problems(tests) if tests else []
+    bad += module_problems(base) if any(p.startswith("web/app/") for p in changed) else []
     if any(p.startswith(("puzzles/", *(f"tools/data/{t}/" for t in TABLES))) for p in changed):
         bad += ledger_problems(base, f"{commits[-1]}^", changed)
         bad += provenance_problems(base, changed)
