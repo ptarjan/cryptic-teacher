@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
-"""Correct one stored clue's text, keeping everything that indexes it true.
+"""Correct stored clues' text, keeping everything that indexes it true.
 
     python3 tools/fix_clue_text.py PUZZLE-ID CLUE-ID "new clue text" "evidence"
+    python3 tools/fix_clue_text.py --file ROWS.tsv   # many: those four, tab between, a line each; "-" is stdin
+
+Many clues go in one --file call: each gets the checks a single one does, and a refusal is named and leaves that
+clue's puzzle as it was, its other clues too, while the other puzzles are written (exit 1 when any was refused).
 
 CLUE-ID is the entry id ("12-across"). Evidence "Web page: <url>" has code fetch the page and refuse unless
 it proves the text (tools/web_clue_proof.py); the row then carries the page's own words. The text goes through
@@ -14,9 +18,10 @@ when the new text has the same words), so a re-fetch writes the same words.
 Editing a puzzle file's clue text by hand instead leaves its annotation
 offsets behind."""
 import sys
+from pathlib import Path
 
 import definitions
-import fetch_puzzle as fetcher
+import puzzle_paths
 import puzzle_write
 import puzzle_io
 from groups import entry_id
@@ -46,8 +51,7 @@ def fix(puzzle, eid, text, why):
     if len(held) != 1:
         raise ValueError(f"{puzzle['id']} has no single entry {eid!r}")
     old = held[0]["clue"].get("text") or ""
-    rows = sharded_table.load(TABLE)
-    row = rows.get(f"{puzzle['id']}/{eid}")
+    row = sharded_table.of_puzzle(TABLE, puzzle["id"]).get(f"{puzzle['id']}/{eid}")
     served = row[0] if row else old
     if why.startswith(validate_committed.WEB_PAGE) and not validate_committed.web_page_read(served, text, why):
         # a page's URL as the evidence: code fetches it, and the row carries the page's own words
@@ -62,21 +66,57 @@ def fix(puzzle, eid, text, why):
     return served, [served, text, why]
 
 
-def main(argv):
-    if len(argv) != 4:
-        raise SystemExit(__doc__)
-    pid, eid, text, why = argv
-    path = fetcher.puzzle_paths.find(pid)
+def fix_puzzle(pid, clues):
+    """Set every (clue id, text, evidence) of `clues` in puzzle `pid`, and file their rows. ValueError, with
+    nothing written, when one of them or the write is refused."""
+    path = puzzle_paths.find(pid)
     if path is None:
-        raise SystemExit(f"{pid} is not held")
+        raise ValueError(f"{pid} is not held")
     puzzle = puzzle_io.read_puzzle_file(path)
-    try:
-        _, row = fix(puzzle, eid, text, why)
-    except ValueError as err:
-        raise SystemExit(str(err))
+    rows = {}
+    for eid, text, why in clues:
+        if f"{pid}/{eid}" in rows:
+            raise ValueError(f"{pid} {eid} is given twice")
+        rows[f"{pid}/{eid}"] = fix(puzzle, eid, text, why)[1]
     puzzle_write.write_puzzle_file(path, puzzle)
-    sharded_table.update(TABLE, {f"{pid}/{eid}": row})
-    print(f"{pid} {eid}: {text!r}")
+    sharded_table.update(TABLE, rows)
+
+
+def read_rows(lines):
+    """{puzzle id: [(clue id, text, evidence)]} of tab-separated `lines`; blank ones are passed over."""
+    out = {}
+    for n, line in enumerate(lines, 1):
+        if not line.strip():
+            continue
+        cells = [c.strip() for c in line.split("\t")]
+        if len(cells) != 4 or not all(cells):
+            raise ValueError(f"line {n} is not PUZZLE-ID, CLUE-ID, text, evidence with a tab between: {line.strip()!r}")
+        out.setdefault(cells[0], []).append(tuple(cells[1:]))
+    return out
+
+
+def main(argv):
+    if len(argv) == 2 and argv[0] == "--file":
+        given = sys.stdin.read() if argv[1] == "-" else Path(argv[1]).read_text(encoding="utf-8")
+        try:
+            todo = read_rows(given.split("\n"))
+        except ValueError as err:
+            raise SystemExit(str(err))
+    elif len(argv) == 4:
+        todo = {argv[0]: [tuple(argv[1:])]}
+    else:
+        raise SystemExit(__doc__)
+    refused = []
+    for pid, clues in todo.items():
+        try:
+            fix_puzzle(pid, clues)
+        except ValueError as err:
+            refused.append(str(err))
+            continue
+        for eid, text, _ in clues:
+            print(f"{pid} {eid}: {text!r}", flush=True)
+    if refused:
+        raise SystemExit("\n".join(refused))
 
 
 if __name__ == "__main__":
