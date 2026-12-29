@@ -19,7 +19,10 @@ lone = apply_solution.crossed_characters(PUZZLE, {**FILL, "2-across": ".AUT1"})
 check("one given by a single answer is a slip", True, not lone)
 hyphen = apply_solution.crossed_characters(PUZZLE, {"1-down": "ABC", "1-across": "A-BCD", "2-across": "CDEFG"})
 check("punctuation in an answer whose letters fill the light is none", True, not hyphen)
-check("no preamble, none", True, not apply_solution.crossed_characters({**PUZZLE, "preamble": ""}, FILL))
+check("a digit without a preamble, none", True, not apply_solution.crossed_characters({**PUZZLE, "preamble": ""}, FILL))
+symbols = apply_solution.crossed_characters(
+    {**PUZZLE, "preamble": ""}, {"1-down": "&AB", "1-across": "&PIT", "2-across": "BAUTO"})
+check("a symbol both answers give needs no preamble", True, symbols == {"&"})
 
 if fails:
     raise SystemExit(1)

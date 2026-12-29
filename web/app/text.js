@@ -21,7 +21,7 @@ import { S } from "./state.js";
   export const hasDigits = () => !!(S.P && S.P.digits === true);
   // `symbols: true`, the same for printed keyboard symbols ("RE#ED"): the characters of SYMBOL_NAMES in
   // tools/source_rows.py.
-  export const hasSymbols = () => !!(S.P && S.P.symbols === true && S.P.preamble);
+  export const hasSymbols = () => !!(S.P && S.P.symbols === true);
   const SYMBOL_CLASS = "#\\/£€$:;@,.?~^&+%*=\\-";
   const squareClass = () => (isNumeric() ? "0-9"
     : "A-Z" + (hasDigits() ? "0-9" : "") + (hasSymbols() ? SYMBOL_CLASS : ""));

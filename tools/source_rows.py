@@ -354,9 +354,9 @@ def misaltered(row, lights):
 
 
 def symbols_waived(puzzle):
-    """digits_waived for printed symbols: `symbols: true` beside the preamble that explains them."""
-    p = puzzle or {}
-    return p.get("symbols") is True and bool((p.get("preamble") or "").strip())
+    """digits_waived for printed symbols: `symbols: true`. What earns it, a preamble that explains them or two
+    crossing answers that both give each one, is puzzle_integrity.check_symbols's to judge."""
+    return (puzzle or {}).get("symbols") is True
 
 
 def symbols_stated(puzzle):

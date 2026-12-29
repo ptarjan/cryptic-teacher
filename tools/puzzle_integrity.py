@@ -1837,8 +1837,20 @@ def check_numeric(puzzle, flags):
         flags.append(("SHAPE", puzzle.get("id"), "every answer is a number: file numeric: true"))
 
 
+def lone_symbols(puzzle):
+    """The squares whose symbol two crossing answers do not both give: [(x, y)], for a puzzle of plain lights."""
+    given = {}
+    for e in puzzle.get("entries") or []:
+        if e.get("solution") and e.get("position"):
+            for cell, ch in zip(groups.cells(e), e["solution"]):
+                given.setdefault(cell, []).append(ch)
+    return sorted(cell for cell, chars in given.items()
+                  if set(chars) & set(SYMBOL_NAMES) and (len(chars) < 2 or len(set(chars)) > 1))
+
+
 def check_symbols(puzzle, flags):
-    """check_digits for `symbols: true`, the waiver for printed keyboard symbols."""
+    """check_digits for `symbols: true`, the waiver for printed keyboard symbols. Without a preamble to explain
+    them, every one stands where two crossing answers both give it (Listener 532)."""
     if "symbols" not in puzzle:
         return
     pid = puzzle.get("id")
@@ -1846,11 +1858,11 @@ def check_symbols(puzzle, flags):
         flags.append(("SHAPE", pid, f"symbols is true or absent, never {puzzle['symbols']!r}"))
     elif puzzle.get("numeric") is True:
         flags.append(("SHAPE", pid, "symbols beside numeric: a numerical's squares are all digits"))
-    elif not (puzzle.get("preamble") or "").strip():
-        flags.append(("SHAPE", pid, "symbols: true with no preamble to explain them: file "
-                      "the setter's preamble verbatim, or drop the flag"))
     elif not any(c in SYMBOL_NAMES for e in puzzle.get("entries") or [] for c in e.get("solution") or ""):
         flags.append(("SHAPE", pid, "symbols: true but no solution holds a symbol: drop the flag"))
+    elif not (puzzle.get("preamble") or "").strip() and (lone := lone_symbols(puzzle)):
+        flags.append(("SHAPE", pid, f"symbols: true with no preamble to explain them, and no two crossing answers give the "
+                      f"one at {lone[0]}: file the setter's preamble verbatim, or drop the flag"))
 
 
 def check_past_answers(puzzle, flags):

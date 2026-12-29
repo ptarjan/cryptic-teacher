@@ -337,9 +337,10 @@ def with_split(puzzle, entry, raw):
 def crossed_characters(puzzle, fill):
     """The digits and symbols the fill's grid holds, when every one stands in a square that two answers both
     give it (check_fill refuses them if they differ): a slip is one answer's, so these are meant. Empty when
-    any is given by one answer only, for a numerical, and without a preamble to explain them. An answer whose
-    letters alone fill its light holds none ("TWO-FOLD")."""
-    if puzzle.get("numeric") is True or not (puzzle.get("preamble") or "").strip():
+    any is given by one answer only, for a numerical, and for a digit without a preamble to explain it: a symbol
+    needs none, as an answer is printed with its own ("ROMEO & JULIET" across "TOM COBLEY & ALL", Listener 532).
+    An answer whose letters alone fill its light holds none ("TWO-FOLD")."""
+    if puzzle.get("numeric") is True:
         return set()
     held = {}
     for entry in puzzle["entries"]:
@@ -357,7 +358,7 @@ def crossed_characters(puzzle, fill):
         if not mine or any(len(o) < 2 or len(set(o.values())) > 1 for o in mine):
             return set()
         found |= {o[eid] for o in mine}
-    return found
+    return found if (puzzle.get("preamble") or "").strip() or found <= set(SYMBOL_NAMES) else set()
 
 
 def check_off_grid(puzzle, fill):

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # The waiver for printed keyboard symbols in grid squares (Genius 185): only a
-# puzzle whose preamble explains them, only the fixed set, and only as an
+# puzzle whose preamble explains them or whose crossing answers both give them, only the fixed set, and only as an
 # alteration that puts each symbol where a word it names stood.
 #
 #     python3 tests/test_symbols_waiver.py
@@ -21,7 +21,7 @@ from _check import got_want_below as same, fails
 PRE = "These must be adjusted so that each square contains only one character."
 WAIVED = {"id": "themed-1", "symbols": True, "preamble": PRE}
 same("flag + preamble: symbols allowed", source_rows.is_grid_answer("RE#ED", WAIVED), True)
-same("flag without preamble: refused", source_rows.is_grid_answer("RE#ED", {"symbols": True}), False)
+same("the flag alone allows them", source_rows.is_grid_answer("RE#ED", {"symbols": True}), True)
 same("preamble without flag: refused", source_rows.is_grid_answer("RE#ED", {"preamble": PRE}), False)
 same("plain puzzle stays strict", source_rows.is_grid_answer("RE#ED", {}), False)
 same("only the fixed set", [source_rows.is_grid_answer(x, WAIVED) for x in ("A!", "A B", "A'S", "A1")], [False] * 4)
@@ -46,10 +46,18 @@ def flags(puzzle):
     return len(out)
 
 
-entries = [{"solution": "RE#ED"}]
+def light(direction, x, y, solution):
+    return {"number": 1, "direction": direction, "position": {"x": x, "y": y}, "length": len(solution), "solution": solution}
+
+
+entries = [light("across", 0, 1, "A&B")]
+crossed = [*entries, light("down", 1, 0, "C&D")]
 same("sound flag", flags({**WAIVED, "entries": entries}), 0)
-same("flag with no preamble", flags({"symbols": True, "entries": entries}), 1)
-same("stale flag", flags({**WAIVED, "entries": [{"solution": "REED"}]}), 1)
+same("no preamble, given by one answer", flags({"symbols": True, "entries": entries}), 1)
+same("no preamble, given by both crossing answers", flags({"symbols": True, "entries": crossed}), 0)
+same("no preamble, crossing answers differ",
+     flags({"symbols": True, "entries": [*entries, light("down", 1, 0, "CXD")]}), 1)
+same("stale flag", flags({**WAIVED, "entries": [light("across", 0, 0, "REED")]}), 1)
 js = re.search(r'SYMBOL_CLASS = "(.*)";', (REPO / "web/app/text.js").read_text(encoding="utf-8")).group(1)
 js = js.replace("\\\\", "\\")
 pattern = re.compile(f"[{js}]")

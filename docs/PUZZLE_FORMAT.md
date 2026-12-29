@@ -69,7 +69,8 @@ A themed puzzle whose preamble says squares hold printed keyboard symbols files 
 waiver for the characters of `source_rows.SYMBOL_NAMES` (not any character). `apply_solution` sets it itself
 when the preamble's words say so (`source_rows.SYMBOLS_STATED`) and the fill holds a symbol; an entry whose
 answer differs takes an `alteration` with the `symbol` step (REHASHED to RE#ED), checked against the words each
-symbol stands for.
+symbol stands for. A puzzle with no preamble files it too when every symbol stands in a square two crossing answers both
+give it (Listener 532: ROMEO&JULIET across TOMCOBLEY&ALL); `apply_solution` sets it from the fill.
 
 Where the preamble says the printed counts are deliberately not the lights' (TLS 1626's "Apparent mistakes in the puzzle are hints", "some enumerations are wrong"), each count is filed as printed and no length check holds it to the grid (`source_rows.counts_waived`). Where a preamble tells the change in words of its own, `data/listener_counts_altered.tsv` gives a row of those words, by how many squares a light may differ and how many do, and filing checks every light against it (`source_rows.misaltered`); without such words a mismatch is a misread and is refused. A square boxed in on all four sides, in no light, is let stand where the preamble speaks of isolated cells or `tools/data/listener_boxed_eye.tsv` lists it as seen on the printed grid.
 

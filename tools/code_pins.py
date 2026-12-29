@@ -202,4 +202,9 @@ STANDS = {
     # puzzle is filed or checked, never of a scanned page's own reading. So no read or join changes.
     "7c8e175476054840": "091804815e438dfb",  # the readKey: laptop_ocr.read_key, warm_first
     "4cad7d6d71ed43bb": "52284f98c3f1cb89",  # file_gale_listener's join_key
+    # source_rows.symbols_waived asks for the `symbols` flag alone, and puzzle_integrity.check_symbols takes it without a
+    # preamble where two crossing answers both give each symbol. Only a solved puzzle files the flag, never a scanned
+    # page's reading. So no read or join changes.
+    "1c719d3476295d3e": "091804815e438dfb",  # the readKey: laptop_ocr.read_key, warm_first
+    "bbdcdd6ad5744a5a": "52284f98c3f1cb89",  # file_gale_listener's join_key
 }
