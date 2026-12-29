@@ -281,7 +281,7 @@ def squares_fault(puzzle):
     """Why `puzzle`'s full squares, and its answers in them, may not be filed, or None."""
     import apply_solution
     import puzzle_schema
-    if wrong := [p for p in puzzle_schema.validate(puzzle) if full_squares.KEY in p]:
+    if wrong := [p for p in puzzle_schema.validate(puzzle_schema.order(puzzle)) if full_squares.KEY in p]:
         return "; ".join(wrong)
     answered = [e for e in puzzle["entries"] if e.get("solution")]
     return "; ".join(full_squares.problems(puzzle) + apply_solution.check_fill(
