@@ -39,8 +39,22 @@
 # There is no fallback. If the worktree cannot be had the job stops and says so,
 # because the only other tree is the one all of this exists to stay out of.
 #
+# A job that only reads code (its imports and data all under a few folders, no
+# commit of its own) sets CT_SNAPSHOT (space-separated git pathspecs, which
+# must take in its own entry script and this one) instead: those
+# paths of origin/master are unpacked into a folder that is not a tree
+# (`git archive`), the job runs there and the folder goes. No checkout, index,
+# reset or fast-forward to pay for, so seconds where a tree is minutes on a busy
+# machine. Such a job has no git there: it reads history from $CT_MAIN_CHECKOUT
+# at $CT_SNAPSHOT_REV, the commit it runs.
+#
 # Set CT_NO_WORKTREE=1 to run in place — for testing a change to one of these
 # scripts before it is pushed, since the worktree only ever runs committed code.
+
+# The job's own second sourcing, from its snapshot: all of this is done.
+if [ -n "${CT_SNAPSHOT_REV:-}" ] && [ ! -e "$(dirname "${BASH_SOURCE[0]}")/../.git" ]; then
+  return 0
+fi
 
 # The tree is leased to one run of a job at a time, however the run was
 # started: the reset below discards whatever a live run has not committed yet,
@@ -268,6 +282,33 @@ sys.stdout.buffer.write(s.unstamp(s.INDEX_HTML.read_text(encoding="utf-8")).enco
 }
 
 [ -f "$(dirname "${BASH_SOURCE[0]}")/yield_cpu.sh" ] && . "$(dirname "${BASH_SOURCE[0]}")/yield_cpu.sh"
+
+# _ct_run_snapshot <job's args...>: see CT_SNAPSHOT above. Exits with the job's code.
+_ct_run_snapshot() {
+  local main snap rev rc=0 from=$SECONDS
+  main="$(dirname "$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --path-format=absolute --git-common-dir)")"
+  snap="${CT_WORKTREE_ROOT:-$HOME/.cryptic-teacher}/$_ct_job.snapshot"
+  _ct_net git -C "$main" fetch -q origin master ||
+    echo "WORKTREE: fetch failed or timed out — working from whatever origin/master was last known" >&2
+  rm -rf "$snap"
+  # shellcheck disable=SC2086  # CT_SNAPSHOT is a word list
+  if ! { rev="$(git -C "$main" rev-parse --verify -q origin/master)" && mkdir -p "$snap" &&
+         (set -o pipefail; git -C "$main" archive "$rev" -- $CT_SNAPSHOT | tar -x -C "$snap"); }; then
+    echo "WORKTREE: could not unpack origin/master into $snap — stopping without running." >&2
+    . "$main/tools/alert.sh" 2>/dev/null &&
+      alert "$_ct_job could not unpack origin/master into $snap and did not run. Nothing was spent."
+    rm -rf "$snap"
+    exit 1
+  fi
+  echo "=== running in $snap @ ${rev:0:11} (ready in $((SECONDS - from))s) ==="
+  CT_SNAPSHOT_REV="$rev" CT_MAIN_CHECKOUT="$main" CT_IN_WORKTREE=1 \
+    /bin/bash -c '. "$0"' "$snap/tools/$(basename "$0")" "$@" || rc=$?
+  rm -rf "$snap"
+  exit "$rc"
+}
+if [ -n "${CT_SNAPSHOT:-}" ] && [ "${CT_IN_WORKTREE:-0}" != 1 ] && [ "${CT_NO_WORKTREE:-0}" != 1 ]; then
+  _ct_run_snapshot "$@"
+fi
 . "$(dirname "${BASH_SOURCE[0]}")/unstage_unparsable.sh"
 . "$(dirname "${BASH_SOURCE[0]}")/commit_puzzles.sh"
 

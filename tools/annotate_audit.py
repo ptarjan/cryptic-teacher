@@ -42,11 +42,12 @@ import argparse
 import ast
 import collections
 import datetime
+import itertools
 import json
 import os
 import pathlib
 import re
-import subprocess
+import signal
 import sys
 import time
 import zlib
@@ -183,16 +184,19 @@ SUPERSEDED = "superseded: "
 def retired_templates(since, current):
     """Templates of every validator version in use since `since` that the
     current validator no longer has."""
-    revs = subprocess.run(
-        ["git", "log", "--format=%H", f"--since={since.isoformat()}", "--",
-         *[str(p.relative_to(REPO)) for p in validator_files()]],
-        cwd=REPO, capture_output=True, text=True, check=False).stdout.split()
+    # In a snapshot (tools/nightly_worktree.sh CT_SNAPSHOT) the code has no history
+    # of its own: it is read from the live checkout, at the commit the snapshot is of.
+    rev = os.environ.get("CT_SNAPSHOT_REV")
+    repo = gitio.live_checkout(REPO) if rev else REPO
+    paths = [p.relative_to(REPO).as_posix() for p in validator_files()]
+    revs = (gitio.out("log", "--format=%H", f"--since={since.isoformat()}", rev or "HEAD", "--", *paths,
+                      repo=repo, check=False) or "").split()
+    # One `git cat-file` for every old version: a `git show` per file per commit was
+    # hundreds of processes, minutes on a busy machine.
+    old_blobs = iter(gitio.blobs((f"{r}^:{p}" for r in revs for p in paths), repo=repo))
     out = {}
-    for rev in revs:
-        shown = [subprocess.run(["git", "show", f"{rev}^:{p.relative_to(REPO).as_posix()}"],
-                                cwd=REPO, capture_output=True, text=True, check=False)
-                 for p in validator_files()]
-        shown = [r.stdout for r in shown if not r.returncode]
+    for _ in revs:
+        shown = [b.decode("utf-8") for b in itertools.islice(old_blobs, len(paths)) if b is not None]
         if not shown:
             continue
         try:
@@ -747,6 +751,8 @@ _SESSION_CACHE_FILE = _CACHE_DIR / "audit-sessions.pickle"
 _LOCK_FILE = _CACHE_DIR / "annotate_audit.lock"
 _CACHE_VERSION = 7
 KEEP_CACHE_DAYS = 10
+SAVE_EVERY_S = 30       # a run killed while reading keeps all but the last this many seconds of it
+_saved_at = 0.0
 _SESSION_CACHE = {}     # (path, kind) -> (mtime, packed entry), or the unpacked {"ino", "size", "offset", "mtime", "state"}
 _cache_loaded = False
 _cache_dirty = False
@@ -835,7 +841,8 @@ def _entry(key):
 def _load_cache():
     """Load the per-transcript resumable states (once per lock hold)."""
     import pickle
-    global _cache_loaded, _cache_dirty
+    global _cache_loaded, _cache_dirty, _saved_at
+    _saved_at = time.monotonic()
     _SESSION_CACHE.clear()
     _cache_dirty = False
     _cache_loaded = True
@@ -859,9 +866,10 @@ def save_session_cache():
     """Write the states back (compressed), keeping every transcript touched in the last
     KEEP_CACHE_DAYS: a count cap smaller than the audit window made every run re-read the rest."""
     import pickle
-    global _cache_dirty
+    global _cache_dirty, _saved_at
     if not _cache_dirty:
         return
+    _saved_at = time.monotonic()
     floor = (time.time() - KEEP_CACHE_DAYS * 86400) * 1e9
     keep = {}
     for k, v in _SESSION_CACHE.items():
@@ -929,13 +937,24 @@ def _cached_session(path, templates, retired, kind):
         ent = {"ino": st.st_ino, "size": 0, "offset": 0, "mtime": st.st_mtime_ns, "state": _new_state()}
         _SESSION_CACHE[key] = ent
     if st.st_size > ent["size"]:
-        ent["offset"] = _advance(ent["state"], path, ent["offset"], kind)
+        try:
+            ent["offset"] = _advance(ent["state"], path, ent["offset"], kind)
+        except BaseException:
+            # Stopped partway: the state holds records the offset does not, and
+            # saving it would count them twice next time.
+            _SESSION_CACHE.pop(key, None)
+            raise
         ent["size"] = st.st_size
         ent["mtime"] = st.st_mtime_ns
         _cache_dirty = True
     elif ent["mtime"] != st.st_mtime_ns:
         ent["mtime"] = st.st_mtime_ns
-    return _finish(ent["state"], templates, retired)
+    result = _finish(ent["state"], templates, retired)
+    # Only under _exclusive (every reader holds it), and save replaces the file whole.
+    if _cache_dirty and time.monotonic() - _saved_at >= SAVE_EVERY_S:
+        save_session_cache()
+        _SESSION_CACHE.update((k, _pack_ent(v)) for k, v in _SESSION_CACHE.items() if isinstance(v, dict))
+    return result
 
 
 # A session is FINISHED once its last record is the CLI's idle marker (`cost-state`, see _advance)
@@ -1396,7 +1415,12 @@ def parse_time(text):
     return t if t.tzinfo else t.astimezone()
 
 
+def _stop(signum, frame):
+    sys.exit(128 + signum)      # unwinds _exclusive, which saves what was read
+
+
 def main(argv=None):
+    signal.signal(signal.SIGTERM, _stop)
     with _exclusive():
         return _main(argv)
 

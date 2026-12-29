@@ -255,6 +255,9 @@ the series.
   Two overlapping backfills would spend the same quota window. A unit of a
   queue holds its own lock and one of the queue's trees (`<tree>-1`,
   `<tree>-2` ..., named to `tools/nightly_worktree.sh` by `CT_JOB`).
+- A job that only reads code (`tools/annotate_audit.sh`) sets `CT_SNAPSHOT`
+  and runs from a `git archive` of those paths at `origin/master`, with no
+  worktree: no checkout, reset or fast-forward to pay for.
 
 ## The `claude` credential
 

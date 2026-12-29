@@ -7,6 +7,7 @@
 # down the ranking past ones woken within the cooldown unless they have grown,
 # and a line must be named by the check that wrote it rather than by its wording.
 import os
+import signal
 import sys
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -379,7 +380,7 @@ with tempfile.TemporaryDirectory() as d:
 # The session cache stays small: a rejected transcript keeps only its verdict, an annotation file
 # only its entry count, the prompt only what _finish reads; and a cache saved the old, fat way
 # loads to the same numbers, unpacking only the transcripts a run touches.
-import copy, pathlib, pickle, zlib
+import copy, pathlib, pickle, time, zlib
 big = "x" * 50000
 ann = '{\n"1-across": {"a": 1},\n"2-down": {"a": 1},\n"3-down": {"a": 1}\n}'
 tu = lambda t, i, blocks=(): rec(t, "assistant", message={"id": i, "model": "claude-opus-4-5", "usage": {
@@ -446,5 +447,41 @@ check(tp.cost("<synthetic>", use), None, "no row, no cost")
 check(tp.weight("opus", {"input_tokens": 5}), tp.weight("claude-opus-5-5", {"input_tokens": 5}), "an alias weighs as its family's current model")
 check(tp.weight("<synthetic>", {"input_tokens": 5}), tp.weight("claude-opus-5-5", {"input_tokens": 5}), "an unknown model weighs as Opus")
 check(round(tp.weight("claude-opus-5", {"input_tokens": 7}), 9), 7.0, "a weight of 1 is an input token at 5 dollars a million")
+
+
+# A run stopped while reading (the plugin's time limit) keeps what it had read, and no half-read transcript.
+with tempfile.TemporaryDirectory() as d:
+    d = pathlib.Path(d)
+    a._CACHE_DIR, a._SESSION_CACHE_FILE, a._LOCK_FILE = d, d / "cache.pickle", d / "lock"
+    for name in ("first", "middle", "second"):
+        (d / name).write_text("{}\n")
+    advance, every, handler = a._advance, a.SAVE_EVERY_S, signal.getsignal(signal.SIGTERM)
+
+    def stop_in_second(st, path, offset, kind):
+        if path.name == "second":
+            os.kill(os.getpid(), signal.SIGTERM)
+            time.sleep(5)
+        return advance(st, path, offset, kind)
+
+    def cached():
+        a._load_cache()
+        return sorted(pathlib.Path(p).name for p, _ in a._SESSION_CACHE)
+
+    a._advance, a.SAVE_EVERY_S = stop_in_second, 0
+    signal.signal(signal.SIGTERM, a._stop)
+    code = None
+    try:
+        with a._exclusive():
+            a._cached_session(d / "first", [], (), "annotate")
+            check(a._SESSION_CACHE_FILE.exists(), True, "the cache is saved while still reading")
+            a.SAVE_EVERY_S = 3600
+            a._cached_session(d / "middle", [], (), "annotate")
+            a._cached_session(d / "second", [], (), "annotate")
+    except SystemExit as e:
+        code = e.code
+    check(code, 128 + signal.SIGTERM, "SIGTERM stops the run")
+    check(cached(), ["first", "middle"], "a killed run keeps what it read and drops the half-read one")
+    a._advance, a.SAVE_EVERY_S = advance, every
+    signal.signal(signal.SIGTERM, handler)
 
 sys.exit(1 if fails else 0)

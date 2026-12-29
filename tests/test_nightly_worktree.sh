@@ -444,5 +444,29 @@ out="$(again)"
 check "one with a commit origin/master lacks is left, and does not run" \
   "$(echo "$out" | grep -c '^RAN IN ') $(echo "$out" | grep -c 'no worktree for') $(git -C "$sp" rev-parse HEAD)" "0 1 $own"
 
+
+# 10. A job that only reads code (CT_SNAPSHOT) runs what was pushed from a folder that is no tree, and it goes.
+cat > "$tmp/main/tools/snaptask.sh" <<'JOB'
+#!/bin/bash
+CT_SNAPSHOT=tools
+. "$(dirname "$0")/nightly_worktree.sh"
+cd "$(dirname "$0")/.." || exit 1
+echo "RAN IN $PWD at $CT_SNAPSHOT_REV git=$([ -e .git ] && echo yes || echo no) says=$(cat tools/said)"
+exit 3
+JOB
+git -C "$tmp/main" fetch -q origin master
+git -C "$tmp/main" reset -q --hard origin/master
+echo pushed > "$tmp/main/tools/said"
+git -C "$tmp/main" add tools/snaptask.sh tools/said
+git -C "$tmp/main" -c user.email=t@t -c user.name=t commit -qm snaptask
+git -C "$tmp/main" push -q origin HEAD:master
+echo "not pushed" > "$tmp/main/tools/said"
+out="$(ALERT_ENV_FILE=/nonexistent CT_WORKTREE_ROOT="$tmp/trees" bash "$tmp/main/tools/snaptask.sh" 2>&1)"
+rc=$?
+check "a snapshot job runs what was pushed, outside any tree, and its code comes back" \
+  "$rc $(echo "$out" | grep '^RAN IN ')" \
+  "3 RAN IN $tmp/trees/snaptask.snapshot at $(git -C "$tmp/origin.git" rev-parse master) git=no says=pushed"
+check "and its folder goes" "$([ -e "$tmp/trees/snaptask.snapshot" ] && echo yes || echo no)" no
+
 [ "$fails" = 0 ] && echo "NIGHTLY WORKTREE PASSED" || echo "$fails check(s) failed"
 exit $((fails > 0))
