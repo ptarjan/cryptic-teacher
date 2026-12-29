@@ -14,6 +14,20 @@
    "words": "The 11 cells where across and down answers clash"
   }
  ],
+ "messages": [
+  {
+   "text": "OPEN THE BOX",
+   "kind": "spare",
+   "direction": "across",
+   "order": "clues"
+  },
+  {
+   "text": "MASTER OF NONE",
+   "kind": "spare",
+   "direction": "down",
+   "order": "clues"
+  }
+ ],
  "dimensions": {
   "cols": 13,
   "rows": 13
@@ -33,7 +47,63 @@
   ".....brrrr.b.",
   "r......r...r."
  ],
- "fullSquares": [],
+ "fullSquares": [
+  {
+   "x": 4,
+   "y": 0,
+   "holds": "PT"
+  },
+  {
+   "x": 6,
+   "y": 1,
+   "holds": "TA"
+  },
+  {
+   "x": 4,
+   "y": 2,
+   "holds": "DI"
+  },
+  {
+   "x": 4,
+   "y": 4,
+   "holds": "AO"
+  },
+  {
+   "x": 3,
+   "y": 5,
+   "holds": "RQ"
+  },
+  {
+   "x": 2,
+   "y": 6,
+   "holds": "SU"
+  },
+  {
+   "x": 9,
+   "y": 7,
+   "holds": "SN"
+  },
+  {
+   "x": 4,
+   "y": 9,
+   "holds": "AI"
+  },
+  {
+   "x": 7,
+   "y": 10,
+   "holds": "LO"
+  },
+  {
+   "x": 2,
+   "y": 11,
+   "holds": "IT"
+  },
+  {
+   "x": 9,
+   "y": 12,
+   "holds": "RS"
+  }
+ ],
  "source": {
   "publisher": "Listener",
   "url": "https://go.gale.com/ps/retrieve.do?docId=GALE%7CIF0504124863&prodId=TTDA&userGroupName=alberta_portal",
@@ -43,8 +113,31 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-29",
+  "check": "51 entries, 112 crossings, 0 conflicts",
+  "looked": {
+   "23-across": {
+    "answer": "QUARRY",
+    "sure": 93,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "TIER",
+    "sure": 97,
+    "flag": false
+   },
+   "26-down": {
+    "answer": "MALI",
+    "sure": 98,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 2,
@@ -57,6 +150,43 @@
    "clue": {
     "text": "Short waterproof with seat seen from behind",
     "enumeration": "4"
+   },
+   "solution": "TARP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Short waterproof",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "seen from behind",
+       "at": 27,
+       "note": "looking from the far end means the letters are read backwards"
+      }
+     ],
+     "parts": [
+      {
+       "words": "seat",
+       "at": 22,
+       "gives": "PRAT",
+       "note": "a prat is an old slang word for the buttocks"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A brief raincoat shows its wearer's bottom from the rear.",
+     "walkthrough": "'Short' does not mean skimpy here: it says the word is a clipped form, cut down from tarpaulin.",
+     "definitionFit": "The word is a common shortening of tarpaulin, a waterproof sheet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Short"
+    }
    }
   },
   {
@@ -70,6 +200,63 @@
    "clue": {
     "text": "Be inattentive and rules will get broken when kettling mob",
     "enumeration": "7"
+   },
+   "solution": "SLUMBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Be inattentive",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "when kettling",
+       "at": 41,
+       "note": "kettling is a police tactic of penning in a crowd, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "will get broken",
+         "at": 25,
+         "note": "something broken is no longer in its proper order, so letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rules",
+         "at": 19
+        }
+       ]
+      },
+      {
+       "words": "mob",
+       "at": 55,
+       "gives": "MB",
+       "note": "striking out the spare O leaves these two letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Police penning in a crowd may lose concentration and break the regulations.",
+     "walkthrough": "Kettling is the British police tactic of holding protesters inside a cordon.",
+     "definitionFit": "Someone dozing is paying no attention to what goes on around them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "kettling"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "O",
+     "at": 56
+    }
    }
   },
   {
@@ -83,6 +270,48 @@
    "clue": {
     "text": "The greatest possible support's not unknown",
     "enumeration": "3"
+   },
+   "solution": "ALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The greatest possible",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not",
+       "at": 32,
+       "note": "not says that something is absent, so a letter is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "support",
+       "at": 22,
+       "gives": "ALLY",
+       "note": "to ally yourself with someone is to back them; an ally is a support"
+      },
+      {
+       "words": "unknown",
+       "at": 36,
+       "gives": "Y",
+       "note": "y is a standard algebraic unknown"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everyone knows about the enormous backing on offer.",
+     "walkthrough": "The 's is short for 'has', so the support has not got its unknown.",
+     "definitionFit": "In a phrase such as 'with all speed', the word means the utmost there can be."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "unknown"
+    }
    }
   },
   {
@@ -96,6 +325,73 @@
    "clue": {
     "text": "Chap with bad flu going round right to be upset?",
     "enumeration": "7"
+   },
+   "solution": "TEARFUL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "upset",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "going round",
+       "at": 18,
+       "note": "going round means encircling, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Chap",
+         "at": 0,
+         "gives": "TEA",
+         "note": "striking out the spare P leaves cha, an informal British word for the drink"
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "bad",
+           "at": 10,
+           "note": "bad can mean spoiled or disordered, so letters are rearranged"
+          }
+         ],
+         "parts": [
+          {
+           "words": "flu",
+           "at": 14
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "right",
+       "at": 30,
+       "gives": "R"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man with a nasty virus is doing the rounds and feels entitled to be miserable.",
+     "walkthrough": "'Going round' suggests an illness spreading, but it describes a container.",
+     "definitionFit": "Someone on the point of crying is distressed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "P",
+     "at": 3
+    }
    }
   },
   {
@@ -109,6 +405,41 @@
    "clue": {
     "text": "Horse is prepared for a drive",
     "enumeration": "5"
+   },
+   "solution": "STEED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Horse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "is",
+       "at": 6,
+       "gives": "S",
+       "note": "is contracts to 's, as in 'it's'"
+      },
+      {
+       "words": "prepared for a drive",
+       "at": 9,
+       "gives": "TEED",
+       "note": "a golfer's ball is teed, set on a small peg, ready for the opening stroke"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A horse is harnessed and ready to pull a carriage.",
+     "walkthrough": "The drive is a golf shot, not a carriage outing.",
+     "definitionFit": "It is a literary word for a mount, especially a spirited one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "drive"
+    }
    }
   },
   {
@@ -122,6 +453,53 @@
    "clue": {
     "text": "Wooed very gently when in drink",
     "enumeration": "5"
+   },
+   "solution": "APPLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wooed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "when in",
+       "at": 18,
+       "note": "in says that one part is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "drink",
+       "at": 26,
+       "gives": "ALE",
+       "note": "ale is a beer"
+      },
+      {
+       "words": "very gently",
+       "at": 6,
+       "gives": "PP",
+       "note": "pp stands for pianissimo, the musical direction for very softly"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tipsy suitor turned unexpectedly tender.",
+     "walkthrough": "Strike out the spare E and the courtship becomes 'Wood', the timber of a fruit tree.",
+     "definitionFit": "The timber of this fruit tree is a hard kind used for carving and burning."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Wooed"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "E",
+     "at": 3
+    }
    }
   },
   {
@@ -135,6 +513,85 @@
    "clue": {
     "text": "Earl mistakenly retaining clubs initially lays spades and revokes",
     "enumeration": "7"
+   },
+   "solution": "RECALLS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "revokes",
+      "at": 58
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "retaining",
+         "at": 16,
+         "note": "retaining means keeping hold of, so one part surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "mistakenly",
+           "at": 5,
+           "note": "something done mistakenly goes wrong, so the letters go into a wrong order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Earl",
+           "at": 0
+          }
+         ]
+        },
+        {
+         "words": "clubs",
+         "at": 26,
+         "gives": "C",
+         "note": "C is the abbreviation for clubs in cards"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 32,
+         "note": "initially points to the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "lays",
+         "at": 42
+        }
+       ]
+      },
+      {
+       "words": "spades",
+       "at": 47,
+       "gives": "S",
+       "note": "S is the abbreviation for spades in cards"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A noble card player wrongly holds on to clubs, leads spades and fails to follow suit.",
+     "walkthrough": "At the card table 'revokes' means failing to follow suit; here it has its everyday sense of cancelling.",
+     "definitionFit": "To call back an order or a licence is to cancel it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "revokes"
+    }
    }
   },
   {
@@ -148,6 +605,46 @@
    "clue": {
     "text": "Maybe little done when effects seen by cardinal",
     "enumeration": "6"
+   },
+   "solution": "KITTEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Maybe little done",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "effects",
+       "at": 23,
+       "gives": "KIT",
+       "note": "effects are a person's belongings or gear"
+      },
+      {
+       "words": "cardinal",
+       "at": 39,
+       "gives": "TEN",
+       "note": "a cardinal number is a counting number, and this is one of them"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A senior churchman notices consequences and perhaps little gets achieved.",
+     "walkthrough": "Strike out the spare N and the opening becomes 'Maybe little doe': the young of a rabbit shares its name with a young cat.",
+     "definitionFit": "A baby rabbit has this name, so a small female one may be so called."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "cardinal"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "N",
+     "at": 15
+    }
    }
   },
   {
@@ -161,6 +658,41 @@
    "clue": {
     "text": "In a way, Craig's counterpart sickens adult",
     "enumeration": "5"
+   },
+   "solution": "AILSA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In a way, Craig's counterpart",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "sickens",
+       "at": 30,
+       "gives": "AILS",
+       "note": "to ail someone is to trouble or afflict them"
+      },
+      {
+       "words": "adult",
+       "at": 38,
+       "gives": "A",
+       "note": "A is the abbreviation for adult, as in film certificates"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone rather like Craig makes a grown-up ill.",
+     "walkthrough": "Craig is no man here but the second half of a place name: a rocky island in the Firth of Clyde, off Scotland.",
+     "definitionFit": "It is the word paired with Craig in the name of a Scottish island."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Craig's"
+    }
    }
   },
   {
@@ -174,6 +706,62 @@
    "clue": {
     "text": "Coarse material is mostly got by sailors",
     "enumeration": "4"
+   },
+   "solution": "HARN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Coarse material",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 30,
+       "note": "by means next to, so the parts stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "mostly",
+         "at": 19,
+         "note": "mostly means not quite all, so the last letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "got",
+         "at": 26,
+         "gives": "HAD",
+         "note": "to have had something is to have got it"
+        },
+        {
+         "gives": "D"
+        }
+       ]
+      },
+      {
+       "words": "sailors",
+       "at": 33,
+       "gives": "RN",
+       "note": "RN stands for Royal Navy, the British naval service"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Seamen buy up most of the rough cloth.",
+     "definitionFit": "It is a Scots word for a rough linen cloth."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Coarse"
+    }
    }
   },
   {
@@ -187,6 +775,36 @@
    "clue": {
     "text": "Victim came round this diamond mine?",
     "enumeration": "6"
+   },
+   "solution": "QUARRY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Victim",
+      "at": 0,
+      "meaning": "a hunted creature or anyone being pursued"
+     },
+     {
+      "text": "came round this diamond",
+      "at": 7,
+      "meaning": "came is the lead strip that holds window glass, and it runs round each diamond-shaped pane"
+     },
+     {
+      "text": "mine",
+      "at": 31,
+      "meaning": "an open working from which stone is dug"
+     }
+    ],
+    "explanation": {
+     "surface": "An injured person regained consciousness in a place where gems are dug.",
+     "walkthrough": "Three definitions stand in a row, and 'came' is a noun: the grooved lead strip in a leaded window.",
+     "definitionFit": "One word covers a hunter's prey, a diamond-shaped pane in a leaded window and an open stone working."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "came"
+    }
    }
   },
   {
@@ -200,6 +818,29 @@
    "clue": {
     "text": "He draws level",
     "enumeration": "4"
+   },
+   "solution": "TIER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He draws",
+      "at": 0,
+      "meaning": "to draw in a match is to finish equal, and this is the person who does so"
+     },
+     {
+      "text": "level",
+      "at": 9,
+      "meaning": "one of a set of rows or ranks, one above another"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The two words after 'He' could both be about scoring equal; the last is really a noun.",
+     "definitionFit": "A person who finishes equal draws, and a layer or rank is a level."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "draws"
+    }
    }
   },
   {
@@ -213,6 +854,75 @@
    "clue": {
     "text": "Bears responsibility at first — informally met twice outside",
     "enumeration": "5"
+   },
+   "solution": "URSUS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bears",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 53,
+       "note": "outside says that one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "twice",
+         "at": 47,
+         "note": "twice asks for the same letters two times over"
+        }
+       ],
+       "parts": [
+        {
+         "words": "informally met",
+         "at": 32,
+         "gives": "US",
+         "note": "striking out the spare T leaves 'informally me', and people say 'give us a hand' when they mean one person"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "at first",
+         "at": 21,
+         "note": "at first points to the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "responsibility",
+         "at": 6
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone takes charge from the outset after two casual meetings outdoors.",
+     "walkthrough": "'Bears' looks like a verb meaning carries, but it is the animals.",
+     "definitionFit": "It is the Latin name of the genus that includes brown, black and polar animals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bears"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "T",
+     "at": 45
+    }
    }
   },
   {
@@ -226,6 +936,40 @@
    "clue": {
     "text": "Weak grandchild is misery",
     "enumeration": "3"
+   },
+   "solution": "WOE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "misery",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Weak",
+       "at": 0,
+       "gives": "W"
+      },
+      {
+       "words": "grandchild",
+       "at": 5,
+       "gives": "OE",
+       "note": "oe is a Scots word for a grandchild"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A feeble youngster makes life wretched for the grandparents.",
+     "walkthrough": "The Scots word for a grandchild is a regular in advanced puzzles and is in Chambers.",
+     "definitionFit": "Both words mean deep unhappiness or grief."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Weak"
+    }
    }
   },
   {
@@ -239,6 +983,50 @@
    "clue": {
     "text": "Hold vegetables kindly left out",
     "enumeration": "5"
+   },
+   "solution": "PEASE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hold vegetables",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "left out",
+       "at": 23,
+       "note": "left is abbreviated to L, and out says it goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "kindly",
+       "at": 16,
+       "gives": "PLEASE",
+       "note": "as in 'kindly shut the door', a polite word of request"
+      },
+      {
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks you to keep hold of greens that were not put away.",
+     "walkthrough": "Strike out the spare H and the opening becomes 'Old vegetables', so the definition wants an archaic form.",
+     "definitionFit": "It is the archaic form of the word for a small green pulse, surviving in the British dish pease pudding."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "kindly"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "H",
+     "at": 0
+    }
    }
   },
   {
@@ -252,6 +1040,45 @@
    "clue": {
     "text": "Alignment chart is mostly in reverse",
     "enumeration": "4"
+   },
+   "solution": "ABAC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Alignment chart",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "mostly",
+       "at": 19,
+       "note": "mostly means not quite all, so the last letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in reverse",
+       "at": 26,
+       "gives": "ABACK",
+       "note": "aback is an old adverb meaning backwards"
+      },
+      {
+       "gives": "K"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A diagram for lining things up has been drawn largely the wrong way round.",
+     "walkthrough": "'In reverse' looks like an instruction to turn letters round, but it is a synonym to be cut short.",
+     "definitionFit": "It is another name for a nomogram, a diagram with scales read off by laying a straight line across."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reverse"
+    }
    }
   },
   {
@@ -265,6 +1092,45 @@
    "clue": {
     "text": "Two leads for stringed musical instruments",
     "enumeration": "6"
+   },
+   "solution": "GUSLES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stringed musical instruments",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Two leads",
+       "at": 0,
+       "gives": "GUS",
+       "note": "striking out the spare E leaves 'Two lads', and this is the first boy's name"
+      },
+      {
+       "words": "Two leads",
+       "at": 0,
+       "gives": "LES",
+       "note": "this is the second boy's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A pair of cables is needed to plug in some electric guitars.",
+     "definitionFit": "These are one-stringed fiddles played in the Balkans."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "leads"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "E",
+     "at": 5
+    }
    }
   },
   {
@@ -278,6 +1144,48 @@
    "clue": {
     "text": "Bung lake in wet clay ground",
     "enumeration": "4"
+   },
+   "solution": "PLUG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bung",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 10,
+       "note": "in says that one part is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wet clay ground",
+       "at": 13,
+       "gives": "PUG",
+       "note": "pug is clay ground up and worked with water, ready for making bricks or pots"
+      },
+      {
+       "words": "lake",
+       "at": 5,
+       "gives": "L",
+       "note": "L is the abbreviation for lake on maps"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone tosses a pond into a muddy field.",
+     "walkthrough": "'Ground' is the past tense of grind, not a piece of land.",
+     "definitionFit": "A bung is a stopper for a hole, as in a cask or a sink."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ground"
+    }
    }
   },
   {
@@ -291,6 +1199,48 @@
    "clue": {
     "text": "Glass of beer one imbibed as tipple",
     "enumeration": "5"
+   },
+   "solution": "PAINT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tipple",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "imbibed",
+       "at": 18,
+       "note": "imbibed means swallowed, so one part is taken inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Glass of beer",
+       "at": 0,
+       "gives": "PINT",
+       "note": "a pint is the standard large measure in a British pub"
+      },
+      {
+       "words": "one",
+       "at": 14,
+       "gives": "A",
+       "note": "a is the indefinite article, equal to one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's favourite drink is a glass of beer.",
+     "walkthrough": "'Tipple' looks like a noun for a favourite drink, but it is a verb.",
+     "definitionFit": "It is old slang for drinking, recorded in Chambers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tipple"
+    }
    }
   },
   {
@@ -304,6 +1254,60 @@
    "clue": {
     "text": "Mother wearing make-up around Brazilian town",
     "enumeration": "6"
+   },
+   "solution": "PALMAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Brazilian town",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "wearing",
+       "at": 7,
+       "note": "someone wearing clothes is inside them, so one part goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "around",
+         "at": 23,
+         "note": "around can mean turned about, so letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "make-up",
+         "at": 15,
+         "gives": "SLAP",
+         "note": "slap is British slang for cosmetics"
+        }
+       ]
+      },
+      {
+       "words": "Mother",
+       "at": 0,
+       "gives": "MA",
+       "note": "ma is an informal word for a mother"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Mum goes about a place in Brazil with her face made up.",
+     "walkthrough": "'Around' seems to mean 'about the town', and it could suggest a container; it is a turning word here.",
+     "definitionFit": "It is the capital of the Brazilian state of Tocantins."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "around"
+    }
    }
   },
   {
@@ -317,6 +1321,58 @@
    "clue": {
     "text": "Choice to occur at start of race — we need a worker in lead",
     "enumeration": "7"
+   },
+   "solution": "PLUMBER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "we need a worker in lead",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Choice",
+       "at": 0,
+       "gives": "PLUM",
+       "note": "as an adjective, choice means of the best quality, as in a plum job"
+      },
+      {
+       "words": "to occur",
+       "at": 7,
+       "gives": "BE",
+       "note": "to be is to happen or take place"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "at start of",
+         "at": 16,
+         "note": "start of points to the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "race",
+         "at": 28
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A team wants one of its people out in front as soon as the race begins.",
+     "walkthrough": "'Lead' is the metal, not first place: the trade takes its name from the Latin for it.",
+     "definitionFit": "This tradesman, called when pipes leak, originally worked with the metal lead."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lead"
+    }
    }
   },
   {
@@ -330,6 +1386,46 @@
    "clue": {
     "text": "Bone no longer to be relied on — it's in part of gut",
     "enumeration": "5"
+   },
+   "solution": "ILEAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in part of gut",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Bone",
+       "at": 0,
+       "gives": "I",
+       "note": "striking out the spare B leaves 'one', which is I in Roman numerals"
+      },
+      {
+       "words": "no longer to be relied on",
+       "at": 5,
+       "gives": "LEAL",
+       "note": "leal is an old word, now chiefly Scots, meaning loyal or true"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A weakened bone has ended up in someone's stomach.",
+     "walkthrough": "'No longer' does not deny the reliability; it marks the word for reliable as an old one.",
+     "definitionFit": "The adjective describes the ileum, the last section of the small intestine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "longer"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "B",
+     "at": 0
+    }
    }
   },
   {
@@ -343,6 +1439,49 @@
    "clue": {
     "text": "Innocent's daughter maybe fine popping happy pill",
     "enumeration": "5"
+   },
+   "solution": "NIECE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Innocent's daughter maybe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "popping",
+       "at": 31,
+       "note": "popping a pill means swallowing it, so one part takes another inside"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fine",
+       "at": 26,
+       "gives": "NICE",
+       "note": "both are words of approval, as in a fine day"
+      },
+      {
+       "words": "happy pill",
+       "at": 39,
+       "gives": "E",
+       "note": "E is slang for an ecstasy tablet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A blameless person's girl may be all right taking an antidepressant.",
+     "walkthrough": "Innocent is a papal name: popes' illegitimate children were politely passed off as nephews and the like.",
+     "definitionFit": "A pope's illegitimate girl was often passed off as his brother's or sister's child."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Innocent's"
+    }
    }
   },
   {
@@ -356,6 +1495,58 @@
    "clue": {
     "text": "Shooting up? That's dreary after union's split",
     "enumeration": "7"
+   },
+   "solution": "SPIRING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shooting up",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 27,
+       "note": "after says that what is wanted is what remains later"
+      },
+      {
+       "text": "split",
+       "at": 41,
+       "note": "to split is slang for to leave, so letters go away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "That's dreary",
+       "at": 13,
+       "gives": "UNINSPIRING",
+       "note": "something dreary is dull and fails to excite"
+      },
+      {
+       "words": "union",
+       "at": 33,
+       "gives": "UNIN",
+       "note": "striking out the spare O leaves these four letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Taking drugs is a bleak business once a marriage has broken up.",
+     "walkthrough": "'Shooting up' suggests drug use, but it means rising. The 's after 'union' is short for 'has'.",
+     "definitionFit": "Something that rises to a tall point, as a church steeple does, is shooting up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Shooting"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "O",
+     "at": 36
+    }
    }
   },
   {
@@ -369,6 +1560,42 @@
    "clue": {
     "text": "Who's into renunciation?",
     "enumeration": "3"
+   },
+   "solution": "NUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Who's into renunciation",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "into",
+       "at": 6,
+       "note": "into says the answer lies within the letters of the word that follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "renunciation",
+       "at": 11
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone asks who is keen on giving things up.",
+     "walkthrough": "The whole clue serves as both definition and wordplay.",
+     "definitionFit": "A woman in a convent has given up worldly goods and marriage."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "into"
+    }
    }
   },
   {
@@ -382,6 +1609,54 @@
    "clue": {
     "text": "Will's taken coat off and cast to next fish",
     "enumeration": "7"
+   },
+   "solution": "SHEELED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Will's taken coat off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to next",
+       "at": 31,
+       "note": "striking out the spare X leaves 'to net', to catch within, so one part encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cast",
+       "at": 26,
+       "gives": "SHED",
+       "note": "to cast a skin is to throw it off"
+      },
+      {
+       "words": "fish",
+       "at": 39,
+       "gives": "EEL",
+       "note": "an eel is a long, snake-like fish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man called Will strips off and tries his luck at angling again.",
+     "walkthrough": "Will is Shakespeare: Chambers marks this spelling as one of his.",
+     "definitionFit": "It is a Shakespearean form of 'shelled', with the outer covering removed."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Will's"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "X",
+     "at": 36
+    }
    }
   },
   {
@@ -395,6 +1670,47 @@
    "clue": {
     "text": "Ploughs degree in Roman Art",
     "enumeration": "4"
+   },
+   "solution": "ARDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ploughs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 15,
+       "note": "in says that one part is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Roman Art",
+       "at": 18,
+       "gives": "ARS",
+       "note": "ars is the Latin word for art, as in 'ars gratia artis'"
+      },
+      {
+       "words": "degree",
+       "at": 8,
+       "gives": "D"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A student fails a university course in classical sculpture.",
+     "walkthrough": "To plough an exam is old British slang for failing it, but here the word is a noun for farm tools.",
+     "definitionFit": "These are primitive tools that scratch a furrow without turning the soil."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Ploughs"
+    }
    }
   },
   {
@@ -408,6 +1724,40 @@
    "clue": {
     "text": "A city of unsettled Arabs?",
     "enumeration": "5"
+   },
+   "solution": "BASRA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A city",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "unsettled",
+       "at": 10,
+       "note": "unsettled means disturbed or not at rest, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Arabs",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Middle Eastern town has a restless population.",
+     "walkthrough": "The whole clue also describes the place, a port in southern Iraq with a mainly Arab population.",
+     "definitionFit": "It is the chief port of Iraq."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "unsettled"
+    }
    }
   },
   {
@@ -421,6 +1771,42 @@
    "clue": {
     "text": "Beer that's cloudy — Guinness perhaps?",
     "enumeration": "4"
+   },
+   "solution": "ALEC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Guinness perhaps",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Beer",
+       "at": 0,
+       "gives": "ALE",
+       "note": "ale is a kind of beer"
+      },
+      {
+       "words": "cloudy",
+       "at": 12,
+       "gives": "C",
+       "note": "C stands for cloudy in weather records"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drinker wonders whether a murky pint is stout.",
+     "walkthrough": "Guinness is not the stout but the actor, star of 'The Bridge on the River Kwai'.",
+     "definitionFit": "It is the first name of the actor Guinness, who played Obi-Wan Kenobi."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Guinness"
+    }
    }
   },
   {
@@ -434,6 +1820,40 @@
    "clue": {
     "text": "Birds share ground",
     "enumeration": "5"
+   },
+   "solution": "RHEAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Birds",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "ground",
+       "at": 12,
+       "note": "ground is the past tense of grind, so letters are crushed into a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "share",
+       "at": 6
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Different species live on the same patch of land.",
+     "walkthrough": "'Ground' reads as a noun, territory, but is the past tense of grind.",
+     "definitionFit": "They are large flightless creatures of South America, like small ostriches."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ground"
+    }
    }
   },
   {
@@ -447,6 +1867,46 @@
    "clue": {
     "text": "Dodgy moralist adapts to fit what's needed",
     "enumeration": "7"
+   },
+   "solution": "TAILORS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "adapts to fit what's needed",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Dodgy",
+       "at": 0,
+       "note": "dodgy is British slang for unsound or unreliable, so letters are out of order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "moralist",
+       "at": 6,
+       "gives": "ORALIST",
+       "note": "striking out the spare M leaves these seven letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shifty preacher changes his principles to suit the occasion.",
+     "definitionFit": "The verb means to alter something for a particular purpose, as a suit is cut for its wearer."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fit"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "M",
+     "at": 6
+    }
    }
   },
   {
@@ -460,6 +1920,64 @@
    "clue": {
     "text": "Ne'er-do-well's phone in say with wife and girlfriend?",
     "enumeration": "9"
+   },
+   "solution": "SCALLYWAG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ne'er-do-well",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 22,
+         "note": "in says that one part is placed inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "say",
+         "at": 25,
+         "gives": "SY",
+         "note": "striking out the spare A leaves these two letters"
+        },
+        {
+         "words": "phone",
+         "at": 16,
+         "gives": "CALL",
+         "note": "to phone people is to ring them up"
+        }
+       ]
+      },
+      {
+       "words": "wife and girlfriend",
+       "at": 34,
+       "gives": "WAG",
+       "note": "a WAG is a British tabloid term for a footballer's partner, from 'wives and girlfriends'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rogue's mobile gives him contact with both his spouse and his mistress.",
+     "walkthrough": "The tabloid term is made from the initials of 'wives and girlfriends'.",
+     "definitionFit": "Both words describe a rascal or good-for-nothing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "say"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "A",
+     "at": 26
+    }
    }
   },
   {
@@ -473,6 +1991,45 @@
    "clue": {
     "text": "Send lecturer to recess",
     "enumeration": "5"
+   },
+   "solution": "LAPSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Send",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "lecturer",
+       "at": 5,
+       "gives": "L"
+      },
+      {
+       "words": "recess",
+       "at": 17,
+       "gives": "APSE",
+       "note": "an apse is a rounded recess, usually at the east end of a church"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A university teacher is dispatched on a break.",
+     "walkthrough": "Strike out the spare S and the opening word becomes 'End', as an insurance policy may do. The recess is part of a church, not a holiday.",
+     "definitionFit": "When a policy or membership runs out, it comes to a stop."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "recess"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "S",
+     "at": 0
+    }
    }
   },
   {
@@ -486,6 +2043,63 @@
    "clue": {
     "text": "Fruit's sort of acid by tending of parasite in gall",
     "enumeration": "6"
+   },
+   "solution": "MALICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gall",
+      "at": 47
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "by",
+       "at": 21,
+       "note": "by means next to, so the parts stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Fruit's sort of acid",
+       "at": 0,
+       "gives": "MALIC",
+       "note": "malic acid is found in apples and other unripe fruit"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "tending of",
+         "at": 24,
+         "note": "striking out the spare T leaves 'ending of', which points to the final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "parasite",
+         "at": 35
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A grub nursed inside a plant swelling gives the fruit a sharp taste.",
+     "walkthrough": "'Gall' suggests the growth an insect causes on a plant, but it means bitterness of spirit.",
+     "definitionFit": "Both words mean spite or bitter ill feeling."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "gall"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "T",
+     "at": 24
+    }
    }
   },
   {
@@ -499,6 +2113,48 @@
    "clue": {
     "text": "Kine taking part in sombre threnody",
     "enumeration": "8"
+   },
+   "solution": "BRETHREN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Kine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "taking part in",
+       "at": 5,
+       "note": "taking part in says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sombre threnody",
+       "at": 20,
+       "gives": "BRETHREN",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cattle join in a gloomy song of mourning.",
+     "walkthrough": "Strike out the spare E and the cattle become 'Kin', meaning relations.",
+     "definitionFit": "They are male relations, in an old plural now used mostly of religious groups."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Kine"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "E",
+     "at": 3
+    }
    }
   },
   {
@@ -512,6 +2168,46 @@
    "clue": {
     "text": "It raids and improves nabbing of criminal drug seizure",
     "enumeration": "4"
+   },
+   "solution": "EFIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It raids and improves nabbing of criminal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "drug",
+       "at": 42,
+       "gives": "E",
+       "note": "E is slang for the drug ecstasy"
+      },
+      {
+       "words": "seizure",
+       "at": 47,
+       "gives": "FIT",
+       "note": "a seizure is a sudden convulsion, as in epilepsy"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A police squad's raids catch the crook and his haul of narcotics.",
+     "walkthrough": "Strike out the spare R and the opening becomes 'It aids'. The seizure is a medical one, not a police haul.",
+     "definitionFit": "It is a computer-made picture of a suspect's face, which helps police to catch the person."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "seizure"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "R",
+     "at": 3
+    }
    }
   },
   {
@@ -525,6 +2221,45 @@
    "clue": {
     "text": "Vulgarity is an attribute of old maid going topless",
     "enumeration": "6"
+   },
+   "solution": "RUDERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vulgarity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "going topless",
+       "at": 38,
+       "note": "topless means without the top, so in a down clue the first letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an attribute of old maid",
+       "at": 13,
+       "gives": "PRUDERY",
+       "note": "a stereotyped spinster is strait-laced and easily shocked"
+      },
+      {
+       "gives": "P"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly spinster shows bad taste by baring her chest.",
+     "definitionFit": "Both words mean coarse or offensive behaviour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "topless"
+    }
    }
   },
   {
@@ -538,6 +2273,49 @@
    "clue": {
     "text": "Bombers circling lake for fish",
     "enumeration": "8"
+   },
+   "solution": "BLENNIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fish",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "circling",
+       "at": 8,
+       "note": "circling means going round, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bombers",
+       "at": 0,
+       "gives": "BENNIES",
+       "note": "a bomber is slang for a drug pill, and these are Benzedrine tablets"
+      },
+      {
+       "words": "lake",
+       "at": 17,
+       "gives": "L",
+       "note": "L is the abbreviation for lake on maps"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Warplanes fly round a stretch of water looking for something to catch.",
+     "walkthrough": "The bombers are not aircraft but amphetamine pills.",
+     "definitionFit": "These are small, slimy-skinned sea creatures often found in rock pools."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Bombers"
+    }
    }
   },
   {
@@ -551,6 +2329,44 @@
    "clue": {
     "text": "Praise from city university director",
     "enumeration": "4"
+   },
+   "solution": "LAUD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Praise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "city",
+       "at": 12,
+       "gives": "LA",
+       "note": "LA is Los Angeles"
+      },
+      {
+       "words": "university",
+       "at": 17,
+       "gives": "U"
+      },
+      {
+       "words": "director",
+       "at": 28,
+       "gives": "D"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The head of an urban college offers congratulations.",
+     "definitionFit": "Both words mean to extol or glorify."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "director"
+    }
    }
   },
   {
@@ -564,6 +2380,65 @@
    "clue": {
     "text": "Superior sort of golden oriole — number briefly having escaped",
     "enumeration": "9"
+   },
+   "solution": "LIEGELORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Superior",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "sort of",
+       "at": 9,
+       "note": "to sort things is to put them into a different order, so letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "having escaped",
+         "at": 48,
+         "note": "having escaped means having got away, so letters are lost"
+        }
+       ],
+       "parts": [
+        {
+         "words": "golden oriole",
+         "at": 17,
+         "gives": "GLDENORIOLE",
+         "note": "striking out the spare O leaves these eleven letters"
+        },
+        {
+         "words": "number briefly",
+         "at": 33,
+         "gives": "NO",
+         "note": "no. is the short written form of number"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rather fine yellow bird has flown off, along with several others for a while.",
+     "walkthrough": "'Superior' looks like an adjective describing the bird, but it is a noun.",
+     "definitionFit": "In the feudal system this was the person to whom a vassal owed service."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Superior"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "O",
+     "at": 18
+    }
    }
   },
   {
@@ -577,6 +2452,63 @@
    "clue": {
     "text": "Query if caught in pretentious wisecracking",
     "enumeration": "8"
+   },
+   "solution": "QUIPPISH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wisecracking",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Query",
+       "at": 0,
+       "gives": "Q",
+       "note": "Q is an abbreviation for query"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "caught in",
+         "at": 9,
+         "note": "something caught in a trap is inside it, so one part goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "pretentious",
+         "at": 19,
+         "gives": "UPPISH",
+         "note": "uppish means putting on airs"
+        },
+        {
+         "words": "if",
+         "at": 6,
+         "gives": "I",
+         "note": "striking out the spare F leaves this one letter"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone asks whether they were found making pompous jokes.",
+     "definitionFit": "It describes a person given to making smart, witty remarks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "caught"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "F",
+     "at": 7
+    }
    }
   },
   {
@@ -590,6 +2522,59 @@
    "clue": {
     "text": "Long-established choir keeps silver money in Slough",
     "enumeration": "8"
+   },
+   "solution": "QUAGMIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Slough",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "keeps",
+       "at": 23,
+       "note": "keeps means holds, so one part surrounds another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Long-established choir",
+       "at": 0,
+       "gives": "QUIRE",
+       "note": "quire is an old spelling of the word for a group of church singers"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "silver",
+         "at": 29,
+         "gives": "AG",
+         "note": "Ag is the chemical symbol for silver"
+        },
+        {
+         "words": "money",
+         "at": 36,
+         "gives": "M"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A venerable group of singers banks its cash in a Berkshire town.",
+     "walkthrough": "Slough is a town west of London, but here it is a common noun for boggy ground.",
+     "definitionFit": "Both words mean a bog, or a hopeless situation that is hard to get out of."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Slough"
+    }
    }
   },
   {
@@ -603,6 +2588,27 @@
    "clue": {
     "text": "He gardens in India and part of West Africa",
     "enumeration": "4"
+   },
+   "solution": "MALI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He gardens in India",
+      "at": 0,
+      "meaning": "an Indian word for the man who tends the flower beds"
+     },
+     {
+      "text": "part of West Africa",
+      "at": 24,
+      "meaning": "a country whose capital is Bamako"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "In South Asia it names a man who tends plants, and it is also the country whose capital is Bamako."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -616,6 +2622,63 @@
    "clue": {
     "text": "Immature rant, with more than half unhappy to get palm fruit",
     "enumeration": "7"
+   },
+   "solution": "PUPUNHA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "palm fruit",
+      "at": 50
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 15,
+       "note": "with means alongside, so the parts stand together"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Immature rant",
+       "at": 0,
+       "gives": "PUP",
+       "note": "striking out the spare N leaves 'Immature rat', whose young has the same name as a young dog"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "more than half",
+         "at": 20,
+         "note": "more than half asks for the larger opening part of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "unhappy",
+         "at": 35
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Most people are miserable as someone throws a childish tantrum over a coconut.",
+     "definitionFit": "It is the edible produce of the peach palm of South America."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Immature"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "N",
+     "at": 11
+    }
    }
   },
   {
@@ -629,6 +2692,63 @@
    "clue": {
     "text": "Boars initially placed in taxonomic group",
     "enumeration": "6"
+   },
+   "solution": "CLASPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Boars",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 23,
+       "note": "in says that one part is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "taxonomic group",
+       "at": 26,
+       "gives": "CLASS",
+       "note": "a class is a rank in biological classification, such as the mammals"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 6,
+         "note": "initially points to the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "placed",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wild pigs are given their first scientific classification.",
+     "walkthrough": "Strike out the spare O and the animals become 'Bars', of the kind added to a military medal ribbon.",
+     "definitionFit": "These are the metal strips on a medal ribbon that show the campaign or action served in."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Boars"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "O",
+     "at": 1
+    }
    }
   },
   {
@@ -642,6 +2762,52 @@
    "clue": {
     "text": "Graduate in line to be a magistrate",
     "enumeration": "6"
+   },
+   "solution": "BAILIE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a magistrate",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Graduate",
+       "at": 0,
+       "gives": "BA",
+       "note": "a BA is a Bachelor of Arts"
+      },
+      {
+       "words": "in",
+       "at": 9,
+       "gives": "I",
+       "note": "i' is a clipped form of in, listed in Chambers"
+      },
+      {
+       "words": "line",
+       "at": 12,
+       "gives": "LIE",
+       "note": "striking out the spare N leaves these three letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone with a degree is next in the queue for a seat on the bench.",
+     "walkthrough": "'In' looks like a container sign, but it is a piece of the charade in a clipped form.",
+     "definitionFit": "It is the Scottish title for a municipal officer who sat as a judge."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "line"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "N",
+     "at": 14
+    }
    }
   },
   {
@@ -655,6 +2821,52 @@
    "clue": {
     "text": "Within a generation, dead depart",
     "enumeration": "5"
+   },
+   "solution": "APAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "depart",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Within",
+       "at": 0,
+       "note": "within says that one part is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a generation",
+       "at": 7,
+       "gives": "AGE",
+       "note": "an age is a long period of time, as a generation is"
+      },
+      {
+       "words": "dead",
+       "at": 21,
+       "gives": "PA",
+       "note": "striking out the spare E leaves 'dad', an informal word for a father"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Over thirty years or so, those who have died slip away.",
+     "definitionFit": "It is a Greek exclamation telling someone to go away."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "depart"
+    },
+    "hiddenLetter": {
+     "kind": "spare",
+     "letter": "E",
+     "at": 22
+    }
    }
   },
   {
@@ -668,6 +2880,50 @@
    "clue": {
     "text": "Friend's sister originally in the wrong",
     "enumeration": "5"
+   },
+   "solution": "AMISS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in the wrong",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Friend's",
+       "at": 0,
+       "gives": "AMIS",
+       "note": "ami is the French word for a friend, and the 's is kept"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "originally",
+         "at": 16,
+         "note": "originally means at the beginning, so it points to the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sister",
+         "at": 9
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mate's sibling was the one at fault to begin with.",
+     "definitionFit": "Something that is not right or is faulty is in the wrong."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "originally"
+    }
    }
   },
   {
@@ -681,6 +2937,42 @@
    "clue": {
     "text": "Heathcliff's to break wind",
     "enumeration": "5"
+   },
+   "solution": "TREND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wind",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Heathcliff's to",
+       "at": 0,
+       "gives": "T",
+       "note": "Heathcliff, of 'Wuthering Heights', would speak Yorkshire dialect, in which the word shrinks to t'"
+      },
+      {
+       "words": "break",
+       "at": 16,
+       "gives": "REND",
+       "note": "to rend is to tear or split apart"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The brooding hero of 'Wuthering Heights' is about to be flatulent.",
+     "walkthrough": "'Break wind' is a single phrase on the surface; split it, and the last word rhymes with 'kind'.",
+     "definitionFit": "Used of a road or river, both verbs mean to turn or bend in some direction."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "wind"
+    }
    }
   },
   {
@@ -694,6 +2986,44 @@
    "clue": {
     "text": "Reluctant to have material cut at first",
     "enumeration": "4"
+   },
+   "solution": "LOTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reluctant",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "cut at first",
+       "at": 27,
+       "note": "cut at first means trimmed at the beginning, so the opening letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "material",
+       "at": 18,
+       "gives": "CLOTH",
+       "note": "cloth is woven fabric"
+      },
+      {
+       "gives": "C"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A customer hesitates to let the tailor start on the fabric.",
+     "definitionFit": "Both words mean unwilling to do something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cut"
+    }
    }
   },
   {
@@ -707,6 +3037,51 @@
    "clue": {
     "text": "Yield from a source of oil initially decreases",
     "enumeration": "4"
+   },
+   "solution": "BEND",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Yield",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a source of oil",
+       "at": 11,
+       "gives": "BEN",
+       "note": "ben is a tropical tree whose seeds are pressed for oil"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 27,
+         "note": "initially points to the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "decreases",
+         "at": 37
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An oil well's output drops at the start.",
+     "walkthrough": "'Yield' reads as a noun, the output of a well, but it is a verb.",
+     "definitionFit": "Both verbs can mean to give way under pressure or to submit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Yield"
+    }
    }
   }
  ]

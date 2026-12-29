@@ -74,12 +74,14 @@
    "22-across": {
     "answer": "SHE",
     "sure": 35,
-    "flag": true
+    "flag": true,
+    "now": "STE"
    },
    "23-across": {
     "answer": "PULLINGCHANTEYS",
     "sure": 66,
-    "flag": true
+    "flag": true,
+    "now": "PULLINGSHANTEYS"
    },
    "25-across": {
     "answer": "SALAMANDERS",
@@ -577,6 +579,10 @@
    "length": 3,
    "clue": {
     "text": "See 24."
+   },
+   "solution": "STE",
+   "annotation": {
+    "seeClue": "24-down"
    }
   },
   {
@@ -589,6 +595,35 @@
    "length": 15,
    "clue": {
     "text": "The music of the tugs ?"
+   },
+   "solution": "PULLINGSHANTEYS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The music of the tugs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "The music of the tugs",
+       "at": 0,
+       "note": "songs that kept a crew in time while they heaved together on a rope"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Boats on the river are giving a concert.",
+     "walkthrough": "'Tugs' looks like boats, but here they are heaves on a rope. Sailors sang together so that everyone hauled at the same moment.",
+     "definitionFit": "Sailors' work songs kept time for a crew heaving on ropes, so each tug had its tune."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "tugs"
+    }
    }
   },
   {
@@ -943,6 +978,14 @@
     "text": "rev. Anti-god in India."
    },
    "solution": "ARUSA",
+   "alteration": {
+    "from": "ASURA",
+    "steps": [
+     {
+      "op": "reversal"
+     }
+    ]
+   },
    "annotation": {
     "definitions": [
      {
@@ -982,7 +1025,53 @@
    "clue": {
     "text": "rev. Tennyson had such a wooden exterior."
    },
-   "solution": "NONET"
+   "solution": "NONET",
+   "alteration": {
+    "from": "TENON",
+    "steps": [
+     {
+      "op": "reversal"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rev. Tennyson had such a wooden exterior",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "exterior",
+       "at": 32,
+       "note": "an exterior is the outside, so only the outer stretches are kept and the middle is dropped"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Tennyson",
+       "at": 5
+      },
+      {
+       "gives": "NYS"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "The poet hid his feelings behind a stiff, expressionless face.",
+     "walkthrough": "'rev.' is an instruction to enter the word backwards. The exterior is the poet's name as spelt, not his manner, and it names a woodworker's joint.",
+     "definitionFit": "This is the projecting piece of timber cut to fit a mortise, and the poet's name begins and ends with it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "exterior"
+    }
+   }
   },
   {
    "number": 15,
@@ -1115,7 +1204,12 @@
    "clue": {
     "text": "(24 and 22 rev.) Make it less in the water."
    },
-   "solution": "ISL"
+   "solution": "ISL",
+   "annotationWithheld": {
+    "why": "'(24 and 22 rev.) Make it less in the water.': the clue gives ISLETS ('Make' shuffles 'it less'; 'in the water' defines it), entered as ISL here and ETS backwards at 22 across. The printed instruction 'rev.' is no definition, indicator, piece or link word, and no field files an entry instruction covering two lights",
+    "clue": "(24 and 22 rev.) Make it less in the water.",
+    "answer": "ISL"
+   }
   }
  ]
 }
