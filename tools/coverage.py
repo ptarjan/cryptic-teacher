@@ -60,6 +60,7 @@ import archive_coverage
 import canberra_london_numbers
 import coverage_plans
 import cryptic_epoch
+import dir_cache
 import downloads
 import file_trove_puzzles
 import ft_pdf_failed
