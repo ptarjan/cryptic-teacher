@@ -989,7 +989,6 @@ times as long. So:
   or a doc stays incremental. No list to keep. The full check is spread
   across the runner's cores (`validate_annotations.check_all`;
   `VALIDATE_JOBS=1` forces serial) and prints what a serial run prints.
-  The commit hooks run the same check on each staged puzzle.
 
 ### Pushing is not deploying
 

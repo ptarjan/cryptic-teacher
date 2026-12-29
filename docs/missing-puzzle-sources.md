@@ -157,8 +157,7 @@ The 2015-2016 Times gap is mostly weekday runs of five (26095-26099,
   were written up with no clue text (file_livejournal_puzzles LOST_CAUSES,
   ANSWERS_ONLY). No 270 (post of
   February 2024) follows 20279 (January 2024): the two numberings share no puzzle.
-- **Sunday Times and Mephisto: not yet probed** (the probe was held by the
-  risk gate; probe a few Sundays with a wide window before ruling them out).
+- **Sunday Times and Mephisto: not yet probed** (probe a few Sundays with a wide window before ruling them out).
 
 ### 3. National Post Cryptic Crossword Forum (Telegraph reprints, 2009-2022): cross-check only
 

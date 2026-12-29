@@ -319,7 +319,8 @@ filed, and the expression cannot write one. The tree, in brief:
   its letters in a run of whole words: parse it) and `spelling.unsaid` (an answer with an
   apostrophe or accent and no `spelling`; the known ones are in
   `tools/data/lexicons/spellings.json`, which `tools/build_spellings.py` extends).
-  A run's own `annotate_check` reports every one as an error, and so do the push hook and CI
+  A run's own `annotate_check` reports every one as an error, and so do
+  `tools/push_checks.py` and CI
   (the grace window that once let a finding with no allowance through is gone).
 - **A rebus** (a picture of letters: `HIJKLMNO` for WATER, `P?` for APPLE CORE)
   is `{"op": "rebus", "reading": "H to O", "parts": [{"words": "HIJKLMNO"}]}`,
