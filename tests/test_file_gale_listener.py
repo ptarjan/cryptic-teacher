@@ -766,7 +766,7 @@ check("... with its length, and as an unclued light",
 check("the gate takes it", "", gate())
 import puzzle_schema
 check("the schema takes a length from three up", [False, True, True], [
-    bool([m for m in puzzle_schema.validate({**filed, "unnumberedRuns": [{**five, "length": n}]}) if "unnumberedRuns" in m])
+    bool([m for m in puzzle_schema.validate({**filed, "unnumberedRuns": [{**five, "length": n}]}) if "unnumberedRuns[" in m])
     for n in (3, 2, 0)])
 check("... not unlisted", True, "numbering does not match" in gate(unnumberedRuns=[]))
 check("... nor a length one short or one long", [True, True],
@@ -782,9 +782,10 @@ check("the same grid naming no run is refused", True,
       "does not print" in (f.page_bars({"sides": inked, "thin": 1.0}, long_rows)[2] or ""))
 check("a named run the lights' rows leave open is refused", True,
       "not open" in (f.page_bars(told_grid, [".....", ".....", ".....", "..r.."])[2] or ""))
-walled = {**told_grid, "sides": {**inked, **{k: 3.0 for k in ((0, 0, "b"), (1, 0, "b"), (2, 4, "b"), (3, 3, "r"))}}}
+sealed = {**told_grid, "sides": {**inked, **{k: 3.0 for k in ((0, 0, "b"), (1, 0, "b"))}}}
 check("a named run's cell may be in no other light", None,
-      f.page_bars(walled, ["b....", "+rrr.", ".....", "..r.."])[2])
+      f.page_bars(sealed, ["b....", "+rrr.", ".....", "..r.."])[2])
+walled = {**sealed, "sides": {**sealed["sides"], (2, 4, "b"): 3.0, (3, 3, "r"): 3.0}}
 check("another cell in no light is still refused", True, "in no light" in (
     f.page_bars(walled, ["b....", "+rrr.", "....b", "..rr."])[2] or ""))
 cached_one = [{"grid": {"rows": OPEN, "sides": {"[0, 0, \"r\"]": 1.0}}, "fit": None}]
