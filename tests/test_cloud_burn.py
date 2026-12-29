@@ -421,7 +421,13 @@ class Choice(Case):
     def test_what_is_lent(self):
         plain = {"entries": [{"clue": {"text": "x"}}]}
         self.assertIsNone(self.why(plain))
-        self.assertIn("blog", self.why(plain, posts=True))
+        self.assertIn("blog", self.why(plain, posts=True))   # the index does not read
+        with mock.patch.object(corroborate, "may_have_post", lambda pid: True), \
+             mock.patch.object(corroborate, "_posts", {"ids": {"times-1": [7]}}):
+            with mock.patch.object(cb, "solves", lambda pid: False):
+                self.assertIsNone(self.why(plain))   # its result is compared with the post here
+            with mock.patch.object(cb, "solves", lambda pid: True):
+                self.assertIn("lacks answers", self.why(plain))   # the post here may give them
         self.assertIsNone(self.why({"entries": [{"annotation": {}}, {"annotation": {"x": 1}, "solution": "A"}]}))
         # A preamble nobody has read is read by the batch; a second reading, asked for here, is home's.
         report = {**plain, "preambleReport": {"from": "blog", "text": "Read me", "url": "https://x.test"}}

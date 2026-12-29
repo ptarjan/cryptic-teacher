@@ -412,8 +412,12 @@ def home_only(pid):
         puzzle = read_puzzle_file(path)
         if read_preamble.ask_path(pid).exists():   # one never read is read by the batch, before its hints
             return UNREAD_PREAMBLE
+    # One with a post goes without it: its result is compared with the post here, before it lands (send, "post").
     if corroborate.may_have_post(pid):
-        return "its answers are compared with a blog post cached at home, or the posts' index does not read"
+        if not corroborate.has_post(pid):
+            return "the index of the blog posts its answers are compared with does not read"
+        if solves(pid):
+            return "it lacks answers, and a blog post at home may give them"
     if said:
         if said.get("page_unasked", True) or not said["scan"]:
             return None
@@ -564,7 +568,7 @@ def bagger(runs, queue):
 
 
 #: Raised when home_only's answer changes for a puzzle: what was remembered under another rule is asked again.
-RULE = 9
+RULE = 10
 
 
 class Whose:
