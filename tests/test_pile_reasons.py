@@ -136,7 +136,7 @@ state = {}
 pr.note_gale(state, [{"paper": "tls", "key": d, "said": s, "at": T} for d, s in (("1990-01-12", "came"), ("1990-01-19", "none"))])
 pages = pr.of_pages(state, T, {"tls": {"6": "read"}}, pt.gale_paper, ITEMS,
                     {"tls/1990-01-05", "tls/1990-01-19"}, {"tls/1990-01-26"})[0]
-assert pages == {"tls/download": {"tls-1": "line", "tls-2": "came", "tls-3": None, "tls-4": "error", "tls-5": None}}, pages
+assert pages == {"tls/download": {"tls-1": "line", "tls-2": "came", "tls-3": "nopage", "tls-4": "error", "tls-5": None}}, pages
 assert pr.of_pages(state, T + pr.READ_MAX, {}, pt.gale_paper, ITEMS, set(), set())[0]["tls/download"]["tls-2"] is None
 assert pt.gale_paper("TLSH", "1990-01-05", "page-28") == "tls"
 print("ok")

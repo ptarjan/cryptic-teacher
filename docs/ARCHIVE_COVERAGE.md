@@ -238,5 +238,6 @@ wait PAPER PILE --until TIME --why TEXT`, which holds its alarm until then. A re
 so a waiting pile nobody has checked for three hours is named to its room, which proves the wait and answers with
 `pile_track.py checked PAPER PILE --found TEXT`. For the answers, hints, download and unlisted piles
 `tools/pile_reasons.py` first sorts every puzzle by what the hint writer and the downloader keep; where that accounts
-for all of them it writes the check and the reason itself, and otherwise the wake names the puzzles left over. While
+for all of them it writes the check and the reason itself, and otherwise the wake names the puzzles left over. A date the archive answered with no crossword in the
+issue is such a reason too. While
 the burn's pacer holds it at no runs, a place in the burn's queue is a reason until the time the pacer wrote down.

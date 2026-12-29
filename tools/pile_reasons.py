@@ -48,6 +48,7 @@ SAYS = {
     "line": "in the archive download line",
     "came": "downloaded, to be read",
     "error": "found, but the archive answers with an error and is asked again",
+    "nopage": "asked for, and the archive lists no crossword in that issue",
     "hand": "looked at by hand lately",
 }
 #: The kinds that hold only while their worker moves.
@@ -231,8 +232,10 @@ def of_pages(state, now, where, paper_of, items=None, asked=None, parked=None):
             why = "error"
         elif came := [at for what, at in filter(None, said) if what == "came"]:
             why = "came" if now - max(came) < READ_MAX else None
+        elif any(s and s[0] == "none" for s in said):
+            why = "nopage"
         else:
-            why = "line" if names & asked and not any(s and s[0] == "none" for s in said) else None
+            why = "line" if names & asked else None
         out[f"{series}/{pile}"][f"{series}-{key}"] = why
     return dict(out), now
 
