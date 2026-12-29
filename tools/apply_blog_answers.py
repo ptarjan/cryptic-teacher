@@ -430,9 +430,19 @@ def post_posts(puzzle, read=None):
     # blog_prefetch's window, except that a monthly Genius is written up up to five weeks on
     # (Genius 185 of 5 Nov 2018 is posted 2 Dec, No 274 of 6 Apr 2026 on 3 May).
     after = GENIUS_AFTER if series == "genius" else blog_prefetch.AFTER
-    return [(row, (read(row["id"]) if read else read_cached_post(row["id"]))["content"]["rendered"])
-            for row in cache_index().get((series, int(puzzle["number"])), ())
-            if when - blog_prefetch.BEFORE <= datetime.date.fromisoformat(row["date"][:10]) <= when + after]
+    found = []
+    for row in cache_index().get((series, int(puzzle["number"])), ()):
+        if not when - blog_prefetch.BEFORE <= datetime.date.fromisoformat(row["date"][:10]) <= when + after:
+            continue
+        try:
+            post = read(row["id"]) if read else read_cached_post(row["id"])
+        except FileNotFoundError:
+            # the manifest names a post this PC's cache lacks: the same as no post, never a write that fails
+            print(f"{puzzle['id']}: post {row['id']} ({row['link']}) is in the index but its file is missing; "
+                  "read as no post", file=sys.stderr)
+            continue
+        found.append((row, post["content"]["rendered"]))
+    return found
 
 
 #: Words by which a blogger says the answer on a line is revised or doubted ("(On edit) the

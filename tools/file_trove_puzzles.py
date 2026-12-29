@@ -2609,7 +2609,7 @@ def typed_pointers(typed):
     return out
 
 
-def typed_vote(laid, grid, alike):
+def typed_vote(laid, grid, alike, unprinted=()):
     """vote()'s (laid, why) for typed clues, which are not voted again: every light has a clue, and each passes what a
     voted one must (ocr_clues.fault, ocr_clues.suspect). `alike` ({light id}): the clues two readings spell alike, whose
     words stand though the lexicon lacks them, and whose oddities are the print's (typed_printed)."""
@@ -2630,7 +2630,8 @@ def typed_vote(laid, grid, alike):
     for tail, named in heads.items():
         named = list(dict.fromkeys(named))  # one answer may run through a light twice
         laid[tail] = (f"See {', '.join(named[:-1])} and {named[-1]}" if named[1:] else f"See {named[0]}", None, None)
-    lost = sorted(set(lengths) - set(laid), key=lambda k: (k.split("-")[1], int(k.split("-")[0])))
+    blank = {k for k in unprinted if k in lengths and k not in laid}
+    lost = sorted(set(lengths) - set(laid) - blank, key=lambda k: (k.split("-")[1], int(k.split("-")[0])))
     if lost:
         return None, ("lights-without-clue", f"no clue for {', '.join(lost)}")
     bad = {}
@@ -2648,6 +2649,7 @@ def typed_vote(laid, grid, alike):
             bad[lid] = ", ".join(f"{w!r} ({said})" for w, said in odd)
     if bad:
         return laid, ("suspect-words", "suspect words: " + "; ".join(f"{k} {v}" for k, v in sorted(bad.items())))
+    laid.update({k: ("", None, None) for k in blank})  # build() marks a light with no words missing
     return laid, None
 
 
@@ -2674,7 +2676,7 @@ def counts_changed(puzzle, typed):
     return "; ".join(off) or None
 
 
-def consider(d, taken, typed=None, drawn=None):
+def consider(d, taken, typed=None, drawn=None, unprinted=()):
     """(verdict, puzzle or None, voted or None) for one article directory:
     the puzzle when it files, and the puzzle as voted, every light the vote
     left unread blank, which mends this article's held file (_run).
@@ -2682,7 +2684,7 @@ def consider(d, taken, typed=None, drawn=None):
     `typed` (the clues, the lights typed alike) reads the clues readers typed
     off the pictures in place of the OCR's lists and the vote
     (tools/file_typed_pages.py); `drawn` is a grid they typed off the diagram,
-    tried where the picture's own reading does not fit."""
+    tried where the picture's own reading does not fit. `unprinted`: typed lights the page prints no clue for."""
     meta = json.loads((d / "meta.json").read_text())
     ocr = (d / "ocr.txt").read_text(encoding="utf-8", errors="replace")
     what = kind(ocr, meta.get("title", ""))
@@ -2777,7 +2779,7 @@ def consider(d, taken, typed=None, drawn=None):
     verdict["grid"] = how
     verdict["laid"] = len(laid)
     verdict["lights"] = len(rg.light_cells(grid))
-    laid, why = vote(d, laid, grid) if typed is None else typed_vote(laid, grid, typed[1])
+    laid, why = vote(d, laid, grid) if typed is None else typed_vote(laid, grid, typed[1], unprinted)
     if why:
         wait(verdict, *why)
         return verdict, None, laid and as_printed_counts(

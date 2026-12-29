@@ -438,4 +438,7 @@ def saved_plan(plan_file):
             <= max(since, u.get("again") or "")]
     # The queue starts over from this plan at each code change (12-25: every ~30 min): 128 finished PDFs were read 4-5 times.
     ledgers = {}
-    return scans, [u for u in left if not pdf_done(u["rel"], ledgers)], fetches
+    # A page added to the saved plan by hand never met edition_queue's own filter: one from before cryptics files nothing.
+    import cryptic_epoch
+    return (cryptic_epoch.without_early(scans),
+            cryptic_epoch.without_early(u for u in left if not pdf_done(u["rel"], ledgers)), fetches)

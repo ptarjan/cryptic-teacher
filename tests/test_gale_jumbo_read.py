@@ -109,6 +109,17 @@ check("the banner's number", 168, gj.number_in_text("40 SPORT / JUMBO CROSSWORD 
 check("a typo'd Jumbo word", 145, gj.number_in_text("Entries sent to: Junbo Jim's first\nCrossword 145, The Times 1 Pennington"))
 check("the book advert is no number", None, gj.number_in_text("The Times Jumbo Crosswords Book 3 is available"))
 check("a prize-text number", 1033, gj.number_in_text("sent to: Jumbo 1,033"))
+# the cached page words of GALE_XNLPAH305771470 (Jumbo 1031, filed as 1029 off the solutions heading)
+page_1031 = ('marked "Cryptic" or "times2" and sent to: Jumbo\n'
+             'a may use Postcode 1,031, The Times, 3 Thomas More Square, London,\n'
+             'solutions will be published on April 27.\n'
+             'Bank Holiday Jumbo Crossword 1,029 solutions\n'
+             'Solution to Cryptic Jumbo ,029 Solution to T2 Jumbo 1,029 1 Bread fragment (5)')
+check("a solutions heading's number is not the puzzle's", 1031, gj.number_in_text(page_1031))
+check("nor when it is the only number", None, gj.number_in_text("Bank Holiday Jumbo Crossword 1,029 solutions"))
+check("nor after 'Solution to'", None, gj.number_in_text("Solution to Bank Holiday Jumbo Crossword 168"))
+check("an address asking for the solution", 339,
+      gj.number_in_text("Send your solution to Jumbo 339, The Times, 1 Pennington Street"))
 check("a typo'd citation word", 140, gj.cite_of('"Jumbo Crosswrd 140." Times, 13 Dec. 1997, p. 92.')[0])
 
 # --- the grid: Jumbo-sized lattices only, boxes widened when cut short

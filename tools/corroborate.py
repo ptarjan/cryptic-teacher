@@ -547,7 +547,10 @@ def fifteensquared(puzzle):
     if _posts["ids"].get(puzzle["id"]):
         downloads.require_disk(FIFTEENSQUARED_POSTS)    # an absent disk is no absent post
     for post_id in _posts["ids"].get(puzzle["id"], ()):
-        post = json.loads((FIFTEENSQUARED_POSTS / f"{post_id}.json").read_text())
+        path = FIFTEENSQUARED_POSTS / f"{post_id}.json"
+        if not path.is_file():  # the index names a post this cache never fetched: no post
+            continue
+        post = json.loads(path.read_text())
         title = html.unescape(post["title"]["rendered"])
         rec = Record("fifteensquared", "fifteensquared", post.get("link", ""),
                      setter=blog_setter(title), date=title_date(title))

@@ -29,6 +29,11 @@ check("a pair the setter wrote", False, clue_repair.shares_blocks(
     words("They should know what's on hand and put it right"), words("They should know what's afoot and put it right")))
 check("cross-reference", False, clue_repair.shares_blocks(words("As 12 across might be, see 10"), words("Sixty minutes of a day, as it might be")))
 
+# sundaytimes-555 as the page prints it: the two share "the sort of" and "appeal to the", each with words of its own between
+check("two phrases built alike", False, clue_repair.shares_blocks(
+    words("The sort of circumstances that might appeal to the over-stout but to no one else."),
+    words("Not the sort of building to appeal to the independent builder.")))
+
 lexicon = {"railway", "underground"}.__contains__
 check("a number inside a cut word", "Church alongside a railway", clue_repair.number_in_word("Church alongside a rail- 24 way", lexicon))
 check("halves that make no word", "The train van- 26 malism", clue_repair.number_in_word("The train van- 26 malism", lexicon))

@@ -3,6 +3,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
+import file_typed_pages
 import file_archive_org_puzzles as fa
 import puzzle_integrity as pi
 import source_rows
@@ -64,6 +65,18 @@ for corrected, light6, want in ((said, "Be first to arrive", 0), (None, "Be firs
     pi.check_new_interleaved(None, {"id": "x-1", "source": {"retrievedFrom": sorted(pi.provenance.OCR_CHANNELS)[0]}, "entries": [
         {"number": int(k.split("-")[0]), "direction": k.split("-")[1], "clue": {"text": t}} for k, t in lights.items()]}, flags)
     check(f"the gate's flags with the correction {corrected!r}", want, len(flags))
+# A typed page's clue that two readings of the page agree on and a closer look reads the same (file_typed_pages
+# printed_repeats): the number it prints names a light (sundaytimes-1256 2d).
+typed = {"2-down": "Just fancy a composite 20D as a bogy.", "20-down": "He married a real beauty."}
+pi.corrected_clue = lambda pid, lid: None
+for by, texts, want in ((["sonnet", "eye"], typed, set()), (["sonnet"], typed, {"2-down"}),
+                        (["sonnet", "eye"], {"2-down": typed["2-down"]}, {"2-down"})):
+    puzzle = {"id": "x-1", "source": {"retrievedFrom": sorted(pi.provenance.OCR_CHANNELS)[0]}, "entries": [
+        {"number": int(k.split("-")[0]), "direction": k.split("-")[1], "clue": {"text": t}} for k, t in texts.items()]}
+    file_typed_pages.printed_repeats(puzzle, {k: by for k in texts}, {"sonnet": None})
+    flags = []
+    pi.check_new_interleaved(None, puzzle, flags)
+    check(f"a printed reference read by {by}, lights {sorted(texts)}", want, {f[2].split(":")[0] for f in flags})
 flags = []
 pi.check_new_interleaved(None, {"id": "x-1", "source": {"retrievedFrom": sorted(pi.provenance.OCR_CHANNELS)[0]}, "entries": [
     {"number": n, "direction": d, "clue": {"text": "?"}} for n, d in ((11, "across"), (13, "down"))]}, flags)

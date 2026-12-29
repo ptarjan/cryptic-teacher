@@ -829,12 +829,12 @@ PRINTED_LETTERS = load_source_table("printed_letters")
 
 @functools.lru_cache(maxsize=None)
 def _seen_texts():
-    return frozenset(row[0] for row in PRINTED_LETTERS.values())
+    return frozenset(quotes.straight(row[0]) for row in PRINTED_LETTERS.values())
 
 
 def seen_print(text):
     """Whether the clue `text`, letter for letter, was seen printed on a scan (PRINTED_LETTERS)."""
-    return (text or "") in _seen_texts()
+    return quotes.straight(text or "") in _seen_texts()  # a row typed with a curly apostrophe is these words
 
 
 def jigsaw_misprints(puzzle):

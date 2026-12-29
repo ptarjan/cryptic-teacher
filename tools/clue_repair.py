@@ -550,7 +550,10 @@ def shares_blocks(mine, other):
     own words between the runs than `other` has: the words are the clue they run on in, and only the one they are
     broken up in is spliced. False for equal word lists (a repeated or linked clue)
     and for two that open alike: a spliced clue opens with its own first line, so those are a pair the setter wrote
-    or one clue read twice, and either may be the right one."""
+    or one clue read twice, and either may be the right one. False too where `other` has a word of its own between
+    the runs, one `mine` holds nowhere: a neighbour's lines are laid in whole, and two phrases built alike each fill
+    that place with their own words ("The sort of circumstances that might appeal to the over-stout" beside "the
+    sort of building to appeal to the independent builder")."""
     if mine == other:
         return False
     grams = lambda t: {tuple(t[i:i + BLOCK_WORDS]) for i in range(len(t) - BLOCK_WORDS + 1)}
@@ -561,6 +564,8 @@ def shares_blocks(mine, other):
     if len(runs) < 2 or sum(b.size for b in runs) < BLOCKS_SHARED:
         return False
     if runs[0].a == runs[0].b == 0:
+        return False
+    if any(w not in mine for b, n in zip(runs, runs[1:]) for w in other[b.b + b.size:n.b]):
         return False
     gap = lambda at: sum(at(n) - at(b) - b.size for b, n in zip(runs, runs[1:]))
     return gap(lambda b: b.a) > gap(lambda b: b.b)

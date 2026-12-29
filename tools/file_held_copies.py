@@ -238,6 +238,7 @@ def typed_clues(paths, moved=None):
     before it can lie over that number's own clue."""
     import dashes
     import enumeration
+    import ocr_clues
     import quotes
     out = {}
     for path in paths:
@@ -257,15 +258,15 @@ def typed_clues(paths, moved=None):
             text, count = said, COUNT.search(said)
             if count:
                 text, count = text[:count.start()], quotes.straight(re.sub(r"\s", "", count.group(1)))
-            else:  # a count printed with stops, spaces or "and" between its parts, "(6. 5)", "(5 2,6)", "(8 and 6)": kept as printed
+            else:  # a count printed with stops, spaces or "and" between its parts, "(6. 5)", "(5 2,6)", "(8 and 6)", "(6, 2; 4)": kept as printed
                 cut, printed = enumeration.split(text)
-                if cut and printed and re.fullmatch(r"\d{1,2}(?:(?:[\s,.\-]+|\s+and\s+)\d{1,2})+", printed):
+                if cut and printed and re.fullmatch(r"\d{1,2}(?:(?:[\s,.;\-]+|\s+and\s+)\d{1,2})+", printed):
                     text, count = cut, printed
-            text = dashes.normal(" ".join(text.split()))
-            if count and UNCLOSED_NOTE.search(text):  # "(two words\u2014 (4,7)": the note's own bracket holds the count
-                text = f"{text.rstrip()}{', '.join(count.split(','))})"
-            elif not count and (note := WORDS_NOTE.search(text)):
-                count = noted_count(note)
+            # a word typed letter by letter, as the print spaces one out, is the word
+            text = ocr_clues.spaced_joined(dashes.normal(" ".join(text.split())))
+            if count and (unshut := UNCLOSED_NOTE.search(text)):  # "(two words\u2014 (4,7)": the count shut it
+                text = f"{text[:unshut.start()]}({unshut.group(1)})"
+            text, count = note_apart(text, count)
             light = f"{int(m.group(2))}-{'across' if m.group(1) == 'A' else 'down'}"
             out[(moved or {}).get((light, words(text)), light)] = (text, count)
     return out, None
@@ -557,10 +558,13 @@ def typed_copy(fa, copy_, clues, alike=(), like=None, unprinted=(), groups=None,
     no clue for, filed {"missing": true}; one the list prints as its number and count alone keeps the count, which fills
     its light or its group as any clue's does. `groups`: {leader: its group} the list's own labels say (label_groups).
     `uncounted`: lights whose line the page prints with no count (misfit)."""
+    import ocr_clues
     import puzzle_io
     import quick_set_held
     lengths = {light_of(e): e.get("length") for e in copy_["entries"]}
     typed_lights = set(clues)
+    if apart := sorted(k for k, (text, _) in clues.items() if ocr_clues.typed_apart(text)):
+        return None, f"gate: a word typed letter by letter is left in {', '.join(apart[:4])}"
     clues, copy_ = label_links(copy_, clues)
     # a list typed without a count is a paper's that prints none, where most of the copy's own clues lack one too. Some such
     # papers count the answer of several words alone, "(3-4)" (The Nation, 1943-46): a count of one part is of another kind
@@ -638,7 +642,7 @@ def exact(text):
 
 
 #: A words note left open before its count: the print's "(two words\u20144, 7)" typed with a bracket of the count's own.
-UNCLOSED_NOTE = re.compile(r"\([a-z]+ words\s*[-\u2013\u2014]+\s*$")
+UNCLOSED_NOTE = re.compile(r"\(([a-z]+ words)\s*[-\u2013\u2014]+\s*$")
 #: A clue's end that is one bracket holding both a note on the words and their count: the wartime Telegraph's
 #: "(two words\u20145, 4)", "(three words 3, 2, 5)", "(two words\u20144 4)", and with the count first, "(4, 2, 4, three words)". The
 #: count is of two parts or more: a lone figure beside the words, "(8, two words)", is a total (worded_total).
@@ -652,6 +656,16 @@ def noted_count(note):
     """The count of a WORDS_NOTE match as an enumeration: a space alone between two parts is a comma."""
     parts = re.sub(r"\s*([,\-\u2013\u2014])\s*", r"\1", note.group(1) or note.group(2))
     return re.sub(r"[\u2013\u2014]", "-", re.sub(r"\s+", ",", parts))
+
+
+def note_apart(text, count):
+    """(text, count) with the figures of a closing words note filed as the enumeration alone, as the filed puzzles hold
+    it: "... (two words)" and "4,6". A note whose figures are not the printed count is left as typed."""
+    note = WORDS_NOTE.search(text)
+    if not note or count and count != noted_count(note):
+        return text, count
+    said = re.search(r"[a-z]+ words", note.group(0), re.IGNORECASE).group(0)
+    return f"{text[:note.start()]}({said})", noted_count(note)
 
 
 def count_of(text, copy_, length):
@@ -688,9 +702,10 @@ def one_clue(copy_, lines):
     (text, count), second = (enumeration.split(dashes.normal(" ".join(m.group(3).split()))) for m in found)
     if (exact(text or ""), count) != (exact(second[0] or ""), second[1]):
         return None, None, "held: the two readings differ"
+    text, count = note_apart(text or "", count)
     length = missing[0].get("length")
-    counted = {"enumeration": count} if count else count_of(text or "", copy_, length)
-    if not re.search(r"[^\W_]", text or "") or counted is None:
+    counted = {"enumeration": count} if count else count_of(text, copy_, length)
+    if not re.search(r"[^\W_]", text) or counted is None:
         return None, None, "gate: no printed count, or no words"
     if counted.get("enumeration") and sum(enumeration.counts(counted["enumeration"])) != length:
         return None, None, "gate: the count does not fit the light"

@@ -1275,10 +1275,20 @@ NUMBER_FORMS = (
 )
 
 
+#: A heading naming another puzzle's SOLUTIONS ("Bank Holiday Jumbo Crossword 1,029 solutions", "Solution to
+#: Cryptic Jumbo 1,029"): its number is never the page's puzzle's own (1031's page was filed as 1029). The prize
+#: text's "send your solution to: Jumbo 1,031" and "... to Jumbo 339, The Times" are addresses, not headings.
+SOLUTIONS_HEADING = re.compile(
+    r"\bj?[a-z]{0,2}bo(?:[ \t]+cross[ \t]?word)?[ \t]*\(?\d[\d,.]{0,4}\)?[ \t]*solutions?\b"
+    r"|\bsolutions?\s+(?:to|of)\s+(?:[\w'’-]+\s+){0,4}?j[a-z]{1,2}bo(?:\s+cross\s?word)?"
+    r"\s*\(?\d(?:[\d,.]{0,3}\d)?\)?(?![\d]|[,.]\d|\s*,\s*(?:The|Weekend)\b)", re.IGNORECASE)
+
+
 def number_in_text(text):
     """The Jumbo number the page's OCR text prints, or None."""
+    text = SOLUTIONS_HEADING.sub(" ", text or "")
     for form in NUMBER_FORMS:
-        for m in form.finditer(text or ""):
+        for m in form.finditer(text):
             if figure(m.group(1)):
                 return figure(m.group(1))
     return None

@@ -182,7 +182,7 @@ def disagrees(clue, totals=()):
     hide which; the write gate refuses it. A year or quantity above
     JUNK_LIMIT is the clue's own words."""
     m = _tail(clue.get("text") or "")
-    if not (m and m.group(1) and m.group(2).strip()) or two_counts(clue):
+    if not (m and m.group(1) and m.group(2).strip()) or two_counts(clue) or either_or_kept(clue, totals):
         return None
     # a count that closes a quotation is the quoted words': ... the clue "Tide of sentiment (4)"
     before, marks = (clue.get("text") or "")[:m.start()], m.group(2).strip()
@@ -413,6 +413,26 @@ def printed(clue):
     return f"{text} ({enumeration})" if text else f"({enumeration})"
 
 
+#: A closing count that offers two cuttings of one total, "(3, 3 or 6)", "(4/2, 2)": no `enumeration` holds both.
+ALTERNATIVE_COUNT = re.compile(r"\s*\(\s*(\d{1,2}(?:\s*[,\-]\s*\d{1,2})*(?:\s*(?:\bor\b|/)\s*\d{1,2}(?:\s*[,\-]\s*\d{1,2})*)+)\s*\)(?=[.?!]?$)")
+
+
+def alternative_total(m):
+    """The total of an ALTERNATIVE_COUNT match whose cuttings differ and add up alike, else None: "3/5", one count with a
+    stroke between its words (Cryptic 25193), offers no choice."""
+    cuts = [tuple(map(int, re.findall(r"\d+", part))) for part in re.split(r"\bor\b|/", m[1])]
+    return sum(cuts[0]) if len({sum(cut) for cut in cuts}) == 1 and len(set(cuts)) > 1 else None
+
+
+def either_or_kept(clue, totals=()):
+    """True when the clue keeps an either-or count on its words in the stored form: `pairedCount`, no `enumeration`, and
+    either cutting fills the light or its group (`totals`). Nothing is to be split off it."""
+    if not clue.get("pairedCount") or "enumeration" in clue:
+        return False
+    m = ALTERNATIVE_COUNT.search(clue.get("text") or "")
+    return bool(m) and alternative_total(m) in set(totals) - {None}
+
+
 def counts(enumeration):
     """The letter counts an enumeration prints: "2-3,4" -> [2, 3, 4]."""
     return [int(n) for n in re.findall(r"\d+", enumeration or "")]
@@ -454,6 +474,8 @@ def unsplit(clue, totals=()):
     linked group's, or the stored enumeration's (`totals`): "Set meal (5,1'4)"
     over "5,5". A bracket whose numbers are no such total is the clue's own
     words ("... (1917)", "... (500)") and stays."""
+    if either_or_kept(clue, totals):
+        return False
     m = _tail(clue.get("text") or "")
     if m and m.group(1) and (_paired(m) or clue.get("pairedCount")) and "enumeration" in clue:
         return False

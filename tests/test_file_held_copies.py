@@ -7,6 +7,7 @@ import tempfile
 from pathlib import Path
 
 import file_held_copies as held
+import ocr_clues
 
 
 class Fa:
@@ -113,6 +114,29 @@ def test_one_clue_needs_two_like_readings_of_the_missing_light_with_a_fitting_co
         assert word in held.one_clue(copy_, lines)[2], lines
     odd = held.one_clue(copy_, ["A 1 One between 135\u00b0 and 45\u00b0 (5)"] * 2)[0]["entries"][0]["clue"]
     assert odd["asPrinted"] == ["135\u00b0", "45\u00b0"]
+
+
+def test_a_word_typed_letter_by_letter_is_the_word_or_holds_the_puzzle():
+    with tempfile.TemporaryDirectory() as folder:
+        typed = Path(folder) / "typed.txt"
+        typed.write_text("A 1 M i s t a k i n g a moose for a mouse for example (12)\nD 20 A B r i t i s h heroine (8)\n"
+                         "A 5 Sounds like the letters R S V P (4)\n", encoding="utf-8")
+        assert [text for text, _ in held.typed_clues([typed])[0].values()] == [
+            "Mistaking a moose for a mouse for example", "A British heroine", "Sounds like the letters R S V P"]
+    copy_ = {"entries": [{"number": 1, "direction": "across", "length": 9, "clue": {"missing": True}}]}
+    puzzle, why = held.typed_copy(None, copy_, {"1-across": ("They went a b o u t it", "9")})
+    assert not puzzle and "letter by letter" in why
+    assert not ocr_clues.typed_apart("The a b c of mathematics") and not ocr_clues.typed_apart("Outcome of l x w x h?")
+
+
+def test_a_words_note_keeps_its_words_and_its_figures_are_the_count():
+    with tempfile.TemporaryDirectory() as folder:
+        typed = Path(folder) / "typed.txt"
+        typed.write_text("A 10 They would be sweet if one could get them (two words\u2014 (4,6)\n"
+                         "D 1 A plant (two words\u20145,4)\nD 2 Another (two words \u2014 8, 3) (7,4)\n", encoding="utf-8")
+        assert list(held.typed_clues([typed])[0].values()) == [
+            ("They would be sweet if one could get them (two words)", "4,6"), ("A plant (two words)", "5,4"),
+            ("Another (two words \u2014 8, 3)", "7,4")]
 
 
 def test_one_clue_of_a_paper_that_prints_no_counts():

@@ -2516,14 +2516,17 @@ def read_twice(puzzle):
     lacks (words_run): a clue laid on a second light, whose own clue is lost (independent-7472: 21 across held 6 down's "Rocket's hot
     air got in spirals"). Of 108,937 filed puzzles 47 hold such a pair, nearly all of them this fault (12-18). Equal words are
     fetch_puzzle.duplicated_clues' question; a pair that differs by a number only ("a posh carriage", "a posh 25 carriage") is the
-    setter's. Which light is wrong is not known here, so the page is held and no clue is blanked."""
+    setter's. So is a pair both marked `printedRepeat` (read on each light twice, one a look at the page: "Mixed in 31 across",
+    "Also mixed in 31 across"). Which light is wrong is not known here, so the page is held and no clue is blanked."""
     lights = [(entry_id(e), e.get("length"), (e.get("clue") or {}).get("enumeration"),
                re.findall(r"[a-z0-9]+", words_spaced((e.get("clue") or {}).get("text"))))
               for e in puzzle.get("entries") or () if isinstance(e.get("clue"), dict)]
+    printed = {entry_id(e) for e in puzzle.get("entries") or ()
+               if isinstance(e.get("clue"), dict) and e["clue"].get("printedRepeat")}
     out = []
     for i, (a, n, count, mine) in enumerate(lights):
         for b, m, count_, other in lights[i + 1:]:
-            if (n, count) != (m, count_) or min(len(mine), len(other)) < READ_TWICE_WORDS:
+            if {a, b} <= printed or (n, count) != (m, count_) or min(len(mine), len(other)) < READ_TWICE_WORDS:
                 continue
             plain = [[w for w in t if not w.isdigit()] for t in (mine, other)]
             if plain[0] != plain[1] and words_run(" ".join(mine), " ".join(other)):

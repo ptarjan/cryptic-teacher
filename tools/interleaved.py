@@ -71,6 +71,31 @@ def row_printed(pid, texts):
     return {k for k, t in texts.items() if (row := corrected_clue(pid, k)) and same_print(row, t or "")}
 
 
+def tokens(text):
+    """The lower-cased words of clue text `text`, as holds() and stray_before() compare them."""
+    return [m.group().lower() for m in CLUE_TOKEN.finditer(text or "")]
+
+
+def holds(mine, other, o):
+    """How the clue of word list `mine` holds words of light `o`'s clue (`other`), or None: a run of INTERLEAVED_RUN
+    words, the whole of it at an edge (clue_repair.edge_run_in) or pieces of it (clue_repair.shares_blocks)."""
+    run = lambda t: {tuple(t[i:i + INTERLEAVED_RUN]) for i in range(len(t) - INTERLEAVED_RUN + 1)}
+    if other != mine and run(mine) & run(other) and not shared_ends(mine, other):
+        return f"holds a run of {INTERLEAVED_RUN} words or more of {o}'s clue"
+    if edge := clue_repair.edge_run_in(mine, other):
+        return f"{'opens' if edge == 'start' else 'ends'} on the whole of {o}'s clue"
+    if other != mine and clue_repair.shares_blocks(mine, other) and not shared_ends(mine, other):
+        return f"holds {o}'s clue in pieces (a neighbouring column's line between its words)"
+    return None
+
+
+def stray_before(mine, other):
+    """Whether `mine` is the whole clue `other` behind one stray word or number ("8 A lake is bursting ...", "Gay
+    Obviously ..."), which edge_run_in's two words of its own miss. "Another <the other clue>" is a setter's own pair."""
+    return (len(other) >= 4 and mine[1:] == other and mine[0] != "another"
+            and sum(map(len, other)) >= clue_repair.EDGE_RUN_LETTERS)
+
+
 def interleaved_clues(texts, pid=None, repeats=()):
     """{light: why} of the clues in `texts` ({light: clue text}) that hold another light's clue as a run of
     INTERLEAVED_RUN words or more, or a clue number embedded in their text (INTERLEAVED_CLUES: the lines of
@@ -79,21 +104,14 @@ def interleaved_clues(texts, pid=None, repeats=()):
     prints in it (telegraph-9031's two clues opening "It would take a pro to make him"); its own marks still are.
     Two lights of `repeats` (printed_repeats) are not held against each other's words either."""
     printed = row_printed(pid, texts) if pid else set()
-    toks = {k: [m.group().lower() for m in CLUE_TOKEN.finditer(t or "")] for k, t in texts.items()}
-    grams = {k: {tuple(v[i:i + INTERLEAVED_RUN]) for i in range(len(v) - INTERLEAVED_RUN + 1)} for k, v in toks.items()}
+    toks = {k: tokens(t) for k, t in texts.items()}
     out = {}
     for k, text in texts.items():
         for o in () if k in printed else texts:
-            if k in repeats and o in repeats:
+            if o == k or k in repeats and o in repeats:
                 continue
-            if o != k and toks[o] != toks[k] and grams[k] & grams[o] and not shared_ends(toks[k], toks[o]):
-                out[k] = f"holds a run of {INTERLEAVED_RUN} words or more of {o}'s clue"
-                break
-            if o != k and (edge := clue_repair.edge_run_in(toks[k], toks[o])):
-                out[k] = f"{'opens' if edge == 'start' else 'ends'} on the whole of {o}'s clue"
-                break
-            if o != k and toks[o] != toks[k] and clue_repair.shares_blocks(toks[k], toks[o]) and not shared_ends(toks[k], toks[o]):
-                out[k] = f"holds {o}'s clue in pieces (a neighbouring column's line between its words)"
+            if why := holds(toks[k], toks[o], o):
+                out[k] = why
                 break
         else:
             m = _STRAY_MARK.search(text or "") or _COUNT_THEN_WORDS.search(text or "") or _COUNT_WITH_WORDS.search(text or "")

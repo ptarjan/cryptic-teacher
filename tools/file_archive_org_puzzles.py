@@ -10005,7 +10005,7 @@ def indy_count_off(n, day, held):
             continue
         gap = issues_between(near[0], day) if near[0] < day else issues_between(day, near[0])
         want = near[1] + (gap if near[0] < day else -gap)
-        if abs(n - want) > count_tolerance(gap):
+        if abs(n - want) > count_tolerance(gap) and not after_a_stoppage("GaleIndependent", n, day, near):
             return (f"No {n} on {day} is {abs(n - want)} from the {want} the filed No {near[1]} of {near[0]} "
                     f"counts to: a misread title")
     return None
@@ -10018,12 +10018,20 @@ TELEGRAPH_COUNT_DAYS = 60
 TELEGRAPH_COUNT_TOLERANCE = 10
 
 
-def telegraph_issues_held(a, b, cache=None):
-    """How many of the days after `a` up to and including `b` we hold an edition of the Gale Telegraph for: the issues
+def editions_held(stem, a, b, cache=None):
+    """How many of the days after `a` up to and including `b` we hold a `stem` edition of ("GaleFT"): the issues
     that exist, as far as we hold them, where a count of weekdays runs on through days the paper did not print."""
     cache = cache or CACHE
     days = (a + datetime.timedelta(days=i) for i in range(1, (b - a).days + 1))
-    return sum((cache / f"GaleTelegraph{d.year}UKEnglish" / d.isoformat()).is_dir() for d in days)
+    return sum((cache / f"{stem}{d.year}UKEnglish" / d.isoformat()).is_dir() for d in days)
+
+
+def after_a_stoppage(stem, n, day, near):
+    """Whether No `n` of `day` is the very number the editions held between it and the filed `near` ((date, number))
+    count to: the paper stopped printing in between (the FT's 1972-07-23..27). Exactly, no tolerance: a missing
+    edition would count short."""
+    first, last = sorted((near[0], day))
+    return n == near[1] + (1 if near[0] < day else -1) * editions_held(stem, first, last)
 
 
 def telegraph_number_off(n, day, held, paper=None, cited=False):
@@ -10053,12 +10061,7 @@ def telegraph_number_off(n, day, held, paper=None, cited=False):
         if not near or near[1] == n or abs((near[0] - day).days) > TELEGRAPH_COUNT_DAYS:
             continue
         count = near[1] + (issues_between(near[0], day) if near[0] < day else -issues_between(day, near[0]))
-        if abs(n - count) > TELEGRAPH_COUNT_TOLERANCE:
-            # A stoppage: the title is the very number the editions held between the two count to. Exactly, no tolerance:
-            # a missing edition would count short.
-            first, last = sorted((near[0], day))
-            if n == near[1] + (1 if near[0] < day else -1) * telegraph_issues_held(first, last):
-                continue
+        if abs(n - count) > TELEGRAPH_COUNT_TOLERANCE and not after_a_stoppage("GaleTelegraph", n, day, near):
             return (f"No {n} on {day} (the date implies {want}) is {abs(n - count)} from the {count} the filed "
                     f"No {near[1]} of {near[0]} counts to: a misread title")
     return None
@@ -10090,7 +10093,7 @@ def ft_count_off(n, day, held):
             continue
         gap = issues_between(near[0], day) if near[0] < day else issues_between(day, near[0])
         want = near[1] + (gap if near[0] < day else -gap)
-        if abs(n - want) > count_tolerance(gap):
+        if abs(n - want) > count_tolerance(gap) and not after_a_stoppage("GaleFT", n, day, near):
             return (f"No {n} on {day} is {abs(n - want)} from the {want} the filed No {near[1]} of {near[0]} "
                     f"counts to: a misread title")
     return None

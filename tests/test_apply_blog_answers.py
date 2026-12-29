@@ -43,8 +43,22 @@ def tried():
             assert a.would_file(puzzle) is want, (puzzle, verdict)
 
 
+def missing_post():
+    """A post the index names with no file in the cache is no post, not a write that raises."""
+    row = {"id": 8190, "link": "https://example.invalid/p", "date": "2009-05-29"}
+    puzzle = {"id": "independent-1", "number": 1, "date": "2009-05-22"}
+
+    def gone(post_id):
+        raise FileNotFoundError(post_id)
+
+    with mock.patch.object(a, "cache_index", lambda: {("independent", 1): [row]}):
+        assert a.post_posts(puzzle, gone) == []
+        assert a.cache_records(puzzle, gone) == []
+
+
 def main():
     tried()
+    missing_post()
     for text, length, want in CASES:
         got = a.candidates(text, length)
         assert (got[0] if got else None) == want, (text, got, want)

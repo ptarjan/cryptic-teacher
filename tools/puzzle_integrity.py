@@ -2430,8 +2430,13 @@ def printed_reference(pid, lid, texts, printed=None):
     printed = corrected_clue(pid, lid) if printed is None else printed
     if not printed or not interleaved.same_print(printed, texts[lid]):
         return False
-    marks = re.findall(r"\b(\d{1,2})([AD]?)(?![\dAD])", texts[lid])
-    return bool(marks) and all(d and f"{n}-{'down' if d == 'D' else 'across'}" in texts for n, d in marks)
+    return names_lights(texts[lid], texts)
+
+
+def names_lights(text, lights):
+    """Whether `text` holds a number and each names one of `lights` by number and direction ("20D": 20-down)."""
+    marks = re.findall(r"\b(\d{1,2})([AD]?)(?![\dAD])", text)
+    return bool(marks) and all(d and f"{n}-{'down' if d == 'D' else 'across'}" in lights for n, d in marks)
 
 
 def names_a_light(lid, texts, lights):
@@ -2465,8 +2470,9 @@ def check_new_interleaved(old, new, flags):
     number inside its text, a whole other clue at its start or end (clue_repair.edge_run_in), words past its count or a stray mark (interleaved.interleaved_clues: the lines of
     two neighbouring narrow columns laid as one clue, Gale Times 1931-39). A clue the held file already had as it is stays
     for the re-read (COLUMN_GLUE's glue_dropped replaces it), and so does a correction read off the page whose number
-    names a light (printed_reference), and a clue whose number names a light that keeps its own clue (names_a_light).
-    Another clue's words stand in a clue its source_clue_wrong row prints so
+    names a light (printed_reference), or such a clue marked `printedReference` (a typed page's, looked at again), and a
+    clue whose number names a light that keeps its own clue (names_a_light). Another clue's words stand in a clue its
+    source_clue_wrong row prints so
     (interleaved.row_printed)."""
     if not from_ocr(new):
         return
@@ -2480,20 +2486,19 @@ def check_new_interleaved(old, new, flags):
     import clue_repair
     toks = {k: [m.group().lower() for m in interleaved.CLUE_TOKEN.finditer(t)] for k, t in texts.items()}
     repeats = interleaved.printed_repeats(new["entries"])
+    looked = {entry_id(e) for e in new["entries"] if (e.get("clue") or {}).get("printedReference")}
     for lid in (k for k in texts if k not in printed):
         for other in texts:
             if lid in repeats and other in repeats:
                 continue
             if lid != other and lid not in found and (edge := clue_repair.edge_run_in(toks[lid], toks[other])):
                 found[lid] = f"{'opens' if edge == 'start' else 'ends'} on the whole of {other}'s clue"
-            # One stray word or number in front of the other's whole clue ("8 A lake is bursting ...", "Gay Obviously
-            # ..."), which edge_run_in's two words of its own miss. "Another <the other clue>" is a setter's own pair.
-            elif (lid != other and lid not in found and len(toks[other]) >= 4 and toks[lid][1:] == toks[other]
-                  and toks[lid][0] != "another" and sum(map(len, toks[other])) >= clue_repair.EDGE_RUN_LETTERS):
+            elif lid != other and lid not in found and interleaved.stray_before(toks[lid], toks[other]):
                 found[lid] = f"opens on a stray word before the whole of {other}'s clue"
     for lid, why in found.items():
         if was.get(lid) != texts[lid] and not (why.startswith("holds a clue number inside its text")
-                                               and (printed_reference(new.get("id"), lid, texts)
+                                               and (lid in looked and names_lights(texts[lid], texts)
+                                                    or printed_reference(new.get("id"), lid, texts)
                                                     or names_a_light(lid, texts, {entry_id(e) for e in new["entries"]
                                                                                   if not (e.get("clue") or {}).get("missing")}))):
             # The words may be the OTHER clue's strays, held as they are: a run corrects both in one submission.

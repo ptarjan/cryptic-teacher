@@ -1179,7 +1179,11 @@
      "const": true
     },
     "printedRepeat": {
-     "description": "The words `text` shares with another light's clue are printed on both: two readers typed each alike and a closer look at the page picture read the same (tools/file_typed_pages.py printed_repeats). Without it such a pair is refused as one clue read onto two lights.",
+     "description": "The words `text` shares with another light's clue are printed on both: the readers of the whole page typed each alike (two of them where there are more than two) and a closer look at each clue on the page picture read the same (tools/file_typed_pages.py printed_repeats). Without it such a pair is refused as one clue read onto two lights.",
+     "const": true
+    },
+    "printedReference": {
+     "description": "The numbers inside `text` are references the page prints (\"a composite 20D\"): each names a light by number and direction, the readers of the whole page typed the clue alike (two of them where there are more than two) and a closer look at it on the page picture read the same (tools/file_typed_pages.py printed_repeats). Without it such a number is read as a neighbouring clue's, run into this one.",
      "const": true
     },
     "reconstructed": {

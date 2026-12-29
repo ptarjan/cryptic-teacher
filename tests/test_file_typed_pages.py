@@ -12,6 +12,7 @@ from unittest import mock
 
 import clue_text
 import file_held_copies as held
+import enumeration
 import file_typed_pages as typed
 import puzzle_io
 import source_rows
@@ -512,6 +513,16 @@ def test_a_typed_barred_grid_is_one_our_reader_found_or_two_readers_that_fits():
     assert typed.typed_bars(two, clues) == (rows, None)
     for said, say in (({"a": rows}, clues), (two, {k: v for k, v in clues.items() if k != light})):
         assert typed.typed_bars(said, say)[0] is None
+
+
+def test_a_typed_bar_grid_takes_a_light_seen_to_be_printed_with_no_count():
+    import reconstruct_grid as rg
+    rows = BARRED
+    clues = {f"{n}-{d}": ("x", str(len(cells))) for (n, d), cells in rg.light_cells(rows).items()}
+    light = next(iter(clues))
+    two, bare = {"a": rows, "b": rows}, {**clues, light: ("x", "")}
+    assert "does not fit" in typed.typed_bars(two, bare)[1]
+    assert typed.typed_bars(two, bare, {light}) == (rows, None)
 
 
 def test_the_counts_settle_the_grid_and_hold_a_picture_that_passes_with_another():
@@ -1680,7 +1691,25 @@ def test_a_labelled_across_chain_leaves_the_down_leader_of_its_number_its_own_ta
 def test_a_page_refused_for_the_ink_under_its_title_keeps_its_number():
     for why in ("the ink under the title is 596x448, not a grid", "no ink under the title"):
         assert typed.clues_refused({"refused": why, "cause": "not-a-grid"}), why
-    assert not typed.clues_refused({"refused": "the grid is the Polymath's, its title heads it", "cause": "not-a-grid"})
+    assert not typed.clues_refused({"refused": "its number is out of order with its day", "cause": "number-date-mismatch"})
+
+
+def test_a_grid_refused_as_another_series_leaves_the_page_its_number_and_takes_the_other_block():
+    why = "the grid is the Polymath's, its title heads it, not this series' puzzle"
+    assert typed.clues_refused({"refused": why, "cause": "not-a-grid"})
+    own, other = [".#", "#."], ["#.", ".#"]
+    seen, heads = [], [(0, 0, 9, 9)]
+    was = typed.block_grids, typed.other_headed_blocks
+    typed.block_grids = lambda fa, d, leaf, without=(): seen.append(without) or iter([own])
+    typed.other_headed_blocks = lambda fa, d, leaf: heads
+    try:
+        assert typed.own_grid(None, None, 1, {"r": own}) == own and seen == [heads]
+        # the other series' grid typed as this puzzle's is still refused, and so is any grid where no block is told to be its
+        assert typed.own_grid(None, None, 1, {"r": other}) is None
+        heads = []
+        assert typed.own_grid(None, None, 1, {"r": own}) is None
+    finally:
+        typed.block_grids, typed.other_headed_blocks = was
 
 
 def test_a_link_that_says_its_direction_may_name_a_light_with_a_clue_of_its_own():
@@ -1796,6 +1825,25 @@ def test_a_labelled_links_tail_is_clued_on_a_walled_grid():
     assert typed.unclued_of_walled(rows, copy_, {"1-across": ("(1, 2) Words", "3,3")}) == []
 
 
+def test_a_copy_held_under_an_id_that_moved_series_is_not_the_pages():
+    renamed = {"indysunday-9": "beelzebub-9", "independent-9": "independent-10"}
+    assert typed.moved_out("indysunday-9", renamed)
+    assert not typed.moved_out("independent-9", renamed) and not typed.moved_out("indysunday-10", renamed)
+
+
+def test_a_printed_row_typed_with_a_curly_apostrophe_is_the_straight_text_too():
+    import source_rows
+    was = source_rows._seen_texts
+    source_rows.PRINTED_LETTERS[("t-1", "1-across")] = ("It\u2019s a nything", "It\u2019s a nything", "x")
+    was.cache_clear()
+    try:
+        assert source_rows.seen_print("It's a nything") and source_rows.seen_print("It\u2019s a nything")
+        assert not source_rows.seen_print("Its a nything")
+    finally:
+        del source_rows.PRINTED_LETTERS[("t-1", "1-across")]
+        was.cache_clear()
+
+
 def test_two_typings_outvote_another_puzzles_grid():
     rows = [".....", ".#.#.", ".....", ".#.#.", "....."]
     quick = ["...", ".#.", "..."]  # the Quick's, a smaller one
@@ -1820,7 +1868,7 @@ def test_the_issues_held_leave_out_the_days_with_no_edition():
     with tempfile.TemporaryDirectory() as d:
         for day in ("1955-03-25", "1955-04-21", "1955-04-22"):
             (Path(d) / "GaleTelegraph1955UKEnglish" / day).mkdir(parents=True)
-        assert fa.telegraph_issues_held(datetime.date(1955, 3, 25), datetime.date(1955, 4, 22), Path(d)) == 2
+        assert fa.editions_held("GaleTelegraph", datetime.date(1955, 3, 25), datetime.date(1955, 4, 22), Path(d)) == 2
 
 
 def test_a_typed_count_printed_wrong_is_fitted_by_its_row_and_filed_as_typed():
@@ -2232,6 +2280,46 @@ def test_a_repeat_stands_only_on_two_readers_and_a_look_at_the_picture():
     assert refused(p) == ([["1-down", "9-down"]], [])
 
 
+def test_a_clue_the_page_prints_again_with_a_word_more_is_not_read_twice_once_both_were_looked_at():
+    import fa_clues
+
+    def puzzle():
+        clues = {16: "Mixed in 31 across", 18: "Also mixed in 31 across"}
+        return {"entries": [{"number": n, "direction": "down", "length": 3, "clue": {"text": t, "enumeration": "3"}}
+                            for n, t in clues.items()]}
+
+    both = [("16-down", "18-down")]
+    p = puzzle()  # no look: still one clue on two lights
+    typed.printed_repeats(p, {"16-down": ["sonnet"], "18-down": ["sonnet"]}, {"sonnet": None})
+    assert fa_clues.read_twice(p) == both
+    typed.printed_repeats(p, {"16-down": ["sonnet", "eye"], "18-down": ["sonnet"]}, {"sonnet": None})
+    assert fa_clues.read_twice(p) == both
+    typed.printed_repeats(p, {"16-down": ["sonnet", "eye"], "18-down": ["sonnet", "eye"]}, {"sonnet": None})
+    assert fa_clues.read_twice(p) == []
+
+
+def test_on_a_page_with_one_reader_a_look_at_each_of_two_alike_clues_is_their_second_reading():
+    import interleaved
+    import source_rows
+    # sundaytimes-316 and -324 as typed: a clue that ends on the whole of another, and one clue printed on two lights
+    words = {(10, "across"): "Musical instrument.", (31, "across"): "This pipe is a musical instrument.",
+             (7, "down"): "English river.", (18, "down"): "English river."}
+    lights = [f"{n}-{d}" for n, d in words]
+
+    def refused(by):
+        p = {"entries": [{"number": n, "direction": d, "clue": {"text": t}} for (n, d), t in words.items()]}
+        typed.printed_repeats(p, by, {"sonnet": None})
+        texts = {typed.held_copies.light_of(e): e["clue"]["text"] for e in p["entries"]}
+        return (source_rows.duplicated_clues(p["entries"]),
+                sorted(interleaved.interleaved_clues(texts, None, interleaved.printed_repeats(p["entries"]))))
+    held = ([["7-down", "18-down"]], ["31-across"])
+    assert refused({k: ["sonnet"] for k in lights}) == held  # no look
+    assert refused({k: ["l1"] for k in lights}) == held  # a look and no reading of the page
+    assert refused({k: ["sonnet", "l1"] for k in lights}) == ([], [])
+    one_look = {"31-across": ["sonnet", "l1"], "7-down": ["sonnet", "l1"]}  # each pair with one clue unseen
+    assert refused({k: one_look.get(k, ["sonnet"]) for k in lights}) == held
+
+
 def test_a_number_with_its_stop_that_two_readers_typed_alike_stands():
     import file_trove_puzzles as ftp
     text = "Point to 58. It's a trick!"
@@ -2259,6 +2347,15 @@ def test_a_further_light_two_answers_share_points_at_both_heads():
             "1-down": ("Green leaf", "3,3", ["1-down", "3-across"]), "2-down": ("Old oak", "3", None)}
     got, why = ftp.typed_vote(laid, grid, set())
     assert why is None and got["3-across"][0] == "See 1 and 1 down"
+
+
+def test_a_typed_light_the_page_prints_no_clue_for_is_laid_blank_only_when_named():
+    import file_trove_puzzles as ftp
+    grid = ["...", ".#.", "..."]
+    laid = {"1-across": ("Red rose", "3", None), "1-down": ("Green leaf", "3", None), "2-down": ("Old oak", "3", None)}
+    assert ftp.typed_vote(dict(laid), grid, set())[1][0] == "lights-without-clue"
+    got, why = ftp.typed_vote(dict(laid), grid, set(), {"3-across"})
+    assert why is None and got["3-across"] == ("", None, None)
 
 
 def test_one_clue_two_readers_typed_under_two_numbers_is_compared_once():
@@ -2387,6 +2484,16 @@ def test_a_count_with_its_bracket_typed_as_a_9_and_a_count_of_two_cuttings_are_r
     puzzle = {"entries": [{"number": 1, "direction": "down", "clue": {"text": "Dress for dinner", "enumeration": "6"}}]}
     typed.keep_alternatives(puzzle, printed)
     assert puzzle["entries"][0]["clue"] == {"text": "Dress for dinner (3, 3 or 6)", "pairedCount": True}
+
+
+def test_a_kept_either_or_count_passes_the_write_check():
+    for line in ("Stupid (4/2, 2)", "Stupid. (4/2, 2).", "Dress for dinner (2, 2 or 4)"):
+        assert not enumeration.unsplit({"text": line, "pairedCount": True}, {4})
+        assert not enumeration.disagrees({"text": line, "pairedCount": True}, {4})
+    # unmarked, of another length, or one count with a stroke between its words: still a count left on the words
+    assert enumeration.unsplit({"text": "Stupid (4/2, 2)"}, {4})
+    assert enumeration.unsplit({"text": "Stupid (4/2, 2)", "pairedCount": True}, {9})
+    assert enumeration.unsplit({"text": "Yes (3/5)", "pairedCount": True}, {8})
 
 
 def test_a_look_decides_between_two_readings_our_page_spells_and_labels_a_bare_tail():
@@ -3033,6 +3140,19 @@ def test_a_typed_line_or_preamble_in_no_field_holds_the_page():
         (folders["a"] / "p.note.txt").write_text("preamble: A book token to the first five correct solutions opened.\n")
         bare = {"entries": []}
         assert typed.typed_preamble(bare, folders, {}, "p") is None and "preamble" not in bare
+def test_a_typed_preamble_goes_on_before_the_heading_gate():
+    preamble = "Six answers are clued by definition only."
+    with tempfile.TemporaryDirectory() as tmp:
+        folders = {name: Path(tmp) / name for name in ("a", "b")}
+        for folder in folders.values():
+            folder.mkdir()
+            (folder / "p.note.txt").write_text(f"preamble: {preamble}\n")
+        puzzle = {"entries": []}
+        assert typed.headed(puzzle, folders, {}, "p") is None and puzzle["preamble"] == preamble
+        # one reader's alone is still held
+        assert "not filed" in typed.headed({"entries": []}, {"a": folders["a"]}, {}, "p")
+
+
 def two_lines_at_a_light(root, second, first="A 1 Site of a spring (3)"):
     folders = {}
     for name in ("m0", "m1"):
@@ -3221,6 +3341,31 @@ def test_loose_page_leaving_unclued_lights_unnumbered_files_under_its_numbers():
     assert typed.loose_numbering(rows, [], clued, preamble) == (None, None)
 
 
+def test_a_line_for_two_opposite_lights_is_both_lights_line():
+    import reconstruct_grid
+    rows = (".....", "#####", ".....", "#####", ".....")
+    fgl = SimpleNamespace(build=lambda reading, rows: {"entries": [
+        {"number": n, "direction": d, "position": {"x": c[0][1], "y": c[0][0]}, "length": len(c), "clue": {}}
+        for (n, d), c in reconstruct_grid.light_cells(rows).items()]})
+    numbers, seen = {(0, 0): 1, (2, 0): 2, (4, 0): 3}, {"2-across": (1, None)}
+    preamble = "Each clue is really two clues side by side, for symmetrically opposite entries."
+    assert typed.OPPOSITE.search(preamble)
+    laid = lambda text, count="5": {"clues": {"1-across": {"text": text, "enumeration": count}}}
+    puzzle, why = typed.opposite_puzzle(fgl, laid("(1, 3) one two"), rows, numbers, preamble, seen)
+    assert not why, why
+    assert puzzle["offGrid"] == [{"label": "1, 3", "clue": {"text": "one two", "enumeration": "5"}}]
+    assert [(e["number"], e["clue"]) for e in puzzle["entries"]] == [(1, {"lines": [1]}), (2, {"lines": []}),
+                                                                     (3, {"lines": [1]})]
+    grouped = {"clues": {"1-across": {"text": "one two", "enumeration": "5", "group": ["1-across", "3-across"]},
+                         "3-across": {"text": "See 1", "ours": True}}}
+    assert typed.opposite_puzzle(fgl, grouped, rows, numbers, preamble, seen)[0] == puzzle
+    for text, count, table in (("(1, 3) one two", "4", seen), ("(1, 2) one two", "5", seen),
+                               ("one two", "5", seen), ("(1, 3) one two", "5", {}),
+                               ("(1, 3) one (5; 4, two words)", None, seen)):
+        assert typed.opposite_puzzle(fgl, laid(text, count), rows, numbers, preamble, table)[1], (text, count)
+    assert not typed.opposite_puzzle(fgl, laid("(1, 3) one (5; 5, two words)", None), rows, numbers, preamble, seen)[1]
+
+
 def test_typed_cells_are_the_grid_typed_alike():
     rows = [".....", "#####", "....."]
     numbers = {(0, 0): 1, (2, 0): 7}
@@ -3284,3 +3429,42 @@ if __name__ == "__main__":
         if name.startswith("test_"):
             fn()
     print(json.dumps("ok"))
+
+
+def test_a_told_grid_stands_on_a_second_blind_reading_where_our_reader_read_no_number():
+    import file_gale_listener as fgl
+    rows = ["...", "...", "..."]
+    numbers = {"1": [0, 0], "2": [0, 1], "3": [0, 2], "4": [1, 0], "5": [2, 0]}
+    fresh = {"rows": rows, "numbers": numbers, "looked": "a reader shown the picture alone"}
+    assert "not tried" in typed.told_grids(fgl, [], {"rows": rows})[2]
+    found, lit, why = typed.told_grids(fgl, [], {"rows": rows, "fresh": fresh})
+    assert not why and lit == rows and len(found[0]["fit"]["printed"]) == 5
+    # other bars, a number elsewhere, a number missed, and a reading nobody made are all refused
+    for wrong in ({**fresh, "rows": ["r..", "...", "..."]}, {**fresh, "numbers": {**numbers, "5": [2, 1]}},
+                  {**fresh, "numbers": {k: v for k, v in numbers.items() if k != "5"}}, {**fresh, "looked": None}):
+        assert "second blind reading" in typed.told_grids(fgl, [], {"rows": rows, "fresh": wrong})[2], wrong
+    # our own reader's numbers, where it read any, still bind
+    ours = [{"grid": {"rows": rows}, "fit": {"rows": rows, "printed": [[2, 1, 9]]}}]
+    assert "does not number" in typed.told_grids(fgl, ours, {"rows": rows, "fresh": fresh})[2]
+def test_a_two_part_count_over_linked_lights_is_read_as_the_count():
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "canberra-821211.txt"
+        path.write_text("A 1 (1, 27) Seek a closed shop (6, 2, 5; 7, 2, 4)\n", encoding="utf-8")
+        clues, why = held.typed_clues([path])
+    assert not why and clues == {"1-across": ("(1, 27) Seek a closed shop", "6,2,5;7,2,4")}, (clues, why)
+
+
+def test_two_linked_clues_under_one_head_are_split_and_each_counts_its_own_lights():
+    lines = "D 2 (2, 13) Other times a loss? (4, 5)\nD 2 (2, 22D) Other times less? (4, 4)\nD 13 See 2\nD 22 See 2\n"
+    with tempfile.TemporaryDirectory() as tmp:
+        folders = {}
+        for name in ("opus", "sonnet"):
+            folders[name] = Path(tmp) / name
+            folders[name].mkdir()
+            (folders[name] / "canberra-841205.txt").write_text(lines, encoding="utf-8")
+        kept, taken = typed.split_shared(folders, "canberra-841205", Path(tmp) / "split")
+        clues, why = held.typed_clues([kept["opus"] / "canberra-841205.txt"])
+    cells = {"2-down": 4, "13-down": 5, "22-down": 4}
+    seconds, why = typed.shared_lights(taken["opus"], clues, cells)
+    assert not why and seconds[0][0]["lights"] == [(2, "down"), (22, "down")], (seconds, why)
+    assert seconds[0][0]["clue"] == "Other times less? (4,4)", seconds
