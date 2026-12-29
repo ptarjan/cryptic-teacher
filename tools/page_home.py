@@ -51,11 +51,13 @@ def homepage_latest(idx, today):
         by = f" by {esc(setter)}" if setter and setter != kind(p) else ""
         title, when = ((row_date(p), "") if number_day(p)
                        else (display_number(p), row_date(p)))
-        parts = [hub, f'<a rel="nofollow" href="{solve_url(p["id"])}">{esc(title)}</a>{by}']
+        parts = [f'<a rel="nofollow" href="{solve_url(p["id"])}">{esc(title)}</a>{by}']
         if when:
             parts.append(esc(when))
         parts.append(f'<a class="p-answers" href="{BASE}/puzzles/{p["id"]}/">answers</a>')
-        lines.append(f"<li>{build_abbreviations.LIST_SEP.join(parts)}</li>")
+        sep = build_abbreviations.LIST_SEP
+        # On a phone the paper has a line of its own, so the separator after it goes (.p-sep in app.css).
+        lines.append(f'<li>{hub}<span class="p-sep">{sep}</span>{sep.join(parts)}</li>')
     return lines, others
 
 

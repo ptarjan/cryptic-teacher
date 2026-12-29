@@ -980,6 +980,19 @@ html.ct-solve #front, html:not(.ct-regular) .front-back, html.ct-regular .front-
 .front-start .muted { display: inline-block; }
 .front-ways { display: flex; flex-wrap: wrap; gap: 8px; }
 .front-ways a.ghost { padding: 9px 12px; }
+.seo-latest a { white-space: nowrap; }
+/* On a phone as narrow as 360px the box's three buttons, and the home page's, each stay one row a thumb can hit,
+   and a puzzle's name goes under what it belongs to instead of breaking across lines. */
+@media (max-width: 480px) {
+  #tap-hint, .front-ways { gap: 6px; }
+  #tap-hint .tool, .front-ways a.ghost {
+    display: flex; flex: 1 1 auto; align-items: center; justify-content: center; min-height: 44px;
+    padding: 0 6px; font-size: .85rem; white-space: nowrap;
+  }
+  .front-start .muted { display: block; margin-top: 8px; }
+  .seo-latest li > a:first-child { display: block; }
+  .seo-latest .p-sep { display: none; }
+}
 #front .eg-clue { font-size: 1.15rem; line-height: 1.6; }
 #front .welcome-eg { background: var(--card); }
 #front .welcome-eg ol { margin: 0; padding-left: 1.4em; }
@@ -987,6 +1000,7 @@ html.ct-solve #front, html:not(.ct-regular) .front-back, html.ct-regular .front-
 /* On the home page the list of puzzles is content, not the small print under a grid. */
 html:not(.ct-solve) .seo-nav h2 { font-size: 1.25rem; }
 html:not(.ct-solve) .seo-latest { font-size: 1rem; }
+@media (max-width: 480px) { html:not(.ct-solve) .seo-latest { font-size: .95rem; } }
 html:not(.ct-solve) .seo-latest li { margin: 0 0 9px; }
 
 /* While the app boots (html.ct-boot, set in index.html's head and cleared by showApp), the crawl links and
