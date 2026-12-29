@@ -191,6 +191,16 @@ with tempfile.TemporaryDirectory() as _repo:
     _put("puzzles/times/1930/times-14.json", '{"entries": [{"number": 1, "direction": "across", "annotation": {}}]}')
     _git("commit", "-qm", "Annotate times-14")
     check(real.touched("Annotate times-14", "times-14"), ["1A"], "a commit of the puzzle's file names its clue")
+    check(real.touched("Annotate times-15", "times-15"), None, "a puzzle no commit could hold is unknown")
+    # The next run changes nothing: its rows ride in a batch that does not name it (worker_commit_batch).
+    _put("tools/data/shape_reannotate/times-14.json", "[1]")
+    _git("commit", "-qm", "Annotate: queue rows of 2 puzzles, no puzzle file changed")
+    check(real.touched("Annotate times-15", "times-15"), [], "a batch of queue rows alone changed no clue")
+    real.feed("Annotate times-14 produced no change", T)
+    check(real.feed("committed Annotate times-14", T + 1), [], "... and an older commit that names the puzzle is not this run's")
+    _put("puzzles/times/1930/times-16.json", '{"entries": []}')
+    _git("commit", "-qm", "Annotate 3 puzzles", "-m", "times-16 times-17 times-18")
+    check(real.touched("Annotate times-15", "times-15"), [], "nor did a batch whose body names the others")
 check(bare(run(["  [azed-2422] skipped: already fully hinted and nothing is due on it"])),
       ["· Azed 2422 nothing to change (already hinted)"], "a skipped puzzle is quiet")
 log2 = B.Log()

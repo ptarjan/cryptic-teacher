@@ -302,7 +302,10 @@ class Log:
 
     def touched(self, subject, pid):
         """The clue labels (14A, 3D) the commit with this subject changed in puzzle pid, [] when it left
-        the puzzle's file alone; None when the history cannot say."""
+        the puzzle's file alone; None when the history cannot say.
+
+        A puzzle whose file is as it was is in no commit by name (puzzle_worker.worker_commit_batch): its rows ride in
+        "<what>: queue rows of N puzzles, no puzzle file changed", or in "<what> N puzzles" whose body names the others."""
         if not self.repo:
             return None
         import annotation  # here, not at the top: most log lines never need it
@@ -311,10 +314,21 @@ class Log:
             log = subprocess.run(git + ["log", "-n", "40", "--format=%H%x1f%s%x1f%b%x1e"], capture_output=True, text=True,
                                  timeout=20, check=True).stdout.split("\x1e")
             rows = [r.strip("\n").split("\x1f") for r in log if r.strip()]
+            unnamed = False     # a batch of this kind that does not name the puzzle was met
             # A bag's puzzles ride in one commit, "<what> N puzzles" with the ids in its body.
             lead = subject.rsplit(" ", 1)[0] + " "
-            sha = next(r[0] for r in rows if len(r) > 2 and (r[1] == subject or (
-                r[1].startswith(lead) and r[1].endswith(" puzzles") and pid in r[2].split())))
+            batches = (lead.rstrip() + ": queue rows of ", lead)
+            sha = None
+            for r in (r for r in rows if len(r) > 2):       # newest first
+                if r[1] == subject or (r[1].startswith(lead) and r[1].endswith(" puzzles") and pid in r[2].split()):
+                    sha = r[0]
+                    break
+                if r[1].startswith(batches) and re.search(r" \d+ puzzles\b", r[1]):
+                    unnamed = True
+                    if pid in self.unchanged:
+                        return []   # its run changed nothing, so an older commit that names it is another run's
+            if sha is None:
+                return [] if unnamed else None
             names = subprocess.run(git + ["diff-tree", "--no-commit-id", "--name-only", "-r", sha],
                                    capture_output=True, text=True, timeout=20, check=True).stdout.split()
             # The puzzle's own file: a shard of the redo list can bear a puzzle's name (tools/data/.../times-14.json).
@@ -865,7 +879,7 @@ class Log:
             labels = self.touched(msg, pid) if not kept else None
             if pid in self.unchanged:
                 self.unchanged.discard(pid)
-                if labels == []:
+                if not labels:
                     return []   # the commit of the rows of a run whose "nothing to change" is said and counted
             if kept:  # a re-check that filed "ours stands" and left the puzzle alone: work, not waste
                 self.finished(now, True, pid, "blog re-check")
