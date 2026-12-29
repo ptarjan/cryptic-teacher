@@ -13,6 +13,13 @@
    "words": "The wordplay in each clue leads to the answer with an extra letter that is not entered in the grid"
   }
  ],
+ "messages": [
+  {
+   "text": "MOTIF BASED ON GRAN VALS BY FRANCISCO TARREGA",
+   "kind": "extra",
+   "order": "clues"
+  }
+ ],
  "dimensions": {
   "cols": 12,
   "rows": 12
@@ -40,8 +47,14 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-29",
+  "check": "38 entries, 84 crossings, 0 conflicts"
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -54,6 +67,73 @@
    "clue": {
     "text": "Human back on Moon, a hallowed landing place",
     "enumeration": "4"
+   },
+   "solution": "IONA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a hallowed landing place",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 11,
+       "note": "on is used the way it is in across clues: one thing is tacked on to the end of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Moon",
+       "at": 14,
+       "gives": "IO",
+       "note": "Io is one of the large moons of Jupiter"
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "back",
+           "at": 6,
+           "note": "back means going the other way, so what it points at is read from right to left"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Human",
+           "at": 0,
+           "gives": "MAN",
+           "note": "a man is a human being"
+          }
+         ]
+        },
+        {
+         "gives": "M"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An astronaut returns to a sacred lunar touchdown site.",
+     "walkthrough": "The capital on 'Moon' suggests ours, but Jupiter has many. The 'landing place' is Scottish, where St Columba came ashore in 563.",
+     "definitionFit": "The Hebridean island where St Columba landed and founded his monastery, a holy site ever since."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "landing"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "M"
+    }
    }
   },
   {
@@ -66,6 +146,61 @@
    "length": 8,
    "clue": {
     "text": "Spooner's pet has mauled printer (8, two words)"
+   },
+   "solution": "STAPRESS",
+   "alteration": {
+    "from": "STANHOPEPRESS",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "printer",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "mauled",
+       "at": 18,
+       "note": "something mauled is roughly torn about, so these letters end up in a different arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "Spooner's pet has",
+         "at": 0
+        },
+        {
+         "gives": "O"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Reverend Spooner's cat or dog has savaged someone who works in the print trade.",
+     "walkthrough": "'Spooner's' wants to announce swapped opening sounds; here the word is only a supply of letters, and nothing is swapped.",
+     "definitionFit": "Earl Stanhope's iron hand-operated machine, invented about 1800, was used to print books and newspapers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Spooner's"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "O"
+    }
    }
   },
   {
@@ -79,6 +214,76 @@
    "clue": {
     "text": "Mess briefly feeding too much food",
     "enumeration": "6"
+   },
+   "solution": "OMELET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "food",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "feeding",
+         "at": 13,
+         "note": "feeding here means going into something, as food goes into a mouth, so one piece is put inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "too much",
+         "at": 21,
+         "gives": "OTT",
+         "note": "OTT is short for over the top, meaning excessive"
+        },
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "briefly",
+           "at": 5,
+           "note": "briefly means cut short, so the last letter is dropped"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Mess",
+           "at": 0,
+           "gives": "MELEE",
+           "note": "a melee is a confused jumble or scuffle"
+          },
+          {
+           "gives": "E"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "gives": "T"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "An army canteen gives its diners overlarge helpings for a short while.",
+     "walkthrough": "'Mess' and 'feeding' together suggest an army dining hall; take 'mess' as confusion instead.",
+     "definitionFit": "A dish of beaten eggs fried in a pan, in the spelling common in America."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mess"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "T"
+    }
    }
   },
   {
@@ -92,6 +297,61 @@
    "clue": {
     "text": "Unnatural conception on island out of control",
     "enumeration": "5"
+   },
+   "solution": "AMUCK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "out of control",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 21,
+       "note": "on places one piece directly against the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "Unnatural conception",
+         "at": 0,
+         "gives": "AI",
+         "note": "AI is the abbreviation for artificial insemination"
+        },
+        {
+         "gives": "I"
+        }
+       ],
+       "device": true
+      },
+      {
+       "words": "island",
+       "at": 24,
+       "gives": "MUCK",
+       "note": "Muck is a small island in the Inner Hebrides of Scotland"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Strange pregnancies are happening unchecked on some remote isle.",
+     "walkthrough": "'Unnatural conception' is not the signal to rearrange 'conception': the phrase as a whole is a medical procedure with a two-letter abbreviation.",
+     "definitionFit": "To run this way is to rampage in a wild frenzy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "conception"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "I"
+    }
    }
   },
   {
@@ -105,6 +365,71 @@
    "clue": {
     "text": "Poet's driving off into blunders, going round the outskirts",
     "enumeration": "9"
+   },
+   "solution": "AROINTING",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Poet's driving off",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round the outskirts",
+       "at": 40,
+       "note": "round the outskirts means lying about the edges, so one piece forms the surround of another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "going",
+         "at": 34,
+         "gives": "FARING",
+         "note": "faring is an old word for travelling or going"
+        },
+        {
+         "gives": "F"
+        }
+       ],
+       "device": true
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "blunders",
+         "at": 24,
+         "note": "to blunder is to move clumsily and confusedly, so letters are thrown out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "into",
+         "at": 19
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poet at the wheel makes mistakes while circling the edge of town.",
+     "walkthrough": "'Driving' has nothing to do with cars. 'Poet's' marks a word found in Shakespeare and Browning rather than in ordinary use.",
+     "definitionFit": "Browning used the verb to mean scaring or chasing away, from Shakespeare's cry to a witch, 'Aroint thee!'"
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "driving"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "F"
+    }
    }
   },
   {
@@ -118,6 +443,73 @@
    "clue": {
     "text": "Scots can't inflict punishment, accepting regressive taboo",
     "enumeration": "6"
+   },
+   "solution": "CANNAE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scots can't",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "accepting",
+         "at": 32,
+         "note": "accepting means taking something in, so one piece receives another inside it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "inflict punishment",
+         "at": 12,
+         "gives": "CANE",
+         "note": "to cane is to beat with a stick, once a common school punishment"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "regressive",
+           "at": 42,
+           "note": "regressive means moving backwards, so what it points at is read in the opposite direction"
+          }
+         ],
+         "parts": [
+          {
+           "words": "taboo",
+           "at": 53,
+           "gives": "BAN",
+           "note": "a taboo is a ban on something"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "gives": "B"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Scottish people are unable to punish anyone because they respect an old-fashioned prohibition.",
+     "walkthrough": "'Scots' labels the dialect of the answer; it is not the subject of a sentence.",
+     "definitionFit": "In Scots speech this is the word for 'cannot'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Scots"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "B"
+    }
    }
   },
   {
@@ -131,6 +523,80 @@
    "clue": {
     "text": "Nationalist to eliminate countryman amid emphatic disapproval",
     "enumeration": "4"
+   },
+   "solution": "XOBE",
+   "alteration": {
+    "from": "XENOPHOBE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Nationalist",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "to eliminate",
+         "at": 12,
+         "gives": "AXE",
+         "note": "to axe something is to get rid of it"
+        },
+        {
+         "gives": "A"
+        }
+       ],
+       "device": true
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "amid",
+         "at": 36,
+         "note": "amid means in the middle of, so one piece sits within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "emphatic disapproval",
+         "at": 41,
+         "gives": "NOPE",
+         "note": "nope is a firm way of saying no"
+        },
+        {
+         "words": "countryman",
+         "at": 25,
+         "gives": "HOB",
+         "note": "hob is an old word for a rustic or a country clown"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A political extremist plans to kill a compatriot, to loud protests.",
+     "walkthrough": "A 'countryman' here lives in the countryside; he is not a fellow citizen.",
+     "definitionFit": "Someone who fears or hates foreigners often holds extreme patriotic views; the clue uses the one for the other."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "countryman"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "A"
+    }
    }
   },
   {
@@ -144,6 +610,61 @@
    "clue": {
     "text": "Sick sheep shot in compounds",
     "enumeration": "5"
+   },
+   "solution": "THIES",
+   "alteration": {
+    "from": "THIOPHENES",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "compounds",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Sick",
+       "at": 0,
+       "note": "sick means out of order or unwell, so the letters are upset and need rearranging"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "sheep shot in",
+         "at": 5
+        },
+        {
+         "gives": "S"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Diseased farm animals are being put down inside their enclosures.",
+     "walkthrough": "'In compounds' reads as 'in enclosures', but 'in' belongs to the letters being used and 'compounds' stands alone.",
+     "definitionFit": "These are chemicals whose molecules contain a ring of four carbon atoms and one of sulphur."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "compounds"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "S"
+    }
    }
   },
   {
@@ -157,6 +678,60 @@
    "clue": {
     "text": "Without going to extremes, abhors strong language",
     "enumeration": "4"
+   },
+   "solution": "OATH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "strong language",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Without going to extremes",
+         "at": 0,
+         "note": "the extremes of a word are its first and last letters, and this says to do without them"
+        }
+       ],
+       "parts": [
+        {
+         "words": "abhors",
+         "at": 27,
+         "gives": "LOATHES",
+         "note": "to loathe is to abhor or detest"
+        },
+        {
+         "gives": "L"
+        },
+        {
+         "gives": "S"
+        }
+       ]
+      },
+      {
+       "gives": "E"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A moderate person dislikes swearing.",
+     "definitionFit": "A swear word is what people politely call strong language."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "extremes"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "E"
+    }
    }
   },
   {
@@ -170,6 +745,69 @@
    "clue": {
     "text": "Stock bird of prey that is shedding tail",
     "enumeration": "7"
+   },
+   "solution": "HAWKIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stock",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "bird of prey",
+         "at": 6,
+         "gives": "HAWK",
+         "note": "a hawk is a bird that hunts other animals"
+        },
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "shedding tail",
+           "at": 27,
+           "note": "shedding its tail means losing whatever comes last, so the final letter goes"
+          }
+         ],
+         "parts": [
+          {
+           "words": "that is",
+           "at": 19,
+           "gives": "IDEST",
+           "note": "id est is the Latin phrase, usually shortened to i.e., that means 'that is'"
+          },
+          {
+           "gives": "T"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "gives": "D"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A common raptor is moulting its rear feathers.",
+     "walkthrough": "'Stock bird' runs together as an ordinary species. Cut it after 'Stock', which means farm animals.",
+     "definitionFit": "In Scotland these are cows with white-striped faces, so they count as farm livestock."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stock"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "D"
+    }
    }
   },
   {
@@ -183,6 +821,72 @@
    "clue": {
     "text": "Supporter's cry of approval about new French dance",
     "enumeration": "7"
+   },
+   "solution": "BRANSLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "French dance",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 28,
+         "note": "about can mean surrounding, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "Supporter's",
+           "at": 0,
+           "gives": "BRAS",
+           "note": "a bra is a supporter, and the clue's 's comes with it"
+          },
+          {
+           "words": "cry of approval",
+           "at": 12,
+           "gives": "OLE",
+           "note": "ole is a Spanish shout of approval, heard at bullfights"
+          }
+         ]
+        },
+        {
+         "words": "new",
+         "at": 34,
+         "gives": "N"
+        }
+       ]
+      },
+      {
+       "gives": "O"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A fan cheers the latest choreography from Paris.",
+     "walkthrough": "'Supporter' suggests a football fan; it is a garment. 'New French' also needs splitting, as only 'new' belongs to the wordplay.",
+     "definitionFit": "This was an old dance of France, popular in the sixteenth century and also called the brawl."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Supporter's"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "O"
+    }
    }
   },
   {
@@ -195,6 +899,61 @@
    "length": 4,
    "clue": {
     "text": "Troops leading child around (4, two words)"
+   },
+   "solution": "ORSO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "around",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "leading",
+       "at": 7,
+       "note": "leading means going in front, so one piece comes first and the next follows"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Troops",
+       "at": 0,
+       "gives": "OR",
+       "note": "OR stands for other ranks, soldiers who are not officers"
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "child",
+         "at": 15,
+         "gives": "SON",
+         "note": "a son is a male child"
+        },
+        {
+         "gives": "N"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Soldiers are guiding a youngster about the place.",
+     "walkthrough": "'Leading' is about position, and 'around' is the sense in 'around twenty people'.",
+     "definitionFit": "Both phrases mark a number as approximate: 'around ten' is the same as 'ten, give or take'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "around"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "N"
+    }
    }
   },
   {
@@ -208,6 +967,61 @@
    "clue": {
     "text": "Force fruit on conservationists",
     "enumeration": "5"
+   },
+   "solution": "AGENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Force",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 12,
+       "note": "on places one piece directly against the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "fruit",
+         "at": 6,
+         "gives": "GAGE",
+         "note": "a gage is a kind of plum, as in greengage"
+        },
+        {
+         "gives": "G"
+        }
+       ],
+       "device": true
+      },
+      {
+       "words": "conservationists",
+       "at": 15,
+       "gives": "NT",
+       "note": "NT is the National Trust, the British charity that looks after historic houses and countryside"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Environmental campaigners are made to eat apples and pears.",
+     "walkthrough": "'Force' looks like a verb with 'fruit' as its object, but it is a noun.",
+     "definitionFit": "A power that acts on things and produces an effect, such as wind as a cause of erosion."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Force"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "G"
+    }
    }
   },
   {
@@ -221,6 +1035,62 @@
    "clue": {
     "text": "Letter rewritten when short of time not genuine communication",
     "enumeration": "4"
+   },
+   "solution": "TELY",
+   "alteration": {
+    "from": "TELEPHONY",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "communication",
+      "at": 48
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Letter rewritten when short of time",
+         "at": 0,
+         "gives": "TELER",
+         "note": "the word 'Letter' without one T (time), its remaining characters set down in a new order"
+        },
+        {
+         "words": "not genuine",
+         "at": 36,
+         "gives": "PHONY",
+         "note": "something phony is fake"
+        }
+       ]
+      },
+      {
+       "gives": "R"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A note redrafted in a rush does not come across as sincere.",
+     "walkthrough": "The word 'Letter' supplies its own characters: it loses one of its pair of Ts, since T is the abbreviation for time, and the rest are put in a new order.",
+     "definitionFit": "The working of phone systems is one way for people to exchange messages at a distance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Letter"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "R"
+    }
    }
   },
   {
@@ -234,6 +1104,73 @@
    "clue": {
     "text": "Motorists aboard Swedish car backing Italian transport",
     "enumeration": "6"
+   },
+   "solution": "BARCAS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Italian transport",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "aboard",
+         "at": 10,
+         "note": "aboard means on or inside a vehicle, so one piece goes inside another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "backing",
+           "at": 29,
+           "note": "backing means going into reverse, so what it points at is read from its end to its start"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Swedish car",
+           "at": 17,
+           "gives": "SAAB",
+           "note": "Saab was a Swedish make of car"
+          }
+         ]
+        },
+        {
+         "words": "Motorists",
+         "at": 0,
+         "gives": "RAC",
+         "note": "RAC is the Royal Automobile Club, a British drivers' organisation"
+        }
+       ]
+      },
+      {
+       "gives": "A"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Drivers in a Volvo are supporting Italy's public transport.",
+     "walkthrough": "'Backing' looks like 'giving support to', and the British drivers' club wanted is not the AA.",
+     "definitionFit": "These are boats or barges of the Mediterranean, named with an Italian word."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "backing"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "A"
+    }
    }
   },
   {
@@ -247,6 +1184,79 @@
    "clue": {
     "text": "Gossiping old queen concealing article in dress",
     "enumeration": "9"
+   },
+   "solution": "BAVARDAGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gossiping",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 39,
+         "note": "in puts one piece inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dress",
+         "at": 42,
+         "gives": "BANDAGE",
+         "note": "to dress a wound is to bandage it"
+        },
+        {
+         "op": "container",
+         "indicators": [
+          {
+           "text": "concealing",
+           "at": 20,
+           "note": "concealing means keeping something hidden within, so one piece has another inside it"
+          }
+         ],
+         "parts": [
+          {
+           "words": "old queen",
+           "at": 10,
+           "gives": "VR",
+           "note": "VR stands for Victoria Regina, Queen Victoria"
+          },
+          {
+           "words": "article",
+           "at": 31,
+           "gives": "A",
+           "note": "A is the indefinite article in grammar"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "gives": "N"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A chatty former monarch hides something under her gown.",
+     "walkthrough": "'Dress' is not clothing here but what a nurse does to a wound.",
+     "definitionFit": "A word taken from French for chattering or prattling, idle talk of the kind gossips enjoy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dress"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "N"
+    }
    }
   },
   {
@@ -260,6 +1270,80 @@
    "clue": {
     "text": "Shut up witch in appropriate gathering — capital",
     "enumeration": "5"
+   },
+   "solution": "CAGEN",
+   "alteration": {
+    "from": "COPENHAGEN",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "capital",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 14,
+         "note": "in puts one piece inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "appropriate gathering",
+         "at": 17,
+         "gives": "COVEN",
+         "note": "a coven is a gathering of witches, which is why the clue calls it appropriate"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "Shut up",
+           "at": 0,
+           "gives": "PEN",
+           "note": "to pen animals is to shut them up in an enclosure"
+          },
+          {
+           "words": "witch",
+           "at": 8,
+           "gives": "HAG",
+           "note": "a hag is an ugly old woman or witch"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "gives": "V"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Confining a sorceress at a suitable assembly is an excellent idea.",
+     "walkthrough": "'Appropriate' points back to 'witch': the gathering is the one that such a person would attend.",
+     "definitionFit": "Denmark's seat of government and largest city."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "V"
+    }
    }
   },
   {
@@ -273,6 +1357,72 @@
    "clue": {
     "text": "Being short of members, support group welcomes graduate priest",
     "enumeration": "6"
+   },
+   "solution": "AMELIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Being short of members",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "welcomes",
+         "at": 38,
+         "note": "to welcome is to let someone in, so one piece takes others inside it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "support group",
+         "at": 24,
+         "gives": "AA",
+         "note": "AA is Alcoholics Anonymous, whose members help each other"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "graduate",
+           "at": 47,
+           "gives": "MA",
+           "note": "MA is a Master of Arts, a holder of a degree"
+          },
+          {
+           "words": "priest",
+           "at": 56,
+           "gives": "ELI",
+           "note": "Eli is the priest in the Bible who brought up Samuel"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "gives": "A"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A self-help society needs recruits, so it lets in an educated clergyman.",
+     "walkthrough": "'Members' are not people who have joined: the word has its older sense of limbs.",
+     "definitionFit": "The medical term for being born with one or more limbs missing; arms and legs are members of the body."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "members"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "A"
+    }
    }
   },
   {
@@ -286,6 +1436,71 @@
    "clue": {
     "text": "Canny friends guarding street displays for Jubilee etc",
     "enumeration": "8"
+   },
+   "solution": "FLYPASTS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "displays for Jubilee etc",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "guarding",
+         "at": 14,
+         "note": "guarding means standing protectively round something, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "Canny",
+           "at": 0,
+           "gives": "FLY",
+           "note": "fly is an informal word for knowing or shrewd"
+          },
+          {
+           "words": "friends",
+           "at": 6,
+           "gives": "PALS",
+           "note": "pals are friends"
+          }
+         ]
+        },
+        {
+         "words": "street",
+         "at": 23,
+         "gives": "ST"
+        }
+       ]
+      },
+      {
+       "gives": "L"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Shrewd neighbours keep watch over the road's decorations for a royal anniversary.",
+     "walkthrough": "'Street displays' reads as bunting and parties; split it, and the displays are overhead.",
+     "definitionFit": "Aircraft in formation pass over Buckingham Palace on great royal occasions such as a Jubilee."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "street"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "L"
+    }
    }
   },
   {
@@ -299,6 +1514,80 @@
    "clue": {
     "text": "Note-maker short of coat following destruction of plane",
     "enumeration": "4"
+   },
+   "solution": "ALRN",
+   "alteration": {
+    "from": "ALPENHORN",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Note-maker",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "following",
+       "at": 25,
+       "note": "following means coming after, so one piece goes behind another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "destruction of",
+         "at": 35,
+         "note": "destruction means breaking something up, so its letters are scattered into another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "plane",
+         "at": 50
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "short of coat",
+         "at": 11,
+         "gives": "SHORN",
+         "note": "a sheep that has been shorn has lost its fleece"
+        },
+        {
+         "gives": "S"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone writing a report has lost their jacket in an air crash.",
+     "walkthrough": "The notes are musical, not written, and the 'coat' is a sheep's fleece.",
+     "definitionFit": "A very long wooden instrument played in the Swiss mountains, so it makes musical notes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Note-maker"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "S"
+    }
    }
   },
   {
@@ -312,6 +1601,69 @@
    "clue": {
     "text": "Muslim lord defaced grave with shout of acclaim",
     "enumeration": "5"
+   },
+   "solution": "OMRAH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Muslim lord",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "defaced",
+           "at": 12,
+           "note": "defaced means that the face, the front letter, has been removed"
+          }
+         ],
+         "parts": [
+          {
+           "words": "grave",
+           "at": 20,
+           "gives": "TOMB",
+           "note": "a tomb is a grave"
+          },
+          {
+           "gives": "T"
+          }
+         ]
+        },
+        {
+         "words": "shout of acclaim",
+         "at": 31,
+         "gives": "RAH",
+         "note": "rah is a cheer, short for hurrah"
+        }
+       ]
+      },
+      {
+       "gives": "B"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "An Islamic nobleman vandalised a burial place while crowds cheered him.",
+     "walkthrough": "'Defaced' looks like the lord's crime, a verb; it is a description of 'grave'.",
+     "definitionFit": "The title of a high-ranking nobleman at a Muslim court, such as the Mogul emperor's."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "defaced"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "B"
+    }
    }
   },
   {
@@ -325,6 +1677,57 @@
    "clue": {
     "text": "Madly annoy with tale of early days",
     "enumeration": "8"
+   },
+   "solution": "NEONATAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of early days",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Madly",
+       "at": 0,
+       "note": "madly means in a crazy way, so the letters are flung into a different order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "annoy",
+         "at": 6
+        },
+        {
+         "gives": "Y"
+        }
+       ],
+       "device": true
+      },
+      {
+       "words": "tale",
+       "at": 17
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone drives their listeners wild with a story about the distant past.",
+     "walkthrough": "The 'early days' are those of a baby, not of history.",
+     "definitionFit": "The adjective describes newborn babies, in particular their first four weeks of life."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "early"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "Y"
+    }
    }
   },
   {
@@ -338,6 +1741,89 @@
    "clue": {
     "text": "No help abroad when bitten by a keen mosquito",
     "enumeration": "5"
+   },
+   "solution": "ALINE",
+   "alteration": {
+    "from": "ANOPHELINE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mosquito",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "when bitten by",
+       "at": 15,
+       "note": "to be bitten is to be between something's teeth, so one piece is gripped inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 30,
+         "gives": "A"
+        },
+        {
+         "op": "deletion",
+         "parts": [
+          {
+           "words": "keen",
+           "at": 32,
+           "gives": "FINE",
+           "note": "fine can mean sharp, like a keen edge"
+          },
+          {
+           "gives": "F"
+          }
+         ],
+         "device": true
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "abroad",
+         "at": 8,
+         "note": "abroad means scattered or astray, so the letters are moved about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "No help",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tourist attacked by an eager insect finds nobody to treat them.",
+     "walkthrough": "'Keen' is a blade's sharpness, not eagerness, and 'a' counts as a piece.",
+     "definitionFit": "It belongs to the genus of insects that carries malaria."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "keen"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "F"
+    }
    }
   },
   {
@@ -351,6 +1837,12 @@
    "clue": {
     "text": "They administer laws without judges",
     "enumeration": "7"
+   },
+   "solution": "SENATES",
+   "annotationWithheld": {
+    "why": "They administer laws without judges: the crossings and definition give SENATES and 'judges' gives RATES with a spare R, but no clue word is left that supplies SEN, so the wordplay is not explained.",
+    "clue": "They administer laws without judges",
+    "answer": "SENATES"
    }
   },
   {
@@ -364,6 +1856,76 @@
    "clue": {
     "text": "Nom de plume shortened by agency girl",
     "enumeration": "6"
+   },
+   "solution": "ALICIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "girl",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "by",
+         "at": 23,
+         "note": "by means next to, so one piece stands beside another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "shortened",
+           "at": 13,
+           "note": "shortened means made less long, so the last letter is dropped"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Nom de plume",
+           "at": 0,
+           "gives": "ALIAS",
+           "note": "an alias is an assumed name, as a pen name is"
+          },
+          {
+           "gives": "S"
+          }
+         ]
+        },
+        {
+         "words": "agency",
+         "at": 26,
+         "gives": "CIA",
+         "note": "the CIA is America's Central Intelligence Agency"
+        }
+       ]
+      },
+      {
+       "gives": "A"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A woman working for a literary agent has trimmed an author's pen name.",
+     "walkthrough": "'Agency girl' reads as one person, a temp or a model; separate the words.",
+     "definitionFit": "This is a female first name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "agency"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "A"
+    }
    }
   },
   {
@@ -377,6 +1939,61 @@
    "clue": {
     "text": "Material girl smuggled into US jail",
     "enumeration": "5"
+   },
+   "solution": "PANNE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Material",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "smuggled into",
+         "at": 14,
+         "note": "something smuggled in is secretly taken inside, so one piece goes within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "US jail",
+         "at": 28,
+         "gives": "PEN",
+         "note": "pen is American slang for a prison, short for penitentiary"
+        },
+        {
+         "words": "girl",
+         "at": 9,
+         "gives": "ANN",
+         "note": "Ann is a woman's name"
+        }
+       ]
+      },
+      {
+       "gives": "N"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A money-loving woman is sneaked into an American prison.",
+     "walkthrough": "'Material girl' is a phrase from Madonna's 1984 song. Split it, and 'Material' means cloth.",
+     "definitionFit": "It is a soft fabric with a long nap, resembling velvet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Material"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "N"
+    }
    }
   },
   {
@@ -390,6 +2007,74 @@
    "clue": {
     "text": "Mineral deposit containing copper elevated form of brass",
     "enumeration": "4"
+   },
+   "solution": "EURO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "form of brass",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "elevated",
+         "at": 34,
+         "note": "elevated means raised, so in a down entry the letters are read from the bottom up"
+        }
+       ],
+       "parts": [
+        {
+         "op": "container",
+         "indicators": [
+          {
+           "text": "containing",
+           "at": 16,
+           "note": "containing means having something inside, so one piece surrounds another"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Mineral deposit",
+           "at": 0,
+           "gives": "ORE",
+           "note": "ore is rock from which metal can be extracted"
+          },
+          {
+           "words": "copper",
+           "at": 27,
+           "gives": "CU",
+           "note": "Cu is the chemical symbol for copper"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "gives": "C"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A lode with some copper in it produced a superior alloy.",
+     "walkthrough": "With 'copper' and 'mineral' about, 'brass' looks like the alloy; it is British slang for money.",
+     "definitionFit": "Brass is slang for money, and this is one kind of money, a European currency."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "brass"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "C"
+    }
    }
   },
   {
@@ -403,6 +2088,72 @@
    "clue": {
     "text": "Complaint about tree in South Island",
     "enumeration": "7"
+   },
+   "solution": "SCABIES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Complaint",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 21,
+         "note": "in puts one piece inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "South Island",
+         "at": 24,
+         "gives": "SI",
+         "note": "S and I are the abbreviations for South and Island"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "about",
+           "at": 10,
+           "gives": "C",
+           "note": "C stands for circa, the Latin for about"
+          },
+          {
+           "words": "tree",
+           "at": 16,
+           "gives": "ABIES",
+           "note": "Abies is the botanical name for the fir trees"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "gives": "I"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A New Zealander objects to a trunk or its branches.",
+     "walkthrough": "The 'complaint' is medical, not a letter to the council.",
+     "definitionFit": "It is an itchy skin disease caused by mites, and a complaint can be an illness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Complaint"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "I"
+    }
    }
   },
   {
@@ -415,6 +2166,90 @@
    "length": 9,
    "clue": {
     "text": "Lets anyone in flat when time's short after last cry for help (9, three words)"
+   },
+   "solution": "KEEPSOUSE",
+   "alteration": {
+    "from": "KEEPSOPENHOUSE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lets anyone in",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "after",
+         "at": 38,
+         "note": "after means coming later, so one piece follows what the clue mentions next"
+        }
+       ],
+       "parts": [
+        {
+         "words": "last",
+         "at": 44,
+         "gives": "KEEP",
+         "note": "to last is to keep, as food does when it stays fresh"
+        },
+        {
+         "words": "cry for help",
+         "at": 49,
+         "gives": "SOS",
+         "note": "SOS is the Morse distress signal"
+        },
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "when time's short",
+           "at": 20,
+           "note": "T is the abbreviation for time, and being short of it means that letter is missing"
+          }
+         ],
+         "parts": [
+          {
+           "words": "flat",
+           "at": 15,
+           "gives": "PENTHOUSE",
+           "note": "a penthouse is a flat at the top of a building"
+          },
+          {
+           "gives": "T"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "gives": "S"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A resident admits all comers in the short time following a final plea.",
+     "walkthrough": "'Lets' and 'flat' suggest a landlord. The first three words stand apart from 'flat'.",
+     "definitionFit": "The idiom describes a host who offers hospitality to all comers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "last"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "S"
+    }
    }
   },
   {
@@ -428,6 +2263,84 @@
    "clue": {
     "text": "Agile rugby player almost sees off son in game of words",
     "enumeration": "9"
+   },
+   "solution": "ACROBATIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Agile",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "substitution",
+       "indicators": [
+        {
+         "text": "sees off",
+         "at": 26,
+         "note": "to see someone off is to drive them out, so one item takes the place of another"
+        },
+        {
+         "text": "in",
+         "at": 39,
+         "note": "in shows where the exchange happens, within a longer word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "game of words",
+         "at": 42,
+         "gives": "ACROSTIC",
+         "note": "an acrostic is a puzzle in which certain letters of the lines spell a word"
+        },
+        {
+         "gives": "S"
+        },
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "almost",
+           "at": 19,
+           "note": "almost means not quite all, so the last letter is missing"
+          }
+         ],
+         "parts": [
+          {
+           "words": "rugby player",
+           "at": 6,
+           "gives": "BACK",
+           "note": "a back is one of the players in rugby who line up behind the forwards"
+          },
+          {
+           "gives": "K"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "gives": "C"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A nimble sportsman nearly beats his boy at Scrabble.",
+     "walkthrough": "'Agile' seems to describe the rugby player, but it stands alone.",
+     "definitionFit": "Someone with a tumbler's nimbleness is quick and supple in movement."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Agile"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "C"
+    }
    }
   },
   {
@@ -441,6 +2354,72 @@
    "clue": {
     "text": "Potentially swift announcement: \"time\" at disorderly local",
     "enumeration": "8"
+   },
+   "solution": "BIRDCALL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Potentially swift announcement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "at",
+       "at": 39,
+       "note": "at means next to, so one piece stands beside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "time",
+       "at": 33,
+       "gives": "BIRD",
+       "note": "bird is British slang for time spent in prison"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "disorderly",
+         "at": 42,
+         "note": "disorderly means not in proper order, so the letters are out of sequence"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "parts": [
+          {
+           "words": "local",
+           "at": 53
+          },
+          {
+           "gives": "O"
+          }
+         ],
+         "device": true
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A landlord hurriedly calls closing time in a rowdy pub.",
+     "walkthrough": "A 'local' is a British neighbourhood pub, and landlords call 'time' when it closes. This 'time' is served in prison, and a swift can fly.",
+     "definitionFit": "A swift is a flying creature, so the sound that announces one could be described like this."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "swift"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "O"
+    }
    }
   },
   {
@@ -454,6 +2433,73 @@
    "clue": {
     "text": "Bone broken by rising Tyneside footballers",
     "enumeration": "7"
+   },
+   "solution": "ARSENAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "footballers",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "broken by",
+         "at": 5,
+         "note": "something broken is split apart, so one piece has another pushed into it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Bone",
+         "at": 0,
+         "gives": "TARSAL",
+         "note": "a tarsal is a bone of the ankle"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "rising",
+           "at": 15,
+           "note": "rising means going up, so in a down entry the letters run from bottom to top"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Tyneside",
+           "at": 22,
+           "gives": "NE",
+           "note": "Tyneside is the area round Newcastle, in the NE (north-east) of England"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "gives": "T"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "An improving Newcastle United side has fractured somebody's leg.",
+     "walkthrough": "'Tyneside footballers' wants to be Newcastle United. Only 'Tyneside' is wordplay, and the team plays elsewhere.",
+     "definitionFit": "They are a professional football team from north London."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Tyneside"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "T"
+    }
    }
   },
   {
@@ -466,6 +2512,61 @@
    "length": 7,
    "clue": {
     "text": "The Paris woman dances enthusiastically (7, three words)"
+   },
+   "solution": "WITARMS",
+   "alteration": {
+    "from": "WITHOPENARMS",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "enthusiastically",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "dances",
+       "at": 16,
+       "note": "dancing is moving about, so the letters change places"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "The Paris woman",
+         "at": 0
+        },
+        {
+         "gives": "A"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lady from the French capital throws herself into the tango.",
+     "walkthrough": "'The Paris woman' tempts you to look for a French word such as 'la' or 'elle'; the English words supply everything.",
+     "definitionFit": "To welcome someone in this way is to receive them warmly and eagerly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dances"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "A"
+    }
    }
   },
   {
@@ -479,6 +2580,43 @@
    "clue": {
     "text": "School may be losing these parts of book",
     "enumeration": "6"
+   },
+   "solution": "LEAVES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "parts of book",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "words": "School may be losing these",
+       "at": 0,
+       "gives": "LEAVERS",
+       "note": "leavers are pupils in their final weeks before finishing at a school"
+      },
+      {
+       "gives": "R"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A textbook belonging to the classroom is falling to pieces.",
+     "walkthrough": "'These' looks as if it goes with 'parts of book'; it belongs with the school, and refers to pupils.",
+     "definitionFit": "Each sheet of paper in a volume, with a page on either side, is one of these."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "losing"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "R"
+    }
    }
   },
   {
@@ -492,6 +2630,52 @@
    "clue": {
     "text": "Lizard found in Nicaraguan rainforest",
     "enumeration": "5"
+   },
+   "solution": "GUANA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lizard",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "found in",
+         "at": 7,
+         "note": "found in means lying within, so the letters are already there in the clue's words in one run"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Nicaraguan rainforest",
+         "at": 16,
+         "gives": "GUANRA"
+        }
+       ]
+      },
+      {
+       "gives": "R"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A reptile turns up in the jungles of Central America.",
+     "definitionFit": "The name is given to several large reptiles of the iguana type."
+    },
+    "features": {
+     "aptDefinition": false
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "R"
+    }
    }
   },
   {
@@ -505,6 +2689,62 @@
    "clue": {
     "text": "Herons getting wings clipped, a regretful announcement",
     "enumeration": "5"
+   },
+   "solution": "ARDEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Herons",
+      "at": 0,
+      "note": "the clue's plural covers the whole genus, whose Latin name is a singular word"
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "getting wings clipped",
+         "at": 7,
+         "note": "the wings are the two outer sides, so clipping them removes the first and last letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "a regretful announcement",
+         "at": 30,
+         "gives": "DEARDEAR",
+         "note": "'dear, dear' is what people say to express regret"
+        },
+        {
+         "gives": "D"
+        },
+        {
+         "gives": "R"
+        }
+       ]
+      },
+      {
+       "gives": "E"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Sad news is given out that some wading birds can no longer fly.",
+     "walkthrough": "'Wings' belong to the phrase that follows, not to the birds.",
+     "definitionFit": "This is the zoological name of the genus that includes the grey and purple species."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wings"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "E"
+    }
    }
   },
   {
@@ -518,6 +2758,71 @@
    "clue": {
     "text": "Government revenues regularly going during conflict",
     "enumeration": "5"
+   },
+   "solution": "JAGIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Government revenues",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "during",
+         "at": 36,
+         "note": "during means in the course of, so one piece falls inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "conflict",
+         "at": 43,
+         "gives": "JAR",
+         "note": "to jar is to clash or conflict"
+        },
+        {
+         "op": "alternate",
+         "indicators": [
+          {
+           "text": "regularly",
+           "at": 20,
+           "note": "regularly means at even intervals, so every other letter is taken"
+          }
+         ],
+         "parts": [
+          {
+           "words": "going",
+           "at": 30
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "gives": "G"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Tax receipts keep vanishing while a war is on.",
+     "walkthrough": "'Government' tempts you to take the regular letters from it; they come from 'going'.",
+     "definitionFit": "In India this was the assigned public income of a district, or the right to collect it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "going"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "G"
+    }
    }
   },
   {
@@ -531,6 +2836,80 @@
    "clue": {
     "text": "Father Henry involved in coining new word \"cloud-study\"",
     "enumeration": "4"
+   },
+   "solution": "LOGY",
+   "alteration": {
+    "from": "NEPHOLOGY",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cloud-study",
+      "at": 43
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "involved in",
+         "at": 13,
+         "note": "involved in means caught up inside something, so one piece goes within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "coining new word",
+         "at": 25,
+         "gives": "NEOLOGY",
+         "note": "neology is the invention of new words"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "Father",
+           "at": 0,
+           "gives": "PA",
+           "note": "pa is an informal word for father"
+          },
+          {
+           "words": "Henry",
+           "at": 7,
+           "gives": "H",
+           "note": "H is the abbreviation for the henry, the unit of inductance"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "gives": "A"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A priest helps to invent a term for watching the sky.",
+     "walkthrough": "'Father Henry' looks like a priest, but he divides into a parent and an electrical unit.",
+     "definitionFit": "This is the branch of meteorology concerned with clouds, from the Greek word for one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Father"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "A"
+    }
    }
   }
  ]

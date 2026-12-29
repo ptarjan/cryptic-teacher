@@ -44,8 +44,36 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-29",
+  "check": "42 entries, 92 crossings, 0 conflicts",
+  "looked": {
+   "11-across": {
+    "answer": "KECKS",
+    "sure": 95,
+    "flag": false
+   },
+   "24-across": {
+    "answer": "SECT",
+    "sure": 97,
+    "flag": false
+   },
+   "29-across": {
+    "answer": "ROLL",
+    "sure": 90,
+    "flag": false
+   },
+   "38-across": {
+    "answer": "NOSER",
+    "sure": 90,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -58,6 +86,65 @@
    "clue": {
     "text": "Enter fish in the reverse way — see titles",
     "enumeration": "5"
+   },
+   "solution": "TSARS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "titles",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "Enter",
+       "at": 0,
+       "note": "to enter is to go into something, so one piece goes into another"
+      },
+      {
+       "text": "in",
+       "at": 11,
+       "note": "in marks which piece does the surrounding"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "the reverse",
+         "at": 14,
+         "note": "the reverse of something runs the other way, so read it backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "way",
+         "at": 26,
+         "gives": "ST",
+         "note": "a way is a street, abbreviated ST"
+        }
+       ]
+      },
+      {
+       "words": "fish",
+       "at": 6,
+       "gives": "SAR",
+       "note": "a sar, or sargus, is a kind of sea bream"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The solver is told to write each fish backwards, with the puzzle's title as a reminder.",
+     "walkthrough": "It poses as a repeat of the puzzle's instructions, but this is an across clue and works normally: only the road is turned round, not the fish.",
+     "definitionFit": "These were the styles borne by the emperors of Russia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "way"
+    }
    }
   },
   {
@@ -71,6 +158,56 @@
    "clue": {
     "text": "Given time, dawdle about and talk at length",
     "enumeration": "7"
+   },
+   "solution": "TWADDLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "talk at length",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "Given",
+       "at": 0,
+       "note": "given means supplied with, so one piece is attached to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "time",
+       "at": 6,
+       "gives": "T"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 19,
+         "note": "about can mean here and there or in disorder, so the letters are moved around"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dawdle",
+         "at": 12
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone with hours to spare loiters and chats on and on.",
+     "definitionFit": "Both mean to prattle on in a tedious, rambling way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -84,6 +221,45 @@
    "clue": {
     "text": "Rose's heartless brother",
     "enumeration": "4"
+   },
+   "solution": "BRER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "brother",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "heartless",
+       "at": 7,
+       "note": "heartless means without a heart, so the central letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rose's",
+       "at": 0,
+       "gives": "BRIER",
+       "note": "a brier is a wild rose"
+      },
+      {
+       "gives": "I"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A woman called Rose has a cruel sibling.",
+     "walkthrough": "Rose is the plant, not a woman. Taking the middle out of 'brother' itself leads to the same place.",
+     "definitionFit": "It is the title used for a male sibling in the Uncle Remus tales, as with the famous Rabbit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rose's"
+    }
    }
   },
   {
@@ -97,6 +273,30 @@
    "clue": {
     "text": "Tries to bring up a tall plant",
     "enumeration": "5"
+   },
+   "solution": "KECKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tries to bring up",
+      "at": 0,
+      "meaning": "retches, feeling sick without result"
+     },
+     {
+      "text": "a tall plant",
+      "at": 18,
+      "meaning": "a dialect name for a hollow-stemmed plant such as cow parsley or hemlock"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Bring up' suggests a gardener raising a plant, but it means vomiting.",
+     "definitionFit": "To keck is to retch, and the same spelling is a country name for the dry stalk of cow parsley."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bring"
+    }
    }
   },
   {
@@ -110,6 +310,44 @@
    "clue": {
     "text": "Part of the abdomen sounds like you sound",
     "enumeration": "5"
+   },
+   "solution": "URITE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Part of the abdomen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "URITE",
+     "indicators": [
+      {
+       "text": "sounds like",
+       "at": 20,
+       "note": "these words say that the piece is to be heard, not read as spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "you sound",
+       "at": 32,
+       "gives": "YOURIGHT",
+       "note": "sound can mean correct, so this is 'you right'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tummy rumble has a voice just like its owner's.",
+     "walkthrough": "The first 'sounds' is the signal; the second 'sound' is an adjective meaning correct.",
+     "definitionFit": "In zoology this is a ventral segment of an insect's or other arthropod's hind body."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "sound"
+    }
    }
   },
   {
@@ -123,6 +361,40 @@
    "clue": {
     "text": "A bit of fruit — a helping of salad",
     "enumeration": "3"
+   },
+   "solution": "ALA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A bit of fruit",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "a helping of",
+       "at": 17,
+       "note": "a helping is a portion, so only part of what follows is wanted"
+      }
+     ],
+     "parts": [
+      {
+       "words": "salad",
+       "at": 30
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone on a diet eats a light and healthy meal.",
+     "walkthrough": "The bit of fruit is a botanist's term, not a slice or a pip.",
+     "definitionFit": "In botany it is a wing-like membrane on some fruits, such as those of the sycamore."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bit"
+    }
    }
   },
   {
@@ -136,6 +408,41 @@
    "clue": {
     "text": "Knife the police make dull",
     "enumeration": "4"
+   },
+   "solution": "DAMP",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "make dull",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Knife",
+       "at": 0,
+       "gives": "DA",
+       "note": "a da, or dah, is a heavy Burmese knife"
+      },
+      {
+       "words": "the police",
+       "at": 6,
+       "gives": "MP",
+       "note": "MP is the abbreviation for military police"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Officers blunt the blade of a weapon.",
+     "walkthrough": "'Dull' suggests blunting a blade, but here it is spirits or sound that lose their edge.",
+     "definitionFit": "To deaden or muffle something, such as enthusiasm or a vibration, is to do this to it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dull"
+    }
    }
   },
   {
@@ -149,6 +456,45 @@
    "clue": {
     "text": "Old council didn't close house of ill repute",
     "enumeration": "5"
+   },
+   "solution": "BORDE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old council",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "didn't close",
+       "at": 12,
+       "note": "not closing means the end is missing, so the last letter goes"
+      }
+     ],
+     "parts": [
+      {
+       "words": "house of ill repute",
+       "at": 25,
+       "gives": "BORDEL",
+       "note": "a bordel is an old word for a brothel"
+      },
+      {
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Former local politicians let a brothel stay in business.",
+     "walkthrough": "'Old' tells you to expect an obsolete spelling.",
+     "definitionFit": "This is an obsolete spelling of 'board', in the sense of a governing committee."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "close"
+    }
    }
   },
   {
@@ -162,6 +508,40 @@
    "clue": {
     "text": "Game roam freely",
     "enumeration": "4"
+   },
+   "solution": "MORA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Game",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "freely",
+       "at": 10,
+       "note": "freely means without restraint, so the letters may move about"
+      }
+     ],
+     "parts": [
+      {
+       "words": "roam",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Wild animals wander wherever they like.",
+     "walkthrough": "The game is one people play, not deer and pheasants.",
+     "definitionFit": "It is an Italian pastime in which players guess how many fingers are held up."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Game"
+    }
    }
   },
   {
@@ -175,6 +555,58 @@
    "clue": {
     "text": "Question no 51 — replies vary",
     "enumeration": "5"
+   },
+   "solution": "SPEER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Question",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "vary",
+       "at": 25,
+       "note": "to vary is to change, so the letters are put in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "no",
+         "at": 9,
+         "note": "no can mean not any, so something is to be left out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "replies",
+         "at": 17
+        },
+        {
+         "words": "51",
+         "at": 12,
+         "gives": "LI",
+         "note": "LI is 51 in Roman numerals"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One item in a questionnaire gets a mixture of responses.",
+     "walkthrough": "'No' looks like the abbreviation for number, but it means 'without'.",
+     "definitionFit": "This is a Scots verb meaning to ask or inquire."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "no"
+    }
    }
   },
   {
@@ -188,6 +620,38 @@
    "clue": {
     "text": "Cover the head with a cloak",
     "enumeration": "4"
+   },
+   "solution": "CAPA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cloak",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Cover the head",
+       "at": 0,
+       "gives": "CAP",
+       "note": "to cap is to put a covering on top"
+      },
+      {
+       "words": "a",
+       "at": 20
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone pulls a garment up over their hair.",
+     "definitionFit": "It is a Spanish cape, the kind associated with bullfighters."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cover"
+    }
    }
   },
   {
@@ -201,6 +665,46 @@
    "clue": {
     "text": "Something like a comb — one cell and/or ten",
     "enumeration": "6"
+   },
+   "solution": "PECTEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something like a comb",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "and/or",
+       "at": 33,
+       "note": "and/or joins two items, so one piece is put beside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one cell",
+       "at": 24,
+       "gives": "PEC",
+       "note": "PEC is the abbreviation for photoelectric cell"
+      },
+      {
+       "words": "ten",
+       "at": 40
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bee's honeycomb may have a single compartment or several.",
+     "walkthrough": "The comb suggests a beehive, but the cell is a light-sensitive device.",
+     "definitionFit": "Zoologists use this for a toothed structure, such as the one in a bird's eye."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cell"
+    }
    }
   },
   {
@@ -214,6 +718,29 @@
    "clue": {
     "text": "Shakespeare's cutting the party",
     "enumeration": "4"
+   },
+   "solution": "SECT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shakespeare's cutting",
+      "at": 0,
+      "meaning": "in Othello, Iago uses this word for a plant cutting: he calls love a scion of lust"
+     },
+     {
+      "text": "the party",
+      "at": 22,
+      "meaning": "a faction or group of followers"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "'Cutting the party' suggests staying away from a celebration; the cutting is a gardener's and the party a faction.",
+     "definitionFit": "Iago uses the word for a slip taken from a plant, and in ordinary use it is a dissenting group."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cutting"
+    }
    }
   },
   {
@@ -227,6 +754,57 @@
    "clue": {
     "text": "Even you in Germany indulge in winter sport — not I!",
     "enumeration": "4"
+   },
+   "solution": "DUSK",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Even",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "you in Germany",
+       "at": 5,
+       "gives": "DU",
+       "note": "du is the familiar German word for you"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not",
+         "at": 46,
+         "note": "not says that something is excluded, so it is taken out"
+        }
+       ],
+       "parts": [
+        {
+         "words": "indulge in winter sport",
+         "at": 20,
+         "gives": "SKI",
+         "note": "to ski is to take part in a winter sport"
+        },
+        {
+         "words": "I",
+         "at": 50
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker is the only person who refuses to go out on the slopes.",
+     "walkthrough": "'Even' looks like an adverb, but it is the poetic noun.",
+     "definitionFit": "Even is a poetic word for evening, the time when daylight fades."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Even"
+    }
    }
   },
   {
@@ -240,6 +818,57 @@
    "clue": {
     "text": "Throughout the afternoon, Jenny and I dropped in",
     "enumeration": "6"
+   },
+   "solution": "PASSIM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Throughout",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "dropped in",
+       "at": 38,
+       "note": "to be dropped in is to be put inside something"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the afternoon",
+       "at": 11,
+       "gives": "PM",
+       "note": "PM is the abbreviation for the time after midday"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Jenny",
+         "at": 26,
+         "gives": "ASS",
+         "note": "a jenny is a female donkey"
+        },
+        {
+         "words": "I",
+         "at": 36
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker and a friend kept paying visits between lunch and evening.",
+     "walkthrough": "Jenny is an animal, not a friend.",
+     "definitionFit": "This Latin word is used in references to show that something occurs everywhere in a text."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Jenny"
+    }
    }
   },
   {
@@ -253,6 +882,29 @@
    "clue": {
     "text": "Wind and wave",
     "enumeration": "4"
+   },
+   "solution": "ROLL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wind",
+      "at": 0,
+      "meaning": "to turn something round and round, as with wool into a ball"
+     },
+     {
+      "text": "wave",
+      "at": 9,
+      "meaning": "a swelling movement of the sea"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "The pair suggests stormy weather, but the first word rhymes with 'kind'.",
+     "definitionFit": "To coil something up is one sense, and the swell of the sea is another."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Wind"
+    }
    }
   },
   {
@@ -266,6 +918,52 @@
    "clue": {
     "text": "Reduced — halved unbearable noise",
     "enumeration": "5"
+   },
+   "solution": "BLARE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "noise",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Reduced",
+       "at": 0,
+       "note": "to reduce something is to break it down into another form, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "halved",
+         "at": 10,
+         "note": "halved means cut into two equal parts, and here the second is kept"
+        }
+       ],
+       "parts": [
+        {
+         "words": "unbearable",
+         "at": 17
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An intolerable racket has been cut by fifty per cent.",
+     "walkthrough": "'Reduced' and 'halved' look like the same instruction twice; one cuts the word and the other breaks up what is left.",
+     "definitionFit": "It is a loud, harsh sound, like that of a trumpet."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Reduced"
+    }
    }
   },
   {
@@ -279,6 +977,40 @@
    "clue": {
     "text": "It is your duty to comprehend a foreign language",
     "enumeration": "4"
+   },
+   "solution": "URDU",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a foreign language",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "to comprehend",
+       "at": 16,
+       "note": "to comprehend can mean to include, so look within the words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "It is your duty",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strict teacher insists that pupils understand French or German.",
+     "walkthrough": "'Comprehend' suggests understanding, but here it has its other sense, to contain.",
+     "definitionFit": "It is the official tongue of Pakistan."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "comprehend"
+    }
    }
   },
   {
@@ -292,6 +1024,42 @@
    "clue": {
     "text": "Python to a degree sacred to Mohammedans",
     "enumeration": "5"
+   },
+   "solution": "KAABA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sacred to Mohammedans",
+      "at": 19,
+      "note": "an adjective phrase standing for the holy thing it describes"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Python",
+       "at": 0,
+       "gives": "KAA",
+       "note": "Kaa is the python in Kipling's The Jungle Book"
+      },
+      {
+       "words": "a degree",
+       "at": 10,
+       "gives": "BA",
+       "note": "BA is Bachelor of Arts, a university degree"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Muslims partly revere a large snake.",
+     "walkthrough": "The definition describes the thing rather than naming it. 'Mohammedans' is a dated term for Muslims.",
+     "definitionFit": "It is the cube-shaped shrine at Mecca, which Muslims face when they pray."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "degree"
+    }
    }
   },
   {
@@ -305,6 +1073,46 @@
    "clue": {
     "text": "In compounds, all can be restored in a second",
     "enumeration": "4"
+   },
+   "solution": "OMNI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In compounds, all",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "can be restored",
+       "at": 18,
+       "note": "to restore is to put back in order, so the letters can be put in order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "in",
+       "at": 34
+      },
+      {
+       "words": "a second",
+       "at": 37,
+       "gives": "MO",
+       "note": "a mo is a moment, or second"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Chemical mixtures can be returned to normal in an instant.",
+     "walkthrough": "The compounds are words, not chemicals: the definition is a dictionary's way of describing a prefix.",
+     "definitionFit": "It is a prefix meaning 'every', used in longer words such as those for eating or knowing everything."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "compounds"
+    }
    }
   },
   {
@@ -318,6 +1126,57 @@
    "clue": {
     "text": "A gentleman is backing away in front of a king",
     "enumeration": "3"
+   },
+   "solution": "SIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A gentleman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "in front of",
+       "at": 28,
+       "note": "in front of says that one piece stands before the next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "backing away",
+         "at": 15,
+         "note": "backing means going backwards, so read it from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "is",
+         "at": 12
+        }
+       ]
+      },
+      {
+       "words": "a king",
+       "at": 40,
+       "gives": "R",
+       "note": "R is the abbreviation for rex, Latin for king"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A courtier retreats respectfully from the throne.",
+     "definitionFit": "It is the polite form of address for a man."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "backing"
+    }
    }
   },
   {
@@ -331,6 +1190,57 @@
    "clue": {
     "text": "Risked the last of your money outside",
     "enumeration": "5"
+   },
+   "solution": "DURST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Risked",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 30,
+       "note": "outside says that one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "money",
+       "at": 24,
+       "gives": "DUST",
+       "note": "dust is an old slang word for money"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "the last of",
+         "at": 7,
+         "note": "the last of a word is its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "your",
+         "at": 19
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "You gambled your final pounds out in the open air.",
+     "definitionFit": "This is an old past tense of 'dare'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outside"
+    }
    }
   },
   {
@@ -344,6 +1254,35 @@
    "clue": {
     "text": "A blow directed at the head",
     "enumeration": "5"
+   },
+   "solution": "NOSER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A blow directed at the head",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "A blow directed at the head",
+       "at": 0,
+       "note": "a blow can be a punch or a strong wind, and one that meets you head-on hits the middle of the face"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boxer aims a punch at an opponent's skull.",
+     "walkthrough": "It works for both kinds of blow: a punch in the face, and a strong wind blowing straight at you.",
+     "definitionFit": "It can be a punch that lands in the middle of the face, or a strong headwind."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "blow"
+    }
    }
   },
   {
@@ -357,6 +1296,48 @@
    "clue": {
     "text": "Once belligerent Greeks gamble with individuality",
     "enumeration": "4"
+   },
+   "solution": "EOKA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Once belligerent Greeks",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 31,
+       "note": "with says that one piece is placed beside the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "gamble",
+       "at": 24,
+       "gives": "EO",
+       "note": "EO is an old game of chance, its name standing for even and odd"
+      },
+      {
+       "words": "individuality",
+       "at": 36,
+       "gives": "KA",
+       "note": "in ancient Egyptian belief the ka is a person's spirit or individuality"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ancient Greek warriors take risks in their own style.",
+     "walkthrough": "The Greeks are from the 1950s, not the ancient world.",
+     "definitionFit": "They were the Greek Cypriots who fought British rule in Cyprus in the 1950s."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Greeks"
+    }
    }
   },
   {
@@ -370,6 +1351,49 @@
    "clue": {
     "text": "Bird allied to the rails briefly exhibits stupidity",
     "enumeration": "7"
+   },
+   "solution": "GOOSERY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "stupidity",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "allied to",
+       "at": 5,
+       "note": "allied means joined, so one piece is linked to the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Bird",
+       "at": 0,
+       "gives": "GOOSE",
+       "note": "a goose is a large water bird"
+      },
+      {
+       "words": "the rails briefly",
+       "at": 15,
+       "gives": "RY",
+       "note": "RY is a short form of railway"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A relative of the coot and moorhen does something silly for a moment.",
+     "walkthrough": "Rails are also marsh birds, which hides the trains.",
+     "definitionFit": "It is a rare word for silly behaviour, of the kind expected from a simpleton."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rails"
+    }
    }
   },
   {
@@ -383,6 +1407,40 @@
    "clue": {
     "text": "Playing large or small organ",
     "enumeration": "5"
+   },
+   "solution": "REGAL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "small organ",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Playing",
+       "at": 0,
+       "note": "playing suggests moving about freely, so the letters are moved around"
+      }
+     ],
+     "parts": [
+      {
+       "words": "large",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A musician performs on church instruments of any size.",
+     "walkthrough": "'Large or small' looks like one phrase, but the two sizes belong to different halves of the clue.",
+     "definitionFit": "It was a little portable instrument with reed pipes, used in the 16th and 17th centuries."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "large"
+    }
    }
   },
   {
@@ -396,6 +1454,48 @@
    "clue": {
     "text": "Indulged in fisticuffs, but of the classical kind",
     "enumeration": "7"
+   },
+   "solution": "SRRAPED",
+   "alteration": {
+    "from": "SPARRED",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Indulged in fisticuffs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "but of the classical kind",
+       "at": 24,
+       "gives": "SED",
+       "note": "sed is the Latin for but"
+      },
+      {
+       "gives": "PARR",
+       "note": "a parr is a young salmon, the fish this answer contains"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Someone fought with their fists as in ancient Greece.",
+     "walkthrough": "'Classical' suggests ancient boxing, but it asks for the Latin version of a small word.",
+     "definitionFit": "It means boxed, as in training with a partner."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "but"
+    }
    }
   },
   {
@@ -409,6 +1509,49 @@
    "clue": {
     "text": "1st of April, and month containing it",
     "enumeration": "4"
+   },
+   "solution": "ABIB",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "month containing it",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "1st of",
+         "at": 0,
+         "note": "the 1st of a word is its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "April",
+         "at": 7
+        }
+       ]
+      },
+      {
+       "gives": "BIB",
+       "note": "a bib is a fish of the cod family, also called a pout"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "All Fools' Day is mentioned along with the month it falls in.",
+     "walkthrough": "The month is from the Jewish calendar. The fish reads the same both ways, so writing it backwards changes nothing.",
+     "definitionFit": "It is the older name of the Jewish month Nisan, which overlaps March and April."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "month"
+    }
    }
   },
   {
@@ -422,6 +1565,49 @@
    "clue": {
     "text": "About two pounds used to dress Indians",
     "enumeration": "10"
+   },
+   "solution": "SEERREKCUS",
+   "alteration": {
+    "from": "SEERSUCKER",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "used to dress Indians",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "About two pounds",
+       "at": 0,
+       "gives": "SEER",
+       "note": "a seer is an Indian weight of roughly two pounds"
+      },
+      {
+       "words": "About two pounds",
+       "at": 0,
+       "gives": "SUCKER",
+       "note": "a sucker is a freshwater fish, and the one this answer contains"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It costs a couple of quid to clothe some Indian people.",
+     "walkthrough": "The pounds are weight, not money.",
+     "definitionFit": "It is a thin crinkled cotton fabric from India, made into clothes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "pounds"
+    }
    }
   },
   {
@@ -435,6 +1621,65 @@
    "clue": {
     "text": "I'm not going to start shooting",
     "enumeration": "7"
+   },
+   "solution": "TRADING",
+   "alteration": {
+    "from": "DARTING",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "shooting",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "gives": "DART",
+       "note": "dart is another name for the dace, the fish this answer contains"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "I'm not",
+         "at": 0,
+         "note": "not says that something is missing, so letters are taken away"
+        },
+        {
+         "text": "to start",
+         "at": 14,
+         "note": "to start says that the letters lost are at the beginning"
+        }
+       ],
+       "parts": [
+        {
+         "words": "going",
+         "at": 8
+        },
+        {
+         "gives": "GO"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone refuses to open fire.",
+     "walkthrough": "Read 'not going to start' as 'going' with its beginning gone: it is the first two letters that are lost, not only one.",
+     "definitionFit": "Both describe sudden rapid movement, or a sharp stabbing pain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "shooting"
+    }
    }
   },
   {
@@ -448,6 +1693,60 @@
    "clue": {
     "text": "Henry pursues women — a buck",
     "enumeration": "5"
+   },
+   "solution": "WHLEE",
+   "alteration": {
+    "from": "WHEEL",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a buck",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "pursues",
+       "at": 6,
+       "note": "to pursue is to come after, which sets the order of the pieces"
+      }
+     ],
+     "parts": [
+      {
+       "words": "women",
+       "at": 14,
+       "gives": "W"
+      },
+      {
+       "words": "Henry",
+       "at": 0,
+       "gives": "H",
+       "note": "H is the abbreviation for the henry, a unit in physics"
+      },
+      {
+       "gives": "EEL",
+       "note": "an eel is a long thin fish, the one this answer contains"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Henry is a young rake who chases the ladies.",
+     "walkthrough": "'A buck' looks like a description of the womanising Henry, but it is American money.",
+     "definitionFit": "Both are American slang for a dollar."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "buck"
+    }
    }
   },
   {
@@ -461,6 +1760,47 @@
    "clue": {
     "text": "Put into plain language — damn!",
     "enumeration": "6"
+   },
+   "solution": "DEDOCE",
+   "alteration": {
+    "from": "DECODE",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put into plain language",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "damn",
+       "at": 26,
+       "gives": "DEE",
+       "note": "dee is a mild substitute for damn, from its first letter"
+      },
+      {
+       "gives": "COD",
+       "note": "a cod is a large sea fish, the one this answer contains"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Somebody is annoyed at having to explain it simply.",
+     "definitionFit": "It means to turn a secret message back into ordinary words."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "plain"
+    }
    }
   },
   {
@@ -474,6 +1814,83 @@
    "clue": {
     "text": "Sets out to take people in — bluffs",
     "enumeration": "11"
+   },
+   "solution": "ESPRACMENTS",
+   "alteration": {
+    "from": "ESCARPMENTS",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bluffs",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to take",
+       "at": 9,
+       "note": "to take in is to admit or enclose, so one piece surrounds others"
+      },
+      {
+       "text": "in",
+       "at": 24,
+       "note": "in completes the phrase that puts something inside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "out",
+         "at": 5,
+         "note": "out can mean astray or wrong, so the letters are put in another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sets",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "people",
+         "at": 17,
+         "gives": "CARP",
+         "note": "a carp is a freshwater fish, the one this answer contains"
+        },
+        {
+         "words": "people",
+         "at": 17,
+         "gives": "MEN",
+         "note": "men can mean people in general"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A con artist tries to deceive everyone by pretending.",
+     "walkthrough": "'Bluffs' suggests a trickster, but these are features of the landscape.",
+     "definitionFit": "Both are steep cliffs or slopes in a landscape."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bluffs"
+    }
    }
   },
   {
@@ -487,6 +1904,76 @@
    "clue": {
     "text": "N. Carolina grape unfortunately prone to outbreaks of nasty grape-disease",
     "enumeration": "11"
+   },
+   "solution": "PUCSPERNONG",
+   "alteration": {
+    "from": "SCUPPERNONG",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "N. Carolina grape",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "gives": "SCUP",
+       "note": "a scup is a North American sea bream, the fish this answer contains"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "unfortunately",
+         "at": 18,
+         "note": "unfortunately means things have gone wrong, so the letters are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "prone",
+         "at": 32
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "outbreaks of",
+         "at": 41,
+         "note": "an outbreak is a beginning, so take the opening letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "nasty",
+         "at": 54
+        },
+        {
+         "words": "grape-disease",
+         "at": 60
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "American vines keep catching a horrible blight.",
+     "definitionFit": "It is a variety of muscadine used for wine, and takes its name from a river in that state."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "outbreaks"
+    }
    }
   },
   {
@@ -500,6 +1987,57 @@
    "clue": {
     "text": "Cases needing a purge",
     "enumeration": "7"
+   },
+   "solution": "CARACSA",
+   "alteration": {
+    "from": "CASCARA",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "purge",
+      "at": 16
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "needing",
+       "at": 6,
+       "note": "needing something means it has to be added to what is there"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cases",
+       "at": 0,
+       "gives": "CA"
+      },
+      {
+       "gives": "SCAR",
+       "note": "a scar is a parrot fish, the fish this answer contains"
+      },
+      {
+       "words": "a",
+       "at": 14
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Several patients require a strong laxative.",
+     "walkthrough": "The surface is close to the truth, as the purge really is a medicine.",
+     "definitionFit": "It is a bark used as a laxative."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cases"
+    }
    }
   },
   {
@@ -513,6 +2051,59 @@
    "clue": {
     "text": "Diplomatic American — one to mock",
     "enumeration": "10"
+   },
+   "solution": "AMSSABADOR",
+   "alteration": {
+    "from": "AMBASSADOR",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Diplomatic",
+      "at": 0,
+      "note": "here a noun, an old word for a person rather than an adjective"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "American",
+       "at": 11,
+       "gives": "AM"
+      },
+      {
+       "gives": "BASS",
+       "note": "a bass is a sea fish, the one this answer contains"
+      },
+      {
+       "words": "one",
+       "at": 22,
+       "gives": "A",
+       "note": "one is the same as the article a"
+      },
+      {
+       "words": "to mock",
+       "at": 26,
+       "gives": "DOR",
+       "note": "dor is an old word meaning to mock or make fun of"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A tactful person from the States is an easy target for ridicule.",
+     "walkthrough": "'Diplomatic' looks like an adjective, but it was once a noun for an envoy.",
+     "definitionFit": "As an old noun, it means a minister who represents a country at a foreign court."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Diplomatic"
+    }
    }
   },
   {
@@ -526,6 +2117,50 @@
    "clue": {
     "text": "Purply greens and navies",
     "enumeration": "7"
+   },
+   "solution": "ECULRNS",
+   "alteration": {
+    "from": "LUCERNS",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Purply greens",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "navies",
+       "at": 18,
+       "gives": "LUCE",
+       "note": "a luce is a pike, the fish this answer contains"
+      },
+      {
+       "words": "navies",
+       "at": 18,
+       "gives": "RNS",
+       "note": "RN is the Royal Navy, and here there is more than one"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The colours range from violet and jade to dark blue.",
+     "walkthrough": "The clue looks like a list of colours, but the navies are fleets and the greens are plants.",
+     "definitionFit": "These are alfalfa plants, green fodder crops with purple flowers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "navies"
+    }
    }
   },
   {
@@ -539,6 +2174,48 @@
    "clue": {
     "text": "River with branches",
     "enumeration": "7"
+   },
+   "solution": "SPYAREY",
+   "alteration": {
+    "from": "SPRAYEY",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with branches",
+      "at": 6
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "words": "River",
+       "at": 0,
+       "gives": "SPEY",
+       "note": "the Spey is a river in Scotland"
+      },
+      {
+       "gives": "RAY",
+       "note": "a ray is a flat fish, the one this answer contains"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A waterway divides into several smaller streams.",
+     "walkthrough": "The branches belong to a plant, not to the river.",
+     "definitionFit": "A spray is a small shoot with leaves or flowers, so this describes something full of twigs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "branches"
+    }
    }
   },
   {
@@ -552,6 +2229,63 @@
    "clue": {
     "text": "One-seated carriage — seat opens double",
     "enumeration": "7"
+   },
+   "solution": "TIRBSKA",
+   "alteration": {
+    "from": "BRITSKA",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One-seated carriage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "gives": "BRIT",
+       "note": "brit is a name for young herring or sprats, the fish this answer contains"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "opens",
+         "at": 27,
+         "note": "what opens a word is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "seat",
+         "at": 22
+        }
+       ]
+      },
+      {
+       "words": "double",
+       "at": 33,
+       "gives": "KA",
+       "note": "the ka is the spirit double of a person in ancient Egyptian belief"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small coach has a seat that unfolds to take two.",
+     "walkthrough": "'Double' looks like a seat for two, but it is a spirit.",
+     "definitionFit": "It is an open four-wheeled vehicle from Russia, with room for one passenger."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "double"
+    }
    }
   },
   {
@@ -565,6 +2299,59 @@
    "clue": {
     "text": "Less helter-skelter helter-skelters",
     "enumeration": "6"
+   },
+   "solution": "SLDIES",
+   "alteration": {
+    "from": "SLIDES",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "helter-skelters",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "helter-skelter",
+         "at": 5,
+         "note": "helter-skelter means in disorderly haste, so the letters are jumbled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Less",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "gives": "ID",
+       "note": "an id, or ide, is a fish of the carp family, the one this answer contains"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Some fairground rides are less chaotic than others.",
+     "walkthrough": "A helter-skelter is a British fairground ride: a tower with a spiral chute round the outside.",
+     "definitionFit": "These are fairground chutes that people ride down on mats."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "helter-skelter"
+    }
    }
   },
   {
@@ -578,6 +2365,58 @@
    "clue": {
     "text": "Fever at last a little better",
     "enumeration": "5"
+   },
+   "solution": "EKIPR",
+   "alteration": {
+    "from": "PIKER",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a little better",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "gives": "PIKE",
+       "note": "a pike is a freshwater fish, the one this answer contains"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "at last",
+         "at": 6,
+         "note": "at last points to the final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Fever",
+         "at": 0
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A patient's temperature is finally starting to come down.",
+     "walkthrough": "'Better' suggests a recovering patient, but this one places bets.",
+     "definitionFit": "It is a gambler who stakes only small sums."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "better"
+    }
    }
   },
   {
@@ -591,6 +2430,48 @@
    "clue": {
     "text": "One kind of seaweed",
     "enumeration": "4"
+   },
+   "solution": "ARAG",
+   "alteration": {
+    "from": "AGAR",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "kind of seaweed",
+      "at": 4
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "A",
+       "note": "one is the same as the article a"
+      },
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "GAR",
+       "note": "a gar is a fish with long jaws, the one this answer contains"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "It is a single variety of marine plant.",
+     "definitionFit": "It is a jelly obtained from red marine algae, and a name for the plants themselves."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "One"
+    }
    }
   }
  ]
