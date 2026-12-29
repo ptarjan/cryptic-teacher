@@ -419,6 +419,10 @@ check "a bag here takes only home's" "$P-35" "$(printf '%s\n' "$P-31" "$P-35" | 
 at=3
 check "the rest waits, and stays queued" "1 $P-31 $P-32 $P-34" "$(next)"
 check "the pool's line says so" " (0 for home)" "$(cloud_share)"
+( CLOUD_HOME[$P-31]=waits CLOUD_HOME[$P-32]=1
+  check "one still to be made ready is not home's to start" " (1 for home, 1 being prepared)" "$(cloud_share)"
+  check "and stands with what waits" "0 $P-32 $P-31 $P-34" "$(next)"
+  [ "$fails" -eq 0 ] ) || fails=$((fails + 1))
 ( WIDE_PACE=3; cloud_starved ); check "with some queued for the cloud it is not starved" 1 "$?"
 ( queue=(done "$P-33" "$P-35") at=1 WIDE_PACE=3; cloud_starved ); check "with home's alone it is" 0 "$?"
 ( queue=(done "$P-33" "$P-35") at=1; cloud_starved ); check "not while the quota lets it take none" 1 "$?"
@@ -478,14 +482,29 @@ check "then any puzzle starts here" "0 $P-31 $P-32" "$(next)"
 cloud_only "$P-32"; check "at its launch too" 1 "$?"
 wide=1
 # --- the page pictures ---
-( python3() { [ "$2" != cut ] || cat >"$d/cut"; }
+( python3() {
+    case "$2" in
+      cut) cat >"$d/cut"; return "${CUT_RC:-0}" ;;
+      posts) cat >"$d/posts"; echo "$P-31"; return "${POSTS_RC:-0}" ;;
+    esac
+  }
+  worker_commit_posts() { echo "$*" >>"$d/filed"; }
+  alert() { echo "$*" >>"$d/alerts"; }
+  CLOUD_CUT_US=0 CLOUD_CUT_PID=""
   cloud_pick() { :; }
   CLOUD_RUN_WIDTH=8   # else asked of the python3 above, which says nothing
   echo "1 2" >"$CLOUD_DIR/batches"; rm -f "$CLOUD_DIR/extra"
-  cloud_tick 0 >/dev/null; [ -z "$CLOUD_CUT_PID" ]; check "with none lent nothing is cut" 0 "$?"
+  cloud_tick 0 >/dev/null; wait "$CLOUD_CUT_PID"
+  check "with none lent nothing is cut" no "$([ -e "$d/cut" ] && echo yes || echo no)"
+  check "the answers cached posts give are filed for what is queued" "$P-31 $P-32" "$(xargs <"$d/posts")"
+  check "and committed" "$P-31" "$(cat "$d/filed")"
+  CLOUD_CUT_US=0
   echo all >"$CLOUD_DIR/pictures"
   cloud_tick 0 >/dev/null; wait "$CLOUD_CUT_PID"
   check "those of what is queued are cut beside the pool" "$P-31 $P-32" "$(xargs <"$d/cut")"
+  check "all well, nothing is said" no "$([ -e "$d/alerts" ] && echo yes || echo no)"
+  POSTS_RC=1 CUT_RC=1 cloud_ready "$P-31"
+  check "a step that fails is said" 2 "$(wc -l <"$d/alerts" | xargs)"
   [ "$fails" -eq 0 ] ) || fails=$((fails + 1))
 rm -f "$CLOUD_DIR/pictures"; echo 0 >"$CLOUD_DIR/batches"; echo 3 >"$CLOUD_DIR/extra"
 # --- published by a runner-----------------------------------------------------------

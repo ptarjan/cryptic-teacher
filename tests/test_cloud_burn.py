@@ -813,6 +813,27 @@ class Pictures(Case):
             self.assertEqual(cb.cut_pictures(ids), 1)
         self.assertEqual(asked, ["times-1", "times-2", "times-1"])
 
+    def test_what_code_alone_makes_ready_is_no_run_here(self):
+        """2026-12-29: 77 puzzles waited for answers their cached posts gave, and each could go only through a run here."""
+        import apply_blog_answers
+        asked = []
+
+        def file_cached(pids, log):
+            asked.extend(pids)
+            if pids == ["times-3"]:
+                raise ValueError("a damaged post")
+            return [] if pids == ["times-2"] else pids
+        ids = [f"times-{n}" for n in range(1, 7)]
+        self.remember(*ids[:4], why=cb.POST_GIVES)
+        self.remember("times-5", why="")
+        self.remember("times-6", why=cb.BEGUN)
+        self.lend("batch-z", "times-4")
+        with mock.patch.object(apply_blog_answers, "file_cached", file_cached), contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(list(cb.file_posts(ids)), ["times-1"])
+        self.assertEqual(asked, ["times-1", "times-2", "times-3"])
+        self.assertEqual([cb.Whose().known(p) for p in ids[1:3]], [cb.POST_UNFILED] * 2)
+        self.assertEqual([cb.KINDS.get(why) for why in (cb.POST_GIVES, cb.NOT_CUT, cb.POST_UNFILED)], ["waits", "waits", None])
+
     def test_the_session_is_told_whose_pictures_it_has(self):
         self.remember("times-1")
         cb.main(["pictures", "all"])

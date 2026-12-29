@@ -2152,7 +2152,7 @@ hand_next() {
   for (( i = at; i < ${#queue[@]}; i++ )); do
     id=${queue[$i]}
     [ -n "${asked[$id]:-}" ] && [ ! -e "$CLOUD_DIR/lease/$id" ] || continue
-    [ "${CLOUD_WANT:-0}" = 0 ] || [ -n "${CLOUD_HOME[$id]:-}" ] || continue
+    if [ "${CLOUD_WANT:-0}" != 0 ]; then case "${CLOUD_HOME[$id]:-}" in ''|waits) continue ;; esac; fi
     [ "$i" = "$at" ] || queue=("${queue[@]:0:$at}" "$id" "${queue[@]:$at:$((i - at))}" "${queue[@]:$((i + 1))}")
     return 0
   done

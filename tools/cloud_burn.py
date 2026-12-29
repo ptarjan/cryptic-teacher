@@ -66,6 +66,8 @@ left on its branch. One taken is landed only when the puzzle's file is still as 
     cloud_burn.py read-since BASE ID      # exit 0 when a preamble reading is all that changed on ID since BASE
     cloud_burn.py there KIND BASE ID...   # of a result's puzzles, settle and print those master has already (there)
     ids | cloud_burn.py home              # of a queue, what is home's: "all WHY", or "own UNREAD" and the ids (KINDS)
+    ids | cloud_burn.py posts             # of a queue, file the answers cached blog posts give (file_posts); print the ids
+    ids | cloud_burn.py cut               # of a queue, cut the page pictures to be lent (cut_pictures)
     ids | cloud_burn.py count             # of a queue, how many the cloud can do, and how many stay home for what
     cloud_burn.py leased ID               # exit 0 while ID is lent out, 3 when it is free (an ended lease is removed)
     cloud_burn.py status                  # the width log's words; nothing when no batch was out lately
@@ -134,7 +136,10 @@ MEMO_S, REFUSED_S = 86400, 3600
 REFUSES, NO_COLD = "the burn's own launch checks refuse it", "no cold solve of it is started now"
 BEGUN, TOO_FEW = "its conversation is at home", "too few are left for a batch"
 #: Of one whose answers the cached post gives and no run has filed yet (apply_blog_answers.would_file).
+#: `posts` files them. CI's `solutions` run cannot: it has only the posts it fetched, and these are on the media disk.
 POST_GIVES = "its blog post gives answers that are not filed yet"
+#: Of one `posts` could not file though the post gives them: a run here takes it.
+POST_UNFILED = "its blog post gives answers that could not be filed"
 #: Of one with a blog post whose cloud result did not pass, or with kept work (push_kept): a session has no post to mend
 #: its answers by, so another would give the same ones again.
 POST_HOME = "what was made of it did not pass, and the blog post it is mended by is at home"
@@ -480,9 +485,31 @@ def cut_files():
         return {}
 
 
+def file_posts(queue):
+    """Write the answers the cached blog posts give into what `queue` holds that waits for them, reading for HOME_S at
+    most. Yields each id once it is written, for the caller to commit."""
+    whose, end = Whose(), time.monotonic() + HOME_S
+    for pid in dict.fromkeys(queue):
+        if time.monotonic() > end:
+            break
+        if whose.known(pid) != POST_GIVES or leased(pid):
+            continue
+        import apply_blog_answers   # half a minute on a busy disk: only when there is something to file
+        try:
+            wrote = apply_blog_answers.file_cached([pid], log=lambda line: print(line, file=sys.stderr))
+        except UNREAD as e:
+            print(f"{pid}: its post's answers could not be filed: {type(e).__name__}: {e}", file=sys.stderr)
+            wrote = []
+        if wrote:
+            yield pid
+        else:
+            whose.note([pid], POST_UNFILED, MEMO_S)
+            whose.save()
+
+
 def cut_pictures(queue):
     """Cut the page pictures of what `queue` holds to be lent with them, in its order, ahead of the pick that takes it.
-    Home may start one meanwhile. Returns how many were cut."""
+    Returns how many were cut."""
     import cloud_pictures
     whose, end, n = Whose(), time.monotonic() + CUT_S, 0
     for pid in dict.fromkeys(queue):
@@ -975,7 +1002,8 @@ def home(queue, now=None):
 
 #: The word beside an id that is home's (cloud_lane.sh cloud_answered). One with no such reason that takes a session to
 #: itself is "whole". What rests leaves the burn's queue: a burn on older code starts it here, as it did.
-KINDS = {REFUSES: "refused", NO_COLD: "refused", BEGUN: "begun", RESTING: "resting"}
+#: "waits": a step of the lane's own (`posts`, `cut`) makes it ready, for the cloud as a rule, so no run is spent on it here.
+KINDS = {REFUSES: "refused", NO_COLD: "refused", BEGUN: "begun", RESTING: "resting", POST_GIVES: "waits", NOT_CUT: "waits"}
 
 
 # --- sending --------------------------------------------------------------------
@@ -2026,6 +2054,9 @@ def main(argv):
         if args:
             _replace(root() / "pictures", " ".join([] if args == ["off"] else args) + "\n")
         print("lent with their page pictures: " + (" ".join(sorted(picture_setting())) or "none"))
+    elif cmd == "posts" and not args:
+        for pid in file_posts(sys.stdin.read().split()):
+            print(pid, flush=True)
     elif cmd == "cut" and not args:
         with open(root() / "cut.lock", "a") as f:   # one at a time, also past a reload of the burn
             try:

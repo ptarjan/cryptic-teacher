@@ -50,6 +50,7 @@ import fetch_wp_blog
 import lean_tables
 import parse_timesforthetimes as ptt
 import provenance
+import puzzle_paths
 from az_letters import letters as _letters
 from puzzle_write import write_puzzle_file
 from index_build import reindex_from_deploy_once
@@ -1182,12 +1183,33 @@ def source_for(series, live=False):
     return SOURCES[series] if live or series not in CACHE_SERIES else cache_records
 
 
+def file_cached(pids, log=print):
+    """Write into `pids`, puzzles of CACHE_SERIES, the answers their cached posts give, as a CI run of this file does with
+    --partial, but opening these puzzles only. Returns the ids written. A puzzle that is not written is as it was."""
+    done = []
+    for pid in pids:
+        series, path = pid.rsplit("-", 1)[0], puzzle_paths.find(pid)
+        if series not in CACHE_SERIES or path is None:
+            continue
+        puzzle = read_puzzle_file(path)
+        if all((e.get("solution") or "").strip() for e in puzzle["entries"]) or (puzzle.get("solutions") or {}).get("partial"):
+            continue
+        if fill_from_posts(series, {path: puzzle}, False, log, partial=True)["answered"]:
+            done.append(pid)
+    return done
+
+
 def process(series, year, only, check_only, log, partial=False, live=False):
     """Counts of outcomes for one year."""
-    out = Counter()
     todo = {path: puzzle for path, puzzle in held(series, year)
             if (not only or puzzle["id"] in only)
             and not (puzzle.get("solutions") or {}).get("partial")}
+    return fill_from_posts(series, todo, check_only, log, partial, live)
+
+
+def fill_from_posts(series, todo, check_only, log, partial=False, live=False):
+    """Counts of outcomes for the puzzles `todo` ({path: puzzle}) of `series`."""
+    out = Counter()
     if not todo:
         return out
     recs = {}

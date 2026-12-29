@@ -43,6 +43,22 @@ def tried():
             assert a.would_file(puzzle) is want, (puzzle, verdict)
 
 
+def filed_from_the_cache():
+    """file_cached: a blank puzzle of a cached series gets its post's answers; no other puzzle is written."""
+    def puzzle(pid, *answers, **more):
+        return {"id": pid, "number": 1, "entries": [{"solution": x} if x else {} for x in answers], **more}
+    held = {p["id"]: p for p in (puzzle("independent-1", "", "A"), puzzle("independent-2", "A", "B"), puzzle("independent-3", ""),
+                                 puzzle("independent-4", "", solutions={"partial": ["1-across"]}), puzzle("everyman-5", ""))}
+    wrote = []
+    with mock.patch.object(a.puzzle_paths, "find", lambda pid: pid if pid in held else None), \
+         mock.patch.object(a, "read_puzzle_file", held.get), \
+         mock.patch.object(a, "cache_records", lambda p: [{"link": "https://example.invalid/p"}]), \
+         mock.patch.object(a, "judge", lambda p, rec, partial: ({}, ["unmatched"] if p["id"].endswith("3") else [])), \
+         mock.patch.object(a, "write", lambda path, p, rec, fill: wrote.append(path)):
+        assert a.file_cached([*held, "independent-9"], log=lambda line: None) == ["independent-1"]
+    assert wrote == ["independent-1"], wrote
+
+
 def missing_post():
     """A post the index names with no file in the cache is no post, not a write that raises."""
     row = {"id": 8190, "link": "https://example.invalid/p", "date": "2009-05-29"}
@@ -59,6 +75,7 @@ def missing_post():
 def main():
     tried()
     missing_post()
+    filed_from_the_cache()
     for text, length, want in CASES:
         got = a.candidates(text, length)
         assert (got[0] if got else None) == want, (text, got, want)

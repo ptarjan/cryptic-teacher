@@ -304,8 +304,13 @@ worker_read_preambles() {   # ids...
   return "$rc"
 }
 # Commit the readings just written to these puzzles' files. Non-zero, with the files put back, when it could not be done.
-worker_commit_readings() {   # ids...
-  local id rc=0 subject="Read the preamble of $1"
+worker_commit_readings() { worker_commit_files "Read the preamble of" "$@"; }   # ids...
+# The same for the answers their blog posts give, just written (cloud_burn.py posts).
+worker_commit_posts() { worker_commit_files "File the blog's answers to" "$@"; }   # ids...
+worker_commit_files() {   # what ids...
+  local what="$1"
+  shift
+  local id rc=0 subject="$what $1"
   local -a specs all=()
   for id in "$@"; do
     puzzle_specs "$id" specs
@@ -317,7 +322,7 @@ worker_commit_readings() {   # ids...
     index_unlock
     rc=1
   else
-    if [ $# -gt 1 ]; then subject="Read the preamble of $# puzzles" WORKER_COMMIT_BODY="$(printf '%s' "$*" | fold -s -w 72)"; fi
+    if [ $# -gt 1 ]; then subject="$what $# puzzles" WORKER_COMMIT_BODY="$(printf '%s' "$*" | fold -s -w 72)"; fi
     worker_commit "$subject" "${all[@]}" || rc=1
   fi
   [ "$rc" = 0 ] || for id in "$@"; do restore_puzzle "$id"; done

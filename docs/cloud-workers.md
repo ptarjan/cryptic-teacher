@@ -124,8 +124,11 @@ The number of batches is 0 by default and read by the burn at every turn, so a c
 carries the same status words. A batch takes the first puzzles in the burn's order that need only this
 repository: no page image that must be read (but see "Page pictures") and no preamble to read a
 second time (`cloud_burn.home_only`). One with a cached blog post and all its answers goes without the post, which never leaves home: see
-"Who lands". One that lacks answers stays only while the post's reader, run over it at the pick, would give some
-(`apply_blog_answers.would_file`): CI's next `solutions` run files those. Otherwise it is a solve like any other, and
+"Who lands". One that lacks answers waits only while the post's reader, run over it at the pick, would give some
+(`apply_blog_answers.would_file`). The lane files those itself beside the pool, by code alone, and commits them
+(`cloud_burn.py posts`, `cloud_lane.sh cloud_ready`): CI's `solutions` run cannot, where the post is only in home's cache.
+Page pictures not cut yet are cut in the same step. No run starts here on either meanwhile (`cloud_burn.KINDS` "waits"),
+and once done the puzzle is the cloud's. Otherwise it is a solve like any other, and
 a change to the reader that lets it fill one makes that puzzle home's again. A puzzle held as its clues alone (`tools/clues_only.py`) is a solve like any other: the
 session has its record from the repository, searches the grid itself and hands back the same fill and hints, and home or
 the runner derives the grid from that fill again as it files it. Only those whose grid is made from a page kept
@@ -159,7 +162,8 @@ something it needs is stored only at home. Those are a page image that must be r
 filed yet or a cloud result of it did not pass (or an index of the posts that does not read), a second reading of its preamble, a clue list whose grid is made
 from a page here, and a conversation whose session is on this machine. A puzzle the launch checks refuse is brought to home
 too, for the record; if they let it by after all it is the cloud's (`cloud_lane.sh cloud_only`). All else waits for a batch, bags
-and hand requests too, the requests first. The pool's line says "N queued (M for home)", and once an hour the log says why:
+and hand requests too, the requests first. The pool's line says "N queued (M for home, K being prepared)": M could start here, K wait for the step above, and
+the log rings when K has not fallen for half an hour (`burn_log.py` "unready"). And once an hour the log says why:
 "cloud: M of N ready puzzles are home's; 290: it has a page image to read; ...". `cloud_burn.py count` says the same of a
 queue on stdin.
 

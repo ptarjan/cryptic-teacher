@@ -16,6 +16,7 @@
 # cloud_only at it). Which those are tools/cloud_burn.py says for the whole queue in one python start beside the pool
 # (cloud_ask); the queue keeps every puzzle, home's moved to the front of it. What fails in the cloud, or on the way
 # there or back, is the cloud's again. The runs home has no puzzle for are made up for in batches (cloud_width).
+# One that waits for code alone, answers to file or page pictures to cut, is nobody's until that is done (cloud_ready).
 #
 # With `cloud_burn.py land cloud` a GitHub runner checks and publishes the results first (tools/cloud_publish.sh),
 # and only those it leaves come through cloud_land.
@@ -34,7 +35,7 @@ CLOUD_LOOK_MAX="${CLOUD_LOOK_MAX:-32}"       # and at their second look, a call 
 CLOUD_ASK_SECS="${CLOUD_ASK_SECS:-300}"      # how often it is asked again whose the queue's puzzles are
 CLOUD_POLL_US=0 CLOUD_PICK_US=0 CLOUD_SAY_US=0 CLOUD_ASK_US=0
 CLOUD_POLL_PID=""
-CLOUD_CUT_SECS="${CLOUD_CUT_SECS:-60}"       # how often the queue is looked through for page pictures to cut
+CLOUD_CUT_SECS="${CLOUD_CUT_SECS:-60}"       # how often the queue is looked through for what cloud_ready can make ready
 CLOUD_CUT_US=0 CLOUD_CUT_PID=""
 CLOUD_FILLING="" CLOUD_FILL_PID=""   # what picks and sends beside the pool, a re-exec of its shell included
 declare -A CLOUD_SKIPPED=()   # ids the launch passed over because they were lent out, since the last pick
@@ -93,7 +94,7 @@ cloud_next() {
   cloud_want
   [ "$CLOUD_WANT" -gt 0 ] || return 0
   id="${queue[$at]}"
-  [ -z "${CLOUD_HOME[$id]:-}" ] || [ "${CLOUD_HOME[$id]:-}" = whole ] || return 0
+  case "${CLOUD_HOME[$id]:-}" in ''|whole|waits) ;; *) return 0 ;; esac
   for f in "$RUNS"/*.sid "$RUNS"/*.fill /tmp/ct-prereset-*.resume; do
     [ -s "$f" ] || continue
     f="${f##*/}" f="${f#ct-prereset-}"
@@ -102,6 +103,7 @@ cloud_next() {
   [ -z "${begun[$id]:-}" ] || return 0
   for id in "${queue[@]:$at}"; do
     if [ -z "${begun[$id]:-}" ] && [ "${CLOUD_HOME[$id]:-}" = whole ]; then whole+=("$id")
+    elif [ -z "${begun[$id]:-}" ] && [ "${CLOUD_HOME[$id]:-}" = waits ]; then rest+=("$id")
     elif [ -n "${CLOUD_HOME[$id]:-}${begun[$id]:-}" ]; then mine+=("$id"); else rest+=("$id"); fi
   done
   mine+=(${whole[@]+"${whole[@]}"})
@@ -136,10 +138,16 @@ no_fix_here() {   # id sidfile
 
 # Of the queue, what home may start, for the pool's line: " (N for home)" while the rest waits for the cloud.
 cloud_share() {
-  local id n=0
+  local id n=0 waits=0 say=""
   [ "$CLOUD_GATE" = 1 ] && [ "$WAVE_WHAT" = Annotate ] || return 0
-  for id in "${queue[@]:$at}"; do [ -z "${CLOUD_HOME[$id]:-}" ] || n=$((n + 1)); done
-  echo " ($n for home)"
+  for id in "${queue[@]:$at}"; do
+    case "${CLOUD_HOME[$id]:-}" in
+      1|whole|begun) n=$((n + 1)) ;;
+      waits) waits=$((waits + 1)) ;;
+    esac
+  done
+  [ "$waits" = 0 ] || say=", $waits being prepared"
+  echo " ($n for home$say)"
 }
 
 # Whether the cloud may be sent work and nothing queued is for it: every puzzle that is left is home's. For the cloud
@@ -564,6 +572,20 @@ cloud_picked() {
   [ "$CLOUD_PICK_US" = 0 ] || CLOUD_ASK_US=0   # what it found the launch checks to refuse is home's to put on record
 }
 
+# Make the queue's puzzles ready that wait for code alone, beside the pool: file and commit the answers their cached blog
+# posts give, then cut the page pictures of those lent with them, so that a pick takes only what is ready. Nothing starts
+# on them here meanwhile (cloud_burn.KINDS "waits"), so a step that fails is said; burn_log.py rings when none gets done.
+cloud_ready() {   # queue ids...
+  local ids rc=0
+  ids=$(printf '%s\n' "$@" | CT_BURN_RUNS="$RUNS" python3 tools/cloud_burn.py posts) || rc=1
+  # shellcheck disable=SC2086  # one id per word
+  [ -z "$ids" ] || worker_in_turn worker_commit_posts $ids || rc=1
+  [ "$rc" = 0 ] || alert "the cloud lane could not file the answers cached blog posts give, so those puzzles wait — see .prereset.debug.log."
+  [ -s "$CLOUD_DIR/pictures" ] || return 0
+  printf '%s\n' "$@" | CT_BURN_RUNS="$RUNS" python3 tools/cloud_burn.py cut ||
+    alert "the cloud lane could not cut page pictures, so those puzzles wait — see .prereset.debug.log."
+}
+
 # One turn of the lane. $1 is 1 when the pool is stopping: what has ended is settled, nothing new starts.
 cloud_tick() {   # stop
   local now=${EPOCHREALTIME/[.,]/} busy=0 held=0 looks=0 landing=0 dir line run
@@ -610,12 +632,11 @@ cloud_tick() {   # stop
     ( tools/low_cpu.sh python3 tools/cloud_burn.py poll ) 9>&- &
     CLOUD_POLL_PID=$!
   fi
-  # The page pictures of what will be lent with them. They take minutes a batch, so a pick takes only what is cut.
-  if [ -s "$CLOUD_DIR/pictures" ] && [ "$CLOUD_WANT" != 0 ] && [ "$at" -lt "${#queue[@]}" ] && cloud_open &&
+  if [ "$CLOUD_WANT" != 0 ] && [ "$at" -lt "${#queue[@]}" ] && cloud_open &&
      [ $((now - CLOUD_CUT_US)) -ge $((CLOUD_CUT_SECS * 1000000)) ] &&
      { [ -z "$CLOUD_CUT_PID" ] || ! kill -0 "$CLOUD_CUT_PID" 2>/dev/null; }; then
     CLOUD_CUT_US=$now
-    ( printf '%s\n' "${queue[@]:$at}" | CT_BURN_RUNS="$RUNS" python3 tools/cloud_burn.py cut ) 9>&- &
+    ( cloud_ready "${queue[@]:$at}" ) 9>&- &
     CLOUD_CUT_PID=$!
   fi
   if [ $((now - CLOUD_SAY_US)) -ge $((CLOUD_SAY_SECS * 1000000)) ]; then

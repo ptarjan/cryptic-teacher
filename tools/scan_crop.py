@@ -577,6 +577,19 @@ def _page(pdf):
         raise NoCrop(f"{pdf} cannot be opened ({e.__class__.__name__})") from None
 
 
+def long_runs(dark):
+    """`dark`, a page's pixels, with only those kept that lie in a horizontal run of LINE_RUN or more. A page has about
+    a million runs, so none is looked at by itself but the few that are kept."""
+    import numpy as np
+    pad = np.zeros((dark.shape[0], 1), dtype=np.int8)
+    d = np.diff(np.concatenate([pad, dark.astype(np.int8), pad], axis=1), axis=1)
+    (y, x0), x1 = np.nonzero(d == 1), np.nonzero(d == -1)[1]   # row by row, so the nth start has the nth end
+    out = np.zeros_like(dark)
+    for i in np.flatnonzero(x1 - x0 >= LINE_RUN):
+        out[y[i], x0[i]:x1[i]] = True
+    return out
+
+
 def grid_window(page):
     """The (x0, y0, x1, y1) page points round the crossword grid of `page`, or None when no grid is found. The grid is the
     largest blob of cells dense in long straight dark lines, on the page drawn GRID_WIDTH wide; the window is
@@ -587,17 +600,6 @@ def grid_window(page):
     pix = page.get_pixmap(matrix=fitz.Matrix(scale, scale), colorspace=fitz.csGRAY)
     gray = np.frombuffer(pix.samples, np.uint8).reshape(pix.height, pix.width)
     dark = gray < 150
-
-    def long_runs(b):
-        # Pixels in a horizontal run of LINE_RUN or more: a run is a dark stretch bounded by lit pixels.
-        pad = np.zeros((b.shape[0], 1), dtype=np.int8)
-        d = np.diff(np.concatenate([pad, b.astype(np.int8), pad], axis=1), axis=1)
-        out = np.zeros_like(b)
-        for y, x0 in zip(*np.where(d == 1)):
-            x1 = x0 + np.argmax(d[y, x0 + 1:] == -1) + 1
-            if x1 - x0 >= LINE_RUN:
-                out[y, x0:x1] = True
-        return out
     hm, vm = long_runs(dark), long_runs(dark.T.copy()).T
     lines = hm | vm
     c = GRID_CELL

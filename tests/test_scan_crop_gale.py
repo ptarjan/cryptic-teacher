@@ -205,6 +205,24 @@ if fitz is not None:
     scan_crop.gale_crop("times-1", puzzle("times-1"), crops)
     check("a newer PDF is cut again", out.stat().st_mtime_ns != first)
 
+    import numpy as np
+    n = scan_crop.LINE_RUN
+    dark = np.random.default_rng(1).random((40, 5 * n)) < 0.97
+    dark[0], dark[1], dark[2] = True, False, False   # a whole row, an empty one, and runs at both edges
+    dark[2, :n] = dark[2, -(n - 1):] = True
+    kept = np.zeros_like(dark)
+    for y, row in enumerate(dark):
+        x = 0
+        while x < len(row):
+            end = x
+            while end < len(row) and row[end]:
+                end += 1
+            if end - x >= n:
+                kept[y, x:end] = True
+            x = end + 1
+    check("only the runs of LINE_RUN or more are kept, as a loop over the pixels keeps them",
+          kept[2].sum() == n and np.array_equal(scan_crop.long_runs(dark), kept))
+
     page = scan_crop._page(pdf)
     region = scan_crop.grid_window(page)
     check("the grid is found on page 0", region is not None and region[0] >= 0 and region[3] <= page.rect.height)

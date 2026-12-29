@@ -482,6 +482,21 @@ check("900 queued (0 for home)" in shared(0, 6, 90)[1], True, "the width log say
 check(["the cloud ran 0.0 of 36.0" in x for x in shared(0, 0, 0)[0]], [True], "both idle with work queued is one")
 check(len([x for x in shared(50, 6, 90)[0] if "starved: live runs" in x]), 1, "so is home idle with its own work queued")
 check(shared(50, 6, 90, flights=14)[0], [], "both at work is none")
+# Puzzles the lane's own code is still to make ready can start on neither side: no slot is empty for want of them, but
+# it is said when none of them gets done (12-29: "2 runs in flight against a width of 4, with 99 queued").
+def preparing(counts, own=0):
+    log = B.Log()
+    log.feed(WIDTH, T)
+    got = []
+    for i, n in enumerate(counts):
+        got += log.feed(f"--- pool of 14: 0 in flight (0 running), {own + n} queued ({own} for home, {n} being prepared), next a-1 ---",
+                        T + 1 + i * 300)
+    return [x for x in got if "starved" in x or "in flight against" in x or "wait to be prepared" in x]
+check(preparing([99] * 5), [], "home is not short of runs for puzzles that cannot start")
+check(preparing(range(99, 79, -1)), [], "nor is it said while they are being done")
+check(["99 queued puzzles wait to be prepared" in x for x in preparing([99] * 9)], [True], "none done in half an hour is said, once")
+check(any("in flight against a width of 14, with 30 queued" in x for x in preparing(range(99, 90, -1), own=30)), True,
+      "home short of runs with its own work queued is said as before")
 # A queue that has nearly run out cannot fill the width: 2 puzzles waiting do not want 36 cloud runs.
 check(shared(0, 2, 12, queued=2)[0], [], "a cloud with 12 runs going and 2 puzzles waiting is not starved")
 check(len(shared(0, 2, 12, queued=40)[0]), 1, "with 40 waiting it is")

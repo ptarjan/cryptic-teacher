@@ -72,8 +72,9 @@ STARVED_S = 30 * 60        # live runs averaging under STARVED_SHARE of a planne
 STARVED_SHARE = 0.5        # ... over this long, with work queued the whole time: the launch loop is the bottleneck
 STARVED_MIN = 4            # (the same share of the cloud's runs, for the puzzles that wait for the cloud)
 #: The pool's line. "(N for home)" is there while the rest of the queue waits for the cloud (tools/cloud_lane.sh
-#: cloud_share): home is idle by design when it has none of its own.
-POOL_LINE = re.compile(r"^--- pool of (\d+): (\d+) in flight \(\d+ running\), (\d+) queued(?: \((\d+) for home\))?(?:, next (.*?))? ---$")
+#: cloud_share): home is idle by design when it has none of its own. Those "being prepared" can start on neither side
+#: until the lane's own code is done with them (cloud_ready).
+POOL_LINE = re.compile(r"^--- pool of (\d+): (\d+) in flight \(\d+ running\), (\d+) queued(?: \((\d+) for home(?:, (\d+) being prepared)?\))?(?:, next (.*?))? ---$")
 #: The burn's line for a nap at width 0, with the planner's reason (burn_pace.why_width).
 NAP_LINE = re.compile(r"^--- paused: (.+); looks again every \d+ min ---$")
 CLOUD_OUT = re.compile(r"^(\d+) of (\d+) batches out, (\d+) puzzles there")   # cloud_burn.status()
@@ -254,6 +255,7 @@ class Log:
         self.since = {}           # warning kind -> when its condition began
         self.raw = collections.deque(maxlen=3)        # the last raw lines: evidence
         self.pool = None          # (width, in flight, queued for home, queued for the cloud) of the latest pool line
+        self.unready = None       # (how many of the queue are being prepared, since when that has not fallen)
         self.share = None         # how many of the queue are home's, while the rest waits for the cloud
         self.cloud_hist = collections.deque()  # (time, runs going, runs wanted) in the cloud, of the last STARVED_S
         self.pool_steady = False  # the latest pool line came at the same width as the one before
@@ -485,6 +487,7 @@ class Log:
             self.held = on
             self.pool_hist.clear()
             self.cloud_hist.clear()
+            self.unready = None
 
     def checks(self, now):
         """The warnings that hold over time: wasted runs, too few runs, behind pace, cost."""
@@ -515,6 +518,11 @@ class Log:
                 f"only {n} runs in flight against a width of {w}, with {q} queued", [self.pool_raw] if self.pool_raw else [],
                 f"{n} of {w} runs in flight", SHORT_S)
         out += self.condition(now, "starved", *self.starved(now))
+        n, since = self.unready or (0, now)
+        out += self.condition(
+            now, "unready", now - since >= STARVED_S and not self.stopping and not self.held,
+            f"{n} queued puzzles wait to be prepared and none has been for {STARVED_S // 60} min (cloud_lane.sh cloud_ready)",
+            [self.pool_raw] if self.pool_raw else [], "queued puzzles are being prepared again")
         out += self.condition(
             now, "pace", self.width is not None and self.need is not None and self.width < self.need and self.limit != "memory",
             f"behind pace: {self.width} at once, {self.need} needed to spend the week by its reset"
@@ -803,7 +811,12 @@ class Log:
             self.queued = int(m.group(3))
             self.share = None if m.group(4) is None else int(m.group(4))
             own = self.queued if self.share is None else self.share
-            pool = (int(m.group(1)), int(m.group(2)), own, self.queued - own)
+            waits = int(m.group(5) or 0)
+            if not waits:
+                self.unready = None
+            elif self.unready is None or waits < self.unready[0]:
+                self.unready = (waits, now)
+            pool = (int(m.group(1)), int(m.group(2)), own, self.queued - own - waits)
             # The in-flight count on a pool line is what was running when that width was chosen, and
             # no newer pool line may come for 15 min while a raised width fills (11-12 22:23: "6 of
             # 11" stood until 22:38, though the runs had started). Only a pool line at the width the
@@ -1158,7 +1171,7 @@ def card_progress(lines):
             total = count + left
             empty = left == 0
             planning, paused = False, ""
-            nxt = re.findall(PUZZLE, m.group(5) or "")
+            nxt = re.findall(PUZZLE, m.group(6) or "")
             if m.group(2) == "0":
                 flying = {}
         elif m := re.match(r"^--- (paused: .*?)(?:; .*)? ---$", line):
