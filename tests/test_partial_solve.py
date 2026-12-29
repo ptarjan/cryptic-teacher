@@ -81,6 +81,13 @@ check("a retry that repeats every filed answer passes the filed check",
 check("a retry that changes a filed answer is refused",
       len(S.check_filed(retry, {**same, "2-across": "ABCDE", "5-across": "ZZZZZ"})) == 1)
 check("a retry that drops a filed answer is refused", len(S.check_filed(retry, {"2-across": "ABCDE"})) == 7)
+two = {**solved, "solutions": {**solved["solutions"], "partial": ["2-across", "3-across"]},
+       "entries": [{k: v for k, v in e.items() if k != "solution" or e["number"] != 3} for e in solved["entries"]]}
+plan_of = lambda p, ids: S.partial_plan(p, [], ["x"] * len(ids), ids)
+check("a retry that fills one of two blank lights leaves the other", plan_of(two, ["3-across"]) == ["3-across"])
+check("a retry that fills neither is refused", plan_of(two, ["2-across", "3-across"]) == [])
+check("a retry that blanks another light is refused", plan_of(two, ["4-across"]) == [])
+check("a retry of one blank light is not filed without it", plan_of(solved, ["2-across"]) == [])
 check("a first solve has no filed answers to hold", S.check_filed(puzzle, {"2-across": "ABCDE"}) == [])
 
 sys.exit(1 if fails else 0)

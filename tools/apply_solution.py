@@ -764,42 +764,66 @@ def _held_indicators(kind):
     return frozenset(json.loads(path.read_text(encoding="utf-8"))[kind])
 
 
-def _less_links(words):
-    """`words` without the link words at either end."""
+def _less_links(words, links=LINK_WORDS):
+    """`words` without the `links` at either end."""
     words = list(words)
-    while words and words[0] in LINK_WORDS:
+    while words and words[0] in links:
         words.pop(0)
-    while words and words[-1] in LINK_WORDS:
+    while words and words[-1] in links:
         words.pop()
     return words
 
 
-#: "Behead this X and get Y": the word that takes a letter off the answer, and what is left of the answer.
-CUTS = ((re.compile(r"behead(?:s|ed|ing)?|headless"), lambda a: a[1:]),
-        (re.compile(r"curtail(?:s|ed|ing)?|tailless"), lambda a: a[:-1]))
+#: Beside LINK_WORDS, the words that say what is left of a cut answer: "makes him Y", "and have it Y", "one finds Y".
+LEFT_WORDS = LINK_WORDS | {"him", "her", "them", "things", "if", "have", "has", "find", "finds", "leave", "leaves"}
+_LOSES = r"(?:without|(?:has |had )?los(?:t|es|e|ing)) (?:its|his|her|their|the)"
+
+
+def _off(part):
+    """How a clue takes `part` ("head", "tail") off the answer, X being "this" and the definition."""
+    return rf"(?:(?:tak|cut|chop)[a-z]* )?the {part} off X|(?:tak|cut|chop)[a-z]* X s {part} off|X {_LOSES} {part}"
+
+
+#: "Behead this X and get Y": the words that take letters off the answer, and what is left of the answer.
+CUTS = tuple((re.compile(rf"\b(?:{how})\b"), keep) for how, keep in (
+    (rf"behead(?:s|ed|ing)?|headless|{_off('head')}", lambda a: a[1:]),
+    (rf"curtail(?:s|ed|ing)?|tailless|cut short X|X (?:is )?cut short|{_off('tail')}", lambda a: a[:-1]),
+    (_off("head and(?: the| its| his| her)? tail"), lambda a: a[1:-1])))
+#: "Deprive this X of Z and get Y": the clue names the letters it takes out, in one word.
+NAMED_CUT = re.compile(r"\b(?:(?:depriv|rob|strip)[a-z]* X of ((?:(?:an?|the) )?[a-z]+)|short of ((?:(?:an?|the) )?[a-z]+) X)\b")
+
+
+def _reads(letters, words):
+    """Whether the held readings give `letters` for the whole of `words`, as one phrase or as two in order."""
+    held = lambda ws: _held_readings().get(" ".join(ws).upper(), {})
+    return bool(words) and (letters in held(words) or any(
+        letters.startswith(one) and letters[len(one):] in held(words[i:])
+        for i in range(1, len(words)) for one in held(words[:i])))
 
 
 def _cut_beside(answer, before, after):
-    """Whether the clue cuts a letter off "this", the definition just after that word, and says what is left:
+    """Whether the clue takes letters off "this", the definition just after that word, and says what is left:
     letters the held readings give for its other words, which all have a job then ("Behead this fruit and get a
-    lake" = PEAR would need EAR read from "a lake", and is refused)."""
-    first, last = (re.findall(r"[a-z]+", s.replace("'", "")) for s in (before, after))
+    lake" = PEAR would need EAR read from "a lake", and is refused). The letters go from an end (CUTS) or are a held
+    reading of the words that name them (NAMED_CUT)."""
+    first, last = (re.findall(r"[a-z]+", re.sub(r"['\u2019]s\b", " s", s).replace("'", "")) for s in (before, after))
     if not first or first[-1] not in ("this", "these"):
         return False
-    for cut, keep in CUTS:
-        left = keep(answer).upper()
-        for one, other in ((first, last), (last, first)):
-            at = [i for i, w in enumerate(one) if cut.fullmatch(w)]
-            if len(at) != 1 or len(left) < 3:
-                continue
-            # What is left stands on one side of the cutting word, or beyond the definition.
-            parts = [p for p in (one[:at[0]], one[at[0] + 1:], other) if _less_links(p)]
-            if len(parts) == 1 and any(
-                    left in _held_readings().get(" ".join(parts[0][i:j]).upper(), {})
-                    for i in range(len(parts[0])) for j in range(i + 1, len(parts[0]) + 1)
-                    if not _less_links(parts[0][:i]) and not _less_links(parts[0][j:])):
-                return True
-    return False
+    text, answer = " ".join([*first[:-1], "X", *last]), answer.upper()
+    cuts = [(m, {keep(answer)}) for how, keep in CUTS for m in how.finditer(text)]
+    cuts += [(m, {answer[:i] + answer[i + len(gone):]
+                  for gone in _held_readings().get((m[1] or m[2]).upper(), {})
+                  for i in range(len(answer)) if answer.startswith(gone, i)}) for m in NAMED_CUT.finditer(text)]
+    if len(cuts) != 1:
+        return False
+    (m, left), = cuts
+    # What is left stands on one side of the cutting words, or beyond the definition.
+    parts = [part.split() for side in (text[:m.start()], text[m.end():]) for part in side.split("X")]
+    parts = [p for p in parts if _less_links(p, LEFT_WORDS)]
+    return len(parts) == 1 and any(
+        len(x) >= 3 and _reads(x, parts[0][i:j]) for x in left
+        for i in range(len(parts[0])) for j in range(i + 1, len(parts[0]) + 1)
+        if not _less_links(parts[0][:i], LEFT_WORDS) and not _less_links(parts[0][j:], LEFT_WORDS))
 
 
 #: The words that say the letters are only the answer's first, or its last.
@@ -836,9 +860,9 @@ def _part_beside(answer, before, after):
 def _at_an_end(text, d, spots, answer):
     """Whether the definition `d`, found in the clue `text` at `spots`, sits at an end of it, or mid-clue where the
     letters beside it prove it. A count kept in the clue's words, "(6, two words)", is no words after it."""
+    text = enumeration.unworded(text)
     if _kind_said(answer, text):
         return True
-    text = enumeration.unworded(text)
     return any(_only_links(text[:i]) or _only_links(text[i + len(d):])
                or _spooner_after(text[:i], text[i + len(d):])
                or _hidden_beside(answer, text[:i], text[i + len(d):])
@@ -983,8 +1007,8 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
     most of them written short of their end, which the refusal says to state
     whole.
 
-    `answers`, entry id -> answer, lets a mid-clue definition stand where the clue hides the answer beside
-    it (_hidden_beside), has its anagram there (_anagram_beside), says what the answer is when cut (_cut_beside),
+    `answers`, entry id -> the answer the clue gives, lets a mid-clue definition stand where the clue hides the answer beside
+    it (_hidden_beside), has its anagram there (_anagram_beside), says what the answer is less some letters (_cut_beside),
     makes most of it from one end (_part_beside) or names its own kind (_kind_said), or where the hint on file
     proves the answer and files that definition (hint_proves).
 
@@ -1409,7 +1433,8 @@ def fill_problems(puzzle, fill, defs, asked=None, froms=(), deferred=None, kept=
     # agreed with nothing, so nothing may be written into one.
     rest = check_writeup(puzzle) + check_geometry(puzzle) + problems + check_off_grid(puzzle, fill)
     middle = []
-    refused = check_definitions(puzzle, defs, middle, deferred, fill, asked)
+    # An altered light is judged by the answer its clue gives, not by the letters entered.
+    refused = check_definitions(puzzle, defs, middle, deferred, {**fill, **dict(froms)}, asked)
     rest += check_printed(puzzle, fill, [*typos, *aside]) + check_filed(puzzle, fill)
     if full_squares.KEY in puzzle and not problems:
         rest += full_squares.problems({**puzzle, "entries": [with_split(puzzle, e, fill[entry_id(e)])
@@ -1514,13 +1539,15 @@ PROVE_IT = ('Annotate it with the others, giving "answer" and that definition: t
 def partial_plan(puzzle, rest, refused, middle):
     """The entry ids of the lights to leave blank: `middle` when every other check passed (`rest`
     is empty) and every refusal of check_definitions is a mid-clue definition, of 1 to MAX_PARTIAL
-    lights that are entries of the grid and leave most of the puzzle answered; else []."""
+    lights that are entries of the grid and leave most of the puzzle answered; else []. A retry (a file that
+    has such lights already) leaves only some of the same ones blank, never as many and never another."""
     ids = {entry_id(e) for e in puzzle["entries"]}
     left = sorted(set(middle))
     if (rest or len(refused) != len(middle) or not 1 <= len(left) <= MAX_PARTIAL
             or not set(left) <= ids or len(left) * 4 > len(puzzle["entries"])):
         return []
-    return left
+    blank = provenance.model_partial(puzzle)
+    return left if not blank or set(left) < set(blank) else []
 
 
 def split_fill(fill):
@@ -1854,7 +1881,7 @@ def main():
                     f"leaves {', '.join(sorted(aside))} blank")
     retry = bool(provenance.model_partial(puzzle))
     # Another puzzle's answers are given up only for a whole fill: never a partial one.
-    mid = [] if retry or foreign or squares or puzzle.get("looseClues") else partial_plan(puzzle, rest, refused, middle)
+    mid = [] if foreign or squares or puzzle.get("looseClues") else partial_plan(puzzle, rest, refused, middle)
     left_out = sorted({*mid, *aside})
     problems = rest + refused
     if mid:
@@ -1921,6 +1948,8 @@ def main():
                 entry[WITHHELD] = withheld_note(SET_ASIDE_WHY, entry)
             continue
         if entry_id(entry) in left_out:
+            if retry and entry_id(entry) in mid:
+                continue    # blank as it was: the note on it stands
             # Its answer and hint stay out: the clue is withheld (so the hint queue passes it) and
             # listed in solutions.partial (so the solve queues do not ask for it again).
             entry.pop("annotation", None)
