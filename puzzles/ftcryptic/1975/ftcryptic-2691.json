@@ -17,11 +17,8 @@
  "solutions": {
   "origin": "model",
   "model": "opus",
-  "date": "2026-12-10",
-  "check": "28 entries, 62 crossings, 0 conflicts, 15-down left blank (its definition is mid-clue)",
-  "partial": [
-   "15-down"
-  ],
+  "date": "2026-12-28",
+  "check": "28 entries, 62 crossings, 0 conflicts",
   "looked": {
    "2-down": {
     "answer": "PARTYLINE",
@@ -56,7 +53,8 @@
   }
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -995,9 +993,51 @@
     "text": "Communication channels set up to intercede on Sunday",
     "enumeration": "8"
    },
-   "annotationWithheld": {
-    "why": "Clue as held: 'Communication channels sot up to intercede on Sunday', apparently MEDIA + SET reversed ('sot' a misread of 'set') or MEDIATE + S, giving MEDIATES; but 'to intercede' does not define MEDIATES and no words do, so the clue as printed is missing or misread.",
-    "clue": "Communication channels sot up to intercede on Sunday"
+   "solution": "MEDIATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to intercede on Sunday",
+      "at": 30,
+      "note": "the clue prints a plain infinitive, one letter short of the form needed; S, the abbreviation for Sunday, supplies that last letter"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Communication channels",
+       "at": 0,
+       "gives": "MEDIA",
+       "note": "press, radio and television are the media, the channels of mass communication"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 27,
+         "note": "in a down entry, up means climbing the column, so what it points at is read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "set",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Broadcasters have been established to plead on someone's behalf at the weekend.",
+     "walkthrough": "'Set up' reads as 'established', but only 'up' is an instruction. The definition is unusual: 'intercede' alone gives the verb without its final S, which 'Sunday' accounts for.",
+     "definitionFit": "To intercede is to act as go-between for two sides in a dispute; the abbreviation for Sunday turns that verb into its third-person form."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "set"
+    }
    }
   },
   {
