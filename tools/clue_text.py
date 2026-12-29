@@ -553,7 +553,7 @@ def heading_word_answers(word, length, following, last):
 
 #: An answer cell with a slip of the keyboard in it: "HARD=BOILED EGG",
 #: "ATHL;ETIC", "EDNA O”BRIEN", "BEAT ‘EM". Its letters are sound.
-SLIPPED_ANSWER = re.compile(r"[A-Z][A-Z'’‘“”=;:\-–\s]*[A-Z]!?")
+SLIPPED_ANSWER = re.compile(r"[A-Z][A-Z'’‘“”=;:_\-–\s]*[A-Z]!?")
 
 
 def unslipped(ln, enum):

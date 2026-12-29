@@ -103,7 +103,8 @@ stand the same steps apart in the alphabet; or both answers put the same several
 clash is refused, as is a square that takes different runs from its two answers (LACK across, B down): a person lists those, and
 then the same fill passes, a cut answer given with its strokes. A writer's fresh copy of the same grid keeps both keys (`full_squares.carry`); a hint run may not change the list.
 
-A puzzle whose printed grid is itself lopsided (not half-turn symmetric), confirmed from the page, files
+A puzzle whose printed grid is itself lopsided (not half-turn symmetric), confirmed from the page
+or from a blog post's picture of the grid that its answers fill (`tools/post_pictures.py`), files
 `asymmetric: true`: `tools/grid_halfturn.py` does not hold it, `tools/failed_inputs.py` releases a record held on
 that rule at once, and the grid solver may take its one unique grid with no symmetry (`tools/times_grids.py`; a
 clues-only record may say it too). A rewrite of the same grid keeps it (`grid_halfturn.carry`); it is refused on a

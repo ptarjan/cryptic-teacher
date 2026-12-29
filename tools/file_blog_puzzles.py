@@ -512,7 +512,10 @@ def build(rec, row, series, date, setter, typed=None, pairs=False, loose_counts=
     blanked = [f"{c['number']} {c['direction']}" for c in row.get("corrections", ())
                if not c["answer"]]
     barred = rg.barred(row["grid"])
-    check = (f"{'bars' if barred else 'grid'} rebuilt from the blog's "
+    pictured = row.get("pictured")
+    check = (f"grid read from the post's picture of it ({pictured}); every answer "
+             f"written into it with each crossing agreeing") if pictured else (
+             f"{'bars' if barred else 'grid'} rebuilt from the blog's "
              f"{'numbered answers' if barred else 'light list'} ({row['how']}); every "
              f"answer written into it with each crossing agreeing")
     if row.get("titled"):
@@ -541,6 +544,8 @@ def build(rec, row, series, date, setter, typed=None, pairs=False, loose_counts=
         "date": date.isoformat() if date else None,
         "dimensions": {"cols": len(row["grid"][0]), "rows": len(row["grid"])},
         "bars": list(row["grid"]) if barred else None,
+        # A lopsided grid the post pictures is the paper's own; carry() drops the mark on a symmetric one.
+        **({"asymmetric": True} if pictured else {}),
         "source": {"url": rec["link"]},
         # The blog's own name: "timesforthetimes", "bigdave44".
         "solutions": ({"origin": "unsolved"} if unsolved else

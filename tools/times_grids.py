@@ -106,13 +106,22 @@ MOST_LIGHTS_15 = 38
 MOST_LIGHTS_23 = 70
 SUPERJUMBO = 27
 JUMBOS = {"Jumbo Cryptic", "timesjumbo"}
+#: The 15x15 series whose holiday jumbo runs under their own name and number.
+HOLIDAY_JUMBOS = {"Weekend Cryptic", "FT", "independent", "indysunday"}
+
+
+def light_count(rec):
+    """The lights a record has: its entries, and each light of a linked answer
+    the post prints whole (`unsplit`, "12/20 BURNT UMBER"), whose letters the
+    grid shares out (split_by) and which has no entry yet."""
+    return len(rec.get("entries") or ()) + sum(len(g["lights"]) for g in rec.get("unsplit") or ())
 
 
 def size(rec):
-    """The grid's side for this record: its series', but a Weekend post with
-    more entries than a 15x15 holds is a Jumbo, and a Jumbo with more than a
-    23x23 holds is a Superjumbo."""
-    if rec["series"] == "Weekend Cryptic" and len(rec["entries"]) > MOST_LIGHTS_15:
+    """The grid's side for this record: its series', but a HOLIDAY_JUMBOS post
+    with more lights than a 15x15 holds is a Jumbo, and a Jumbo with more than
+    a 23x23 holds is a Superjumbo."""
+    if rec["series"] in HOLIDAY_JUMBOS and light_count(rec) > MOST_LIGHTS_15:
         return SIZE["Jumbo Cryptic"]
     if rec["series"] in JUMBOS and len(rec["entries"]) > MOST_LIGHTS_23:
         return SUPERJUMBO
@@ -1548,7 +1557,8 @@ def solved_already(out=None):
 
 def light_key(rec):
     """A digest of what the search reads off a record: each light's number,
-    direction, answer, count and heading, and the linked answers left unsplit.
+    direction, answer, count and heading, the linked answers left unsplit and
+    the post's pictures.
     An attempt stores it, so a parser fix or a hand row of ANSWERS that changes
     a puzzle's lights makes that puzzle due again, and a fix that changes nothing in it does not."""
     lights = sorted((e["number"], e["direction"], e["answer"], e.get("enumeration") or "",
@@ -1557,6 +1567,8 @@ def light_key(rec):
                for g in rec.get("unsplit") or ()]
     if rec.get("orphans"):
         unsplit += [(o["direction"], o["after"], o["before"], o["answer"]) for o in rec["orphans"]]
+    if rec.get("pictures"):
+        unsplit += rec["pictures"]     # a grid picture is searched too (post_pictures)
     raw = json.dumps([lights, unsplit], ensure_ascii=False, sort_keys=True)
     return hashlib.sha1(raw.encode("utf-8")).hexdigest()[:12]
 
@@ -1650,6 +1662,8 @@ def row(rec, grid, how, fixes, placed=()):
         r["corrections"] = fixes
     if rec.get("renumbered"):
         r["renumbered"] = rec["renumbered"]
+    if rec.get("pictured"):
+        r["pictured"] = rec["pictured"]
     placed = [*placed, *(e for e in rec["entries"] if e.get("unsourced"))]
     if placed:
         r["placed"] = placed
@@ -1825,7 +1839,7 @@ def run(limit_puzzles=None, series=None, write=True, seed=None,
                 rec, made = amend(rec, settled)
                 lit = light_key(rec)
                 print(f"[{i}/{len(recs)}] post {rec['post_id']} {rec['series']} "
-                      f"{rec.get('number')}: {len(rec['entries'])} lights",
+                      f"{rec.get('number')}: {light_count(rec)} lights",
                       file=sys.stderr, flush=True)
                 running[pool.submit(solving, rec)] = (rec, made, lit)
             if not running:

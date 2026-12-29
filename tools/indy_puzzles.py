@@ -34,6 +34,7 @@ import file_blog_puzzles
 import filing
 import file_times_puzzles as ftp
 import ft_puzzles as ft
+import post_pictures
 import puzzle_paths
 import times_grids as tg
 from fetch_puzzle import puzzle_files, puzzle_path
@@ -146,6 +147,8 @@ def parse_post(post, category_id):
     }
     if unsplit:
         rec["unsplit"] = unsplit
+    if pictures := post_pictures.urls(post["content"]["rendered"]):
+        rec["pictures"] = pictures
     return rec
 
 
@@ -170,8 +173,7 @@ def parse(write=True):
         rec = parse_post(post, cat)
         if rec is None:
             continue
-        lo, hi = ft.PLAUSIBLE
-        (recs if lo <= ft.light_count(rec) <= hi else odd).append(rec)
+        (recs if ft.plausible(rec) else odd).append(rec)
     if write:
         CACHE.mkdir(parents=True, exist_ok=True)
         tmp = CACHE / "parsed.tmp"
@@ -182,7 +184,7 @@ def parse(write=True):
 
 
 def grids(limit=None, max_nodes=tg.DEFAULT_MAX_NODES):
-    return tg.run(limit, None, max_nodes=max_nodes, where=CACHE)
+    return tg.run(limit, None, max_nodes=max_nodes, where=CACHE, solver=post_pictures.solve)
 
 
 #: A title's own print date: "(Saturday Prize Puzzle, 05/02/16)", "Sat 23-May-2015", "(07-11-2015)".

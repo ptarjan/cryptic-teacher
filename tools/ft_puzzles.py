@@ -43,6 +43,7 @@ import filing
 import json_merge
 import file_times_puzzles as ftp
 import parse_timesforthetimes as tftt
+import post_pictures
 import puzzle_integrity
 import series as series_meta
 import times_grids as tg
@@ -61,6 +62,11 @@ GENERATOR = "tools/ft_puzzles.py"
 #: The FT's weekday cryptic runs 15x15 with 26 to 32 lights; a post parsed
 #: outside this range lost or invented a light.
 PLAUSIBLE = (22, 34)
+#: A holiday jumbo runs under the weekday number and title (18,562): more lights than any 15x15 holds.
+JUMBO = (tg.MOST_LIGHTS_15 + 1, tg.MOST_LIGHTS_23)
+#: No clue number passes these: a number above is the blogger's prose.
+MOST_NUMBER, MOST_NUMBER_JUMBO = 40, 80
+SATURDAY = 5
 
 #: Title shapes: "Financial Times 18,489 by XELA", "FT 16,342 / Mudd",
 #: "Financial Times 18480 Mudd", "Financial Times by Gozo 13,975". The FT Weekend's Sunday and Jumbo puzzles are
@@ -144,12 +150,12 @@ def clue_like(ln, strict):
             and not (WORKING if strict else MARKS).search(ln))
 
 
-def head_of(ln, direction, last, bare=False):
+def head_of(ln, direction, last, bare=False, top=MOST_NUMBER):
     """(lights, rest) when this line opens a new light, else None.
 
     A light opens on its number, alone or followed by its clue or answer, and
-    numbers rise within a direction: a number at or below the last one is the
-    blogger's prose ("1 SEN = 1/100th of a yen"), not a light.
+    numbers rise within a direction: a number at or below the last one, or
+    above `top`, is the blogger's prose ("1 SEN = 1/100th of a yen"), not a light.
     """
     ln = re.sub(r"^\s*\*+", "", ln)
     m = tftt.LINK_HEAD.match(ln)
@@ -176,7 +182,7 @@ def head_of(ln, direction, last, bare=False):
         elif glued:
             rest, way = glued
         lights = [(int(m.group(1)), way)]
-    if not lights or lights[0][0] <= last or lights[0][0] > 40:
+    if not lights or lights[0][0] <= last or lights[0][0] > top:
         return None
     if rest and not (tftt.ENUM.search(rest) or tftt.is_continuation_line(rest)
                      or tftt.answer_line(rest) or (bare and clue_like(rest, False))):
@@ -280,7 +286,7 @@ def slipped_answer(lines, enum, clue):
             return None
         ln = ln.strip()
         if clue_text.SLIPPED_ANSWER.fullmatch(ln) and len(re.sub(r"[^A-Z]", "", ln)) == want:
-            return " ".join(ln.split())
+            return " ".join(ln.replace("_", " ").split())
     return None
 
 
@@ -328,11 +334,20 @@ TITLED_CLUE = re.compile(r'<span\s+title="([^"<>]*\(\s*\d[^"<>]*\))"\s*>(.*?)</s
 def parse_entries(rendered):
     """(entries, unsplit) in the times_grids record shape. A post that prints
     its clues without their counts is read again for that layout, and that
-    reading kept when it finds more clues."""
+    reading kept when it finds more clues. One with more lights than a 15x15
+    holds is a jumbo, read again for its higher numbers."""
     rendered = TITLED_CLUE.sub(lambda m: f"{m.group(2)}<br />{m.group(1)}<br />", rendered)
-    got = read_entries(rendered)
+    got = read_counts(rendered)
+    if light_count({"entries": got[0], "unsplit": got[1]}) >= JUMBO[0]:
+        return read_counts(rendered, MOST_NUMBER_JUMBO)
+    return got
+
+
+def read_counts(rendered, top=MOST_NUMBER):
+    """parse_entries() for clue numbers up to `top`."""
+    got = read_entries(rendered, top=top)
     if clued(got[0]) < 0.9 * len(got[0]) or not got[0]:
-        bare = read_entries(rendered, bare=True)
+        bare = read_entries(rendered, bare=True, top=top)
         if clued(bare[0]) > clued(got[0]):
             return bare
     return got
@@ -353,7 +368,7 @@ def heading_answers(ln, lines, after, last, bare=False):
     return clue_text.heading_word_answers(word, None, opens[0][0][0] if opens else None, last)
 
 
-def read_entries(rendered, bare=False):
+def read_entries(rendered, bare=False, top=MOST_NUMBER):
     direction, last, lights = None, 0, None
     segments = []
     lines_ = [ln for ln in tftt.lines(rendered) if ln]
@@ -364,7 +379,7 @@ def read_entries(rendered, bare=False):
             continue
         if direction is None:
             continue
-        head = head_of(ln, direction, last, bare)
+        head = head_of(ln, direction, last, bare, top)
         # A clue can open with a number, "16 9 church in Leicester", so a
         # number with text after it only opens a light once the one before it
         # has its clue and its answer. A bare number cell always does.
@@ -410,11 +425,12 @@ def read_entries(rendered, bare=False):
     return entries, unsplit
 
 
-def light_count(rec):
-    """The lights a record has: its entries, and each light of a linked answer
-    the post prints whole (`unsplit`, "12/20 BURNT UMBER"), whose letters the
-    grid shares out (times_grids.split_by) and which has no entry yet."""
-    return len(rec["entries"]) + sum(len(g["lights"]) for g in rec.get("unsplit") or ())
+light_count = tg.light_count
+
+
+def plausible(rec):
+    """Has this record the lights of a weekday grid, or of a holiday jumbo?"""
+    return any(lo <= light_count(rec) <= hi for lo, hi in (PLAUSIBLE, JUMBO))
 
 
 def parse_post(post, category_id):
@@ -436,6 +452,8 @@ def parse_post(post, category_id):
     }
     if unsplit:
         rec["unsplit"] = unsplit
+    if pictures := post_pictures.urls(post["content"]["rendered"]):
+        rec["pictures"] = pictures
     return rec
 
 
@@ -454,7 +472,7 @@ def parse(write=True):
     those added since the last run that wrote are opened: the rest come from
     READ, until this parser changes."""
     cat = fsq.cached_categories()[CATEGORY]
-    version = media_manifest.source_version("ft_puzzles.py", "parse_timesforthetimes.py", "groups.py", "file_blog_puzzles.py", extra=str(cat).encode())
+    version = media_manifest.source_version("ft_puzzles.py", "parse_timesforthetimes.py", "groups.py", "file_blog_puzzles.py", "clue_text.py", "post_pictures.py", extra=str(cat).encode())
     every, save = media_manifest.parse_new(
         fsq.POSTS, f"{CATEGORY.lower()}_puzzles", version, lambda post: parse_post(post, cat), READ,
         want=lambda row: cat in row["categories"])
@@ -462,8 +480,7 @@ def parse(write=True):
     for rec in every:
         if rec is None:
             continue
-        lo, hi = PLAUSIBLE
-        (recs if lo <= light_count(rec) <= hi else odd).append(rec)
+        (recs if plausible(rec) else odd).append(rec)
     if write:
         CACHE.mkdir(parents=True, exist_ok=True)
         tmp = CACHE / "parsed.tmp"
@@ -477,7 +494,8 @@ def parse(write=True):
 # ------------------------------------------------------------------ grids
 
 def grids(limit=None, max_nodes=tg.DEFAULT_MAX_NODES, budget_seconds=None):
-    return tg.run(limit, CATEGORY, max_nodes=max_nodes, where=CACHE, budget_seconds=budget_seconds)
+    return tg.run(limit, CATEGORY, max_nodes=max_nodes, where=CACHE, budget_seconds=budget_seconds,
+                  solver=post_pictures.solve)
 
 
 # ------------------------------------------------------------------ file
@@ -533,6 +551,23 @@ def print_dates(recs):
         dates[n] = day if ok else None
         last = day if ok else last
     return file_blog_puzzles.fit_undated(dates, guess, posted, printing_day)
+
+
+def is_jumbo(rec):
+    return light_count(rec) >= JUMBO[0]
+
+
+def jumbo_dates(jumbos, dates):
+    """{number: date or None} of holiday jumbos, `dates` being the ordinary
+    puzzles'. A jumbo is an extra in the weekend paper, numbered just before
+    that Saturday's prize (17,505, printed Saturday 26 August 2023 with
+    17,506), so it has the prize's date and none of its own in the sequence:
+    fitted there it would push its neighbours off their days."""
+    out = {}
+    for r in jumbos:
+        prize = dates.get(r["number"] + 1)
+        out[r["number"]] = prize if prize and prize.weekday() == SATURDAY else None
+    return out
 
 
 #: The dates of ft_pdf_puzzles' index, tracked for the runs that hold no index: CI's (ft-chain.yml), without which a
@@ -639,8 +674,10 @@ def file(write=True, limit=None):
     rows = [dict(r, number=renumbered.get(r["post_id"], r.get("number"))) for r in rows]
     posted = [r for r in recs.values()
               if r.get("number") and fits(r["date"], r["number"])]
-    dates = print_dates(posted + filed_without_post(posted))
+    jumbos = [r for r in posted if is_jumbo(r)]
+    dates = print_dates([r for r in posted if not is_jumbo(r)] + filed_without_post(posted))
     dates.update(listing_dates(dates))
+    dates.update(jumbo_dates(jumbos, dates))
     claims =collections.Counter(r["number"] for r in recs.values() if r.get("number"))
     skipped, filed = collections.Counter(), []
     on_disk = functools.cache(held_by_content)  # read only once a puzzle is built, which most nights none is
@@ -731,7 +768,8 @@ def main(argv=None):
     # The budget runs from here, so the parse is spent out of it too.
     start = time.monotonic()
     recs, odd = parse()
-    print(f"parsed {len(recs)} FT post(s); {len(odd)} more with an implausible light count "
+    jumbos = sum(map(is_jumbo, recs))
+    print(f"parsed {len(recs)} FT post(s), {jumbos} of them jumbos; {len(odd)} more with an implausible light count "
           f"in {time.monotonic() - start:.0f}s")
     if not a.dry_run:
         seed_filed(recs)
