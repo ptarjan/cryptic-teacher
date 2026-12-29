@@ -105,7 +105,8 @@ def reopenable(puzzle):
 
 
 def with_runs_answers(puzzle, ran):
-    """`puzzle` carrying `ran`'s model solve, when the run holds one."""
+    """`puzzle` carrying `ran`'s model solve, when the run holds one, and the marks the solve filed for what its
+    squares hold (`digits`, `symbols`): the answers are refused without them."""
     if provenance.solution_origin_from_file(ran) != "model":
         return puzzle
     answers = {entry_id(e): e["solution"] for e in ran["entries"] if e.get("solution")}
@@ -115,7 +116,8 @@ def with_runs_answers(puzzle, ran):
         elif e.get("solution") and provenance.set_aside(ran).get(entry_id(e)) == e["solution"]:
             # The run found the scan's word misread and left the light blank (solutions.setAside).
             del e["solution"]
-    return {**puzzle, "solutions": ran["solutions"]}
+    marks = {key: ran[key] for key in ("digits", "symbols") if key in ran}
+    return puzzle_schema.order({**puzzle, **marks, "solutions": ran["solutions"]})
 
 
 def hint_holders(puzzle):

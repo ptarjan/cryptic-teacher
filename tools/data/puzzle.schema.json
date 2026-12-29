@@ -1827,10 +1827,9 @@
      "type": "object",
      "minProperties": 1,
      "additionalProperties": {
-      "type": "string",
-      "pattern": "^[A-Z]*$"
+      "type": "string"
      },
-     "description": "Entry id -> the model answer no parse supported, sent back to be solved again (tools/reopen_answers.py). Once per entry."
+     "description": "Entry id -> the model answer no parse supported, sent back to be solved again (tools/reopen_answers.py), in the characters the puzzle's grid may hold (source_rows.grid_alphabet). Once per entry."
     },
     "graded": {
      "type": "object",
@@ -1861,7 +1860,7 @@
        "answer": {"type": "string", "pattern": "^[A-Z]+$"},
        "sure": {"type": "integer", "minimum": 0, "maximum": 100},
        "flag": {"type": "boolean"},
-       "now": {"type": "string", "pattern": "^[A-Z]+$"}
+       "now": {"type": "string", "minLength": 1}
       }
      },
      "description": "Entry id -> what the blind second look (tools/second_look.py) made of a model answer to a cryptic or double definition: the second solver's answer, its 0-100 surety, and whether the light was flagged (a different answer, or surety 70 or less). A flagged light is then reopened once; `now` is its answer after that re-solve. Each light is looked at once."

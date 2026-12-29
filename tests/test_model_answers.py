@@ -311,7 +311,29 @@ aside = {"entries": [{"number": 5, "direction": "down"}, {"number": 6, "directio
          "solutions": {"origin": "model", "model": "opus", "setAside": {"5-down": "CONN"}}}
 check("a word the run set aside does not come back, and no other answer goes",
       [e.get("solution") for e in R.with_runs_answers(held, aside)["entries"]] == [None, "ANISEED"])
-check("nothing reopens on a published grid", R.reopenable({**ran, "solutions": {"origin": "published"}}) == [])
+# The marks a solve filed for its figures and symbols come with its answers, and the word sent back keeps them
+# (listener-3893: DDIVIDEBY1.8 was refused, so its doubted lights shipped with no second solve).
+marked = {**aside, "digits": True, "symbols": True, "solutions": {"origin": "model", "model": "opus"}}
+carried = R.with_runs_answers(copy.deepcopy(held), marked)
+check("the marks of what the squares hold come with the run's answers",
+      (carried.get("digits"), carried.get("symbols")) == (True, True))
+import puzzle_integrity, puzzle_schema
+sent = {"id": "x", "preamble": "A conversion is carried out.",
+        "solutions": {"reopened": {"11-down": "DDIVIDEBY1.8"},
+                      "looked": {"11-down": {"answer": "DDIVIDEBYTWO", "sure": 66, "flag": True, "now": "DDIVIDEBY1.8"}}}}
+
+
+def past(puzzle):
+    flags = []
+    puzzle_integrity.check_past_answers(puzzle, flags)
+    return len(flags)
+
+
+check("the schema lets a word sent back hold them", not [p for p in puzzle_schema.validate(sent) if "DDIVIDE" in p])
+check("and so does a grid that is marked for both", past({**sent, "digits": True, "symbols": True}) == 0)
+check("one marked for digits alone refuses the point", past({**sent, "digits": True}) == 2)
+check("one of letters alone refuses it", past(sent) == 2)
+check("nothing reopens on a published grid",R.reopenable({**ran, "solutions": {"origin": "published"}}) == [])
 
 # --- an answer its own annotation doubts (what the official keys overturned) ---
 import validate_annotations as V, puzzle_integrity as PI

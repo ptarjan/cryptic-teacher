@@ -1814,6 +1814,18 @@ def check_symbols(puzzle, flags):
         flags.append(("SHAPE", pid, "symbols: true but no solution holds a symbol: drop the flag"))
 
 
+def check_past_answers(puzzle, flags):
+    """An answer solutions.reopened or solutions.looked keeps is in the characters the grid itself may hold."""
+    detail = puzzle.get("solutions") or {}
+    past = {"reopened": detail.get("reopened") or {},
+            "looked": {eid: rec["now"] for eid, rec in (detail.get("looked") or {}).items() if "now" in rec}}
+    for field, words in past.items():
+        for eid, word in words.items():
+            if not is_grid_answer(word, puzzle):
+                flags.append(("SHAPE", puzzle.get("id"), f"solutions.{field} {eid}: {word!r} holds what no square of "
+                              "this grid may (`digits` and `symbols` say which may)"))
+
+
 def check_theme_clue(puzzle, flags):
     """`themeClue` names the entry whose clue states the theme (a themed
     puzzle that prints its gimmick in a clue, not a preamble), so it must be
@@ -1880,6 +1892,7 @@ def check_puzzle(puzzle, today, flags):
     check_digits(puzzle, flags)
     check_numeric(puzzle, flags)
     check_symbols(puzzle, flags)
+    check_past_answers(puzzle, flags)
     check_asymmetric(puzzle, flags)
     check_theme_clue(puzzle, flags)
     check_duplicated_clues(puzzle, flags)
