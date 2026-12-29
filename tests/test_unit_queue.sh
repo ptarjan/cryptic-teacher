@@ -323,6 +323,6 @@ grep -qE "in slot-[12] main repo job unset" <<<"$out" || fail "a hand start did 
 grep -q '"key": *"byhand", *"event": *"end"' "$UNIT_QUEUE_STATE/slots.jsonl" || fail "a hand start left no end row"
 # With every tree's lease taken it says nothing ran, and does not exit 0.
 rc=0
-out=$(flock "$tmp/repo/.slot-1.tree.lock" flock "$tmp/repo/.slot-2.tree.lock" python3 tools/unit_queue.py hand slots nofree) || rc=$?
+out=$(flock "$tmp/repo/.slot-1.tree.lock" flock "$tmp/repo/.slot-2.tree.lock" python3 tools/unit_queue.py hand slots nofree 2>&1) || rc=$?
 [ "$rc" = 75 ] && grep -q "NOTHING RAN" <<<"$out" || fail "a hand start with every tree busy exited $rc: $out"
 echo "unit_queue: ok"
