@@ -46,6 +46,10 @@ import { refreshAll } from "./open.js";
       c.sol = c.sol || (u.solution ? u.solution[i] : null);
       return c;
     }));
+    (S.P.marked || []).forEach(({ x, y }) => {
+      const c = S.cells[y] && S.cells[y][x];
+      if (c) c.marked = true;
+    });
     // Nothing on the page says which squares these are.
     (S.P.fullSquares || []).forEach((f) => {
       const c = S.cells[f.y][f.x];

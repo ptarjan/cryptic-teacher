@@ -360,6 +360,8 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 }
 /* An unclued light's squares are shaded, as the paper prints them. The .hl and .sel rules below must still win. */
 .cell.unclued { background: color-mix(in srgb, var(--cellbg) 78%, var(--blockfill)); }
+/* A square the paper outlines (`marked`). The walkthrough's pointer is an outline too, and wins. */
+.cell.marked:not(.walk-point) { outline: 2px solid var(--cellfg); outline-offset: -3px; }
 /* A letter the setter printed is given, not typed. */
 .cell.printed .letter { color: var(--numfg); font-weight: 400; }
 .cell.hl { background: var(--cell-hl); }
@@ -1089,6 +1091,7 @@ html.ct-nopush #btn-notify { display: none; }
   .cell:is(.hl, .sel) { background: var(--cellbg); color: var(--cellfg); }
   .cell.unclued:is(.hl, .sel) { background: color-mix(in srgb, var(--cellbg) 78%, var(--blockfill)); }
   .cell.walk-point { outline: 0; box-shadow: none; }
+  .cell.marked.walk-point { outline: 2px solid var(--cellfg); outline-offset: -3px; }
   #app .clues-col { display: flex; flex-wrap: nowrap; gap: 20px; }
   #app .clue-list { flex: 1 1 0; min-width: 0; overflow: visible; padding: 0; }
   .clue-list h3 { position: static; margin-top: 0; break-after: avoid; }

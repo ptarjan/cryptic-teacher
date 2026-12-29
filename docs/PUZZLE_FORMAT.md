@@ -786,6 +786,8 @@ tree.
   printed in the grid as `{x, y, letter}`; the app fills them in and locks them.
   Both must agree with the crossing entries' solutions
   (`tools/puzzle_integrity.py` `check_extra_cells`).
+- `marked` lists the white squares `{x, y}` the paper prints outlined or heavily
+  ruled; the app and its print view outline them.
 
 ## Provenance: where the puzzle, its grid and its answers each came from
 

@@ -955,8 +955,9 @@ def check_group_order(puzzle, flags):
             + f"; its words are in the order {' + '.join(order)}")))
 
 def route_names(route):
-    """The square names a `route` lists, in order: "27-49-47-10" is 27, 49, 47, 10."""
-    return re.findall(r"[^\W_]+", route or "")
+    """The square names a `route` lists, in order: "27-49-47-10" is 27, 49, 47, 10, and the "and" a paper prints
+    between two runs of one light names none."""
+    return [w for w in re.findall(r"[^\W_]+", route or "") if w != "and"]
 
 
 def check_paths(puzzle, flags):
@@ -1324,7 +1325,7 @@ def entry_letters(puzzle):
 
 def check_extra_cells(puzzle, flags):
     """The squares that are not entries' own: `unclued` lights and `printed`
-    letters. An unclued light lies on the board, one letter per square, no
+    letters; and the `marked` squares, each of which is a white one. An unclued light lies on the board, one letter per square, no
     square twice, and agrees with every answered entry it crosses; one with
     no solution is unsolved, and only its squares are checked. A printed
     letter sits on a white square, an entry's or an unclued light's, and is
@@ -1352,6 +1353,9 @@ def check_extra_cells(puzzle, flags):
                               f"is {mine} but the entry crossing it has {theirs}"))
             if (x, y) not in letters or mine:
                 letters[(x, y)] = theirs or mine
+    for m in puzzle.get("marked") or []:
+        if (m.get("x"), m.get("y")) not in letters:
+            flags.append(("CELLS", pid, f"marked square ({m.get('x')}, {m.get('y')}) is not a white square"))
     for p in puzzle.get("printed") or []:
         x, y, letter = p.get("x"), p.get("y"), p.get("letter")
         if (x, y) not in letters:

@@ -26,7 +26,8 @@ import { esc } from "./text.js";
         if (!c) {
           div.className = "cell block";
         } else {
-          div.className = "cell" + (c.unclued ? " unclued" : "") + (c.printed ? " printed" : "");
+          div.className = "cell" + (c.unclued ? " unclued" : "") + (c.printed ? " printed" : "") +
+            (c.marked ? " marked" : "");
           // A page that names its own squares (lightPaths) prints those names, not the entry numbers.
           const name = S.P.squareLabels ? S.P.squareLabels[c.y][c.x] : S.gridNumbers && c.num;
           if (name) div.innerHTML = `<span class="num">${esc(name)}</span>`;

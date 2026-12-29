@@ -114,5 +114,28 @@ check("lists short of the grid hold it", "do not cover" in filed(short, short)[1
 check("a light with no list holds it", "no list" in filed(reader(), reader(b="Pronoun"))[1])
 check("readers' differing words hold it", "differ on clues" in filed(reader(), reader(b="(3, 1) Proverb"))[1])
 
+# A light's squares as a person read them off the page stand in for what the readers typed for it.
+inside = reader(a="Vessel in 1, 2 and 4")
+body, why = file_typed_pages.listed_puzzle({"one": inside, "two": inside}, [],
+                                           {"a": ("1-2 and 4", None, None)})
+check("a seen row gives squares that stand inside the clue",
+      why is None and body["entries"][0]["route"] == "1-2 and 4" and body["entries"][0]["length"] == 3)
+check("an 'and' between two runs names no square", why is None and paths({"id": "listed-3", **body}) == [])
+check("a seen row for a light nobody typed holds it",
+      "no reader typed" in file_typed_pages.listed_puzzle({"one": reader(), "two": reader()}, [],
+                                                          {"z": ("1-2", None, None)})[1])
+check("',-' separates squares", file_typed_pages.SQUARE_LIST.match("22,-32,-4: x")[1] == "22,-32,-4")
+
+# The squares a page outlines file as `marked` from two readings that agree.
+body, why = file_typed_pages.listed_puzzle({"one": reader(), "two": reader()}, [], marks=[{1, 4}, {1, 4}])
+check("two agreeing readings file the marked squares",
+      why is None and body["marked"] == [{"x": 0, "y": 0}, {"x": 1, "y": 1}] and paths({"id": "marked-1", **body}) == [])
+check("one reading of the marks holds it", "marks squares" in file_typed_pages.listed_puzzle(
+    {"one": reader(), "two": reader()}, [], marks=[{1}])[1])
+check("readings that differ hold it", "marks squares" in file_typed_pages.listed_puzzle(
+    {"one": reader(), "two": reader()}, [], marks=[{1}, {2}])[1])
+off = []
+pi.check_extra_cells({**LISTED, "marked": [{"x": 99, "y": 0}]}, off)
+check("a marked square off the grid is flagged", any("marked square" in why for *_, why in off))
 
 sys.exit(1 if fails else 0)

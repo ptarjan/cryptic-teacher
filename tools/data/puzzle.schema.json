@@ -390,6 +390,30 @@
     }
    }
   },
+  "marked": {
+   "description": "Squares the paper prints outlined or heavily ruled, such as those that start each word of a hidden quotation; 0-based from the top left, each a white square (tools/puzzle_integrity.py check_extra_cells). The app and its print view outline them.",
+   "type": "array",
+   "minItems": 1,
+   "uniqueItems": true,
+   "items": {
+    "type": "object",
+    "required": [
+     "x",
+     "y"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "x": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "y": {
+      "type": "integer",
+      "minimum": 0
+     }
+    }
+   }
+  },
   "printed": {
    "description": "Letters the setter printed in the grid, which the player is given rather than asked for. Each is on a white square, an entry's or an unclued light's, 0-based from the top left, and is the solution's letter there (tools/puzzle_integrity.py check_extra_cells).",
    "type": "array",
