@@ -201,6 +201,10 @@ async function withPhone(body) {
       await send("Network.emulateNetworkConditions", { offline: !on, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
     };
     await network(true);   // the phone starts on wifi
+    // The people these tests are have solved here before, so `/` is the solver and not the home page (#ct-front in
+    // index.html). The save is of no real puzzle: nothing is fetched for it or counted.
+    await send("Page.addScriptToEvaluateOnNewDocument", { source:
+      'try { localStorage.setItem("ct:cryptic-0", JSON.stringify({ letters: {} })); } catch (e) { /* no page yet */ }' });
     await body({ goto, ev, until, swipe, lift, sleep, send, site, network, story });
     ws.close();
     return true;
