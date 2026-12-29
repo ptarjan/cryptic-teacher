@@ -1414,6 +1414,12 @@ ENTERED_BACK = re.compile(r"\b(\w+)\s+of\s+the\s+(across|down)\s+(?:lights|entri
 WAY_LABEL = re.compile(r"^\((\d{1,2}) ?(NE|SE|SW|NW|[BRU])\)\s*")
 
 
+def closed_marks(clues):
+    """`clues` ({light: (text, count)}) with each WAY_LABEL closed up, "(15 U)" as "(15U)": the page's space, which one
+    reader types and another does not, is no difference between them."""
+    return {k: (WAY_LABEL.sub(r"(\1\2) ", text or "") or text, count) for k, (text, count) in clues.items()}
+
+
 def way_labels(typings):
     """({light id: (number, way)}, None) of the WAY_LABELs of `typings` ({reader: {light: (text, count)}}), or (None,
     why) where two readers do not type the same."""
@@ -4371,6 +4377,8 @@ def main(argv=None):
             row["result"] = f"held: no whole reading: {row.get('readers')}"
             return None
         readings = {name: number_slips(pid, said) for name, said in readings.items()}
+        if row["series"] == "listener":
+            readings = {name: closed_marks(said) for name, said in readings.items()}
         clues, by, alike, lines = settled(readings, own, prints, args.one_reader, looks, alone, misprinted)
         if lines:
             row["result"], row["differ"] = f"held: the readers differ on {len(lines)} clues", len(lines)
