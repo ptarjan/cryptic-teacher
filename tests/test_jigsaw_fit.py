@@ -128,6 +128,12 @@ with tempfile.TemporaryDirectory() as scratch:
         if "_parts" in puzzle:
             fails.append("the builder's part map leaked into the puzzle file")
 
+# A Trove page's jigsaw held with its printed diagram has a builder, so it can be solved.
+trove = {**record, "id": "canberra-881019", "series": "canberra", "grid": ["." * N] * N,
+         "source": {**record["source"], "acquiredBy": "tools/file_trove_puzzles.py"}}
+if clues_only.builder(trove) is not clues_only._printed_jigsaw_build:
+    fails.append("a Trove jigsaw with its diagram has no builder")
+
 for f in fails:
     print("FAIL", f)
 print(f"test_jigsaw_fit: {len(fails)} failure(s)")

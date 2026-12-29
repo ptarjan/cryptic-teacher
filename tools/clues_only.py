@@ -859,7 +859,8 @@ def _printed_jigsaw_build(record, answers):
 JIGSAW_BUILDERS = {("tools/acquire_book.py", "blocked"): _jigsaw_build,
                    ("tools/genius_puzzles.py", None): _genius_jigsaw_build,
                    ("tools/file_archive_org_puzzles.py", None): _printed_jigsaw_build,
-                   ("tools/andlit_azed.py", None): _printed_jigsaw_build}
+                   ("tools/andlit_azed.py", None): _printed_jigsaw_build,
+                   ("tools/file_trove_puzzles.py", None): _printed_jigsaw_build}
 
 
 #: The builders that read the record and this repository and nothing else. The others open what a fetcher keeps at
