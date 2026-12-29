@@ -412,7 +412,7 @@ def one_spelling(said):
     return said
 
 
-def as_printed(said, sources):
+def word_count_as_printed(said, sources):
     """A settled (text, count) with its number of words set as the first of `sources` (lists of (text, count), best
     evidence first) that names it sets it, most of that list's typings winning and a tie going inside the bracket, the
     usual print; `said` itself where it names none."""
@@ -536,8 +536,8 @@ def settled(readings, own=None, prints=None, one_reader=False, looks=None, alone
         elif labels and not sided and not unlabelled(light, clues[light][0])[1]:
             clues[light] = quotes.straight(labels[0][0]) + labels[0][1], count
     for light, said in clues.items():
-        clues[light] = as_printed(said, [[(quotes.straight(v[0]), v[1]) for typing in of.values()
-                                          if (v := typing.get(light))] for of in typings])
+        clues[light] = word_count_as_printed(said, [[(quotes.straight(v[0]), v[1]) for typing in of.values()
+                                                     if (v := typing.get(light))] for of in typings])
     return clues, by, alike, lines
 
 
