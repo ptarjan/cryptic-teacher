@@ -597,6 +597,22 @@ led2 = cov.Ledger("canberra", "x")
 led2.exists = {"a"}
 assert cov.no_source({"listener": led, "canberra": led2}) == {"listener": {"unit": "numbers", "count": 2, "runs": [[1, 1], [3, 3]]}}
 
+# A missing puzzle printed before cryptics were is in no count: by its date key, its pages' dates, else its
+# estimated date; a filed one stays, and so does one numbered above a filed one of a cryptic year.
+led = cov.Ledger("telegraph", "print dates")
+led.exists, led.filed = {"1928-05-01", "1929-12-31", "1930-01-01", "No 7"}, {"1929-12-31"}
+led.claims["1928-05-01"] = ("gale", "downloaded")
+num = cov.Ledger("sundaytimes", "numbers")
+num.exists, num.filed = {1, 100, 250, 251, 300, 400}, {300}
+num.day = cov.estimated_dates({262: "1930-01-05", 300: "1930-09-28"})
+num.since = 262
+num.dates.update({250: {"1929-10-13"}, 251: {"1929-10-20", "1930-02-02"}, 400: {"1929-01-06"}})
+num.claims[250] = ("gale", "downloaded")
+cov.drop_before_cryptics({"telegraph": led, "sundaytimes": num})
+assert led.exists == {"1929-12-31", "1930-01-01", "No 7"} and not led.claims, (led.exists, led.claims)
+assert num.exists == {251, 300, 400} and not num.claims, (num.exists, num.claims)
+assert num.result()["missing"] == 2
+
 # The Trove ledger read is the newest of this host's copy and the desktop's
 # published live one; none at all reads as no age.
 

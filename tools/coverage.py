@@ -49,6 +49,7 @@ import datetime
 import fnmatch
 import functools
 import json
+import math
 import os
 import re
 import sys
@@ -58,6 +59,7 @@ from pathlib import Path
 import archive_coverage
 import canberra_london_numbers
 import coverage_plans
+import cryptic_epoch
 import downloads
 import file_trove_puzzles
 import ft_pdf_failed
@@ -360,6 +362,10 @@ class Ledger:
         self.notes = []
         # n -> estimated print date ordinal, for a numbered series (estimated_dates); None otherwise.
         self.estimate = None
+        # n -> the ordinal print date drop_before_cryptics dates a number with no page by, for a numbered series.
+        self.day = None
+        # The lowest number filed from cryptic_epoch.EARLIEST_YEAR on: numbers ascend with date, so none above it is earlier.
+        self.since = math.inf
         # n -> the print dates of its pages, for a numbered series.
         self.dates = collections.defaultdict(set)
 
@@ -1012,7 +1018,9 @@ def claim_numbered_sources(led, series, by_number):
     span = gale_spans().get(series)
     issues = periodical_dates(series)
     laid = laid_out_dates(series)
-    led.estimate = estimated_dates(by_number)
+    led.estimate = led.day = estimated_dates(by_number)
+    led.since = min((n for n, d in by_number.items() if d and isinstance(n, int)
+                     and not cryptic_epoch.before_cryptics(d)), default=math.inf)
     if not span and not issues and not laid:
         return
     at = led.estimate
@@ -1027,6 +1035,7 @@ def claim_numbered_sources(led, series, by_number):
 
         def at(n):
             return dates[n].toordinal() if dates.get(n) else led.estimate(n)
+    led.day = at
     read = pages_read(series) if span else set()
     led.exists -= never_printed(led, series, read)
     ordinals = [datetime.date.fromisoformat(d).toordinal() for d in issues]
@@ -1274,7 +1283,27 @@ def collect(today=None):
     lap("books")
     claim_discovered(ledgers)
     claim_parked(ledgers)
+    drop_before_cryptics(ledgers)
     return ledgers
+
+
+def drop_before_cryptics(ledgers):
+    """Leave out of each ledger the missing puzzles printed before cryptics were (cryptic_epoch): none can be
+    filed, so none is missing. A date-keyed puzzle is dated by its key. A number is dated by its downloaded
+    pages' dates, every one early; with no page, by led.day (the Listener's index, else an estimate from the
+    filed numbers and dates); never one above led.since. A key with no date (a "No <n>", a book's) stays."""
+    for led in ledgers.values():
+        for key in led.exists - led.filed:
+            if isinstance(key, str):
+                days = [key]
+            elif key > led.since:
+                continue
+            elif not (days := led.dates.get(key)):
+                day = led.day(key) if led.day else None
+                days = [] if day is None else [datetime.date.fromordinal(max(day, 1)).isoformat()]
+            if days and all(map(cryptic_epoch.before_cryptics, days)):
+                led.exists.discard(key)
+                led.claims.pop(key, None)
 
 
 def claim_parked(ledgers):

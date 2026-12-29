@@ -172,6 +172,9 @@ spot a gap by hand. It reads caches and puzzle files only and takes seconds.
   not held that it printed counts under `cryptic` as `trove`/`canberra-reprint`. `book` counts each
   registered book's positions: the largest of its printed count, its estimated
   count and what its last read split.
+- **Before cryptics** (`drop_before_cryptics`): a missing puzzle printed before
+  `cryptic_epoch.EARLIEST_YEAR` is in no count. A numbered one is dated by its downloaded pages, else by
+  its estimated print date, and one numbered above any filed from that year on is never dropped.
 - **A page's puzzle** (`page_number`): the number it was read as, unless the filer refused that
   number as not its date's; then the page counts for the puzzle its date estimates.
 - **Held is not misnumbered**: a page read whole is `clue-checks` (the filer's clue checks hold it),
