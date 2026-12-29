@@ -1571,7 +1571,7 @@ EXCEPTED = re.compile(r"\bapart\s+from\s+(\d+)\s+(across|down)\b", re.IGNORECASE
 DEDUCED = re.compile(r"\bdeduce\s+the\s+clues\s+to\s+(\d+)\s+(across|down)\b", re.IGNORECASE)
 
 
-def named_lights(pattern, preamble):
+def lights_said(pattern, preamble):
     """{light id} that `pattern` (EXCEPTED, DEDUCED) names in `preamble`."""
     return {f"{int(n)}-{way.lower()}" for n, way in pattern.findall(preamble)}
 
@@ -1593,7 +1593,7 @@ def parted_puzzle(fgl, laid, rows, numbers, preamble):
         return None, {}, f"a grid {wide} wide has no central bar"
     if grouped := sorted(k for k, c in clues.items() if c.get("group")):
         return None, {}, f"linked clues {grouped}"
-    half, single, found = wide // 2, named_lights(EXCEPTED, preamble), named_lights(DEDUCED, preamble)
+    half, single, found = wide // 2, lights_said(EXCEPTED, preamble), lights_said(DEDUCED, preamble)
     sides = collections.defaultdict(dict)   # {printed light: {side, or None through the bar: (conventional id, length)}}
     for (n, way), cells in rg.light_cells(rows).items():
         if cells[0] not in numbers:
