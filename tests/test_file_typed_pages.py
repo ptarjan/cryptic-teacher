@@ -3463,13 +3463,6 @@ def test_a_number_of_words_inside_the_bracket_or_before_it_is_one_clue():
     assert settled({"1-across": ("A phrase of two words", "9")}, {"1-across": ("A phrase of (9, two words)", None)})[3]
 
 
-if __name__ == "__main__":
-    for name, fn in list(globals().items()):
-        if name.startswith("test_"):
-            fn()
-    print(json.dumps("ok"))
-
-
 def test_a_told_grid_stands_on_a_second_blind_reading_where_our_reader_read_no_number():
     import file_gale_listener as fgl
     rows = ["...", "...", "..."]
@@ -3485,6 +3478,8 @@ def test_a_told_grid_stands_on_a_second_blind_reading_where_our_reader_read_no_n
     # our own reader's numbers, where it read any, still bind
     ours = [{"grid": {"rows": rows}, "fit": {"rows": rows, "printed": [[2, 1, 9]]}}]
     assert "does not number" in typed.told_grids(fgl, ours, {"rows": rows, "fresh": fresh})[2]
+
+
 def test_a_two_part_count_over_linked_lights_is_read_as_the_count():
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "canberra-821211.txt"
@@ -3507,3 +3502,10 @@ def test_two_linked_clues_under_one_head_are_split_and_each_counts_its_own_light
     seconds, why = typed.shared_lights(taken["opus"], clues, cells)
     assert not why and seconds[0][0]["lights"] == [(2, "down"), (22, "down")], (seconds, why)
     assert seconds[0][0]["clue"] == "Other times less? (4,4)", seconds
+
+
+if __name__ == "__main__":
+    for name, fn in list(globals().items()):
+        if name.startswith("test_"):
+            fn()
+    print(json.dumps("ok"))
