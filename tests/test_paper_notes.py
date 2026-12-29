@@ -14,6 +14,8 @@ paper_notes.MISCOUNTS = {"listener-9": {"says": "1 unclued words", "true": "2 un
 check("a hand row is the note", paper_notes.of("mephisto-9") == "The paper left a bar off.")
 got = paper_notes.of("listener-9")
 check("a miscount row makes its own", got == "The paper prints “1 unclued words”; its printed solution has 2 unclued words.", got)
+paper_notes.MISCOUNTS["listener-8"] = {"true": "2 unclued words"}
+check("a preamble that gives no count is no mistake", paper_notes.of("listener-8") is None)
 check("no row, no note", paper_notes.of("mephisto-8") is None)
 
 faults = puzzle_integrity.paper_note_faults

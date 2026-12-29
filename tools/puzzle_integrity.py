@@ -1054,8 +1054,8 @@ def lone_faults(puzzle):
 
 def no_number_faults(puzzle):
     """What is wrong with the `unnumbered` lights: they are exactly the lights with no clue of their own (`clue.lines`),
-    as many and as long as the clue lines and the preamble make them (unclued_counts.loose_misfit), and the numbers filed
-    for them are held to their places in the grid."""
+    with those whose number has no clue as many and as long as the clue lines and the preamble make them
+    (unclued_counts.loose_misfit), and the numbers filed for them are held to their places in the grid."""
     flagged = [e for e in puzzle.get("entries") or [] if "unnumbered" in e]
     if not flagged:
         return []
@@ -1063,7 +1063,8 @@ def no_number_faults(puzzle):
         return ["unnumbered lights need the page's numbers (squareLabels) and its loose clue lines (looseClues)"]
     out = [f"{entry_id(e)}: `unnumbered` is for a light whose clue is loose lines (`lines`), and for each one"
            for e in puzzle["entries"] if ("unnumbered" in e) != ("lines" in (e.get("clue") or {}))]
-    if why := unclued_counts.loose_misfit(puzzle.get("preamble"), puzzle.get("offGrid") or [], [e["length"] for e in flagged]):
+    if why := unclued_counts.loose_misfit(paper_notes.mended(paper_notes.MISCOUNTS.get(puzzle.get("id")), puzzle.get("preamble")),
+                                             puzzle.get("offGrid") or [], unclued_counts.unclaimed_sizes(puzzle)):
         out.append(why)
     # check_numbering compares numbers, directions and lengths only, so two such lights of one length could swap.
     last = max((int(n) for row in puzzle["squareLabels"] for n in row if n.isdigit()), default=0)

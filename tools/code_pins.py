@@ -269,4 +269,9 @@ STANDS = {
     # unclued_counts reads a count of one ("one further grid entry is unclued"); reached only by the same check.
     "544c464da0980c75": "091804815e438dfb",  # the readKey: laptop_ocr.read_key, warm_first
     "416cfebc13084a88": "52284f98c3f1cb89",  # file_gale_listener's join_key
+    # The checks of `unnumbered` lights add the count a printed solution shows where the preamble gives none
+    # (paper_notes.mended), and count a light whose number is printed with no clue. Only a puzzle with such lights reaches
+    # either, and only typed pages file one. The keys named are those of master before the edit.
+    "8067081645be7423": "4b8cb5ce5f057f96",  # the readKey: laptop_ocr.read_key, warm_first
+    "86daaa8cb7133d16": "c908e8654f9fe2e6",  # file_gale_listener's join_key
 }

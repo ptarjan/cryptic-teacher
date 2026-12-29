@@ -123,6 +123,7 @@ import byline
 import enumeration
 import file_held_copies as held_copies
 import json_merge
+import paper_notes
 import renamed_ids
 import saved_scans
 import source_rows
@@ -1228,11 +1229,40 @@ def unseen_grid(rows):
     return {"grid": bar_grid(rows), "fit": {"exact": False, "rows": None, "printed": [[*cells[0], number]], "disagree": []}}
 
 
+def without_strip(rows, printed):
+    """[(rows, numbers)] of a grid read off a scan (`rows`, `printed` its [row, column, number]s) less one outermost row or
+    column that is empty, holds no number and is barred off all along: a box for a word printed against the grid's edge
+    (Listener 3885), which our reader takes for a line of squares."""
+    def turned(grid):  # the grid on its diagonal: its columns as rows, so its right-hand bars are the lower ones
+        return ["".join({"r": "b", "b": "r"}.get(mark, mark) for mark in line) for line in zip(*grid)]
+
+    def cut(grid, marks):
+        numbered = {y for y, _, _ in marks}
+        if len(grid) > 2 and set(grid[-1]) == {"."} and set(grid[-2]) <= set("b+") and len(grid) - 1 not in numbered:
+            yield [*grid[:-2], "".join({"b": ".", "+": "r"}[mark] for mark in grid[-2])], marks
+        if len(grid) > 2 and set(grid[0]) == {"b"} and 0 not in numbered:
+            yield grid[1:], [[y - 1, x, n] for y, x, n in marks]
+
+    flipped = cut(turned(rows), [[x, y, n] for y, x, n in printed])
+    return [*cut(list(rows), printed), *((turned(grid), [[y, x, n] for x, y, n in marks]) for grid, marks in flipped)]
+
+
 def unlike_ours(ours, rows, at):
     """(the numbers our reader read off a grid of the typed `rows`' size, None), or (None, why): it read none, or one that
-    is not the number `at` ({cell: number}) has there."""
-    read = [g["fit"]["printed"] for g in ours if g["fit"].get("printed")
-            and (len(g["grid"]["rows"]), len(g["grid"]["rows"][0])) == (len(rows), len(rows[0]))]
+    is not the number `at` ({cell: number}) has there. A grid of ours one row or column larger is of that size where that
+    line is no part of the grid (without_strip); it must then have the typed one's every bar too."""
+    def size(grid):
+        return len(grid), len(grid[0])
+
+    seen = [(g["grid"]["rows"], g["fit"]["printed"]) for g in ours if g["fit"].get("printed")]
+    read = [printed for grid, printed in seen if size(grid) == size(rows)]
+    if not read and seen:
+        cut = [c for grid, printed in seen for c in without_strip(grid, printed) if size(c[0]) == size(rows)]
+        read = [printed for grid, printed in cut if grid == list(rows)]
+        if not read:
+            sizes = sorted({"{}x{}".format(*size(grid)) for grid, _ in seen})
+            bars = ", and less the empty strip at its edge its bars are not the typed ones" if cut else ""
+            return None, f"held: our reader's grid is {' or '.join(sizes)} and the typed one {'{}x{}'.format(*size(rows))}{bars}"
     if not read:
         return None, "held: the typed grid is not our reader's, which read no number to try it by"
     printed = max(read, key=len)
@@ -1704,12 +1734,15 @@ def parted_puzzle(fgl, laid, rows, numbers, preamble):
     return puzzle, own, None
 
 
-def unnumbered_puzzle(fgl, laid, rows, lines, numbers, preamble):
+def unnumbered_puzzle(fgl, laid, rows, lines, numbers, preamble, proof=None, seen=None):
     """(the unsolved puzzle, {light: the printed light whose clue it has}, None) of a page whose clue `lines` go where
     they fit, among lights it prints no number for: its numbers run 1, 2, 3 ... on light starts, each a clued light's, and
     the lights with no clue are as many, and as long, as the lines and the preamble make them (loose_misfit). None says
     which line it answers, or that it is unclued: each is filed `unnumbered`, under a number after the last printed one,
-    even where its first square has the number of a clued light that crosses it there. Else (None, {}, why)."""
+    even where its first square has the number of a clued light that crosses it there. A printed number with no clue is an
+    unclued light's where the page's rows of what was `seen` on the whole of it (seen_rows) say so, and it keeps that
+    number. `proof`: the page's row of unclued_miscount, whose printed solution says how many lights are unclued where
+    the preamble does not. Else (None, {}, why)."""
     import reconstruct_grid as rg
     clues, given, usual, rest = laid["clues"], {}, {}, []
     if grouped := sorted(k for k, c in clues.items() if c.get("group")):
@@ -1726,12 +1759,22 @@ def unnumbered_puzzle(fgl, laid, rows, lines, numbers, preamble):
             rest.append((way, cells[0], f"{n}-{way}", len(cells)))
     if odd := sorted(set(clues) - set(usual.values())):
         return None, {}, f"clues without a light: {odd}"
-    if stray := sorted(set(numbers.values()) - {int(k.split("-")[0]) for k in clues}):
-        return None, {}, f"printed numbers with no clue: {stray}"
-    if why := unclued_counts.loose_misfit(preamble, lines, [size for *_, size in rest]):
+    stray = set(numbers.values()) - {int(k.split("-")[0]) for k in clues}
+    bare = {lid: f"{numbers[cell]}-{way}" for way, cell, lid, _ in rest if numbers.get(cell) in stray}
+    if stray and (set(seen or ()) != set(bare.values()) or len(bare) != len(stray)
+                  or any(listed_between(clues, k) != (seen[k], False) for k in bare.values())):
+        return None, {}, f"printed numbers with no clue: {sorted(stray)}"
+    if proof:
+        if why := unclued_miscount.unproven(proof, rows, [lid for _, _, lid, _ in rest], lines):
+            return None, {}, why
+        if off := sorted(k for lid, k in bare.items() if lid not in unclued_miscount.unclued_lights(proof, rows)):
+            return None, {}, f"the printed solution does not leave {off} unclued"
+    if why := unclued_counts.loose_misfit(paper_notes.mended(proof, preamble), lines, [size for *_, size in rest]):
         return None, {}, why
+    given.update({lid: {"text": "", "noCluePrinted": True} for lid in bare})
+    usual.update(bare)
     puzzle, last = fgl.build({**laid, "clues": given}, rows), max(numbers.values())
-    under = {lid: last + k for k, (_, _, lid, _) in enumerate(sorted(rest), 1)}
+    under = {lid: last + k for k, (_, _, lid, _) in enumerate(sorted(r for r in rest if r[2] not in bare), 1)}
     for e in puzzle["entries"]:
         lid = held_copies.light_of(e)
         if lid in under:
@@ -1886,12 +1929,14 @@ def printed_form(fgl, pid, laid, loose, typed, carried, notes, preamble, ours=()
     elif parted:
         puzzle, own, why = (None, {}, "loose clues") if loose else parted_puzzle(fgl, laid, rows, carried[0], preamble)
     else:
-        puzzle, own, why = unnumbered_puzzle(fgl, laid, rows, loose, carried[0], preamble)
+        proof = unclued_miscount.ROWS.get(pid)
+        puzzle, own, why = unnumbered_puzzle(fgl, laid, rows, loose, carried[0], preamble, proof, seen_rows().get(pid))
         if not why:
             to_usual = {f"{carried[0][c[0]]}-{d}": f"{n}-{d}" for (n, d), c in rg.light_cells(rows).items()
                         if c[0] in carried[0]}
-            sizes = [e["length"] for e in puzzle["entries"] if "lines" in e["clue"]]
-            why = (next(filter(None, (unclued_counts.loose_misfit(t, loose, sizes) for t in whole)), None)
+            sizes = unclued_counts.unclaimed_sizes(puzzle)
+            told = [paper_notes.mended(proof, t) for t in whole]
+            why = (next(filter(None, (unclued_counts.loose_misfit(t, loose, sizes) for t in told)), None)
                    or numbered_fit(fgl, rows, {k: (c.get("text"), c.get("enumeration")) for k, c in laid["clues"].items()},
                                    to_usual, preamble)
                    or unlike_ours(ours, rows, carried[0])[1])
@@ -5433,8 +5478,7 @@ def main(argv=None):
             if idle := idle_twos(rows_typed, carried[0], {*clues, *tails}, [preamble, *whole], none):
                 rows_typed = __import__("reconstruct_grid").shut(rows_typed, idle)
             miscount = unclued_miscount.ROWS.get(pid)
-            said_true, whole_true = (preamble, whole) if not miscount else (
-                unclued_miscount.mended(miscount, preamble), [unclued_miscount.mended(miscount, t) for t in whole])
+            said_true, whole_true = paper_notes.mended(miscount, preamble), [paper_notes.mended(miscount, t) for t in whole]
             to_usual, blank, why = printed_lights(rows_typed, carried[0], {*clues, *tails}, said_true, whole_true, seen)
             if not why and miscount:
                 why = unclued_miscount.unproven(miscount, rows_typed, blank)

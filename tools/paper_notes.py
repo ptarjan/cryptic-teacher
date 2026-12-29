@@ -21,6 +21,14 @@ def of(pid):
     """The note puzzle `pid` carries, or None."""
     if pid in ROWS:
         return ROWS[pid]
-    if row := MISCOUNTS.get(pid):
+    if (row := MISCOUNTS.get(pid)) and "says" in row:  # a preamble that gives no count is no mistake
         return f"The paper prints “{row['says']}”; its printed solution has {row['true']}."
     return None
+
+
+def mended(row, text):
+    """A preamble as the checks alone read it: the miscounted words of `row` (one of MISCOUNTS, or None) put right, or the
+    count it does not give added from the printed solution."""
+    if not row or not text:
+        return text
+    return text.replace(row["says"], row["true"]) if "says" in row else f"{text} The printed solution has {row['true']}."

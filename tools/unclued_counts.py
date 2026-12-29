@@ -71,6 +71,12 @@ def lines_said(text, headings):
     return {number(m.group(1)) for m in said}
 
 
+def unclaimed_sizes(puzzle):
+    """The lengths of the lights a page of loose clue lines has no clue for at a number: each `unnumbered` one, and each
+    whose number is printed with no clue."""
+    return [e["length"] for e in puzzle["entries"] if "unnumbered" in e or (e.get("clue") or {}).get("missing")]
+
+
 def loose_misfit(preamble, lines, sizes):
     """Why the lights with no clue at a number (`sizes`, their lengths) are not those the clue `lines` (`offGrid` items)
     and `preamble` make, or None: one light for each line's answer, or as many as the preamble says each line gives, and

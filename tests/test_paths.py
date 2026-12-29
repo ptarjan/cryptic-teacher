@@ -13,6 +13,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 import apply_solution
 import file_typed_pages
 import groups
+import paper_notes
 import puzzle_integrity as pi
 import puzzle_schema
 import reconstruct_grid
@@ -354,7 +355,8 @@ class Fgl:
         cells = reconstruct_grid.light_cells(rows)
         return {"id": reading.get("id", "listener-1"), "bars": rows, "dimensions": {"cols": len(rows[0]), "rows": len(rows)},
                 "entries": [{"number": n, "direction": d, "position": {"x": c[0][1], "y": c[0][0]}, "length": len(c),
-                             "clue": reading["clues"].get(f"{n}-{d}") or {"missing": True}, "solution": None}
+                             "clue": {"missing": True} if (c_ := reading["clues"].get(f"{n}-{d}") or {}).get("noCluePrinted") or not c_ else c_,
+                             "solution": None}
                             for (n, d), c in sorted(cells.items(), key=lambda kv: (kv[0][1], kv[0][0]))]}
 
 
@@ -452,6 +454,53 @@ check("a page with loose answers in unnumbered lights is filed where the scan's 
 check("a scan with no number or another, or two readers apart, hold it", all(formed(**wrong)[2].startswith("held: ") for wrong in (
     {"ours": ()}, {"ours": ((0, 0, 1), (1, 0, 3))}, {"numbers": (FEW, {(0, 0): 1})}, {"notes": (TYPED,)},
     {"notes": (TYPED, {"preamble": FIT.replace("One", "Two")})})))
+
+# Our reader takes a box printed against the grid's edge for a line of squares of it (Listener 3885).
+BARS, SPOTS = [".r.", "b..", "..."], [[0, 0, 1], [0, 2, 2], [1, 1, 3]]
+STARTS = {(y, x): n for y, x, n in SPOTS}
+
+
+def against(grid, printed=SPOTS, at=STARTS):
+    return file_typed_pages.unlike_ours([{"grid": {"rows": grid}, "fit": {"printed": printed}}], BARS, at)
+
+
+check("an empty strip barred off at any edge of our reader's grid is no part of it", all(against(*boxed) == (SPOTS, None) for boxed in (
+    ([*BARS[:2], "bbb", "..."],), (["bbb", *BARS], [[y + 1, x, n] for y, x, n in SPOTS]),
+    ([".rr.", "b.r.", "..r."],), (["r.r.", "rb..", "r..."], [[y, x + 1, n] for y, x, n in SPOTS]))))
+check("a number that differs above the strip still holds the page",
+      "does not number the cells" in (against([*BARS[:2], "bbb", "..."], [*SPOTS[:2], [1, 1, 4]])[1] or ""))
+check("another size, or a strip with a bar, a number or another grid beside it, is refused with both sizes", all(
+    "is 4x3 and the typed one 3x3" in (against(*wrong)[1] or "") for wrong in (
+        ([*BARS, "..."],), ([*BARS[:2], "bb.", "..."],), ([*BARS[:2], "bbb", ".r."],),
+        ([*BARS[:2], "bbb", "..."], [*SPOTS, [3, 0, 4]]), ([".r.", "...", "bbb", "..."],))))
+
+# A preamble that counts no unclued lights, on a page whose printed solution shows them all (Listener 3732).
+ALONE, BLANK = {"1-across": ("a", 3), "3-across": ("c", 3)}, {(0, 0): 1, (1, 0): 2, (2, 0): 3}
+SHOWN = {"true": "3 unclued lights", "solution": "listener-2", "quote": "The filled grid.",
+         "lights": {"1.0.across": "DEF", "0.0.down": "ADG", "0.1.down": "BEH"}, "loose": {"0.2.down": "CFI"}}
+
+
+def shown_by(proof=SHOWN, seen=None, told="Answers go where they fit."):
+    return file_typed_pages.unnumbered_puzzle(Fgl, clued(ALONE), OPEN, FREE[:1], BLANK, told, proof,
+                                              {"2-across": (1, 3)} if seen is None else seen)
+
+
+shown, _, why = shown_by()
+paper_notes.MISCOUNTS[shown["id"]] = SHOWN  # the write gate looks the row up by the puzzle's id
+check("unclued lights the printed solution shows are filed, a numbered one under its number", shown and not why
+      and [(e["number"], e["direction"], e.get("unnumbered", False), e["clue"].get("missing", False)) for e in shown["entries"]] == [
+          (1, "across", False, False), (2, "across", False, True), (3, "across", False, False),
+          (4, "down", True, False), (5, "down", True, False), (6, "down", True, False)]
+      and shown["preamble"] == "Answers go where they fit."
+      and paths(shown) == [] and numbering(shown) == [], str((why, shown and (paths(shown), numbering(shown)))))
+check("a solution that does not show them, or a number nobody looked for, holds it", all(shown_by(**wrong)[2] for wrong in (
+    {"proof": None}, {"seen": {}}, {"seen": {"2-across": (1, None)}}, {"proof": {**SHOWN, "true": "2 unclued lights"}},
+    {"proof": {**SHOWN, "loose": {}}}, {"proof": {**SHOWN, "loose": {"0.2.down": "CFX"}, "lights": {**SHOWN["lights"], "1.0.across": "DEY"}}},
+    {"proof": {**SHOWN, "lights": {"0.2.down": "CFI", "0.0.down": "ADG", "0.1.down": "BEH"}, "loose": {"1.0.across": "DEF"}}},
+    {"told": "The one unclued light is thematic."})))
+check("the write gate counts a number printed with no clue", spoilt(shown, lambda p: p.update(preamble="2 unclued lights.")))
+del paper_notes.MISCOUNTS[shown["id"]]
+check("and wants the row that proves it", paths(shown))
 
 NOTE = ("[listener-1271] The apparent mistakes in some of the clues, viz. 10A, pgtal (pigtail), 3D, agrmnt (agreement), etc., "
         "and the discrepancies between the number of letters in the answers to the clues and the corresponding number of "
