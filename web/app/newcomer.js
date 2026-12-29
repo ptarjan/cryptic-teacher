@@ -334,11 +334,34 @@ import { refreshAll } from "./open.js";
     if (say && say.textContent !== words.say) say.textContent = words.say;
   }
 
+  // The panel can move with no scroll, resize or redraw of its own: on a wide screen it settles under the clue lists
+  // after the puzzle opens. So while the light is up, each frame checks that its target is still where it was drawn.
+  let drawn = null;    // { els, at }: what the hole was last drawn over, and where that was on the page
+  let following = false;
+  function pagePlace(els) {
+    return els.map((el) => {
+      const b = el.getBoundingClientRect();
+      return [b.left + (window.pageXOffset || 0), b.top + (window.pageYOffset || 0), b.width, b.height]
+        .map(Math.round).join(",");
+    }).join(" ");
+  }
+  function follow() {
+    if (following || !drawn || !window.requestAnimationFrame) return;
+    following = true;
+    window.requestAnimationFrame(() => {
+      following = false;
+      if (drawn && pagePlace(drawn.els) !== drawn.at) spotlightDraw();
+      follow();
+    });
+  }
+
   export function spotlightDraw() {
     const spot = $("spotlight");
     if (!spot) return;
     // nuxDrawn, not nux: the scrim is up only while the sentence explaining it is on screen.
     const els = nuxDrawn ? walkTargets() : [];
+    drawn = els.length ? { els: els, at: pagePlace(els) } : null;
+    follow();
     if (!els.length) {
       spot.classList.add("hidden");
       sayIt($("nux"), $("spot-say"), false);

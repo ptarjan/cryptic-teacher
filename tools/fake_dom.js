@@ -383,6 +383,8 @@ function bootApp(opts) {
   // stops on blur and starts again on focus — so a window that cannot be
   // listened to is a window the app crashes against. Dispatched the same way
   // docListeners is, and handed back for the same reason.
+  const frames = [];
+  let inFrame = false;
   const winListeners = {};
   global.window = {
     // Harnesses climb the ladder with one call per rung; app.js's two-tap
@@ -424,8 +426,15 @@ function bootApp(opts) {
       }
     },
     // Synchronous, so the harness stays a straight line. The app only uses it to
-    // get behind a reflow, and there is no reflow here to get behind.
-    requestAnimationFrame(fn) { fn(); return 1; },
+    // get behind a reflow, and there is no reflow here to get behind. As in a browser, one asked for during a
+    // frame waits for the next frame, which here is the next call.
+    requestAnimationFrame(fn) {
+      frames.push(fn);
+      if (inFrame) return 1;
+      inFrame = true;
+      try { frames.splice(0).forEach((run) => run()); } finally { inFrame = false; }
+      return 1;
+    },
     // The soft keyboard, which is the ONLY thing that tells you how much screen
     // there really is: iOS leaves innerHeight at its full height and draws the
     // keys over the bottom of it, so a stub without visualViewport can only ever

@@ -23,36 +23,39 @@ registry["intro-open"].onclick();
 assert(!registry["welcome"].classList.contains("hidden"), "the link opens the intro");
 registry["welcome-go"].onclick();
 assert(registry["welcome"].classList.contains("hidden"), "the dialog goes when you start");
-assert(!registry["nux"].classList.contains("hidden") && /one step at a time/.test(nuxLine(registry)),
-  "and hands over to the line about the buttons: " + nuxLine(registry));
+// A clue whose first step has a question asks it at once, so the line is about that question.
+const asking = registry["hint-body"].innerHTML.includes('class="hint-step guess"');
+const firstLine = asking ? /Answer this question yourself/ : /one step at a time/;
+assert(!registry["nux"].classList.contains("hidden") && firstLine.test(nuxLine(registry)),
+  "and hands over to the line about the first step: " + nuxLine(registry));
 assert(storage["ct:nux"] === "1", "cursor moved to the ladder line: " + storage["ct:nux"]);
 assert(registry["hint-rungs"].children.filter((c) => /rung-point/.test(c.className || "")).length === 1,
   "exactly one rung is pointed at, and it is the one the line means: "
   + registry["hint-rungs"].children.map((c) => c.className).join("|"));
-// And the page goes dark around it. The sentence says "take one"; the scrim is
-// what makes it a button rather than a paragraph, so it is asserted against the
-// SAME rung the pulse is on and against a box measured off that rung — a hole
-// somewhere else on the page is worse than no hole.
+// And the page goes dark around what the line is about: the clue words to tap when a question is up, else the
+// rung. Asserted against the SAME nodes the pulse is on, because a hole somewhere else is worse than no hole.
 {
   // The real node, not the shim's view of it: layout() must land on the element the app measures.
-  const pointed = registry["hint-track"].children
-    .filter((c) => /rung-point/.test(c.className || ""))[0];
+  const pointed = asking
+    ? [...registry["hint-clue"].innerHTML.matchAll(/id="(gw-\d+)" class="[^"]*walk-point/g)].map((m) => registry[m[1]])
+    : registry["hint-track"].children.filter((c) => /rung-point/.test(c.className || ""));
+  assert(pointed.length > 0, "something is pointed at");
   const spot = registry["spotlight"];
   registry["hint-body"].layout(560, 60);   // whatever the ladder has said so far
   registry["nux"].layout(640, 50);   // the line, sitting just above the row
-  pointed.layout(700, 44);
+  pointed.forEach((el) => el.layout(700, 44));
   global.window.scrollTo({ top: 200 });
   assert(!spot.classList.contains("hidden"), "the scrim is up while the line is asking for a press");
-  // The hole holds the rung and nothing else: not the other rungs, not the
+  // The hole holds that and nothing else: not the other rungs, not the
   // steps already climbed above it, and not the line, which the spotlight says
   // for itself beside the hole rather than inside it.
   assert(spot.style.top === "694px" && spot.style.height === "56px",
-    "the light covers the rung the line names, padded, and nothing else: "
+    "the light covers what the line names, padded, and nothing else: "
     + spot.style.top + " / " + spot.style.height);
   // Said ONCE, by the light — and the panel's own line is left EMPTY rather than
   // merely hidden. Two nodes holding the same sentence put a stylesheet between
   // the solver and reading it twice.
-  assert(/one step at a time/.test(registry["spot-say"].textContent)
+  assert(firstLine.test(registry["spot-say"].textContent)
          && registry["nux"].textContent === ""
          && /in-spot/.test(registry["nux"].className || ""),
     "and the sentence is said once, by the light: " + registry["spot-say"].textContent
@@ -62,7 +65,11 @@ assert(registry["hint-rungs"].children.filter((c) => /rung-point/.test(c.classNa
   // misses — which is the one where it sits over the wrong row.
   global.window.scrollTo({ top: 260 });
   assert(spot.style.top === "694px", "the hole is welded to the page: " + spot.style.top);
-  pointed.layout(0, 0);
+  // On a wide screen the panel settles after the puzzle opens, with no scroll or resize: the next frame follows it.
+  pointed.forEach((el) => el.layout(900, 44));
+  global.window.requestAnimationFrame(() => {});
+  assert(spot.style.top === "894px", "the hole follows what it points at: " + spot.style.top);
+  pointed.forEach((el) => el.layout(0, 0));
   registry["nux"].layout(0, 0);
   registry["hint-body"].layout(0, 0);
   global.window.scrollTo({ top: 0 });
