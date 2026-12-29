@@ -6,6 +6,8 @@
 Each is a CI test's own rule, asked of those files alone, at HEAD (the causes that turned master red most often in
 the week to 2026-12-24, tools/ci_reds.py):
 
+  * no commit adds or changes a picture, any other binary, or a long stretch of encoded bytes, but for the few files
+    tools/picture_guard.py allows (its `banned`; asked of every commit, as each stays public);
   * no lint suppression comment in a changed .py (tools/no_noqa.sh, as tests/test_no_noqa.sh asks it);
   * a changed tests/test_*.py calls the tests it defines (tests/test_tests_are_called.py);
   * the SOURCE_CLUE_WRONG and SOURCE_ANSWER_WRONG rows of a changed puzzle, and the rows added or edited, hold
@@ -36,8 +38,9 @@ Only what BASE did not already have wrong is refused.
 
 Refuses nothing whole: the scan filer and the hint burn would stall on a failed push, and drop or set aside the
 commit. Run in the repo being pushed, it judges TIP against BASE and puts commits on top of TIP (the commits
-themselves are left as they are, so their trees still know them as published):
+themselves are left as they are, so their trees still know them as published, but where one holds a picture):
 
+  * what picture_guard bans is taken out, and the commits are pushed as one, so that none of them holds it;
   * a `seeClue` stamp a later edit left stale is cleared;
   * a changed puzzle that still has a validator or schema error BASE did not is put back as BASE has it;
   * a correction row the push adds or edits that does not hold is taken back to what BASE has. A row nobody
@@ -57,6 +60,7 @@ from pathlib import Path
 
 import drop_credit
 import gitio
+import picture_guard
 
 ROOT = Path(__file__).resolve().parent.parent
 TABLES = ("source_clue_wrong", "source_answer_wrong")
@@ -669,8 +673,26 @@ def rekeyed(base, tip, changed):
     return commit_files(tip, files, f"Re-key {count} correction row(s) to their puzzles' new ids"), sorted(written)
 
 
+def without_pictures(base, tip):
+    """(the commit to push for `tip`, what may not be public): `tip` itself, or, where picture_guard bans a file of any
+    commit since `base`, one commit on `base` with the banned files as they are there."""
+    bad = picture_guard.pushed(base, tip, REPO)
+    if not bad:
+        return tip, []
+    changed = {path for _, path, *_ in picture_guard.changes(base, tip, REPO)}
+    now, was = blobs(tip, changed), blobs(base, changed)
+    files = {p: was.get(p) for p, data in now.items()
+             if p not in picture_guard.ALLOWED and picture_guard.banned(p, data, was.get(p, b""))}
+    if files:
+        tip = commit_files(tip, files, "Without the pictures")
+    push = git("commit-tree", f"{tip}^{{tree}}", "-p", base, "-m", "Commits joined to leave out what may not be public",
+               text=True).strip()
+    return push, bad
+
+
 def hold(base, tip):
     """(the commit to push for `tip`, what was held out of it, what goes out wrong), the last two one line each."""
+    tip, banned = without_pictures(base, tip)
     changed = git("diff-tree", "-r", "--no-renames", "--name-only", base, tip, text=True).split("\n")
     changed = [p for p in changed if p]
     push, puzzle_lines = hold_puzzles(base, tip, changed)
@@ -693,7 +715,7 @@ def hold(base, tip):
         # A held row put back to BASE's may still be wrong of the puzzle as pushed: that one only gets named.
         misfiled, faults = ledger_faults(base, base, changed, push)
     wrong = sorted(misfiled | {f"{table} {p}" for (table, _), f in faults.items() for p in f.problems})
-    return push, puzzle_lines + lines, wrong
+    return push, banned + puzzle_lines + lines, wrong
 
 
 def main(argv):
@@ -713,7 +735,8 @@ def main(argv):
     changed = sorted(set(log.split("\n")) - {""})
     py = sorted(blobs(HEAD, [p for p in changed if p.endswith(".py")]))
     tests = [p for p in py if p.startswith("tests/test_") and p.count("/") == 1]
-    bad = noqa_problems(py) if py else []
+    bad = picture_guard.pushed(base, HEAD, REPO)
+    bad += noqa_problems(py) if py else []
     bad += uncalled_problems(tests) if tests else []
     if any(p.startswith(("puzzles/", *(f"tools/data/{t}/" for t in TABLES))) for p in changed):
         bad += ledger_problems(base, f"{commits[-1]}^", changed)

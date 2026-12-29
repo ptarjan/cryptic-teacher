@@ -298,6 +298,28 @@ def test_a_new_puzzle_without_the_byline_its_series_prints(tmp_path, monkeypatch
     assert push_checks.setter_problems("HEAD^", [path]) == []
 
 
+def test_a_picture_in_any_commit(tmp_path, monkeypatch):
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    monkeypatch.setattr(push_checks, "REPO", tmp_path)
+    push(tmp_path, {"x": "", "favicon.svg": "<svg/>"})
+    push(tmp_path, {"x": "words", "favicon.svg": "<svg></svg>"})
+    assert push_checks.picture_guard.pushed("HEAD^", "HEAD", tmp_path) == [], "the site's own icon, and text"
+    push(tmp_path, {"page.png": "drawn", "x": "more words"})
+    push(tmp_path, {"y": "later"})
+    (tmp_path / "page.png").unlink()
+    push(tmp_path, {"z": "last"})
+    base, tip = push_checks.git("rev-parse", "HEAD~3", "HEAD", text=True).split()
+    assert [line.split(": ")[1] for line in push_checks.picture_guard.pushed(base, tip, tmp_path)] == [
+        "page.png is named as a picture, a page or an archive"]
+    # A burn's push goes out without it: every other change, and no commit that holds it.
+    for end in (tip, f"{tip}^"):
+        out, held = push_checks.without_pictures(base, end)
+        assert len(held) == 1 and push_checks.git("rev-list", f"{base}..{out}", text=True).split() == [out]
+        assert push_checks.git("ls-tree", "--name-only", out, text=True).split() == ["favicon.svg", "x", "y", "z"][:4 if end == tip else 3]
+        assert push_checks.git("show", f"{out}:x", text=True) == "more words"
+    assert push_checks.without_pictures(tip, tip) == (tip, [])
+
+
 def test_a_filed_puzzle_with_its_clues_only_copy_left(tmp_path, monkeypatch):
     subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
     twin, filed = "clues_only/book/book-1.json", "puzzles/book/2005/book-1.json"

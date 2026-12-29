@@ -11,6 +11,15 @@ repository, which is public: home reads it from its own file `pictures-repo`, an
     python3 tools/cloud_pictures.py opened SID ID...  # in a session: how often conversation SID opened ID's pictures
 
 Which puzzles are lent with their pictures is the setting `cloud_burn.py pictures`.
+
+A CODE JOB (tools/cloud_patch.py) has its pictures and saved blog posts there too, under jobs/<job>/, and its session
+commits its patch, its test output and its report to the same branch. While one is out, that branch is only added to: a
+sync puts a commit on top of what is there, so neither loses what the other pushed. When the last one ends the whole is
+one commit without a parent again, which holds the pictures of the batches out and nothing else.
+
+    python3 tools/cloud_pictures.py put JOB ID...       # at home: the cut pictures and the saved posts of these puzzles
+    python3 tools/cloud_pictures.py end JOB             # its pictures, posts, patch and test output taken out
+    python3 tools/cloud_pictures.py jobs                # the code jobs out
 """
 import contextlib
 import fcntl
@@ -26,6 +35,11 @@ import gitio
 #: The login gh already has, for this push alone.
 LOGIN = ("-c", "credential.helper=", "-c", "credential.helper=!gh auth git-credential")
 FOLDER = "pictures"
+JOBS = "jobs"
+JOB = re.compile(r"[a-z0-9][a-z0-9-]{2,40}")
+TIP = "refs/heads/master"
+#: How often a push is made again, on what the branch holds by then, when a session pushed first.
+TRIES = 4
 
 
 class NotPrivate(Exception):
@@ -84,15 +98,98 @@ def wanted():
                    for job in cb.jobs_of(rec) for p in job.get("picture", ()) if cb.holds(p, batch)})
 
 
+class Raced(OSError):
+    """Another push came first."""
+
+
+@contextlib.contextmanager
+def locked():
+    import cloud_burn as cb
+    cb.root().mkdir(parents=True, exist_ok=True)
+    with open(cb.root() / "sources.lock", "a") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        yield
+
+
+class Home:
+    """Home's own copy of the private repository, for one who holds the lock."""
+
+    def __init__(self, run=subprocess.run):
+        import cloud_burn as cb
+        self.run, self.dir, self.name = run, cb.root() / "sources.git", repository()
+        self.url = f"https://github.com/{self.name}.git"
+        if not self.dir.exists():
+            run(["git", "init", "-q", "--bare", str(self.dir)], check=True, capture_output=True, timeout=60)
+
+    def git(self, *args, **how):
+        got = self.run(["git", "--git-dir", str(self.dir), *args], capture_output=True, text=True, timeout=600, **how)
+        if got.returncode:
+            said = (got.stderr or "").replace(self.name, "it").replace(self.name.split("/")[1], "it").strip()[-300:]
+            raise (Raced if "rejected]" in (got.stderr or "") else OSError)(
+                f"git {args[0] if args[0] != '-c' else 'push or fetch'}: {said}")
+        return got.stdout.strip()
+
+    def fetch(self):
+        """The commit the branch is at now, None when it has none."""
+        if not self.git(*LOGIN, "ls-remote", self.url, TIP):
+            return None
+        self.git(*LOGIN, "fetch", "-q", "--no-tags", self.url, f"+{TIP}:{TIP}")
+        return self.git("rev-parse", TIP)
+
+    def folder(self, files):
+        """The id of a folder of `files`, {name: Path or text}; None for an empty one."""
+        rows = []
+        for name, held in sorted(files.items()):
+            args = ["--stdin"] if isinstance(held, str) else [str(held)]
+            blob = self.git("hash-object", "-w", "--no-filters", *args, **({"input": held} if isinstance(held, str) else {}))
+            rows.append(f"100644 blob {blob}\t{name}\n")
+        return self.git("mktree", input="".join(rows)) if rows else None
+
+    def tree(self, was, folders):
+        """The id of the tree `was` (None: an empty one) with each {name: tree id, or None for none} of `folders` in it."""
+        rows = [row for row in (self.git("ls-tree", was).splitlines() if was else ()) if row.split("\t")[1] not in folders]
+        rows += [f"040000 tree {tree}\t{name}" for name, tree in folders.items() if tree]
+        return self.git("mktree", input="".join(row + "\n" for row in rows))
+
+    def under(self, commit, path):
+        """The id of the folder `path` of `commit`, None when there is none."""
+        row = self.git("ls-tree", commit, path) if commit else ""
+        return row.split()[2] if row.startswith("040000 tree") else None
+
+    def push(self, tree, message, parent=None, over=None):
+        """`tree` made the branch's newest commit, on `parent`; without one, all the branch holds is replaced, though
+        with `over` only if that is still its newest."""
+        commit = self.git("-c", "user.name=Hint batch", "-c", "user.email=noreply@anthropic.com", "-c", "commit.gpgsign=false",
+                          "commit-tree", tree, *(["-p", parent] if parent else []), "-m", message)
+        must_be_private(self.name)
+        lease = [f"--force-with-lease={TIP}:{over}"] if over else []
+        self.git(*LOGIN, "push", "-q", *lease, self.url, f"{'' if parent or over else '+'}{commit}:{TIP}")
+        self.git("update-ref", TIP, commit)
+        self.git("gc", "-q", "--prune=now")
+
+    def add(self, change, message):
+        """The tree `change(newest commit)` pushed on top of what the branch holds, a session's commits included."""
+        for left in reversed(range(TRIES)):
+            parent = self.fetch()
+            try:
+                return self.push(change(parent), message, parent)
+            except Raced:
+                if not left:
+                    raise
+
+
+def jobs():
+    """{job: its record} of the code jobs out: the `ids` it was sent, and those whose saved post went along (`posts`)."""
+    import cloud_burn as cb
+    return {p.stem: json.loads(p.read_text()) for p in sorted((cb.root() / "code").glob("*.json"))}
+
+
 def sync(run=subprocess.run, first=False):
     """Make the repository hold the pictures of the puzzles out now and no others. Returns how many files it holds. Raises
     when it could not be done: what is there is then as it was. With `first` it is pushed though nothing was ever lent: a
     repository with no commit at all cannot be cloned."""
     import cloud_burn as cb
-    home = cb.root() / "sources.git"
-    cb.root().mkdir(parents=True, exist_ok=True)
-    with open(cb.root() / "sources.lock", "a") as f:
-        fcntl.flock(f, fcntl.LOCK_EX)
+    with locked():
         #: What was last pushed: "<files> <bytes> <id>...".
         pids, mark = wanted(), cb.root() / "sources"
         held = mark.read_text().split() if mark.exists() else None
@@ -100,30 +197,66 @@ def sync(run=subprocess.run, first=False):
             return 0
         if held is not None and held[2:] == pids:
             return int(held[0])
-        name = repository()
-
-        def git(*args, **how):
-            got = run(["git", "--git-dir", str(home), *args], capture_output=True, text=True, timeout=600, **how)
-            if got.returncode:
-                raise OSError(f"git {args[0] if args[0] != '-c' else 'push'}: "
-                              f"{(got.stderr or '').replace(name, 'it').strip()[-300:]}")
-            return got.stdout.strip()
-
-        if not home.exists():
-            run(["git", "init", "-q", "--bare", str(home)], check=True, capture_output=True, timeout=60)
+        home = Home(run)
         files = {p.name: p for pid in pids for p in pictures(pid)}
-        rows = "".join(f"100644 blob {git('hash-object', '-w', '--no-filters', str(p))}\t{file}\n" for file, p in sorted(files.items()))
-        tree = git("mktree", input=rows)
-        if rows:
-            tree = git("mktree", input=f"040000 tree {tree}\t{FOLDER}\n")
-        commit = git("-c", "user.name=Hint batch", "-c", "user.email=noreply@anthropic.com", "-c", "commit.gpgsign=false",
-                     "commit-tree", tree, "-m", f"The pictures of {len(pids)} puzzles")
-        must_be_private(name)
-        git(*LOGIN, "push", "-q", f"https://github.com/{name}.git", f"+{commit}:refs/heads/master")
+        lent, message = home.folder(files), f"The pictures of {len(pids)} puzzles"
+        if jobs():
+            home.add(lambda newest: home.tree(newest, {FOLDER: lent}), message)
+        else:
+            home.push(home.tree(None, {FOLDER: lent}), message)
         cb._replace(mark, " ".join([str(len(files)), str(sum(p.stat().st_size for p in files.values())), *pids]) + "\n")
-        git("update-ref", "refs/heads/master", commit)
-        git("gc", "-q", "--prune=now")
         return len(files)
+
+
+def saved_post(pid):
+    """The saved blog post of `pid`, with its comments, as text; "" when no post of it is saved."""
+    import blog_post
+    got = blog_post.find(pid)
+    return json.dumps(dict(zip(("blog", "url", "post", "comments"), got)), ensure_ascii=False, indent=1) if got else ""
+
+
+def put(job, pids, run=subprocess.run):
+    """Send the code job `job` the cut pictures and the saved posts of `pids`. Returns (pictures, posts)."""
+    import cloud_burn as cb
+    if not JOB.fullmatch(job) or not pids:
+        raise ValueError("a job is named in small letters, digits and dashes, and needs a puzzle")
+    lent = {pid: pictures(pid) for pid in pids}
+    posts = {f"{pid}.json": text for pid in pids if (text := saved_post(pid))}
+    if none := [pid for pid in pids if not lent[pid] and f"{pid}.json" not in posts]:
+        raise ValueError(f"no page picture can be cut and no post is saved for {' '.join(none)}")
+    files, record = {p.name: p for found in lent.values() for p in found}, cb.root() / "code" / f"{job}.json"
+    with locked():
+        if job in jobs():
+            raise ValueError(f"{job} is out already")
+        home = Home(run)
+        # Written first: from here on no sync replaces the branch.
+        cb._replace(record, json.dumps({"ids": list(pids), "posts": [name[:-5] for name in posts]}) + "\n")
+        try:
+            mine = home.tree(None, {FOLDER: home.folder(files), "posts": home.folder(posts)})
+            home.add(lambda newest: home.tree(newest, {JOBS: home.tree(home.under(newest, JOBS), {job: mine})}),
+                     f"What {job} needs")
+        except BaseException:
+            record.unlink()
+            raise
+    return len(files), len(posts)
+
+
+def end(job, run=subprocess.run):
+    """Take what `job` was sent and what it left out of the repository: of its history too, once no other job is out."""
+    import cloud_burn as cb
+    with locked():
+        left = jobs()
+        if left.pop(job, None) is None:
+            raise ValueError(f"no code job {job} is out")
+        home = Home(run)
+        if left:
+            def without(newest):
+                rest = home.tree(home.under(newest, JOBS), {job: None})
+                return home.tree(newest, {JOBS: rest})
+            home.add(without, f"{job} has ended")
+        elif newest := home.fetch():
+            home.push(home.tree(None, {FOLDER: home.under(newest, FOLDER)}), "The pictures of the puzzles out", over=newest)
+        (cb.root() / "code" / f"{job}.json").unlink()
 
 
 def opened(sid, pids):
@@ -144,6 +277,14 @@ def opened(sid, pids):
 def main(argv):
     if argv == ["sync"]:
         print(f"the private repository holds {sync(first=True)} pictures")
+    elif len(argv) >= 3 and argv[0] == "put":
+        print("{} pictures and {} posts are up for {}".format(*put(argv[1], argv[2:]), argv[1]))
+    elif len(argv) == 2 and argv[0] == "end":
+        end(argv[1])
+        print(f"{argv[1]} has ended")
+    elif argv == ["jobs"]:
+        for job, sent in jobs().items():
+            print(job, *sent["ids"])
     elif len(argv) >= 3 and argv[0] == "opened":
         print(opened(argv[1], argv[2:]))
     else:

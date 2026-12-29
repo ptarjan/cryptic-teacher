@@ -287,8 +287,7 @@ ask() {
 # going out wrong. Never fails: an unchecked push beats a stalled burn or filer.
 check_rows() {
   PUSH_SHA="$1" ROW_REPORT=""
-  git diff-tree -r --quiet "$2" "$1" -- puzzles tools/data && return 0
-  [ ! -f "$here/push_fold.py" ] || ask push_fold.py "$2" "$1" "${3:-$2}"
+  [ ! -f "$here/push_fold.py" ] || git diff-tree -r --quiet "$2" "$1" -- puzzles tools/data || ask push_fold.py "$2" "$1" "${3:-$2}"
   [ ! -f "$here/push_checks.py" ] || ask push_checks.py --hold "$2" "$PUSH_SHA"
 }
 

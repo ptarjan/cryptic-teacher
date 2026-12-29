@@ -98,6 +98,22 @@ a pre-push hook (`tools/picture_guard.py`) and does not start without it, and wh
 before it is committed. It refuses a picture under any name or encoding, and any file of the sources clone, and that
 clone's name; the runs read a copy of the pictures in the batch's own folder.
 
+**A code job with pictures.** A job that changes code and must look at page pictures, or at saved blog posts, runs in the
+private repository alone and cannot push here. It leaves a patch there, and home judges and lands it:
+
+```sh
+python3 tools/cloud_pictures.py put JOB ID...    # the cut pictures and saved posts of these puzzles, under jobs/JOB/
+python3 tools/cloud_patch.py brief JOB           # the lines its task needs
+python3 tools/cloud_patch.py land JOB [TREE]     # once it has reported: PUSHED <sha>, or REFUSED <why>
+python3 tools/cloud_pictures.py end JOB          # landed or given up: all of it is taken out
+```
+
+`tools/cloud_patch.py` says what it refuses. The rule on pictures is `banned` in `tools/picture_guard.py`: no commit may bring
+a picture, any other binary or a long stretch of encoded bytes into this repository. `tools/push_checks.py` asks it of every
+push, where only the site's icons and the word lists of `ALLOWED` may change. While a code job is out, the private
+repository is only added to, so its session and the batches' polls do not lose each other's commits. `end` of the last one
+makes it a single commit again.
+
 What an earlier run left of a puzzle, its fill or hints (`tools/kept_fill.py`), goes with it: home pushes those files as the
 one commit of `claude/kept-BATCH`, and the batch's runs start from them. When that push fails the batch does not go:
 its puzzles stay in the queue for the next pick (`cloud_burn.wait_for_kept`). A run that a usage limit ended leaves what it
