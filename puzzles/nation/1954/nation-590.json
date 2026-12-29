@@ -15,8 +15,56 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-29",
+  "check": "31 entries, 50 crossings, 0 conflicts",
+  "looked": {
+   "6-down": {
+    "answer": "TIARA",
+    "sure": 96,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "BORZOI",
+    "sure": 98,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "AZIMUTH",
+    "sure": 99,
+    "flag": false
+   },
+   "15-across": {
+    "answer": "MISNOMER",
+    "sure": 97,
+    "flag": false
+   },
+   "16-across": {
+    "answer": "ROMOLA",
+    "sure": 99,
+    "flag": false
+   },
+   "17-down": {
+    "answer": "MILKTEETH",
+    "sure": 98,
+    "flag": false
+   },
+   "18-across": {
+    "answer": "TRACER",
+    "sure": 96,
+    "flag": false
+   },
+   "19-down": {
+    "answer": "REHAIR",
+    "sure": 96,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -46,7 +94,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "MENTOCOMETO"
   },
   {
    "number": 2,
@@ -59,6 +108,12 @@
    "clue": {
     "text": "Conducive to happiness, despite the evilly inspired ending.",
     "enumeration": "9"
+   },
+   "solution": "EUDEMONIC",
+   "annotationWithheld": {
+    "why": "Conducive to happiness, despite the evilly inspired ending: 'evilly inspired' gives the ending DEMONIC, but no clue word gives the opening EU",
+    "clue": "Conducive to happiness, despite the evilly inspired ending.",
+    "answer": "EUDEMONIC"
    }
   },
   {
@@ -72,6 +127,53 @@
    "clue": {
     "text": "These cells see the rise of a dumb Irishman!",
     "enumeration": "7"
+   },
+   "solution": "TAPETUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "These cells",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "the rise of",
+       "at": 16,
+       "note": "in a down answer something that rises runs up the grid, so the letters are read from bottom to top"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "dumb",
+         "at": 30,
+         "gives": "MUTE",
+         "note": "dumb in its old sense means unable to speak"
+        },
+        {
+         "words": "Irishman",
+         "at": 35,
+         "gives": "PAT",
+         "note": "Pat, short for Patrick, is a stock name for a man from Ireland"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Prison cells witness the promotion of a silent man from Ireland.",
+     "walkthrough": "The cells sound like a prison's, but they are botanical: a layer that feeds developing pollen in an anther.",
+     "definitionFit": "In botany this is the layer of nutritive cells surrounding the developing spores or pollen."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cells"
+    }
    }
   },
   {
@@ -86,10 +188,16 @@
     "text": "What might be on foot moves stealthily.",
     "enumeration": "10"
    },
+   "solution": "CORN",
    "group": [
     "4-down",
     "23-down"
-   ]
+   ],
+   "annotationWithheld": {
+    "why": "What might be on foot moves stealthily: CORN (what might be on foot) and STALKS (moves stealthily) use every word of the clue, and no word defines CORN STALKS",
+    "clue": "What might be on foot moves stealthily.",
+    "answer": "CORN"
+   }
   },
   {
    "number": 5,
@@ -102,6 +210,42 @@
    "clue": {
     "text": "Might light in London?",
     "enumeration": "7"
+   },
+   "solution": "MAYFAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "in London",
+      "at": 12,
+      "note": "the clue gives only the location; the answer is a district there"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Might",
+       "at": 0,
+       "gives": "MAY",
+       "note": "might and may both express possibility"
+      },
+      {
+       "words": "light",
+       "at": 6,
+       "gives": "FAIR",
+       "note": "light describes pale hair or skin, as fair does"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone wonders whether a lamp could be lit in the English capital.",
+     "walkthrough": "'Might light' looks like a verb phrase, but each word is a separate synonym. The place is a wealthy district beside Hyde Park.",
+     "definitionFit": "It is a fashionable district of the West End, so it is to be found in the English capital."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "light"
+    }
    }
   },
   {
@@ -115,6 +259,32 @@
    "clue": {
     "text": "Turban worn by the ancient Persians.",
     "enumeration": "5"
+   },
+   "solution": "TIARA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Turban worn by the ancient Persians",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Turban worn by the ancient Persians",
+       "at": 0,
+       "note": "a straight description, with no wordplay: the word now means a jewelled headdress, but this is its earliest sense"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Today the word suggests a jewelled band worn by a princess or a bride; the clue uses its original historical sense.",
+     "definitionFit": "The word first named the headdress of Persian kings and nobles, before it meant a jewelled coronet."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -128,6 +298,34 @@
    "clue": {
     "text": "Red dog?",
     "enumeration": "6"
+   },
+   "solution": "BORZOI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Red dog",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Red dog",
+       "at": 0,
+       "note": "red is a nickname for a Soviet or Russian, so the colour is political and the dog is a breed from that country"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The colour is not that of the coat: in 1954, when the puzzle appeared, a 'Red' was a Communist or a Russian.",
+     "definitionFit": "This tall, silky-coated hound is a Russian breed, once used for hunting wolves."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Red"
+    }
    }
   },
   {
@@ -150,7 +348,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "FORALL"
   },
   {
    "number": 9,
@@ -168,7 +367,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "GOOD"
   },
   {
    "number": 10,
@@ -180,7 +380,8 @@
    "length": 5,
    "clue": {
     "text": "See 29A."
-   }
+   },
+   "solution": "PARTY"
   },
   {
    "number": 11,
@@ -193,6 +394,42 @@
    "clue": {
     "text": "Stream of sudden light reflected?",
     "enumeration": "4"
+   },
+   "solution": "AVON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Stream",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "reflected",
+       "at": 23,
+       "note": "a reflected image is turned back to front, so the letters are read the other way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sudden light",
+       "at": 10,
+       "gives": "NOVA",
+       "note": "a nova is a star that flares up suddenly in the sky"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A river surface catches a sudden flash of light and throws it back.",
+     "walkthrough": "'Stream of sudden light' reads as one beam; the stream is separate, and it is made of water.",
+     "definitionFit": "Several English rivers bear this name, the best known flowing through Shakespeare's Stratford."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Stream"
+    }
    }
   },
   {
@@ -206,6 +443,32 @@
    "clue": {
     "text": "Angle measured clockwise from south or north.",
     "enumeration": "7"
+   },
+   "solution": "AZIMUTH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Angle measured clockwise from south or north",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Angle measured clockwise from south or north",
+       "at": 0,
+       "note": "a straight description, with no wordplay: the horizontal bearing used in astronomy, surveying and navigation"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue offers no trick, only a technical term. 'South or north' is there because astronomers and navigators have used different starting points.",
+     "definitionFit": "It is the compass bearing of a star or landmark, reckoned round the horizon from a fixed point."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -219,6 +482,12 @@
    "clue": {
     "text": "What comes from pig in what comes from sheep.",
     "enumeration": "7"
+   },
+   "solution": "BAHAMAS",
+   "annotationWithheld": {
+    "why": "What comes from pig in what comes from sheep: HAM in BAAS uses every word of the clue, and no word defines BAHAMAS",
+    "clue": "What comes from pig in what comes from sheep.",
+    "answer": "BAHAMAS"
    }
   },
   {
@@ -239,11 +508,38 @@
      }
     ]
    },
+   "solution": "GREAT",
    "group": [
     "14-down",
     "22-down",
     "28-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Suns",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Suns",
+       "at": 0,
+       "note": "take the word literally, as huge blazing spheres in space, and describe them in an excited exclamation"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The phrase is an American exclamation of surprise. The question mark shows that the clue takes it literally, as a description of stars.",
+     "definitionFit": "Stars are enormous burning spheres, which is what this exclamation literally describes."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun"
+    }
+   }
   },
   {
    "number": 15,
@@ -256,6 +552,32 @@
    "clue": {
     "text": "Not quite so ridiculous as a malapropism.",
     "enumeration": "8"
+   },
+   "solution": "MISNOMER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Not quite so ridiculous as a malapropism",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Not quite so ridiculous as a malapropism",
+       "at": 0,
+       "note": "a malapropism is a comically wrong word; this is a milder case, where a term is merely applied wrongly"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Malapropisms are named after Mrs Malaprop in Sheridan's play The Rivals, who confuses words that sound alike. The clue wants the more sober kind of verbal error.",
+     "definitionFit": "Calling something by an unsuitable term is a verbal mistake, but it lacks a malapropism's comedy."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -269,6 +591,33 @@
    "clue": {
     "text": "Eliot's Florentine woman.",
     "enumeration": "6"
+   },
+   "solution": "ROMOLA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Eliot's Florentine woman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Eliot's Florentine woman",
+       "at": 0,
+       "note": "the Eliot is George, the Victorian novelist, and the woman is the title character of a novel set in Renaissance Florence"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "T. S. Eliot is the tempting name, but the one needed is George Eliot, who published this novel in 1862-63.",
+     "definitionFit": "She is the heroine of George Eliot's historical novel about Florence in the time of Savonarola."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Eliot's"
+    }
    }
   },
   {
@@ -288,6 +637,34 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "MILKTEETH",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They don't take cream fillings, however",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They don't take cream fillings, however",
+       "at": 0,
+       "note": "fillings are a dentist's work here, not a pastry cook's, and cream plays on the dairy word in the name of a child's first set"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The cream filling belongs to a cake, but the fillings meant are dental. The name sounds as if it had to do with the dairy, hence the cream.",
+     "definitionFit": "A child's first set may be filled by a dentist, but not with cream, despite their dairy name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "fillings"
+    }
    }
   },
   {
@@ -301,6 +678,30 @@
    "clue": {
     "text": "One who doesn't make an original bullet.",
     "enumeration": "6"
+   },
+   "solution": "TRACER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One who doesn't make an original",
+      "at": 0,
+      "meaning": "a person who copies a drawing by following its lines through thin paper"
+     },
+     {
+      "text": "bullet",
+      "at": 33,
+      "meaning": "a round that leaves a visible trail of light or smoke to show its path"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone turns out copies of a bullet rather than designing a new one.",
+     "walkthrough": "'Original bullet' runs together as one phrase; cut it before 'bullet' and there are two definitions.",
+     "definitionFit": "A person who copies through thin paper makes no original, and ammunition with a glowing trail shares the name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "original"
+    }
    }
   },
   {
@@ -314,6 +715,31 @@
    "clue": {
     "text": "Put a wig on, as one sometimes has to do to bow?",
     "enumeration": "6"
+   },
+   "solution": "REHAIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Put a wig on",
+      "at": 0,
+      "meaning": "to cover a bald head with new locks"
+     },
+     {
+      "text": "as one sometimes has to do to bow",
+      "at": 14,
+      "meaning": "a violin bow is strung with horsehair, which wears out and has to be replaced"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone must don a wig before bending politely at the waist.",
+     "walkthrough": "The bow is not a bend at the waist but the one a violinist uses.",
+     "definitionFit": "Supplying a head with new locks, and restringing a violinist's bow with fresh horsehair, are the same verb."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bow"
+    }
    }
   },
   {
@@ -327,6 +753,12 @@
    "clue": {
     "text": "Latin, eligible for the draft?",
     "enumeration": "7"
+   },
+   "solution": "ROMANIA",
+   "annotationWithheld": {
+    "why": "Latin, eligible for the draft?: ROMAN (Latin) and I-A (the US draft class 1-A, eligible) use every word of the clue, and no word defines ROMANIA",
+    "clue": "Latin, eligible for the draft?",
+    "answer": "ROMANIA"
    }
   },
   {
@@ -340,6 +772,58 @@
    "clue": {
     "text": "A cross-bow is nothing less than a sort of astrolabe.",
     "enumeration": "8"
+   },
+   "solution": "ARBALEST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A cross-bow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "a sort of",
+       "at": 33,
+       "note": "a sort of something is a variant of it, so the same letters appear in a different arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "less than",
+         "at": 23,
+         "note": "less signals that something is subtracted, leaving fewer letters than before"
+        }
+       ],
+       "parts": [
+        {
+         "words": "astrolabe",
+         "at": 43
+        },
+        {
+         "words": "nothing",
+         "at": 15,
+         "gives": "O",
+         "note": "nothing is zero, written as the letter O"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A medieval weapon is grandly claimed to be a kind of astronomical instrument.",
+     "walkthrough": "'Nothing less than' is a stock phrase of emphasis; here it has to be taken literally, as a subtraction of nothing.",
+     "definitionFit": "This is the medieval type with a steel bow, drawn by a mechanical device."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nothing"
+    }
    }
   },
   {
@@ -362,7 +846,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "BALLSOF"
   },
   {
    "number": 23,
@@ -374,7 +859,8 @@
    "length": 6,
    "clue": {
     "text": "See 4 down."
-   }
+   },
+   "solution": "STALKS"
   },
   {
    "number": 24,
@@ -396,7 +882,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "THETIME"
   },
   {
    "number": 25,
@@ -408,7 +895,8 @@
    "length": 5,
    "clue": {
     "text": "See 30 across."
-   }
+   },
+   "solution": "TEETH"
   },
   {
    "number": 26,
@@ -421,6 +909,12 @@
    "clue": {
     "text": "What one doesn't like to have with an automobile.",
     "enumeration": "7"
+   },
+   "solution": "FLATCAR",
+   "annotationWithheld": {
+    "why": "What one doesn't like to have with an automobile: FLAT (tire) with CAR uses every word of the clue, and no word defines FLATCAR, a railway wagon",
+    "clue": "What one doesn't like to have with an automobile.",
+    "answer": "FLATCAR"
    }
   },
   {
@@ -434,6 +928,40 @@
    "clue": {
     "text": "Intimidated by a short day?",
     "enumeration": "4"
+   },
+   "solution": "AWED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Intimidated",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 15,
+       "gives": "A"
+      },
+      {
+       "words": "short day",
+       "at": 17,
+       "gives": "WED",
+       "note": "a short day is the abbreviated name of a day of the week, here Wednesday"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is daunted by how few hours of daylight there are.",
+     "walkthrough": "The day is short only on the calendar, where its name is abbreviated.",
+     "definitionFit": "To be filled with fear or overwhelming respect is to be cowed or daunted."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "short"
+    }
    }
   },
   {
@@ -446,7 +974,8 @@
    "length": 4,
    "clue": {
     "text": "See 14 down."
-   }
+   },
+   "solution": "FIRE"
   },
   {
    "number": 29,
@@ -470,6 +999,7 @@
      }
     ]
    },
+   "solution": "NOWIS",
    "group": [
     "29-across",
     "24-across",
@@ -478,7 +1008,34 @@
     "1-across",
     "31-across",
     "10-across"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Evidently the girls think the ball is flat (because of the drill?)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Evidently the girls think the ball is flat (because of the drill?)",
+       "at": 0,
+       "note": "the ball is a dance that has fallen flat for lack of male partners, and the drill is a sentence typists copy out for practice"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The drill is a typing exercise, long used in American typewriting classes. Taken literally, its call for men is what girls at a dull dance would say.",
+     "definitionFit": "This well-known typing exercise summons men to help a party, which suits girls stuck at a dull dance."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "drill"
+    }
+   }
   },
   {
    "number": 30,
@@ -498,10 +1055,38 @@
      }
     ]
    },
+   "solution": "ELKS",
    "group": [
     "30-across",
     "25-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They're bigger than 17, but the owners are not original even if benevolent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "They're bigger than 17, but the owners are not original even if benevolent",
+       "at": 0,
+       "note": "17 is the answer at 17 down, a small set found in the mouth; these larger ones have passed from an animal to members of an American lodge with 'Benevolent' in its title"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The Benevolent and Protective Order of Elks is an American fraternal society. Its members wore the animal's tooth as a charm on a watch chain, so they are not the original owners.",
+     "definitionFit": "Members of the Benevolent and Protective Order wore them as watch charms, though a large deer grew them first."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "benevolent"
+    }
+   }
   },
   {
    "number": 31,
@@ -531,7 +1116,8 @@
       "mark": ","
      }
     ]
-   }
+   },
+   "solution": "THEAIDOFTHE"
   }
  ]
 }
