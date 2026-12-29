@@ -63,6 +63,21 @@ def worded(text):
     return int(m.group(1)), ("-" if m.group(3) else None)
 
 
+#: The same note set before the bracket, after a mark that ends the clue's own words: "Old bird, two words (8)",
+#: "In Jerusalem? two words (4)". Without the mark the words are the clue's ("a phrase of two words").
+NOTE_BEFORE = re.compile(r"(?:,|(?<=[.?!;:)]))\s*(two|three|four|five|six|seven|eight|[2-8])\s+words\s*$", re.IGNORECASE)
+
+
+def noted_words(text, count):
+    """(clue words, total, how many words) of a clue whose count comes with a number of words, in either spelling,
+    "(9, two words)" in the text with no count, or ", two words" at the text's end with the count "9"; else None."""
+    if not count and (m := WORDED.search(text or "")) and m.group(2):
+        return text[:m.start()].rstrip(), m.group(1), NUMBER_WORDS[m.group(2).lower()]
+    if count and count.isdigit() and (m := NOTE_BEFORE.search(text or "")):
+        return text[:m.start()].rstrip(), count, NUMBER_WORDS[m.group(1).lower()]
+    return None
+
+
 #: The count as the Daily Telegraph printed it from the 1930s, words first: "(two words - 8, 4)", any dash.
 WORDS_FIRST = re.compile(r"\(\s*(two|three|four|five|six|seven|eight|[2-8])\s+words\s*[-\u2013\u2014]+\s*"
                          r"(\d{1,2}(?:\s*[,-]\s*\d{1,2})+)\s*\)\s*\.?\s*$", re.IGNORECASE)

@@ -3256,6 +3256,23 @@ def test_the_ledgers_are_parsed_for_the_asked_pages_alone():
             assert typed.day_rows(fa, []) == {} and not parsed
 
 
+def test_a_number_of_words_inside_the_bracket_or_before_it_is_one_clue():
+    inside = {"21-across": ("Loved ones are interrupting cleaner (7, two words)", None),
+              "4-down": ("Highest pitch in Jerusalem? three words", "8")}
+    before = {"21-across": ("Loved ones are interrupting cleaner, two words", "7"),
+              "4-down": ("Highest pitch in Jerusalem? (8, three words)", None)}
+    clues, _, _, lines = settled(inside, before)
+    assert not lines and clues["21-across"] == inside["21-across"], "no closer look: inside the bracket"
+    assert settled(before, inside)[0]["21-across"] == inside["21-across"]
+    clues, _, _, lines = settled(inside, before, looks={"crop": before})
+    assert not lines and clues == before, "the spelling a look at the print gave"
+    for other in (("Loved ones are interrupting cleaner, three words", "7"), ("Loved ones are interrupting cleaner, two words", "8"),
+                  ("Loved one is interrupting cleaner, two words", "7"), ("Loved ones are interrupting cleaner", "7")):
+        assert settled({"21-across": inside["21-across"]}, {"21-across": other})[3], other
+    # with no mark before it, "two words" is the clue's own
+    assert settled({"1-across": ("A phrase of two words", "9")}, {"1-across": ("A phrase of (9, two words)", None)})[3]
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

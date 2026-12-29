@@ -403,6 +403,31 @@ def one_letter_apart(a, b):
                for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes())
 
 
+def one_spelling(said):
+    """A (text, count) with its number of words inside the bracket, "(9, 2 words)" and no count, however the reader set
+    it (enumeration.noted_words): what two readings are compared as. Any other (text, count) as it is."""
+    if said and (noted := enumeration.noted_words(*said)):
+        words, total, n = noted
+        return f"{words} ({total}, {n} words)", None
+    return said
+
+
+def as_printed(said, sources):
+    """A settled (text, count) with its number of words set as the first of `sources` (lists of (text, count), best
+    evidence first) that names it sets it, most of that list's typings winning and a tie going inside the bracket, the
+    usual print; `said` itself where it names none."""
+    if not (noted := enumeration.noted_words(*said)):
+        return said
+    words, total, n = noted
+    for spellings in sources:
+        forms = [(v[0][len(got[0]):], v[1]) for v in spellings
+                 if (got := enumeration.noted_words(*v)) and got[1:] == (total, n)]
+        if forms:
+            tail, count = max(forms, key=lambda f: (forms.count(f), f[1] is None))
+            return words + tail, count
+    return said
+
+
 def settled(readings, own=None, prints=None, one_reader=False, looks=None, alone=(), misprinted=False):
     """({light: (text, count)}, {light: [readers]}, lights typed alike, lines that differ) of `readings` ({reader: {light:
     (text, count)}}). `own`: our reading's {light: (text, count or None)}; `prints(text)`: whether our reader's lines of
@@ -420,6 +445,12 @@ def settled(readings, own=None, prints=None, one_reader=False, looks=None, alone
     own, names = own or {}, sorted(readings)
     clues, by, alike, lines = {}, {}, set(), []
     looks = on_heads(looks or {}, readings)
+    # A number of words set inside the bracket or before it is one clue: compared in one spelling, filed in the one
+    # most closer looks gave, else our reading, else the readers
+    typings = [looks, {"ours": own}, readings]
+    looks, readings = ({n: {k: one_spelling(v) for k, v in said.items()} for n, said in of.items()}
+                       for of in (looks, readings))
+    own = {k: one_spelling(v) for k, v in own.items()}
     letters = side_letters([*readings.values(), *looks.values()])
 
     def ours(light, said):
@@ -504,6 +535,9 @@ def settled(readings, own=None, prints=None, one_reader=False, looks=None, alone
             clues[light] = quotes.straight(head) + clues[light][0], count
         elif labels and not sided and not unlabelled(light, clues[light][0])[1]:
             clues[light] = quotes.straight(labels[0][0]) + labels[0][1], count
+    for light, said in clues.items():
+        clues[light] = as_printed(said, [[(quotes.straight(v[0]), v[1]) for typing in of.values()
+                                          if (v := typing.get(light))] for of in typings])
     return clues, by, alike, lines
 
 
