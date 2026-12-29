@@ -431,9 +431,13 @@ device is never handed back by another.
   letter is right; there are no letter/word/grid check buttons. `checkCells()`
   survives only for paper mode's opt-in "Show what's wrong", which writes a
   sentence into `#check-result` and marks the wrong letters.
+- **Printing is a stylesheet, not a page.** The menu's Print calls
+  `window.print()`; the `@media print` block at the end of `web/app.css` keeps
+  only the title, grid and clue lists, and drops the cursor, ticks and hint
+  marks. It names what stays, so a new panel is left off the paper by default.
 - **Paper mode hides every right/wrong signal until "I'm done".** A
   per-device switch, in the puzzle menu (the "…" button at the end of the
-  title row, which also holds Clear word and Reset puzzle; `#menu-btn`,
+  title row, which also holds Print, Clear word and Reset puzzle; `#menu-btn`,
   `#puzzle-menu`, closed by a second tap, a tap elsewhere, Escape or a choice).
   The only thing left in `.toolbar` is paper mode's own "Is it right?" and
   "Show what's wrong", so off paper the row is empty and takes no space. On paper there is no tick, star or

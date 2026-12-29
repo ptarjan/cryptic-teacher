@@ -16,7 +16,7 @@ import { drawScoreExtras } from "./stats.js";
     if (!groupSolved(e)) return chargedNow(e);
     return frozenCharge(solvedWith, legsOf(e).map(entryId));
   }
-  // Once every clue is solved there is nothing left to clear or reset. Never so in paper mode, where nothing is
+  // Once every clue is solved there is nothing left to print, clear or reset. Never so in paper mode, where nothing is
   // known to be solved until the verdict.
   function puzzleSolved() {
     return !paperHides() && S.entries.length > 0 && S.entries.every((e) => groupSolved(e));
@@ -25,6 +25,7 @@ import { drawScoreExtras } from "./stats.js";
   function drawPaperTools() {
     const on = paperHides();
     const done = puzzleSolved();
+    $("print-puzzle").classList.toggle("hidden", done);
     $("clear-entry").classList.toggle("hidden", done);
     $("reset-puzzle").classList.toggle("hidden", done);
     $("paper-done").classList.toggle("hidden", !on);
@@ -32,8 +33,8 @@ import { drawScoreExtras } from "./stats.js";
     $("paper-reveal").classList.toggle("hidden", !(on && paperAsked()));
     $("paper-toggle").checked = on;
     $("paper-switch").classList.toggle("hidden", !on && !paperable());
-    // With all three items gone, drop the "…" button too, and shut the box it opens.
-    const empty = ["paper-switch", "clear-entry", "reset-puzzle"].every((id) => $(id).classList.contains("hidden"));
+    // With every item gone, drop the "…" button too, and shut the box it opens.
+    const empty = ["paper-switch", "print-puzzle", "clear-entry", "reset-puzzle"].every((id) => $(id).classList.contains("hidden"));
     $("menu-wrap").classList.toggle("hidden", empty);
     if (empty) {
       $("puzzle-menu").classList.add("hidden");

@@ -29,6 +29,11 @@ const open = (more) => boot({ query: "?p=" + ID, storage: { "ct:nux": "9" }, ...
   reg["clear-entry"].onclick();
   check(letters() === "", "clear word empties the word: " + letters());
 
+  let prints = 0;
+  window.print = () => { prints++; };
+  reg["print-puzzle"].onclick();
+  check(prints === 1, "print opens the browser's print dialog: " + prints);
+
   // reset.js
   pickAndType();
   S.timing = { spent: 1 };

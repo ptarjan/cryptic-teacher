@@ -66,9 +66,11 @@ the site offers.
 - **Report a bad hint** is on every clue: two taps and a sentence, with the
   puzzle and clue filled in for you.
 - A **menu** ("…" on the puzzle's title row) holds the rarely used controls,
-  off the solving path: paper mode, clear word and reset puzzle. Paper mode's
+  off the solving path: paper mode, print, clear word and reset puzzle. Paper mode's
   own "Is it right?" shows under the grid only while it is on. The grid itself
   marks right, never wrong.
+- **Print** gives the title, grid and clues on their own, in black on white, with
+  any letters already filled in. The browser's own Print command does the same.
 - A gentle score: clues solved with no hints, steps shown, steps worked out, and a single hint count (a revealed letter is a hint).
 - A collapsible "How cryptic clues work" tutorial.
 - A **glossary of standard abbreviations**. The building-blocks rung links into

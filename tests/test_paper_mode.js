@@ -188,9 +188,9 @@ if (part()) {
     "switchInPuzzle: it is inside the puzzle view, not on the puzzle list");
   // Menu, not toolbar: paper mode, clear word and reset puzzle are off the
   // solving path, behind the button on the title row.
-  const offPath = ["paper-toggle", "clear-entry", "reset-puzzle"];
+  const offPath = ["paper-toggle", "print-puzzle", "clear-entry", "reset-puzzle"];
   check(offPath.every((id) => within(id, "#puzzle-menu")),
-    "menu: paper mode, clear word and reset puzzle are in the title row's menu");
+    "menu: paper mode, print, clear word and reset puzzle are in the title row's menu");
   check(!offPath.some((id) => within(id, ".toolbar")) && within("paper-done", ".toolbar"),
     "menu: the solving-path toolbar holds only paper mode's own checks");
 
@@ -239,7 +239,7 @@ if (part()) {
 if (part()) {
   const puz = open({}).puz;
   const t = open({ [KEY]: JSON.stringify(finishedSave(puz)) });
-  for (const id of ["clear-entry", "reset-puzzle", "paper-switch", "menu-wrap", "puzzle-menu"]) {
+  for (const id of ["print-puzzle", "clear-entry", "reset-puzzle", "paper-switch", "menu-wrap", "puzzle-menu"]) {
     check(t.hidden(id), `emptyMenu: finished puzzle hides ${id}`);
   }
   check(!open({}).hidden("menu-wrap"), "emptyMenu: an unfinished puzzle keeps the menu button");

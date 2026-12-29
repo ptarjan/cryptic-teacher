@@ -1060,3 +1060,34 @@ html.ct-nopush #btn-notify { display: none; }
 
 /* A redacted word of a clue (a run of "$", one a letter): the puzzle's own black block. */
 .redacted { background: #000; color: #000; border-radius: 2px; user-select: none; }
+
+/* ---------- print ----------
+   The title, the grid and the clues, to solve on paper. The first rules name what stays, so a new panel or toast
+   is left off without being listed here. The colours are set again because a dark screen may print in its own
+   scheme. Last in the file, so it wins over the screen layouts: a big sheet is wide enough to match the wide one. */
+@media print {
+  @page { margin: 12mm; }
+  body > :not(#app), #app > :not(.puzzle-head, .layout), .puzzle-head > :not(h2, p),
+  #app .left-col > :not(#grid-wrap), #grid-wrap > :not(#grid), .checkers { display: none; }
+  :root { --bg: #fff; --fg: #000; --muted: #444; --line: #999; }
+  body { max-width: none; padding: 0; }
+  /* Browsers leave backgrounds off paper, and the black squares are backgrounds. */
+  #app { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .puzzle-head { margin: 0 0 8px; }
+  #app .layout { display: block; height: auto; min-height: 0; }
+  #app .left-col { display: block; }
+  #grid { --cellcap: 28px; --gridline: #777; --blockfill: #000; --cellbg: #fff; --cellfg: #000; --numfg: #000;
+    margin: 0 auto 10px; break-inside: avoid; }
+  .cell:is(.hl, .sel) { background: var(--cellbg); color: var(--cellfg); }
+  .cell.unclued:is(.hl, .sel) { background: color-mix(in srgb, var(--cellbg) 78%, var(--blockfill)); }
+  .cell.walk-point { outline: 0; box-shadow: none; }
+  #app .clues-col { display: flex; flex-wrap: nowrap; gap: 20px; }
+  #app .clue-list { flex: 1 1 0; min-width: 0; overflow: visible; padding: 0; }
+  .clue-list h3 { position: static; margin-top: 0; break-after: avoid; }
+  .clue-list ol { font-size: 10pt; line-height: 1.3; }
+  .clue-list li { padding: 2px 0; break-inside: avoid; }
+  .clue-list li.active { background: none; outline: 0; }
+  .clue-list li.solved { opacity: 1; }
+  .clue-list li.solved .clue-text::after { content: none; }
+  .clue-list mark { padding: 0; background: none; color: inherit; box-shadow: none; text-decoration: none; }
+}
