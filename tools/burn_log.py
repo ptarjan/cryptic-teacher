@@ -243,6 +243,7 @@ class Log:
         self.events = collections.deque()    # (time, "ok"|"nc", rule) of finished puzzles
         self.nc_lines = collections.deque(maxlen=3)   # the last no-change lines: evidence
         self.kept = {}   # puzzle -> clues a blog re-check kept ours on, until its commit line
+        self.unchanged = set()   # puzzles whose run "produced no change", until a commit line of theirs
         self.fail_count = collections.Counter()       # puzzle -> failures and no-changes
         self.waste_tier = 0
         self.waste_said = 0.0
@@ -300,8 +301,8 @@ class Log:
             return {}
 
     def touched(self, subject, pid):
-        """The clue labels (14A, 3D) the commit with this subject changed in puzzle pid; None
-        when the history cannot say."""
+        """The clue labels (14A, 3D) the commit with this subject changed in puzzle pid, [] when it left
+        the puzzle's file alone; None when the history cannot say."""
         if not self.repo:
             return None
         import annotation  # here, not at the top: most log lines never need it
@@ -316,7 +317,10 @@ class Log:
                 r[1].startswith(lead) and r[1].endswith(" puzzles") and pid in r[2].split())))
             names = subprocess.run(git + ["diff-tree", "--no-commit-id", "--name-only", "-r", sha],
                                    capture_output=True, text=True, timeout=20, check=True).stdout.split()
-            path = next(n for n in names if n.endswith(f"/{pid}.json"))
+            # The puzzle's own file: a shard of the redo list can bear a puzzle's name (tools/data/.../times-14.json).
+            path = next((n for n in names if n.startswith(("puzzles/", "clues_only/")) and n.endswith(f"/{pid}.json")), None)
+            if path is None:
+                return []   # a commit of its queue rows alone
 
             def entries(rev):
                 raw = subprocess.run(git + ["show", f"{rev}:{path}"], capture_output=True, text=True,
@@ -859,6 +863,10 @@ class Log:
                 what = msg
             kept = self.kept.pop(pid, None) if what == "re-checked against its blog" else None
             labels = self.touched(msg, pid) if not kept else None
+            if pid in self.unchanged:
+                self.unchanged.discard(pid)
+                if labels == []:
+                    return []   # the commit of the rows of a run whose "nothing to change" is said and counted
             if kept:  # a re-check that filed "ours stands" and left the puzzle alone: work, not waste
                 self.finished(now, True, pid, "blog re-check")
                 self.cost(now, pid, "blog re-check", kept)
@@ -896,6 +904,7 @@ class Log:
             return []
         m = re.match(r"^(.*) " + PUZZLE + r" produced no change$", line)
         if m:
+            self.unchanged.add(m.group(2))
             field = (re.match(r"^Backfill (\S+) for", m.group(1)) or [None, None])[1]
             rule = field or ("blog re-check" if "Re-check" in m.group(1) else "annotate")
             return self.nothing(now, m.group(2), rule, (self.snap.get(field) or {}).get(m.group(2)) if field else None)

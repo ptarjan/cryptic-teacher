@@ -5,6 +5,7 @@
 #
 # Raw burn lines in, human lines out (tools/burn_log.py); noise out.
 import os
+import pathlib
 import sys
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import _path  # puts tools/ on sys.path
@@ -161,6 +162,35 @@ check(bare(log.feed("committed Annotate azed-2689", T + 31.5)), ["✓ Azed 2689 
       "a run whose commit changed no hint does not claim to have written them")
 check(bare(log.feed("committed Backfill wordplay.anagramCharade for azed-2689", T + 32)),
       ["· Azed 2689 nothing to change (1 clue) [re-shape anagram fodder filed as a charade]"], "a run that changed nothing is quiet")
+# A run that changed no hint still commits its queue rows ("committed Annotate <id>"): its one line is "nothing to change".
+log.touched = lambda subject, pid: []
+_done = len(log.done)
+check(bare(log.feed("Annotate azed-2690 produced no change", T + 33)), ["· Azed 2690 nothing to change [annotate]"], "a no-change run")
+check(log.feed("committed Annotate azed-2690", T + 34), [], "... whose rows are committed says nothing more")
+check((len(log.done), log.fail_count["azed-2690"]), (_done, 1), "... and is one run that changed nothing, counted once")
+log.touched = lambda subject, pid: ["1A"]
+check(bare(log.feed("committed Annotate azed-2690", T + 35)), ["✓ Azed 2690 wrote 1 hint (1A)"], "a later commit that writes one says so")
+import subprocess
+import tempfile
+with tempfile.TemporaryDirectory() as _repo:
+    def _git(*a):
+        subprocess.run(["git", "-C", _repo, "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false", *a], check=True, capture_output=True)
+    def _put(name, text):
+        path = pathlib.Path(_repo, name)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text)
+        _git("add", "-A")
+    _git("init", "-q")
+    _put("puzzles/times/1930/times-14.json", '{"entries": [{"number": 1, "direction": "across"}]}')
+    _git("commit", "-qm", "File times-14")
+    _put("tools/data/shape_reannotate/times-14.json", "[]")
+    _git("commit", "-qm", "Annotate times-14")
+    real = B.Log()
+    real.repo = _repo
+    check(real.touched("Annotate times-14", "times-14"), [], "a commit of queue rows alone changed no clue, its shard named like the puzzle")
+    _put("puzzles/times/1930/times-14.json", '{"entries": [{"number": 1, "direction": "across", "annotation": {}}]}')
+    _git("commit", "-qm", "Annotate times-14")
+    check(real.touched("Annotate times-14", "times-14"), ["1A"], "a commit of the puzzle's file names its clue")
 check(bare(run(["  [azed-2422] skipped: already fully hinted and nothing is due on it"])),
       ["· Azed 2422 nothing to change (already hinted)"], "a skipped puzzle is quiet")
 log2 = B.Log()
