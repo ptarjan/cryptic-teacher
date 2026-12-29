@@ -13,7 +13,7 @@ it), refuses, errs or is another version, the session reads on its own CPU
 engine at once, so the GPU adds throughput and never holds a read back.
 
 Its words and boxes are byte-identical to the CPU engine's (CUDA: cudnn's
-DEFAULT algorithm, no TF32, deterministic compute; rapidocr's own EXHAUSTIVE
+HEURISTIC algorithm, no TF32, deterministic compute; rapidocr's own EXHAUSTIVE
 search changes words); only the confidence differs, in the 7th digit, and no
 reader uses it but rapidocr's own text_score cut. onnxruntime-gpu lives beside the venv in GPU_DIR (its CUDA 13
 and cuDNN 9 wheels pip-installed there with --target), first on this
@@ -99,8 +99,11 @@ IDLE_EXIT = 300
 ANSWER_TIMEOUT = 120
 #: Seconds a session leaves a server that did not connect or failed alone.
 DOWN_FOR = 30
-#: The CUDA provider's settings that read as the CPU does.
-CUDA = {"device_id": 0, "cudnn_conv_algo_search": "DEFAULT", "use_tf32": 0,
+#: The CUDA provider's settings that read as the CPU does. HEURISTIC picks each convolution's method without trying
+#: them out: with DEFAULT that was done again on every run (0.36 s a run of any size, 0.008 without; 2026-12-29).
+#: On 504 saved inputs all 422 batches of lines read as on the processor; the page finder's map was at most 0.0005 off,
+#: and crossed its 0.3 cut somewhere in 4 of 82 pages (DEFAULT: 1 of 25).
+CUDA = {"device_id": 0, "cudnn_conv_algo_search": "HEURISTIC", "use_tf32": 0,
         "arena_extend_strategy": "kSameAsRequested", "do_copy_in_default_stream": True}
 #: What the server reads: this file's text, so a session talks only to its own version.
 VERSION = hashlib.sha1(Path(__file__).read_bytes()).hexdigest()[:12]
@@ -484,11 +487,9 @@ CARD_QUEUE = 6
 #: one thread in turn, load 30 on 28 threads, 2026-12-26): what a unit's own run would take.
 CPU_S_PER_MPX = {"ch_PP-OCRv4_det_infer.onnx": 1.3, "ch_PP-OCRv4_rec_infer.onnx": 9.8,
                  "en_PP-OCRv5_rec_mobile_infer.onnx": 6.6}
-#: An input the unit's own thread reads sooner than this is not sent: the server spends about 0.3 processor seconds on
-#: a run whatever its size (25 repeats each of 1 x 320 to 6 x 1200, 2026-12-29; 0.36 at the mean of its real runs), so
-#: a smaller one costs as much processor time on the card as off it. The commonest batch, 6 lines of 320, is 0.9 (v4)
-#: and 0.61 (v5).
-MIN_CARD_S = 0.6
+#: An input the unit's own thread reads sooner than this is not sent: a run costs the server about 0.01 processor
+#: seconds and the trip there and back about as much again. One line of 320 is 0.15 (v4) and 0.1 (v5).
+MIN_CARD_S = 0.05
 CONNECT_S = 0.5
 REPLY_S = 15
 MAX_BYTES = 64 << 20
@@ -504,8 +505,6 @@ WIND_S = 60
 STOP_S = 20
 KILL_AFTER = 5  # past STOP_S, a worker that has not left is killed
 MAX_GAP_S = 0.5
-#: No two runs start closer than this, so shorter runs do not make the card as much busier.
-MIN_PERIOD_S = 0.1
 IDLE_WAIT = 0.1
 LOG_S = 10
 #: card_off()'s reasons that wind down; every other one ends the worker at once.
@@ -762,7 +761,7 @@ class Pacer:
 
     def after(self, took):
         d = max(0.01, self.level)
-        self.next_at = self.clock() + max(min(MAX_GAP_S, took * (1 - d) / d), MIN_PERIOD_S - took)
+        self.next_at = self.clock() + min(MAX_GAP_S, took * (1 - d) / d)
 
 
 def lines_fit(a, b, held):
@@ -851,7 +850,7 @@ class CardServer:
         """Seconds until a request made now is answered, with `ahead` before it: runs as long as the latest ones,
         with the load's gaps."""
         d = max(0.01, self.pacer.level)
-        each = max(MIN_PERIOD_S, self.run_avg + min(MAX_GAP_S, self.run_avg * (1 - d) / d))
+        each = self.run_avg + min(MAX_GAP_S, self.run_avg * (1 - d) / d)
         return ahead * each + self.run_avg
 
     def answer(self, head, data):

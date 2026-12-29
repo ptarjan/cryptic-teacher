@@ -104,7 +104,7 @@ big = batch(1800, 6)
 check("a wide batch too", card_run(REC, big)[0].tobytes(), client.run(rec, None, {"x": big})[0].tobytes())
 check("one short word stays on the CPU", None, client.run(rec, None, {"x": batch(96, 1)}))
 G.MIN_CARD_S, small = MIN_CARD_S, G._STATS["small"]
-check("an input the unit reads itself in under MIN_CARD_S is not sent", None, client.run(rec, None, {"x": x}))
+check("an input the unit reads itself in under MIN_CARD_S is not sent", None, client.run(rec, None, {"x": batch(96, 1)}))
 check("and is counted", 1, G._STATS["small"] - small)
 check("the commonest batch, 6 lines of 320, is sent", True, client.run(rec, None, {"x": batch(320, 6)}) is not None)
 check("a longer one is sent", True, client.run(rec, None, {"x": batch(900, 6)}) is not None)
@@ -222,8 +222,8 @@ six = batch(320, 6)
 G.MIN_CARD_S = MIN_CARD_S
 check("a batch goes to the card in one piece", (card_run(REC, six)[0].tobytes(), []),
       (Wrapped()(six)[0].tobytes(), shapes))
-Wrapped()(batch(320, 2))
-check("one under the floor is split as before", [(1, 3, 48, 320)] * 2, shapes)
+Wrapped()(batch(48, 2))
+check("one under the floor is split as before", [(1, 3, 48, 48)] * 2, shapes)
 shapes.clear()
 made.talk = (time.monotonic() + 60, True)
 Wrapped()(six)
@@ -277,10 +277,7 @@ p.after(5)
 check("no gap over MAX_GAP_S", G.MAX_GAP_S, round(p.next_at - c.t, 3))
 p.level = 1.0
 p.after(0.02)
-check("short runs at full load still start MIN_PERIOD_S apart", round(G.MIN_PERIOD_S - 0.02, 3),
-      round(p.next_at - c.t, 3))
-p.after(0.3)
-check("long ones follow at once", 0.0, round(p.next_at - c.t, 3))
+check("at full load the next follows at once", 0.0, round(p.next_at - c.t, 3))
 
 kept = G.USE.read_text()
 G.USE.unlink()
