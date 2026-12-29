@@ -113,8 +113,87 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-29",
+  "check": "52 entries, 96 crossings, 0 conflicts",
+  "reopened": {
+   "23-across": "ENDED",
+   "26-across": "EPODE",
+   "11-down": "EMEND",
+   "27-down": "ELIDE"
+  },
+  "looked": {
+   "10-across": {
+    "answer": "VAIRE",
+    "sure": 88,
+    "flag": false
+   },
+   "14-across": {
+    "answer": "REV",
+    "sure": 95,
+    "flag": false
+   },
+   "17-across": {
+    "answer": "ZERO",
+    "sure": 95,
+    "flag": false
+   },
+   "23-across": {
+    "answer": "ENDED",
+    "sure": 60,
+    "flag": true
+   },
+   "26-across": {
+    "answer": "EPODE",
+    "sure": 68,
+    "flag": true
+   },
+   "41-across": {
+    "answer": "AGATE",
+    "sure": 92,
+    "flag": false
+   },
+   "42-across": {
+    "answer": "DELAY",
+    "sure": 99,
+    "flag": false
+   },
+   "2-down": {
+    "answer": "LAV",
+    "sure": 88,
+    "flag": false
+   },
+   "7-down": {
+    "answer": "OTIC",
+    "sure": 93,
+    "flag": false
+   },
+   "11-down": {
+    "answer": "EMEND",
+    "sure": 50,
+    "flag": true
+   },
+   "12-down": {
+    "answer": "LARGO",
+    "sure": 92,
+    "flag": false
+   },
+   "27-down": {
+    "answer": "ELIDE",
+    "sure": 55,
+    "flag": true
+   },
+   "28-down": {
+    "answer": "SWORD",
+    "sure": 94,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -127,6 +206,12 @@
    "clue": {
     "text": "Strong man turn of puzzler.",
     "enumeration": "4,2"
+   },
+   "solution": "PULLOX",
+   "annotationWithheld": {
+    "why": "Strong man turn of puzzler. PULL OX is a strong man's turn and an anagram of POLLUX (the puzzler), but the only word that could signal the anagram is turn, which the definition needs",
+    "clue": "Strong man turn of puzzler.",
+    "answer": "PULLOX"
    }
   },
   {
@@ -140,6 +225,42 @@
    "clue": {
     "text": "Europeans upset puzzler.",
     "enumeration": "6"
+   },
+   "solution": "CROATS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Europeans",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "upset",
+       "at": 10,
+       "note": "something upset is knocked over and disordered, so the letters fall in a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "puzzler",
+       "at": 16,
+       "gives": "CASTOR",
+       "note": "Castor, twin of Pollux, is the other of the pair of puzzlers in this crossword"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People from the Continent annoy a crossword setter.",
+     "walkthrough": "'Upset' reads as a verb, what the Europeans did; it describes the state of the puzzler's name.",
+     "definitionFit": "They are the people of Zagreb and Split, a nation on the Adriatic."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
    }
   },
   {
@@ -153,6 +274,34 @@
    "clue": {
     "text": "This is this 35 gated with this 27d.",
     "enumeration": "5"
+   },
+   "solution": "VAIRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This is this 35 gated with this 27d",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "This is this 35 gated with this 27d",
+       "at": 0,
+       "note": "each 'this' is the word you want: rearranged and followed by 'gated' it says many-coloured, and with its last letter dropped it names the heraldic fur"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The clue talks about its own answer three times. In heraldry this adjective describes a shield patterned with fur-shaped bells in colours other than the usual blue and white.",
+     "definitionFit": "It is the heraldic term for a field patterned in fur shapes of chosen colours, so variegated with that fur."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "gated"
+    }
    }
   },
   {
@@ -166,6 +315,45 @@
    "clue": {
     "text": "Measure unchecked in 18, 34, 19, 28D, 25.",
     "enumeration": "5"
+   },
+   "solution": "LITRE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Measure",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "unchecked in",
+       "at": 8,
+       "note": "an unchecked letter is in a square no other light crosses, so the crossed letters go and one uncrossed letter stays from each entry"
+      }
+     ],
+     "parts": [
+      {
+       "words": "18, 34, 19, 28D, 25",
+       "at": 21,
+       "gives": "CLUEOTIAOSTIASWORDQUOTED",
+       "note": "the five entries in the grid at these numbers, written one after another"
+      },
+      {
+       "gives": "CUEOTAOSIASWODQUOTD"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A dose or measurement has gone unverified in a list of places.",
+     "walkthrough": "The numbers are lights in this grid. Two of them have a second unchecked square, which the clue does not use.",
+     "definitionFit": "It is a metric unit of volume, a little under two pints."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "unchecked"
+    }
    }
   },
   {
@@ -179,6 +367,28 @@
    "clue": {
     "text": "Xword direction — to be treated with respect.",
     "enumeration": "3"
+   },
+   "solution": "REV",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Xword direction",
+      "at": 0,
+      "meaning": "a short form setters print after a down or across clue to say it runs backwards"
+     },
+     {
+      "text": "to be treated with respect",
+      "at": 18,
+      "meaning": "the short title of a clergyman, whose full form means worthy of deep respect"
+     }
+    ],
+    "explanation": {
+     "definitionFit": "One sense shortens 'reversed', the other shortens the clerical title 'Reverend', literally one who should be revered."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "direction"
+    }
    }
   },
   {
@@ -192,6 +402,12 @@
    "clue": {
     "text": "Classical ruler without classical puzzler leaves 8, 14.",
     "enumeration": "3"
+   },
+   "solution": "TRA",
+   "annotationWithheld": {
+    "why": "Classical ruler without classical puzzler leaves 8, 14. '8, 14' gives ART reversed, but no word defines TRA, and the classical ruler and puzzler whose difference is TRA are not identified",
+    "clue": "Classical ruler without classical puzzler leaves 8, 14.",
+    "answer": "TRA"
    }
   },
   {
@@ -205,6 +421,57 @@
    "clue": {
     "text": "Make allowance for setter who loses head and goes wrong.",
     "enumeration": "4"
+   },
+   "solution": "TRET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make allowance",
+      "at": 0,
+      "note": "in trade, an allowance once made for waste on goods sold by weight"
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "goes wrong",
+       "at": 45,
+       "note": "what goes wrong is out of order, so the letters are put in a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "loses head",
+         "at": 30,
+         "note": "losing the head means the opening of the word is cut away"
+        }
+       ],
+       "parts": [
+        {
+         "words": "setter",
+         "at": 19,
+         "note": "used as printed, for its letters"
+        },
+        {
+         "gives": "SE"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Be patient with a crossword compiler who panics and blunders.",
+     "walkthrough": "The 'head' here is loosely two letters long, not the usual one. The definition is an old trading term.",
+     "definitionFit": "It was a deduction, four pounds in every 104, granted to buyers for wastage in transport."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "allowance"
+    }
    }
   },
   {
@@ -218,6 +485,32 @@
    "clue": {
     "text": "Number never found alone in Xword diagram.",
     "enumeration": "4"
+   },
+   "solution": "ZERO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Number never found alone in Xword diagram",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Number never found alone in Xword diagram",
+       "at": 0,
+       "note": "clue numbers in a grid start at 1, so this figure is only ever seen as part of 10, 20, 30 and so on"
+      }
+     ]
+    },
+    "explanation": {
+     "definitionFit": "The figure nought appears in a grid only beside another digit, because numbering begins at one."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "alone"
+    }
    }
   },
   {
@@ -231,6 +524,43 @@
    "clue": {
     "text": "Leads to light ; its 35 is light abroad.",
     "enumeration": "4"
+   },
+   "solution": "CLUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Leads to light",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "35",
+       "at": 21,
+       "note": "35 down is the crossword shorthand for a rearrangement of letters, so these letters are a reshuffle"
+      }
+     ],
+     "parts": [
+      {
+       "words": "light abroad",
+       "at": 27,
+       "gives": "LUCE",
+       "note": "luce is the Italian word for light"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something guides you towards the light, and also shines overseas.",
+     "walkthrough": "In crossword language a 'light' is an answer entered in the grid, which is what the solver is being led to.",
+     "definitionFit": "In crosswords a 'light' is the grid entry, and this hint is what guides the solver to it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "light"
+    }
    }
   },
   {
@@ -244,6 +574,47 @@
    "clue": {
     "text": "40D is upset for start of 1D.",
     "enumeration": "5"
+   },
+   "solution": "OSTIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "start of 1D",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "upset",
+       "at": 7,
+       "note": "something upset is thrown into disorder, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "40D",
+       "at": 0,
+       "gives": "OAT",
+       "note": "the entry at 40 down, a cereal food"
+      },
+      {
+       "words": "is",
+       "at": 4,
+       "note": "used as printed, for its letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One entry is annoyed about the way another begins.",
+     "walkthrough": "The first word of 1 down is a kind of place, and this is a famous example from ancient Italy.",
+     "definitionFit": "It was the harbour of ancient Rome, and 1 down opens with a word for a harbour."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "upset"
+    }
    }
   },
   {
@@ -255,8 +626,49 @@
    },
    "length": 5,
    "clue": {
-    "text": "50U, parent, is cloth of metallic look.",
+    "text": "50 up, parent, is cloth of metallic look.",
     "enumeration": "5"
+   },
+   "solution": "LUPPA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cloth of metallic look",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "50",
+       "at": 0,
+       "gives": "L",
+       "note": "L is the Roman numeral for 50"
+      },
+      {
+       "words": "up",
+       "at": 3,
+       "gives": "UP",
+       "note": "used as printed, for its letters"
+      },
+      {
+       "words": "parent",
+       "at": 7,
+       "gives": "PA",
+       "note": "pa is an informal word for father"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A parent past fifty is dressed in shiny material.",
+     "walkthrough": "The feed prints '50U', which leaves one letter unaccounted for; '50 up' supplies it.",
+     "definitionFit": "It is a rare dictionary word for a fabric woven with gold or silver thread."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "parent"
+    }
    }
   },
   {
@@ -283,6 +695,12 @@
    "clue": {
     "text": "Attack on Pro.",
     "enumeration": "5"
+   },
+   "solution": "ONSET",
+   "annotationWithheld": {
+    "why": "Attack on Pro. 'Attack' defines ONSET, but how 'on Pro' or 'Pro' gives the remaining letters is not found",
+    "clue": "Attack on Pro.",
+    "answer": "ONSET"
    }
   },
   {
@@ -309,6 +727,12 @@
    "clue": {
     "text": "Stage for 1A, 35's halves of 43 to make.",
     "enumeration": "5"
+   },
+   "solution": "SCENA",
+   "annotationWithheld": {
+    "why": "Stage for 1A, 35's halves of 43 to make. 'Stage' defines SCENA, but how Pollux's halves of DOGGER make those letters is not found",
+    "clue": "Stage for 1A, 35's halves of 43 to make.",
+    "answer": "SCENA"
    }
   },
   {
@@ -322,6 +746,12 @@
    "clue": {
     "text": "When he is wed, there is no 18, it seems.",
     "enumeration": "5"
+   },
+   "solution": "UNCLE",
+   "annotationWithheld": {
+    "why": "When he is wed, there is no 18, it seems. The clue hints at UNCLE through 'un-clue', but no word defines the relation and the part played by 'wed' is not found",
+    "clue": "When he is wed, there is no 18, it seems.",
+    "answer": "UNCLE"
    }
   },
   {
@@ -335,6 +765,41 @@
    "clue": {
     "text": "Muse 35, speak.",
     "enumeration": "5"
+   },
+   "solution": "ORATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "speak",
+      "at": 9
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "35",
+       "at": 5,
+       "note": "35 down is the crossword shorthand for a rearrangement of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Muse",
+       "at": 0,
+       "gives": "ERATO",
+       "note": "Erato is the Greek Muse of lyric poetry"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The poet begs an inspiring goddess to say something.",
+     "definitionFit": "To do this is to deliver a speech in public, usually a grand one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Muse"
+    }
    }
   },
   {
@@ -348,6 +813,41 @@
    "clue": {
     "text": "Spanish address to 31's wife tells when to do 1A, 35's Xwords.",
     "enumeration": "4"
+   },
+   "solution": "OTIA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tells when to do 1A, 35's Xwords",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Spanish address to",
+       "at": 0,
+       "gives": "O",
+       "note": "O is the vocative word used when calling to someone"
+      },
+      {
+       "words": "31's wife",
+       "at": 19,
+       "gives": "TIA",
+       "note": "31 across is a male relation, and his wife in Spanish is tia, an aunt"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A greeting in Spanish to a married woman mentions the time for solving crosswords.",
+     "walkthrough": "The definition is a Latin plural, a word for periods of ease; 'Spanish' covers the aunt too.",
+     "definitionFit": "It is Latin for times of leisure, which is when one would sit down to a crossword."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "address"
+    }
    }
   },
   {
@@ -361,6 +861,59 @@
    "clue": {
     "text": "17 between 6 and 50 was played.",
     "enumeration": "4"
+   },
+   "solution": "VIOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "was played",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "between",
+       "at": 3,
+       "note": "being between two things means standing inside them"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "6",
+         "at": 11,
+         "gives": "VI",
+         "note": "VI is 6 in Roman numerals"
+        },
+        {
+         "words": "50",
+         "at": 17,
+         "gives": "L",
+         "note": "L is 50 in Roman numerals"
+        }
+       ]
+      },
+      {
+       "words": "17",
+       "at": 0,
+       "gives": "O",
+       "note": "the entry at 17 across is a number, written here as the round figure O"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A match involving seventeen people of assorted ages took place.",
+     "walkthrough": "The past tense is a hint that the instrument belongs to an earlier age.",
+     "definitionFit": "This bowed string instrument was common in Tudor and Stuart music, so it is something people once performed on."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "played"
+    }
    }
   },
   {
@@ -374,6 +927,12 @@
    "clue": {
     "text": "Plane for heartless puzzler.",
     "enumeration": "4"
+   },
+   "solution": "FLAT",
+   "annotationWithheld": {
+    "why": "Plane for heartless puzzler. 'Plane' defines FLAT, but the puzzler whose middle is removed to leave FLAT is not identified",
+    "clue": "Plane for heartless puzzler.",
+    "answer": "FLAT"
    }
   },
   {
@@ -387,6 +946,12 @@
    "clue": {
     "text": "Prize for winners of LISTENER'S Xwords.",
     "enumeration": "3"
+   },
+   "solution": "TIE",
+   "annotationWithheld": {
+    "why": "Prize for winners of LISTENER'S Xwords. No wordplay is found for TIE and the prize the clue refers to is not identified",
+    "clue": "Prize for winners of LISTENER'S Xwords.",
+    "answer": "TIE"
    }
   },
   {
@@ -400,6 +965,12 @@
    "clue": {
     "text": "Drink the heart of a puzzler.",
     "enumeration": "3"
+   },
+   "solution": "OXO",
+   "annotationWithheld": {
+    "why": "Drink the heart of a puzzler. 'Drink' defines OXO, but the puzzler with OXO at the centre is not identified",
+    "clue": "Drink the heart of a puzzler.",
+    "answer": "OXO"
    }
   },
   {
@@ -413,6 +984,32 @@
    "clue": {
     "text": "24, 35 will 10D, 35 as 18.",
     "enumeration": "5"
+   },
+   "solution": "AGATE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "24, 35 will 10D, 35 as 18",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "24, 35 will 10D, 35 as 18",
+       "at": 0,
+       "note": "35 down means rearranged, so reshuffle the entries at 24 across and 10 down: a stone will serve as the hint"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "Swap each number for its grid entry, rearrange where 35 says so, and a plain sentence appears.",
+     "definitionFit": "It is a banded variety of chalcedony used in jewellery, so 'stone' is hint enough."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -426,6 +1023,33 @@
    "clue": {
     "text": "' In —— We waste our lights in vain '.",
     "enumeration": "5"
+   },
+   "solution": "DELAY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In —— We waste our lights in vain",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "In —— We waste our lights in vain",
+       "at": 2,
+       "note": "a quotation with a gap, from Mercutio's speech to Romeo on the way to the Capulets' feast"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The line is from Shakespeare's Romeo and Juliet, Act 1 Scene 4, and continues 'like lamps by day'.",
+     "definitionFit": "Mercutio complains that lingering on the way burns up their torches for nothing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "lights"
+    }
    }
   },
   {
@@ -439,6 +1063,45 @@
    "clue": {
     "text": "Bank for puzzler not 23.",
     "enumeration": "6"
+   },
+   "solution": "DOGGER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bank",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not 23",
+       "at": 17,
+       "note": "23 across means finished, so a word that is not finished stops short of its last letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "puzzler",
+       "at": 9,
+       "gives": "DOGGEREL",
+       "note": "Doggerel was the pseudonym of a crossword setter"
+      },
+      {
+       "gives": "EL"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A financial house caters for a puzzle fan who has not completed the job.",
+     "walkthrough": "'Bank' has nothing to do with money: it is a large sandbank in the North Sea, known to British listeners from the shipping forecast.",
+     "definitionFit": "It is the name of a big shallow fishing ground in the North Sea."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Bank"
+    }
    }
   },
   {
@@ -452,6 +1115,42 @@
    "clue": {
     "text": "Hole a puzzler may get into.",
     "enumeration": "6"
+   },
+   "solution": "CRATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hole",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "may get into",
+       "at": 15,
+       "note": "getting into something can mean changing into that shape, so the letters take a new form"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a puzzler",
+       "at": 5,
+       "gives": "TRACER",
+       "note": "Tracer was the pseudonym of a crossword setter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone fond of puzzles could find themselves in a tight spot.",
+     "walkthrough": "'Get into' sounds like falling in; here it is the name that turns into something else.",
+     "definitionFit": "It is the bowl left by a bomb, a meteorite or a volcano."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Hole"
+    }
    }
   },
   {
@@ -465,6 +1164,41 @@
    "clue": {
     "text": "41 apart near is 18 for puzzler.",
     "enumeration": "4,2"
+   },
+   "solution": "PORTON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "18 for puzzler",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "41 apart",
+       "at": 0,
+       "gives": "PORT",
+       "note": "split the entry at 41 across after its first letter and it reads 'a gate'; port is an old word for a gate"
+      },
+      {
+       "words": "near",
+       "at": 9,
+       "gives": "ON",
+       "note": "on can mean close beside, as in a town on a river"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something a short distance off gives a hint to a puzzle solver.",
+     "walkthrough": "The letters of these two words also rearrange to Proton, a setter's pseudonym, which is why they are a hint to a puzzler.",
+     "definitionFit": "Rearranged, the letters give the pseudonym Proton, so the phrase would serve as wordplay leading to that setter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "apart"
+    }
    }
   },
   {
@@ -478,6 +1212,34 @@
    "clue": {
     "text": "Word for word.",
     "enumeration": "3"
+   },
+   "solution": "LAV",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Word for word",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Word for word",
+       "at": 0,
+       "note": "not 'literally' but the term that one language, Romany, uses to mean 'word'"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The phrase usually means 'verbatim'; here it asks for another language's term.",
+     "definitionFit": "It is the Romany term meaning 'word', borrowed into English dictionaries."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "for"
+    }
    }
   },
   {
@@ -491,6 +1253,43 @@
    "clue": {
     "text": "Is half inclination for half the paper.",
     "enumeration": "4"
+   },
+   "solution": "LIST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Is half inclination",
+      "at": 0,
+      "note": "a word for a lean or tilt, half of whose letters are the word 'is'"
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "half",
+       "at": 24,
+       "note": "half of a word means only one of its two equal parts is used, here the opening one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the paper",
+       "at": 29,
+       "gives": "LISTENER",
+       "note": "The Listener was the BBC weekly magazine that printed this crossword"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A reader is only partly inclined to read part of a newspaper.",
+     "walkthrough": "The first 'half' belongs to the definition, which notes that 'is' makes up the middle of the answer.",
+     "definitionFit": "A ship that leans to one side has this tilt, and the middle two letters spell 'is'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "inclination"
+    }
    }
   },
   {
@@ -504,6 +1303,12 @@
    "clue": {
     "text": "Cast off puzzler heads true grasses.",
     "enumeration": "5"
+   },
+   "solution": "ORYZA",
+   "annotationWithheld": {
+    "why": "Cast off puzzler heads true grasses. 'grasses' defines ORYZA, the rice genus, but the puzzler that loses its head to give those letters is not identified",
+    "clue": "Cast off puzzler heads true grasses.",
+    "answer": "ORYZA"
    }
   },
   {
@@ -517,6 +1322,53 @@
    "clue": {
     "text": "A trick look up for crown.",
     "enumeration": "5"
+   },
+   "solution": "RIGOL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "crown",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A trick",
+       "at": 0,
+       "gives": "RIG",
+       "note": "a rig is an old word for a trick or swindle"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 13,
+         "note": "in a down entry, going up the column means the letters are read from the bottom"
+        }
+       ],
+       "parts": [
+        {
+         "words": "look",
+         "at": 8,
+         "gives": "LO",
+         "note": "lo is an old word telling someone to look"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clever dodge in the hope of winning the throne.",
+     "walkthrough": "The definition is Shakespeare's: Henry IV Part 2 speaks of a 'golden' one, meaning the king's circlet.",
+     "definitionFit": "It is an old Shakespearean word for a circlet, used of the king's headgear."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "look"
+    }
    }
   },
   {
@@ -530,6 +1382,32 @@
    "clue": {
     "text": "Pertaining to 35 of 10A minus 6.",
     "enumeration": "4"
+   },
+   "solution": "OTIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pertaining to 35 of 10A minus 6",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Pertaining to 35 of 10A minus 6",
+       "at": 0,
+       "note": "take the Roman numeral for 6 out of the entry at 10 across and rearrange the rest to get a part of the head"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The numbers first give 'ear'; the answer is the adjective that belongs to it.",
+     "definitionFit": "It is the medical adjective for anything connected with the ear."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -543,6 +1421,47 @@
    "clue": {
     "text": "Skill of skilful puzzler if without.",
     "enumeration": "3"
+   },
+   "solution": "ART",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Skill",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 28,
+       "note": "being without something means having it taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "skilful puzzler",
+       "at": 9,
+       "gives": "AFRIT",
+       "note": "Afrit was the pseudonym of a noted Listener crossword setter"
+      },
+      {
+       "words": "if",
+       "at": 25,
+       "note": "used as printed, for its letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A clever solver has ability, provided something is missing.",
+     "walkthrough": "'If' looks like a mere conjunction, but its two letters are what the setter's name must lose.",
+     "definitionFit": "It is a craft or knack acquired by practice, as in having something down to a fine one."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "if"
+    }
    }
   },
   {
@@ -556,6 +1475,48 @@
    "clue": {
     "text": "A 28A, 35 defined by 41.",
     "enumeration": "6"
+   },
+   "solution": "SCAEAN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "defined by 41",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "35",
+       "at": 7,
+       "note": "35 down is the crossword shorthand for a rearrangement of letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "A",
+       "at": 0,
+       "note": "used as printed, for its letters"
+      },
+      {
+       "words": "28A",
+       "at": 2,
+       "gives": "SCENA",
+       "note": "the entry at 28 across, a stage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One entry in the grid is explained by another.",
+     "walkthrough": "Split 41 across after its first letter and it says 'a gate': at Troy, one of these is famous from the Iliad.",
+     "definitionFit": "The name belongs to a gateway in the walls of Troy, and 41 across can be split to say 'a gate'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "defined"
+    }
    }
   },
   {
@@ -569,6 +1530,53 @@
    "clue": {
     "text": "18 is sometimes ; 14 itself, itself.",
     "enumeration": "5"
+   },
+   "solution": "VERSE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "18 is sometimes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "itself",
+         "at": 21,
+         "note": "the entry at 14 across is an instruction to turn backwards, and here it is applied to its own letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "14",
+         "at": 18,
+         "gives": "REV",
+         "note": "the entry at 14 across, the short form of 'reversed'"
+        }
+       ]
+      },
+      {
+       "words": "itself",
+       "at": 29,
+       "gives": "SE",
+       "note": "se is the Latin word for itself"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A number occasionally equals another number, all by itself.",
+     "walkthrough": "The two uses of 'itself' do different jobs: one says what gets turned, the other is translated into Latin.",
+     "definitionFit": "Setters now and then write their hints as rhyming lines of poetry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "itself"
+    }
    }
   },
   {
@@ -595,6 +1603,34 @@
    "clue": {
     "text": "Time for difficult puzzle.",
     "enumeration": "5"
+   },
+   "solution": "LARGO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Time for difficult puzzle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Time for difficult puzzle",
+       "at": 0,
+       "note": "time in the musical sense, a marking on a score, and one at the pace a very hard puzzle would demand"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "'Time' is musical tempo, and a hard puzzle is solved at a very slow one.",
+     "definitionFit": "This Italian marking tells players to go very slowly, as solvers must with a tough crossword."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Time"
+    }
    }
   },
   {
@@ -608,6 +1644,53 @@
    "clue": {
     "text": "Out quite 14 with with wordless Xword section.",
     "enumeration": "5"
+   },
+   "solution": "ERUPT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "14",
+         "at": 10,
+         "note": "the entry at 14 across is the short form of 'reversed', so the letters run backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "quite",
+         "at": 4,
+         "gives": "PURE",
+         "note": "pure can mean utter or complete, matching quite"
+        }
+       ]
+      },
+      {
+       "words": "wordless Xword section",
+       "at": 23,
+       "gives": "T",
+       "note": "take 'word' from Xword and a cross is left; T is the tau cross, and a T-section is a shape in engineering"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An editor is annoyed to receive a part of the crossword with no words in it.",
+     "walkthrough": "The definition uses 'out' as a verb, to come bursting into the open.",
+     "definitionFit": "To break out suddenly, as a volcano or a rash does, is to do this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Out"
+    }
    }
   },
   {
@@ -624,6 +1707,12 @@
     "asPrinted": [
      "end."
     ]
+   },
+   "solution": "IDOL",
+   "annotationWithheld": {
+    "why": "Same beginning, same middle, 36 end end. The clue describes the letters of IDOL in turn, but no word defines it and 'same middle' is not explained",
+    "clue": "Same beginning, same middle, 36 end end.",
+    "answer": "IDOL"
    }
   },
   {
@@ -637,6 +1726,42 @@
    "clue": {
     "text": "One accustomed to correct puzzler's wiles.",
     "enumeration": "4"
+   },
+   "solution": "USER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One accustomed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to correct",
+       "at": 15,
+       "note": "correcting something means putting it right, so the letters are put into a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "puzzler's wiles",
+       "at": 26,
+       "gives": "RUSE",
+       "note": "a ruse is a trick of the sort a crossword setter plays"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An experienced editor is good at spotting a setter's tricks.",
+     "walkthrough": "'Accustomed to' tempts you to read on, but the definition stops before 'to'.",
+     "definitionFit": "A person habitually employing something is in the way of it, as in the old sense 'used to'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "correct"
+    }
    }
   },
   {
@@ -650,6 +1775,47 @@
    "clue": {
     "text": "Mar a this for puzzler who did much and is much.",
     "enumeration": "6"
+   },
+   "solution": "QUOTED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "who did much and is much",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "this for",
+       "at": 6,
+       "note": "the word you want, put with the neighbouring letters, is exchanged for a name made of the same letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "puzzler",
+       "at": 15,
+       "gives": "TORQUEMADA",
+       "note": "Torquemada was the pseudonym of Edward Powys Mathers, the Observer's pioneering setter of cryptic crosswords"
+      },
+      {
+       "words": "Mar a",
+       "at": 0,
+       "note": "used as printed, for its letters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A setter with a great output deserves to have something spoiled.",
+     "walkthrough": "The last words want the answer supplied: the setter cited others a great deal, and is cited a great deal now.",
+     "definitionFit": "Someone whose words are often repeated by others is much cited in this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mar"
+    }
    }
   },
   {
@@ -663,6 +1829,12 @@
    "clue": {
     "text": "Essences express opinion of Latin Xwords lacking perception.",
     "enumeration": "5"
+   },
+   "solution": "ENTIA",
+   "annotationWithheld": {
+    "why": "Essences express opinion of Latin Xwords lacking perception. 'Essences' defines ENTIA, but the wordplay in the rest of the clue is not found",
+    "clue": "Essences express opinion of Latin Xwords lacking perception.",
+    "answer": "ENTIA"
    }
   },
   {
@@ -689,6 +1861,34 @@
    "clue": {
     "text": "Xwords ? Plurally also crossed.",
     "enumeration": "5"
+   },
+   "solution": "SWORD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Xwords ? Plurally also crossed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Xwords ? Plurally also crossed",
+       "at": 0,
+       "note": "say X as 'cross': a setter crosses entries in a grid, and two fighters cross a pair of these weapons"
+      }
+     ]
+    },
+    "explanation": {
+     "walkthrough": "The letters of 'words' also rearrange to give the answer, a second link between the two crossed things.",
+     "definitionFit": "Duellists are said to cross these blades, just as a setter crosses words."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "crossed"
+    }
    }
   },
   {
@@ -702,6 +1902,71 @@
    "clue": {
     "text": "Irregularity of how 19, 3, 4, 1A, 42 are 23.",
     "enumeration": "5"
+   },
+   "solution": "ATAXY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Irregularity",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "last",
+     "indicators": [
+      {
+       "text": "of how",
+       "at": 13,
+       "note": "how points to the manner in which each entry behaves, namely at its close"
+      },
+      {
+       "text": "are 23",
+       "at": 37,
+       "note": "23 across means finished, so what counts is the letter each word finishes with"
+      }
+     ],
+     "parts": [
+      {
+       "words": "19",
+       "at": 20,
+       "gives": "OSTIA",
+       "note": "the entry at 19 across"
+      },
+      {
+       "words": "3",
+       "at": 24,
+       "gives": "LIST",
+       "note": "the entry at 3 down"
+      },
+      {
+       "words": "4",
+       "at": 27,
+       "gives": "ORYZA",
+       "note": "the entry at 4 down"
+      },
+      {
+       "words": "1A",
+       "at": 30,
+       "gives": "PULLOX",
+       "note": "the entry at 1 across"
+      },
+      {
+       "words": "42",
+       "at": 34,
+       "gives": "DELAY",
+       "note": "the entry at 42 across"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is not quite right about the way several matters were concluded.",
+     "walkthrough": "Every number is a light in the grid, to be filled in before this one can be read.",
+     "definitionFit": "In medicine it is a lack of order in bodily movements, from Greek for 'without arrangement'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Irregularity"
+    }
    }
   },
   {
@@ -715,6 +1980,12 @@
    "clue": {
     "text": "Way puzzle is solved after sea trip ?",
     "enumeration": "6"
+   },
+   "solution": "DETOUR",
+   "annotationWithheld": {
+    "why": "Way puzzle is solved after sea trip ? 'Way' defines DETOUR, but how 'puzzle is solved after sea trip' gives its letters is not found",
+    "clue": "Way puzzle is solved after sea trip ?",
+    "answer": "DETOUR"
    }
   },
   {
@@ -728,6 +1999,12 @@
    "clue": {
     "text": "Shun this clue.",
     "enumeration": "5"
+   },
+   "solution": "EVITE",
+   "annotationWithheld": {
+    "why": "Shun this clue. 'Shun' defines EVITE, but no wordplay is found in 'this clue'",
+    "clue": "Shun this clue.",
+    "answer": "EVITE"
    }
   },
   {
@@ -742,10 +2019,46 @@
     "text": "Source of puzzler, perhaps of 1, 35 and 5, 35.",
     "enumeration": "5,3"
    },
+   "solution": "OLDER",
    "group": [
     "33-down",
     "39-down"
-   ]
+   ],
+   "annotation": {
+    "definitions": [
+     {
+      "text": "perhaps of 1, 35 and 5, 35",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Source of",
+       "at": 0,
+       "note": "a source is what something is made from, so these letters are the raw material of the name"
+      }
+     ],
+     "parts": [
+      {
+       "words": "puzzler",
+       "at": 10,
+       "gives": "DOGGEREL",
+       "note": "Doggerel was the pseudonym of a crossword setter"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The origin of one solver, or possibly of several, is being traced.",
+     "walkthrough": "Rearranged, 1 and 5 across are Pollux and Castor, sons of Leda, who in Greek myth were hatched.",
+     "definitionFit": "Leda laid two in the myth, and the twins Castor and Pollux may have come from the first."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Source"
+    }
+   }
   },
   {
    "number": 35,
@@ -757,7 +2070,8 @@
    "length": 4,
    "clue": {
     "missing": true
-   }
+   },
+   "solution": "ANAG"
   },
   {
    "number": 37,
@@ -770,6 +2084,42 @@
    "clue": {
     "text": "18s of old ; ' a single ' this 14 ' were the 18 '.",
     "enumeration": "4"
+   },
+   "solution": "FILA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "18s of old",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "14 ' were the 18",
+       "at": 31,
+       "note": "the entry at 14 across is the short form of 'reversed', so the letters run backwards; the other words finish the quotation"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a single ' this",
+       "at": 15,
+       "gives": "ALIF",
+       "note": "from FitzGerald's Rubaiyat of Omar Khayyam: 'Yes; and a single Alif were the clue'; alif is the first letter of the Arabic alphabet"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hints from long ago are linked with a half-remembered line of poetry.",
+     "walkthrough": "The first hint of this kind was the ball of thread that led Theseus out of the labyrinth, and the Latin for threads is wanted.",
+     "definitionFit": "It is Latin for threads, and a thread was the original guide through the maze."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "single"
+    }
    }
   },
   {
@@ -782,7 +2132,8 @@
    "length": 3,
    "clue": {
     "text": "See 33"
-   }
+   },
+   "solution": "EGG"
   },
   {
    "number": 40,
@@ -795,6 +2146,42 @@
    "clue": {
     "text": "Food consumed by 5.",
     "enumeration": "3"
+   },
+   "solution": "OAT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Food",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "consumed by",
+       "at": 5,
+       "note": "something consumed is inside whoever ate it, so look within the word"
+      }
+     ],
+     "parts": [
+      {
+       "words": "5",
+       "at": 17,
+       "gives": "CROATS",
+       "note": "the entry at 5 across, a European people"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Five people have eaten a meal.",
+     "walkthrough": "The number is not a head-count but the entry at 5 across.",
+     "definitionFit": "It is a cereal grain, eaten as porridge and fed to horses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "consumed"
+    }
    }
   }
  ]
