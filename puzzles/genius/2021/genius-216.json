@@ -25,7 +25,8 @@
   "check": "grid and clues read from the Guardian's printable PDF, its numbering matching the clue list; each light's entry one fifteensquared prints for it, the only choice of them whose crossings all agree; an entry not its answer carries the answer as its alteration's `from`"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -81,7 +82,6 @@
      "definitionFit": "Hanging a rug over a line and thrashing it with a stick is a vigorous, almost violent, household cleaning method."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "brutal"
@@ -117,59 +117,67 @@
      }
     ],
     "wordplay": {
-     "op": "container",
+     "op": "charade",
      "indicators": [
       {
-       "text": "arresting",
-       "note": "to arrest someone is to hold them, so the agent holds the next piece inside"
+       "text": "trailing",
+       "at": 16,
+       "note": "trailing means following behind, so what is mentioned first is placed later"
       }
      ],
      "parts": [
       {
-       "op": "charade",
+       "words": "international",
+       "at": 25,
+       "gives": "I",
+       "note": "I is the abbreviation for international, as in IOC"
+      },
+      {
+       "words": "prisoner",
+       "at": 39,
+       "gives": "CON",
+       "note": "a con, short for convict, is someone serving time in jail"
+      },
+      {
+       "words": "Single",
+       "at": 0,
+       "gives": "I",
+       "note": "single means one, written as the Roman numeral I"
+      },
+      {
+       "op": "container",
        "indicators": [
         {
-         "text": "trailing",
-         "note": "something trailing comes behind, so the agent goes after the earlier pieces"
+         "text": "arresting",
+         "at": 49,
+         "note": "arresting means seizing and holding, so one piece is kept within another"
         }
        ],
        "parts": [
         {
-         "words": "international",
-         "gives": "I"
-        },
-        {
-         "words": "prisoner",
-         "gives": "CON",
-         "note": "a con is a convict"
-        },
-        {
-         "words": "Single",
-         "gives": "I",
-         "note": "I is the Roman numeral for a single unit"
-        },
-        {
          "words": "US agent",
+         "at": 7,
          "gives": "FED",
-         "note": "a fed is an FBI agent in American slang"
+         "note": "a Fed is an American federal agent, such as an FBI officer"
+        },
+        {
+         "words": "one",
+         "at": 59,
+         "gives": "I",
+         "note": "one is written as the Roman numeral I"
         }
        ]
-      },
-      {
-       "words": "one",
-       "gives": "I",
-       "note": "the Roman numeral for one"
       }
      ]
     },
     "explanation": {
-     "surface": "A spy story: an American agent tailing a foreign prisoner and arresting someone, all on a computer screen.",
-     "walkthrough": "The preamble sorts every down answer's letters into alphabetical order before entry, so ICONIFIED goes in as CDEFIIINO.",
-     "definitionFit": "When a computer window is minimised to a small desktop symbol it is iconified, shrunk from full display to a tiny picture."
+     "surface": "A lone American lawman follows a foreign convict and detains someone humbled while a computer was running checks.",
+     "walkthrough": "'Arresting one' sounds like the agent detaining a suspect, and 'screening' like a security check; here the screening is simply what a computer monitor shows.",
+     "definitionFit": "On a computer, a window shrunk to a small clickable symbol on the display has been treated this way."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
+     "joke": "pun",
      "misdirectedWord": "screening"
     }
    }
@@ -244,7 +252,6 @@
      "definitionFit": "A tryst is an arranged meeting, especially a secret romantic one between lovers."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "weight"
     }
@@ -305,7 +312,6 @@
      "definitionFit": "Something golden in hue is somewhat yellow, which is what the adjective yellowy describes."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "ring"
     }
@@ -356,7 +362,11 @@
        "words": "Drink",
        "at": 0,
        "gives": "BURTON",
-       "note": "a burton is a drink, from the Burton ales (as in 'gone for a burton')"
+       "note": "a burton is a strong dark English ale, and so a glass of it"
+      },
+      {
+       "words": "up",
+       "at": 6
       },
       {
        "op": "anagram",
@@ -364,14 +374,10 @@
         {
          "text": "unexpectedly",
          "at": 14,
-         "note": "unexpectedly suggests things turning out in a surprising order, so the letters of 'up, not' are rearranged"
+         "note": "unexpectedly means not in the way foreseen, so the letters turn up in a different order"
         }
        ],
        "parts": [
-        {
-         "words": "up",
-         "at": 6
-        },
         {
          "words": "not",
          "at": 10
@@ -382,17 +388,16 @@
        "words": "split",
        "at": 32,
        "gives": "RENT",
-       "note": "split as a noun means a tear, a rent"
+       "note": "split, as a past tense or an adjective, means torn"
       }
      ]
     },
     "explanation": {
-     "surface": "Someone drinks up, not surprisingly, and leaves town in a hurry.",
-     "walkthrough": "Burton is an old name for beer from this Staffordshire brewing town, hence 'gone for a burton'; 'unexpectedly' scrambles UP NOT into UPONT.",
-     "definitionFit": "Burton upon Trent is an English market town in Staffordshire famous for brewing beer."
+     "surface": "Someone finishes a drink, as anyone would have predicted, and then leaves while still in town.",
+     "walkthrough": "'Not unexpectedly' reads as one phrase meaning 'as you would guess', but the comma hides a break: 'not' is raw material and only 'unexpectedly' gives an instruction.",
+     "definitionFit": "This is a place in Staffordshire, in the English Midlands, long famous for its breweries."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "split"
     }
@@ -449,7 +454,6 @@
      "definitionFit": "A coal merchant's delivery man carries fuel to houses in heavy sacks on his back."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "sacks"
@@ -539,7 +543,6 @@
      "definitionFit": "Triumviri is the Latin plural for a ruling board of three men, as in the Roman triumvirates."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Repeatedly"
     }
@@ -600,7 +603,6 @@
      "definitionFit": "The going rate is the accepted or current one, so going works as an adjective meaning prevailing."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "sporting"
     }
@@ -662,7 +664,6 @@
      "definitionFit": "Festal means relating to a feast or festival, hence merry and celebratory in mood."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "stop"
     }
@@ -721,7 +722,6 @@
      "definitionFit": "Noctilio is the genus of bulldog or fishing bats of tropical America."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Bat"
     }
@@ -767,7 +767,6 @@
      "definitionFit": "An oily manner is ingratiating and insincerely flattering, the same unctuous charm as smarm."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "ousted"
     }
@@ -813,7 +812,6 @@
      "definitionFit": "A car's side-mounted reflector lets the driver see vehicles approaching from behind before changing lanes."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "follows"
@@ -864,7 +862,6 @@
      "definitionFit": "Something likely, or promising, shows signs of future success, as with a likely candidate."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "jumping"
     }
@@ -935,7 +932,6 @@
      "definitionFit": "To pigeon someone is an old word for duping or swindling them, as one fleeces a gullible 'pigeon'."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "swine"
     }
@@ -998,7 +994,6 @@
      "definitionFit": "Odontoid means toothlike in form, as with the peg-shaped bony process of the second neck vertebra."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Like"
@@ -1094,7 +1089,6 @@
      "definitionFit": "Noxious means harmful or poisonous, so the adverb describes acting in a damaging way."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "intercepting"
     }
@@ -1162,7 +1156,6 @@
      "definitionFit": "Longhair is a dated, mildly mocking label for an intellectual or lover of classical music."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "record"
     }
@@ -1244,7 +1237,6 @@
      "definitionFit": "The Maghreb is the Arabic name for north-west Africa: Morocco, Algeria, Tunisia and sometimes Libya."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "Climbing"
     }
@@ -1297,7 +1289,6 @@
      "definitionFit": "A divine is a noun for a cleric or scholar learned in theology."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "without"
     }
@@ -1368,7 +1359,6 @@
      "definitionFit": "Dottrel, a variant spelling of dotterel, is old slang for a dupe or simpleton, after the bird's supposed foolish tameness."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "Durrell"
     }
@@ -1437,7 +1427,6 @@
      "definitionFit": "Occidental refers to the West, as opposed to oriental for the East."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "ground"
     }
@@ -1492,7 +1481,6 @@
      "definitionFit": "In law a chose is a piece of personal property, as in chose in action, borrowed from French."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "about"
     }
@@ -1543,7 +1531,6 @@
      "definitionFit": "A boor is a crude, ill-mannered person, and a philistine is someone hostile to culture."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false
     }
    }
@@ -1618,7 +1605,6 @@
      "definitionFit": "Ebbed means receded or declined, as the tide or someone's strength sinks away."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "plot"
     }
@@ -1670,7 +1656,6 @@
      "definitionFit": "The whinchat is a small brown chat of European heaths and meadows, a songbird."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "covers"
     }
@@ -1729,7 +1714,6 @@
      "definitionFit": "A radius is a straight line from a circle's centre to its rim, as each spoke of a wheel is."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "Spoke"
@@ -1776,7 +1760,6 @@
      "definitionFit": "Subtlety pushed to an extreme is overrefinement, the over-fine distinctions a superior manservant might make."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "butlers"
     }

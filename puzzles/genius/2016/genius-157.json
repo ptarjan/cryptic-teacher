@@ -25,7 +25,8 @@
   "check": "grid and clues read from the Guardian's printable PDF, its numbering matching the clue list; every fifteensquared answer written into it with each crossing agreeing"
  },
  "annotatedBy": [
-  "claude-opus-5-5"
+  "claude-opus-5-5",
+  "claude-opus-5-6"
  ],
  "entries": [
   {
@@ -75,7 +76,6 @@
      "definitionFit": "To guard is to protect, which is what shields means as a verb."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "department's"
     }
@@ -137,7 +137,6 @@
      "definitionFit": "The universe is the whole of existence, all there is."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "verb"
     }
@@ -196,7 +195,6 @@
      "definitionFit": "A satellite is a hanger-on or dependent that trails after someone more powerful."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "joke": "pun",
      "misdirectedWord": "leaning"
@@ -270,7 +268,6 @@
      "definitionFit": "Victrix is Latin for a female conqueror, so it names a winner."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "failing"
     }
@@ -325,7 +322,6 @@
      "definitionFit": "Cocoa is a hot chocolate beverage."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "are"
     }
@@ -378,7 +374,6 @@
      "definitionFit": "To ravage is to devastate or lay waste."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "fashion"
     }
@@ -458,7 +453,6 @@
      "definitionFit": "Asphyxia, suffocation from lack of oxygen, is often fatal."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "axes"
@@ -494,56 +488,59 @@
      }
     ],
     "wordplay": {
-     "op": "deletion",
-     "indicators": [
-      {
-       "text": "not back",
-       "note": "without its back end, the word loses its final letter"
-      }
-     ],
+     "op": "charade",
      "parts": [
       {
-       "op": "charade",
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "Extremely",
+         "at": 0,
+         "note": "extremely points to the extremes of a word, so only its first and last letters are kept"
+        }
+       ],
        "parts": [
         {
-         "op": "outer",
-         "indicators": [
-          {
-           "text": "Extremely",
-           "note": "extremely points to the extremes of a word, its first and last letters"
-          }
-         ],
-         "parts": [
-          {
-           "words": "insalubrious",
-           "note": "the outside letters of insalubrious"
-          }
-         ]
-        },
-        {
-         "words": "brown",
-         "gives": "TAN",
-         "note": "tan is a light brown"
-        },
-        {
-         "words": "animal",
-         "gives": "BULL",
-         "note": "a bull is an animal"
+         "words": "insalubrious",
+         "at": 10
         }
        ]
       },
       {
-       "gives": "L"
+       "words": "brown",
+       "at": 23,
+       "gives": "TAN",
+       "note": "tan is a light brown colour"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "not back",
+         "at": 36,
+         "note": "not back means going without the back part, so a word loses its final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "animal",
+         "at": 29,
+         "gives": "BULL",
+         "note": "a bull is a male cow"
+        },
+        {
+         "gives": "L"
+        }
+       ]
       }
      ]
     },
     "explanation": {
-     "surface": "A grubby brown beast in an urban street, oddly unable to turn round.",
-     "walkthrough": "The clue gives ISTANBUL, entered backwards under the preamble's rule.",
-     "definitionFit": "Istanbul is Turkey's largest city, on the Bosphorus."
+     "surface": "A filthy brown creature has failed to return to town.",
+     "walkthrough": "'Not back' sounds like an animal still out roaming; here the back is the tail end of a word, and it is missing.",
+     "definitionFit": "Turkey's largest metropolis, once called Constantinople, straddles Europe and Asia."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "back"
     }
@@ -609,7 +606,6 @@
      "definitionFit": "The Mikado was a title for the Emperor of Japan, a ruler in the Far East."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "Novel"
     }
@@ -656,7 +652,6 @@
      "definitionFit": "Something revolutionary is radically new, as a novel idea is."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "novel"
     }
@@ -727,7 +722,6 @@
      "definitionFit": "To linearise is to arrange things in a line, one after another."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "lives"
     }
@@ -785,7 +779,6 @@
      "definitionFit": "A Vespa is an Italian motor scooter, a kind of vehicle."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "recess"
     }
@@ -852,7 +845,6 @@
      "definitionFit": "A subcellar is a cellar below another cellar, a room below ground."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "merchant"
     }
@@ -900,7 +892,6 @@
      "definitionFit": "A name tag is a badge identifying its wearer."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "Return"
     }
@@ -955,7 +946,6 @@
      "definitionFit": "Titicaca is the large lake on the border of Peru and Bolivia."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "around"
     }
@@ -1034,7 +1024,6 @@
      "definitionFit": "To wage war is to fight, to engage in combat as a verb."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "untrained"
     }
@@ -1125,7 +1114,6 @@
      "definitionFit": "Kamikaze pilots flew suicide missions, so the word names anyone recklessly self-destructive."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "shock"
     }
@@ -1189,7 +1177,6 @@
      "definitionFit": "Deep-set eyes are sunk well into the face, a common description of eyes."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "misdirectedWord": "Eyes"
     }
@@ -1259,7 +1246,6 @@
      "definitionFit": "Lanai is one of the islands of Hawaii."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "capital"
     }
@@ -1311,7 +1297,6 @@
      "definitionFit": "Altair is the brightest star in the constellation Aquila."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "Heavenly"
@@ -1371,7 +1356,6 @@
      "definitionFit": "To be assaulted is to be attacked or physically mistreated."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "travelling"
     }
@@ -1418,7 +1402,6 @@
      "definitionFit": "A sentry keeps watch, and a watch is also the person on guard."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "forward"
     }
@@ -1465,7 +1448,6 @@
      "definitionFit": "The potoo is a nocturnal bird of tropical America."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": false,
      "misdirectedWord": "grass"
     }
@@ -1528,7 +1510,6 @@
      "definitionFit": "Introspection is looking inward at one's own thoughts, a form of brooding."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "piece"
     }
@@ -1588,7 +1569,6 @@
      "definitionFit": "An origin is the beginning or source of something."
     },
     "features": {
-     "answerInScene": false,
      "aptDefinition": false,
      "misdirectedWord": "fix"
     }
@@ -1667,7 +1647,6 @@
      "definitionFit": "Treasure and angel are both terms of endearment for a beloved, helpful person."
     },
     "features": {
-     "answerInScene": true,
      "aptDefinition": true,
      "joke": "pun",
      "misdirectedWord": "angel"
