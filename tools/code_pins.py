@@ -223,7 +223,8 @@ STANDS = {
     "716394cfb7e4b3f2": "4ba31879fae76710",  # file_gale_listener's join_key
     # The counts a preamble alters are let off light by light, as their row says, no longer the whole page. Only pages in
     # the table, looked up by puzzle id, are judged otherwise, when a typed puzzle is filed or checked, never as a scan is
-    # read or joined. So no read or join changes.
-    "36ac02216ccc9177": "091804815e438dfb",  # the readKey: laptop_ocr.read_key, warm_first
+    # read or joined; the date checks (integrity_dates) that moved with them judge a filed puzzle too. So no read or join
+    # changes. The readKey is the one warm_first._own_read_key hashes, by read_edition's reach.
+    "795e2f658ec8c329": "091804815e438dfb",  # the readKey: laptop_ocr.read_key, warm_first
     "4d601c95032c1a9b": "52284f98c3f1cb89",  # file_gale_listener's join_key
 }
