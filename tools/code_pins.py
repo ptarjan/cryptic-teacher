@@ -171,14 +171,35 @@ STANDS = {
     # moves them.
     "9240f9c106cbe457": "091804815e438dfb",  # the readKey: laptop_ocr.read_key, warm_first
     "a786b1b7b060ead5": "52284f98c3f1cb89",  # file_gale_listener's join_key
+    # puzzle_integrity checks a `marked` square's text and shading (619d0d871e8): only a typed page (MARKS_SEEN) has any, so
+    # no scanned page's reading or join changes.
+    "f5048c9d49ceb413": "091804815e438dfb",  # the readKey: laptop_ocr.read_key, warm_first
+    "e8b74da4d1191ea2": "52284f98c3f1cb89",  # file_gale_listener's join_key
+    # The same, with source_rows.COUNTS_STATED reading more ways a preamble says a count is not the light's length: with
+    # master's source_rows.py the tree computes the keys above, and the rule, old against new, differs on none of the 820
+    # preambles filed or in tools/data/preambles.json.
+    "25ad9f51863814f1": "091804815e438dfb",  # the readKey: laptop_ocr.read_key, warm_first
+    "ad8b38375b061ffa": "52284f98c3f1cb89",  # file_gale_listener's join_key
+    # puzzle_integrity.check_length takes a count of squares where a light has a `split` (aaa4987637f), and content_hash
+    # adds the clues printed off the grid (`offGrid`): no scanned page's reading has either. So no read or join changes.
+    "197763199a46333d": "091804815e438dfb",  # the readKey: laptop_ocr.read_key, warm_first
+    "194ce3ff894c1506": "52284f98c3f1cb89",  # file_gale_listener's join_key
     # puzzle_write.check_not_copy also refuses a new book or newspaper id whose clues are the other's cut short (cut_copies).
     # It is asked when a puzzle is filed, never while a page is read or joined. So no read or join changes.
     "28f42fc0f9471517": "f53a9f5697b268e0",  # the readKey: laptop_ocr.read_key, warm_first
     "93c0b46374c5e401": "063db360834da9f8",  # file_gale_listener's join_key
+    # The three rules above together (marked squares, split and off-grid lights, cut_copies), on one tree.
+    "7617337dba81d572": "091804815e438dfb",  # the readKey: laptop_ocr.read_key, warm_first
+    "cb51afe33db16cd9": "52284f98c3f1cb89",  # file_gale_listener's join_key
     # source_rows.counts_waived also waives the counts of the ten pages tools/data/listener_counts_altered.tsv names, looked up
     # by puzzle id, and errata.CORRECTED no longer takes "corrected letters" or "corrected misprints" for an erratum: old
     # against new, no preamble of tools/data/preambles.json with "corrected" in it differs. So no other page's read or join
     # changes.
     "92c0362d1cdd7ecc": "091804815e438dfb",  # the readKey: laptop_ocr.read_key, warm_first
     "2e61f6a40f227e49": "52284f98c3f1cb89",  # file_gale_listener's join_key
+    # Rules for typed pages on top of the above (more preamble wordings in source_rows.COUNTS_STATED, square labels and
+    # clueless lights in puzzle_integrity.py, rows in the Listener tables looked up by puzzle id): asked when a typed
+    # puzzle is filed or checked, never of a scanned page's own reading. So no read or join changes.
+    "7c8e175476054840": "091804815e438dfb",  # the readKey: laptop_ocr.read_key, warm_first
+    "4cad7d6d71ed43bb": "52284f98c3f1cb89",  # file_gale_listener's join_key
 }

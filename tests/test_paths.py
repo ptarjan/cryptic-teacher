@@ -172,4 +172,14 @@ for bad in ("1, 1", '1 "ABCD"', '1 ""', "1 tinted"):
     except ValueError:
         check(f"a row of marks {bad!r} is refused", True)
 
+heads = ["ZONE ONE, Across then Down."] * 2
+check("agreeing typed headings end the preamble, once", all(
+    file_typed_pages.headed_preamble(p, heads) == ("Three zones. ZONE ONE, Across then Down.", None)
+    for p in ("Three zones.", "Three zones. ZONE ONE, Across then Down.")))
+check("one reading of the headings, two that differ, or no preamble hold the page", all(
+    file_typed_pages.headed_preamble(p, h)[0] is None and file_typed_pages.headed_preamble(p, h)[1].startswith("held")
+    for p, h in (("Three zones.", heads[:1]), ("Three zones.", [heads[0], "ZONE TWO."]), (None, heads))))
+check("every typed heading has two agreeing readings", all(
+    len(h) == 2 and h[0] == h[1] for h in file_typed_pages.seen_headings().values()))
+
 sys.exit(1 if fails else 0)

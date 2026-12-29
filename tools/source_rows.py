@@ -291,7 +291,29 @@ COUNTS_STATED = re.compile(
     # Abroad": the printed solution has seven squares for its Canada (12))
     r"|\blights?\b[^.]{0,80}?\bentered\b[^.]{0,40}?\bin accordance with the instructions?\s+(?:\w+\s+){0,2}?(?:in|by) the title\b"
     # or that the count is of a hidden word taken out before entry (Listener 2201)
-    r"|\bnumbers\s+after\s+clues\s+indicate\s+the\s+lengths\s+of\s+hidden\s+words\s+to\s+be\s+discarded\b")
+    r"|\bnumbers\s+after\s+clues\s+indicate\s+the\s+lengths\s+of\s+hidden\s+words\s+to\s+be\s+discarded\b"
+    # or that the brackets count something other than the light: "Figures in brackets refer to the words indicated by
+    # the clues", "Numbers in brackets refer to first names", "...to the length of the untreated light"
+    r"|\b(?:numbers?|figures?)\s+in\s+brackets\s+refers?\s+to\s+(?:the\s+words\s+indicated\b|first\s+names\b"
+    r"|the\s+length\s+of\s+the\s+untreated\b|the\s+position\s+of\b)"
+    r"|\blengths\s+of\s+all\s+three\s+words\b"
+    r"|\blead\s+to\s+the\s+title\s+of\b[^.]{0,40}?\bas\s+indicated\s+in\s+parentheses\b"
+    # or that answers go into the diagram in another size than their letters
+    r"|\banswers?\b[^.]{0,40}?\b(?:written|inserted|entered)\b[^.]{0,30}?\b(?:in\s+half\s+as\s+many\s+squares"
+    r"|in\s+(?:Roman|Arabic)\s+numerals)\b"
+    r"|\b(?:each|every)\s+answer\s+loses\b[^.]{0,40}?\bwhen\s+(?:inserted|entered)\b"
+    r"|\bfrom\s+the\s+(?:solution|answer)\s+to\s+each\s+clue\s+remove\b"
+    r"|\bnot\s+in\s+every\s+case\b[^.]{0,30}?\b(?:solution|answer)\s+that\s+(?:has|is)\s+to\s+be\s+entered\b"
+    r"|\b(?:letters|axis)\s+of\s+a\s+clued\s+word\b"
+    r"|\bundergone\s+by\s+the\s+answer\s+before\s+entry\b"
+    # or that the answer is longer than its squares, the count is of the answer before letters are dropped, of
+    # an intermediate word or of two words worked on before entry, or is not a letter count at all
+    r"|\bnumber\s+of\s+letters\b[^.]{0,80}?\bexceeds\s+the\s+number\s+of\s+squares\b"
+    r"|\bnumbers?\s+after\s+each\s+clue\b[^.]{0,80}?\bbefore\s+omission\b"
+    r"|\bintermediate\s+word\s+having\s+the\s+number\s+of\s+letters\s+shown\b"
+    r"|\btwo\s+words\b[^.]{0,40}?\bof\s+the\s+number\s+of\s+letters\s+shown\b"
+    r"|\b(?:numbers|figures)\s+in\s+brackets\b[^.]{0,40}?\bgive\s+the\s+alphabetical\s+sum\b"
+    r"|\bletters\b[^.]{0,100}?\bare\s+omitted\s+from\s+(?:each|every)\s+(?:light|answer)\b")
 
 
 def counts_waived(puzzle):

@@ -150,6 +150,16 @@ def right_edge(fa, edition, verdict, hit):
 
 #: A typed clue line: "A 1 the clue (4, 3)".
 TYPED = re.compile(r"^([AD]) (\d{1,2})(?: |(?=[&,]))\s*(.*\S)\s*$")
+#: A side letter printed against the number, "12R. Subversion" typed "A 12R Subversion": the number is 12 and the letter
+#: opens the clue, as where typed apart ("A 12 R. Subversion"; file_typed_pages.side_letters).
+GLUED_SIDE = re.compile(r"^([AD] \d{1,2})R\.?(?= )")
+
+
+def apart(line):
+    """`line` stripped, with a side letter typed against its number set apart from it (GLUED_SIDE)."""
+    return GLUED_SIDE.sub(r"\1 R.", line.strip())
+
+
 #: A printed number typed alone, its line holding no words.
 BARE = re.compile(r"^[AD] \d{1,2}$")
 #: The count a typed clue ends with: an apostrophe ("5'1,4") and a colon ("3,2,6:4,2,3") are marks a paper prints, and a
@@ -179,7 +189,7 @@ def typed_clues(paths, moved=None):
                 return None, "reader: " + line[:100]
             if BARE.match(line.strip()) and path.with_suffix(".numbers").exists():
                 continue  # a number the page prints with no words: no clue there, for printed_lights to hold to the page
-            m = TYPED.match(line.strip())
+            m = TYPED.match(apart(line))
             if not m:
                 return None, f"not a clue line: {line[:80]!r}"
             said = re.sub(r"\((\d{1,2})\s*&\s*(\d{1,2})\)$", r"(\1,\2)", m.group(3))  # "(5 & 5)", a linked pair's
@@ -207,7 +217,7 @@ def typed_twice(path, moved=None):
     `moved` as typed_clues takes it: a line it sends to another light's number lies over no line of this one."""
     said = {}
     for line in path.read_text(encoding="utf-8").splitlines():
-        if m := TYPED.match(line.strip()):
+        if m := TYPED.match(apart(line)):
             light = f"{int(m.group(2))}-{'across' if m.group(1) == 'A' else 'down'}"
             key = words(COUNT.sub("", m.group(3)))
             said.setdefault((moved or {}).get((light, key), light), set()).add(words(m.group(3)))
@@ -222,7 +232,7 @@ def vanishing(path, moved=None):
     """Why a clue typed in a reader's file would land nowhere unseen, or None: a numbered line that is no clue line
     ("A 18A-19B Pull by ..."), for which typed_clues sets the whole file aside and the other readers file the page without
     it, or two lines of one light in other words (typed_twice). A file that says it was CUT is no reading at all."""
-    lines = [line.strip() for line in path.read_text(encoding="utf-8").splitlines()]
+    lines = [apart(line) for line in path.read_text(encoding="utf-8").splitlines()]
     if any(line.startswith("CUT") for line in lines):
         return None
     bare = path.with_suffix(".numbers").exists()  # typed_clues': a printed number with no words is no lost clue
@@ -951,7 +961,6 @@ def main(argv=None):
         ap.error("set CT_DOWNLOADS to this machine's copy of the scans: judging reads whole pages, too much for the share")
     import file_archive_org_puzzles as fa
     import edition_commit
-    import scan_queue
     import series as series_meta
 
     def commit_of(series, dry_run):

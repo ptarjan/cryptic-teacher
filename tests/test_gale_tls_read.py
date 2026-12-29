@@ -210,3 +210,8 @@ print("ok")
 # Puzzle 3's neighbours run below No 1: the key check asks for no puzzle numbered 0 or -2
 with tempfile.TemporaryDirectory() as empty:
     t.key_verdict(3, {"entries": [_ent(1, "across", 0, 0, 3, solution="CAT")]}, {}, store=empty)
+
+# Gale types the title, and mistypes it: the number is still the citation's (No 654)
+import datetime as _dt
+assert t.cite_of('"TLS Crosseord 654. " Times Literary Supplement, 23 June 2006, p. 35.') == (654, _dt.date(2006, 6, 23))
+print("ok")

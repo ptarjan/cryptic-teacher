@@ -304,6 +304,15 @@ class Fgl:
         return {"entries": [{"number": int(k[0]), "direction": k[2:], "clue": c} for k, c in clues.items()]}, self.verdict, None
 
 
+def test_a_numbered_grid_s_counts_are_waived_where_the_preamble_says_they_differ():
+    fgl = SimpleNamespace(order=str, unlit=lambda rows: [], stray_bar=lambda rows: None)
+    rows, clues, to_usual = ["....."], {"7-across": ("Clue", "3")}, {"7-across": "1-across"}
+    assert "count does not fit" in typed.numbered_fit(fgl, rows, clues, to_usual, "")
+    said = "Some enumerations are wrong."
+    assert source_rows.counts_waived({"preamble": said})
+    assert typed.numbered_fit(fgl, rows, clues, to_usual, said) is None
+
+
 def listener(fgl, readers=2, own=(), preambles=()):
     reading = typed.listener_reading({"number": 7, "preamble": "x", "alternatives": [1], "clues": {}}, LIST, set())
     assert "alternatives" not in reading and "preamble" not in reading
@@ -312,6 +321,15 @@ def listener(fgl, readers=2, own=(), preambles=()):
 
 def lights_of(*ids):
     return {f"{n}-{'across' if d == 'a' else 'down'}" for n, d in ((i[:-1], i[-1]) for i in ids)}
+
+
+def test_a_preamble_s_count_of_lights_takes_in_the_unnumbered_runs():
+    grid = lights_of("1a", "1d", "5a", "5d", "6a", "9d", "10d", "14a")
+    blank = lights_of("1a", "5d", "6a")
+    for preamble in ("Seven lights are to be deduced.", "Seven unclued lights are related."):
+        assert typed.accounts_for(preamble, blank, grid, ["across"] * 4), preamble
+        assert not typed.accounts_for(preamble, blank, grid, ["across"] * 3), preamble
+        assert not typed.accounts_for(preamble, blank, grid), preamble
 
 
 def test_a_preamble_accounts_for_the_lights_it_names_or_counts():
@@ -824,6 +842,30 @@ def test_unclued_lights_are_laid_before_the_join_and_a_lenient_join_is_still_hel
     assert "no count that fills" in run(Sized(short))[2]
 
 
+def test_a_direction_with_no_typed_clue_holds_unless_the_page_says_all_of_it_is_unclued():
+    class Silent(Fgl):
+        def join(self, *a, **kw):
+            entries = [{"number": n, "direction": "across", "length": 5, "clue": {"missing": True}} for n in (1, 4)]
+            entries.append({"number": 2, "direction": "down", "length": 3, "clue": {"text": "Words.", "enumeration": "3"}})
+            return {"entries": entries}, {}, None
+
+    def run(*preambles):
+        reading = {"number": 7, "clues": {"2-down": {"text": "Words.", "enumeration": "3"}}}
+        return typed.listener_puzzle(Silent(), reading, [], 2, (), preambles)
+
+    some = "Six thematic five-letter across lights are unclued."
+    for preambles in ((some, some), ("Two of the across lights are unclued.",) * 2,
+                      ("All the across lights are unclued.", some)):
+        assert "no across light has a typed clue" in run(*preambles)[2], preambles
+    for said in ("All the across lights are unclued.", "Clues are normal. Across answers have no clues.",
+                 "The two unclued lights are a pair."):
+        assert run(said, said)[2] is None, said
+    # No 3639: a second list printed with no numbers, its answers placed by the solver, and missing from the typing.
+    fit = "The two unclued lights are a pair. The thematic answers must be entered where they will fit."
+    for preambles in ((fit, fit), ("The two unclued lights are a pair.", fit)):
+        assert "a list of clues may be untyped" in run(*preambles)[2], preambles
+
+
 def test_the_rows_seen_and_what_a_reader_looked_for():
     with tempfile.TemporaryDirectory() as tmp:
         rows = Path(tmp, "rows.tsv")
@@ -959,6 +1001,92 @@ def test_a_label_left_on_the_words_links_where_the_count_is_theirs():
     # an "(R)" the group cannot say keeps its label in the words (lost_print holds a puzzle that drops one)
     assert laid["40-across"]["group"] == ["40-across", "36-across"] and laid["40-across"]["text"] == clues["40-across"][0]
     assert laid["34-down"]["group"] == ["34-down", "25-down"] and laid["34-down"]["text"] == clues["34-down"][0]
+
+
+def test_a_preamble_writing_the_perimeter_leaves_its_lights_unclued():
+    rows = ["...", "...", "..."]
+    numbers = {(0, 0): 1, (0, 1): 2, (0, 2): 3, (1, 0): 4, (2, 0): 5}
+    says = "A quotation runs round the perimeter."
+    to_usual, blank, why = typed.printed_lights(rows, numbers, ["4-across", "2-down"], says, [says, says])
+    assert why is None and sorted(blank) == ["1-across", "1-down", "3-down", "5-across"], (blank, why)
+    for preamble, keys in (("The perimeter is shaded.", ["4-across", "2-down"]),
+                           (says, ["1-across", "4-across", "2-down"])):  # a perimeter light is clued: not all are unsaid
+        assert typed.printed_lights(rows, numbers, keys, preamble, [preamble, preamble])[2], (preamble, keys)
+
+
+def test_a_diagonals_number_in_a_square_that_starts_no_light():
+    """A printed number no light starts at is taken only where the preamble names a diagonal by it, and the puzzle then
+    files every printed number in its square."""
+    import puzzle_integrity
+    rows = ["...", "...", "..."]
+    numbers = {(0, 0): 1, (0, 1): 2, (0, 2): 3, (1, 0): 4, (1, 1): 5, (2, 0): 6}
+    clued = ["1-across", "4-across", "6-across", "1-down", "2-down", "3-down"]
+    says = "The diagonals 1-5 and 3-6 form a phrase."
+    to_usual, blank, why = typed.printed_lights(rows, numbers, clued, says, [says, says])
+    assert why is None and blank == [], why
+    # named with no diagonal, in no chain, in another sentence, beside a number the page does not print, or not at all
+    for preamble in ("", "Solve 1-5.", "The diagonals are a phrase. Lights 1-5 are odd.", "Diagonal 5 is a word.",
+                     "The diagonals 5-9 form a phrase.", "The diagonals 1-3 form a phrase (5-4)."):
+        assert "no clue starts at: [5]" in str(typed.printed_lights(rows, numbers, clued, preamble, [preamble] * 2)[2]), preamble
+    entries = [{"number": int(k.split("-")[0]), "direction": k.split("-")[1], "length": 3,
+                "position": {"x": x, "y": y}, "clue": {"text": k}, "solution": None}
+               for k, (y, x) in (("1-across", (0, 0)), ("4-across", (1, 0)), ("5-across", (2, 0)),
+                                 ("1-down", (0, 0)), ("2-down", (0, 1)), ("3-down", (0, 2)))]
+    puzzle = {"id": "listener-1", "dimensions": {"cols": 3, "rows": 3}, "bars": rows, "entries": entries,
+              "preamble": says}
+    typed.numbered_as_printed(puzzle, rows, to_usual, blank, numbers)
+    assert puzzle["squareLabels"] == [["1", "2", "3"], ["4", "5", ""], ["6", "", ""]]
+    assert [e["number"] for e in puzzle["entries"]] == [1, 4, 6, 1, 2, 3]
+    for check in (puzzle_integrity.check_numbering, puzzle_integrity.check_paths):
+        flags = []
+        check(puzzle, flags)
+        assert not flags, flags
+    for wrong in ({**puzzle, "preamble": "Solve."}, {**puzzle, "squareLabels": [["1", "2", "3"], ["4", "7", ""], ["6", "", ""]]}):
+        flags = []
+        puzzle_integrity.check_paths(wrong, flags)
+        assert flags, wrong
+    flags = []
+    puzzle_integrity.check_numbering({**puzzle, "squareLabels": [["1", "2", "3"], ["7", "5", ""], ["6", "", ""]]}, flags)
+    assert flags
+
+
+def test_a_run_of_two_with_no_number_and_no_clue_is_a_light_only_where_counted():
+    # the second row is two squares and one: no number is printed at them, and both are crossed by clued lights
+    grid = ["...", ".r.", "..."]
+    at = {(0, 0): 1, (0, 1): 2, (0, 2): 3, (2, 0): 4}
+    keys = ["1-across", "4-across", "1-down", "2-down", "3-down"]
+    run = [("across", ((1, 0), (1, 1)))]
+    assert typed.idle_twos(grid, at, keys, ["Solve."]) == run
+    for preambles in ([], [""], ["Solve.", "Two lights are unclued."], ["Some lights have no clues."],
+                      ["The other lights are not numbered."], ["The four unnumbered lights are a set."]):
+        assert typed.idle_twos(grid, at, keys, preambles) == [], preambles
+    # a square of it in no clued light, or a number printed at it: it stays a light
+    assert typed.idle_twos(grid, at, [k for k in keys if k != "2-down"], ["Solve."]) == []
+    assert typed.idle_twos(grid, {**at, (1, 0): 4, (2, 0): 5}, ["1-across", "5-across", *keys[2:]], ["Solve."]) == []
+    says = "Some lights are unclued."
+    # kept as a light, it is one with no clue: the numbers run without a gap, so none can be printed for it
+    assert typed.printed_lights(grid, at, keys, says, [says, says])[1:] == (["4-across"], None)
+    counted = "The one unclued light is a word."
+    assert typed.printed_lights(grid, at, keys, counted, [counted, counted])[2] is None
+
+
+def test_a_preamble_that_says_the_count_is_not_the_lights_waives_it():
+    import source_rows
+    said = ["The required number of letters, as indicated in brackets after each clue, exceeds the number of squares.",
+            "The number after each clue represents the number of letters in the light before omission of the letters.",
+            "The clue leads to an intermediate word having the number of letters shown in brackets.",
+            "Each clue leads to two words, say A and B, of the number of letters shown.",
+            "Figures in brackets after the clues give the alphabetical sum (A = 1) of the rejected term.",
+            "Three consecutive letters, always the same three letters, are omitted from every light."]
+    assert all(source_rows.counts_waived({"preamble": p}) for p in said)
+    assert not source_rows.counts_waived({"preamble": "The number of letters shown is that of the light."})
+    assert not source_rows.counts_waived({"preamble": "Punctuation is omitted from some clues."})
+
+
+def test_lights_that_are_not_clued_are_said_unclued():
+    assert typed.SAYS_UNCLUED.search("Ten lights are the names of nine of a kind, and are not clued but can be seen.")
+    assert typed.SAYS_UNCLUED.search("One light is not clued.")
+    assert not typed.SAYS_UNCLUED.search("The definition is not always clued first.")
 
 
 def test_a_told_barred_grid_leaves_its_unnumbered_runs_of_two():
@@ -2573,8 +2701,177 @@ def test_a_side_mark_is_compared_by_what_it_says_not_how_it_is_bracketed():
         assert "marks or labels" in typed.lost_print(filed(kept), {"opus": {"1-across": (read, None)}}, None), (kept, read)
 
 
+def test_loose_lines_take_quote_spacing_as_one_reading():
+    tmp_path = Path(tempfile.mkdtemp())
+    def read(a, b):
+        for who, line in (("a", a), ("b", b)):
+            (tmp_path / who).mkdir(exist_ok=True)
+            (tmp_path / who / "x.loose").write_text(f"- [402] {line}\n")
+        return typed.loose_lines({"a": tmp_path / "a", "b": tmp_path / "b"}, {}, "x")
+
+    for wrong, right in (("There was one that' no fowl knoweth'.", "There was one that 'no fowl knoweth'."),
+                         ("' Trying the mortar '.", "'Trying the mortar'."),
+                         ("' Feeds among the \u2014\u2014 '.", "'Feeds among the \u2014\u2014'.")):
+        for a, b in ((wrong, right), (right, wrong)):
+            assert read(a, b)[0][0]["clue"]["text"] == right
+    assert read("A 'one' two", "A one 'two'")[0] is None
+def test_a_typed_line_or_preamble_in_no_field_holds_the_page():
+    puzzle = {"title": "Numerics", "entries": [{"clue": {"text": "Some words here"}}]}
+    preamble = "Six answers are clued by definition only."
+    with tempfile.TemporaryDirectory() as tmp:
+        folders = {name: Path(tmp) / name for name in ("a", "b")}
+        for folder in folders.values():
+            folder.mkdir()
+            (folder / "p.txt").write_text("ACROSS\nA 1 Some words here (4)\n")
+            (folder / "p.note.txt").write_text(f"preamble: {preamble}\n")
+        assert typed.typed_preamble(puzzle, folders, {}, "p") is None
+        assert puzzle["preamble"] == preamble
+        assert typed.unfiled_lines(puzzle, folders, "p") is None
+        # a lettered clue: its reader's whole file is set aside, and no light takes the line
+        (folders["a"] / "p.txt").write_text("A 1 Some words here (4)\na Lettered clue left over (5)\n")
+        assert "Lettered clue" in typed.unfiled_lines(puzzle, folders, "p")
+        (folders["a"] / "p.txt").unlink()
+        (folders["b"] / "p.loose").write_text("- [a] Tied to no light (5)\n")
+        assert "loose" in typed.unfiled_lines(puzzle, folders, "p")
+        (folders["b"] / "p.loose").unlink()
+        (folders["b"] / "p.note.txt").write_text("The lettered clues are left out\n")
+        assert "left out" in typed.unfiled_lines(puzzle, folders, "p")
+        # one reader's preamble that no other reads is not dropped, and a prize notice alone is none
+        assert "not filed" in typed.typed_preamble({"entries": []}, {"a": folders["a"]}, {}, "p")
+        (folders["a"] / "p.note.txt").write_text("preamble: A book token to the first five correct solutions opened.\n")
+        bare = {"entries": []}
+        assert typed.typed_preamble(bare, folders, {}, "p") is None and "preamble" not in bare
+def two_lines_at_a_light(root, second, first="A 1 Site of a spring (3)"):
+    folders = {}
+    for name in ("m0", "m1"):
+        folders[name] = root / name
+        folders[name].mkdir(exist_ok=True)
+        (folders[name] / "listener-9.txt").write_text(f"{first}\n{second}\nD 2 A nice day (4)\n")
+    return folders
+
+
+def test_a_linked_clue_beside_a_plain_one_is_taken_out_for_alsoleads():
+    for second, first in (("A 1 (1,4) Shaped like a spade (5)", "A 1 Site of a spring (3)"),
+                          ("A 1 Site of a spring (3)", "A 1 (1,4) Shaped like a spade (5)"),
+                          ("A 1 (1,4) Shaped like a spade (5)", "A 1 (1,3) Site of a spring (6)")):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            folders = two_lines_at_a_light(root, second, first)
+            new, taken = typed.split_shared(folders, "listener-9", root / "out")
+            assert taken["m0"] == taken["m1"] == {"1-across": ("(1,4) Shaped like a spade", "5")}, (first, second)
+            assert "spade" not in (new["m0"] / "listener-9.txt").read_text()
+            assert "spade" in (folders["m0"] / "listener-9.txt").read_text()  # the reading itself is untouched
+    cells = {"1-across": 3, "3-across": 3, "4-across": 2}
+    clues = {"1-across": ("Site of a spring", "3"), "4-across": ("See 1.", None)}
+    got, why = typed.shared_lights(taken["m0"], clues, cells)
+    assert why is None and got[0][0] == {"lights": [(1, "across"), (4, "across")], "clue": "Shaped like a spade (5)",
+                                         "enumeration": "5"}
+    assert typed.shared_lights(taken["m0"], clues, {**cells, "4-across": 4})[0] is None
+    assert typed.shared_lights(taken["m0"], {**clues, "4-across": ("Its own", "2")}, cells)[0] is None
+    # a light two heads share points at both ("See 1 & 3A"): no clue of its own
+    assert typed.shared_lights(taken["m0"], {**clues, "4-across": ("See 1 & 3A", None)}, cells)[1] is None
+    assert not typed.only_pointer("See the light & shade")
+
+
+def test_two_readings_or_a_duplicate_at_a_light_still_hold_the_page():
+    for first, second in (("A 1 Site of a spring (3)", "A 1 Site of a string (3)"),  # neither is labelled
+                          ("A 1 (1,4) Shaped like a spade (5)", "A 1 (1,4) Shaped like a spare (5)"),  # one label twice
+                          ("A 1 Shaped like a spade (5)", "A 1 (1,4) Shaped like a spade (5)"),  # the same words
+                          ("A 1 Site of a spring (3)", "A 1 (1A,4A) Shaped like a spade (5)\nA 1 A third (2)"),
+                          ("A 1 Site of a spring (3)", "A 1 (5A,4A) Shaped like a spade (5)"),):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            folders = two_lines_at_a_light(root, second, first)
+            assert typed.split_shared(folders, "listener-9", root / "out") == (folders, {}), (first, second)
+    with tempfile.TemporaryDirectory() as tmp:  # one reader alone typed the second line
+        root = Path(tmp)
+        folders = two_lines_at_a_light(root, "A 1 (1,4) Shaped like a spade (5)")
+        (folders["m1"] / "listener-9.txt").write_text("A 1 Site of a spring (3)\n")
+        assert typed.split_shared(folders, "listener-9", root / "out") == (folders, {})
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
             fn()
     print(json.dumps("ok"))
+def test_a_numbered_grid_takes_a_linked_clue_s_count_over_all_its_lights_and_a_proven_count():
+    fgl = SimpleNamespace(order=str, unlit=lambda rows: [], stray_bar=lambda rows: None)
+    rows, to_usual = [".....", "#####", "....."], {"7-across": "1-across", "9-across": "2-across"}
+    clues, group = {"7-across": ("Clue", "10")}, {"7-across": ["7-across", "9-across"]}
+    assert "count does not fit" in typed.numbered_fit(fgl, rows, clues, to_usual, "")
+    assert typed.numbered_fit(fgl, rows, clues, to_usual, "", group) is None
+    assert typed.numbered_fit(fgl, rows, {"7-across": ("Clue", "9")}, to_usual, "", group)
+    six = {"7-across": ("Clue", "6")}
+    assert typed.numbered_fit(fgl, rows, six, to_usual, "", proven={"7-across": 5}) is None
+    assert typed.numbered_fit(fgl, rows, six, to_usual, "", proven={"9-across": 5})
+
+
+def test_a_link_s_tail_and_a_solution_proof_go_by_the_printed_numbers():
+    puzzle = {"entries": [{"number": 1, "direction": "down", "group": ["1-down", "2-across"], "clue": {}}]}
+    rows = ["....", ".b..", "....", "...."]
+    typed.numbered_as_printed(puzzle, rows, {"5-down": "1-down", "9-across": "2-across"}, [])
+    assert puzzle["entries"][0]["group"] == ["5-down", "9-across"]
+    # a tail labelled without its way ("49R", reversed) is the way its own "See" line stands
+    clues = {"54-down": ("(54, 49R) A clue", "6"), "49-across": ("See 54D.", None)}
+    assert typed.pointed_way("54-down", "49-down", clues) == "49-across"
+    assert typed.pointed_way("53-down", "49-down", clues) == "49-down"
+    assert typed.as_printed({"2-across": [(0, 0)], "3-down": [(0, 1)]}, {(0, 0): 8}) == {"8-across": [(0, 0)], "u3-down": [(0, 1)]}
+
+
+def test_counts_of_something_other_than_the_light_are_stated_by_the_preamble():
+    for said in ("Figures in brackets refer to the words indicated by the clues.",
+                 "Each answer is to be written in half as many squares as there are letters.",
+                 "Not in every case, however, is it the solution that has to be entered in the diagram.",
+                 "The answers are to be inserted in the diagram in Arabic numerals.",
+                 "Each answer loses a double letter when inserted into the diagram.",
+                 "From the solution to each clue remove three or more consecutive letters.",
+                 "The number in brackets refers to the length of the untreated light.",
+                 "A redundant word is involved in the mutation undergone by the answer before entry."):
+        assert source_rows.counts_waived({"preamble": said}), said
+    for said in ("Numbers in brackets refer to the number of letters.", "All answers are to be written in the diagram.",
+                 "R = reversed. Punctuation should be ignored."):
+        assert not source_rows.counts_waived({"preamble": said}), said
+
+
+def test_a_count_of_unclued_lights_is_read_past_how_they_are_laid():
+    import file_typed_pages as ftp
+    for preamble in ("Ten symmetric unclued entries represent a full card.",
+                     "Ten symmetrically placed unclued lights share a theme.",
+                     "Ten other thematic unclued entries share a theme."):
+        assert ftp.miscounted(preamble, ["across"] * 35), preamble
+        assert ftp.miscounted(preamble, ["across"] * 10) is None, preamble
+
+
+def test_the_box_a_preamble_sends_an_answer_into_is_no_unclued_light():
+    said = "The ten unclued lights lead to a word, which should be entered in the box."
+    box = {"x": 0, "y": 1, "direction": "across", "length": 4}
+    other = {"x": 0, "y": 3, "direction": "across", "length": 4}
+    rows = ["bbbb...", "bbbb...", ".......", "......."]  # bars above and below the box alone
+    assert typed.entry_box(said, rows, [box, other]) is box
+    assert typed.entry_box(said, ["bbbb...", ".......", ".......", "......."], [box, other]) is None  # open below
+    assert typed.entry_box("The ten unclued lights are rivers.", rows, [box, other]) is None
+    assert typed.entry_box(said, rows, [other]) is None
+
+
+def test_loose_page_leaving_unclued_lights_unnumbered_files_under_its_numbers():
+    import reconstruct_grid
+    # three across lights of five; the middle one has no number and no clue
+    rows = (".....", "#####", ".....", "#####", ".....")
+    fgl = SimpleNamespace(build=lambda reading, rows: {"entries": [
+        {"number": n, "direction": d, "position": {"x": c[0][1], "y": c[0][0]}, "length": len(c),
+         "clue": {"text": reading["clues"].get(f"{n}-{d}", {}).get("text", "")}}
+        for (n, d), c in reconstruct_grid.light_cells(rows).items()]})
+    numbers = {(0, 0): 1, (4, 0): 2}
+    clued = {"1-across", "2-across"}
+    preamble = "The one unclued light is a bird."
+    numbering, why = typed.loose_numbering(rows, [numbers, dict(numbers)], clued, preamble)
+    assert not why, why
+    puzzle = typed.loose_puzzle(
+        fgl, {"clues": {"1-across": {"text": "first"}, "2-across": {"text": "last"}}}, rows, [], numbering)
+    assert [(e["number"], e["clue"]["text"]) for e in puzzle["entries"]] == [(1, "first"), (2, "last")]
+    assert puzzle["unclued"] == [{"cells": [{"x": x, "y": 2} for x in range(5)]}]
+    assert typed.loose_numbering(rows, [numbers, numbers], clued, "No count here.")[1]
+    assert typed.loose_numbering(rows, [numbers, numbers], clued, "The two unclued lights.")[1]
+    assert typed.loose_numbering(rows, [numbers], clued, preamble)[1]
+    assert typed.loose_numbering(rows, [], clued, preamble) == (None, None)

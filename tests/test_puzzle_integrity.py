@@ -1347,6 +1347,12 @@ try:
     pi.check_new_foreign_answers(thief, thief, fl)
     same("answers the file already held are not asked again", [], fl)
 
+    print("clues printed off the grid tell two puzzles in one frame of clueless lights apart")
+    frame = {"dimensions": {"cols": 3, "rows": 3}, "looseClues": True, "entries": [
+        {"number": 1, "direction": "across", "position": {"x": 0, "y": 0}, "length": 3, "clue": {"lines": []}}]}
+    ladder = [pi.content_hash({**frame, "offGrid": [{"label": "401", "clue": {"text": t}}]}) for t in ("Foot.", "Square.", "Foot.")]
+    same("two ladders differ, a copy matches", (ladder[0] != ladder[1], ladder[0] == ladder[2]), (True, True))
+
     print("a row of a source table re-makes the cached row of its own puzzle, and no other's")
     import sharded_table
     tables = scratch / "tables"

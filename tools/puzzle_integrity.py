@@ -466,7 +466,8 @@ UNLINKED_IN_SOURCE = dict([
 def content_hash(puzzle):
     """A puzzle's identity as a solver would judge it: the same clues, in the same
     cells, with the same answers, in a grid of the same size. Entries are sorted so
-    that a re-fetch which happens to emit them in another order still matches."""
+    that a re-fetch which happens to emit them in another order still matches. Clues
+    printed off the grid count too: a setter's word ladders share one frame of clueless lights."""
     entries = sorted(
         (entry_id(e), e.get("number"), e.get("direction"),
          (e.get("position") or {}).get("x"), (e.get("position") or {}).get("y"),
@@ -474,7 +475,10 @@ def content_hash(puzzle):
         for e in puzzle.get("entries") or []
     )
     dims = puzzle.get("dimensions") or {}
-    blob = json.dumps([dims.get("cols"), dims.get("rows"), entries], ensure_ascii=False)
+    held = [dims.get("cols"), dims.get("rows"), entries]
+    if puzzle.get("offGrid"):
+        held.append(sorted((str(cid), enumeration.printed(item["clue"]), item.get("solution") or "") for cid, item in groups.off_grid(puzzle)))
+    blob = json.dumps(held, ensure_ascii=False)
     return hashlib.sha1(blob.encode("utf-8")).hexdigest()
 
 
@@ -966,6 +970,23 @@ def route_names(route):
     return [w for w in re.findall(r"[^\W_]+", route or "") if w != "and"]
 
 
+def page_numbers_fault(puzzle):
+    """Why `squareLabels` without `lightPaths` are not a page's printed numbers, or None. Such a grid prints numbers in
+    squares that start no light (diagonals named by them): every label is a number, they run 1, 2, 3 ... in reading
+    order, and the preamble names each one set where no light starts."""
+    names, size = puzzle["squareLabels"], puzzle.get("dimensions") or {}
+    if len(names) != size.get("rows") or any(len(row) != size.get("cols") for row in names):
+        return "squareLabels without lightPaths, not of the grid's size"
+    at = {(y, x): name for y, row in enumerate(names) for x, name in enumerate(row) if name}
+    if [at[c] for c in sorted(at)] != [str(n) for n in range(1, len(at) + 1)]:
+        return "squareLabels without lightPaths: not the numbers 1, 2, 3 ... in reading order"
+    starts = {cells[0] for cells in light_cells(grid_of(puzzle)).values()}
+    said = set(re.findall(r"\d+", puzzle.get("preamble") or ""))
+    if lost := [at[c] for c in sorted(at) if c not in starts and at[c] not in said]:
+        return f"squareLabels without lightPaths: numbers on no light's start that the preamble does not name: {lost}"
+    return None
+
+
 def check_paths(puzzle, flags):
     """PATHS: a puzzle whose lights follow their own squares (`lightPaths`, docs/PUZZLE_FORMAT.md). Its `cells` are
     held to what the page prints: a `line` light runs from each square to a neighbour (the edges join), a `listed`
@@ -978,8 +999,8 @@ def check_paths(puzzle, flags):
 
     way = puzzle.get("lightPaths")
     if not way:
-        if "squareLabels" in puzzle:
-            bad("squareLabels without lightPaths")
+        if "squareLabels" in puzzle and (why := page_numbers_fault(puzzle)):
+            bad(why)
         for e in entries:
             for key in ("cells", "label", "route"):
                 if key in e:
@@ -1123,7 +1144,14 @@ def check_numbering(puzzle, flags):
     collision is the same defect restated, not a second one."""
     pid = puzzle["id"]
     stored = sorted(lights_of(puzzle))
-    if puzzle.get("sharedLights") is True:
+    if "squareLabels" in puzzle:
+        # The page's own numbers, some on squares that start no light (page_numbers_fault): each light takes the
+        # number printed in its first square.
+        names = puzzle["squareLabels"]
+        listed = {tuple((c["y"], c["x"]) for c in u.get("cells") or ()) for u in puzzle.get("unclued") or ()}
+        derived = sorted((int(n) if (n := names[c[0][0]][c[0][1]]).isdigit() else 0, d, len(c))
+                         for (_, d), c in light_cells(grid_of(puzzle)).items() if tuple(c) not in listed)
+    elif puzzle.get("sharedLights") is True:
         # Answers running into each other along a light: the grid's runs are
         # not its entries, so each entry is numbered at its own first cell,
         # the cells any entry starts in counted row by row.
