@@ -365,7 +365,7 @@ import { refreshAll } from "./open.js";
     const card = $("spot-card");
     const sayH = card ? card.offsetHeight + 8 : 0;
     // It starts at the hole's left edge, moved back as far as it takes to stay in the window.
-    const room = (window.innerWidth || document.documentElement.clientWidth || 0) - 12;
+    const room = (window.innerWidth || 0) - 12;
     if (card) card.style.setProperty("left", Math.round(Math.min(0, room - (card.offsetWidth || 0) - left)) + "px");
     spot.classList.toggle("say-above", bottom + sayH > (window.innerHeight || document.documentElement.clientHeight));
   }
