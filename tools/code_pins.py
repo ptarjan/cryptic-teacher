@@ -442,4 +442,8 @@ STANDS = {
     # changes. The keys named are those of master before the edit.
     "07fed91efecd5edf": "920390185d31ad2c",  # the readKey: laptop_ocr.read_key, warm_first
     "b930443934156f9c": "4f6ab13852d0ea72",  # file_gale_listener's join_key
+    # A fullSquares grant by the page's counts (preamble_grants, full_squares): asked only of a puzzle with that grant,
+    # which two typed rows file. So no read or join changes. The keys named are those the results stand under.
+    "bb6e9c17b067e2c0": "920390185d31ad2c",  # the readKey: laptop_ocr.read_key, warm_first
+    "9d7a0cd85658d737": "4f6ab13852d0ea72",  # file_gale_listener's join_key
 }
