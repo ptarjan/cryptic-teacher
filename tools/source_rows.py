@@ -658,7 +658,7 @@ GAPPED_DIGITS = re.compile(r"(?=.*_)[\d_\s]+")
 def duplicated_clues(entries, one_list=False, times=False, counts=True):
     """[[entry id, ...]] of lights served the same clue words, "See N" stubs,
     "See preamble" pointers (preamble_grants.only_points)
-    and clues with no letters aside. A source serving one clue on two lights has lost
+    and notation with no word in it (no_clue_to_lose; digits and gaps do count) aside. A source serving one clue on two lights has lost
     one of them; SOURCE_CLUE_WRONG is where the printed one goes.
     Lights whose clues all carry `printedTwice` are none either: the typed
     page printed the words on each (file_typed_pages.printed_twice).
@@ -673,8 +673,9 @@ def duplicated_clues(entries, one_list=False, times=False, counts=True):
     seen = {}
     for e in entries:
         text = (e.get("clue") or {}).get("text") or ""
-        words = " ".join(text.split()) if GAPPED_DIGITS.fullmatch(text) else clue_words(text)
-        if words and not is_continuation(text) and not no_clue_to_lose(text):
+        gapped = GAPPED_DIGITS.fullmatch(text)  # no word in it, yet its gaps make it a clue of its own light
+        words = " ".join(text.split()) if gapped else clue_words(text)
+        if words and not is_continuation(text) and (gapped or not no_clue_to_lose(text)):
             seen.setdefault((e.get("direction") if one_list else None, words), []).append(entry_id(e))
     # With `times`, a printed_pair of the Times is no duplicate.
     # Each mark excuses only lights that all carry it: printedRepeat also excuses the run of words (interleaved), so it

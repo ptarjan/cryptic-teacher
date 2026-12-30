@@ -883,6 +883,9 @@ def test_unclued_lights_are_laid_before_the_join_and_a_lenient_join_is_still_hel
             puzzle, verdict, x = super().join(reading, *a, **kw)
             for k, e in enumerate(puzzle["entries"]):
                 e["length"], e["position"] = int(e["clue"].get("enumeration") or 6), {"x": 20 * k, "y": 20 * k}
+            for e in puzzle["entries"]:
+                e["length"] = int(e["clue"].get("enumeration") or 6)
+                e["position"] = {"x": 0, "y": 0}  # a joined light has a place: here all cross at one square
                 if e["clue"].get("noCluePrinted"):
                     e["clue"] = {"missing": True}
             return puzzle, verdict, x
@@ -1313,9 +1316,14 @@ def test_with_no_count_a_label_stands_where_our_group_names_the_same_lights():
     # a hyphened label names its lights and stays in the text
     assert laid["4-down"]["text"] == clues["4-down"][0] and laid["4-down"]["group"] == ["4-down", "32-down"]
     assert laid["32-down"] == {"text": "See 4D.", "ours": True}
-    for group in (["6-down", "31-down"], ["6-down", "30-down", "4-down"]):  # ours names other lights
-        other = typed.listener_reading({"clues": {"6-down": {"text": "Tne", "group": group}}}, clues, set(), cells)["clues"]
-        assert "30-down" not in other and "group" not in other["6-down"]
+    # ours names other lights of the grid
+    other = typed.listener_reading({"clues": {"6-down": {"text": "Tne", "group": ["6-down", "30-down", "4-down"]}}},
+                                   clues, set(), cells)["clues"]
+    assert "30-down" not in other and "group" not in other["6-down"]
+    # a link of ours naming a light the grid does not have is misread: the page's typing stands for it
+    misread = typed.listener_reading({"clues": {"6-down": {"text": "Tne", "group": ["6-down", "31-down"]}}},
+                                     clues, set(), cells)["clues"]
+    assert misread["6-down"]["group"] == ["6-down", "30-down"] and "31-down" not in misread
     # ours links nothing (its reader lost the head): the label both typings set says it (listener-97)
     lost = typed.listener_reading({"clues": {"6-down": {"text": "Tne"}}}, clues, set(), cells)["clues"]
     assert lost["6-down"]["group"] == ["6-down", "30-down"] and lost["30-down"] == {"text": "See 6D.", "ours": True}
@@ -3325,7 +3333,7 @@ def test_a_line_printed_under_a_numbered_clue_says_which():
 
 
 def test_a_typed_line_or_preamble_in_no_field_holds_the_page():
-    puzzle = {"title": "Numerics", "entries": [{"clue": {"text": "Some words here"}}]}
+    puzzle = {"id": "p", "title": "Numerics", "entries": [{"clue": {"text": "Some words here"}}]}
     preamble = "Six answers are clued by definition only."
     with tempfile.TemporaryDirectory() as tmp:
         folders = {name: Path(tmp) / name for name in ("a", "b")}
@@ -3357,10 +3365,10 @@ def test_a_typed_preamble_goes_on_before_the_heading_gate():
         for folder in folders.values():
             folder.mkdir()
             (folder / "p.note.txt").write_text(f"preamble: {preamble}\n")
-        puzzle = {"entries": []}
+        puzzle = {"id": "p", "entries": []}
         assert typed.headed(puzzle, folders, {}, "p") is None and puzzle["preamble"] == preamble
         # one reader's alone is still held
-        assert "not filed" in typed.headed({"entries": []}, {"a": folders["a"]}, {}, "p")
+        assert "not filed" in typed.headed({"id": "p", "entries": []}, {"a": folders["a"]}, {}, "p")
 
 
 def two_lines_at_a_light(root, second, first="A 1 Site of a spring (3)"):

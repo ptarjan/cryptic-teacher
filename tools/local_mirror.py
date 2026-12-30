@@ -412,15 +412,17 @@ def _read_at(ledger):
 
 
 def never_read_stands(unit, stood, top):
-    """Whether `unit`, planned "never read", is a page its ledger row shows read (`stood`, _read_at's): the planner's own
-    test (file_archive_org_puzzles.emptied) of the files that read was made with. False: it is still to be read, once,
-    for that read's row moves past the plan."""
+    """Whether `unit`, planned "never read", is a page its ledger row shows read (`stood`, _read_at's): its files are the
+    ones that read was made with (file_archive_org_puzzles.emptied of a row with no puzzle, on input_hash's hash, which
+    media_manifest holds or takes). False: it is still to be read, once, for that read's row moves past the plan."""
     was = stood.get(unit["rel"])
     if was is None or was is FOUND:
         return was is FOUND
-    import file_archive_org_puzzles as fa
+    import media_manifest
+    d = os.path.join(top, unit["rel"])
     try:
-        return not fa.emptied({"filesHash": was}, fa.input_hash(fa.Path(top) / unit["rel"]))
+        held = media_manifest.on_media(d) and media_manifest.edition_rows().get(media_manifest.edition_rel(d), {}).get("files")
+        return was == (held or media_manifest.edition_files(d))
     except OSError:  # not copied yet: it waits as before
         return False
 
