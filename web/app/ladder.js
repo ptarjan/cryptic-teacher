@@ -162,6 +162,12 @@ import {
       // the clue that states its theme (`themeClue`).
       const theme = !S.P.preamble && !S.P.preambleReport &&
         S.P.entries.find((x) => `${x.number}-${x.direction}` === S.P.themeClue);
+      // A light that prints only "See preamble" has no wordplay either (preamble_grants.pointed_at).
+      if (!ann.wordplay && !ann.fromBlog && !theme) {
+        return `<p>This light has no clue of its own: ${S.P.preambleReport
+          ? `the puzzle's special instructions say what goes here. ${preambleReportHTML(S.P.preambleReport)}`
+          : `the puzzle's preamble says what goes here: <q>${esc(S.P.preamble || "")}</q>`}</p>`;
+      }
       if (S.P.preambleReport) {
         return `<p>No words in this clue define the answer: the puzzle's special instructions do.
           ${preambleReportHTML(S.P.preambleReport)}</p>`;
