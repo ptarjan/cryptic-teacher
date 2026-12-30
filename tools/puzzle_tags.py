@@ -249,6 +249,7 @@ KEY_TAGS = {
         **dict.fromkeys(("noNumbers", "numbersInside", "numberedParts", "oneSquareLights", "squareLabels",
                          "unnumberedRuns"), _NUMBERING),
         **dict.fromkeys(("marked", "dotted", "blank", "drawn"), _DECORATION),
+        "finish": NO_TAG + "an answer: a tag would tell the solver that the grid ends as a picture",
         "clueGroups": "grouped-clues",
         "runningClues": "running-clues",
         "edgeLabels": "grid-references",

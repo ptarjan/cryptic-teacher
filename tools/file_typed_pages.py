@@ -5957,7 +5957,7 @@ def seen_shapes(path=SHAPES_SEEN):
     out = collections.defaultdict(lambda: collections.defaultdict(list))
     for line in path.read_text(encoding="utf-8").splitlines()[1:]:
         page, attribute, value, who = line.split("\t")
-        if attribute not in ("alsoClued", "barsToAdd", "blank", "blocksToAdd", "board", "clueLabels", "damagedClues", "drawn", "edgeLabels", "italicClues", "noNumbers",
+        if attribute not in ("alsoClued", "barsToAdd", "blank", "blocksToAdd", "board", "clueLabels", "damagedClues", "drawn", "edgeLabels", "finish", "italicClues", "noNumbers",
                              "preambleTable", "printed"):
             raise ValueError(f"{page}: not an attribute read off a page by eye: {attribute!r}")
         if who.strip():
@@ -5965,12 +5965,25 @@ def seen_shapes(path=SHAPES_SEEN):
     return {page: dict(seen) for page, seen in out.items()}
 
 
+def finish_agreed(values):
+    """The finished picture (`finish`, tools/finished.py) that the readings `values` agree on, or None: its lines are
+    compared as those of `drawn` are, all else must be the same."""
+    apart = [{k: v for k, v in value.items() if k != "lines"} for value in values]
+    lines = [value.get("lines") for value in values]
+    if len(values) < 2 or any(a != apart[0] for a in apart) or None in lines and any(lines):
+        return None
+    if None in lines:
+        return values[0]
+    agreed, _ = shape_values({"drawn": lines})
+    return agreed and {**apart[0], "lines": agreed["drawn"]}
+
+
 def shape_values(readings):
     """({attribute: value} of one page's readings (seen_shapes), None), or (None, why the page is held)."""
     for attribute, values in readings.items():
-        if len(values) < 2 or any(v != values[0] for v in values):
+        if finish_agreed(values) is None if attribute == "finish" else len(values) < 2 or any(v != values[0] for v in values):
             return None, f"held: the page prints `{attribute}`, and no two readings of which agree are typed"
-    return {attribute: values[0] for attribute, values in readings.items()}, None
+    return {attribute: finish_agreed(values) if attribute == "finish" else values[0] for attribute, values in readings.items()}, None
 
 
 def lay_shapes(puzzle, values):

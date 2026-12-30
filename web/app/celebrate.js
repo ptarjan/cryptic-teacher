@@ -13,6 +13,7 @@ import { clueLetters, hintTotal } from "./ledger.js";
 import { cleanSolve, hintsCharged } from "./score.js";
 import { finishFireworks } from "./fireworks.js";
 import { offlineAuto } from "./offline.js";
+import { refreshFinish } from "./finish.js";
 
   // Fires on the TRANSITION only, in the session that earned it: reopening a finished puzzle sets off nothing.
   export function checkComplete() {
@@ -28,6 +29,7 @@ import { offlineAuto } from "./offline.js";
       if (window.requestIdleCallback) requestIdleCallback(topUp, { timeout: 10000 });
       else setTimeout(topUp, 2000);
     }
+    refreshFinish(complete);
     celebrate(complete, earned);
   }
   // The finish box is two children, built once and never replaced: the burst and the scoreline. The vote tally

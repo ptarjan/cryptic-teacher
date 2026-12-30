@@ -2345,6 +2345,62 @@ def drawn_faults(puzzle):
             for x, y in line["points"] if not (-DRAWN_OUT <= x <= cols + DRAWN_OUT and -DRAWN_OUT <= y <= rows + DRAWN_OUT)]
 
 
+#: The boards that place a line drawn over them (`place` in web/app/board.js).
+LINED_BOARDS = ("round",)
+
+
+def finish_faults(puzzle, letters):
+    """What is wrong with `finish`, the picture the solver ends with; `letters` is {white square: its answer letter, "" for
+    one not held}. A picture of nothing; rows of another shape than the grid's, or with nothing in them; a colour, sign or
+    changed letter on a square that holds no letter; bars or lines on a board that has no place for them; a bar that is not
+    between two white squares; and whatever the starting grid prints already."""
+    rows, cols, finish = puzzle["dimensions"]["rows"], puzzle["dimensions"]["cols"], puzzle["finish"]
+    out, board = [], puzzle.get("board")
+    if not set(finish) - {"caption"}:
+        out.append("`finish` has a caption and no picture")
+    for key in ("cells", "bars"):
+        if key in finish and (len(finish[key]) != rows or any(len(row) != cols for row in finish[key])):
+            return [f"the finished `{key}` is not {rows} rows of {cols}"]
+        if key in finish and not any(row.strip(".") for row in finish[key]):
+            out.append(f"the finished `{key}` has nothing in it")
+    marks = {(m["x"], m["y"]): m for m in puzzle.get("marked") or []}
+    for y, row in enumerate(finish.get("cells") or []):
+        for x, ch in enumerate(row):
+            if ch != "." and (x, y) not in letters:
+                out.append(f"the finished colour at ({x}, {y}) is on no square with a letter")
+            elif ch == "s" and marks.get((x, y), {}).get("shaded"):
+                out.append(f"the square ({x}, {y}) is printed shaded already")
+    if "bars" in finish and board:
+        out.append("finished `bars` on a `board`")
+    else:
+        for y, row in enumerate(finish.get("bars") or []):
+            for x, ch in enumerate(row):
+                for side, over, word in (("r", (x + 1, y), "right of"), ("b", (x, y + 1), "below")):
+                    if ch not in (side, "+"):
+                        continue
+                    if (x, y) not in letters or over not in letters:
+                        out.append(f"the finished bar {word} ({x}, {y}) is not between two white squares")
+                    elif "bars" in puzzle and puzzle["bars"][y][x] in (side, "+"):
+                        out.append(f"the bar {word} ({x}, {y}) is printed already")
+    if "lines" in finish:
+        if board and board["shape"] not in LINED_BOARDS:
+            out.append(f"finished lines on a {board['shape']} board, which has no place for them yet")
+        out += [why.replace("drawn", "finished") for why in drawn_faults({**puzzle, "drawn": finish["lines"]})]
+        out += [f"a finished line from {line['points'][0]} is printed already" for line in finish["lines"]
+                if line in (puzzle.get("drawn") or []) and "points" in line]
+    for key, word in (("signs", "sign"), ("letters", "letter")):
+        listed = [(item["x"], item["y"]) for item in finish.get(key) or []]
+        out += [f"two finished {word}s at {at}" for at in sorted({at for at in listed if listed.count(at) > 1})]
+        out += [f"the finished {word} at {at} is on no square with a letter" for at in listed if at not in letters]
+    for sign in finish.get("signs") or []:
+        printed, what = marks.get((sign["x"], sign["y"])), set(sign) - {"x", "y"}
+        if printed and (what & set(printed) or not what and not set(printed) - {"x", "y"}):
+            out.append(f"the sign at ({sign['x']}, {sign['y']}) is printed already")
+    out += [f"the letter at ({c['x']}, {c['y']}) does not change" for c in finish.get("letters") or []
+            if letters.get((c["x"], c["y"])) == c["letter"]]
+    return out
+
+
 def dotted_faults(puzzle, white):
     """What is wrong with the puzzle's `dotted` line, the squares of `white` being its white ones: rows of another shape
     than the grid's, no line at all, or an edge that is the grid's own, a black square's or a bar."""
@@ -2464,6 +2520,8 @@ def check_extra_cells(puzzle, flags):
         flags.extend(("CELLS", pid, why) for why in edge_faults(puzzle))
     if "figures" in puzzle:
         flags.extend(("CELLS", pid, why) for why in figure_faults(puzzle))
+    if "finish" in puzzle:
+        flags.extend(("CELLS", pid, why) for why in finish_faults(puzzle, letters))
     flags.extend(("CELLS", pid, why) for why in added_bars_faults(puzzle))
     if "noNumbers" in puzzle and "squareLabels" in puzzle:
         flags.append(("CELLS", pid, "`noNumbers` with `squareLabels`, the numbers or names the page prints"))

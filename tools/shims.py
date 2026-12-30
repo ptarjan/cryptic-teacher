@@ -204,6 +204,9 @@ def browser_puzzle(puzzle):
     tests/test_shim_format.py holds a puzzle's shim to that view."""
     import annotation
     out = {k: v for k, v in with_blog_marks(annotation.view_puzzle(puzzle)).items() if k not in SHIM_DROP}
+    # The finished picture is an answer: a puzzle whose answers are not all out keeps it back.
+    if not all(e.get("solution") for e in out["entries"]):
+        out.pop("finish", None)
     # Where a model's solve sits beside printed answers, the page says how many are
     # printed (and a blog's name when a write-up printed them): the shim drops
     # `solutions`, so these two are all the app has of it. Written only then.

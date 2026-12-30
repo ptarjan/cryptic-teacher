@@ -592,6 +592,51 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
   content: ""; position: absolute; bottom: -4px; left: 50%; width: 2px; height: 7px;
   background: var(--blockfill); z-index: 2;
 }
+/* The finished picture (`finish`, finish.js), laid over a grid that is complete and right. The squares lose what the
+   app shows of the solve (the light picked, an unclued light's shade, the solver's own bars), so that the picture is all
+   there is. Each paint is written once: where the paper is dimmed, --fin-dim of ink goes in it
+   (tests/test_finished.py has the contrast). */
+#grid.finished { --fin-dim: 0%; --fin-line: #0b62a4; --fin-out: var(--fin-line); }
+@media (prefers-color-scheme: dark) { #grid.finished { --fin-dim: 20%; --fin-line: #084a78; --fin-out: #2f86c6; } }
+#grid.finished .cell:not(.block) { background-color: var(--cellbg); color: var(--cellfg); }
+#grid.finished .cell:is(.own-r, .own-b):not(.bar-r, .bar-b) { border-right: 0; border-bottom: 0; box-shadow: none; }
+#grid.finished .cell:not(.block) :is(.letter, .mark) { color: var(--cellfg); }
+#grid.finished .cell.fin-paint { background: color-mix(in srgb, var(--cellfg) var(--fin-dim), var(--fin)); }
+#grid.finished .cell:not(.block) .num { color: var(--numfg); }
+#grid.finished .cell.fin-paint .num { color: var(--cellfg); }
+.fin-shade { --fin: #b4bac1; }
+.fin-red { --fin: #ff8b80; }
+.fin-orange { --fin: #ffb347; }
+.fin-yellow { --fin: #ffee58; }
+.fin-green { --fin: #8ed694; }
+.fin-blue { --fin: #8cc6fa; }
+.fin-purple { --fin: #c8a5f2; }
+.fin-pink { --fin: #ffb8dc; }
+.fin-brown { --fin: #cfa178; }
+#grid.finished .cell.fin-black { background: var(--cellfg); }
+#grid.finished .cell.fin-black:not(.block) :is(.num, .letter, .mark, .fin-letter) { color: var(--cellbg); }
+#grid.finished .cell.fin-black .stroke { stroke: var(--cellbg); }
+#grid.finished .cell.fin-r { border-right: 4px solid var(--fin-line); box-shadow: 1px 0 0 var(--fin-line); }
+#grid.finished .cell.fin-b { border-bottom: 4px solid var(--fin-line); box-shadow: 0 1px 0 var(--fin-line); }
+#grid.finished .cell.fin-r.fin-b { box-shadow: 1px 1px 0 var(--fin-line); }
+#grid.finished .cell.fin-outline { outline: 3px solid var(--fin-line); outline-offset: -3px; }
+#grid > svg.drawn.fin-part { stroke: var(--fin-line); stroke-width: 3px; }
+#grid > svg.drawn.fin-part .out { stroke: var(--fin-out); }
+.fin-sign { position: absolute; inset: 0; pointer-events: none; }
+.fin-sign .stroke, .board-lines.fin-part ellipse { stroke: var(--fin-line); stroke-width: 2px; }
+#grid.finished .cell .fin-sign .mark { color: var(--fin-line); font-weight: 800; font-size: max(11px, calc(var(--cellsize) * .44)); }
+.fin-changed .letter { display: none; }
+/* --fin-gap is what the grid lost in height to lines drawn outside it: the button stays where it was pressed. */
+#finish-box { margin: calc(12px + var(--fin-gap, 0px)) 0 12px; }
+#finish-box .tool { font-size: .95rem; padding: 10px 16px; }
+.finish-caption { margin: 8px 0 0; font-weight: 600; white-space: pre-line; overflow-wrap: anywhere; }
+.finish-caption:empty { display: none; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .finished .fin-paint { animation: fin-paint .7s ease-out; }
+  .fin-part { animation: fin-part .7s ease-out; }
+}
+@keyframes fin-paint { from { background-color: var(--cellbg); } }
+@keyframes fin-part { from { opacity: 0; } }
 /* The invisible input that raises the soft keyboard. Fixed, not absolute: iOS scrolls the focused element into
    view, so an input at the top of the document would drag the page there. It must also sit where the keys
    cannot cover it: focusHidden() in typing.js sets `top` to the top of the visible area on every focus, since
@@ -1107,6 +1152,9 @@ body:not(.static-page) .seo-nav, body:not(.static-page) footer { max-width: 728p
   .toolbar { grid-column: 2; grid-row: 1; margin: 0; gap: 10px; font-size: .95rem; }
   .tool { font-size: .95rem; padding: 8px 16px; }
   .puzzle-head .menu-wrap { --btn-font: .95rem; }
+  /* The grid's column is as high as the window; the finished picture's button and caption stand below it. */
+  #app .layout:has(#finish-box) { margin-bottom: 120px; }
+  .finish-caption { max-height: 4.2em; overflow-y: auto; }
   #hidden-message { grid-column: 2; grid-row: 2; margin: 0; }
   #check-result { grid-column: 2; grid-row: 3; margin: 0; }
   /* Both lists side by side, each its own scroller; any off-grid lists go beside them. */
@@ -1345,6 +1393,11 @@ html.ct-nopush #btn-notify { display: none; }
   .cell.sel .stroke { stroke: var(--cellfg); }
   .cell.unclued:is(.hl, .sel) { background: color-mix(in srgb, var(--cellbg) 78%, var(--blockfill)); }
   .cell.walk-point { outline: 0; box-shadow: none; }
+  /* The finished picture prints with its caption while it is on the screen. */
+  #grid.finished { --fin-dim: 0%; --fin-line: #000; --fin-out: #000; }
+  #grid-wrap > #finish-box.on { display: block; margin: 0 0 10px; text-align: center; }
+  .finish-caption { max-height: none; }
+  #finish-box > :not(.finish-caption) { display: none; }
   .cell.marked.walk-point { outline: 2px solid var(--cellfg); outline-offset: -3px; }
   #app .clues-col { display: flex; flex-wrap: nowrap; gap: 20px; }
   #app .clues-col.labelled { display: flex; flex-wrap: wrap; }

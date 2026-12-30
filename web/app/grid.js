@@ -40,10 +40,10 @@ import { ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "./figures.js";
   const dot = ([x, y]) => `<path class="dot" d="M${+x},${+y}h0" vector-effect="non-scaling-stroke"/>`;
 
   // The page's `drawn` lines, on a sheet `w` by `h`; `at` puts a point where a board has it.
-  const drawnHTML = (drawn, w, h, at = (q) => q, out = () => false) => `<svg class="drawn" viewBox="0 0 ${w} ${h}" ` +
+  const drawnHTML = (drawn, w, h, at = (q) => q, out = () => false, cls = "drawn") => `<svg class="${cls}" viewBox="0 0 ${w} ${h}" ` +
     `preserveAspectRatio="none" aria-hidden="true">` + drawn.map((l) => {
       const points = l.points.map(at);
-      return (points.length > 1 ? polyline(points, l.dashed, out(points)) : dot(points[0])) + (l.arrow ? polyline(arrowHead(points)) : "");
+      return (points.length > 1 ? polyline(points, l.dashed, out(points)) : dot(points[0])) + (l.arrow ? polyline(arrowHead(points), false, out(points)) : "");
     }).join("") + `</svg>`;
 
   // The two strokes of the arrowhead at the end of a `drawn` line, in squares.
@@ -52,6 +52,38 @@ import { ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "./figures.js";
     const back = Math.atan2(y0 - y, x0 - x);
     return [back - 0.5, null, back + 0.5].map((a) =>
       (a === null ? [x, y] : [x + 0.25 * Math.cos(a), y + 0.25 * Math.sin(a)]).map((v) => +v.toFixed(3)));
+  }
+
+  // `lines` over the grid of puzzle `p`, in squares from its top left. Drawn as SVG so that they print.
+  export function linesHtml(p, lines, cls) {
+    const board = boardOf(p), { cols, rows } = p.dimensions;
+    if (!board) return drawnHTML(lines, cols, rows, undefined, (points) => leaves(points, p.dimensions), cls);
+    return board.place ? drawnHTML(lines, board.width.toFixed(3), (board.height || board.width).toFixed(3),
+      ([x, y]) => board.place(x, y).map((v) => v.toFixed(3)), undefined, cls) : "";
+  }
+
+  // What is marked in one square: a text, a line from corner to corner, a circle. Drawn as SVG, not a background, so
+  // that it prints.
+  export function signHtml({ text, stroke, circle }) {
+    const [y1, y2] = stroke === "/" ? [10, 0] : [0, 10];
+    return (text ? `<span class="mark">${esc(text)}</span>` : "") +
+      (stroke ? `<svg class="stroke" viewBox="0 0 10 10" preserveAspectRatio="none" ` +
+        `aria-hidden="true"><line x1="0" y1="${y1}" x2="10" y2="${y2}" vector-effect="non-scaling-stroke"/></svg>` : "") +
+      (circle ? `<svg class="stroke" viewBox="0 0 10 10" aria-hidden="true">` +
+        `<circle cx="5" cy="5" r="4.7" fill="none" vector-effect="non-scaling-stroke"/></svg>` : "");
+  }
+
+  // The room the grid leaves for what puzzle `p` prints outside it, which it takes from its squares.
+  export function makeRoom(p) {
+    const grid = $("grid"), out = runOut(p);
+    grid.classList.toggle("edged", !!p.edgeLabels || SIDES.some((side) => out[side]));
+    for (const side of SIDES) grid.style.setProperty("--out-" + side, out[side]);
+    grid.style.setProperty("--out-x", out.left + out.right);
+    const lay = grid.closest && grid.closest(".layout");
+    if (lay) {
+      lay.style.setProperty("--out-x", out.left + out.right);
+      lay.style.setProperty("--out-y", out.top + out.bottom);
+    }
   }
 
   export function renderGrid() {
@@ -68,10 +100,7 @@ import { ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "./figures.js";
     // How many lines of labels and captions stand beside the grid, and above and below it together.
     const edges = S.P.edgeLabels || {};
     const lines = (...sides) => sides.reduce((n, side) => n + Object.keys(edges[side] || {}).length, 0);
-    const out = runOut(S.P);
-    grid.classList.toggle("edged", !!S.P.edgeLabels || SIDES.some((side) => out[side]));
-    for (const side of SIDES) grid.style.setProperty("--out-" + side, out[side]);
-    grid.style.setProperty("--out-x", out.left + out.right);
+    makeRoom(S.P);
     grid.style.setProperty("--edge-x", lines("left", "right"));
     for (const side of SIDES) grid.style.setProperty("--edge-" + side, lines(side));
     // The wide layout sizes the grid's column off the puzzle's shape, and that column is a sibling of the grid, so
@@ -82,8 +111,6 @@ import { ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "./figures.js";
       lay.style.setProperty("--rows", high);
       lay.style.setProperty("--edge-x", lines("left", "right"));
       lay.style.setProperty("--edge-y", lines("top", "bottom"));
-      lay.style.setProperty("--out-x", out.left + out.right);
-      lay.style.setProperty("--out-y", out.top + out.bottom);
     }
     if (!layoutTracked) { layoutTracked = true; trackLayoutTop(); }
     const boxes = {};
@@ -134,15 +161,7 @@ import { ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "./figures.js";
           const span = document.createElement("span");
           span.className = "letter";
           div.appendChild(span);
-          if (c.mark) div.insertAdjacentHTML("beforeend", `<span class="mark">${esc(c.mark)}</span>`);
-          // Drawn as SVG, not a background, so that it prints.
-          if (c.stroke) {
-            const [y1, y2] = c.stroke === "/" ? [10, 0] : [0, 10];
-            div.insertAdjacentHTML("beforeend", `<svg class="stroke" viewBox="0 0 10 10" preserveAspectRatio="none" ` +
-              `aria-hidden="true"><line x1="0" y1="${y1}" x2="10" y2="${y2}" vector-effect="non-scaling-stroke"/></svg>`);
-          }
-          if (c.circle && !board) div.insertAdjacentHTML("beforeend", `<svg class="stroke" viewBox="0 0 10 10" aria-hidden="true">` +
-            `<circle cx="5" cy="5" r="4.7" fill="none" vector-effect="non-scaling-stroke"/></svg>`);
+          div.insertAdjacentHTML("beforeend", signHtml({ text: c.mark, stroke: c.stroke, circle: c.circle && !board }));
           c.el = div;
           const tapped = (at) => {
             // The squares keep a tap from moving the focus, so a box of the page's (`data-square`, figures.js) lets go here:
@@ -172,16 +191,11 @@ import { ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "./figures.js";
     }
     if (board) {
       grid.insertAdjacentHTML("beforeend", boardLines(board, S.P, board.has || ((x, y) => !!S.cells[y][x])));
-      if (S.P.drawn && board.place) grid.insertAdjacentHTML("beforeend", drawnHTML(S.P.drawn, wide, high,
-        ([x, y]) => board.place(x, y).map((v) => v.toFixed(3))));
+      if (S.P.drawn) grid.insertAdjacentHTML("beforeend", linesHtml(S.P, S.P.drawn));
       refreshGrid();
       return;
     }
-    // Lines the page prints over the grid, in squares from its top left. Drawn as SVG so that they print.
-    if (S.P.drawn) {
-      const { cols, rows } = S.P.dimensions;
-      grid.insertAdjacentHTML("beforeend", drawnHTML(S.P.drawn, cols, rows, undefined, (points) => leaves(points, S.P.dimensions)));
-    }
+    if (S.P.drawn) grid.insertAdjacentHTML("beforeend", linesHtml(S.P, S.P.drawn));
     if (S.P.edgeLabels) grid.insertAdjacentHTML("beforeend", edgeHtml(S.P.edgeLabels));
     // A barred grid's bars, and the dotted line a paper divides its areas with: "r" on a cell is one on its right, "b"
     // one below it, "+" both.

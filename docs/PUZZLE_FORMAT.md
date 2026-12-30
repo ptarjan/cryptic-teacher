@@ -1325,6 +1325,16 @@ tree.
   of `size`, a circle's last figure its radius.
   A figure printed inside the preamble (Listeners 1635, 2899) has `after`, the words of the preamble it stands after, found there once: a
   `diagram`, `sketch`, `piece` or `stave` that takes no writing (`placed_faults`). A table of words there is `preambleTable`.
+- `finish` is the picture the solver ends with, by shading, colouring or drawing, off the printed solution. **It is an answer**: the app has
+  a button for it under the grid only once the grid is complete and right (`web/app/finish.js`; not on paper), says nothing of it before, and
+  the browser's file leaves it out while any answer is missing (`shims.browser_puzzle`). `caption` (always) says what it is, with any words
+  the preamble has written under the grid, a line each. With it, one or more of: `cells`, a string per row as `blank`, a sign per square
+  (`.` none, `s` shaded, `x` black, `r` red, `o` orange, `y` yellow, `g` green, `b` blue, `p` purple, `k` pink, `n` brown); `bars`, only
+  those added, in the form of the puzzle's own; `lines`, what `drawn` takes; `signs`, `{x, y}` with `text`, `stroke` or `circle` as in
+  `marked`, an outline with none; `letters`, `[{"x": 2, "y": 3, "letter": "Z"}]`, for letters that are others at the end than the answers
+  the entries hold, shown in the picture alone. Nothing the starting grid prints is in it. A `board` takes `cells` and `signs`, a round
+  one `lines` too, and none `bars` (`puzzle_integrity.finish_faults`). It is typed as `<id>.finish`, two readers alike, and filed by
+  `python3 tools/finished.py file FOLDER --file`, whose notes say how; `python3 tools/finished.py missing` lists the puzzles without one.
 - How a reader types these for `tools/file_typed_pages.py`, two readers alike (`tools/typed_forms.py`). In `<id>.txt`: a name with
   the number, `A 3 [3-7] the clue (5)`; a light named by its square, with no number, `A [B3] the clue (5)`; a heading over the clues
   after it, `# DIAGONALS`; `# Anag. 21 [both columns]` for a label across both columns, last where no clue is under it; `#> Coded word QRST` after a group's last clue for the line printed under it;
@@ -1352,7 +1362,7 @@ tree.
   with `squareLabels`, which are printed. With `lightPaths` `line` it stands in for them: such a page's lights
   are numbered 1, 2, 3 by their first squares in reading order (Listener 4246, whose open rows run off the right edge
   and on at the left; an edge the page does close has its `r` in the last column of `bars`).
-- `barsToAdd` and `blocksToAdd` (typed `true`), `blank`, `board` (an `octagon` one), `drawn`, `edgeLabels`, `noNumbers`, `preambleTable` and `printed` are filed from two agreeing rows of
+- `barsToAdd` and `blocksToAdd` (typed `true`), `blank`, `board` (an `octagon` one), `drawn`, `edgeLabels`, `finish`, `noNumbers`, `preambleTable` and `printed` are filed from two agreeing rows of
   `tools/data/listener_shape_eye.tsv` (page, attribute, its value as JSON, who looked). So are four that go on clues:
   `clueLabels` (`{"14-across": "14R"}`, the entries' `label`; one that runs on, `"23-30-22"`, links lights that print only
   "See 23" in a `group`), `italicClues` (`["5-across"]`, each clue's `italics`
