@@ -1443,6 +1443,11 @@ def outvoted(ours, typed, clues):
     return rows if misnumbered(rows, clues) < misnumbered(ours, clues) else None
 
 
+#: Sides no picture is measured to (an even one is far oftener a line lost than printed) that two readers may type alike:
+#: the Sunday Telegraph's Christmas Crossword was 18x18 every year from 1961 to 1965 (Nos 47, 99, 151, 203, 255).
+TYPED_SIZES = (18,)
+
+
 def typed_grid(ours, typed, clues=None):
     """(rows, None) of the page's grid, or (None, why): `ours` (our reader's of the picture, or None) where every typed
     grid, or one of two, equals it, or the one that outvotes it (`clues`: a reader's); without ours, the one two readers typed alike and that passes what our reader asks of
@@ -1461,7 +1466,7 @@ def typed_grid(ours, typed, clues=None):
     if any(g != grids[0] for g in grids):
         return None, "held: the typed grids differ"
     rows = grids[0]
-    if len(rows) != len(rows[0]) or len(rows) not in trove_grid.SIZES:
+    if len(rows) != len(rows[0]) or len(rows) not in (*trove_grid.SIZES, *TYPED_SIZES):
         return None, f"gate: the typed grid is {len(rows)}x{len(rows[0])}"
     if (why := trove_grid.unchecked(rows)) and not walled(rows):
         return None, f"gate: the typed grid: {why}"
