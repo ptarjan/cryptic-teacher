@@ -148,7 +148,9 @@ function walk(more) {
   const pick = () => Object.keys(r).filter((id) => /^gw-\d+$/.test(id) && /walk-point/.test(r[id].className || ""))
     .concat([...r["hint-clue"].innerHTML.matchAll(/id="(gw-\d+)" class="[^"]*walk-point/g)].map((m) => m[1]))
     .filter((id, i, all) => all.indexOf(id) === i).forEach((id) => r[id].onclick());
-  const go = (n) => r[`clue-${w.app.entryKey(w.app.S.entries[n])}`].listeners.click[0]();
+  // The n-th clue: a linked one is several entries.
+  const clues = [...new Set(w.app.S.entries.map(w.app.entryKey))];
+  const go = (n) => r[`clue-${clues[n]}`].listeners.click[0]();
   return { ...w, r, said, pick, go, tell: () => r["guess-tell"].onclick() };
 }
 

@@ -462,7 +462,7 @@ import { openHas, openPuzzle, refreshAll } from "./open.js";
     // Above the hole where there is no room below. Then held inside what the solver can see, whatever the page is
     // scrolled to and with a keyboard up: it holds the way out, which must be on screen while the page is dark.
     const seen = window.visualViewport || { offsetTop: 0, height: window.innerHeight };
-    const gap = 8, tall = card ? card.offsetHeight : 0;
+    const gap = 8, tall = (card && card.offsetHeight) || 0;
     const first = seen.offsetTop + gap, last = seen.offsetTop + seen.height - tall - gap;
     const y = bottom + gap <= last ? bottom + gap : top - gap - tall;
     if (card) card.style.setProperty("top", Math.round(Math.max(first, Math.min(y, last)) - top) + "px");
