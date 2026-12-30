@@ -1832,6 +1832,20 @@ def check_numbering(puzzle, flags):
     stored = sorted(lights_of(puzzle))
     if "squareLabels" in puzzle and puzzle.get("numbersInside"):
         derived = numbers_inside(puzzle)
+    elif "inserts" in puzzle:
+        # Its across lights are the words between the printed letters, which inserts.faults holds square for square, and
+        # are numbered on from the last printed number; a down light takes the number in its top square, whichever way
+        # it is read.
+        names = puzzle["squareLabels"]
+        last = max(int(n) for row in names for n in row if n)
+        derived = []
+        for k, e in enumerate((e for e in puzzle["entries"] if e["direction"] == "across"), 1):
+            derived.append((last + k, "across", e["length"]))
+        for e in puzzle["entries"]:
+            if e["direction"] == "down":
+                top = min(e.get("cells") or [e["position"]], key=lambda c: c["y"])
+                derived.append((int(names[top["y"]][top["x"]] or 0), "down", e["length"]))
+        derived.sort()
     elif "squareLabels" in puzzle and not {"numberedParts", "numberedLists"} & set(puzzle):  # theirs stay the grid's
         # The page's own numbers, some on squares that start no light (page_numbers_fault): each light takes the
         # number printed in its first square, and those whose clue has none (`unnumbered`) the numbers after the last

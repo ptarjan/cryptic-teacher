@@ -730,7 +730,8 @@ def taken(folders, stem, into, edges=None, one_reader=False, looks=None, moved=N
     for key, lines in plain.items() if seen else ():  # "(14, 15)* Presumably": the star is the label's, which the looks saw
         plain[key] = [LABEL_STARS.sub(r"\1 ", x) if key[1] == ".txt" and (m := LINE.match(x.strip()))
                       and "*" in (seen.get(("name", f"{int(m[2])}-{WAYS[m[1]]}")) or "") else x for x in lines]
-    if not any((*clues, *loose, *figures, *art)):
+    headed = any(HEADING.match(line.strip()) for text in texts for line in text.splitlines())  # plain Across and Down are no form
+    if not headed and not any((*clues, *loose, *figures, *art)):
         return folders, {}, None
     forms = {}
     for typings in (clues, loose, figures):
