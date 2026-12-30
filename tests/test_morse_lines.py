@@ -80,12 +80,13 @@ def test_a_solved_page_has_its_bars_from_the_lines():
     assert "the page prints a bar" in open_grid.faults(p)[0]
 
 
-def test_a_fill_gives_each_line_its_word():
+def test_a_fill_is_held_to_the_bars_its_lines_make():
     p = filed()[0]
     fill = {f"{y}-across": {"answer": row} for y, row in enumerate(ROWS, 1)}
     fill |= {f"{k}-offgrid": {"answer": item["solution"], "definition": "x"} for k, item in enumerate(solved()["offGrid"], 1)}
-    _, why = apply_solution.loose_fill(p, fill)
-    assert why == [] and [item["solution"] for item in p["offGrid"][:9]] == LINES
+    assert apply_solution.loose_fill(copy.deepcopy(p), copy.deepcopy(fill))[1] == []
+    fill["3-offgrid"]["answer"] = "O"       # three dashes: a bar down the middle of BIT, ICE and TEN
+    assert "is none in the grid and BIT in the list" in apply_solution.loose_fill(p, fill)[1][0]
 
 
 if __name__ == "__main__":
