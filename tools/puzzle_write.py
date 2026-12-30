@@ -700,7 +700,15 @@ _CLUE_INDEX = None
 _CLUE_INDEX_DIR = None
 
 
-def clue_index(edits=True):
+def _whole_edits():
+    """What clue_index() does unless told. False in a page reader's unit (`edition_queue.py unit`): each is a process
+    of its own, and git's stat of all ~167k files for the edited ones read 0.4 to 1.5 GB off a cold disk a page
+    (12-29). What the others filed since is new files, still read by their bytes. Asked at the call: a unit is forked
+    with this module loaded (tools/unit_zygote.py)."""
+    return sys.argv[1:2] != ["unit"]
+
+
+def clue_index(edits=None):
     """The clue index of puzzle_paths.PUZZLE_DIR, made once per process and
     again whenever PUZZLE_DIR names another tree. The checkout's own corpus is
     read off the shared store (StoredClueIndex: a lookup per write, no parse
@@ -708,6 +716,7 @@ def clue_index(edits=True):
     so the test is checked against that corpus alone. Not `edits`: a tracked file
     edited and not staged may be read as git's index has it (puzzle_integrity.listing)."""
     global _CLUE_INDEX, _CLUE_INDEX_DIR
+    edits = _whole_edits() if edits is None else edits
     if _CLUE_INDEX is None or _CLUE_INDEX_DIR not in ((puzzle_paths.PUZZLE_DIR, True), (puzzle_paths.PUZZLE_DIR, edits)):
         stored = puzzle_paths.PUZZLE_DIR == puzzle_paths.ROOT / "puzzles"
         _CLUE_INDEX = StoredClueIndex.open(edits=edits) if stored else ClueIndex.build()
