@@ -209,7 +209,10 @@ whose diagram is empty, no bar, block or number, and whose answers run across or
 and a solved line reads along a row or down a column. `{"way": "either"}` is the same empty diagram with a list
 that has neither heading (Listener 3482), each line reading along a row or down a column. Where the preamble has squares left
 empty (a `fullSquares` grant, Listener 3500), a fill gives a row with nothing between two strokes for each (`"AB//CD"`) and a
-line reads past them. The bars are the solver's to find, so none is filed. The page shows no
+line reads past them. `{"way": "value"}` is a page that enters each line's answers as one letter in the square of its number
+(Listener 3473: the values of the longer answer's halves multiplied and divided by the shorter's, `open_grid.value_letter`):
+the line's `solution` is the answer of eight letters and then the one of four, which the box in the list says, and a solved
+line works out to its square's letter. The bars are the solver's to find, so none is filed. The page shows no
 list of the rows. `tools/file_typed_pages.py` takes this route only for a page of `tools/data/listener_open_eye.tsv`, whose row quotes
 the preamble's words for it.
 

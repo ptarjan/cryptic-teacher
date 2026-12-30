@@ -3,7 +3,8 @@ runs to the solver, so no light can be filed. The entries are the rows of square
 clue, and every clue is a line of `offGrid` that no entry names. `way`, where the page says it, is how a line reads from
 the square its label is printed in (a letter after the number only tells its clues apart), and a solved line is held to
 it. A `plain` one (an Azed "Carte Blanche") prints an empty diagram, no bar, block or number, for answers that run across
-or down as their list's heading says; an `either` one is as empty, and its list does not say which way (Listener 3482)."""
+or down as their list's heading says; an `either` one is as empty, and its list does not say which way (Listener 3482). On a `value` one
+an answer goes in as the one letter its numbers work out to (value_letter)."""
 import re
 
 from full_squares import parts
@@ -11,7 +12,7 @@ from groups import cells, off_grid
 
 #: The step (x, y) to each touching square.
 STEPS = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy]
-WAYS = ("straight", "touching", "plain", "either")
+WAYS = ("straight", "touching", "plain", "either", "value")
 #: The ways of a page whose diagram is empty.
 EMPTY = ("plain", "either")
 
@@ -65,6 +66,17 @@ def reads(letters, size, start, answer, way):
             letters.get(to) == answer[i] and to not in used and go(to, i + 1, used | {to})
             for to in ((at[0] + dx, at[1] + dy) for dx, dy in STEPS))
     return go(start, 1, {start})
+
+
+def value_letter(answer):
+    """The letter a `value` line is entered as, or None. Listener 3473: its answer is one of eight letters and then one of
+    four; with A=1, B=2 ... the sums of the longer one's two halves are multiplied, divided by the shorter one's sum, and
+    the result is a letter again (A=1, 27, 53 ...)."""
+    if len(answer) != 12 or not answer.isalpha():
+        return None
+    first, second, by = (sum(ord(ch) - ord("A") + 1 for ch in answer[i:i + 4]) for i in (0, 4, 8))
+    whole, rest = divmod(first * second, by)
+    return None if rest else chr(ord("A") + (whole - 1) % 26)
 
 
 def along(letters, answer):
@@ -142,6 +154,10 @@ def faults(puzzle):
     if out or not way or not all(e.get("solution") for e in entries):
         return out
     letters = {sq: ch for e in entries for sq, ch in zip(cells(e), e["solution"])}
+    if way == "value":
+        return [f"openGrid: {item['label']}: {item['solution']} works out to {value_letter(item['solution'])}, and its "
+                f"square holds {letters.get(start[item['label']][0])}" for _, item in off_grid(puzzle)
+                if item.get("solution") and value_letter(item["solution"]) != letters.get(start[item["label"]][0])]
     size = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
     return [f"openGrid: {item['label']}: {item['solution']} does not read from its number in the grid"
             for _, item in off_grid(puzzle)

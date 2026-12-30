@@ -513,7 +513,8 @@ def has_off_grid(puzzle):
 def tags(puzzle):
     """The puzzle's tags, in TAGS order, all but big-grid: that one compares a
     puzzle with the rest of its series, so reindex() adds it (big_grids)."""
-    blank = open_grid.way_of(puzzle) == "plain"
+    way = open_grid.way_of(puzzle)
+    blank = way in open_grid.EMPTY
     found = {
         "special-rules": bool(RULE_PHRASES.search(puzzle.get("preamble", ""))),
         "hidden-message": has_message(puzzle),
@@ -533,8 +534,8 @@ def tags(puzzle):
         "several-answers": any("answers" in line for line in puzzle.get("offGrid") or []),
         "shaped-grid": "board" in puzzle,
         # A shaped board is drawn with light paths whether or not an answer winds. An `openGrid` leaves each way open,
-        # but for a `plain` one, whose answers run across and down.
-        "winding": ("lightPaths" in puzzle or "openGrid" in puzzle) and "board" not in puzzle and not blank,
+        # but for one with an empty diagram, whose answers run across and down, and one whose answers are a letter each.
+        "winding": ("lightPaths" in puzzle or "openGrid" in puzzle) and "board" not in puzzle and not blank and way != "value",
         "full-squares": has_full_squares(puzzle),
         "overlapping": bool(puzzle.get("sharedLights")) or any("overlap" in e for e in puzzle["entries"]),
         "altered": any("alteration" in e for e in puzzle["entries"]),

@@ -101,6 +101,19 @@ def test_squares_left_empty_are_filed_from_the_rows_and_read_past():
     assert apply_solution.find_squares({**p, "fullSquares": []}, {**rows, "2-across": "E/XX/X/E"}, {})[1]
 
 
+def test_two_answers_go_in_as_the_letter_their_numbers_work_out_to():
+    assert open_grid.value_letter("PUSHCARTFIVE") == "L"       # the page's own example, 64 x 42 / 42
+    assert open_grid.value_letter("HEDONISTFLAN") is None and open_grid.value_letter("PUSHCART") is None
+    p = {**blank("value", "PUSHCARTFIVE"), "dimensions": {"cols": 1, "rows": 1}, "squareLabels": [["1"]],
+         "entries": open_grid.row_entries(["."])}
+    p["offGrid"][0]["label"] = "1"
+    assert open_grid.faults(p) == []
+    p["entries"][0]["solution"] = "L"
+    assert open_grid.faults(p) == []
+    p["entries"][0]["solution"] = "M"
+    assert open_grid.faults(p) == ["openGrid: 1: PUSHCARTFIVE works out to L, and its square holds M"]
+
+
 def test_a_row_with_a_clue_and_a_number_not_printed_are_refused():
     p = page()
     p["entries"][0]["clue"] = {"text": "Not a row's"}
