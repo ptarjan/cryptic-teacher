@@ -438,7 +438,8 @@ def check_enums():
     problems = []
     for name, want in enum_sources().items():
         got = SCHEMA["$defs"].get(name, {}).get("enum")
-        if got != want:
+        # Two pushes that each add a value merge in either order; an enum is a set.
+        if sorted(got or []) != sorted(want):
             problems.append(f"$defs/{name} enum is {got} but its source says {want} — "
                             f"copy the source's list into {SCHEMA_PATH.name}")
     return problems
