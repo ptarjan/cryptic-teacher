@@ -634,9 +634,13 @@ def as_entry(puzzle, cid):
 def alone(puzzle, cid):
     """A copy of puzzle whose one entry is the answer `cid` of line_clues on a
     light of its own (position 0,0 of a grid just its size): what a check
-    written for entries reads to check that clue, with no crossings."""
+    written for entries reads to check that clue, with no crossings. It holds
+    those of the preamble's grants that reach the line, said of any clue: the
+    light's id is made up, and no list's or light's name means it there."""
+    import preamble_grants    # it imports this module
     e = {**line_entry(puzzle, cid), "direction": "across", "position": {"x": 0, "y": 0}}
-    return {**{k: v for k, v in puzzle.items() if k != "offGrid"},
+    grants = [{k: v for k, v in g.items() if k != "clues"} for g in preamble_grants.of_entry(puzzle, cid)]
+    return {**{k: v for k, v in puzzle.items() if k != "offGrid"}, **({"preambleGrants": grants} if "preambleGrants" in puzzle else {}),
             "dimensions": {"cols": max(e["length"], 1), "rows": 1}, "entries": [e]}
 
 

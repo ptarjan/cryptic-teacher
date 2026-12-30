@@ -16,7 +16,7 @@ import discard_clue_rows
 import groups
 import source_rows
 import validate_committed as VC
-from _check import got_want as same, fails
+from _check import got_want_below_repr as same, fails
 
 SERVED, PRINTED = "Scot's rough sound to accept in speech", "Scot's rough sound to accent in speech"
 WHY = "OCR misread: the feed reads 'accept' where the wordplay needs 'accent'"

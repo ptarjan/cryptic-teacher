@@ -24,6 +24,7 @@ not in a table of their own, so one new reading remakes that puzzle's cached row
 """
 import re
 
+import groups
 from groups import entry_id
 from unclued_counts import COUNT, NUMBER_WORDS
 
@@ -385,9 +386,26 @@ def covers(grant, eid):
     return clues is None or eid in clues or eid.rpartition("-")[2] in clues
 
 
+def names_of(puzzle, eid):
+    """The ids a grant may name the clue `eid` by. A light's is its own. A clue line ("7-offgrid") is also each light that
+    names it and, where the page leaves its lights open (`openGrid`), a clue of the list it is printed in: "Six across
+    entries ... have clues consisting of wordplay only" (Listener 4243) is said of the lines under Across."""
+    line, _, kind = eid.partition("/")[0].rpartition("-")
+    lines = (puzzle or {}).get("offGrid") or []
+    if kind != groups.OFF_GRID or not line.isdigit() or not 1 <= int(line) <= len(lines):
+        return [eid]
+    lights = [entry_id(e) for e in groups.line_lights(puzzle).get(int(line)) or []]
+    if "openGrid" in puzzle:
+        import open_grid    # it imports what imports this module
+        way = open_grid.headings(puzzle)[int(line) - 1][1]
+        lights += [f"{eid}-{way}"] if way else []
+    return [f"{line}-{kind}", *lights]
+
+
 def of_entry(puzzle, eid):
-    """The grants that reach the clue `eid` ("7-down")."""
-    return [g for g in (puzzle or {}).get("preambleGrants") or [] if covers(g, eid)]
+    """The grants that reach the clue `eid` ("7-down", or "7-offgrid" for a clue line)."""
+    names = names_of(puzzle, eid)
+    return [g for g in (puzzle or {}).get("preambleGrants") or [] if any(covers(g, name) for name in names)]
 
 
 def allows(puzzle, kind, eid):
@@ -554,15 +572,16 @@ def used(puzzle, entry):
     return out
 
 
-def _uncovered(ids, grants):
+def _uncovered(puzzle, ids, grants):
     """How many of `ids` are left when each grant takes at most its `count`: a matching, since two
     grants can reach one clue."""
     slots = [g.get("count", len(ids)) for g in grants]
     held = [[] for _ in grants]
+    names = {eid: names_of(puzzle, eid) for eid in ids}
 
     def place(eid, seen):
         for i, g in enumerate(grants):
-            if i in seen or not covers(g, eid):
+            if i in seen or not any(covers(g, name) for name in names[eid]):
                 continue
             seen.add(i)
             if len(held[i]) < slots[i]:
@@ -582,7 +601,6 @@ def over_count(puzzle):
     """over() for the stored hints of `puzzle`. A clue no grant reaches is its own check's business."""
     by_kind = {}
     if any("count" in g for g in puzzle.get("preambleGrants") or []):
-        import groups
         # the clue lines of an `openGrid` too, which no light holds
         lines = [groups.as_entry(puzzle, cid) for cid, _ in groups.off_grid(puzzle)] if "openGrid" in puzzle else []
         for e in [*(puzzle.get("entries") or []), *lines]:
@@ -597,7 +615,7 @@ def over(puzzle, by_kind):
     out = []
     for kind, ids in sorted(by_kind.items()):
         mine = [g for g in puzzle.get("preambleGrants") or [] if kind in g["grants"]]
-        extra = _uncovered(ids, mine)
+        extra = _uncovered(puzzle, ids, mine)
         if extra:
             out.append(f"{len(ids)} clues use the preamble's {kind} ({', '.join(ids)}), {extra} more than it "
                        f"allows: {' / '.join(repr(g['words']) for g in mine)}")
@@ -640,7 +658,7 @@ def problems(puzzle):
     if not preamble:
         return ["preambleGrants, but the puzzle has no preamble"]
     import entry_method    # it imports this module
-    ids = {entry_id(e) for e in puzzle.get("entries") or []}
+    ids = {cid for cid, _ in groups.clue_holders(puzzle)}
     out = []
     for g in grants:
         words = " ".join(str(g.get("words") or "").split())

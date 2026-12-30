@@ -42,7 +42,7 @@ import puzzle_schema
 from enumeration import printed
 from puzzle_write import write_puzzle_file
 from puzzle_io import read_puzzle_file
-from groups import entry_id
+import groups
 
 ASK = """A cryptic crossword's preamble may change the rules for some of its clues. Say which of these it does:
 
@@ -69,7 +69,7 @@ Reply with one JSON object and nothing else:
 {"grants": [{"grants": ["noDefinition"], "clues": ["across"], "count": 7, "words": "Seven across clues are undefined"}]}
 
 - "words": the preamble's own words that say so, copied exactly, as few as say it.
-- "clues": the clues it covers, when the preamble picks them out by number, direction, length, or a mark printed in the clue: "across", "down", or ids such as "7-down". Leave it out when the preamble does not say which.
+- "clues": the clues it covers, when the preamble picks them out by number, direction, length, or a mark printed in the clue: "across", "down", or ids such as "7-down", as the list below has them. Leave it out when the preamble does not say which.
 - "count": how many clues, when the preamble gives a number and not which. Leave it out otherwise.
 - A preamble often supplies a definition or a signal without saying the clue lacks it: "each across solution is one of a kind, an anagram of which is hidden in the clue", "answers to the asterisked clues are characters in a play". When it says what the answers to some clues are, or how those clues work, read several of those clues against their answers: where they print no word that defines the answer, or none that signals the anagram, grant it, for those clues only. Where they do, grant nothing.
 - When such a preamble marks its clues (an asterisk, italics) and the mark is lost below, name the clues it must mean.
@@ -93,10 +93,27 @@ def refused(puzzle):
             + preamble_grants.removed_clued_problems(puzzle) + preamble_grants.misplaced_problems(puzzle))
 
 
+def clue_list(puzzle):
+    """The puzzle's clues, one a line under its id, as the reader is shown them: of a page whose clues are lines no light holds
+    (`offGrid`), those lines too, each title above its own. A light there with no words of its own (`clue.lines`) says nothing."""
+    out = []
+    for cid, e in groups.clue_holders(puzzle):
+        text = printed(e["clue"])
+        if "direction" not in e and e.get("heading"):
+            out.append(f"[{e['heading']}]")
+        if text or "offGrid" not in puzzle:
+            out.append(f"{cid}: {text}{' = ' + e['solution'] if e.get('solution') else ''}")
+    return "\n".join(out)
+
+
+def clue_ids(puzzle):
+    """The ids a reading may name a clue by."""
+    return [cid for cid, _ in groups.clue_holders(puzzle)]
+
+
 def ask(puzzle, read, hint=""):
     """The grants `read` (prompt -> reply object) finds in `puzzle`'s preamble, checked."""
-    clues = "\n".join(f"{entry_id(e)}: {printed(e['clue'])}{' = ' + e['solution'] if e.get('solution') else ''}"
-                      for e in puzzle["entries"])
+    clues = clue_list(puzzle)
     note = "" if puzzle.get("preamble") else f" ({preamble_grants.REPORT_NOTE[puzzle['preambleReport']['from']]})"
     prompt = f"{ASK}\nPreamble{note}:\n{preamble_grants.stated(puzzle)}\n\nClues:\n{clues}\n{hint}"
     wrong = []
@@ -118,11 +135,11 @@ def ask(puzzle, read, hint=""):
 
 def widened(puzzle, grants, kinds):
     """The part of the reading `grants` that gives a clue one of `kinds` which `puzzle`'s reading does not."""
-    ids = [entry_id(e) for e in puzzle["entries"]]
+    ids = clue_ids(puzzle)
     out = []
     for g in grants:
         got = [k for k in g["grants"] if k in kinds
-               and any(preamble_grants.covers(g, i) and not preamble_grants.allows(puzzle, k, i) for i in ids)]
+               and any(g in preamble_grants.of_entry({**puzzle, "preambleGrants": [g]}, i) and not preamble_grants.allows(puzzle, k, i) for i in ids)]
         if got:
             keep = {k: v for k, v in g.items() if k != "letters" or preamble_grants.LETTER_STEP in got}
             out.append({**keep, "grants": got})
@@ -149,7 +166,7 @@ def due(pid, puzzle):
 
 def met(puzzle, asked):
     """Whether `puzzle`'s reading already gives what a withdrawn run asked for, another reading having added it."""
-    ids = [entry_id(e) for e in puzzle["entries"]]
+    ids = clue_ids(puzzle)
     want = asked.get("clues")
     return all((all if want else any)(preamble_grants.allows(puzzle, k, i) for i in want or ids) for k in asked["grants"])
 

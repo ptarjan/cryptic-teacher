@@ -174,12 +174,12 @@
       }
      },
      "clues": {
-      "description": "The clues it covers: entry ids, `across` or `down`. Absent: any clue.",
+      "description": "The clues it covers: entry ids, a clue line's id (`7-offgrid`), `across` or `down`. A clue line is reached too by the id of a light that names it and, on an `openGrid` page, by the list it is printed in. Absent: any clue.",
       "type": "array",
       "minItems": 1,
       "items": {
        "type": "string",
-       "pattern": "^([0-9]+-)?(across|down)$"
+       "pattern": "^(([0-9]+-)?(across|down)|[0-9]+-offgrid)$"
       }
      },
      "count": {

@@ -1238,7 +1238,8 @@ tree.
   the `wp` builds the entry and the removed word side by side and takes the word out, `del([vehicle]CAR + [favourite]PET, PET)` for CAR made from CARPET),
   `words` (the preamble's phrase that says so, verbatim), and the clues it covers: `clues` (entry ids,
   `across`, `down`; absent, any clue) and `count` (the most it can cover, when the preamble gives a number and
-  not which). `letters` on a `letterStep` says which letters, when not one. `[]`: read, grants nothing; absent:
+  not which). A clue line no light holds is named by its own id (`7-offgrid`), by that of a light that names it, or, on an
+  `openGrid` page, by the list it is printed in: 4243's "Six across entries" are six lines under Across. `letters` on a `letterStep` says which letters, when not one. `[]`: read, grants nothing; absent:
   not read yet, strict. `tools/read_preamble.py` reads a new preamble or `preambleReport` before its puzzle is
   hinted, and no hint run starts on it, at home or in the cloud, until it has; a person may
   file or correct one. An annotator may not (`check_hand_filed_unchanged`). `tools/preamble_grants.py` reads it.
