@@ -451,6 +451,37 @@ def test_a_page_of_layers_is_filed_from_the_lists_route():
     assert got[0]["squareLabels"][0][4] == "Bottom" and got[0]["blank"][1] == "...o..." and faults(got[0]) == [], faults(got[0])
 
 
+def two_like_grids():
+    """Two grids of one shape with white paper between, each clue two run together, the first for the left (Listener 2797)."""
+    names = [["1", "2", "3", "", "1", "2", "3"], ["4", "", "", "", "4", "", ""], ["5", "", "", "", "5", "", ""]]
+    entries = [{"number": n, "direction": "across", "position": {"x": x, "y": y}, "length": 3, "label": f"{name}A {side}", "clue": {"lines": []}}
+               for n, x, y, name, side in ((1, 0, 0, 1, "left"), (4, 4, 0, 1, "right"), (7, 0, 1, 4, "left"), (8, 4, 1, 4, "right"),
+                                           (9, 0, 2, 5, "left"), (10, 4, 2, 5, "right"))]
+    entries += [{"number": n, "direction": "down", "position": {"x": x, "y": 0}, "length": 3, "label": f"{name}D {side}", "clue": {"lines": []}}
+                for n, x, name, side in ((1, 0, 1, "left"), (2, 1, 2, "left"), (3, 2, 3, "left"), (4, 4, 1, "right"), (5, 5, 2, "right"), (6, 6, 3, "right"))]
+    line = lambda name, way=None: {**({"heading": way} if way else {}), "label": name, "answers": 2, "clue": {"text": "One clue and another"}}
+    return {"id": "listener-99999", "dimensions": {"cols": 7, "rows": 3}, "looseClues": True, "squareLabels": names, "blank": ["...o..."] * 3,
+            "numberedParts": [{"name": "left", "x": 0, "y": 0, "cols": 3, "rows": 3}, {"name": "right", "x": 4, "y": 0, "cols": 3, "rows": 3}],
+            "offGrid": [line("1", "Across"), line("4"), line("5"), line("1", "Down"), line("2"), line("3")], "entries": entries,
+            "solutions": {"origin": "unsolved"}}
+
+
+def lit(puzzle):
+    return puzzle_integrity.light_cells(puzzle_integrity.grid_of(puzzle))
+
+
+def test_two_like_grids_share_each_clue_and_a_shortened_answer_is_read_whole():
+    p = two_like_grids()
+    assert grid_parts.faults(p, lit(p)) == [] and all(len(at) == 2 for at in grid_parts.choices(p, lit(p)).values())
+    rows, fill = {"left": ("CAT", "APE", "TED"), "right": ("SAG", "OLE", "DEN")}, {}
+    for e in p["entries"]:
+        side, x, y = e["label"].split()[1], e["position"]["x"] % 4, e["position"]["y"]
+        across = e["direction"] == "across"
+        fill[f"{e['number']}-{e['direction']}"] = {"answer": rows[side][y] if across else "".join(row[x] for row in rows[side]), "line": 1 + y if across else 4 + x}
+    fill["1-across"]["from"] = "CAAZT"     # A and Z go before entry, and the clue is to the whole word
+    assert apply_solution.loose_fill(copy.deepcopy(p), fill)[1] == []
+    assert fill["1-offgrid"]["answer"] == "CAAZTSAG" and fill["2-offgrid"]["answer"] == "APEOLE"    # the left grid's first
+
 if __name__ == "__main__":
     import _calls
     _calls.run(globals())

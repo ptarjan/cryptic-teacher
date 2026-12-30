@@ -25,7 +25,7 @@ def main():
     ap.add_argument("equation")
     ap.add_argument("--pattern", help='the letters known, "..R.."')
     ap.add_argument("--with", dest="known", nargs="+", default=[], metavar="5D=WORD", help="answers to other lights, not filed yet")
-    ap.add_argument("--words", action="store_true", help="only letter_sums.answers that are words of the lexicon")
+    ap.add_argument("--words", action="store_true", help="only answers that are words of the lexicon")
     ap.add_argument("--most", type=int, default=60)
     args = ap.parse_args()
     puzzle = read_puzzle_view(resolve_puzzle(args.puzzle))
