@@ -249,6 +249,8 @@ def test_a_clue_set_back_to_the_reading_its_row_corrects_goes_out_as_printed(tmp
     def pushed(name, before, after):
         repo = tmp_path / name
         subprocess.run(["git", "init", "-q", str(repo)], check=True)
+        for key, value in (("user.name", "t"), ("user.email", "t@t")):   # printed_kept commits
+            subprocess.run(["git", "-C", str(repo), "config", key, value], check=True)
         push(repo, before)
         push(repo, after)
         monkeypatch.setattr(push_checks, "REPO", repo)
