@@ -413,9 +413,21 @@ def one_letter_apart(a, b):
                for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes())
 
 
+#: A number of words one reader keeps in the clue and one gives as its count, "(two words)" or "(5, two words)".
+WORDS_AS_COUNT = re.compile(r"(?:\d{1,2}\s*,\s*)?(?:two|three|four|five|six|seven|eight|[2-8]) words", re.IGNORECASE)
+
+
+def in_the_words(said):
+    """A (text, count) whose count names a number of words, with that bracket back at the text's end and no count."""
+    if said and WORDS_AS_COUNT.fullmatch(said[1] or ""):
+        return f"{said[0]} ({said[1]})", None
+    return said
+
+
 def one_spelling(said):
     """A (text, count) with its number of words inside the bracket, "(9, 2 words)" and no count, however the reader set
     it (enumeration.noted_words): what two readings are compared as. Any other (text, count) as it is."""
+    said = in_the_words(said)
     if said and (noted := enumeration.noted_words(*said)):
         words, total, n = noted
         return f"{words} ({total}, {n} words)", None
@@ -430,6 +442,7 @@ def word_count_as_printed(said, sources):
         return said
     words, total, n = noted
     for spellings in sources:
+        spellings = [in_the_words(v) for v in spellings]
         forms = [(v[0][len(got[0]):], v[1]) for v in spellings
                  if (got := enumeration.noted_words(*v)) and got[1:] == (total, n)]
         if forms:
@@ -1174,6 +1187,17 @@ def barred_rows(path):
     if not rows or len({len(r) for r in rows}) != 1 or set("".join(rows)) - set("rb+.#"):
         return None
     return None if any(r[-1] in "r+" for r in rows) or set(rows[-1]) & set("b+") else unmargined(rows)
+
+
+def outline_unheld(rows):
+    """Why a typed barred grid's outline is one a puzzle cannot carry, or None. A puzzle is a rectangle: where most of an
+    edge row or column is typed "#", the print's outline is not that rectangle, and the squares outside it would file as
+    squares of the grid. A few blocks on an edge are blocks."""
+    sides = {"top": rows[0], "bottom": rows[-1], "left": "".join(r[0] for r in rows), "right": "".join(r[-1] for r in rows)}
+    if short := [name for name, side in sides.items() if 2 * side.count("#") > len(side)]:
+        return (f"held: outline: most of the grid's {' and '.join(short)} edge is outside the print's outline, "
+                "and a puzzle is a rectangle")
+    return None
 
 
 def lengths_of(rows):
@@ -6487,6 +6511,9 @@ def main(argv=None):
         notes = {n: note_of(d / f"{stem_of[pid]}.note.txt") for n, d in pages[pid].items()}
         said = {n: v["preamble"] for n, v in notes.items() if v.get("preamble")}
         typed = {n: g for n, d in pages[pid].items() if (g := barred_rows(d / f"{stem_of[pid]}.grid"))}
+        if why := next(filter(None, map(outline_unheld, typed.values())), None):
+            row["result"] = why
+            return
         if away and not grids:
             grids = [[unseen_grid(rows) for rows in typed.values()]]
         shapes = [lengths_of(g["fit"]["rows"]) for gs in grids for g in gs if g["fit"] and g["fit"].get("rows")]

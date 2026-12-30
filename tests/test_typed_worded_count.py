@@ -52,6 +52,16 @@ def test_a_words_note_with_its_count_set_any_way():
     assert [c for _, c in plain.values()] == [None, None, None]
 
 
+def test_a_bare_number_of_words_is_one_clue_in_either_spelling():
+    import file_typed_pages as typed
+    in_text, as_count = ("Walk on water? (two words)", None), ("Walk on water?", "two words")
+    assert typed.one_spelling(as_count) == typed.one_spelling(in_text) == in_text
+    assert typed.one_spelling(("Walk on water?", "9")) == ("Walk on water?", "9")
+    counted = typed.one_spelling(("Set about", "5, two words"))
+    assert counted == typed.one_spelling(("Set about (5, two words)", None)) == ("Set about (5, 2 words)", None)
+    assert typed.word_count_as_printed(counted, [[("Set about", "5, two words")]]) == ("Set about (5, two words)", None)
+
+
 def test_a_short_cross_reference_is_no_digit_slip():
     import ocr_clues
     assert ocr_clues.suspect("Men due to receive scheme for non-22dns") == []

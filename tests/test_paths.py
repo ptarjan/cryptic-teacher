@@ -64,6 +64,30 @@ for p in (LISTED, LINE):
     check(f"{p['id']} passes check_paths", paths(p) == [])
     check(f"{p['id']} has a coherent grid", apply_solution.check_geometry(p) == [])
 
+# A square may start one vertical light read up and another read down (Listener 1003's square 26), and no other pair.
+def shared(*lights):
+    found = apply_solution.check_geometry({"dimensions": {"cols": 1, "rows": 5}, "lightPaths": "line",
+                                           "entries": [entry(cells, "ABC", number=n) for n, cells in enumerate(lights, 1)]})
+    return any("down lights share it" in why for why in found)
+
+
+UP, DOWN = [(0, 2), (0, 1), (0, 0)], [(0, 2), (0, 3), (0, 4)]
+check("an up light and a down light may start in one square", not shared(UP, DOWN))
+check("two down lights may not share a square", shared(DOWN, [(0, 0), (0, 1), (0, 2)]))
+check("an up light and a down light may not run over each other", shared(UP, UP[::-1]))
+
+
+# An unclued light bent round a corner crosses the lights it passes over, in the way it steps there (Listener 1003).
+def uncrossed(*unclued):
+    found = apply_solution.check_geometry({"dimensions": {"cols": 3, "rows": 3}, "entries": [entry(DOWN3, "ABC", direction="down", number=1)],
+                                           "unclued": [{"cells": [{"x": x, "y": y} for x, y in unclued]}]})
+    return any("crossing nothing" in why for why in found)
+
+
+DOWN3 = [(0, 0), (0, 1), (0, 2)]
+check("a bent unclued light crosses a down light where it steps across", not uncrossed((2, 2), (2, 1), (1, 1), (0, 1)))
+check("it does not where it only steps down", uncrossed((2, 0), (1, 0), (1, 1), (1, 2)))
+
 refuses(LISTED, "the keys without lightPaths", "without lightPaths", lambda p, a, b: p.pop("lightPaths"))
 refuses(LISTED, "lightPaths with no cells", "no entry has cells",
         lambda p, a, b: (a.pop("cells"), b.pop("cells")))

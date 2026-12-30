@@ -160,7 +160,8 @@ def check_geometry(puzzle):
 
     A puzzle with `lightPaths` is asked these of its lights turned back into
     plain runs (groups.unturned); where one bends or jumps the rules about runs
-    cannot apply, and only that every square is on the board is asked. Its
+    cannot apply, and only that every square is on the board is asked. One light
+    read up and one read down may start in the same square. Its
     numbers are the page's (puzzle_integrity.check_paths).
 
     Fill-independent on purpose. An unsolved puzzle has a grid too, and the
@@ -173,10 +174,15 @@ def check_geometry(puzzle):
     if not cols or not rows:
         problems.append("the puzzle states no grid dimensions")
 
+    # Where each vertical light begins, and whether it is read up the grid: two such may start in one square.
+    heads = {}
     if groups.has_paths(puzzle):
         plain = groups.unturned(puzzle)
         if plain is None:
             return problems + [off for e in puzzle.get("entries") or [] if (off := off_board(e, cols, rows))]
+        for e, run in zip(puzzle.get("entries") or [], plain["entries"]):
+            if len(squares := groups.cells(e) if e.get("cells") else []) > 1 and run["direction"] == "down":
+                heads[entry_id(run)] = (squares[0], squares[1][1] < squares[0][1])
         puzzle = plain
 
     placed, cells, starts = [], defaultdict(list), defaultdict(list)
@@ -217,6 +223,9 @@ def check_geometry(puzzle):
                     span(a)[0] <= span(b)[0] and span(b)[1] <= span(a)[1]
                     for a in here for b in here if a is not b):
                 overlapped = True
+                continue
+            if (direction == "down" and len(same) == 2 and all(heads.get(i, (None,))[0] == cell for i in same)
+                    and heads[same[0]][1] != heads[same[1]][1]):
                 continue
             if len(same) > 1:
                 problems.append(f"cell {cell}: {len(same)} {direction} lights "
