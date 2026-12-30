@@ -15,8 +15,36 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-29",
+  "check": "28 entries, 56 crossings, 0 conflicts",
+  "looked": {
+   "1-across": {
+    "answer": "SUPPLY",
+    "sure": 96,
+    "flag": false
+   },
+   "6-down": {
+    "answer": "LIGHTNINGSTRIKE",
+    "sure": 99,
+    "flag": false
+   },
+   "12-across": {
+    "answer": "CHARACTER",
+    "sure": 98,
+    "flag": false
+   },
+   "25-across": {
+    "answer": "SAFETY",
+    "sure": 94,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -29,6 +57,30 @@
    "clue": {
     "text": "Present in a flexible manner",
     "enumeration": "6"
+   },
+   "solution": "SUPPLY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Present",
+      "at": 0,
+      "meaning": "as a verb, to hand over or provide"
+     },
+     {
+      "text": "in a flexible manner",
+      "at": 8,
+      "meaning": "the adverb from an adjective meaning bendy and lithe"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is here, and is being easy-going about it.",
+     "walkthrough": "The two senses are pronounced differently: the adverb has its stress on a short first vowel, and 'Present' is a verb said with the stress at its end.",
+     "definitionFit": "To present something is to provide it, and a gymnast bending easily moves in a pliant way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Present"
+    }
    }
   },
   {
@@ -42,6 +94,48 @@
    "clue": {
     "text": "Ingenious caption to foreign film? Not it",
     "enumeration": "6"
+   },
+   "solution": "SUBTLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ingenious",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "Not",
+       "at": 35,
+       "note": "not rules something out, so those letters are taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "caption to foreign film",
+       "at": 10,
+       "gives": "SUBTITLE",
+       "note": "a subtitle translates the dialogue at the foot of the screen"
+      },
+      {
+       "words": "it",
+       "at": 39,
+       "gives": "IT",
+       "note": "the word itself is used as written"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone doubts that the translated words on a foreign movie are clever.",
+     "walkthrough": "'Not it' sounds like a dismissal of the caption, but it is an instruction about two letters.",
+     "definitionFit": "An argument or scheme that is cleverly and delicately worked out is ingenious."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "it"
+    }
    }
   },
   {
@@ -61,6 +155,57 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "PERSONALPRONOUN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Perhaps I",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "offensive",
+       "at": 26,
+       "gives": "PERSONAL",
+       "note": "personal remarks are rude ones aimed at an individual"
+      },
+      {
+       "words": "publicity bod",
+       "at": 36,
+       "gives": "PRO",
+       "note": "a PRO is a public relations officer"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "appallingly",
+         "at": 51,
+         "note": "appallingly means very badly, so the letters are left in disorder"
+        }
+       ],
+       "parts": [
+        {
+         "words": "non-U",
+         "at": 63
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker fears coming across as a rude, vulgar press agent.",
+     "walkthrough": "'I' looks like the speaker, but it is the word itself. 'Non-U' is old British slang for not upper-class.",
+     "definitionFit": "In grammar, 'I' is an example of this class of word, along with 'you' and 'they'."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "I"
+    }
    }
   },
   {
@@ -74,6 +219,59 @@
    "clue": {
     "text": "One of many kings — is the beheaded soul possibly?",
     "enumeration": "5"
+   },
+   "solution": "LOUIS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One of many kings",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "possibly",
+       "at": 41,
+       "note": "possibly means the letters may be arranged in another way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "is",
+       "at": 20
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "beheaded",
+         "at": 27,
+         "note": "beheaded means having lost the head, so the first letter goes"
+        }
+       ],
+       "parts": [
+        {
+         "words": "soul",
+         "at": 36
+        },
+        {
+         "gives": "S"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A ghostly monarch may be one of those who lost his head.",
+     "walkthrough": "The surface suits the answer: the sixteenth French king of this name was guillotined in 1793.",
+     "definitionFit": "Eighteen kings of France are numbered under this name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "soul"
+    }
    }
   },
   {
@@ -87,6 +285,48 @@
    "clue": {
     "text": "Cat perhaps chewing some material small hard bit",
     "enumeration": "6"
+   },
+   "solution": "PELLET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "small hard bit",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "chewing",
+       "at": 12,
+       "note": "chewing something means having it inside the mouth, so one piece is held within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Cat perhaps",
+       "at": 0,
+       "gives": "PET",
+       "note": "a cat is one example of a pet, as 'perhaps' warns"
+      },
+      {
+       "words": "some material",
+       "at": 20,
+       "gives": "ELL",
+       "note": "an ell is an old measure of length for cloth"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cat is gnawing at cloth and comes across a tough little piece.",
+     "walkthrough": "An ell was a cloth merchant's measure, 45 inches in England, so an ell is a certain amount of material.",
+     "definitionFit": "A little compressed ball, such as airgun shot or animal feed, is a small hard bit."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "material"
+    }
    }
   },
   {
@@ -100,6 +340,57 @@
    "clue": {
     "text": "Something coming out from master in eastern tribe?",
     "enumeration": "9"
+   },
+   "solution": "EMANATION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Something coming out",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 33,
+       "note": "in places one piece within the others"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "eastern",
+         "at": 36,
+         "gives": "E"
+        },
+        {
+         "words": "tribe",
+         "at": 44,
+         "gives": "NATION",
+         "note": "a nation can be a people or tribe, as among Native Americans"
+        }
+       ]
+      },
+      {
+       "words": "master",
+       "at": 26,
+       "gives": "MA",
+       "note": "MA is the abbreviation for Master of Arts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A leader among an oriental people is issuing something.",
+     "definitionFit": "It is a thing that issues or flows from a source, such as a gas or a scent."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "master"
+    }
    }
   },
   {
@@ -119,6 +410,31 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "LIGHTNINGSTRIKE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sudden industrial action",
+      "at": 0,
+      "meaning": "a walkout by workers with little or no warning"
+     },
+     {
+      "text": "that is never repeated on the same site?",
+      "at": 25,
+      "meaning": "a proverb claims that a flash from a thundercloud does not hit one place twice"
+     }
+    ],
+    "explanation": {
+     "surface": "Workers walk out without notice, but only once at each workplace.",
+     "walkthrough": "The second half recalls the saying about never striking twice in the same place, which is untrue of real storms.",
+     "definitionFit": "A walkout called without warning has this name, as does the storm's bolt that proverbially never hits one spot twice."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "action"
+    }
    }
   },
   {
@@ -132,6 +448,58 @@
    "clue": {
     "text": "Nothing right in those people's supposition",
     "enumeration": "6"
+   },
+   "solution": "THEORY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "supposition",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 14,
+       "note": "in places some letters within another piece"
+      }
+     ],
+     "parts": [
+      {
+       "words": "those people",
+       "at": 17,
+       "gives": "THEY",
+       "note": "they is the pronoun for those people"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Nothing",
+         "at": 0,
+         "gives": "O",
+         "note": "nothing is zero, written as the letter O"
+        },
+        {
+         "words": "right",
+         "at": 8,
+         "gives": "R"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Everything that group assumes is wrong.",
+     "walkthrough": "'Nothing right' reads as a single damning phrase, but it is two separate items.",
+     "definitionFit": "It is an unproved idea put forward to explain something, a conjecture."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "right"
+    }
    }
   },
   {
@@ -145,6 +513,48 @@
    "clue": {
     "text": "Maiden has somewhere to show off hat, demonstrating charm",
     "enumeration": "6"
+   },
+   "solution": "MASCOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "charm",
+      "at": 52
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "has",
+       "at": 7,
+       "note": "has means one piece possesses the next, which is attached to it"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Maiden",
+       "at": 0,
+       "gives": "M",
+       "note": "M is the cricket abbreviation for a maiden, an over in which no runs are scored"
+      },
+      {
+       "words": "somewhere to show off hat",
+       "at": 11,
+       "gives": "ASCOT",
+       "note": "Ascot is an English racecourse whose royal meeting is famous for extravagant hats"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A young woman wears her fancy headgear in public and looks delightful.",
+     "walkthrough": "'Charm' looks like the young woman's appeal, but it is an object. Ladies' Day at the racecourse is the great British occasion for showy hats.",
+     "definitionFit": "A person, animal or thing kept to bring good luck, as by a sports team, is a charm."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "charm"
+    }
    }
   },
   {
@@ -158,6 +568,59 @@
    "clue": {
     "text": "Mysterious stick artist-first turned up",
     "enumeration": "6"
+   },
+   "solution": "ARCANE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mysterious",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "first",
+       "at": 24,
+       "note": "first tells you which piece goes at the front"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "turned up",
+         "at": 30,
+         "note": "in a down answer, turned up means the letters are read from the bottom to the top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "artist",
+         "at": 17,
+         "gives": "RA",
+         "note": "an RA is a Royal Academician, a member of Britain's Royal Academy of Arts"
+        }
+       ]
+      },
+      {
+       "words": "stick",
+       "at": 11,
+       "gives": "CANE",
+       "note": "a cane is a stick used for walking or support"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strange walking stick appeared, with a painter arriving ahead of it.",
+     "definitionFit": "Knowledge that is secret and understood by few is mysterious."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stick"
+    }
    }
   },
   {
@@ -177,6 +640,41 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "BERMUDATRIANGLE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Zone in which there could be air-tumble danger?",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "could be",
+       "at": 20,
+       "note": "could be says the letters are capable of forming something else once rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "air-tumble danger",
+       "at": 29
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A warning about a region where aircraft may drop out of the sky.",
+     "walkthrough": "The whole clue describes the place, while its last words also supply every letter of the name.",
+     "definitionFit": "This stretch of the western Atlantic is notorious for tales of aircraft and ships vanishing."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "tumble"
+    }
    }
   },
   {
@@ -190,6 +688,42 @@
    "clue": {
     "text": "Reel around in skating manoeuvres",
     "enumeration": "5"
+   },
+   "solution": "LOOPS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "skating manoeuvres",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 5,
+       "note": "around can mean turned about, so the letters run the other way"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Reel",
+       "at": 0,
+       "gives": "SPOOL",
+       "note": "a reel is a cylinder for winding film or thread"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A skater staggers about while attempting moves on the ice.",
+     "walkthrough": "'Reel' looks like a verb for staggering, but it is the noun, something thread is wound on.",
+     "definitionFit": "Figure skaters trace these curved figures on the ice, crossing their own track."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Reel"
+    }
    }
   },
   {
@@ -203,6 +737,30 @@
    "clue": {
     "text": "Card or letter?",
     "enumeration": "9"
+   },
+   "solution": "CHARACTER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Card",
+      "at": 0,
+      "meaning": "an old-fashioned word for an amusing or eccentric person"
+     },
+     {
+      "text": "letter",
+      "at": 8,
+      "meaning": "a single symbol used in writing or printing"
+     }
+    ],
+    "explanation": {
+     "surface": "Someone is choosing which kind of post to send.",
+     "walkthrough": "Neither word is about the post: one is a person who makes people laugh, the other a member of the alphabet.",
+     "definitionFit": "An eccentric, entertaining person is a card, and any written symbol such as A or B is a letter."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Card"
+    }
    }
   },
   {
@@ -216,6 +774,39 @@
    "clue": {
     "text": "Reprimand comes across from Oscar petulantly",
     "enumeration": "6"
+   },
+   "solution": "CARPET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Reprimand",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "comes across from",
+       "at": 10,
+       "note": "what comes across from a phrase is found in it, running over the gap between words"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Oscar petulantly",
+       "at": 28
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Oscar delivers a sulky telling-off.",
+     "definitionFit": "As a verb, it is informal English for giving someone a severe telling-off."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "across"
+    }
    }
   },
   {
@@ -229,6 +820,39 @@
    "clue": {
     "text": "Caper lout organised one to abscond with funds",
     "enumeration": "9"
+   },
+   "solution": "PECULATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one to abscond with funds",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "organised",
+       "at": 11,
+       "note": "organised means put into a new order, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Caper lout",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hooligan planned a prank in which somebody would run off with the money.",
+     "definitionFit": "This is an embezzler, someone who steals money entrusted to them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Caper"
+    }
    }
   },
   {
@@ -242,6 +866,44 @@
    "clue": {
     "text": "Remedy fellow tastes in this place, as Cockney might say?",
     "enumeration": "6"
+   },
+   "solution": "ELIXIR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Remedy",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "ELIXIR",
+     "indicators": [
+      {
+       "text": "as Cockney might say",
+       "at": 36,
+       "note": "a Cockney, a working-class Londoner, drops the H at the start of words, so go by the sound"
+      }
+     ],
+     "parts": [
+      {
+       "words": "fellow tastes in this place",
+       "at": 7,
+       "gives": "HELICKSHERE",
+       "note": "fellow is 'he', tastes is 'licks' and in this place is 'here'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Londoner talks about a man sampling a cure on the spot.",
+     "walkthrough": "Both aitches disappear in the London accent, and the three short words then run together as one.",
+     "definitionFit": "It is a medicinal potion, supposedly able to cure all ills."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "tastes"
+    }
    }
   },
   {
@@ -255,6 +917,43 @@
    "clue": {
     "text": "Reportedly an aid for those who have trouble seeing small spots",
     "enumeration": "6"
+   },
+   "solution": "SPECKS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "small spots",
+      "at": 52
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "SPECKS",
+     "indicators": [
+      {
+       "text": "Reportedly",
+       "at": 0,
+       "note": "reportedly means a word is taken as it is heard, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "an aid for those who have trouble seeing",
+       "at": 11,
+       "gives": "SPECS",
+       "note": "specs is short for spectacles"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People with poor eyesight are said to have help in noticing tiny marks.",
+     "walkthrough": "'Seeing small spots' reads as one phrase, but the clue divides after 'seeing'.",
+     "definitionFit": "Tiny marks or particles, as of dust or paint, are small spots."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "seeing"
+    }
    }
   },
   {
@@ -268,6 +967,48 @@
    "clue": {
     "text": "Look over article and become furious",
     "enumeration": "6"
+   },
+   "solution": "SEETHE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "become furious",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 5,
+       "note": "in a down answer, over means one piece sits on top of the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Look",
+       "at": 0,
+       "gives": "SEE",
+       "note": "to see is to look, as in 'See page 10'"
+      },
+      {
+       "words": "article",
+       "at": 10,
+       "gives": "THE",
+       "note": "the is the definite article in grammar"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Reading through a newspaper piece makes someone very angry.",
+     "walkthrough": "'Look over' reads as one verb meaning to inspect, but 'over' is only about position.",
+     "definitionFit": "To boil inwardly with anger is to become furious."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "article"
+    }
    }
   },
   {
@@ -281,6 +1022,41 @@
    "clue": {
     "text": "Some children, e.g., easily go back on a promise",
     "enumeration": "6"
+   },
+   "solution": "RENEGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "go back on a promise",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "Some says the answer is a run of letters hidden inside the words that follow"
+      }
+     ],
+     "parts": [
+      {
+       "words": "children, e.g., easily",
+       "at": 5,
+       "gives": "RENEGE",
+       "note": "the letters run across the end of one word into the next"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Certain youngsters, among others, think nothing of breaking their word.",
+     "definitionFit": "To fail to honour a commitment or agreement is to go back on a promise."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Some"
+    }
    }
   },
   {
@@ -294,6 +1070,41 @@
    "clue": {
     "text": "Pretty obnoxious creature, that lady",
     "enumeration": "6"
+   },
+   "solution": "RATHER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pretty",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "obnoxious creature",
+       "at": 7,
+       "gives": "RAT",
+       "note": "a rat is a rodent widely thought loathsome"
+      },
+      {
+       "words": "that lady",
+       "at": 27,
+       "gives": "HER",
+       "note": "her is the pronoun for that lady"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is attractive but thoroughly nasty, says a rival about a woman.",
+     "walkthrough": "'Pretty' seems to praise the lady's looks, but here it is an adverb, as in 'pretty cold'.",
+     "definitionFit": "Both are adverbs of degree meaning fairly or quite, as in 'pretty good'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Pretty"
+    }
    }
   },
   {
@@ -307,6 +1118,42 @@
    "clue": {
     "text": "Busybody given sustenance grumbled!",
     "enumeration": "6"
+   },
+   "solution": "BEEFED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "grumbled",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Busybody",
+       "at": 0,
+       "gives": "BEE",
+       "note": "a bee is proverbially busy, so it is a busy body"
+      },
+      {
+       "words": "given sustenance",
+       "at": 9,
+       "gives": "FED",
+       "note": "someone given sustenance has been fed"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A nosy neighbour was offered a meal and still complained.",
+     "walkthrough": "A 'busybody' is normally a meddler; here it is a body, or creature, famous for being busy.",
+     "definitionFit": "To beef is informal English for complaining, so this is its past tense."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Busybody"
+    }
    }
   },
   {
@@ -320,6 +1167,47 @@
    "clue": {
     "text": "Young fish swallowing another fish unhindered",
     "enumeration": "6"
+   },
+   "solution": "FREELY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "unhindered",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "swallowing",
+       "at": 11,
+       "note": "swallowing means taking something in, so one piece goes inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Young fish",
+       "at": 0,
+       "gives": "FRY",
+       "note": "fry are newly hatched fish"
+      },
+      {
+       "words": "another fish",
+       "at": 22,
+       "gives": "EEL",
+       "note": "an eel is a long, snake-like fish"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A small sea creature gulps down its neighbour without anything stopping it.",
+     "definitionFit": "To move without any restriction or obstacle is to move unhindered."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "unhindered"
+    }
    }
   },
   {
@@ -333,6 +1221,54 @@
    "clue": {
     "text": "English lady with the National Trust having a soothing ef-feet",
     "enumeration": "9"
+   },
+   "solution": "EMOLLIENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "having a soothing ef-feet",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 13,
+       "note": "with places one piece alongside the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "English",
+       "at": 0,
+       "gives": "E"
+      },
+      {
+       "words": "lady",
+       "at": 8,
+       "gives": "MOLLIE",
+       "note": "Mollie is a woman's name"
+      },
+      {
+       "words": "the National Trust",
+       "at": 18,
+       "gives": "NT",
+       "note": "NT stands for the National Trust, the British charity that looks after historic houses and countryside"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An Englishwoman from a heritage charity has a calming influence on people.",
+     "walkthrough": "'Ef-feet' is a pun on 'effect', hinting at the creams people rub into sore feet.",
+     "definitionFit": "Such a cream softens and calms the skin, on the feet or elsewhere."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "lady"
+    }
    }
   },
   {
@@ -346,6 +1282,47 @@
    "clue": {
     "text": "Father instantly ready to meet the Queen",
     "enumeration": "5"
+   },
+   "solution": "PATER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Father",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to meet",
+       "at": 23,
+       "note": "to meet is to come up against, so one piece touches the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "instantly ready",
+       "at": 7,
+       "gives": "PAT",
+       "note": "an answer that is pat is prepared and comes at once"
+      },
+      {
+       "words": "the Queen",
+       "at": 31,
+       "gives": "ER",
+       "note": "ER stands for Elizabeth Regina, the Queen when this puzzle appeared"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Dad needs no notice at all for a royal introduction.",
+     "definitionFit": "It is Latin for the male parent, and dated British public-school slang for one's dad."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ready"
+    }
    }
   },
   {
@@ -359,6 +1336,52 @@
    "clue": {
     "text": "Accommodation, superior, overlooking a Shakespearean city",
     "enumeration": "5"
+   },
+   "solution": "PADUA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shakespearean city",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "overlooking",
+       "at": 25,
+       "note": "in a down answer, overlooking means standing above what comes next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Accommodation",
+       "at": 0,
+       "gives": "PAD",
+       "note": "a pad is slang for a flat or home"
+      },
+      {
+       "words": "superior",
+       "at": 15,
+       "gives": "U",
+       "note": "U is an old British label for upper-class speech or behaviour"
+      },
+      {
+       "words": "a",
+       "at": 37,
+       "gives": "A"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "High-class lodgings have a view of a town from the plays.",
+     "definitionFit": "This Italian city is the setting of Shakespeare's 'The Taming of the Shrew'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "overlooking"
+    }
    }
   },
   {
@@ -382,6 +1405,40 @@
       "mark": ","
      }
     ]
+   },
+   "solution": "FRONTWHEELDRIVE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "transmission system",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Somehow",
+       "at": 0,
+       "note": "somehow means in one way or another, so the letters may be put in a new arrangement"
+      }
+     ],
+     "parts": [
+      {
+       "words": "wind the lever for",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mechanic must crank a handle to get the gears working.",
+     "walkthrough": "'Wind' looks like a verb for turning a handle, but only its letters matter.",
+     "definitionFit": "In a car built this way, the engine's power is passed to the leading pair of tyres."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wind"
+    }
    }
   },
   {
@@ -395,6 +1452,53 @@
    "clue": {
     "text": "Dull outside? Inside stays girl of ten",
     "enumeration": "6"
+   },
+   "solution": "DENARY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "of ten",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 5,
+       "note": "outside puts one piece on the exterior of another"
+      },
+      {
+       "text": "Inside stays",
+       "at": 14,
+       "note": "what stays inside is enclosed by the other piece"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Dull",
+       "at": 0,
+       "gives": "DRY",
+       "note": "a dull, unexciting lecture or book is dry"
+      },
+      {
+       "words": "girl",
+       "at": 27,
+       "gives": "ENA",
+       "note": "Ena is a girl's name"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "On a dreary day, a ten-year-old remains indoors.",
+     "walkthrough": "'Girl of ten' looks like a child's age, but the phrase splits after 'girl'.",
+     "definitionFit": "It describes a system based on the number 10, another word for decimal."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ten"
+    }
    }
   },
   {
@@ -408,6 +1512,35 @@
    "clue": {
     "text": "Feature of many a match — snooker or otherwise",
     "enumeration": "6"
+   },
+   "solution": "SAFETY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Feature of many a match — snooker or otherwise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "cryptic",
+     "parts": [
+      {
+       "words": "Feature of many a match — snooker or otherwise",
+       "at": 0,
+       "note": "one match is a contest, where a cautious snooker shot leaves the opponent nothing easy; the other sort is struck on a box to make a flame"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something is commonly seen in sporting contests, whether snooker or another game.",
+     "walkthrough": "'Otherwise' suggests a different sport, but the other kind of match is the one that lights a fire.",
+     "definitionFit": "Snooker players use defensive shots of this name, and it also names matches that light only on their own box."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "match"
+    }
    }
   }
  ]
