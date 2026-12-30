@@ -234,14 +234,14 @@ import az_letters
 import unclued_counts
 import wordplay
 from apply_solution import (
+    as_held,
     check_fill,
     check_geometry,
-    normalise,
     off_board,
 )
 from group_repair import PER_LIGHT_ENUMERATION, group_orders, prints_own_count
 from source_rows import PRINTED_COUNT_WRONG, count_altered, count_lights, count_waived, counts_altered, clue_rivals, corrected_clue, duplicated_clues, printed_count_wrong, is_grid_answer, digits_waived, figures_as_letters, held_letters, symbols_waived, counts_waived, grid_alphabet, jigsaw_misprints, SYMBOL_NAMES, source_clue, ACCIDENTALS_STATED, ALPHABET_POSITIONS
-from source_rows import SOURCE_ANSWER_WRONG, counts_said, number_clues
+from source_rows import SOURCE_ANSWER_WRONG, counts_said, number_clues, own_alphabet, ALPHABETS
 from puzzle_io import clued, has_words, is_continuation, puzzle_is_solved
 from puzzle_io import read_puzzle_file as read_puzzle_file, read_puzzle_view as read_puzzle_view  # re-exported
 from integrity_audit import _lap, audit, listing, published, refused
@@ -676,6 +676,7 @@ def check_shape(puzzle, today, flags):
                           + ("digits" if puzzle.get("numeric") is True
                              else "letters or the printed symbols" if symbols_waived(puzzle)
                              else "letters or digits" if digits_waived(puzzle)
+                             else f"{puzzle['alphabet']} capitals" if own_alphabet(puzzle)
                              else "letters (a puzzle whose grid holds digits files "
                                   "`digits: true`, a themed one with symbols `symbols: true`)")))
             continue
@@ -755,8 +756,7 @@ def check_length(puzzle, checkable, flags):
         legs = [by_id.get(gid, {}).get("solution") for gid in group]
         if any(not s for s in legs):
             continue  # part of the answer is unpublished; nothing to compare yet
-        held = sum(len(normalise(s, puzzle.get("numeric") is True, digits_waived(puzzle), symbols_waived(puzzle)))
-                   for s in legs)
+        held = sum(len(as_held(puzzle, s)) for s in legs)
         # A counted continuation counts its own light, in any paper. "See 2 (6)"
         # has no wordplay to count anything else with: cryptic-23578's 7-down is
         # that exactly, six cells of IGNATIUS LOYOLA whose "(8,6)" is printed
@@ -809,8 +809,7 @@ def check_length(puzzle, checkable, flags):
         # held to the cells as before.
         if any(by_id.get(gid, {}).get("alteration") for gid in group):
             counted = sum(len(held_letters(puzzle, by_id[gid]["alteration"].get("from"), _alpha)) if by_id[gid].get("alteration")
-                          else len(normalise(by_id[gid]["solution"], digits=digits_waived(puzzle),
-                                             symbols=symbols_waived(puzzle)))
+                          else len(as_held(puzzle, by_id[gid]["solution"]))
                           for gid in group)
             if sum(counts) == counted:
                 continue
@@ -2659,6 +2658,19 @@ def check_symbols(puzzle, flags):
                       f"one at {lone[0]}: file the setter's preamble verbatim, or drop the flag"))
 
 
+def check_alphabet(puzzle, flags):
+    """`alphabet` names one source_rows.ALPHABETS has, whose letters are then all a square holds: never beside a flag
+    that puts figures or symbols there."""
+    if "alphabet" not in puzzle:
+        return
+    pid = puzzle.get("id")
+    if not own_alphabet(puzzle):
+        flags.append(("SHAPE", pid, f"alphabet is one of {sorted(ALPHABETS)} or absent, never {puzzle['alphabet']!r}"))
+    for key in ("numeric", "digits", "symbols", "lettersAsNumbers"):
+        if key in puzzle:
+            flags.append(("SHAPE", pid, f"alphabet beside {key}: its squares hold that alphabet's letters only"))
+
+
 def check_past_answers(puzzle, flags):
     """An answer solutions.reopened or solutions.looked keeps is in the characters the grid itself may hold."""
     detail = puzzle.get("solutions") or {}
@@ -2743,6 +2755,7 @@ def check_puzzle(puzzle, today, flags):
     check_letters_as_numbers(puzzle, flags)
     check_numeric(puzzle, flags)
     check_symbols(puzzle, flags)
+    check_alphabet(puzzle, flags)
     check_past_answers(puzzle, flags)
     check_asymmetric(puzzle, flags)
     check_theme_clue(puzzle, flags)

@@ -126,6 +126,12 @@ Listener 2672: REAPPAREL as REAP#OAREL, HAYDN as HAY♭EN), the `symbol` step is
 it turns back into the answer's. A sharp is held as `#`, and the app gives a key for each sign.
 `digits` and `symbols` too may be filed by hand on an unsolved puzzle, where the preamble's words are not ones the filer knows.
 
+A puzzle whose answers are written in another alphabet files `alphabet`: `"greek"` for Listener 508. Its solutions hold
+that alphabet's capitals only, without accents (`source_rows.ALPHABETS`), and every comparison of an answer drops the
+accents first (`source_rows.held_letters`). The app takes the letters from a keyboard set to that alphabet, or each from
+the Latin key in its place (`ALPHABETS` in `web/app/text.js`: A is Α, W and S are Σ). A person files it before the
+fill. It never stands beside `numeric`, `digits`, `symbols` or `lettersAsNumbers` (`puzzle_integrity.check_alphabet`).
+
 A square that takes more than one letter is listed in `fullSquares`, whoever made it so: `{"x": 4, "y": 2, "holds": "AJ"}`,
 `holds` every letter it takes, in the order the preamble gives. In any other square crossing answers agree, as always; in a
 listed one each light's letters are among `holds`, every letter of `holds` is some light's, and two answers clash or one is

@@ -459,12 +459,25 @@ def symbols_stated(puzzle):
             and bool(SYMBOLS_STATED.search(p.get("preamble") or "")))
 
 
+# The alphabets other than English a puzzle's answers may be written in (`alphabet`): each one's capitals, as a regex
+# class. web/app/text.js ALPHABETS is the app's copy (tests/test_alphabet.py holds the two together).
+ALPHABETS = {"greek": "\u0391-\u03a1\u03a3-\u03a9"}
+
+
+def own_alphabet(puzzle):
+    """The regex class of the letters `puzzle` is answered in where they are not A-Z (`alphabet`: Listener 508 is
+    solved in Greek), or None."""
+    return ALPHABETS.get((puzzle or {}).get("alphabet"))
+
+
 def grid_alphabet(puzzle=None):
     """The characters a solution may hold in `puzzle`, as a regex of the
-    forbidden ones: 0-9 only (numerical), A-Z and 0-9 (digits waived by a
-    preamble), else A-Z."""
+    forbidden ones: 0-9 only (numerical), another alphabet's letters
+    (own_alphabet), A-Z and 0-9 (digits waived by a preamble), else A-Z."""
     if (puzzle or {}).get("numeric") is True:
         return NOT_A_DIGIT
+    if own_alphabet(puzzle):
+        return re.compile(f"[^{own_alphabet(puzzle)}]")
     if symbols_waived(puzzle):
         return re.compile("[^A-Z" + ("0-9" if digits_waived(puzzle) else "")
                           + re.escape("".join(SYMBOL_NAMES)) + "]")
@@ -482,10 +495,11 @@ def is_grid_answer(solution, puzzle=None):
 
 def held_letters(puzzle, text, plain):
     """An answer's characters as `puzzle` compares them: `plain(text)`, the caller's own letters-only
-    reading, except in a puzzle that waives digits, whose figures are kept beside the letters (127HOURS)."""
-    if not digits_waived(puzzle):
+    reading, except in a puzzle that waives digits, whose figures are kept beside the letters (127HOURS), or is
+    answered in another alphabet, whose letters are kept and their accents dropped."""
+    if not digits_waived(puzzle) and not own_alphabet(puzzle):
         return plain(text)
-    return grid_alphabet(puzzle).sub("", unicodedata.normalize("NFD", str(text or "")).upper())
+    return grid_alphabet(puzzle).sub("", bare_letters(str(text or "")))
 
 
 def bare_letters(solution):

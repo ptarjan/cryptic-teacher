@@ -1,6 +1,6 @@
 import { S } from "./state.js";
 import { $, reduceMotion, softKeyboardPossible } from "./dom.js";
-import { squareKey } from "./text.js";
+import { squareChars, squareKey } from "./text.js";
 import { beacon } from "./count.js";
 import { saveState } from "./progress.js";
 import { advanceToGap, keyboardUp, moveInEntry, moveSpatial, stepEntry } from "./select.js";
@@ -68,7 +68,7 @@ import { refreshAll } from "./open.js";
     // A key on the grid hands the clue back from an off-grid one to the cursor's.
     if (!S.jigsaw && S.pick) { S.pick = null; refreshAll(); }
     const k = ev.key;
-    if (squareKey(k)) { typeLetter(k.toUpperCase()); ev.preventDefault(); }
+    if (squareKey(k)) { typeLetter(squareChars(k)); ev.preventDefault(); }
     else if (k === "Backspace") { backspace(); ev.preventDefault(); }
     else if (k === "Delete") { clearCell(S.cells[S.cur.y][S.cur.x]); refreshAll(); saveState(); ev.preventDefault(); }
     else if (k === "ArrowLeft") { moveSpatial(-1, 0); refreshAll(); ev.preventDefault(); }

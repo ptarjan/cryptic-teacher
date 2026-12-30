@@ -67,7 +67,8 @@ from pathlib import Path
 
 from fetch_puzzle import resolve_puzzle
 from puzzle_write import write_puzzle_file
-from source_rows import SYMBOL_NAMES, count_waived, digits_stated, digits_waived, held_letters, symbols_stated, symbols_waived
+from source_rows import (SYMBOL_NAMES, count_waived, digits_stated, digits_waived, held_letters, own_alphabet,
+                         symbols_stated, symbols_waived)
 from index_build import reindex
 from puzzle_io import WITHHELD, withheld_note, read_puzzle_file, withheld_recorded
 from grid_fill import MIN_CHECKED_RATIO  # the authoring rulebook's floor
@@ -110,6 +111,8 @@ def normalise(answer, numeric=False, digits=False, symbols=False):
 
 def as_held(puzzle, answer):
     """normalise() as this puzzle's grid holds it."""
+    if own_alphabet(puzzle):
+        return held_letters(puzzle, answer, normalise)
     return normalise(answer, puzzle.get("numeric") is True, digits_waived(puzzle), symbols_waived(puzzle))
 
 

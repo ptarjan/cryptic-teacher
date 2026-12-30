@@ -32,14 +32,29 @@ import { S } from "./state.js";
   // tools/source_rows.py.
   export const hasSymbols = () => !!(S.P && S.P.symbols === true);
   const SYMBOL_CLASS = "#\\/£€$:;@,.?~^&+%*=\u266d\\-";
-  const squareClass = () => (isNumeric() ? "0-9"
+  // `alphabet`: the letters of a puzzle answered in another alphabet, as source_rows.ALPHABETS has them. `keys` is
+  // the letter each Latin key gives, by the standard Greek keyboard's places, for a solver without one; a key
+  // with no letter there gives none.
+  const ALPHABETS = {
+    greek: { letters: "\u0391-\u03a1\u03a3-\u03a9",
+      keys: { A: "\u0391", B: "\u0392", G: "\u0393", D: "\u0394", E: "\u0395", Z: "\u0396", H: "\u0397",
+        U: "\u0398", I: "\u0399", K: "\u039a", L: "\u039b", M: "\u039c", N: "\u039d", J: "\u039e",
+        O: "\u039f", P: "\u03a0", R: "\u03a1", S: "\u03a3", W: "\u03a3", T: "\u03a4", Y: "\u03a5",
+        F: "\u03a6", X: "\u03a7", C: "\u03a8", V: "\u03a9" } },
+  };
+  const ownAlphabet = () => ALPHABETS[S.P && S.P.alphabet];
+  // A typed or pasted text as the open puzzle's letters: unchanged but in one with an `alphabet`, where accents go
+  // and a Latin letter becomes its key's.
+  const inAlphabet = (s) => (!ownAlphabet() ? s || "" : (s || "").normalize("NFD").replace(/\p{M}/gu, "").toUpperCase()
+    .replace(/[A-Z]/g, (c) => ownAlphabet().keys[c] || ""));
+  const squareClass = () => (isNumeric() ? "0-9" : ownAlphabet() ? ownAlphabet().letters
     : "A-Z" + (hasDigits() ? "0-9" : "") + (hasSymbols() ? SYMBOL_CLASS : ""));
-  export const squareKey = (k) => new RegExp(`^[${squareClass()}]$`, "i").test(k);
+  export const squareKey = (k) => new RegExp(`^[${squareClass()}]$`, "i").test(inAlphabet(k));
   // Whether the page prints flat signs, which no keyboard has: the solver is given a key for the flat, and one for the
   // sharp, held as "#".
   export const hasFlats = () => hasSymbols() && (S.P.preamble || "").includes("\u266d");
   // A phone's smart punctuation may turn the hyphen typed into a dash.
-  export const squareChars = (s) => (hasSymbols() ? (s || "").replace(/[\u2013\u2014\u2212]/g, "-").replace(/\u266f/g, "#") : s || "")
+  export const squareChars = (s) => (hasSymbols() ? (s || "").replace(/[\u2013\u2014\u2212]/g, "-").replace(/\u266f/g, "#") : inAlphabet(s))
     .toUpperCase().replace(new RegExp(`[^${squareClass()}]`, "g"), "");
   // The date and its weekday, which on a cryptic is a difficulty cue. The weekday is computed, never stored.
   // `date` is "YYYY-MM-DD", which new Date() reads as UTC midnight: use getUTCDay, or a solver west of Greenwich

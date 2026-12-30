@@ -208,6 +208,11 @@ TAGS = {
         "blurb": "Words share the grid with figures or keyboard symbols, or every "
                  "letter is written as a number.",
     },
+    "other-alphabet": {
+        "label": "answers in another alphabet",
+        "blurb": "The answers go into the squares in letters other than A to Z, such as "
+                 "Greek.",
+    },
     "off-grid": {
         "label": "answers left out of the grid",
         "blurb": "Some clues have answers that are not written along any line of "
@@ -269,6 +274,7 @@ KEY_TAGS = {
         "figuresAsLetters": "symbols",
         "lettersAsNumbers": "symbols",
         "symbols": "symbols",
+        "alphabet": "other-alphabet",
         "asymmetric": "asymmetric",
         "offGrid": "off-grid",
     },
@@ -555,6 +561,7 @@ def tags(puzzle):
         "letter-tricks": bool(puzzle.get("messages")) or any(
             preamble_grants.LETTER_STEP in g["grants"] for g in puzzle.get("preambleGrants") or []),
         "symbols": any(puzzle.get(k) for k in ("digits", "symbols", "figuresAsLetters", "lettersAsNumbers")),
+        "other-alphabet": "alphabet" in puzzle,
         "off-grid": has_off_grid(puzzle),
     }
     for tag in (jigsaw_tag(puzzle), label_tag(puzzle)):

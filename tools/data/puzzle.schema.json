@@ -815,6 +815,10 @@
    "description": "The preamble waiver for printed keyboard symbols: a themed puzzle whose preamble (kept verbatim) says squares hold them, or one with no preamble whose crossing answers both give each symbol (Listener 532). Solutions may then hold the characters of fetch_puzzle.SYMBOL_NAMES beside A-Z; app.js takes them into the squares. Needs a solution with a symbol, and the preamble or those crossings (puzzle_integrity.check_symbols).",
    "const": true
   },
+  "alphabet": {
+   "description": "The alphabet the answers are written in where it is not A-Z: Listener 508 ('Greek') is solved in Greek capitals, without accents. Solutions then hold that alphabet's letters only (source_rows.ALPHABETS, grid_alphabet), and app.js takes them from a keyboard set to it, or from Latin letters as it maps them. Not beside `numeric`, `digits`, `symbols` or `lettersAsNumbers` (puzzle_integrity.check_alphabet).",
+   "enum": ["greek"]
+  },
   "asymmetric": {
    "description": "The printed grid itself is lopsided (not half-turn symmetric), confirmed from the page. Such a puzzle is not held by tools/grid_halfturn.py, and the grid solver may take its one unique grid with no symmetry (tools/times_grids.py). Kept across a rewrite of the same grid (grid_halfturn.carry); stale on a symmetric one (puzzle_integrity.check_asymmetric).",
    "const": true
