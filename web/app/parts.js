@@ -2,7 +2,7 @@
 import { squareAt } from "./entry.js";
 import { S } from "./state.js";
 
-  const partHolds = (p, { x, y }) => x >= p.x && x < p.x + p.cols && y >= p.y && y < p.y + p.rows;
+  export const partHolds = (p, { x, y }) => x >= p.x && x < p.x + p.cols && y >= p.y && y < p.y + p.rows;
   // The name of the light that runs `dir` from a square with `printed` in it: its number, or of letters the capital for an
   // across light and the small one for a down light.
   function lightName(printed, dir) {

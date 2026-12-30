@@ -49,6 +49,33 @@ main(async () => {
   check(said("1-across") === "Square,Prime" && said("5-across") === "Square,Prime" && said("2-down") === "Cube" && said("20-across") === "",
     "a light knows the lines of its name: " + said("1-across"));
 
+  // a page with a list for each part: the last part's lists are the second column
+  const { renderClues } = await app("clues");
+  const real = document.getElementById, columns = ["across", "down", "offgrid"];
+  document.getElementById = (id) => (/^clue-\d/.test(id) ? columns.flatMap((d) => element("clues-" + d).children).find((li) => li.id === id) : real(id));
+  const listed = { ...PUZZLE, numberedParts: PUZZLE.numberedParts.slice(0, 2), entries: [...both(0, "one", 1), ...both(3, "two", 5)].map(
+    (e) => ({ ...e, clue: { text: "Clue of " + e.label, enumeration: "2" } })),
+    clueGroups: [["ONE: ACROSS", "1-across", "2-across"], ["ONE: DOWN", "1-down", "2-down"], ["TWO: ACROSS", "5-across", "6-across"],
+                 ["TWO: DOWN", "5-down", "6-down"]].map(([heading, ...lights]) => ({ heading, lights })) };
+  listed.entries.filter((e) => e.direction === "across" && e.number % 4 > 2).forEach((e) => { e.number -= 1; });
+  delete listed.looseClues;
+  delete listed.offGrid;
+  open(listed);
+  columns.forEach((d) => { element("clues-" + d).children = []; });
+  renderClues();
+  const shown = (d) => element("clues-" + d).children.map((li) => li.id || li.innerHTML).join();
+  check(element("clues-across-h").textContent === "ONE: ACROSS" && shown("across") === "clue-1-across,clue-2-across,ONE: DOWN,clue-1-down,clue-2-down",
+    "the first part's lists are the first column: " + shown("across"));
+  check(element("clues-down-h").textContent === "TWO: ACROSS" && shown("down") === "clue-5-across,clue-6-across,TWO: DOWN,clue-5-down,clue-6-down",
+    "the last part's lists are the second: " + shown("down"));
+
+  const bare = { ...listed, entries: listed.entries.map((e) => (e.number === 2 ? { ...e, unnumbered: true, clue: { missing: true } } : e)) };
+  open(bare);
+  columns.forEach((d) => { element("clues-" + d).children = []; });
+  renderClues();
+  check(shown("across") === "clue-1-across,ONE: DOWN,clue-1-down", "a light with neither number nor clue is no row: " + shown("across"));
+  document.getElementById = real;
+
   const plain = { ...PUZZLE };
   delete plain.numberedParts;
   const without = open(plain);

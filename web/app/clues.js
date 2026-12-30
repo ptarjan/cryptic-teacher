@@ -3,6 +3,7 @@ import { $ } from "./dom.js";
 import { esc, squareChars } from "./text.js";
 import { wholeWord } from "./blocks.js";
 import { entryId, entryKey, holderOf, linesNaming, linesOffered, nameless, oneWay, shownName, spokenName } from "./entry.js";
+import { partHolds } from "./parts.js";
 import { pieceOut } from "./pieces.js";
 import { breaksOf, clueText, enumHTML, italicsOf, markUp, placedFragments, placedPieces, plainClueHTML, typeMarkHTML } from "./marks.js";
 import { codedHTML, listenTo } from "./figures.js";
@@ -33,9 +34,13 @@ import { refreshAll } from "./open.js";
     || clueText(a).localeCompare(clueText(b)));
   // The two columns of a puzzle whose page heads its clues its own way (clueGroups), a list of groups each: the groups
   // wholly of down lights at the end of the page's order make the second, and there may be none.
+  // On a page with a list for each part of its grid (tools/grid_parts.py), the last part's lists are the second.
   // Clues in running text are one column in the page's order, whatever way their lights run.
   function headedColumns(printed) {
     if (S.P.runningClues) return { across: printed, down: [] };
+    const parts = S.P.numberedParts, partAt = (g) => parts.findIndex((p) => partHolds(p, S.byId[g.lights[0]].position));
+    const cut = parts ? printed.findIndex((g) => partAt(g) === partAt(printed[printed.length - 1])) : 0;
+    if (cut > 0) return { across: printed.slice(0, cut), down: printed.slice(cut) };
     const down = (g) => g.lights.every((id) => S.byId[id].direction === "down");
     const at = Math.max(1, printed.findLastIndex((g) => !down(g)) + 1);
     return { across: printed.slice(0, at), down: printed.slice(at) };
@@ -73,7 +78,8 @@ import { refreshAll } from "./open.js";
       const ol = $("clues-" + dir);
       ol.innerHTML = "";
       const column = dir === "both" ? (wide && wide.lights ? [wide] : []) : headed && headed[dir], inColumn = column && new Set(column.flatMap((g) => g.lights));
-      const list = column ? S.entries.filter((e) => inColumn.has(e.base || entryId(e)))
+      // A light of a grid in parts with neither number nor clue has nothing to list.
+      const list = column ? S.entries.filter((e) => inColumn.has(e.base || entryId(e)) && !(e.unnumbered && S.P.numberedParts))
         : S.jigsaw ? (dir === "across" ? jigsawOrder(S.entries) : [])
         : oneList && dir !== "offgrid" ? (dir === "across" ? S.entries.filter((e) => !e.offGrid) : [])
         // A light whose only clue is a line that names it is listed there, as on the page.

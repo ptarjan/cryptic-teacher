@@ -50,7 +50,8 @@ def beside(puzzle, part, way):
 def labels(puzzle, lights):
     """{(direction, first (y, x)): label} of the lights: "7A left", the number printed in its first square, A or D, and the
     name of its part; "1A" where it runs from one part into another; "G 2" where the page prints a letter; in a part that
-    prints nothing "C: row 3", "C: row 3 no 2" for the second light of a row, or the name beside the row ("E")."""
+    prints nothing "C: row 3", "C: row 3 no 2" for the second light of a row, or the name beside the row ("E"). So is a light
+    of a part with numbers whose first square has none ("left: row 3")."""
     out, nth, called = {}, Counter(), {}
     for (_, way), cells in sorted(lights.items(), key=lambda kv: kv[1][0]):
         (y, x), within = cells[0], over(puzzle, cells)
@@ -65,10 +66,25 @@ def labels(puzzle, lights):
                 out[way, cells[0]] = f"{part['name']}: {'row' if way == 'across' else 'column'} {line + 1}{later}"
             continue
         name = own_name(puzzle["squareLabels"][y][x], way)
+        if part and "prints" not in part:
+            nth[key := (part["name"], way, y if way == "across" else x)] += 1
+            if not name:
+                line = y - part["y"] if way == "across" else x - part["x"]
+                later = f" no {nth[key]}" if nth[key] > 1 else ""
+                out[way, cells[0]] = f"{part['name']}: {'row' if way == 'across' else 'column'} {line + 1}{later}"
+                continue
         out[way, cells[0]] = (name if name.isalpha() else f"{name}{way[0].upper()}") + (f" {part['name']}" if part else "")
     used = Counter(name for name, _ in called.values())
     out.update({at: name if used[name] == 1 else f"{name} {part}" for at, (name, part) in called.items()})
     return out
+
+
+def unnumbered(puzzle):
+    """The squares (y, x) where only lights start that the page prints no number for (`unnumbered`)."""
+    at = {True: set(), False: set()}
+    for e in puzzle["entries"]:
+        at["unnumbered" in e].add((e["position"]["y"], e["position"]["x"]))
+    return at[True] - at[False]
 
 
 def part_faults(puzzle, part, lights):
@@ -90,8 +106,8 @@ def part_faults(puzzle, part, lights):
             out.append(f"the part {name!r} does not name each of its lights once: {odd[:3]}")
         if any(names[y][x] for y, x in cells if (y, x) not in starts):
             out.append(f"the part {name!r} has a name in a square where no light starts")
-    elif [names[y][x] for y, x in cells if (y, x) in starts] != [str(n) for n in range(1, len(starts & set(cells)) + 1)] \
-            or any(names[y][x] for y, x in cells if (y, x) not in starts):
+    elif (seen := [names[y][x] for y, x in cells if (y, x) in starts and ((y, x) not in unnumbered(puzzle) or names[y][x])]) != [
+            str(n) for n in range(1, len(seen) + 1)] or any(names[y][x] for y, x in cells if (y, x) not in starts):
         out.append(f"the numbers of the part {name!r} do not run 1, 2, 3 ... on the squares where its lights start")
     return out
 
@@ -127,10 +143,51 @@ def faults(puzzle, lights):
     if twice := [name for name, k in Counter(want.values()).items() if k > 1]:
         out.append(f"two lights are called {twice[0]!r}")
     for e in puzzle["entries"]:
-        name = want.get((e["direction"], (e["position"]["y"], e["position"]["x"])))
-        if e.get("label") != name:
+        y, x = e["position"]["y"], e["position"]["x"]
+        name = want.get((e["direction"], (y, x)))
+        if "unnumbered" in e and (names[y][x] or "prints" in (over(puzzle, [(y, x)]) or [{}])[0]):
+            out.append(f"{e['number']}-{e['direction']}: `unnumbered`, and its part prints {names[y][x] or 'no numbers'}")
+        if BACKWARDS.sub(r"\1", e.get("label") or "") != name:
             out.append(f"{e['number']}-{e['direction']}: label {e.get('label')!r}, where its part and printed number give {name!r}")
     return out
+
+
+# ------------------------------------------------------------ a list for each part
+
+#: The "R" a page prints after the number of a light that is entered backwards, which its label keeps: "7AR left".
+BACKWARDS = re.compile(r"(?<=\d)([AD])R(?= )")
+
+
+def heading_part(heading, parts):
+    """The one of `parts` whose name stands as a word of its own in the `heading` of a list of clues, or None."""
+    found = [p for p in parts if re.search(rf"(?<!\w){re.escape(p['name'])}(?!\w)", heading or "", re.IGNORECASE)]
+    return found[0] if len(found) == 1 else None
+
+
+def list_faults(puzzle):
+    """What is wrong with the page's lists of clues (`clueGroups`) of a grid in parts: one whose heading names a part holds
+    lights that start in it alone."""
+    lit = {f"{e['number']}-{e['direction']}": (e["position"]["y"], e["position"]["x"]) for e in puzzle["entries"]}
+    return [f"the list {group['heading']!r} has {lid}, which starts in another part" for group in puzzle.get("clueGroups") or ()
+            if (part := heading_part(group.get("heading"), puzzle["numberedParts"]))
+            for lid in group.get("lights") or () if lid in lit and not holds(part, *lit[lid])]
+
+
+def outside(puzzle):
+    """Whether the page itself shows that its `notEntered` lines are answers no light holds: each of its parts has lists of
+    its own (`clueGroups`), and each such line stands in a list whose heading names no part, under a letter that no square
+    prints (Listener 1872's words A to Z)."""
+    parts = puzzle.get("numberedParts") or ()
+    told = {p["name"] for g in puzzle.get("clueGroups") or () if (p := heading_part(g.get("heading"), parts))}
+    if not parts or told != {p["name"] for p in parts}:
+        return False
+    printed, heading, seen = {w for row in puzzle["squareLabels"] for name in row for w in name.split()}, None, []
+    for item in puzzle.get("offGrid") or ():
+        heading = item.get("heading") or heading
+        if item.get("notEntered"):
+            name = item.get("label") or ""
+            seen.append(bool(heading) and not heading_part(heading, parts) and name.isalpha() and name not in printed)
+    return bool(seen) and all(seen)
 
 
 # ------------------------------------------------------------ the clue lines

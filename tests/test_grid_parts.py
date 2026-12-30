@@ -19,6 +19,7 @@ import open_grid
 import parted_pages
 import puzzle_integrity
 import solve_packet
+import typed_forms
 
 HALVES = "......\n..r...\n..r...\n"                       # 1 across runs through both
 HALF_NUMBERS = "1 0 0\n2 0 1\n3 0 2\n1 0 3\n2 0 4\n3 0 5\n4 1 0\n5 2 0\n4 1 3\n5 2 3\n"
@@ -254,6 +255,84 @@ def test_lines_named_by_no_light_are_loose():
     p, why = page(APART, numbers, parts, loose="# Clues B\n- [I] Z + y\n- [II] 2X\n")
     assert not why and faults(p) == [] and [i["label"] for i in p["offGrid"]] == ["I", "II"]
     assert "A: row 1" in by_label(p) and "z B" in by_label(p)
+
+
+# ------------------------------------------------------------ a list for each diagram
+
+LISTS = "".join(f"# GRID {g}: {way}\n" + "".join(f"- [{n}] clue {g}{n} {way.lower()} (3)\n" for n in names)
+                for g in "AB" for way, names in (("ACROSS", "145"), ("DOWN", "123")))
+TWO_PARTS = "part 0 0 3 3 A\npart 3 0 3 3 B\nclues listed\n"
+BARRED = "..r...\n" * 3
+TOUCHING = SEQUENCE.replace(" 4\n", " 3\n").replace(" 5\n", " 4\n").replace(" 6\n", " 5\n")
+
+
+def test_a_list_for_each_diagram_puts_each_clue_on_its_own_light():
+    p, why = page(BARRED, TOUCHING, TWO_PARTS, loose=LISTS)
+    assert not why and faults(p) == [], (why, p and faults(p))
+    assert "offGrid" not in p and "looseClues" not in p
+    assert by_label(p)["4A B"]["clue"]["text"] == "clue B4 across" and by_label(p)["3D A"]["clue"]["text"] == "clue A3 down"
+    lists = {g["heading"]: [next(e["label"] for e in p["entries"] if f"{e['number']}-{e['direction']}" == lid) for lid in g["lights"]]
+             for g in p["clueGroups"]}
+    assert lists == {"GRID A: ACROSS": ["1A A", "4A A", "5A A"], "GRID A: DOWN": ["1D A", "2D A", "3D A"],
+                     "GRID B: ACROSS": ["1A B", "4A B", "5A B"], "GRID B: DOWN": ["1D B", "2D B", "3D B"]}
+    moved = copy.deepcopy(p)
+    a, b = moved["clueGroups"][0]["lights"], moved["clueGroups"][2]["lights"]
+    a[0], b[0] = b[0], a[0]
+    assert any("starts in another part" in why for why in faults(moved))
+
+
+def test_a_list_that_does_not_fit_its_diagram_is_held():
+    for loose, why in ((LISTS.replace("- [5] clue B5 across (3)\n", ""), "not told unclued"),
+                       (LISTS.replace("GRID B", "GRID C"), "names no one diagram"),
+                       (LISTS.replace("clue A4 across (3)", "clue A4 across (4)"), "counts 4 letters"),
+                       (LISTS.replace("[5] clue A5", "[4] clue A5"), "two clues"),
+                       (LISTS.replace("[5] clue A5", "[9] clue A5"), "no light with a clue"),
+                       (LISTS.split("\n", 1)[1], "under no heading")):
+        said = page(BARRED, TOUCHING, TWO_PARTS, loose=loose)[1]
+        assert why in (said or ""), (why, said)
+    assert "in the .loose" in page(BARRED, TOUCHING, TWO_PARTS, loose=LISTS, clues=SHARED)[1]
+
+
+SPARSE = "1 0 0\n2 0 1\n3 1 0\n1 0 3\n2 0 5\n"
+SIDES = "part 0 0 3 3 left\npart 3 0 3 3 right\nclues listed\nunclued unnumbered\n"
+WORDS = ("# CLUES-LEFT\n- [1A] a clue (3)\n- [1DR] b clue (3)\n- [2] c clue (3)\n- [3R] d clue (3)\n"
+         "# CLUES-RIGHT\n- [1A] e clue (3)\n- [1D] f clue (3)\n- [2] g clue (3)\n# WORDS\n- [A] h clue\n- [B] i clue (4)\n")
+
+
+def test_lists_with_no_way_reversed_lights_lights_with_no_number_and_words_of_no_light():
+    p, why = page(BARRED, SPARSE, SIDES, loose=WORDS)
+    assert not why and faults(p) == [], (why, p and faults(p))
+    lit = by_label(p)
+    assert {"1A left", "1DR left", "2D left", "3AR left", "1A right", "1D right", "2D right"} == {k for k, e in lit.items() if "text" in e["clue"]}
+    assert lit["left: row 3"]["unnumbered"] is True and lit["right: row 2"]["clue"] == {"lines": []}
+    assert [(i["label"], i["notEntered"]) for i in p["offGrid"]] == [("A", True), ("B", True)]
+    assert sorted(lid for g in p["clueGroups"] for lid in g["lights"]) == sorted(f"{e['number']}-{e['direction']}" for e in p["entries"])
+    assert "no number is printed where" in page(BARRED, SPARSE, SIDES.replace("unclued unnumbered\n", ""), loose=WORDS)[1]
+    assert "starts a light each way" in page(BARRED, SPARSE, SIDES, loose=WORDS.replace("[1A] a", "[1] a"))[1]
+    assert "after one that names none" in page(BARRED, SPARSE, SIDES, loose="# WORDS\n- [A] h clue\n" + WORDS.split("# WORDS")[0])[1]
+    lost = copy.deepcopy(p)
+    del by_label(lost)["left: row 3"]["unnumbered"]
+    assert any("do not run 1, 2, 3" in why for why in faults(lost))
+    numbered = copy.deepcopy(p)
+    by_label(numbered)["2D left"]["unnumbered"] = True
+    assert faults(numbered)
+    said = copy.deepcopy(p)
+    said["offGrid"][0]["heading"] = "MORE OF THE LEFT"     # a list of a diagram: its answers go in the grid
+    assert any("notEntered" in why for why in faults(said))
+
+
+def test_words_of_no_light_are_answered_in_a_fill_and_the_rest_of_the_grid_too():
+    p = page(BARRED, SPARSE, SIDES, loose=WORDS)[0]
+    fill = filled(p, ["ABCDEF", "GHIJKL", "MNOPQR"], {})
+    fill.update({"1-offgrid": {"answer": "WORD"}, "2-offgrid": {"answer": "LINE"}})
+    assert apply_solution.loose_fill(copy.deepcopy(p), fill)[1] == []
+    assert "answered but not entered" in "\n".join(solve_packet.line_lines(p))
+
+
+def test_italics_typed_in_a_list_go_on_the_light_they_are_of():
+    p = page(BARRED, SPARSE, SIDES, loose=WORDS)[0]
+    assert typed_forms.lay(p, {("italics", 3): [(5, 4)], ("italics", 8): [(5, 0)], "words": {}}) is None
+    assert by_label(p)["2D left"]["clue"]["italics"] == [{"at": 0, "length": 1}] and "italics" in p["offGrid"][0]["clue"]
 
 
 # ------------------------------------------------------------ the layers of a solid

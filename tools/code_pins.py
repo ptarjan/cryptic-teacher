@@ -465,4 +465,8 @@ STANDS = {
     # `numberedParts`. So no read or join changes. The keys named are those the results stand under.
     "5941032494ff4c39": "bbafdb729893836d",  # the readKey: laptop_ocr.read_key, warm_first
     "6678c06eb6ce711a": "f6f79eb42c00968b",  # file_gale_listener's join_key
+    # A list for each part of a grid (grid_parts.list_faults, outside, unnumbered lights): asked only of a puzzle with `numberedParts`,
+    # which only typed pages file. So no read or join changes. The keys named are those the results stand under.
+    "95943adb577cf437": "bbafdb729893836d",  # the readKey: laptop_ocr.read_key, warm_first
+    "8cc1d43b6cd2a610": "f6f79eb42c00968b",  # file_gale_listener's join_key
 }

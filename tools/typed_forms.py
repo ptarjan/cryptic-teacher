@@ -644,6 +644,14 @@ def placed_italics(text, spans):
     return out
 
 
+def loose_items(puzzle):
+    """What each line of a page's <id>.loose is on `puzzle`, in order: its `offGrid` lines, after the lights of a grid in parts
+    whose lists were typed there (parted_pages.lay_listed)."""
+    entries = {entry_id(e): e for e in puzzle["entries"]} if "numberedParts" in puzzle else {}
+    listed = [entries[light] for group in puzzle.get("clueGroups") or () for light in group.get("lights") or () if light in entries]
+    return [e for e in listed if (e.get("clue") or {}).get("text")] + (puzzle.get("offGrid") or [])
+
+
 def lay(puzzle, forms):
     """Put the `forms` taken() found on `puzzle`; why the page is held, or None."""
     if not forms:
@@ -663,7 +671,7 @@ def lay(puzzle, forms):
             continue
         what, where = what
         if isinstance(where, int):
-            lines = puzzle.get("offGrid") or []
+            lines = loose_items(puzzle)
             item = lines[where - 1] if where <= len(lines) else None
         else:
             item = entries.get(entry_of(where))

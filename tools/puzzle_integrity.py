@@ -1260,8 +1260,10 @@ def no_number_faults(puzzle):
     flagged = [e for e in puzzle.get("entries") or [] if "unnumbered" in e]
     if not flagged:
         return []
-    if "squareLabels" not in puzzle or puzzle.get("looseClues") is not True:
+    if "squareLabels" not in puzzle or puzzle.get("looseClues") is not True and "numberedParts" not in puzzle:
         return ["unnumbered lights need the page's numbers (squareLabels) and its loose clue lines (looseClues)"]
+    if "numberedParts" in puzzle:   # each part has numbers of its own, which say what lights have none (grid_parts)
+        return [f"{entry_id(e)}: `unnumbered`, and it has a clue" for e in flagged if (e.get("clue") or {}).get("text")]
     lines = puzzle.get("offGrid") or []
     # in running text no light has a clue of its own, numbered or not
     running = puzzle.get("runningClues") is True and all(line.get("noAnswer") for line in lines)
@@ -1292,9 +1294,11 @@ def part_labels(puzzle):
 
 
 def parts_faults(puzzle):
-    """What is wrong with `numberedParts`, the parts of a grid that each print numbers or names of their own, or none
-    (grid_parts). The clue lines named by those are loose_faults'."""
-    return grid_parts.faults(puzzle, light_cells(grid_of(puzzle))) if "numberedParts" in puzzle else []
+    """What is wrong with `numberedParts`, the parts of a grid that each print numbers or names of their own, or none,
+    and with the lists it has for each (grid_parts). The clue lines named by those are loose_faults'."""
+    if "numberedParts" not in puzzle:
+        return []
+    return grid_parts.faults(puzzle, light_cells(grid_of(puzzle))) or grid_parts.list_faults(puzzle)
 
 
 def note_faults(puzzle):
@@ -1983,7 +1987,8 @@ def loose_faults(puzzle):
         out.append(f"the puzzle is solved and these lines have no answer: {', '.join(bare[:5])}")
     if any(item.get("notEntered") for item in items) and not NOT_ENTERED.search(puzzle.get("preamble") or "") \
             and not (all(item.get("notEntered") for item in items)
-                     and unclued_counts.unentered(puzzle.get("preamble"), items, [e["length"] for e in lit])):
+                     and unclued_counts.unentered(puzzle.get("preamble"), items, [e["length"] for e in lit])) \
+            and not grid_parts.outside(puzzle):
         out.append("notEntered, but the preamble prints no words that say so (\"not for entry\")")
     ways = [key and key[1] for key in grid_parts.line_keys(items)]
     joined = groups.joined_lines(puzzle, lambda e: held_letters(puzzle, (e.get("alteration") or {}).get("from"), _alpha)
