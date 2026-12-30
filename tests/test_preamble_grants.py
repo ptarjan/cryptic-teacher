@@ -147,6 +147,56 @@ named = "This is a Printer’s Devilry puzzle, in which the letters of each ligh
 quote = {"grants": ["noDefinition"], "words": "the letters of each light are left out"}
 same("the form's name marks its sentence", len(G.devilry_problems(puzzle(preamble=named, grants=[quote]))), 1)
 
+# A clue that also indicates the word removed from its answer (Listener 3207): no clue word says to take it out, so a fresh
+# reading that grants `buildsEntry` alone goes back, and the hint builds both and deletes one.
+TREES = ("DOWN lights are formed by the removal of one word from another longer one. Down clues consist of a definition of the "
+         "longer word, and subsidiary indications to the word removed and to the residue to be entered in the diagram, these "
+         "three components appearing in any order. Across clues are normal.")
+BUILT = {"grants": ["buildsEntry"], "clues": ["down"],
+         "words": "subsidiary indications to the word removed and to the residue to be entered in the diagram"}
+SIGNED = {**BUILT, "grants": ["buildsEntry", "deletion"]}
+got = G.removed_clued_problems(puzzle(preamble=TREES, grants=[BUILT]))
+same("a reading that leaves the removed word's deletion out goes back", [len(got), "for 2-down" in got[0]], [1, True])
+same("... and is refused as any fresh reading is", got[0] in read_preamble.refused(puzzle(preamble=TREES, grants=[BUILT])), True)
+same("... with it, not", G.removed_clued_problems(puzzle(preamble=TREES, grants=[SIGNED])), [])
+latent = "Subsidiary indications refer to the mutilated forms. The letters removed spell a message."
+same("a clue to the entry alone needs none", G.removed_clued_problems(
+    puzzle(preamble=latent, grants=[{**BUILT, "words": "Subsidiary indications refer to the mutilated forms"}])), [])
+same("the run is told how to write it, for the clues it covers",
+     G.removed_clued(puzzle(preamble=TREES, grants=[SIGNED]), ["1-across", "2-down"]), ["2-down"])
+OWN = {"grants": ["deletion"], "clues": ["down"], "words": "removal of one word from another longer one"}
+same("... with the deletion in an item of its own too", G.removed_clued(puzzle(preamble=TREES, grants=[BUILT, OWN]), ["1-across", "2-down"]),
+     ["2-down"])
+same("... and not where the preamble signs no deletion", G.removed_clued(puzzle(preamble=TREES, grants=[BUILT]), ["2-down"]), [])
+
+import annotation
+import validate_annotations
+from validate_shape_ops import stamp_device_ops
+SEEMS = "Seems well up in standard English"
+
+
+def taken_out(grant, wp="del(rev<up>([well]SPA) + ins<in>([English]E, [standard]PAR), PEAR)"):
+    """The findings on 2-down's wordplay (APPEARS less PEAR) that say an op or a word of it has no place."""
+    e = {"number": 2, "direction": "down", "length": 3, "clue": {"text": SEEMS, "enumeration": "7"}, "solution": "APS",
+         "alteration": {"from": "APPEARS", "steps": [{"op": "deletion"}], "builds": "entered"}}
+    p = {"id": "t-1", "preamble": TREES, "preambleGrants": [grant], "entries": [e]}
+    ann = stamp_device_ops(annotation.from_model({"def": "Seems", "wp": wp}, e, p), p["preambleGrants"])
+    return [m for m in validate_annotations.shape_warnings("2D", ann, SEEMS, "APS") if "no indicator" in m or "no link" in m]
+
+
+same("with the grant the removed word is built and taken out", taken_out(SIGNED), [])
+same("without it that deletion has no indicator", bool(taken_out(BUILT)), True)
+same("the removed word's clue words may not be left out", ["standard" in m for m in taken_out(SIGNED, "rev<up>([well]SPA)")], [True])
+
+# Answers of the theme the preamble says it does not label (Listener 3785): those clues have no definition, and a clue it
+# does not name still owes one.
+PATCH = "Although I forgot to label any of the vegetables in my vegetable patch, eight of the rows have come up perfectly."
+PLOT = {"grants": ["noDefinition"], "clues": ["1-across", "4-across"], "words": "I forgot to label any of the vegetables"}
+patch = puzzle(preamble=PATCH, grants=[PLOT])
+same("an unlabelled answer's blank definition stands", apply_solution.check_definitions(patch, {"5-across": "Some", "2-down": "Some"}), [])
+same("... another clue's does not", apply_solution.check_definitions(patch, {"2-down": "Some"}), ["5-across: no definition given"])
+same("... and the quote is the preamble's", G.problems(patch), [])
+
 # A clue that holds a definition of its own light but belongs as a whole to another is not at the wrong number (Listener 3293).
 INNARDS = ("Across clues contain a one-word definition of the light to be entered at that number, but belong as a whole to the "
            "longer word used to form an across light elsewhere. Down clues are normal.")

@@ -80,7 +80,7 @@ def puzzle_block(pid, view):
     if ocr in ("newspaper", "book"):
         head += f" | OCR ({ocr}): a clue may be misread, see printedClue"
     out = [head]
-    for k in ("preamble", "preambleReport", "preambleGrants", preamble_grants.FIT_OWED_KEY,
+    for k in ("preamble", "preambleReport", "preambleGrants", preamble_grants.FIT_OWED_KEY, preamble_grants.REMOVED_KEY,
               "themeClue", "cluesUnplaced", "sharedLights"):
         if view.get(k):
             out.append(f"{k}: {view[k]}")

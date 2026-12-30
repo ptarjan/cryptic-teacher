@@ -132,22 +132,58 @@ def wants_partner(puzzle):
 DEVILRY = re.compile(r"\bprinter[’']s devilry\b|\bprinter\b[^.]{0,40}\b(?:removed|omitted|deleted)\b", re.I)
 
 
-def devilry_problems(puzzle):
-    """Problems of a fresh reading only (read_preamble.ask), never of a committed one: words saying the printer
-    deleted the answer sign `noDefinition` for a clue and not `deletion`."""
-    preamble = stated(puzzle)
-    said = [s for s in re.split(r"(?<=\.)\s+", preamble) if DEVILRY.search(s)]
+#: A clue that also holds an indication of what its answer loses (Listener 3207: "subsidiary indications to the word removed
+#: and to the residue to be entered in the diagram"): its wordplay builds the piece taken out too, and no word says "take out".
+REMOVED_CLUED = re.compile(r"\b(?:indications?|clues?|wordplay|definitions?)\b[^.]{0,40}\b(?:to|of|for)\b[^.]{0,30}"
+                           r"\b(?:words?|parts?|portions?|pieces?|letters) (?:(?:that|which) (?:is|are|was|were) )?(?:to be )?"
+                           r"(?:removed|omitted|extracted|deleted|excised|(?:taken|cut) out)\b", re.I)
+
+
+def _unsigned_deletions(puzzle, kind, says, why):
+    """Problems of the items granting `kind` in a sentence that `says` something was deleted, where the clues they reach
+    have no `deletion`."""
+    said = [s for s in re.split(r"(?<=\.)\s+", stated(puzzle)) if says.search(s)]
     out = []
     for g in puzzle.get("preambleGrants") or []:
         words = " ".join(str(g.get("words") or "").split())
-        if NO_DEFINITION not in g["grants"] or not (DEVILRY.search(words) or any(words in s for s in said)):
+        if kind not in g["grants"] or not (says.search(words) or any(words in s for s in said)):
             continue
         lacking = [entry_id(e) for e in puzzle.get("entries") or []
                    if covers(g, entry_id(e)) and not allows(puzzle, "deletion", entry_id(e))]
         if lacking:
-            out.append(f"preambleGrants: {g['words']!r} is Printer's Devilry, where the answer is what the printer "
-                       f"deleted: grant \"deletion\" as well as \"noDefinition\" for {', '.join(lacking)}")
+            out.append(f"preambleGrants: {g['words']!r} is {why}: grant \"deletion\" as well as \"{kind}\" for "
+                       f"{', '.join(lacking)}")
     return out
+
+
+def devilry_problems(puzzle):
+    """Problems of a fresh reading only (read_preamble.ask), never of a committed one: words saying the printer
+    deleted the answer sign `noDefinition` for a clue and not `deletion`."""
+    return _unsigned_deletions(puzzle, NO_DEFINITION, DEVILRY,
+                               "Printer's Devilry, where the answer is what the printer deleted")
+
+
+def removed_clued_problems(puzzle):
+    """Problems of a fresh reading only, as devilry_problems': words saying the clue also indicates what is removed
+    (REMOVED_CLUED) sign `buildsEntry` for a clue and not `deletion`."""
+    return _unsigned_deletions(puzzle, BUILDS_ENTRY, REMOVED_CLUED,
+                               "a clue that also indicates what is removed, which its wordplay builds and then takes out")
+
+
+#: What the run's copy of such a puzzle says, under REMOVED_KEY (removed_clued).
+REMOVED_KEY = "removedPieceClued"
+REMOVED_HOW = ("the preamble says each of these clues also indicates the piece that is removed. Its wordplay builds the entry "
+               "and the removed piece side by side and takes the piece out, with no indicator: "
+               "`del(<the entry's pieces> + <the removed piece's pieces>, REMOVED)`, as in "
+               "`del([vehicle]CAR + [favourite]PET, PET)` for CAR, made from CARPET. Leave no clue word of either out")
+
+
+def removed_clued(puzzle, eids):
+    """Those of the clues `eids` whose wordplay also builds the piece their answer loses: the words of the `buildsEntry`
+    grant that reaches them say so, and the preamble signs their `deletion`."""
+    return [i for i in eids if allows(puzzle, "deletion", i)
+            and any(BUILDS_ENTRY in g["grants"] and REMOVED_CLUED.search(" ".join(str(g.get("words") or "").split()))
+                    for g in of_entry(puzzle, i))]
 
 
 def misplaced_problems(puzzle):

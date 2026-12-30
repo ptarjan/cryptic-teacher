@@ -46,7 +46,7 @@ from groups import entry_id
 
 ASK = """A cryptic crossword's preamble may change the rules for some of its clues. Say which of these it does:
 
-- "noDefinition": the clue has no word defining its answer (it is undefined, partial, incomplete, unclued, wordplay only, or the preamble defines it).
+- "noDefinition": the clue has no word defining its answer (it is undefined, partial, incomplete, unclued, wordplay only, or the preamble defines it). So too where the preamble says the answers of its theme are not labelled, named or identified ("I forgot to label any of the vegetables"): grant it to each clue whose answer is one and is entered whole, by id, not to one that prints a definition of a longer word.
 - "letterStep": the clue's wordplay lacks letters of the answer, or builds extra ones, and no clue word says so (clues that lead to a longer or shorter word than the answer are this, for every clue). Add "letters": "any" when that is not exactly one letter. A word or letter printed in the clue that the solver removes first is not this.
 - "buildsEntry": the answer is altered before entry and the clue's wordplay builds the ALTERED form, not the full answer. Grant it when the preamble says the subsidiary indications (anagrams and the like) refer to the altered, mutilated or entered forms, even when its definitions refer to the full answers.
 - "partnerClue": the preamble says some clues are run together, so one entry's printed text holds the partner's clue as well (the other entry reads "See 12"). Grant it only for the entry whose text holds both, with "clues" naming it, or "across" when every across clue is a pair; it excuses only the words that belong to the partner clue.
@@ -61,6 +61,7 @@ ASK = """A cryptic crossword's preamble may change the rules for some of its clu
 - "anagram", "hidden", "reversal", "first", "last", "homophone", "deletion", "container", "substitution": the preamble says every such clue works that way, so no clue word need signal it.
 - Clues that work by sound are "homophone" though the preamble never uses the word: it says a part of the clue clues a word that sounds like the answer (a homonym, homophone or pun of it), or clues the parts of the answer "split by sound". When it sorts the clues into kinds and every kind has such a part ("some clues are in two parts ... other clues are in three parts ..."), that is every clue: one grant, with no "clues" and no "count".
 - Printer's Devilry ("each clue is a passage from which the printer has removed a hidden answer, closing the gap") signs two things: the clue defines nothing, and its answer is what the printer deleted. Grant ["noDefinition", "deletion"], for every clue of this kind that the preamble does not except.
+- A clue that also indicates what is removed from its answer ("subsidiary indications to the word removed and to the residue to be entered") builds that piece too, and no clue word says to take it out: grant ["buildsEntry", "deletion"] for those clues.
 - A preamble that says each clue hides a word "a synonym of which is the answer" signs two steps: grant ["hidden", "substitution"] (the hidden word, then its synonym swapped in: sub(hid(...), HIDDEN, ANSWER)), with "noDefinition" when the clue has no other defining words.
 
 Reply with one JSON object and nothing else:
@@ -89,7 +90,7 @@ def refused(puzzle):
     made in a cloud batch is asked the same as it lands (tools/cloud_burn.py file_readings)."""
     return ([p for p in puzzle_schema.validate(puzzle) if "preambleGrants" in p]
             or preamble_grants.problems(puzzle) + preamble_grants.devilry_problems(puzzle)
-            + preamble_grants.misplaced_problems(puzzle))
+            + preamble_grants.removed_clued_problems(puzzle) + preamble_grants.misplaced_problems(puzzle))
 
 
 def ask(puzzle, read, hint=""):

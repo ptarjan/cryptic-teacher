@@ -713,6 +713,8 @@ def write_view(path):
     owed = preamble_grants.fit_owed(puzzle, only if only is not None else map(entry_id, puzzle["entries"]))
     if owed:
         view[preamble_grants.FIT_OWED_KEY] = owed
+    if taken := preamble_grants.removed_clued(puzzle, only if only is not None else map(entry_id, puzzle["entries"])):
+        view[preamble_grants.REMOVED_KEY] = {"clues": taken, "is": preamble_grants.REMOVED_HOW}
     pointers = [cid for cid, e in puzzle_io.clues_by_id(puzzle)
                 if (only is None or cid in only) and preamble_grants.pointed_at(puzzle, e)]
     if pointers:
