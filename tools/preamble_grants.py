@@ -102,6 +102,9 @@ MOST_MISPRINTS = 1
 #: `hiddenLetter` of kind `spare`. A person files it where the preamble leaves that to the solver; one that says so in words
 #: needs no grant (hidden_messages.device_kinds), and the reader is not asked for it.
 SPARE_LETTERS = "spareLetters"
+#: "Each clue contains either a single letter or a group of consecutive letters that must be removed before solving" (Listener 4189): every
+#: clue prints such letters, in words hidden_messages.device_kinds does not read, as only the first of each group spells anything.
+SPARE_STATED = re.compile(r"\bEach clue contains (?:either )?a single letter or (?:a )?group of consecutive letters (?:that|which) must be removed before solving\b", re.I)
 
 #: "The treasure at 55. All of the treasure should be marked with one X" (Listener 3298): on an `openGrid` page whose lines state
 #: their paths, one line's whole answer is one square, which takes a sign and keeps the letter its crossing answers give it. The
@@ -325,7 +328,8 @@ def bare_clash(grant):
 
 def with_squares_read(puzzle, grants):
     """The reading `grants` of the puzzle's preamble with the grant of blank_clashes, left_blank, shown_by_entry, empty_squares or HAVES, in place of any `fullSquares` of the reader's own;
-    and with none where each square is entered by one method, so as one letter (entry_method), nor on a bare clash (bare_clash)."""
+    and with none where each square is entered by one method, so as one letter (entry_method), nor on a bare clash (bare_clash).
+    Beside them, `spareLetters` where the preamble says it of every clue (SPARE_STATED)."""
     import entry_method    # both import this module
     import left_blank
     said = blank_clashes(puzzle) or ((words := left_blank.words_of(puzzle) or shown_by_entry(puzzle)) and {"grants": [FULL_SQUARES], "words": words}) or empty_squares(puzzle) \
@@ -333,6 +337,8 @@ def with_squares_read(puzzle, grants):
     if not isinstance(grants, list) or not all(isinstance(g, dict) for g in grants):
         return grants
     grants = [g for g in grants if not bare_clash(g)]
+    if (spare := SPARE_STATED.search(stated(puzzle))) and not any(SPARE_LETTERS in (g.get("grants") or ()) for g in grants):
+        grants.append({"grants": [SPARE_LETTERS], "words": spare[0]})
     if not (said or entry_method.stated(puzzle)):
         return grants
     return [g for g in grants if g.get("grants") != [FULL_SQUARES]] + ([said] if said else [])

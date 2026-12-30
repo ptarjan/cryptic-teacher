@@ -51,4 +51,13 @@ for words, kept in (("two protagonists have been wound up and there are clashes"
 same("the other grants of such a reading stay", preamble_grants.with_squares_read({"preamble": "There are clashes."}, [
     {"grants": ["noDefinition"], "words": "There are clashes"}, {"grants": ["fullSquares"], "words": "There are clashes"}]),
      [{"grants": ["noDefinition"], "words": "There are clashes"}])
+
+# Listener 4189: letters struck out of every clue before it is solved, one or a group.
+STRUCK = "Each clue contains either a single letter or a group of consecutive letters that must be removed before solving"
+spare = {"grants": ["spareLetters"], "words": STRUCK}
+struck = {"id": "listener-99999", "preamble": f"{STRUCK}, always leaving real words.", "entries": ENTRIES}
+same("struck letters are granted for every clue", preamble_grants.with_squares_read(struck, []), [spare])
+same("once", preamble_grants.with_squares_read(struck, [spare]), [spare])
+same("and soundly", preamble_grants.problems({**struck, "preambleGrants": [spare]}), [])
+same("a word to remove is another device", preamble_grants.with_squares_read({"preamble": "Each clue contains a word that must be removed before solving."}, []), [])
 sys.exit(1 if fails else 0)
