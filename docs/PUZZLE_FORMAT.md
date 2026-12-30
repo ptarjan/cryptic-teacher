@@ -107,8 +107,9 @@ numerical (`numeric: true`, every answer a number) is a different thing: it is n
 (`prereset_plan.backlog`, `clue_bag.pickable_ids`, `annotate_check.shape_due` and `hintless_overdue` all drop it), as wordplay reads answers as A-Z only. A Listener whose answers are all numbers, or whose clues are sums (`source_rows.number_clues`), is refused without the flag (`puzzle_integrity.check_numeric`); `puzzle_write.prepared` sets it from the clues whichever reader files the puzzle. A numerical with clues in prose needs it set by hand.
 
 Where figures stand for the number words in an answer (Listener 2502: SEVENTEENHUNDER as 17HUNDER), the alteration is a
-`symbol` step: in a puzzle with `digits: true` it writes a number word as its figures too, and is checked word against
-figure. `figuresAsLetters: true` beside it says 1 is also I and 0 is O (PAVONE is entered PAV1, crossing MIEN): each
+`symbol` step: in a puzzle with `digits: true` it writes a number word as its figures too (SQUARED and CUBED as 2 and 3),
+and is checked word against figure. Two answers run together with such a word across the join are one `from`, both answers
+joined (Listener 3727: MARKETSQUAREDEFRAUD as MARKET2EFRAUD). `figuresAsLetters: true` beside it says 1 is also I and 0 is O (PAVONE is entered PAV1, crossing MIEN): each
 answer is filed as its crossings spell it, and the app takes either character there and says so under the preamble. A person
 files it before the fill; a solved puzzle no answer of which needs it is refused (`puzzle_integrity.check_figures_as_letters`).
 `digits` and `symbols` too may be filed by hand on an unsolved puzzle, where the preamble's words are not ones the filer knows.
@@ -902,7 +903,8 @@ tree.
   boxes in on all four sides, in no entry (`tools/data/listener_boxed_eye.tsv`); a
   light none of whose squares is in an entry is drawn unshaded, and shaded only
   where `marked` says so. `printed` holds the letters the setter
-  printed in the grid as `{x, y, letter}`; the app fills them in and locks them.
+  printed in the grid as `{x, y, letter}` (a figure in a puzzle with `digits`: the two powers Listener 3727 prints in the
+  row its preamble has the solver complete); the app fills them in and locks them.
   Both must agree with the crossing entries' solutions
   (`tools/puzzle_integrity.py` `check_extra_cells`).
 - `marked` lists the squares `{x, y}` the paper marks, each once; the app

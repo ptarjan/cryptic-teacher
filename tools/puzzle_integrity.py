@@ -2028,9 +2028,13 @@ _UNITS = ("ZERO ONE TWO THREE FOUR FIVE SIX SEVEN EIGHT NINE TEN ELEVEN TWELVE T
 _TENS = "TWENTY THIRTY FORTY FIFTY SIXTY SEVENTY EIGHTY NINETY".split()
 
 
-def _number_name(n):
-    """0 to 99 in words, run together: 17 is SEVENTEEN, 42 FORTYTWO."""
-    return _UNITS[n] if n < 20 else _TENS[n // 10 - 2] + (_UNITS[n % 10] if n % 10 else "")
+#: What a figure printed as a power is called (Listener 3727's equation: MARKETSQUARE and DEFRAUD run together, the 2 SQUARED).
+_POWERS = {2: ("SQUARED",), 3: ("CUBED",)}
+
+
+def _number_names(n):
+    """What 0 to 99 is called, run together: 17 is SEVENTEEN, 42 FORTYTWO, and 2 TWO or, as a power, SQUARED."""
+    return (_UNITS[n] if n < 20 else _TENS[n // 10 - 2] + (_UNITS[n % 10] if n % 10 else ""), *_POWERS.get(n, ()))
 
 
 def _figured(as_letters):
@@ -2051,7 +2055,7 @@ def _figured(as_letters):
             for size in (1, 2):
                 run = "".join(figure.get(c, " ") for c in after[j:j + size])
                 if len(run) == size and run.isdigit() and (size == 1 or run[0] != "0") \
-                        and before.startswith(name := _number_name(int(run)), i) and fits(i + len(name), j + size):
+                        and any(before.startswith(w, i) and fits(i + len(w), j + size) for w in _number_names(int(run))):
                     return True
             return False
         return before != after and bool(re.fullmatch("[A-Z]+", before)) and fits(0, 0)

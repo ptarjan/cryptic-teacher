@@ -67,7 +67,7 @@ figured = puzzle_integrity.alteration_ops(FIGURES)["symbol"]
 alike = puzzle_integrity.alteration_ops({**FIGURES, "figuresAsLetters": True})["symbol"]
 same("no figure is a word without digits: true", op("SEVENTEENHUNDER", "17HUNDER"), False)
 for before, after in (("THREEDIMENSIONAL", "3DIMENSIONAL"), ("SEVENTEENHUNDER", "17HUNDER"), ("LEONINE", "LEO9"),
-                      ("EIGHTEENTWELVE", "1812"), ("NETWORK", "NE2RK"), ("FORTYTWOS", "42S")):
+                      ("EIGHTEENTWELVE", "1812"), ("NETWORK", "NE2RK"), ("MARKETSQUAREDEFRAUD", "MARKET2EFRAUD"), ("APERCUBEDLAM", "APER3LAM"), ("FORTYTWOS", "42S")):
     same(f"{before} gives {after}", (figured(before, after), alike(before, after)), (True, True))
 for before, after in (("PAVONE", "PAVI"), ("RATTENS", "RATIOS"), ("RATTENS", "RAT1OS"), ("EIGHTEENTWELVE", "I812")):
     same(f"{before} gives {after} only where 1 is I", (figured(before, after), alike(before, after)), (False, True))
