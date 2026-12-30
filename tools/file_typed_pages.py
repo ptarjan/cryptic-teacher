@@ -879,6 +879,31 @@ def uncounted_of(pid, clues, table=None):
     return {k for k in table.get(pid) or () if k in clues and not clues[k][1]}
 
 
+#: What a closer look writes at a line's end where the page prints no count for the clue.
+NO_COUNT_SEEN = re.compile(r"\s*\(no count printed\)$", re.IGNORECASE)
+
+
+def counts_unseen(pid, readings, looks, table=None):
+    """`readings` and `looks` ({name: {light: (text, count)}}), changed in place: a count typed for a clue the page prints
+    without one is dropped (Nation 1202 17-down) where a look read the reader's own words and wrote "(no count printed)"
+    after them, no look read a count there, and an uncounted_clues.json row names the light."""
+    if table is None:
+        path = Path(__file__).parent / "data" / "uncounted_clues.json"
+        table = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    seen = {}
+    for said in looks.values():
+        for light, (text, count) in said.items():
+            if not count and NO_COUNT_SEEN.search(text):
+                said[light] = NO_COUNT_SEEN.sub("", text), None
+                seen[light] = held_copies.words(said[light][0])
+    for light in seen.keys() & (table.get(pid) or {}).keys():
+        if any(light in said and said[light][1] for said in looks.values()):
+            continue
+        for said in readings.values():
+            if light in said and held_copies.words(said[light][0]) == seen[light]:
+                said[light] = said[light][0], None
+
+
 def unprinted_of(pid, copy_, clues, table=None):
     """The lights of `copy_` the page of `pid` prints no clue for: named in tools/data/unprinted_clues.json ({id: {light:
     what the page was seen to print there}}), given no words by any reader (no line, or the count alone, after any link
@@ -1400,9 +1425,22 @@ def typed_grid(ours, typed, clues=None):
         return None, f"gate: the typed grid is {len(rows)}x{len(rows[0])}"
     if (why := trove_grid.unchecked(rows)) and not walled(rows):
         return None, f"gate: the typed grid: {why}"
-    if rows != [r[::-1] for r in rows[::-1]] and not (walled(rows) and mirrored(rows)):
+    if rows != [r[::-1] for r in rows[::-1]] and not (walled(rows) and mirrored(rows)) and not lopsided(rows, clues):
         return None, "held: the typed grid is not half-turn symmetric"
     return rows, None
+
+
+def lopsided_print(puzzle):
+    """Whether a black-square `puzzle` made from typed_grid's rows is half-turn symmetric in no way: its page's grid is lopsided."""
+    import grid_halfturn
+    return bool(grid_halfturn.grid_of(puzzle)) and not puzzle.get("bars") and not grid_halfturn.symmetric(puzzle)
+
+
+def lopsided(rows, clues):
+    """Whether the typed `clues` ({light: (text, count)}) bear out black squares `rows` that two readers typed alike and no
+    half turn maps onto themselves (Independent 621): every light has a clue and every clue a light, and each prints a count
+    that is its light's. A square misread moves a count or a number."""
+    return bool(clues) and all(n for _, n in clues.values()) and not misnumbered(rows, clues)
 
 
 def barred_rows(path, margins=False):
@@ -4178,6 +4216,8 @@ def new_copy(fa, pages, typed, clues=None, told=None, series=None):
     url = page_address(fa, d, edition, leaf)
     puzzle = fa.build(number, day, rows, "image", {}, edition, leaf, series=series,
                       name=paper.name.format(number), url=url)
+    if ours is None and not told and lopsided_print(puzzle):
+        puzzle["asymmetric"] = True
     verdict = {"number": number, "leaf": leaf, "grid": "image", **{k: was[k] for k in ("read_as",) if k in was}}
     return puzzle, (edition, verdict, read_at, hit), None
 
@@ -7760,6 +7800,7 @@ def main(argv=None):
                 into[name] = {**clues, **(figure_clues(folder / f"{stem_of[pid]}.txt") if row["series"] == "listener" else {})}
         for said in (*readings.values(), *looks.values()):
             said.update(last_variation(pid, said))
+        counts_unseen(pid, readings, looks)
         if row["series"] == "nation":
             for said in (*readings.values(), *looks.values()):
                 said.update({k: (bracketed_label(k, t), n) for k, (t, n) in said.items()})
