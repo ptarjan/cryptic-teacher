@@ -43,7 +43,8 @@ def page(*readers, edges=None, one_reader=False):
 
 
 def puzzle(**keys):
-    return {"entries": [{"number": int(k.split("-")[0]), "direction": k.split("-")[1], "clue": {"text": t, "enumeration": "3"}}
+    return {"entries": [{"number": int(k.split("-")[0]), "direction": k.split("-")[1], "length": 3,
+                         "clue": {"text": t, "enumeration": "3"}}
                         for k, t in TEXT.items()], **keys}
 
 

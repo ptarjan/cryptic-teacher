@@ -347,7 +347,7 @@ ending["entries"][0]["label"] = "1 and 3"
 check("a head its group does not link fails", any("first square" in str(f) for f in paths(ending)), paths(ending))
 
 # A page whose layout is typed as a grid files its answers round their numbers, or its unplaced clues as loose lines.
-READING = {"number": 1, "name": "Listener 1", "date": "2000-01-01", "clues": {}, "source": {"url": "https://example.org"}}
+READING = {"id": "listener-1", "number": 1, "name": "Listener 1", "date": "2000-01-01", "clues": {}, "source": {"url": "https://example.org"}}
 RING_TEXT = "Each answer has eight letters and is entered around its number, starting anywhere, in either direction."
 
 
