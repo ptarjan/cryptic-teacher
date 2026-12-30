@@ -5955,8 +5955,12 @@ def grid_puzzle(fgl, reading, typed, layout, loose=(), told=None, seen=None):
             puzzle, _, why = unnumbered_puzzle(fgl, laid, rows, items, numbers, preamble, None, seen)
             why = why and f"held: {why}"
         return (None, why) if why else (puzzle, None)
-    if why := typed_fit(fgl, rows, placed, preamble):
-        return None, f"held: the typed grid: {why}"
+    if source_rows.counts_altered(reading["id"], preamble):
+        _, why = fit_by_numbers(fgl, reading["id"], rows, placed, {k: k for k in lengths_of(rows)}, preamble)
+    elif why := typed_fit(fgl, rows, placed, preamble):
+        why = f"held: the typed grid: {why}"
+    if why:
+        return None, why
     numbering, why = loose_numbering(rows, [n[1] for n in layout.values() if n[1]], placed, preamble)
     if why:
         return None, why
