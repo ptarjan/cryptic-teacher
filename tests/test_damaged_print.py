@@ -32,13 +32,13 @@ def refused(clue):
 
 
 # --- the clue ---
-check("a clue in any alphabet may mark its lost letters", not refused(GREEK) and not refused(LATIN), (refused(GREEK), refused(LATIN)))
+check("a clue in any alphabet may mark its lost letters", not refused(GREEK) and not refused(LATIN))
 check("a mark with no record, and a record with no mark, are refused",
       "lists []" in refused({"text": "d\u25afg"}) and "marks []" in refused({**LATIN, "text": "Every dog"}))
 for name, clue in (("a whole word", {"text": "Every \u25af\u25af has", "damaged": [{"lost": 2}]}),
                    ("a word of one letter", {"text": "\u25af dog", "damaged": [{"lost": 1}]}),
                    ("the word after an apostrophe", {"text": "l'\u25af\u25af noir", "damaged": [{"lost": 2}]})):
-    check(f"{name} lost is refused", "whole word is lost" in refused(clue), refused(clue))
+    check(f"{name} lost is refused", "whole word is lost" in refused(clue))
 check("so are three letters in one place", "more than 2" in refused({"text": "ca\u25af\u25af\u25afle", "damaged": [{"lost": 3}]}))
 check("a restored letter goes only with where it comes from, and has as many letters as are lost", all(
     why in refused({"text": "d\u25afg", "damaged": [{"lost": 1, **keys}]}) for why, keys in (
