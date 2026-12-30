@@ -255,7 +255,7 @@ def test_keys_out_of_the_schemas_order_are_reordered_at_push(tmp_path, monkeypat
     assert lines == []
     assert puzzle["entries"][0]["group"] == ["13-down", "14-down"], "the change still goes out"
     keys = list(puzzle["entries"][0])
-    assert keys.index("group") < keys.index("solution")
+    assert keys.index("solution") < keys.index("group")
 
 
 def test_a_new_puzzle_held_back_keeps_its_clues_only_file(tmp_path, monkeypatch):

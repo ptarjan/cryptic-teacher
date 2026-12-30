@@ -20,7 +20,7 @@ S=tools/data/source_clue_wrong/times-00.json
 P=puzzles/times/2020/times-1.json
 WHY="Scan reads: the page crop shows the printed clue in full as given here"
 puzzle() {  # puzzle <1-across clue> <2-across clue>
-  printf '{"source": {}, "entries": [{"number": 1, "direction": "across", "clue": {"text": "%s"}, "solution": "ABCD", "length": 4}, {"number": 2, "direction": "across", "clue": {"text": "%s"}, "solution": "EFGH", "length": 4}]}\n' "$1" "$2" >"$P"
+  printf '{"source": {}, "entries": [{"number": 1, "direction": "across", "length": 4, "clue": {"text": "%s"}, "solution": "ABCD"}, {"number": 2, "direction": "across", "length": 4, "clue": {"text": "%s"}, "solution": "EFGH"}]}\n' "$1" "$2" >"$P"
 }
 row() { printf ' "times-1/%s": ["%s", "%s", "%s"]' "$1" "$2" "$3" "$WHY"; }
 push() { bash "$ROOT/tools/push_puzzle_commit.sh" >"$tmp/log" 2>&1 || fail "the push was refused: $1"; git fetch -q origin master; }
@@ -96,11 +96,11 @@ import json, sys
 pid, one, two, first, second = (sys.argv[1:] + [""])[:5]
 entries = []
 for n, clue, answer, note in ((1, one, "ABCD", first), (2, two, "EFGH", second)):
-    e = {"number": n, "direction": "across", "clue": {"text": clue}, "solution": answer, "length": 4}
+    e = {"number": n, "direction": "across", "length": 4, "clue": {"text": clue}, "solution": answer}
     if note:
         e["annotationWithheld"] = {"why": note, "clue": clue, "answer": answer}
     entries.append(e)
-print(json.dumps({"source": {}, "id": pid, "entries": entries}, indent=1))
+print(json.dumps({"id": pid, "source": {}, "entries": entries}, indent=1))
 EOF
 }
 mkdir -p "$(dirname "$O")" "$(dirname "$X")"
