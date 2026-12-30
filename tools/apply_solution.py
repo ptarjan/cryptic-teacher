@@ -149,27 +149,6 @@ def off_board(entry, cols, rows):
     return None
 
 
-def ways_through(puzzle, entries):
-    """{(x, y): {"across", "down"}}: which ways the lights of `puzzle`, its `entries` and unclued ones, run through each square."""
-    # An unclued light, straight or bent, is a light an entry can cross: at a square it steps to or from the other way.
-    ways = defaultdict(set)
-    for light in puzzle.get("unclued") or []:
-        run = [(c.get("x"), c.get("y")) for c in light.get("cells") or []]
-        for a, b in zip(run, run[1:]):
-            for at in (a, b):
-                ways[at].update(way for way, same in (("across", 0), ("down", 1)) if a[same] != b[same])
-    for entry in entries:
-        for at in groups.cells(entry):
-            ways[at].add(entry["direction"])
-    return ways
-
-
-def crossing_nothing(puzzle, entries):
-    """The ids of those `entries` of two squares or more, plain runs, that no other of them and no unclued light crosses."""
-    ways = ways_through(puzzle, entries)
-    return {entry_id(e) for e in entries if e["length"] > 1 and all(ways[at] == {e["direction"]} for at in groups.cells(e))}
-
-
 def check_geometry(puzzle):
     """Do the entries describe a COHERENT GRID? Returns a list of problems.
 
@@ -285,7 +264,7 @@ def check_geometry(puzzle):
     if puzzle.get("noClueList"):
         return problems  # its lights are what the preamble says of the diagram, and need cross nothing
 
-    alone = crossing_nothing(puzzle, placed)
+    alone = groups.crossing_nothing(puzzle, placed)
     # The radii of a dome are jumbles between a letter and a space, and cross only what the page does not clue (nets.named).
     figure = nets.named(puzzle.get("board") or {}, cols, rows) if (puzzle.get("board") or {}).get("net") == "dome" else {}
     for entry in placed:

@@ -2769,7 +2769,7 @@ def numbered_as_printed(puzzle, rows, to_usual, blank, numbers=None, beyond=()):
                        {lid: under.get(lid, lid) for lid in laid})
     entries = [{**e, "clue": {**e["clue"], "text": back[to_usual[f"{e['number']}-{e['direction']}"]]["text"]}}
                if e["clue"].get("text") else e for e in entries]
-    for e in entries:
+    for e in entries if beyond else ():
         if (e["position"]["y"], e["position"]["x"]) in beyond:
             e["unnumbered"] = True
     puzzle["entries"] = sorted(entries, key=lambda e: (order[e["direction"]], e["number"]))
@@ -4329,9 +4329,9 @@ def cut_preamble(said, filed):
 def wall_off(puzzle):
     """Mark `uncrossed` each light of `puzzle` with a clue of its own that the typed grid shuts off from every other light. One
     with no clue is so only where the page was seen to number it (listener_puzzle)."""
-    from apply_solution import crossing_nothing
+    import groups
     if not puzzle.get("lightPaths"):
-        alone = crossing_nothing(puzzle, puzzle["entries"])
+        alone = groups.crossing_nothing(puzzle, puzzle["entries"])
         for e in puzzle["entries"]:
             if e["clue"].get("text") and held_copies.light_of(e) in alone:
                 e["uncrossed"] = True

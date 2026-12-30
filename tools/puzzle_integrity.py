@@ -250,7 +250,6 @@ from apply_solution import (
     check_fill,
     check_geometry,
     off_board,
-    ways_through,
 )
 from group_repair import PER_LIGHT_ENUMERATION, group_orders, prints_own_count
 from source_rows import PRINTED_COUNT_WRONG, count_altered, count_lights, count_waived, counts_altered, clue_rivals, corrected_clue, duplicated_clues, printed_count_wrong, is_grid_answer, digits_waived, figures_as_letters, held_letters, symbols_waived, counts_waived, grid_alphabet, jigsaw_misprints, SYMBOL_NAMES, source_clue, ACCIDENTALS_STATED, ALPHABET_POSITIONS
@@ -2598,7 +2597,7 @@ def check_extra_cells(puzzle, flags):
             flags.append(("CELLS", pid, f"marked square ({at[0]}, {at[1]}) is not a white square"))
         if "split" in m and ("stroke" not in m or at not in letters or "text" in m):
             flags.append(("CELLS", pid, f"marked square ({at[0]}, {at[1]}) is split, and has no stroke, no light or a text"))
-        if lost := [way for way in m.get("dots") or () if way not in ways_through(puzzle, puzzle["entries"])[at]]:
+        if lost := [way for way in m.get("dots") or () if way not in groups.ways_through(puzzle, puzzle["entries"])[at]]:
             flags.append(("CELLS", pid, f"marked square ({at[0]}, {at[1]}) has a dot for its light {lost[0]}, and is in none"))
         if "dots" in m and "text" in m:
             flags.append(("CELLS", pid, f"marked square ({at[0]}, {at[1]}) has a dot and a text, which share a corner"))

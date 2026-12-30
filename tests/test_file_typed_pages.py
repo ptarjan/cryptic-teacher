@@ -801,7 +801,7 @@ def test_a_clue_the_typing_prints_on_two_lights_is_marked_and_no_lost_clue():
 def test_a_clue_that_sends_to_a_preamble_is_held_where_none_is_filed():
     def puzzle(text, **kw):
         return {"number": 999999, "date": "2999-01-01", **kw, "entries": [
-            {"number": 21, "direction": "across", "length": 3, "clue": {"text": text}}]}
+            {"number": 21, "direction": "across", "position": {"x": 0, "y": 0}, "length": 3, "clue": {"text": text}}]}
     for text in ("See preamble", "See introduction.", "See the Instructions (12, three words)", "See above (5)",
                  "Thematic (see preamble)", "See above"):
         assert "21-across" in typed.unintroduced(puzzle(text)), text

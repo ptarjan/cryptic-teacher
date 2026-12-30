@@ -51,6 +51,7 @@ line_clues and line_entry for a clue line.
 
 import itertools
 import re
+from collections import defaultdict
 
 # What a continuation leg's clue is made of once its enumeration is off: the
 # word "see", the numbers it points at, the directions they name ("across",
@@ -322,6 +323,27 @@ def cells(e):
 def has_paths(puzzle):
     """Whether any light of the puzzle may follow its own squares."""
     return bool(puzzle.get("lightPaths"))
+
+
+def ways_through(puzzle, entries):
+    """{(x, y): {"across", "down"}}: which ways the lights of `puzzle`, its `entries` and unclued ones, run through each square."""
+    # An unclued light, straight or bent, is a light an entry can cross: at a square it steps to or from the other way.
+    ways = defaultdict(set)
+    for light in puzzle.get("unclued") or []:
+        run = [(c.get("x"), c.get("y")) for c in light.get("cells") or []]
+        for a, b in zip(run, run[1:]):
+            for at in (a, b):
+                ways[at].update(way for way, same in (("across", 0), ("down", 1)) if a[same] != b[same])
+    for entry in entries:
+        for at in cells(entry):
+            ways[at].add(entry["direction"])
+    return ways
+
+
+def crossing_nothing(puzzle, entries):
+    """The ids of those `entries` of two squares or more, plain runs, that no other of them and no unclued light crosses."""
+    ways = ways_through(puzzle, entries)
+    return {entry_id(e) for e in entries if e["length"] > 1 and all(ways[at] == {e["direction"]} for at in cells(e))}
 
 
 def straight(squares):
