@@ -40,6 +40,13 @@
    "words": "a hidden consecutive jumble of the light incorporating one extra letter"
   }
  ],
+ "messages": [
+  {
+   "text": "A CONSTITUTIONAL TAKEN BY UNCLE SAM",
+   "kind": "extra",
+   "order": "clues"
+  }
+ ],
  "dimensions": {
   "cols": 14,
   "rows": 14
@@ -69,8 +76,14 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-30",
+  "check": "56 entries, 128 crossings, 0 conflicts"
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "entries": [
   {
    "number": 1,
@@ -83,6 +96,41 @@
    "clue": {
     "text": "CONNECTICUT",
     "enumeration": "12"
+   },
+   "solution": "INTERSECTION",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "substitution",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "CONNECTICUT",
+         "at": 0,
+         "gives": "CUT",
+         "note": "the last three letters spell CUT, which in geometry can be a noun for where lines or planes cross"
+        }
+       ],
+       "device": true
+      },
+      {
+       "gives": "CUT"
+      },
+      {
+       "gives": "INTERSECTION"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "walkthrough": "The preamble says the state's name holds a synonym or hint. CONNECT is the tempting one, but it is the three letters at the end that count.",
+     "definitionFit": "Where one line or plane cuts another they cross, and that crossing is what CUT hints at."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -96,6 +144,61 @@
    "clue": {
     "text": "Old helmet found in Winnsboro, a Minuteman's",
     "enumeration": "6"
+   },
+   "solution": "MORION",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old helmet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "hidden",
+         "indicators": [
+          {
+           "text": "found in",
+           "at": 11,
+           "note": "found in says the letters needed lie inside the words that follow"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Winnsboro, a Minuteman's",
+           "at": 20,
+           "gives": "OROAMIN",
+           "note": "the run OROAMIN crosses these words; the preamble says one letter of it is spare, here A, and the rest are jumbled"
+          }
+         ]
+        },
+        {
+         "gives": "A"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "An antique piece of headgear belonging to a revolutionary militiaman turns up in a South Carolina town.",
+     "walkthrough": "Minutemen were American militiamen ready to fight at a minute's notice in the War of Independence.",
+     "definitionFit": "An open, brimmed metal hat without a visor, worn by foot soldiers in the 16th and 17th centuries."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Minuteman's"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "A"
+    }
    }
   },
   {
@@ -109,6 +212,55 @@
    "clue": {
     "text": "Murmur, over cup, rebelliously",
     "enumeration": "4"
+   },
+   "solution": "PURR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Murmur",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "hidden",
+         "parts": [
+          {
+           "words": "over cup, rebelliously",
+           "at": 8,
+           "gives": "RCUPR",
+           "note": "the run RCUPR crosses the first two words and into the third; the preamble makes one letter spare, here C, and the rest are jumbled"
+          }
+         ],
+         "device": true
+        },
+        {
+         "gives": "C"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Colonists grumble mutinously over their tea.",
+     "walkthrough": "'Rebelliously' looks like a standard anagram signal, but its first letter is needed in the run.",
+     "definitionFit": "A low, continuous, contented sound such as a cat makes is a kind of murmuring."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rebelliously"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "C"
+    }
    }
   },
   {
@@ -122,6 +274,76 @@
    "clue": {
     "text": "Vanguard of infantry covered by large, rough old fragments of rock",
     "enumeration": "4"
+   },
+   "solution": "RILE",
+   "alteration": {
+    "from": "GRAILE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "old fragments of rock",
+      "at": 45
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "covered by",
+       "at": 21,
+       "note": "something covered by another thing sits inside it"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "rough",
+         "at": 39,
+         "note": "rough can mean disordered, so the letters are put in a new arrangement"
+        }
+       ],
+       "parts": [
+        {
+         "words": "large",
+         "at": 32
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Vanguard of",
+         "at": 0,
+         "note": "the vanguard is the leading part, so take the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "infantry",
+         "at": 12
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The leading foot soldiers shelter beneath big, weathered lumps of ancient stone.",
+     "walkthrough": "GRAILE is an old spelling, used by Spenser, of a word for gravel. The state that frees itself is Georgia, GA.",
+     "definitionFit": "Spenser's archaic word for gravel, which is made of small broken stones."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Vanguard"
+    }
    }
   },
   {
@@ -135,6 +357,56 @@
    "clue": {
     "text": "Spirit of the Alamo's precedent? It runs in the blood",
     "enumeration": "6"
+   },
+   "solution": "PLASMA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "It runs in the blood",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "hidden",
+         "parts": [
+          {
+           "words": "Spirit of the Alamo's precedent",
+           "at": 0,
+           "gives": "ALAMOSP",
+           "note": "the run ALAMOSP crosses the last two words; the preamble makes one letter spare, here O, and the rest are jumbled"
+          }
+         ],
+         "device": true
+        },
+        {
+         "gives": "O"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "The courage shown at the Alamo had a forerunner; such bravery is inherited.",
+     "walkthrough": "'Runs in the blood' suggests a family trait, but it is meant literally, of a fluid.",
+     "definitionFit": "The pale liquid part of blood, which carries the cells round the body, does literally run in it."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "runs"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "O"
+    }
    }
   },
   {
@@ -148,6 +420,55 @@
    "clue": {
     "text": "Taxes nagged, creating historical divisions",
     "enumeration": "4"
+   },
+   "solution": "AGES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "historical divisions",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "hidden",
+         "parts": [
+          {
+           "words": "Taxes nagged, creating",
+           "at": 0,
+           "gives": "ESNAG",
+           "note": "the run ESNAG crosses the first two words; the preamble makes one letter spare, here N, and the rest are jumbled"
+          }
+         ],
+         "device": true
+        },
+        {
+         "gives": "N"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Irksome levies produced the splits between peoples that we read of in history.",
+     "walkthrough": "'Divisions' suggests quarrels between nations, but these are divisions of time.",
+     "definitionFit": "Historians split the past into long periods such as the Bronze and the Iron."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "divisions"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "N"
+    }
    }
   },
   {
@@ -161,6 +482,55 @@
    "clue": {
     "text": "The Bostonian was decidedly bearded",
     "enumeration": "5"
+   },
+   "solution": "AWNED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bearded",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "hidden",
+         "parts": [
+          {
+           "words": "The Bostonian was decidedly",
+           "at": 0,
+           "gives": "NWASDE",
+           "note": "the run NWASDE crosses the last three words; the preamble makes one letter spare, here S, and the rest are jumbled"
+          }
+         ],
+         "device": true
+        },
+        {
+         "gives": "S"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A man from Massachusetts had an unmistakable growth of whiskers.",
+     "walkthrough": "The beard is a plant's: the bristles on an ear of barley or other grass.",
+     "definitionFit": "Botanists use it of grasses such as barley whose ears carry stiff bristles, known as a beard."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bearded"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "S"
+    }
    }
   },
   {
@@ -174,6 +544,66 @@
    "clue": {
     "text": "Studies feature about new restriction of liberty",
     "enumeration": "8"
+   },
+   "solution": "CONSTANT",
+   "alteration": {
+    "from": "CONSTRAINT",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "restriction of liberty",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Studies",
+       "at": 0,
+       "gives": "CONS",
+       "note": "to con is an old verb meaning to study or learn, so he cons means he studies"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 16,
+         "note": "about can mean surrounding, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "feature",
+         "at": 8,
+         "gives": "TRAIT",
+         "note": "a trait is a distinguishing feature of character"
+        },
+        {
+         "words": "new",
+         "at": 22,
+         "gives": "N"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An academic paper looks at a fresh curb on freedom.",
+     "walkthrough": "Once the word is built, the state that frees itself is Rhode Island, RI, whose two letters are not side by side.",
+     "definitionFit": "Anything that holds a person back or confines them limits their freedom."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Studies"
+    }
    }
   },
   {
@@ -186,6 +616,55 @@
    "length": 6,
    "clue": {
     "text": "Every colonist, England said, is bound by duties (6, two words)"
+   },
+   "solution": "LIESON",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "is bound by duties",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "hidden",
+         "parts": [
+          {
+           "words": "Every colonist, England said",
+           "at": 0,
+           "gives": "LONISTE",
+           "note": "the run LONISTE crosses the second and third words; the preamble makes one letter spare, here T, and the rest are jumbled"
+          }
+         ],
+         "device": true
+        },
+        {
+         "gives": "T"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "According to the mother country, all settlers must pay the customs charges.",
+     "walkthrough": "The definition is loose: a duty that 'lies on' someone is one that binds them. 'Duties' looks like the taxes on tea.",
+     "definitionFit": "An obligation that rests on a person is incumbent on them, so they are tied by it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "duties"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "T"
+    }
    }
   },
   {
@@ -199,6 +678,55 @@
    "clue": {
     "text": "A prophet of independence, as I hoped",
     "enumeration": "5"
+   },
+   "solution": "HOSEA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A prophet",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "hidden",
+         "parts": [
+          {
+           "words": "of independence, as I hoped",
+           "at": 10,
+           "gives": "EASIHO",
+           "note": "the run EASIHO crosses the last four words; the preamble makes one letter spare, here I, and the rest are jumbled"
+          }
+         ],
+         "device": true
+        },
+        {
+         "gives": "I"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "The speaker had wished to be a visionary who foretold freedom.",
+     "walkthrough": "'Prophet of independence' reads as one phrase, but only the seer is defined.",
+     "definitionFit": "One of the twelve minor seers of the Hebrew Bible, with a book in his name."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "prophet"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "I"
+    }
    }
   },
   {
@@ -212,6 +740,61 @@
    "clue": {
     "text": "Line from poet, revolutionary",
     "enumeration": "4"
+   },
+   "solution": "ROPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Line",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "hidden",
+         "indicators": [
+          {
+           "text": "from",
+           "at": 5,
+           "note": "from says the letters needed are to be extracted out of the words that come next"
+          }
+         ],
+         "parts": [
+          {
+           "words": "poet, revolutionary",
+           "at": 10,
+           "gives": "POETR",
+           "note": "the run POETR is one whole word and the start of the next; the preamble makes one letter spare, here T, and the rest are jumbled"
+          }
+         ]
+        },
+        {
+         "gives": "T"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A verse written by a rebel bard.",
+     "walkthrough": "'Line' looks like a line of verse; it is a sailor's sort of line.",
+     "definitionFit": "On a boat, a length of cord used for mooring or hauling is called a line."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Line"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "T"
+    }
    }
   },
   {
@@ -225,6 +808,54 @@
    "clue": {
     "text": "Was conspicuous at Monmouth Courthouse, N.J.",
     "enumeration": "5"
+   },
+   "solution": "SHONE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Was conspicuous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "hidden",
+         "parts": [
+          {
+           "words": "at Monmouth Courthouse, N.J.",
+           "at": 16,
+           "gives": "HOUSEN",
+           "note": "the run HOUSEN ends the place name and takes the N of N.J.; the preamble makes one letter spare, here U, and the rest are jumbled"
+          }
+         ],
+         "device": true
+        },
+        {
+         "gives": "U"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Someone distinguished themselves at a battle of the War of Independence.",
+     "walkthrough": "The Battle of Monmouth was fought near Monmouth Courthouse, New Jersey, in June 1778.",
+     "definitionFit": "To stand out brilliantly among others, as a star pupil does, is to be conspicuous."
+    },
+    "features": {
+     "aptDefinition": false
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "U"
+    }
    }
   },
   {
@@ -238,6 +869,66 @@
    "clue": {
     "text": "Erratic tax without government came undone",
     "enumeration": "5"
+   },
+   "solution": "GRANT",
+   "alteration": {
+    "from": "VAGRANT",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Erratic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "without",
+       "at": 12,
+       "note": "without can mean outside, so one piece goes round the others"
+      }
+     ],
+     "parts": [
+      {
+       "words": "tax",
+       "at": 8,
+       "gives": "VAT",
+       "note": "VAT is value added tax, a sales tax in Britain and Europe"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "government",
+         "at": 20,
+         "gives": "G"
+        },
+        {
+         "words": "came undone",
+         "at": 31,
+         "gives": "RAN",
+         "note": "stitches or stockings that ran came undone in a line"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Random levies raised with no authority behind them fell apart.",
+     "walkthrough": "'Without' wants to mean 'lacking'; it has its old sense of 'outside'. The state that frees itself is Virginia, VA.",
+     "definitionFit": "Wandering with no fixed course is the literal sense of erratic, as of a roaming person."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "without"
+    }
    }
   },
   {
@@ -251,6 +942,55 @@
    "clue": {
     "text": "Successes reported: Philadelphia, etc, gained",
     "enumeration": "9"
+   },
+   "solution": "PROSPERED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gained",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "hidden",
+         "parts": [
+          {
+           "words": "Successes reported: Philadelphia, etc",
+           "at": 0,
+           "gives": "SREPORTEDP",
+           "note": "the run SREPORTEDP crosses the first three words; the preamble makes one letter spare, here T, and the rest are jumbled"
+          }
+         ],
+         "device": true
+        },
+        {
+         "gives": "T"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "News arrives of victories, with Philadelphia and other cities captured.",
+     "walkthrough": "'Reported' looks like a signal for a sound-alike, but it is simply part of the text that holds the letters.",
+     "definitionFit": "Someone who did well and grew richer made gains."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "reported"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "T"
+    }
    }
   },
   {
@@ -264,6 +1004,56 @@
    "clue": {
     "text": "One taking toll of war, I keep rebels informed",
     "enumeration": "9"
+   },
+   "solution": "BARKEEPER",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One taking toll",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "hidden",
+         "parts": [
+          {
+           "words": "of war, I keep rebels informed",
+           "at": 16,
+           "gives": "ARIKEEPREB",
+           "note": "the run ARIKEEPREB crosses the middle four words; the preamble makes one letter spare, here I, and the rest are jumbled"
+          }
+         ],
+         "device": true
+        },
+        {
+         "gives": "I"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A person counting the war dead passes the news on to the insurgents.",
+     "walkthrough": "Not the server of drinks: here the bar is the gate across a toll road.",
+     "definitionFit": "The person in charge of a toll-bar, the gate on an old turnpike road, collected money from travellers."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "toll"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "I"
+    }
    }
   },
   {
@@ -277,6 +1067,55 @@
    "clue": {
     "text": "So tea ship's emptied of contents completely",
     "enumeration": "5"
+   },
+   "solution": "SATES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "contents completely",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "hidden",
+         "parts": [
+          {
+           "words": "So tea ship's emptied of",
+           "at": 0,
+           "gives": "SOTEAS",
+           "note": "the run SOTEAS crosses the first three words; the preamble makes one letter spare, here O, and the rest are jumbled"
+          }
+         ],
+         "device": true
+        },
+        {
+         "gives": "O"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "At the Boston Tea Party, a vessel's whole cargo is thrown overboard.",
+     "walkthrough": "'Contents' looks like the ship's cargo, but it is a verb, stressed on its second syllable.",
+     "definitionFit": "To satisfy an appetite to the full is to content someone entirely."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "contents"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "O"
+    }
    }
   },
   {
@@ -290,6 +1129,41 @@
    "clue": {
     "text": "N. CAROLINA",
     "enumeration": "5"
+   },
+   "solution": "TRILL",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "substitution",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "N. CAROLINA",
+         "at": 0,
+         "gives": "CAROL",
+         "note": "the consecutive letters CAROL spell a verb meaning to sing joyfully"
+        }
+       ],
+       "device": true
+      },
+      {
+       "gives": "CAROL"
+      },
+      {
+       "gives": "TRILL"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "walkthrough": "The preamble says the state's name holds a synonym or hint; here it is a verb, not the Christmas song.",
+     "definitionFit": "To sing with a quavering, birdlike sound is close to what CAROL means as a verb."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -303,6 +1177,87 @@
    "clue": {
     "text": "Colony's initial revolutionary tensions — not one for sanctions",
     "enumeration": "4"
+   },
+   "solution": "SETS",
+   "alteration": {
+    "from": "CONSENTS",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "sanctions",
+      "at": 54
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initial",
+         "at": 9,
+         "note": "an initial is an opening letter, so take only the first"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Colony's",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "revolutionary",
+         "at": 17,
+         "note": "revolutionary suggests overturning the old order, so the letters are rearranged"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "not",
+           "at": 42,
+           "note": "not tells you to leave something out"
+          }
+         ],
+         "parts": [
+          {
+           "words": "tensions",
+           "at": 31
+          },
+          {
+           "words": "one",
+           "at": 46,
+           "gives": "I",
+           "note": "I is the Roman numeral for one"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Early unrest in the settlement was no occasion for imposing penalties.",
+     "walkthrough": "'Sanctions' suggests penalties, but the word also means the opposite: approvals. The state that frees itself is Connecticut, CONN, its letters scattered.",
+     "definitionFit": "Approvals or permissions: to sanction something can mean to allow it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sanctions"
+    }
    }
   },
   {
@@ -316,6 +1271,55 @@
    "clue": {
     "text": "Retreating Redcoats from hairy prominences",
     "enumeration": "5"
+   },
+   "solution": "TRAGI",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hairy prominences",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "hidden",
+         "parts": [
+          {
+           "words": "Retreating Redcoats from",
+           "at": 0,
+           "gives": "ATINGR",
+           "note": "the run ATINGR crosses the first two words; the preamble makes one letter spare, here N, and the rest are jumbled"
+          }
+         ],
+         "device": true
+        },
+        {
+         "gives": "N"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "British soldiers withdraw from some overgrown hills.",
+     "walkthrough": "'Retreating' looks like a signal to turn 'Redcoats' round, but it is part of the text. The prominences are on the ear, not in the landscape.",
+     "definitionFit": "The small flaps of cartilage in front of the ear openings, which often sprout hair."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "prominences"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "N"
+    }
    }
   },
   {
@@ -329,6 +1333,62 @@
    "clue": {
     "text": "… from mountain activity, out of cover of trees",
     "enumeration": "6"
+   },
+   "solution": "TANNIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "out of cover of trees",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "hidden",
+         "indicators": [
+          {
+           "text": "from",
+           "at": 2,
+           "note": "from says the letters needed are to be extracted out of the words that come next"
+          }
+         ],
+         "parts": [
+          {
+           "words": "mountain activity",
+           "at": 7,
+           "gives": "NTAINAC",
+           "note": "the run NTAINAC crosses these two words; the preamble makes one letter spare, here A, and the rest are jumbled"
+          }
+         ]
+        },
+        {
+         "gives": "A"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Troops leave the hills and emerge from the shelter of the woods.",
+     "walkthrough": "The trees' cover is their bark, the source of an acid used in making leather.",
+     "definitionFit": "Of the acid obtained from bark, which is the covering of a tree."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cover"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "A"
+    }
    }
   },
   {
@@ -342,6 +1402,41 @@
    "clue": {
     "text": "S. CAROLINA",
     "enumeration": "8"
+   },
+   "solution": "CICATRIX",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "substitution",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "S. CAROLINA",
+         "at": 0,
+         "gives": "SCAR",
+         "note": "the S and the next three letters spell SCAR, the mark a wound leaves"
+        }
+       ],
+       "device": true
+      },
+      {
+       "gives": "SCAR"
+      },
+      {
+       "gives": "CICATRIX"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "walkthrough": "The preamble says the state's name holds a synonym or hint; the abbreviated South is needed for it.",
+     "definitionFit": "The medical word for the mark that remains on skin after a wound heals, a SCAR."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -355,6 +1450,76 @@
    "clue": {
     "text": "Imprudent Act, bringing in pile: right gnawing thing",
     "enumeration": "5"
+   },
+   "solution": "CARAT",
+   "alteration": {
+    "from": "CAMASSRAT",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "gnawing thing",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "bringing in",
+       "at": 15,
+       "note": "bringing in means taking something inside, so one piece surrounds the rest"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Imprudent",
+         "at": 0,
+         "note": "imprudent suggests reckless handling, so the letters are thrown into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Act",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "pile",
+         "at": 27,
+         "gives": "AMASS",
+         "note": "to pile up money or goods is to amass them"
+        },
+        {
+         "words": "right",
+         "at": 33,
+         "gives": "R"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An unwise law that rakes in a fortune is an entitlement that eats away at people.",
+     "walkthrough": "The camass-rat is a small burrowing rodent of North America that feeds on camass bulbs. The state that frees itself is Massachusetts, MASS.",
+     "definitionFit": "A North American burrowing rodent, and gnawing is what rodents do."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Act"
+    }
    }
   },
   {
@@ -368,6 +1533,55 @@
    "clue": {
     "text": "Support at Saratoga let Burgoyne down",
     "enumeration": "4"
+   },
+   "solution": "ABET",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Support",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "hidden",
+         "parts": [
+          {
+           "words": "at Saratoga let Burgoyne down",
+           "at": 8,
+           "gives": "ALETB",
+           "note": "the run ALETB crosses the middle three words; the preamble makes one letter spare, here L, and the rest are jumbled"
+          }
+         ],
+         "device": true
+        },
+        {
+         "gives": "L"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A British general lacked the backing he needed in battle.",
+     "walkthrough": "General Burgoyne surrendered to the Americans at Saratoga in 1777. 'Support' reads as a noun but is a verb.",
+     "definitionFit": "To back or encourage someone, now usually in doing wrong."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Support"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "L"
+    }
    }
   },
   {
@@ -381,6 +1595,55 @@
    "clue": {
     "text": "Prevent it? Rebelliousness that's fresh as in former times?",
     "enumeration": "6"
+   },
+   "solution": "VIRENT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "fresh as in former times",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "hidden",
+         "parts": [
+          {
+           "words": "Prevent it? Rebelliousness that's",
+           "at": 0,
+           "gives": "VENTITR",
+           "note": "the run VENTITR crosses the first three words; the preamble makes one letter spare, here T, and the rest are jumbled"
+          }
+         ],
+         "device": true
+        },
+        {
+         "gives": "T"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Can anyone stop an uprising that is as cheeky as those of the past?",
+     "walkthrough": "'As in former times' marks an archaic word; 'fresh' is said of plants, not manners.",
+     "definitionFit": "An archaic adjective for something green and verdant, as new growth is."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "fresh"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "T"
+    }
    }
   },
   {
@@ -394,6 +1657,41 @@
    "clue": {
     "text": "DELAWARE",
     "enumeration": "4"
+   },
+   "solution": "RULE",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "substitution",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "DELAWARE",
+         "at": 0,
+         "gives": "LAW",
+         "note": "the consecutive letters LAW spell a word for a regulation"
+        }
+       ],
+       "device": true
+      },
+      {
+       "gives": "LAW"
+      },
+      {
+       "gives": "RULE"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "walkthrough": "The preamble says the state's name holds a synonym or hint. WAR, WARE and AWARE are there too, and the crossings decide.",
+     "definitionFit": "A regulation that people must obey, as a LAW is."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -407,6 +1705,41 @@
    "clue": {
     "text": "RHODE ISLAND",
     "enumeration": "4"
+   },
+   "solution": "OPUS",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "substitution",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "RHODE ISLAND",
+         "at": 0,
+         "gives": "ODE",
+         "note": "the consecutive letters ODE spell a kind of lyric poem"
+        }
+       ],
+       "device": true
+      },
+      {
+       "gives": "ODE"
+      },
+      {
+       "gives": "OPUS"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "walkthrough": "The preamble says the state's name holds a synonym or hint; ISLAND and LAND are the obvious words to try first.",
+     "definitionFit": "A creative work, often a musical one; an ODE is one example of such a composition."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -420,6 +1753,55 @@
    "clue": {
     "text": "Against tax abuse, eg Americans rise",
     "enumeration": "6"
+   },
+   "solution": "EMERGE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rise",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "hidden",
+         "parts": [
+          {
+           "words": "Against tax abuse, eg Americans",
+           "at": 0,
+           "gives": "EEGAMER",
+           "note": "the run EEGAMER crosses the last three words; the preamble makes one letter spare, here A, and the rest are jumbled"
+          }
+         ],
+         "device": true
+        },
+        {
+         "gives": "A"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Colonists and others revolt over unfair levies.",
+     "walkthrough": "'Abuse' looks like an anagram signal but is only part of the text; 'rise' suggests rebellion.",
+     "definitionFit": "To come up into view, as a swimmer rises out of the water."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rise"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "A"
+    }
    }
   },
   {
@@ -432,6 +1814,42 @@
    "length": 12,
    "clue": {
     "text": "GEORGIA (12, two words)"
+   },
+   "solution": "GENERALISSUE",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "substitution",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "GEORGIA",
+         "at": 0,
+         "gives": "GI",
+         "note": "the consecutive letters GI are an American army abbreviation, taken to stand for two words"
+        }
+       ],
+       "device": true
+      },
+      {
+       "gives": "GI"
+      },
+      {
+       "gives": "GENERALISSUE"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "One of the southern states among the original thirteen colonies is simply named.",
+     "walkthrough": "The preamble says two states give abbreviations rather than words, and this is one. GI is also explained as 'government' plus the same second word.",
+     "definitionFit": "The phrase behind the abbreviation GI, describing standard kit handed out to American soldiers."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -445,6 +1863,41 @@
    "clue": {
     "text": "MARYLAND",
     "enumeration": "6"
+   },
+   "solution": "IMPAIR",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "substitution",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "MARYLAND",
+         "at": 0,
+         "gives": "MAR",
+         "note": "the first three letters spell MAR, a verb meaning to spoil"
+        }
+       ],
+       "device": true
+      },
+      {
+       "gives": "MAR"
+      },
+      {
+       "gives": "IMPAIR"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "walkthrough": "The preamble says the state's name holds a synonym or hint; LAND and MARY are the obvious words to try first.",
+     "definitionFit": "To damage or weaken something, which is what it means to MAR it."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -458,6 +1911,41 @@
    "clue": {
     "text": "PENNSYLVANIA",
     "enumeration": "9"
+   },
+   "solution": "TRANSPORT",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "substitution",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "PENNSYLVANIA",
+         "at": 0,
+         "gives": "VAN",
+         "note": "the consecutive letters VAN spell a road vehicle for carrying goods"
+        }
+       ],
+       "device": true
+      },
+      {
+       "gives": "VAN"
+      },
+      {
+       "gives": "TRANSPORT"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "walkthrough": "The preamble says the state's name holds a synonym or hint; PEN and SYLVAN are there too, and the crossings decide.",
+     "definitionFit": "A means of carrying goods or people; a VAN is one example."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -471,6 +1959,55 @@
    "clue": {
     "text": "Imperial, see, King George's old preserving factor",
     "enumeration": "5"
+   },
+   "solution": "EISEL",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "old preserving factor",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "hidden",
+         "parts": [
+          {
+           "words": "Imperial, see, King George's",
+           "at": 0,
+           "gives": "LSEEKI",
+           "note": "the run LSEEKI crosses the first three words; the preamble makes one letter spare, here K, and the rest are jumbled"
+          }
+         ],
+         "device": true
+        },
+        {
+         "gives": "K"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Look, the Crown was what once held the empire together.",
+     "walkthrough": "The answer is an obsolete word for vinegar; Shakespeare's Hamlet mentions drinking it.",
+     "definitionFit": "An obsolete word for vinegar, which has long been used in pickling to stop food going bad."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "preserving"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "K"
+    }
    }
   },
   {
@@ -484,6 +2021,41 @@
    "clue": {
     "text": "VIRGINIA",
     "enumeration": "5"
+   },
+   "solution": "SNARE",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "substitution",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "VIRGINIA",
+         "at": 0,
+         "gives": "GIN",
+         "note": "the consecutive letters GIN spell a device for catching game, as well as the drink"
+        }
+       ],
+       "device": true
+      },
+      {
+       "gives": "GIN"
+      },
+      {
+       "gives": "SNARE"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "walkthrough": "The preamble says the state's name holds a synonym or hint. GIN is not the spirit here but the poacher's device.",
+     "definitionFit": "A trap for catching animals, the same thing as a GIN."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -497,6 +2069,53 @@
    "clue": {
     "text": "Large-scale independence, ie politically",
     "enumeration": "4"
+   },
+   "solution": "EPIC",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Large-scale",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "hidden",
+         "parts": [
+          {
+           "words": "independence, ie politically",
+           "at": 12,
+           "gives": "CEIEP",
+           "note": "the run CEIEP crosses all three words; the preamble makes one letter spare, here E, and the rest are jumbled"
+          }
+         ],
+         "device": true
+        },
+        {
+         "gives": "E"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Freedom from government on a grand scale.",
+     "definitionFit": "Grand and sweeping in scope, like a film with a cast of thousands."
+    },
+    "features": {
+     "aptDefinition": false
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "E"
+    }
    }
   },
   {
@@ -510,6 +2129,77 @@
    "clue": {
     "text": "Regular detachment of troops, short of 50, ending in Lexington",
     "enumeration": "4"
+   },
+   "solution": "TRON",
+   "alteration": {
+    "from": "PATRON",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Regular",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "short of",
+         "at": 30,
+         "note": "short of means lacking, so something is dropped"
+        }
+       ],
+       "parts": [
+        {
+         "words": "detachment of troops",
+         "at": 8,
+         "gives": "PATROL",
+         "note": "a patrol is a small body of soldiers sent out to watch an area"
+        },
+        {
+         "words": "50",
+         "at": 39,
+         "gives": "L",
+         "note": "L is the Roman numeral for fifty"
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "ending in",
+         "at": 43,
+         "note": "the ending is the final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Lexington",
+         "at": 53
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A unit of professional soldiers, fewer than fifty strong, finishes up in the town where the war began.",
+     "walkthrough": "'Regular' suggests a professional soldier; it is the regular in a pub. The state that frees itself is Pennsylvania, PA.",
+     "definitionFit": "A customer who habitually visits a shop, bar or restaurant."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Regular"
+    }
    }
   },
   {
@@ -522,6 +2212,42 @@
    "length": 11,
    "clue": {
     "text": "NEW JERSEY (11, two words)"
+   },
+   "solution": "IRISHGAELIC",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "substitution",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "NEW JERSEY",
+         "at": 0,
+         "gives": "ERSE",
+         "note": "the consecutive letters ERSE spell an old name for a Celtic language"
+        }
+       ],
+       "device": true
+      },
+      {
+       "gives": "ERSE"
+      },
+      {
+       "gives": "IRISHGAELIC"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "One of the original thirteen colonies, New York's neighbour, is simply named.",
+     "walkthrough": "The preamble says the state's name holds a synonym or hint; crossword regulars will know ERSE.",
+     "definitionFit": "The Celtic language of Ireland, for which ERSE is another name."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -535,6 +2261,41 @@
    "clue": {
     "text": "NEW HAMPSHIRE",
     "enumeration": "7"
+   },
+   "solution": "ORATORS",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "substitution",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "NEW HAMPSHIRE",
+         "at": 0,
+         "gives": "MPS",
+         "note": "the consecutive letters MPS are the abbreviation for members of parliament"
+        }
+       ],
+       "device": true
+      },
+      {
+       "gives": "MPS"
+      },
+      {
+       "gives": "ORATORS"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "walkthrough": "The preamble says two states give abbreviations rather than words, and this is one. HAM and SHIRE are the obvious words to try first.",
+     "definitionFit": "People who make speeches, as MPs do in the House of Commons."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -548,6 +2309,56 @@
    "clue": {
     "text": "Points — restricting American state — mount",
     "enumeration": "3"
+   },
+   "solution": "ALE",
+   "alteration": {
+    "from": "SCALE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "mount",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "restricting",
+       "at": 9,
+       "note": "restricting means hemming in, so one piece encloses another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Points",
+       "at": 0,
+       "gives": "SE",
+       "note": "S and E, south and east, are points of the compass"
+      },
+      {
+       "words": "American state",
+       "at": 21,
+       "gives": "CAL",
+       "note": "CAL is an abbreviation for California"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Arguments for limiting the power of the United States grow in number.",
+     "walkthrough": "California is only the wordplay's state; the one that frees itself from the answer is South Carolina, SC.",
+     "definitionFit": "To climb up something, as one mounts a ladder or a wall."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Points"
+    }
    }
   },
   {
@@ -559,11 +2370,58 @@
    },
    "length": 8,
    "clue": {
-    "text": "Form separatist state? Normally one leaving wil",
-    "enumeration": "8",
-    "asPrinted": [
-     "wil"
-    ]
+    "text": "Form separatist state? Normally one leaving will",
+    "enumeration": "8"
+   },
+   "solution": "TESTATOR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one leaving will",
+      "at": 32
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "hidden",
+         "parts": [
+          {
+           "words": "Form separatist state? Normally",
+           "at": 0,
+           "gives": "TSTATENOR",
+           "note": "the run TSTATENOR crosses the last three words; the preamble makes one letter spare, here N, and the rest are jumbled"
+          }
+         ],
+         "device": true
+        },
+        {
+         "gives": "N"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Would a breakaway nation usually be set up by somebody who quits?",
+     "walkthrough": "'Leaving will' looks like a verb and its auxiliary; the will is a legal document.",
+     "definitionFit": "A person who makes a last testament leaves it behind at death."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "leaving"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "N"
+    }
    }
   },
   {
@@ -577,6 +2435,54 @@
    "clue": {
     "text": "Keep day close to \"Jonathan\"",
     "enumeration": "4"
+   },
+   "solution": "DOON",
+   "alteration": {
+    "from": "DONJON",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Keep",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "day",
+       "at": 5,
+       "gives": "D"
+      },
+      {
+       "words": "close to",
+       "at": 9,
+       "gives": "ON",
+       "note": "on can mean close to, as in a town on the coast"
+      },
+      {
+       "words": "Jonathan",
+       "at": 19,
+       "gives": "JON",
+       "note": "Jon is the short form of Jonathan"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Hold the date near to an American friend's.",
+     "walkthrough": "'Keep' is a noun, a castle's strongest tower. The state that frees itself is New Jersey, NJ, its letters not side by side.",
+     "definitionFit": "The central stronghold of a medieval castle."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Keep"
+    }
    }
   },
   {
@@ -590,6 +2496,61 @@
    "clue": {
     "text": "Celebrated revolutionary, hard grind",
     "enumeration": "3"
+   },
+   "solution": "GAS",
+   "alteration": {
+    "from": "GNASH",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "grind",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "revolutionary",
+         "at": 11,
+         "note": "revolutionary can mean turning round, so the piece runs backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Celebrated",
+         "at": 0,
+         "gives": "SANG",
+         "note": "poets who sang someone's deeds celebrated them in verse"
+        }
+       ]
+      },
+      {
+       "words": "hard",
+       "at": 26,
+       "gives": "H",
+       "note": "H is the abbreviation for hard, as on pencils"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A famous rebel faces a tough slog.",
+     "walkthrough": "'Hard grind' and 'celebrated revolutionary' both look like whole phrases, and each has to be split. The state that frees itself is New Hampshire, NH.",
+     "definitionFit": "To rub the teeth together in anger or pain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Celebrated"
+    }
    }
   },
   {
@@ -603,6 +2564,41 @@
    "clue": {
     "text": "MASSACHUSETTS",
     "enumeration": "11"
+   },
+   "solution": "DISPOSITION",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "substitution",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "MASSACHUSETTS",
+         "at": 0,
+         "gives": "SET",
+         "note": "the consecutive letters SET spell a noun for the way something is arranged or inclined"
+        }
+       ],
+       "device": true
+      },
+      {
+       "gives": "SET"
+      },
+      {
+       "gives": "DISPOSITION"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "walkthrough": "The preamble says the state's name holds a synonym or hint. MASS is the obvious word to try first; SET has many senses, and this is the noun.",
+     "definitionFit": "An arrangement, or a bent of character, both of which SET can mean as a noun."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -616,6 +2612,55 @@
    "clue": {
     "text": "Do harm to British bond?",
     "enumeration": "6"
+   },
+   "solution": "MORTAR",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "bond",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "hidden",
+         "parts": [
+          {
+           "words": "Do harm to British",
+           "at": 0,
+           "gives": "ARMTOBR",
+           "note": "the run ARMTOBR crosses the last three words; the preamble makes one letter spare, here B, and the rest are jumbled"
+          }
+         ],
+         "device": true
+        },
+        {
+         "gives": "B"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Will the colonists damage their ties with the mother country?",
+     "walkthrough": "The bond is not one of loyalty but what a bricklayer spreads.",
+     "definitionFit": "The mix of lime or cement, sand and water that holds bricks together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bond"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "B"
+    }
    }
   },
   {
@@ -629,6 +2674,56 @@
    "clue": {
     "text": "… Tory sanctions make an American rail",
     "enumeration": "4"
+   },
+   "solution": "SORA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an American rail",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "hidden",
+         "parts": [
+          {
+           "words": "Tory sanctions",
+           "at": 2,
+           "gives": "ORYSA",
+           "note": "the run ORYSA crosses these two words; the preamble makes one letter spare, here Y, and the rest are jumbled"
+          }
+         ],
+         "device": true
+        },
+        {
+         "gives": "Y"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Penalties imposed by the loyalists cause a colonist to complain loudly.",
+     "walkthrough": "'Rail' reads as a verb, to protest; it is a noun, a kind of wading bird.",
+     "definitionFit": "A small, short-billed marsh bird of North America, belonging to the rail family."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "rail"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "Y"
+    }
    }
   },
   {
@@ -641,6 +2736,55 @@
    "length": 6,
    "clue": {
     "text": "Immense fun, teeming out, observing Independence Day? (6, two words)"
+   },
+   "solution": "ENFETE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "observing Independence Day",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "hidden",
+         "parts": [
+          {
+           "words": "Immense fun, teeming out",
+           "at": 0,
+           "gives": "EFUNTEE",
+           "note": "the run EFUNTEE crosses the first three words; the preamble makes one letter spare, here U, and the rest are jumbled"
+          }
+         ],
+         "device": true
+        },
+        {
+         "gives": "U"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Crowds pour onto the streets, having a great time on the Fourth of July.",
+     "walkthrough": "'Out' looks like an anagram signal, but it is only part of the text. The definition is an example of a holiday mood.",
+     "definitionFit": "In a festive mood or dressed for a holiday, as Americans are on the Fourth of July."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "observing"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "U"
+    }
    }
   },
   {
@@ -654,6 +2798,53 @@
    "clue": {
     "text": "Virginians are preponderant among the protagonists",
     "enumeration": "9"
+   },
+   "solution": "APPEARERS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "protagonists",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "hidden",
+         "parts": [
+          {
+           "words": "Virginians are preponderant among the",
+           "at": 0,
+           "gives": "ANSAREPREP",
+           "note": "the run ANSAREPREP crosses the first three words; the preamble makes one letter spare, here N, and the rest are jumbled"
+          }
+         ],
+         "device": true
+        },
+        {
+         "gives": "N"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Most of the leading figures come from one southern state.",
+     "definitionFit": "Those who come forward before the public, as the leading actors in a drama do."
+    },
+    "features": {
+     "aptDefinition": false
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "N"
+    }
    }
   },
   {
@@ -667,6 +2858,56 @@
    "clue": {
     "text": "Stamp Act's cordial? Does this represent an East Coast view?",
     "enumeration": "8"
+   },
+   "solution": "POSTCARD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Does this represent an East Coast view?",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "hidden",
+         "parts": [
+          {
+           "words": "Stamp Act's cordial",
+           "at": 0,
+           "gives": "PACTSCORD",
+           "note": "the run PACTSCORD crosses all three words; the preamble makes one letter spare, here C, and the rest are jumbled"
+          }
+         ],
+         "device": true
+        },
+        {
+         "gives": "C"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Is a friendly attitude to a British tax typical of opinion in Boston and New York?",
+     "walkthrough": "The Stamp Act of 1765 was a hated British tax on the colonies. The 'view' is scenery, not an opinion.",
+     "definitionFit": "A holidaymaker's mail often carries a picture of the seaside, so it may well show such a scene."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "view"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "C"
+    }
    }
   },
   {
@@ -680,6 +2921,53 @@
    "clue": {
     "text": "The old island's relinquished",
     "enumeration": "4"
+   },
+   "solution": "ERIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "The old island",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "hidden",
+         "parts": [
+          {
+           "words": "relinquished",
+           "at": 17,
+           "gives": "RELIN",
+           "note": "the first five letters, RELIN, are the run; the preamble makes one letter spare, here L, and the rest are jumbled"
+          }
+         ],
+         "device": true
+        },
+        {
+         "gives": "L"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Britain gives up a former island possession.",
+     "definitionFit": "A poetic and ancient name for Ireland."
+    },
+    "features": {
+     "aptDefinition": false
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "L"
+    }
    }
   },
   {
@@ -693,6 +2981,55 @@
    "clue": {
     "text": "He embraces a heritage, complete, eg Eastern States included",
     "enumeration": "7"
+   },
+   "solution": "LEGATEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "He embraces a heritage",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "hidden",
+         "parts": [
+          {
+           "words": "complete, eg Eastern States included",
+           "at": 24,
+           "gives": "LETEEGEA",
+           "note": "the run LETEEGEA crosses the first three words; the preamble makes one letter spare, here E, and the rest are jumbled"
+          }
+         ],
+         "device": true
+        },
+        {
+         "gives": "E"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A patriot takes to heart the whole tradition of his country, New England and all.",
+     "walkthrough": "'Included' looks like a container signal, but it is only part of the text.",
+     "definitionFit": "Someone left money or goods in a will comes into an inheritance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "embraces"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "E"
+    }
    }
   },
   {
@@ -706,6 +3043,77 @@
    "clue": {
     "text": "High card I played, capturing Princeton ultimately",
     "enumeration": "4"
+   },
+   "solution": "RAID",
+   "alteration": {
+    "from": "RANCID",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "High",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "capturing",
+       "at": 20,
+       "note": "capturing means taking prisoner, so a piece is held inside"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "played",
+         "at": 12,
+         "note": "played suggests toyed with, so the letters are moved about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "card I",
+         "at": 5
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "ultimately",
+         "at": 40,
+         "note": "ultimately means at the very end, so take the final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Princeton",
+         "at": 30
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The speaker's ace wins the game and takes a New Jersey town at last.",
+     "walkthrough": "'High card' wants to be an ace or king, but 'High' stands alone, of meat past its best. The state that frees itself is North Carolina, NC.",
+     "definitionFit": "Meat or butter that has gone off and smells strongly is said to be high."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "High"
+    }
    }
   },
   {
@@ -719,6 +3127,54 @@
    "clue": {
     "text": "A ship John Paul Jones tested",
     "enumeration": "6"
+   },
+   "solution": "SETTEE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A ship",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "hidden",
+         "parts": [
+          {
+           "words": "John Paul Jones tested",
+           "at": 7,
+           "gives": "ESTESTE",
+           "note": "the run ESTESTE crosses the last two words; the preamble makes one letter spare, here S, and the rest are jumbled"
+          }
+         ],
+         "device": true
+        },
+        {
+         "gives": "S"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A famous American naval commander tried out a vessel.",
+     "walkthrough": "John Paul Jones was a naval hero of the War of Independence. The answer is better known as a piece of furniture.",
+     "definitionFit": "A Mediterranean vessel with a long, sharp prow and triangular lateen sails."
+    },
+    "features": {
+     "aptDefinition": false
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "S"
+    }
    }
   },
   {
@@ -732,6 +3188,66 @@
    "clue": {
     "text": "Gassed with staff over Townshend's extremity",
     "enumeration": "3"
+   },
+   "solution": "ACE",
+   "alteration": {
+    "from": "MACED",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gassed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "over",
+       "at": 18,
+       "note": "in a down answer, over means one piece stands above the next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "staff",
+       "at": 12,
+       "gives": "MACE",
+       "note": "a mace is a ceremonial staff of office"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "extremity",
+         "at": 35,
+         "note": "an extremity is a far end, so take the final letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Townshend's",
+         "at": 23
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone chatted with the employees about how extreme a politician was.",
+     "walkthrough": "Charles Townshend was the British minister behind the taxes on colonial tea. The state that frees itself is Maryland, MD, taken from both ends.",
+     "definitionFit": "Sprayed with a brand of tear gas sold for self-defence."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Gassed"
+    }
    }
   },
   {
@@ -745,6 +3261,41 @@
    "clue": {
     "text": "NEW YORK",
     "enumeration": "5"
+   },
+   "solution": "NOVEL",
+   "annotation": {
+    "definedByPreamble": true,
+    "wordplay": {
+     "op": "substitution",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "NEW YORK",
+         "at": 0,
+         "gives": "NEW",
+         "note": "the hint is simply the first word, NEW, meaning not seen before"
+        }
+       ],
+       "device": true
+      },
+      {
+       "gives": "NEW"
+      },
+      {
+       "gives": "NOVEL"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "walkthrough": "The preamble says the state's name holds a synonym or hint; here it is a complete word of the name, and the answer is an adjective.",
+     "definitionFit": "Original and of a kind not met before, which is NEW."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -758,6 +3309,66 @@
    "clue": {
     "text": "States, note, protected by creeds with Amendments",
     "enumeration": "5"
+   },
+   "solution": "CARES",
+   "alteration": {
+    "from": "DECLARES",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "States",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "protected by",
+       "at": 14,
+       "note": "something protected by another thing has it all round"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "with Amendments",
+         "at": 34,
+         "note": "amendments are changes, so the letters are altered in order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "creeds",
+         "at": 27
+        }
+       ]
+      },
+      {
+       "words": "note",
+       "at": 8,
+       "gives": "LA",
+       "note": "la is the sixth note of the sol-fa scale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The nations should observe that revised statements of belief keep them safe.",
+     "walkthrough": "'States' looks like a noun here, America's states, but it is a verb. The one that frees itself is Delaware, DEL.",
+     "definitionFit": "Announces or says something formally."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "States"
+    }
    }
   },
   {
@@ -771,6 +3382,54 @@
    "clue": {
     "text": "Ready for action against HMS Serapis",
     "enumeration": "4"
+   },
+   "solution": "RIPE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ready for action",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "hidden",
+         "parts": [
+          {
+           "words": "against HMS Serapis",
+           "at": 17,
+           "gives": "ERAPI",
+           "note": "the run ERAPI lies inside the ship's name; the preamble makes one letter spare, here A, and the rest are jumbled"
+          }
+         ],
+         "device": true
+        },
+        {
+         "gives": "A"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A crew is prepared to fight a British warship.",
+     "walkthrough": "HMS Serapis was the British ship captured by John Paul Jones in 1779.",
+     "definitionFit": "Fully prepared, as when the time has come to do something."
+    },
+    "features": {
+     "aptDefinition": false
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "A"
+    }
    }
   },
   {
@@ -784,6 +3443,55 @@
    "clue": {
     "text": "Language provided by tax, mostly",
     "enumeration": "4"
+   },
+   "solution": "XOSA",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Language",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "hidden",
+         "parts": [
+          {
+           "words": "provided by tax, mostly",
+           "at": 9,
+           "gives": "AXMOS",
+           "note": "the run AXMOS crosses the last two words; the preamble makes one letter spare, here M, and the rest are jumbled"
+          }
+         ],
+         "device": true
+        },
+        {
+         "gives": "M"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Most of the bad words people use are brought on by the revenue.",
+     "walkthrough": "'Mostly' looks like a signal to drop a last letter, but it is only part of the text.",
+     "definitionFit": "A Bantu tongue of South Africa, noted for its clicks, and more often spelt with an H."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mostly"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "M"
+    }
    }
   },
   {
@@ -797,6 +3505,75 @@
    "clue": {
     "text": "Time-clock has point — for mounting onsets in Delaware and Yorktown",
     "enumeration": "3"
+   },
+   "solution": "BUD",
+   "alteration": {
+    "from": "BUNDY",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Time-clock",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "for mounting",
+         "at": 23,
+         "note": "mounting means going up, so in a down answer the piece is read from the bottom"
+        }
+       ],
+       "parts": [
+        {
+         "words": "point",
+         "at": 15,
+         "gives": "NUB",
+         "note": "the nub of a matter is its point or gist"
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "onsets in",
+         "at": 36,
+         "note": "an onset is a beginning, so take the opening letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Delaware",
+         "at": 46
+        },
+        {
+         "words": "Yorktown",
+         "at": 59
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A device for logging hours has a use in launching attacks at two scenes of the war.",
+     "walkthrough": "The answer is the Australian name for a clock that stamps workers' cards. The state that frees itself is New York, NY.",
+     "definitionFit": "The Australian term for the machine where workers record their arrival and departure."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "mounting"
+    }
    }
   }
  ]

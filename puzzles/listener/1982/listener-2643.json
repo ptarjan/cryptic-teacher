@@ -58,8 +58,21 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-30",
+  "check": "50 entries, 125 crossings, 0 conflicts",
+  "looked": {
+   "1-down": {
+    "answer": "THEHOURSANDTIMES",
+    "sure": 97,
+    "flag": false
+   }
+  }
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "blank": [
   "ooooo.ooooo",
   "oooo...oooo",
@@ -90,6 +103,42 @@
    "clue": {
     "text": "A young brave, hopping mad, shouted 'Pshaw!",
     "enumeration": "3"
+   },
+   "solution": "PHO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pshaw",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "A young brave, hopping mad, shouted",
+         "at": 0,
+         "gives": "HOP",
+         "note": "three neighbouring letters inside this stretch of the verse are the jumble the preamble promises; the rest is filler"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A furious young warrior jumps up and down, crying out in contempt.",
+     "walkthrough": "'Hopping mad' looks like an anagram signal, but the preamble has already said every line holds a jumble, so no signal is given.",
+     "definitionFit": "Both are exclamations of contempt or impatience, the sort of noise a scoffer makes."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hopping"
+    }
    }
   },
   {
@@ -103,6 +152,12 @@
    "clue": {
     "text": "I don't seem quite to suit White Man's law.",
     "enumeration": "5"
+   },
+   "solution": "QUEME",
+   "annotationWithheld": {
+    "why": "Sound clue, blocked by linkVocab: QUEME = 'suit', jumble EEMQU in 'seem quite'. The verse filler \"White Man's law\" after the definition has no field. RUNNING_TEXT_DEVICE in tools/definitions.py misses this preamble's 'both a one-word definition and the jumbled letters'.",
+    "clue": "I don't seem quite to suit White Man's law.",
+    "answer": "QUEME"
    }
   },
   {
@@ -116,6 +171,12 @@
    "clue": {
     "text": "I'll rush home, calm my rage—",
     "enumeration": "4"
+   },
+   "solution": "HUSH",
+   "annotationWithheld": {
+    "why": "Sound clue, blocked by linkVocab: HUSH = 'calm', jumble USHH in 'rush home'. The verse filler 'my rage' after the definition has no field, as RUNNING_TEXT_DEVICE misses this preamble's 'both a one-word definition'.",
+    "clue": "I'll rush home, calm my rage—",
+    "answer": "HUSH"
    }
   },
   {
@@ -129,6 +190,42 @@
    "clue": {
     "text": "You may guess, at my age—",
     "enumeration": "3"
+   },
+   "solution": "YUG",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "age",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "may guess",
+         "at": 4,
+         "gives": "YGU",
+         "note": "a run of three letters crossing the join of these two words is the line's jumble, as the preamble says"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "The speaker hints coyly at how old they are.",
+     "walkthrough": "The definition is a span of cosmic time, not a number of birthdays.",
+     "definitionFit": "In Hindu cosmology it is one of the four great eras of the world."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "age"
+    }
    }
   },
   {
@@ -142,6 +239,42 @@
    "clue": {
     "text": "To my tent, my true love, my dear squaw.'",
     "enumeration": "4"
+   },
+   "solution": "YURT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "tent",
+      "at": 6
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "my true love, my dear squaw",
+         "at": 12,
+         "gives": "YTRU",
+         "note": "four neighbouring letters near the start of this stretch are the jumble the preamble promises; the rest is filler"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "The brave longs to be back under canvas with his beloved wife.",
+     "walkthrough": "The verse has a tepee in mind; the answer comes from the steppes of Asia.",
+     "definitionFit": "It is the round, felt-covered portable dwelling of Central Asian nomads."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "tent"
+    }
    }
   },
   {
@@ -155,6 +288,41 @@
    "clue": {
     "text": "Some boat-trains — I don't think it's a rumour—",
     "enumeration": "2-3"
+   },
+   "solution": "ONDIT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rumour",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "Some boat-trains — I don't think it's a",
+         "at": 0,
+         "gives": "IDONT",
+         "note": "five neighbouring letters in the middle of this stretch, ignoring the apostrophe, are the jumble the preamble promises; the rest is filler"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A passenger insists that certain rail services linking with ferries really exist.",
+     "walkthrough": "The answer is borrowed from French, where it literally means 'one says'.",
+     "definitionFit": "It is a piece of hearsay or gossip, from the French for 'they say'."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -168,6 +336,12 @@
    "clue": {
     "text": "Pull up hard, miss the boat; what a bloomer!",
     "enumeration": "5"
+   },
+   "solution": "PRAHU",
+   "annotationWithheld": {
+    "why": "Sound clue, blocked by linkVocab: PRAHU = 'boat', jumble UPHAR in 'up hard'. The verse filler 'what a bloomer' after the definition has no field, as RUNNING_TEXT_DEVICE misses this preamble's 'both a one-word definition'.",
+    "clue": "Pull up hard, miss the boat; what a bloomer!",
+    "answer": "PRAHU"
    }
   },
   {
@@ -181,6 +355,42 @@
    "clue": {
     "text": "Whistle blows for more beers—",
     "enumeration": "4"
+   },
+   "solution": "SOWF",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Whistle",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "blows for",
+         "at": 8,
+         "gives": "WSFO",
+         "note": "a run of four letters crossing the join of these two words is the line's jumble, as the preamble says"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A blast on the referee's or guard's instrument is the cue for another round of drinks.",
+     "walkthrough": "The word is Scots, a variant of 'sowth'.",
+     "definitionFit": "In Scots it means to go over a tune softly with the lips."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Whistle"
+    }
    }
   },
   {
@@ -194,6 +404,41 @@
    "clue": {
     "text": "Au revoir, chaps, and cheers!—",
     "enumeration": "4"
+   },
+   "solution": "RIVO",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cheers",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "revoir",
+         "at": 3,
+         "gives": "VOIR",
+         "note": "the last four letters of this word are the line's jumble; the preamble says every line holds one"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Someone bids their friends farewell with a parting toast.",
+     "walkthrough": "The word is Shakespearean: Prince Hal quotes it as the drunkard's cry in Henry IV Part 1.",
+     "definitionFit": "It is an old drinking call, the kind of thing shouted as a glass is raised."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -207,6 +452,12 @@
    "clue": {
     "text": "Soon these same trains are full of gay humour!",
     "enumeration": "5"
+   },
+   "solution": "RIANT",
+   "annotationWithheld": {
+    "why": "Sound clue, blocked by linkVocab: RIANT = 'gay', jumble TRAIN in 'trains'. The verse filler 'humour' after the definition has no field, as RUNNING_TEXT_DEVICE misses this preamble's 'both a one-word definition'.",
+    "clue": "Soon these same trains are full of gay humour!",
+    "answer": "RIANT"
    }
   },
   {
@@ -220,6 +471,41 @@
    "clue": {
     "text": "Though I've crossed mighty oceans in boats,",
     "enumeration": "6"
+   },
+   "solution": "CANOES",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "boats",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "Though I've crossed mighty oceans in",
+         "at": 0,
+         "gives": "OCEANS",
+         "note": "one whole six-letter word in this stretch is the jumble the preamble promises; the rest is filler"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A seasoned traveller recalls voyages over the great seas.",
+     "walkthrough": "The clue word is general and the answer a particular kind, driven by paddles.",
+     "definitionFit": "They are light, narrow craft moved by paddling."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -233,6 +519,41 @@
    "clue": {
     "text": "In full stride strained to reach John o' Groats,",
     "enumeration": "5"
+   },
+   "solution": "TRIED",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "strained",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "stride",
+         "at": 8,
+         "gives": "TRIDE",
+         "note": "the last five letters of this word are the line's jumble; the preamble says every line holds one"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A walker pushes on at top speed towards the northern tip of Scotland.",
+     "walkthrough": "John o' Groats, the village at the far north-east of mainland Scotland, is only scenery here.",
+     "definitionFit": "To put someone's patience under stress is to test it severely, so the two past forms match."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -246,6 +567,33 @@
    "clue": {
     "text": "Although able to course,",
     "enumeration": "4"
+   },
+   "solution": "ALBE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Although",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "words": "able",
+       "at": 9,
+       "note": "this whole word is the line's jumble; the preamble says every line holds one"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Someone or something is fit enough to run.",
+     "definitionFit": "It is an archaic conjunction, a short form of 'albeit', used by Spenser."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -259,6 +607,41 @@
    "clue": {
     "text": "Wield a brand, pace a horse,",
     "enumeration": "3"
+   },
+   "solution": "PAD",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "horse",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "brand, pace",
+         "at": 8,
+         "gives": "DPA",
+         "note": "a run of three letters crossing the comma between these words is the line's jumble; the preamble says to ignore punctuation"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A cowboy swings a hot iron and puts his mount through its steps.",
+     "definitionFit": "It is an old word for an easy-going nag ridden on the road."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "brand"
+    }
    }
   },
   {
@@ -272,6 +655,12 @@
    "clue": {
     "text": "Sure I'll never learn how to milk goats!",
     "enumeration": "4"
+   },
+   "solution": "LEIR",
+   "annotationWithheld": {
+    "why": "Sound clue, blocked by linkVocab: LEIR = 'learn', jumble REIL in \"Sure I'll\". The verse filler 'how to milk goats' after the definition has no field, as RUNNING_TEXT_DEVICE misses this preamble's 'both a one-word definition'.",
+    "clue": "Sure I'll never learn how to milk goats!",
+    "answer": "LEIR"
    }
   },
   {
@@ -285,6 +674,12 @@
    "clue": {
     "text": "To the battle-lines once, hurt and lame,",
     "enumeration": "6"
+   },
+   "solution": "LESION",
+   "annotationWithheld": {
+    "why": "Sound clue, blocked by linkVocab: LESION = 'hurt', jumble LINESO in 'battle-lines once'. The verse filler 'and lame' after the definition has no field, as RUNNING_TEXT_DEVICE misses this preamble's 'both a one-word definition'.",
+    "clue": "To the battle-lines once, hurt and lame,",
+    "answer": "LESION"
    }
   },
   {
@@ -298,6 +693,40 @@
    "clue": {
     "text": "Runs a legate, one vying for fame.",
     "enumeration": "5"
+   },
+   "solution": "ENVOY",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "legate",
+      "at": 7
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "one vying for fame",
+         "at": 15,
+         "gives": "ONEVY",
+         "note": "the first five letters of this stretch are the jumble the preamble promises; the rest is filler"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "An ambitious ambassador takes part in a race for glory.",
+     "definitionFit": "Each is an official messenger or ambassador sent to represent a higher power."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -311,6 +740,40 @@
    "clue": {
     "text": "The rash dolt lasts no more;",
     "enumeration": "5"
+   },
+   "solution": "HOLDS",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lasts",
+      "at": 14
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "rash dolt",
+         "at": 4,
+         "gives": "SHDOL",
+         "note": "a run of five letters crossing the join of these two words is the line's jumble, as the preamble says"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A reckless fool has finally met his end.",
+     "definitionFit": "If fine weather persists or keeps up, either verb can describe it."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -324,6 +787,12 @@
    "clue": {
     "text": "This poor fish do adore—",
     "enumeration": "6"
+   },
+   "solution": "DORADO",
+   "annotationWithheld": {
+    "why": "Sound clue, blocked by linkVocab: DORADO = 'fish', jumble DOADOR in 'do adore'. The verse filler 'This poor' before the definition has no field, as RUNNING_TEXT_DEVICE misses this preamble's 'both a one-word definition'.",
+    "clue": "This poor fish do adore—",
+    "answer": "DORADO"
    }
   },
   {
@@ -337,6 +806,40 @@
    "clue": {
     "text": "Raise the flag, so to blazon his name.",
     "enumeration": "5"
+   },
+   "solution": "BOOST",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Raise",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "the flag, so to blazon his name",
+         "at": 6,
+         "gives": "SOTOB",
+         "note": "five neighbouring letters in the middle of this stretch are the jumble the preamble promises; the rest is filler"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A banner is hoisted to proclaim a hero's fame.",
+     "definitionFit": "Both verbs mean to lift or increase, as with prices, spirits or a voltage."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -350,6 +853,40 @@
    "clue": {
     "text": "When small insects once cling to the grain,",
     "enumeration": "4"
+   },
+   "solution": "LICE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "insects",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "once cling to the grain",
+         "at": 19,
+         "gives": "ECLI",
+         "note": "four neighbouring letters near the start of this stretch are the jumble the preamble promises; the rest is filler"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Tiny pests fasten themselves to the harvest.",
+     "definitionFit": "They are wingless parasites that live on the bodies of people and animals."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -363,6 +900,41 @@
    "clue": {
     "text": "Just like clay, in some baneful terrain,",
     "enumeration": "4"
+   },
+   "solution": "LUTE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "clay",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "baneful terrain",
+         "at": 24,
+         "gives": "ULTE",
+         "note": "a run of four letters crossing the join of these two words is the line's jumble, as the preamble says"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "The soil is sticky and heavy, as in some dangerous country.",
+     "walkthrough": "The answer also names a stringed instrument, but that sense is not the one used here.",
+     "definitionFit": "It is a sealing paste for making joints and vessels airtight, not the musical instrument."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -376,6 +948,42 @@
    "clue": {
     "text": "They cause sickness, Spring slumps,",
     "enumeration": "5"
+   },
+   "solution": "ISSUE",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spring",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "cause sickness",
+         "at": 5,
+         "gives": "USESI",
+         "note": "a run of five letters crossing the join of these two words is the line's jumble, as the preamble says"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Seasonal downturns in business make people ill.",
+     "walkthrough": "The capital suggests the season, but the definition is a verb meaning to come forth.",
+     "definitionFit": "Used as verbs, both can mean to flow out or arise from a source."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Spring"
+    }
    }
   },
   {
@@ -389,6 +997,40 @@
    "clue": {
     "text": "Spoil the wheat in our dumps—",
     "enumeration": "5"
+   },
+   "solution": "DURUM",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "wheat",
+      "at": 10
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "our dumps",
+         "at": 19,
+         "gives": "URDUM",
+         "note": "a run of five letters crossing the join of these two words is the line's jumble, as the preamble says"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Someone is told to ruin the grain kept in the stores.",
+     "definitionFit": "It is a hard variety of the cereal, whose flour is used for pasta."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -402,6 +1044,41 @@
    "clue": {
     "text": "Things that needy folk view with much pain.",
     "enumeration": "4"
+   },
+   "solution": "TEEN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "pain",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "Things that needy folk view with much",
+         "at": 0,
+         "gives": "TNEE",
+         "note": "four neighbouring letters in this stretch are the jumble the preamble promises; the rest is filler"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "The poor look on certain sights with great distress.",
+     "walkthrough": "The answer has nothing to do with youth here; it is an old noun in Chambers.",
+     "definitionFit": "It is an archaic noun for grief, injury or affliction."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -415,6 +1092,42 @@
    "clue": {
     "text": "Rush not, nor strive, to curse at such as I;",
     "enumeration": "7"
+   },
+   "solution": "VIRETOT",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Rush",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "not, nor strive, to curse at such as I",
+         "at": 5,
+         "gives": "TRIVETO",
+         "note": "seven neighbouring letters in this stretch, ignoring the commas, are the jumble the preamble promises; the rest is filler"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A person begs others not to hurry or struggle just to swear at them.",
+     "walkthrough": "The word is Chaucer's: he used it in The Miller's Tale.",
+     "definitionFit": "It is an obsolete Chaucerian noun, thought to mean a dash or hurried movement."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rush"
+    }
    }
   },
   {
@@ -428,6 +1141,41 @@
    "clue": {
     "text": "This villain, please, is not of deepest dye!",
     "enumeration": "5"
+   },
+   "solution": "EOSIN",
+   "annotation": {
+    "definitions": [
+     {
+      "text": "dye",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "parts": [
+      {
+       "op": "hidden",
+       "parts": [
+        {
+         "words": "This villain, please, is not of deepest",
+         "at": 0,
+         "gives": "EISNO",
+         "note": "five neighbouring letters in the middle of this stretch, ignoring the comma, are the jumble the preamble promises; the rest is filler"
+        }
+       ],
+       "device": true
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "The speaker pleads that a rogue is not utterly wicked.",
+     "definitionFit": "It is a red colouring matter used in inks and for staining cells under the microscope."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "dye"
+    }
    }
   },
   {
@@ -440,6 +1188,17 @@
    "length": 16,
    "clue": {
     "text": "See preamble (16, four words)"
+   },
+   "solution": "THEHOURSANDTIMES",
+   "annotation": {
+    "definedByPreamble": true,
+    "explanation": {
+     "walkthrough": "The line is from Sonnet 57: 'Being your slave, what should I do but tend / Upon the hours and times of your desire?' Its first four lines supply the grid's letters.",
+     "definitionFit": "The preamble asks for an appropriate phrase from the Shakespeare excerpt; this one, from Sonnet 57, speaks of time passing, which suits an hour-glass."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -453,6 +1212,49 @@
    "clue": {
     "text": "Language that's offensive and forward",
     "enumeration": "6"
+   },
+   "solution": "PUSTHO",
+   "alteration": {
+    "from": "PUSHTO",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Language",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "offensive",
+       "at": 16,
+       "gives": "PUSH",
+       "note": "an offensive, as a noun, is a military push"
+      },
+      {
+       "words": "forward",
+       "at": 30,
+       "gives": "TO",
+       "note": "to, as an adverb, can mean forward or into position, as in 'to and fro'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's words are rude and far too familiar.",
+     "walkthrough": "Both adjectives of the surface change their part of speech: one becomes a noun, the other an adverb.",
+     "definitionFit": "It is the tongue of the Pathans, spoken in Afghanistan and Pakistan."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "offensive"
+    }
    }
   },
   {
@@ -466,6 +1268,52 @@
    "clue": {
     "text": "Cause of rigor mortis? Heavens! O, shame!",
     "enumeration": "6"
+   },
+   "solution": "OMYNSI",
+   "alteration": {
+    "from": "MYOSIN",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cause of rigor mortis",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Heavens",
+       "at": 23,
+       "gives": "MY",
+       "note": "my! is a mild exclamation of surprise, like heavens!"
+      },
+      {
+       "words": "O",
+       "at": 32
+      },
+      {
+       "words": "shame",
+       "at": 35,
+       "gives": "SIN",
+       "note": "sin can mean a shame or a pity, as in 'it's a sin to waste it'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone is horrified to be asked why corpses stiffen.",
+     "definitionFit": "It is a muscle protein whose coagulation was held to stiffen the body after death."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Heavens"
+    }
    }
   },
   {
@@ -479,6 +1327,95 @@
    "clue": {
     "text": "Herdsman has a great deal of doubt when stuck in the creek, cut off",
     "enumeration": "7"
+   },
+   "solution": "QURAVOE",
+   "alteration": {
+    "from": "VAQUERO",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Herdsman",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "when stuck in",
+       "at": 35,
+       "note": "stuck in means lodged inside something, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "cut off",
+         "at": 60,
+         "note": "cut off means shortened, so the word is docked at its end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "the creek",
+         "at": 49,
+         "gives": "VOE",
+         "note": "a voe is a narrow inlet or creek in Orkney and Shetland"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a",
+         "at": 13
+        },
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "great deal of",
+           "at": 15,
+           "note": "a great deal of something is most of it but not all, so the last letter is dropped"
+          }
+         ],
+         "parts": [
+          {
+           "words": "doubt",
+           "at": 29,
+           "gives": "QUERY",
+           "note": "a query is a doubt or question"
+          },
+          {
+           "gives": "Y"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cattleman stranded by the tide in an inlet is very unsure what to do.",
+     "walkthrough": "'Cut off' reads as the man's plight on the shore, but it is an instruction about a word.",
+     "definitionFit": "It is the Spanish-American term for a cowboy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stuck"
+    }
    }
   },
   {
@@ -492,6 +1429,51 @@
    "clue": {
     "text": "Tailed amphibia offered by EEC trader, we hear?",
     "enumeration": "7"
+   },
+   "solution": "EUDOARL",
+   "alteration": {
+    "from": "URODELA",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Tailed amphibia",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "homophone",
+     "spelt": "URODELA",
+     "indicators": [
+      {
+       "text": "we hear",
+       "at": 39,
+       "note": "we hear means a phrase is taken as it sounds, not as it is spelt"
+      }
+     ],
+     "parts": [
+      {
+       "words": "EEC trader",
+       "at": 27,
+       "gives": "EURODEALER",
+       "note": "the EEC was the European Economic Community, so its trader could be called a Euro-dealer"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Common Market merchant seems to have newts for sale.",
+     "definitionFit": "This is the order of animals that includes newts and salamanders, which keep their tails as adults."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "trader"
+    }
    }
   },
   {
@@ -505,6 +1487,49 @@
    "clue": {
     "text": "Lustre like a trickling stream?",
     "enumeration": "7"
+   },
+   "solution": "HURINBS",
+   "alteration": {
+    "from": "BURNISH",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Lustre",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a trickling stream",
+       "at": 12,
+       "gives": "BURN",
+       "note": "a burn is a small stream in Scotland and northern England"
+      },
+      {
+       "words": "like",
+       "at": 7,
+       "gives": "ISH",
+       "note": "the suffix -ish means like or resembling"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A gleam shimmers like running water.",
+     "definitionFit": "Each is a noun for the shine on a polished surface."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "like"
+    }
    }
   },
   {
@@ -518,6 +1543,55 @@
    "clue": {
     "text": "Contemplating flight, rival being superior",
     "enumeration": "7"
+   },
+   "solution": "GIWNIEV",
+   "alteration": {
+    "from": "VIEWING",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Contemplating",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "being superior",
+       "at": 28,
+       "note": "superior means higher up, and in a down clue that puts one part on top of the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rival",
+       "at": 22,
+       "gives": "VIE",
+       "note": "to rival, as a verb, is to vie"
+      },
+      {
+       "words": "flight",
+       "at": 14,
+       "gives": "WING",
+       "note": "wing can mean flight, as in 'on the wing'; an air force also has both units"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone thinks of running away because a competitor is better.",
+     "definitionFit": "Both describe looking at or considering something."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "superior"
+    }
    }
   },
   {
@@ -531,6 +1605,53 @@
    "clue": {
     "text": "Conference not supplied with English or Scottish gingerbread",
     "enumeration": "5"
+   },
+   "solution": "YPRAL",
+   "alteration": {
+    "from": "PARLY",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Scottish gingerbread",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "not supplied with",
+       "at": 11,
+       "note": "not supplied with means lacking, so something is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Conference",
+       "at": 0,
+       "gives": "PARLEY",
+       "note": "a parley is a conference, especially one between enemies"
+      },
+      {
+       "gives": "E"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Delegates at a meeting are offered neither kind of cake.",
+     "walkthrough": "The 'or' separates 'English' from 'Scottish' for the solver, though the surface joins them as two sorts of cake.",
+     "definitionFit": "It is a crisp ginger cake, short for parliament-cake."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Conference"
+    }
    }
   },
   {
@@ -544,6 +1665,49 @@
    "clue": {
     "text": "A sudden effort, note, is a strain, as in the past",
     "enumeration": "5"
+   },
+   "solution": "TFTEI",
+   "alteration": {
+    "from": "FITTE",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a strain, as in the past",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A sudden effort",
+       "at": 0,
+       "gives": "FIT",
+       "note": "a fit can be a sudden effort or burst of activity"
+      },
+      {
+       "words": "note",
+       "at": 17,
+       "gives": "TE",
+       "note": "te is a note in the tonic sol-fa scale"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Exerting yourself all at once is as tiring as it ever was.",
+     "walkthrough": "The strain is a musical one, and 'as in the past' marks an old spelling.",
+     "definitionFit": "It is an old spelling of 'fit', a song or a division of a poem."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "strain"
+    }
    }
   },
   {
@@ -557,6 +1721,60 @@
    "clue": {
     "text": "Fellow who chips ice off the bowl",
     "enumeration": "4"
+   },
+   "solution": "CALH",
+   "alteration": {
+    "from": "CHAL",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fellow",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "who chips",
+       "at": 7,
+       "note": "chipping something away means removing it from the whole"
+      },
+      {
+       "text": "off",
+       "at": 21,
+       "note": "off means away, so something is removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "the bowl",
+       "at": 25,
+       "gives": "CHALICE",
+       "note": "a chalice is a cup or bowl"
+      },
+      {
+       "words": "ice",
+       "at": 17,
+       "gives": "ICE",
+       "note": "the word supplies its own three letters, to be taken away"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A man scrapes frost from a basin.",
+     "definitionFit": "It is a Romany word for a person or chap."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "chips"
+    }
    }
   },
   {
@@ -570,6 +1788,37 @@
    "clue": {
     "text": "Claim for Sandy's secret hoard",
     "enumeration": "4"
+   },
+   "solution": "EPOS",
+   "alteration": {
+    "from": "POSE",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Claim",
+      "at": 0,
+      "meaning": "to put forward or assert as a claim"
+     },
+     {
+      "text": "Sandy's secret hoard",
+      "at": 10,
+      "meaning": "Sandy is a typical Scotsman, so this is a Scots word for a hidden store of money"
+     }
+    ],
+    "explanation": {
+     "walkthrough": "Sandy, short for Alexander, is a stock name for a Scotsman, and so signals a Scots word. The jumble entered in the grid is itself a word, for an epic poem.",
+     "definitionFit": "To put forward an argument is one sense; the other is a Scots noun for a hidden store of money."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sandy's"
+    }
    }
   },
   {
@@ -583,6 +1832,59 @@
    "clue": {
     "text": "Limp — the first symptom of endoskeletal decay",
     "enumeration": "4"
+   },
+   "solution": "TDEO",
+   "alteration": {
+    "from": "DOTE",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "decay",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Limp",
+       "at": 0,
+       "gives": "DOT",
+       "note": "dot, in 'dot and go one', means to walk with a limp"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "the first symptom of",
+         "at": 7,
+         "note": "the first sign of a word is the letter it opens with"
+        }
+       ],
+       "parts": [
+        {
+         "words": "endoskeletal",
+         "at": 28
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Walking lamely is an early warning that the bones are rotting.",
+     "walkthrough": "The dash separates the pieces only in the surface.",
+     "definitionFit": "It is a verb meaning to rot, said of timber, and also spelt 'doat'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "symptom"
+    }
    }
   },
   {
@@ -596,6 +1898,56 @@
    "clue": {
     "text": "A fish out of water, absorbing nothing",
     "enumeration": "4"
+   },
+   "solution": "DRYO",
+   "alteration": {
+    "from": "DORY",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "A fish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "absorbing",
+       "at": 21,
+       "note": "absorbing means taking in, so one part contains another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "out of water",
+       "at": 7,
+       "gives": "DRY",
+       "note": "something out of water is dry"
+      },
+      {
+       "words": "nothing",
+       "at": 31,
+       "gives": "O",
+       "note": "O is the figure nought, meaning nothing"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A creature stranded on land cannot breathe in anything.",
+     "walkthrough": "The familiar phrase 'a fish out of water' has to be split after its second word.",
+     "definitionFit": "It is a golden-yellow sea creature, also called the John."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "absorbing"
+    }
    }
   },
   {
@@ -609,6 +1961,55 @@
    "clue": {
     "text": "Scots offer about a pound for an obsolete coin …",
     "enumeration": "5"
+   },
+   "solution": "EOBLD",
+   "alteration": {
+    "from": "BODLE",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an obsolete coin",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 12,
+       "note": "about can mean surrounding, so one part goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Scots offer",
+       "at": 0,
+       "gives": "BODE",
+       "note": "bode is a Scots word for a bid"
+      },
+      {
+       "words": "a pound",
+       "at": 18,
+       "gives": "L",
+       "note": "L is the abbreviation for a pound, from the Latin libra"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Scottish people bid roughly a pound for an old piece of money.",
+     "definitionFit": "It was a small Scottish copper piece worth about a sixth of an English penny."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    }
    }
   },
   {
@@ -622,6 +2023,60 @@
    "clue": {
     "text": "… an almost worthless one, reputed to have a hole in it",
     "enumeration": "4"
+   },
+   "solution": "IDOT",
+   "alteration": {
+    "from": "DOIT",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "an almost worthless one",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to have",
+       "at": 35,
+       "note": "to have something is to hold it, so one part contains another"
+      },
+      {
+       "text": "in it",
+       "at": 50,
+       "note": "in it means inside, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "reputed",
+       "at": 27,
+       "gives": "DIT",
+       "note": "dit is an archaic word for named or reputed"
+      },
+      {
+       "words": "a hole",
+       "at": 43,
+       "gives": "O",
+       "note": "the letter O looks like a round hole"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An old piece of money of little value is said to have been pierced.",
+     "walkthrough": "'One' refers back to the previous clue, so it means a coin.",
+     "definitionFit": "It was a small Dutch coin worth about half a farthing, hence a thing of little value."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -635,6 +2090,56 @@
    "clue": {
     "text": "King, with members of ruling party, flees North of the Border",
     "enumeration": "4"
+   },
+   "solution": "NRIS",
+   "alteration": {
+    "from": "RINS",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "flees North of the Border",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "with",
+       "at": 6,
+       "note": "with means accompanied by, so the parts stand side by side"
+      }
+     ],
+     "parts": [
+      {
+       "words": "King",
+       "at": 0,
+       "gives": "R",
+       "note": "R is the abbreviation for the Latin rex, king"
+      },
+      {
+       "words": "members of ruling party",
+       "at": 11,
+       "gives": "INS",
+       "note": "the ins are the people in power"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A monarch and some of his government escape to Scotland.",
+     "walkthrough": "'North of the Border' means in Scotland, so it marks a Scots word and not a destination.",
+     "definitionFit": "It is a Scots form of 'runs', and to run is to escape."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Border"
+    }
    }
   },
   {
@@ -648,6 +2153,56 @@
    "clue": {
     "text": "Beneficiary gets treat before marriage",
     "enumeration": "5"
+   },
+   "solution": "ODEEN",
+   "alteration": {
+    "from": "DONEE",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Beneficiary",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 23,
+       "note": "before means ahead of, so one part comes first"
+      }
+     ],
+     "parts": [
+      {
+       "words": "treat",
+       "at": 17,
+       "gives": "DO",
+       "note": "a do is a party or treat"
+      },
+      {
+       "words": "marriage",
+       "at": 30,
+       "gives": "NEE",
+       "note": "nee introduces a woman's surname before marriage"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone who inherits is given a present ahead of the wedding.",
+     "walkthrough": "'Before' may be read twice by a sharp eye, as nee itself strictly means 'before marriage'; here it also fixes the order.",
+     "definitionFit": "This is the person who receives a gift."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "treat"
+    }
    }
   },
   {
@@ -661,6 +2216,63 @@
    "clue": {
     "text": "Deliberate violation of unwritten law, unnoticed initially",
     "enumeration": "5"
+   },
+   "solution": "LOUUV",
+   "alteration": {
+    "from": "VOULU",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Deliberate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "first",
+     "indicators": [
+      {
+       "text": "initially",
+       "at": 49,
+       "note": "initially means at the start, so only the opening letter of each word counts"
+      }
+     ],
+     "parts": [
+      {
+       "words": "violation",
+       "at": 11
+      },
+      {
+       "words": "of",
+       "at": 21
+      },
+      {
+       "words": "unwritten",
+       "at": 24
+      },
+      {
+       "words": "law",
+       "at": 34
+      },
+      {
+       "words": "unnoticed",
+       "at": 39
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone flouts a custom on purpose and at first nobody spots it.",
+     "walkthrough": "The answer is a French word that Chambers admits.",
+     "definitionFit": "Borrowed from French, it means intended or studied."
+    },
+    "features": {
+     "aptDefinition": false
+    }
    }
   },
   {
@@ -674,6 +2286,61 @@
    "clue": {
     "text": "Keen to have do in one",
     "enumeration": "5"
+   },
+   "solution": "ACUET",
+   "alteration": {
+    "from": "ACUTE",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Keen",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "to have",
+       "at": 5,
+       "note": "to have something is to hold it, so one part contains another"
+      },
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in means inside, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one",
+       "at": 19,
+       "gives": "ACE",
+       "note": "an ace is the one in cards or dice"
+      },
+      {
+       "words": "do",
+       "at": 13,
+       "gives": "UT",
+       "note": "ut is the older name for the sol-fa note do, or doh"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Somebody is eager to hold a party all in one go.",
+     "walkthrough": "The 'do' is neither a verb nor a party but the first note of the scale.",
+     "definitionFit": "Both can describe a sharp mind or sharp senses."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "do"
+    }
    }
   },
   {
@@ -687,6 +2354,57 @@
    "clue": {
     "text": "Manoeuvre around roundabout lost bumper",
     "enumeration": "5"
+   },
+   "solution": "SEURO",
+   "alteration": {
+    "from": "ROUSE",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "lost bumper",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 10,
+       "note": "around means surrounding, so one part goes outside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Manoeuvre",
+       "at": 0,
+       "gives": "RUSE",
+       "note": "a ruse is a trick or cunning manoeuvre"
+      },
+      {
+       "words": "roundabout",
+       "at": 17,
+       "gives": "O",
+       "note": "the letter O is a circle, like a roundabout on a map"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driver negotiating a traffic circle damages the car.",
+     "walkthrough": "A bumper is a glass filled to the brim, and 'lost' says that the word is no longer used in this sense.",
+     "definitionFit": "It is an archaic noun for a full glass drunk as a toast."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "bumper"
+    }
    }
   },
   {
@@ -700,6 +2418,47 @@
    "clue": {
     "text": "Second duel due to long-legged bird",
     "enumeration": "5"
+   },
+   "solution": "LSTTI",
+   "alteration": {
+    "from": "STILT",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "long-legged bird",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Second",
+       "at": 0,
+       "gives": "S"
+      },
+      {
+       "words": "duel",
+       "at": 7,
+       "gives": "TILT",
+       "note": "a tilt is a joust, a fight between two mounted knights"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Two rivals fight again over a tall wading creature.",
+     "definitionFit": "It is a wader named after the poles that raise a walker above the ground."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Second"
+    }
    }
   },
   {
@@ -713,6 +2472,55 @@
    "clue": {
     "text": "Decree presented without notice causes keen resentment",
     "enumeration": "3"
+   },
+   "solution": "RIE",
+   "alteration": {
+    "from": "IRE",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "keen resentment",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "presented without",
+       "at": 7,
+       "note": "without means lacking, so something is taken away"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Decree",
+       "at": 0,
+       "gives": "IRADE",
+       "note": "an irade was a written decree of the Sultan of Turkey"
+      },
+      {
+       "words": "notice",
+       "at": 25,
+       "gives": "AD",
+       "note": "an ad is an advertisement or public notice"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A law announced with no warning makes people angry.",
+     "definitionFit": "It is a literary word for anger."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "notice"
+    }
    }
   },
   {
@@ -726,6 +2534,48 @@
    "clue": {
     "text": "An artificial language, one that's complicated",
     "enumeration": "3"
+   },
+   "solution": "EON",
+   "alteration": {
+    "from": "NEO",
+    "steps": [
+     {
+      "op": "move"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "An artificial language",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "that's complicated",
+       "at": 28,
+       "note": "something complicated is tangled, so the letters are to be put in a different order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "one",
+       "at": 24
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone finds an invented tongue hard to master.",
+     "walkthrough": "The jumble entered in the grid is itself a word, for a vast stretch of time.",
+     "definitionFit": "It was an invented tongue meant for international use, a rival to Esperanto."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "one"
+    }
    }
   }
  ]
