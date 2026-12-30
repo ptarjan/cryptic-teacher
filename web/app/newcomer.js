@@ -223,7 +223,7 @@ import { openHas, openPuzzle, refreshAll } from "./open.js";
   // paper.
   function easyPuzzle() {
     const link = document.querySelector(".front-start a");
-    const id = link && new URL(link.href, location.href).searchParams.get("p");
+    const id = link && (/[?&]p=([^&]+)/.exec(link.href) || [])[1];
     return id && BY_ID[id] && !paper.on && id !== S.P.id && !savedProgress()[id] ? id : null;
   }
   export const canTour = () => !!(easyPuzzle() || freshClue());
