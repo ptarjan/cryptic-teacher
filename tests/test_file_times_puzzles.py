@@ -83,7 +83,8 @@ recs = [rec(1, 100, "2026-01-05"), rec(2, 101, "2026-01-06"),
         rec(4, 102, "2026-01-08"),
         rec(5, 103, "2026-01-09", clue=lambda k: None if k == (1, "across") else "Clue (%d)"),
         rec(6, 104, "2026-01-10", clue=lambda k: "(%d)"),   # only the enumeration survived
-        rec(7, 4321, "2026-01-11", label="Weekend Cryptic",
+        # A prize puzzle is blogged a week after it ran (LISTING's day).
+        rec(7, 4321, "2026-01-18", label="Weekend Cryptic",
             title="Sunday Times Cryptic No 4321, by Dean Mayer — x"),
         rec(8, 29000, "2026-01-12", label="Weekend Cryptic",
             title="Times 29000 by the seaside"),
