@@ -948,7 +948,8 @@ def solution_rows(got, docs=None, prods=None, years=None):
 #: (INDA/inda-prize/1997-03-09) its row of a gale_docs.KINDS kind (the Independent on Sunday's two puzzles are asked
 #: apart: INDA/inda-prize/date the Prize Crossword, INDA/beelzebub/date the Beelzebub where the date's plain row saved
 #: the other page); TGRH/page-14/1931-05-08 a page of an issue whose
-#: saved page was the wrong one (gale_docs.asked_page), kept beside that one. A leading "!" marks a date
+#: saved page was the wrong one (gale_docs.asked_page), kept beside that one; PROD/scan-14/date that very
+#: scan, grid or not (a spread's clue page). A leading "!" marks a date
 #: urgent: a run narrowed by --only fetches it too, whatever its product.
 #: Fetched urgent first, the products taking turns (alternating), each in file order.
 REQUESTS = Path(os.path.expanduser("~/.cache/gale_inbox/requests.txt"))
@@ -1821,7 +1822,7 @@ def run(limit=None, dry=False, pacer=None, fetch=None, store=None, plan_of=None,
                 hold()
                 game_soon()
                 pacer.wait()
-                check = bool(check_page and not e.get("kind") and "day" not in e)
+                check = bool(check_page and not e.get("kind") and "day" not in e and not e.get("exact"))
                 try:
                     try:
                         body = pdf_of(fetch, url, day, doc, text_of)

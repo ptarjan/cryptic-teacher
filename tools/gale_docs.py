@@ -1336,7 +1336,7 @@ NO_CROSSWORD = "no crossword in the issue's contents"
 
 
 #: A request for one page of an issue ("page-14"), as a kind: the page of an issue whose saved page was the wrong one.
-PAGE_KIND = re.compile(r"page-(\d{1,3})")
+PAGE_KIND = re.compile(r"(page|scan)-(\d{1,3})")
 
 
 def known_kind(kind):
@@ -1348,10 +1348,14 @@ def matcher(prod, kind=None):
     return MATCHER[prod if kind is None or PAGE_KIND.fullmatch(kind) else kind]
 
 
-def asked_page(prod, day, dvis, page, docs):
+def asked_page(prod, day, dvis, page, docs, exact=False):
     """The entry for `page` of the issue, after the article its contents name as the crossword when that is another
     than the day's entry has (whose page, saved already, was the wrong one: "held", never tried again). Marked
-    "alone", as no title need name it, and "asked"."""
+    "alone", as no title need name it, and "asked". `exact` (a "scan-N" request: the clue page facing a grid, say):
+    that scan and no other, kept with or without a grid on it, its file named after an article no page request
+    round it has taken."""
+    if exact:
+        return asked_scan(prod, day, dvis, page, docs)
     was = docs.get(f"{prod}/{day.isoformat()}") or {}
     found = []
     for dvi in dvis:
@@ -1378,6 +1382,24 @@ def asked_page(prod, day, dvis, page, docs):
             **({"others": out[1:]} if out[1:] else {})}
 
 
+def asked_scan(prod, day, dvis, page, docs):
+    """The entry for scan `page` itself. Its article is the nearest at or before it that names no saved file of the
+    pages round it, as a second file of one name would overwrite the first."""
+    rows = [f"{prod}/{day.isoformat()}"] + [f"{prod}/{k}/{day.isoformat()}" for k in KINDS] + [
+        f"{prod}/{k}-{n}/{day.isoformat()}" for k in ("page", "scan")
+        for n in range(page - 3, page + 4) if (k, n) != ("scan", page)]
+    used = {str((docs.get(r) or {}).get("doc", "")).upper() for r in rows} | set(REJECTED_DOCS)
+    for dvi in dvis:
+        by_page = {int(p["pageNumber"]): p["mediaRecordId"] for p in dvi.get("pageDocuments") or ()}
+        arts = [a for a in articles(dvi["originalDocument"].get("articleTableOfContents"))
+                if str(a["docId"]).upper() not in used and int(a["startingPage"]) <= page]
+        if arts and page in by_page:
+            a = max(arts, key=lambda a: int(a["startingPage"]))
+            return {"doc": a["docId"], "title": "Crossword", "page": page, "records": [by_page[page]],
+                    "how": "asked scan", "alone": True, "asked": page, "exact": True}
+    return {"why": f"no scan {page} in the issue"}
+
+
 def lookup(prod, day, gale, number=None, kind=None, docs=None):
     """The entry for `day`, or {"why": ...} when Gale has no such crossword.
     `kind` LISTENER_KIND: the Saturday Times' Listener article, JUMBO_KIND:
@@ -1390,8 +1412,9 @@ def lookup(prod, day, gale, number=None, kind=None, docs=None):
         keep_contents(prod, day, [gale.issue(prod, i) for i in issues])
         return {"why": "contents kept"}
     if kind and PAGE_KIND.fullmatch(kind):
-        return asked_page(prod, day, [gale.issue(prod, i) for i in issues], int(PAGE_KIND.fullmatch(kind)[1]),
-                          load() if docs is None else docs)
+        how, page = PAGE_KIND.fullmatch(kind).groups()
+        return asked_page(prod, day, [gale.issue(prod, i) for i in issues], int(page),
+                          load() if docs is None else docs, exact=how == "scan")
     titles, dvis, alone = [], [], None
     for i in issues:
         dvi = gale.issue(prod, i)
