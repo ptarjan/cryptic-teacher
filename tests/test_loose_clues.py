@@ -18,6 +18,7 @@ import puzzle_schema
 import puzzle_tags
 import puzzle_write
 import solve_packet
+import source_rows
 from groups import entry_id
 from unclued_counts import loose_misfit, unentered
 
@@ -350,6 +351,32 @@ def test_an_altered_light_gives_its_line_the_answer_before_it_was_altered():
         p["entries"][ALERT]["alteration"] = {"from": "ALTER", "steps": [{"op": "anagram"}]}
         p["offGrid"][2]["solution"] = "ALTER"
     assert puzzle_integrity.loose_faults(made(alter)) == []
+
+
+def test_a_numerical_of_statements_is_filed_from_a_fill():
+    """Listener 3407: "statements about the numbers 1 to 45 are also true of their respective lights". It has no hints, so the fill is all."""
+    page = {"id": "listener-99999", "looseClues": True, "dimensions": {"cols": 2, "rows": 2},
+            "preamble": "The following statements about the numbers 1 to 3 are also true of their respective lights. No number starts with zero.",
+            "entries": [{"number": n, "direction": way, "position": {"x": x, "y": y}, "length": 2, "clue": {"lines": []}}
+                        for n, way, x, y in ((1, "across", 0, 0), (1, "down", 0, 0), (2, "down", 1, 0), (3, "across", 0, 1))],
+            "offGrid": [{"clue": {"text": "Only 1 is a perfect square."}}, {"clue": {"text": "2<3."}}]}
+    assert source_rows.numbers_stated(page)     # so the writer files the flag itself
+    page["numeric"] = True
+    right = {"1-across": "16", "1-down": "12", "2-down": "64", "3-across": "24"}
+
+    def said(numeric=True, **change):
+        p, given = copy.deepcopy(page), {eid: {"answer": a, "line": [1, 2]} for eid, a in right.items()}
+        p["numeric"] = numeric
+        for eid, new in change.items():
+            given[eid.replace("_", "-")].update(new)
+        judged, why = apply_solution.loose_fill(p, given)
+        fill, defs = apply_solution.split_fill(given)
+        return str(why + apply_solution.fill_problems(judged, fill, defs)[2])
+    assert said() == "[]", said()
+    for why, change in (("crossing letters disagree", {"3_across": {"answer": "34"}}), ("is 1 letters, grid wants 2", {"3_across": {"answer": "2F"}}),
+                        ("is 3 letters, grid wants 2", {"3_across": {"answer": "244"}}), ("clue line 3, but there are 2", {"3_across": {"line": [3]}}),
+                        ("has no letters in it", {"numeric": False})):
+        assert why in said(**change), (why, said(**change))
 
 
 def test_a_numerical_may_count_its_sums():

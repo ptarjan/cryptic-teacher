@@ -393,8 +393,11 @@ puzzle a light names every line that has an answer. `puzzle_integrity.check_loos
 keys without the flag, and refuses the flag where every light has its own clue, unless the lines are a list the page
 prints under a title (the first line's `heading`) and repeat none of those clues (Listener 2636's code-words, which no
 light names); the grid is checked as any other's. The
-page shows a light's line only once the light is right. Sums are not worked out, so a numerical's answers come only from
-a printed solution. A fill (`tools/apply_solution.py`) names a light's line as `"line": 3`; `tools/file_typed_pages.py`
+page shows a light's line only once the light is right. Sums and statements are not worked out, so a
+numerical's answers come from a printed solution, or from a solve whose crossings all agree: `apply_solution.py ID --fill F --model M` files it
+with no definitions, and that is all it gets, as the queues pass it over and it takes no hints (`prereset_plan.row_hold`). A wrong
+digit in a square that no other light crosses is not seen there, so the solver works the clues out by program first
+(Listener 3407: 27 statements true of the numbers 1 to 45, read in base 9, and of their 41 lights). A fill (`tools/apply_solution.py`) names a light's line as `"line": 3`; `tools/file_typed_pages.py`
 files such a page from the readers' `<id>.loose`. Clues that match the lights one to one, with no number at all, are a
 jigsaw's (`cluesUnplaced`).
 
