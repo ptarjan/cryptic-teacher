@@ -102,6 +102,13 @@ check("a clue opening on the bare number of the light that points back at it is 
 check("a bare number whose light has a clue of its own is the clue's reference",
       not plans(bare("11, station in Australia", "Where trains stop"), {}, frozenset()))
 check("a bare number naming another light than the pointer is no head", not plans(bare("12, station in Australia"), {}, frozenset()))
+puzzle = {"id": "x-1", "entries": bare("11 across Wrongly lie on bed")}
+puzzle["entries"][-1]["direction"] = "across"
+L.link_heads(puzzle)
+check("a number with its direction needs no comma, and both are cut",
+      puzzle["entries"][0].get("group") == ["5-down", "11-across"] and puzzle["entries"][0]["clue"]["text"] == "Wrongly lie on bed")
+check("a number with its direction whose light has its own clue is a reference",
+      not plans(bare("11 down is under par", "Where trains stop"), {}, frozenset()))
 check("a possessive or a figure is no bare head", not any(map(L.groups.bare_head, ("11's work", "1,000 men", "66,500 lively members"))))
 puzzle = {"id": "x-1", "entries": bare("11, nine points altogether", enum="9")}
 L.link_heads(puzzle)

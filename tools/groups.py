@@ -102,11 +102,14 @@ _HEAD = re.compile(rf"^[^\w&]*(?:with|and|&)\s*({_LIGHT}(?:\s*(?:,|and\b|&)\s*{_
 #: The same head printed as bare numbers, "5 11, 9 points altogether": the clue keeps "11, " at the front of its words.
 #: A clue may open that way in its own words ("11, station in Australia"), so only head_names, against lights whose whole
 #: clue points back at this one, makes it a head: a clue cannot define its answer by a light that has no clue but itself.
-_BARE_HEAD = re.compile(r"^(\d{1,2}(?:\s*,\s*\d{1,2})*)\s*,\s+(?=\S)")
+#: The number may carry its direction and then needs no comma: "10 across Wrongly lie on bed" over 10-across's "See 2".
+_SAID = r"\d{1,2}\s*(?:across|down|acr|ac|dn)\b\.?"
+_BARE_HEAD = re.compile(rf"^((?:(?:{_SAID}|\d{{1,2}})\s*(?:,|&|and\b)\s*)*{_SAID}(?=\s*,?\s+\S)|\d{{1,2}}(?:\s*,\s*\d{{1,2}})*(?=\s*,\s+\S))\s*,?\s+",
+                        re.IGNORECASE)
 
 
 def bare_head(text):
-    """The length of the bare numbers a clue's words open with ("11, "), else 0."""
+    """The length of the bare numbers a clue's words open with ("11, ", "10 across "), else 0."""
     m = _BARE_HEAD.match(text or "")
     return m.end() if m else 0
 
