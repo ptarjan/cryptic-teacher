@@ -65,14 +65,20 @@ class Ledger(t.Origin):
         return mock.patch.dict(os.environ, {"CT_CLOUD_DIR": str(self.dir / "runner" / "cloud")})
 
     def broken(self, verb, stderr="error: cannot lock ref\nfatal: gone\n"):
-        """git failing at `verb` on the ledger's branch, in two lines."""
-        real = cb.git
+        """git failing at `verb` on the ledger's branch, in two lines, whoever asks."""
+        real, stack = cb.git, contextlib.ExitStack()
 
         def git(*args, **kw):
             if args[0] == verb and any(cl.BRANCH in a for a in args):
                 raise subprocess.CalledProcessError(1, ["git", verb], stderr=stderr)
             return real(*args, **kw)
-        return mock.patch.object(cb, "git", git)
+
+        def bring(*_):
+            raise subprocess.CalledProcessError(1, ["git", verb], stderr=stderr)
+        stack.enter_context(mock.patch.object(cb, "git", git))
+        if verb == "fetch":
+            stack.enter_context(mock.patch.object(cb, "bring", bring))
+        return stack
 
     def polled(self, **kw):
         said = io.StringIO()

@@ -89,8 +89,13 @@ def read():
             return {}, ""
         cb.git("fetch", "-q", "--no-write-fetch-head", "--no-tags", "--refmap=", "origin", f"refs/heads/{BRANCH}")
         if cb.have(said[0]):   # else it was written between the two, and the fetch brought the new one alone
-            return json.loads(cb.git("show", f"{said[0]}:{FILE}")), said[0]
+            return at(said[0]), said[0]
     raise ValueError(f"the branch {BRANCH} moved at each of {TRIES} looks")
+
+
+def at(commit):
+    """The ledger as `commit`, which is here, has it."""
+    return json.loads(cb.git("show", f"{commit}:{FILE}"))
 
 
 def unsaid(what, e):
