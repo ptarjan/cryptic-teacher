@@ -194,8 +194,18 @@ import { wholeWord } from "./blocks.js";
     return (back ? "hidden backwards in " : "hidden in ")
       + frag.slice(0, lo) + frag.slice(lo, hi).toUpperCase() + frag.slice(hi);
   }
+  // A light named by the letter its first square prints where others print a number (tools/lettered.py): its own number is
+  // ours, and is shown nowhere. Where the letter starts a light each way, the direction tells them apart.
+  export const lettered = (e) => !e.offGrid && !!(S.P && S.P.squareLabels) && /^[A-Za-z]{1,2}$/.test(e.label || "");
+  const twoLights = (e) => lettered(e) && S.entries.some((o) => o.label === e.label && !o.offGrid && o.direction !== e.direction);
+  // The light's name in a sentence: "12 across", "k down".
+  export const spokenName = (e) => `${lettered(e) ? e.label : e.number} ${e.direction}`;
   // An off-grid clue has no grid reference, so no tag.
-  export const tag = (e) => (e.offGrid ? null : e.label || e.number + (e.direction === "across" ? "A" : "D"));
+  export const tag = (e) => (e.offGrid ? null : twoLights(e) ? `${e.label}-${e.direction}`
+    : e.label || e.number + (e.direction === "across" ? "A" : "D"));
+  // The light an address names: by its tag, or by its number, which is all the static pages' links have.
+  export const taggedAs = (asked) => S.entries.find((e) => tag(e) === asked)
+    || S.entries.find((e) => !e.offGrid && !e.vid && e.number + (e.direction === "across" ? "A" : "D") === asked);
   // A puzzle of listed paths whose lights are all filed one way: the page numbers them with no A or D. `tag` still
   // says which, as it is the clue's address.
   export function oneWay() {
@@ -215,7 +225,7 @@ import { wholeWord } from "./blocks.js";
   }
   // The light as the page names it, for reading only (`tag` is its address). A number that starts a light each way
   // still says which.
-  export const shownName = (e) => e.label || (plainNumbers()
+  export const shownName = (e) => (twoLights(e) ? spokenName(e) : e.label) || (plainNumbers()
     && !S.entries.some((o) => !o.offGrid && o.number === e.number && o.direction !== e.direction) ? String(e.number) : tag(e));
   // A light the reader is shown no name for, in the clue list or the panel: a jigsaw withholds where its answers go, and
   // an `unnumbered` light's number is ours, printed nowhere on the page.
@@ -262,7 +272,7 @@ import { wholeWord } from "./blocks.js";
       .concat(puz.sharedSigns ? ["Some squares take a printed sign, such as * or &. The signs few keyboards have are keys under the grid."] : [])
       .concat((puz.alphabet || {}).some ? ["Some squares take a letter that is not in English: its key is under the grid. One that looks like an English letter is typed as that letter."] : []).concat((puz.fullSquares || []).filter((f) => f.slip).map((f) => {
       const at = puz.entries.filter((e) => Array.from({ length: e.length }, (_, i) => squareOf(e, i)).includes(f.x + "," + f.y))
-        .sort((a, b) => a.number - b.number).map((e) => `${e.number} ${e.direction}`);
+        .sort((a, b) => a.number - b.number).map(spokenName);
       return `The paper's answers at ${at.join(" and ")} disagree in one square; either letter is accepted.`;
     })).join(" ");
   }

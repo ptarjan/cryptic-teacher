@@ -11,6 +11,12 @@ the code whose key it names). The archive.org scans' keys have their own pins
 #: {the key as computed: the key it stands as}, each with the edit that moved it and what showed
 #: that edit moves no result.
 STANDS = {
+    # Lights named by letters (lettered, puzzle_integrity.own_label and page_numbers_fault), a clue that is one bare number
+    # (source_rows.figure_list) and the lone letters of a sum (ocr_clues.lone_printed): asked of a puzzle with letters in
+    # squareLabels, of a clue list of figures alone, and of what two readers typed. So no read or join changes. The keys
+    # named are those the results stand under.
+    "58f8488df2e20adf": "bbafdb729893836d",  # the readKey: laptop_ocr.read_key, warm_first
+    "3793a3a357317a62": "f6f79eb42c00968b",  # file_gale_listener's join_key
     # 12-29: run() holds a puzzle whose page shows a square the grid has shut wrongly (black_cells.why_held), and the word
     # gate passes what two readers typed (seen_print, letter_named): refused numbers are not rejoined for it.
     "2ea3e21534e1919b": "9f09153711ee8736",  # file_gale_listener's join_key

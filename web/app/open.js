@@ -5,7 +5,7 @@ import { alphabetKeys, esc, hasFlats, puzzleDate, preambleHTML, preambleReportHT
 import { beacon } from "./count.js";
 import { store } from "./store.js";
 import { loadHints } from "./hints.js";
-import { slipNote, tag, walkOf } from "./entry.js";
+import { slipNote, tag, taggedAs, walkOf } from "./entry.js";
 import { BY_ID, displayNumber, hasPage, INDEX, REPRINTS_OF } from "./ids.js";
 import { loadPuzzle, puzzleLoad } from "./index.js";
 import { isJigsaw, linkedClue, restoreState, savedProgress } from "./progress.js";
@@ -197,7 +197,7 @@ import { burstState, celebrateParts, checkComplete } from "./celebrate.js";
     S.linkedClueSpent = true;
     // The view this tab left on this puzzle comes back, unless the link names another clue.
     const kept = keptView(id, asked);
-    const first = S.entries.find((e) => tag(e) === asked) || S.entries[0];
+    const named = asked && taggedAs(asked), first = named || S.entries[0];
     const start = S.P.startHidden ? walkOf(first)[0] : first.position;
     S.cur = kept ? kept.cur : { x: start.x, y: start.y, dir: first.direction };
     S.leadPick = kept ? kept.lead : null;
@@ -208,7 +208,7 @@ import { burstState, celebrateParts, checkComplete } from "./celebrate.js";
     renderFigures();
     refreshAll();
     // A link that named a clue came for its hints: on a phone the panel is below the grid, so bring it up.
-    const panel = asked && tag(first) === asked ? $("hint-panel") : null;
+    const panel = named ? $("hint-panel") : null;
     if (kept) movePage(kept.y, { smooth: false });
     else if (panel && isTouchPrimary()) movePage(panel, { block: "center", smooth: false });
     nuxFromHome();
@@ -235,7 +235,7 @@ import { burstState, celebrateParts, checkComplete } from "./celebrate.js";
     if (!v || v.id !== String(id) || !v.cur) return null;
     const c = S.cells[v.cur.y] && S.cells[v.cur.y][v.cur.x];
     const e = c && (v.cur.dir === "across" || v.cur.dir === "down") ? S.byId[c[rightOrDown() ? "across" : v.cur.dir]] : null;
-    if (!e || (asked && tag(e) !== asked)) return null;
+    if (!e || (asked && taggedAs(asked) !== e)) return null;
     const lead = v.lead && S.byId[v.lead] && leadsThrough(S.byId[v.lead], c[v.cur.dir]) ? v.lead : null;
     return { cur: { x: v.cur.x, y: v.cur.y, dir: v.cur.dir }, lead, y: Math.max(0, Number(v.y) || 0) };
   }

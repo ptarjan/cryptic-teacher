@@ -8,6 +8,9 @@ alike. In <id>.txt:
                                A link is still typed as one: "A 3 [3-7] (3, 7) the clue"
     A [B3] the clue (5)        a page that names its lights by squares and prints no numbers: the light's first square, by the
                                names along the grid's edges (an `edgeLabels` row of data/listener_shape_eye.tsv)
+    A [a] the clue (5)         a page that prints letters in squares in place of numbers (tools/lettered.py): the letter in the
+    D [a] the clue (5)         light's first square. <id>.numbers has each letter where it is printed ("a 0 3"; two lines where
+                               one square prints two, "A 0 0" and "a 0 0"), and <id>.grid the grid
     # DIAGONALS                a heading over the clue lines after it, which are typed in the page's order
     # Anag. 21 [both columns]  a label printed across both clue columns, above or below them; the clue lines after it are the ones
                                printed under it, and there may be none
@@ -73,6 +76,7 @@ import dashes
 import drawn_art
 import enumeration
 import file_held_copies as held_copies
+import lettered
 import preamble_grants
 import puzzle_integrity
 import quotes
@@ -151,10 +155,48 @@ def starts_at(rows, square, way):
                  if d == way and cells[0] == (square[1], square[0])), None)
 
 
-def read_clues(text, rows=None, edges=None, letters=None):
+def numbers_of(path):
+    """{(row, col): number} of a reader's <id>.numbers ("number row col" a line, 0-based: the numbers the page prints in
+    its cells), or None where there is none or a line is not three whole numbers naming a cell once. A letter the page prints
+    in a light's first square in place of a number ("A 5 8", Listener 4223; "a 0 3", 4177; "aa 7 2") is held as that letter, and
+    a capital and a small one in one square, a line each, as "A a" (tools/lettered.py)."""
+    if not path.exists():
+        return None
+    out = {}
+    for line in filter(str.strip, path.read_text(encoding="utf-8").splitlines()):
+        words = line.split()
+        if len(words) != 3 or not (words[0].isdigit() or lettered.NAME.fullmatch(words[0])) or not all(w.isdigit() for w in words[1:]):
+            return None
+        at, said = (int(words[1]), int(words[2])), int(words[0]) if words[0].isdigit() else words[0]
+        if at in out:
+            said = " ".join(sorted((str(out[at]), str(said))))    # a capital sorts before a small letter
+            if len(lettered.names(said)) != 2:
+                return None
+        out[at] = said
+    return out or None
+
+
+def print_labels(rows, numbers):
+    """The `squareLabels` of a typed grid and its printed numbers."""
+    return [[str(numbers.get((y, x), "")) for x in range(len(rows[0]))] for y in range(len(rows))]
+
+
+def lettered_lights(rows, numbers):
+    """{(the letter that names it, way): (our number for it, its length)} of the lights of a typed grid whose squares print
+    letters; {} for a page with none."""
+    import reconstruct_grid
+    if not rows or not any(isinstance(n, str) for n in (numbers or {}).values()):
+        return {}
+    names = print_labels(rows, numbers)
+    at = lettered.numbers(names)
+    return {(name, way): (at[cells[0]], len(cells)) for (_, way), cells in reconstruct_grid.light_cells(rows).items()
+            if (name := lettered.name_of(names, *cells[0], way))}
+
+
+def read_clues(text, rows=None, edges=None, letters=None, lit=None):
     """(the plain lines of a reader's <id>.txt, {what: value} of the forms it types, None), or (None, None, why).
     `rows` is the reader's grid and `edges` the page's `edgeLabels`, for lights named by their squares; `letters` those the
-    page prints in squares in place of numbers (None: not asked), as "[R]" is else a mark of the clue's own."""
+    page prints in squares in place of numbers (None: not asked), as "[R]" is else a mark of the clue's own; `lit` lettered_lights'."""
     found, plain, order, groups, setting, words, feet = {}, [], [], [[None, []]], None, {}, {}
     for raw in text.splitlines():
         line = raw.strip()
@@ -186,10 +228,16 @@ def read_clues(text, rows=None, edges=None, letters=None):
                              or BETWEEN.fullmatch(name) and ASLANT.search(groups[-1][0] or "")):
                 line = f"{way} {number} {said}"
                 found["name", f"{int(number)}-{WAYS[way]}"] = name
+            elif not number and lit and lettered.NAME.fullmatch(name):
+                if not (at := lit.get((name, WAYS[way]))):
+                    return None, None, f"no {WAYS[way]} light of the typed grid starts at the letter {name}"
+                line = f"{way} {at[0]} {said}"
+                found["name", f"{at[0]}-{WAYS[way]}"] = name
+                found["lettered"] = True
             elif not number:
                 if not (rows and edges):
                     return None, None, (f"a light named {name}, and no grid typed or no two alike `edgeLabels` rows of "
-                                        "listener_shape_eye.tsv to find it by")
+                                        "listener_shape_eye.tsv to find it by, nor a letter of the page's typed .numbers")
                 square = puzzle_integrity.square_named(edges, name)
                 if not square or not (at := starts_at(rows, square, WAYS[way])):
                     return None, None, f"no {WAYS[way]} light of the typed grid starts at {name}"
@@ -502,7 +550,8 @@ def taken(folders, stem, into, edges=None, one_reader=False, looks=None):
         sources[name] = files
         if (path := files.get(".txt")) and (text := path.read_text(encoding="utf-8")).strip() and "CUT" not in text:
             rows = files[".grid"].read_text(encoding="utf-8").split() if ".grid" in files else None
-            lines, found, why = read_clues(text, rows, edges, letters)
+            lit = lettered_lights(rows, numbers_of(files[".numbers"])) if rows and ".numbers" in files else None
+            lines, found, why = read_clues(text, rows, edges, letters, lit)
             if lines is None:
                 return folders, None, f"held: {name}: {why}"
             clues.append(found)
@@ -555,7 +604,7 @@ def aslant(forms):
 
 def named_apart(forms):
     """{light id: name} of the lights typed by a name that is no number of theirs (LETTER, BETWEEN)."""
-    return {k[1]: name for k, name in (forms or {}).items() if isinstance(k, tuple) and k[0] == "name" and isinstance(k[1], str)
+    return {} if "lettered" in (forms or {}) else {k[1]: name for k, name in (forms or {}).items() if isinstance(k, tuple) and k[0] == "name" and isinstance(k[1], str)
             and (LETTER.fullmatch(name) or BETWEEN.fullmatch(name)
                  and any(ASLANT.search(heading or "") and k[1] in lights for heading, lights in forms.get("groups") or ()))}
 

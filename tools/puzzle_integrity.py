@@ -219,6 +219,7 @@ import grid_parts  # numberedParts
 import groups  # linked answers
 import see_clue  # unheld_pointers: POINTER_UNHELD
 import leading_quote
+import lettered  # squareLabels with letters
 import ocr_clues
 import paper_notes
 import preamble_grants
@@ -247,7 +248,7 @@ from apply_solution import (
 )
 from group_repair import PER_LIGHT_ENUMERATION, group_orders, prints_own_count
 from source_rows import PRINTED_COUNT_WRONG, count_altered, count_lights, count_waived, counts_altered, clue_rivals, corrected_clue, duplicated_clues, printed_count_wrong, is_grid_answer, digits_waived, figures_as_letters, held_letters, symbols_waived, counts_waived, grid_alphabet, jigsaw_misprints, SYMBOL_NAMES, source_clue, ACCIDENTALS_STATED, ALPHABET_POSITIONS
-from source_rows import SOURCE_ANSWER_WRONG, counts_said, number_clues, numbers_stated, mixed_alphabet, own_alphabet, respelt, RESPELT_MARKS, words_counted, ALPHABETS, MIXED
+from source_rows import SOURCE_ANSWER_WRONG, counts_said, figure_list, number_clues, numbers_stated, mixed_alphabet, own_alphabet, respelt, RESPELT_MARKS, words_counted, ALPHABETS, MIXED
 from puzzle_io import clued, has_words, is_continuation, puzzle_is_solved
 from puzzle_io import read_puzzle_file as read_puzzle_file, read_puzzle_view as read_puzzle_view  # re-exported
 from integrity_audit import _lap, audit, listing, published, refused
@@ -553,7 +554,8 @@ def check_shape(puzzle, today, flags):
     # answers came off a prize puzzle's solution page and the clue text lives on
     # /crosswords/prize/<n>, not /crosswords/cryptic/<n>, and in the printable PDF
     # beside it. So this reports until someone goes and gets the clues.
-    if not clued(entries) and not (puzzle.get("looseClues") and puzzle.get("offGrid")):
+    figures = figure_list(puzzle)   # "(13)" is the clue there, no count left on its words
+    if not clued(entries) and not figures and not (puzzle.get("looseClues") and puzzle.get("offGrid")):
         flags.append(("SHAPE", pid, f"all {len(entries)} clues are blank"))
 
     from_blog = (puzzle.get("source") or {}).get("retrievedFrom") == "blog"
@@ -601,18 +603,20 @@ def check_shape(puzzle, today, flags):
             # Strict: a printed clue we do not hold has no words here, and no answer of ours in their place.
             flags.append(("SHAPE", pid, f"{eid}: clue.unsourced goes with clue.missing, no text, no clue.redacted "
                                        f"and no solution"))
-        if not missing and not has_words(clue) and "lines" not in e["clue"]:   # (check_loose's to judge)
+        if not missing and not has_words(clue) and not figures and "lines" not in e["clue"]:   # (check_loose's to judge)
             flags.append(("SHAPE", pid, f"{eid}: clue is blank"))
         # Text that is only a count ("(8)") is an empty clue that looks filled
         # in: it passes a truthiness test and fails has_words. Store it the way
         # a printed-blank clue is stored, as missing with no text.
-        if clue.strip() and not has_words(clue):
+        if clue.strip() and not has_words(clue) and not figures:
             flags.append(("SHAPE", pid, f"{eid}: clue text {clue!r} is only an "
                           f"enumeration; store it as clue.missing with no text"))
         # The enumeration has its own key; a writer that left it on the words
         # did not build its clue with enumeration.clue().
         group_total = sum(by_id[g]["length"] for g in e.get("group") or () if g in by_id)
-        if enumeration.unsplit(e["clue"], {e.get("length"), group_total}):
+        if figures:
+            pass
+        elif enumeration.unsplit(e["clue"], {e.get("length"), group_total}):
             flags.append(("SHAPE", pid, f"{eid}: clue text {clue!r} ends in its "
                           f"enumeration; enumeration.split() it into clue.enumeration"))
         # Marks left after the clue's own count ("(4))", "(7)!") are a feed's
@@ -1201,10 +1205,15 @@ def page_numbers_fault(puzzle):
     squares that start no light (diagonals named by them): every label is a number, they run 1, 2, 3 ... in reading
     order, and the preamble names each one set where no light starts. With `numbersInside` the preamble has answers start
     in the numbered cell (NUMBERED_CELL) instead, and some entry's number is past its first square; check_numbering then
-    holds each entry to a light its number is in (numbers_inside)."""
+    holds each entry to a light its number is in (numbers_inside). A page may print letters in place of numbers, or of some
+    of them (tools/lettered.py)."""
     names, size = puzzle["squareLabels"], puzzle.get("dimensions") or {}
     if len(names) != size.get("rows") or any(len(row) != size.get("cols") for row in names):
         return "squareLabels without lightPaths, not of the grid's size"
+    if lettered.printed(names):
+        listed = {tuple((c["y"], c["x"]) for c in u.get("cells") or ()) for u in puzzle.get("unclued") or ()}
+        return next(iter(lettered.faults(puzzle, [(way, cells) for (_, way), cells in light_cells(grid_of(puzzle)).items()
+                                                  if tuple(cells) not in listed])), None)
     if "numberedParts" in puzzle:
         return None     # each part has numbers of its own (parts_faults)
     at = {(y, x): name for y, row in enumerate(names) for x, name in enumerate(row) if name}
@@ -1697,7 +1706,9 @@ def check_numbering(puzzle, flags):
         # The page's own numbers, some on squares that start no light (page_numbers_fault): each light takes the
         # number printed in its first square, and those whose clue has none (`unnumbered`) the numbers after the last
         # printed one, the across lights in reading order and then the down ones.
+        # A light a letter names has a number of ours (lettered.numbers).
         names = puzzle["squareLabels"]
+        number_at = lettered.numbers(names)
         listed = {tuple((c["y"], c["x"]) for c in u.get("cells") or ()) for u in puzzle.get("unclued") or ()}
         bare = {(e["direction"], (e["position"]["y"], e["position"]["x"])) for e in puzzle["entries"] if e.get("unnumbered")}
         last = max((int(n) for row in names for n in row if n.isdigit()), default=0)
@@ -1708,7 +1719,7 @@ def check_numbering(puzzle, flags):
                 last += 1
                 derived.append((last, d, size))
             else:
-                derived.append((int(names[y][x]) if names[y][x].isdigit() else 0, d, size))
+                derived.append((number_at.get((y, x), 0), d, size))
         derived.sort()
     elif puzzle.get("sharedLights") is True:
         # Answers running into each other along a light: the grid's runs are
@@ -1858,8 +1869,9 @@ def check_puzzle_text(puzzle, flags):
 #: What only a `looseClues` puzzle's clue lines (`offGrid`) may hold.
 LINE_KEYS = ("after", "alteration", "among", "label", "heading", "noAnswer", "notEntered", "answers", "alsoAnswers", "starts", "ends", "way")
 
-#: The preamble's words for answers that no light holds (Listener 1146's bridges, 492's H.C.F. clues).
-NOT_ENTERED = re.compile(r"\bnot\s+(?:for\s+entry|(?:to\s+be\s+)?entered|required\s+in\s+the\s+diagram)\b"
+#: The preamble's words for answers that no light holds (Listener 1146's bridges, 492's H.C.F. clues, 1825's
+#: letters that "do not appear in the diagram").
+NOT_ENTERED = re.compile(r"\bnot\s+(?:for\s+entry|(?:to\s+be\s+)?entered|(?:required|appear)\s+in\s+the\s+(?:diagram|grid))\b"
                          r"|\bassistance\s+is\s+afforded\s+by\s+the\s+[^;]{1,20}\bclues\b"
                          r"|\blights\b[^.]*\bmerely\s+indicate\b[^.]*\bnot\s+their\s+exact\s+location\b"
                          r"|\blights\s+are\s+not\s+clued\s+directly\b[^.]*\bfrom\s+the\s+other\s+clued\s+words\b", re.I)
@@ -2128,8 +2140,11 @@ def line_named(puzzle, e):
 
 def own_label(puzzle, e):
     """Does the entry's `label` say its own number (number_label), or by the page's `edgeLabels` its own first square, or
-    the whole row or column it fills (Listener 4023)?"""
-    at = e.get("position") or {}
+    the whole row or column it fills (Listener 4023), or the letter its first square prints in place of a number (tools/lettered.py)?"""
+    at, printed = e.get("position") or {}, puzzle.get("squareLabels")
+    if printed and at.get("y", -1) in range(len(printed)) and at.get("x", -1) in range(len(printed[at["y"]])) \
+            and (name := lettered.name_of(printed, at["y"], at["x"], e["direction"])):
+        return e["label"] == name
     return (number_label(e["number"], e["label"])
             or "edgeLabels" in puzzle and e["label"] in line_named(puzzle, e)
             or "edgeLabels" in puzzle and square_named(puzzle["edgeLabels"], e["label"]) == (at.get("x"), at.get("y")))
@@ -3825,8 +3840,9 @@ def check_duplicated_clues(puzzle, flags):
     source_rows.SOURCE_CLUE_WRONG prints one of them or PRINTED_TWICE says
     the page prints both; one clue under ACROSS
     and DOWN is printed in each list. Elsewhere each light's clue is served
-    as text, and a clue on two lights is the setter's."""
-    if not from_ocr(puzzle):
+    as text, and a clue on two lights is the setter's. So is a number that is
+    the whole clue of two lights (figure_list)."""
+    if not from_ocr(puzzle) or figure_list(puzzle):
         return
     for ids in duplicated_clues(puzzle.get("entries") or [], one_list=True):
         if any(corrected_clue(puzzle.get("id"), i) is not None for i in ids):

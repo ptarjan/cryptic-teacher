@@ -240,6 +240,23 @@ NUMBER_OPERATOR = re.compile(
     r"|[A-Za-z0-9)]\s+[-\u2212\u2013\u2014/]\s+[A-Za-z0-9(]|[A-Z0-9)][-\u2212\u2013\u2014/][A-Z0-9(]")
 
 
+def no_prose(text):
+    """Whether a clue's `text` has no lower-case word of three letters that sums are not written in (NUMBER_WORDS)."""
+    return all(w.isupper() or w.lower() in NUMBER_WORDS for w in re.findall(r"[^\W\d_]{3,}", text))
+
+
+def is_sum(text):
+    """Whether a clue's `text` is a sum or names a relation between numbers, in no prose."""
+    return no_prose(text) and bool(NUMBER_OPERATOR.search(text) or NUMBER_RELATION.search(text))
+
+
+def figure_list(puzzle):
+    """Whether every clue of the puzzle, eight or more, is one bare number, in brackets or not: how many divisors its light
+    has, say ("(13)", Listener 1916). Such a bracket is the clue and no count of letters, and two lights may well share one."""
+    texts = [t for e in (puzzle or {}).get("entries") or [] if (t := ((e.get("clue") or {}).get("text") or "").strip())]
+    return len(texts) >= 8 and all(re.fullmatch(r"\(\d{1,3}\)|\d{1,3}", t) for t in texts)
+
+
 def number_clues(puzzle):
     """Whether the puzzle's clues are sums, not sentences: at least 0.85 of eight or more hold no word of prose
     (a lower-case word of three letters outside NUMBER_WORDS), at least 0.4 hold an operator or a named relation as
@@ -251,10 +268,10 @@ def number_clues(puzzle):
         entries = [*entries, *(puzzle.get("offGrid") or [])]   # its sums may be tied to no light
     if any(re.search(r"[A-Za-z]", e.get("solution") or "") for e in entries):
         return False
+    if figure_list(puzzle):
+        return True
     texts = [t for t in ((e.get("clue") or {}).get("text") or "" for e in entries) if t.strip()]
-    plain = [t for t in texts
-             if all(w.isupper() or w.lower() in NUMBER_WORDS for w in re.findall(r"[^\W\d_]{3,}", t))]
-    sums = [t for t in plain if NUMBER_OPERATOR.search(t) or NUMBER_RELATION.search(t)]
+    plain, sums = [t for t in texts if no_prose(t)], [t for t in texts if is_sum(t)]
     return len(texts) >= 8 and len(plain) >= 0.85 * len(texts) and len(sums) >= 0.4 * len(texts)
 
 
@@ -272,7 +289,7 @@ NUMBERS_STATED = re.compile(
     r"|(?:(?:prime|square|cube|triangular|palindromic|perfect|\w+-(?:digit|figure))\s+)?(?:numbers?|integers?|primes?)\b"
     r"(?!\s+(?:of|in|from|or)\b))"
     r"|\bno\s+" + _ENTRY + r"(?:\s+or\s+[^.;]{1,40}?)?\s+" + _ZERO +
-    r"|\ball\s+(?:the\s+)?" + _ENTRY + r"\s+are\s+different\s*[;,]\s*(?:and\s+)?none\s+(?:of\s+them\s+)?" + _ZERO +
+    r"|\ball\s+(?:the\s+)?" + _ENTRY + r"\s+are\s+different\s*(?:[;,]|\band\b|[;,]\s*and\b)\s*none\s+(?:of\s+them\s+)?" + _ZERO +
     r"|\bstatements\s+about\s+the\s+numbers\b[^.]{0,30}?\btrue\s+of\s+(?:the|their)\s+(?:respective\s+)?" + _ENTRY)
 
 #: What leaves NUMBERS_STATED in doubt: words turned into figures or figures into letters, a grid that is only partly
@@ -1076,7 +1093,7 @@ def mend_left_counts(puzzle, generator=None):
     channel = (puzzle.get("source") or {}).get("retrievedFrom")
     if channel is None and generator:
         channel = provenance.channel_of(generator)
-    if channel not in provenance.OCR_CHANNELS:
+    if channel not in provenance.OCR_CHANNELS or figure_list(puzzle):
         return puzzle
     entries = puzzle.get("entries") or []
     lights = {x.get("number") for x in entries}

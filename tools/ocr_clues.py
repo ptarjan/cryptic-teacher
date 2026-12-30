@@ -4845,13 +4845,13 @@ def symbolic(text):
 
 def lone_printed(text):
     """The lone small letters of a clue a print can itself set, which the stray-letter check passes where two readers typed
-    them (asPrinted): an "x" for the times sign, every one directly before a figure ("x 8?"), and an "o" for "of", every
+    them (asPrinted): a small Greek letter, a letter that is the whole clue, every token of a sum (source_rows.is_sum); an "x" for the times sign, every one directly before a figure ("x 8?"), and an "o" for "of", every
     one between two words ("a ring o waggons"), and a "p." with its stop before a page's figure or "per" ("p. 1",
     "ten p. per gall."), and any letter whose every place is beside an equation's sign ("'s + x = ?"). So too a letter at a place that names
     letters (letter_named). Every token of a clue that is all symbols (symbolic). Every token of a clue a crop was seen to print letter for letter (source_rows.seen_print)."""
     import source_rows  # not at the top: source_rows' imports come back round to this module
     raw = (text or "").split()
-    if source_rows.seen_print(text):
+    if source_rows.seen_print(text) or len(raw) == 1 or source_rows.is_sum(text or ""):
         return set(raw)
 
     def after_word(i):
@@ -4862,7 +4862,7 @@ def lone_printed(text):
 
     def page_or_pence(i):
         return before_figure(i) or raw[i + 1:i + 2] == ["per"]
-    out = set()
+    out = {t for t in raw if re.fullmatch("[\u03b1-\u03c9]", t.strip(EDGE))}
     for letter, fits in (("x", before_figure), ("o", after_word), ("p.", page_or_pence)):
         if (at := [i for i, t in enumerate(raw) if t == letter]) and all(map(fits, at)):
             out.add(letter)

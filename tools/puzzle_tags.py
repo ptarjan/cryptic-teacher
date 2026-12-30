@@ -23,6 +23,7 @@ from pathlib import Path
 
 import full_squares
 import groups
+import lettered
 import open_grid
 import preamble_grants
 from groups import entry_id
@@ -525,12 +526,13 @@ PLAIN_HEADING = re.compile(r"\W*(?:across|down|clues)\W*", re.IGNORECASE)
 
 def label_tag(puzzle):
     """What the names printed at the clues (`label`, `route`) are: "grid-references" where names along the grid's edges
-    call its squares, "marked-numbers" where they stand with the numbers of plain lights, None for any other puzzle."""
+    call its squares, "marked-numbers" where they stand with the numbers of plain lights, None for any other puzzle, one
+    that names lights by letters among them."""
     if not any("label" in e or "route" in e for e in puzzle["entries"]):
         return None
     if "edgeLabels" in puzzle:
         return "grid-references"
-    return None if "lightPaths" in puzzle or "numberedParts" in puzzle else "marked-numbers"
+    return None if "lightPaths" in puzzle or "numberedParts" in puzzle or lettered.printed(puzzle.get("squareLabels")) else "marked-numbers"
 
 
 def has_off_grid(puzzle):

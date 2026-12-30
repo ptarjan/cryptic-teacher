@@ -28,6 +28,7 @@ import preamble_grants
 import shared_signs
 import groups
 import known_grids
+import lettered
 import puzzle_paths
 import nation_key  # the setters' printed notes for a Nation puzzle
 from fetch_puzzle import resolve_puzzle
@@ -432,7 +433,11 @@ def number_lines(puzzle):
     return ["PRINTED IN THE SQUARES: what the page prints in each square, by its column (along the top) and row, both from 0; "
             "a dot is a square with nothing printed" + (", # one in no light" if unlit else "") + ":",
             " " * 5 + "".join(str(x).rjust(width) for x in range(len(names[0]))),
-            *(f"{y:>4}:" + "".join(name.rjust(width) for name in row) for y, row in enumerate(rows)), ""]
+            *(f"{y:>4}:" + "".join(name.rjust(width) for name in row) for y, row in enumerate(rows)), "",
+            *(["LIGHTS NAMED BY LETTERS: a letter printed in a square names the light that starts there"
+               + (", a capital the across light and a small letter the down one" if lettered.cased(names) else "")
+               + ". Clues use those names (\"[printed a]\" below); the numbers below are ours, for the fill alone. In a hint call a light by its "
+               "letter, never by our number.", ""] if lettered.printed(names) and "lightPaths" not in puzzle else [])]
 
 
 def group_lines(puzzle):

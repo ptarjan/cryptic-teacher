@@ -1,4 +1,5 @@
 import { S } from "./state.js";
+import { lettered, spokenName } from "./entry.js";
 import { esc, escClue, hasDigits, hasFlats, hasSharedSigns, hasSymbols, LIST_SEP, ownLetters } from "./text.js";
 
   // ---------- the walkthrough's steps, read off the wordplay tree ----------
@@ -254,7 +255,10 @@ import { esc, escClue, hasDigits, hasFlats, hasSharedSigns, hasSymbols, LIST_SEP
     // The answer goes in, rearranged, at another clue's light (a step's `at`), and this light takes another clue's.
     // Whose is said by its number alone: its answer is that clue's to give away.
     const moved = (a) => (((a || {}).steps || []).find((s) => s.at) || {});
-    const there = moved(alt), name = (id) => esc(id.replace("-across", "A").replace("-down", "D"));
+    const there = moved(alt), name = (id) => {
+      const e = S.P.entries.find((x) => `${x.number}-${x.direction}` === id);
+      return esc(e && lettered(e) ? spokenName(e) : id.replace("-across", "A").replace("-down", "D"));
+    };
     if (there.at) {
       const here = S.P.entries.find((e) => e.alteration === alt), id = here && `${here.number}-${here.direction}`;
       const from = S.P.entries.find((e) => id && moved(e.alteration).at === id);

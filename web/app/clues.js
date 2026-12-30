@@ -2,7 +2,7 @@ import { S } from "./state.js";
 import { $ } from "./dom.js";
 import { esc, squareChars } from "./text.js";
 import { wholeWord } from "./blocks.js";
-import { entryId, entryKey, holderOf, linesNaming, linesOffered, nameless, oneWay, shownName } from "./entry.js";
+import { entryId, entryKey, holderOf, linesNaming, linesOffered, nameless, oneWay, shownName, spokenName } from "./entry.js";
 import { pieceOut } from "./pieces.js";
 import { breaksOf, clueText, enumHTML, italicsOf, markUp, placedFragments, placedPieces, plainClueHTML, typeMarkHTML } from "./marks.js";
 import { codedHTML, listenTo } from "./figures.js";
@@ -98,7 +98,7 @@ import { refreshAll } from "./open.js";
         const li = document.createElement("li");
         li.id = "clue-" + entryId(e);
         const name = nameless(e) || e.shares ? "" : e.offGrid ? (e.vid ? "" : e.label)
-          : e.label || (e.vid ? 0 : e.printedNumber) || e.number + (twoWay(e) ? e.direction[0] : "");
+          : (e.label && mixed ? shownName(e) : e.label) || (e.vid ? 0 : e.printedNumber) || e.number + (twoWay(e) ? e.direction[0] : "");
         // A light's further printed clue, or a line's further answer, stands under the first with no number of its own.
         if (e.shares || (e.offGrid && e.vid)) li.classList.add("beneath");
         li.innerHTML = codedHTML(e) + (name ? `<span class="clue-num">${esc(name)}</span>` : "") +
@@ -172,7 +172,7 @@ import { refreshAll } from "./open.js";
       b.type = "button";
       b.className = "ghost";
       b.textContent = shownName(light);
-      b.setAttribute("aria-label", `Go to light ${light.number} ${light.direction}`);
+      b.setAttribute("aria-label", `Go to light ${spokenName(light)}`);
       b.addEventListener("click", (ev) => { ev.stopPropagation(); selectEntry(light, true); });
       span.appendChild(b);
     });
@@ -287,7 +287,7 @@ import { refreshAll } from "./open.js";
   const silentPartner = (e) => {
     if (!e.clue.missing || e.clue.text || e.clue.redacted || e.clue.unsourced) return "";
     const heads = S.entries.filter((h) => (h.group || []).includes(entryId(e)) && !(h.selfClued || []).includes(entryId(e)))
-      .map((h) => `${h.number} ${h.direction}`);
+      .map(spokenName);
     return `<span class="muted">Part of ${esc([...new Set(heads)].join(" and of "))} (nothing is printed here)</span>`;
   };
 

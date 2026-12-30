@@ -22,6 +22,7 @@ import annotation  # ABBR_ASKED: the abbreviation lookups a page re-checks
 from make_og_card import alt_text as card_alt
 from source_rows import words_counted
 import groups  # item_entry(): a shared head's further clues
+import lettered  # a light's name where the page prints letters
 from groups import entry_id
 from page_html import (
     BASE, FOOTER, ROOT, asset, breadcrumb_ld, cesc, clue_html_text, esc, head, ld, masthead, site_card_alt, site_url,
@@ -152,6 +153,8 @@ def no_explanation(e):
     if "lines" in e["clue"]:
         return '<p class="muted">The page ties no clue to this light: finding which it answers is part of the puzzle.</p>'
     if e["clue"].get("missing"):
+        if e.get("lineName"):
+            return '<p class="muted">The page prints no clue for this light, only its letter in the grid, which other clues use.</p>'
         why = (esc(e["clue"]["missingNote"]) if "missingNote" in e["clue"]
                else "With no clue, there is no wordplay to explain.")
         return f'<p class="muted">The paper printed no clue here. {why}</p>'
@@ -556,6 +559,8 @@ def clue_list(label, entries, puz, blog_note):
     """The section of one direction's clues."""
     out = [f'<section class="s-list"><h2>{label}</h2>']
     for e in entries:
+        if lettered.names(e.get("label")) and "squareLabels" in puz:  # its number is ours, printed nowhere
+            e = {**e, "lineName": f"{e['label']} {e['direction']}"}
         out.append(clue_html(e, blog_note=blog_note, pid=puz["id"], puz=puz))
         # a light that heads more than one printed clue lists the others straight after it
         out.extend(clue_html(groups.item_entry(e, k), blog_note=blog_note, pid=puz["id"], puz=puz,
