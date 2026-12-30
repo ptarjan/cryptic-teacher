@@ -325,4 +325,9 @@ STANDS = {
     # own reading. So no read or join changes. The keys named are those of master before the edit.
     "a216f5267df08afb": "ef1c5a8c6bb46607",  # the readKey: laptop_ocr.read_key, warm_first
     "f9b020793db7a6ad": "3a513b58ac8045f2",  # file_gale_listener's join_key
+    # apply_solution lets a person's fill leave a light unsolved, and puzzle_integrity.loose_faults says more of a line no
+    # light names: asked of a fill, and of a puzzle with looseClues, never of a page's own reading. So no read or join
+    # changes. The keys named are those of master before the edit.
+    "84bf10f0fdd860b2": "bba924e07c1dbc4d",  # the readKey: laptop_ocr.read_key, warm_first
+    "d7e5d1d9f8fb8392": "ae84a17fb16d403a",  # file_gale_listener's join_key
 }
