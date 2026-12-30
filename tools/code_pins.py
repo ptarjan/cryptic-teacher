@@ -375,4 +375,9 @@ STANDS = {
     # join changes. The keys named are those the results stand under.
     "c25522921eaf5760": "03fb8288189b3bbe",  # the readKey: laptop_ocr.read_key, warm_first
     "c9d9d4636c40d124": "68e5a4fcbac29d28",  # file_gale_listener's join_key
+    # Clue lines that name their lights (`offGrid` `lights`: puzzle_integrity.named_faults, groups.line_lights) and a light that
+    # bends from its number: asked only of a puzzle with those keys, which only typed pages file. So no read or join changes.
+    # The keys named are those the results stand under.
+    "78957bee326bbde8": "7679fb82223cc4d6",  # the readKey: laptop_ocr.read_key, warm_first
+    "52f7f2033e8897d7": "fd7887cd9d1f8586",  # file_gale_listener's join_key
 }
