@@ -48,7 +48,7 @@ def test_the_packet_shows_where_the_page_prints_its_numbers_and_its_bars():
     said = solve_packet.packet(p)
     plan = said.split("PRINTED IN THE SQUARES")[1].splitlines()[1:6]
     assert [row.split() for row in plan] == [
-        ["0", "1", "2", "3"], ["0:", *"...1"], ["1:", *"...."], ["2:", *"2..."], ["3:", *"...."]]
+        ["0", "1", "2", "3"], ["0:", *"...1"], ["1:", *"..#."], ["2:", *"2..."], ["3:", *"...."]]
     assert "BARS RIGHT OF these squares (column,row from 0): 1,1\n" in said and "BARS UNDER" not in said
     p["bars"] = [".r..", "....", "+...", "...."]
     said = solve_packet.packet(p)

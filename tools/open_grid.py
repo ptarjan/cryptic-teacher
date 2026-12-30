@@ -19,8 +19,9 @@ from groups import cells, off_grid
 
 #: The step (x, y) to each touching square.
 STEPS = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1) if dx or dy]
-WAYS = ("straight", "stairs", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker", "split", "points", "path",
-        "cyclic")
+#: `cardinal` runs in the four of them across and down, `straight` in any of the eight.
+WAYS = ("cardinal", "straight", "stairs", "touching", "plain", "either", "string", "value", "quadrangle", "reflect", "snooker",
+        "split", "points", "path", "cyclic")
 #: The ways (None: the page says none) whose lines each state their `path`, "0,0 1,1 2,2": the column and row, from 0, of
 #: each letter's square. Under `points` and `path` it starts at the line's number; where the page says nothing it passes it.
 STATED = (None, "path", "points")
@@ -29,6 +30,11 @@ CROSSED = (*STATED, "quadrangle", "reflect", "snooker", "split")
 #: The ways a solve may prove on a page that says none: each lays an answer from its number in a set shape. `touching`
 #: bends wherever the fill's own letters suit it, so a fill reading that way proves nothing.
 PROVABLE = ("straight", "stairs")
+#: The ways that lay an answer along one of its `runs`.
+RUNS = ("cardinal", "straight", "stairs")
+#: The ways with a finite list of layings from a line's number (tools/place_lines.py). `touching` and STATED bend anywhere,
+#: an EMPTY one gives a line no start, and a `value` one lays none.
+LAID = (*RUNS, "quadrangle", "reflect", "snooker", "split")
 #: The ways of a page whose diagram gives no line its place.
 EMPTY = ("plain", "either", "string", "cyclic")
 
@@ -57,29 +63,25 @@ def row_entries(rows):
     return entries
 
 
-def reads(letters, size, start, answer, way):
-    """Whether `answer` reads from the square `start` of `letters` {(x, y): letter}: in one straight line, on at the
-    opposite edge of the `size` (cols, rows) grid, right one square and down one in turn (`stairs`, which stops at an
-    edge), or from square to touching square, none used twice."""
-    cols, rows = size
+def runs(way, start, n, size):
+    """The squares of every line of `n` letters from the square `start` of a `size` (cols, rows) grid, in the order of its
+    letters: straight on at the opposite edge in four directions (`cardinal`) or eight (`straight`), or right one square
+    and down one in turn (`stairs`, which stops at an edge)."""
+    (x, y), (cols, rows) = start, size
+    if way == "stairs":     # right first: k // 2 squares down and the rest of k to the right after k steps
+        run = [(x + k - k // 2, y + k // 2) for k in range(n)]
+        return [run] if all(inside(sq, size) for sq in run) else []
+    return [[((x + k * dx) % cols, (y + k * dy) % rows) for k in range(n)]
+            for dx, dy in STEPS if way == "straight" or not dx * dy]
 
-    def step(at, by):
-        return (at[0] + by[0]) % cols, (at[1] + by[1]) % rows
+
+def reads(letters, size, start, answer, way):
+    """Whether `answer` reads from the square `start` of `letters` {(x, y): letter} along one of its `runs`, or, `touching`,
+    from square to touching square, none used twice."""
     if letters.get(start) != answer[0]:
         return False
-    if way == "straight":
-        for by in STEPS:
-            at = start
-            for ch in answer[1:]:
-                at = step(at, by)
-                if letters.get(at) != ch:
-                    break
-            else:
-                return True
-        return False
-    if way == "stairs":
-        x, y = start   # right first: k // 2 squares down and the rest of k to the right after k steps
-        return all(letters.get((x + k - k // 2, y + k // 2)) == ch for k, ch in enumerate(answer))
+    if way != "touching":
+        return any(all(letters.get(sq) == ch for sq, ch in zip(run, answer)) for run in runs(way, start, len(answer), size))
 
     def go(at, i, used):
         return i == len(answer) or any(
@@ -263,19 +265,22 @@ def split_layings(at, answer, apart, size):
 
 def layings(puzzle, item, at):
     """Every way the page's rule lets the line `item` lie from its number's square `at`, each {square: its letters there}.
+    `cardinal`, `straight` and `stairs`: one of its runs.
     `quadrangle` (Listener 1124): an odd number's letters go in every other square along a row or column, an even one's
     diagonally, off the walls. `reflect` (3584): a straight line, back over itself from an edge, the later letter staying.
     `snooker` (2856): a straight line, off the cushions at 90 degrees, its last two letters in a pocket it ends in.
     `split` (2568): split_layings."""
     way, answer, size = way_of(puzzle), item["solution"], (puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"])
+    if way in RUNS:
+        return unique(dict(zip(run, answer)) for run in runs(way, at, len(answer), size) if agrees(run, answer))
     if way == "split":
         return unique(split_layings(at, answer, int(item["clue"]["enumeration"]), size))
     if way == "reflect":
-        runs = [reflected(at, by, len(answer), size) for by in STEPS]
-        return unique(dict(zip(run, answer)) for run in runs if len(set(run)) > 1)
+        lines = [reflected(at, by, len(answer), size) for by in STEPS]
+        return unique(dict(zip(run, answer)) for run in lines if len(set(run)) > 1)
     if way == "quadrangle" and int(re.match(r"\d+", item["label"])[0]) % 2:
-        runs = [[(at[0] + 2 * k * dx, at[1] + 2 * k * dy) for k in range(len(answer))] for dx, dy in STEPS if not dx * dy]
-        return unique(dict(zip(run, answer)) for run in runs if inside(run[-1], size))
+        lines = [[(at[0] + 2 * k * dx, at[1] + 2 * k * dy) for k in range(len(answer))] for dx, dy in STEPS if not dx * dy]
+        return unique(dict(zip(run, answer)) for run in lines if inside(run[-1], size))
     steps = [by for by in STEPS if (way == "snooker" or by[0] * by[1]) and inside(moved(at, by), size)]
     out = [dict(zip(run, answer)) for by in steps for run in rebounds(at, by, len(answer), size) if agrees(run, answer)]
     if way == "snooker":

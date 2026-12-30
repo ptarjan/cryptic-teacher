@@ -89,7 +89,10 @@ def preamble_lines(puzzle):
 
 #: What an `openGrid`'s way (tools/open_grid.py) asks of a line's answer in the grid.
 OPEN_WAYS = {
-    "straight": "Each answer reads in one straight line from the square of its number, on at the opposite edge.",
+    "cardinal": "Each answer reads in one straight line left, right, up or down from the square of its number, on at the opposite "
+                "edge.",
+    "straight": "Each answer reads in one straight line, in any of the eight directions, from the square of its number, on at "
+                "the opposite edge.",
     "stairs": "Each answer reads from the square of its number one square right, then one down, and so on in turn.",
     "touching": "Each answer reads from the square of its number to one touching it, and so on, no square twice.",
     "plain": "Each answer reads across or down, as its list is headed.",
@@ -128,6 +131,13 @@ PROVE_PATHS = ("Every line must cross another, and every letter of a row must be
                "nothing between two strokes, a letter a square: \"A/B//C\".")
 
 
+#: How a solve finds where the lines of a page of open_grid.LAID run.
+PLACE_LINES = ("WHERE THEY RUN: python3 tools/place_lines.py {id} --fill <your fill> takes the answers you have so far, any number of "
+               "them missing (none: leave --fill out), and prints the directions they force, the letters fixed, the pattern of each "
+               "unsolved line and any answers that contradict one another. Run it first and after each pass; once every "
+               "square is fixed, its rows are your fill's.")
+
+
 def line_lines(puzzle):
     """The clue lines of a `looseClues` puzzle, numbered as a fill names them, and how to name one."""
     if not puzzle.get("looseClues"):
@@ -145,6 +155,8 @@ def line_lines(puzzle):
            "CLUE LINES (the page ties each to no one light: finding its light is part of the solve). A light below with no "
            "clue of its own takes the number of the line it answers in its fill, \"line\": 3 (a list where it answers "
            "several); a line may run over two lights, each naming it, and every line that has an answer is used:"]
+    if traced and open_grid.way_of(puzzle) in open_grid.LAID:
+        out[0] = out[0].replace(" The lines:", " " + PLACE_LINES.format(id=puzzle["id"]) + " The lines:")
     for k, item in enumerate(puzzle["offGrid"], 1):
         if item.get("heading"):
             out.append(f"  {item['heading']}")

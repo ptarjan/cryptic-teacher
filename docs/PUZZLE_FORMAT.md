@@ -279,7 +279,7 @@ reads along its letters.
 2055's lines run left, right, up or down and on at the opposite edge), so that no light can be filed. It goes with
 `lightPaths: "line"`, `squareLabels` and `looseClues`: the entries are the runs of open squares along the rows, which hold
 the letters and have `"clue": {"lines": []}`, and every clue is an `offGrid` line that no entry names. `{"way":
-"straight"}` (on at the opposite edge) or `{"way": "touching"}` (from square to touching square) is what the page says of
+"cardinal"}` (left, right, up or down, on at the opposite edge), `{"way": "straight"}` (the same in any of eight directions, Listener 3363) or `{"way": "touching"}` (from square to touching square) is what the page says of
 a line's squares after its number, and a solved line is held to it. `{"way": "stairs"}` is right one square and down
 one in turn, right first, not past an edge. `true` says none: its letters are filed from the printed solution, or
 from a solve that proves the way, every line reading from its number by exactly one of `straight` and `stairs` and
@@ -315,6 +315,9 @@ the line's `solution` is the answer of eight letters and then the one of four, w
 line works out to its square's letter. Bars that are the solver's to find are not filed. The page shows no
 list of the rows. `tools/file_typed_pages.py` takes this route only for a page of `tools/data/listener_open_eye.tsv`, whose row quotes
 the preamble's words for it.
+
+`tools/place_lines.py` tells a solver which ways the lines can still run, from the printed numbers, the counts and the answers
+so far, on a page whose way has a finite list of layings (`open_grid.LAID`). Its packet names the tool.
 
 An entry has no stored id. Its id is `"<number>-<direction>"` ("16-across"),
 derived where it is needed (`groups.entry_id`, `entryId` in `app.js`); `group`
