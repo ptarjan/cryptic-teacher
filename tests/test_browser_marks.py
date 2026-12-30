@@ -30,7 +30,7 @@ const lift = (name) => {
   if (!m) throw new Error(`the app has no ${name}: if it now reads the shipped fields, drop it here`);
   return m[0];
 };
-const NAMES = ["entryId", "buildLeaderOf", "holderOf", "annOf", "clueAnswer", "cpToIdx", "blogAnn", "carrierNote", "wholeWord",
+const NAMES = ["entryId", "buildLeaderOf", "holderOf", "sharesLight", "annOf", "clueAnswer", "cpToIdx", "blogAnn", "carrierNote", "wholeWord",
   "clueText", "isLetter", "bestOccurrence", "wordplayQuoted", "definitionQuoted", "treeSpans", "treeIndicatorAts",
   "placedFragments", "unverifiedWords", "unverifiedNote"];
 const app = new Function("S", NAMES.map(lift).join("\n") + `\nreturn { ${NAMES.join(", ")} };`);
