@@ -106,11 +106,14 @@ def line_lines(puzzle):
     return [*out, f"  Lights with no line named yet: {', '.join(bare) or 'none'}", ""]
 
 
-def unclued_lines(puzzle, cross_of):
-    """The unclued lights, with the name a fill answers each by. `cross_of`: {square: [(entry id, its place there)]}."""
-    lights = groups.unclued(puzzle)
+def unclued_lines(puzzle):
+    """The unclued lights, with the name a fill answers each by."""
+    lights, cross_of = groups.unclued(puzzle), {}
     if not lights:
         return []
+    for e in puzzle["entries"]:
+        for i, cell in enumerate(groups.cells(e)):
+            cross_of.setdefault(cell, []).append((entry_id(e), i))
     out = ["UNCLUED LIGHTS (no clue; the preamble says what they are). Give the letters of one you have worked out as an "
            "answer in the fill (\"1-unclued\": {\"answer\": ...}); they are held to the crossings below:"]
     for uid, light in lights:
@@ -155,11 +158,7 @@ def packet(puzzle):
         f"{len(puzzle['entries'])} entries",
         "",
     ]
-    held = {}
-    for e in puzzle["entries"]:
-        for i, cell in enumerate(groups.cells(e)):
-            held.setdefault(cell, []).append((entry_id(e), i))
-    lines += preamble_lines(puzzle) + line_lines(puzzle) + unclued_lines(puzzle, held)
+    lines += preamble_lines(puzzle) + line_lines(puzzle) + unclued_lines(puzzle)
     cross = crossing_map(puzzle["entries"])
     by_id = {entry_id(e): e for e in puzzle["entries"]}
     # The answers the paper printed, where it printed some (a scan that kept
