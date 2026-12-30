@@ -265,7 +265,11 @@ line at its lights from the start and lists them in no other place (`puzzle_inte
 bending; its `label` is that. `R` after a number, where the page's own key says "R = reversed.", turns the light (`cells` from its far end
 back to the number). Typed `- [11 and 70, 43R] (German, French 4)` in `<id>.loose` under `# DOUBLE LIGHTS`, single lights as
 `A 20 [20R] the clue (6)` and `A 19 [19R., 64 down R] (19, 64D) the clue (5)` in `<id>.txt`, with `<id>.numbers`, all by two readers alike
-(`file_typed_pages.named_puzzle`).
+(`file_typed_pages.named_puzzle`). Two clues run together under two numbers with a count for each, "1,33 ... (7;7)" (Listener 3608), are
+such a line too, `"label": "1,33", "answers": 2, "lights": [["1-across"], ["33-across"]]`: typed `- [1,33] the two clues (7;7)` in
+`<id>.loose`, under `# ACROSS` and `# DOWN` where the page heads them so (which is how a number that starts a light each way is told),
+with `<id>.numbers`, and an empty `<id>.txt` if every clue is one of a pair. Each count must be its light's. Where the preamble leaves which answer
+goes in which light to the solver, the page is held.
 An entry's `chain: true` is one light through many squares (`cells`, with `lightPaths: "line"`) that holds the answers
 of two or more lines end to end, where the page says the words run on from one marked square to another (Genius No 251):
 its `clue.lines` are in the order the words run, no other light names them, and its letters are the lines' solutions

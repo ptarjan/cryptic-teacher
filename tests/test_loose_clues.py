@@ -73,9 +73,14 @@ def test_a_line_names_its_lights():
 
 
 def test_labels_that_name_lights():
-    assert typed.label_lights("11 and 70, 43R") == [[(11, "", None)], [(70, "", None), (43, "R", None)]]
-    assert typed.label_lights("*5R and 67-66") == [[(5, "R", None)], [(67, "", 66)]]
-    assert [typed.label_lights(label) for label in ("b", "3", "3, 4", None, "this and that")] == [None] * 5
+    def named(label, count=None):
+        return typed.label_lights({"label": label, "clue": {"text": "Words", **({"enumeration": count} if count else {})}})
+    assert named("11 and 70, 43R") == [[(11, "", None)], [(70, "", None), (43, "R", None)]]
+    assert named("*5R and 67-66") == [[(5, "R", None)], [(67, "", 66)]]
+    assert [named(label) for label in ("b", "3", "3, 4", None, "this and that")] == [None] * 5
+    # two numbers head a pair of clues run together only over a count for each (Listener 3608)
+    assert named("1,33", "7;7") == [[(1, "", None)], [(33, "", None)]] and named("1, 33.", "4,3;7") == named("1,33", "7;7")
+    assert named("1,33", "7,7") is None and named("1,33,4", "7;7") is None
 
 
 def test_a_page_of_named_lines_is_built():
@@ -99,6 +104,29 @@ def test_a_page_of_named_lines_is_built():
     assert puzzle_integrity.named_faults(puzzle, puzzle["offGrid"]) == []
     assert "no line names" in built(lines[:1])[2] and "names no one light at 9" in built([{**lines[0], "label": "4 and 9"}])[2]
     assert "no light starts at" in built(lines, {**numbers, (1, 0): 8})[2]
+
+
+def test_a_pair_headed_by_two_numbers_is_built_and_files():
+    import file_gale_listener as fgl
+    import reconstruct_grid as rg
+    rows = [".....", ".#.#.", ".....", ".#.#.", "....."]
+    numbers = {cells[0]: n for (n, _), cells in rg.light_cells(rows).items()}
+    lines = [{"heading": "ACROSS", "label": "1,5", "clue": {"text": "Works set to music I sang", "enumeration": "5;5"}},
+             {"label": "4 and 3D", "clue": {"text": "A tree and a bush"}},
+             {"heading": "DOWN", "label": "1,2", "clue": {"text": "Watchful head of state", "enumeration": "5;5"}}]
+
+    def built(lines, preamble="Clues are in pairs."):
+        laid = {"id": "listener-0", "number": 1, "name": "n", "date": HELD["date"], "source": HELD["source"], "clues": {}}
+        return typed.named_puzzle(fgl, laid, rows, copy.deepcopy(lines), numbers, {}, preamble, {})
+    puzzle, _, why = built(lines)
+    # 1 starts a light each way: the list's heading says which
+    assert why is None and [item["lights"] for item in puzzle["offGrid"]] == [
+        [["1-across"], ["5-across"]], [["4-across"], ["3-down"]], [["1-down"], ["2-down"]]], why
+    assert puzzle["offGrid"][0]["answers"] == 2 and puzzle_integrity.loose_faults(puzzle) == []
+    assert "at 1-across; 5-across" in "\n".join(solve_packet.line_lines(puzzle))
+    assert "counts 4 letters at 1-across, 5 squares" in built([{**lines[0], "clue": {"text": "x", "enumeration": "4;5"}}])[2]
+    assert "leaves which answer" in built(lines, "The two answers of a pair are entered in either order.")[2]
+    assert "names no one light at 1" in built([{k: v for k, v in lines[0].items() if k != "heading"}])[2]
 
 
 def test_a_light_marked_reversed_turns_and_one_named_by_two_numbers_bends():

@@ -2629,11 +2629,21 @@ def ladder_lines(lines, preamble):
 LINE_LIGHT = re.compile(r"[*\u2020\u2021\u00a7\u00b6]*(\d{1,2})([ADR]?)(?:[-\u2013\u2014](\d{1,2}))?")
 
 
-def label_lights(label):
-    """[[(number, letter, number run on to or None)]] an answer, a piece, of a clue line's `label` that names the lights of
-    two answers or more ("11 and 70, 43R"), or None."""
-    parts = [[LINE_LIGHT.fullmatch(piece) for piece in re.split(r"\s*,\s*", part)]
-             for part in re.split(r"\s+(?:and|&)\s+", (label or "").strip(" ."))]
+#: A preamble that leaves which answer of a pair goes in which of its two lights to the solver.
+EITHER_ORDER = re.compile(r"\b(?:in\s+either|in\s+any|not\s+(?:necessarily\s+)?in\s+(?:the\s+)?(?:same|correct|right|that|this)?)\s*order\b|"
+                          r"\bnot\s+necessarily\s+respectively\b", re.IGNORECASE)
+
+
+def label_lights(line):
+    """[[(number, letter, number run on to or None)]] an answer, a piece, of a clue `line` (an `offGrid` item) whose label
+    names the lights of two answers or more, or None: "11 and 70, 43R", or "1, 33" over a count for each, "(7;7)"
+    (Listener 3608), where a comma that parts no two counts joins the pieces of one answer."""
+    label = (line.get("label") or "").strip(" .")
+    split = re.split(r"\s+(?:and|&)\s+", label)
+    if len(split) == 1 and ";" in (count := (line.get("clue") or {}).get("enumeration") or "") \
+            and len(pieces := re.split(r"\s*,\s*", label)) == len(count.split(";")):
+        split = pieces
+    parts = [[LINE_LIGHT.fullmatch(piece) for piece in re.split(r"\s*,\s*", part)] for part in split]
     if len(parts) < 2 or not all(all(part) for part in parts):
         return None
     return [[(int(m[1]), m[2], m[3] and int(m[3])) for m in part] for part in parts]
@@ -2642,7 +2652,8 @@ def label_lights(label):
 def named_puzzle(fgl, laid, rows, lines, numbers, clues, preamble, groups):
     """(the puzzle, {light: (its new number, its new first cell)}, None) of a page whose clue `lines` each name their lights
     (label_lights; Listener 1429's double lights), on the typed grid `rows` with its printed `numbers`; or (None, {}, why). A
-    number alone is the light that starts there and has no clue in `clues`, or the only one. The lights in the second value
+    number alone is the light that starts there and has no clue in `clues`, or the only one, of the way its list is headed
+    ("ACROSS") and, where the line prints a count for each answer ("7;7"), as long as its own. The lights in the second value
     begin a square before their run (bend_lights, once the page's marks are laid)."""
     import reconstruct_grid as rg
     own = {f"{n}-{d}": cells for (n, d), cells in rg.light_cells(rows).items()}
@@ -2655,16 +2666,25 @@ def named_puzzle(fgl, laid, rows, lines, numbers, clues, preamble, groups):
         return None, {}, why
     clued, bent, marks, named = {*clues, *(t for g in groups.values() for t in g)}, {}, {}, []
 
-    def light_at(number, letter):
-        ways = [LETTERED[letter]] if letter in ("A", "D") else ["across", "down"]
+    def light_at(number, letter, size, headed):
+        ways = [LETTERED[letter]] if letter in ("A", "D") else [headed] if headed else ["across", "down"]
         found = [k for way in ways if (k := f"{number}-{way}") in to_usual]
-        return found if len(found) < 2 else [k for k in found if k not in clued]
+        found = found if len(found) < 2 else [k for k in found if k not in clued]
+        return found if len(found) < 2 or not size else [k for k in found if len(own[to_usual[k]]) == size]
+    altered, headed = source_rows.counts_altered(laid["id"], preamble), None
     for line in lines:
-        answers = []
-        for part in label_lights(line["label"]):
+        if "heading" in line:
+            said = {way for way in ("across", "down") if re.search(rf"\b{way}\b", line["heading"], re.IGNORECASE)}
+            headed = said.pop() if len(said) == 1 else None
+        answers, parts = [], label_lights(line)
+        sizes = [sum(map(int, re.findall(r"\d+", part))) for part in (line["clue"].get("enumeration") or "").split(";")]
+        sizes = sizes if len(sizes) == len(parts) and all(sizes) and not altered else [None] * len(parts)
+        if sizes[0] and EITHER_ORDER.search(preamble or ""):
+            return None, {}, f"held: {line['label']!r} names two lights, and the preamble leaves which answer goes in which to the solver"
+        for part, size in zip(parts, sizes):
             answers.append([])
             for number, letter, on in part:
-                found = light_at(on or number, letter)
+                found = light_at(on or number, letter, size if len(part) == 1 and not on else None, headed)
                 if len(found) != 1:
                     return None, {}, f"held: {line['label']!r} names no one light at {on or number}: {found or 'none'}"
                 light, cell = found[0], apart.get(number)
@@ -2679,6 +2699,8 @@ def named_puzzle(fgl, laid, rows, lines, numbers, clues, preamble, groups):
                     if re.search(rf"[*\u2020\u2021\u00a7\u00b6]{line_label}\b", line["label"]):
                         marks[light] = next(m[0] for m in LINE_LIGHT.finditer(line["label"]) if m[1] == str(number))
                 answers[-1].append(light)
+            if size and not any(on for _, _, on in part) and size != (cells := sum(len(own[to_usual[k]]) for k in answers[-1])):
+                return None, {}, f"held: {line['label']!r} counts {size} letters at {', '.join(answers[-1])}, {cells} squares"
         named.append(answers)
     if stray := sorted(set(apart) - {n for n, _ in bent.values()}):
         return None, {}, f"held: printed numbers no light starts at: {stray}"
@@ -7635,7 +7657,7 @@ def main(argv=None):
             joined, inside = cited_unclued(typings, typed_cells([*typed.values()], carried), own_lights(pid, own))
             joined = [g for g in joined if not laid["clues"].get(g[0], {}).get("group")]
             lay_told_groups(laid["clues"], joined, [light for _, light in joined])
-        if loose and carried and all(label_lights(line.get("label")) for line in loose):
+        if loose and carried and all(map(label_lights, loose)):
             groups = {k: c["group"] for k, c in laid["clues"].items() if c.get("group")}
             if len(carried) < 2 or len(typed) < 2 or any(v != carried[0] for v in carried[1:]) \
                     or any(g != [*typed.values()][0] for g in typed.values()):
