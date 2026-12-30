@@ -29,7 +29,7 @@ import sharded_table
 from clue_index import MIN_CLUES, THRESHOLD, ClueIndex, clue_keys, known_copy
 from integrity_dates import check_dates, date_of, dated_row, newest_today
 from puzzle_io import read_puzzle_view
-from puzzle_write import held_book_yields
+from puzzle_write import held_book_yields, pointed_reprint
 
 
 def _rel(path):
@@ -539,12 +539,27 @@ def unread_reprint(a, b):
     return kinds == {True, False} and None in [puzzle_paths.find(i) for i in (a, b)]
 
 
+def pointed_pair(a, b):
+    """puzzle_write.pointed_reprint of held ids `a` and `b`, the write gate's own test: renamed_ids.json
+    points the book at the newspaper puzzle, which was filed beside it."""
+    for paper, book in ((a, b), (b, a)):
+        if series_meta.parse_id(paper)[0] == series_meta.BOOK_SERIES or (path := puzzle_paths.find(paper)) is None:
+            continue
+        try:
+            if pointed_reprint(json.loads(Path(path).read_text(encoding="utf-8")), book):
+                return True
+        except (OSError, ValueError):
+            continue
+    return False
+
+
 def one_puzzle(a, b):
     """Whether held ids `a` and `b` are one puzzle printed twice, not a copy filed under a wrong id:
     reprints_agree, or a book file with no answer and no annotation beside the newspaper's own copy of
     every answer on one grid, which gives way (puzzle_write.unsolved_book_yields) and is retired by
-    fetch_puzzle.py --retire-yielded-books."""
-    return reprints_agree(a, b) or held_book_yields(a, b) is not None
+    fetch_puzzle.py --retire-yielded-books; or a book renamed_ids.json points at the newspaper puzzle
+    (pointed_pair)."""
+    return reprints_agree(a, b) or held_book_yields(a, b) is not None or pointed_pair(a, b)
 
 
 def duplicate_groups(groups, cache_only=False):

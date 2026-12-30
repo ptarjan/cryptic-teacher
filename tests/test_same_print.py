@@ -123,6 +123,11 @@ try:
     check("pointed: another paper is refused", refused(puzzle("times-8"), [held_book]), True)
     check("pointed: a differing answer is refused", refused(puzzle("times-7", {**full, 4: "OTHER"}), [held_book]), True)
     check("pointed: another grid is refused", refused(puzzle("times-7", full, n=9), [held_book]), True)
+    # The audit accepts what the write gate filed.
+    hold(puzzle("times-7"))
+    hold(puzzle("times-8"))
+    check("audit: the pointed pair is one puzzle", groups([["book-7", "times-7"]]), [])
+    check("audit: an unpointed paper still counts", groups([["book-7", "times-8"]]), [["book-7", "times-8"]])
 finally:
     puzzle_paths.PUZZLE_DIR = real_dir
     puzzle_write._CLUE_INDEX = None
