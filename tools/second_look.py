@@ -429,15 +429,20 @@ def look(puzzle, ask=call_claude):
     return look_bag([puzzle], ask)[0][0]
 
 
-def committed_puzzle(pid):
-    """The puzzle's file as HEAD holds it, or None when HEAD has none. Found in
+def committed_path(pid):
+    """Where HEAD holds the puzzle's file, or None when it has none. Found in
     HEAD, never by the tree's own file: a grid promoted from a clues-only record
     has none once its run is discarded, and that read as an error, so
     published() refused to reopen a light the look had just flagged (book-9058)."""
     folder = f"puzzles/{puzzle_paths.series_folder(pid)}/"
     names = subprocess.run(["git", "ls-tree", "-r", "--name-only", "HEAD", folder],
                            cwd=ROOT, capture_output=True, text=True, check=True).stdout.splitlines()
-    rel = next((n for n in names if n.endswith(f"/{pid}.json")), None)
+    return next((n for n in names if n.endswith(f"/{pid}.json")), None)
+
+
+def committed_puzzle(pid, rel=None):
+    """The puzzle's file as HEAD holds it, or None when HEAD has none. `rel`: its committed_path(), when known."""
+    rel = rel or committed_path(pid)
     if rel is None:
         return None
     return json.loads(subprocess.run(["git", "show", f"HEAD:{rel}"], cwd=ROOT, capture_output=True,

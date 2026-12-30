@@ -11,6 +11,8 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import copy
 import json
+import subprocess
+import tempfile
 from pathlib import Path
 
 import _path  # puts tools/ on sys.path
@@ -114,13 +116,42 @@ check("keep: answers and hints are HEAD's, both settled",
       and puzzle_io.puzzle_is_solved(out))
 
 # 6. The log feeds it; a puzzle tried MAX_BEGINS times is not tried again.
-S.committed_puzzle = lambda pid: head
+S.committed_puzzle = lambda pid, rel=None: head
+S.committed_path = lambda pid: None
 S.published = lambda pid: True
 lines = [json.dumps({"id": "a-1", "held": ["12-across"]}), json.dumps({"id": "a-2", "flagged": ["12-across"]}),
          json.dumps({"id": "a-3", "held": ["12-across"]})]
 lines += [json.dumps({"id": "a-3", "resolve": "begin"})] * F.MAX_BEGINS
 check("the log's held puzzles are the candidates, newest first, not one tried twice already",
       F.pending_ids(5, lines) == ["a-1"])
+
+# 6b. One found settled is not read again until its committed file is another.
+real = {n: getattr(S, n) for n in ("ROOT", "log_path", "committed_path", "committed_puzzle")}
+with tempfile.TemporaryDirectory() as d:
+    repo = Path(d)
+
+    def git(*args):
+        subprocess.run(["git", "-C", d, "-c", "user.name=t", "-c", "user.email=t@example.com", *args], check=True, capture_output=True)
+
+    def commit(pid, puzzle):
+        (repo / f"{pid}.json").write_text(json.dumps(puzzle))
+        git("add", "-A")
+        git("commit", "-q", "-m", pid)
+    git("init", "-q")
+    done = F.settled(head, {"12-across": "", "16-across": ""}, {"12-across": entry(head, "12-across")["solution"], "16-across": old16})
+    commit("a-1", head)
+    commit("a-2", done)
+    asked = []
+    S.ROOT, S.log_path = repo, lambda: repo / ".second_look.jsonl"
+    S.committed_path = lambda pid: asked.append(pid) or f"{pid}.json"
+    S.committed_puzzle = lambda pid, rel=None: json.loads((repo / rel).read_text())
+    lines = [json.dumps({"id": p, "held": ["12-across"]}) for p in ("a-1", "a-2")]
+    got = [(F.pending_ids(5, lines), asked.copy(), asked.clear())[:2] for _ in range(2)]
+    check("both are read once, then only the one with a light left", got == [(["a-1"], ["a-2", "a-1"]), (["a-1"], ["a-1"])])
+    commit("a-2", head)
+    check("a file committed since is judged again", F.pending_ids(5, lines) == ["a-2", "a-1"])
+for name, was in real.items():
+    setattr(S, name, was)
 
 # 7. A changed light goes to a model-solved reprint partner that holds the old answer (and its hint).
 merged, _ = F.merge_plan(head, run_with({"12-across": entry(head, "12-across")["solution"], "16-across": new16}), "p", ok)
