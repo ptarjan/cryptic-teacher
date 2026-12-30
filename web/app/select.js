@@ -324,6 +324,11 @@ import { refreshAll } from "./open.js";
       return Array.from({ length: ends[1] - ends[0] + 1 }, (_, i) => (m[1] ? [m[1] - 1, ends[0] + i] : [ends[0] + i, names.indexOf(m[4])]));
     }
     const printed = S.P.squareLabels, bars = S.P.bars;
+    // a number and a letter in the first square, "1 A": the row has the one of the kind the next row prints, the column the other
+    const nameIn = (u, v, across) => {
+      const said = printed[v][u].split(" "), beside = across ? (printed[1] || [])[0] : printed[0][1];
+      return said[said.length > 1 && !/^\d+$/.test(beside || "") ? 1 : 0];
+    };
     const named = (way) => {
       const across = way === "across", [x, y, w, h] = S.P.openGrid[way] || [0, 0, cols, rows];
       const lines = Array.from({ length: across ? h : w }, (_, i) => Array.from({ length: across ? w : h }, (__, j) =>
@@ -334,7 +339,7 @@ import { refreshAll } from "./open.js";
       lines.forEach((squares) => squares.forEach(([u, v], i) => {
         if (!printed[v][u]) return;
         const end = S.P.openGrid.whole ? -1 : squares.findIndex(([p, q], j) => j >= i && bars && (across ? "r+" : "b+").includes(bars[q][p]));
-        out.push([printed[v][u], squares.slice(i, end < 0 ? undefined : end + 1)]);
+        out.push([nameIn(u, v, across), squares.slice(i, end < 0 ? undefined : end + 1)]);
       }));
       return sides.length || printed.some((row) => row.some(Boolean)) ? out : lines.map((squares, i) => [String(i + 1), squares]);
     };

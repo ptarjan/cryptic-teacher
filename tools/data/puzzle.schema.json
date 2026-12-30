@@ -441,6 +441,15 @@
        "description": "The same for the columns the down list clues.",
        "type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "integer", "minimum": 0}
       },
+      "unclued": {
+       "description": "An `edge` page whose preamble speaks of unclued rows or columns without naming them (Listener 3832): by list, the name of every line with no clue.",
+       "type": "object",
+       "additionalProperties": false,
+       "properties": {
+        "across": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        "down": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+       }
+      },
       "stops": {
        "description": "`cardinal` and `straight` only: a line ends at an edge, and does not go on at the opposite one (Listener 3273).",
        "const": true

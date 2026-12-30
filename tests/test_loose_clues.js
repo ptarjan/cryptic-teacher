@@ -157,6 +157,9 @@ main(async () => {
   check(bySquare.join("|") === "0,1 1,1|1,0 1,1", "or from the square that prints its name to the bar: " + bySquare.join("|"));
   pickLine(S.byId["2-offgrid"], true);
   check(spot(S.cur) === "1,0" && S.cur.dir === "down", "and typing goes the way the line runs: " + S.cur.dir);
+  const both = flat(2, 2, { openGrid: { way: "edge", order: "printed", whole: true }, bars: ["r.", ".."], squareLabels: [["1 A", "B"], ["2", ""]] },
+    [["1", "Across"], ["2"], ["A", "Down"], ["B"]]);
+  check(both.join("|") === "0,0 1,0|0,1 1,1|0,0 0,1|1,0 1,1", "or two names in the first square, its row's and its column's: " + both.join("|"));
   const byCount = flat(3, 2, { openGrid: { way: "edge", order: "first", wraps: true } }, [["1", "Across"], ["1"], ["2"], ["3", "Down"]]);
   check(byCount.join("|") === "0,0 1,0 2,0||0,1 1,1 2,1|2,0 2,1", "or of its count, a second clue under a name none: " + byCount.join("|"));
   // a page whose answers go on over the edge (openGrid `wraps`): so does typing, and backspace

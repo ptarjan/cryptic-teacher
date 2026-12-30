@@ -514,6 +514,47 @@ def test_a_square_name_with_no_clue_passes_only_where_the_page_says_so_and_anoth
     assert open_grid.faults(told) == missing
 
 
+def test_a_number_and_a_letter_in_the_first_square_name_its_row_and_its_column():
+    at = {(0, 0): "1 A", (0, 1): "B", (0, 2): "C", (1, 0): 2}
+    keys = {"1-across": "2", "2-across": "3", "A-down": "2", "B-down": "2", "C-down": "2"}
+    p = named([".r.", "..."], at, keys, "edge printed whole")
+    assert p["squareLabels"][0] == ["1 A", "B", "C"] and open_grid.faults(p) == []
+    assert [squares for _, _, squares, _ in open_grid.edge_lines(p)][::2] == [[(0, 0), (1, 0), (2, 0)], [(0, 0), (0, 1)], [(2, 0), (2, 1)]]
+    lost = named([".r.", "..."], at, {k: v for k, v in keys.items() if k != "A-down"}, "edge printed whole")
+    assert open_grid.faults(lost) == ["openGrid edge: A down has no clue"]
+    # both names of one kind, a gap in the numbers, letters out of order, or the pair in another square
+    for odd in ({(0, 1): 3}, {(1, 0): "D"}, {(1, 0): 3}, {(0, 2): "B"}, {(1, 1): "3 E"}, {(0, 0): 1, (0, 1): "1 B"}):
+        assert open_grid.faults({**p, "squareLabels": typed.print_labels([".r.", "..."], {**at, **odd})}), odd
+
+
+def test_unclued_lines_the_preamble_does_not_name_are_declared_and_counted():
+    keys = {f"{n}-down": "2" for n in "ac"} | {"1-across": "2"}
+    edges = {"top": {"labels": [*"abcd"]}, "left": {"labels": ["1", "2"]}}
+    told = "The unclued columns each contain two words; the unclued across entry is a surname."
+
+    def held(preamble, way, keys=keys):
+        return open_grid.faults({**named(["...."] * 2, {}, keys, way), "edgeLabels": edges, "preamble": preamble})
+    assert held(told, "edge any") == ["openGrid edge: 2 across has no clue", "openGrid edge: b down has no clue", "openGrid edge: d down has no clue"]
+    whole = "edge any unclued-across=2 unclued-down=b,d"
+    assert held(told, whole) == [] and held(told.replace("The unclued", "The two unclued"), whole) == []
+    # a clue lost in typing is a line the page did not declare
+    assert "those with no clue are b, c, d" in held(told, whole, {"a-down": "2", "1-across": "2"})[0]
+    assert "those with no clue are b, d" in held(told, "edge any unclued-across=2 unclued-down=b,c,d")[0]
+    # as many as the preamble says: its number, one, or more than one
+    assert "2 unclued down, and the preamble says 'The three unclued columns'" in held(told.replace("The unclued", "The three unclued"), whole)[0]
+    assert "2 unclued down" in held(told.replace("columns each contain", "column contains"), whole)[0]
+    assert "1 unclued across" in held(told.replace("entry is", "entries are"), whole)[0]
+    assert "says nothing of unclued lines down" in held("The unclued across entry is a surname.", whole)[0]
+    assert "No clue is given to column b, d." in "\n".join(
+        solve_packet.line_lines({**named(["...."] * 2, {}, keys, whole), "edgeLabels": edges, "preamble": told}))
+    for wrong in ("edge any unclued-down=", "edge any unclued-down=b, unclued-down=d", "edge any unclued-down=b unclued-down=d"):
+        try:
+            open_grid.typed_way(wrong)
+        except ValueError:
+            continue
+        raise AssertionError(wrong)
+
+
 def test_the_rows_of_a_torus_are_counted_and_a_second_clue_is_of_another_row():
     keys = {f"{n}-across{more}": "2" for n in (1, 2, 3) for more in ("", "-2")} | {f"{n}-down": "3" for n in range(1, 6)}
     p = named(["....."] * 3, {}, keys, "edge first wraps")

@@ -359,6 +359,7 @@ def edge_said(puzzle):
     said = puzzle["openGrid"]
     parts = [f"The {'rows' if way == 'across' else 'columns'} clued are those of the {cols} by {rows} squares from column {x}, row {y} (from 0)."
              for way in ("across", "down") if way in said for x, y, cols, rows in [said[way]]]
+    parts += [f"No clue is given to {'row' if way == 'across' else 'column'} {', '.join(names)}." for way, names in (said.get("unclued") or {}).items()]
     return " ".join(["", EDGE_ORDERS.get(said.get("order"), ""), *(["The row or column a line names is the one its answer begins in: where it does not fit, it goes on at the start of the "
                         "next row or column" + (", and from the last to the first." if said.get("wraps") else ", and none goes past the last.")]
                        if said.get("runsOn") else ["A row or column goes on over the edge to its other end."] if said.get("wraps") else []),

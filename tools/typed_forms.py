@@ -87,6 +87,7 @@ import enumeration
 import file_held_copies as held_copies
 import grid_lights
 import lettered
+import open_grid
 import preamble_grants
 import puzzle_integrity
 import quotes
@@ -179,7 +180,8 @@ def numbers_of(path):
     """{(row, col): number} of a reader's <id>.numbers ("number row col" a line, 0-based: the numbers the page prints in
     its cells), or None where there is none or a line is not three whole numbers naming a cell once. A letter the page prints
     in a light's first square in place of a number ("A 5 8", Listener 4223; "a 0 3", 4177; "aa 7 2") is held as that letter, and
-    a capital and a small one in one square, a line each, as "A a" (tools/lettered.py)."""
+    a capital and a small one in one square, a line each, as "A a" (tools/lettered.py); so are a number and a letter, "1 A", the
+    names of a row and a column that begin there (open_grid.CORNER), for an `edge` page alone."""
     if not path.exists():
         return None
     out = {}
@@ -190,7 +192,7 @@ def numbers_of(path):
         at, said = (int(words[1]), int(words[2])), int(words[0]) if words[0].isdigit() else words[0]
         if at in out:
             said = " ".join(sorted((str(out[at]), str(said))))    # a capital sorts before a small letter
-            if len(lettered.names(said)) != 2:
+            if len(lettered.names(said)) != 2 and not open_grid.CORNER.fullmatch(said):
                 return None
         out[at] = said
     return out or None

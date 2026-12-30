@@ -7924,6 +7924,10 @@ def file_lists(args):
         if bad := not layers and next((p.name for name in sorted(typed) if (p := args.lists / f"listener-{number}.{name}.numbers").exists()
                         and p.read_text(encoding="utf-8").strip() and numbers_of(p) is None), None):
             return None, f"held: {bad}: a line is not a number or a letter, its row and its column"
+        if not (way := opened.get(f"listener-{number}", ("", ""))[1]).startswith("edge") and (bad := next((p.name for name in sorted(typed)
+                if (p := args.lists / f"listener-{number}.{name}.numbers").exists()
+                and any(open_grid.CORNER.fullmatch(str(n)) for n in (numbers_of(p) or {}).values())), None)):
+            return None, f"held: {bad}: a number and a letter in one square are a row's name and a column's, and the page is no `edge` one, {way!r}"
         shapes, why = shape_values(outlined.get(f"listener-{number}", {}))
         if why:
             return None, why

@@ -616,8 +616,11 @@ order of the clues or, where the label says "R", in reverse. `{"way": "dial"}` (
 on from the line before; a solved line reads inwards under the arrow, past the squares left empty. `{"way": "edge", "order": "any"}`
 is a page whose clues each name a row or a column, with one line or several to each: a line's `label`, under a heading of Across, Rows, Down
 or Columns where a name could be either, is the one `edgeLabels` has at its end (Listener 4252), or what its first square prints
-(`squareLabels`, whence it runs to the next bar: Listeners 2604, 4177), or, on a page that prints neither, its count (Listener 3852).
-A row or column the preamble calls unclued ("except column 20, which is unclued") needs no clue. Two clues of one name are two lines of the same `label`; a clue to several answers is one line, whose `solution` is their letters as
+(`squareLabels`, whence it runs to the next bar: Listeners 2604, 4177; a first square that names both its row and
+its column has the two with a space between, "1 A", 3586), or, on a page that prints neither, its count (Listener 3852).
+A row or column the preamble calls unclued ("except column 20, which is unclued") needs no clue. Where the preamble tells of unclued
+lines and does not name them ("The unclued columns", "the unclued across entry", Listener 3832), `"unclued": {"across": ["6"], "down": ["b", "d", "n"]}`
+does: exactly the lines with no clue, and as many as the preamble says, one, several or its number (`open_grid.unclued_faults`). Two clues of one name are two lines of the same `label`; a clue to several answers is one line, whose `solution` is their letters as
 the grid has them. `order` is always there: `printed` where the answers stand in the order of their clues, `any` where the page does
 not say, `first` where only the first clue is of the row it names and each other one of a row the solver finds. `"wraps": true` is
 lines that go on over the edge, `"runsOn": true` a page whose clues stand under the row or column their answers begin in, one that does
@@ -661,7 +664,7 @@ the line's `solution` is the answer of eight letters and then the one of four, w
 line works out to its square's letter. Bars that are the solver's to find are not filed. The page shows no
 list of the rows. `tools/file_typed_pages.py` takes this route only for a page of `tools/data/listener_open_eye.tsv`, whose row quotes
 the preamble's words for it, or, with no row, for one whose preamble and headings say its across clues go by row (`row_way`: Listeners 2780 and 3466). The row's `way` is the word above, and for `edge` the order, `wraps` and the parts after it: `edge first wraps`, `edge printed runs-on`, `edge any plain=across whole`,
-`edge any across=0,0,9,9 down=10,0,9,9`, or for `cardinal`, `straight` and `heading` what stands beside it: `straight stops`,
+`edge any across=0,0,9,9 down=10,0,9,9`, `edge any unclued-across=6 unclued-down=b,d,n`, or for `cardinal`, `straight` and `heading` what stands beside it: `straight stops`,
 `cardinal stops unprinted`, `heading unprinted`, `plain wraps` (`open_grid.typed_way`). Such a page is typed by two readers as `listener-<n>.<reader>.json` and
 `.grid`, a `.numbers` for what squares print ("4 0 7": the number or letter, its row and column from 0), and a `.loose` where its
 list has headings of its own; for `plain`, `either` and `sum` the `.numbers` become `marked` text.

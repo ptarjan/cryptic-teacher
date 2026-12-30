@@ -78,6 +78,8 @@ BENT_MOST, BENT_STEPS = 400, 6000
 TRACED = (None, "path", "points", "chess", "compass", *BENT, *RUNS, "quadrangle", "strips")
 #: The ways of a page whose diagram gives no line its place.
 EMPTY = ("plain", "either", "string", "cyclic", "dial", "edge", "sum")
+#: A number and a letter in one square: the names of the row and of the column that begin there, on an `edge` page (corner_faults).
+CORNER = re.compile(r"\d{1,2} [A-Za-z]")
 #: What an `edge` page says of the clues that share a name: `printed`, their answers stand in the order of the clues; `any`,
 #: it does not say; `first`, the first is of the line it names, and each other one of a line the solver finds (Listener 3852).
 ORDERS = ("printed", "any", "first")
@@ -602,7 +604,8 @@ def cyclic_faults(puzzle):
 def typed_way(text):
     """The `openGrid` a row of tools/data/listener_open_eye.tsv says: its way, "" for a page that says none (true), and after
     `edge` the order of the clues that share a name, "wraps" where a line goes on over the edge, and the part of the grid a
-    list is read in, as its first column and row and its size: "edge any across=0,0,9,9 down=10,0,9,9".
+    list is read in, as its first column and row and its size: "edge any across=0,0,9,9 down=10,0,9,9". `unclued-down=b,d,n` names
+    the lines of a list the preamble says are unclued without saying which (unclued_faults).
     After another way, its OPTIONS: "cardinal stops unprinted", "plain morse". ValueError for anything else."""
     if not text:
         return True
@@ -627,6 +630,8 @@ def typed_way(text):
             out["plain"] = word[6:]
         elif m := re.fullmatch(r"(across|down)=(\d+),(\d+),(\d+),(\d+)", word):
             out[m[1]] = [int(n) for n in m.groups()[1:]]
+        elif (m := re.fullmatch(r"unclued-(across|down)=([^,\s]+(?:,[^,\s]+)*)", word)) and m[1] not in out.get("unclued", ()):
+            out.setdefault("unclued", {})[m[1]] = m[2].split(",")
         else:
             raise ValueError(f"no word of an edge page: {word!r}")
     if "order" not in out:
@@ -647,6 +652,35 @@ def edge_lists(puzzle):
     return out
 
 
+def corner_faults(puzzle):
+    """What is wrong with a number and a letter in one square of an `edge` page (Listener 3586 prints "1" and "A" in its first): it is
+    the first square of both the rows and the columns, and each other row's first square prints a name of the one kind, each other
+    column's one of the other, the numbers running 1, 2, 3 ... and the letters in the order of the alphabet."""
+    names = puzzle["squareLabels"]
+    if not any(CORNER.fullmatch(name) for row in names for name in row):
+        return []
+    if sum(bool(CORNER.fullmatch(name)) for row in names for name in row) != 1 or not CORNER.fullmatch(names[0][0]):
+        return ["openGrid edge: a number and a letter in one square are the names of the first row and the first column, in the first square"]
+    number, letter = names[0][0].split()
+    row, column = names[0][1:], [line[0] for line in names[1:]]
+    counted, by_letter = (row, column) if "".join(row).isdigit() else (column, row)
+    if [number, *counted] != [str(n) for n in range(1, len(counted) + 2)] or not all(re.fullmatch("[A-Za-z]", name) for name in by_letter) \
+            or [letter, *by_letter] != sorted({letter, *by_letter}):
+        return [f"openGrid edge: the first square prints {names[0][0]!r}, and the rows and the columns are not named one by the numbers, "
+                "the other by the letters, in order"]
+    return []
+
+
+def square_name(puzzle, x, y, way):
+    """The name a square prints for a line of an `edge` page that runs `way`: all it prints, or where that is a number and a letter the one
+    of the kind the next line's first square has (corner_faults)."""
+    said = puzzle["squareLabels"][y][x]
+    if not CORNER.fullmatch(said):
+        return said
+    beside = [line[0] for line in puzzle["squareLabels"][1:]] if way == "across" else puzzle["squareLabels"][0][1:]
+    return said.split()[0 if "".join(beside[:1]).isdigit() else 1]
+
+
 def edge_names(puzzle, way):
     """[(name, squares)] of the lines of an `edge` page that run `way`, in the part of the grid that list is read in. A line's
     name is what the page prints at the end of its row or column (`edgeLabels`), or in its first square, whence it runs to the
@@ -662,7 +696,7 @@ def edge_names(puzzle, way):
     edges = [labels[y if across else x:] for side in (("left", "right") if across else ("top", "bottom"))
              if (labels := ((puzzle.get("edgeLabels") or {}).get(side) or {}).get("labels"))]
     out = [(name, line) for k, line in enumerate(lines) for name in dict.fromkeys(e[k] for e in edges) if name]
-    printed = [(line[k:], name) for line in lines for k, (i, j) in enumerate(line) if (name := puzzle["squareLabels"][j][i])]
+    printed = [(line[k:], name) for line in lines for k, (i, j) in enumerate(line) if (name := square_name(puzzle, i, j, way))]
     # with no bars, and each of the lines named in its first square, the names further along are those of the lines that cross (3748)
     if not any(set(row) - {"."} for row in bars or []) and all(puzzle["squareLabels"][line[0][1]][line[0][0]] for line in lines):
         printed = [(line, name) for line, name in printed if len(line) == (cols if across else rows)]
@@ -710,6 +744,32 @@ def told_unclued(puzzle, name, way):
     """Whether the preamble says that the row or the column `name` has no clue ("except column 20, which is unclued")."""
     kind = r"(?:row|rank)" if way == "across" else r"(?:column|file)"
     return bool(re.search(rf"\b{kind}\s+{re.escape(name)}\b[^.;:)]{{0,40}}\bunclued\b", puzzle.get("preamble") or "", re.IGNORECASE))
+
+
+#: The preamble's words for unclued lines it does not name, by the list they are missing from: "The unclued columns each contain
+#: two words", "the unclued across entry is a relevant surname" (Listener 3832), "the three unclued rows".
+UNCLUED_LINES = {way: re.compile(rf"\bthe\s+(?:{unclued_counts.COUNT}\s+)?un-?clued\s+(?:{kinds}|{way}\s+{unclued_counts.LIGHTS})\b", re.IGNORECASE)
+                 for way, kinds in (("across", "rows?|ranks?"), ("down", "columns?|files?"))}
+
+
+def unclued_faults(puzzle, bare):
+    """What is wrong with the lines an `edge` page says the preamble leaves unclued without naming them (`unclued`, {list: names}).
+    `bare`: {list: the names with no clue}. The names declared are those, every one and no other, so a clue lost in typing shows;
+    the preamble speaks of unclued lines of that list, and of as many as it says: the number it gives, one where it says "column"
+    or "entry", two or more where it says "columns"."""
+    out, said = [], puzzle["openGrid"].get("unclued") or {}
+    for way, names in said.items():
+        if way not in UNCLUED_LINES or not names or len(set(names)) != len(names):
+            return ["openGrid edge: `unclued` is {across or down: the names of its lines with no clue, each once}"]
+        found = list(UNCLUED_LINES[way].finditer(preamble_grants.stated(puzzle)))
+        many = {unclued_counts.number(m[1]) if m[1] else 0 if m[0].lower().endswith("s") else 1 for m in found}
+        if not found:
+            out.append(f"openGrid edge: the preamble says nothing of unclued lines {way}")
+        elif sorted(names) != sorted(bare[way]):
+            out.append(f"openGrid edge: `unclued` {way} names {', '.join(names)}, and those with no clue are {', '.join(bare[way]) or 'none'}")
+        elif any(len(names) != n if n else len(names) < 2 for n in many):
+            out.append(f"openGrid edge: {len(names)} unclued {way}, and the preamble says {found[0][0]!r}")
+    return out
 
 
 def told_mentioned(puzzle, name):
@@ -766,6 +826,8 @@ def edge_faults(puzzle):
             0 <= said[way][0] < said[way][0] + said[way][2] <= size["cols"]
             and 0 <= said[way][1] < said[way][1] + said[way][3] <= size["rows"])]:
         return [f"openGrid edge: the part {off[0]} is read in is not in the grid"]
+    if corner := corner_faults(puzzle):
+        return corner
     lines = edge_lines(puzzle)
     out = [f"openGrid edge: {item.get('label') or f'line {k}'} {at or ''}".rstrip() + " names no one row or column"
            for k, (item, at, squares, _) in enumerate(lines, 1) if not squares and not (at and at == said.get("plain"))]
@@ -774,12 +836,14 @@ def edge_faults(puzzle):
     clued = {(at, item.get("label")) for item, at, _, _ in lines}
     names = {way: [name for name, _ in edge_names(puzzle, way)] for way in ("across", "down")}
     # A name printed in a square is of a line across, down or both, as the lists say.
-    squared = {name for row in puzzle["squareLabels"] for name in row}
+    squared = {name for row in puzzle["squareLabels"] for label in row for name in label.split() or [""]}
     # where answers run on, one from the row before may fill a row in which none begins
-    out += [f"openGrid edge: {name} {way} has no clue" for way in (() if said.get("runsOn") else names) if any(at == way for at, _ in clued)
-            for name in dict.fromkeys(names[way]) if (way, name) not in clued
-            and not (name in squared and any(label == name for _, label in clued)) and not told_unclued(puzzle, name, way)
-            and not (name in squared and told_mentioned(puzzle, name))]
+    bare = {way: [name for name in dict.fromkeys(names[way]) if (way, name) not in clued
+                  and not (name in squared and any(label == name for _, label in clued)) and not told_unclued(puzzle, name, way)
+                  and not (name in squared and told_mentioned(puzzle, name))]
+            if not said.get("runsOn") and any(at == way for at, _ in clued) else [] for way in names}
+    out += unclued_faults(puzzle, bare)
+    out += [f"openGrid edge: {name} {way} has no clue" for way in names if way not in (said.get("unclued") or ()) for name in bare[way]]
     if out or not all(e.get("solution") for e in puzzle["entries"]):
         return out
     letters = {sq: part for e in puzzle["entries"] for sq, part in zip(cells(e), parts(e))}
