@@ -321,6 +321,7 @@ KEY_TAGS = {
         "label": NO_TAG + "how a loose clue list is laid out",
         "alteration": "altered",
         **dict.fromkeys(("clue", "solution", "solutionConfidence", "annotation"), _PLAIN),
+        "annotationWithheld": _BOOKKEEPING,
         "noAnswer": NO_TAG + "a line with nothing to solve",
         "notEntered": "off-grid",
         "path": NO_TAG + "where a solve found the line; its puzzle is `winding` by its openGrid",

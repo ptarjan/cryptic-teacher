@@ -22,6 +22,7 @@ import grid_parts
 import grids_apart
 import page_puzzle
 import puzzle_integrity
+import puzzle_paths
 import puzzle_schema
 import puzzle_tags
 import reconstruct_grid
@@ -65,6 +66,7 @@ def filed(folder, patch, txt=None, parts=PARTS, grid=GRID, at=AT, preamble="The 
             (folder / "typed" / reader / f"{PID}.{end}").write_text(text, encoding="utf-8")
     (folder / "repo" / "puzzles" / "listener").mkdir(parents=True)
     patch.setattr(fa, "ROOT", folder / "repo")
+    patch.setattr(puzzle_paths, "PUZZLE_DIR", folder / "repo" / "puzzles")  # else its date and clues are held to every filed puzzle's
     patch.setattr(held, "filed_ids", lambda *a, **k: set())
     patch.setattr(grids_apart, "page_grids", lambda path, sha: [])
     (folder / "away.json").write_text(json.dumps({PID: ["the picture"]}))

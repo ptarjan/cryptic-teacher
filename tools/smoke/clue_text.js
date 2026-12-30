@@ -137,7 +137,7 @@ const listing = () => listed || (listed = T.FULL
       assert(annotatedInIndex.get(puz.id) === (answerable.every((e) => e.annotation || withheldStands(e))
         && puz.entries.flatMap((e) => e.alsoLeads || []).every((h) =>
           !hasWords((h.clue || {}).text || "") || h.annotation || withheldStands({ clue: {}, ...h }))
-        && (puz.offGrid || []).every((item) => item.annotation || item.noAnswer)),
+        && (puz.offGrid || []).every((item) => item.annotation || item.noAnswer || withheldStands(item))),
         `${puz.id}: index 'annotated' should count only the clues that can be annotated`);
     }
   });

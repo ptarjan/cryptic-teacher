@@ -12,6 +12,9 @@
 # passes then, the run says so in a warning annotation ("list it in tests/needs_index.txt"):
 # the cost of a miss is the script's early seconds, not a red run. One that fails both
 # times is red.
+#
+# A script that writes in tools/data and puts it back is listed too: a file there newer than the index makes the index
+# read as stale (test_round_reads.py's plan rewrites shape_reannotate/, run 52790076171).
 tests/test_anagram_line.js
 tests/test_app_tab_pages.js
 tests/test_block_confirm.js
@@ -47,6 +50,7 @@ tests/test_puzzle_tag_badges.js
 tests/test_quotes.js
 tests/test_reprints.js
 tests/test_resume_view.js
+tests/test_round_reads.py
 tests/test_save_grid.js
 tests/test_share_url.js
 tests/test_shared_lights.js

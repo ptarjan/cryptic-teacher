@@ -639,6 +639,8 @@ const { clueWord, walkthroughNames, indicatorMarked } = require("./clue_checks.j
       // The solved tick sits with the tag, not with the words: it is a mark
       // ABOUT the clue, so it is stripped for the same reason the tag is.
       html = html.replace(/^\s*<span class="clue-done[^"]*"[^>]*>[\s\S]*?<\/span>/, "");
+      // So is the mark the page prints at the clue's number for its type (`typeMark`, marks.js typeMarkHTML).
+      html = html.replace(/<b class="type-mark">[^<]*<\/b> /, "");
       // A mark in the picker clue also says whether it is an end of its run
       // (data-edge — see markUp), which is about how it PAINTS and says nothing
       // about which part of the clue it is. Read the class and skip the rest.
