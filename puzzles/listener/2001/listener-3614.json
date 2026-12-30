@@ -6,6 +6,13 @@
  "date": "2001-04-21",
  "preamble": "Each clue contains an extraneous word. Of the answer suggested by the residual clue, only the initial letter is entered at the numbered space; the rest must be entered in another space that will precisely accommodate it. To afford some guidance, the initial letter of the extraneous word will be found at the end of the corresponding numbered space. The final letters of the extraneous words spell out a quotation from a popular song. Another quotation from the same song appears in the perimeter, the unchecked letters of which may be rearranged to spell out: HE'LL BEAR HELL AT MONS.",
  "preambleGrants": [],
+ "messages": [
+  {
+   "text": "YOU'LL GET NO PROMOTION THIS SIDE OF THE OCEAN",
+   "kind": "clue",
+   "order": "clues"
+  }
+ ],
  "dimensions": {
   "cols": 13,
   "rows": 13
@@ -34,8 +41,14 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-30",
+  "check": "37 entries, 62 crossings, 0 conflicts"
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "unclued": [
   {
    "cells": [
@@ -273,6 +286,57 @@
    "length": 6,
    "clue": {
     "text": "Pine forest in Murmansk economy"
+   },
+   "solution": "UAMALE",
+   "alteration": {
+    "from": "URMAN",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "U"
+     },
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pine forest",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 12,
+       "note": "in says the wanted letters sit inside the text that follows, in one unbroken run"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Murmansk",
+       "at": 15
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The northern Russian port of Murmansk lives off its timber.",
+     "walkthrough": "'Economy' is the extraneous word here. Without it the clue is as short as it looks, and the Russian port is there for its spelling, not its map position.",
+     "definitionFit": "This is a Siberian Tatar word, found in big dictionaries, for a swampy tract of conifers."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Murmansk"
+    },
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "Y",
+     "at": 30
+    }
    }
   },
   {
@@ -285,6 +349,75 @@
    "length": 5,
    "clue": {
     "text": "So-so gear changing includes too much throttle"
+   },
+   "solution": "GRRAS",
+   "alteration": {
+    "from": "GAROTTE",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "G"
+     },
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "throttle",
+      "at": 38
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "includes",
+       "at": 20,
+       "note": "includes means takes in, so one part goes within another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "changing",
+         "at": 11,
+         "note": "changing means altering, so the letters concerned go into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "gear",
+         "at": 6
+        }
+       ]
+      },
+      {
+       "words": "too much",
+       "at": 29,
+       "gives": "OTT",
+       "note": "OTT is short for 'over the top', meaning excessive"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A mediocre gearbox needs far too many revs whenever the driver shifts.",
+     "walkthrough": "'So-so' is the extraneous word. The motoring picture hides a violent sense of 'throttle', to choke somebody.",
+     "definitionFit": "Both are verbs for strangling a person, or nouns for the windpipe-squeezing act."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "throttle"
+    },
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "O",
+     "at": 4
+    }
    }
   },
   {
@@ -297,6 +430,74 @@
    "length": 4,
    "clue": {
     "text": "Pulling handle, drink last of keg Löwenbrau"
+   },
+   "solution": "LARL",
+   "alteration": {
+    "from": "LUGGING",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "L"
+     },
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pulling",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "handle",
+       "at": 8,
+       "gives": "LUG",
+       "note": "a lug is an ear-shaped projection by which something is held"
+      },
+      {
+       "words": "drink",
+       "at": 16,
+       "gives": "GIN",
+       "note": "gin is a spirit flavoured with juniper"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "last of",
+         "at": 22,
+         "note": "last of asks for only the closing letter of what comes next"
+        }
+       ],
+       "parts": [
+        {
+         "words": "keg",
+         "at": 30
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A barman tugs the pump and finishes off the German lager.",
+     "walkthrough": "'Löwenbrau', the German beer, is the extraneous word. 'Pulling handle' suggests a beer pump, but the two words do separate jobs.",
+     "definitionFit": "To lug is to drag or haul something heavy, so this is the matching -ing form."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "handle"
+    },
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "U",
+     "at": 42
+    }
    }
   },
   {
@@ -309,6 +510,81 @@
    "length": 7,
    "clue": {
     "text": "To be found before seasonal opening of Cruft's — old dog"
+   },
+   "solution": "OUIRASS",
+   "alteration": {
+    "from": "OCCUR",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "O"
+     },
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "To be found",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "before",
+       "at": 12,
+       "note": "before says that one part stands ahead of the others in the running order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "old",
+       "at": 49,
+       "gives": "O",
+       "note": "O is a common abbreviation for old, as in OT for Old Testament"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "opening of",
+         "at": 28,
+         "note": "opening of asks for just the initial letter of the word it governs"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Cruft's",
+         "at": 39
+        }
+       ]
+      },
+      {
+       "words": "dog",
+       "at": 53,
+       "gives": "CUR",
+       "note": "a cur is a mongrel or bad-tempered hound"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An elderly hound turns up early, ahead of the annual dog show.",
+     "walkthrough": "'Seasonal' is the extraneous word. Cruft's is Britain's best-known dog show, so 'old dog' looks like one breed or veteran, but the two words are used apart.",
+     "definitionFit": "To exist or be met with somewhere, as a mineral does in certain rocks."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "opening"
+    },
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "L",
+     "at": 26
+    }
    }
   },
   {
@@ -321,6 +597,67 @@
    "length": 6,
    "clue": {
     "text": "Song follows cheer for Evita, evergreen musical in Oz"
+   },
+   "solution": "ONTHEM",
+   "alteration": {
+    "from": "OLEARIA",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "O"
+     },
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "evergreen musical in Oz",
+      "at": 30,
+      "note": "'musical' is the extraneous word: what remains is an evergreen in Oz, a shrub of Australia"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "follows",
+       "at": 5,
+       "note": "follows says that the part named first in the clue comes second in the answer"
+      }
+     ],
+     "parts": [
+      {
+       "words": "cheer for Evita",
+       "at": 13,
+       "gives": "OLE",
+       "note": "olé is a shout of approval in Spanish, the language of Eva Perón of Argentina"
+      },
+      {
+       "words": "Song",
+       "at": 0,
+       "gives": "ARIA",
+       "note": "an aria is a solo number in an opera"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Applause greets a number from the Eva Perón show, a perennial favourite with Australian theatregoers.",
+     "walkthrough": "'Musical' is the extraneous word. Take it out and 'evergreen' stops meaning an old favourite and becomes a plant; Oz is slang for Australia.",
+     "definitionFit": "The daisy bush, a leathery-leaved shrub native to Australasia, keeps its foliage all year."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "evergreen"
+    },
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "L",
+     "at": 46
+    }
    }
   },
   {
@@ -333,6 +670,66 @@
    "length": 7,
    "clue": {
     "text": "In Orient, eating a root"
+   },
+   "solution": "TRUSQUE",
+   "alteration": {
+    "from": "TARO",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "T"
+     },
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "In Orient, eating a root",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in says the wanted letters lie within the text that follows, running across its word breaks"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Orient, eating a root",
+       "at": 3,
+       "gives": "ORIENTAROOT",
+       "note": "'eating' is the extraneous word, so the text to search is 'Orient, a root'"
+      },
+      {
+       "gives": "ORIEN"
+      },
+      {
+       "gives": "OT"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Somewhere in the Far East, someone is chewing on a raw vegetable.",
+     "walkthrough": "'Eating' is the extraneous word. With it gone, the whole clue both holds the answer and describes it.",
+     "definitionFit": "It is a starchy tuber, a staple food plant of tropical Asia."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Orient"
+    },
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "G",
+     "at": 16
+    }
    }
   },
   {
@@ -345,6 +742,79 @@
    "length": 4,
    "clue": {
     "text": "Llama droppings hide traces of Andean mine collapse"
+   },
+   "solution": "GALM",
+   "alteration": {
+    "from": "GUANACO",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "G"
+     },
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Llama",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "hide",
+       "at": 16,
+       "note": "hide means conceal, so one part is tucked within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "droppings",
+       "at": 6,
+       "gives": "GUANO",
+       "note": "guano is seabird dung, sold as fertiliser"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "traces of",
+         "at": 21,
+         "note": "traces of asks for only a tiny amount of each word, its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Andean",
+         "at": 31
+        },
+        {
+         "words": "collapse",
+         "at": 43
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Animal dung covers up the evidence of a mining disaster in the mountains of South America.",
+     "walkthrough": "'Mine' is the extraneous word. 'Llama droppings' reads as one phrase, but the animal is the definition and the dung is a separate piece.",
+     "definitionFit": "This is the wild South American animal from which the domestic beast was bred."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "droppings"
+    },
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "E",
+     "at": 41
+    }
    }
   },
   {
@@ -357,6 +827,64 @@
    "length": 4,
    "clue": {
     "text": "Altered agreement finalised about Middle East"
+   },
+   "solution": "EOSA",
+   "alteration": {
+    "from": "EMENDED",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "E"
+     },
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Altered",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 28,
+       "note": "about can mean around, so one part goes on both sides of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "finalised",
+       "at": 18,
+       "gives": "ENDED",
+       "note": "ended means brought to a close"
+      },
+      {
+       "words": "Middle East",
+       "at": 34,
+       "gives": "ME"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Diplomats have completed a revised peace treaty for Israel and its neighbours.",
+     "walkthrough": "'Agreement' is the extraneous word. 'About' looks like 'concerning', but it does a job of position.",
+     "definitionFit": "To emend a text is to change it by correcting its errors."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    },
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "T",
+     "at": 16
+    }
    }
   },
   {
@@ -369,6 +897,61 @@
    "length": 7,
    "clue": {
     "text": "Change to administration — cruel end of debate"
+   },
+   "solution": "CLEARIA",
+   "alteration": {
+    "from": "CLOTURE",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "C"
+     },
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "end of debate",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Change",
+       "at": 0,
+       "note": "change is an instruction to alter the order of the letters it governs"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to",
+       "at": 7
+      },
+      {
+       "words": "cruel",
+       "at": 27
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A new government takes over and brutally cuts short the discussion.",
+     "walkthrough": "'Administration' is the extraneous word. 'End of debate' looks like a request for a last letter, but it is the definition.",
+     "definitionFit": "In parliament this procedure stops discussion and forces an immediate vote; the French spelling is also used in the US Senate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "end"
+    },
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "N",
+     "at": 23
+    }
    }
   },
   {
@@ -381,6 +964,65 @@
    "length": 5,
    "clue": {
     "text": "This may soothe gentleman in Paris after his solo dance"
+   },
+   "solution": "BETTS",
+   "alteration": {
+    "from": "BALM",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "B"
+     },
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "This may soothe",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 35,
+       "note": "after says that one part comes later in the answer than the other"
+      }
+     ],
+     "parts": [
+      {
+       "words": "his solo dance",
+       "at": 41,
+       "gives": "BAL",
+       "note": "'solo' is the extraneous word: 'his dance' is a Frenchman's, and the French for a dance is bal"
+      },
+      {
+       "words": "gentleman in Paris",
+       "at": 16,
+       "gives": "M",
+       "note": "M is the abbreviation for Monsieur, a French gentleman"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A Frenchman, worn out by performing alone on stage, needs something to relax him.",
+     "walkthrough": "'Solo' is the extraneous word. 'His' matters: it points back to the Parisian, so the dance is named in his own language.",
+     "definitionFit": "A fragrant ointment rubbed on sore skin eases the pain."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "his"
+    },
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "O",
+     "at": 48
+    }
    }
   },
   {
@@ -393,6 +1035,58 @@
    "length": 7,
    "clue": {
     "text": "Muslim headgear set on Eastcheap tavern sign"
+   },
+   "solution": "TUNDANE",
+   "alteration": {
+    "from": "TARBUSH",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "T"
+     },
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Muslim headgear",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "set on",
+       "at": 16,
+       "gives": "TAR",
+       "note": "to tar is an old verb meaning to incite or urge to fight, as in 'tar them on'"
+      },
+      {
+       "words": "tavern sign",
+       "at": 33,
+       "gives": "BUSH",
+       "note": "a bush of ivy was once hung outside an inn to show that wine was sold, hence 'good wine needs no bush'"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An inn in the City of London displays a picture of an Eastern hat.",
+     "walkthrough": "'Eastcheap', the London street of Falstaff's Boar's Head, is the extraneous word. 'Set on' looks like 'placed upon', but it means incited.",
+     "definitionFit": "A brimless felt cap with a tassel, like a fez, worn by men in Islamic countries."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "set"
+    },
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "P",
+     "at": 31
+    }
    }
   },
   {
@@ -405,6 +1099,65 @@
    "length": 4,
    "clue": {
     "text": "Sleeveless garment lawyers wear a little looser"
+   },
+   "solution": "TULL",
+   "alteration": {
+    "from": "TABARD",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "T"
+     },
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Sleeveless garment",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "wear",
+       "at": 27,
+       "note": "wear means to have on around oneself, so one part is clothed by another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "a little",
+       "at": 32,
+       "gives": "TAD",
+       "note": "a tad is an informal phrase for a small amount"
+      },
+      {
+       "words": "lawyers",
+       "at": 19,
+       "gives": "BAR",
+       "note": "the Bar is the collective name for barristers"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Barristers prefer a comfortable cut to their armless gowns.",
+     "walkthrough": "'Looser' is the extraneous word. The clothing picture is carried right through: 'wear' gives an instruction about position.",
+     "definitionFit": "A short tunic open at the sides, worn over armour by knights and still worn by heralds."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wear"
+    },
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "R",
+     "at": 46
+    }
    }
   },
   {
@@ -417,6 +1170,75 @@
    "length": 4,
    "clue": {
     "text": "Take in damaged Orinoco and effect repairs"
+   },
+   "solution": "DARO",
+   "alteration": {
+    "from": "DARN",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "D"
+     },
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "effect repairs",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 5,
+       "note": "in says that one part is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "damaged",
+         "at": 8,
+         "note": "damaged means knocked out of shape, so the letters it governs lose their order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "and",
+         "at": 24
+        }
+       ]
+      },
+      {
+       "words": "Take",
+       "at": 0,
+       "gives": "R",
+       "note": "R stands for the Latin recipe, meaning take, written at the head of prescriptions"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A boatyard hauls a battered vessel out of a South American river and mends it.",
+     "walkthrough": "'Orinoco' is the extraneous word. The little word 'and' looks like mere joining matter, but it supplies letters.",
+     "definitionFit": "To mend a hole in a sock or other knitted garment with interwoven stitches."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "and"
+    },
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "O",
+     "at": 22
+    }
    }
   },
   {
@@ -429,6 +1251,57 @@
    "length": 7,
    "clue": {
     "text": "Mull over an Italian city team"
+   },
+   "solution": "VELIGHT",
+   "alteration": {
+    "from": "VERONA",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "V"
+     },
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Italian city",
+      "at": 13
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Mull",
+       "at": 0,
+       "note": "to mull can mean to crumble or make a muddle of, so the letters it governs are mixed up"
+      }
+     ],
+     "parts": [
+      {
+       "words": "over an",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A football fan ponders a side from Serie A.",
+     "walkthrough": "'Team' is the extraneous word. 'Mull over' wants to be read together as 'ponder', but 'over' supplies letters.",
+     "definitionFit": "The home of Romeo and Juliet, in the Veneto region of northern Italy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Mull"
+    },
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "M",
+     "at": 29
+    }
    }
   },
   {
@@ -441,6 +1314,75 @@
    "length": 6,
    "clue": {
     "text": "Please dismount after second half of rodeo ride"
+   },
+   "solution": "DARNER",
+   "alteration": {
+    "from": "DELIGHT",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "D"
+     },
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Please",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 16,
+       "note": "after says that one part comes later in the answer than the other"
+      }
+     ],
+     "parts": [
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "second half of",
+         "at": 22,
+         "note": "second half of keeps only the closing half of the word it governs"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ride",
+         "at": 43
+        }
+       ]
+      },
+      {
+       "words": "dismount",
+       "at": 7,
+       "gives": "LIGHT",
+       "note": "to light is an old verb meaning to get down from a horse, as in alight"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Cowboys are politely asked to get off their horses midway through the show.",
+     "walkthrough": "'Rodeo' is the extraneous word. 'Please' reads as a courtesy, but it is a verb.",
+     "definitionFit": "Both verbs mean to give great pleasure to somebody."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Please"
+    },
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "O",
+     "at": 41
+    }
    }
   },
   {
@@ -453,6 +1395,77 @@
    "length": 7,
    "clue": {
     "text": "Uppish element move back in rank"
+   },
+   "solution": "AAROTTE",
+   "alteration": {
+    "from": "ARROGANT",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "A"
+     },
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Uppish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 25,
+       "note": "in says that one part is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "rank",
+       "at": 28,
+       "gives": "ARRANT",
+       "note": "both adjectives mean downright, as in rank hypocrisy or an arrant knave"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "back",
+         "at": 20,
+         "note": "back says that a part is to be written from right to left"
+        }
+       ],
+       "parts": [
+        {
+         "words": "move",
+         "at": 15,
+         "gives": "GO",
+         "note": "to go is to travel or be in motion"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The snobs in society are demoted a grade.",
+     "walkthrough": "'Element' is the extraneous word. 'Rank' looks like a social grade, but it is the adjective meaning utter.",
+     "definitionFit": "Someone who behaves as if superior to others is haughty and overbearing."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rank"
+    },
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "T",
+     "at": 13
+    }
    }
   },
   {
@@ -465,6 +1478,85 @@
    "length": 4,
    "clue": {
     "text": "Long-nosed ex-Nazi beast ails badly following drop of neat arsenic"
+   },
+   "solution": "NIME",
+   "alteration": {
+    "from": "NASALIS",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "N"
+     },
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Long-nosed ex-Nazi beast",
+      "at": 0,
+      "note": "'ex-Nazi' is the extraneous word: what remains is an animal with a long nose"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "drop of",
+         "at": 46,
+         "note": "drop of asks for the smallest quantity of a word, its opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "neat",
+         "at": 54
+        }
+       ]
+      },
+      {
+       "words": "arsenic",
+       "at": 59,
+       "gives": "AS",
+       "note": "As is the chemical symbol for this poisonous element"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "badly",
+         "at": 30,
+         "note": "badly means in a poor manner, so the letters it governs are out of order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ails",
+         "at": 25
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hook-nosed old war criminal falls gravely sick after swallowing undiluted poison.",
+     "walkthrough": "'Ex-Nazi' is the extraneous word. Drop it and 'beast' stops being an insult and becomes a real animal.",
+     "definitionFit": "The proboscis monkey of Borneo carries this name; the male has a huge drooping snout."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "beast"
+    },
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "I",
+     "at": 17
+    }
    }
   },
   {
@@ -477,6 +1569,78 @@
    "length": 5,
    "clue": {
     "text": "Malta wanton beginning to eat risotto, a Mexican dish"
+   },
+   "solution": "TCCUR",
+   "alteration": {
+    "from": "TAMALE",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "T"
+     },
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a Mexican dish",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "wanton",
+         "at": 6,
+         "note": "wanton means unrestrained, so the letters it governs run loose into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Malta",
+         "at": 0
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "beginning to",
+         "at": 13,
+         "note": "beginning to asks for only the opening letter of the word after it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "eat",
+         "at": 26
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A shameless woman on a Mediterranean island tucks into food from two other countries.",
+     "walkthrough": "'Risotto' is the extraneous word. 'Beginning to eat' reads as starting a meal, but it is an instruction about spelling.",
+     "definitionFit": "Spiced meat in maize dough, wrapped in a corn husk and steamed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "wanton"
+    },
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "O",
+     "at": 36
+    }
    }
   },
   {
@@ -489,6 +1653,106 @@
    "length": 6,
    "clue": {
     "text": "Head of department misguidedly lies about last of American type oil"
+   },
+   "solution": "DERONA",
+   "alteration": {
+    "from": "DIESEL",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "D"
+     },
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "oil",
+      "at": 64
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Head of",
+         "at": 0,
+         "note": "head of asks for the opening letter of the word after it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "department",
+         "at": 8
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 36,
+         "note": "about can mean around, so one part goes on both sides of another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "misguidedly",
+           "at": 19,
+           "note": "misguidedly means wrongly directed, so the letters it governs go astray"
+          }
+         ],
+         "parts": [
+          {
+           "words": "lies",
+           "at": 31
+          }
+         ]
+        },
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "last of",
+           "at": 42,
+           "note": "last of asks for only the closing letter of a word"
+          }
+         ],
+         "parts": [
+          {
+           "words": "type",
+           "at": 59
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A government official foolishly tells untruths over the final reserves of United States fuel.",
+     "walkthrough": "'American' is the extraneous word. 'Type oil' is not a phrase to keep together: only the final word defines.",
+     "definitionFit": "A heavy petroleum fuel, burned in lorry and train engines."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    },
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "N",
+     "at": 57
+    }
    }
   },
   {
@@ -501,6 +1765,65 @@
    "length": 5,
    "clue": {
     "text": "Trap married respondent in falsehood"
+   },
+   "solution": "LUAIR",
+   "alteration": {
+    "from": "LIME",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "L"
+     },
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Trap",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 24,
+       "note": "in says that one part is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "falsehood",
+       "at": 27,
+       "gives": "LIE",
+       "note": "a lie is an untrue statement"
+      },
+      {
+       "words": "married",
+       "at": 5,
+       "gives": "M",
+       "note": "M is the abbreviation for married used in family trees"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A divorce lawyer catches a husband out in an untruth.",
+     "walkthrough": "'Respondent', the defending party in a divorce suit, is the extraneous word. 'Trap' looks like a verb of catching somebody out, but birds are the quarry.",
+     "definitionFit": "To smear twigs with a sticky substance so that birds are caught on them."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Trap"
+    },
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "T",
+     "at": 22
+    }
    }
   },
   {
@@ -513,6 +1836,65 @@
    "length": 7,
    "clue": {
     "text": "King's first harsh moves to finish title-holder"
+   },
+   "solution": "EARBUSH",
+   "alteration": {
+    "from": "EARL",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "E"
+     },
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "title-holder",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "cycling",
+     "indicators": [
+      {
+       "text": "first",
+       "at": 7,
+       "note": "first picks out the opening letter as the one to be shifted"
+      },
+      {
+       "text": "moves to finish",
+       "at": 19,
+       "note": "moves to finish says that something is shifted to the very end"
+      }
+     ],
+     "parts": [
+      {
+       "words": "King's",
+       "at": 0,
+       "gives": "LEAR",
+       "note": "Lear is Shakespeare's king with three daughters"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A chess champion is beaten by severe opening play from the king's side.",
+     "walkthrough": "'Harsh' is the extraneous word. The chess picture misleads twice: the king is one from a play, and the title is of nobility, not of a champion.",
+     "definitionFit": "A nobleman ranking between a marquess and a viscount has a peerage to his name."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "title-holder"
+    },
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "H",
+     "at": 17
+    }
    }
   },
   {
@@ -525,6 +1907,75 @@
    "length": 4,
    "clue": {
     "text": "Has Queen Nefertiti left, chasing water rat?"
+   },
+   "solution": "SARN",
+   "alteration": {
+    "from": "SQUEAL",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "S"
+     },
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "rat",
+      "at": 40
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "chasing",
+       "at": 26,
+       "note": "chasing means coming behind, so one part is placed later than another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Has",
+       "at": 0,
+       "gives": "S",
+       "note": "'s is the short form of has, as in 'he's gone'"
+      },
+      {
+       "words": "Queen",
+       "at": 4,
+       "gives": "QU"
+      },
+      {
+       "words": "water",
+       "at": 34,
+       "gives": "EA",
+       "note": "ea is a dialect word for a river or running water, kept in Fenland names"
+      },
+      {
+       "words": "left",
+       "at": 20,
+       "gives": "L"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Did an ancient Egyptian royal go off in pursuit of a riverside rodent?",
+     "walkthrough": "'Nefertiti' is the extraneous word. 'Water rat' looks like one animal, but the water is a piece and the rat is no rodent.",
+     "definitionFit": "Both are slang verbs for turning informer and betraying one's accomplices to the police."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rat"
+    },
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "I",
+     "at": 18
+    }
    }
   },
   {
@@ -537,6 +1988,75 @@
    "length": 7,
    "clue": {
     "text": "In middle of egregious confession, artist ages"
+   },
+   "solution": "ELOTURE",
+   "alteration": {
+    "from": "ERAS",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "E"
+     },
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ages",
+      "at": 42
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "In",
+       "at": 0,
+       "note": "in says that one part is placed inside another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "middle of",
+         "at": 3,
+         "note": "middle of asks for the central letters of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "confession",
+         "at": 23
+        }
+       ]
+      },
+      {
+       "words": "artist",
+       "at": 35,
+       "gives": "RA",
+       "note": "an RA is a Royal Academician, a member of London's Royal Academy of Arts"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painter grows visibly older halfway through owning up to something dreadful.",
+     "walkthrough": "'Egregious' is the extraneous word. 'Ages' looks like a verb, growing old, but it is a plural noun.",
+     "definitionFit": "Long periods of history, such as the Victorian or the Jurassic."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "ages"
+    },
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "S",
+     "at": 21
+    }
    }
   },
   {
@@ -549,6 +2069,79 @@
    "length": 6,
    "clue": {
     "text": "Hymn advanced Luther's new text endlessly"
+   },
+   "solution": "AQUEAL",
+   "alteration": {
+    "from": "ANTHEM",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "A"
+     },
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Hymn",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "advanced",
+       "at": 5,
+       "gives": "A",
+       "note": "A is the abbreviation for advanced, as in A level, a British school exam"
+      },
+      {
+       "words": "new",
+       "at": 23,
+       "gives": "N",
+       "note": "N is the abbreviation for new, as in NT for New Testament"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "endlessly",
+         "at": 32,
+         "note": "endlessly means lacking its finish, so a word loses its closing letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "text",
+         "at": 27,
+         "gives": "THEME",
+         "note": "a preacher's text is the subject of the sermon, its theme"
+        },
+        {
+         "gives": "E"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sacred song went on and on promoting the Reformer's translation of the Bible.",
+     "walkthrough": "'Luther's' is the extraneous word. 'Advanced' looks like a verb, but it is an adjective to be shortened.",
+     "definitionFit": "A song of praise sung in church, often by the choir."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "advanced"
+    },
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "S",
+     "at": 21
+    }
    }
   },
   {
@@ -561,6 +2154,75 @@
    "length": 8,
    "clue": {
     "text": "Balts, I propose that we taxi round centre of Seattle"
+   },
+   "solution": "LRROGANT",
+   "alteration": {
+    "from": "LETTS",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "L"
+     },
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Balts",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "round",
+       "at": 30,
+       "note": "round says that one part lies on both sides of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "I propose that we",
+       "at": 7,
+       "gives": "LETS",
+       "note": "this is what somebody says in 'Let's go'"
+      },
+      {
+       "op": "middle",
+       "indicators": [
+        {
+         "text": "centre of",
+         "at": 36,
+         "note": "centre of asks for the letter exactly in the middle of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Seattle",
+         "at": 46
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone suggests to visitors from Riga a cab tour of an American downtown.",
+     "walkthrough": "'Taxi' is the extraneous word. The long phrase 'I propose that we' boils down to one short contraction.",
+     "definitionFit": "They are a people of Latvia, on the eastern Baltic coast."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "round"
+    },
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "I",
+     "at": 28
+    }
    }
   },
   {
@@ -573,6 +2235,75 @@
    "length": 4,
    "clue": {
     "text": "Undiplomatic British trick, concealing shrewd question"
+   },
+   "solution": "BRAS",
+   "alteration": {
+    "from": "BRUSQUE",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "B"
+     },
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Undiplomatic",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "British",
+       "at": 13,
+       "gives": "B",
+       "note": "B is the abbreviation for British, as in BBC"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "concealing",
+         "at": 28,
+         "note": "concealing means keeping hidden within, so one part encloses another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "trick",
+         "at": 21,
+         "gives": "RUSE",
+         "note": "a ruse is a stratagem meant to deceive"
+        },
+        {
+         "words": "question",
+         "at": 46,
+         "gives": "QU"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The Foreign Office tactlessly disguises a sharp enquiry.",
+     "walkthrough": "'Shrewd' is the extraneous word. 'Undiplomatic British trick' looks like one phrase, but the adjective stands alone as the definition.",
+     "definitionFit": "Someone blunt and offhand in manner has no tact."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "trick"
+    },
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "D",
+     "at": 44
+    }
    }
   },
   {
@@ -585,6 +2316,75 @@
    "length": 7,
    "clue": {
     "text": "Spenser's left side long before end of season"
+   },
+   "solution": "LASALIS",
+   "alteration": {
+    "from": "LORN",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "L"
+     },
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spenser's left",
+      "at": 0,
+      "note": "'Spenser's' flags a word as the Elizabethan poet used it"
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "long",
+       "at": 20,
+       "gives": "L",
+       "note": "L is the abbreviation for long, as on clothing labels"
+      },
+      {
+       "words": "before",
+       "at": 25,
+       "gives": "OR",
+       "note": "or is an archaic word for before, as in 'or ever' in the Bible"
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "end of",
+         "at": 32,
+         "note": "end of asks for only the closing letter of a word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "season",
+         "at": 39
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A player called Spenser quit his team well ahead of the last match.",
+     "walkthrough": "'Side' is the extraneous word. Naming the poet Edmund Spenser is a crossword sign of an obsolete word, listed in Chambers as his.",
+     "definitionFit": "The poet's old participle means abandoned or forsaken, as in love-forsaken maidens."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "left"
+    },
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "E",
+     "at": 18
+    }
    }
   },
   {
@@ -597,6 +2397,58 @@
    "length": 6,
    "clue": {
     "text": "Worldly local man, Scandinavian Lothario"
+   },
+   "solution": "MIESEL",
+   "alteration": {
+    "from": "MUNDANE",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "M"
+     },
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Worldly",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "local man",
+       "at": 8,
+       "gives": "MUN",
+       "note": "'local' signals dialect, and mun is a dialect form of man"
+      },
+      {
+       "words": "Scandinavian",
+       "at": 19,
+       "gives": "DANE",
+       "note": "a Dane is a native of Denmark"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sophisticated Nordic womaniser lives in the neighbourhood.",
+     "walkthrough": "'Lothario' is the extraneous word. 'Worldly' suggests sophistication, but the sense is earthly as opposed to heavenly.",
+     "definitionFit": "Belonging to this earth and its everyday affairs, not to heaven."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Worldly"
+    },
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "O",
+     "at": 39
+    }
    }
   },
   {
@@ -609,6 +2461,58 @@
    "length": 6,
    "clue": {
     "text": "Duff quarterly broadcast old sheets of paper"
+   },
+   "solution": "QABARD",
+   "alteration": {
+    "from": "QUAIR",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "Q"
+     },
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "old sheets of paper",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "quarterly",
+       "at": 5,
+       "gives": "QU",
+       "note": "Qu is a dictionary abbreviation for quarterly"
+      },
+      {
+       "words": "broadcast",
+       "at": 15,
+       "gives": "AIR",
+       "note": "to air a programme is to transmit it"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A poor magazine that comes out four times a year reissues its back numbers.",
+     "walkthrough": "'Duff' is the extraneous word. 'Broadcast' often signals a word taken by its sound, but here it is a plain synonym.",
+     "definitionFit": "An obsolete spelling of quire, a set of 24 leaves of stationery."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "broadcast"
+    },
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "F",
+     "at": 3
+    }
    }
   },
   {
@@ -621,6 +2525,59 @@
    "length": 8,
    "clue": {
     "text": "Arranged suspect copper's hanging"
+   },
+   "solution": "AIDOROUS",
+   "alteration": {
+    "from": "ARRAS",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "A"
+     },
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "hanging",
+      "at": 26
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Arranged",
+       "at": 0,
+       "gives": "ARR",
+       "note": "arr. is the abbreviation for arranged, seen on sheet music"
+      },
+      {
+       "words": "copper's",
+       "at": 17,
+       "gives": "AS",
+       "note": "an as was a coin of ancient Rome, made of copper"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A corrupt policeman may have fixed an execution.",
+     "walkthrough": "'Suspect' is the extraneous word. The clue wants to be about a policeman and a gallows, but the copper is a coin and the hanging is on a wall.",
+     "definitionFit": "A tapestry covering a wall, like the one behind which Polonius is stabbed."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "hanging"
+    },
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "T",
+     "at": 15
+    }
    }
   },
   {
@@ -633,6 +2590,70 @@
    "length": 7,
    "clue": {
     "text": "Outlandish Bantu tongue equally neat the other way round"
+   },
+   "solution": "XUANACO",
+   "alteration": {
+    "from": "XOSA",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "X"
+     },
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Bantu tongue",
+      "at": 11
+     }
+    ],
+    "wordplay": {
+     "op": "reversal",
+     "indicators": [
+      {
+       "text": "the other way round",
+       "at": 37,
+       "note": "the other way round says that the run is to be read from its far end to its start"
+      }
+     ],
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "equally",
+         "at": 24,
+         "gives": "AS",
+         "note": "as means equally, as in 'just as good'"
+        },
+        {
+         "words": "neat",
+         "at": 32,
+         "gives": "OX",
+         "note": "neat is an old word for cattle, so it can mean a single bovine animal"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A strange African language is just as tidy when spoken in the opposite direction.",
+     "walkthrough": "'Outlandish' is the extraneous word. 'Neat' is an old crossword friend: a noun for cattle, not an adjective.",
+     "definitionFit": "A variant spelling of the name of a South African language with click consonants, Nelson Mandela's mother speech."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "neat"
+    },
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "H",
+     "at": 9
+    }
    }
   },
   {
@@ -645,6 +2666,57 @@
    "length": 7,
    "clue": {
     "text": "Desecrate yonder church roof"
+   },
+   "solution": "TMENDED",
+   "alteration": {
+    "from": "THATCH",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "T"
+     },
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "roof",
+      "at": 24
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "yonder",
+       "at": 10,
+       "gives": "THAT",
+       "note": "yonder as an adjective points to a thing over there, as that does"
+      },
+      {
+       "words": "church",
+       "at": 17,
+       "gives": "CH"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Vandals are urged to damage the top of a distant place of worship.",
+     "walkthrough": "'Desecrate' is the extraneous word. 'Church roof' is not one item: the building is a piece and only the final word defines.",
+     "definitionFit": "A covering of straw or reeds on the top of a cottage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "yonder"
+    },
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "E",
+     "at": 8
+    }
    }
   },
   {
@@ -657,6 +2729,57 @@
    "length": 7,
    "clue": {
     "text": "Principal part of Barchester grotto"
+   },
+   "solution": "AUGGING",
+   "alteration": {
+    "from": "ARCH",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "A"
+     },
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Principal",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "part of",
+       "at": 10,
+       "note": "part of says that only a section of the text that follows is wanted, in one unbroken run"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Barchester",
+       "at": 18
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The main section of a cave lies in Trollope's cathedral city.",
+     "walkthrough": "'Grotto' is the extraneous word. Barchester is the fictional cathedral city of Trollope's novels, used here for its spelling.",
+     "definitionFit": "As a prefix or adjective it means chief, as in a hero's greatest enemy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "part"
+    },
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "O",
+     "at": 34
+    }
    }
   },
   {
@@ -669,6 +2792,57 @@
    "length": 6,
    "clue": {
     "text": "Pungent Rio sound stirred Hispanic"
+   },
+   "solution": "NHATCH",
+   "alteration": {
+    "from": "NIDOROUS",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "N"
+     },
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Pungent",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "stirred",
+       "at": 18,
+       "note": "stirred means mixed about, so the letters it governs change places"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Rio sound",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Spicy Brazilian music excited a Latin listener.",
+     "walkthrough": "'Hispanic' is the extraneous word. 'Sound' suggests a word taken by ear, but it is only there for its letters.",
+     "definitionFit": "A rare word for smelling strongly, particularly of burning fat or decay."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sound"
+    },
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "C",
+     "at": 33
+    }
    }
   },
   {
@@ -681,6 +2855,47 @@
    "length": 5,
    "clue": {
     "text": "Shell town in north-east Navarre"
+   },
+   "solution": "HRMAN",
+   "alteration": {
+    "from": "HULL",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "H"
+     },
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Shell",
+      "at": 0,
+      "meaning": "a husk or pod, or the act of removing it from peas or strawberries"
+     },
+     {
+      "text": "town in north-east",
+      "at": 6,
+      "meaning": "a port on the Humber estuary, in the north-east of England"
+     }
+    ],
+    "explanation": {
+     "surface": "Artillery bombards a settlement in a region of Spain.",
+     "walkthrough": "'Navarre' is the extraneous word, and it moves the scene to Spain. Without it the place is an English port.",
+     "definitionFit": "One sense is the outer casing of a seed or fruit; the other is a Yorkshire port on the Humber, formally Kingston upon."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Shell"
+    },
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "E",
+     "at": 31
+    }
    }
   },
   {
@@ -693,6 +2908,65 @@
    "length": 4,
    "clue": {
     "text": "Swear about Hausa terrorists' body armour"
+   },
+   "solution": "CRCH",
+   "alteration": {
+    "from": "CUIRASS",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "C"
+     },
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "body armour",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "about",
+       "at": 6,
+       "note": "about can mean around, so one part goes on both sides of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Swear",
+       "at": 0,
+       "gives": "CUSS",
+       "note": "to cuss is to curse, chiefly in American use"
+      },
+      {
+       "words": "terrorists'",
+       "at": 18,
+       "gives": "IRA",
+       "note": "the IRA is the Irish Republican Army, a paramilitary group"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone curses the protective vests worn by Nigerian militants.",
+     "walkthrough": "'Hausa', a people of Nigeria, is the extraneous word. 'Swear about' reads as one act of cursing, but the second word is an instruction.",
+     "definitionFit": "A breastplate and backplate fastened together, once worn by heavy cavalry."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "about"
+    },
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "A",
+     "at": 16
+    }
    }
   },
   {
@@ -705,6 +2979,67 @@
    "length": 4,
    "clue": {
     "text": "English nation re-ran stupid money-making scheme"
+   },
+   "solution": "EORN",
+   "alteration": {
+    "from": "EARNER",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "E"
+     },
+     {
+      "op": "insertion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "money-making scheme",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "English",
+       "at": 0,
+       "gives": "E"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "stupid",
+         "at": 22,
+         "note": "stupid means in a dazed or senseless state, so the letters it governs are not in proper order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "re-ran",
+         "at": 15
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The country foolishly repeated a get-rich-quick plan.",
+     "walkthrough": "'Nation' is the extraneous word. 'Stupid' looks attached to the scheme, but it acts on the word in front of it.",
+     "definitionFit": "In British slang, a nice little one is a job or trick that brings in easy cash."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stupid"
+    },
+    "hiddenLetter": {
+     "kind": "clue",
+     "letter": "N",
+     "at": 13
+    }
    }
   }
  ]
