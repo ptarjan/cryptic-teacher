@@ -108,8 +108,7 @@ def cases():
     p = copy.deepcopy(real("genius-83"))
     p["setter"] = None
     write("genius-null-setter", p)
-    p["id"], p["number"] = "genius-84", 84
-    write("genius-unbylined-84", p)
+    write("genius-unbylined-84", real("genius-84"))
     p = copy.deepcopy(real("genius-83"))
     p["setter"], p["id"], p["number"] = None, "genius-7", 7
     p["solutions"] = {"origin": "unsolved"}
