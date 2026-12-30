@@ -9,7 +9,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-import _path  # noqa: F401  puts tools/ on sys.path
+import _path  # puts tools/ on sys.path
 import preamble_rows
 import put_back_filed
 import validate_committed as VC

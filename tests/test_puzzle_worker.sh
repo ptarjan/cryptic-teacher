@@ -703,7 +703,7 @@ bagcheck() (   # what validate|loss that fails for the bag, or none
 )
 out=$(bagcheck Annotate none)
 check "one validator and one loss check for all, the withdrawn one left out" "$(got calls)" \
-  "validate_annotations.py pw-a pw-b;check_annotation_loss.py pw-a pw-b;"
+  "put_back_filed.py pw-a pw-b;validate_annotations.py pw-a pw-b;check_annotation_loss.py pw-a pw-b;"
 check "each is then answered for" "$(got valid)" "pw-a pw-b whole=pw-a pw-b"
 check "a later run of the same puzzle is asked again" "$(got later)" "00"
 out=$(bagcheck Annotate validate)
