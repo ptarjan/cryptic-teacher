@@ -34,6 +34,7 @@ import parse_timesforthetimes as tftt
 from gale_jumbo import easter  # the one Easter computus
 import series as series_meta
 import times_grids as tg
+from integrity_dates import STRICT_WEEKLY
 # sequence_window as tools/ft_puzzles.py and its test read it: through this module.
 from file_blog_puzzles import in_sequence, sequence_window as sequence_window
 
@@ -372,9 +373,8 @@ def fits_between(series, a, da, b, db):
     return due <= b - a - 1 <= could
 
 
-#: Prize series with exactly one number a week, so a number past the newest
-#: dated one is dated by counting weeks (the Jumbo adds bank-holiday numbers).
-STRICT_WEEKLY = ("sundaytimes", "mephisto")
+#: A number past the newest dated one of a STRICT_WEEKLY series is dated by
+#: counting weeks (the Jumbo adds bank-holiday numbers).
 MAX_EXTRAPOLATED = 3
 
 
@@ -586,7 +586,9 @@ def run(grids=tg.OUT, parsed=tg.PARSED, write=True, listing=None, newest=None, t
     source = file_blog_puzzles.Source(
         tool=tool, target=target,
         print_dates=lambda recs, renumbered: print_dates(recs, listing, renumbered),
-        setter=setter, run=numbering, tidy=tftt.tidy)
+        setter=setter, run=numbering, tidy=tftt.tidy,
+        # Not the TLS, whose posts can precede its Friday.
+        blogged_after={s: WEEK for s in PRIZE_DAY if s != "tls"})
     return file_blog_puzzles.run(source, grids, parsed, write=write, newest=newest)
 
 

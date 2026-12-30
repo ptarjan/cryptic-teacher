@@ -216,6 +216,41 @@ def order_flags(day, pid, below, above, jumbo=filed_jumbo):
     return flags
 
 
+#: Series of one prize puzzle a week, every week, on one day: two numbers are
+#: that many weeks apart.
+STRICT_WEEKLY = ("sundaytimes", "mephisto")
+#: How near in number a filed puzzle is to say which week another is.
+CADENCE_REACH = 3
+
+
+def prize_flags(puzzle, day, below, above):
+    """[("DATE", pid, finding)] for a weekly prize puzzle dated as no print day is: on or after the day its
+    solution was written up (the post's day taken for the paper's), or a number of weeks from the filed puzzles
+    beside it that is not their difference in number. `below` and `above` are filed_neighbours'."""
+    try:
+        series, number = series_meta.parse_id(puzzle.get("id"))
+    except (AssertionError, ValueError):
+        return []
+    if series_meta.is_special(series, number):
+        return []
+    findings = []
+    solutions = puzzle.get("solutions") or {}
+    solved = solutions.get("date") if solutions.get("origin") == "writeup" else None
+    prize = series in (*STRICT_WEEKLY, "timesjumbo") or (series == "times" and day.weekday() == 5)
+    if prize and solved and solved <= day.isoformat():
+        findings.append(f"dated {day}, not before its solution's {solved}")
+    if series in STRICT_WEEKLY:
+        near = [(series_meta.parse_id(other)[1], other_day, other)
+                for _, other_day, other in filter(None, (below, above))
+                if abs(series_meta.parse_id(other)[1] - number) <= CADENCE_REACH]
+        if near and all((day - d).days != 7 * (number - n) for n, d, _ in near):
+            findings.append(f"dated {day}, skipping or doubling a week from "
+                            + " and ".join(f"{other}'s {d}" for _, d, other in near))
+    import puzzle_integrity  # lazy: it imports this module
+    return [("DATE", puzzle["id"], f) for f in findings
+            if (puzzle["id"], f) not in puzzle_integrity.PUBLISHED_WRONG]
+
+
 def check_new_date(old, new, flags):
     """DATE at write time, so no writer can file what check_dates reports.
     A puzzle whose date it brings (new, or moved) must fall after the filed
@@ -247,6 +282,7 @@ def check_new_date(old, new, flags):
         return is_jumbo(new) if who == pid else filed_jumbo(who, when)
 
     below, above = filed_neighbours(new)
+    flags.extend(prize_flags(new, day, below, above))
     found = order_flags(day, pid, below, above, jumbo)
     if found:
         # a lone stray that Held.steady discards (a misnumbered file far off both flanks' offsets) blocks no neighbour;

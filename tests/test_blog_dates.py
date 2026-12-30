@@ -57,6 +57,12 @@ sunday = {("times", 1): [({"post_id": 1}, True)], ("times", 2): [({"post_id": 2}
 got = blog.every_day(sunday, {1: {"date": "2017-01-13"}, 2: {"date": "2017-01-15"}}, {})
 check("a post on a Sunday dates its Times puzzle the Saturday", got[("times", 2)] == D(2017, 1, 14))
 
+# A prize puzzle the source proves nothing for was printed a week before its post at the latest.
+prize = {("mephisto", n): [({"post_id": n}, False)] for n in (3459, 3460)}
+got = blog.every_day(prize, {3459: {"date": "2026-12-20"}, 3460: {"date": "2026-12-27"}},
+                     {("mephisto", 3459): D(2026, 12, 13)}, {"mephisto": datetime.timedelta(days=7)})
+check("a prize puzzle is not dated by its post's day", got[("mephisto", 3460)] == D(2026, 12, 20))
+
 # The FT numbers Christmas Day since 2024.
 posts = [{"number": n, "date": d} for n, d in ((566, "2026-12-23"), (567, "2026-12-24"), (568, "2026-12-25"))]
 check("three days' posts to Christmas Day date three days",
@@ -99,6 +105,22 @@ flags = []
 integrity_dates.check_dates([("times", 26622, D(2017, 1, 15), "times-26622"),
                              ("times", 26623, D(2017, 1, 16), "times-26623")], flags)
 check("the corpus check names it", [f[:2] for f in flags] == [("DATE", "times-26622")])
+
+folder = puzzle_paths.PUZZLE_DIR / "mephisto" / "2026"
+folder.mkdir(parents=True)
+(folder / "mephisto-3459.json").write_text(json.dumps({"id": "mephisto-3459", "number": 3459, "date": "2026-12-13"}))
+
+
+def weekly(day, solved):
+    flags = []
+    integrity_dates.check_new_date(None, {"id": "mephisto-3460", "number": 3460, "date": day,
+                                          "solutions": {"origin": "writeup", "date": solved}}, flags)
+    return " ".join(what for _, _, what in flags)
+
+
+check("a Mephisto dated its solution's day is refused", "solution" in weekly("2026-12-27", "2026-12-27"))
+check("...and one a week skipped", "skipping" in weekly("2026-12-27", "2027-01-03"))
+check("...and its own Sunday is written", weekly("2026-12-20", "2026-12-27") == "")
 
 # An FT jumbo is an extra in the paper of the prize puzzle numbered next (17,505 and 17,506, both 26 August 2023).
 folder = puzzle_paths.PUZZLE_DIR / "ftcryptic" / "2023"

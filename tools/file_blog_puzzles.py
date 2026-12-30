@@ -39,7 +39,7 @@ import datetime
 import json
 import re
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from urllib.parse import urlparse
 import enumeration
 import source_rows
@@ -83,6 +83,9 @@ class Source:
     #: the clues of a puzzle already filed (retext) so that a parser fix
     #: reaches the files written before it.
     tidy: Callable = None
+    #: {series: timedelta}: how long after printing the blog posts its prize
+    #: puzzles at the earliest, for a row `target` calls undated.
+    blogged_after: dict = field(default_factory=dict)
 
 
 #: Why a rebuilt grid is not filed, by the key the filer's ledger records
@@ -811,11 +814,12 @@ def typo_twins(claims, recs, dates):
                 claims[(series, fit[0])] = [(dict(row, number=fit[0], titled=row["number"]), dated)]
 
 
-def every_day(claims, recs, dates):
+def every_day(claims, recs, dates, blogged_after=None):
     """`dates` with every claimed number dated: a dated series' number the
     source proved nothing for takes its post's day, where the series prints on
     it, and any still blank takes its best fit (fit_undated) among the days
-    its series prints on. A date the source proved is never moved."""
+    its series prints on, none after the post less `blogged_after`'s wait for a
+    prize puzzle. A date the source proved is never moved."""
     posted = collections.defaultdict(dict)
     known = collections.defaultdict(dict)
     for (series, number), claim in claims.items():
@@ -823,7 +827,8 @@ def every_day(claims, recs, dates):
             continue
         row, dated = claim[0]
         post = datetime.date.fromisoformat(recs[row["post_id"]]["date"])
-        posted[series][number] = post
+        posted[series][number] = post - (datetime.timedelta(0) if dated
+                                         else (blogged_after or {}).get(series, datetime.timedelta(0)))
         known[series][number] = dates.get((series, number)) or (
             post if dated and series_meta.prints_on(series, number, post) else None)
     out = dict(dates)
@@ -911,11 +916,14 @@ def run(source, grids, parsed, write=True, newest=None):
     renumbered = {row["post_id"]: row["number"]
                   for claim in claims.values() for row, _ in claim if row.get("titled")}
     dates, notes = source.print_dates(recs.values(), renumbered)
+    proven = set(dates)
     specials = {(series, number): christmas(series, claim[0][0])
                 for (series, number), claim in claims.items()
                 if christmas(series, claim[0][0])}
-    dates = every_day({k: v for k, v in claims.items() if k not in specials}, recs, dates)
+    dates = every_day({k: v for k, v in claims.items() if k not in specials}, recs, dates,
+                      source.blogged_after)
     dates.update(specials)
+    proven |= set(specials)
     typed = typed_counts(recs.values())
     filed, kept, drifted = collections.Counter(), 0, []
     redated, renamed, retold = collections.Counter(), collections.Counter(), collections.Counter()
@@ -963,8 +971,10 @@ def run(source, grids, parsed, write=True, newest=None):
             if n:
                 fix["entries"] = entries
                 answered[series] += n
-            if puzzle["date"] and (series_meta.puzzle_day(held)
-                                   != series_meta.puzzle_day(puzzle)):
+            # A guess (every_day) dates an undated file but never moves a
+            # filed date: a run missing the listing must not undo it.
+            if (puzzle["date"] and ((series, number) in proven or not held.get("date"))
+                    and series_meta.puzzle_day(held) != series_meta.puzzle_day(puzzle)):
                 fix["date"] = puzzle["date"]
                 redated[series] += 1
             if (held.get("setter") == series_meta.default_setter(series)
