@@ -4036,6 +4036,38 @@ def test_an_answer_may_run_through_a_light_that_heads_a_link_of_its_own():
     assert typed.overlinked(groups, pointed, (), {}) == ["13-down"]
 
 
+def test_two_clues_on_one_number_may_chain_their_labels_and_turn_the_light_round():
+    """Listener 2136 prints "16-29" and "16R-57": the second is an alsoLeads item, its R kept in its words."""
+    import groups
+    first, second = "A 16 (16-29) A pair of lights (7)", "A 16 (16R-57) Back and on (6)"
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        folders = two_lines_at_a_light(root, second, first)
+        new, taken = typed.split_shared(folders, "listener-9", root / "out")
+        assert taken["m0"] == taken["m1"] == {"16-across": ("(16R-57) Back and on", "6")}
+        clues, _ = held.typed_clues([new["m0"] / "listener-9.txt"])
+        # one label twice, and the same words under two labels, hold the page as ever
+        for line in ("A 16 (16-29) Back and on (6)", "A 16 (16R-57) A pair of lights (6)", "A 16 (15-57) Back and on (6)"):
+            folders = two_lines_at_a_light(root, line, first)
+            assert typed.split_shared(folders, "listener-9", root / "no") == (folders, {}), line
+    cells = {"16-across": 4, "29-across": 3, "57-across": 2, "2-down": 4}
+    laid = typed.listener_reading({"clues": {}}, clues, set(), cells)["clues"]
+    assert laid["16-across"]["group"] == ["16-across", "29-across"]
+    got, why = typed.shared_lights(taken["m0"], clues, cells)
+    assert why is None and got[0][0] == {"lights": [(16, "across"), (57, "across")], "clue": "(16R-57) Back and on (6)",
+                                         "enumeration": "6"}
+    puzzle = {"entries": [{"number": n, "direction": "across", "clue": {"text": t}} for n, t in ((16, "A"), (29, "See 16"), (57, "-"))]}
+    groups.join_shared(puzzle, got)
+    assert puzzle["entries"][0]["alsoLeads"] == [{"clue": {"text": "(16R-57) Back and on", "enumeration": "6"},
+                                                  "group": ["16-across", "57-across"]}]
+    assert puzzle["entries"][2]["clue"]["text"] == "See 16"
+    # a count that is not the lights', and a further light with a clue of its own
+    assert typed.shared_lights(taken["m0"], clues, {**cells, "57-across": 5})[0] is None
+    assert typed.shared_lights(taken["m0"], {**clues, "57-across": ("Its own", "2")}, cells)[0] is None
+    # a chain that turns nothing round comes off the words: the group says it all
+    assert typed.shared_lights({"16-across": ("(16-57) Back and on", "6")}, clues, cells)[0][0][0]["clue"] == "Back and on (6)"
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

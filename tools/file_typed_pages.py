@@ -4916,11 +4916,23 @@ def unclued_joined(puzzle, verdict, left):
     return f"no count that fills the light: {sorted(wrong)}" if wrong else None
 
 
+def head_label(light, text):
+    """(the lights a clue's label names as printed, {"16R", "57"}; the match) of the LABEL or the CHAINED label ("(16R-57)")
+    that opens `text`, the clue of `light`, on its own number; (set(), None) with none."""
+    m = LABEL.match(text or "") or CHAINED.match(text or "")
+    named = re.findall(r"\d+[ADUBR]?", m.group(1)) if m else []
+    first = named and re.fullmatch(r"(\d+)([ADUBR]?)", named[0])
+    number, way = light.split("-")
+    if not first or int(first[1]) != int(number) or LETTERED.get(first[2], way) != way:
+        return set(), None
+    return {f"{int(re.match(r'[0-9]+', n)[0])}-{LETTERED.get(n[-1], way)}" for n in named}, m
+
+
 def split_shared(folders, stem, into):
     """(folders, {reader: {light: (text, count)}}) for a list that prints two clues at one light: two linked ones ("38,39."
-    and "38,41.") or a plain one and a linked one ("25." and "25-1-52."). Each reader's file is copied under `into` without
-    the linked line (of two linked ones, the second), so every gate runs on the other as ever, and the line taken out is
-    given back for shared_lights(). Only where two or more readers each type exactly two lines, of other words, at the same
+    and "38,41.", or "16-29" and "16R-57") or a plain one and a linked one ("25." and "25-1-52."). Each reader's file is
+    copied under `into` without the linked line (of two linked ones, the second), so every gate runs on the other as ever,
+    and the line taken out is given back for shared_lights(). Only where two or more readers each type exactly two lines, of other words, at the same
     lights, and one line is labelled with the light while the other sets no label or names other lights. Else (the folders
     as they were, {}), and the two lines hold the page (held_copies.typed_twice)."""
     taken, kept = {}, {}
@@ -4944,12 +4956,14 @@ def split_shared(folders, stem, into):
                 read.append((held_copies.typed_clues([one])[0] or {}).get(light))
             if len(read) != 2 or not all(read):
                 return folders, {}
-            (a, b), named = read, [set(labelled(light, v[0])) for v in read]
-            if held_copies.words(unlabelled(light, a[0])[0]) == held_copies.words(unlabelled(light, b[0])[0]):
+            (a, b), labels = read, [head_label(light, v[0]) for v in read]
+            named = [lights for lights, _ in labels]
+            if len({held_copies.words(v[0][m.end():] if m else v[0]) for v, (_, m) in zip(read, labels)}) == 1:
                 return folders, {}
             if all(named) and named[0] != named[1]:
                 out_ = 1
-            elif any(named) and not all(named) and not LABEL.match(read[0 if named[1] else 1][0]):
+            elif any(named) and not all(named) and not any(
+                    p.match(read[0 if named[1] else 1][0]) for p in (LABEL, CHAINED)):
                 out_ = 0 if named[0] else 1
             else:
                 return folders, {}
@@ -4977,11 +4991,11 @@ def only_pointer(text):
 def shared_lights(shared, clues, cells):
     """([(clue, None)] as groups.join_shared takes them, None) of the settled lines split_shared() took out ({light: (text,
     count)}) on a grid of `cells` ({light: length}), or (None, why): each label must name lights of the grid, none of its
-    further ones with a clue of its own in `clues` (the page's other lines), and the printed count must be their cells."""
+    further ones with a clue of its own in `clues` (the page's other lines), and the printed count must be their cells. A
+    label that turns a light round ("(16R-57)") stays in the words, as label_tails keeps a first clue's: the group cannot
+    say it."""
     out = []
     for head, (text, count) in shared.items():
-        if (m := LABEL.match(text)) and SIDED.search(m.group(1)):
-            return None, f"held: the second clue at {head} runs its lights backwards ({m.group(1)}), which no form holds"
         tails = resolved_tails(head, {**clues, head: (text, count)}, cells) if head in cells else None
         if not tails:
             return None, f"held: the second clue at {head} names no lights of the grid"
@@ -4991,7 +5005,8 @@ def shared_lights(shared, clues, cells):
         if own := [k for k in tails if (t := clues.get(k, ("",))[0].strip()) and not only_pointer(t)]:
             return None, f"held: the second clue at {head} takes {own}, which has a clue of its own"
         lights = [(int(k.split("-")[0]), k.split("-")[1]) for k in group]
-        said = f"{unlabelled(head, text)[0]} ({count})"
+        label = head_label(head, text)[1]
+        said = f"{text if not label or SIDED.search(label.group(1)) else text[label.end():].lstrip()} ({count})"
         out.append(({"lights": lights, "clue": said, "enumeration": count}, None))
     return out, None
 
@@ -7218,7 +7233,7 @@ def main(argv=None):
                 return
             for c, _ in seconds:
                 head, *tails = (f"{n}-{way}" for n, way in c["lights"])
-                if not laid["clues"].get(head, {}).get("group") and LABEL.match(clues.get(head, ("",))[0]):
+                if not laid["clues"].get(head, {}).get("group") and head_label(head, clues.get(head, ("",))[0])[1]:
                     row["result"] = f"held: two clues at {head}, the first of them not linked"
                     return
                 for k in tails:

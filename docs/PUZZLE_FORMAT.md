@@ -710,6 +710,9 @@ tree.
   keep "See 28" as printed and carry no group or annotation. Never file the extra clue on the pointer
   light: the paper printed it under the head, and a re-file could move it. A bare "See N" at a light that
   no group lists, when N's own group is already full, is a lost second clue (`POINTER_UNHELD`).
+  Two clues printed on one number are this shape too: Listener 2136's "16-29" and "16R-57". The first is 16-across's own
+  clue, the second its `alsoLeads` item, whose words keep the label "(16R-57)", as no field says a light is read
+  backwards. (`alsoClued` is for two answers that go into one light together.)
 
   A light may print a plain clue for itself and also start a linked answer (Listener 1418's "25. Site of
   mineral spring (3)" and "25-1-52. Shaped like a spade..."). Its `clue`, `annotation` and `solution` are those
