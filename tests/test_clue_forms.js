@@ -105,6 +105,11 @@ main(async () => {
   check(/<span class="fig-square">7</.test(drawn) && /<span><\/span>/.test(drawn), "a piece has its number and its shape");
   check(figureKeys().join() === "figure1.1.0-offgrid,figure1.0.1-offgrid",
     "the squares' keys are ones an older app takes for no square: " + figureKeys());
+  open({ ...PUZZLE, figures: [{ kind: "stave", clef: "treble", notes: ["A3", "G#4", "Eb4"] }] });
+  const music = element("figures").innerHTML;
+  check((music.match(/<ellipse/g) || []).length === 3 && /treble clef: A, G sharp, E flat"/.test(music) && !figureKeys().length,
+    "a stave shows its notes, says them, and takes no letters");
+  check(/cy="64"/.test(music) && /cy="40"/.test(music) && /cy="48"/.test(music), "each note stands at its own height");
   element("grid").innerHTML = "";
   open({ ...PUZZLE, figures: [{ kind: "box", rows: [["", "Q", ""]], at: 1.5 }] });
   const box = element("grid").innerHTML;

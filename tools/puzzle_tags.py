@@ -285,6 +285,7 @@ KEY_TAGS = {
         **dict.fromkeys(("blogAnswer", "solutionConfidence", "annotationWithheld"), _BOOKKEEPING),
         **dict.fromkeys(("wordplaySource", "definitionSource"), _PREAMBLE),
         **dict.fromkeys(("unnumbered", "printedNumber"), _NUMBERING),
+        "uncrossed": NO_TAG + "how one unclued light is barred; too few puzzles to browse",
         "label": "marked-numbers",
         **dict.fromkeys(("selfClued", "alsoLeads"), NO_TAG + "a way of linking answers, as many puzzles do"),
         "alsoClued": _PREAMBLE,

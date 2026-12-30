@@ -1454,7 +1454,11 @@ def check_paths(puzzle, flags):
                 if key in e and not (key == "label" and ("numberedParts" in puzzle or own_label(puzzle, e))):
                     bad(f"{entry_id(e)}: {key} without lightPaths")
         return
-    if "board" not in puzzle and "openGrid" not in puzzle and not any(e.get("cells") for e in entries):
+    # A light named by the letter in its first square, or by the two numbers its line runs between, beside plain ones.
+    lettered = way == "line" and any(re.fullmatch(r"[A-Z]", name or "") for row in puzzle.get("squareLabels") or () for name in row)
+    apart = way == "line" and any(re.fullmatch(r"[A-Z]" if not e.get("cells") else r"\d+[-\u2013\u2014]\d+", e.get("label") or "")
+                                  for e in entries)
+    if "board" not in puzzle and "openGrid" not in puzzle and not lettered and not any(e.get("cells") for e in entries):
         bad(f"lightPaths {way!r}, but no entry has cells")
     cols, rows = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
     names = puzzle.get("squareLabels")
@@ -1475,7 +1479,7 @@ def check_paths(puzzle, flags):
         if twice := sorted(n for n, k in counted.items() if n and k > 1):
             bad(f"squareLabels names two squares {twice[0]!r}")
     labels = [e.get("label") for e in entries if e.get("chain") != "open"]
-    if any(labels) and not all(labels):
+    if any(labels) and not all(labels) and not apart:
         bad("some entries have a label and some none")
     if len({x for x in labels if x}) != len([x for x in labels if x]):
         bad("two entries have one label")
@@ -1511,7 +1515,9 @@ def check_paths(puzzle, flags):
             # "9SE-s", Listener 346) is printed where it starts, or at the far end of a straight run (read from there
             # backwards).
             name = re.sub(r"(?<=\d)[A-Za-z]+(?:-[A-Za-z]+)?$", "", e["label"]) if e.get("label") else str(e["number"])
-            if e.get("label") and headed_link(e):
+            # What the page adds to the light's own number is no name: "20 rev.", or the light it is linked to, "27-33".
+            linked = r"(?: .+|-\d+)" if e.get("group") else " .+"
+            if e.get("label") and (headed_link(e) or re.fullmatch(f"{e['number']}{linked}", e["label"])):
                 name = str(e["number"])
             # A label "37-5" is the two printed numbers the light runs between.
             if between := re.fullmatch(r"(\d+)[-\u2013\u2014](\d+)", name):
@@ -2012,10 +2018,17 @@ def figure_faults(puzzle):
     missing or `edges` of another size, a `piece` with `edges`, in two parts or with an empty row or column round it, two
     pieces of one name, or a `box` that is not one undivided box under the grid: one row, no room beside room, at most one
     thing printed in it, and `at` the place of that inside the grid's width; or `lines` whose rows are not a name
-    and a line."""
+    and a line; or a `stave` that is not a clef and notes, or another figure that has them."""
     out, names = [], Counter(f["name"] for f in puzzle["figures"] if f.get("kind") == "piece" and "name" in f)
     for k, figure in enumerate(puzzle["figures"], 1):
-        rows, name = figure["rows"], f"figure {k}"
+        name = f"figure {k}"
+        if figure["kind"] == "stave" or not figure.get("rows"):
+            if not figure.get("notes") or "clef" not in figure or {"rows", "edges", "at"} & set(figure) or figure["kind"] != "stave":
+                out.append(f"{name}: a stave is a clef and notes, any other figure rows of squares")
+            continue
+        if "clef" in figure or "notes" in figure:
+            out.append(f"{name}: only a stave has a clef and notes")
+        rows = figure["rows"]
         if len({len(row) for row in rows}) != 1:
             out.append(f"{name}: its rows are not of one length")
             continue

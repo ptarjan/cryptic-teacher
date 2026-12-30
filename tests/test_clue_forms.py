@@ -34,6 +34,7 @@ check("and so does a rewrite of the spaces", entry["clue"] == {"text": "The cat 
 
 CODE = {"kind": "code", "name": "CODE", "edges": {"top": ["1", "2"], "left": ["A", "B"]}, "rows": [["P", "I/J"], ["", ""]]}
 PIECE = {"kind": "piece", "name": "4", "rows": [["", "-"], ["", "7"]]}
+STAVE = {"kind": "stave", "clef": "treble", "notes": ["A3", "G#4", "Eb4", "Gn4"]}
 
 
 def figure_faults(*figures):
@@ -41,13 +42,17 @@ def figure_faults(*figures):
     return pi.figure_faults(puzzle) + [why for why in puzzle_schema.validate(puzzle_schema.order(puzzle)) if "figures" in why]
 
 
-check("a code square and a piece pass", figure_faults(CODE, PIECE) == [])
+check("a code square, a piece and a stave pass", figure_faults(CODE, PIECE, STAVE) == [])
 for name, bad in (("a code with a square missing", {**CODE, "rows": [["P", "-"], ["", ""]]}),
                   ("a side with a name too many", {**CODE, "edges": {"top": ["1", "2", "3"]}}),
                   ("rows of two lengths", {**CODE, "rows": [["P"], ["", ""]]}),
                   ("a piece in two parts", {**PIECE, "rows": [["", "-"], ["-", ""]]}),
                   ("a piece with an empty column at its side", {**PIECE, "rows": [["-", ""], ["-", ""]]}),
                   ("a piece with names along its sides", {**PIECE, "edges": {"top": ["1", "2"]}}),
+                  ("a stave with no notes", {"kind": "stave", "clef": "treble"}),
+                  ("a stave with rows", {**STAVE, "rows": [[""]]}),
+                  ("a note of no octave", {**STAVE, "notes": ["A"]}),
+                  ("a code with notes", {**CODE, "notes": ["A3"]}),
                   ("a figure of no kind", {**PIECE, "kind": "drawing"})):
     check(f"{name} is refused", figure_faults(bad) != [])
 BOX = {"kind": "box", "rows": [["", "Q", ""]], "at": 1.5}

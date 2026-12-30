@@ -743,16 +743,23 @@
    }
   },
   "figures": {
-   "description": "What the page prints beside its grid, in its order: a `code` square (a Playfair square, a cipher table), a jigsaw `piece`, a `box`, the one undivided box printed under the grid and as wide as it, or `lines`, a box of its own with lines to write on (Listener 3206's \"Complete key-words\"). `rows` is its squares: \"\" an empty one, \"-\" none (a piece's shape), any other string what is printed in it. The app draws them under the grid, and the solver may write in a code's empty squares, a box's room and on the lines, which nothing checks (tools/puzzle_integrity.py figure_faults). `lines` has a row a line, what is printed at its start (\"\" for nothing) and then \"\", the line itself, of no set length.",
+   "description": "What the page prints beside its grid, in its order: a `code` square (a Playfair square, a cipher table), a jigsaw `piece`, a `stave` of music, a `box`, the one undivided box printed under the grid and as wide as it, or `lines`, a box of its own with lines to write on (Listener 3206's \"Complete key-words\"). `rows` is the squares of every kind but a stave: \"\" an empty one, \"-\" none (a piece's shape), any other string what is printed in it. The app draws them under the grid, and the solver may write in a code's empty squares, a box's room and on the lines, which nothing checks (tools/puzzle_integrity.py figure_faults). `lines` has a row a line, what is printed at its start (\"\" for nothing) and then \"\", the line itself, of no set length.",
    "type": "array",
    "minItems": 1,
    "items": {
     "type": "object",
     "additionalProperties": false,
-    "required": ["kind", "rows"],
+    "required": ["kind"],
     "properties": {
-     "kind": {"enum": ["code", "piece", "box"]},
+     "kind": {"enum": ["code", "piece", "box", "lines", "stave"]},
      "at": {"description": "`box` only: how far from its left end the middle of what is printed in it stands, in squares of the grid, as measured on the page. It is a place on the paper, and says nothing of which letter of the answer it is.", "type": "number", "minimum": 0.5},
+     "clef": {"description": "`stave` only.", "enum": ["treble"]},
+     "notes": {
+      "description": "`stave` only: its notes in order, each its letter, the sharp (#), flat (b) or natural (n) printed before it, and its octave, middle C being C4.",
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "pattern": "^[A-G][#bn]?[3-6]$"}
+     },
      "name": {"description": "The title or number printed by it.", "type": "string", "pattern": "^\\S(.{0,58}\\S)?$"},
      "edges": {
       "description": "`code` only: what is printed along its sides, a string a column (top, bottom) or a row (left, right).",
@@ -1207,6 +1214,10 @@
     },
     "unnumbered": {
      "description": "The page prints no numbered clue for this light (Listener 4245): it answers one of the `looseClues` lines or is unclued, and `number` is ours, after the last one printed (tools/puzzle_integrity.py no_number_faults).",
+     "const": true
+    },
+    "uncrossed": {
+     "description": "No other light crosses this one, which the page prints no clue for: bars wall it off, and its letters come from elsewhere (Listener 3874). Any other light that crosses nothing is refused (tools/apply_solution.py check_geometry).",
      "const": true
     },
     "label": {

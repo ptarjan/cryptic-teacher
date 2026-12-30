@@ -145,6 +145,30 @@ p, why = laid(PLAIN.replace("A 1 ", "A 1 [. . = MN] ").replace("D 2 ", "D 2 [pri
 check("letters in code go on the clue, a misprinted number on its light, and neither is a label", not why
       and clue(p, "1-across")["clue"]["coded"] == "MN" and clue(p, "2-down")["printedNumber"] == 1 and not any("label" in e for e in p["entries"]))
 
+# --- a light named by the letter in its first square, or by the two numbers it runs between ---
+def named(heading, name, at):
+    """(the forms, the puzzle, why) of a page whose last clue is typed under `heading` with `name`, laid on `at`'s numbers."""
+    ids = [k for k in TEXT if int(k[0]) in at.values()]
+    own = f"{max(n for n in at.values() if isinstance(n, int)) + 1}-across"
+    text = "\n".join(map(line, ids)) + f"\n# {heading}\n" + line(own, f"[{name}] ", "Ship")
+    found = typed_forms.read_clues(text)[1]
+    clues = {k: {"text": TEXT.get(k, "Ship"), "enumeration": "3"} for k in (*ids, own)}
+    typed = {k: (c["text"], "3") for k, c in clues.items()}
+    return (found, *file_typed_pages.line_puzzle(GRID, at, clues, "", typed, {}, typed_forms.named_apart(found)))
+
+
+BESIDE = {(0, 0): 1, (0, 1): 2, (0, 2): 3, (1, 0): 4, (2, 0): 5, (2, 2): 6}
+_, p, why = named("DIAGONALS", "1-6", BESIDE)
+check("a diagonal is laid between the two numbers that name it", not why and [
+    (e["label"], [(c["x"], c["y"]) for c in e["cells"]]) for e in p["entries"] if "label" in e] == [("1-6", [(0, 0), (1, 1), (2, 2)])])
+check("such a name is one only under a heading of diagonals", not typed_forms.named_apart(named("MORE", "1-6", BESIDE)[0]))
+check("two numbers on no diagonal hold the page", "on no diagonal" in str(named("DIAGONALS", "2-6", BESIDE)[2]))
+LETTERED = {(0, 0): 1, (0, 1): 2, (0, 2): 3, (1, 0): 4, (2, 0): "B"}
+_, p, why = named("MORE", "B", LETTERED)
+check("a light is laid from the letter that names it", not why and p["squareLabels"][2] == ["B", "", ""] and [
+    (e["label"], e["position"], e["length"]) for e in p["entries"] if "label" in e] == [("B", {"x": 0, "y": 2}, 3)])
+check("a letter no light starts at holds the page", "starts at the letter C" in str(named("MORE", "C", LETTERED)[2]))
+
 # --- running text, verse, italics ---
 p, why = laid("## running text\n" + PLAIN)
 check("running text in number order needs no groups", not why and p["runningClues"] and "clueGroups" not in p)
@@ -166,6 +190,9 @@ p = puzzle(looseClues=True, offGrid=[{"noAnswer": True, "clue": {"text": one.spl
 check("a text that does not part its clues is one running line", not why and not typed_forms.lay(p, forms) and p["runningClues"])
 
 # --- figures ---
+check("a line of music is its clef and its notes", typed_forms.read_figures("# stave treble\nA3 G#4\nEb4\n") == (
+    [{"kind": "stave", "clef": "treble", "notes": ["A3", "G#4", "Eb4"]}], None))
+check("a stave with no note holds the page", typed_forms.read_figures("# stave treble\n")[1])
 FIGURES = "# code CODE SQUARE\ntop: 1 2 3\nP L .\n. I/J .\n# piece 4\n. .\n- 7\n"
 _, forms, why = page(*[{".txt": PLAIN, ".figures": FIGURES}] * 2)
 check("figures are read as typed", not why and forms["figures"] == [

@@ -266,8 +266,14 @@ def check_geometry(puzzle):
             o["direction"] != entry["direction"]
             for i in range(entry["length"])
             for o in cells[(x + i, y) if across else (x, y + i)])
-        if not crossed and not any(((x + i, y) if across else (x, y + i), "down" if across else "across") in unclued
-                                   for i in range(entry["length"])):
+        crossed = crossed or any(((x + i, y) if across else (x, y + i), "down" if across else "across") in unclued
+                                 for i in range(entry["length"]))
+        # `uncrossed`: the page walls off a light it prints no clue for, whose letters come from other clues (Listener 3874).
+        if walled := "uncrossed" in entry:
+            clue = entry.get("clue") or {}
+            if entry["uncrossed"] is not True or crossed or not clue.get("missing") or clue.get("text"):
+                problems.append(f"{entry_id(entry)}: `uncrossed` is true, and for an unclued light nothing crosses")
+        if not crossed and not walled:
             problems.append(f"{entry_id(entry)}: {entry['length']} cells "
                             f"{entry['direction']} from ({x},{y}), crossing nothing")
 

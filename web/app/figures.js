@@ -1,5 +1,5 @@
 // What the page prints beside its grid (`figures`): code squares, whose empty squares the solver may fill in, jigsaw
-// pieces, drawn as printed, boxes of lines to write on, and the one undivided box under the grid, joined to it, with room
+// pieces, drawn as printed, staves of music, boxes of lines to write on, and the one undivided box under the grid, joined to it, with room
 // to write in. The blanks a page prints before a clue (`clue.coded`) are kept here too.
 import { S } from "./state.js";
 import { $ } from "./dom.js";
@@ -11,7 +11,7 @@ import { saveState } from "./progress.js";
   // the app, an older one too, takes such a key for no square of the grid (fitsGrid in entry.js).
   const squareId = (f, x, y) => `figure${f + 1}.${x}.${y}-offgrid`;
   const codedId = (e) => `coded${entryId(e)}-offgrid`;
-  export const figureKeys = () => ((S.P && S.P.figures) || []).flatMap((fig, f) => (fig.kind === "piece" ? []
+  export const figureKeys = () => ((S.P && S.P.figures) || []).flatMap((fig, f) => (fig.kind === "piece" || fig.kind === "stave" ? []
     : fig.rows.flatMap((row, y) => row.map((text, x) => (text || (fig.kind === "lines" && !x) ? "" : squareId(f, x, y))).filter(Boolean))))
     .concat(((S.P && S.P.entries) || []).filter((e) => e.clue && e.clue.coded).map(codedId));
 
@@ -33,12 +33,34 @@ import { saveState } from "./progress.js";
       `autocapitalize="characters" spellcheck="false" aria-label="Row ${y + 1}, column ${x + 1}">`;
   }
 
+  const SIGNS = { "#": ["\u266f", " sharp"], b: ["\u266d", " flat"], n: ["\u266e", " natural"] };
+  // Lines 8 apart, so a step of the scale is 4: the bottom line, y 48, is E4, and middle C and below have short lines.
+  function staveHTML(fig) {
+    const step = 30, start = 46, end = start + step * fig.notes.length;
+    const line = (x1, x2, y) => `<path d="M${x1} ${y}H${x2}"/>`;
+    const notes = fig.notes.map((note, i) => {
+      const [, letter, sign, octave] = note.match(/^([A-G])([#bn]?)(\d)$/);
+      const up = "CDEFGAB".indexOf(letter) + 7 * octave - 30, x = start + step * i + 17, y = 48 - 4 * up;
+      const ledgers = [];
+      for (let k = -2; k >= up; k -= 2) ledgers.push(line(x - 9, x + 9, 48 - 4 * k));
+      for (let k = 10; k <= up; k += 2) ledgers.push(line(x - 9, x + 9, 48 - 4 * k));
+      return ledgers.join("") + (sign ? `<text x="${x - 14}" y="${y + 5}">${SIGNS[sign][0]}</text>` : "")
+        + `<ellipse cx="${x}" cy="${y}" rx="5.4" ry="3.4"/>`;
+    });
+    const said = fig.notes.map((n) => n[0] + (SIGNS[n[1]] ? SIGNS[n[1]][1] : "")).join(", ");
+    return `<figure class="fig stave"><svg viewBox="0 0 ${end + 8} 80" role="img" aria-label="Music in the ${fig.clef} clef: ${said}">`
+      + [16, 24, 32, 40, 48].map((y) => line(2, end + 4, y)).join("")
+      + `<path class="clef" d="M20 40c-5 0-5-7 1-7 8 0 9 14-1 15-9 0-13-10-7-17 6-7 13-11 11-20-1-6-6-3-7 4l6 42c1 7-8 8-9 3"/>`
+      + `<path class="end" d="M${end + 4} 16V48"/>` + notes.join("") + `</svg></figure>`;
+  }
+
   const writingLinesHTML = (fig, f) => `<figure class="fig lines">` + (fig.name ? `<figcaption>${esc(fig.name)}</figcaption>` : "")
     + fig.rows.map(([text], y) => `<label>${text ? `<b>${esc(text)}</b>` : ""}<input data-square="${squareId(f, 1, y)}" data-line="1" `
       + `maxlength="${LINE_MAX}" autocomplete="off" autocapitalize="characters" spellcheck="false" `
       + `aria-label="${esc([fig.name, text || `line ${y + 1}`].filter(Boolean).join(", "))}"></label>`).join("") + `</figure>`;
 
   function figureHTML(fig, f) {
+    if (fig.kind === "stave") return staveHTML(fig);
     if (fig.kind === "lines") return writingLinesHTML(fig, f);
     const { top, right, bottom, left } = fig.edges || {};
     const edge = (text) => `<span class="fig-edge">${esc(text || "")}</span>`;

@@ -35,6 +35,8 @@ square, "-" none, anything else what is printed in it.
     - 7
     # lines KEY WORDS          a box of lines to write on: what is printed at the start of each ("." for nothing), then "."
     A .
+    # stave treble             a line of music and its clef, then its notes: letter, any sharp (#), flat (b) or natural (n)
+    A3 G#4 Eb4                 printed before it, and octave (middle C is C4)
 
 Closer looks (--looks) may each hold <id>.marks, what one reader saw on the page picture before any typing (seen_marks): every
 number printed with more than itself, a line each, and the words of a clue in italics. Where two looks hold the same, theirs
@@ -73,10 +75,14 @@ LINE_END = re.compile(r"(?:^|(?<=\s))(//?)(?=\s|$)")
 ITALIC = re.compile(r"(?<![\w_])_(?=[^\s_])([^_]*[^\s_])_(?![\w_])")
 #: A heading that says its lights run aslant (file_typed_pages.sloped_lights lays them).
 ASLANT = re.compile(r"\b(?:diagonals?|sloping)\b", re.IGNORECASE)
+#: The name of a light that is no number of ours: the letter its first square prints ("[A]", Listener 4223), or under an
+#: ASLANT heading the two printed numbers it runs between ("[1-47]", Listener 557).
+LETTER = re.compile(r"[A-Z]")
+BETWEEN = re.compile(r"(\d{1,2})[-\u2013\u2014](\d{1,2})")
 WAYS = {"A": "across", "D": "down"}
 SIDES = ("top", "right", "bottom", "left")
 AT = re.compile(r"^at:\s*(\d{1,2}(?:\.\d{1,2})?)$", re.IGNORECASE)
-FIGURE = re.compile(r"^#\s*(code|piece|box|lines)\b\s*(.*?)\s*$", re.IGNORECASE)
+FIGURE = re.compile(r"^#\s*(code|piece|box|lines|stave)\b\s*(.*?)\s*$", re.IGNORECASE)
 SIDE = re.compile(r"^(top|right|bottom|left):\s*(\S.*)$", re.IGNORECASE)
 
 
@@ -147,7 +153,8 @@ def read_clues(text, rows=None, edges=None):
             if apart:
                 line = f"{way} {number} {said}"
                 found[apart[0], f"{int(number)}-{WAYS[way]}"] = apart[1]
-            elif number and puzzle_integrity.number_label(int(number), name):
+            elif number and (puzzle_integrity.number_label(int(number), name) or LETTER.fullmatch(name)
+                             or BETWEEN.fullmatch(name) and ASLANT.search(groups[-1][0] or "")):
                 line = f"{way} {number} {said}"
                 found["name", f"{int(number)}-{WAYS[way]}"] = name
             elif not number:
@@ -207,17 +214,21 @@ def read_figures(text):
     """(the `figures` of a reader's file, None), or (None, why)."""
     out = []
     for line in filter(None, map(str.strip, text.splitlines())):
-        if m := FIGURE.match(line):
+        if (m := FIGURE.match(line)) and m[1].lower() == "stave":
+            out.append({"kind": "stave", "clef": m[2].lower(), "notes": []})
+        elif m:
             out.append({"kind": m[1].lower(), **({"name": m[2]} if m[2] else {}), "rows": []})
         elif not out:
-            return None, f"a line under no \"# code\", \"# piece\", \"# box\" or \"# lines\": {line[:60]!r}"
+            return None, f"a line under no \"# code\", \"# piece\", \"# box\", \"# lines\" or \"# stave\": {line[:60]!r}"
+        elif out[-1]["kind"] == "stave":
+            out[-1]["notes"] += line.split()
         elif m := AT.match(line):
             out[-1]["at"] = float(m[1])
         elif m := SIDE.match(line):
             out[-1].setdefault("edges", {})[m[1].lower()] = m[2].split()
         else:
             out[-1]["rows"].append(["" if s == "." else s for s in line.split()])
-    if not all(f["rows"] for f in out):
+    if not all(f.get("rows") or f.get("notes") for f in out):
         return None, "a figure with no squares"
     for figure in out:
         if "edges" in figure:
@@ -358,6 +369,13 @@ def taken(folders, stem, into, edges=None, one_reader=False, looks=None):
 def aslant(forms):
     """Whether a heading of the page says the lights under it run aslant."""
     return any(ASLANT.search(heading or "") for heading, _ in (forms or {}).get("groups") or ())
+
+
+def named_apart(forms):
+    """{light id: name} of the lights typed by a name that is no number of theirs (LETTER, BETWEEN)."""
+    return {k[1]: name for k, name in (forms or {}).items() if isinstance(k, tuple) and k[0] == "name" and isinstance(k[1], str)
+            and (LETTER.fullmatch(name) or BETWEEN.fullmatch(name)
+                 and any(ASLANT.search(heading or "") and k[1] in lights for heading, lights in forms.get("groups") or ()))}
 
 
 def letter_at(text, count):

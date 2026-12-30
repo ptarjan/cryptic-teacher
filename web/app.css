@@ -355,6 +355,11 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 .fig-squares > * { display: flex; align-items: center; justify-content: center; }
 .fig-square { box-sizing: border-box; width: calc(100% + 1px); height: calc(100% + 1px); margin: 0 -1px -1px 0; padding: 0; border: 1px solid var(--fg); border-radius: 0;
   background: var(--card); color: var(--fg); font: 700 calc(var(--fig-square, 22px) * .5)/1 -apple-system, Helvetica, Arial, sans-serif; text-align: center; text-transform: uppercase; }
+.fig.stave { width: 100%; max-width: 480px; }
+.fig.stave svg { width: 100%; fill: none; stroke: var(--fg); stroke-width: 1; }
+.fig.stave .clef, .fig.stave ellipse { stroke-width: 1.8; }
+.fig.stave .end { stroke-width: 3; }
+.fig.stave text { fill: var(--fg); stroke: none; font: 16px/1 "Noto Music", "Apple Symbols", "Segoe UI Symbol", serif; text-anchor: middle; }
 .fig-edge { color: var(--muted); font-weight: 600; }
 .fig.lines { box-sizing: border-box; min-width: 0; flex: 1 1 100%; max-width: 440px; padding: 6px 10px 10px; border: 1px solid var(--fg); }
 .fig.lines label { display: flex; align-items: baseline; gap: 8px; margin-top: 4px; }

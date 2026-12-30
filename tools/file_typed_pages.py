@@ -1423,15 +1423,17 @@ def typed_listener_grids(fgl, ours, typed, clues, boxed=frozenset()):
 
 def numbers_of(path):
     """{(row, col): number} of a reader's <id>.numbers ("number row col" a line, 0-based: the numbers the page prints in
-    its cells), or None where there is none or a line is not three whole numbers naming a cell once."""
+    its cells), or None where there is none or a line is not three whole numbers naming a cell once. A capital letter the
+    page prints in a light's first square in place of a number ("A 5 8", Listener 4223) is held as that letter."""
     if not path.exists():
         return None
     out = {}
     for line in filter(str.strip, path.read_text(encoding="utf-8").splitlines()):
         words = line.split()
-        if len(words) != 3 or not all(w.isdigit() for w in words) or (int(words[1]), int(words[2])) in out:
+        if len(words) != 3 or not (words[0].isdigit() or typed_forms.LETTER.fullmatch(words[0])) \
+                or not all(w.isdigit() for w in words[1:]) or (int(words[1]), int(words[2])) in out:
             return None
-        out[int(words[1]), int(words[2])] = int(words[0])
+        out[int(words[1]), int(words[2])] = int(words[0]) if words[0].isdigit() else words[0]
     return out or None
 
 
@@ -1722,15 +1724,15 @@ def as_printed(lit, numbers):
 
 def typed_cells(typed, numbers=()):
     """{light id: cells} of the grid two readers or more typed alike (`typed`, the rows of each), under the numbers the
-    page prints where each typed those alike too (`numbers`, one a reader or None); a light with no number is left out.
-    {} where they differ."""
+    page prints where each typed those alike too (`numbers`, one a reader or None); a light with no number, or a letter for
+    one, is left out. {} where they differ."""
     import reconstruct_grid as rg
     said = [n for n in numbers if n]
     if len(typed) < 2 or any(list(rows) != list(typed[0]) for rows in typed) or said and (
             len(said) < 2 or any(n != said[0] for n in said)):
         return {}
     lit = as_printed({f"{n}-{d}": c for (n, d), c in rg.light_cells(typed[0]).items()}, said[0] if said else None)
-    return {k: len(c) for k, c in lit.items() if not k.startswith("u")}
+    return {k: len(c) for k, c in lit.items() if k[0].isdigit()}
 
 
 #: A preamble saying the grid's opposite edges join, so a light runs off one and on at the other.
@@ -1963,12 +1965,48 @@ def sloped_lights(rows, numbers, preamble, clues, ways):
     return lights, None
 
 
-def line_puzzle(rows, numbers, clues, preamble, typed, ways):
+def lights_apart(rows, numbers, preamble, apart):
+    """({light id: cells}, {printed number a line only ends at}, None) of a page whose clues for some lights are printed under
+    no number of their own (`apart`, typed_forms.named_apart's: {light id: the letter in its first square, or the two
+    printed numbers it runs between}), typed under the numbers after the last printed one; else (None, None, why)."""
+    lights, why = sloped_lights(rows, numbers, preamble, {}, {})
+    if why:
+        return None, None, why
+    at = {str(n): c for c, n in numbers.items()}
+    last, ends = max(n for n in numbers.values() if isinstance(n, int)), set()
+    if sorted(int(k.split("-")[0]) for k in apart) != list(range(last + 1, last + 1 + len(apart))):
+        return None, None, f"the lights {sorted(apart.values())} are not typed under the numbers from {last + 1}"
+    for lid, name in apart.items():
+        if typed_forms.LETTER.fullmatch(name):
+            if (key := f"{name}-{lid.split('-')[1]}") not in lights:
+                return None, None, f"no light {lid.split('-')[1]} starts at the letter {name}"
+            lights[lid] = lights.pop(key)
+            continue
+        first, final = typed_forms.BETWEEN.fullmatch(name).groups()
+        if first not in at or final not in at:
+            return None, None, f"the light {name} is between no two printed numbers"
+        (y, x), (v, u) = at[first], at[final]
+        far = max(abs(v - y), abs(u - x))
+        if not far or {abs(v - y), abs(u - x)} != {far}:
+            return None, None, f"the squares numbered {first} and {final} are on no diagonal"
+        cells = [(y + (v - y) // far * i, x + (u - x) // far * i) for i in range(far + 1)]
+        if any(rows[r][c] == "#" for r, c in cells):
+            return None, None, f"the diagonal {name} crosses a black square"
+        lights[lid] = cells
+        ends |= {int(first), int(final)}
+    return lights, ends, None
+
+
+def line_puzzle(rows, numbers, clues, preamble, typed, ways, apart=None):
     """(puzzle, None): the unsolved `lightPaths` "line" puzzle of a typed grid whose lights the preamble says do not all
     run across or down between bars (joined_lights, sloped_lights, reversed_lights), each clue on the light from its
     printed number and no light without one; else (None, why). `clues`: {light id: {"text", "enumeration"?, "asPrinted"?}}; `typed`:
-    {light id: (text, count)}; `ways`: way_labels'. Where a clue has a way, every entry has its `label`."""
-    if EDGES_JOINED.search(preamble):
+    {light id: (text, count)}; `ways`: way_labels'. Where a clue has a way, every entry has its `label`; with `apart`
+    (lights_apart) those lights alone have theirs, and the lights a clue is linked to need no clue."""
+    ends, tails = set(), {t for c in clues.values() for t in (c.get("group") or ())[1:]} if apart else set()
+    if apart:
+        lights, ends, why = (None, None, f"ways typed on {sorted(ways)}") if ways else lights_apart(rows, numbers, preamble, apart)
+    elif EDGES_JOINED.search(preamble):
         lights, why = (None, f"ways typed on {sorted(ways)}") if ways else joined_lights(rows, numbers, preamble)
     elif SLOPING.search(preamble) or any(len(way) == 2 for _, way in ways.values()):
         lights, why = sloped_lights(rows, numbers, preamble, typed, ways)
@@ -1976,21 +2014,23 @@ def line_puzzle(rows, numbers, clues, preamble, typed, ways):
         lights, why = reversed_lights(rows, numbers, preamble, ways)
     if why:
         return None, why
-    if odd := sorted(set(lights) ^ set(typed)):
+    if odd := sorted(set(lights) ^ (set(typed) | tails)):
         return None, f"lights without a clue, or clues without a light: {odd}"
-    if stray := sorted(set(numbers.values()) - {int(k.split("-")[0]) for k in lights}):
+    if stray := sorted({n for n in numbers.values() if isinstance(n, int)} - {int(k.split("-")[0]) for k in lights} - ends):
         return None, f"printed numbers no light starts at: {stray}"
     entries = []
     for lid in sorted(lights, key=lambda k: (k.endswith("down"), int(k.split("-")[0]))):
         number, way = lid.split("-")
         cells, (y, x) = lights[lid], lights[lid][0]
         run = [(y, x + i) if way == "across" else (y + i, x) for i in range(len(cells))]
-        clue = {k: v for k, v in clues[lid].items() if k in ("text", "enumeration", "asPrinted") and v}
+        clue = {k: v for k, v in clues.get(lid, {"missing": True}).items() if k in ("text", "enumeration", "asPrinted", "missing") and v}
+        label = (apart or {}).get(lid) or ways and number + ways.get(lid, (0, way[0].upper()))[1]
         entries.append({"number": int(number), "direction": way,
-                        **({"label": number + ways.get(lid, (0, way[0].upper()))[1]} if ways else {}),
+                        **({"label": label} if label else {}),
                         "position": {"x": x, "y": y}, "length": len(cells),
                         **({"cells": [{"x": c, "y": r} for r, c in cells]} if cells != run else {}),
-                        "clue": {**clue, "text": WAY_LABEL.sub("", clue.get("text") or "")}, "solution": None})
+                        **({"group": clues[lid]["group"]} if apart and clues.get(lid, {}).get("group") else {}),
+                        "clue": {**clue, **({} if "missing" in clue else {"text": WAY_LABEL.sub("", clue.get("text") or "")})}, "solution": None})
     return {"dimensions": {"cols": len(rows[0]), "rows": len(rows)}, "lightPaths": "line",
             "squareLabels": [[str(numbers.get((y, x), "")) for x in range(len(rows[0]))] for y in range(len(rows))],
             "entries": entries, "preamble": preamble}, None
@@ -5292,6 +5332,12 @@ def under_other_numbers(puzzle, typed, cites):
     return [light for light, text in typed.items() if filed.get(light) != held_copies.words(text)]
 
 
+def as_cells(e):
+    """The (x, y) of each square of a straight entry."""
+    x, y, across = e["position"]["x"], e["position"]["y"], e["direction"] == "across"
+    return [(x + i, y) if across else (x, y + i) for i in range(e["length"])]
+
+
 def listener_puzzle(fgl, reading, grids, readers, own=(), preambles=(), left=None, refused=None,
                     runs=(), preamble=None, later=None):
     """(puzzle, verdict, None) of the typed `reading` joined with the page's grids, or (None, verdict, why). A light is
@@ -5323,6 +5369,10 @@ def listener_puzzle(fgl, reading, grids, readers, own=(), preambles=(), left=Non
         if why := unclued_joined(puzzle, verdict, left):
             return None, verdict, f"gate: unclued rule: {why}"
         verdict["uncluedSeen"] = sorted(left, key=fgl.order)
+        run = {held_copies.light_of(e): set(as_cells(e)) for e in puzzle["entries"]}
+        for e in puzzle["entries"]:  # one the page's bars wall off is a light because a person saw its number there
+            if (k := held_copies.light_of(e)) in left and not any(run[k] & run[o] for o in run if o != k):
+                e["uncrossed"] = True
     # a light the list prints as its number and count alone (lay_unprinted) files the count, which fills it as any does
     alone = {k: c["enumeration"] for k, c in reading["clues"].items()
              if k in unclued and c.get("noCluePrinted") and c.get("enumeration")}
@@ -7471,8 +7521,12 @@ def main(argv=None):
             return
         marked = any(WAY_LABEL.match(text or "") for t in typings.values() for text, _ in t.values())
         aslant = marked and typed_forms.aslant(forms_of.get(pid))
+        apart = typed_forms.named_apart(forms_of.get(pid))
         forms = [p for p in (EDGES_JOINED, SLOPING, *([ENTERED_BACK] if marked else [])) if p.search(preamble or "")]
-        if carried and (forms or aslant):
+        if carried and not apart and any(isinstance(n, str) for v in carried for n in v.values()):
+            row["result"] = 'held: a letter is printed in a square and no clue is typed by it ("A 40 [B] ...")'
+            return
+        if carried and (forms or aslant or apart):
             if second:
                 row["result"] = f"held: a second clue at {sorted(second)} on a page whose lights wrap, slope or run back, which would lose it"
                 return
@@ -7480,13 +7534,13 @@ def main(argv=None):
             if told or len(carried) < 2 or len(typed) < 2 or any(v != carried[0] for v in carried[1:]) \
                     or any(g != [*typed.values()][0] for g in typed.values()):
                 why = "held: lights that wrap, slope or run back want two readers who type the grid and the numbers alike"
-            elif not aslant and (len(whole) < 2 or not any(all(p.search(t) for t in whole) for p in forms)):
+            elif not (aslant or apart) and (len(whole) < 2 or not any(all(p.search(t) for t in whole) for p in forms)):
                 why = "held: two readers' preambles do not both say the lights wrap, slope or run back"
             else:
                 ways, why = way_labels(typings)
                 if not why:
                     rows_typed = [*typed.values()][0]
-                    puzzle, why = line_puzzle(rows_typed, carried[0], laid["clues"], preamble or "", clues, ways)
+                    puzzle, why = line_puzzle(rows_typed, carried[0], laid["clues"], preamble or "", clues, ways, apart)
                     if not why:
                         puzzle = lined(fgl.build(laid, rows_typed), puzzle)
                 bare = {n: {k: (WAY_LABEL.sub("", text or ""), count) for k, (text, count) in t.items()}
