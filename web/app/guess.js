@@ -5,6 +5,7 @@ import { esc } from "./text.js";
 import { hintsEarned } from "./hints.js";
 import { annOf, entryKey } from "./entry.js";
 import { pieceSold } from "./pieces.js";
+import { wordsCounted } from "./marks.js";
 import { nuxPointing, nuxPointsWord, nuxTypeIt } from "./newcomer.js";
 import { crossed, currentEntry, walkCells } from "./select.js";
 import { groupSolved } from "./check.js";
@@ -343,7 +344,7 @@ import { refreshAll } from "./open.js";
     const cs = walkCells(e);
     // The walk's last instruction points at this strip, so its empty boxes wear the pulse.
     const typeIt = nuxTypeIt(e);
-    const breaks = enumBreaks(e.clue.enumeration, cs.length);
+    const breaks = wordsCounted() ? null : enumBreaks(e.clue.enumeration, cs.length);
     let filled = 0, checked = 0;
     const boxes = cs.map((c, idx) => {
       if (!c) return "";

@@ -1,5 +1,6 @@
 // Where a clue's parts stand in its words, and a clue as HTML.
 import { esc } from "./text.js";
+import { S } from "./state.js";
 import { annOf, cpToIdx } from "./entry.js";
 import { blockPieces } from "./pieces.js";
 
@@ -65,8 +66,12 @@ import { blockPieces } from "./pieces.js";
       ? `; ${places.length > 1 ? `place ${k + 1} ` : ""}restored as ${esc(p.restored)}, not printed (from ${esc(p.from)})` : ""));
     return ` <span class="clue-damaged">print damaged: ${lost} letter${lost > 1 ? "s" : ""} lost${restored.join("")}</span>`;
   };
+  // In a numerical whose clues lead to words, the count is those words' and no light's, so it says so. The rule is
+  // tools/source_rows.py WORDS_COUNTED.
+  const WORDS_COUNTED = /\bwords?\s+of\s+the\s+(?:indicated|given|stated)\s+lengths?\b/i;
+  export const wordsCounted = () => !!(S.P && S.P.numeric && WORDS_COUNTED.test(S.P.preamble || ""));
   export const enumHTML = (e) => (e.clue.enumeration
-    ? `<span class="clue-enum">${clueText(e) ? " " : ""}(${esc(e.clue.enumeration)})</span>` : "") + reconstructedHTML(e) + damagedHTML(e);
+    ? `<span class="clue-enum">${clueText(e) ? " " : ""}(${wordsCounted() ? "clued words: " : ""}${esc(e.clue.enumeration)})</span>` : "") + reconstructedHTML(e) + damagedHTML(e);
   // The mark the page prints at the clue's number, saying which of the preamble's types of clue it is.
   export const typeMarkHTML = (e) => (e.clue.typeMark ? `<b class="type-mark">${esc(e.clue.typeMark)}</b> ` : "");
   export const plainClueHTML = (e) => typeMarkHTML(e) + markUp(clueText(e), [], italicsOf(e), false, breaksOf(e)) + enumHTML(e);

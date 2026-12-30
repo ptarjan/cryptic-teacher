@@ -41,7 +41,7 @@ from puzzle_paths import puzzle_files
 from shims import write_shim
 from source_rows import (
     clue_rivals, corrected_clue, mend_found_words, mend_left_counts, mend_printed_counts, number_clues,
-    source_clue)
+    numbers_stated, source_clue)
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -200,9 +200,6 @@ def prepared(path, puzzle, generator=None, dry_run=False, awaits=True, yielded=N
     puzzle = mend_spliced_clues(puzzle)
     # A clue that has its words now is no longer one the paper printed none for.
     puzzle = mend_found_words(puzzle)
-    # A Listener whose clues are sums is a numerical: flagged here, whichever reader filed it, no hint run gets it.
-    if series_meta.of(puzzle) == "listener" and number_clues(puzzle):
-        puzzle = {**puzzle, "numeric": True}
     # The page's competition small print read into a clue goes (tools/small_print.py).
     small_print.mend(puzzle)
     # A puzzle built fresh from a page names its `series` and `name`; the file
@@ -228,6 +225,10 @@ def prepared(path, puzzle, generator=None, dry_run=False, awaits=True, yielded=N
     # its clue, whoever wrote the file: tools/boilerplate.py, tools/errata.py.
     boilerplate.apply(puzzle)
     errata.apply(puzzle)
+    # A Listener whose clues are sums, or whose preamble says every entry is a number, is a numerical: flagged here, once
+    # its preamble is on it, whichever reader filed it, and no hint run gets it.
+    if series_meta.of(puzzle) == "listener" and (number_clues(puzzle) or numbers_stated(puzzle)):
+        puzzle["numeric"] = True
     # The reading of a preamble stays with that preamble, whatever writer rewrites the file; a
     # changed one is read again (tools/read_preamble.py).
     keep_reading(old, puzzle)

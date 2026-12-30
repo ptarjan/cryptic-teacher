@@ -243,7 +243,7 @@ from apply_solution import (
 )
 from group_repair import PER_LIGHT_ENUMERATION, group_orders, prints_own_count
 from source_rows import PRINTED_COUNT_WRONG, count_altered, count_lights, count_waived, counts_altered, clue_rivals, corrected_clue, duplicated_clues, printed_count_wrong, is_grid_answer, digits_waived, figures_as_letters, held_letters, symbols_waived, counts_waived, grid_alphabet, jigsaw_misprints, SYMBOL_NAMES, source_clue, ACCIDENTALS_STATED, ALPHABET_POSITIONS
-from source_rows import SOURCE_ANSWER_WRONG, counts_said, number_clues, own_alphabet, ALPHABETS
+from source_rows import SOURCE_ANSWER_WRONG, counts_said, number_clues, numbers_stated, own_alphabet, words_counted, ALPHABETS
 from puzzle_io import clued, has_words, is_continuation, puzzle_is_solved
 from puzzle_io import read_puzzle_file as read_puzzle_file, read_puzzle_view as read_puzzle_view  # re-exported
 from integrity_audit import _lap, audit, listing, published, refused
@@ -752,6 +752,9 @@ def check_length(puzzle, checkable, flags):
         group = group_of.get(eid) or [eid]
         # The paper says its counts are not the lights' (count_waived): the grid length above holds.
         if count_waived(puzzle, eid, counts, e["length"], sum(by_id.get(g, {}).get("length") or 0 for g in group)):
+            continue
+        # A numerical whose clues lead to words prints the words' counts (Listener 2987).
+        if words_counted(puzzle):
             continue
         # A tail whose count the grid gave (clue "countFrom": "grid": no reader's count survived) says nothing
         # about the group: it is its own cells by construction, and the grid-length test above holds it to them.
@@ -2935,10 +2938,14 @@ def check_numeric(puzzle, flags):
     """A Listener whose answers are all figures is a numerical: without
     `numeric: true` it is queued for hints, which read answers as A-Z only. Words entered as figures
     (listener-834: each letter by its number, `letterValue`) are not a numerical: the clues give words.
-    An unsolved one is known by its clues (source_rows.number_clues), before a solve is spent on it."""
+    An unsolved one is known by its clues (source_rows.number_clues) or its preamble (source_rows.numbers_stated),
+    before a solve is spent on it."""
     if (series_meta.of(puzzle) == "listener" and puzzle.get("numeric") is not True
             and number_clues(puzzle)):
         flags.append(("SHAPE", puzzle.get("id"), "the clues are sums, not sentences: file numeric: true"))
+        return
+    if series_meta.of(puzzle) == "listener" and puzzle.get("numeric") is not True and numbers_stated(puzzle):
+        flags.append(("SHAPE", puzzle.get("id"), "the preamble says every entry is a number: file numeric: true"))
         return
     entries = [e for e in puzzle.get("entries") or [] if e.get("solution")]
     if any(step.get("op") in DIGIT_OPS for e in entries for step in (e.get("alteration") or {}).get("steps") or []):

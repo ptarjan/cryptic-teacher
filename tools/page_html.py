@@ -90,7 +90,9 @@ def cesc(s):
     return _cesc_str(s) if type(s) is str else esc(quotes.curl(s or ""))
 
 
-def clue_html_text(clue):
+def clue_html_text(clue, words=False):
+    """The clue as a page prints it. `words`: its count is of the words it leads to, not of its light
+    (source_rows.words_counted), and says so."""
     text = quotes.curl(clue.get("text", ""))   # one for one, so italics offsets hold
     cuts = sorted({0, len(text)} | {p for r in clue.get("italics", ())
                                    for p in (r["at"], r["at"] + r["length"])
@@ -101,7 +103,7 @@ def clue_html_text(clue):
         italic = any(r["at"] <= a < r["at"] + r["length"] for r in clue.get("italics", ()))
         out.append(f"<i>{piece}</i>" if italic else piece)
     if clue.get("enumeration"):
-        out.append(f"{' ' if text else ''}({esc(clue['enumeration'])})")
+        out.append(f"{' ' if text else ''}({'clued words: ' if words else ''}{esc(clue['enumeration'])})")
     if clue.get("damaged"):
         out.append(f" <small>[print damaged: each {damaged_print.MARK} is a lost letter]</small>")
     return "".join(out)

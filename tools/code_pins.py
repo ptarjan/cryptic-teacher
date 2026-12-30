@@ -384,4 +384,10 @@ STANDS = {
     # with those keys alone reaches either. So no read or join changes. The keys named are those the results stand under.
     "5c9bafa12ee92e86": "1d509f9e412eaa2a",  # the readKey: laptop_ocr.read_key, warm_first
     "05f24c269d5d1720": "f40fcba316a46e32",  # file_gale_listener's join_key
+    # A preamble that says every entry is a number files `numeric` (source_rows.numbers_stated, puzzle_write.prepared,
+    # puzzle_integrity.check_numeric), and such a puzzle's counts may be its clued words' (words_counted). The writer sets the
+    # flag before the check asks for it, so nothing read or joined is refused or changed; the filed Listeners it holds of have
+    # it. The keys named are those of master before the edit.
+    "e96fea379f8e3e04": "ea8ce97bd1d931ab",  # the readKey: laptop_ocr.read_key, warm_first
+    "7b36f755de3601be": "db6cd6847f1536ab",  # file_gale_listener's join_key
 }

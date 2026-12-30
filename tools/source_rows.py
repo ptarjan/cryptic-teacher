@@ -245,7 +245,7 @@ def number_clues(puzzle):
     (a lower-case word of three letters outside NUMBER_WORDS), at least 0.4 hold an operator or a named relation as
     well, and no filed answer has a letter. The shares are measured over the filed Listeners: each algebraic puzzle
     stands at 0.95 and 0.45 or more, and the nearest worded one (listener-907, clues that are jumbled letters) has
-    no operator at all. A numerical with clues in prose is not seen here and keeps its hand-set `numeric: true`."""
+    no operator at all. A numerical with clues in prose is not seen here: its preamble may say it (numbers_stated)."""
     entries = (puzzle or {}).get("entries") or []
     if (puzzle or {}).get("looseClues"):
         entries = [*entries, *(puzzle.get("offGrid") or [])]   # its sums may be tied to no light
@@ -256,6 +256,59 @@ def number_clues(puzzle):
              if all(w.isupper() or w.lower() in NUMBER_WORDS for w in re.findall(r"[^\W\d_]{3,}", t))]
     sums = [t for t in plain if NUMBER_OPERATOR.search(t) or NUMBER_RELATION.search(t)]
     return len(texts) >= 8 and len(plain) >= 0.85 * len(texts) and len(sums) >= 0.4 * len(texts)
+
+
+_ENTRY = r"(?:(?:grid|diagram)\s+)?(?:entr(?:y|ies)|lights?)"
+_ZERO = r"(?:begins?|starts?)\s+with\s+(?:an?\s+)?(?:zero|nought|0)\b"
+
+#: A preamble that says of every entry that it is a number ("Every number entered in the grid is a prime number",
+#: Listener 2987; "Each grid entry consists of two numbers", 4164), or what only numbers can be asked ("No entry begins
+#: with a zero", 4281; "statements about the numbers 1 to 45 are also true of their respective lights", 3407).
+NUMBERS_STATED = re.compile(
+    r"(?i)(?<!not )\b(?:every|each|all(?:\s+the)?)\s+(?:numbers?\s+entered|" + _ENTRY + r")"
+    r"(?:\s+in(?:to)?\s+the\s+(?:grid|diagram))?\s+(?:is|are|consists?\s+of)\s+"
+    r"(?:(?:an?|two|three|all|different|distinct|positive|whole)\s+)*"
+    r"(?:(?:perfect\s+)(?:squares?|cubes?|powers?)\b"
+    r"|(?:(?:prime|square|cube|triangular|palindromic|perfect|\w+-(?:digit|figure))\s+)?(?:numbers?|integers?|primes?)\b"
+    r"(?!\s+(?:of|in|from|or)\b))"
+    r"|\bno\s+" + _ENTRY + r"(?:\s+or\s+[^.;]{1,40}?)?\s+" + _ZERO +
+    r"|\ball\s+(?:the\s+)?" + _ENTRY + r"\s+are\s+different\s*[;,]\s*(?:and\s+)?none\s+(?:of\s+them\s+)?" + _ZERO +
+    r"|\bstatements\s+about\s+the\s+numbers\b[^.]{0,30}?\btrue\s+of\s+(?:the|their)\s+(?:respective\s+)?" + _ENTRY)
+
+#: What leaves NUMBERS_STATED in doubt: words turned into figures or figures into letters, a grid that is only partly
+#: numbers, numbers entered as words, or a dictionary, which no puzzle of numbers alone names.
+NUMBERS_DOUBTED = re.compile(
+    r"(?i)\b(?:en)?cod(?:e|es|ed|ing)\b|cipher|\bsubstitut|\bconvert|\bequivalents?\b|\bA\s*=\s*\d|\bhexadecimal"
+    r"|\bposition\w*\s+in\s+the\s+alphabet\b|\bletters?\b[^.;]{0,40}?\b(?:replaced|entered)\b"
+    r"|\b(?:scale|base)\s+(?:of\s+)?(?:1[1-9]|[2-9]\d|eleven|twelve|sixteen|x[ivx]+)\b"
+    r"|\b(?:chambers|collins|dictionary|OED)\b"
+    r"|\b(?:some|other|others|remaining|rest|half|most|many|several|certain|numerical)\s+(?:of\s+(?:the|these)\s+)?" + _ENTRY +
+    r"|" + _ENTRY + r"\s+(?:is|are)\s+(?:an?\s+)?(?:\w+\s+)?words?\b"
+    r"|\b(?:except|excepting|apart\s+from|other\s+than|save)\b"
+    r"|\bspel[lt]|\bin\s+(?:words|full)\b|\bRoman\b")
+
+
+def numbers_stated(puzzle):
+    """Whether the preamble plainly says that every entry in the grid is a number (NUMBERS_STATED), with nothing in it to
+    doubt that (NUMBERS_DOUBTED), no flag that puts letters in a square and no filed answer with a letter. The clues may
+    be words (Listener 2987). Strict: a numerical it is unsure of keeps its hand-set `numeric: true`."""
+    p = puzzle or {}
+    said = p.get("preamble") or ""
+    if any(p.get(key) for key in ("digits", "symbols", "alphabet", "lettersAsNumbers", "figuresAsLetters")) \
+            or any(re.search(r"[^\W\d_]", e.get("solution") or "") for e in p.get("entries") or []):
+        return False
+    return bool(NUMBERS_STATED.search(said)) and not NUMBERS_DOUBTED.search(said)
+
+
+#: A preamble whose clues lead to words "of the indicated length", in a puzzle that enters numbers: each printed count
+#: is those words', never the light's. web/app/marks.js WORDS_COUNTED is the same (tests/test_numbers_stated.py).
+WORDS_COUNTED = re.compile(r"\bwords?\s+of\s+the\s+(?:indicated|given|stated)\s+lengths?\b", re.IGNORECASE)
+
+
+def words_counted(puzzle):
+    """Whether a numerical's printed counts are of the words its clues lead to (WORDS_COUNTED), not of its lights."""
+    p = puzzle or {}
+    return p.get("numeric") is True and bool(WORDS_COUNTED.search(p.get("preamble") or ""))
 
 
 def figures_as_letters(puzzle):

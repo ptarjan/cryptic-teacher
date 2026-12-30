@@ -20,6 +20,7 @@ import annotation  # ABBR_ASKED: the abbreviation lookups a page re-checks
 # reimplemented: the alt text has to describe the picture that was actually
 # drawn, and only the generator knows which clue that was.
 from make_og_card import alt_text as card_alt
+from source_rows import words_counted
 import groups  # item_entry(): a shared head's further clues
 from groups import entry_id
 from page_html import (
@@ -37,8 +38,9 @@ from page_ratings import setter_link
 FROM_LETTERS = " <i>worked out from the letters</i>"
 
 
-def clue_heading(e, pid, anchor):
-    """The opening of a clue's article: its words, its number and the way into the solver on it."""
+def clue_heading(e, pid, anchor, words=False):
+    """The opening of a clue's article: its words, its number and the way into the solver on it. `words` is
+    clue_html_text's."""
     # Bare elements, one line per clue: web/site.css styles them by position
     # under .s-list, because this runs once per clue on the site and a class on
     # each piece was the bulk of what the pages weighed.
@@ -52,7 +54,7 @@ def clue_heading(e, pid, anchor):
     num = e.get("lineName") or f"{e['number']} {e['direction']}"
     return [f'<article id="{esc(anchor or entry_id(e))}">',
             # A clue the paper printed blank still heads its row with something.
-            f'<h3>{clue_html_text(e["clue"]) or ("One of the clues below" if "lines" in e["clue"] else "No clue printed")}'
+            f'<h3>{clue_html_text(e["clue"], words) or ("One of the clues below" if "lines" in e["clue"] else "No clue printed")}'
             + "</h3>",
             f'<p><span>{esc(num)}</span>'
             + (f' <a rel="nofollow" href="{solve_url(pid, entry_id(e))}">Try with hints</a>' if pid else "")
@@ -176,7 +178,7 @@ def clue_html(e, blog_note=True, pid=None, puz=None, anchor=None):
     # A definition, type or indicators tools/letter_facts.py read off the letters are not the blogger's.
     inferred = (e.get("blog") or {}).get("inferred", ()) if ann.get("fromBlog") else ()
     prose = ann.get("explanation") or {}
-    bits = [*clue_heading(e, pid, anchor), *definition_line(ann, inferred)]
+    bits = [*clue_heading(e, pid, anchor, words_counted(puz)), *definition_line(ann, inferred)]
     if ann.get("seeClueText"):
         # A bare "See N" light (tools/see_clue.py): the clue at N, which names it, is its only clue.
         bits.append(f'<p>This light prints only a pointer. The clue at '
