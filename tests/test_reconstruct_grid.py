@@ -173,8 +173,9 @@ def group1():
         # An unclued light's cells are in no entry, so the entries do not describe
         # its grid; these conventions are about grids the entries draw whole. A
         # barred grid has no black squares, so the blocked-grid conventions say
-        # nothing about it.
-        if puzzle.get("unclued") or puzzle.get("bars"):
+        # nothing about it. Nor of one with white paper in it (`blank`: diagrams side
+        # by side, Listener 1177's cube), which grid_of has as "#" though none is black.
+        if puzzle.get("unclued") or puzzle.get("bars") or puzzle.get("blank"):
             continue
         grid = R.grid_of(puzzle)
         rows, cols = len(grid), len(grid[0])
