@@ -235,6 +235,7 @@ import shared_signs  # sharedSigns
 import open_grid
 import series as series_meta
 import az_letters
+import tiles
 import unclued_counts
 import wordplay
 from apply_solution import (
@@ -1378,7 +1379,7 @@ def board_faults(puzzle):
     `round` one the squares that lights, rings and marks use are the ones it has, a down light goes straight in (or out)
     and an across one round its ring; on a `diamond` the numbers run line by line down the page, one to each square
     where a light starts; an `octagon` one has no bars, and lines that state their squares; on a `hex` or `triangle` one
-    see six_sided_faults."""
+    see six_sided_faults, on a `tiles` one tiles.faults."""
     board, size = puzzle.get("board"), puzzle["dimensions"]
     if board is None:
         return []
@@ -1386,7 +1387,9 @@ def board_faults(puzzle):
     if puzzle.get("lightPaths") != "line" or not names:
         return ["board goes with lightPaths line and squareLabels"]
     lights = [(e, groups.cells(e)) for e in puzzle["entries"]]
-    own = {"diamond": set(), "round": {"rings", "turned", "numberRing", "sectors", "arrow"}, "octagon": {"squareFirst"}}.get(board["shape"], {"columns", "bars"})
+    if board["shape"] == "tiles":
+        return tiles.faults(puzzle)
+    own = {"diamond": set(), "round": {"rings", "turned", "numberRing", "sectors", "arrow", "sides", "centre"}, "octagon": {"squareFirst"}}.get(board["shape"], {"columns", "bars"})
     if extra := sorted(set(board) - {"shape"} - own):
         return [f"a {board['shape']} board has no {extra[0]}"]
     if board["shape"] in ring_lights.SIX_SIDED:
@@ -1413,6 +1416,10 @@ def board_faults(puzzle):
     low = -1 if "numberRing" in board else 0
     out += [f"a drawn point ({x}, {y}) is off the round board" for line in puzzle.get("drawn") or [] for x, y in line["points"]
             if not (0 <= x <= cols and low <= y <= rows)]
+    if (sides := board.get("sides")) and (board.get("arrow") or any(n % sides for n in rings)):
+        out.append(f"{sides} sides do not share the rings {rings}, or stand under an arrow")
+    if "fill" in board.get("centre", {}) and not board["centre"]["deep"]:
+        out.append("a centre that is filled, and has no depth")
 
     def held(x, y):
         return ring_lights.held(board, cols, x, y)
@@ -2419,6 +2426,31 @@ ADDS_BLOCKS = re.compile(rf"\bblack(?:ed|en|ened|ing)?[\s-]+(?:out|in)\b|\bblack
                          rf"\bblocks?\b[^.;]{{0,90}}{_ADDED})|{_ADDED})\w*\b[^.;]{{0,90}}\bblocks?\b", re.IGNORECASE)
 
 
+def unruled_faults(puzzle, white):
+    """What is wrong with `unruled`, the grid lines the page leaves out, the squares of `white` being the white ones: on a
+    `board`, rows of another shape than the grid's, no line at all, or one that is the grid's own edge, not between two
+    white squares, or a bar or dotted line."""
+    rows, cols, unruled = puzzle["dimensions"]["rows"], puzzle["dimensions"]["cols"], puzzle["unruled"]
+    if "board" in puzzle:
+        return ["`unruled` on a `board`, whose lines are its cells' own"]
+    if unruled == "crosses":
+        return []
+    if len(unruled) != rows or any(len(row) != cols for row in unruled):
+        return [f"`unruled` is not {rows} rows of {cols}"]
+    out, edges = [], 0
+    for y, row in enumerate(unruled):
+        for x, ch in enumerate(row):
+            for side, over, word in (("r", (x + 1, y), "right of"), ("b", (x, y + 1), "below")):
+                if ch not in (side, "+"):
+                    continue
+                edges += 1
+                if (x, y) not in white or over not in white:
+                    out.append(f"the line left out {word} ({x}, {y}) is not between two white squares")
+                out += [f"the line left out {word} ({x}, {y}) is in `{key}`" for key in ("bars", "dotted")
+                        if y < len(puzzle.get(key) or []) and puzzle[key][y][x:x + 1] in (side, "+")]
+    return out if edges else ["`unruled` leaves no line out"]
+
+
 def added_bars_faults(puzzle):
     """What is wrong with `barsToAdd`: a preamble that speaks of no bars to add, or a `board`, which has no plain sides to draw
     them on."""
@@ -2497,6 +2529,8 @@ def check_extra_cells(puzzle, flags):
             flags.append(("CELLS", pid, f"marked square ({at[0]}, {at[1]}) has an empty text"))
     if "dotted" in puzzle:
         flags.extend(("CELLS", pid, why) for why in dotted_faults(puzzle, letters))
+    if "unruled" in puzzle:
+        flags.extend(("CELLS", pid, why) for why in unruled_faults(puzzle, letters))
     if "blank" in puzzle:
         flags.extend(("CELLS", pid, why) for why in blank_faults(puzzle, letters))
     if "drawn" in puzzle:

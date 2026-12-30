@@ -1217,13 +1217,13 @@ tree.
   A square with `text` may be in no light, where bars or the grid's edge shut it in on
   all four sides (`shut_in`): it is drawn white and nothing is typed in it.
   `shaded: true` is a square printed shaded: `{"x": 2, "y": 0, "shaded": true}`.
-  `stroke` is a line printed across a square from corner to corner, written as the
+  `stroke` is a line printed across a square, written as the
   character it looks like: `{"x": 3, "y": 3, "stroke": "\\"}` runs top left to
-  bottom right, `"/"` bottom left to top right. `circle: true` is a circle printed in
+  bottom right, `"/"` bottom left to top right, `"|"` upright through the middle and `"-"` level through it. `circle: true` is a circle printed in
   the square: `{"x": 4, "y": 0, "circle": true}`. `split: true` beside a `stroke` is a square the page prints parted in two halves that
-  take a letter each (Listeners 2584, 2840): the app shows two letters typed there one in each half, the first in the half on the left, and
+  take a letter each (Listeners 2584, 2840): the app shows two letters typed there one in each half, the first in the half on the left or the upper one, and
   where the `fullSquares` grant is read a complete fill files as `fullSquares` those where its answers differ, and is refused if they differ anywhere else. It is typed
-  `12 stroke / split` in `tools/data/listener_marks_eye.tsv`. Squares the page only speaks of, and prints whole, are `fullSquares` alone. A square may have more than one of
+  `12 stroke / split` (`12 stroke | split`, `13 stroke - split`) in `tools/data/listener_marks_eye.tsv`. Squares the page only speaks of, and prints whole, are `fullSquares` alone. A square may have more than one of
   these keys, and is then not outlined. All of these are white squares. A black
   square with something printed in it (an arrow in a corner) says so with
   `black: true`, always has a `text` and is never `shaded`, stroked or circled:
@@ -1255,6 +1255,11 @@ tree.
   else: it parts no lights, and nothing that finds or numbers lights reads it. An
   edge that is a bar is in `bars` alone, and a dotted edge lies between two white
   squares (`tools/puzzle_integrity.py` `dotted_faults`).
+- `unruled` is the lines of a grid of squares that the paper leaves out, where it rules only round blocks of squares
+  (Listeners 1800, 1953), in the form of `bars`: `r` for no line on the square's right, `b` for none below, `+` for
+  neither. Two white squares lie either side, and the line is no bar or dotted one. `"unruled": "crosses"` is a grid
+  with no line inside its frame, only a small cross where four squares meet (Listener 1569). Like `dotted` it is drawn
+  and nothing else (`tools/puzzle_integrity.py` `unruled_faults`), and two agreeing rows of `listener_shape_eye.tsv` file it.
 - `blank` is an area in no light that the paper prints white: a string per row, `o` for a cell of an area with no squares
   in it, `s` for a square of one printed as ordinary squares with their thin lines (Listener 397's middle five by five, shut off by
   a thick bar), `.` for any other. The grid holds those cells black, so no light or letter is in them and no check asks for their
@@ -1271,7 +1276,11 @@ tree.
   - `{"shape": "round", "rings": [48, 24], "sectors": ["Goat", ...]}`: row 0 is the outer ring, column 0 the first
     segment clockwise from the top, a radial light runs down (Listeners 3256, 3267). `rings`, the squares of each ring,
     is there where inner rings have fewer: a square several columns wide is held at its first column, and a radial
-    light through it lists its `cells`. `sectors` is the names printed round the rim. `"arrow": true` prints an arrow outside
+    light through it lists its `cells`. `"centre": {"deep": 1, "fill": "black"}` is what the paper has inside the innermost
+    ring: its radius in rings (0: the innermost squares meet at a point, Listener 1241) and `fill`, `black`, `grey` or `hatched`,
+    absent where it is white. Without `centre` the app leaves as much room as the letters need. `"sides": 12` prints each ring line
+    straight from spoke to spoke, the first spoke at the top (Listener 3460); every count of `rings` is a multiple of it. A square of
+    a ring that is in no light is black. `sectors` is the names printed round the rim. `"arrow": true` prints an arrow outside
     the rim over the first segment, which then stands in the middle at the top (Listener 1556). A ring no clue names is in `unclued`, and one that holds several clued words is an open `chain`.
     Where the lines of the rings do not meet, `"turned": [0, 1, 0, 2]` is how many columns past the top each ring's first line
     stands: with `rings` [16, 8] and `turned` [0, 1] the inner squares are held at 1, 3 ... 15, that at 15 running over the top.
@@ -1296,7 +1305,35 @@ tree.
     octagon, or with `"squareFirst": true` a small square. An octagon touches the eight about it, a small square only the four
     octagons at its sides, so no line leaves it aslant. No bars. Filed with `--lists` from two `board` rows of
     `tools/data/listener_shape_eye.tsv`, `.grid` and `.numbers` typed as for squares.
-  - `"bars": [[x, y, u, v], ...]` on a `hex` or `triangle` one is the thick lines, each the side two squares share.
+  - `"bars": [[x, y, u, v], ...]` on either, and on `tiles`, is the thick lines, each the side two squares share.
+  - `{"shape": "tiles"}`: cells of any other shape (`web/app/tiles.js`; `tools/tiles.py` checks them). Each stands at a place
+    (x, y) of the rows and columns; a place the board has no cell for holds nothing, and its cells that are not on the paper
+    are `o` in `blank`. A cell in no light with a `squareLabels` number holds that number alone, one with none is black, and a
+    white empty one is an `unclued` light of one square. Two cells one after the other in a light share a side, whole or in
+    part, and so do the two of a bar: a brick's bar over half its edge is `[x, y, u, v]` with the brick it touches there.
+    The puzzle's own `bars` are not used. `net` names the tiling:
+    - `crossed`: numbers in squares at every odd row and column, and lines from their corners that cross at 45 degrees midway between
+      four of them. The six-sided cells between are at (odd, even) and (even, odd), nothing at (even, even), and rows and
+      columns are odd in number (Listeners 1365, 1620). `numberSide` is the side of a number's square where it is not 1, half the
+      way from one to the next; `"rim": "black"` fills the small triangles at the frame, which are else white.
+    - `bricks`: `offsets`, a number a row, is how far along its first cell begins: `[0.5, 0, 0.5, ...]`. With `width`, the frame's,
+      the rows are cut there: a row of offset -0.5 has half a cell at either end.
+    - `web`: a figure of `sides`, one level at the top, cut in as many wedges from its corners. Row 0 is the outer ring, column 0 the first
+      cell of the top side, and x runs clockwise; a ring's side has as many cells as there are rings from it to the middle, so there are
+      `sides` times the rows of columns. A light that runs inwards lists its `cells`.
+    - `skew`: a grid of squares under a frame that leans. `"lean": [0.09, 0.08]`: a row falls 0.09 of a square to one column, a column
+      moves 0.08 to the right to one row; below 0 for the other way.
+    - `pentagon`: flat hexagons in slanting rows, each cut in four pentagons by upright ones, the figure standing on a point. A hexagon is two columns
+      by two rows: its top (0, 0), right (1, 0), left (0, 1) and bottom (1, 1). Across runs down to the right, down down to the left.
+    - `halves`: squares cut in two, where lights run from half to half (one whose square keeps its lights whole and takes two letters is
+      `marked`, with a `stroke` and `split`), two columns to a square: the half on the left, or the upper one, and then the other. `cut` is
+      `["/"]` where absent, from bottom left to top right; `["down", "across"]` is two ways by turns, as on a chessboard, the
+      top left square's first.
+    - With no `net` the cells are typed: `points`, a list of [x, y], and `cells`, each
+      `{"at": [x, y], "corners": [0, 1, 4, 3], "repeat": [{"times": 5, "at": [2, 0], "by": [1.5, 0]}, ...]}`: its place, its corners clockwise by
+      their place in `points` from 0, and, for a cell that recurs, how often in all, with the step along the rows and columns
+      and on the page from each to the next, in one direction or two.
+    - Two agreeing rows of `listener_boards_eye.tsv` hold the `board` as it is here; its lights are typed as those of a grid of squares.
 - `drawn` is lines the paper prints over the grid or beside it, decoration only:
   `[{"points": [[x, y], ...], "dashed": true}]`, in squares from the top left
   corner, fractions allowed; `dashed` absent is solid (`drawn_faults`). `"arrow": true`

@@ -14,7 +14,7 @@ const light = (number, direction, position, length, cells) => ({ number, directi
 main(async () => {
   const { S } = await app("state");
   const { buildModel } = await app("model");
-  const { beside, boardOf, boardLines, placeSquare } = await app("board");
+  const { beside, boardFrame, boardOf, boardLines, placeSquare } = await app("board");
   const select = await app("select");
   const walk = (x, y, ...steps) => steps.map(([dx, dy]) => {
     const next = beside(x, y, dx, dy);
@@ -127,6 +127,43 @@ main(async () => {
   const outline = eight.square(1, 1).sides, all = [...outline.t, ...outline.r, ...outline.b, ...outline.l];
   check(all[0].join() === all[all.length - 1].join(), "its outline is closed");
   check(eight.square(1, 0).small && !tiles({ shape: "octagon", squareFirst: true }).square(1, 0).small, "the page says which comes first");
+
+  // A round board with what the page has in its middle, straight ring lines, and a black square.
+  const ringed = (board) => ({ id: "round-2", dimensions: { rows: 2, cols: 6 }, lightPaths: "line", board: { shape: "round", rings: [6, 3], ...board },
+    squareLabels: [["", "", "", "", "", ""], ["", "", "", "", "", ""]], entries: [light(1, "down", at(0, 0), 2)] });
+  S.P = ringed({ centre: { deep: 0 } });
+  const wedge = boardOf(S.P), inner = wedge.square(0, 1);
+  check(Math.abs(wedge.width - 4) < 0.2 && !wedge.fills.length, "with no centre the innermost squares meet at a point");
+  check(Math.hypot(inner.at[0] - wedge.width / 2, inner.at[1] - wedge.width / 2) > 0.5, "and a letter stands where its wedge is widest");
+  check(wedge.has(4, 0) && wedge.has(2, 1) && !wedge.has(1, 1), "a square in no light is there to be black, one inside a wide square is not");
+  const disc = boardOf(ringed({ centre: { deep: 1, fill: "black" } }));
+  check(Math.abs(disc.width - 6) < 0.2 && disc.fills[0].fill === "black", "a centre one ring deep is a disc that size");
+  check(/class="fill black"/.test(boardLines(disc, ringed({}), disc.has)), "and is drawn");
+  const web = boardOf(ringed({ sides: 3 })), [p, q, r] = [0, 1, 2].map((x) => web.square(x, 0).sides.t).map((t) => t[0]);
+  check(Math.abs((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])) < 1e-9, "with `sides` a ring line is straight from spoke to spoke");
+
+  // Cells of any shape. Every one lies apart from the others, and holds its letter.
+  const names = (cols, rows) => Array.from({ length: rows }, () => Array(cols).fill(""));
+  const tiled = (cols, rows, board, more) => ({ id: "tiles-1", dimensions: { cols, rows }, lightPaths: "line", board: { shape: "tiles", ...board },
+    squareLabels: names(cols, rows), entries: [light(1, "across", at(1, 0), 1)], ...more });
+  const UP = [0, -1], DOWN = [0, 1];
+  S.P = tiled(5, 5, { net: "crossed", bars: [[1, 0, 0, 1]] });
+  const cross = boardOf(S.P);
+  check(cross.has(1, 0) && cross.has(1, 1) && !cross.has(0, 0) && cross.fills.length === 12, "numbers' squares, the cells between, and the rim's triangles");
+  check(cross.square(1, 2).sides.t.length === 7 && cross.square(1, 1).sides.t.length === 5, "a cell between two numbers has six sides");
+  check(walk(1, 0, DOWN, DOWN, RIGHT, UP) === "1,1 1,2 2,3 1,2", "the arrows go through a number, and over a slanting side");
+  check(cross.bars.length === 1 && cross.bars[0].length === 2, "a bar is the side two cells share");
+  S.P = tiled(4, 4, { net: "bricks", offsets: [0.5, 0, 0.5, 0] });
+  check(walk(1, 0, DOWN, DOWN, DOWN, UP, UP, UP) === "1,1 1,2 1,3 1,2 1,1 1,0", "down through bricks stays in its line, and up goes back");
+  check(boardOf(tiled(4, 2, { net: "bricks", offsets: [0, -0.5], width: 3 })).has(3, 0) === false, "a brick past the frame is not there");
+  S.P = tiled(12, 2, { net: "web", sides: 6 });
+  check(walk(0, 0, LEFT, RIGHT, DOWN, LEFT) === "11,0 0,0 0,1 5,1", "a web's keys go round a ring and inwards");
+  S.P = tiled(4, 2, { net: "halves" });
+  check(walk(0, 0, RIGHT, RIGHT) === "1,0 2,0" && walk(0, 0, DOWN, DOWN) === "1,0 0,1", "across and down both pass through each half");
+  S.P = tiled(4, 4, { net: "pentagon" });
+  check(walk(0, 0, RIGHT, RIGHT, DOWN) === "1,0 2,0 2,1", "a row of pentagons runs from hexagon to hexagon");
+  S.P = tiled(3, 1, { points: [[0, 0], [2, 0], [1, 1], [1, 0]], cells: [{ at: [0, 0], corners: [0, 3, 2], repeat: [{ times: 3, at: [1, 0], by: [2, 0] }] }] });
+  check(boardOf(S.P).has(2, 0) && boardFrame(S.P).width > 5 && boardFrame(S.P).centre[1] === boardFrame(S.P).height / 2, "a typed cell is repeated by its step");
 
   S.P = { id: "plain-1", dimensions: { rows: 2, cols: 2 }, entries: [light(1, "across", at(0, 0), 2)] };
   check(boardOf(S.P) === null && walk(0, 0, LEFT, RIGHT, RIGHT) === "edge 1,0 edge", "an ordinary grid ends at its edges");

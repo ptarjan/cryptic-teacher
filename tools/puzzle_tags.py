@@ -248,7 +248,7 @@ KEY_TAGS = {
         **dict.fromkeys(("themeClue", "wordplaySwap", "definitionSwap"), _PREAMBLE),
         **dict.fromkeys(("noNumbers", "numbersInside", "numberedParts", "oneSquareLights", "squareLabels",
                          "unnumberedRuns"), _NUMBERING),
-        **dict.fromkeys(("marked", "dotted", "blank", "drawn"), _DECORATION),
+        **dict.fromkeys(("marked", "dotted", "unruled", "blank", "drawn"), _DECORATION),
         "finish": NO_TAG + "an answer: a tag would tell the solver that the grid ends as a picture",
         "clueGroups": "grouped-clues",
         "runningClues": "running-clues",

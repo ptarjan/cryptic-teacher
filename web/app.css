@@ -512,9 +512,21 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
   color: inherit; font: 600 calc(var(--cellsize) * .5)/1 -apple-system, Helvetica, Arial, sans-serif; text-align: center; }
 .board .ring-number:focus-within { background: var(--sel); }
 .board .ring-number input:focus { outline: 0; }
-.board-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none;
+.board-lines { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; overflow: visible; pointer-events: none;
   fill: none; stroke: var(--gridline); stroke-width: 1px; }
 .board-lines ellipse { stroke: var(--cellfg); }
+/* What is no square of the board: the rim of a tiled one, or the middle of a round one. */
+.board-lines .fill { fill: var(--cellbg); stroke: var(--gridline); }
+.board-lines .fill.black { fill: var(--blockfill); }
+.board-lines .fill.grey { fill: color-mix(in srgb, var(--cellbg) 55%, var(--blockfill)); }
+.board-lines .fill.hatched { fill: url(#hatching); }
+.board-lines .hatch { stroke: var(--cellfg); stroke-width: .03px; }
+/* A cell of any shape (tiles.js) says how large its number is: as large as its cell has room for. */
+.board .cell[style*="--figure"] :is(.num, .mark) { font-size: var(--figure); font-size: round(down, var(--figure), 1px); }
+/* In whole pixels, as a small letter at a part of one is drawn off its middle, and its cell may have no room for that. */
+.board .cell[style*="--figure"] .letter { font-size: round(down, calc(var(--cellsize) * .62), 1px); }
+.board .cell.marked[style*="--figure"]:not(.walk-point) { outline: 0; }
+.board .cell.hub[style*="--figure"] { box-shadow: none; }
 .board-lines .thick { stroke: var(--cellfg); stroke-width: 3px; }
 .board-lines text { fill: var(--fg); stroke: none; font: .62px Helvetica, Arial, sans-serif; }
 .cell .num {
@@ -545,14 +557,21 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
   stroke: var(--cellfg); stroke-width: 1px;
 }
 .cell.sel .stroke { stroke: #1a1a1a; }
-/* Two letters in a square the page prints split in halves, the first in the half on the left. */
-.cell .letter:is(.halves-up, .halves-down) { position: absolute; inset: 0; font-size: calc(var(--cellsize) * .36); line-height: 1; }
-.cell .letter:is(.halves-up, .halves-down) b { position: absolute; }
+/* Two letters in a square the page prints split in halves, the first in the half on the left or the upper one. */
+.cell .letter[class*="halves-"] { position: absolute; inset: 0; font-size: calc(var(--cellsize) * .36); line-height: 1; }
+.cell .letter[class*="halves-"] b { position: absolute; }
 .halves-up b:first-child { left: 10%; top: 10%; }
 .num ~ .halves-up b:first-child { left: 24%; top: 24%; font-size: .86em; }
 .halves-up b:last-child { right: 8%; bottom: 5%; }
 .halves-down b:first-child { left: 8%; bottom: 5%; }
 .halves-down b:last-child { right: 8%; top: 7%; }
+.halves-beside b { top: calc(50% - .5em); width: 50%; text-align: center; }
+.num ~ .halves-beside b { top: auto; bottom: 10%; }
+.halves-beside b:last-child { right: 0; }
+.halves-over b { left: 0; width: 100%; text-align: center; }
+.halves-over b:first-child { top: calc(25% - .5em); }
+.num ~ .halves-over b:first-child { left: 14%; }
+.halves-over b:last-child { bottom: calc(25% - .5em); }
 /* Fonts that hold every arrow: the page's own lacks some, and the browser then draws each from a different one. */
 .cell.block .mark {
   inset: 0; display: flex; align-items: center; justify-content: center;
@@ -582,6 +601,10 @@ a.ghost:hover, a.ghost:focus-visible { text-decoration: none; }
 .cell.own-block:not(.sel) { background: var(--blockfill); }
 .cell.own-block:not(.sel) :is(.letter, .num, .mark) { color: var(--cellbg); }
 /* A dotted line that divides the grid's areas and parts no lights. */
+/* A line of the grid the page leaves out (`unruled`): the square covers it. */
+.cell.open-r { width: calc(var(--cellsize) + 1px); margin-right: -1px; }
+.cell.open-b { height: calc(var(--cellsize) + 1px); margin-bottom: -1px; }
+#grid > svg.crosses { stroke-width: 1px; }
 .cell.dot-r { border-right: 3px dotted var(--blockfill); }
 .cell.dot-b { border-bottom: 3px dotted var(--blockfill); }
 /* The bar sits inside its cell, so the 1px gap beside it would show as a grey line; a shadow paints the gap. */

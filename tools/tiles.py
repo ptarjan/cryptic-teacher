@@ -1,0 +1,226 @@
+"""The cells of a `tiles` board (docs/PUZZLE_FORMAT.md): the corners of each, and what is wrong with a puzzle on one.
+
+corners() works out what web/app/tiles.js draws, net for net; tests/test_tiles.py holds the two together. Lengths are in
+squares, x to the right and y down.
+"""
+import itertools
+import math
+
+import groups
+from groups import entry_id
+
+TOUCH = 0.02  # how far apart two typed sides may lie and still be one (web/app/tiles.js TOUCH)
+#: The keys of each net beyond `shape`, `net` and `bars`, those it cannot do without first. "" is a board typed by corners.
+KEYS = {"crossed": ((), ("numberSide", "rim")), "bricks": (("offsets",), ("width",)), "web": (("sides",), ()),
+        "skew": (("lean",), ()), "pentagon": ((), ()), "halves": ((), ("cut",)), "": (("points", "cells"), ())}
+HALVES = {"/": ([(0, 0), (1, 0), (0, 1)], [(1, 0), (1, 1), (0, 1)]),
+          "\\": ([(0, 0), (1, 1), (0, 1)], [(0, 0), (1, 0), (1, 1)]),
+          "down": ([(0, 0), (.5, 0), (.5, 1), (0, 1)], [(.5, 0), (1, 0), (1, 1), (.5, 1)]),
+          "across": ([(0, 0), (1, 0), (1, .5), (0, .5)], [(0, .5), (1, .5), (1, 1), (0, 1)])}
+
+
+def _crossed(x, y, cols, rows, board):
+    h, (cx, cy) = board.get("numberSide", 1) / 2, (x + .5, y + .5)
+    if x % 2 and y % 2:
+        return [(cx + a, cy + b) for a, b in ((-h, -h), (h, -h), (h, h), (-h, h))]
+    if x % 2 == y % 2:
+        return None
+    flip = x % 2 == 0
+    at, last = (x, cols - 1) if flip else (y, rows - 1)
+    out = []
+    for s in (-1, 1):
+        rim = at == (0 if s < 0 else last)
+        across, along = (-.5, .5) if rim else (-h, 1 - h)
+        out += [(s, 0), (-s * across, s * along), (s * across, s * along)]
+    return [(cx + b, cy + a) for a, b in reversed(out)] if flip else [(cx + a, cy + b) for a, b in out]
+
+
+def _bricks(x, y, cols, rows, board):
+    a, width = x + board["offsets"][y], board.get("width")
+    b = a + 1
+    if width:
+        a, b = max(0, a), min(width, b)
+    return [(a, y), (b, y), (b, y + 1), (a, y + 1)] if b - a > .01 else None
+
+
+def _web(x, y, cols, rows, board):
+    n, half = rows - y, math.pi / board["sides"]
+    if x >= board["sides"] * n:
+        return None
+    one, turn = 2 * math.tan(half), 2 * half * (x // n)
+    start, inner = (x % n - n / 2) * one, (n - 1) * one / 2
+
+    def point(a, r):
+        return a * math.cos(turn) + r * math.sin(turn), a * math.sin(turn) - r * math.cos(turn)
+    a, b = (max(-inner, min(inner, v)) for v in (start, start + one))
+    return [point(start, n), point(start + one, n), point(b, n - 1), *([point(a, n - 1)] if b - a > .01 else [])]
+
+
+def _skew(x, y, cols, rows, board):
+    falls, moves = board["lean"]
+    return [(u + v * moves, v + u * falls) for u, v in ((x, y), (x + 1, y), (x + 1, y + 1), (x, y + 1))]
+
+
+def _pentagon(x, y, cols, rows, board):
+    a = math.sqrt(2)
+    e, m = a * (math.sqrt(7) - 1) / 6, a / 2
+    part = {(0, 0): [(-m, -m), (0, e - a), (m, -m), (e, 0), (-e, 0)], (1, 0): [(m, -m), (a, -e), (a, e), (m, m), (e, 0)],
+            (0, 1): [(-m, m), (-a, e), (-a, -e), (-m, -m), (-e, 0)], (1, 1): [(m, m), (0, a - e), (-m, m), (-e, 0), (e, 0)]}
+    i, j = x // 2, y // 2
+    return [((i - j) * a + u, (i + j) * a + v) for u, v in part[x % 2, y % 2]]
+
+
+def _halves(x, y, cols, rows, board):
+    cut = board.get("cut", ["/"])
+    return [(x // 2 + u, y + v) for u, v in HALVES[cut[(x // 2 + y) % len(cut)]][x % 2]]
+
+
+NETS = {"crossed": _crossed, "bricks": _bricks, "web": _web, "skew": _skew, "pentagon": _pentagon, "halves": _halves}
+
+
+def typed(board):
+    """[((x, y), points)] of the cells typed corner by corner, each as often as it is repeated."""
+    out, still = [], {"times": 1, "at": [0, 0], "by": [0, 0]}
+    for cell in board["cells"]:
+        one, two = (cell.get("repeat", []) + [still, still])[:2]
+        for i, j in itertools.product(range(one["times"]), range(two["times"])):
+            at, by = ([i * one[key][k] + j * two[key][k] for k in (0, 1)] for key in ("at", "by"))
+            out.append(((cell["at"][0] + at[0], cell["at"][1] + at[1]),
+                        [(board["points"][n][0] + by[0], board["points"][n][1] + by[1]) for n in cell["corners"]]))
+    return out
+
+
+def corners(board, cols, rows):
+    """{(x, y): its corners, clockwise} of the cells the board has."""
+    if "net" not in board:
+        return dict(typed(board))
+    cells = {(x, y): NETS[board["net"]](x, y, cols, rows, board) for y in range(rows) for x in range(cols)}
+    return {at: points for at, points in cells.items() if points}
+
+
+def _sides(points):
+    return itertools.pairwise([*points, points[0]])
+
+
+def shared(one, two):
+    """The length of the longest piece of side two cells have in common, 0 for none."""
+    best = 0
+    for (ax, ay), (bx, by) in _sides(one):
+        long = math.hypot(bx - ax, by - ay)
+        if not long:
+            continue
+        ux, uy = (bx - ax) / long, (by - ay) / long
+        for side in _sides(two):
+            along, off = zip(*(((x - ax) * ux + (y - ay) * uy, (y - ay) * ux - (x - ax) * uy) for x, y in side))
+            if max(map(abs, off)) <= TOUCH:
+                best = max(best, min(long, max(along)) - max(0, min(along)))
+    return best if best > 2 * TOUCH else 0
+
+
+def depth(points, x, y):
+    """How far (x, y) lies inside a cell, below 0 outside."""
+    inside, near = False, math.inf
+    for (ax, ay), (bx, by) in _sides(points):
+        dx, dy = bx - ax, by - ay
+        if (ay > y) != (by > y) and x < ax + (y - ay) / dy * dx:
+            inside = not inside
+        t = max(0, min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy or 1)))
+        near = min(near, math.hypot(ax + t * dx - x, ay + t * dy - y))
+    return near if inside else -near
+
+
+def area(points):
+    """The area of a cell, below 0 where its corners go anticlockwise."""
+    return sum(ax * by - bx * ay for (ax, ay), (bx, by) in _sides(points)) / 2
+
+
+def _crosses(points):
+    """Whether two sides of a cell cross."""
+    def side(p, q, r):
+        return (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])
+    return any(side(a, b, c) * side(a, b, d) < 0 and side(c, d, a) * side(c, d, b) < 0
+               for (a, b), (c, d) in itertools.combinations(_sides(points), 2))
+
+
+def overlap(one, two):
+    """Whether two cells lie over each other, seen at the middle of a fine mesh laid on what their boxes share."""
+    box = [(max(min(q[k] for q in one), min(q[k] for q in two)), min(max(q[k] for q in one), max(q[k] for q in two)))
+           for k in (0, 1)]
+    if any(b - a <= 3 * TOUCH for a, b in box):
+        return False
+    (left, right), (top, foot) = box
+    return any(min(depth(one, x, y), depth(two, x, y)) > TOUCH for i in range(1, 12) for j in range(1, 12)
+               for x, y in [(left + (right - left) * i / 12, top + (foot - top) * j / 12)])
+
+
+def _size_fault(board, cols, rows):
+    """Why the numbers of a net do not fit a grid of `cols` by `rows`, or None."""
+    net = board.get("net")
+    if net == "crossed" and not (cols % 2 and rows % 2):
+        return f"a crossed board has an odd number of rows and columns, not {cols}x{rows}"
+    if net == "bricks" and len(board["offsets"]) != rows:
+        return f"{len(board['offsets'])} offsets for {rows} rows"
+    if net == "web" and cols != board["sides"] * rows:
+        return f"a web of {board['sides']} sides and {rows} rings has {board['sides'] * rows} columns, not {cols}"
+    if net == "skew" and not any(board["lean"]):
+        return "a skew board that does not lean"
+    if net == "pentagon" and (cols % 2 or rows % 2):
+        return f"four pentagons to a hexagon are two rows by two columns, not {cols}x{rows}"
+    if net == "halves" and cols % 2:
+        return f"halves are two columns to a square, not {cols} columns"
+    return None
+
+
+def _typed_faults(board, cols, rows):
+    """What is wrong with cells typed corner by corner."""
+    used = [n for cell in board["cells"] for n in cell["corners"]]
+    if lost := sorted({n for n in used if n >= len(board["points"])}):
+        return [f"no point {lost[0]} among {len(board['points'])}"]
+    out = [f"point {n} is no cell's corner" for n in range(len(board["points"])) if n not in used]
+    seen, cells = set(), typed(board)
+    for (x, y), points in cells:
+        if not (0 <= x < cols and 0 <= y < rows):
+            out.append(f"the cell ({x}, {y}) is off the {cols}x{rows} grid")
+        if (x, y) in seen:
+            out.append(f"two cells are typed at ({x}, {y})")
+        seen.add((x, y))
+        if _crosses(points) or area(points) < TOUCH:
+            out.append(f"the corners of ({x}, {y}) do not go once round it, clockwise")
+    return out or [f"the cells {a} and {b} lie over each other" for (a, one), (b, two) in itertools.combinations(cells, 2)
+                   if overlap(one, two)]
+
+
+def faults(puzzle):
+    """What is wrong with a puzzle on a `tiles` board: keys that are not its net's, numbers that do not fit the grid, typed
+    cells that are no cells, a light, letter, number or mark where there is no cell, and a step of a light or a bar
+    between cells that share no side."""
+    board, cols, rows = puzzle["board"], puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
+    net = board.get("net", "")
+    needed, more = KEYS[net]
+    name = f"a {net} board" if net else "a board typed by corners"
+    out = [f"{name} has no {key}" for key in sorted(set(board) - {"shape", "net", "bars", *needed, *more})]
+    out += [f"{name} says its {key}" for key in needed if key not in board]
+    if not out and (why := _size_fault(board, cols, rows)):
+        out = [why]
+    if puzzle.get("bars"):
+        out.append("a board of tiles has its bars in `board`")
+    if out or not net and (out := _typed_faults(board, cols, rows)):
+        return out
+    cells, blank = corners(board, cols, rows), puzzle.get("blank") or []
+    empty = {(x, y) for y, row in enumerate(blank) for x, ch in enumerate(row) if ch == "o"}
+    out += [f"the blank cell ({x}, {y}) is none of the board's" for x, y in sorted(empty - set(cells))]
+    has = {at: points for at, points in cells.items() if at not in empty}
+    lights = [(entry_id(e), groups.cells(e)) for e in puzzle["entries"]]
+    lights += [(f"unclued light {n}", [(c["x"], c["y"]) for c in u["cells"]]) for n, u in enumerate(puzzle.get("unclued") or [], 1)]
+    used = [(who, at) for who, run in lights for at in run]
+    used += [(what, (m["x"], m["y"])) for key, what in (("marked", "a mark"), ("printed", "a printed letter")) for m in puzzle.get(key) or []]
+    used += [(f"label {text!r}", (x, y)) for y, row in enumerate(puzzle["squareLabels"]) for x, text in enumerate(row) if text]
+    out += [f"{who}: the board has no cell ({x}, {y})" for who, (x, y) in used if (x, y) not in has]
+    out += [f"{who}: {a} to {b} share no side" for who, run in lights for a, b in itertools.pairwise(run)
+            if a in has and b in has and not shared(has[a], has[b])]
+    bars = [((x, y), (u, v)) for x, y, u, v in board.get("bars") or []]
+    out += [f"the bar {a} to {b} is not between two cells that share a side" for a, b in bars
+            if a not in has or b not in has or a == b or not shared(has[a], has[b])]
+    if len({frozenset(pair) for pair in bars}) < len(bars):
+        out.append("one bar is given twice")
+    return out

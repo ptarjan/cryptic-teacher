@@ -1,5 +1,6 @@
 import { S } from "./state.js";
 import { esc } from "./text.js";
+import { EDGE, letterFits, tiles, widestCircle } from "./tiles.js";
 
   // ---------- grids that are not a rectangle of squares (`board`) ----------
   // The puzzle keeps its rows and columns, so entries, answers and checking read it as any other. Only where a square
@@ -10,22 +11,29 @@ import { esc } from "./text.js";
   // `at` its middle; `size` how big a printed square its letter would fit; `num` and `mark` where those stand in it;
   // `oval` the ring the page may print in it, [middle, half its width, half its height, degrees turned], or none for a circle.
   // A shape that is not as high as it is wide says its `height`, one whose black squares are drawn says which squares
-  // it `has`, and one whose bars are pairs of squares gives each `bar` as a line.
+  // it `has`, and one whose bars are pairs of squares gives each `bar` as a line. `fills` are parts of the drawing that are
+  // no square, each its `points` and its `fill`: black, grey, hatched or paper. Cells that are any polygon are in tiles.js.
 
   // Row 0 is the outer ring and column 0 the first segment clockwise from twelve o'clock. A ring of fewer segments
   // than the outer one (`rings`) has squares several columns wide, each held at its first column; `turned` is how many
   // columns past the top each ring's first line stands. Under an `arrow` the first segment stands in the middle at the
   // top. A `numberRing` is one more ring outside row 0, row -1 here, and no row of the puzzle.
-  function round({ cols, rows }, { rings, turned, numberRing, sectors = [], arrow }) {
+  // With `sides` each ring line runs straight from spoke to spoke, so many of them, the first at the top. `centre` is what the
+  // page has inside the innermost ring: how `deep` in radius, and its `fill`.
+  function round({ cols, rows }, { rings, turned, numberRing, sectors = [], arrow, sides, centre }) {
     const turn = 2 * Math.PI / cols;
     const from = arrow ? -turn / 2 : 0;
     const wide = Array.from({ length: rows }, (_, y) => (rings ? cols / rings[y] : 1));
     // The hole in the middle is as big as the narrowest square needs.
-    const hole = Math.max(0.5, ...wide.map((w, y) => MIN_WIDTH / (w * turn) - (rows - y - 0.5)));
+    const hole = centre ? centre.deep : Math.max(0.5, ...wide.map((w, y) => MIN_WIDTH / (w * turn) - (rows - y - 0.5)));
     if (numberRing) wide[-1] = 1;
     const rim = hole + rows + (numberRing ? 1 : 0);
     const mid = rim + (sectors.length || arrow ? NAME_ROOM : EDGE);
-    const point = (r, a) => [mid + r * Math.sin(a), mid - r * Math.cos(a)];
+    const spoke = sides && Math.PI / sides;   // half the angle from one spoke to the next
+    const point = (r, a) => {
+      if (sides) r *= Math.cos(spoke) / Math.cos((a + 4 * Math.PI) % (2 * spoke) - spoke);
+      return [mid + r * Math.sin(a), mid - r * Math.cos(a)];
+    };
     const arc = (r, a, b, n) => Array.from({ length: n + 1 }, (_, i) => point(r, a + (b - a) * i / n));
     const first = (x, y) => {
       const past = (turned || [])[y] || 0;
@@ -36,14 +44,19 @@ import { esc } from "./text.js";
       outer: numberRing ? -1 : 0,
       // Where [columns clockwise from the top, rings in from row 0's outer edge] stands (`drawn`).
       place: (x, y) => point(hole + rows - y, from + x * turn),
+      has: (x, y) => first(x, y) === x,
+      fills: centre && centre.deep ? [{ points: arc(hole, 0, 2 * Math.PI, 96), fill: centre.fill || "paper" }] : [],
       square(x, y) {
         const out = hole + rows - y, a = from + x * turn, b = a + wide[y] * turn, n = ARC * wide[y];
-        const across = (out - 0.5) * (b - a);
+        const across = (out - 0.5) * (b - a), outline = { t: arc(out, a, b, n), r: [point(out, b), point(out - 1, b)],
+          b: arc(out - 1, b, a, n), l: [point(out - 1, a), point(out, a)] };
+        // Round a small centre, or none, a square narrows to a wedge: its letter stands where it is widest.
+        const points = Object.values(outline).flat(), wedge = centre && out - 1 < 0.75 && widestCircle(points);
+        const at = wedge ? [wedge.x, wedge.y] : point(out - 0.6, (a + b) / 2), size = Math.min(1, wedge ? 2.5 * wedge.r : across / MIN_WIDTH);
         return {
-          sides: { t: arc(out, a, b, n), r: [point(out, b), point(out - 1, b)],
-                   b: arc(out - 1, b, a, n), l: [point(out - 1, a), point(out, a)] },
-          at: point(out - 0.6, (a + b) / 2),
-          size: Math.min(1, across / MIN_WIDTH),
+          sides: outline,
+          at,
+          size: centre || sides ? letterFits(points, ...at, size) : size,
           oval: [point(out - 0.5, (a + b) / 2), 0.44 * Math.min(across, 2), 0.44, (a + b) * 90 / Math.PI],
           num: point(out - 0.18, a + Math.min((b - a) * 0.3, 0.3 / out)),
           mark: point(out - 0.25, b - Math.min((b - a) * 0.3, 0.3 / out)),
@@ -62,7 +75,6 @@ import { esc } from "./text.js";
   }
   const MIN_WIDTH = 0.7;
   const ARC = 4;          // straight pieces to one column of a square's curved side
-  const EDGE = 0.05;      // room for the outer line
   const NAME_ROOM = 1.1;  // room for the sectors' names
 
   // The grid stood on its first corner: across runs down to the right, down runs down to the left.
@@ -179,8 +191,19 @@ import { esc } from "./text.js";
     };
   }
 
-  const SHAPES = { round, diamond, hex, octagon, triangle: (size, board, p) => hex(size, board, p, true) };
-  export const boardOf = (p) => (p.board ? SHAPES[p.board.shape](p.dimensions, p.board, p) : null);
+  const SHAPES = { round, diamond, hex, octagon, triangle: (size, board, p) => hex(size, board, p, true), tiles };
+  const worked = new WeakMap();   // a puzzle's board, worked out once
+  export function boardOf(p) {
+    if (!p.board) return null;
+    if (!worked.has(p)) worked.set(p, SHAPES[p.board.shape](p.dimensions, p.board, p));
+    return worked.get(p);
+  }
+  // Where the board of `p` lies, for what is drawn over it: its width and height in squares, whose unit is 1, from the top
+  // left corner of the drawing, and its middle.
+  export function boardFrame(p) {
+    const { width, height = width } = boardOf(p);
+    return { width, height, centre: [width / 2, height / 2] };
+  }
 
   // The square beside (x, y), or null at an edge.
   export function beside(x, y, dx, dy) {
@@ -192,7 +215,7 @@ import { esc } from "./text.js";
   const pct = (n, of) => (100 * n / of).toFixed(3) + "%";
   // One square's element, put in its place and cut to its outline. The cut also decides which square a tap lands on.
   export function placeSquare(board, el, x, y) {
-    const { sides, at, size, num, mark, round, small } = board.square(x, y), high = board.height || board.width;
+    const { sides, at, size, num, mark, round, small, figure } = board.square(x, y), high = board.height || board.width;
     const points = [...sides.t, ...sides.r, ...sides.b, ...sides.l];
     const w = 2 * Math.max(...points.map(([px]) => Math.abs(px - at[0])));
     const h = 2 * Math.max(...points.map(([, py]) => Math.abs(py - at[1])));
@@ -206,6 +229,7 @@ import { esc } from "./text.js";
     else el.style.clipPath = `polygon(${points.map((q) => inside(q).join(" ")).join(",")})`;
     if (small) el.setAttribute("data-small", "");
     el.style.setProperty("--cellsize", `calc(var(--unit) * ${size.toFixed(3)})`);
+    if (figure) el.style.setProperty("--figure", `calc(var(--unit) * ${figure.toFixed(3)})`);
     [["num", num], ["mark", mark]].forEach(([kind, q]) => {
       const [left, top] = inside(q);
       el.style.setProperty(`--${kind}-x`, left);
@@ -213,6 +237,8 @@ import { esc } from "./text.js";
     });
   }
 
+  const HATCHING = `<pattern id="hatching" width=".2" height=".2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">` +
+    `<path class="hatch" d="M.1 0V.2"/></pattern>`;
   // Every line of the board: the squares' outlines, then the bars over them, then the names round the edge.
   export function boardLines(board, p, isSquare) {
     const thin = [], thick = [];
@@ -222,6 +248,8 @@ import { esc } from "./text.js";
         if (y >= 0 && !isSquare(x, y)) continue;
         const { sides } = board.square(x, y), bar = (p.bars && p.bars[y][x]) || ".";
         thin.push(line([...sides.t, ...sides.r, ...sides.b, ...sides.l]));
+        // A cell of any shape is outlined along its own sides where the page marks it.
+        if (board.tiled && (p.marked || []).some((m) => m.x === x && m.y === y && Object.keys(m).length === 2)) thick.push(line(sides.t));
         if ("r+".includes(bar)) thick.push(line(sides.r));
         if ("b+".includes(bar)) thick.push(line(sides.b));
       }
@@ -235,6 +263,8 @@ import { esc } from "./text.js";
     });
     const w = board.width.toFixed(3), h = (board.height || board.width).toFixed(3);
     return `<svg class="board-lines" viewBox="0 0 ${w} ${h}" aria-hidden="true">` +
+      (board.fills || []).map(({ points, fill }) => (fill === "hatched" ? HATCHING : "") +
+        `<path class="fill ${fill}" d="${line(points)}Z" vector-effect="non-scaling-stroke"/>`).join("") +
       `<path d="${thin.join("")}" vector-effect="non-scaling-stroke"/>` +
       `<path class="thick" d="${thick.join("")}" vector-effect="non-scaling-stroke"/>` + ovals.join("") +
       board.names.map(({ text, x, y, turned }) => `<text transform="translate(${x.toFixed(3)} ${y.toFixed(3)}) ` +

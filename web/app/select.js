@@ -400,8 +400,9 @@ import { refreshAll } from "./open.js";
   export function moveSpatial(dx, dy) {
     let { x, y } = S.cur;
     const from = { x, y };
+    let left = S.cells.length * S.cells[0].length;   // among cells of any shape no run of steps may go round for ever
     do {
-      const next = beside(x, y, dx, dy);
+      const next = left-- && beside(x, y, dx, dy);
       if (!next) return;
       [x, y] = next;
     } while (!S.cells[y][x]);   // round a ring this comes back to the square it left at the latest

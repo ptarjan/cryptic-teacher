@@ -48,6 +48,9 @@ main(async () => {
   };
   check(letters("/", "AB") === "letter halves-up:<b>A</b><b>B</b>" && letters("\\", "AB") === "letter halves-down:<b>A</b><b>B</b>"
     && letters("/", "A") === "letter:A", "a split square has a letter in each half: " + letters("/", "AB") + " " + letters("/", "A"));
+  check(letters("|", "AB") === "letter halves-beside:<b>A</b><b>B</b>" && element("grid").children[0].innerHTML.includes('x1="5" y1="0" x2="5" y2="10"')
+    && letters("-", "AB") === "letter halves-over:<b>A</b><b>B</b>" && element("grid").children[0].innerHTML.includes('x1="0" y1="5" x2="10" y2="5"'),
+    "a square is split upright or level too");
   draw({ marked: [{ x: 1, y: 0, circle: true }] });
   const ringed = element("grid").children;
   check(/<circle /.test(ringed[1].innerHTML) && !wears(ringed[1], "marked") && !/<circle /.test(ringed[0].innerHTML),

@@ -1,0 +1,198 @@
+#!/usr/bin/env python3
+# Boards whose cells are any polygon (`board` of the shape `tiles`), a round board's `centre` and `sides`, and `unruled`:
+# the checks pass a right one and refuse each wrong copy, the filer lays them, and tools/tiles.py draws as the app does.
+#
+#     python3 tests/test_tiles.py
+import copy
+import json
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+import _path  # puts tools/ on sys.path
+from _check import detailed_below as check, fails
+
+import file_typed_pages as typed
+import puzzle_integrity as pi
+import puzzle_schema
+import tiles
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def light(number, *cells, direction="across"):
+    return {"number": number, "direction": direction, "position": {"x": cells[0][0], "y": cells[0][1]}, "length": len(cells),
+            "cells": [{"x": x, "y": y} for x, y in cells], "clue": {"text": "A clue"}, "solution": None}
+
+
+def board(cols, rows, lights, labels=None, **keys):
+    names = [[(labels or {}).get((x, y), "") for x in range(cols)] for y in range(rows)]
+    return {"id": "tiles-1", "dimensions": {"cols": cols, "rows": rows}, "lightPaths": "line", "squareLabels": names,
+            "board": {"shape": "tiles", **keys}, "entries": lights}
+
+
+BASKET = {"net": "halves", "cut": ["down", "across"]}
+#: Two triangles that make a square, the square repeated along a row.
+TYPED = {"points": [[0, 0], [1, 0], [1, 1], [0, 1]], "cells": [
+    {"at": [0, 0], "corners": [0, 1, 3], "repeat": [{"times": 2, "at": [2, 0], "by": [1, 0]}]},
+    {"at": [1, 0], "corners": [1, 2, 3], "repeat": [{"times": 2, "at": [2, 0], "by": [1, 0]}]}]}
+CROSSED = board(3, 3, [light(1, (1, 0), (2, 1), (1, 2), (0, 1))], {(1, 1): "1"}, net="crossed", bars=[[1, 0, 2, 1]])
+BRICKS = board(3, 2, [light(1, (0, 0), (1, 0)), light(2, (0, 1), (1, 1), (2, 1))], net="bricks", offsets=[.5, 0], bars=[[0, 0, 1, 1]])
+RIGHT = {
+    "crossed": CROSSED, "bricks": BRICKS,
+    "web": board(6, 2, [light(1, (0, 0), (0, 1), direction="down"), light(2, (5, 0), (0, 0))], net="web", sides=3),
+    "skew": board(2, 2, [light(1, (0, 0), (1, 0))], net="skew", lean=[.1, -.1]),
+    "pentagon": board(4, 2, [light(1, (0, 0), (1, 0), (2, 0), (3, 0))], net="pentagon"),
+    "halves": board(4, 1, [light(1, (0, 0), (1, 0), (2, 0), (3, 0))], net="halves"),
+    "a basket": board(4, 2, [light(1, (0, 0), (1, 0))], **BASKET),
+    "typed": board(4, 1, [light(1, (0, 0), (1, 0), (2, 0), (3, 0))], **TYPED)}
+
+
+def faults(puzzle):
+    flags = []
+    pi.check_paths(puzzle, flags)
+    return [why for _, _, why in flags]
+
+
+def shape_faults(puzzle):
+    return [why for why in puzzle_schema.validate(puzzle_schema.order(copy.deepcopy(puzzle))) if "board" in why or "unruled" in why]
+
+
+for name, puzzle in RIGHT.items():
+    check(f"a board of {name} passes", faults(puzzle) == [] and shape_faults(puzzle) == [])
+
+
+def refuses(what, puzzle, needle, mutate):
+    p = copy.deepcopy(puzzle)
+    mutate(p)
+    said = faults(p)
+    check(f"refuses {what}", any(needle in why for why in said))
+    if not any(needle in why for why in said):
+        print(f"    said {said}", file=sys.stderr)
+
+
+def keys(**new):
+    return lambda p: p["board"].update(new)
+
+
+refuses("another net's key", CROSSED, "has no offsets", keys(offsets=[0, 0, 0]))
+refuses("bricks with no offsets", BRICKS, "says its offsets", lambda p: p["board"].pop("offsets"))
+refuses("crossed lines in an even grid", CROSSED, "odd number", lambda p: p["dimensions"].update(cols=4))
+refuses("an offset too few", BRICKS, "1 offsets for 2 rows", keys(offsets=[0]))
+refuses("a web of other columns", RIGHT["web"], "has 8 columns", keys(sides=4))
+refuses("a lean of nothing", RIGHT["skew"], "does not lean", keys(lean=[0, 0]))
+refuses("half a hexagon", RIGHT["pentagon"], "two rows by two columns", lambda p: p["dimensions"].update(cols=3))
+refuses("half a square", RIGHT["halves"], "two columns to a square", lambda p: p["dimensions"].update(cols=3))
+refuses("the bars of a square grid", BRICKS, "has its bars in `board`", lambda p: p.update(bars=["r..", "..."]))
+refuses("a light where there is no cell", CROSSED, "has no cell (0, 0)", lambda p: p["entries"].append(light(2, (0, 0))))
+refuses("a mark where there is none", CROSSED, "a mark: the board has no cell", lambda p: p.update(marked=[{"x": 2, "y": 2}]))
+refuses("a number where there is none", CROSSED, "label '9'", lambda p: p["squareLabels"][0].__setitem__(0, "9"))
+refuses("a blank cell it has not", CROSSED, "none of the board's", lambda p: p.update(blank=["o..", "...", "..."]))
+refuses("a light in a blank cell", BRICKS, "has no cell (2, 1)", lambda p: p.update(blank=["...", "..o"]))
+refuses("a step between cells apart", BRICKS, "share no side", lambda p: p["entries"].append(light(3, (0, 0), (2, 1))))
+refuses("a bar between cells apart", BRICKS, "is not between two cells", keys(bars=[[0, 0, 2, 1]]))
+refuses("a bar given twice", BRICKS, "given twice", keys(bars=[[0, 0, 1, 1], [1, 1, 0, 0]]))
+
+
+def cell(n, **new):
+    return lambda p: p["board"]["cells"][n].update(new)
+
+
+refuses("a corner that is no point", RIGHT["typed"], "no point 9", cell(0, corners=[0, 1, 9]))
+refuses("a point of no cell", RIGHT["typed"], "is no cell's corner", lambda p: p["board"]["points"].append([5, 5]))
+refuses("a cell off the grid", RIGHT["typed"], "off the 4x1 grid", cell(0, at=[2, 0]))
+refuses("two cells at one place", RIGHT["typed"], "two cells are typed", cell(1, at=[0, 0]))
+refuses("corners the wrong way round", RIGHT["typed"], "once round it", cell(0, corners=[3, 1, 0]))
+refuses("sides that cross", board(1, 1, [light(1, (0, 0))], points=[[0, 0], [3, 0], [1, 2], [1, -1]],
+                                  cells=[{"at": [0, 0], "corners": [0, 1, 2, 3]}]), "once round it", lambda p: None)
+refuses("cells over each other", RIGHT["typed"], "lie over each other", cell(0, corners=[0, 1, 2]))
+refuses("cells typed and a net", RIGHT["typed"], "has no cells", keys(net="halves"))
+
+# What a round page has in its middle, and ring lines straight between spokes.
+ROUND = {"id": "round-1", "dimensions": {"cols": 6, "rows": 2}, "lightPaths": "line", "squareLabels": [[""] * 6] * 2,
+         "board": {"shape": "round", "rings": [6, 3], "sides": 3, "centre": {"deep": 1, "fill": "black"}},
+         "entries": [light(1, (0, 0), (0, 1), direction="down")]}
+check("a round board with a centre and sides passes", faults(ROUND) == [] and shape_faults(ROUND) == [])
+refuses("sides that do not share a ring", ROUND, "sides do not share", keys(sides=6))
+refuses("a filled centre of no depth", ROUND, "no depth", keys(centre={"deep": 0, "fill": "grey"}))
+refuses("a centre on hexagons", ROUND, "has no centre", keys(shape="hex"))
+check("a centre with no depth said is refused", shape_faults({**ROUND, "board": {**ROUND["board"], "centre": {"fill": "black"}}}) != [])
+
+# Lines the paper leaves out of a grid of squares.
+SQUARES = {"id": "plain-1", "dimensions": {"cols": 3, "rows": 2}, "bars": ["..b", "..."], "entries": [
+    {**{k: v for k, v in light(n, *((x, n - 1) for x in range(3))).items() if k != "cells"}} for n in (1, 2)]}
+
+
+def unruled(lines, **more):
+    flags, puzzle = [], {**SQUARES, "unruled": lines, **more}
+    pi.check_extra_cells(puzzle, flags)
+    return str([why for _, _, why in flags]) + str(shape_faults(puzzle))
+
+
+check("lines left out, or all of them, pass", unruled(["rb.", "..."]) == unruled("crosses") == "[][]")
+for what, got, needle in (("rows of another shape", unruled(["r."]), "is not 2 rows of 3"), ("no line", unruled(["...", "..."]), "no line out"),
+                          ("the grid's own edge", unruled(["..r", "..."]), "two white squares"), ("a bar", unruled(["..b", "..."]), "is in `bars`"),
+                          ("a board", unruled("crosses", board={"shape": "diamond"}), "on a `board`"), ("another word", unruled("none"), "unruled")):
+    check(f"unruled is refused for {what}", needle in got)
+
+# The app draws the corners the checks work out.
+JS = """import("./web/app/tiles.js").then(({ tiles }) => {
+  const puzzles = JSON.parse(require("fs").readFileSync(0)), out = puzzles.map((p) => {
+    const b = tiles(p.dimensions, p.board, p), cells = {};
+    for (let y = 0; y < p.dimensions.rows; y++) for (let x = 0; x < p.dimensions.cols; x++) if (b.has(x, y)) cells[`${x},${y}`] = b.square(x, y).sides.t.slice(0, -1);
+    return cells;
+  });
+  console.log(JSON.stringify(out));
+});"""
+ODD = [board(7, 5, [], net="crossed", numberSide=.7), board(5, 3, [], net="bricks", offsets=[-.5, 0, .25], width=4),
+       board(24, 4, [], net="web", sides=6), board(4, 4, [], net="pentagon"), board(4, 3, [], net="halves", cut=["\\", "/"])]
+drawn = json.loads(subprocess.run(["node", "-e", JS], input=json.dumps([*RIGHT.values(), *ODD]), cwd=ROOT, stdout=subprocess.PIPE,
+                                  text=True, check=True).stdout)
+
+
+def placed(cells):
+    """The corners from the figure's own top left, to a thousandth."""
+    left, top = (min(q[k] for points in cells.values() for q in points) for k in (0, 1))
+    return {at: [(round(x - left, 3) + 0, round(y - top, 3) + 0) for x, y in points] for at, points in cells.items()}
+
+
+def alike(one, two):
+    return set(one) == set(two) and all(len(one[at]) == len(two[at]) and all(
+        abs(a - b) < .003 for p, q in zip(one[at], two[at], strict=True) for a, b in zip(p, q, strict=True)) for at in one)
+
+
+for puzzle, cells in zip([*RIGHT.values(), *ODD], drawn, strict=True):
+    size = puzzle["dimensions"]
+    ours = {f"{x},{y}": points for (x, y), points in tiles.corners(puzzle["board"], size["cols"], size["rows"]).items()}
+    name = puzzle["board"].get("net", "typed")
+    check(f"the app draws the cells of {name} where the checks have them", alike(placed(ours), placed(cells)))
+    check(f"no two cells of {name} overlap", not any(tiles.overlap(a, b) for i, a in enumerate(ours.values()) for b in [*ours.values()][:i]))
+
+# Two agreeing rows of listener_boards_eye.tsv lay a board of tiles on lights typed as those of a grid of squares.
+with tempfile.TemporaryDirectory() as tmp:
+    path = Path(tmp) / "boards.tsv"
+
+    def rows(*grids):
+        path.write_text("page\tgrid\twho\n" + "".join(f"tiles-1\t{json.dumps(g)}\tsomeone\n" for g in grids), encoding="utf-8")
+        return typed.seen_boards(path)
+    row = {"doc": "X1", "shape": "tiles", "net": "halves"}
+    check("a reading of tiles is taken", rows(row, row)["tiles-1"] == [row, row])
+    was, typed.BOARDS_SEEN = typed.BOARDS_SEEN, path
+    kept, typed.seen_boards.__defaults__ = typed.seen_boards.__defaults__, (path,)
+    seen = typed.seen_shapes()["tiles-1"]
+    typed.BOARDS_SEEN, typed.seen_boards.__defaults__ = was, kept
+    values, why = typed.shape_values(seen)
+    check("two alike give the page's board", why is None and values == {"board": {"shape": "tiles", "net": "halves"}})
+    check("one, or two that differ, hold the page", all(typed.shape_values({"board": b})[0] is None for b in ([row], [row, {**row, "cut": ["down"]}])))
+    try:
+        rows({**row, "rings": [4]})
+        check("another shape's key is refused", False)
+    except ValueError:
+        check("another shape's key is refused", True)
+laid = {"dimensions": {"cols": 4, "rows": 1}, "entries": [{k: v for k, v in light(1, (0, 0), (1, 0), (2, 0), (3, 0)).items() if k != "cells"}]}
+check("the board is laid on a grid's lights, which then print their own numbers", typed.lay_shapes(laid, values) is None
+      and laid["lightPaths"] == "line" and laid["squareLabels"] == [["1", "", "", ""]] and faults({"id": "tiles-2", **laid}) == [])
+check("a page of tiles typed as a round one is held", "typed as a grid's" in typed.board_puzzle({"a": {}, "b": {}}, [row, row])[1])
+
+sys.exit(1 if fails else 0)

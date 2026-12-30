@@ -142,6 +142,7 @@ import renamed_ids
 import ring_lights as number_rings
 import saved_scans
 import source_rows
+import tiles
 import typed_forms
 import unclued_counts
 import unclued_miscount
@@ -5941,13 +5942,13 @@ def listed_light(clue, label):
 
 #: The squares a page marks, typed off the page: a row a reading, two a page. `squares` lists them by number, counted
 #: along the rows from 1, commas between: `12` is outlined, `12 "*"` has that printed in it, `12 shaded` is shaded,
-#: `12 "A" shaded` both, `12 "A" black` is a black square with that printed in it, `12 stroke \` (or `/`) has a line
-#: printed across it from corner to corner, `12 stroke \ split` one whose halves take a letter each, `12 circle` a circle printed in it.
+#: `12 "A" shaded` both, `12 "A" black` is a black square with that printed in it, `12 stroke \` (or `/`, or `|` and `-` through
+#: its middle) has a line printed across it, `12 stroke \ split` one whose halves take a letter each, `12 circle` a circle printed in it.
 MARKS_SEEN = Path(__file__).resolve().parent / "data" / "listener_marks_eye.tsv"
 SAYS_MARKED = re.compile(r"\b(?:outlined|heavily marked)\b", re.IGNORECASE)
 
 
-MARK = re.compile(r'\s*(\d+)(?:\s+"([^"\s]{1,3})")?(?:\s+(shaded|(?<="\s)black))?(?:\s+stroke ([\\/])(\s+split)?)?(?:\s+(circle))?\s*(?:,|$)')
+MARK = re.compile(r'\s*(\d+)(?:\s+"([^"\s]{1,3})")?(?:\s+(shaded|(?<="\s)black))?(?:\s+stroke ([\\/|-])(\s+split)?)?(?:\s+(circle))?\s*(?:,|$)')
 
 
 def read_marks(squares):
@@ -6020,15 +6021,19 @@ SHAPES_SEEN = Path(__file__).resolve().parent / "data" / "listener_shape_eye.tsv
 
 
 def seen_shapes(path=SHAPES_SEEN):
-    """{page: {attribute: [one reading's value]}} of SHAPES_SEEN's rows that say who looked."""
+    """{page: {attribute: [one reading's value]}} of SHAPES_SEEN's rows that say who looked, with the `board` of tiles that
+    BOARDS_SEEN has for a page: its lights are typed as any grid's, and its cells alone are drawn otherwise."""
     out = collections.defaultdict(lambda: collections.defaultdict(list))
     for line in path.read_text(encoding="utf-8").splitlines()[1:]:
         page, attribute, value, who = line.split("\t")
         if attribute not in ("alsoClued", "barsToAdd", "blank", "blocksToAdd", "board", "clueLabels", "damagedClues", "drawn", "edgeLabels", "finish", "italicClues", "noNumbers",
-                             "preambleTable", "printed"):
+                             "preambleTable", "printed", "unruled"):
             raise ValueError(f"{page}: not an attribute read off a page by eye: {attribute!r}")
         if who.strip():
             out[page][attribute].append(json.loads(value))
+    for page, grids in seen_boards().items():
+        if tiled := [{k: v for k, v in g.items() if k != "doc"} for g in grids if g.get("shape") == "tiles"]:
+            out[page]["board"] += tiled
     return {page: dict(seen) for page, seen in out.items()}
 
 
@@ -6062,6 +6067,14 @@ def lay_shapes(puzzle, values):
         if why := lay(puzzle, values.get(attribute, none)):
             return why
     puzzle.update({attribute: value for attribute, value in values.items() if attribute not in of_clues})
+    if "board" in values and not puzzle.get("lightPaths"):
+        # a board prints its numbers itself: each is the one of the light that starts there
+        starts = {(e["position"]["x"], e["position"]["y"]): str(e["number"]) for e in puzzle["entries"]}
+        size = puzzle["dimensions"]
+        puzzle.setdefault("squareLabels", [["" if puzzle.get("noNumbers") else starts.get((x, y), "") for x in range(size["cols"])]
+                                           for y in range(size["rows"])])
+        puzzle["lightPaths"] = "line"
+        puzzle.pop("noNumbers", None)
     read_back(puzzle)
     return None
 
@@ -7000,7 +7013,7 @@ def typed_answers(path):
 #: `lights` {clue: [x, y, direction, length]} places what is not a whole radius from the segment of its own number, and
 #: `marked` {ring from 0: {number: text}} are the squares the page prints something in ("" for an outline alone), each
 #: the square of that ring beginning at that segment. `clues` {clue: words} and `preamble` give the
-#: words of a page whose typed picture cut them off. `doc` is the id of the scan looked at, for a page the ledger does
+#: words of a page whose typed picture cut them off. `centre` and `sides` are the puzzle file's own. `doc` is the id of the scan looked at, for a page the ledger does
 #: not hold.
 #: `circled` {ring from 0: [numbers]} are the squares with a circle or an ellipse printed in them. `dots` lists the dots
 #: printed on the lines, each [segments clockwise from the top, rings in from the outer edge], fractions allowed. `turned` is a
@@ -7024,9 +7037,13 @@ def typed_answers(path):
 #: Where the clues of a grid of hexagons are named by two numbers ("3-14"), each light runs straight from the one to the
 #: other and none goes round a number; "1-35 and 2-36" is one answer over two lights. `cuts` lists the pairs of numbers
 #: with a thick side between them.
+#:
+#: Cells of any other shape are {"shape": "tiles", ...}, the `board` just as the puzzle file holds it (docs/PUZZLE_FORMAT.md);
+#: the page's clues and lights are typed as those of a grid of squares (--readings, --lists), and seen_shapes() lays it on them.
 BOARDS_SEEN = Path(__file__).resolve().parent / "data" / "listener_boards_eye.tsv"
 BOARD_KEYS = {"black", "rings", "bars", "unclued", "marked", "lights", "clues", "preamble", "doc", "circled", "dots", "turned",
-              "pairs", "numberRing", "numbers", "inner", "headings"}
+              "pairs", "numberRing", "numbers", "inner", "headings", "centre", "sides"}
+TILE_KEYS = {"doc", "shape", "net", "bars", *(key for own in tiles.KEYS.values() for keys in own for key in keys)}
 SIX_SIDED_KEYS = {"shape", "columns", "lines", "sevens", "thick", "cuts", "unclued", "italic", "clues", "preamble", "doc",
                   "strips", "bars", "figures"}
 
@@ -7037,7 +7054,7 @@ def seen_boards(path=BOARDS_SEEN):
     for line in path.read_text(encoding="utf-8").splitlines()[1:]:
         page, grid, who = line.split("\t")
         grid = json.loads(grid)
-        if extra := set(grid) - (SIX_SIDED_KEYS if "shape" in grid else BOARD_KEYS):
+        if extra := set(grid) - (TILE_KEYS if grid.get("shape") == "tiles" else SIX_SIDED_KEYS if "shape" in grid else BOARD_KEYS):
             raise ValueError(f"{page}: not a {grid.get('shape', 'round')} grid's: {sorted(extra)}")
         if who.strip():
             out[page].append(grid)
@@ -7266,6 +7283,8 @@ def board_puzzle(typed, readings, told=None):
     if len(typed) < 2:
         return None, "held: one reader alone typed the page"
     grid = readings[0]
+    if grid.get("shape") == "tiles":
+        return None, "held: the lights of a board of tiles are typed as a grid's, under --readings or --lists"
     clues, preamble, why = board_words(typed, grid)
     if not why and "strips" in grid:
         body, why = strip_puzzle(clues, preamble, grid, told)
@@ -7353,7 +7372,7 @@ def round_puzzle(clues, grid):
     if len(turned) != rows or any(not 0 <= t < w for t, w in zip(turned, wide)):
         return None, f"held: turned {turned} does not say for each ring how many outer segments past the top its first line stands"
     shape = {"shape": "round", **({"rings": rings} if set(wide) != {1} else {}), **({"turned": turned} if any(turned) else {}),
-             **({"numberRing": True} if numbered_ring else {})}
+             **({"numberRing": True} if numbered_ring else {}), **{key: grid[key] for key in ("sides", "centre") if key in grid}}
 
     def begins(x, y):
         return 0 <= x < cols and 0 <= y < rows and number_rings.held(shape, cols, x, y) == x

@@ -408,7 +408,7 @@ def marked_lines(puzzle):
         if what or "split" not in m:
             said.append(f"{at} {' '.join(what) or 'outlined'}")
     return ([f"MARKED SQUARES the page prints (column,row from 0): {'; '.join(said)}", ""] if said else []) + (
-        [f"SPLIT SQUARES (column,row from 0), each parted by a printed line from corner to corner: {' '.join(split)}. Each half takes "
+        [f"SPLIT SQUARES (column,row from 0), each parted by a printed line, from corner to corner or (| and -) through its middle: {' '.join(split)}. Each half takes "
          "a letter: there the across answer and the down answer may differ, and nowhere else. Give each light its own answer whole.", ""]
         if split else [])
 

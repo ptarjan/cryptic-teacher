@@ -1,5 +1,5 @@
 import { S } from "./state.js";
-import { boardLines, boardOf, placeSquare } from "./board.js";
+import { boardFrame, boardLines, boardOf, placeSquare } from "./board.js";
 import { $, softKeyboardPossible } from "./dom.js";
 import { nuxTypeIt } from "./newcomer.js";
 import { currentLight, forEachCell } from "./model.js";
@@ -8,6 +8,9 @@ import { esc } from "./text.js";
 import { ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "./figures.js";
 
   // ---------- grid rendering ----------
+  // A line printed across a square, in tenths of it, and how the letters of its two halves are laid.
+  const STROKES = { "/": { line: [0, 10, 10, 0], halves: "halves-up" }, "\\": { line: [0, 0, 10, 10], halves: "halves-down" },
+    "|": { line: [5, 0, 5, 10], halves: "halves-beside" }, "-": { line: [0, 5, 10, 5], halves: "halves-over" } };
   const SIDES = ["top", "right", "bottom", "left"];
   // What the page prints outside the grid (`edgeLabels`): a label at each square of a side, then the side's caption,
   // or a caption for each of the equal parts it is divided in (`captions`).
@@ -62,13 +65,13 @@ import { ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "./figures.js";
       ([x, y]) => board.place(x, y).map((v) => v.toFixed(3)), undefined, cls) : "";
   }
 
-  // What is marked in one square: a text, a line from corner to corner, a circle. Drawn as SVG, not a background, so
+  // What is marked in one square: a text, a line across it, a circle. Drawn as SVG, not a background, so
   // that it prints.
   export function signHtml({ text, stroke, circle }) {
-    const [y1, y2] = stroke === "/" ? [10, 0] : [0, 10];
+    const [x1, y1, x2, y2] = stroke ? STROKES[stroke].line : [];
     return (text ? `<span class="mark">${esc(text)}</span>` : "") +
       (stroke ? `<svg class="stroke" viewBox="0 0 10 10" preserveAspectRatio="none" ` +
-        `aria-hidden="true"><line x1="0" y1="${y1}" x2="10" y2="${y2}" vector-effect="non-scaling-stroke"/></svg>` : "") +
+        `aria-hidden="true"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" vector-effect="non-scaling-stroke"/></svg>` : "") +
       (circle ? `<svg class="stroke" viewBox="0 0 10 10" aria-hidden="true">` +
         `<circle cx="5" cy="5" r="4.7" fill="none" vector-effect="non-scaling-stroke"/></svg>` : "");
   }
@@ -92,8 +95,8 @@ import { ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "./figures.js";
     const board = boardOf(S.P);
     grid.classList.toggle("board", !!board);
     // How many squares wide and high the drawing is.
-    const wide = board ? board.width.toFixed(3) : S.P.dimensions.cols;
-    const high = board ? (board.height || board.width).toFixed(3) : S.P.dimensions.rows;
+    const wide = board ? boardFrame(S.P).width.toFixed(3) : S.P.dimensions.cols;
+    const high = board ? boardFrame(S.P).height.toFixed(3) : S.P.dimensions.rows;
     grid.style.gridTemplateColumns = board ? "" : `repeat(${wide}, var(--cellsize))`;
     grid.style.setProperty("--cols", wide);
     grid.style.setProperty("--rows", high);
@@ -146,13 +149,15 @@ import { ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "./figures.js";
             boxes[[x, y]] = div;
           }
           // The number a light goes round (`startHidden`) stands in a square of its own; a tap on it picks the light.
-          const hub = S.P.startHidden && S.P.squareLabels[y][x];
-          const round = hub && S.entries.find((e) => (e.label || String(e.number)) === hub);
-          if (round) {
+          // A cell of a tiled board may hold a printed number and nothing else.
+          const hub = (S.P.startHidden || (board && board.tiled)) && S.P.squareLabels[y][x];
+          const round = hub && S.P.startHidden && S.entries.find((e) => (e.label || String(e.number)) === hub);
+          if (hub && !S.P.startHidden || round) {
             div.className += " hub";
             div.innerHTML = `<span class="hub-num">${esc(hub)}</span>`;
-            div.addEventListener("click", () => selectEntry(round, true));
+            boxes[[x, y]] = div;
           }
+          if (round) div.addEventListener("click", () => selectEntry(round, true));
         } else {
           // The rings no clue names are most of a round board, and the paper leaves them white.
           div.className = "cell" + (c.unclued && !c.boxed && !board ? " unclued" : "") + (c.printed ? " printed" : "") +
@@ -200,6 +205,18 @@ import { ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "./figures.js";
     }
     if (S.P.drawn) grid.insertAdjacentHTML("beforeend", linesHtml(S.P, S.P.drawn));
     if (S.P.edgeLabels) grid.insertAdjacentHTML("beforeend", edgeHtml(S.P.edgeLabels));
+    // Lines of the grid the page leaves out (`unruled`): each such square grows over the line beside it.
+    if (S.P.unruled) {
+      const crosses = S.P.unruled === "crosses", { cols, rows } = S.P.dimensions;
+      forEachCell(({ x, y, el }) => {
+        const ch = crosses ? "+" : S.P.unruled[y][x];
+        if ("r+".includes(ch) && x + 1 < cols) el.classList.add("open-r");
+        if ("b+".includes(ch) && y + 1 < rows) el.classList.add("open-b");
+      });
+      if (crosses) grid.insertAdjacentHTML("beforeend", `<svg class="drawn crosses" viewBox="0 0 ${cols} ${rows}" preserveAspectRatio="none" aria-hidden="true">` +
+        `<path d="${Array.from({ length: (cols - 1) * (rows - 1) }, (_, i) => `M${i % (cols - 1) + 0.88} ${Math.floor(i / (cols - 1)) + 1}h.24m-.12 -.12v.24`).join("")}" ` +
+        `vector-effect="non-scaling-stroke"/></svg>`);
+    }
     // A barred grid's bars, and the dotted line a paper divides its areas with: "r" on a cell is one on its right, "b"
     // one below it, "+" both.
     [["bar", S.P.bars], ["dot", S.P.dotted]].forEach(([kind, rows]) => (rows || []).forEach((row, y) => {
@@ -251,11 +268,11 @@ import { ownBars, ownBlocks, toggleOwnBar, toggleOwnBlock } from "./figures.js";
       const el = c.el;
       if (!el) return;
       const span = el.querySelector(".letter");
-      // A square the page prints split in halves shows two letters one in each: the first in the half on the left.
+      // A square the page prints split in halves shows two letters one in each: the first in the half on the left, or the upper one.
       const halved = c.split && c.letter.length === 2;
       if (halved) span.innerHTML = [...c.letter].map((l) => `<b>${esc(l)}</b>`).join("");
       else span.textContent = c.letter;
-      span.className = "letter" + (halved ? (c.stroke === "/" ? " halves-up" : " halves-down") : "");
+      span.className = "letter" + (halved ? " " + STROKES[c.stroke].halves : "");
       // Several letters share the square's width.
       if (S.P.fullSquares || c.split) span.style.fontSize = c.letter.length > 1 && !halved ? `calc(var(--cellsize) / ${c.letter.length})` : "";
       if (own) for (const way of ["r", "b"]) el.classList.toggle("own-" + way, own.has(`${c.x},${c.y}${way}`));
