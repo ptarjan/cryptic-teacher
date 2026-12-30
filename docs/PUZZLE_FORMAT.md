@@ -269,7 +269,7 @@ clues tell the square an answer starts in by number, `squareLabels` numbers ever
 `{"way": "string"}` joins the end of each row to the start of the next, and each column the same way (Listener 3042): a line
 reads anywhere along either string, and `squareLabels` holds the numbers printed at the string's two ends, which are no
 clue's. A page with no number that has some answer run otherwise, or enters answers by a rule the solver finds (Listener
-3633), is `"openGrid": true` with `squareLabels` all empty; a line's `path` then starts where the solve says, and that choice counts
+3633), is `"openGrid": true` with `squareLabels` all empty (tag `blank-grid` too; one that prints numbers is `winding`); a line's `path` then starts where the solve says, and that choice counts
 against the proof. A line's `solution` is always the letters as they go in the
 grid, so an answer the page has reversed, cut or coded is given that way. Where the preamble has squares left
 empty (a `fullSquares` grant, Listener 3500), a fill gives a row with nothing between two strokes for each (`"AB//CD"`) and a

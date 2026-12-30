@@ -263,7 +263,7 @@ KEY_TAGS = {
         "sharedLights": "overlapping",
         "lightPaths": "winding",
         "startHidden": "winding",
-        "openGrid": "winding",
+        "openGrid": "winding",   # or `blank-grid`, where its page prints no number an answer starts at (tags())
         "bars": "barred",
         "fullSquares": "full-squares",
         "unclued": "unclued",

@@ -140,6 +140,8 @@ def formed(level, key):
              "fullSquares": [{"x": 0, "y": 0, "holds": "AB"}], "offGrid": [{}]}.get(key, True)
     if level == "puzzle":
         p[key] = value
+        if key == "openGrid":   # the number an answer starts at: a page that prints none is a blank grid
+            p["squareLabels"] = [["1", ""]]
     elif level == "entry":
         p["entries"][0][key] = {}
     else:
@@ -180,6 +182,9 @@ check("a clash the paper slipped into is not a form",
 blank = tagged({**formed("puzzle", "looseClues"), "lightPaths": "line", "openGrid": {"way": "plain"}})
 check("a Carte Blanche is a blank grid, found under jigsaw, and nothing in it winds",
       "blank-grid" in blank and pt.has_tag(blank, "jigsaw") and not {"winding", "loose-clues"} & set(blank), blank)
+for name, labels, want in (("no number", [["", ""]], "blank-grid"), ("a number", [["1", ""]], "winding")):
+    got = tagged({**formed("puzzle", "openGrid"), "squareLabels": labels})
+    check(f"an open grid that says no way and prints {name} is {want}", {"blank-grid", "winding"} & set(got) == {want}, got)
 loose = tagged(formed("puzzle", "looseClues"))
 check("a loose clue list is found under jigsaw, and keeps its grid numbers",
       pt.has_tag(loose, "jigsaw") and "jigsaw" not in loose, loose)
