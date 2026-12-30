@@ -13,6 +13,13 @@
    "words": "In each clue the wordplay indicates the answer with an extra letter that is not entered in the grid"
   }
  ],
+ "messages": [
+  {
+   "text": "ALL THE RIGHT NOTES BUT NOT IN THE RIGHT",
+   "kind": "extra",
+   "order": "clues"
+  }
+ ],
  "dimensions": {
   "cols": 12,
   "rows": 12
@@ -40,8 +47,14 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-30",
+  "check": "32 entries, 63 crossings, 0 conflicts"
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "unclued": [
   {
    "cells": [
@@ -61,7 +74,8 @@
      "x": 11,
      "y": 1
     }
-   ]
+   ],
+   "solution": "CRIE"
   },
   {
    "cells": [
@@ -101,7 +115,8 @@
      "x": 11,
      "y": 7
     }
-   ]
+   ],
+   "solution": "MORABEMCE"
   },
   {
    "cells": [
@@ -125,7 +140,8 @@
      "x": 6,
      "y": 11
     }
-   ]
+   ],
+   "solution": "ANERD"
   },
   {
    "cells": [
@@ -153,7 +169,8 @@
      "x": 5,
      "y": 11
     }
-   ]
+   ],
+   "solution": "PREVIN"
   }
  ],
  "marked": [
@@ -195,6 +212,100 @@
    "clue": {
     "text": "Without beginning to suspect, announced forged sale values",
     "enumeration": "6"
+   },
+   "solution": "IEDALS",
+   "alteration": {
+    "from": "IDEALS",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "values",
+      "at": 52
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "forged",
+       "at": 40,
+       "note": "forged means hammered into a new shape, so the letters are worked into another order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "op": "deletion",
+           "indicators": [
+            {
+             "text": "Without",
+             "at": 0,
+             "note": "without means lacking, so something is taken away here"
+            }
+           ],
+           "parts": [
+            {
+             "words": "announced",
+             "at": 30,
+             "gives": "SAID",
+             "note": "announced means said"
+            },
+            {
+             "op": "first",
+             "indicators": [
+              {
+               "text": "beginning to",
+               "at": 8,
+               "note": "the beginning of a word is its opening letter"
+              }
+             ],
+             "parts": [
+              {
+               "words": "suspect",
+               "at": 21
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "words": "sale",
+           "at": 47
+          }
+         ]
+        },
+        {
+         "gives": "A"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone unsuspecting has put a false price on goods in a sale.",
+     "walkthrough": "'Forged' works on both what is left of 'announced' and the word 'sale'. One letter of the result is spare.",
+     "definitionFit": "Principles or standards that a person holds dear are both of these."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "forged"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "A"
+    }
    }
   },
   {
@@ -208,6 +319,87 @@
    "clue": {
     "text": "King leading cabinet after king's sacked general supplier",
     "enumeration": "6"
+   },
+   "solution": "CROGER",
+   "alteration": {
+    "from": "GROCER",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "general supplier",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "leading",
+         "at": 5,
+         "note": "leading means going in front, so this piece comes first"
+        }
+       ],
+       "parts": [
+        {
+         "words": "King",
+         "at": 0,
+         "gives": "GR",
+         "note": "GR is Georgius Rex, the royal cipher of King George"
+        },
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "sacked",
+           "at": 34,
+           "note": "sacked means dismissed, so something is thrown out"
+          }
+         ],
+         "parts": [
+          {
+           "words": "cabinet",
+           "at": 13,
+           "gives": "LOCKER",
+           "note": "a locker is a cupboard or cabinet"
+          },
+          {
+           "words": "king's",
+           "at": 27,
+           "gives": "K",
+           "note": "K is the abbreviation for king, in chess and cards"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "gives": "L"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A monarch takes charge of the government after another monarch is dismissed.",
+     "walkthrough": "The two kings are abbreviated differently: one is a royal cipher, the other a chess symbol. The cabinet is furniture, not ministers.",
+     "definitionFit": "This shopkeeper sells food and general household supplies."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cabinet"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "L"
+    }
    }
   },
   {
@@ -221,6 +413,91 @@
    "clue": {
     "text": "Black dog mainly after huge bird that's stalked",
     "enumeration": "8"
+   },
+   "solution": "CROBCOLI",
+   "alteration": {
+    "from": "BROCCOLI",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that's stalked",
+      "at": 33
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "after",
+         "at": 17,
+         "note": "after means coming later, so the dog piece goes behind the others"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Black",
+         "at": 0,
+         "gives": "B",
+         "note": "B is the abbreviation for black, as on pencils"
+        },
+        {
+         "words": "huge bird",
+         "at": 23,
+         "gives": "ROC",
+         "note": "the roc is the enormous bird of Arabian legend"
+        },
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "mainly",
+           "at": 10,
+           "note": "mainly means for the most part, so the final letter is dropped"
+          }
+         ],
+         "parts": [
+          {
+           "words": "dog",
+           "at": 6,
+           "gives": "COLLIE",
+           "note": "a collie is a sheepdog"
+          },
+          {
+           "gives": "E"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "gives": "L"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A black dog is chasing an enormous bird, its prey.",
+     "walkthrough": "'Stalked' looks like 'hunted'; here it means 'having stalks'.",
+     "definitionFit": "The vegetable is eaten as flower heads on thick stalks."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "stalked"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "L"
+    }
    }
   },
   {
@@ -234,6 +511,61 @@
    "clue": {
     "text": "Homogeneous work isn't recited",
     "enumeration": "10"
+   },
+   "solution": "INDISERETC",
+   "alteration": {
+    "from": "INDISCRETE",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Homogeneous",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "work",
+       "at": 12,
+       "note": "to work something, like dough, is to knead it into a new form, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "isn't recited",
+         "at": 17
+        },
+        {
+         "gives": "T"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A uniform piece of writing is not being read out.",
+     "walkthrough": "'Work' reads as a noun, a poem perhaps, but it is an instruction about the letters that follow.",
+     "definitionFit": "Not made up of separate parts, so uniform throughout; the spelling with -ETE at the end is the one meaning 'not distinct'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "work"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "T"
+    }
    }
   },
   {
@@ -247,6 +579,87 @@
    "clue": {
     "text": "German that is touring termini of the southern Rhine valley",
     "enumeration": "4"
+   },
+   "solution": "EEND",
+   "alteration": {
+    "from": "DENE",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "valley",
+      "at": 53
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "touring",
+         "at": 15,
+         "note": "touring means going round, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "German that is",
+         "at": 0,
+         "gives": "DH",
+         "note": "d.h. is the German abbreviation of 'das heisst', their equivalent of i.e."
+        },
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "termini of",
+           "at": 23,
+           "note": "termini are end points, so the final letter of each word is taken"
+          }
+         ],
+         "parts": [
+          {
+           "words": "the",
+           "at": 34
+          },
+          {
+           "words": "southern",
+           "at": 38
+          },
+          {
+           "words": "Rhine",
+           "at": 47
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "gives": "H"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A German tourist is travelling between the ends of the southern Rhine valley.",
+     "walkthrough": "'Rhine valley' wants to be the definition, but 'Rhine' belongs with the words before it.",
+     "definitionFit": "A small wooded vale, the word seen in many English place names."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "German"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "H"
+    }
    }
   },
   {
@@ -260,6 +673,78 @@
    "clue": {
     "text": "Side organ, the very same repaired by church",
     "enumeration": "9"
+   },
+   "solution": "ERROGANCA",
+   "alteration": {
+    "from": "ARROGANCE",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Side",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "repaired",
+         "at": 26,
+         "note": "repaired means mended or put together again, so the letters are reassembled"
+        }
+       ],
+       "parts": [
+        {
+         "words": "organ",
+         "at": 5
+        },
+        {
+         "op": "deletion",
+         "parts": [
+          {
+           "words": "the very same",
+           "at": 12,
+           "gives": "EAR",
+           "note": "the very same points back to the organ, and an ear is an organ of the body"
+          },
+          {
+           "gives": "E"
+          }
+         ],
+         "device": true
+        }
+       ]
+      },
+      {
+       "words": "church",
+       "at": 38,
+       "gives": "CE",
+       "note": "CE is the abbreviation for Church of England"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A church has paid for its side organ to be mended.",
+     "walkthrough": "'Side' is British slang for a superior, pretentious manner. 'The very same' asks for an example of the word before it.",
+     "definitionFit": "To put on side is to behave with conceit and self-importance."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Side"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "E"
+    }
    }
   },
   {
@@ -273,6 +758,69 @@
    "clue": {
     "text": "Capture Romeo's cracking appearance",
     "enumeration": "4"
+   },
+   "solution": "BRAG",
+   "alteration": {
+    "from": "GRAB",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Capture",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "cracking",
+         "at": 16,
+         "note": "cracking means breaking open, so one piece splits another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "appearance",
+         "at": 25,
+         "gives": "GARB",
+         "note": "garb can mean outward appearance as well as clothing"
+        },
+        {
+         "words": "Romeo's",
+         "at": 8,
+         "gives": "R",
+         "note": "Romeo stands for R in the NATO phonetic alphabet"
+        }
+       ]
+      },
+      {
+       "gives": "R"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A picture is wanted of Shakespeare's lover looking splendid.",
+     "walkthrough": "'Cracking' reads as British slang for 'excellent', but it is meant physically.",
+     "definitionFit": "To seize or take hold of something suddenly."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cracking"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "R"
+    }
    }
   },
   {
@@ -286,6 +834,69 @@
    "clue": {
     "text": "Mineral, spar, found either side of flooded valley",
     "enumeration": "5"
+   },
+   "solution": "AORBX",
+   "alteration": {
+    "from": "BORAX",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Mineral",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "found either side of",
+         "at": 15,
+         "note": "being on either side of something means surrounding it"
+        }
+       ],
+       "parts": [
+        {
+         "words": "spar",
+         "at": 9,
+         "gives": "BOX",
+         "note": "to box is to spar, as fighters do"
+        },
+        {
+         "words": "flooded valley",
+         "at": 36,
+         "gives": "RIA",
+         "note": "a ria is a drowned river valley"
+        }
+       ]
+      },
+      {
+       "gives": "I"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Geologists have located crystals on both banks of a submerged valley.",
+     "walkthrough": "After 'Mineral', 'spar' looks like the crystalline kind; it is what happens in a ring.",
+     "definitionFit": "This white crystalline salt is mined and used in glass and cleaning products."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "spar"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "I"
+    }
    }
   },
   {
@@ -299,6 +910,73 @@
    "clue": {
     "text": "Fast food Greek girlfriend rejected",
     "enumeration": "5"
+   },
+   "solution": "KABBE",
+   "alteration": {
+    "from": "KEBAB",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fast food",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Greek",
+         "at": 10,
+         "gives": "GK"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "rejected",
+           "at": 27,
+           "note": "rejected means sent back, so the piece is read backwards"
+          }
+         ],
+         "parts": [
+          {
+           "words": "girlfriend",
+           "at": 16,
+           "gives": "BABE",
+           "note": "babe is an informal word for a girlfriend"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "gives": "G"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A girlfriend from Athens has been jilted over a takeaway.",
+     "walkthrough": "'Rejected' acts on the girlfriend alone, not on the Greek.",
+     "definitionFit": "Grilled meat in flatbread is a common late-night takeaway."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "rejected"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "G"
+    }
    }
   },
   {
@@ -312,6 +990,61 @@
    "clue": {
     "text": "Good to try illegal drugs",
     "enumeration": "4"
+   },
+   "solution": "EAGR",
+   "alteration": {
+    "from": "GEAR",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "illegal drugs",
+      "at": 12
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Good",
+         "at": 0,
+         "gives": "G"
+        },
+        {
+         "words": "to try",
+         "at": 5,
+         "gives": "HEAR",
+         "note": "a judge who tries a case hears it"
+        }
+       ]
+      },
+      {
+       "gives": "H"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Someone recommends experimenting with banned substances.",
+     "walkthrough": "'To try' is what a court does, not sampling.",
+     "definitionFit": "This is a slang word for narcotics, especially heroin."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "try"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "H"
+    }
    }
   },
   {
@@ -325,6 +1058,63 @@
    "clue": {
     "text": "Chain of restaurants, one that traded in rights",
     "enumeration": "4"
+   },
+   "solution": "ASEU",
+   "alteration": {
+    "from": "ESAU",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "one that traded in rights",
+      "at": 22
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "hidden",
+       "indicators": [
+        {
+         "text": "Chain of",
+         "at": 0,
+         "note": "a chain is a connected series, so an unbroken run of letters is wanted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "restaurants",
+         "at": 9,
+         "gives": "ESTAU"
+        }
+       ]
+      },
+      {
+       "gives": "T"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A group of eating places used to buy and sell legal permissions.",
+     "walkthrough": "The rights are birthrights: in Genesis, the elder twin sold his to Jacob for a bowl of stew.",
+     "definitionFit": "The biblical brother of Jacob exchanged his birthright for a mess of pottage."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Chain"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "T"
+    }
    }
   },
   {
@@ -337,6 +1127,84 @@
    "length": 10,
    "clue": {
     "text": "Old band instrument cut short in unusual manner (10, two words)"
+   },
+   "solution": "CMENEORNAR",
+   "alteration": {
+    "from": "AMENCORNER",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Old band",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 30,
+         "note": "in places one piece inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "unusual manner",
+         "at": 33,
+         "gives": "AMENNR",
+         "note": "unusual calls for an anagram of 'manner', which here comes out as this meaningless string"
+        },
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "cut short",
+           "at": 20,
+           "note": "cut short means ended early, so the last letter goes"
+          }
+         ],
+         "parts": [
+          {
+           "words": "instrument",
+           "at": 9,
+           "gives": "CORNET",
+           "note": "a cornet is a brass instrument like a small trumpet"
+          },
+          {
+           "gives": "T"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "gives": "N"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "An antique brass-band instrument has been oddly shortened.",
+     "walkthrough": "'Old band instrument' looks like one phrase; the band is a pop group, separate from the instrument.",
+     "definitionFit": "This Welsh pop group had hits in the late 1960s, among them '(If Paradise Is) Half as Nice'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "band"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "N"
+    }
    }
   },
   {
@@ -350,6 +1218,74 @@
    "clue": {
     "text": "Circulate a dictionary with its covers",
     "enumeration": "4"
+   },
+   "solution": "DDEY",
+   "alteration": {
+    "from": "EDDY",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Circulate",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "a dictionary",
+         "at": 10,
+         "gives": "OED",
+         "note": "the OED is the Oxford English Dictionary"
+        },
+        {
+         "op": "outer",
+         "indicators": [
+          {
+           "text": "covers",
+           "at": 32,
+           "note": "the covers of a book are its front and back, so only the first and last letters are used"
+          }
+         ],
+         "parts": [
+          {
+           "words": "its",
+           "at": 28,
+           "gives": "DICTIONARY",
+           "note": "its refers back to the dictionary, so that word is the one to use"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "gives": "O"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A complete reference book, binding and all, is to be passed around.",
+     "walkthrough": "'Its' makes the word 'dictionary' do service again, this time for its letters.",
+     "definitionFit": "Water or air that swirls round in a small whirlpool does this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "covers"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "O"
+    }
    }
   },
   {
@@ -363,6 +1299,77 @@
    "clue": {
     "text": "Extremely ugly actress moved foreign university",
     "enumeration": "8"
+   },
+   "solution": "SYRCEUSA",
+   "alteration": {
+    "from": "SYRACUSE",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "foreign university",
+      "at": 29
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "moved",
+       "at": 23,
+       "note": "moved means shifted about, so the letters change places"
+      }
+     ],
+     "parts": [
+      {
+       "op": "outer",
+       "indicators": [
+        {
+         "text": "Extremely",
+         "at": 0,
+         "note": "extremely points to the extremes of a word, its first and last letters"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ugly",
+         "at": 10
+        }
+       ]
+      },
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "words": "actress",
+         "at": 15
+        },
+        {
+         "gives": "T"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A hideous film star has transferred to a college abroad.",
+     "walkthrough": "'Extremely' looks like an intensifier for 'ugly', but it asks for that word's extremes.",
+     "definitionFit": "The private university in New York State is foreign to a British solver."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Extremely"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "T"
+    }
    }
   },
   {
@@ -376,6 +1383,12 @@
    "clue": {
     "text": "Chief magistrate drinking a lot of ale — was he stingy?",
     "enumeration": "6"
+   },
+   "solution": "DOBLEG",
+   "annotationWithheld": {
+    "why": "Chief magistrate drinking a lot of ale — was he stingy? No answer found whose wordplay, definition and crossings all agree; the filled letters are a guess from the crossings only.",
+    "clue": "Chief magistrate drinking a lot of ale — was he stingy?",
+    "answer": "DOBLEG"
    }
   },
   {
@@ -389,6 +1402,69 @@
    "clue": {
     "text": "Waders flanking canine animals",
     "enumeration": "6"
+   },
+   "solution": "ICIBES",
+   "alteration": {
+    "from": "IBICES",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "animals",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "flanking",
+         "at": 7,
+         "note": "flanking means standing on both sides, so one piece surrounds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Waders",
+         "at": 0,
+         "gives": "IBISES",
+         "note": "these are long-legged wading birds with curved bills"
+        },
+        {
+         "words": "canine",
+         "at": 16,
+         "gives": "C",
+         "note": "C is the dental abbreviation for a canine tooth"
+        }
+       ]
+      },
+      {
+       "gives": "S"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Wading birds stand on either side of some dogs.",
+     "walkthrough": "'Canine animals' suggests dogs, but the canine is a tooth and the animals have horns.",
+     "definitionFit": "These are wild mountain goats with long, curved horns, in the Latin plural."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "canine"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "S"
+    }
    }
   },
   {
@@ -402,6 +1478,67 @@
    "clue": {
     "text": "Short former England footballer — he scored",
     "enumeration": "4"
+   },
+   "solution": "ERNA",
+   "alteration": {
+    "from": "ARNE",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "he scored",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "Short",
+         "at": 0,
+         "note": "short means not reaching full length, so the last letter is missing"
+        }
+       ],
+       "parts": [
+        {
+         "words": "former England footballer",
+         "at": 6,
+         "gives": "BARNES",
+         "note": "John Barnes played for England in the 1980s and 1990s"
+        },
+        {
+         "gives": "S"
+        }
+       ]
+      },
+      {
+       "gives": "B"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A small ex-international found the net.",
+     "walkthrough": "The scoring is done on manuscript paper, not on the pitch.",
+     "definitionFit": "The composer of 'Rule, Britannia!' wrote musical scores."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "scored"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "B"
+    }
    }
   },
   {
@@ -415,6 +1552,69 @@
    "clue": {
     "text": "Persecute young woman with heart of gold",
     "enumeration": "4"
+   },
+   "solution": "ABIT",
+   "alteration": {
+    "from": "BAIT",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Persecute",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "with heart of",
+         "at": 22,
+         "note": "a heart lies within the body, so something is placed inside"
+        }
+       ],
+       "parts": [
+        {
+         "words": "young woman",
+         "at": 10,
+         "gives": "BIT",
+         "note": "bit is dated slang for a young woman"
+        },
+        {
+         "words": "gold",
+         "at": 36,
+         "gives": "AU",
+         "note": "Au is the chemical symbol for gold"
+        }
+       ]
+      },
+      {
+       "gives": "U"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A kind-hearted girl is being cruelly hounded.",
+     "walkthrough": "The kindly 'heart of gold' is meant literally: a metal's symbol goes within the woman.",
+     "definitionFit": "To torment or harass, as dogs once were set on a chained bear."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "heart"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "U"
+    }
    }
   },
   {
@@ -428,6 +1628,69 @@
    "clue": {
     "text": "Wine bar staying closed",
     "enumeration": "5"
+   },
+   "solution": "SOEVA",
+   "alteration": {
+    "from": "SOAVE",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Wine",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "staying",
+         "at": 9,
+         "note": "to stay can mean to hold or restrain, so one piece holds another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "bar",
+         "at": 5,
+         "gives": "SAVE",
+         "note": "save and bar are both prepositions meaning except"
+        },
+        {
+         "words": "closed",
+         "at": 17,
+         "gives": "TO",
+         "note": "a door pulled to is closed"
+        }
+       ]
+      },
+      {
+       "gives": "T"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A place serving Chablis by the glass is not reopening.",
+     "walkthrough": "'Wine bar' has to be split, and 'bar' then means 'except'.",
+     "definitionFit": "This is a dry white wine from the Veneto in Italy."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bar"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "T"
+    }
    }
   },
   {
@@ -441,6 +1704,80 @@
    "clue": {
     "text": "Dog bark, say, lifted tail",
     "enumeration": "9"
+   },
+   "solution": "RIEDCAGBK",
+   "alteration": {
+    "from": "RIDGEBACK",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Dog",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "bark",
+         "at": 4,
+         "gives": "RIND",
+         "note": "rind can mean the bark of a tree"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "lifted",
+           "at": 15,
+           "note": "lifted means raised, so in a down clue the piece is read upwards"
+          }
+         ],
+         "parts": [
+          {
+           "words": "say",
+           "at": 10,
+           "gives": "EG",
+           "note": "say means for example, or e.g."
+          }
+         ]
+        },
+        {
+         "words": "tail",
+         "at": 22,
+         "gives": "BACK",
+         "note": "the tail is the rear part of something"
+        }
+       ]
+      },
+      {
+       "gives": "N"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A pet woofs, perhaps, and raises its tail.",
+     "walkthrough": "The bark comes from a tree, and 'say' alone is lifted.",
+     "definitionFit": "The Rhodesian breed is a large hunting hound with a strip of reversed hair along its spine."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bark"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "N"
+    }
    }
   },
   {
@@ -454,6 +1791,87 @@
    "clue": {
     "text": "Classical memory held by old yeoman missing both daughters",
     "enumeration": "10"
+   },
+   "solution": "GRCEOROMAN",
+   "alteration": {
+    "from": "GRECOROMAN",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Classical",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "missing both",
+         "at": 36,
+         "note": "missing means being without, and both shows that two things go"
+        }
+       ],
+       "parts": [
+        {
+         "op": "container",
+         "indicators": [
+          {
+           "text": "held by",
+           "at": 17,
+           "note": "held by means contained within another piece"
+          }
+         ],
+         "parts": [
+          {
+           "words": "old yeoman",
+           "at": 25,
+           "gives": "GOODMAN",
+           "note": "goodman is an old word for a yeoman or head of a household"
+          },
+          {
+           "words": "memory",
+           "at": 10,
+           "gives": "RECORD",
+           "note": "a record is a memory or memorial of something past"
+          }
+         ]
+        },
+        {
+         "words": "daughters",
+         "at": 49,
+         "gives": "DD",
+         "note": "D is the genealogical abbreviation for daughter, here needed two times"
+        }
+       ]
+      },
+      {
+       "gives": "O"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "An aged farmer pines for his two girls and recalls the ancient world.",
+     "walkthrough": "One daughter goes from the yeoman and the other from the memory.",
+     "definitionFit": "This describes the culture of ancient Greece and Rome together."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "daughters"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "O"
+    }
    }
   },
   {
@@ -467,6 +1885,85 @@
    "clue": {
     "text": "Dump salt on the vacated ship's housing",
     "enumeration": "8"
+   },
+   "solution": "EINNABLC",
+   "alteration": {
+    "from": "BINNACLE",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "ship's housing",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "on",
+         "at": 10,
+         "note": "on means resting above, so in a down clue this comes before what follows"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Dump",
+         "at": 0,
+         "gives": "BIN",
+         "note": "to bin something is to dump it"
+        },
+        {
+         "words": "salt",
+         "at": 5,
+         "gives": "NACL",
+         "note": "NaCl is the chemical formula for common salt"
+        },
+        {
+         "op": "outer",
+         "indicators": [
+          {
+           "text": "vacated",
+           "at": 17,
+           "note": "vacated means emptied, so only the outside letters are left"
+          }
+         ],
+         "parts": [
+          {
+           "words": "the",
+           "at": 13
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "gives": "T"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Salt is to be tipped over the empty quarters of a vessel.",
+     "walkthrough": "'Vacated' belongs to 'the', not to the ship.",
+     "definitionFit": "The box on deck that houses a vessel's compass."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "housing"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "T"
+    }
    }
   },
   {
@@ -479,6 +1976,76 @@
    "length": 6,
    "clue": {
     "text": "Girl opening package, again a case for minister's briefs (6, two words)"
+   },
+   "solution": "REBDOX",
+   "alteration": {
+    "from": "REDBOX",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a case for minister's briefs",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "opening",
+         "at": 5,
+         "note": "opening means coming at the start, so this piece stands in front"
+        }
+       ],
+       "parts": [
+        {
+         "words": "again",
+         "at": 22,
+         "gives": "RE",
+         "note": "re- is the prefix meaning again"
+        },
+        {
+         "words": "Girl",
+         "at": 0,
+         "gives": "DI",
+         "note": "Di is a girl's name, short for Diana"
+        },
+        {
+         "words": "package",
+         "at": 13,
+         "gives": "BOX",
+         "note": "a box is a package"
+        }
+       ]
+      },
+      {
+       "gives": "I"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A girl unwraps a parcel and finds a politician's underwear case once more.",
+     "walkthrough": "The briefs are official papers, not underwear.",
+     "definitionFit": "British government ministers carry their official papers in this scarlet case."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "briefs"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "I"
+    }
    }
   },
   {
@@ -491,6 +2058,85 @@
    "length": 10,
    "clue": {
     "text": "Jailbird and hooligan quarrel about rule that's preserved (10, two words)"
+   },
+   "solution": "DORNBFECEE",
+   "alteration": {
+    "from": "CORNEDBEEF",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "that's preserved",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "container",
+         "indicators": [
+          {
+           "text": "about",
+           "at": 30,
+           "note": "about can mean surrounding, so one piece goes round another"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Jailbird",
+           "at": 0,
+           "gives": "CON",
+           "note": "con is short for convict"
+          },
+          {
+           "words": "rule",
+           "at": 36,
+           "gives": "R"
+          }
+         ]
+        },
+        {
+         "words": "hooligan",
+         "at": 13,
+         "gives": "NED",
+         "note": "ned is Scottish slang for a young hooligan"
+        },
+        {
+         "words": "quarrel",
+         "at": 22,
+         "gives": "BEEF",
+         "note": "a beef is a complaint or dispute"
+        }
+       ]
+      },
+      {
+       "gives": "N"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A convict and a thug argue over a regulation that is still in force.",
+     "walkthrough": "The rule goes inside the jailbird, though the clue puts it well away.",
+     "definitionFit": "This is meat cured in salt, often sold in tins."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "preserved"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "N"
+    }
    }
   },
   {
@@ -504,6 +2150,76 @@
    "clue": {
     "text": "Poltergeist almost shocking old composer",
     "enumeration": "9"
+   },
+   "solution": "PGREOLESI",
+   "alteration": {
+    "from": "PERGOLESI",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "old composer",
+      "at": 28
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "shocking",
+       "at": 19,
+       "note": "shocking means jolting or disturbing, so the letters are shaken up"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "almost",
+           "at": 12,
+           "note": "almost means not quite all, so the final letter is left off"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Poltergeist",
+           "at": 0
+          },
+          {
+           "gives": "T"
+          }
+         ]
+        },
+        {
+         "gives": "T"
+        }
+       ],
+       "device": true
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A noisy ghost nearly frightens an elderly musician.",
+     "definitionFit": "The Italian Baroque musician wrote a famous 'Stabat Mater' and died in 1736."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "shocking"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "T"
+    }
    }
   },
   {
@@ -517,6 +2233,80 @@
    "clue": {
     "text": "Cut up about new setback",
     "enumeration": "4"
+   },
+   "solution": "SNGA",
+   "alteration": {
+    "from": "SNAG",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "setback",
+      "at": 17
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "about",
+         "at": 7,
+         "note": "about can mean surrounding, so one piece goes round another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "up",
+           "at": 4,
+           "note": "up shows that in a down clue the piece is read from bottom to top"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Cut",
+           "at": 0,
+           "gives": "GASH",
+           "note": "a gash is a deep cut"
+          }
+         ]
+        },
+        {
+         "words": "new",
+         "at": 13,
+         "gives": "N"
+        }
+       ]
+      },
+      {
+       "gives": "H"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Someone is very upset over a fresh disappointment.",
+     "walkthrough": "'Cut up', British slang for 'distressed', has to be separated into a cut and a direction.",
+     "definitionFit": "An unexpected hitch or difficulty that holds things back."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "up"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "H"
+    }
    }
   },
   {
@@ -530,6 +2320,94 @@
    "clue": {
     "text": "Horse, at first sight rather old, died in festival",
     "enumeration": "8"
+   },
+   "solution": "ROAESTDR",
+   "alteration": {
+    "from": "ROADSTER",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Horse",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "at first sight",
+           "at": 7,
+           "note": "at first sight means what is seen first, so the opening letter is taken"
+          }
+         ],
+         "parts": [
+          {
+           "words": "rather",
+           "at": 22
+          }
+         ]
+        },
+        {
+         "words": "old",
+         "at": 29,
+         "gives": "O"
+        },
+        {
+         "op": "container",
+         "indicators": [
+          {
+           "text": "in",
+           "at": 39,
+           "note": "in places one piece inside another"
+          }
+         ],
+         "parts": [
+          {
+           "words": "festival",
+           "at": 42,
+           "gives": "EASTER",
+           "note": "Easter is a Christian festival"
+          },
+          {
+           "words": "died",
+           "at": 34,
+           "gives": "D"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "gives": "E"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "An elderly-looking steed passed away during a public celebration.",
+     "walkthrough": "The answer is better known as an open-topped car, but the horse came first.",
+     "definitionFit": "Before the car, this was a horse suitable for riding or driving on the highway."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "sight"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "E"
+    }
    }
   },
   {
@@ -543,6 +2421,61 @@
    "clue": {
     "text": "Fine and excellent food",
     "enumeration": "4"
+   },
+   "solution": "AERF",
+   "alteration": {
+    "from": "FARE",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "food",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "Fine",
+         "at": 0,
+         "gives": "F",
+         "note": "F is the abbreviation for fine, as on pencils"
+        },
+        {
+         "words": "excellent",
+         "at": 9,
+         "gives": "RARE",
+         "note": "rare can mean unusually good or excellent"
+        }
+       ]
+      },
+      {
+       "gives": "R"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A diner praises a splendid meal.",
+     "definitionFit": "What is served at table, as in 'simple country cooking'."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fine"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "R"
+    }
    }
   },
   {
@@ -556,6 +2489,82 @@
    "clue": {
     "text": "Forcibly remove soul, distress mounting following hoax",
     "enumeration": "6"
+   },
+   "solution": "KIANDP",
+   "alteration": {
+    "from": "KIDNAP",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Forcibly remove soul",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "following",
+         "at": 40,
+         "note": "following means coming after, so this piece goes second"
+        }
+       ],
+       "parts": [
+        {
+         "words": "hoax",
+         "at": 50,
+         "gives": "KID",
+         "note": "to kid someone is to hoax or fool them"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "mounting",
+           "at": 31,
+           "note": "mounting means climbing, so in a down clue the piece is read upwards"
+          }
+         ],
+         "parts": [
+          {
+           "words": "distress",
+           "at": 22,
+           "gives": "PAIN",
+           "note": "pain is suffering or distress"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "gives": "I"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "A cruel trick leads to growing anguish and a tearing out of the spirit.",
+     "walkthrough": "'Soul' here is just a person, as in 'not a soul'.",
+     "definitionFit": "To abduct a person and hold them, often for ransom."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "soul"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "I"
+    }
    }
   },
   {
@@ -569,6 +2578,72 @@
    "clue": {
     "text": "Unknown beggar flogged foreign capital",
     "enumeration": "6"
+   },
+   "solution": "ZEBRAG",
+   "alteration": {
+    "from": "ZAGREB",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "foreign capital",
+      "at": 23
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Unknown",
+       "at": 0,
+       "gives": "Z",
+       "note": "Z is used in algebra for an unknown quantity"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "flogged",
+         "at": 15,
+         "note": "flogged means beaten, so the letters are knocked about"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "parts": [
+          {
+           "words": "beggar",
+           "at": 8
+          },
+          {
+           "gives": "G"
+          }
+         ],
+         "device": true
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An anonymous tramp was whipped, or sold money from abroad.",
+     "walkthrough": "The capital is a city, not money.",
+     "definitionFit": "Croatia is governed from this city."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "capital"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "G"
+    }
    }
   },
   {
@@ -582,6 +2657,69 @@
    "clue": {
     "text": "Cultivated wine in Belize",
     "enumeration": "4"
+   },
+   "solution": "DREB",
+   "alteration": {
+    "from": "BRED",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Cultivated",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 16,
+         "note": "in places one piece inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Belize",
+         "at": 19,
+         "gives": "BH",
+         "note": "BH is the vehicle registration code for Belize, from its former name British Honduras"
+        },
+        {
+         "words": "wine",
+         "at": 11,
+         "gives": "RED",
+         "note": "red is a type of wine"
+        }
+       ]
+      },
+      {
+       "gives": "H"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Vines are being grown in Central America.",
+     "walkthrough": "The country's code comes from its colonial name, so its letters do not match the modern one.",
+     "definitionFit": "Plants or animals that have been raised by careful selection are both."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Cultivated"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "H"
+    }
    }
   },
   {
@@ -595,6 +2733,69 @@
    "clue": {
     "text": "Nazi militia has assembled on steep-sided hill",
     "enumeration": "4"
+   },
+   "solution": "MASE",
+   "alteration": {
+    "from": "MESA",
+    "steps": [
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "steep-sided hill",
+      "at": 30
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "parts": [
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "on",
+         "at": 27,
+         "note": "on means above, so in a down clue this piece sits on top of the other"
+        }
+       ],
+       "parts": [
+        {
+         "words": "assembled",
+         "at": 17,
+         "gives": "MET",
+         "note": "met means came together or assembled"
+        },
+        {
+         "words": "Nazi militia",
+         "at": 0,
+         "gives": "SA",
+         "note": "the SA, Sturmabteilung, were Hitler's Brownshirts"
+        }
+       ]
+      },
+      {
+       "gives": "T"
+      }
+     ],
+     "device": true
+    },
+    "explanation": {
+     "surface": "Brownshirts have gathered on a crag.",
+     "walkthrough": "'Has' only links the militia to its verb, and 'on' puts that verb on top.",
+     "definitionFit": "This is a flat-topped height with sheer edges, typical of the American south-west."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "assembled"
+    },
+    "hiddenLetter": {
+     "kind": "extra",
+     "letter": "T"
+    }
    }
   }
  ]
