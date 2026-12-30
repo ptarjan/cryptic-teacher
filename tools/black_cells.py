@@ -76,7 +76,8 @@ def left_out(gray, lattice):
 def differences(puzzle, gray, lattice, read=None):
     """(printed black but open, drawn black but printed white), each a sorted [(x, y)], or None where the lattice is
     not of the puzzle's size. `read`: the grid reader's rows, whose "#" (a cell off a shaped grid, a figure) is no
-    white square."""
+    white square. A square the puzzle marks as shaded (two readers' rows) may print as dark as a black one: Listener
+    3461's stipple does, and lights run through it."""
     size = puzzle["dimensions"]["rows"], puzzle["dimensions"]["cols"]
     if (len(lattice[0]) - 1, len(lattice[1]) - 1) != size:
         return None
@@ -84,7 +85,8 @@ def differences(puzzle, gray, lattice, read=None):
     white = ours - page - left_out(gray, lattice)
     if read:
         white = {(r, c) for r, c in white if read[r][c] != "#"}
-    return sorted((c, r) for r, c in page - ours), sorted((c, r) for r, c in white)
+    shaded = {(m["y"], m["x"]) for m in puzzle.get("marked") or [] if m.get("shaded")}
+    return sorted((c, r) for r, c in page - ours - shaded), sorted((c, r) for r, c in white)
 
 
 def bars_alike(puzzle, read):

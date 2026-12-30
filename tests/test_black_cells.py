@@ -38,6 +38,12 @@ class BlackCells(unittest.TestCase):
     def test_black_square_left_open(self):
         self.assertIn("the puzzle has open, (x, y) [(1, 1)]", self.held(puzzle((3, 0))))
 
+    def test_marked_shaded_square_may_print_dark(self):
+        p = puzzle((3, 0))
+        self.assertIsNone(self.held({**p, "marked": [{"x": 1, "y": 1, "shaded": True}]}))
+        self.assertIsNotNone(self.held({**p, "marked": [{"x": 1, "y": 1, "circle": True}]}))
+        self.assertIsNotNone(self.held({**p, "marked": [{"x": 2, "y": 2, "shaded": True}]}))
+
     def test_white_square_drawn_black_and_tint_is_white(self):
         self.assertIn("the page prints white, (x, y) [(2, 2)]", self.held(puzzle((1, 1), (3, 0), (2, 2))))
 
