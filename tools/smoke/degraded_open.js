@@ -63,14 +63,16 @@ if (blogPuzzle && assert(blogRow, `picker finds ${blogPuzzle.id} when searched f
   // hold is that the URL names this puzzle and nothing else — asserting the
   // whole string would break every time the address bar learns to carry one
   // more thing about what is on screen.
-  const shared = autoPuzzle.hasSolutions
-    ? new RegExp(`^https://cryptic\\.paultarjan\\.com/puzzles/${autoPuzzle.id}/(\\?c=\\d+[AD])?$`)
-    : new RegExp(`^https://cryptic\\.paultarjan\\.com/\\?p=${autoPuzzle.id}(&c=\\d+[AD])?$`);
-  assert(shared.test(last),
+  const [before, ref] = last.split(/[?&]c=/);
+  assert(before === `https://cryptic.paultarjan.com/${
+    autoPuzzle.hasSolutions ? `puzzles/${autoPuzzle.id}/` : `?p=${autoPuzzle.id}`}`,
     `opening No ${autoPuzzle.number} should leave its share URL in the address bar, `
       + `got ${JSON.stringify(urls)}`);
   // And the clue really does get named, so "look at 3 down" is a link.
-  assert(/[?&]c=\d+[AD]$/.test(last),
+  // By the name the puzzle prints for it (`label`), where it prints its own.
+  const names = global.window.CRYPTIC_PUZZLES[autoPuzzle.id].entries
+    .map((e) => e.label || e.number + (e.direction === "across" ? "A" : "D"));
+  assert(names.includes(ref),
     `the address bar should name the selected clue too, got ${last}`);
   const want = `https://cryptic.paultarjan.com/puzzles/${autoPuzzle.id}/`;
   assert(canonicalLink.href === want,

@@ -13,9 +13,10 @@ const { EVENTS, LADDER, ROOT, assert, beacons, clueText, defTexts, entryId, ev, 
 // else once the grid is full.
 {
   const puzzles = global.window.CRYPTIC_PUZZLES;
-  const id = Object.keys(puzzles).sort().find((k) =>
-    (puzzles[k].entries || []).every((e) => e.solution));
-  assert(id, "some puzzle in the corpus ships every solution");
+  // Nor an `unclued` one: its grid has squares no entry covers, so filling every entry below would not finish it.
+  const id = Object.keys(puzzles).sort().find((k) => !puzzles[k].unclued
+    && (puzzles[k].entries || []).every((e) => e.solution));
+  assert(id, "some puzzle in the corpus ships every solution, all of it clued");
   const open = () => openFromPicker(id);
   // The vote tally comes back from /v whenever it comes back, and "whenever"
   // includes the second and a half the fireworks are in the air. Held here
