@@ -292,6 +292,11 @@ def test_meeting_squares_hold_the_same():
     assert cube.net_faults(solved)
     said = "\n".join(solve_packet.solid_lines(p))
     assert "hold the same" in said and "0,2 = 0,4 = 14,4" in said, said
+    assert '"from": "CAT"' in said
+    # an answer that runs to the left on its face goes in as its light has it
+    left = f"{first['number']}-across"
+    steps, why = apply_solution.fill_alterations(p, {}, {**fill, left: "TAC"}, {left: "CAT"})
+    assert why == [] and steps == {left: {"from": "CAT", "steps": [{"op": "reversal"}]}}
     plain = {k: v for k, v in p.items() if k != "edgesMatch"}
     assert cube.alike(plain) == {} and "hold the same" not in "\n".join(solve_packet.solid_lines(plain))
 

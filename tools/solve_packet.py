@@ -481,7 +481,9 @@ def solid_lines(puzzle):
                    "\"Down\" in a clue is never one of those." if first else ""), ""]
     if puzzle.get("solid") != "net":
         return []
-    out = [f"THE DIAGRAMS ARE THE FACES OF A CUBE, laid out flat ({names}): it folds along each side where one lies next to another."]
+    out = [f"THE DIAGRAMS ARE THE FACES OF A CUBE, laid out flat ({names}): it folds along each side where one lies next to another. "
+           "Each light below is given from left to right or downwards, whatever its answer does. Where the page has an answer run up or to the "
+           'left, give its light the letters as they then stand, and the word clued as "from": {"answer": "TAC", "from": "CAT", "definition": "Pet"}.']
     if pairs := cube.alike(puzzle):
         out.append("Each two squares that meet over an edge of the folded cube hold the same, as the preamble says, and the check refuses a fill where "
                    "they do not. They are (column,row from 0): " + "; ".join(
