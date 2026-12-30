@@ -3,11 +3,12 @@
 
     python3 tools/link_see_pointers.py ID...            # list what would link, and the evidence
     python3 tools/link_see_pointers.py --write ID...    # link them, drop the withheld records, queue the hints
+    python3 tools/link_see_pointers.py --labels [--write] [ID...]    # only the "label" links below; no ID: every puzzle
 
 A light whose clue is only "See 13" continues 13's answer (tools/groups.py). Some filings
 lose the link: the print's "13,16down ... (9,7)" head was not read as a linked clue, so 13-across
 filed with no `group` and a count of its own light or none, and 16-down filed as a bare pointer.
-Linking is a claim about the answer, so it needs proof, and only three kinds count:
+Linking is a claim about the answer, so it needs proof, and only these kinds count:
 
   count     the leader's enumeration counts exactly the leader's cells plus its pointers' and cuts
             into them at word breaks (group_repair._cuts_into), as reconstruct_groups reads a
@@ -20,8 +21,16 @@ Linking is a claim about the answer, so it needs proof, and only three kinds cou
             ("With 66 across in the pantomime", groups.head_label), and its count, if it prints one, is its own
             light's or the whole answer's. A head of bare numbers ("11, 9 points altogether") counts too and is cut
             from the words, unless the clue counts its own light: then the head is what tells group_repair the group
-            is one answer. No answer is needed and no count is written. puzzle_write links these
+            is one answer. No answer is needed, and a count is written only where each light prints its own. puzzle_write links these
             on every write (link_heads).
+  label     the leader's words open on its printed label in whatever state the copying left it ("10, 19 down", "25d",
+            ".26", ", 24 Across", "across and 15 down"), a clue's opening after it, and it names exactly the lights that
+            say "See" this one (groups.linked_label). The end of the clue before may have run in ahead of it
+            ("viewers (8) and 24 A lass is ...", indysunday-399 2-down): it is dropped where that clue holds it and
+            given back where that clue lacks it. The label leaves the words, with the quotation marks bad copying added
+            (groups._strays), and the counts are joined (_joined). The leader must have lost its count, or its count must join:
+            "25 across Egyptian god (5)" is HORUS, whose clue refers to 25-across ANCIENT. Each change of
+            words is a source_clue_wrong row. puzzle_write and annotate_check make these links too.
 
 Not proposed, and left for their own reading:
   * a leader whose clue names the pointer's number ("Not a 27, 13 almanack" over 27-across "See 1"):
@@ -35,6 +44,7 @@ again); a leader that already has a hint, written for its own light, is queued f
 (shape_queue.LINK_JOINED).
 """
 import argparse
+import bisect
 import itertools
 import re
 import sys
@@ -169,6 +179,103 @@ def _proof(lead, order, breaks, mixed, lexicon):
     return None
 
 
+def _seven(count, lengths):
+    """`count` with one 1 read back as the 7 the print has, when it then cuts the lights `lengths` and no other 1 does
+    ("(7,8,6)" read "(1,8,6)" fills the first light, 15, of a 15 + 6 answer), else None."""
+    import group_repair
+    fits = [new for m in re.finditer(r"(?<!\d)1(?!\d)", count) for new in [count[:m.start()] + "7" + count[m.end():]]
+            if group_repair._cuts_into(enumeration.counts(new), lengths)]
+    return fits[0] if len(fits) == 1 else None
+
+
+def _each_count(order):
+    """The counts the print gives each light of `order` for itself, in a row ("(3,4,3)" and "(5)"), or None where one has none."""
+    each = [_own_count(e) for e in order]
+    whole = all(each) and [sum(enumeration.counts(c)) for c in each] == [e["length"] for e in order]
+    return ",".join(each) if whole else None
+
+
+def _joined(order, breaks, mixed):
+    """The whole answer's enumeration over the lights `order` (leader first, known to be one answer), or None where
+    nothing proves it: the leader's count when it cuts them (_seven too), the held phrase the answers make, each light's
+    own printed count in a row, or the one enumeration held phrases give that open on the leader's answer."""
+    import group_repair
+    lead, lengths = order[0], [e["length"] for e in order]
+    own = _own_count(lead)
+    counts, total = enumeration.counts(own), sum(lengths)
+    if own and group_repair._cuts_into(counts, lengths):
+        return own
+    if counts and sum(counts) != lengths[0]:
+        return None
+    if own and sum(counts) + 6 == total and (new := _seven(own, lengths)):
+        return new
+    opens = lead.get("solution") or ""
+    if len(opens) == lengths[0]:
+        shape = re.compile("".join(e.get("solution") or "." * e["length"] for e in order))
+        held = {enum for answer, enum in breaks.items() if answer.startswith(opens) and answer not in mixed
+                and shape.fullmatch(answer) and enumeration.counts(enum)[:len(counts)] == counts}
+        if len(held) == 1 and sum(enumeration.counts(*held)) == total:
+            return held.pop()
+    return _each_count(order)
+
+
+def _words(text):
+    return re.findall(r"\w+", (text or "").lower())
+
+
+def _tail_home(entries, lead, tail, count):
+    """(the entry whose clue the run-in `tail` ends, whether that clue lacks it), or None when that is not certain: the
+    one clue of that count that ends in those words, else the clue printed just before when it has the count, no
+    hint, and stops without them."""
+    want, total = _words(tail), sum(enumeration.counts(count))
+    holds = [e for e in entries if e is not lead and _words(e["clue"].get("text"))[-len(want):] == want
+             and e["length"] == total]
+    if holds:
+        return (holds[0], False) if len(holds) == 1 else None
+    before = [e for e in entries if e["direction"] == lead["direction"] and e["number"] < lead["number"]]
+    prev = max(before, key=lambda e: e["number"], default=None)
+    words = prev and (prev["clue"].get("text") or "").rstrip()
+    if (not words or prev.get("annotation") or prev.get("group") or groups.is_pointer(words) or prev["length"] != total
+            or words[-1] in ".?!)" or (_own_count(prev) and enumeration.counts(_own_count(prev)) != enumeration.counts(count))):
+        return None
+    return prev, True
+
+
+def _label_proof(entries, lead, perm, counted, breaks, mixed):
+    """("label", enumeration or None) when `lead`'s words open on the label naming the lights `perm`, else None."""
+    got = groups.linked_label(lead["clue"].get("text"), lead["number"], perm)
+    if not got or (got[0] and not _tail_home(entries, lead, *got[:2])):
+        return None
+    if not breaks:
+        import source_rows
+        breaks, mixed = source_rows.answer_breaks()
+    enum = _joined([lead, *perm], breaks, mixed)
+    marked, printed = got[3], _own_count(lead)
+    if printed:
+        # a bare number over a count of its own light is the clue's own reference, unless that count is the whole's
+        return ("label", enum) if enum and (marked or enumeration.counts(enum)[:len(enumeration.counts(printed))]
+                                            != enumeration.counts(printed)) else None
+    return ("label", enum) if marked or counted else None
+
+
+def _cut_label(entries, lead, others):
+    """Take the label naming `others` out of `lead`'s words, with what ran in ahead of it. Returns {light: (was, now)}."""
+    was = lead["clue"].get("text") or ""
+    got = groups.linked_label(was, lead["number"], others)
+    home = got and got[0] and _tail_home(entries, lead, *got[:2])
+    if not got or (got[0] and not home):
+        return {}
+    changed = {}
+    if home and home[1]:
+        prev, had = home[0], home[0]["clue"]["text"]
+        prev["clue"]["text"] = f"{had.rstrip()} {got[0]}"
+        prev.pop("annotationWithheld", None)
+        changed[entry_id(prev)] = (had, prev["clue"]["text"])
+    apply_strip({"entries": entries}, [{"leader": entry_id(lead), "cut": got[2], "keep": groups.label_offsets(was, got[2])}])
+    changed[entry_id(lead)] = (was, lead["clue"]["text"])
+    return changed
+
+
 def proposals(puzzle, breaks=None, mixed=None, lexicon=None, allow=()):
     """[{leader, group, enumeration, kind, queue}] for each linked answer the data proves.
 
@@ -205,10 +312,10 @@ def proposals(puzzle, breaks=None, mixed=None, lexicon=None, allow=()):
             continue
         found = {}
         for perm in itertools.permutations(ptrs):
-            got = _proof(lead, [lead, *perm], breaks, mixed, lexicon)
+            got = _label_proof(entries, lead, perm, counted, breaks, mixed) or _proof(lead, [lead, *perm], breaks, mixed, lexicon)
             if not got and groups.head_names(lead, perm) and sum(enumeration.counts(_own_count(lead))) in (
                     0, lead["length"], lead["length"] + sum(p["length"] for p in perm)):
-                got = "head", None
+                got = "head", _each_count([lead, *perm])
             if not got and len(ptrs) == 1 and counted and not _own_count(lead) \
                     and (lead["clue"].get("text") or "").strip() and _solved_pair(lead, ptrs[0], breaks):
                 got = "uncounted", None     # the one pointer at a clue that lost its count, in a puzzle that prints them
@@ -216,10 +323,11 @@ def proposals(puzzle, breaks=None, mixed=None, lexicon=None, allow=()):
                 found[tuple(entry_id(p) for p in perm)] = got
         if len(found) == 1:
             (perm, (kind, enum)), = found.items()
-            if lid in named and kind not in ("count", "head"):
-                if not groups.head_names(lead, [q for i in perm for q in ptrs if entry_id(q) == i]):
+            if lid in named and kind not in ("count", "head", "label"):
+                order = [q for i in perm for q in ptrs if entry_id(q) == i]
+                if not groups.head_names(lead, order):
                     continue
-                kind, enum = "head", None   # the head names them; the answers' phrase is not what proved it
+                kind, enum = "head", _each_count([lead, *order])    # the head names them; the answers' phrase is not what proved it
             chosen[lid] = (lead, perm, kind, enum)
     # a pointer both of two same-numbered lights could take is theirs only if one leader is proved
     claims = {}
@@ -298,8 +406,11 @@ def apply_strip(puzzle, plans):
         if covered:
             e.pop("annotation")
             cleared.append(plan["leader"])
-        def mapper(text, cut=cut):
-            return text[cut:], [max(0, i - cut) for i in range(len(text) + 1)]
+        keep = plan.get("keep") or range(cut, len(was))
+        def mapper(text, was=was, keep=keep):
+            if text != was:     # a phrase the hint or asPrinted quotes: the label is no part of it
+                return text, list(range(len(text) + 1))
+            return "".join(text[i] for i in keep), [bisect.bisect_left(keep, i) for i in range(len(text) + 1)]
         had = bool(e.get("annotation"))
         enumeration.rewrite_entry(e, mapper)
         if had:
@@ -433,13 +544,45 @@ def counted_groups(laid, lengths):
 
 
 def link_heads(puzzle):
-    """Apply, in place, the links the leaders' own heads state (groups.head_names): the shared write step's part,
-    on the clues alone. A leader that already has a hint is left to the command line, which queues its redo."""
+    """Apply, in place, the links the leaders' own heads and labels state (groups.head_names, linked_label): the shared
+    write step's part, on the clues alone. A leader that already has a hint is left to the command line, which queues its
+    redo. Returns {light: (was, now)} of the clues whose words changed."""
     entries = puzzle.get("entries") or []
-    headed = {entry_id(e) for e in entries if not e.get("annotation") and groups.head_label((e.get("clue") or {}).get("text"))}
+    by_id, changed = {entry_id(e): e for e in entries}, {}
+    for e in entries:       # linked already, by the whole count the filer read (counted_groups): what ran in still goes
+        ids = e.get("group") or []
+        if ids[:1] == [entry_id(e)] and not e.get("annotation") and set(ids) <= set(by_id) \
+                and (got := groups.linked_label(e["clue"].get("text"), e["number"], [by_id[i] for i in ids[1:]])) and got[0]:
+            changed.update(_cut_label(entries, e, [by_id[i] for i in ids[1:]]))
+    bare = [e for e in entries if not e.get("annotation") and (e.get("clue") or {}).get("text")]
+    headed = {entry_id(e) for e in bare if groups.head_label(e["clue"]["text"]) or groups.may_label(e["clue"]["text"])}
     if headed:
         apply(puzzle, [p for p in proposals(puzzle, breaks={}, mixed=frozenset(), lexicon=frozenset())
-                       if p["leader"] in headed and p["kind"] in ("head", "count")])
+                       if p["leader"] in headed and p["kind"] in ("head", "count", "label")], changed)
+    return changed
+
+
+def label_rows(pid, changed):
+    """File each clue of `changed` ({light: (was, now)}) as a source_clue_wrong row, as the garbled-clue mender files its own."""
+    import mend_garbled_clues
+    mend_garbled_clues.file_rows([(f"{pid}/{i}", was, now, "") for i, (was, now) in changed.items()], lambda _, now: LABEL_WHY)
+
+
+#: The evidence of a row that took a label out of a linked clue's words, or gave a clue its run-in end back.
+LABEL_WHY = ("OCR misread: the printed label of a linked clue, whose other lights say only \"See\" its number, was copied into "
+             "the clue's words, with any end of the clue printed before it (tools/link_see_pointers.py)")
+
+
+def mend_file(path):
+    """link_heads on the puzzle file at `path`, for the hint check: the file and its rows are written when a clue's
+    words changed. Returns the lights reworded."""
+    import puzzle_io
+    puzzle = puzzle_io.read_puzzle_file(path)
+    changed = link_heads(puzzle)
+    if changed:
+        write_linked(path, puzzle)
+        label_rows(puzzle["id"], changed)
+    return list(changed)
 
 
 def ordered(puzzle, ids):
@@ -458,8 +601,24 @@ def ordered(puzzle, ids):
     return {"leader": ids[0], "group": list(ids), "enumeration": None, "kind": "ordered", "queue": bool(lead.get("annotation"))}
 
 
-def apply(puzzle, plans):
-    """Write `plans` (proposals) into `puzzle`; return the leaders whose existing hint is to be redone."""
+def _half_parsed(lead, answer):
+    """Whether the leader's wordplay spells its own light and not the whole `answer`."""
+    import copy
+    import wordplay
+    tree = (lead.get("annotation") or {}).get("wordplay")
+
+    def gives(word):
+        try:
+            wordplay.evaluate(copy.deepcopy(tree), word)
+            return True
+        except wordplay.WordplayError:
+            return False
+    return bool(tree and lead.get("solution")) and gives(lead["solution"]) and not gives(answer)
+
+
+def apply(puzzle, plans, changed=None):
+    """Write `plans` (proposals) into `puzzle`; return the leaders whose existing hint is to be redone. `changed`, a dict,
+    is given {light: (was, now)} of the clues that lost a label (_cut_label)."""
     import puzzle_io
     from source_rows import held_letters
     by_id = {entry_id(e): e for e in puzzle["entries"]}
@@ -482,6 +641,12 @@ def apply(puzzle, plans):
             for i, s in zip(ids, seps):
                 if s:
                     by_id[i]["clue"]["separators"] = s
+            if plan["kind"] in ("label", "head"):
+                for i in ids[1:]:       # a leg's own count is part of the leader's now
+                    by_id[i]["clue"].pop("enumeration", None)
+        labelled = _cut_label(puzzle["entries"], lead, [by_id[i] for i in ids[1:]]) if plan["kind"] in ("label", "count") else {}
+        if changed is not None:
+            changed.update(labelled)
         cut = groups.bare_head(lead["clue"].get("text"))
         if cut and groups.head_names(lead, [by_id[i] for i in ids[1:]]) \
                 and sum(enumeration.counts(_own_count(lead))) != lead["length"]:
@@ -494,6 +659,8 @@ def apply(puzzle, plans):
         said = (lead.get("annotation") or {}).get("answer") or (lead.get("annotation") or {}).get("spelling")
         if said and held_letters(puzzle, said, _letters) != "".join(by_id[i].get("solution") or "" for i in ids):
             lead.pop("annotation")              # parsed for half the answer and says so: it cannot stand on the group
+        elif _half_parsed(lead, "".join(by_id[i].get("solution") or "" for i in ids)):
+            lead.pop("annotation")              # its wordplay spells the first light alone (indysunday-59 2-down)
         if plan["queue"]:
             redo.append(ids[0])
     return redo
@@ -526,19 +693,37 @@ def queue_redo(rows):
         shape_queue.save_all(have)
 
 
+def labelled_ids():
+    """The puzzles with a "See N" light and a clue that may open on a label: one pass over the clue texts."""
+    import json
+    import puzzle_paths
+    out = []
+    for path in puzzle_paths.puzzle_files():
+        raw = Path(path).read_text(encoding="utf-8")
+        if not re.search(r'"text": "[\s(]*see\b', raw, re.IGNORECASE):
+            continue
+        texts = [(e.get("clue") or {}).get("text") for e in json.loads(raw).get("entries") or []]
+        if any(groups.is_pointer(t) for t in texts) and any(groups.may_label(t) for t in texts):
+            out.append(Path(path).stem)
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("ids", nargs="+")
+    ap.add_argument("ids", nargs="*")
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--strip", action="store_true", help="cut the print's direction label left at the head of a linked clue's words")
     ap.add_argument("--regroup", action="store_true", help="correct a group naming the wrong light instead of linking")
+    ap.add_argument("--labels", action="store_true", help="only the links a label in the leader's words proves, or a head whose lights each print a count; every puzzle when no ID is given")
     ap.add_argument("--allow", action="append", default=[], help="puzzle-id/pointer-id whose leader's clue names it")
     ap.add_argument("--order", action="store_true", help="each ID is <puzzle>:<leader>,<light>,...: link those lights in that order")
     args = ap.parse_args(argv)
     import puzzle_io
     import puzzle_paths
+    if not args.ids and not args.labels:
+        ap.error("name the puzzles")
     queued = {}
-    for pid in args.ids:
+    for pid in args.ids or labelled_ids():
         pid, _, order = pid.partition(":")
         path = puzzle_paths.find(pid)
         puzzle = puzzle_io.read_puzzle_file(path)
@@ -566,14 +751,18 @@ def main(argv=None):
                     queued[pid] = redo
             continue
         plans = [ordered(puzzle, order.split(","))] if args.order else proposals(puzzle, allow=set(args.allow))
+        if args.labels:
+            plans = [p for p in plans if p["kind"] == "label" or (p["kind"] == "head" and p["enumeration"])]
         for p in plans:
             lead = by_id[p["leader"]]
             print(f"{pid} {' + '.join(p['group'])} ({p['enumeration']}) [{p['kind']}] "
                   f"{''.join(by_id[i].get('solution') or '?' for i in p['group'])} "
                   f"{lead['clue'].get('text')!r}{' HINT' if p['queue'] else ''}")
         if plans and args.write:
-            redo = apply(puzzle, plans)
+            changed = {}
+            redo = apply(puzzle, plans, changed)
             write_linked(path, puzzle)
+            label_rows(pid, changed)
             if redo:
                 queued[pid] = redo
     if queued:

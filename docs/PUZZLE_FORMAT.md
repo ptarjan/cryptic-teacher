@@ -773,12 +773,14 @@ tree.
   `D 7 See 3 and 12.`
   `tools/file_typed_pages.py --told` files both: `"groups"`, and `"silent"`, the lights someone looked for on the whole
   page and saw no line for. A filing that lost the link is mended by
-  `tools/link_see_pointers.py` on one of five proofs: the leader's count cuts the lights (`count`), the
+  `tools/link_see_pointers.py` on one of six proofs: the leader's count cuts the lights (`count`), the
   answers join into a phrase the corpus holds (`phrase`) or a split word (`word`), or (`uncounted`) the one
   "See N" pointer at a clue that prints no count in a puzzle that counts nearly every clue, with both lights'
   answers known and not two whole held phrases, or (`head`) the leader's clue opens "With 66 across",
-  "and 20" or "& 19" naming exactly its pointers in order, with no answer needed and no count written
-  (every write applies this one). Never linked: a clue that prints a count of its own light or
+  "and 20" or "& 19" naming exactly its pointers in order, with no answer needed and a count written only where each
+  light prints its own, or (`label`) its words open on the print's label for exactly its pointers ("10, 19 down", "25d",
+  "viewers (8) and 24", the end of the clue before run in ahead), which is cut and filed as a `source_clue_wrong` row
+  (every write and `annotate_check` apply these two; `--labels` sweeps the archive). Never linked: a clue that prints a count of its own light or
   names the pointer's number (`seeClue`), save under that head, and two pointers at one clue with no phrase to order them.
 
   A light that heads more than one printed clue (a shared head: the FT's "28 and 7", "28 and 11", "28, 29

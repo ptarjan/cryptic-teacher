@@ -12,7 +12,7 @@ import provenance
 import validate_annotations as V
 import validate_committed
 from check_source_answer_table import row_problems
-from groups import entry_id, is_pointer, pointer_target
+from groups import entry_id, is_pointer, label_cut, pointer_target
 
 _whole_distance = validate_committed.edit_distance
 
@@ -54,6 +54,13 @@ def linked_pointer(printed, eid, entries):
     return any(eid in (e.get("group") or [])[1:] and pointer_target(printed) == e["number"] for e in entries)
 
 
+def run_in_end(served, printed, rows):
+    """Whether a row only gives a clue back its end, which another row of the puzzle takes off the front of a linked
+    clue, where it ran in ahead of that clue's label (link_see_pointers._cut_label)."""
+    end = printed[len(served):].strip() if printed.startswith(served) else ""
+    return bool(end) and any(other.startswith(end + " (") and not now.startswith(end) for _, (other, now, _) in rows)
+
+
 def by_puzzle(table, mine):
     held = {}
     for (pid, eid), row in table.items():
@@ -85,6 +92,7 @@ def clue_problems(pid, rows, puzzle):
         if ocr and \
                 not V.page_read(why) and not V.web_page_read(served, printed, why) and not doubled_start(served, printed, why) and \
                 not cut_pointer(served, printed) and not linked_pointer(printed, eid, puzzle["entries"]) and \
+                not label_cut(served, printed, eid, puzzle["entries"]) and not run_in_end(served, printed, rows) and \
                 V.ocr_misread_edits(served, printed) > V.OCR_MISREAD_EDITS:
             bad.append(f"{pid} {eid}: an OCR clue reworded, not a misread mended")
     return bad

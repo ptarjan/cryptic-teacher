@@ -142,6 +142,115 @@ def head_names(lead, others):
         o["number"] == n and way in (None, o["direction"]) for (n, way), o in zip(label, others))
 
 
+#: The label of a linked clue copied into its words, in whatever state the reader left it: "10, 19 down", "15 & 7.",
+#: "25d", ".26", "/20", ", 24 Across", "and 24", "across and 15 down" (the 1 before "across" lost). One light of it:
+_LABEL_LIGHT = re.compile(r"(?:(\d{1,2})(?:(ac|dn|[ad])\b\.?|\s*((?i:across|down|acr|ac|dn))\b\.?|(?![\w'’]))|((?i:across|down))\b)")
+_LABEL_JOIN = re.compile(r"\s*(?:[,&/]|and\b)\s*")
+#: What follows it opens like a clue: a capital, after a quotation mark or a bracket or none.
+_CLUE_OPENS = re.compile(r"[.,:;]?\s+(?=[\"'‘“(]*[A-Z])")
+#: The end of the clue printed before, its count last, that ran in ahead of the label: "viewers (8) ".
+_TAIL = re.compile(r"^([a-z][^()]*?)\s*\((\d{1,2}(?:\s*[,\-–]\s*\d{1,2})*)\)\s+")
+
+
+def _read_label(text, number):
+    """(the length of the label `text` opens on, [(number or None, direction or None)] of its other lights, whether a
+    comma, an "and" or the clue's own `number` marks it as a label), or None."""
+    at = len(text) - len(text.lstrip(" ./"))
+    said, marked = [], False
+    if m := _LABEL_JOIN.match(text, at):
+        at, marked = m.end(), "/" not in m.group()
+    while m := _LABEL_LIGHT.match(text, at):
+        n, way = m.group(1), m.group(2) or m.group(3) or m.group(4)
+        said.append((n and int(n), way and {"a": "across", "d": "down"}[way[0].lower()]))
+        at = m.end()
+        join = _LABEL_JOIN.match(text, at)
+        if not join or not _LABEL_LIGHT.match(text, join.end()):
+            break
+        at, marked = join.end(), True
+    opens = _CLUE_OPENS.match(text, at)
+    if not said or not opens:
+        return None
+    if len(said) > 1 and said[0][0] == number:
+        said = said[1:]
+    return opens.end(), said, marked
+
+
+def linked_label(text, number, others):
+    """(tail, its count, cut, marked) when the clue `text` of light `number` opens on the label that names exactly the
+    entries `others` in their order, else None. `tail` is the end of the clue before that ran in ahead of the label
+    ("" for none), `cut` where the clue's own words start. "11 7's Friday" and "9 features back" are references: what
+    follows a label opens like a clue. That `others` point back at this light is the caller's to know."""
+    text = text or ""
+    tail = _TAIL.match(text)
+    start = tail.end() if tail else 0
+    got = _read_label(text[start:], number)
+    if not got:
+        return None
+    cut, said, marked = got
+    if len(said) != len(others) or (tail and not marked) or not all(
+            (n == o["number"] or (n is None and marked)) and way in (None, o["direction"])
+            for (n, way), o in zip(said, others)):
+        return None
+    return (tail.group(1) if tail else ""), (tail.group(2) if tail else None), start + cut, marked
+
+
+def may_label(text):
+    """Whether a clue's words open on something that reads as a label, whoever it names."""
+    text = text or ""
+    tail = _TAIL.match(text)
+    return _read_label(text[tail.end() if tail else 0:], None) is not None
+
+
+def _strays(text, start):
+    """Offsets of the quotation marks from `start` on that bad copying added, where the pairs left are certain: a mark
+    doubled at a word's end ('"holy""') closed its quotation, so the next closing mark with none open is a stray."""
+    gone, opened, doubled = set(), False, False
+    for m in re.finditer('"+', text[start:]):
+        a, b = start + m.start(), start + m.end()
+        after_word, before_word = a > start and not text[a - 1].isspace() and text[a - 1] != "(", b < len(text) and text[b].isalnum()
+        if after_word == before_word or b - a > 2:
+            return set()
+        if before_word:
+            if opened or b - a > 1:
+                return set()
+            opened = True
+        elif opened:
+            opened = False
+            if b - a == 2:
+                doubled = True
+                gone.add(b - 1)
+        elif doubled and b - a == 1:
+            doubled = False
+            gone.add(a)
+        else:
+            return set()
+    return set() if opened else gone
+
+
+def label_offsets(text, cut):
+    """The offsets of `text` that stay once the label up to `cut` and the stray quotation marks after it go."""
+    gone = _strays(text, cut)
+    return [i for i in range(cut, len(text)) if i not in gone]
+
+
+def without_label(text, number, others):
+    """The clue's own words where `text` opens on a label naming `others` (linked_label), else None."""
+    got = linked_label(text, number, others)
+    return got and "".join(text[i] for i in label_offsets(text, got[2]))
+
+
+def label_cut(served, printed, eid, entries):
+    """Whether `printed` is `served` with only the label of its linked answer taken off (without_label): `eid` leads the
+    group that label names, so no word of the clue changed. Marks do not count."""
+    by_id = {entry_id(e): e for e in entries}
+    lead = by_id.get(eid) or {}
+    ids = lead.get("group") or []
+    if ids[:1] != [eid] or not all(i in by_id for i in ids):
+        return False
+    words = without_label(served, lead["number"], [by_id[i] for i in ids[1:]])
+    return words is not None and re.findall(r"\w+", words) == re.findall(r"\w+", printed or "")
+
+
 def share_lights(groups, runs, by_id):
     """Lay answers that share a light into `groups` ({entry id: ids}): each leader's lights are its
     run (`runs`: {leader id: ids in reading order}), and a member clued for itself (`by_id`'s clue

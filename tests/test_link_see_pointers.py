@@ -117,6 +117,47 @@ L.link_heads(puzzle)
 check("a clue counting its own light keeps the head that says it is linked",
       puzzle["entries"][0].get("group") and puzzle["entries"][0]["clue"]["text"].startswith("11, "))
 
+# The label copied into the words, the clue before's end ahead of it: indysunday-399 2-down (IPSISSIMA VERBA).
+def labelled_pair(text, own=9, enum="9", tail="See 2", said="Funny tales etc may be appreciated by home viewers", **more):
+    return [light(1, "down", 8, said, "TELECAST", "8"),
+            light(2, "down", own, text, "IPSISSIMA"[:own], enum, annotationWithheld={"why": "x"}, **more),
+            light(24, "down", 5, tail)]
+
+
+RUN_IN = 'viewers (8) and 24 A lass is "holy"" upstanding" and "terribly brave"? The very words'
+puzzle = {"id": "x-1", "entries": labelled_pair(RUN_IN)}
+changed = L.link_heads(puzzle)
+before, lead, tail = puzzle["entries"]
+check("the label, what ran in ahead of it and the stray marks go; the lights are linked and the counts joined",
+      lead.get("group") == ["2-down", "24-down"] and lead["clue"]["enumeration"] == "9,5" and "annotationWithheld" not in lead
+      and lead["clue"]["text"] == 'A lass is "holy" upstanding and "terribly brave"? The very words')
+check("the clue before holds its end and is left as it is", before["clue"]["text"].endswith("home viewers") and list(changed) == ["2-down"])
+check("the row for it is a label cut, no reworded clue", L.groups.label_cut(*changed["2-down"], "2-down", puzzle["entries"]))
+puzzle = {"id": "x-1", "entries": labelled_pair(RUN_IN, said="Funny tales etc may be appreciated by home")}
+changed = L.link_heads(puzzle)
+check("a clue before that lacks its end is given it back",
+      puzzle["entries"][0]["clue"]["text"].endswith("by home viewers") and sorted(changed) == ["1-down", "2-down"])
+puzzle = {"id": "x-1", "entries": labelled_pair(RUN_IN, said="Funny tales etc, perhaps?")}
+check("an end that belongs to no clue for certain leaves both alone",
+      not L.link_heads(puzzle) and "group" not in puzzle["entries"][1] and puzzle["entries"][1]["clue"]["text"] == RUN_IN)
+for text in ("25 across Egyptian god", "24 Hours is one"):
+    puzzle = {"id": "x-1", "entries": labelled_pair(text, 5, "5", said="Plain")}
+    puzzle["entries"][2]["number"] = int(text[:2])
+    check(f"a bare number over a count of its own light is the clue's reference (telegraph-4898): {text!r}",
+          not [p for p in plans(puzzle["entries"]) if p["kind"] == "label"])
+for text in ("9 features back to front", "11 7s Friday. Queen Bess", "Moves 24 Across", "24's Fancy"):
+    check(f"a reference is no label: {text!r}", not L.groups.linked_label(text, 2, [{"number": int(L.re.search(r"\d+", text)[0]), "direction": "across"}]))
+check("a label naming a light that does not point back links nothing (ftcryptic-11181)", not plans(
+    labelled_pair("2, 13, 24 Novel thing's core", enum=None)))
+for text, others in (("10, 19 down Show", [(19, "down")]), ("15 & 7. Springsteen song", [(7, "down")]), ("25d Could anyone", [(25, "down")]),
+                     (".26 They are", [(26, "down")]), (", 24 Across Good", [(24, "across")]), ("24 A tacky site", [(24, "down")]),
+                     ("across and 15 down Ticking", [(1, "across"), (15, "down")])):
+    check(f"a label as copied: {text!r}", L.groups.linked_label(text, 10 if text[:2] == "10" else 15 if text[:2] == "15" else 3,
+                                                               [{"number": n, "direction": d} for n, d in others]))
+check("a 7 read as a 1 made the whole count fit the first light (sundaytimes-1212)", L._seven("1,8,6", [15, 6]) == "7,8,6"
+      and L._seven("1,8,5", [14, 6]) is None)
+check("marks with no doubled one to tell which is stray are left", not L.groups._strays('A "holy" upstanding" one', 0))
+
 # Near misses.
 check("two whole words that happen to join are not proof", not plans(
     [light(26, "across", 4, "Soldiers' home", "CAMP"), light(27, "down", 4, "See 26", "BELL")], {}, WORDS))

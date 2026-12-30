@@ -108,6 +108,7 @@ import definitions
 import full_squares
 import groups
 import mend_misprinted_clue
+import link_see_pointers
 import mend_run_on_clues
 import repairs
 repairs.load_menders()  # tools/check_chain.py loads this module, and what it will run, before it forks
@@ -2659,6 +2660,11 @@ def check(argv):
     if run_on:
         print(f"clues that held another light's whole clue (an OCR run-on), cut to their own words in "
               f"{shown}: {', '.join(run_on)}\n")
+
+    linked = link_see_pointers.mend_file(path)
+    if linked:
+        print(f"linked clues whose printed label had been copied into their words, linked and cut to their own words in "
+              f"{shown}: {', '.join(linked)}\n")
 
     if pending.exists():
         mended = mend_json(pending)

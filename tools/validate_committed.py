@@ -582,6 +582,9 @@ def check_clue_unchanged(puzzle, path, errors):
         if ((e.get("group") or [None])[0] == entry_id(e) and (cut := label_words.cut(was[entry_id(e)])) is not None
                 and clue_words(cut) == clue_words(now)):
             continue
+        # So does the label that names the lights of its linked answer ("10, 19 down"), whatever ran in ahead of it.
+        if groups.label_cut(committed[entry_id(e)]["clue"].get("text"), e["clue"].get("text"), entry_id(e), puzzle["entries"]):
+            continue
         filed = corrected_clue(puzzle.get("id"), entry_id(e))
         ocr = (puzzle.get("source") or {}).get("retrievedFrom") in provenance.OCR_CHANNELS
         if filed is not None and clue_words(filed) == clue_words(e["clue"].get("text")):
