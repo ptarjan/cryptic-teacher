@@ -253,6 +253,14 @@ for name, start, answers, defs, says in [
         ("no clash at all is not the count", unsolved, agree, DEFS, "list the squares")]:
     now, said = solve(start, answers, defs)
     check(name, now is None and says in said, said)
+# --- one letter out and the rest rearranged: two steps the preamble states (listener-3830)
+TAKEN = "Certain answers must have a letter removed; the grid entry is a word formed by rearranging the remaining letters."
+got, why = apply_solution.altered({"preamble": TAKEN}, "5-down", "HARPIST", "ASHPIT")
+check("a letter removed and the rest rearranged is worked out",
+      got == {"from": "HARPIST", "steps": [{"op": "deletion", "gives": "HAPIST"}, {"op": "anagram"}]}, why)
+for name, preamble, frm, to in (("only where the preamble says both", "Certain answers must have a letter removed.", "HARPIST", "ASHPIT"),
+                                ("one letter only", TAKEN, "HARPISTS", "ASHPIT"), ("no other letter put in", TAKEN, "HARPIST", "ASHPOT")):
+    check(f"... {name}", apply_solution.altered({"preamble": preamble}, "5-down", frm, to)[0] is None)
 check("a puzzle with no grant is told of no proof", "not proved" not in solve(puzzle({}, **blank))[1])
 
 
@@ -388,6 +396,59 @@ got, why = one_or_two(SEVEN, cuts={**CUT, "5-across": ["P", "L", "AN", "E", "T"]
 check("... nor in a square another answer crosses with one letter", not got and "takes AN and A" in why, why)
 got, why = one_or_two(SEVEN, cuts={**CUT, "5-across": ["P", "L", "A", "N", "ETS"]}, counts={"5-across": 7})
 check("... nor three letters", not got and "one or two letters" in why, why)
+
+# --- a page that says some answers are one letter too long for their lights (listener-3830)
+LONG = "Some answers are one letter too long for their grid location, so some cells must contain two letters."
+
+
+def too_long(cuts, counts, preamble=LONG, rows=("STA", "OAR", "BED"), downs=("SOB", "TAE", "ARD"), short=()):
+    """worked_out of a 3x3 grid whose answers `cuts` gives cut; `counts`: what a clue prints other than its light's length;
+    `short`: the down lights that end a square early, so nothing crosses the across answer there."""
+    entries, lay = [], {}
+    for way, lines in (("across", rows), ("down", downs)):
+        for i, line in enumerate(lines):
+            eid = f"{i + 1}-{way}"
+            lay[eid] = cuts.get(eid) or list(line)[:2 if eid in short else 3]
+            entries.append({"number": i + 1, "direction": way, "length": len(lay[eid]),
+                            "position": {"x": 0, "y": i} if way == "across" else {"x": i, "y": 0},
+                            "clue": {"text": "A clue", "enumeration": str(counts.get(eid, len(lay[eid])))}})
+    p = {"preamble": preamble, "preambleGrants": [{**GRANT, "words": "some cells must contain two letters"}], "entries": entries}
+    return full_squares.worked_out(p, lay)
+
+
+ALONE = {"3-across": ["B", "E", "ND"]}
+got, why = too_long(ALONE, {"3-across": 4}, short=["3-down"])
+check("an answer its count makes one too long is cut where the crossings leave one way", got == [{"x": 2, "y": 2, "holds": "ND"}], why)
+got, why = too_long({**ALONE, "3-down": ["A", "R", "ND"]}, {"3-across": 4, "3-down": 4})
+check("... or where both answers put the same two", got == [{"x": 2, "y": 2, "holds": "ND"}], why)
+got, why = too_long(ALONE, {"3-across": 4}, preamble="Some cells must contain two letters.", short=["3-down"])
+check("... on a page that says so, and no other", not got, why)
+got, why = too_long(ALONE, {}, short=["3-down"])
+check("... of an answer whose own count says so", not got and "3-across has 4 letters, and its clue prints 3" in why, why)
+got, why = too_long(ALONE, {"3-across": 4, "1-across": 4}, short=["3-down"])
+check("... and no other answer's count is left over", not got and "1-across has 3 letters, and its clue prints 4" in why, why)
+got, why = too_long(ALONE, {"3-across": 4}, downs=("SOB", "TAI", "ARD"), short=["3-down"])
+check("a wrong answer's clash is still one", not got and "takes E and I" in why, why)
+got, why = too_long(ALONE, {"3-across": 4}, short=["2-down", "3-down"])
+check("two ways to cut it prove neither", not got and "more ways than one" in why, why)
+
+# --- a page whose one full square gives a solution with either letter and with both (listener-3105)
+THREE = "One square must contain two letters so that a solution is obtained whether one, the other or both together are read."
+
+
+def three_ways(cut, preamble=THREE):
+    p = {"preamble": preamble, "preambleGrants": [{**GRANT, "words": "One square must contain two letters", "count": 1}], "entries": [
+        {"number": 1, "direction": "down", "position": {"x": 0, "y": 0}, "length": 3, "clue": {"text": "Theme", "enumeration": "3"}},
+        {"number": 1, "direction": "across", "position": {"x": 0, "y": 0}, "length": 3, "clue": {"text": "Pet", "enumeration": "3"}}]}
+    return full_squares.worked_out(p, {"1-down": cut, "1-across": list("APE")}, defined={"1-across"})
+
+
+check("three words prove the square, with no definition", three_ways(["A", "CR", "E"])[0] == [{"x": 0, "y": 1, "holds": "CR"}],
+      three_ways(["A", "CR", "E"]))
+got, why = three_ways(["A", "BL", "E"])
+check("... not a cut whose one letter gives no word", not got and "gives ABE, no word" in why, why)
+got, why = three_ways(["A", "CR", "E"], "One square must contain two letters.")
+check("... nor on a page that does not say so", not got and "crosses" not in why and why, why)
 
 # --- a page that lays each answer's halves one over the other (listener-1704)
 WHOLES = {"1-across": "PITPAT", "2-across": "SOSO", "1-down": "TATA"}

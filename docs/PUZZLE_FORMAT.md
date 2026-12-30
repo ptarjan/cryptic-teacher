@@ -92,7 +92,8 @@ It needs the `replacedWord` grant. A fill gives only `answer` and `from`, and `t
 goes; where one answer fits none of the lights, or two, no `at` is written. The walkthrough tells the solver where the
 answer goes and whose stands here. Its tag is `altered`.
 
-An answer altered twice (Listener 3848: RIMU, anagrammed, then a letter fitted into the corner of a square) states the words
+An answer that loses one letter and has the rest rearranged, where the preamble states both (Listener 3830), needs only its
+`from`: `apply_solution.removed_and_jumbled` files the two steps. Any other answer altered twice (Listener 3848: RIMU, anagrammed, then a letter fitted into the corner of a square) states the words
 between in its fill, in order: `{"answer": "M/U/DI/R", "from": "RIMU", "via": ["MUIR"]}`, filed as `steps` whose `gives` are
 those words. Each step must be one the preamble states: in its words for that op (`apply_solution.STEP_WORDS`), a misprint
 being one letter changed, or, for a letter in the corner of a square, by the `fullSquares` grant and the answer's own cut.
@@ -190,7 +191,11 @@ letters it stands for, across then down); or the preamble lets any square hold t
 ("Every square in the completed grid contains either one or two letters", Listener 3781: `full_squares.ONE_OR_TWO`), and each
 full square is accounted for by its own lights, a letter from each of the two that cross there or two from one that nothing
 crosses there, with every answer as long as its clue's printed count, six such squares or more, and more crossings that agree
-than clash; or both answers put the same several letters in the square. Any other
+than clash; or both answers put the same several letters in the square; or the
+preamble says some answers are one letter too long for their lights (Listener 3830, `full_squares.TOO_LONG`), each clue's count
+says whether its answer is, and no other way to cut them has every crossing agree; or it has one square that gives a solution
+with one letter, the other and both (Listener 3105, `THREE_WAYS`), and the light there is three words so and cut nowhere else: that
+light needs no definition, and which words they are is the hint's to show. Any other
 clash is refused, as is a square that takes different runs from its two answers (LACK across, B down), or a cut one no other answer crosses
 (Listener 4305): a person lists those, and
 then the same fill passes, a cut answer given with its strokes. A writer's fresh copy of the same grid keeps both keys (`full_squares.carry`); a hint run may not change the list.
@@ -893,7 +898,9 @@ tree.
   yields it); the own clue's text can change without them, and an edit of the source clue places them again on write.
   The puzzle's `definitionSwap.within` (`initial`, `length`, `any`) names the group; `puzzle_integrity`
   flag SWAPPED holds the sources to a permutation within it. `tools/apply_solution.py` lets such a puzzle's fill
-  state a definition printed in another clue of the same length.
+  state a definition printed in another clue of the same length. Where the preamble says a clue's definition and its wordplay
+  are both misplaced and relate to two other entries (Listener 3105, `definitions.both_elsewhere`), an entry has both
+  `definitionSource` and `wordplaySource`, naming two different clues, of any length.
 - `clue.reads` is for a clue that is not solved from the words printed at its number: `{"text": "Measures heat", "tailAt":
   "11-across"}`. The clue's `text` stays as printed, `reads.text` is the clue as it is solved, and the hints quote that. It is
   used in two ways, and each is proved from the print (`tools/clue_reads.py`). In code (Listener 1503): the puzzle's

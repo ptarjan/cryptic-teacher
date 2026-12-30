@@ -122,9 +122,9 @@ import { wholeWord } from "./blocks.js";
       const text = (src.clue && src.clue.text) || "";
       return { ...ann, wordplaySource: h.wordplaySource, wordplayClue: text, definitionSource: h.definitionSource, definitionClue: text };
     }
-    if (src) return { ...ann, wordplaySource: h.wordplaySource, wordplayClue: (src.clue && src.clue.text) || "" };
+    if (src) ann = { ...ann, wordplaySource: h.wordplaySource, wordplayClue: (src.clue && src.clue.text) || "" };
     // The mirror (`definitionSource`): the definitions' words (and their `at`) are another clue's, the wordplay
-    // this clue's own.
+    // this clue's own, or a third clue's.
     const dsrc = ann && h.definitionSource ? S.byId[h.definitionSource] : null;
     return dsrc ? { ...ann, definitionSource: h.definitionSource, definitionClue: (dsrc.clue && dsrc.clue.text) || "" } : ann;
   };

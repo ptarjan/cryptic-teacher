@@ -13,8 +13,10 @@ asked of every write (puzzle_integrity.check_puzzle). A puzzle without the key g
 
 A person files the list (tools/hand_answers.py --squares), or a complete fill proves it (worked_out).
 """
+import functools
 import re
 from collections import Counter
+from pathlib import Path
 
 import enumeration
 import preamble_grants
@@ -41,6 +43,13 @@ ONE_OR_TWO = re.compile(r"\b(?:squares?|cells?)\b[^.;]{0,60}\b(?:one|1) or (?:tw
 #: On such a page a short answer may lie wholly under full squares, clashing at every
 #: crossing it has. One that clashes oftener than this, and more than twice for each agreement, is a wrong one.
 SHORT_CLASHES = 3
+
+#: A page whose clue counts say which answers share a square (Listener 3830: "Some answers — across and down — are one letter
+#: too long for their grid location, so some cells must contain two letters side by side").
+TOO_LONG = re.compile(r"\bone letter too long for (?:its|their|the)\b", re.I)
+#: A page whose one full square reads three ways (Listener 3105: "One square must contain two letters so that a solution is
+#: obtained whether one, the other or both together are read").
+THREE_WAYS = re.compile(r"\bwhether (?:either )?one,? (?:or )?the other,? or both(?: together)? (?:are|is) (?:read|used|entered)\b", re.I)
 
 #: What a refusal says of squares a fill cannot prove (apply_solution.find_squares).
 BY_HAND = ("If every clue is sure, a person files the squares: write {\"<puzzle id>\": [{\"x\": 4, \"y\": 2, \"holds\": \"AJ\"}, ...]} "
@@ -275,6 +284,78 @@ def _one_or_two_unproved(puzzle, laid_in, held, squares):
     return None
 
 
+def _cuts(answer, n):
+    """Every way to put `answer`, one letter too long for `n` squares, in them with two letters in one."""
+    return [[*answer[:i], answer[i:i + 2], *answer[i + 2:]] for i in range(n)] if len(answer) == n + 1 else []
+
+
+def _too_long_unproved(puzzle, laid_in, held, wholes):
+    """Why the squares of a page that says some answers are one letter too long for their lights (TOO_LONG) may be another
+    cut's, or None. Each clue's count says whether its answer is too long, every crossing agrees, and no other way to cut
+    the answers has them all agree: so the fill chose neither which are cut nor where, crossed there or not."""
+    cut = {}
+    for e in puzzle["entries"]:
+        eid, got = entry_id(e), laid_in[entry_id(e)]
+        answer, whole = "".join(got), (wholes or {}).get(entry_id(e))
+        printed = 0 if e.get("group") else sum(enumeration.counts((e.get("clue") or {}).get("enumeration")))
+        if printed and printed != len(whole or answer):
+            return f"{eid} has {len(whole or answer)} letters, and its clue prints {printed}"
+        if len(answer) == len(got):
+            continue
+        if not printed:
+            return f"{eid} is cut, and its clue prints no letter count of its own that says it has more letters than squares"
+        if len(answer) != len(got) + 1:
+            return f"{eid} has {len(answer)} letters in {len(got)} squares, and the preamble has an answer one letter too long"
+        cut[eid] = e
+    if clash := sorted(c for c, at in held.items() if len(set(at.values())) > 1):
+        return f"cell {clash[0]} takes {' and '.join(held[clash[0]].values())}, which no count explains"
+    fixed = {c: part for c, at in held.items() for eid, part in at.items() if eid not in cut}
+    order, found = sorted(cut), []
+
+    def lay(k, filled):
+        if k == len(order):
+            found.append(filled)
+            return
+        light = cut[order[k]]
+        for parts_ in _cuts("".join(laid_in[order[k]]), light["length"]):
+            mine = dict(zip(cells(light), parts_))
+            if len(found) < 2 and all(filled.get(c, p) == p for c, p in mine.items()):
+                lay(k + 1, {**filled, **mine})
+    lay(0, fixed)
+    if len(found) > 1:
+        at = sorted(c for c in held if found[0][c] != found[1][c])
+        return f"the crossings let the answers be cut in more ways than one, at cells {at}"
+    return None
+
+
+@functools.cache
+def _words():
+    """The words of tools/data/lexicon.tsv."""
+    text = (Path(__file__).resolve().parent / "data" / "lexicon.tsv").read_text(encoding="utf-8")
+    return frozenset(line.split("\t", 1)[0] for line in text.splitlines())
+
+
+def _three_ways_unproved(counts, laid_in, held, squares):
+    """Why the one square of a page that has a solution read there three ways (THREE_WAYS) is not proved, or None: it is one
+    square, each light through it is a word with its one letter, the other and both, and cut nowhere else is it so."""
+    if len(squares) != 1 or counts - {1}:
+        return f"the fill makes {len(squares)}, and the preamble says one"
+    at = held[next(iter(squares))]
+    for eid, part in at.items():
+        got = laid_in[eid]
+
+        def read(cut):
+            i = next(i for i, p in enumerate(cut) if len(p) == 2)
+            return [w for p in (cut[i][0], cut[i][1], cut[i]) if (w := "".join([*cut[:i], p, *cut[i + 1:]])) not in _words()]
+        if len(part) != 2 or part != next(iter(at.values())):
+            return f"{eid} puts {part} there, not the two letters of the preamble"
+        if bad := read(got):
+            return f"{eid} read with one letter, the other and both gives {', '.join(bad)}, no word we know"
+        if sum(not read(cut) for cut in _cuts("".join(got), len(got))) > 1:
+            return f"{eid} gives three words cut in another place too"
+    return None
+
+
 def _unproved(counts, held, squares, by_light=None):
     """Why the `squares` of `held` ({square: {entry id: its letters there}}) may be a wrong answer's, or None.
     `by_light`: asked of a page that counts each light's clashes, why the fill's are others, or None."""
@@ -355,6 +436,11 @@ def worked_out(puzzle, laid_in, defined=None, wholes=None):
         answers, so the fill chose no cut, crossed or not. The crossings all agree and the count is met. A page that says
         it only as a puzzle has `halves` on its grant, filed by a person, and may give no count (_halved).
 
+      * or the preamble says some answers are one letter too long for their lights (TOO_LONG): the clue counts say which,
+        and no other way to cut them has every crossing agree (_too_long_unproved).
+      * or it has one square that gives a solution with either of its letters and with both (THREE_WAYS), and the light there
+        does (_three_ways_unproved). Such a light may print no definition: its three words are asked instead.
+
     A page whose bars the solver finds (`openGrid`) lists instead the squares its fill leaves empty (_left_empty).
 
     With neither (Beelzebub 1190, "Where letters clash, enter both") an answer wrong in one letter looks just like
@@ -387,14 +473,18 @@ def worked_out(puzzle, laid_in, defined=None, wholes=None):
     agreed = all(len(set(at.values())) == 1 for at in held.values())
     split = {(m["x"], m["y"]) for m in puzzle.get("marked") or [] if m.get("split")}
     halved = agreed and counts in (set(), {len(squares)}) and _halved(puzzle, laid_in, wholes, counts)
-    why = (None if halved else "the preamble's `halves` says each answer's second half is laid over its first, and some answer is "
+    says = preamble_grants.stated(puzzle)
+    three_ways = bool(THREE_WAYS.search(says))
+    why = (None if halved else _three_ways_unproved(counts, laid_in, held, squares) if three_ways
+           else _too_long_unproved(puzzle, laid_in, held, wholes) if not counts and TOO_LONG.search(says)
+           else "the preamble's `halves` says each answer's second half is laid over its first, and some answer is "
            "not laid so, crosses other letters, or makes another number of full squares" if filed
            else f"the answers clash at {sorted(squares - split)}, which the page does not print split" if split and squares - split
            else _unproved(set(), held, squares, lambda: None) if split
-           else _one_or_two_unproved(puzzle, laid_in, held, squares) if not counts and ONE_OR_TWO.search(preamble_grants.stated(puzzle))
+           else _one_or_two_unproved(puzzle, laid_in, held, squares) if not counts and ONE_OR_TWO.search(says)
            else _unproved(counts, held, squares, (lambda: _ignored_miscount(puzzle, laid_in, held, squares))
-                          if IGNORED.search(preamble_grants.stated(puzzle)) else None))
-    if not why and defined is not None and (bare := sorted({e for c in squares for e in held[c]} - set(defined))):
+                          if IGNORED.search(says) else None))
+    if not why and defined is not None and not three_ways and (bare := sorted({e for c in squares for e in held[c]} - set(defined))):
         why = f"no definition is given for {', '.join(bare)}"
     if why:
         return [], why

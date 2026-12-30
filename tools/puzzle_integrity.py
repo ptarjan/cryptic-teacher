@@ -2757,6 +2757,9 @@ def check_definition_sources(puzzle, flags):
     if not definitions.definition_elsewhere(puzzle):
         flags.append(("SWAPPED", pid, "definitionSource, but the puzzle's preamble does not say a definition "
                       "belongs to another word"))
+    elif not definitions.both_elsewhere(puzzle):
+        flags += [("SWAPPED", pid, f"{i}: definitionSource {e['definitionSource']} and wordplaySource {e['wordplaySource']}, but "
+                   f"the puzzle's preamble does not say both are misplaced") for i, e in sourced.items() if e.get("wordplaySource")]
     used = {}
     for i, e in sourced.items():
         src = e["definitionSource"]
@@ -3147,8 +3150,10 @@ def check_annotation_quotes(puzzle, flags):
             # The definition is quoted from the source's clue; the wordplay stays in this one.
             dsrc = next((x for x in puzzle.get("entries") or [] if entry_id(x) == e["definitionSource"]), None)
             defs = set(annotation_quotes({"definitions": ann.get("definitions")}))
+            # Its wordplay may be a third clue's (definitions.both_elsewhere).
+            wsrc = next((x for x in puzzle.get("entries") or [] if entry_id(x) == e.get("wordplaySource")), e)
             for what, text in annotation_quotes(ann):
-                home = (dsrc.get("clue") or {}).get("text", "") if dsrc is not None and (what, text) in defs else clue
+                home = ((dsrc if dsrc is not None and (what, text) in defs else wsrc).get("clue") or {}).get("text", "")
                 if text not in home:
                     flags.append(("QUOTE", puzzle.get("id"), f"{entry_id(e)}: {what} {text!r} is not "
                                   f"in {home!r}"))

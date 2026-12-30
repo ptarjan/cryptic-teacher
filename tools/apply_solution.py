@@ -87,7 +87,7 @@ import definitions
 import full_squares
 import preamble_grants
 import puzzle_schema
-from definitions import LOOKALIKES, definition_anywhere, definition_elsewhere, misplaced_definitions, misplaced_phrases
+from definitions import LOOKALIKES, both_elsewhere, definition_anywhere, definition_elsewhere, misplaced_definitions, misplaced_phrases
 import provenance
 import open_grid
 import ring_lights
@@ -1094,7 +1094,8 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
     # A preamble that says a definition belongs to another word of the puzzle (Listener 2310's bluffs): one not
     # in the entry's own clue stands when another entry of the same length prints those words (its
     # `definitionSource`, which the hints file); strict everywhere else.
-    elsewhere = definition_elsewhere(puzzle)
+    # Where its wordplay is a third clue's (Listener 3105), any length.
+    elsewhere, any_length = definition_elsewhere(puzzle), both_elsewhere(puzzle)
     # Nor does one that defines the answer itself leave a definition to state (nation-3331's colours).
     # The clues a preamble says are wrongly numbered (Listener 1591): each one's definition is in a clue printed at one
     # of their numbers, with its letter count, and no two answers take the same clue.
@@ -1135,7 +1136,7 @@ def check_definitions(puzzle, definitions, middle=None, deferred=None, answers=N
         text = _fold(clue)
         spots = [m.start() for m in re.finditer(re.escape(d), text)]
         if not spots and elsewhere and any(
-                x is not entry and x.get("length") == entry.get("length")
+                x is not entry and (any_length or x.get("length") == entry.get("length"))
                 and d in _fold(LINKED_PREFIX.sub("", x["clue"].get("text", "")))
                 for x in puzzle["entries"]):
             continue    # the definition is printed in another clue of the same length
@@ -1714,6 +1715,19 @@ def step_stated(puzzle, op, before, after, split):
     return op in STEP_WORDS and bool(STEP_WORDS[op].search(preamble_grants.stated(puzzle)))
 
 
+def removed_and_jumbled(puzzle, frm, entered, allowed):
+    """The two steps that take one letter out of the answer `frm` and rearrange the rest into `entered`, where the preamble
+    states both (Listener 3830: HARPIST, less its R, is ASHPIT), or None. Which letter goes is no choice: it is the one
+    `entered` lacks."""
+    gone = "".join((Counter(frm) - Counter(entered)).elements())
+    if len(gone) != 1 or len(frm) != len(entered) + 1 or not {"deletion", "anagram"} <= set(allowed):
+        return None
+    left = frm.replace(gone, "", 1)
+    if not (step_stated(puzzle, "deletion", frm, left, None) and step_stated(puzzle, "anagram", left, entered, None)):
+        return None
+    return [{"op": "deletion", "gives": left}, {"op": "anagram"}]
+
+
 def altered(puzzle, eid, frm, entered, via=None, split=None, moved=None):
     """(the `alteration` that turns the answer `frm` into `entered`, None), or (None, why none does). One step where the
     fill says no more. `via`, the words it passes on the way (RIMU, "via": ["MUIR"], MUDIR), makes a step to each in
@@ -1739,7 +1753,7 @@ def altered(puzzle, eid, frm, entered, via=None, split=None, moved=None):
     else:
         steps = moved or genius_puzzles.steps_for(
             frm, entered, allowed, replace=builds or preamble_grants.allows(puzzle, preamble_grants.REPLACED_PART, eid),
-            whole=puzzle_integrity.replaces_word(puzzle, eid), ops=ops)
+            whole=puzzle_integrity.replaces_word(puzzle, eid), ops=ops) or removed_and_jumbled(puzzle, frm, entered, allowed)
     if not steps:
         return None, (f"{eid}: no alteration turns {frm} into {entered}. If the preamble alters it twice, give the words "
                       f'between in order, "via": ["..."]')

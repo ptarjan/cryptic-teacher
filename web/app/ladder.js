@@ -155,8 +155,8 @@ import {
       // The words are another clue's: tell where and which, rather than light this clue.
       return defNote + (wholeAt
           ? `<p>${defs.length > 1 ? "The definitions are" : "The definition is"} ${defs.map((d) => `<mark class="def">${escClue(d.text)}</mark>`).join(" and ")}, in that clue. The words printed at this number clue another answer.</p>`
-          : `<p>The definition is <mark class="def">${escClue(defs[0].text)}</mark>, in that clue; the words of
-          this clue are the wordplay.</p>`);
+          : `<p>The definition is <mark class="def">${escClue(defs[0].text)}</mark>, in that clue; ${ann.wordplaySource
+            ? "the words printed at this number belong to two other answers" : "the words of this clue are the wordplay"}.</p>`);
     } else if (ann.definedByPreamble) {
       // Nothing in the clue to point at, so the rung tells rather than asks. A puzzle that prints no preamble names
       // the clue that states its theme (`themeClue`).

@@ -185,13 +185,16 @@ def wordplay_clue(entry, puzzle):
     """(the clue text the wordplay's words are quoted from, the (at, text) spans of that clue
     the wordplay leaves alone). The entry's own clue and none, unless it has a
     `wordplaySource`: then the source's printed clue, and the definitions the source's own
-    annotation marks in it (that clue's definition belongs to the source's answer)."""
+    annotation marks in it (that clue's definition belongs to the source's answer), or, where the
+    source's definition is itself printed elsewhere, the ones other entries took from that clue."""
     own = clue_reads.text_of(entry)
     src = source_entry(entry, puzzle)
     if src is None:
         return own, []
     if whole_source(entry):    # the whole clue is this entry's: its annotation marks the definition, not the source's
         return (src.get("clue") or {}).get("text") or "", []
+    if src.get("definitionSource"):    # its own definition is a third clue's words; the one printed here is another entry's
+        return (src.get("clue") or {}).get("text") or "", held_definitions(src, puzzle)
     ann = src.get("annotation") if isinstance(src.get("annotation"), dict) else {}
     keep = [(d["at"], d["text"]) for d in ann.get("definitions") or []
             if isinstance(d, dict) and isinstance(d.get("at"), int) and isinstance(d.get("text"), str)]
@@ -1166,9 +1169,6 @@ def view(ann, entry, puzzle=None):
     # Its definition is the clue `definitionSource` names: the definitions' offsets are that clue's, and this
     # clue's own words hold the wordplay and other entries' definitions (held_definitions), which are no link words.
     dsrc = bool((entry or {}).get("definitionSource"))
-    if dsrc and sourced:
-        raise wordplay.WordplayError("an entry with a `definitionSource` builds its wordplay from its own clue: "
-                                     "leave out `wordplaySource`")
     definition_entry(entry, puzzle)    # a source the puzzle does not hold raises
     held_here = held_definitions(entry, puzzle) if entry and puzzle else []
     defs = ann.get("definitions") or []
@@ -1697,7 +1697,7 @@ def from_model(m, entry, puzzle=None):
                                      f"this clue's own as `answer`")
     entry = as_read(entry, puzzle, m)    # both sources one entry: the whole clue is printed there
     clue = ((entry or {}).get("clue") or {}).get("text") or ""
-    if entry.get("definitionSource") and entry.get("wordplaySource"):
+    if entry.get("definitionSource") and entry.get("wordplaySource") and not D.both_elsewhere(puzzle):
         raise wordplay.WordplayError("an entry with a `definitionSource` builds its wordplay from its own clue: "
                                      "leave out `wordplaySource` (or, where the preamble says clues are wrongly "
                                      "numbered, name in both the one entry whose number the whole clue is printed at)")

@@ -246,7 +246,8 @@ that definition is printed. Write `"definitionSource": "24-across"` (that entry'
 quoted from that clue, and the words of the entry's own clue that define another answer are left out of the wp and
 the link words. Across the puzzle the sources are a permutation; beside the entry ids, give
 `"definitionSwap": {"within": "length"}` (`initial`, or `any`). Use it only where the preamble says so: the check refuses it
-anywhere else, and with `wordplaySource` only as below.
+anywhere else, and with `wordplaySource` only as below, or where the preamble says a clue's definition and its
+wordplay "are both misplaced and relate to two other entries": then name the two clues, each in its own field.
 
 A preamble that says clues are wrongly numbered (Listener 1591: "All clues to words of six and seven letters are wrongly
 numbered"), where the puzzle's `preambleGrants` gives those entries `clueElsewhere`: the entry's whole clue is printed at another

@@ -189,7 +189,7 @@ from validate_shape_base import (
     _attested, _frozen_attested, _EXTRA_PAIRS, _known_pair, _POSITION_WORD, _owner_type, CUT_WORDS, _clue_words,
     CONNECTIVE_WORDS, _accounted_words,
 )
-from definitions import definition_elsewhere, misplaced_definitions, running_text_device
+from definitions import both_elsewhere, definition_elsewhere, misplaced_definitions, running_text_device
 from validate_shape_ops import (
     preamble_ops, check_device_ops, puzzle_solutions, UNCHECKED_STEP, ANAGRAM_CHARADE, _stand_in_piece, _pulled_edges, anagram_edge_pieces, anagram_charades,
     CHARADE_IN_CHARADE, NO_INDICATOR, CDEF_REPEAT, STORED_ARITY, SPAN_OVERLAP, IN_DEFINITION, LEAF_FOLD,
@@ -463,6 +463,13 @@ def tree_view(puzzle):
                 swapped = None
             if swapped is not None:
                 shape_ann = {**shape_ann, "definitions": swapped, "_sourceDefinition": True}
+        elif held.get("definitionSource") and held.get("wordplaySource") and not annotation.whole_source(held):
+            # Both are other clues' words: the wordplay's clue also holds the definition another entry took from it.
+            try:
+                keep = annotation.wordplay_clue(held, puzzle)[1]
+            except wordplay.WordplayError:
+                keep = []    # the validator names the bad source
+            shape_ann = {**shape_ann, "definitions": [{"text": t, "at": at} for at, t in keep]}
         elif held.get("definitionSource"):
             # The definition is another clue's words: this clue holds the wordplay, and the definitions of the
             # entries that took theirs from it (their own offsets, in this clue).
@@ -873,6 +880,9 @@ def _validate_puzzle(puzzle, corpus=False, schema=True, dropped=()):
             if not definition_elsewhere(puzzle):
                 errors.append(f"{tag}: definitionSource, but the puzzle's preamble does not say a definition belongs to "
                               f"another word: the definition is words of this entry's own clue")
+            elif e.get("wordplaySource") and not annotation.whole_source(e) and not both_elsewhere(puzzle):
+                errors.append(f"{tag}: definitionSource and wordplaySource name two clues, but the puzzle's preamble does "
+                              f"not say both are misplaced: the wordplay is this entry's own clue's")
             try:
                 dclue = annotation.definition_clue(e, {"entries": puzzle["entries"]})
             except wordplay.WordplayError as err:

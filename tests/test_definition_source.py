@@ -2,7 +2,8 @@
 # A preamble that puts a clue's definition in another clue (Listener 2310's bluffs: "the definition belongs to another
 # word of the same length elsewhere in the diagram"): an entry's `definitionSource` names the entry whose printed clue
 # holds its definition, the wordplay staying in its own clue. The mirror of `wordplaySource` (test_wordplay_source.py),
-# strict by default: valid only where the preamble says so, a permutation of sources, never beside `wordplaySource`.
+# strict by default: valid only where the preamble says so, a permutation of sources. Beside `wordplaySource`
+# only where the preamble says both are misplaced (Listener 3105).
 import _path  # puts tools/ on sys.path
 import copy
 import os
@@ -210,6 +211,50 @@ judged = shape_queue._judged(e1, e1["annotation"], [{"text": "Hound", "at": 0}],
 check("the redo queue tests the wordplay against the definitions printed in its clue", ["Hound"],
       [d["text"] for d in judged["definitions"]])
 check("and still judges its link words", False, "_sourceDefinition" in judged)
+
+# Listener 3105: each clue holds one other entry's definition and a third's wordplay, of any length
+BOTH = ("Each clue contains a definition and a subsidiary indication, but these are both misplaced and relate to two other "
+        "entries elsewhere in the crossword.")
+zig = {"id": "t-3", "preamble": BOTH, "entries": [entry(1, "Hound; OW with L", "CAT"), entry(2, "Night bird; C and ATS", "DOGS"),
+                                                  entry(3, "Pet; D plus OGS", "OWL")]}
+zig["entries"][0]["solution"], zig["entries"][0]["length"] = "CATS", 4
+runs = {"1-across": {"def": "Pet", "wp": "[C] + [ATS]", "definitionSource": "3-across", "wordplaySource": "2-across"},
+        "2-across": {"def": "Hound", "wp": "[D] + [OGS]", "definitionSource": "1-across", "wordplaySource": "3-across"},
+        "3-across": {"def": "Night bird", "wp": "[OW] + [L]", "definitionSource": "2-across", "wordplaySource": "1-across"}}
+
+
+def zigzag(puzzle):
+    p = copy.deepcopy(puzzle)
+    for e in p["entries"]:
+        e["annotation"] = A.normalize(runs[annotation.entry_id(e)], e, p["entries"], p)
+        A.move_alteration(e)
+    return p
+
+
+z = zigzag(zig)
+check("both sources move onto the entry", [("3-across", "2-across"), ("1-across", "3-across"), ("2-across", "1-across")],
+      [(e.get("definitionSource"), e.get("wordplaySource")) for e in z["entries"]])
+check("each part's words are found in its own source clue", [(0, 12), (0, 5), (0, 7)],
+      [(e["annotation"]["definitions"][0]["at"], e["annotation"]["wordplay"]["parts"][0]["at"]) for e in z["entries"]])
+check("the definition another entry took from the wordplay's clue is no link word", [["and"], ["plus"], ["with"]],
+      [annotation.view(e["annotation"], e, z).get("linkWords") for e in z["entries"]])
+check("the integrity check takes them", [], flags(z))
+quotes = []
+PI.check_annotation_quotes(z, quotes)
+check("and finds every quoted word in its clue", [], quotes)
+errs = [m for m in v.validate_puzzle(puzzle_schema.order(copy.deepcopy(z)))[1] if "not found in clue" in m or "Source" in m]
+check("the validator has no source error", [], errs)
+other = {**copy.deepcopy(z), "preamble": PREAMBLE}
+check("a preamble that moves the definition alone refuses two sources", 3, len([f for f in flags(other) if "both are misplaced" in f]))
+check("in the validator too", 3, len([m for m in v.validate_puzzle(puzzle_schema.order(other))[1] if "both are misplaced" in m]))
+try:
+    zigzag({**zig, "preamble": PREAMBLE})
+    check("and a run may not write them there", "refused", "accepted")
+except wordplay.WordplayError:
+    check("and a run may not write them there", True, True)
+zdefs = {"1-across": "Pet", "2-across": "Hound", "3-across": "Night bird"}
+zwords = {"1-across": "CATS", "2-across": "DOGS", "3-across": "OWL"}
+check("a fill states a definition printed in a clue of any length", [], apply_solution.check_definitions(copy.deepcopy(zig), zdefs, answers=zwords))
 
 if fails:
     raise SystemExit(len(fails))

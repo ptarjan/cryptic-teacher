@@ -114,11 +114,22 @@ DEFINITION_ELSEWHERE = re.compile(
     r"(?is)\bdefinitions?\b[^.;]{0,40}?\b(?:belongs?|refers?|relates?)\s+to\s+(?:another|a\s+different)\s+"
     r"(?:word|answer|clue|light)\b")
 
+#: A preamble whose clues hold the definition of one other entry and the wordplay of a third (Listener 3105: "Each clue
+#: contains a definition and a subsidiary indication, but these are both misplaced and relate to two other entries
+#: elsewhere"). An entry there names two different clues in `definitionSource` and `wordplaySource`, of any length.
+BOTH_ELSEWHERE = re.compile(
+    r"(?is)\bdefinition\b[^.;]{0,80}?\bboth\s+misplaced\b[^.;]{0,40}?\btwo\s+(?:other|different)\s+(?:entries|answers|lights|words|clues)\b")
+
+
+def both_elsewhere(puzzle):
+    """Whether the puzzle's preamble says some clues' definition and wordplay belong to two other entries (BOTH_ELSEWHERE)."""
+    return bool(BOTH_ELSEWHERE.search((puzzle or {}).get("preamble") or ""))
+
 
 def definition_elsewhere(puzzle):
     """Whether the puzzle's preamble says some clue's definition belongs to another entry
-    (DEFINITION_ELSEWHERE), so that definition is not words of the entry's own clue."""
-    return bool(DEFINITION_ELSEWHERE.search((puzzle or {}).get("preamble") or ""))
+    (DEFINITION_ELSEWHERE, BOTH_ELSEWHERE), so that definition is not words of the entry's own clue."""
+    return bool(DEFINITION_ELSEWHERE.search((puzzle or {}).get("preamble") or "")) or both_elsewhere(puzzle)
 
 
 #: A preamble that says a word of the clue (each clue, each across clue, a number of clues) is redundant:

@@ -580,7 +580,7 @@ def landed(ann, entry, entries, eid, errors, puzzle=None, fired=None):
         # repairs too: a bare anagram they take for one missing its indicator gets a spare clue word for it, and
         # that word was another route's (listener-2284 22-down: "comic" of "Greek comic").
         grants = preamble_grants.of_entry(puzzle, (eid or entry_id(entry)).split("/")[0]) if puzzle else []
-        new = stamp_device_ops(normalize(ann, entry, entries), grants, puzzle_solutions(puzzle))
+        new = stamp_device_ops(normalize(ann, entry, entries, {**(puzzle or {}), "entries": entries}), grants, puzzle_solutions(puzzle))
         if (isinstance(new, dict) and new.get("wordplay") and puzzle
                 and style_profile.of(puzzle).level("anagram.unsignalled") != "error"):
             new = {**new, "wordplay": settle_unsignalled(new["wordplay"])}
