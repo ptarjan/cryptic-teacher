@@ -6,6 +6,14 @@
  "date": "2003-03-29",
  "preamble": "FROM each across answer, only the odd or even letters should be entered. Each down answer should be entered with one letter removed, entries in the odd columns also being jumbled. A letter should be entered in the central square so that the diagonals form two different anagrams. You should now have enough clues to decode a secret word and write it below the grid.",
  "preambleGrants": [],
+ "messages": [
+  {
+   "text": "ODDS ARE DOTS EVENS DASHES",
+   "kind": "alteration",
+   "direction": "down",
+   "order": "clues"
+  }
+ ],
  "dimensions": {
   "cols": 11,
   "rows": 11
@@ -32,8 +40,14 @@
   "gridOrigin": "published"
  },
  "solutions": {
-  "origin": "unsolved"
+  "origin": "model",
+  "model": "opus",
+  "date": "2026-12-30",
+  "check": "44 entries, 120 crossings, 0 conflicts"
  },
+ "annotatedBy": [
+  "claude-opus-5-6"
+ ],
  "unclued": [
   {
    "cells": [
@@ -41,7 +55,8 @@
      "x": 5,
      "y": 5
     }
-   ]
+   ],
+   "solution": "E"
   }
  ],
  "entries": [
@@ -56,6 +71,55 @@
    "clue": {
     "text": "Member of large family inhabiting street to one side",
     "enumeration": "6"
+   },
+   "solution": "SUN",
+   "alteration": {
+    "from": "SQUINT",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "to one side",
+      "at": 41
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inhabiting",
+       "at": 23,
+       "note": "to inhabit is to live inside, so one piece sits within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "street",
+       "at": 34,
+       "gives": "ST"
+      },
+      {
+       "words": "Member of large family",
+       "at": 0,
+       "gives": "QUIN",
+       "note": "a quin is one of five children born together"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "One of a big brood lives in a road off to the side.",
+     "walkthrough": "'To one side' sounds like the location of the street; it is an adjective or adverb for eyes that do not look straight ahead.",
+     "definitionFit": "Eyes that look sideways, or a picture hung askew, can be described this way."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "side"
+    }
    }
   },
   {
@@ -68,6 +132,70 @@
    "length": 8,
    "clue": {
     "text": "Budget vice? It is twice cooked (16, two words)"
+   },
+   "solution": "IETVBSUT",
+   "alteration": {
+    "from": "DIGESTIVEBISCUIT",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Budget vice? It is twice cooked",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "cooked",
+       "at": 25,
+       "note": "cooked can mean falsified or worked over, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Budget vice",
+       "at": 0
+      },
+      {
+       "words": "It",
+       "at": 13
+      },
+      {
+       "op": "repeat",
+       "indicators": [
+        {
+         "text": "twice",
+         "at": 19,
+         "note": "twice tells you to use the word beside it two times"
+        }
+       ],
+       "parts": [
+        {
+         "words": "is",
+         "at": 16
+        }
+       ]
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A cheap bad habit turns out to be food that has been through the oven two times.",
+     "walkthrough": "The whole clue also describes the answer: a cheap indulgence, and its second word comes from the French for 'cooked twice'.",
+     "definitionFit": "This plain snack is an inexpensive indulgence, and the French origin of its second word means baked two times."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "cooked"
+    }
    }
   },
   {
@@ -81,6 +209,83 @@
    "clue": {
     "text": "Rent out in some measure after we change culture",
     "enumeration": "10"
+   },
+   "solution": "WSENZ",
+   "alteration": {
+    "from": "WESTERNIZE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "change culture",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 25,
+       "note": "after says that this part comes later than the one named next"
+      }
+     ],
+     "parts": [
+      {
+       "words": "we",
+       "at": 31,
+       "gives": "WE"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 9,
+         "note": "in places one piece within the letters of another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "some measure",
+         "at": 12,
+         "gives": "SIZE",
+         "note": "a size is a measure, as of shoes or clothes"
+        },
+        {
+         "op": "anagram",
+         "indicators": [
+          {
+           "text": "out",
+           "at": 5,
+           "note": "out can mean dislocated or wrong, so the letters are put in a new order"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Rent",
+           "at": 0
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People let property to some extent once they have altered their way of life.",
+     "walkthrough": "'Rent out' reads as letting property, but 'Rent' is only a string of letters there.",
+     "definitionFit": "To make a society more European or American in its ways is to alter its customs."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Rent"
+    }
    }
   },
   {
@@ -93,6 +298,60 @@
    "length": 6,
    "clue": {
     "text": "Ex-president trod in China and, disgraced, we find this man intended tapes to be destroyed (12, two words)"
+   },
+   "solution": "IHRNXN",
+   "alteration": {
+    "from": "RICHARDNIXON",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Ex-president trod in China and, disgraced, we find this man intended tapes to be destroyed",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "composite",
+     "indicators": [
+      {
+       "text": "disgraced",
+       "at": 32,
+       "note": "disgraced suggests brought into disorder, so the letters are to be rearranged"
+      },
+      {
+       "text": "to be destroyed",
+       "at": 75,
+       "note": "destroyed means broken up, so these letters are scattered through the mixture too"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ex-president trod in China and",
+       "at": 0,
+       "note": "these words supply the full stock of letters"
+      },
+      {
+       "words": "intended tapes",
+       "at": 60,
+       "note": "these letters are what is left over once the man has been found"
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "A fallen American leader who visited Beijing had hoped his recordings would be wiped.",
+     "walkthrough": "A composite anagram: the first group of words has the same letters as the man's name plus 'intended tapes'. The whole clue recalls the Watergate president, who visited China in 1972.",
+     "definitionFit": "The 37th US president visited Beijing in 1972 and resigned in 1974 over Watergate, where secret recordings undid him."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "tapes"
+    }
    }
   },
   {
@@ -106,6 +365,75 @@
    "clue": {
     "text": "Producing two notes, order pint, good pub's ale lacking head",
     "enumeration": "14"
+   },
+   "solution": "DULSOPN",
+   "alteration": {
+    "from": "DOUBLESTOPPING",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Producing two notes",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "order",
+       "at": 21,
+       "note": "order is an instruction to arrange the letters afresh"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pint",
+       "at": 27
+      },
+      {
+       "words": "good",
+       "at": 33
+      },
+      {
+       "words": "pub's",
+       "at": 38
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "lacking head",
+         "at": 48,
+         "note": "lacking its head, a word loses its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "ale",
+         "at": 44
+        },
+        {
+         "gives": "A"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone at the bar asks for a beer, though the pub's drink comes without any froth.",
+     "walkthrough": "The notes are musical, not banknotes: a violinist plays them together by pressing on more than one string.",
+     "definitionFit": "A string player who sounds a pair of strings at once is using this technique."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "notes"
+    }
    }
   },
   {
@@ -119,6 +447,67 @@
    "clue": {
     "text": "Crown dropped in river — man's discharged",
     "enumeration": "8"
+   },
+   "solution": "ECEE",
+   "alteration": {
+    "from": "EXCRETED",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "discharged",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "dropped in",
+         "at": 6,
+         "note": "something dropped in ends up inside, so one piece goes within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "river",
+         "at": 17,
+         "gives": "EXE",
+         "note": "the Exe is a river in Devon, in south-west England"
+        },
+        {
+         "words": "Crown",
+         "at": 0,
+         "gives": "CR",
+         "note": "CR is an abbreviation for Crown"
+        }
+       ]
+      },
+      {
+       "words": "man's",
+       "at": 25,
+       "gives": "TED",
+       "note": "Ted is a man's name, short for Edward"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A royal headpiece falls into the water and a man is let off.",
+     "walkthrough": "'Man's discharged' looks like someone being set free; the discharge here is of bodily waste.",
+     "definitionFit": "Waste matter expelled from the body has been passed out of it."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "discharged"
+    }
    }
   },
   {
@@ -131,6 +520,49 @@
    "length": 8,
    "clue": {
     "text": "Nights druids camp out for seasonal treat (16, two words)"
+   },
+   "solution": "CRSMSUDN",
+   "alteration": {
+    "from": "CHRISTMASPUDDING",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "seasonal treat",
+      "at": 27
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "out",
+       "at": 19,
+       "note": "out can mean dislocated, so the letters are moved into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Nights druids camp",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Ancient priests spend their evenings under canvas to enjoy a yearly pleasure.",
+     "walkthrough": "'Camp out' reads as one phrase, but 'camp' belongs with the letters and 'out' is the instruction.",
+     "definitionFit": "This rich steamed dessert is eaten in Britain at the end of December."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "camp"
+    }
    }
   },
   {
@@ -144,6 +576,54 @@
    "clue": {
     "text": "Batting? Perform, or these nets will be required when it's wet",
     "enumeration": "6"
+   },
+   "solution": "IDO",
+   "alteration": {
+    "from": "INDOOR",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "these nets will be required when it's wet",
+      "at": 21
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Batting",
+       "at": 0,
+       "gives": "IN",
+       "note": "in cricket, the side or player batting is in"
+      },
+      {
+       "words": "Perform",
+       "at": 9,
+       "gives": "DO",
+       "note": "to perform something is to do it"
+      },
+      {
+       "words": "or",
+       "at": 18,
+       "gives": "OR"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A cricketer is told to play well or be sent off to practise under cover.",
+     "walkthrough": "Cricketers practise in 'nets', lanes enclosed by netting. The definition gives an adjective that describes the nets used in bad weather.",
+     "definitionFit": "Cricket nets used in the rain are the kind housed under a roof."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "nets"
+    }
    }
   },
   {
@@ -157,6 +637,54 @@
    "clue": {
     "text": "With little space to move, packed theatre audience to crush bar!",
     "enumeration": "14"
+   },
+   "solution": "UPROUPR",
+   "alteration": {
+    "from": "BUMPERTOBUMPER",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "With little space to move",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "packed theatre audience",
+       "at": 27,
+       "gives": "BUMPER",
+       "note": "a bumper house is an unusually full theatre"
+      },
+      {
+       "words": "to",
+       "at": 51
+      },
+      {
+       "words": "crush bar",
+       "at": 54,
+       "gives": "BUMPER",
+       "note": "a car's bumper is a bar that takes the crush in a collision"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A full house at the play squeezes into the interval bar with hardly any room.",
+     "walkthrough": "A 'crush bar' is a theatre bar serving drinks in the interval; here it is a bar on a car.",
+     "definitionFit": "Traffic this tightly packed leaves hardly any gap between one car and the next."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "bar"
+    }
    }
   },
   {
@@ -170,6 +698,58 @@
    "clue": {
     "text": "Fabulous winner to excite Tories",
     "enumeration": "8"
+   },
+   "solution": "TROS",
+   "alteration": {
+    "from": "TORTOISE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fabulous winner",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "to",
+       "at": 16
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "excite",
+         "at": 19,
+         "note": "to excite is to stir up, so the letters are stirred into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Tories",
+         "at": 26
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wonderful victor at the polls is about to thrill the Conservatives.",
+     "walkthrough": "'Fabulous' is meant literally: belonging to a fable, here one of Aesop's.",
+     "definitionFit": "In Aesop's fable the slow animal beats the hare in their race."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "Fabulous"
+    }
    }
   },
   {
@@ -183,6 +763,76 @@
    "clue": {
     "text": "Priest's gold taken by a friend for cure",
     "enumeration": "10"
+   },
+   "solution": "AEIRT",
+   "alteration": {
+    "from": "AMELIORATE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "cure",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a",
+       "at": 23
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "taken by",
+         "at": 14,
+         "note": "taken by means held by, so one part is grasped inside another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "friend",
+         "at": 25,
+         "gives": "MATE",
+         "note": "a mate is an informal word for a friend"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "Priest's",
+           "at": 0,
+           "gives": "ELI",
+           "note": "Eli is the priest in the Old Testament who brought up Samuel"
+          },
+          {
+           "words": "gold",
+           "at": 9,
+           "gives": "OR",
+           "note": "OR is the heraldic word for gold"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A friend makes off with a clergyman's treasure to pay for medical treatment.",
+     "walkthrough": "'Cure' looks like a noun, but the answer is a verb.",
+     "definitionFit": "To make something bad better is to remedy it, at least in part."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cure"
+    }
    }
   },
   {
@@ -196,6 +846,59 @@
    "clue": {
     "text": "One coffin set off emotions",
     "enumeration": "10"
+   },
+   "solution": "AFCIN",
+   "alteration": {
+    "from": "AFFECTIONS",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "emotions",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "One",
+       "at": 0,
+       "gives": "A",
+       "note": "one can be replaced by the indefinite article a"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "off",
+         "at": 15,
+         "note": "off can mean gone wrong, so the letters are put into another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "coffin set",
+         "at": 4
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "The sight of a casket stirred up people's feelings.",
+     "walkthrough": "'Set off' reads as triggered, but 'set' belongs with the letters and only 'off' gives the instruction.",
+     "definitionFit": "Fond feelings such as love and tenderness are examples."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "set"
+    }
    }
   },
   {
@@ -209,6 +912,73 @@
    "clue": {
     "text": "Vessel's launch in which sailor must keep time",
     "enumeration": "8"
+   },
+   "solution": "LTOT",
+   "alteration": {
+    "from": "FLATBOAT",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Vessel",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 16,
+       "note": "in which puts the coming piece within this one"
+      }
+     ],
+     "parts": [
+      {
+       "words": "launch",
+       "at": 9,
+       "gives": "FLOAT",
+       "note": "to float a company or a ship is to launch it"
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "keep",
+         "at": 37,
+         "note": "to keep something is to hold it, so one piece holds another inside"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sailor",
+         "at": 25,
+         "gives": "AB",
+         "note": "AB stands for able-bodied seaman"
+        },
+        {
+         "words": "time",
+         "at": 42,
+         "gives": "T"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Rowers in a ship's small boat have to stay in rhythm.",
+     "walkthrough": "'Launch' looks like a noun, a ship's boat, but it is a verb here.",
+     "definitionFit": "This shallow craft carries goods on rivers and canals."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "launch"
+    }
    }
   },
   {
@@ -221,6 +991,58 @@
    "length": 7,
    "clue": {
     "text": "A kinky sex shop to loan instruments (14, two words)"
+   },
+   "solution": "LOAOHNS",
+   "alteration": {
+    "from": "ALTOSAXOPHONES",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "instruments",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "A",
+       "at": 0
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "kinky",
+         "at": 2,
+         "note": "kinky means twisted, so the letters are twisted into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sex shop to loan",
+         "at": 8
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A saucy store plans to hire out its equipment.",
+     "walkthrough": "The surface hints at a very different kind of instrument from the ones in a jazz band.",
+     "definitionFit": "These wind players' tools are pitched above the tenor size and are common in jazz bands."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "instruments"
+    }
    }
   },
   {
@@ -234,6 +1056,83 @@
    "clue": {
     "text": "They think Blair's new — new but less Labour primarily",
     "enumeration": "6"
+   },
+   "solution": "RIS",
+   "alteration": {
+    "from": "BRAINS",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "They think",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "new",
+       "at": 25,
+       "pick": 2,
+       "note": "new can mean made afresh, so the letters are rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "less",
+         "at": 33,
+         "note": "less means minus, so something is subtracted"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Blair's",
+         "at": 11
+        },
+        {
+         "op": "first",
+         "indicators": [
+          {
+           "text": "primarily",
+           "at": 45,
+           "note": "primarily means at first, so only the opening letter is wanted"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Labour",
+           "at": 38
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "words": "new",
+       "at": 19,
+       "gives": "N"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "People see the prime minister as a fresh face, but not much of a socialist.",
+     "walkthrough": "Tony Blair led the British party he rebranded 'New Labour'. 'They think' looks like the start of an opinion, but it is the definition.",
+     "definitionFit": "The organs in our heads do the reasoning for us."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "think"
+    }
    }
   },
   {
@@ -247,6 +1146,104 @@
    "clue": {
     "text": "Taking sexual activity outside is getting support in April mostly",
     "enumeration": "16"
+   },
+   "solution": "IAPORAIG",
+   "alteration": {
+    "from": "MISAPPROPRIATING",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Taking",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 23,
+       "note": "outside means one piece goes round the rest"
+      }
+     ],
+     "parts": [
+      {
+       "words": "sexual activity",
+       "at": 7,
+       "gives": "MATING",
+       "note": "mating is sexual activity between animals"
+      },
+      {
+       "op": "charade",
+       "indicators": [
+        {
+         "text": "getting",
+         "at": 34,
+         "note": "getting means acquiring, so more is joined on"
+        }
+       ],
+       "parts": [
+        {
+         "words": "is",
+         "at": 31
+        },
+        {
+         "op": "container",
+         "indicators": [
+          {
+           "text": "in",
+           "at": 50,
+           "note": "in places one piece within another"
+          }
+         ],
+         "parts": [
+          {
+           "op": "deletion",
+           "indicators": [
+            {
+             "text": "mostly",
+             "at": 59,
+             "note": "mostly means not quite all, so the last letter is dropped"
+            }
+           ],
+           "parts": [
+            {
+             "words": "April",
+             "at": 53
+            },
+            {
+             "gives": "L"
+            }
+           ]
+          },
+          {
+           "words": "support",
+           "at": 42,
+           "gives": "PROP",
+           "note": "a prop is a support"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Making love in the open air is winning approval for most of a spring month.",
+     "walkthrough": "'Taking' does not go with 'sexual activity': it stands alone, meaning helping oneself dishonestly.",
+     "definitionFit": "Someone who does this wrongly helps themselves to another person's money."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "absurd",
+     "misdirectedWord": "Taking"
+    }
    }
   },
   {
@@ -260,6 +1257,98 @@
    "clue": {
     "text": "Make hard decisions in first year initially after starting school on Long Island",
     "enumeration": "8"
+   },
+   "solution": "SLDF",
+   "alteration": {
+    "from": "SOLIDIFY",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Make hard",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "after",
+       "at": 44,
+       "note": "after says that this section comes later than the one named next"
+      }
+     ],
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "starting",
+         "at": 50,
+         "note": "starting points to the opening letter of each word that comes next"
+        }
+       ],
+       "parts": [
+        {
+         "words": "school",
+         "at": 59
+        },
+        {
+         "words": "on",
+         "at": 66
+        }
+       ]
+      },
+      {
+       "words": "Long Island",
+       "at": 69,
+       "gives": "LI",
+       "note": "LI is the abbreviation for Long Island, New York"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initially",
+         "at": 34,
+         "note": "initially means at the beginning, so only first letters count"
+        }
+       ],
+       "parts": [
+        {
+         "words": "decisions",
+         "at": 10
+        },
+        {
+         "words": "in",
+         "at": 20
+        },
+        {
+         "words": "first",
+         "at": 23
+        },
+        {
+         "words": "year",
+         "at": 29
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A new pupil in New York faces tough choices during the opening terms.",
+     "walkthrough": "'Make hard decisions' reads as one phrase; the definition stops after two words.",
+     "definitionFit": "To set, as cooling wax or setting concrete does, is to become firm."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "hard"
+    }
    }
   },
   {
@@ -272,6 +1361,98 @@
    "length": 7,
    "clue": {
     "text": "One sort of tray made in factory — Head of Sales gets service awards (14, two words)"
+   },
+   "solution": "MLTRMDL",
+   "alteration": {
+    "from": "MILITARYMEDALS",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "service awards",
+      "at": 54
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 22,
+         "note": "in places the pieces within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "factory",
+         "at": 25,
+         "gives": "MILL",
+         "note": "a mill is a factory, as for cotton or paper"
+        },
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "One",
+           "at": 0,
+           "gives": "I",
+           "note": "I is the Roman numeral for one"
+          },
+          {
+           "op": "anagram",
+           "indicators": [
+            {
+             "text": "sort of",
+             "at": 4,
+             "note": "sort can mean arrange, so the letters are arranged differently"
+            }
+           ],
+           "parts": [
+            {
+             "words": "tray made",
+             "at": 12
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "Head of",
+         "at": 35,
+         "note": "the head of a word is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Sales",
+         "at": 43
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A sales chief is honoured by the firm for a plant's only type of tray.",
+     "walkthrough": "The 'service' is not customer service but the army, navy or air force.",
+     "definitionFit": "Soldiers receive these honours for bravery or for taking part in a campaign."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "service"
+    }
    }
   },
   {
@@ -285,6 +1466,76 @@
    "clue": {
     "text": "Improper, evil, base fool — priest sacked by archbishop",
     "enumeration": "12"
+   },
+   "solution": "LEIIAE",
+   "alteration": {
+    "from": "ILLEGITIMATE",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Improper",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "evil",
+       "at": 10,
+       "gives": "ILL",
+       "note": "ill can mean evil, as in ill deeds"
+      },
+      {
+       "words": "base",
+       "at": 16,
+       "gives": "E",
+       "note": "in mathematics, E is the base of natural logarithms"
+      },
+      {
+       "words": "fool",
+       "at": 21,
+       "gives": "GIT",
+       "note": "a git is British slang for a foolish or annoying person"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "sacked by",
+         "at": 35,
+         "note": "someone sacked is removed, so these letters are taken away from the longer word"
+        }
+       ],
+       "parts": [
+        {
+         "words": "archbishop",
+         "at": 45,
+         "gives": "PRIMATE",
+         "note": "a primate is the chief bishop or archbishop of a province"
+        },
+        {
+         "gives": "PR"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A wicked and foolish clergyman is dismissed by his superior.",
+     "walkthrough": "The opening string of insults looks like one description, but each word does a separate job.",
+     "definitionFit": "Something not authorised by law or by the rules is not right or proper."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "base"
+    }
    }
   },
   {
@@ -298,6 +1549,49 @@
    "clue": {
     "text": "Promote the surprisingly light measuring equipment",
     "enumeration": "10"
+   },
+   "solution": "POOEE",
+   "alteration": {
+    "from": "PHOTOMETER",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "light measuring equipment",
+      "at": 25
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "surprisingly",
+       "at": 12,
+       "note": "surprisingly means in an unexpected way, so expect the letters in an unexpected order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Promote the",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Advertise some measuring gear that weighs very little.",
+     "walkthrough": "'Light' looks like an adjective meaning not heavy, but here it is what is being measured.",
+     "definitionFit": "Photographers and scientists use this device to gauge brightness."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "light"
+    }
    }
   },
   {
@@ -310,6 +1604,48 @@
    "length": 8,
    "clue": {
     "text": "Ed cut odds on Final to create a means of saving revenue (16, two words)"
+   },
+   "solution": "OSLDTDUD",
+   "alteration": {
+    "from": "CONSOLIDATEDFUND",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a means of saving revenue",
+      "at": 31
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "to create",
+       "at": 21,
+       "note": "to create is to make something new, so new words are made from these letters"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Ed cut odds on Final",
+       "at": 0
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A bookmaker called Ed shortens the price on a big match to protect his takings.",
+     "walkthrough": "The capital in 'Final' suggests a cup match. The answer is the British government's main account at the Bank of England.",
+     "definitionFit": "Britain's tax receipts are paid into this government account, where the national revenue is kept."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "saving"
+    }
    }
   },
   {
@@ -323,6 +1659,58 @@
    "clue": {
     "text": "Inducement to run in RAC Rallies?",
     "enumeration": "6"
+   },
+   "solution": "CRO",
+   "alteration": {
+    "from": "CARROT",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Inducement",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Rallies",
+       "at": 25,
+       "note": "to rally is to bring back into order, so the letters are reassembled"
+      }
+     ],
+     "parts": [
+      {
+       "words": "to",
+       "at": 11
+      },
+      {
+       "words": "run",
+       "at": 14,
+       "gives": "R",
+       "note": "R is the cricket abbreviation for run"
+      },
+      {
+       "words": "RAC",
+       "at": 21
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Something tempts a driver to enter motoring events.",
+     "walkthrough": "The RAC is the Royal Automobile Club, a British motoring organisation. The answer is the opposite of the stick.",
+     "definitionFit": "Dangled in front of a donkey, this vegetable stands for any tempting reward."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "run"
+    }
    }
   },
   {
@@ -335,6 +1723,75 @@
    "length": 8,
    "clue": {
     "text": "Signs of conflict around strike failing to close parts of hospital (9, two words)"
+   },
+   "solution": "SWDCUALR",
+   "alteration": {
+    "from": "WARCLOUDS",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "WARCLUDS"
+     },
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Signs of conflict",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "around",
+       "at": 18,
+       "note": "around means one piece goes on both sides of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "parts of hospital",
+       "at": 49,
+       "gives": "WARDS",
+       "note": "wards are the rooms where hospital patients stay"
+      },
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "failing to close",
+         "at": 32,
+         "note": "a word that fails to close is missing its last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "strike",
+         "at": 25,
+         "gives": "CLOUT",
+         "note": "to clout someone is to strike them"
+        },
+        {
+         "gives": "T"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Picketing staff show their anger when bosses cannot shut some wings of a clinic.",
+     "walkthrough": "'Strike' suggests industrial action, but it is a blow with the hand.",
+     "definitionFit": "They gather on the horizon, figuratively, when fighting between nations looks likely."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "strike"
+    }
    }
   },
   {
@@ -348,6 +1805,48 @@
    "clue": {
     "text": "Rashly pursued and overtook",
     "enumeration": "7"
+   },
+   "solution": "USURPE",
+   "alteration": {
+    "from": "USURPED",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "overtook",
+      "at": 19
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Rashly",
+       "at": 0,
+       "note": "rashly means recklessly, so the letters are thrown about without care"
+      }
+     ],
+     "parts": [
+      {
+       "words": "pursued",
+       "at": 7
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A driver gives chase recklessly and gets past.",
+     "walkthrough": "'Overtook' suggests passing on the road; here it means took over, with the two halves the other way round.",
+     "definitionFit": "Someone who seized a throne took it over from its rightful holder."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "overtook"
+    }
    }
   },
   {
@@ -361,6 +1860,63 @@
    "clue": {
     "text": "Advances Lothario's initial objectives",
     "enumeration": "5"
+   },
+   "solution": "NELS",
+   "alteration": {
+    "from": "LENDS",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "LENS"
+     },
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Advances",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "initial",
+         "at": 20,
+         "note": "initial means first, so take the opening letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Lothario's",
+         "at": 9
+        }
+       ]
+      },
+      {
+       "words": "objectives",
+       "at": 28,
+       "gives": "ENDS",
+       "note": "ends are aims or objectives, as in ends and means"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A womaniser's first aim is to make a pass.",
+     "walkthrough": "With Lothario about, 'advances' sound amorous, but these are of money.",
+     "definitionFit": "Someone who does this provides money that is to be paid back."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Advances"
+    }
    }
   },
   {
@@ -374,6 +1930,49 @@
    "clue": {
     "text": "Sloth condemned on mountain? Society's offences",
     "enumeration": "4"
+   },
+   "solution": "INS",
+   "alteration": {
+    "from": "SINS",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "offences",
+      "at": 39
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "Sloth condemned on mountain",
+       "at": 0,
+       "gives": "SIN",
+       "note": "sloth is one of the seven deadly ones, purged on the mountain in Dante's Purgatorio"
+      },
+      {
+       "words": "Society's",
+       "at": 29,
+       "gives": "S",
+       "note": "S is the abbreviation for society"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A lazy animal is doomed on a hillside because of crimes against it.",
+     "walkthrough": "'Sloth' looks like the animal, but it is laziness, one of the deadly seven.",
+     "definitionFit": "Religious wrongdoings are transgressions against divine law."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Sloth"
+    }
    }
   },
   {
@@ -387,6 +1986,63 @@
    "clue": {
     "text": "Immature crabs cross rough sea",
     "enumeration": "5"
+   },
+   "solution": "EZOS",
+   "alteration": {
+    "from": "ZOEAS",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "ZOES"
+     },
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Immature crabs",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "cross",
+       "at": 15,
+       "gives": "ZO",
+       "note": "a zo is a cross between a yak and a domestic cow"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "rough",
+         "at": 21,
+         "note": "rough means disturbed or choppy, so the letters are tossed about"
+        }
+       ],
+       "parts": [
+        {
+         "words": "sea",
+         "at": 27
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Young shellfish make their way over choppy water.",
+     "walkthrough": "'Cross' looks like a verb, but it is a hybrid animal much used by crossword setters.",
+     "definitionFit": "The larvae of crustaceans go through this early swimming stage."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "cross"
+    }
    }
   },
   {
@@ -399,6 +2055,66 @@
    "length": 5,
    "clue": {
     "text": "Fall requires epitaph put up outside (6, two words)"
+   },
+   "solution": "TIPUP",
+   "alteration": {
+    "from": "TRIPUP",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fall",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "outside",
+       "at": 29,
+       "note": "outside means one piece goes round another"
+      }
+     ],
+     "parts": [
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "up",
+         "at": 26,
+         "note": "up in a down clue means the letters are read from bottom to top"
+        }
+       ],
+       "parts": [
+        {
+         "words": "put",
+         "at": 22
+        }
+       ]
+      },
+      {
+       "words": "epitaph",
+       "at": 14,
+       "gives": "RIP",
+       "note": "RIP, rest in peace, is an inscription on a gravestone"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone's death means an inscription must be set up in the open air.",
+     "walkthrough": "'Fall' suggests a fatal accident, or autumn; it is a verb for losing one's footing.",
+     "definitionFit": "To stumble over something is to lose one's footing and go down."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Fall"
+    }
    }
   },
   {
@@ -412,6 +2128,96 @@
    "clue": {
     "text": "Very English artist had returned to front of National Gallery",
     "enumeration": "8"
+   },
+   "solution": "VHNDRAA",
+   "alteration": {
+    "from": "VERANDAH",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "VRANDAH"
+     },
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Gallery",
+      "at": 54
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "to",
+       "at": 33,
+       "note": "to here means attached to, so the next part is added on"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Very",
+       "at": 0,
+       "gives": "V"
+      },
+      {
+       "words": "English",
+       "at": 5,
+       "gives": "E"
+      },
+      {
+       "words": "artist",
+       "at": 13,
+       "gives": "RA",
+       "note": "an RA is a Royal Academician, a member of the Royal Academy of Arts in London"
+      },
+      {
+       "op": "first",
+       "indicators": [
+        {
+         "text": "front of",
+         "at": 36,
+         "note": "the front of a word is its first letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "National",
+         "at": 45
+        }
+       ]
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returned",
+         "at": 24,
+         "note": "returned means went back, so the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "words": "had",
+         "at": 20
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A typically British painter had gone back to the entrance of a London museum.",
+     "walkthrough": "'National Gallery' is one institution in London, but the clue splits it: 'Gallery' alone is the definition.",
+     "definitionFit": "A roofed platform along the outside of a house is a kind of open gallery."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Gallery"
+    }
    }
   },
   {
@@ -425,6 +2231,66 @@
    "clue": {
     "text": "Trained Revolutionary Front inside London district",
     "enumeration": "9"
+   },
+   "solution": "BRENTFOR",
+   "alteration": {
+    "from": "BRENTFORD",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "London district",
+      "at": 35
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "inside",
+       "at": 28,
+       "note": "inside places one piece within the letters of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Trained",
+       "at": 0,
+       "gives": "BRED",
+       "note": "bred can mean trained or brought up, as in well bred"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "Revolutionary",
+         "at": 8,
+         "note": "revolutionary suggests upheaval, so the letters are overturned into a new order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Front",
+         "at": 22
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A drilled band of rebels has a base within the capital.",
+     "walkthrough": "'Revolutionary Front' looks like a political group; cut it in two and each word has its own job.",
+     "definitionFit": "This suburb lies in the west of the capital, beside the Thames."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Front"
+    }
    }
   },
   {
@@ -438,6 +2304,107 @@
    "clue": {
     "text": "Invalids' central heating on around end of October — one's cold inside",
     "enumeration": "8"
+   },
+   "solution": "SNCIRCH",
+   "alteration": {
+    "from": "CHRONICS",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "CHRNICS"
+     },
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Invalids",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "around",
+         "at": 29,
+         "note": "around means these pieces enclose another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "central heating",
+           "at": 10,
+           "gives": "CH"
+          },
+          {
+           "words": "on",
+           "at": 26
+          }
+         ]
+        },
+        {
+         "op": "last",
+         "indicators": [
+          {
+           "text": "end of",
+           "at": 36,
+           "note": "the end of a word is its last letter"
+          }
+         ],
+         "parts": [
+          {
+           "words": "October",
+           "at": 43
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "inside",
+         "at": 64,
+         "note": "inside places one piece within another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "one's",
+         "at": 53,
+         "gives": "IS",
+         "note": "one's gives I, the Roman numeral, with its S"
+        },
+        {
+         "words": "cold",
+         "at": 59,
+         "gives": "C",
+         "note": "C is the abbreviation for cold, as on a tap"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Sick people turn on the radiators in late autumn because it is chilly indoors.",
+     "walkthrough": "The definition is a noun, for people whose illnesses do not go away.",
+     "definitionFit": "People with long-lasting illnesses are sometimes called this."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Invalids"
+    }
    }
   },
   {
@@ -451,6 +2418,71 @@
    "clue": {
     "text": "The party where Henry's wife reveals jacket",
     "enumeration": "6"
+   },
+   "solution": "UXEDO",
+   "alteration": {
+    "from": "TUXEDO",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "jacket",
+      "at": 37
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "op": "substitution",
+       "indicators": [
+        {
+         "text": "where",
+         "at": 10,
+         "note": "where marks the spot at which one item takes another's place"
+        }
+       ],
+       "parts": [
+        {
+         "words": "The",
+         "at": 0
+        },
+        {
+         "words": "Henry's",
+         "at": 16,
+         "gives": "H",
+         "note": "H is the abbreviation for henry, the unit of inductance"
+        },
+        {
+         "words": "wife",
+         "at": 24,
+         "gives": "UX",
+         "note": "UX is short for uxor, the Latin for wife"
+        }
+       ]
+      },
+      {
+       "words": "party",
+       "at": 4,
+       "gives": "DO",
+       "note": "a do is an informal word for a party"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "At a social gathering, a king's spouse shows off her coat.",
+     "walkthrough": "'Where' is precise: in the clue's first word, look at the place held by Henry and put the wife there. 'Henry's wife' looks like a Tudor queen.",
+     "definitionFit": "Americans wear this black garment, a dinner jacket, on formal evenings."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Henry's"
+    }
    }
   },
   {
@@ -464,6 +2496,51 @@
    "clue": {
     "text": "Some stones to make a home",
     "enumeration": "4"
+   },
+   "solution": "TNE",
+   "alteration": {
+    "from": "NEST",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "NET"
+     },
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "a home",
+      "at": 20
+     }
+    ],
+    "wordplay": {
+     "op": "hidden",
+     "indicators": [
+      {
+       "text": "Some",
+       "at": 0,
+       "note": "some means only a part of the words is wanted, a run of letters within them"
+      }
+     ],
+     "parts": [
+      {
+       "words": "stones to",
+       "at": 5
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Take a few rocks and build a house.",
+     "definitionFit": "A bird builds one from twigs and grass to raise its young in."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "stones"
+    }
    }
   },
   {
@@ -477,6 +2554,69 @@
    "clue": {
     "text": "Crushed (nearly died from it?)",
     "enumeration": "9"
+   },
+   "solution": "MORTIFID",
+   "alteration": {
+    "from": "MORTIFIED",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Crushed (nearly died from it?)",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Crushed",
+       "at": 0,
+       "note": "crushed means broken up, so the letters are broken up and rearranged"
+      }
+     ],
+     "parts": [
+      {
+       "op": "deletion",
+       "indicators": [
+        {
+         "text": "nearly",
+         "at": 9,
+         "note": "nearly means not quite all, so one letter is lost from an end"
+        }
+       ],
+       "parts": [
+        {
+         "words": "died",
+         "at": 16
+        },
+        {
+         "gives": "D"
+        }
+       ]
+      },
+      {
+       "words": "from it",
+       "at": 21
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Someone was squashed and almost killed.",
+     "walkthrough": "The whole clue also defines the answer: people say they 'nearly died' of embarrassment.",
+     "definitionFit": "Someone deeply humiliated feels crushed and may say they almost died of shame."
+    },
+    "features": {
+     "aptDefinition": true,
+     "joke": "pun",
+     "misdirectedWord": "died"
+    }
    }
   },
   {
@@ -490,6 +2630,83 @@
    "clue": {
     "text": "Serenades — see bouquet recalled in records",
     "enumeration": "9"
+   },
+   "solution": "OSNSGLEO",
+   "alteration": {
+    "from": "LOVESONGS",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "LOESONGS"
+     },
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Serenades",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "container",
+     "indicators": [
+      {
+       "text": "in",
+       "at": 33,
+       "note": "in places the pieces within another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "records",
+       "at": 36,
+       "gives": "LOGS",
+       "note": "logs are written records, as of a ship's voyage"
+      },
+      {
+       "op": "charade",
+       "parts": [
+        {
+         "words": "see",
+         "at": 12,
+         "gives": "V",
+         "note": "V stands for vide, the Latin for see"
+        },
+        {
+         "op": "reversal",
+         "indicators": [
+          {
+           "text": "recalled",
+           "at": 24,
+           "note": "recalled means called back, so the letters are read backwards"
+          }
+         ],
+         "parts": [
+          {
+           "words": "bouquet",
+           "at": 16,
+           "gives": "NOSE",
+           "note": "the nose of a wine is its bouquet, or smell"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A suitor sings beneath the window, and his flowers are remembered in the archives.",
+     "walkthrough": "'Bouquet' suggests flowers beside the serenades, but it is the smell of a wine.",
+     "definitionFit": "Tunes sung under a sweetheart's window are romantic music."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "bouquet"
+    }
    }
   },
   {
@@ -503,6 +2720,76 @@
    "clue": {
     "text": "Old spire's crooked — one for quiet worshipper",
     "enumeration": "8"
+   },
+   "solution": "RIOSDIL",
+   "alteration": {
+    "from": "IDOLISER",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "IDOLISR"
+     },
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "worshipper",
+      "at": 36
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "crooked",
+       "at": 12,
+       "note": "crooked means bent out of shape, so the letters are bent into a new order"
+      }
+     ],
+     "parts": [
+      {
+       "op": "substitution",
+       "indicators": [
+        {
+         "text": "for",
+         "at": 26,
+         "note": "for means in exchange for, so one item replaces another"
+        }
+       ],
+       "parts": [
+        {
+         "words": "Old spire",
+         "at": 0
+        },
+        {
+         "words": "quiet",
+         "at": 30,
+         "gives": "P",
+         "note": "P stands for piano, the musical instruction to play quietly"
+        },
+        {
+         "words": "one",
+         "at": 22,
+         "gives": "I",
+         "note": "I is the Roman numeral for one"
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "An ancient church's leaning steeple suits a silent member of the congregation.",
+     "walkthrough": "'Quiet worshipper' reads as one person, but only the last word is the definition.",
+     "definitionFit": "Someone who adores a person or image treats it as a god."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "quiet"
+    }
    }
   },
   {
@@ -516,6 +2803,64 @@
    "clue": {
     "text": "Temper aluminium instead of right metal",
     "enumeration": "8"
+   },
+   "solution": "UTLAMAT",
+   "alteration": {
+    "from": "TANTALUM",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "TATALUM"
+     },
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "metal",
+      "at": 34
+     }
+    ],
+    "wordplay": {
+     "op": "substitution",
+     "indicators": [
+      {
+       "text": "instead of",
+       "at": 17,
+       "note": "instead of means one item takes the place of another"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Temper",
+       "at": 0,
+       "gives": "TANTRUM",
+       "note": "a tantrum is a fit of bad temper"
+      },
+      {
+       "gives": "R"
+      },
+      {
+       "words": "aluminium",
+       "at": 7,
+       "gives": "AL",
+       "note": "AL is the chemical symbol for aluminium"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A smith is told to harden the wrong material.",
+     "walkthrough": "'Temper' looks like the metalworker's verb, but it is an outburst of anger.",
+     "definitionFit": "This hard grey element, atomic number 73, is used in electronic components."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "Temper"
+    }
    }
   },
   {
@@ -529,6 +2874,59 @@
    "clue": {
     "text": "One privileged and fashionable rides off",
     "enumeration": "7"
+   },
+   "solution": "INIDER",
+   "alteration": {
+    "from": "INSIDER",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "One privileged",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "fashionable",
+       "at": 19,
+       "gives": "IN",
+       "note": "in can mean fashionable, as in the in crowd"
+      },
+      {
+       "op": "anagram",
+       "indicators": [
+        {
+         "text": "off",
+         "at": 37,
+         "note": "off can mean gone wrong, so the letters are put into another order"
+        }
+       ],
+       "parts": [
+        {
+         "words": "rides",
+         "at": 31
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A rich and stylish person leaves on horseback.",
+     "walkthrough": "'Rides off' reads as a departure, but the two words have separate jobs.",
+     "definitionFit": "Someone with access to confidential information enjoys an advantage that others lack."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "off"
+    }
    }
   },
   {
@@ -542,6 +2940,48 @@
    "clue": {
     "text": "Wrongly listed Spanish marks …",
     "enumeration": "6"
+   },
+   "solution": "TILES",
+   "alteration": {
+    "from": "TILDES",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Spanish marks",
+      "at": 15
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "Wrongly",
+       "at": 0,
+       "note": "wrongly means incorrectly, so the letters stand in the wrong order"
+      }
+     ],
+     "parts": [
+      {
+       "words": "listed",
+       "at": 8
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A catalogue of foreign coins contains mistakes.",
+     "walkthrough": "'Marks' suggests old German money, but these are written above a letter.",
+     "definitionFit": "The wavy accents over the letter N in words such as 'señor' are these."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "marks"
+    }
    }
   },
   {
@@ -555,6 +2995,88 @@
    "clue": {
     "text": "… work the Spanish Academy returned and finally dropped like a stone",
     "enumeration": "6"
+   },
+   "solution": "OPLED",
+   "alteration": {
+    "from": "OPALED",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "like a stone",
+      "at": 56
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "work",
+       "at": 2,
+       "gives": "OP",
+       "note": "OP is short for opus, a musical work"
+      },
+      {
+       "op": "reversal",
+       "indicators": [
+        {
+         "text": "returned",
+         "at": 27,
+         "note": "returned means went back, so the letters are read backwards"
+        }
+       ],
+       "parts": [
+        {
+         "op": "charade",
+         "parts": [
+          {
+           "words": "the Spanish",
+           "at": 7,
+           "gives": "EL",
+           "note": "EL is a Spanish word for the"
+          },
+          {
+           "words": "Academy",
+           "at": 19,
+           "gives": "A"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "op": "last",
+       "indicators": [
+        {
+         "text": "finally",
+         "at": 40,
+         "note": "finally means at the end, so take the last letter"
+        }
+       ],
+       "parts": [
+        {
+         "words": "dropped",
+         "at": 48
+        }
+       ]
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A painting that a Madrid institution sent back fell heavily to the ground.",
+     "walkthrough": "'Dropped like a stone' reads as one phrase, but the definition starts at 'like': resembling a milky gem.",
+     "definitionFit": "Something with the milky, shifting colours of a certain gem resembles that gem."
+    },
+    "features": {
+     "aptDefinition": false,
+     "joke": "pun",
+     "misdirectedWord": "stone"
+    }
    }
   },
   {
@@ -568,6 +3090,53 @@
    "clue": {
     "text": "Top us up from this …",
     "enumeration": "5"
+   },
+   "solution": "OTPU",
+   "alteration": {
+    "from": "SPOUT",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "POUT"
+     },
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Top us up from this",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "anagram",
+     "indicators": [
+      {
+       "text": "up",
+       "at": 7,
+       "note": "up can mean stirred or in a state of disorder, so the letters are mixed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "Top us",
+       "at": 0
+      }
+     ]
+    },
+    "andLit": true,
+    "explanation": {
+     "surface": "Thirsty people ask for their cups to be refilled.",
+     "walkthrough": "The whole clue describes the answer too: it is the part of a teapot that a refill comes from.",
+     "definitionFit": "Tea is poured out of the pot through this narrow tube."
+    },
+    "features": {
+     "aptDefinition": true,
+     "misdirectedWord": "Top"
+    }
    }
   },
   {
@@ -581,6 +3150,53 @@
    "clue": {
     "text": "… a second tea or coffee",
     "enumeration": "5"
+   },
+   "solution": "AMOC",
+   "alteration": {
+    "from": "MOCHA",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "MOCA"
+     },
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "coffee",
+      "at": 18
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "parts": [
+      {
+       "words": "a second",
+       "at": 2,
+       "gives": "MO",
+       "note": "a mo is short for a moment, a very short time"
+      },
+      {
+       "words": "tea",
+       "at": 11,
+       "gives": "CHA",
+       "note": "cha is an informal British word for tea"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Someone offers another hot drink.",
+     "walkthrough": "'A second tea' sounds like another cup, but 'second' is a short time.",
+     "definitionFit": "This fine variety is named after a port in Yemen, and is now often mixed with chocolate."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "second"
+    }
    }
   },
   {
@@ -594,6 +3210,57 @@
    "clue": {
     "text": "Fish channel out of New Testament …",
     "enumeration": "4"
+   },
+   "solution": "SLO",
+   "alteration": {
+    "from": "SOLE",
+    "steps": [
+     {
+      "op": "deletion",
+      "gives": "SOL"
+     },
+     {
+      "op": "anagram"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "Fish",
+      "at": 0
+     }
+    ],
+    "wordplay": {
+     "op": "deletion",
+     "indicators": [
+      {
+       "text": "out of",
+       "at": 13,
+       "note": "out of means deprived of, as in out of milk, so these letters are removed"
+      }
+     ],
+     "parts": [
+      {
+       "words": "channel",
+       "at": 5,
+       "gives": "SOLENT",
+       "note": "the Solent is the channel between the Isle of Wight and mainland England"
+      },
+      {
+       "gives": "NT"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "A stretch of water in the Bible is a place for catching food.",
+     "walkthrough": "'Out of' suggests a source, but here it means having run out of something.",
+     "definitionFit": "This flat sea creature is often served meunière, or as a Dover variety."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "channel"
+    }
    }
   },
   {
@@ -607,6 +3274,90 @@
    "clue": {
     "text": "… with these? You'll find nothing in Jordan when saint's not around on the Sabbath!",
     "enumeration": "4"
+   },
+   "solution": "ROD",
+   "alteration": {
+    "from": "RODS",
+    "steps": [
+     {
+      "op": "deletion"
+     }
+    ]
+   },
+   "annotation": {
+    "definitions": [
+     {
+      "text": "with these",
+      "at": 2
+     }
+    ],
+    "wordplay": {
+     "op": "charade",
+     "indicators": [
+      {
+       "text": "on",
+       "at": 68,
+       "note": "on can mean attached to, so another piece is joined here"
+      }
+     ],
+     "parts": [
+      {
+       "op": "container",
+       "indicators": [
+        {
+         "text": "in",
+         "at": 34,
+         "note": "in places one piece within the letters of another"
+        }
+       ],
+       "parts": [
+        {
+         "op": "deletion",
+         "indicators": [
+          {
+           "text": "not around",
+           "at": 57,
+           "note": "not around means absent, so these letters are taken away"
+          }
+         ],
+         "parts": [
+          {
+           "words": "Jordan",
+           "at": 37
+          },
+          {
+           "words": "saint's",
+           "at": 49,
+           "gives": "JOAN",
+           "note": "Joan of Arc is a saint"
+          }
+         ]
+        },
+        {
+         "words": "nothing",
+         "at": 26,
+         "gives": "O",
+         "note": "O looks like a zero, which is nothing"
+        }
+       ]
+      },
+      {
+       "words": "the Sabbath",
+       "at": 71,
+       "gives": "S",
+       "note": "S is the abbreviation for Sabbath"
+      }
+     ]
+    },
+    "explanation": {
+     "surface": "Fishing in a holy river on the day of rest catches nothing without a saint's help.",
+     "walkthrough": "The definition runs on from the clue before, which opens with 'Fish': anglers fish with these.",
+     "definitionFit": "The previous clue begins 'Fish', and anglers do that with these long poles."
+    },
+    "features": {
+     "aptDefinition": false,
+     "misdirectedWord": "Jordan"
+    }
    }
   }
  ]
