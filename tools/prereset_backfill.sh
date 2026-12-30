@@ -2746,7 +2746,7 @@ sync_wave() {
     alert "pre-reset backfill has not reached origin/master for $(( stale_s / 60 )) min (reset refused: $out) — see .prereset.debug.log."
   SYNC_BEHIND=$(( SYNC_BEHIND + 1 ))
   if [ "$SYNC_BEHIND" -ge "$SYNC_BEHIND_MAX" ]; then
-    echo "ALERT: tree stuck at $(git rev-parse --short HEAD), $(git rev-list --count HEAD..origin/master) commits behind origin/master for $SYNC_BEHIND syncs in a row, so it runs old code: $out"
+    ALERT_KEY=tree-stuck alert "tree stuck at $(git rev-parse --short HEAD), $(git rev-list --count HEAD..origin/master) commits behind origin/master for $SYNC_BEHIND syncs in a row, so it runs old code: $out"
   fi
   # With runs in flight a refusal names a puzzle one of them is writing, and the
   # next sync, after it is committed, gets through. With none, nothing will

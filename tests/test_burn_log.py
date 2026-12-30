@@ -233,6 +233,15 @@ check(bare(log.feed("sync: tree at x", T + 301)), ["── 98% of the week's quo
 
 check(bare(run(["ERROR: boom", "ERROR: boom"])), ["⚠️ ERROR: boom"], "a problem is said once inside the repeat window")
 
+# alert.sh wakes the room itself, so its printed line is shown here and wakes nobody a second time.
+log = B.Log()
+sent = []
+log.notify = sent.append
+check(bare(log.feed("ALERT: could not push x", T)), ["⚠️ could not push x"], "an alert's line is shown")
+check(sent, [], "and wakes nobody: alert.sh did")
+log.feed("the alert could not be sent: wake.sh failed", T + 1)
+check(len(sent), 1, "one that could not be sent wakes")
+
 # Waste: a run that changed nothing is a quiet line, and an hour of them is one warning and one wake.
 log = B.Log()
 sent = []

@@ -1065,7 +1065,7 @@ worker_commit() {   # subject paths...
   tools/push_puzzle_commit.sh "$sha" 5>&- || rc=$?
   if [ "$rc" = 3 ] && tools/push_puzzle_commit.sh --set-aside "$sha" 5>&-; then rc=0; fi
   [ "$rc" = 0 ] || {
-    echo "could not push $subject"
+    echo "$subject is not pushed yet"
     alert "$WORKER_JOB committed puzzles it could not push — the site will not show them until the run's closing sync pushes them."
   }
   return 0

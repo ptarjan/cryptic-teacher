@@ -843,7 +843,7 @@ unit_annotate() {  # id [solve]
 # The bad-hint queue: fix what solvers reported, don't just relay it.
 # An alert is a fix that has not happened yet: a solver reports a wrong hint, a
 # human reads about it hours later, and the clue stays wrong until someone sits
-# down with it. Run every two hours, the fix rides this unit's commit, push and
+# down with it. Run every six hours, the fix rides this unit's commit, push and
 # deploy, and the report is answered on the site within hours. A human is
 # woken only for what this pass could not close.
 #
@@ -865,7 +865,7 @@ unit_reports() {
   # The queue runs it in a tree of tools/ alone, which is enough to wake the room; the fix pass needs a whole one.
   if [ -z "${HOUSEHOLD_ROOM_TOKEN:-}" ] && python3 tools/wake_room.py --path >/dev/null; then
     python3 tools/wake_room.py -c cryptic-crosswords \
-      "Bad-hint queue check due (the tick has no vault token): run 'tools/daily_update.sh unit reports' in cryptic-teacher as a tracked job (household tools/track-job.sh; bare setsid is refused). It alerts on its own if reports remain or the read fails; report only then." ||
+      "Bad-hint queue check due (the tick has no vault token): run 'tools/daily_update.sh unit reports' in cryptic-teacher as a quiet tracked job (household tools/track-job.sh --quiet; bare setsid is refused). It alerts on its own if reports remain or the read fails; report only then." ||
       alert "the bad-hint queue check could not wake #cryptic-crosswords to read the queue, so reports may be arriving unseen."
     return 0
   fi

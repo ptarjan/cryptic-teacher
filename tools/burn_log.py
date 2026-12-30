@@ -64,7 +64,7 @@ def puzzles_in(subject):
 CAP_ORDER = ("disk floor", "home hours", "pressure", "load", "cpu", "memory", "ceiling", "overnight", "pace unknown", "quota pace")
 PROBLEM = re.compile(
     r"^ERROR|Traceback \(most recent|could not push|push (failed|refused)|push_puzzle_commit.*(failed|rejected|conflict)"
-    r"|lost track of its runs|cannot authenticate|^ALERT: |CI (is )?red|\bKilled\b|timed out|terminated by signal")
+    r"|lost track of its runs|cannot authenticate|^ALERT: |^the alert could not be sent|CI (is )?red|\bKilled\b|timed out|terminated by signal")
 WASTE_SHARE = 0.15         # ⚠️ when more than this share of the last hour's finished puzzles changed nothing
 WASTE_MIN = 20             # ... out of at least this many
 SHORT_S = 15 * 60          # far fewer runs than the width, or behind pace, this long is a problem
@@ -1014,7 +1014,9 @@ class Log:
             if now - self.problems.get(text, -1e18) < 6 * 3600:
                 return []
             self.problems[text] = now
-            return self.warn(now, "problem", text, list(self.raw)[:-1])
+            # An "ALERT: " line is alert.sh's (tools/alert.sh), which wakes the room with it itself: a second wake
+            # from here said the same thing twice. One it could not send says so, and that line wakes.
+            return self.warn(now, "problem", text, list(self.raw)[:-1], wake=not line.startswith("ALERT: "))
         return []
 
 

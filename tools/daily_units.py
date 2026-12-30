@@ -189,7 +189,8 @@ PHASES = [
     ("canberra-reprints", DAY, 45 * 60, ()),
     ("checks", DAY, 45 * 60, ()),
     ("minute", 6 * HOUR, 30 * 60, ()),
-    ("reports", 2 * HOUR, 90 * 60, ()),
+    # The tick holds no vault token, so each run is a turn of #cryptic-crosswords, and the queue is mostly empty.
+    ("reports", 6 * HOUR, 90 * 60, ()),
 ]
 
 
