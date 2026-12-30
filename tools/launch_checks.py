@@ -86,7 +86,7 @@ def _lines_for(pids):
             pass
         try:
             record = clues_only.read(pid)
-            why = clues_only.not_solvable_why(record, puzzle_write.clue_index(edits=False)) if record else None
+            why = clues_only.not_solvable_why(record, puzzle_write.dry_index()) if record else None
             if why:
                 yield pid, "implausible", f"{pid}: {why}"
         except Exception:
