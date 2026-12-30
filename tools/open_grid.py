@@ -1,8 +1,11 @@
 """The `openGrid` puzzles (docs/PUZZLE_FORMAT.md): the page prints where an answer starts, or less, and leaves the way it
 runs to the solver, so no light can be filed. The entries are the rows of squares, which hold the letters and carry no
 clue, and every clue is a line of `offGrid` that no entry names. `way`, where the page says it, is how a line reads from
-the square its label is printed in, and a solved line is held to it. A `plain` one (an Azed "Carte Blanche") prints an empty
-diagram, no bar, block or number, for answers that run across or down as their list's heading says."""
+the square its label is printed in (a letter after the number only tells its clues apart), and a solved line is held to
+it. A `plain` one (an Azed "Carte Blanche") prints an empty diagram, no bar, block or number, for answers that run across
+or down as their list's heading says."""
+import re
+
 from groups import cells, off_grid
 
 #: The step (x, y) to each touching square.
@@ -123,7 +126,10 @@ def faults(puzzle):
             if name:
                 at.setdefault(name, []).append((x, y))
     way = way_of(puzzle)
-    if way and (lost := [item.get("label") for _, item in off_grid(puzzle) if len(at.get(item.get("label"), ())) != 1]):
+    # "6a" and "6b" are two clues of the one printed 6: a lettered label reads from its number's square.
+    start = {item.get("label"): at.get(item.get("label")) or at.get(re.sub(r"(?<=\d)[a-z]$", "", item.get("label") or ""), [])
+             for _, item in off_grid(puzzle)}
+    if way and (lost := [label for label, squares in start.items() if len(squares) != 1]):
         out.append(f"openGrid: lines that read from their number, and none or two such numbers printed: {lost[:5]}")
     if out or not way or not all(e.get("solution") for e in entries):
         return out
@@ -131,4 +137,4 @@ def faults(puzzle):
     size = puzzle["dimensions"]["cols"], puzzle["dimensions"]["rows"]
     return [f"openGrid: {item['label']}: {item['solution']} does not read from its number in the grid"
             for _, item in off_grid(puzzle)
-            if item.get("solution") and not reads(letters, size, at[item["label"]][0], item["solution"], way)]
+            if item.get("solution") and not reads(letters, size, start[item["label"]][0], item["solution"], way)]

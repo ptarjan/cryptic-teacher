@@ -1387,7 +1387,8 @@ def check_paths(puzzle, flags):
                     bad(f"{eid}: {why}")
                 continue
             ends = [squares[0], squares[-1]] if groups.straight(squares) else [squares[0]]
-            if all(names[y][x] != name for x, y in ends):
+            # An openGrid entry is a row of squares, numbered in reading order and printing none (open_grid.faults).
+            if "openGrid" not in puzzle and all(names[y][x] != name for x, y in ends):
                 bad(f"{eid}: {name!r} is not printed at its first square")
         elif not listed or not e.get("route"):
             bad(f"{eid}: a listed light has both its cells and its route")

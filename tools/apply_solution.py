@@ -177,7 +177,8 @@ def check_geometry(puzzle):
     # Where each vertical light begins, and whether it is read up the grid: two such may start in one square.
     heads = {}
     if groups.has_paths(puzzle):
-        plain = groups.unturned(puzzle)
+        # An openGrid entry is a row of squares that crosses nothing (open_grid.faults).
+        plain = None if "openGrid" in puzzle else groups.unturned(puzzle)
         if plain is None:
             return problems + [off for e in puzzle.get("entries") or [] if (off := off_board(e, cols, rows))]
         for e, run in zip(puzzle.get("entries") or [], plain["entries"]):
