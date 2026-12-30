@@ -1127,7 +1127,7 @@ def table():
     runs = [run for one in [[(x, y) for x in range(5)] for y in range(9)] + [[(x, y) for y in range(9)] for x in range(5)]
             for run in (one, one[::-1])]
     into = {(0, 0): "SC", (4, 0): "OR", (0, 4): "NT", (4, 4): "ED", (0, 8): "OU", (4, 8): "AM"}
-    p = traced("snooker", [(run, "") for run in runs] + [([(4 - x if x else k, y) for k in (range(4, -1, -1) if not x else range(5))], more)
+    p = traced("snooker", [(run, "") for run in runs] + [([(k, y) for k in (range(4, -1, -1) if not x else range(5))], more)
                                                          for (x, y), more in into.items()], rows)
     for item in p["offGrid"]:
         item["clue"]["enumeration"] = str(len(item["solution"]))
@@ -1136,7 +1136,7 @@ def table():
         y = e["position"]["y"]
         whole = [holds.get((x, y), rows[y][x]) for x in range(5)]
         e.update(solution="".join(whole), **({"split": "/".join(whole)} if y in (0, 4, 8) else {}))
-    return p
+    return {**p, "id": "listener-1"}
 
 
 def test_a_pocket_has_two_letters_beside_the_one_its_square_shares():
