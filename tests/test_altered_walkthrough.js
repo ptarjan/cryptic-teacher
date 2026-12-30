@@ -14,6 +14,7 @@
    - the newcomer tour names the word the pieces make, then the entered form. */
 "use strict";
 const { boot } = require("../tools/fake_dom.js");
+const { stripTags } = require("../tools/strip_html.js");
 const { walkthroughNames } = require("../tools/smoke/clue_checks.js");
 
 const { plain: check, fails } = require("./_check.js");

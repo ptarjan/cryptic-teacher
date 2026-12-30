@@ -22,6 +22,7 @@
 const fs = require("fs");
 const path = require("path");
 const { reindex } = require("./reindex.js");
+const { stripTags } = require("./strip_html.js");
 // The index's rows as idx.js expands them, once per process for one set of its files (110,000 rows, a quarter of a
 // second a boot). Each boot gets copies of its own: a test edits rows, and the app's own edits must not reach the next.
 const idxRows = { key: null, puzzles: [], unlisted: [], deep: [] };

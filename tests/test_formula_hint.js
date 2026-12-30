@@ -24,6 +24,7 @@
       devices' picks together. */
 "use strict";
 const { boot } = require("../tools/fake_dom.js");
+const { stripTags } = require("../tools/strip_html.js");
 const { mergeSaves } = require("../sync/merge.js");
 
 const ID = "cryptic-30066";
