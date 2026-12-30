@@ -155,10 +155,10 @@ TAGS = {
                  "so almost every letter is shared by two answers.",
     },
     "shaped-grid": {
-        "label": "round, diamond, hex or triangle grid",
+        "label": "round, diamond, hex, triangle, octagon or tiles grid",
         "blurb": "The grid is not an upright rectangle: it is a circle, with answers "
                  "running round the rings and in along the spokes, a diamond, "
-                 "with answers running slantwise, or made of hexagons or triangles.",
+                 "with answers running slantwise, or made of hexagons, triangles, bricks or other tiles.",
     },
     "winding": {
         "label": "winding answers",
