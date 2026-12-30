@@ -136,6 +136,9 @@ for text in NAMING:
 
 p = {"id": "x", "preamble": GONE["print link"]}
 boilerplate.apply(p)
+SIZED = "It was not possible to construct a 10 by 10 Double Latin Square. Solvers must recreate a 10 by 10 Double Latin Square."
+check("a grid's size, twice, is no clue's number", boilerplate.strip(SIZED) == SIZED and not boilerplate.find(SIZED), boilerplate.find(SIZED))
+
 check("a preamble of boilerplate only is removed", "preamble" not in p, p)
 
 flags = []

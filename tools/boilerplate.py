@@ -64,9 +64,10 @@ CLAUSE = re.compile(
 
 #: A clue's opening inside running text: its number, no stop, then its first word, capitalised ("followers of a 29 7 A
 #: condition of"; "29 7A condition", the space lost). "1 across", "8 Down", their abbreviations ("does not give 29 Ac.
-#: or the form used at 47 Ac.", listener-1815) and a date ("24 April") are a note's own words.
+#: or the form used at 47 Ac.", listener-1815), a date ("24 April") and a grid's size ("a 10 by 10 Double Latin Square",
+#: listener-3671) are a note's own words.
 OPENING = re.compile(
-    r"(?:^|(?<=[a-z,] )|(?<=(?<![\d.,])\d )|(?<=(?<![\d.,])\d\d ))[1-9]\d?"
+    r"(?:^|(?<=[a-z,] )|(?<=(?<![\d.,])\d )|(?<=(?<![\d.,])\d\d ))(?<!\d by )[1-9]\d?"
     r"(?:\s+(?!(?i:across|acr|ac|down|dn|january|february|march|april|may|june|july|august|september|october|november|december)\b)"
     r"(?=[A-Z][a-z]|[AI] [a-z])|(?<=\d \d)(?=A [a-z])|(?<=\d \d\d)(?=A [a-z]))")
 #: A clue's count, "(7)" or "(3,4)".
