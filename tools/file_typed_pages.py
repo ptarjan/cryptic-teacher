@@ -4693,7 +4693,7 @@ def write_checked(tool, series, puzzle, file, dated, replace=False):
         wall_off(puzzle)
     if why := worded_misfit(puzzle) or unintroduced(puzzle):
         return f"held: {why}", None
-    verdict, seen = {}, []
+    verdict, seen = {"typed": True}, []  # scan_queue.keep_longer_text: a typed clue may be shorter than the held one
 
     def dry(path, puzzle, **kw):  # a dry write_puzzle_file that keeps the puzzle prepared to be written
         seen[:] = [puzzle, prepared(path, puzzle, dry_run=True, **kw)]

@@ -39260,6 +39260,34 @@ def words_kept(held, now, number, puzzle_number=None, key=None):
                                                 clue_spans(readers, number, _squeeze(held["text"])[:8]))
 
 
+def shortened_held(old, puzzle, lights, key=None):
+    """The lights of `lights` whose clue in `puzzle`, a reading about to be filed over `old`, is the held clue with words lost and
+    nothing to say the loss is right (scan_queue.keep_longer_text puts the held clue back). The reading stands where
+      - the held clue is itself at fault: shared with another light, strayed, refused, holding the page's text or its headings;
+      - it is another clue altogether (rewritten), or the lost words are a neighbour's (mend_lights, neighbour_tail, trimmed_lights);
+      - readers of two engines (ocr_clues.FAMILIES) both print it, whole and closed by the light's count, on the page cached under
+        `key` (union_sources): ch and en5 are one engine and share its slips, so the two of them agreeing is one vote."""
+    from fetch_puzzle import duplicated_clues
+    from scan_queue import heading_leftover
+    was = {entry_id(e): (e.get("clue") or {}).get("text") or "" for e in old["entries"]}
+    now = {entry_id(e): (e.get("clue") or {}).get("text") or "" for e in puzzle["entries"]}
+    lost = {lid: words for lid in lights if (words := words_dropped(was[lid], now[lid]))}
+    if not lost:
+        return []
+    times = (old.get("source") or {}).get("publisher") == "Times"
+    stands = {i for ids in duplicated_clues(old["entries"], times=times) for i in ids} | strayed(old, spaces=False) | set(faults(old))
+    swapped, glued, spliced = mend_lights(old, puzzle)
+    stands |= set(swapped) | glued | spliced | set(trimmed_lights(old, puzzle, set(swapped) | glued | spliced))
+    left = [lid for lid in lost if lid not in stands and not ocr_clues.bled(was[lid]) and not rewritten(was[lid], now[lid])
+            and not (len(lost[lid]) > 1 and heading_leftover(now[lid], was[lid]))
+            and not neighbour_tail(was[lid], now[lid], [t for k, t in now.items() if k != lid])]
+    if not left or not key or str(key).rpartition("_")[2] != str(puzzle.get("number")):
+        return left
+    sources = union_sources(puzzle, None, key)
+    return [lid for lid in left if len({ocr_clues.FAMILIES.get(name) for name, text in (sources.get(lid) or {}).items()
+                                        if words_of(text) == words_of(now[lid])} - {None}) < 2]
+
+
 #: A held file this many of whose clues drop other clues' lines on a reread (glue_dropped) was read through a window that
 #: joined its columns: its line ends were cut by the same window (end_completed).
 COLUMN_GLUE_FILE = 3

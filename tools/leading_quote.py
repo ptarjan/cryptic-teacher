@@ -126,11 +126,15 @@ def ocr(record):
 
 
 def unclean(puzzle):
-    """[(entry, text)] of each OCR clue whose text clean() would change."""
+    """[(entry, text)] of each OCR clue whose text clean() would change, but one its source_clue_wrong row prints so: the
+    row was read off the page, quote and all (telegraph-2234 32-down, "'Snow sort of comfort", it's no)."""
     if not ocr(puzzle):
         return []
+    import source_rows
+    from groups import entry_id
     return [(e, t) for e in puzzle.get("entries") or ()
-            if isinstance(t := (e.get("clue") or {}).get("text"), str) and clean(t) != t]
+            if isinstance(t := (e.get("clue") or {}).get("text"), str) and clean(t) != t
+            and not ("number" in e and "direction" in e and source_rows.corrected_clue(puzzle.get("id"), entry_id(e)) == t)]
 
 
 def normalise(puzzle):
@@ -139,7 +143,7 @@ def normalise(puzzle):
     if not unclean(puzzle):
         return puzzle
     puzzle = copy.deepcopy(puzzle)
-    for e in puzzle.get("entries") or ():
+    for e, _ in unclean(puzzle):
         enumeration.rewrite_entry(e, mapped)
     return puzzle
 

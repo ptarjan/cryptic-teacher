@@ -129,6 +129,11 @@ committed is never filed again. These mechanisms, one shared helper
 - **Commit as it goes.** While a job files, what it filed is committed and
   pushed every `DURABLE_EVERY` seconds by `tools/push_puzzle_commit.sh`,
   which does not touch the working tree the job is still writing into.
+- **A reread never shortens a clue by itself.** `scan_queue.file_puzzle` keeps the
+  held clue, with its hint, when the new reading only loses words of it, and
+  names the light in the verdict's `heldClues` (`keep_longer_text`). The shorter
+  reading stands when readers of two OCR engines print it, when the lost words
+  are another clue's, and when a person typed it off the page.
 - **A bad puzzle or correction row never stops a push, and does not go out.**
   That script checks each push (`tools/push_checks.py --hold`). A stale
   `seeClue` stamp is cleared. A clue set back to the raw reading its

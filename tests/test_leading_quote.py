@@ -89,6 +89,15 @@ pub = puzzle("publisher", "'54 English railway company's insignia", "insignia")
 check("publisher's clue untouched", pub, lq.normalise(pub))
 check("publisher's clue not flagged", [], (lambda fl: (puzzle_integrity.check_leading_quotes(pub, fl), fl)[1])([]))
 
+# A clue the page prints with its opening mark (telegraph-2234 32-down, "'Snow" for it's no), as its source_clue_wrong row says, keeps it.
+import source_rows
+source_rows.SOURCE_CLUE_WRONG[("times-1", "1-across")] = ("Snow sort of home", "'Snow sort of home", "printed so")
+snow = puzzle("newspaper", "'Snow sort of home", "home")
+check("a mark its row prints stays", ("'Snow sort of home", []), (lq.normalise(snow)["entries"][0]["clue"]["text"], lq.unclean(snow)))
+stray = puzzle("newspaper", "'Snow sort of house", "house")
+check("(mirror) a mark no row prints goes", "Snow sort of house", lq.normalise(stray)["entries"][0]["clue"]["text"])
+del source_rows.SOURCE_CLUE_WRONG[("times-1", "1-across")]
+
 # Clues-only records (all book reads).
 rec = {"id": "book-1", "clues": {"across": [{"clue": {"text": "'7 It is unsuitable"}}], "down": []}}
 check("clues-only mended", "It is unsuitable", lq.normalise_clues_only(rec)["clues"]["across"][0]["clue"]["text"])

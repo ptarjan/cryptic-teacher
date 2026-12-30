@@ -523,6 +523,39 @@ def keep_held_text(puzzle, held):
     return kept
 
 
+def keep_longer_text(puzzle, held, key=None, typed=()):
+    """[lights] of `puzzle` (a reading about to be filed over `held`; changed in place) that take the held clue back, and the held
+    annotation when the answer is the same, because the reading only lost words of it: no reader is there to say which is
+    right, and a dropped word is what a scan's reader does (nation-1279 1-down lost the "9" its clue ends on, ftcryptic-3676
+    11-down "could be"). The reading stands where a second reader of another engine prints it too, where the words are
+    another clue's, and where the held clue is faulty (file_archive_org_puzzles.shortened_held, which `key`, the verdict's
+    readKey, tells the page's readers). `typed`: True, or the lights whose words were typed off the page and settled, which stand."""
+    import copy
+    from groups import entry_id
+    was = {entry_id(e): e for e in (held or {}).get("entries") or ()
+           if isinstance(e, dict) and "number" in e and "direction" in e}
+    text = lambda e: ((e or {}).get("clue") or {}).get("text") or ""
+    shorter = {}
+    for e in puzzle.get("entries") or ():
+        if typed is True or not isinstance(e, dict) or "number" not in e or "direction" not in e:
+            continue
+        lid = entry_id(e)
+        h = was.get(lid)
+        if lid not in (typed or ()) and h is not None and (h.get("position"), h.get("length")) == (e.get("position"), e.get("length")) \
+                and 0 < len(clue_tokens(text(e))) < len(clue_tokens(text(h))):
+            shorter[lid] = e
+    if not shorter:
+        return []
+    import file_archive_org_puzzles as fa
+    kept = fa.shortened_held(held, puzzle, shorter, key)
+    for lid in kept:
+        e, h = shorter[lid], was[lid]
+        e["clue"] = copy.deepcopy(h["clue"])
+        if h.get("annotation") and not e.get("annotation") and h.get("solution") == e.get("solution"):
+            e["annotation"] = h["annotation"]
+    return kept
+
+
 def printed_dropped(puzzle):
     """[lights] of `puzzle` whose clue's asPrinted held a token no longer a token of its text, or one twice
     (ocr_clues.printed_in), cut to the tokens the text holds, in place; the whole key goes when none is left."""
@@ -628,7 +661,9 @@ def file_puzzle(write_puzzle_file, generator, path, puzzle, verdict, blank_flawe
     Every scan filer files through here, so this is where a reading meets the
     file it replaces: a light the reading gives other words than a held clue a
     source_clue_wrong row prints, or the held words with heading words around
-    them, keeps the held words (keep_held_text), the verdict's heldClues.
+    them, or that only loses words of the held clue with no second reader
+    to agree, keeps the held words (keep_held_text, keep_longer_text), the
+    verdict's heldClues.
     With `blank_flawed` a write refused over clues the gate says to file blank (puzzle_integrity.Finding: a clue
     repeated on a second light, holding a neighbour's words or a reader's stray mark) is made again with those
     clues blank, for the re-read, and files the rest (verdict "blank" and "blankedAtWrite"): the gate is asked
@@ -658,7 +693,9 @@ def file_puzzle(write_puzzle_file, generator, path, puzzle, verdict, blank_flawe
     # mended as it is filed, so a re-read never costs a second pass.
     import repair_fetched
     puzzle, _ = repair_fetched.mechanical(puzzle, generator)
-    if kept := keep_held_text(puzzle, held_file(path)):
+    held = held_file(path)
+    kept = keep_held_text(puzzle, held)
+    if kept := kept + keep_longer_text(puzzle, held, verdict.get("readKey"), verdict.get("typed")):
         verdict["heldClues"] = sorted({*verdict.get("heldClues", ()), *kept})
     # PRINTED_CARRIED: whatever rewrote a clue's text after build() (a cut line laid whole, a mend) carries its asPrinted tokens;
     # a token the text no longer holds ("speec" of "speech") is dropped here, never the whole puzzle refused for it (SHAPE).

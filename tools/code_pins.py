@@ -11,6 +11,11 @@ the code whose key it names). The archive.org scans' keys have their own pins
 #: {the key as computed: the key it stands as}, each with the edit that moved it and what showed
 #: that edit moves no result.
 STANDS = {
+    # A filing that only shortens a held clue keeps the held clue (scan_queue.keep_longer_text), and an opening quote mark a
+    # source_clue_wrong row prints stays (leading_quote.unclean): both act as a puzzle is written, after its page is read and
+    # joined. So no read or join changes. The keys named are those of master before the edits.
+    "742dcff1c277e33e": "1a06e9d00d34f140",  # the readKey: laptop_ocr.read_key, warm_first
+    "fc2cf09f58013467": "1a5d6146d3f96400",  # file_gale_listener's join_key
     # source_clue_wrong is read again when its file is replaced (lean_tables.ShardRows.refresh, asked by fa_clues.named_lights
     # and puzzle_write.prepared), and a clue set back to its row's raw reading is written as printed: with the rows a fresh
     # process reads, nothing differs. So no read or join changes. The keys named are those of master before the edits.

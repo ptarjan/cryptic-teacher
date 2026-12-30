@@ -199,6 +199,42 @@ q.file_puzzle(lambda p, puzzle, generator: written.append(puzzle), "t", path,
 check("file_puzzle writes the held words over a heading leftover and names the light",
       (["Opening clue"], ["5-down"]), ([e["clue"]["text"] for e in written[0]["entries"]], v.get("heldClues")))
 
+# A reading that only loses words of a held clue no row names (nation-1279 1-down, ftcryptic-3676 11-down) keeps the held clue, its
+# count, words' marks and hint, unless a reader of another engine prints the short form too, or the words are not the clue's.
+import file_archive_org_puzzles as fa
+FELLOW, SHORT = "Fellow on line could be securing something", "Fellow on line securing something"
+def longer(held_text, fresh_text, *others, sources=None, key="1978-10-05_6817", typed=()):
+    puzzle = {**held_of(light(11, "down", fresh_text), *others), "number": 6817}
+    before = {**held_of(light(11, "down", held_text), *(light(1, "across", "Bird in the hand") for _ in others)), "number": 6817}
+    real, fa.union_sources = fa.union_sources, lambda *a: {"11-down": sources or {}}
+    try:
+        return q.keep_longer_text(puzzle, before, key, typed), puzzle["entries"][0]["clue"]["text"]
+    finally:
+        fa.union_sources = real
+bird = light(1, "across", "Bird in the hand")
+for held_text, fresh_text in ((FELLOW, SHORT), ("Spots? They might be in back of the 9.", "Spots? They might be in back of the."),
+                              ("Open the door on a French Watergate", "Open the door of Watergate")):
+    check(f"a reading that loses words of the held clue keeps it: {held_text!r}", (["11-down"], held_text), longer(held_text, fresh_text))
+check("two readers of one engine that print the short form are one vote: the held clue stays", (["11-down"], FELLOW),
+      longer(FELLOW, SHORT, sources={"ch": SHORT, "en5": SHORT}))
+check("readers of two engines that print the short form: the reading stands", ([], SHORT),
+      longer(FELLOW, SHORT, sources={"ch": SHORT, "times": SHORT}))
+check("another puzzle's readers say nothing: the held clue stays", (["11-down"], FELLOW),
+      longer(FELLOW, SHORT, sources={"ch": SHORT, "times": SHORT}, key="1978-10-05_6818"))
+check("a clue typed off the page and settled stands", ([], SHORT), longer(FELLOW, SHORT, typed=True))
+for what, held_text, fresh_text in (("words of another clue go", "Beat the leader Bird in the hand", "Beat the leader"),
+                                    ("the page's heading words go", "And across A degree to depend on", "A degree to depend on"),
+                                    ("another clue altogether is no shortening", "Bill's relations with the tax man", "Virtue"),
+                                    ("a longer reading is none either", SHORT, FELLOW)):
+    check(f"(mirror) {what}: the reading stands", ([], fresh_text), longer(held_text, fresh_text, bird))
+path.write_text(json.dumps(held_of({**light(11, "down", FELLOW, enumeration="2-3"), "solution": "ABCDE", "annotation": {"definitions": []}})))
+written, v = [], {}
+q.file_puzzle(lambda p, puzzle, generator: written.append(puzzle), "t", path,
+              held_of({**light(11, "down", SHORT), "solution": "ABCDE"}), v)
+check("file_puzzle keeps the longer held clue with its count and hint, and names the light",
+      ([({"text": FELLOW, "enumeration": "2-3"}, {"definitions": []})], ["11-down"]),
+      ([(e["clue"], e.get("annotation")) for e in written[0]["entries"]], v.get("heldClues")))
+
 # A clue holding another clue (two run together, or one read into its
 # middle) or the page's text is never written, whatever the filer.
 wrote = []

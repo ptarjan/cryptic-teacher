@@ -933,6 +933,8 @@ def judge(fa, commit_of, pid, copy_, found, held, dry_run, typed=False):
     edition, was, *_ = found
     series = series_meta.parse_id(pid)[0]
     verdict = {k: v for k, v in was.items() if k not in DERIVED}
+    if typed:
+        verdict["typed"] = True if typed is True else sorted(typed)  # scan_queue.keep_longer_text: a typed clue may be the shorter
     d, hit = fa.CACHE / edition, {"number": was["number"]}
     if typed is not True:
         copy_ = copy.deepcopy(copy_)
