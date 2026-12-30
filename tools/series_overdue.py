@@ -60,10 +60,9 @@ def load_index(src):
 
 
 def load_ignore(path=IGNORE):
-    try:
-        lines = open(path).read().splitlines()
-    except OSError:
-        return set()
+    # A missing list raises: read as empty it would announce every series that has ended.
+    with open(path) as f:
+        lines = f.read().splitlines()
     return {ln.split("#")[0].strip() for ln in lines if ln.split("#")[0].strip()}
 
 
