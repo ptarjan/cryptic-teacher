@@ -60,6 +60,7 @@ def test_a_light_of_two_clues_keeps_both_hints():
     puzzle, refused = hinted("shared", "1-across", "1-across/2")
     assert refused == [] and errors_of(puzzle) == [], (refused, errors_of(puzzle))
     assert puzzle_integrity.also_clued_faults(puzzle) == [] and due(puzzle) == []
+    assert puzzle_integrity.also_clued_faults(annotation.view_puzzle(copy.deepcopy(puzzle))) == [], "the audit reads the view"
     light = puzzle["entries"][0]
     assert light["solution"] == "TOACCAT", "the squares hold what they held"
     assert [h["annotation"]["spelling"] for h in groups.clues_of(light)] == ["CAT", "COAT"]

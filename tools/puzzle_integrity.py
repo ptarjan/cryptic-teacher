@@ -915,7 +915,8 @@ TWO_IN_ONE = re.compile(r"\b(?:two|both|pairs? of) (?:\w+ )?(?:answers|clues|sol
 def also_clued_faults(puzzle):
     """What is wrong with the lights that have further clues of their own (`alsoClued`): each clue has words, the
     preamble says two answers go into a light, and no key beside it speaks of one answer. Each hint says its own clue's
-    answer (`spelling`), made of the light's letters; with every clue hinted, the answers use them all."""
+    answer (`spelling`, or `answer` in the view the audit reads), made of the light's letters; with every clue hinted, the
+    answers use them all."""
     out = []
     for e in puzzle.get("entries") or []:
         if "alsoClued" not in e:
@@ -926,7 +927,7 @@ def also_clued_faults(puzzle):
             out.append(f"{eid}: alsoClued, but one of its clues has no words")
         if not TWO_IN_ONE.search(puzzle.get("preamble") or ""):
             out.append(f"{eid}: alsoClued, but the preamble does not say two answers go into a light")
-        said = [az_letters.letters(h["annotation"].get("spelling")) if h.get("annotation") else None for h in groups.clues_of(e)]
+        said = [az_letters.letters(h["annotation"].get("spelling") or h["annotation"].get("answer")) if h.get("annotation") else None for h in groups.clues_of(e)]
         out += [f"{groups.clue_id(e, k - 1) if k else eid}: a hint on a light of {len(said)} clues says its own answer "
                 f"(`spelling`)" for k, word in enumerate(said) if word == ""]
         if not (light := annotation.shared_letters(e)):
